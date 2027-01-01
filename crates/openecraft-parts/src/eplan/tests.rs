@@ -310,7 +310,7 @@ fn the_properties_of_a_project_export_record_give_a_part() {
         ("P22014".to_string(), "70".to_string()),
         ("P22145".to_string(), "$(MD_MACROS)\\ACME\\relay.ema".to_string()),
     ]);
-    let part = from_project_properties(&props, &[]).unwrap();
+    let part = from_project_properties(&props, &[], &BUILT_IN).unwrap();
     assert_eq!((part.number.as_str(), part.type_number.as_str(), part.order_number.as_str()), ("ACME.RELAY-1", "RELAY", "REL-1-24DC"));
     assert_eq!((part.manufacturer.as_str(), part.description.as_str()), ("ACME", "Relay 24 V DC"));
     assert_eq!((part.width, part.height, part.depth), (16.0, 80.0, 70.0));
@@ -319,7 +319,7 @@ fn the_properties_of_a_project_export_record_give_a_part() {
     // A record without a part number gives no part.
     let mut no_number = props;
     no_number.remove("P22001");
-    assert!(from_project_properties(&no_number, &[]).is_none());
+    assert!(from_project_properties(&no_number, &[], &BUILT_IN).is_none());
 }
 
 #[test]
@@ -350,7 +350,7 @@ fn an_export_record_and_the_parts_xml_give_the_same_function_templates() {
     ]);
     let from_xml = from_eplan_xml(r#"<r><part P_ARTICLE_PARTNR="ACME.RELAY-1"><variant><functiontemplate connectionDesignation="1&#10;2" connectiondescription="A1&#10;A2" functiondefcategory="200" functiondefgroup="1" functiondefid="1" terminalNr="X1"/><functiontemplate functiondefcategory="1303" functiondefgroup="1" functiondefid="1" pos="1"/></variant></part></r>"#).unwrap().remove(0);
     let record = xml::parse(r#"<O117><P11 P22001="ACME.RELAY-1" P22007="ACME"/><S99x5 A1381="1303" A1382="1" A1383="1"/><S99x5 A1381="200" A1382="1" A1383="1"><P11 P20030="X1" P21000_1="1" P21000_2="2" P21007_2="A2" P21007_1="A1"/></S99x5></O117>"#).unwrap();
-    let from_export = from_project_properties(&props, &function_templates_from_export(&record)).unwrap();
+    let from_export = from_project_properties(&props, &function_templates_from_export(&record), &BUILT_IN).unwrap();
     // Both readers give the same templates: the main function (no connection point)
     // is left out on both sides.
     assert_eq!(from_export.functions, from_xml.functions);
@@ -428,6 +428,55 @@ fn a_circuit_breaker_of_contacts_without_a_function_is_a_breaker_of_its_poles() 
     // A pin 0 written twice has no odd number before it.
     assert_eq!(part("0&#10;0").0, FnKind::Generic);
     assert_eq!(part("1&#10;0&#10;1&#10;2").0, FnKind::Generic);
+}
+
+/// The functions of a part of a product subgroup with these function templates (definition, designations).
+fn functions_of(subgroup: u16, templates: &[(&str, &str)]) -> Vec<(FnKind, String)> {
+    let templates: String = templates
+        .iter()
+        .map(|(definition, pins)| {
+            let d: Vec<&str> = definition.split('/').collect();
+            format!(r#"<functiontemplate connectionDesignation="{}" functiondefcategory="{}" functiondefgroup="{}" functiondefid="{}"/>"#, pins.replace(' ', "&#10;"), d[0], d[1], d[2])
+        })
+        .collect();
+    let xml = format!(r#"<r><part P_ARTICLE_PARTNR="ACME.Q" P_ARTICLE_PRODUCTTOPGROUP="1" P_ARTICLE_PRODUCTSUBGROUP="{subgroup}"><variant P_ARTICLE_VARIANT="1">{templates}</variant></part></r>"#);
+    from_eplan_xml(&xml).unwrap().remove(0).functions.into_iter().map(|f| (f.kind, f.pins)).collect()
+}
+
+/// Issue #2767: the poles of a breaker with device connections were a generic function.
+#[test]
+fn a_breaker_with_further_functions_is_a_breaker_of_its_poles() {
+    let generic = |pins: &str| (FnKind::Generic, pins.to_string());
+    let breaker3 = (FnKind::Breaker3, "1 3 5 2 4 6".to_string());
+    // A moulded case breaker of the subgroup 193, told by its function definition, and one of 194.
+    let templates = [("506/3/1", "1 2 3 4 5 6"), ("1302/1/1", "CT"), ("1302/1/1", "RC")];
+    for subgroup in [193, 194] {
+        assert_eq!(functions_of(subgroup, &templates), [breaker3.clone(), generic("CT"), generic("RC")], "{subgroup}");
+    }
+    // Auxiliary contacts and releases are no poles, also before them and with a function for each pole.
+    let other = "501/4/1";
+    assert_eq!(functions_of(194, &[(other, "13 14"), (other, "1 2 3 4 5 6"), (other, "C1 C2")]), [generic("13 14"), breaker3.clone(), generic("C1 C2")]);
+    assert_eq!(functions_of(194, &[(other, "1 2"), (other, "3 4"), (other, "5 6"), (other, "13 14")]), [breaker3, generic("13 14")]);
+    assert_eq!(functions_of(194, &[(other, "1/L1 2/T1 3/L2 4/T2 5/L3 6/T3 N N'"), (other, "95 96")]), [(FnKind::Breaker4, "1/L1 3/L2 5/L3 N 2/T1 4/T2 6/T3 N'".to_string()), generic("95 96")]);
+    assert_eq!(functions_of(194, &[(other, "L1 T1"), (other, "11 12 14")])[0], (FnKind::Breaker1, "L1 T1".to_string()));
+    // Contacts of an auxiliary block only.
+    assert_eq!(functions_of(194, &[(other, "13 14"), (other, "21 22")]), [generic("13 14"), generic("21 22")]);
+    // A safety switch of another function definition, two sets of poles, a device of another group.
+    assert_eq!(functions_of(193, &[(other, "1 2 3 4 5 6"), (other, "13 14")])[0].0, FnKind::Generic);
+    assert_eq!(functions_of(194, &[(other, "1 2 3 4"), (other, "1 2 3 4")])[0].0, FnKind::Generic);
+    assert_eq!(functions_of(190, &[("506/3/1", "1 2 3 4 5 6")])[0].0, FnKind::Generic);
+}
+
+#[test]
+fn the_main_contacts_of_motor_protection_switches_and_contactors_are_recognised() {
+    let other = "501/4/1";
+    let generic = |pins: &str| (FnKind::Generic, pins.to_string());
+    assert_eq!(functions_of(191, &[(other, "1 2 3 4 5 6"), (other, "13 14")]), [(FnKind::MotorProtection, "1 3 5 2 4 6".to_string()), generic("13 14")]);
+    assert_eq!(functions_of(2, &[(other, "A1 A2"), (other, "1 2 3 4 5 6"), (other, "21 22")]), [generic("A1 A2"), (FnKind::MainContacts3, "1 3 5 2 4 6".to_string()), generic("21 22")]);
+    assert_eq!(functions_of(2, &[(other, "1 2 3 4 5 6 7 8")]), [(FnKind::MainContacts4, "1 3 5 7 2 4 6 8".to_string())]);
+    // The kinds have no form with so many poles, and a sole function may be an auxiliary contact.
+    assert_eq!(functions_of(191, &[(other, "1 2")]), [generic("1 2")]);
+    assert_eq!(functions_of(2, &[(other, "13 14 21 22 31 32")]), [generic("13 14 21 22 31 32")]);
 }
 
 const VARIANTS: &str = r#"<partsmanagement>
@@ -684,7 +733,7 @@ fn a_manufacturer_is_read_by_name_and_written_by_code() {
     }
     // A part of an EPLAN project export too.
     let props = [("P22001", "SIE.1"), ("P22007", "SIE"), ("P22008", "PXC")].map(|(k, v)| (k.to_string(), v.to_string())).into();
-    assert_eq!(makers(&from_project_properties(&props, &[]).unwrap()), makers(&parts[0]));
+    assert_eq!(makers(&from_project_properties(&props, &[], &BUILT_IN).unwrap()), makers(&parts[0]));
 }
 
 #[test]

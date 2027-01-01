@@ -1149,9 +1149,9 @@ fn objects_dragged_into_another_project_are_moved_by_as_much_on_the_grid() {
     let (from, moved) = (pos(&src, &sel), pos(&to, &r.objects));
     assert!(!from.is_empty() && from.len() == moved.len());
     assert!(from.iter().zip(&moved).all(|(a, b)| (*a + p(20.0, -12.0)).same(*b)), "{from:?} {moved:?}");
-    assert!(takes_objects(&to.pages[0]).is_ok());
+    assert!(takes_objects(&to, &to.pages[0]).is_ok());
     to.pages[0].locked = true;
-    assert_eq!(copy_objects_by(&src, page, &sel, &mut to, onto, p(0.0, 0.0)).unwrap_err(), takes_objects(&to.pages[0]).unwrap_err());
+    assert_eq!(copy_objects_by(&src, page, &sel, &mut to, onto, p(0.0, 0.0)).unwrap_err(), takes_objects(&to, &to.pages[0]).unwrap_err());
 }
 
 /// A page copied into another project brings the definition of its plug with it; where the tag is
@@ -1194,4 +1194,49 @@ fn devices_nested_in_a_device_follow_its_new_tag_into_the_target() {
     assert_eq!(tags_on(&to, &r.pages), ["-A3", "-A3-K1", "-A2-K1"], "a tag of the source is no new one");
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
     assert_eq!(tags_on(&to, &r.pages), ["-A4", "-A4-K1", "-A2-K2"]);
+}
+
+
+/// #2756: a cover sheet takes objects once it has a layout of its own, and says before how it gets one.
+#[test]
+fn objects_are_copied_onto_a_cover_sheet_with_its_own_layout() {
+    let (src, page) = source();
+    let sel: BTreeSet<u64> = src.pages.iter().find(|x| x.id == page).unwrap().symbols.iter().map(|s| s.id).collect();
+    let mut to = crate::sample::demo_project();
+    let cover = to.pages[0].id;
+    let why = copy_objects(&src, page, &sel, &mut to, cover, None).unwrap_err();
+    assert!(why.contains("edit_cover_layout"), "{why}");
+    crate::cover::edit_layout(&mut to, 0).unwrap();
+    let copied = copy_objects(&src, page, &sel, &mut to, cover, None).unwrap();
+    assert!(!copied.objects.is_empty() && to.pages[0].symbols.len() == sel.len());
+}
+
+/// A cable shield symbol of the shield `shield` of the cable `tag`.
+fn shield_point(id: u64, tag: &str, shield: u64) -> SymbolInst {
+    let mut s = SymbolInst { id, sym: crate::symbols::CABLE_SHIELD.into(), pins: vec!["SH".into()], ..Default::default() };
+    s.set_shield(tag, shield);
+    s
+}
+
+#[test]
+fn a_copied_shield_point_has_the_shield_of_the_copied_cable() {
+    use crate::model::line::Shield;
+    let (mut prj, _) = across_pages();
+    let (shield, point) = (prj.new_id(), prj.new_id());
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().shields.push(Shield { id: shield, ..Default::default() });
+    prj.pages[0].symbols.push(shield_point(point, "-W1", shield));
+    prj.bind_devices();
+    let of = |prj: &Project, page: u64| prj.pages.iter().find(|p| p.id == page).unwrap().symbols.iter().find(|s| s.is_shield_point()).cloned().unwrap();
+    let r = duplicate_pages(&mut prj, &[0], None).unwrap();
+    let copy = of(&prj, r.pages[0]);
+    assert_ne!((copy.tag.as_str(), copy.shield), ("-W1", shield));
+    assert_eq!(prj.cable(&copy.tag).unwrap().shields[0].id, copy.shield);
+    // Into another project, in which a cable of its own has the id of the shield.
+    let mut to = Project::default();
+    to.cables.push(Cable { id: shield + 1, tag: "-W1".into(), shields: vec![Shield { id: shield, ..Default::default() }], ..Default::default() });
+    to.fix_next_id();
+    let r = copy_pages(&prj, &[prj.pages[0].id], &mut to, 1).unwrap();
+    let copy = of(&to, r.pages[0]);
+    assert_ne!(copy.shield, shield);
+    assert!(to.cable(&copy.tag).unwrap().shields.iter().any(|s| s.id == copy.shield), "{}", copy.tag);
 }

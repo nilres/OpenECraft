@@ -9,7 +9,7 @@ use crate::item_number::ItemNumber;
 use crate::model::functions::FnCategory;
 use crate::symbols::Category;
 use openecraft_i18n::{tr, tr_const};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 
 /// A segment of a scheme: its key, its name (translated where shown) and the step of new
@@ -221,6 +221,38 @@ pub struct Node<T> {
     pub initially_open: bool,
 }
 
+impl<T> Node<T> {
+    /// Puts the entries of each node in the order the user gave them (`ItemScheme::order`): those with a key first, by
+    /// key, then the others by number.
+    pub fn arrange(&mut self, order: &BTreeMap<String, String>) {
+        if order.is_empty() {
+            return;
+        }
+        let key = |number: &str| {
+            let key = order.get(number).map_or("", String::as_str);
+            (key.is_empty(), key.to_string())
+        };
+        self.children.iter_mut().for_each(|c| c.arrange(order));
+        self.children.sort_by_cached_key(|c| key(&c.prefix));
+        self.items.sort_by_cached_key(|(n, _)| key(&n.to_string()));
+    }
+
+    /// The numbers of the entries listed with the entry `number` (a node by the number it stands for), each once and
+    /// in their order; `None` when the tree has no such entry.
+    pub fn listed_with(&self, number: &str) -> Option<Vec<String>> {
+        if self.children.iter().any(|c| c.prefix == number) {
+            return Some(self.children.iter().map(|c| c.prefix.clone()).collect());
+        }
+        let mut items: Vec<String> = self.items.iter().map(|(n, _)| n.to_string()).collect();
+        if items.iter().any(|n| n == number) {
+            // The symbol sets share numbers; those of one number stand together.
+            items.dedup();
+            return Some(items);
+        }
+        self.children.iter().find_map(|c| c.listed_with(number))
+    }
+}
+
 /// A node with more items than this starts closed.
 pub const LARGE_NODE: usize = 24;
 
@@ -283,6 +315,11 @@ fn level<T>(scheme: &NumberingScheme, depth: usize, mut items: Vec<(ItemNumber, 
     }
     loose.sort_by(|a, b| a.0.cmp(&b.0));
     (nodes, loose)
+}
+
+/// Whether the shipped scheme of the symbols has a node of its tree for `prefix`.
+pub fn is_symbol_node(prefix: &str) -> bool {
+    FUNCTION_LABELS.iter().any(|(p, _)| *p == prefix)
 }
 
 /// The symbol sets in the order they are listed (the Insert center's nodes, `library_items`).

@@ -226,7 +226,9 @@ wird, so öffnet sich auch eine große Datenbank schnell.
 - **Symbolvarianten** (Registerkarte *Grafik*): die Symbole, die ein EPLAN-Import (EDZ, Artikel-XML) dem Artikel
   gegeben hat, jeweils mit Zeichnung, Schlüssel, Funktionstyp, SPS-Kanal, Warnungen und nicht aufgelösten
   Platzierungen. **Als Vorgabe setzen** macht eine zur Hauptfunktion, die platziert wird, wenn keine Variante gewählt
-  ist (ein Makro des Herstellers geht vor). **Entfernen** nimmt eine weg; bereits platzierte Symbole behalten ihre
+  ist (ein Makro des Herstellers geht vor). Ist keine Vorgabe gesetzt und fehlen dem importierten Symbol die Pole eines
+  Leitungsschutzschalters, Motorschutzschalters oder Hauptschalters, fragt der Editor, ob das integrierte oder das
+  importierte Symbol platziert wird. **Entfernen** nimmt eine weg; bereits platzierte Symbole behalten ihre
   Zeichnung. **Symbol bearbeiten** öffnet das Symbol im Symboleditor, sobald das Projekt es hat, also nachdem die
   Variante platziert wurde; die Änderung zeigt sich an jeder Platzierung im Projekt, der Artikel selbst behält die
   importierte Zeichnung. Vorgabe und Entfernungen bleiben, wenn der Artikel erneut importiert oder vom Artikelserver
@@ -502,7 +504,7 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 
 ### Ein EPLAN-Symbol platzieren
 
-**Artikel importieren** öffnen und die EDZ-Datei oder das Artikel-XML des Herstellers auswählen; ein Dialog meldet das Ergebnis: für jeden Artikel, was er bekommen hat (Funktionsvorlagen, Anschlusspunkte, Bohrbild, Bild, 2D-Frontansicht, 3D-Modell, die Darstellungen seines EPLAN-Makros) und was nicht gelesen werden konnte, und **In der Artikelverwaltung zeigen** öffnet den Artikel dort. Schlägt der Import fehl, nennt der Dialog den Grund; **Fehler melden…** öffnet dann den Fehlerbericht, ausgefüllt mit dem, was der Import über die Datei weiß (auch wenn der Import etwas ausgelassen hat). Auf dem Desktop kann das Artikel-XML ein begleitendes EMA aus demselben Verzeichnis laden. Unter **Einfügezentrum → Betriebsmittel** den Artikel suchen, auswählen und dann vor dem Platzieren die Variante wählen. Jede Zeile hat eine Vorschau und listet nicht aufgelöste Eigenschaften oder Bibliotheksverweise. Ein loses EMA lässt sich auch mit **Symbolbibliothek importieren** öffnen. Ausdrücklich gekennzeichnete Fenster mit mehreren Betriebsmitteln lassen sich als native Makros platzieren.
+**Artikel importieren** öffnen und die EDZ-Datei oder das Artikel-XML des Herstellers auswählen; ein Dialog meldet das Ergebnis: für jeden Artikel, was er bekommen hat (Funktionsvorlagen, Anschlusspunkte, Bohrbild, Bild, 2D-Frontansicht, 3D-Modell, die Darstellungen seines EPLAN-Makros) und was nicht gelesen werden konnte (bei einem Anschluss des Makros, der in seinen Symbolen fehlt: das Betriebsmittel, die Bezeichnungen, das Bibliothekssymbol und der Grund), und **In der Artikelverwaltung zeigen** öffnet den Artikel dort. Schlägt der Import fehl, nennt der Dialog den Grund; **Fehler melden…** öffnet dann den Fehlerbericht, ausgefüllt mit dem, was der Import über die Datei weiß (auch wenn der Import etwas ausgelassen hat). Auf dem Desktop kann das Artikel-XML ein begleitendes EMA aus demselben Verzeichnis laden. Unter **Einfügezentrum → Betriebsmittel** den Artikel suchen, auswählen und dann vor dem Platzieren die Variante wählen. Jede Zeile hat eine Vorschau und listet nicht aufgelöste Eigenschaften oder Bibliotheksverweise. Ein loses EMA lässt sich auch mit **Symbolbibliothek importieren** öffnen. Ausdrücklich gekennzeichnete Fenster mit mehreren Betriebsmitteln lassen sich als native Makros platzieren.
 
 Der Decoder liest PXF-Fenstermakros, eingebettete Zeichnungsblöcke, affine Transformationen, einfache Vektorgrafik, Text, eingebettete Bilder (bis 1 MB je Bild) und ausgewählte Eigenschaftsfelder. Seine eingebauten SPECIAL-Zuordnungen decken die SPS- und Gerätekontakte 13, 17 und 20, die Stecker- und Buskontaktformen 34, 35 und 37, die zweiseitige Form 22 mit gemeinsamer Bezeichnung und die Übersichtsform 40 ab; der zweiseitige Geräteanschlusspunkt 393 erhält wie Form 22 zwei Anschlüsse. Diese Formen verwenden die Kontaktzeichnungen der EPLAN-IEC-Symbolübersicht von 2007, S. 1–2. Die Geräteanschlusspunkte 391 und 392 neuerer Makros (Festo, EPLAN 2025), die diese Übersicht nicht enthält, sind einzelne Anschlüsse, gezeichnet wie Form 17. Ein SPS- oder Geräteanschlusspunkt der IEC-Symbolbibliothek mit einem Anschluss (die Punkte L+, M und SH der ET-200SP-Makros von Siemens) ist ein Anschluss an seinem Einfügepunkt, und eine Funktion ganz ohne Anschlusspunkt (die Hauptfunktion eines SPS-Kastens, SPECIAL 14) hat nichts anzuschließen, ebenso wenig eine Blackbox, deren Anschlusspunkte offen bleiben (`n`, die Sensoren der Ventile von Festo); sie zeichnet nur ihren Rahmen. Ein zweiseitiger Steckerkontakt dieser Bibliothek (die Buchsen und Stifte der Servoregler von Festo, außen `2:1` und innen `2:1i` bezeichnet) erhält für seine Außenseite einen Anschluss am Einfügepunkt; seine Innenseite, die das Makro nicht verdrahtet, erhält keinen. Ein SPS-Kasten, der mit seinen Kanalpunkten gezeichnet ist, wird zu einer vollständigen SPS-Baugruppe: Jeder Punkt mit Datentyp und Richtung ist ein Kanal der Karte, je Richtung und Signal in der Reihenfolge seiner Kanalbezeichnung nummeriert, sodass die Baugruppe im SPS-Navigator erscheint. Physische XYZ-Anschlusspunkte gehören weiterhin zum Schaltschrankmodell.
 
@@ -549,8 +551,11 @@ bleiben, wie sie gespeichert sind. Ein eingebauter Name, der nur anders geschrie
 (`Siemens AG`), gilt weiter für die als `Siemens` gespeicherten Artikel. Die Liste gehört
 zur Artikeldatenbank: Der Artikelordner hält die Änderungen in `manufacturers.json`
 (`{ "ACME": "Acme Controls", "GE": null }`, `null` für einen gelöschten Eintrag), sodass
-spätere eingebaute Codes dazukommen. Der Artikelserver, seine Rechte, die Befehlszeile und
-der Import von EPLAN-Projekten verwenden die eingebauten Codes.
+spätere eingebaute Codes dazukommen. Ein Artikelserver hält eine eigene Liste, die
+*Hersteller* im Parts Manager zeigt und bearbeitet; *In Datenbank laden* übernimmt
+ihre Einträge mit den Artikeln. Der Import von EPLAN-Projekten verwendet die Liste der
+Artikeldatenbank, die Befehlszeile die von `--parts_database` oder des gewählten
+Artikelservers. Die Rechte auf einem Artikelserver richten sich nach den eingebauten Codes.
 
 Ein
 BMEcat-Import baut eine neue Nummer aus dem ersten Wort des Hersteller- oder

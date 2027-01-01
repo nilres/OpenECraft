@@ -198,6 +198,15 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// A free text can number the rungs of a ladder ([`TextItem::rungs`], #2766), left out when it does not.
+/// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
+/// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
+/// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
+/// 0.1.8 would drop on a save.
+/// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), left out
+/// where it has none, which 0.1.8 cannot read.
+/// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
+/// when nothing was moved, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -771,6 +780,11 @@ impl PageKind {
     pub fn is_drawing(self) -> bool {
         matches!(self, PageKind::Schematic | PageKind::Overview | PageKind::Graphic)
     }
+
+    /// Pages that take texts, graphics and pictures by hand, if no symbols and wires.
+    pub fn takes_graphics(self) -> bool {
+        self.is_drawing() || matches!(self, PageKind::Mounting(_))
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, PartialOrd, Ord)]
@@ -799,6 +813,8 @@ pub enum ReportKind {
     PanelLegend,
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
+    /// Every cutout of the sheets with its shape, place and size.
+    CutoutLegend,
     Climate,
     /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
     /// 10.10.4: permissible power loss, IEC/TR 60890).
@@ -850,7 +866,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 57] = [
+    pub const ALL: [ReportKind; 58] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -878,6 +894,7 @@ impl ReportKind {
         ReportKind::CopperBars,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
+        ReportKind::CutoutLegend,
         ReportKind::Climate,
         ReportKind::TemperatureRise,
         ReportKind::Marking,
@@ -936,6 +953,7 @@ impl ReportKind {
             ReportKind::HarnessData => tr_const!("Harness data"),
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
+            ReportKind::CutoutLegend => tr_const!("Cutout legend"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
             ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
@@ -1004,6 +1022,7 @@ impl ReportKind {
             ReportKind::DuctFill => "duct_fill",
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
+            ReportKind::CutoutLegend => "cutout_legend",
             ReportKind::Climate => "climate",
             ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
@@ -1207,6 +1226,23 @@ pub struct Page {
     /// all faces that carry items side by side.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mounting_face: Option<panel::Face>,
+    /// Mounting layout pages: the views placed by hand, each with its own place and scale; none: the faces side by
+    /// side at one scale.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mounting_views: Vec<FaceView>,
+    /// Mounting layout pages with views placed by hand: where the legend of the numbers stands, in mm from the top left
+    /// corner of the drawing area; none: at the right.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tag_legend_at: Option<[f32; 2]>,
+    /// Mounting layout pages: without the line at the bottom that names the enclosures and their size.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub hide_enclosure_info: bool,
+    /// Mounting layout pages: the scale is not written.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub hide_scale: bool,
+    /// Mounting layout pages: the settings of the views and dimensions without one of their own.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub mounting_defaults: MountingDefaults,
     /// Report pages: what part of the report the page shows (report blocks, pages
     /// output from other projects); none: the first rows of the whole report.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1322,10 +1358,11 @@ pub enum ViewDir {
     Iso,
     Back,
     Left,
+    Bottom,
 }
 
 impl ViewDir {
-    pub const ALL: [ViewDir; 6] = [ViewDir::Front, ViewDir::Back, ViewDir::Left, ViewDir::Right, ViewDir::Top, ViewDir::Iso];
+    pub const ALL: [ViewDir; 7] = [ViewDir::Front, ViewDir::Back, ViewDir::Left, ViewDir::Right, ViewDir::Top, ViewDir::Bottom, ViewDir::Iso];
 
     /// Name shown (English, translate with `tr`).
     pub fn title(self) -> &'static str {
@@ -1335,6 +1372,7 @@ impl ViewDir {
             ViewDir::Left => tr_const!("Left side"),
             ViewDir::Right => tr_const!("Right side"),
             ViewDir::Top => tr_const!("Top"),
+            ViewDir::Bottom => tr_const!("Bottom"),
             ViewDir::Iso => tr_const!("Isometric"),
         }
     }
@@ -1346,13 +1384,588 @@ impl ViewDir {
             ViewDir::Left => "left",
             ViewDir::Right => "right",
             ViewDir::Top => "top",
+            ViewDir::Bottom => "bottom",
             ViewDir::Iso => "iso",
         }
     }
 
-    /// The direction of a key (`front`, `back`, `left`, `right`, `top`, `iso`), any case.
+    /// The direction of a key (`front`, `back`, `left`, `right`, `top`, `bottom`, `iso`), any case.
     pub fn of_key(key: &str) -> Option<ViewDir> {
         ViewDir::ALL.into_iter().find(|d| d.key().eq_ignore_ascii_case(key.trim()))
+    }
+}
+
+/// The decimals of a length.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(from = "i8", into = "i8")]
+pub enum Decimals {
+    /// As many as the length has, as far as they matter in its unit.
+    #[default]
+    Auto,
+    Places(u8),
+}
+
+impl From<i8> for Decimals {
+    fn from(n: i8) -> Self {
+        u8::try_from(n).map_or(Decimals::Auto, |n| Decimals::Places(n.min(6)))
+    }
+}
+
+impl From<Decimals> for i8 {
+    fn from(d: Decimals) -> i8 {
+        match d {
+            Decimals::Auto => -1,
+            Decimals::Places(n) => n.min(6) as i8,
+        }
+    }
+}
+
+/// The room between the views of a group along one axis.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(from = "f32", into = "f32")]
+pub enum Gap {
+    /// None is kept: the views stand where they were put.
+    #[default]
+    Placed,
+    /// In mm on the page, the same at every scale.
+    Mm(f32),
+}
+
+impl From<f32> for Gap {
+    fn from(mm: f32) -> Self {
+        if mm >= 0.0 { Gap::Mm(mm) } else { Gap::Placed }
+    }
+}
+
+impl From<Gap> for f32 {
+    fn from(gap: Gap) -> f32 {
+        match gap {
+            Gap::Placed => -1.0,
+            Gap::Mm(mm) => mm,
+        }
+    }
+}
+
+/// The unit a dimension of a [`FaceView`] states its length in.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DimUnit {
+    /// Millimetres, the unit not written.
+    #[default]
+    None,
+    Mm,
+    Cm,
+    M,
+    In,
+}
+
+impl DimUnit {
+    pub const ALL: [DimUnit; 5] = [DimUnit::None, DimUnit::Mm, DimUnit::Cm, DimUnit::M, DimUnit::In];
+
+    /// What stands behind the length, and the key of the unit; empty for none.
+    pub fn symbol(self) -> &'static str {
+        match self {
+            DimUnit::None => "",
+            DimUnit::Mm => "mm",
+            DimUnit::Cm => "cm",
+            DimUnit::M => "m",
+            DimUnit::In => "in",
+        }
+    }
+
+    /// `mm` millimetres written in this unit.
+    pub fn text(self, mm: f32, decimals: Decimals) -> String {
+        let (size, most) = match self {
+            DimUnit::None | DimUnit::Mm => (1.0, 1),
+            DimUnit::Cm => (10.0, 1),
+            DimUnit::M => (1000.0, 3),
+            DimUnit::In => (25.4, 2),
+        };
+        let value = f64::from(mm) / size;
+        let number = match decimals {
+            Decimals::Places(n) => format!("{value:.*}", usize::from(n)),
+            Decimals::Auto => format!("{value:.most$}").trim_end_matches('0').trim_end_matches('.').to_string(),
+        };
+        if self == DimUnit::None { number } else { format!("{number} {}", self.symbol()) }
+    }
+}
+
+/// What the line of a dimension of a [`FaceView`] ends with.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DimEnd {
+    /// A filled triangle.
+    #[default]
+    Filled,
+    /// A triangle drawn as its outline.
+    Closed,
+    /// Two strokes from the tip.
+    Open,
+    /// A stroke across the end at 45 degrees.
+    Oblique,
+    Dot,
+    None,
+}
+
+impl DimEnd {
+    pub const ALL: [DimEnd; 6] = [DimEnd::Filled, DimEnd::Closed, DimEnd::Open, DimEnd::Oblique, DimEnd::Dot, DimEnd::None];
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(DimEnd);
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            DimEnd::Filled => "filled",
+            DimEnd::Closed => "closed",
+            DimEnd::Open => "open",
+            DimEnd::Oblique => "oblique",
+            DimEnd::Dot => "dot",
+            DimEnd::None => "none",
+        }
+    }
+
+    /// Whether it points along the line, so that on a short one it stands outside.
+    pub fn is_arrow(self) -> bool {
+        matches!(self, DimEnd::Filled | DimEnd::Closed | DimEnd::Open)
+    }
+}
+
+/// How a dimension of a [`FaceView`] looks; what is none is as the page has it ([`MountingDefaults`]).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DimLook {
+    /// The colour of its lines, arrows and text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<[u8; 3]>,
+    /// The height of its text in mm on the page; 0: the usual one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<Decimals>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unit: Option<DimUnit>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<DimEnd>,
+    /// The length of an arrow or of the stroke in mm on the page; a dot is smaller.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_size: Option<f32>,
+    /// Shown instead of the length when not empty.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub text: String,
+}
+
+/// Takes `of` where it differs from `before`; without one, whatever it is.
+fn take_changed<T: PartialEq + Clone>(own: &mut T, before: Option<&T>, of: &T) {
+    if before.is_none_or(|b| b != of) {
+        own.clone_from(of);
+    }
+}
+
+impl DimLook {
+    /// Takes the settings of `of` that differ from `before`; without one all but the text.
+    pub fn take_settings(&mut self, of: &DimLook, before: Option<&DimLook>) {
+        take_changed(&mut self.color, before.map(|b| &b.color), &of.color);
+        take_changed(&mut self.height, before.map(|b| &b.height), &of.height);
+        take_changed(&mut self.decimals, before.map(|b| &b.decimals), &of.decimals);
+        take_changed(&mut self.unit, before.map(|b| &b.unit), &of.unit);
+        take_changed(&mut self.end, before.map(|b| &b.end), &of.end);
+        take_changed(&mut self.end_size, before.map(|b| &b.end_size), &of.end_size);
+        if before.is_some_and(|b| b.text != of.text) {
+            self.text.clone_from(&of.text);
+        }
+    }
+
+    /// The size of the line ends the application gives, mm.
+    pub const END_SIZE: f32 = 2.5;
+
+    /// With what is none as `page` has it.
+    fn or(&self, page: &DimLook) -> DimLook {
+        DimLook { color: self.color.or(page.color), height: self.height.or(page.height), decimals: self.decimals.or(page.decimals), unit: self.unit.or(page.unit), end: self.end.or(page.end), end_size: self.end_size.or(page.end_size), text: self.text.clone() }
+    }
+}
+
+/// How the tags of small devices are written in a [`FaceView`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TagOrientation {
+    /// Horizontal where it fits, else upright.
+    #[default]
+    Automatic,
+    Horizontal,
+    Vertical,
+}
+
+impl TagOrientation {
+    pub const ALL: [TagOrientation; 3] = [TagOrientation::Automatic, TagOrientation::Horizontal, TagOrientation::Vertical];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            TagOrientation::Automatic => "automatic",
+            TagOrientation::Horizontal => "horizontal",
+            TagOrientation::Vertical => "vertical",
+        }
+    }
+}
+
+/// What the views of a mounting layout page and their dimensions take that have no setting of their own. What is none
+/// is as the application has it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MountingDefaults {
+    /// The title of a view, as [`FaceView::title`].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub below_height: Option<f32>,
+    /// The colour of the title and of the text below; none: as the other texts.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_color: Option<[u8; 3]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plate_height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_min: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_orientation: Option<TagOrientation>,
+    /// The room between the views of a group, as [`FaceView::gaps`].
+    #[serde(skip_serializing_if = "is_default")]
+    pub gaps: [Option<Gap>; 2],
+    /// The look of all dimensions; its text is not used.
+    #[serde(skip_serializing_if = "is_default")]
+    pub look: DimLook,
+    /// The place of the overall dimensions; their looks are not used.
+    #[serde(skip_serializing_if = "is_default")]
+    pub overall_width: OverallDim,
+    #[serde(skip_serializing_if = "is_default")]
+    pub overall_height: OverallDim,
+}
+
+impl MountingDefaults {
+    /// Without a setting of its own a device tag is made no smaller than this, mm on the page.
+    pub const TAG_MIN: f32 = 2.0;
+    /// The text heights of the description below a view and of the legend plates, mm on the page.
+    pub const BELOW_HEIGHT: f32 = 2.5;
+    pub const PLATE_HEIGHT: f32 = 1.6;
+
+    /// The view with everything it leaves to the page and the application filled in.
+    pub fn applied(&self, view: &FaceView) -> FaceView {
+        let mut v = view.clone();
+        let place = |of: &mut OverallDim, page: &OverallDim| {
+            of.side = Some(of.side.or(page.side).unwrap_or_default());
+            of.offset = Some(of.offset.or(page.offset).unwrap_or(OverallDim::OFFSET));
+            of.look = of.look.or(&self.look);
+        };
+        place(&mut v.overall_width, &self.overall_width);
+        place(&mut v.overall_height, &self.overall_height);
+        for dim in &mut v.dims {
+            dim.look = dim.look.or(&self.look);
+        }
+        v.gaps = [0, 1].map(|axis| Some(v.gaps[axis].or(self.gaps[axis]).unwrap_or_default()));
+        v.title = v.title.or_else(|| self.title.clone());
+        v.title_height = Some(v.title_height.or(self.title_height).unwrap_or(0.0));
+        v.title_color = v.title_color.or(self.title_color);
+        v.below_height = Some(v.below_height.or(self.below_height).unwrap_or(MountingDefaults::BELOW_HEIGHT));
+        v.plate_height = Some(v.plate_height.or(self.plate_height).unwrap_or(MountingDefaults::PLATE_HEIGHT));
+        v.tag_height = Some(v.tag_height.or(self.tag_height).unwrap_or(0.0));
+        v.tag_min = Some(v.tag_min.or(self.tag_min).unwrap_or(MountingDefaults::TAG_MIN));
+        v.tag_orientation = Some(v.tag_orientation.or(self.tag_orientation).unwrap_or_default());
+        v
+    }
+
+    /// Takes what `view` sets itself for the page; the view then leaves it to the page.
+    pub fn take_view(&mut self, view: &mut FaceView) {
+        fn take<T>(page: &mut Option<T>, own: &mut Option<T>) {
+            if own.is_some() {
+                *page = own.take();
+            }
+        }
+        take(&mut self.title, &mut view.title);
+        for (page, own) in self.gaps.iter_mut().zip(&mut view.gaps) {
+            take(page, own);
+        }
+        take(&mut self.title_height, &mut view.title_height);
+        take(&mut self.below_height, &mut view.below_height);
+        take(&mut self.title_color, &mut view.title_color);
+        take(&mut self.plate_height, &mut view.plate_height);
+        take(&mut self.tag_height, &mut view.tag_height);
+        take(&mut self.tag_min, &mut view.tag_min);
+        take(&mut self.tag_orientation, &mut view.tag_orientation);
+        for (page, own) in [(&mut self.overall_width, &mut view.overall_width), (&mut self.overall_height, &mut view.overall_height)] {
+            take(&mut page.side, &mut own.side);
+            take(&mut page.offset, &mut own.offset);
+        }
+    }
+
+    /// Whether the view sets something itself that [`MountingDefaults::take_view`] would take.
+    pub fn takes_from(&self, view: &FaceView) -> bool {
+        let mut left = view.clone();
+        self.clone().take_view(&mut left);
+        left != *view
+    }
+
+    /// Takes the look `look` sets itself for all dimensions of the page; its text stays.
+    pub fn take_look(&mut self, look: &mut DimLook) {
+        let own = DimLook { text: String::new(), ..look.clone() };
+        self.look = own.or(&self.look);
+        *look = DimLook { text: std::mem::take(&mut look.text), ..DimLook::default() };
+    }
+}
+
+/// The side of a view its overall width or height is dimensioned at.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum DimSide {
+    /// Below the view, left of it.
+    #[default]
+    Near,
+    /// Above the view, right of it.
+    Far,
+    None,
+}
+
+/// The dimension of the overall width or height of a [`FaceView`].
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OverallDim {
+    /// None: as the page has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub side: Option<DimSide>,
+    /// Distance of the dimension line from the view, or from the title above it, in mm on the page; none: as the page
+    /// has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<f32>,
+    #[serde(skip_serializing_if = "is_default")]
+    pub look: DimLook,
+}
+
+impl OverallDim {
+    /// The distance the application gives, mm.
+    pub const OFFSET: f32 = 6.0;
+}
+
+/// A dimension of a [`FaceView`]: one of its overall ones, or one of its own by its number.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DimRef {
+    Width,
+    Height,
+    Own(usize),
+}
+
+/// A dimension of a [`FaceView`] between two points of the face, in real mm from its top left corner.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FaceDim {
+    pub kind: DimKind,
+    pub a: [f32; 2],
+    pub b: [f32; 2],
+    /// Distance of the dimension line from `a` in mm on the page, the same at every scale.
+    pub offset: f32,
+    #[serde(skip_serializing_if = "is_default")]
+    pub look: DimLook,
+}
+
+/// One view of a mounting layout page placed by hand: a face of the enclosure.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FaceView {
+    /// The enclosure shown; none: that of the page.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enclosure: Option<u64>,
+    pub face: panel::Face,
+    /// The middle of the view on the page in mm from the top left corner of the drawing area.
+    pub at: [f32; 2],
+    /// Real length per millimetre on the page (10: 1 : 10).
+    pub scale: f32,
+    /// Stands for itself. The other views of an enclosure are a group: they are dragged together and have one scale.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub independent: bool,
+    /// Only this part of the face, in real mm from its top left corner: x, y, width, height; none: the whole face.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub region: Option<[f32; 4]>,
+    /// The width and height of what is shown are dimensioned.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub overall: bool,
+    /// The overall width and height, where `overall` is set.
+    #[serde(skip_serializing_if = "is_default")]
+    pub overall_width: OverallDim,
+    #[serde(skip_serializing_if = "is_default")]
+    pub overall_height: OverallDim,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub dims: Vec<FaceDim>,
+    /// The room between the views of the group side by side and one above the other, the same in all its views; none:
+    /// as the page has it.
+    #[serde(skip_serializing_if = "is_default")]
+    pub gaps: [Option<Gap>; 2],
+    /// The title above the view, with the fields `{default}`, `{view}`, `{enclosure}` and `{scale}`; none: as the page
+    /// has it, empty: no title.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// The text below the view.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub title_below: String,
+    /// The text height of the title in mm on the page; 0: made to fit the view, none: as the page has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_height: Option<f32>,
+    /// The text height of the text below the view in mm on the page; none: as the page has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub below_height: Option<f32>,
+    /// The colour of the title and of the text below; none: as the page has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_color: Option<[u8; 3]>,
+    /// The letter of a detail: the region it shows is framed with it in the other views of the face.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub detail: String,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_devices: bool,
+    /// Without rails, ducts and busbars.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_profiles: bool,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_tags: bool,
+    /// Without the legend plates under the devices, which a view of a region shows.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_plates: bool,
+    /// The text height of the legend plates in mm on the page; none: as the page has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plate_height: Option<f32>,
+    /// The door and its devices are drawn dashed over the mounting plate.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub door_outline: bool,
+    /// Small devices show their own tag, made to fit, instead of a number of the legend.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub own_tags: bool,
+    /// The text height of the device tags in mm on the page; 0: by the size of the device, none: as the page has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_height: Option<f32>,
+    /// A tag which does not fit its device is made as small as this, in mm on the page, before a number takes its
+    /// place; none: as the page has it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_min: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_orientation: Option<TagOrientation>,
+}
+
+impl Default for FaceView {
+    fn default() -> Self {
+        FaceView { enclosure: None, face: panel::Face::default(), at: [0.0; 2], scale: 10.0, independent: false, region: None, overall: false, overall_width: OverallDim::default(), overall_height: OverallDim::default(), dims: Vec::new(), gaps: [None; 2], title: None, title_below: String::new(), title_height: None, below_height: None, title_color: None, detail: String::new(), hide_devices: false, hide_profiles: false, hide_tags: false, hide_plates: false, plate_height: None, door_outline: false, own_tags: false, tag_height: None, tag_min: None, tag_orientation: None }
+    }
+}
+
+impl FaceView {
+    /// Shows another face or enclosure: the region and the dimensions belong to the face before.
+    pub fn show(&mut self, enclosure: Option<u64>, face: panel::Face) {
+        if (enclosure, face) != (self.enclosure, self.face) {
+            (self.enclosure, self.face, self.region) = (enclosure, face, None);
+            self.dims.clear();
+            self.detail.clear();
+        }
+    }
+
+    /// The look of a dimension; none for one the view does not have.
+    pub fn dim_look_mut(&mut self, dim: DimRef) -> Option<&mut DimLook> {
+        match dim {
+            DimRef::Width => Some(&mut self.overall_width.look),
+            DimRef::Height => Some(&mut self.overall_height.look),
+            DimRef::Own(n) => self.dims.get_mut(n).map(|d| &mut d.look),
+        }
+    }
+
+    /// Takes the settings of `of` that differ from `before`: its title, what it shows, its tags and the places of its
+    /// overall dimensions; without `before` all of them but the text below. The face, the place, the scale and the
+    /// group stay.
+    pub fn take_settings(&mut self, of: &FaceView, before: Option<&FaceView>) {
+        macro_rules! take {
+            ($($field:ident$(.$inner:ident)?),*) => { $(take_changed(&mut self.$field$(.$inner)?, before.map(|b| &b.$field$(.$inner)?), &of.$field$(.$inner)?);)* };
+        }
+        take!(title, title_height, below_height, title_color, hide_devices, hide_profiles, hide_tags, hide_plates, own_tags, plate_height);
+        take!(tag_height, tag_min, tag_orientation, overall, overall_width.side, overall_width.offset, overall_height.side, overall_height.offset);
+        if of.face == panel::Face::Plate && self.face == panel::Face::Plate {
+            take!(door_outline);
+        }
+        if before.is_some_and(|b| b.title_below != of.title_below) {
+            self.title_below.clone_from(&of.title_below);
+        }
+    }
+
+    /// Gives dimension `dim` the settings of dimension `from` of `of` that differ from `before`; without one its look.
+    pub fn take_dim_settings(&mut self, dim: DimRef, of: &mut FaceView, from: DimRef, before: Option<&mut FaceView>) {
+        let mut before = before;
+        if let (Some(before), DimRef::Own(b), DimRef::Own(n), DimRef::Own(i)) = (before.as_deref(), from, from, dim) {
+            if let (Some(was), Some(is), Some(own)) = (before.dims.get(b), of.dims.get(n), self.dims.get_mut(i)) {
+                // Each stays at its side of its points.
+                if was.offset != is.offset {
+                    own.offset = is.offset.abs().copysign(own.offset);
+                }
+            }
+        }
+        if let (Some(before), true) = (before.as_deref(), dim == from) {
+            for (own, was, is) in [(&mut self.overall_width, &before.overall_width, &of.overall_width), (&mut self.overall_height, &before.overall_height, &of.overall_height)] {
+                take_changed(&mut own.side, Some(&was.side), &is.side);
+                take_changed(&mut own.offset, Some(&was.offset), &is.offset);
+            }
+        }
+        let was = before.as_mut().and_then(|b| b.dim_look_mut(from)).cloned();
+        if let (Some(own), Some(look)) = (self.dim_look_mut(dim), of.dim_look_mut(from)) {
+            own.take_settings(look, was.as_ref());
+        }
+    }
+
+    /// Takes a dimension away; the other overall one stays.
+    pub fn remove_dim(&mut self, dim: DimRef) {
+        match dim {
+            DimRef::Width => self.overall_width.side = Some(DimSide::None),
+            DimRef::Height => self.overall_height.side = Some(DimSide::None),
+            DimRef::Own(n) if n < self.dims.len() => {
+                self.dims.remove(n);
+            }
+            DimRef::Own(_) => {}
+        }
+    }
+
+    /// Puts view `i` alone at `at`; the gaps of its group, those it has from the page too, do not hold any more.
+    pub fn move_alone(page: &MountingDefaults, views: &mut [FaceView], i: usize, at: [f32; 2]) {
+        let gaps = page.applied(&views[i]).gaps;
+        for n in FaceView::group(views, i) {
+            for (own, gap) in views[n].gaps.iter_mut().zip(gaps) {
+                if gap != Some(Gap::Placed) {
+                    *own = Some(Gap::Placed);
+                }
+            }
+        }
+        views[i].at = at;
+    }
+
+    /// The views of the group of view `i`, itself among them.
+    pub fn group(views: &[FaceView], i: usize) -> Vec<usize> {
+        let of = &views[i];
+        (0..views.len()).filter(|n| *n == i || !of.independent && !views[*n].independent && views[*n].enclosure == of.enclosure).collect()
+    }
+
+    /// Moves view `i` with its group.
+    pub fn move_by(views: &mut [FaceView], i: usize, by: [f32; 2]) {
+        for n in FaceView::group(views, i) {
+            let at = views[n].at;
+            views[n].at = [at[0] + by[0], at[1] + by[1]];
+        }
+    }
+
+    /// Gives the group of view `i` the scale `scale`; its views keep their arrangement around view `i`.
+    pub fn scale_to(views: &mut [FaceView], i: usize, scale: f32) {
+        let (middle, by) = (views[i].at, views[i].scale / scale);
+        for n in FaceView::group(views, i) {
+            let at = views[n].at;
+            views[n].at = [middle[0] + (at[0] - middle[0]) * by, middle[1] + (at[1] - middle[1]) * by];
+            views[n].scale = scale;
+        }
+    }
+
+    /// Shows another enclosure in the group of view `i`; a face it does not have (`faces`) becomes the mounting plate.
+    pub fn show_enclosure(views: &mut [FaceView], i: usize, enclosure: Option<u64>, faces: &[panel::Face]) {
+        for n in FaceView::group(views, i) {
+            let face = Some(views[n].face).filter(|f| faces.contains(f)).unwrap_or_default();
+            views[n].show(enclosure, face);
+        }
     }
 }
 
@@ -1463,6 +2076,18 @@ impl ModelView {
 
     pub fn first(&self) -> ViewPlace {
         ViewPlace { dir: self.dir, doors: self.doors, overall: self.overall, at: self.at }
+    }
+
+    /// The first view from the front, with the top and the bottom among the further ones, none of the three placed by
+    /// hand: the page then draws the front on the left and the top above the bottom beside it.
+    pub fn front_top_bottom(&mut self) {
+        (self.dir, self.at) = (ViewDir::Front, None);
+        for dir in [ViewDir::Top, ViewDir::Bottom] {
+            match self.views.iter_mut().find(|v| v.dir == dir) {
+                Some(v) => v.at = None,
+                None => self.views.push(ViewPlace { dir, ..ViewPlace::default() }),
+            }
+        }
     }
 
     /// Changes view `i` (0: the first one).
@@ -1652,10 +2277,15 @@ impl Page {
         crate::properties::own(prj, self.id, &self.values, key)
     }
 
-    /// Its content can be changed: a schematic, overview or graphics page that is
-    /// not released. Report, cover and mounting pages are generated.
+    /// A schematic, overview or graphics page that is not released. A cover sheet with a layout of
+    /// its own can be changed too, which only the project tells: ask [`Project::page_editable`].
     pub fn is_editable(&self) -> bool {
         self.kind.is_drawing() && !self.locked
+    }
+
+    /// Its texts and graphics can be changed: a page to edit, or a mounting layout page that is not released.
+    pub fn takes_graphics(&self) -> bool {
+        self.kind.takes_graphics() && !self.locked
     }
 
     /// The definition points of a file written before points had a line (plan 2.20) that give
@@ -1690,9 +2320,9 @@ impl Page {
 
     /// The grid size the page keeps, as shown and snapped to; none when the user's applies. A size
     /// that is none of [`Page::GRIDS`] (set in memory, NaN) or on a page that is no drawing gives
-    /// none; files are read and written through `grid_size` and `no_grid_size`.
+    /// none (a cover sheet can have a layout of its own); files are read and written through `grid_size` and `no_grid_size`.
     pub fn own_grid(&self) -> Option<f32> {
-        Some(self.grid).filter(|g| self.kind.is_drawing() && Page::GRIDS.contains(g))
+        Some(self.grid).filter(|g| (self.kind.is_drawing() || self.kind == PageKind::Cover) && Page::GRIDS.contains(g))
     }
 
     /// Sets the type of the page; one that is no drawing keeps no grid size, which nothing could
@@ -1731,6 +2361,11 @@ impl Page {
             plan: PlanView::default(),
             model: ModelView::default(),
             mounting_face: None,
+            mounting_views: Vec::new(),
+            tag_legend_at: None,
+            hide_enclosure_info: false,
+            hide_scale: false,
+            mounting_defaults: MountingDefaults::default(),
             report: None,
             symbols: Vec::new(),
             wires: Vec::new(),
@@ -1877,6 +2512,10 @@ pub struct SymbolInst {
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
     pub template: u32,
+    /// Shield points ([`SymbolInst::is_shield_point`]): the id of the shield row ([`line::Shield`]) the symbol
+    /// connects, which also names its cable; 0: none chosen.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub shield: u64,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -1993,6 +2632,24 @@ impl SymbolInst {
         !self.values.cable().is_empty() && self.values.cable() == self.tag
     }
 
+    /// Whether the symbol is the connection point of a cable shield: a cable symbol that stands for the shield row
+    /// [`SymbolInst::shield`] and is no function of a device, no core and no load.
+    pub fn is_shield_point(&self) -> bool {
+        self.library_key() == crate::symbols::CABLE_SHIELD
+    }
+
+    /// The cable of a shield point: no function data, it stands at the point itself and has no further placements.
+    pub fn shield_cable(&self) -> &str {
+        self.values.cable()
+    }
+
+    /// Makes a shield point show the shield `shield` of the cable `cable` (empty and 0: none).
+    pub fn set_shield(&mut self, cable: &str, shield: u64) {
+        self.set_tag(cable);
+        self.values.set_cable(cable);
+        self.shield = shield;
+    }
+
     /// The own text of a property of the symbol ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
@@ -2072,6 +2729,11 @@ impl SymbolInst {
             Some(scope) => format!("\0{}\0{}", scope, self.label),
             None => self.label.clone(),
         }
+    }
+
+    /// Whether an interruption point is the source of a star, by its own value of `function.star_source`.
+    pub fn is_star_source(&self) -> bool {
+        self.values.get("function.star_source").is_some_and(|v| v == "true")
     }
 }
 
@@ -2164,6 +2826,7 @@ impl Default for SymbolInst {
             sort_key: String::new(),
             block: 0,
             template: 0,
+            shield: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,
@@ -3092,6 +3755,16 @@ pub struct CrossRefs {
     /// a point may have its own ([`crate::references::TEXT_PROPERTY`]).
     #[serde(skip_serializing_if = "is_default_interruption_text")]
     pub interruption_text: String,
+    /// The same of the points on fluid lines (roadmap F17.10); empty: as the other points.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub fluid_interruption_text: String,
+    /// How many references of an interruption point stand side by side before the next row (F07.3); 0: all in one line,
+    /// 1: one below the other.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub interruption_columns: u32,
+    /// How many references of an interruption point are drawn (F07.3), the others as their number; 0: all.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub interruption_limit: u32,
     /// Coils draw no contact image.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hide_contact_image: bool,
@@ -3122,6 +3795,9 @@ impl Default for CrossRefs {
             page: XrefPage::Full,
             interruptions: InterruptionMode::All,
             interruption_text: DEFAULT_INTERRUPTION_TEXT.into(),
+            fluid_interruption_text: String::new(),
+            interruption_columns: 0,
+            interruption_limit: 0,
             hide_contact_image: false,
             contact_image_devices: false,
             contact_image_place: ContactImagePlace::Symbol,
@@ -3201,6 +3877,10 @@ impl ContactImageForm {
 
 /// The cross reference text of interruption points unless the project sets another.
 pub const DEFAULT_INTERRUPTION_TEXT: &str = "{ref}";
+
+/// The text of interruption points on fluid lines as ISO 1219-2 marks interrupted lines: the name, then the letter of the
+/// medium with the page of the counterpart and its row and column there (`001-P4-B/2`).
+pub const ISO_1219_INTERRUPTION_TEXT: &str = "{label}-{medium}{page}-{row}/{column}";
 
 fn is_default_interruption_text(text: &String) -> bool {
     text == DEFAULT_INTERRUPTION_TEXT
@@ -3428,6 +4108,10 @@ pub struct TextItem {
     /// Which languages of the project the text shows.
     #[serde(skip_serializing_if = "is_zero")]
     pub languages: PropLanguages,
+    /// The text numbers the rungs of a ladder: it is drawn at each of them, `{rung}` in it is the
+    /// number.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rungs: Option<frame::Rungs>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -3455,6 +4139,7 @@ impl Default for TextItem {
             link: String::new(),
             path_function: false,
             languages: PropLanguages::Source,
+            rungs: None,
             extra: Default::default(),
         }
     }
@@ -3531,6 +4216,11 @@ pub fn split_form<R>(work: impl FnOnce() -> R) -> R {
     work()
 }
 
+/// `skip_serializing_if` of a value at its default that every file leaves out.
+fn is_default<T: Default + PartialEq>(v: &T) -> bool {
+    *v == T::default()
+}
+
 /// `skip_serializing_if` of a value at its default that the split files leave out
 /// ([`split_form`]).
 pub fn stored_default<T: Default + PartialEq>(v: &T) -> bool {
@@ -3545,6 +4235,15 @@ fn is_stored_unit(v: &f32) -> bool {
 /// [`stored_default`] of the size of a new text ([`TextItem::default`]).
 fn is_text_size(v: &f32) -> bool {
     stored_default(&()) && *v == TextItem::default().size
+}
+
+/// What a dimension that is not of an angle has as its leg.
+fn is_origin(v: &P) -> bool {
+    *v == P::default()
+}
+
+fn is_filled_arrow(v: &DimEnd) -> bool {
+    *v == DimEnd::Filled
 }
 
 /// [`stored_default`] of the offset of a new dimension ([`Dimension::default`]).
@@ -3767,9 +4466,35 @@ pub enum DimKind {
     Aligned,
     Horizontal,
     Vertical,
+    /// The radius of a circle: `a` is its centre, `b` the point on it the line goes to.
+    Radius,
+    /// The diameter of a circle: `a` is its centre, `b` a point on it.
+    Diameter,
+    /// The angle at `a` between the legs to `b` and along [`Dimension::leg`].
+    Angle,
 }
 
-/// A dimension between the points `a` and `b`.
+impl DimKind {
+    pub const ALL: [DimKind; 6] = [Self::Aligned, Self::Horizontal, Self::Vertical, Self::Radius, Self::Diameter, Self::Angle];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            DimKind::Aligned => "aligned",
+            DimKind::Horizontal => "horizontal",
+            DimKind::Vertical => "vertical",
+            DimKind::Radius => "radius",
+            DimKind::Diameter => "diameter",
+            DimKind::Angle => "angle",
+        }
+    }
+
+    /// Whether it measures a distance between two points.
+    pub fn is_linear(self) -> bool {
+        matches!(self, DimKind::Aligned | DimKind::Horizontal | DimKind::Vertical)
+    }
+}
+
+/// A dimension between the points `a` and `b`, or of a circle or an angle ([`DimKind`]).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Dimension {
@@ -3781,12 +4506,25 @@ pub struct Dimension {
     #[serde(skip_serializing_if = "stored_default")]
     pub b: P,
     /// Distance of the dimension line from the measured points (along the normal
-    /// of the measuring direction).
+    /// of the measuring direction). Of a radius or a diameter: how far the line goes on
+    /// outside the circle, negative with the text inside. Of an angle: the radius of its
+    /// arc, negative for the angle above 180 degrees round the other side.
     #[serde(skip_serializing_if = "is_dimension_offset")]
     pub offset: f32,
+    /// From the corner `a` of an angle to a point on its second leg.
+    #[serde(skip_serializing_if = "is_origin")]
+    pub leg: P,
     /// Shown instead of the measured value when not empty.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub text: String,
+    /// Before and after the measured value, e.g. `4 x `.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub prefix: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub suffix: String,
+    /// What its line ends with.
+    #[serde(skip_serializing_if = "is_filled_arrow")]
+    pub end: DimEnd,
     /// Real length per millimetre on the page (drawing scale).
     #[serde(skip_serializing_if = "is_stored_unit")]
     pub scale: f32,
@@ -3806,7 +4544,11 @@ impl Default for Dimension {
             a: P::default(),
             b: P::default(),
             offset: 8.0,
+            leg: P::default(),
             text: String::new(),
+            prefix: String::new(),
+            suffix: String::new(),
+            end: DimEnd::Filled,
             scale: 1.0,
             decimals: 0,
             unit: String::new(),
@@ -4188,6 +4930,16 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// How far the shield is from the middle of the line.
+    #[serde(skip_serializing_if = "stored_default")]
+    pub shield_offset: P,
+    /// How far its texts are from their usual place at the end of the line.
+    #[serde(skip_serializing_if = "stored_default")]
+    pub text_offset: P,
+    /// Keys of the properties of the cable shown at the line, in order; without them its tag,
+    /// type and cores with cross-section ([`CableDef::shown_keys`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shown: Option<Vec<String>>,
 }
 
 device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
@@ -4268,11 +5020,57 @@ struct PointIds {
 /// How near to a wire a definition point lies on it, in millimetres.
 pub const ON_WIRE: f32 = 0.01;
 
+/// The properties a cable definition line shows as long as none are chosen for it.
+pub const CABLE_DEF_SHOWN: [&str; 3] = ["cable.tag", "cable.type", "cable.size"];
+
 impl CableDef {
     /// Sets the cable tag (see [`Wire::set_cable`]).
     pub fn set_cable(&mut self, tag: impl Into<String>) {
         self.cable = tag.into();
         self.cable_ref = Default::default();
+    }
+
+    /// The keys of the properties shown at the line, in order.
+    pub fn shown_keys(&self) -> Vec<&str> {
+        self.shown.as_ref().map_or_else(|| CABLE_DEF_SHOWN.to_vec(), |keys| keys.iter().map(String::as_str).collect())
+    }
+
+    /// Shows the properties `keys` at the line; the usual ones are kept as no choice.
+    pub fn show(&mut self, keys: Vec<String>) {
+        self.shown = Some(keys).filter(|keys| *keys != CABLE_DEF_SHOWN);
+    }
+
+    /// The middle of the shield drawn at the line.
+    pub fn shield_middle(&self) -> P {
+        (self.a + self.b) * 0.5 + self.shield_offset
+    }
+
+    /// The outline of the shield, an ellipse along the line; empty without one.
+    pub fn shield_outline(&self) -> Vec<P> {
+        let v = self.b - self.a;
+        let len = v.len();
+        if !self.shield || len < 0.1 {
+            return Vec::new();
+        }
+        let (u, c) = (v * (1.0 / len), self.shield_middle());
+        let n = p(-u.y, u.x);
+        (0..48)
+            .map(|i| {
+                let t = (i as f32 / 48.0) * std::f32::consts::TAU;
+                c + u * (t.cos() * len * 0.42) + n * (t.sin() * 1.6)
+            })
+            .collect()
+    }
+
+    /// Moves, turns or mirrors the line by `f`; what was moved by hand turns with it.
+    pub fn map(&mut self, f: impl Fn(P) -> P) {
+        for offset in [&mut self.text_offset, &mut self.shield_offset] {
+            let turned = f(self.a + *offset) - f(self.a);
+            if !turned.same(*offset) {
+                *offset = turned;
+            }
+        }
+        (self.a, self.b) = (f(self.a), f(self.b));
     }
 }
 
@@ -4926,7 +5724,7 @@ impl Project {
             .pages
             .iter()
             .flat_map(|pg| pg.symbols.iter())
-            .filter(|s| !s.tag.is_empty())
+            .filter(|s| !s.tag.is_empty() && !s.is_shield_point())
             .map(|s| s.tag.clone())
             .collect();
         v.sort_by(|a, b| natural_cmp(a, b));

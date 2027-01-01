@@ -1,0 +1,3 @@
+- **Voltage drop of cables to a distribution:** a cable that feeds protective devices, for example the one to a sub-distribution, is now checked with the most current their ratings and the protective device in front allow, instead of being reported as not verified. It is still reported where it would be too much at that current. A message of the check names the current used.
+- **Rated voltage of a device:** the voltage drop calculation takes the rated voltage set for a device, for example that of a PV string made of several modules.
+- **Example projects:** the building services example is calculated for 25 °C around the conductors, and the parts 3RV2011-1JA10, HNT161GR, HXA011H and EZM100 state further values of their data sheets.

@@ -536,6 +536,44 @@ fn the_model_view_commands_are_one_named_step_each() {
 }
 
 #[test]
+fn a_view_is_added_to_a_mounting_layout_page_from_the_ribbon() {
+    use openecraft_core::panel::Face;
+    let prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap();
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    assert!(app.cmd_enabled(Cmd::MountingViewAdd) && !app.cmd_enabled(Cmd::MountingViewDimension));
+    let id = app.mounting_page().unwrap().id;
+    one_named_step(&mut app, "set_mounting_view", |app| app.add_mounting_view(id, Face::Roof).unwrap());
+    let views = app.session.prj.pages[page].mounting_views.clone();
+    assert!(views.len() > 1 && views.last().unwrap().face == Face::Roof, "beside the views the page showed");
+    assert_eq!(app.editor.selected_view(&app.session.prj, page), Some(views.len() - 1));
+    app.exec(&ctx, Cmd::MountingViewDimension);
+    assert!(app.editor.measures_view());
+    one_named_step(&mut app, "set_mounting_view", |app| app.exec(&ctx, Cmd::MountingViewsAutomatic));
+    assert!(app.session.prj.pages[page].mounting_views.is_empty());
+    // The numbers of all views without one selected, else of that one.
+    app.editor.view_selected = None;
+    one_named_step(&mut app, "set_mounting_view", |app| app.exec(&ctx, Cmd::MountingTagLegend));
+    assert!(app.session.prj.pages[page].mounting_views.iter().all(|v| v.own_tags));
+    app.editor.view_selected = Some((app.session.prj.pages[page].id, 0));
+    app.exec(&ctx, Cmd::MountingDetail);
+    assert_eq!(app.editor.picks_region(), Some(true));
+    // Tags and the independence of the view selected; Delete takes it, the last one brings the automatic places back.
+    one_named_step(&mut app, "set_mounting_view", |app| app.exec(&ctx, Cmd::MountingTags));
+    assert!(app.session.prj.pages[page].mounting_views[0].hide_tags && !app.command_state(Cmd::MountingTags).on);
+    one_named_step(&mut app, "set_mounting_view", |app| app.exec(&ctx, Cmd::MountingIndependent));
+    assert!(app.session.prj.pages[page].mounting_views[0].independent && app.command_state(Cmd::MountingIndependent).on);
+    while !app.session.prj.pages[page].mounting_views.is_empty() {
+        app.active_doc = Pane::Page;
+        app.editor.select_view(Some((app.session.prj.pages[page].id, 0)));
+        assert!(app.cmd_enabled(Cmd::Delete));
+        one_named_step(&mut app, "set_mounting_view", |app| app.exec(&ctx, Cmd::Delete));
+    }
+    assert!(!app.cmd_enabled(Cmd::Delete), "nothing is selected any more");
+}
+
+#[test]
 fn the_layout_commands_are_one_named_step_each() {
     let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
     // Cut in the panel layout: the item is on the clipboard.
@@ -979,4 +1017,95 @@ fn undo_the_rest_can_be_chosen_once_another_user_changed_a_part_of_the_last_step
     app.run(&ctx, Cmd::UndoRest);
     assert_eq!((app.session.prj.pages[0].name.as_str(), app.session.prj.pages[1].name.as_str()), ("Theirs", second.as_str()));
     assert!(!app.cmd_enabled(Cmd::UndoRest));
+}
+
+#[test]
+fn a_mounting_layout_page_offers_the_commands_of_texts_and_graphics() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap();
+    prj.pages[page].mounting_views = vec![openecraft_core::model::FaceView { at: [120.0, 110.0], scale: 10.0, ..Default::default() }];
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    assert!(app.cmd_enabled(Cmd::TextTool) && app.cmd_enabled(Cmd::LineTool) && app.cmd_enabled(Cmd::InsertImage));
+    assert!(!app.cmd_enabled(Cmd::WireTool) && !app.cmd_enabled(Cmd::DeviceBoxTool));
+    // F2 on a view shows the Properties pane.
+    app.editor.select_view(Some((app.session.prj.pages[page].id, 0)));
+    app.exec(&ctx, Cmd::Properties);
+    assert_eq!(app.focus_pane, Some(Pane::Properties));
+    assert!(!app.props_window);
+    app.session.prj.test_edit().pages[page].locked = true;
+    assert!(!app.cmd_enabled(Cmd::TextTool) && !app.cmd_enabled(Cmd::MountingViewAdd));
+}
+
+#[test]
+fn a_new_mounting_layout_page_gets_the_defaults_of_the_settings() {
+    let (mut app, _) = app_with(openecraft_core::sample::demo_project());
+    let id = app.session.prj.layout.enclosures[0].id;
+    app.shell.mounting_defaults.tag_min = Some(1.2);
+    app.add_page(PageKind::Mounting(id));
+    assert_eq!(app.session.prj.pages[app.session.page].mounting_defaults.tag_min, Some(1.2));
+    assert!(app.session.prj.pages.iter().filter(|p| p.mounting_defaults == Default::default()).count() > 1, "the pages that exist keep theirs");
+    app.add_page(PageKind::Graphic);
+    assert_eq!(app.session.prj.pages[app.session.page].mounting_defaults, Default::default());
+}
+
+/// #2756: the commands offered on a cover sheet with its own layout are those of a graphics page, each edit one step
+/// that undo takes back; with the built-in layout they are greyed out and say what makes the page editable.
+#[test]
+fn a_cover_sheet_with_its_own_layout_offers_the_commands_of_a_graphics_page() {
+    use openecraft_core::engine::Origin;
+    use openecraft_core::model::PageKind;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.closed = false;
+    app.session.page = 0;
+    assert_eq!(app.session.prj.pages[0].kind, PageKind::Cover);
+    assert!(!app.cmd_enabled(Cmd::RectTool));
+    assert!(app.cmd_refusal(Cmd::RectTool).unwrap().contains("edit_cover_layout"));
+    assert_eq!(app.cmd_refusal(Cmd::NextPage), None, "only commands that change the page");
+    app.session.edit(Origin::Editor, "edit_cover_layout", |prj| _ = openecraft_core::cover::edit_layout(prj, 0).unwrap());
+    let ids: Vec<u64> = openecraft_core::ops::all_ids(&app.session.prj.pages[0]).into_iter().collect();
+    app.editor.selection = ids.iter().copied().collect();
+    let offered = |app: &App| commands::ALL.iter().map(|d| d.cmd).filter(|c| commands::changes_page(*c) && app.cmd_enabled(*c)).collect::<Vec<_>>();
+    let on_cover = offered(&app);
+    for cmd in [Cmd::RectTool, Cmd::TextTool, Cmd::DimAligned, Cmd::Delete, Cmd::Cut, Cmd::MoveBy] {
+        assert!(on_cover.contains(&cmd), "{cmd:?}");
+    }
+    assert_eq!(app.cmd_refusal(Cmd::RectTool), None);
+    let texts = app.session.prj.pages[0].texts.len();
+    app.run(&ctx, Cmd::Delete);
+    assert!(app.session.prj.pages[0].texts.is_empty());
+    app.session.undo();
+    assert_eq!(app.session.prj.pages[0].texts.len(), texts);
+    app.session.edit(Origin::Editor, "set_page", |prj| prj.pages[0].set_kind(PageKind::Graphic));
+    app.editor.selection = ids.into_iter().collect();
+    assert_eq!(offered(&app), on_cover);
+}
+
+#[test]
+fn esc_closes_a_menu_before_the_dialog_under_it() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.settings.open();
+    let menu = egui::Id::unique("a menu of the dialog");
+    let frame = |app: &mut App, esc: bool, open: bool| {
+        let key = egui::Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+        ctx.run_ui(egui::RawInput { events: if esc { vec![key] } else { vec![] }, ..Default::default() }, |ui| {
+            app.command_keys(ui.ctx());
+            app.settings_window(ui.ctx());
+            if open {
+                egui::Popup::open_id(ui.ctx(), menu);
+            }
+        })
+        .textures_delta
+        .clear();
+    };
+    frame(&mut app, false, true);
+    frame(&mut app, true, false);
+    assert!(app.settings.open, "Esc went to the menu");
+    frame(&mut app, false, false);
+    frame(&mut app, true, false);
+    assert!(!app.settings.open, "without a menu it closes the dialog");
 }

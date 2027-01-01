@@ -229,6 +229,21 @@ fn typing_is_one_undo_step_when_it_ends_and_a_click_commits_it_first() {
 }
 
 #[test]
+fn the_settings_of_a_placed_view_are_one_undo_step() {
+    let mut session = session();
+    let page = PageRef::of(&session.prj, 1);
+    let (before, rev) = (project(&session), session.history.rev);
+    for scale in [9.0, 8.0, 5.0] {
+        let view = openecraft_core::model::FaceView { scale, region: Some([0.0, 0.0, 200.0, 100.0]), ..Default::default() };
+        open_edit(&mut session, Open::MountingViews { page, views: vec![view] }).unwrap();
+    }
+    assert!(session.commit(true));
+    assert_eq!((session.history.rev, session.prj.pages[1].mounting_views[0].scale), (rev + 1, 5.0));
+    session.undo();
+    assert_eq!(project(&session), before);
+}
+
+#[test]
 fn a_page_symbol_or_wire_that_is_gone_refuses_the_edit() {
     let mut session = session();
     let (page, wires) = cable_wires(&session);
@@ -636,4 +651,33 @@ fn what_does_not_follow_the_values_of_a_macro_is_named() {
     let note = step(&mut session, Step::MacroValues { macro_box: id, values }).unwrap().expect("a notice");
     assert_eq!(session.prj.pages[1].symbols.last().unwrap().label, kept.label);
     assert!(note.contains(&format!("{}:{}", kept.tag, kept.label)), "{note}");
+}
+
+#[test]
+fn what_a_mounting_layout_page_writes_is_one_undo_step() {
+    let mut session = session();
+    let page = PageRef::of(&session.prj, 1);
+    let before = project(&session);
+    let shows = crate::app::mounting_views_ui::PageShows { hide_enclosure_info: true, hide_scale: true, legend_at: Some([10.0, 20.0]), defaults: openecraft_core::model::MountingDefaults { tag_min: Some(1.2), ..Default::default() } };
+    open_edit(&mut session, Open::MountingPage { page, shows: Box::new(shows.clone()), views: Some(vec![Default::default()]) }).unwrap();
+    assert!(session.commit(true));
+    assert_eq!(crate::app::mounting_views_ui::PageShows::of(&session.prj.pages[1]), shows);
+    session.undo();
+    assert_eq!(project(&session), before);
+}
+
+#[test]
+fn a_shield_point_gets_its_cable_and_shield_in_one_step() {
+    let mut s = session();
+    let at = s.prj.pages.iter().position(|p| p.wires.iter().any(|w| w.cable == "-W1")).unwrap();
+    let mut prj = s.prj.clone();
+    let (id, shield) = (prj.new_id(), prj.new_id());
+    prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().set_shielded(true, || shield);
+    prj.pages[at].symbols.push(SymbolInst { id, sym: openecraft_core::symbols::CABLE_SHIELD.into(), pins: vec!["SH".into()], ..Default::default() });
+    s = Session::new(prj, None);
+    let rev = s.history.rev;
+    step(&mut s, Step::ShieldPoint { symbol: id, cable: "-W1".into(), shield: None }).unwrap();
+    let point = s.prj.pages[at].symbols.iter().find(|x| x.id == id).unwrap();
+    assert_eq!((point.tag.as_str(), point.shield, s.history.rev), ("-W1", shield, rev + 1));
+    assert!(step(&mut s, Step::ShieldPoint { symbol: id, cable: "-W99".into(), shield: None }).is_err());
 }

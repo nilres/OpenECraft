@@ -363,3 +363,79 @@ fn connection_point_designations_of_a_terminal_name_its_clamps() {
     set_termination(&mut prj, "-X1:1", "", Some(Termination::Bare));
     assert_eq!(termination_of(&prj, at, to), Some(Termination::Bare));
 }
+
+/// The parts on the rail of every strip that are not what the bill of parts counts for it: (strip, part, on the rail, in
+/// the bill). Beside what is on the rail the bill has the jumpers and the further parts of a strip, but no other terminal
+/// or end bracket. The quantity of a terminal part is one per terminal. A strip the user left out of the
+/// bill, or whose tag is a device with a main function, has no rows of its own.
+fn rail_and_bill_differ(prj: &Project) -> Vec<(String, String, f32, f32)> {
+    use openecraft_core::{bill, parts};
+    let bill = bill::bill_of_parts(prj, &openecraft_core::index::Index::build(prj), bill::Scope::Project);
+    let mut out = Vec::new();
+    for strip in strip_tags(prj).into_iter().filter(|t| is_strip(prj, t) && !parts::excluded_from_bom(prj, t)) {
+        let mut found: std::collections::BTreeMap<String, (f32, f32)> = Default::default();
+        for e in strip_layout(prj, &strip).into_iter().filter(|e| !e.part.is_empty()) {
+            let per_terminal = || prj.devices[&strip].parts.iter().find(|r| r.number == e.part && !r.total).map_or(1.0, |r| r.count as f32);
+            let each = if parts::find_part(prj, None, &e.part).is_some_and(|p| is_terminal_part(&p)) { per_terminal() } else { 1.0 };
+            found.entry(e.part).or_default().0 += each;
+        }
+        for r in bill.iter().filter(|r| r.tag == strip && r.within.is_empty()) {
+            let of_rail = || parts::find_part(prj, None, &r.part).is_some_and(|p| is_terminal_part(&p) || p.subgroup == END_BRACKET_GROUP);
+            if found.contains_key(&r.part) || of_rail() {
+                found.entry(r.part.clone()).or_default().1 += r.quantity;
+            }
+        }
+        out.extend(found.into_iter().filter(|(_, (rail, bill))| rail != bill).map(|(part, (rail, bill))| (strip.clone(), part, rail, bill)));
+    }
+    out
+}
+
+#[test]
+fn the_bill_counts_the_parts_on_the_rail_of_every_strip() {
+    let examples = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key, (e.build)()));
+    let mut on_rails = 0;
+    for (name, prj) in std::iter::once(("demo", demo_project())).chain(examples) {
+        assert_eq!(rail_and_bill_differ(&prj), [], "{name}");
+        on_rails += strip_tags(&prj).iter().filter(|t| is_strip(&prj, t)).flat_map(|t| strip_layout(&prj, t)).filter(|e| !e.part.is_empty()).count();
+    }
+    assert!(on_rails > 100, "{on_rails} elements with a part");
+}
+
+/// #2789: the parts of a strip without a terminal in the schematic were not in the bill.
+#[test]
+fn a_strip_with_only_spare_terminals_is_in_the_bill() {
+    let mut prj = Project::default();
+    prj.strips.entry("-X1".into()).or_default().spares = 2;
+    prj.devices.entry("-X1".into()).or_default().parts.push(openecraft_core::parts::PartRef { number: "GEN.TB-2.5".into(), ..Default::default() });
+    prj.sync_device_ids();
+    assert!(is_strip(&prj, "-X1"));
+    {
+        let _kept = keep_strips(&prj, &["-X1"].into());
+        assert!(is_strip(&prj, "-X1"), "the same when it is kept");
+    }
+    assert_eq!(rail_and_bill_differ(&prj), []);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let bom = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    let qty = |part: &str| bom.rows.iter().find(|r| r[3] == part).map(|r| r[1].clone()).unwrap_or_default();
+    assert_eq!((qty("GEN.TB-2.5"), qty("GEN.EB-35"), qty("GEN.TB-END")), ("2".into(), "2".into(), "1".into()));
+    // Without a terminal nothing is on the rail, and nothing in the bill.
+    prj.strips.get_mut("-X1").unwrap().spares = 0;
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert!(!an.report(&prj, ReportKind::BillOfMaterials).unwrap().rows.iter().any(|r| r[3] == "GEN.TB-2.5"));
+}
+
+/// #2790: a project saved with an end bracket as the part of a terminal has it on the rail as often as in the bill.
+#[test]
+fn an_end_bracket_stored_as_the_part_of_a_terminal_is_counted() {
+    for count in [1, 2] {
+        let mut prj = demo_project();
+        let one = terminals(&prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
+        prj.pages[one.page].symbols[one.sym].values.insert("function.part_number".into(), "GEN.EB-35".into());
+        prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "GEN.EB-35".into(), count, ..Default::default() });
+        let (prj, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
+        assert_eq!(strip_layout(&prj, "-X1").iter().filter(|e| e.part == "GEN.EB-35").count(), 3);
+        assert_eq!(rail_and_bill_differ(&prj), []);
+        let an = openecraft_analysis::checked_analysis(&prj);
+        assert!(an.report(&prj, ReportKind::BillOfMaterials).unwrap().rows.iter().any(|r| r[3] == "GEN.EB-35" && r[1] == "3"));
+    }
+}

@@ -1,11 +1,12 @@
-//! The property editor (pane and window, F2): the selected symbol in tabs (device,
-//! display, parts, properties, connections), the wires, texts and graphics, the common
+//! The property editor (pane and window, F2): the selected symbol in tabs (data,
+//! parts, display, properties, connections), the wires, texts and graphics, the common
 //! fields of a multiple selection, or the page.
 
 use super::*;
 use crate::editor::Tool;
 use openecraft_api::Plugins;
 use openecraft_core::device_boxes;
+use openecraft_core::model::line::ShieldExtent;
 use openecraft_core::model::{ConnectionEnd, PinLabel};
 use openecraft_core::netlist::{pin_designation, PinRef};
 use openecraft_core::parts::PartsDb;
@@ -44,6 +45,8 @@ pub struct PropertiesState<'a> {
     pub limits: PageLimits<'a>,
     /// What working sections keep of the selection (of the page without one): the reason, and whether nothing of it may change.
     pub outside: Option<(String, bool)>,
+    /// What new mounting layout pages get (Settings › Mounting layout).
+    pub mounting_defaults: &'a openecraft_core::model::MountingDefaults,
     /// The page can be edited by this user now.
     pub editable: bool,
     /// The project in front may only be viewed here.
@@ -192,8 +195,8 @@ pub fn tag_note_of(n: &openecraft_core::structure::notation::Notation, typed: &s
 pub enum PropTab {
     #[default]
     Device,
-    Display,
     Parts,
+    Display,
     Properties,
     Connections,
     /// The PLC box, its structure data and its subdevices (F10.1).
@@ -203,9 +206,9 @@ pub enum PropTab {
 impl PropTab {
     pub fn title(self) -> &'static str {
         match self {
-            PropTab::Device => tr("Device"),
-            PropTab::Display => tr("Display"),
+            PropTab::Device => tr("Data"),
             PropTab::Parts => tr("Parts"),
+            PropTab::Display => tr("Display"),
             PropTab::Properties => tr("Properties"),
             PropTab::Connections => tr("Connections"),
             PropTab::Plc => tr("PLC"),
@@ -267,6 +270,108 @@ impl PropertiesState<'_> {
         }
     }
 
+    /// The settings of a mounting layout page: of the dimension or the view selected, else its views and what it writes.
+    /// Whether something of the page is selected.
+    #[allow(clippy::too_many_lines)]
+    fn mounting_properties(&mut self, ui: &mut egui::Ui, pi: usize, opens: &mut Vec<Open>) -> bool {
+        use super::mounting_views_ui::{add_view_menu, dimension_card, give_to_dimensions, give_to_views, page_options, view_card, view_list, Ask, PageShows};
+        let prj = &self.session.prj;
+        let pg = &prj.pages[pi];
+        let page = PageRef { index: pi, id: pg.id };
+        let before = openecraft_core::render::mounting_views(prj, pi);
+        if before.is_empty() && pg.mounting_views.is_empty() {
+            return false;
+        }
+        let mut views = before.clone();
+        let mut shows = PageShows::of(pg);
+        let selected = self.editor.selected_view(prj, pi);
+        let items = self.editor.selected_items(prj, pi);
+        let others = items.get(1..).unwrap_or_default();
+        if let Some((n, dim)) = self.editor.selected_dimension(prj, pi) {
+            ui_kit::card(ui, |ui| {
+                match dimension_card(ui, &pg.mounting_defaults, &mut views[n], dim, items.len()) {
+                    Some(Ask::Default) => {
+                        if let Some(look) = views[n].dim_look_mut(dim) {
+                            shows.defaults.take_look(look);
+                        }
+                    }
+                    Some(Ask::All) => give_to_dimensions(&mut views, (n, dim), others, None),
+                    Some(_) => {
+                        views = self.editor.views_without_selected(prj, pi).unwrap_or_default();
+                        self.editor.after_view_deleted();
+                    }
+                    None if views[n] != before[n] => give_to_dimensions(&mut views, (n, dim), others, Some(&before[n])),
+                    None => {}
+                }
+                if ui.link(tr("Settings of the view")).clicked() {
+                    self.editor.select_view(Some((pg.id, n)));
+                }
+            });
+        } else if let Some(n) = selected {
+            ui_kit::card(ui, |ui| {
+                match view_card(ui, prj, pg, &mut views, n, items.len()) {
+                    Some(Ask::Delete) => {
+                        views = self.editor.views_without_selected(prj, pi).unwrap_or_default();
+                        self.editor.after_view_deleted();
+                    }
+                    Some(Ask::All) => give_to_views(prj, pg, &mut views, n, others, None),
+                    Some(Ask::Default) => {
+                        shows.defaults.take_view(&mut views[n]);
+                        // The gaps belong to the whole group.
+                        for i in openecraft_core::model::FaceView::group(&views, n) {
+                            views[i].gaps = views[n].gaps;
+                        }
+                    }
+                    Some(Ask::Dimension(dim)) => self.editor.select_view_items(pg.id, &[(n, Some(dim))]),
+                    None if views[n] != before[n] => give_to_views(prj, pg, &mut views, n, others, Some(&before[n])),
+                    None => {}
+                }
+                if !others.is_empty() {
+                    return;
+                }
+                ui.add_space(4.0);
+                ui.horizontal_wrapped(|ui| {
+                    if ui.selectable_label(self.editor.measures_view(), tr("Add dimension")).clicked() {
+                        self.editor.measure_view(prj, pi);
+                    }
+                    let tips = [tr("Draw a rectangle: this part is added as a new, larger view"), tr("Draw a rectangle: the view shows only this part of the face")];
+                    for ((detail, text), tip) in [(true, tr("Add detail view")), (false, tr("Crop view"))].into_iter().zip(tips) {
+                        if ui.selectable_label(self.editor.picks_region() == Some(detail), text).on_hover_text(tip).clicked() {
+                            self.editor.pick_region(prj, pi, detail);
+                        }
+                    }
+                });
+            });
+        } else {
+            ui_kit::card(ui, |ui| {
+                ui_kit::fold_group(ui, "mountviewlist", tr("Views"), &views.len().to_string(), false, true, |ui| {
+                    if let Some(n) = view_list(ui, prj, pg, &mut views) {
+                        self.editor.select_view(Some((pg.id, n)));
+                    }
+                    if let Some((id, face)) = ui.menu_button(tr("Add view"), |ui| add_view_menu(ui, prj, pg.kind)).inner.flatten() {
+                        if let Some(e) = prj.layout.enclosures.iter().find(|e| e.id == id) {
+                            let next = openecraft_core::render::next_face_view(prj, pg.kind, &views, e, face);
+                            openecraft_core::render::face_views::add(prj, pg.kind, &pg.mounting_defaults, &mut views, next);
+                            self.editor.select_view(Some((pg.id, views.len() - 1)));
+                        }
+                    }
+                });
+                page_options(ui, &mut shows, self.mounting_defaults);
+            });
+            ui.add_space(6.0);
+        }
+        if shows.defaults.gaps != pg.mounting_defaults.gaps && !pg.mounting_views.is_empty() {
+            openecraft_core::render::face_views::arrange_all(prj, pg.kind, &shows.defaults, &mut views);
+        }
+        if shows != PageShows::of(pg) {
+            let views = (views != before).then_some(views);
+            opens.push(Open::MountingPage { page, shows: Box::new(shows), views });
+        } else if views != before {
+            opens.push(Open::MountingViews { page, views });
+        }
+        selected.is_some()
+    }
+
     #[allow(clippy::too_many_lines)]
     fn properties_draw(&mut self, ui: &mut egui::Ui, idx: &Index, out: &mut Edits) {
         // The pane's tab and the window are titled Properties already.
@@ -299,14 +404,16 @@ impl PropertiesState<'_> {
             ui_kit::identity_header(ui, Icon::SchematicPage, &page_name, &page_kind, None, |_| {});
             ui.add_space(6.0);
             ui_kit::card(ui, |ui| {
-                ui.label(tr("Description"));
-                let r = ui.add(egui::TextEdit::singleline(&mut description).desired_width(ui.available_width()));
-                if let Some((text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, &description) {
-                    out.steps.push(Step::Suggestion { text: Open::PageDescription { page: PageRef { index: pi, id: pg.id }, text }, chosen });
-                }
-                if ui.link(tr("Structure (function / location)…")).on_hover_text(tr("Page properties")).clicked() {
-                    open_page_props = true;
-                }
+                ui_kit::fold_group(ui, "pagegeneral", tr("General"), &pg.description, false, true, |ui| {
+                    ui.label(tr("Description"));
+                    let r = ui.add(egui::TextEdit::singleline(&mut description).desired_width(ui.available_width()));
+                    if let Some((text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, &description) {
+                        out.steps.push(Step::Suggestion { text: Open::PageDescription { page: PageRef { index: pi, id: pg.id }, text }, chosen });
+                    }
+                    if ui.link(tr("Structure (function / location)…")).on_hover_text(tr("Page properties")).clicked() {
+                        open_page_props = true;
+                    }
+                });
             });
             if description != pg.description {
                 out.opens.push(Open::PageDescription { page: PageRef { index: pi, id: pg.id }, text: description });
@@ -315,6 +422,9 @@ impl PropertiesState<'_> {
                 self.asked.page_props = Some(pi);
             }
             ui.add_space(6.0);
+            if matches!(pg.kind, PageKind::Mounting(_)) && self.editor.selection.is_empty() && self.mounting_properties(ui, pi, &mut out.opens) {
+                return;
+            }
             if matches!(self.editor.tool, Tool::Junction(_)) {
                 ui_kit::card(ui, |ui| self.junction_tool_properties(ui));
                 ui.add_space(6.0);
@@ -388,8 +498,8 @@ impl PropertiesState<'_> {
     fn props_tab_bar(&mut self, ui: &mut egui::Ui, device: bool, pins: bool, display: bool, plc: bool) -> PropTab {
         let tabs: Vec<PropTab> = [
             (PropTab::Device, true),
-            (PropTab::Display, display),
             (PropTab::Parts, device),
+            (PropTab::Display, display),
             (PropTab::Properties, true),
             (PropTab::Connections, pins || device),
             (PropTab::Plc, plc),
@@ -626,10 +736,13 @@ impl PropertiesState<'_> {
         // Which symbol it is: the key tells a copy in the project (`user:…`) from the built-in one of the same name.
         ui.weak(tr_fmt!("Symbol: {}", openecraft_core::symlib::library_key(&s.sym)));
         ui.add_space(6.0);
-        let device = def.func.has_tag() && !s.tag.is_empty();
+        let shield_point = s.is_shield_point();
+        let device = def.func.has_tag() && !s.tag.is_empty() && !shield_point;
         let intr = def.func == Func::Interruption;
         let plc = device && openecraft_core::plc_hw::is_plc_device(&self.session.prj, &s.tag);
-        let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), def.show_tag || intr, plc);
+        // Also where the symbol draws its tag as part of its picture or has none: properties are placed at it all the same.
+        let placing = def.func.has_tag() || def.func == Func::Potential;
+        let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), placing || intr, plc);
         let page_id = PageRef::of(&self.session.prj, pi);
         let mut edited = s.clone();
         // The label and the text of a further placement are those of its function.
@@ -687,7 +800,9 @@ impl PropertiesState<'_> {
                     direction = super::drawing_ui::interruption_direction(ui, &self.session.prj, self.plugins, pi, &[si]);
                 }
                 egui::Grid::new("sprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
-                    if def.func.has_tag() {
+                    if shield_point {
+                        shield_point_rows(ui, &self.session.prj, &s, out);
+                    } else if def.func.has_tag() {
                         let (label, tip) = match def.func {
                             Func::Terminal => (tr("Terminal strip"), ""),
                             Func::Plc => (tr("PLC card"), ""),
@@ -792,6 +907,7 @@ impl PropertiesState<'_> {
                         });
                         ui.end_row();
                     }
+                    symbolic_address_row(ui, self.session, &self.limits, &s, held.as_deref(), out);
                     if let Some(now) = level_now {
                         ui.label(tr("Terminal level"));
                         level_set = super::engineering::level_field(ui, ui.make_persistent_id(("terminal_level", s.id)), now).1;
@@ -897,7 +1013,7 @@ impl PropertiesState<'_> {
                 });
                 if device_boxes::is_box(&edited) {
                     self.device_box_fields(ui, pi, &edited, box_points.len(), out);
-                } else if def.func == Func::Connection {
+                } else if def.func == Func::Connection && !shield_point {
                     self.device_point_fields(ui, pi, &mut edited, out);
                 }
             });
@@ -940,7 +1056,7 @@ impl PropertiesState<'_> {
         }
 
         // Device data
-        if def.func.has_tag() && !edited.tag.is_empty() {
+        if def.func.has_tag() && !edited.tag.is_empty() && !shield_point {
             let mut data = self.session.prj.devices.get(&edited.tag).cloned().unwrap_or_default();
             let before = data.clone();
             if tab == PropTab::Device {
@@ -1195,7 +1311,7 @@ impl PropertiesState<'_> {
         }
         if tab == PropTab::Display && self.session.prj.pages[pi].symbols.get(si).is_some_and(|x| x.id == s.id) {
             ui_kit::card(ui, |ui| {
-                if def.show_tag {
+                if placing {
                     self.placement_properties(ui, pi, si);
                 }
                 if intr {
@@ -1442,7 +1558,7 @@ pub fn function_held(prj: &Project, limits: &PageLimits<'_>, page: usize, s: &Sy
 }
 
 /// The open edits for what the user did in a property grid.
-fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) -> Vec<Open> {
+pub(super) fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) -> Vec<Open> {
     edits
         .into_iter()
         .map(|edit| match edit {
@@ -1451,6 +1567,58 @@ fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) 
             properties_ui::GridEdit::Project(key, value) => Open::ProjectValue { key, value },
         })
         .collect()
+}
+
+/// The row of the symbolic address of a PLC point, that of its function for a further placement, as in the PLC overview;
+/// of a module symbol those of its channels. `held`: why the texts of the function cannot be edited.
+fn symbolic_address_row(ui: &mut egui::Ui, session: &Session, limits: &PageLimits<'_>, s: &SymbolInst, held: Option<&str>, out: &mut Edits) {
+    use openecraft_core::model::plc_hw::bindings;
+    use openecraft_core::{plc, settings};
+    let prj = &session.prj;
+    let f = prj.function_of(s);
+    if !plc::is_plc(&prj.symbol_table(), f) {
+        return;
+    }
+    // shortcut: reads all PLC points in every frame while target tracking is on, as the PLC overview does; keep them with the analysis when large projects get slow.
+    let tracked: Vec<plc::Point> = if settings::get_bool(prj, settings::PLC_SYMBOLIC_AUTOMATIC) {
+        plc::points(prj, &session.analysis.netlist).into_iter().filter(|p| p.id == f.id).collect()
+    } else {
+        Vec::new()
+    };
+    let mut field = |ui: &mut egui::Ui, channel: Option<usize>, key: String, now: &str| {
+        let why = held.or_else(|| super::remote_ui::kept(&limits.sections, |l| l.plc_symbolic(prj, f.id, channel)));
+        let determined = tracked.iter().find(|p| p.channel_index == channel).map_or("", |p| p.determined.as_str());
+        let mut text = now.to_string();
+        let edit = egui::TextEdit::singleline(&mut text).id_salt(("plc_symbolic", f.id, channel)).hint_text(determined).desired_width(160.0);
+        let r = ui.add_enabled(why.is_none(), edit).on_disabled_hover_text(why.unwrap_or_default());
+        if !determined.is_empty() {
+            r.on_hover_text(tr_fmt!("Determined by target tracking: {}", determined));
+        }
+        if text != now {
+            out.opens.push(Open::Property { object: properties::Object::Function(f.id), key, value: text });
+        }
+    };
+    ui.label(tr("Symbolic address"));
+    let channels = prj.symbol(&f.sym).map(|d| d.plc_channels.clone()).unwrap_or_default();
+    if channels.is_empty() {
+        field(ui, None, "plc.symbolic".into(), &f.own(prj, "plc.symbolic").unwrap_or_default());
+    } else {
+        let value = |name: &str, i: usize| bindings::value(prj, f.id, i, name).unwrap_or_default();
+        let filled = (0..channels.len()).filter(|&i| !value("symbol", i).is_empty()).count();
+        ui.vertical(|ui| {
+            if ui_kit::collapse_toggle(ui, ui.make_persistent_id(("plc_symbolic_open", f.id)), tr("Channels"), &format!("{filled}/{}", channels.len()), filled > 0) {
+                egui::Grid::new("plc_symbolic").num_columns(2).show(ui, |ui| {
+                    for (i, c) in channels.iter().enumerate() {
+                        let name = [c.designation.clone(), value("address", i)].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join("  ");
+                        ui.label(if name.is_empty() { (i + 1).to_string() } else { name });
+                        field(ui, Some(i), bindings::key("symbol", i), &value("symbol", i));
+                        ui.end_row();
+                    }
+                });
+            }
+        });
+    }
+    ui.end_row();
 }
 
 /// The end each connection point of `pins` presets.
@@ -1485,6 +1653,33 @@ fn function_name(prj: &Project, s: &SymbolInst) -> String {
     let f = prj.function_of(s);
     let pins = if s.pins.iter().all(String::is_empty) { &f.pins } else { &s.pins };
     if f.label.is_empty() { pins.join("-") } else { f.label.clone() }
+}
+
+/// The cable and the shield a cable shield symbol stands for.
+fn shield_point_rows(ui: &mut egui::Ui, prj: &Project, s: &SymbolInst, out: &mut Edits) {
+    let mut choose = |cable: &str, shield: Option<u64>| out.steps.push(Step::ShieldPoint { symbol: s.id, cable: cable.to_string(), shield });
+    ui.label(tr("Cable")).on_hover_text(tr("The cable whose shield this symbol connects"));
+    let shown = if s.tag.is_empty() { tr("(none)").to_string() } else { prj.structures.notation.show(&s.tag) };
+    egui::ComboBox::from_id_salt(("shield_point_cable", s.id)).selected_text(shown).show_ui(ui, |ui| {
+        for c in prj.cables.iter().filter(|c| !c.tag.is_empty() && (c.is_shielded() || c.shields.iter().any(|x| x.extent != ShieldExtent::None))) {
+            if ui.selectable_label(c.tag == s.tag, prj.structures.notation.show(&c.tag)).clicked() && c.tag != s.tag {
+                let first = c.shields.iter().find(|x| x.extent != ShieldExtent::None).map(|x| x.id).filter(|_| !c.is_shielded());
+                choose(&c.tag, first);
+            }
+        }
+    });
+    ui.end_row();
+    let Some(c) = prj.cable(&s.tag) else { return };
+    let text = |id: u64| c.shields.iter().find(|x| x.id == id).map(|x| super::cables_pane::shield_text(c, x));
+    ui.label(tr("Shield"));
+    egui::ComboBox::from_id_salt(("shield_point_shield", s.id)).selected_text(text(s.shield).unwrap_or_else(|| tr("(none)").to_string())).show_ui(ui, |ui| {
+        for x in c.shields.iter().filter(|x| x.extent != ShieldExtent::None) {
+            if ui.selectable_label(x.id == s.shield, super::cables_pane::shield_text(c, x)).clicked() && x.id != s.shield {
+                choose(&c.tag, Some(x.id));
+            }
+        }
+    });
+    ui.end_row();
 }
 
 #[cfg(test)]

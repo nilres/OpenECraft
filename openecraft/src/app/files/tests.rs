@@ -2931,3 +2931,25 @@ fn a_save_while_the_files_of_others_are_read_follows_the_read() {
     drop(app);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The file of a command that waited for the analysis: made on another thread, from the project of the click.
+#[test]
+fn a_file_from_the_analysis_is_made_beside_the_window() {
+    let (mut app, ctx) = app();
+    let (here, name) = (std::thread::current().id(), app.session.prj.info.name.clone());
+    app.export_beside(&ctx, "devices.csv".into(), ("CSV", "csv"), move |prj, an| {
+        assert_ne!(std::thread::current().id(), here);
+        Ok(format!("{} {}", prj.info.name, an.index.devices.len()).into_bytes())
+    });
+    let devices = app.session.analysis.index.devices.len();
+    app.session.edit(openecraft_core::engine::Origin::Editor, "rename_project", |p| p.info.name = "Edited".into());
+    let done = loop {
+        if let Some(done) = app.jobs[0].take() {
+            break done.unwrap();
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    };
+    let Done::Export { name: file, extension, out: Ok((out, _)), .. } = done else { panic!("a file") };
+    assert_eq!((file.as_str(), extension.as_str()), ("devices.csv", "csv"));
+    assert_eq!(String::from_utf8(out).unwrap(), format!("{name} {devices}"));
+}

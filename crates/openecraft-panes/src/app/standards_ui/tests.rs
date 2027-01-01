@@ -173,6 +173,18 @@ fn a_standard_dragged_in_the_pane_reorders_the_list_as_one_undo_step() {
     p.at("1. acme");
 }
 
+/// A symbol of a standard with the item number of a shipped one draws it, so the shipped key can be pinned to that standard.
+#[test]
+fn a_symbol_found_by_its_item_number_is_offered_for_a_pin() {
+    let mut prj = project();
+    let number = openecraft_core::item_schemes::symbol_number("coil").unwrap().to_string();
+    let relay = openecraft_core::symlib::UserSymbol { key: "user:relay".into(), number, ..Default::default() };
+    prj.standards.libraries.get_mut("acme").unwrap().symbol.push(relay);
+    prj.standards.kinds.insert("symbol".into(), vec!["acme".into(), "iec".into()]);
+    let row = item(&Session::new(prj, None), "symbol", "coil");
+    assert_eq!((row.standard.as_deref(), row.found_in), (Some("iec"), names(&["acme", "iec"])), "still pinned to iec");
+}
+
 #[test]
 fn a_pin_is_set_and_taken_back_in_the_menu_of_the_item() {
     let mut p = Pane::new(session());
@@ -247,7 +259,7 @@ fn a_pin_no_standard_can_serve_is_listed_with_its_standard() {
 
 #[test]
 fn a_numbering_scheme_is_listed_like_every_held_kind() {
-    let scheme = |name: &str| ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "group".into(), name: name.into(), step: 1 }] };
+    let scheme = |name: &str| ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "group".into(), name: name.into(), step: 1 }], ..Default::default() };
     let mut prj = project();
     prj.numbering_schemes.push(scheme("House"));
     prj.standards.libraries.entry("acme".into()).or_default().numbering_scheme.push(scheme("Acme"));

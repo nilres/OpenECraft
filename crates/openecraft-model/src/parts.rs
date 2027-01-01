@@ -156,7 +156,7 @@ pub fn add_to_device(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
     ensure_in_project(prj, db, number);
     let dev = prj.devices.entry(tag.to_string()).or_default();
     match dev.parts.iter_mut().find(|r| r.number == number && !r.total && r.of_device()) {
-        Some(r) => r.count += count,
+        Some(r) => r.count = r.count.saturating_add(count),
         None => {
             dev.add_part(PartRef { number: number.into(), count, total:false, ..Default::default() });
         }
@@ -234,7 +234,7 @@ fn replace_rows(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, part: &Pa
         }
         match rows.iter_mut().find(|x| x.number == r.number && x.total == r.total && x.of_device() && r.of_device()) {
             Some(x) => {
-                x.count += r.count;
+                x.count = x.count.saturating_add(r.count);
                 if r.id != 0 {
                     joined.insert(r.id, x.id);
                 }
@@ -294,6 +294,33 @@ pub fn assign_placed_part(prj: &mut Project, db: &PartsDb, sym: &str, tag: &str,
     add_to_device(prj, db, tag, number, 1);
 }
 
+/// Refuses `part` as the part of a terminal when it is none: an accessory, a part with other functions only, and one
+/// without function templates that its product group or a terminal part names as something else (an end bracket, an end
+/// plate, a jumper). Other parts without templates are taken: many imported terminals have none.
+pub fn refuse_no_terminal(prj: &Project, part: &Part) -> Result<(), String> {
+    let other = if part.functions.is_empty() { !group_may_hold_terminals(part) || goes_with_terminals(prj, &part.number) } else { !part.functions.iter().any(|f| f.kind == FnKind::Terminal) };
+    match part.accessory || other {
+        true => Err(openecraft_i18n::tr_fmt!("{} is not a terminal part", part.number)),
+        false => Ok(()),
+    }
+}
+
+/// Whether the product groups of `part` leave open that it is a terminal: a group that is unknown, general or that of
+/// terminals, plugs or connections, and no subgroup of what goes with terminals.
+fn group_may_hold_terminals(part: &Part) -> bool {
+    let c = productgroups::classify(part);
+    let own = ["End bracket", "Jumper", "Terminal busbar"].iter().any(|n| part.subgroup.trim().eq_ignore_ascii_case(n));
+    // Rails, end clamps, labels, cross-connectors, covers, partitions, tools and accessories.
+    let beside = matches!(c.subgroup, 5..=14 | 16..=18 | 136 | 140..=142 | 219);
+    matches!(c.group, 0 | 1 | 3 | 4 | 16 | 17 | 37 | 100 | 113 | 121 | 129 | 130) && !own && !beside
+}
+
+/// Whether the tech data of a terminal part names `number` as what is mounted with it.
+fn goes_with_terminals(prj: &Project, number: &str) -> bool {
+    let names = |p: &Part| ["End bracket", "End plate", "Jumper", "Saddle jumper", "Busbar"].iter().filter_map(|k| p.tech_value(k)).any(|v| v.split(',').any(|n| n.trim() == number));
+    prj.parts.iter().chain(catalog()).any(names)
+}
+
 /// The row of device `tag` that is a part `number` of its own, no accessory of another.
 pub fn main_row(prj: &Project, tag: &str, number: &str) -> Option<u64> {
     prj.devices.get(tag)?.parts.iter().find(|r| r.number == number && !r.total && r.role != PartRole::Accessory).map(|r| r.id)
@@ -302,7 +329,7 @@ pub fn main_row(prj: &Project, tag: &str, number: &str) -> Option<u64> {
 /// Assigns a picked part and retains the placed function's explicit selection. A part the device did not
 /// have brings its required accessories, unless the project turned that off (roadmap F13.4).
 pub fn assign_placed_function_part(prj: &mut Project, db: &PartsDb, page: usize, id: u64, number: &str) -> bool {
-    let Some(s) = prj.pages.get(page).filter(|p| p.is_editable()).and_then(|p| p.symbols.iter().find(|s| s.id == id && !s.tag.is_empty())) else { return false };
+    let Some(s) = prj.pages.get(page).filter(|p| prj.page_editable(p)).and_then(|p| p.symbols.iter().find(|s| s.id == id && !s.tag.is_empty())) else { return false };
     let (key, tag) = (s.sym.clone(), s.tag.clone());
     let had = main_row(prj, &tag, number).is_some();
     assign_placed_part(prj, db, &key, &tag, number);
@@ -681,8 +708,7 @@ fn all_placed_functions<'a>(prj:&'a Project,tag:Option<&str>,on:Option<&'a [usiz
     let mut v=Vec::new();
     for pi in prj.device_pages(tag,on) {
         for (_,s) in crate::model::lookup::tagged(prj,pi,tag).into_iter().filter(|(_,s)|!s.is_placement()) {
-            if prj.symbol(&s.sym).is_some_and(|d|!d.plc_channels.is_empty()) {continue;}
-            if let Some(k) = placed_kind(prj, &s.sym) {
+            if let Some(k) = placed_kind(prj, s) {
                 v.push((s.tag.as_str(),k, s.pins.clone(), s.id, None));
             }
         }
@@ -700,8 +726,11 @@ fn all_placed_functions<'a>(prj:&'a Project,tag:Option<&str>,on:Option<&'a [usiz
     v
 }
 
-/// Functions available from the parts of a device (templates × count); contacts on pins of a plug
-/// bring none.
+/// The most functions [`available_functions`] lists: a file may hold any count of parts.
+const MAX_FUNCTIONS: usize = 100_000;
+
+/// Functions available from the parts of a device (templates × count, at most [`MAX_FUNCTIONS`]); contacts on pins of a
+/// plug bring none.
 pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<FunctionTemplate> {
     let Some(dev) = prj.devices.get(tag) else { return Vec::new() };
     let mut v = Vec::new();
@@ -709,9 +738,8 @@ pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Ve
         // A variant fills the functions of its base (roadmap 2.22); the parts read stay those of
         // the project and the database, so the numbers of kept templates do not shift.
         if let Some(p) = lookup(prj, db, &r.number).map(|p| variant::resolve(p, &|n| stored_part(prj, db, n))) {
-            for _ in 0..r.quantity() {
-                v.extend(p.functions.iter().cloned());
-            }
+            let pieces = if p.functions.is_empty() { 0 } else { r.quantity() };
+            v.extend((0..pieces).flat_map(|_| p.functions.iter().cloned()).take(MAX_FUNCTIONS - v.len()));
         }
     }
     v
@@ -790,7 +818,7 @@ fn placed_by_device<'a>(prj: &'a Project, only: Option<&str>, on: Option<&'a [us
     for pi in prj.device_pages(only, on) {
         for (_, s) in crate::model::lookup::tagged(prj, pi, only).into_iter().filter(|(_, s)| !s.is_placement()) {
             // A PLC channel of a card counts its own connection points, not the card's.
-            let points = prj.symbol_kind(&s.sym).and_then(|_| prj.symbol(&s.sym)).map(|d| d.pins.len());
+            let points = placed_kind(prj, s).and_then(|_| prj.symbol(&s.sym)).map(|d| d.pins.len());
             at.entry((s.tag.as_str(), s.id)).or_insert((pi, s.pos.x, s.pos.y, points, s.template));
         }
     }
@@ -912,9 +940,18 @@ pub fn placed_kinds(prj: &Project) -> std::collections::HashMap<&str, Vec<FnKind
     m
 }
 
-fn placed_kind(prj: &Project, key: &str) -> Option<FnKind> {
-    prj.symbol_kind(key).or_else(|| {
-        let def = prj.symbol(key)?;
+/// The kind of function a placed symbol counts as for the templates of the parts: for a device function or a contact that
+/// of the definition assigned to it, else that of its symbol ([`crate::model::functions::kind_of`]). The others follow from their
+/// symbol: a PLC point can be made another one, a representation in a single line is no function. `None` for a PLC card,
+/// whose channels are the functions.
+fn placed_kind(prj: &Project, s: &crate::model::SymbolInst) -> Option<FnKind> {
+    let def = prj.symbol(&s.sym)?;
+    if !def.plc_channels.is_empty() {
+        return None;
+    }
+    let of_device = matches!(def.func, Func::Main { .. } | Func::Auxiliary | Func::Aux(_));
+    let kind = if of_device { crate::model::functions::kind_of(prj, s) } else { prj.symbol_kind(&s.sym) };
+    kind.or_else(|| {
         if let Some(input) = def.analog_input() {
             return Some(if input { FnKind::PlcAnalogInput } else { FnKind::PlcAnalogOutput });
         }
@@ -954,7 +991,7 @@ pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) ->
     let pairs = pair_templates(prj, db, tag).pairs;
     let symbols = prj.symbol_table();
     // Those that take designations; the channels of a card have the ones of the card.
-    let of_kind: BTreeSet<u64> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && prj.symbol_kind(&s.sym).is_some()).map(|s| s.id).collect();
+    let of_kind: BTreeSet<u64> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && placed_kind(prj, s).is_some()).map(|s| s.id).collect();
     let mut changed = 0;
     for (PlacedFn { id, channel }, t) in pairs {
         let pins = t.pin_list();
@@ -1069,7 +1106,7 @@ pub fn main_kind(prj: &Project, tag: &str) -> Option<FnKind> {
         .flat_map(|pg| pg.symbols.iter())
         .filter(|s| s.tag == tag)
         .find(|s| prj.symbol(&s.sym).map(|d| matches!(s.func(&d), Func::Main { .. })).unwrap_or(false))
-        .and_then(|s| prj.symbol_kind(&s.sym))
+        .and_then(|s| placed_kind(prj, s))
 }
 
 /// The components of an assembly for `qty` assemblies, nested assemblies resolved

@@ -67,7 +67,7 @@ pub fn library(s: &Session) -> (Vec<(Project, bool)>, Vec<String>) {
 }
 
 /// A template by name, otherwise read from the file `name`.
-pub fn find(s: &Session, name: &str) -> Result<Project, String> {
+pub fn find(s: &mut Session, name: &str) -> Result<Project, String> {
     let (lib, _) = library(s);
     if let Some(t) = templates::find(&lib, name) {
         return Ok(t.clone());
@@ -76,8 +76,7 @@ pub fn find(s: &Session, name: &str) -> Result<Project, String> {
         let names: Vec<String> = lib.iter().map(|(t, _)| templates::shown(&templates::name(t))).collect();
         return Err(tr_fmt!("Unknown template {}: give a built-in one ({}) or a project file", name, names.join(", ")));
     }
-    let (prj, _, _) = crate::session::read_project(Path::new(name))?;
-    Ok(prj)
+    s.read_project(Path::new(name))
 }
 
 /// The values of `values` as texts (true / false as yes / no).

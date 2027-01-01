@@ -373,3 +373,32 @@ fn a_preset_of_a_macro_without_parameters_chooses_its_variant() {
     let clip = app.editor.insert.as_ref().unwrap();
     assert_eq!((clip.symbols[0].sym.as_str(), clip.texts[0].text.as_str()), ("coil", "X"));
 }
+
+/// A breaker whose imported symbol draws only its device connection, issue #2767.
+fn breaker_without_poles() -> Part {
+    let variant = serde_json::json!({
+        "function_type": 1, "variant_id": 0, "description": "", "warnings": [],
+        "symbol": { "key": "user:ema:T.Q:1:0", "name": "T.Q", "pins": [{ "label": "CT", "pos": { "x": 0, "y": 0 } }] }
+    });
+    let functions = vec![parts::FunctionTemplate::new(parts::FnKind::Breaker3, "1 3 5 2 4 6"), parts::FunctionTemplate::new(parts::FnKind::Generic, "CT")];
+    Part { number: "T.Q".into(), functions, eplan_variants: vec![variant.into()], ..Default::default() }
+}
+
+#[test]
+fn a_part_whose_symbol_lacks_poles_is_armed_as_the_user_answers() {
+    let (mut app, ctx, _) = card_app();
+    app.parts_db.upsert(breaker_without_poles());
+    app.arm_part(&ctx, "T.Q", None);
+    assert!(app.poles_question.is_some() && !matches!(app.editor.tool, Tool::Place(_)));
+    app.poles_answered(&ctx, PolesAnswer::BuiltIn);
+    assert!(matches!(app.editor.tool, Tool::Place("cb3")));
+    assert_eq!(app.editor.place_once.as_ref().unwrap().1.join(" "), "1 3 5 2 4 6");
+    assert_eq!((app.editor.place_part.as_deref(), app.built_in_poles.as_deref()), (Some("T.Q"), Some("T.Q")), "the next one is placed the same way");
+    app.arm_part(&ctx, "T.Q", None);
+    app.poles_answered(&ctx, PolesAnswer::Imported);
+    assert!(matches!(app.editor.tool, Tool::Place("user:ema:T.Q:1:0")));
+    assert_eq!(app.built_in_poles, None);
+    // A variant picked in the list is an answer already.
+    app.arm_part(&ctx, "T.Q", Some("user:ema:T.Q:1:0"));
+    assert_eq!(app.poles_question, None);
+}

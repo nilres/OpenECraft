@@ -718,7 +718,7 @@ impl PanelUi {
             d.at = at;
         }
         let shift = routing_ui::face_xy(prj, &pos, f.ei, self.face, d.at) - from;
-        self.status = format!("ΔX {:.0}  ΔY {:.0} mm", shift.x, shift.y);
+        self.status = format!("ΔX {}  ΔY {}", prj.layout.units.value(shift.x), prj.layout.units.length(shift.y));
         self.control_drag = Some(d);
     }
 

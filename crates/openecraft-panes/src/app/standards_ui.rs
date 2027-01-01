@@ -174,7 +174,7 @@ fn items(prj: &Project) -> Vec<ItemRow> {
         if at.is_none() && pin.is_none() {
             continue;
         }
-        let found_in = list.iter().filter(|n| drawn.contains(n) || prj.shelf(n).is_some_and(|s| s.has("symbol", &key))).map(|n| n.to_string()).collect();
+        let found_in = list.iter().filter(|n| drawn.contains(n) || prj.shelf(n).is_some_and(|s| s.has("symbol", &key)) || openecraft_core::symlib::held(prj, n, &key).is_some()).map(|n| n.to_string()).collect();
         out.push(ItemRow { kind: "symbol", standard: at.map(str::to_string), pin, found_in, key });
     }
     out

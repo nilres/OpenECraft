@@ -1024,7 +1024,7 @@ fn the_calls_of_an_agent_kept_on_a_branch_never_reach_the_project() {
     let manifest = crate::testing::temp_dir("mcp-branch").join("plant").join("plant.oecproj");
     let r = call_tool(&mut s, "new_project", json!({ "demo": true, "path": manifest.to_str().unwrap() }));
     assert_eq!(r["isError"], false, "{r}");
-    let stored = || crate::session::read_project(&manifest).unwrap().0;
+    let stored = || openecraft_core::projects::peek_path(&manifest).unwrap().0;
     let before = stored();
     s.mcp_branch = Some("agent".into());
     let r = call_tool(&mut s, "set_page", json!({ "page": before.pages[0].name, "description": "Agent" }));

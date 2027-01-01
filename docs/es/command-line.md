@@ -119,6 +119,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   todos modos de estas carpetas: un enlace a una carpeta, fuera de la carpeta de proyecto
   o a nada se omite, y la respuesta lo nombra en `left_out`. Lo mismo vale para un archivo
   comprimido.
+- **Archivar y restaurar**: `archive_project --path <archivo>.oecz` admite un `--scope` como una copia (`full`, `without_reports`,
+  `header`, `interactive`); el de una parte lo dice y es un proyecto propio. `archive_info --path <archivo>.oecz
+  --folder <carpeta>` lista, sin escribir nada, qué archivos sustituiría, eliminaría, añadiría o dejaría como están la
+  restauración allí. `restore_archive --path <archivo>.oecz --folder <carpeta>` lo restaura como carpeta de proyecto en una carpeta
+  nueva o vacía; sobre un proyecto solo con `--replace`, que primero mueve ese proyecto al lado de la carpeta como
+  `<carpeta>.before-restore-<fecha>.bak`. Una carpeta con otros archivos, un repositorio git o un proyecto abierto se rechaza, y un
+  agente de IA no sustituye ningún proyecto. La respuesta contiene cada mensaje de la ejecución. En el editor: *Gestión de proyectos › Archivo y versión › Restaurar archivo comprimido…*.
 - **Rescatar un proyecto**: `rescue_project` guarda una copia de un proyecto que no se
   puede guardar o abrir porque contiene números que ningún archivo puede contener (NaN,
   infinito, demasiado grande para el campo). `--path <archivo>` indica un archivo de
@@ -148,6 +155,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   de los caracteres.
 - **Autor y fecha de un proyecto nuevo**: `new_project` ahora también admite `--creator`
   y `--date`; vacíos, se mantienen los de la plantilla.
+- **Fabricantes**: `--parts_database <carpeta o archivo>` nombra una carpeta de artículos o una
+  base de datos de artículos JSON cuya [lista de fabricantes](features/parts.md) usan
+  `import_project` e `import_eplan_symbols`, por ejemplo `import_project --path plant.epj
+  --parts_database D:\parts`. Sin la opción usan la lista del servidor de artículos nombrado
+  con `--server` y, si no lo hay, los nombres integrados; si ese servidor no responde, usan los
+  nombres integrados y lo indican en `manufacturers_error`. `check_parts` usa la lista de la
+  carpeta o del archivo que comprueba, `import` y la exportación a EPLAN la del servidor.
 - **Plantillas de proyecto**: `list_project_templates` lista las plantillas incluidas y
   las de la carpeta de plantillas (`--templates <carpeta>`, `OPENECRAFT_TEMPLATES`, si
   no `OpenECraft/data/templates` en la carpeta de datos del usuario, que también usa el
@@ -291,6 +305,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_macro_number --macros macros.json --name Motor --number 1.10.20`
   da a una macro un número propio en lugar de ese, salvo que otra macro del archivo lo
   tenga; un `--number` vacío lo retira.
+  `move_macro_tree_entry --macros macros.json --entry Motors.Motor --before Motors.Fan`
+  mueve una macro o una categoría entre las entradas de su categoría en el árbol de macros (`--after`,
+  `--reset`: de nuevo por nombre); el orden se guarda en el archivo y ningún número cambia.
   Los números de los elementos suministrados
   se derivan. Un símbolo o una definición de función del proyecto guarda un número propio:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` lo asigna
@@ -303,6 +320,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   lo define y nombra los elementos cuyo número ya no encaja (`misfits`), `--remove` vuelve
   al suministrado.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` coloca un símbolo suministrado o un grupo del árbol de símbolos
+  del centro de inserción en otro lugar de su grupo (`--after`; `--reset` vuelve a ordenar el grupo por número);
+  ningún número cambia.
 - **Normas**: un proyecto lista sus normas en un orden, y los marcos, los cajetines, los
   formularios, esquemas y definiciones de informe, las macros 3D, las plantillas de página, la tabla de estilos de trazado, las tablas de
   sustitución globales, los esquemas de marcado, los esquemas de importación, los perfiles de exportación y los esquemas de numeración se buscan por su clave en la
@@ -655,7 +675,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   con su clave, tipo, opciones y unidad. `--project` en lugar de `--path` escribe los
   esquemas de un proyecto, también con sus propias definiciones de propiedades, en su
   `.cache/schemas/`, y un `.vscode/settings.json` que da a cada archivo su esquema si la
-  carpeta no tiene uno.
+  carpeta no tiene uno. `skill` escribe el conjunto de habilidades para agentes desde el
+  programa en una carpeta (`--path`), para un agente sin el repositorio: los pasos para
+  editar a mano los archivos de un proyecto (`SKILL.md`), un archivo de contexto con un
+  ejemplo y el esquema de cada tipo de archivo, y los scripts que validan un proyecto.
+  Vuelva a ejecutarlo después de una actualización del programa: los archivos de la
+  habilidad que difieren se sustituyen, también sus cambios en ellos, y se nombran en
+  `replaced`; los demás archivos se quedan, y los de las carpetas de la habilidad se nombran
+  en `other`. Se rechaza una carpeta que tiene otros archivos con los nombres de la
+  habilidad. `program` en la respuesta es el programa que los scripts necesitan en
+  `OPENECRAFT_CLI` cuando `openecraft-cli` no está en la ruta, como con un paquete MCP.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -664,6 +693,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
   openecraft-cli file_schemas --project plant
+  openecraft-cli skill --path .claude/skills/openecraft-project-files
   ```
 
 - **Una ejecución junto al editor.** Cuando el editor tiene abierta una carpeta de
@@ -678,7 +708,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   nada. Cuando el editor se cierra, la ejecución escribe sola los archivos desde entonces;
   cuando vuelve a abrir la carpeta, la ejecución se une a él de nuevo. Cuando el editor
   terminó antes de escribir su diario en los archivos (un fallo, un corte de corriente),
-  la ejecución reproduce primero lo que contiene el diario. Cuando los archivos cambiaron entretanto (un git pull) y tienen otro valor de una propiedad
+  la ejecución reproduce primero lo que contiene el diario. Los comandos que leen otra carpeta de proyecto (`convert_project`, `copy_project`,
+  `insert_subproject`, `copy_pages_from_project`, `new_project --template`) toman también estos cambios
+  y dejan esa carpeta como está; `warning` indica cuántos tomaron y qué falta: una
+  parte del diario que no se puede leer, cambios que ya no encajan o los de un programa que
+  sigue en marcha. `convert_project` en el mismo lugar los escribe en los archivos; se rechaza mientras una parte
+  del diario no se pueda leer. Cuando los archivos cambiaron entretanto (un git pull) y tienen otro valor de una propiedad
   que el diario también cambió, el proyecto conserva el valor de los archivos: `open_project`
   cuenta estos conflictos en `replay_conflicts`, la herramienta `replay_conflicts` los lista
   por objeto y propiedad con ambos valores, y `take_replayed --take 0,2` toma los valores del

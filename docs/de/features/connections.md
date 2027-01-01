@@ -144,6 +144,34 @@ verwendet werden, stehen nicht zur Verfügung. Die Kabelbeschriftung (zum Beispi
 `4x1.5`) beschreibt das eingetragene Kabel,
 nicht die Zahl der Kreuzungen.
 
+Eine ausgewählte Kabeldefinitionslinie hat an jedem Ende einen Griff. Mit ihm wird die
+Linie länger oder kürzer gezogen, zum Beispiel über eine für PE ergänzte Leitung: Die dann
+gekreuzten Leitungen erhalten freie Adern des Kabels wie beim Zeichnen der Linie, im selben
+Rückgängig-Schritt. Nicht mehr gekreuzte Leitungen behalten Kabel und Ader. Die Texte an
+der Linie werden für sich gezogen, solange sie ausgewählt ist, und im Textmodus;
+*Textposition zurücksetzen* bringt sie an das Ende der Linie zurück.
+
+Eine Linie, die den Schirm ihres Kabels zeigt, hat einen dritten Griff in der Mitte des
+Schirms: Mit ihm wird der Schirm allein verschoben, zum Beispiel entlang der Leitungen an
+anderen Beschriftungen vorbei. *Schirmposition zurücksetzen* bringt ihn in die Mitte der
+Linie zurück.
+
+Um einen Schirm anzuschließen, zum Beispiel an die Klemme `-X1:PE`, wird an jedem Ende, an
+dem er aufgelegt ist, das Symbol *Kabelschirm* (Kategorie Black Boxes) platziert, in seinen
+Eigenschaften das Kabel und sein Schirm gewählt und sein Anschlusspunkt verdrahtet. Die
+Verbindungsliste zeigt dann `-W1:SH` nach `-X1:PE`; der Schirm belegt keine Ader und ist kein
+Betriebsmittel. Alle Symbole eines Schirms haben dasselbe Potential. Das Symbol bleibt bei
+seinem Schirm, wenn das Kabel umbenannt wird; eine Kopie hat den Schirm des kopierten Kabels
+oder keinen, wenn das Kabel nicht mitkopiert wird. Die Prüfung meldet ein Symbol ohne Kabel
+oder mit einem Schirm, den es nicht mehr gibt, und einen Schirm, der an anderen Enden
+gezeichnet ist, als für das Kabel eingestellt.
+
+Die Eigenschaften der Linie stehen in der Reihenfolge Daten, Artikel und Darstellung: die
+Daten ihres Kabels mit Funktionstext und Beschreibung, der Artikel des Kabels, gewählt wie
+in *Verbindungen › Kabel*, mit Hersteller, Typnummer und Beschreibung, und die an der Linie
+angezeigten Eigenschaften des Kabels und seines Artikels. Das sind Kennzeichen, Typ und
+Adern mit Querschnitt, bis andere gewählt werden; eine ohne Wert belegt keine Zeile.
+
 Gibt es zu wenige freie Adern oder hat eine gekreuzte Leitung bereits eine
 widersprechende Zuordnung, wird **keine der anstehenden Leitungen zugeordnet**. Die Linie
 bleibt mit einer Prüfwarnung und einem Korrekturhinweis in ihren Eigenschaften im
@@ -171,6 +199,14 @@ einem optionalen `cable` für eine reine Lesevorschau. `apply_cable_definition` 
 `add_cable_definition` behält seine bisherigen Antwortfelder und ergänzt `assignment`,
 einschließlich Zählwerten, freier Adern, Konflikten und geordneter
 Leitungs-/Ader-Kandidaten.
+`update_cable_definition` nimmt `page` und die `id` der Definition mit neuen `points`, der
+Liste `shown` von Eigenschaftsschlüsseln oder beidem. `move_text` und `reset_text` mit dem
+Feld `cable_definition` verschieben die Texte der Linie; `apply_cable_part` setzt den
+Artikel des Kabels, `set_properties` seinen Funktionstext (`cable.function_text`).
+Mit `shield`, `shield_dx` und `shield_dy` zeichnet `update_cable_definition` den Schirm und
+setzt seinen Abstand von der Mitte der Linie in mm.
+`set_shield_point` (`id` des Symbols, `cable`, optional `shield`) bindet ein Symbol *Kabelschirm*;
+`place_symbol` mit `cable_shield` und dem Kabel als `tag` platziert es gebunden.
 
 Ein Verbindungsdefinitionspunkt auf einer Leitung legt
 Nummer, Farbe und Querschnitt der ganzen Verbindung und die Ader seiner Leitung fest; eine
@@ -371,6 +407,18 @@ erhält ein Schema *Format* mit Platzhaltern (`{page}`, `{column}`, `{row}`,
 Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine Nummer
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
+
+Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
+ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von
+`=A1.P2`). *Nur Kennzeichen mit Fragezeichen* nummeriert die Betriebsmittel, die später nummeriert werden
+sollen (`-K1?`), und lässt alle anderen. *Ein Zähler für verschiedene Kennbuchstaben* zählt die
+Betriebsmittel einer Struktur gemeinsam: `-K1`, `-K1?`, `-KT1` und `-KA1` werden zu `-K1`, `-K2`, `-KT3`
+und `-KA4`; ohne ihn zählt jeder Buchstabe für sich. Ein Kennzeichen in der Liste lässt sich berichtigen,
+bevor die Betriebsmittel nummeriert werden; die übrigen Betriebsmittel werden wie ohne es gezählt, und
+*Berichtigte Kennzeichen verwerfen* nimmt wieder die Nummern. Ein Kennzeichen, das dann auch ein anderes
+Betriebsmittel hat oder das keines sein kann, ist rot mit dem Grund, und nichts wird nummeriert, bis
+keines mehr übrig ist. `renumber_devices` nimmt `devices`, `structure`, `only_open`, `group` und `tags`;
+mit `dry_run` listet es die neuen Kennzeichen und die Konflikte auf.
 
 **Kennzeichen neuer Betriebsmittel**: *Betriebsmittel › Betriebsmittelkennzeichen…*
 legt fest, wie ein Betriebsmittel beim Platzieren sein Kennzeichen erhält.

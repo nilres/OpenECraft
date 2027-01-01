@@ -223,7 +223,7 @@ Public descriptions only; the exact content of each is **not confirmed**.
   (`crates/openecraft-model/src/model/standards.rs`) and for symbols: a placed key resolves through the project's
   list for symbols, the pinned standard first, and without a drawing in the list as without a list (`iec`, `nfpa`,
   `ch`, `general`), so a list of `nfpa` alone still finds every IEC symbol and the check `standards` names it. A
-  project's standard holds symbols of its own under `user:` keys or in place of shipped ones, and is asked before the
+  project's standard holds symbols of its own under `user:` keys or in place of shipped ones (by the shipped key, or by the item number of the shipped symbol), and is asked before the
   shipped standard of its name (`SymbolStandards::own_standard`); their definitions are kept with the list until it
   or a symbol changes. One with other connection points than the symbol it replaces, or the same ones in another order
   (a placed symbol keeps its designations by their order), is refused

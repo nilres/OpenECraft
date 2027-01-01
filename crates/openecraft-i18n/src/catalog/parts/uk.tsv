@@ -99,6 +99,7 @@ Compressors	Компресори
 Condensate drain	Конденсатовідвідник
 Connect to a parts server	Підключитися до сервера виробів
 Connection splicer / line connector	Розгалужувач / з’єднувач ліній
+Connections of the EPLAN macro missing in its symbols: {}	Підключення макросу EPLAN, яких бракує в його символах: {}
 Contact block	Контактний блок
 Contact insert	Контактна вставка
 Contactors	Контактори
@@ -413,6 +414,7 @@ Rail standoff	Дистанційна стійка шини
 Rails	Рейки
 Reactor	Реактор
 Read only: sign in with a user who may change parts of this manufacturer	Лише читання: увійдіть як користувач, якому дозволено змінювати вироби цього виробника
+Read only: sign in with a user who may change the catalogs of every manufacturer	Лише читання: увійдіть як користувач, який може змінювати каталоги всіх виробників
 Read parts	Читати вироби
 Reader	Читач
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Читачі зберігають вибране, виробники ведуть вироби й каталоги свого виробника, редактори – усі вироби, адміністратори – також користувачів.
@@ -524,6 +526,7 @@ Switch NO	Вимикач, замикальний
 Switching jumper	Комутаційна перемичка
 Switching lock	Блокування перемикання
 Swivel drives	Поворотні приводи
+Symbols of the EPLAN macro without connections that are not drawn: {}	Символи макросу EPLAN без підключень, які не малюються: {}
 System monitoring	Моніторинг системи
 Temperature sensors	Датчики температури
 Terminal label	Маркування клеми
@@ -583,6 +586,7 @@ The upload is finished	Передавання завершено
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Користувачі з роллю, виробником, групами та останнім входом, без паролів.
 Thermometers	Термометри
 Thermostat valves	Термостатичні клапани
+This server is of an older version and uses the built-in manufacturers.	Цей сервер має старішу версію і використовує вбудованих виробників.
 This user name cannot be used	Це ім’я користувача не можна використати
 This user name is taken	Це ім’я користувача зайняте
 Three-phase motor	Трифазний двигун
@@ -651,6 +655,7 @@ access denied – check the personal access token	доступ забороне�
 by file name	за назвою файлу
 changed, not saved	змінено, не збережено
 connection failed: {}	помилка підключення: {}
+connection points without designation: {}	точки підключення без позначення: {}
 directory:group	каталог:група
 from the name	з назви
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// або ldaps://, з портом, якщо він не звичайний
@@ -667,7 +672,6 @@ unchanged if empty	без змін, якщо порожньо
 unexpected answer: {}	неочікувана відповідь: {}
 you	ви
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	У символах макросу EPLAN бракує підключень: {}
 {} has no checksum in SHA256SUMS	Для {} немає контрольної суми в SHA256SUMS
 {} parts in {} catalogs, revision {}	Виробів: {}, каталогів: {}, ревізія {}
 {} parts, {} catalogs, {}	Виробів: {}, каталогів: {}, {}

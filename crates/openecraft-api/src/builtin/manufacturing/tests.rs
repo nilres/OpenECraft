@@ -170,6 +170,7 @@ fn the_manufacturing_commands_make_typed_steps_that_undo() {
     let mut c = Chain::new(demo_project());
     c.step("set_cnc_machine", json!({ "id": "my_mill", "dialect": "heidenhain", "tools": "D4.2 T1; D3.3 T2; M5 T3; M4 T4; F8 T5" }));
     c.step("machining_strategy", json!({ "face": "door", "machine": "punch_turret", "tap": false }));
+    c.step("nc_dxf_settings", json!({ "hole_layer": "DRILL_{diameter}", "hole_color": 30, "limit_diameter": 12, "thread_circle": "core" }));
     c.step("add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100, 200, 100", "bends": "90; 90", "end_holes": 9 }));
     c.step("copper_bar_rules", json!({ "stock_length": 300 }));
     let id = c.prj.layout.manufacturing.bars[0].id;
@@ -203,7 +204,7 @@ fn manufacturing_numbers_that_are_no_finite_number_are_refused() {
     let mut prj = demo_project();
     let id = run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100" })).unwrap()["id"].clone();
     let before = prj.clone();
-    for (bad, message) in [(json!({ "id": id, "x": 1e39, "y": 1 }), "x: 1e+39 is too large"), (json!({ "id": id, "x": 1, "y": -1e39 }), "y: -1e+39 is too large")] {
+    for (bad, message) in [(json!({ "id": id, "x": 1e39, "y": 1 }), "x: 1e+39 is too large (at most 10000000000)"), (json!({ "id": id, "x": 1, "y": -1e39 }), "y: -1e+39 is too large (at most 10000000000)")] {
         assert_eq!(run(&p, &mut prj, "place_copper_bar", bad).unwrap_err(), message);
     }
     for bad in ["D4.2 T1; Dinf T2", "DNaN T1"] {
@@ -346,4 +347,146 @@ fn the_cutting_list_is_kept_by_an_unrelated_edit_and_made_again_after_an_edit_of
     let (thicker, again) = ask(&prj);
     assert!(thicker.rows.iter().any(|r| r[0] == "30x10") && !thicker.rows.iter().any(|r| r[0] == "25x5"), "{:?}", thicker.rows);
     assert_eq!(again, ran + 2);
+}
+
+#[test]
+fn the_programs_of_one_face_and_of_the_bars_have_the_names_of_the_package() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = with_bars();
+    let twin = openecraft_core::panel::Enclosure { id: 9100, name: "+CAB/1".into(), ..prj.layout.enclosures[0].clone() };
+    prj.layout.enclosures[0].name = "+CAB_1".into();
+    prj.layout.enclosures.push(twin);
+    let mut names = std::collections::BTreeSet::new();
+    for enclosure in ["+CAB_1", "+CAB/1"] {
+        let package = run(&p, &mut prj, "manufacturing_handoff", json!({ "enclosure": enclosure, "dry_run": true })).unwrap();
+        let files: Vec<&Value> = package["programs"].as_array().unwrap().iter().map(|f| &f["file"]).collect();
+        for (command, args) in [("cnc_program", json!({ "enclosure": enclosure, "face": "plate" })), ("copper_bar_program", json!({ "enclosure": enclosure }))] {
+            let file = run(&p, &mut prj, command, args).unwrap()["file"].clone();
+            assert!(files.contains(&&file), "{file} is none of {files:?}");
+            assert!(names.insert(file.to_string()), "{file} twice");
+        }
+    }
+}
+
+/// The settings of the NC data are found again in every file made with them, and refused where no reader takes them.
+#[test]
+fn the_nc_data_is_exported_with_the_layers_of_the_settings() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let export = |prj: &Project, name: &str, args: Value| (p.exporter(name).unwrap().run)(prj, &an, &Args(args.as_object().unwrap())).map(|x| x.into_bytes());
+    let text = |prj: &Project, name: &str, args: Value| String::from_utf8(export(prj, name, args).unwrap()).unwrap();
+    let before = text(&prj, "nc_dxf", json!({}));
+    assert_eq!(before, openecraft_core::production::nc_dxf(&prj, 0, Face::Plate));
+    let shown = run(&p, &mut prj, "nc_dxf_settings", json!({})).unwrap();
+    assert_eq!((&shown["outline_layer"], &shown["hole_layer"], &shown["hole_color"], &shown["file_name"]), (&json!("{face}"), &json!("HOLE_D{diameter}"), &json!(5), &json!("{face}{enclosure}")));
+    assert!(prj.layout.manufacturing.nc_dxf.is_default());
+
+    run(&p, &mut prj, "nc_dxf_settings", json!({ "hole_layer": "DRILL", "hole_color": 30, "file_name": "{enclosure}-{face}" })).unwrap();
+    let dxf = text(&prj, "nc_dxf", json!({ "enclosure": "+CAB1", "face": "plate" }));
+    assert!(dxf.contains("0\nLAYER\n2\nDRILL\n70\n0\n62\n30\n") && !dxf.contains("HOLE_D"));
+    // The DWG says the same.
+    let dwg = openecraft_dwg::dwg::to_dxf(&export(&prj, "nc_dwg", json!({})).unwrap()).unwrap();
+    assert!(dwg.contains("\nDRILL\n") && !dwg.contains("HOLE_D"));
+    assert!(text(&prj, "nc_csv", json!({ "face": "door" })).starts_with("Enclosure;Face;"));
+    let files = openecraft_core::zip::read_zip(&export(&prj, "nc_zip", json!({})).unwrap()).unwrap();
+    assert!(files.iter().any(|f| f.0 == "_CAB1-plate.dxf" && f.1 == dxf.as_bytes()) && files.iter().any(|f| f.0 == "_CAB1-door.dxf"), "{:?}", files.iter().map(|f| &f.0).collect::<Vec<_>>());
+    for bad in [json!({ "files": "svg" }), json!({ "enclosure": "+CAB9" })] {
+        assert!(export(&prj, "nc_zip", bad).is_err());
+    }
+    assert!(export(&prj, "nc_dxf", json!({ "face": "lid" })).is_err());
+
+    let kept = prj.clone();
+    for bad in [json!({ "hole_color": 0 }), json!({ "hole_color": 256 }), json!({ "hole_layer": "" }), json!({ "hole_layer": "{size}" }), json!({ "thread_circle": "inner" }), json!({ "limit_diameter": -1 }), json!({ "file_name": "a/b" })] {
+        assert!(run(&p, &mut prj, "nc_dxf_settings", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    run(&p, &mut prj, "nc_dxf_settings", json!({ "reset": true })).unwrap();
+    assert_eq!(text(&prj, "nc_dxf", json!({})), before);
+}
+
+#[test]
+fn the_next_tool_and_the_exceptions_are_set_by_commands() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let s = run(&p, &mut prj, "machining_strategy", json!({ "next_tool": "bigger", "next_limit": 0.3 })).unwrap();
+    assert_eq!((&s["next_tool"], s["next_limit"].as_f64().unwrap() as f32), (&json!("bigger"), 0.3));
+    let m = run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "exceptions": "4.2 T6" })).unwrap();
+    assert_eq!(m["exceptions"], "4.2 T6");
+    // The plan names the M5 threads of the demo, drilled with 5 mm now.
+    let args = json!({ "enclosure": prj.layout.enclosures[0].name, "face": "plate" });
+    let plan = run(&p, &mut prj, "machining_plan", args).unwrap();
+    let named = plan["other_size"].as_array().unwrap();
+    assert!(!named.is_empty() && named.iter().all(|t| t.as_str().unwrap().ends_with("M5: Ø4.2 with D5")), "{named:?}");
+    let kept = prj.clone();
+    assert!(run(&p, &mut prj, "machining_strategy", json!({ "next_tool": "any" })).is_err());
+    // An end mill, a tool taken from its exception, and a kind of machine with other tools.
+    for bad in [json!({ "exceptions": "4.1 T31" }), json!({ "tools": "D5 T1" }), json!({ "kind": "punching" }), json!({ "kind": "busbar" })] {
+        let mut args = bad.clone();
+        args["id"] = "drill_mill_iso".into();
+        assert!(run(&p, &mut prj, "set_cnc_machine", args).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "exceptions": "" })).unwrap();
+    assert!(prj.layout.manufacturing.machines[0].exceptions.is_empty());
+}
+
+#[test]
+fn a_machine_writes_its_programs_by_its_template() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let program = |prj: &mut Project| run(&p, prj, "cnc_program", json!({ "enclosure": "+CAB1", "face": "plate" })).unwrap();
+    let report = |prj: &Project| (p.report("cnc_operations").unwrap().run)(prj, &Analysis::build(prj)).unwrap().rows;
+    let (iso, iso_report) = (program(&mut prj), report(&prj));
+    // Without a template of its own it starts with the ISO format.
+    let m = run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "dialect": "template" })).unwrap();
+    assert!(m["template"].as_str().unwrap().contains("[drill]"));
+    assert_eq!(program(&mut prj)["content"], iso["content"]);
+    assert_eq!(report(&prj), iso_report);
+    let kept = prj.clone();
+    for bad in [json!({ "template": "[drill]\n{nothing}" }), json!({ "template": "decimals = 3" }), json!({ "kind": "busbar" })] {
+        let mut args = bad.clone();
+        args["id"] = "drill_mill_iso".into();
+        assert!(run(&p, &mut prj, "set_cnc_machine", args).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    // What the template has no lines for is named and left to the hand.
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "template": "extension = mpf\n[drill]\nDRILL {tool} {x} {y}\n[manual]\n; {text}" })).unwrap();
+    let own = program(&mut prj);
+    assert!(own["file"].as_str().unwrap().ends_with(".mpf"));
+    assert!(own["by_kind"].get("tap").is_none() && own["by_kind"]["manual"].as_u64() > Some(0));
+    assert!(own["problems"].as_array().unwrap().iter().any(|t| t.as_str().unwrap().contains("[tap]")), "{}", own["problems"]);
+    assert!(own["content"].as_str().unwrap().contains("; MANUAL M"));
+    // A template broken in the file of the project: no program, the plan says why.
+    prj.layout.manufacturing.machines[0].template = "[drill]\nX{x}".into();
+    for command in ["cnc_program", "manufacturing_handoff"] {
+        let mut args = json!({ "enclosure": "+CAB1", "dry_run": true });
+        if command == "cnc_program" {
+            args = json!({ "enclosure": "+CAB1", "face": "plate" });
+        }
+        assert!(run(&p, &mut prj, command, args).unwrap_err().contains("[drill]"), "{command}");
+    }
+    let plan = run(&p, &mut prj, "machining_plan", json!({ "enclosure": "+CAB1", "face": "plate" })).unwrap();
+    assert!(plan["by_kind"].get("drill").is_none() && plan["problems"].to_string().contains("[drill]"), "{plan}");
+}
+
+#[test]
+fn holding_tabs_are_set_by_the_strategy_and_counted_in_the_plan() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let enclosure = prj.layout.enclosures[0].name.clone();
+    run(&p, &mut prj, "place_cutout", json!({ "enclosure": enclosure, "x": 400, "y": 700, "width": 150, "height": 120 })).unwrap();
+    let tabs = |prj: &mut Project| run(&p, prj, "machining_plan", json!({ "enclosure": enclosure, "face": "plate" })).unwrap()["tabs"].as_u64().unwrap();
+    assert_eq!(tabs(&mut prj), 0);
+    let s = run(&p, &mut prj, "machining_strategy", json!({ "tab_width": 2, "one_tab_from": 60 })).unwrap();
+    assert_eq!((s["tab_width"].as_f64(), s["one_tab_from"].as_f64(), s["two_tabs_from"].as_f64()), (Some(2.0), Some(60.0), Some(250.0)));
+    assert_eq!(tabs(&mut prj), 4);
+    let kept = prj.clone();
+    // Negative, too thin to hold anything, too wide, and lengths that fall.
+    for bad in [json!({ "tab_width": -1 }), json!({ "tab_width": 0.1 }), json!({ "tab_width": 30 }), json!({ "two_tabs_from": 50 })] {
+        assert!(run(&p, &mut prj, "machining_strategy", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    run(&p, &mut prj, "machining_strategy", json!({ "tab_width": 0 })).unwrap();
+    assert_eq!(tabs(&mut prj), 0);
 }

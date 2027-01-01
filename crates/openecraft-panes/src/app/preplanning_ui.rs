@@ -4,6 +4,7 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
+use openecraft_ui::table::{Column, Table};
 use super::typed_text::typed_text;
 use crate::session::Session;
 use egui::{Color32, RichText};
@@ -12,7 +13,7 @@ use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
 use openecraft_core::index::Index;
 use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_core::model::Project;
-use openecraft_core::preplanning::{self as pp, Preplanning, State};
+use openecraft_core::preplanning::{self as pp, Preplanning, SegmentTemplate, State};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 
@@ -49,6 +50,8 @@ pub struct PreplanningOut {
 pub enum Action {
     /// Adds a segment below the segment (id; `None`: at the top level).
     AddSegment(Option<u64>),
+    /// Adds a segment below the segment (id) from the template (name), with its values and devices.
+    AddFromTemplate(u64, String),
     /// Removes the segment with everything below it.
     RemoveSegment(u64),
     /// Adds a planned device to the segment.
@@ -221,7 +224,11 @@ fn edit<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) ->
 /// Does what the user asked for in the pane and shows its message or why it was refused.
 pub fn preplanning_action(session: &mut Session, plugins: &Plugins, st: &mut PreplanningUi, macros: &MacroLibrary, action: Action) {
     let done = match action {
-        Action::AddSegment(parent) => add_segment(session, plugins, parent).map(|id| {
+        Action::AddSegment(parent) => add_segment(session, plugins, parent, None).map(|id| {
+            st.selected = Some(id);
+            String::new()
+        }),
+        Action::AddFromTemplate(parent, template) => add_segment(session, plugins, Some(parent), Some(&template)).map(|id| {
             st.selected = Some(id);
             String::new()
         }),
@@ -261,12 +268,16 @@ fn insert_macro(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary, pa
     super::plugins_ui::run_named(session, plugins, "insert_macro", json!({ "segment": path, "macro": text }))
 }
 
-/// Adds a segment below `parent` (`None`: at the top level) with the first free name; gives its id.
-fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>) -> Result<u64, String> {
+/// Adds a segment below `parent` (`None`: at the top level) with the first free name, from a `template` if one is
+/// named; gives its id.
+fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>, template: Option<&str>) -> Result<u64, String> {
     let prj = &session.prj;
     let mut args = json!({});
     if let Some(p) = parent {
         args["parent"] = path_of(prj, p)?.into();
+    }
+    if let Some(t) = template {
+        args["template"] = t.into();
     }
     let parent = parent.unwrap_or(0);
     let taken = |n: &str| prj.preplanning.segments.iter().any(|s| s.parent == parent && s.name == n);
@@ -275,6 +286,69 @@ fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>) ->
     command(session, plugins, "add_segment", args)?;
     // The command refuses a name the parent has already: the new segment is the one of that name.
     session.prj.preplanning.segments.iter().find(|s| s.parent == parent && s.name == name).map(|s| s.id).ok_or_else(|| tr("Unknown segment").into())
+}
+
+/// The templates: applied to the segment `id`, made from it, and the values new segments take from the chosen one.
+fn template_card(id: u64, templates: &mut [SegmentTemplate], st: &mut PreplanningUi, edited: &mut Edited, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
+    let names: Vec<String> = templates.iter().map(|t| t.name.clone()).collect();
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Template"));
+            egui::ComboBox::from_id_salt("pp_template").selected_text(st.template.as_str()).show_ui(ui, |ui| {
+                for t in &names {
+                    ui.selectable_value(&mut st.template, t.clone(), t);
+                }
+            });
+            if ui.add_enabled(names.contains(&st.template), egui::Button::new(tr("Apply"))).clicked() {
+                actions.push(Action::ApplyTemplate(id, st.template.clone()));
+            }
+            let add = ui.add_enabled(names.contains(&st.template), egui::Button::new(tr("New sub-segment from template")));
+            if add.on_hover_text(tr("Adds a segment below this one with the preset values and the devices of the template")).clicked() {
+                actions.push(Action::AddFromTemplate(id, st.template.clone()));
+            }
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.template, 120.0).hint_text(tr("name")));
+            if ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked() {
+                actions.push(Action::SaveTemplate(id, st.template.clone()));
+            }
+        });
+        if let Some(t) = templates.iter_mut().find(|t| t.name == st.template) {
+            template_presets(t, edited, ui);
+        }
+    });
+}
+
+/// The values new segments made from the template start with.
+fn template_presets(t: &mut SegmentTemplate, edited: &mut Edited, ui: &mut egui::Ui) {
+    ui.weak(tr("Values of new segments made from this template"));
+    egui::Grid::new("pp_presets").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        for (key, title) in [("description", tr("Description")), ("function", tr("Function (=)")), ("location", tr("Location (+)"))] {
+            let norm = if key == "description" { trimmed } else { unsigned };
+            ui.label(title);
+            let now = t.presets.get(key).cloned().unwrap_or_default();
+            if let Some(text) = edited.text(typed_text(ui, ("pp_preset", &t.name, key), &now, norm, "", 200.0)) {
+                preset(t, key, norm(&text));
+            }
+            ui.end_row();
+        }
+        ui.label(tr("Level of detail"));
+        let mut level: u32 = t.presets.get("level").and_then(|l| l.parse().ok()).unwrap_or_default();
+        let r = ui.add(egui::DragValue::new(&mut level).range(0..=99).clamp_existing_to_range(false));
+        edited.widget(&r, false);
+        edited.done |= r.drag_stopped();
+        if r.changed() {
+            preset(t, "level", if level == 0 { String::new() } else { level.to_string() });
+        }
+        ui.end_row();
+    });
+}
+
+/// Sets the preset `key` of a template; an empty value is none.
+fn preset(t: &mut SegmentTemplate, key: &str, value: String) {
+    if value.is_empty() {
+        t.presets.remove(key);
+    } else {
+        t.presets.insert(key.into(), value);
+    }
 }
 
 /// Generates the pages of the segment `root` (`None`: of all segments) as one undo step; gives the message.
@@ -335,6 +409,7 @@ fn unsigned(t: &str) -> String {
 }
 
 /// Draws the selected segment into `pre`, the pre-planning as edited; buttons add to `actions`.
+#[allow(clippy::too_many_lines)]
 pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &MacroLibrary, pre: &mut Preplanning, edited: &mut Edited, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
     let Some(id) = st.selected.filter(|id| pp::segment(&session.prj, *id).is_some()) else {
         ui.weak(tr("Select a segment."));
@@ -357,7 +432,6 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &Macr
         })
         .unwrap_or_default();
     let (inh_f, inh_l) = pp::structure(prj, id);
-    let templates: Vec<String> = prj.preplanning.templates.iter().map(|t| t.name.clone()).collect();
     let editable = exact(prj, id);
     // Outside of what is greyed out, so the reason stays legible.
     if let Err(e) = &editable {
@@ -398,21 +472,95 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &Macr
         });
         ui.add_space(6.0);
         openecraft_ui::ui_kit::card(ui, |ui| {
-            egui::ScrollArea::horizontal().id_salt("pp_devices").auto_shrink([false, true]).show(ui, |ui| {
-                egui::Grid::new("pp_dev").striped(true).num_columns(11).spacing([6.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Planning object"), tr("Level of detail"), tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Macro"), tr("State"), ""] {
-                        ui.label(RichText::new(h).strong());
+            let cols = [
+                Column::new("object", tr("Planning object")),
+                Column::new("level", tr("Level of detail")),
+                Column::new("tag", tr("Tag")),
+                Column::new("kind", tr("Kind")),
+                Column::new("description", tr("Description")),
+                Column::new("power", tr("kW")),
+                Column::new("voltage", tr("Voltage")),
+                Column::new("part", tr("Part")),
+                Column::new("macro", tr("Macro")),
+                Column::new("state", tr("State")),
+                Column::new("actions", "").fixed(32.0),
+            ];
+            let mut table = Table::new(ui, ("pp_dev", id), &cols).max_height(280.0);
+            let levels: Vec<String> = s.devices.iter().map(|d| d.level.to_string()).collect();
+            let powers: Vec<String> = s.devices.iter().map(|d| if d.power.is_finite() { format!("{:.2}", d.power) } else { "0".to_string() }).collect();
+            let states: Vec<&str> = (0..s.devices.len()).map(|i| tags.get(i).map_or("", |(_, st)| st.title())).collect();
+            if table.fit_all_requested() {
+                table.fit_all_content(ui, |col| -> Vec<&str> {
+                    match col {
+                        0 => s.devices.iter().take(500).map(|d| pp::kind_title(d.object)).collect(),
+                        1 => levels.iter().take(500).map(String::as_str).collect(),
+                        2 => s.devices.iter().take(500).map(|d| d.tag.as_str()).collect(),
+                        3 => s.devices.iter().take(500).map(|d| d.kind.as_str()).collect(),
+                        4 => s.devices.iter().take(500).map(|d| d.description.as_str()).collect(),
+                        5 => powers.iter().take(500).map(String::as_str).collect(),
+                        6 => s.devices.iter().take(500).map(|d| d.voltage.as_str()).collect(),
+                        7 => s.devices.iter().take(500).map(|d| d.part.as_str()).collect(),
+                        8 => s.devices.iter().take(500).map(|d| d.macro_name.as_str()).collect(),
+                        9 => states.iter().take(500).copied().collect(),
+                        _ => Vec::new(),
                     }
-                    ui.end_row();
-                    for (i, d) in s.devices.iter_mut().enumerate() {
-                        let menu = row_menu::begin(ui, (id, row_menu::content(d)));
-                        ui.label(pp::kind_title(d.object));
-                        ui.label(d.level.to_string());
-                        for (key, field, width) in [("tag", &mut d.tag, 60.0), ("kind", &mut d.kind, 70.0), ("description", &mut d.description, 120.0)] {
-                            if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width)) {
-                                *field = trimmed(&t);
-                            }
+                });
+            } else if let Some(col) = table.auto_size_column() {
+                match col {
+                    0 => table.fit_content(ui, col, s.devices.iter().map(|d| pp::kind_title(d.object))),
+                    1 => table.fit_content(ui, col, levels.iter().map(String::as_str)),
+                    2 => table.fit_content(ui, col, s.devices.iter().map(|d| d.tag.as_str())),
+                    3 => table.fit_content(ui, col, s.devices.iter().map(|d| d.kind.as_str())),
+                    4 => table.fit_content(ui, col, s.devices.iter().map(|d| d.description.as_str())),
+                    5 => table.fit_content(ui, col, powers.iter().map(String::as_str)),
+                    6 => table.fit_content(ui, col, s.devices.iter().map(|d| d.voltage.as_str())),
+                    7 => table.fit_content(ui, col, s.devices.iter().map(|d| d.part.as_str())),
+                    8 => table.fit_content(ui, col, s.devices.iter().map(|d| d.macro_name.as_str())),
+                    9 => table.fit_content(ui, col, states.iter().copied()),
+                    _ => {}
+                }
+            }
+            let mut order: Vec<usize> = (0..s.devices.len()).collect();
+            if let Some(sort) = table.sort() {
+                order.sort_by(|&a, &b| {
+                    let cell = |i: usize| match sort.column {
+                        0 => pp::kind_title(s.devices[i].object),
+                        1 => levels[i].as_str(),
+                        2 => s.devices[i].tag.as_str(),
+                        3 => s.devices[i].kind.as_str(),
+                        4 => s.devices[i].description.as_str(),
+                        5 => powers[i].as_str(),
+                        6 => s.devices[i].voltage.as_str(),
+                        7 => s.devices[i].part.as_str(),
+                        8 => s.devices[i].macro_name.as_str(),
+                        9 => states[i],
+                        _ => "",
+                    };
+                    sort.compare(cell(a), cell(b))
+                });
+            }
+            table.hold_order(ui, &mut order);
+            table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
+                let i = order[row.index()];
+                let d = &mut s.devices[i];
+                let menu = row_menu::begin(row_ui, (id, row_menu::content(d)));
+                row.col(|ui| {
+                    let txt = pp::kind_title(d.object);
+                    ui.add(egui::Label::new(txt).truncate()).on_hover_text(txt);
+                });
+                row.col(|ui| {
+                    ui.label(&levels[i]);
+                });
+                for (key, field) in [("tag", &mut d.tag), ("kind", &mut d.kind), ("description", &mut d.description)] {
+                    row.col(|ui| {
+                        let w = ui.available_width().max(40.0);
+                        if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", w)) {
+                            *field = trimmed(&t);
                         }
+                    });
+                }
+                row.col(|ui| {
+                    ui.push_id(i, |ui| {
                         // A power that is no number shows as 0 and is kept until the user sets one.
                         let mut power = if d.power.is_finite() { d.power } else { 0.0 };
                         let r = ui.add(egui::DragValue::new(&mut power).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false));
@@ -420,51 +568,43 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &Macr
                             d.power = power;
                         }
                         edited.widget(&r, false);
-                        for (key, field, width) in [("voltage", &mut d.voltage, 55.0), ("part", &mut d.part, 90.0)] {
-                            if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", width)) {
-                                *field = trimmed(&t);
-                            }
+                    });
+                });
+                for (key, field) in [("voltage", &mut d.voltage), ("part", &mut d.part)] {
+                    row.col(|ui| {
+                        let w = ui.available_width().max(40.0);
+                        if let Some(t) = edited.text(typed_text(ui, ("pp_device", id, i, key), field, trimmed, "", w)) {
+                            *field = trimmed(&t);
                         }
-                        egui::ComboBox::from_id_salt(("pp_macro", id, i)).width(110.0).selected_text(d.macro_name.as_str()).show_ui(ui, |ui| {
-                            edited.widget(&ui.selectable_value(&mut d.macro_name, String::new(), "–"), true);
-                            for m in &page_macros {
-                                edited.widget(&ui.selectable_value(&mut d.macro_name, m.clone(), m), true);
-                            }
-                        });
-                        match tags.get(i) {
-                            Some((t, st)) => ui.label(RichText::new(st.title()).color(state_color(*st))).on_hover_text(t),
-                            None => ui.label(""),
-                        };
-                        if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                            actions.push(Action::RemoveDevice(id, i));
+                    });
+                }
+                row.col(|ui| {
+                    let w = ui.available_width().max(40.0);
+                    egui::ComboBox::from_id_salt(("pp_macro", id, i)).width(w).selected_text(d.macro_name.as_str()).show_ui(ui, |ui| {
+                        edited.widget(&ui.selectable_value(&mut d.macro_name, String::new(), "–"), true);
+                        for m in &page_macros {
+                            edited.widget(&ui.selectable_value(&mut d.macro_name, m.clone(), m), true);
                         }
-                        ui.end_row();
-                        menu.end(ui);
+                    });
+                });
+                row.col(|ui| {
+                    if let Some((t, st)) = tags.get(i) {
+                        ui.add(egui::Label::new(RichText::new(st.title()).color(state_color(*st))).truncate()).on_hover_text(t);
                     }
                 });
+                row.col(|ui| {
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                        actions.push(Action::RemoveDevice(id, i));
+                    }
+                });
+                menu.end_at(row_ui, &[row.response().rect]);
             });
             if icons::text_button(ui, Icon::Plus, tr("Device")).clicked() {
                 actions.push(Action::AddDevice(id));
             }
         });
         ui.add_space(6.0);
-        openecraft_ui::ui_kit::card(ui, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                ui.label(tr("Template"));
-                egui::ComboBox::from_id_salt("pp_template").selected_text(st.template.as_str()).show_ui(ui, |ui| {
-                    for t in &templates {
-                        ui.selectable_value(&mut st.template, t.clone(), t);
-                    }
-                });
-                if ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("Apply"))).clicked() {
-                    actions.push(Action::ApplyTemplate(id, st.template.clone()));
-                }
-                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.template, 120.0).hint_text(tr("name")));
-                if ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked() {
-                    actions.push(Action::SaveTemplate(id, st.template.clone()));
-                }
-            });
-        });
+        template_card(id, &mut pre.templates, st, edited, actions, ui);
         // The macros with a pre-planning representation (roadmap 4.2).
         let planned: Vec<&str> = available.iter().filter(|m| m.representation_keys().contains(&macros::PREPLANNING)).map(|m| m.name.as_str()).collect();
         if !planned.is_empty() {

@@ -105,7 +105,7 @@ impl UnitGroup {
     }
 }
 
-/// A unit: `si = value * factor + offset` (the offset is only used by temperatures).
+/// A unit: `si = value * factor + offset` (the offset is only used by temperatures), but for the American wire gauge.
 #[derive(Debug, PartialEq)]
 pub struct Unit {
     pub group: UnitGroup,
@@ -125,11 +125,40 @@ impl Unit {
         tr(self.name)
     }
 
+    /// Whether its numbers are American wire gauges (ASTM B258): each is a diameter of 0.127 mm × 92^((36 - n) / 39),
+    /// with 0 for 1/0, -1 for 2/0 and so on.
+    fn gauge(&self) -> bool {
+        self.symbol == "AWG"
+    }
+
+    /// A number of this unit, as the caller has written it, with the unit: "1.5 kW", and "2/0 AWG" for the gauge -1.
+    pub fn written(&self, number: &str) -> String {
+        if self.gauge() {
+            match number.replace(',', ".").parse::<f64>() {
+                // No conductor at all has no gauge.
+                Ok(n) if n == f64::INFINITY => return "0 mm²".into(),
+                Ok(n) if n <= 0.0 && n.fract() == 0.0 => return format!("{}/0 AWG", 1.0 - n),
+                _ => {}
+            }
+        }
+        if self.display == "°" { format!("{number}°") } else { format!("{number} {}", self.display) }
+    }
+
     pub fn to_si(&self, value: f64) -> f64 {
+        if self.gauge() {
+            let d = 0.000127 * 92f64.powf((36.0 - value) / 39.0);
+            return std::f64::consts::FRAC_PI_4 * d * d;
+        }
         value * self.factor + self.offset
     }
 
     pub fn from_si(&self, si: f64) -> f64 {
+        if self.gauge() {
+            let d = (si / std::f64::consts::FRAC_PI_4).sqrt();
+            let n = 36.0 - 39.0 * (d / 0.000127).ln() / 92f64.ln();
+            // Tables round the area of a gauge to 0.01 mm² (2.08 mm² is 14 AWG).
+            return if (n - n.round()).abs() < 0.01 { n.round() } else { n };
+        }
         (si - self.offset) / self.factor
     }
 }
@@ -161,6 +190,9 @@ static UNITS: &[Unit] = &[
     u!(Area, "m2", tr_const!("Square metre"), 1.0, 0.0, &["m²"], "m²"),
     u!(Area, "cm2", tr_const!("Square centimetre"), 0.0001, 0.0, &["cm²"], "cm²"),
     u!(Area, "mm2", tr_const!("Square millimetre"), 1e-06, 0.0, &["mm²"], "mm²"),
+    u!(Area, "kcmil", tr_const!("Thousand circular mils"), 5.067074790974977e-07, 0.0, &["MCM", "mcm"]),
+    // By its gauge number, not by a factor: [`Unit::gauge`].
+    u!(Area, "AWG", tr_const!("American wire gauge"), 1.0, 0.0, &["awg"]),
     u!(Mass, "kg", tr_const!("Kilogram"), 1.0, 0.0, &[]),
     u!(Mass, "g", tr_const!("Gram"), 0.001, 0.0, &[]),
     u!(Mass, "t", tr_const!("Tonne"), 1000.0, 0.0, &[]),
@@ -233,6 +265,11 @@ fn parse_with(text: &str, group: UnitGroup, decimal_comma: bool) -> Result<f64, 
 
 fn parse_number(text: &str, group: UnitGroup, default: &Unit, decimal_comma: bool) -> Result<f64, UnitError> {
     let text = text.trim();
+    if group == UnitGroup::Area {
+        if let Some(si) = parse_gauge(text) {
+            return si;
+        }
+    }
     let in_number = |c: char| c.is_ascii_digit() || "+-.,".contains(c) || SPACES.contains(&c);
     let split = text.find(|c: char| !in_number(c)).unwrap_or(text.len());
     let (number, symbol) = (text[..split].trim(), text[split..].trim());
@@ -244,6 +281,25 @@ fn parse_number(text: &str, group: UnitGroup, default: &Unit, decimal_comma: boo
         group.unit(symbol).ok_or_else(|| UnitError::UnknownUnit(symbol.to_string()))?
     };
     Ok(unit.to_si(number))
+}
+
+/// The area of a gauge that is written otherwise than a number and its unit: "2/0 AWG", "00 AWG", "AWG 14", "#14 AWG".
+fn parse_gauge(text: &str) -> Option<Result<f64, UnitError>> {
+    let awg = ["AWG", "awg"];
+    let first = awg.iter().find_map(|a| text.strip_prefix(a));
+    let number = first.or_else(|| awg.iter().find_map(|a| text.strip_suffix(a)))?.trim();
+    let bare = number.trim_start_matches('#');
+    let aught = match bare.strip_suffix("/0") {
+        Some(n) => Some(n.parse::<u8>().ok().filter(|n| *n > 0)),
+        None => (bare.len() > 1 && bare.bytes().all(|b| b == b'0')).then(|| u8::try_from(bare.len()).ok()),
+    };
+    let gauge = match aught {
+        Some(n) => n.map(|n| 1.0 - f64::from(n)),
+        None if first.is_some() || bare != number => bare.parse().ok().filter(|n: &f64| n.is_finite()),
+        None => return None,
+    };
+    let unit = UnitGroup::Area.unit("AWG")?;
+    Some(gauge.map(|n| unit.to_si(n)).ok_or_else(|| UnitError::NoNumber(text.to_string())))
 }
 
 /// A separator that occurs more than once groups thousands, and so does the first of
@@ -342,12 +398,7 @@ fn spaced(number: &str) -> Option<f64> {
 /// Shows an SI value in `unit` with a fixed number of decimals and the decimal
 /// separator of the language ("1.50 kW", "20,0 °C").
 pub fn format(si: f64, unit: &Unit, decimals: usize) -> String {
-    let value = decimal(unit.from_si(si), decimals);
-    if unit.display == "°" {
-        format!("{value}°")
-    } else {
-        format!("{value} {}", unit.display)
-    }
+    unit.written(&decimal(unit.from_si(si), decimals))
 }
 
 /// Converts a value between two units of the same group; `None` for different groups.
@@ -355,8 +406,9 @@ pub fn convert(value: f64, from: &Unit, to: &Unit) -> Option<f64> {
     (from.group == to.group).then(|| to.from_si(from.to_si(value)))
 }
 
-/// Rated current from a current text: the largest value given in A ("2.5 - 4 A" → 4,
-/// "9 A (AC-3)" → 9).
+/// Rated current from a current text, in A: the largest value given in A ("2.5 - 4 A" → 4,
+/// "9 A (AC-3)" → 9); without one that in mA or kA, where the text states nothing else
+/// ("800 mA" → 0.8, not "C16, 30 mA").
 pub fn parse_current(text: &str) -> Option<f32> {
     let chars: Vec<char> = text.chars().collect();
     let mut best: Option<f32> = None;
@@ -380,7 +432,36 @@ pub fn parse_current(text: &str) -> Option<f32> {
             i += 1;
         }
     }
-    best
+    best.or_else(|| current_range(text).map(|r| r.1)).or_else(|| scaled_current(text))
+}
+
+/// The one current a text states in mA or kA, in A. A second number may be the rated
+/// current, that in mA or kA a residual current or a breaking capacity; "1,500 mA" is a
+/// decimal in one language and a group of thousands in another: neither is read.
+fn scaled_current(text: &str) -> Option<f32> {
+    let text = text.trim();
+    let end = text.find("mA").or_else(|| text.find("kA"))? + 2;
+    let (value, rest) = text.split_at(end);
+    if !value.starts_with(|c: char| c.is_ascii_digit()) || rest.starts_with(char::is_alphabetic) || rest.contains(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    let read = |decimal_comma| parse_number(value, UnitGroup::Current, UnitGroup::Current.base(), decimal_comma).ok();
+    read(true).filter(|v| read(false) == Some(*v)).map(|v| v as f32)
+}
+
+/// The range a current text states, in A: two numbers, the second one higher, and the unit
+/// (`2.5 - 4 A`, `10...16 A`, `10 to 16 A`, `10 A - 16 A`, `400 - 800 mA`). Nothing else is
+/// one, not `3 x 63 A`, not `63 A (IEC 60947-2)` and not `63 A - 10 kA`.
+pub fn current_range(text: &str) -> Option<(f32, f32)> {
+    let number = |t: &str| t.trim().replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0);
+    let (low, rest) = ["...", "..", "…", "-", "–", " to "].iter().find_map(|s| text.split_once(s))?;
+    let (high, unit) = rest.split_once('A')?;
+    let low = low.trim();
+    let (low, high) = match ["mA", "kA"].into_iter().find(|u| high.ends_with(&u[..1])) {
+        Some(u) => (scaled_current(&format!("{} {u}", low.strip_suffix(u).unwrap_or(low)))?, scaled_current(rest)?),
+        None => (number(low.strip_suffix('A').unwrap_or(low))?, number(high)?),
+    };
+    (low < high && !unit.starts_with(char::is_alphabetic)).then_some((low, high))
 }
 
 /// Checks a rated current (`part.current`) or voltage (`part.voltage`) typed for a part:
@@ -398,12 +479,19 @@ pub fn check_rating(key: &str, value: &str) -> Result<(), String> {
     }
 }
 
-/// Second voltage of a text: the output of "230 V AC / 24 V DC".
+/// The size of the second voltage of a text: the output of "230 V AC / 24 V DC".
 pub fn output_voltage(text: &str) -> Option<f32> {
-    text.split_once('/').and_then(|(_, b)| parse_voltage(b.trim()))
+    text.split_once('/').and_then(|(_, b)| voltage_size(b.trim()))
 }
 
-/// First voltage value of a text ("400 V AC" → 400, "230 V AC / 24 V DC" → 230).
+/// The size of the first voltage of a text, for ratings and calculations the polarity
+/// does not matter to ("-48 V DC" → 48).
+pub fn voltage_size(text: &str) -> Option<f32> {
+    parse_voltage(text).map(f32::abs)
+}
+
+/// First voltage value of a text with its sign ("400 V AC" → 400, "230 V AC / 24 V DC" →
+/// 230, "-48 V DC" → -48).
 pub fn parse_voltage(text: &str) -> Option<f32> {
     let start = text.find(|c: char| c.is_ascii_digit())?;
     let num: String = text[start..].chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect();
@@ -411,7 +499,10 @@ pub fn parse_voltage(text: &str) -> Option<f32> {
     if !rest.starts_with('V') {
         return None;
     }
-    num.replace(',', ".").parse().ok()
+    // Not the hyphen of "DC-24 V" and "DC - 24 V", nor the tolerance "+/-15 V".
+    let before = &text[..start];
+    let minus = before.trim_end().strip_suffix(['-', '\u{2212}']).is_some_and(|b| b.trim().is_empty() || (before == before.trim_end() && b.ends_with([' ', '('])));
+    num.replace(',', ".").parse().ok().map(|v: f32| if minus { -v } else { v })
 }
 
 #[cfg(test)]

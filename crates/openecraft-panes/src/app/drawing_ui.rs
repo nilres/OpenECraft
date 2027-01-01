@@ -5,7 +5,7 @@
 use super::plugins_ui::{move_args, run_named};
 use super::properties_panel::PropertiesState;
 use super::Message;
-use crate::editor::{Editor, Tool};
+use crate::editor::Editor;
 use crate::session::Session;
 use crate::style::Level;
 use openecraft_api::Plugins;
@@ -17,15 +17,17 @@ use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
-use openecraft_core::{cabledef, conndef, forms, properties, props, references, structure, translation};
+use openecraft_core::{conndef, forms, properties, props, references, structure, translation};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
+use openecraft_ui::table::{Column, Table};
 use super::attrs::{Attr, PlaceRows};
 use super::xref_ui::interruption_title;
 use egui::RichText;
 use std::collections::BTreeSet;
 
 mod attrs;
+mod cable_def;
 pub use attrs::layer_step;
 pub mod steps;
 use steps::{drawing_step, same, Done, Step};
@@ -90,9 +92,15 @@ pub fn interruption_direction(ui: &mut egui::Ui, prj: &Project, plugins: &Plugin
         chosen.map(|outgoing| if outgoing { "Outgoing" } else { "Incoming" })
     });
     row.response.on_hover_text(tr("In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing."));
-    let rows = syms.iter().map(|&i| (i, page.symbols[i].id)).collect();
+    let rows: Vec<(usize, u64)> = syms.iter().map(|&i| (i, page.symbols[i].id)).collect();
+    let sources = syms.iter().filter(|&&i| references::star_source(&page.symbols[i])).count();
+    let some = sources > 0 && sources < syms.len();
+    let mut source = sources == syms.len();
+    let star = ui.add_enabled(plugins.command("set_star_source").is_some(), egui::Checkbox::new(&mut source, tr("Star source")).indeterminate(some));
+    let star = star.on_hover_text(tr("All other points of this name refer to the source and the source to them, whatever the project sets below.")).changed();
     let mode = interruption_mode(ui, prj, plugins);
-    row.inner.map(|value| Step::InterruptionDirection(pi, rows, value.into())).or(mode)
+    let direction = row.inner.map(|value| Step::InterruptionDirection(pi, rows.clone(), value.into()));
+    direction.or_else(|| star.then_some(Step::StarSource(pi, rows, source))).or(mode)
 }
 
 /// What the interruption points of the project refer to, as in the cross reference settings, below their type, which only
@@ -271,6 +279,7 @@ pub fn shape_size_rows(ui: &mut egui::Ui, s: &Shape, scale: f32) {
 /// `origin` (the base point of the page), the straight segments between them with their
 /// length at the drawing scale `scale` and their angle, all typed; points of polylines,
 /// polygons and splines are inserted and removed. Nothing for a shape without points.
+#[allow(clippy::too_many_lines)]
 pub fn segment_table(ui: &mut egui::Ui, s: &mut Shape, origin: openecraft_core::geom::P, scale: f32) {
     use graphics::segments;
     let points = segments::points(s);
@@ -290,54 +299,155 @@ pub fn segment_table(ui: &mut egui::Ui, s: &mut Shape, origin: openecraft_core::
         if origin != openecraft_core::geom::P::default() {
             ui.weak(tr("Coordinates from the base point of the page"));
         }
-        egui::Grid::new("segment_points").num_columns(4).striped(true).show(ui, |ui| {
-            for h in [tr("Point"), tr("X (mm)"), tr("Y (mm)"), ""] {
-                ui.label(RichText::new(h).strong());
-            }
-            ui.end_row();
-            for (i, (role, q)) in points.iter().enumerate() {
-                ui.label(point_title(s, *role));
-                let (mut x, mut y) = (q.x - origin.x, q.y - origin.y);
-                let cx = ui.add(egui::DragValue::new(&mut x).speed(0.5).max_decimals(3)).changed();
-                let cy = ui.add(egui::DragValue::new(&mut y).speed(0.5).max_decimals(3)).changed();
-                if cx || cy {
-                    act = Some(Act::Point(i, openecraft_core::geom::p(x + origin.x, y + origin.y)));
+        let pt_cols = [
+            Column::new("point", tr("Point")),
+            Column::new("x", tr("X (mm)")),
+            Column::new("y", tr("Y (mm)")),
+            Column::new("actions", "").fixed(32.0),
+        ];
+        let mut pt_table = Table::new(ui, "segment_points", &pt_cols).max_height(200.0);
+        let pt_titles: Vec<String> = points.iter().map(|(role, _)| point_title(s, *role)).collect();
+        let pt_xs: Vec<String> = points.iter().map(|(_, q)| format!("{:.3}", q.x - origin.x)).collect();
+        let pt_ys: Vec<String> = points.iter().map(|(_, q)| format!("{:.3}", q.y - origin.y)).collect();
+        if pt_table.fit_all_requested() {
+            pt_table.fit_all_content(ui, |col| -> Vec<&str> {
+                match col {
+                    0 => pt_titles.iter().take(500).map(String::as_str).collect(),
+                    1 => pt_xs.iter().take(500).map(String::as_str).collect(),
+                    2 => pt_ys.iter().take(500).map(String::as_str).collect(),
+                    _ => Vec::new(),
                 }
+            });
+        } else if let Some(col) = pt_table.auto_size_column() {
+            match col {
+                0 => pt_table.fit_content(ui, col, pt_titles.iter().map(String::as_str)),
+                1 => pt_table.fit_content(ui, col, pt_xs.iter().map(String::as_str)),
+                2 => pt_table.fit_content(ui, col, pt_ys.iter().map(String::as_str)),
+                _ => {}
+            }
+        }
+        let mut pt_order: Vec<usize> = (0..points.len()).collect();
+        if let Some(sort) = pt_table.sort() {
+            pt_order.sort_by(|&a, &b| {
+                let cell = |i: usize| match sort.column {
+                    0 => pt_titles[i].as_str(),
+                    1 => pt_xs[i].as_str(),
+                    2 => pt_ys[i].as_str(),
+                    _ => "",
+                };
+                sort.compare(cell(a), cell(b))
+            });
+        }
+        pt_table.hold_order(ui, &mut pt_order);
+        pt_table.show(ui, pt_order.len(), |_, _| {}, |_, mut row| {
+            let i = pt_order[row.index()];
+            let (_, q) = points[i];
+            row.col(|ui| {
+                ui.add(egui::Label::new(&pt_titles[i]).truncate()).on_hover_text(&pt_titles[i]);
+            });
+            let (mut x, mut y) = (q.x - origin.x, q.y - origin.y);
+            let mut changed = false;
+            row.col(|ui| {
+                ui.push_id(i, |ui| {
+                    changed |= ui.add(egui::DragValue::new(&mut x).speed(0.5).max_decimals(3)).changed();
+                });
+            });
+            row.col(|ui| {
+                ui.push_id(i, |ui| {
+                    changed |= ui.add(egui::DragValue::new(&mut y).speed(0.5).max_decimals(3)).changed();
+                });
+            });
+            if changed {
+                act = Some(Act::Point(i, openecraft_core::geom::p(x + origin.x, y + origin.y)));
+            }
+            row.col(|ui| {
                 if free && ui.add_enabled_ui(segments::removable(s, i), |ui| icons::button(ui, Icon::Delete, tr("Removes the point"))).inner.clicked() {
                     act = Some(Act::Remove(i));
                 }
-                ui.end_row();
-            }
+            });
         });
         if segs.is_empty() {
             return;
         }
         ui.add_space(4.0);
-        egui::Grid::new("segment_lengths").num_columns(4).striped(true).show(ui, |ui| {
-            for h in [tr("Segment"), tr("Length"), tr("Angle"), ""] {
-                ui.label(RichText::new(h).strong());
-            }
-            ui.end_row();
-            for (i, g) in segs.iter().enumerate() {
-                let (from, to) = if s.kind == ShapeKind::Rect { (g.from, g.to) } else { (g.from + 1, g.to + 1) };
-                ui.label(format!("{from} – {to}"));
-                if g.editable {
-                    let (mut l, mut a) = (g.length * scale, g.angle);
-                    if ui.add(egui::DragValue::new(&mut l).range(0.0..=1_000_000.0).clamp_existing_to_range(false).speed(0.5 * scale).max_decimals(3).suffix(" mm")).changed() {
-                        act = Some(Act::Segment(i, Some(l / scale), None));
-                    }
-                    if ui.add(egui::DragValue::new(&mut a).range(0.0..=360.0).clamp_existing_to_range(false).speed(1.0).max_decimals(3).suffix(" °")).changed() {
-                        act = Some(Act::Segment(i, None, Some(a)));
-                    }
-                } else {
-                    ui.label(format!("{:.2} mm", g.length * scale));
-                    ui.label(format!("{:.2} °", g.angle));
+        let seg_cols = [
+            Column::new("segment", tr("Segment")),
+            Column::new("length", tr("Length")),
+            Column::new("angle", tr("Angle")),
+            Column::new("actions", "").fixed(32.0),
+        ];
+        let mut seg_table = Table::new(ui, "segment_lengths", &seg_cols).max_height(200.0);
+        let seg_names: Vec<String> = segs.iter().map(|g| {
+            let (from, to) = if s.kind == ShapeKind::Rect { (g.from, g.to) } else { (g.from + 1, g.to + 1) };
+            format!("{from} – {to}")
+        }).collect();
+        let seg_lens: Vec<String> = segs.iter().map(|g| format!("{:.2} mm", g.length * scale)).collect();
+        let seg_angs: Vec<String> = segs.iter().map(|g| format!("{:.2} °", g.angle)).collect();
+        if seg_table.fit_all_requested() {
+            seg_table.fit_all_content(ui, |col| -> Vec<&str> {
+                match col {
+                    0 => seg_names.iter().take(500).map(String::as_str).collect(),
+                    1 => seg_lens.iter().take(500).map(String::as_str).collect(),
+                    2 => seg_angs.iter().take(500).map(String::as_str).collect(),
+                    _ => Vec::new(),
                 }
+            });
+        } else if let Some(col) = seg_table.auto_size_column() {
+            match col {
+                0 => seg_table.fit_content(ui, col, seg_names.iter().map(String::as_str)),
+                1 => seg_table.fit_content(ui, col, seg_lens.iter().map(String::as_str)),
+                2 => seg_table.fit_content(ui, col, seg_angs.iter().map(String::as_str)),
+                _ => {}
+            }
+        }
+        let mut seg_order: Vec<usize> = (0..segs.len()).collect();
+        if let Some(sort) = seg_table.sort() {
+            seg_order.sort_by(|&a, &b| {
+                let cell = |i: usize| match sort.column {
+                    0 => seg_names[i].as_str(),
+                    1 => seg_lens[i].as_str(),
+                    2 => seg_angs[i].as_str(),
+                    _ => "",
+                };
+                sort.compare(cell(a), cell(b))
+            });
+        }
+        seg_table.hold_order(ui, &mut seg_order);
+        seg_table.show(ui, seg_order.len(), |_, _| {}, |_, mut row| {
+            let i = seg_order[row.index()];
+            let g = &segs[i];
+            row.col(|ui| {
+                ui.label(&seg_names[i]);
+            });
+            if g.editable {
+                let (mut l, mut a) = (g.length * scale, g.angle);
+                row.col(|ui| {
+                    ui.push_id(i, |ui| {
+                        if ui.add(egui::DragValue::new(&mut l).range(0.0..=1_000_000.0).clamp_existing_to_range(false).speed(0.5 * scale).max_decimals(3).suffix(" mm")).changed() {
+                            act = Some(Act::Segment(i, Some(l / scale), None));
+                        }
+                    });
+                });
+                row.col(|ui| {
+                    ui.push_id(i, |ui| {
+                        if ui.add(egui::DragValue::new(&mut a).range(0.0..=360.0).clamp_existing_to_range(false).speed(1.0).max_decimals(3).suffix(" °")).changed() {
+                            act = Some(Act::Segment(i, None, Some(a)));
+                        }
+                    });
+                });
+            } else {
+                row.col(|ui| {
+                    ui.label(&seg_lens[i]);
+                });
+                row.col(|ui| {
+                    ui.label(&seg_angs[i]);
+                });
+            }
+            row.col(|ui| {
                 if free && icons::button(ui, Icon::Plus, tr("Inserts a point in the middle of the segment")).clicked() {
                     act = Some(Act::Insert(i));
                 }
-                ui.end_row();
-            }
+            });
         });
     });
     match act {
@@ -447,7 +557,11 @@ pub fn valign_title(v: VAnchor) -> &'static str {
 /// alignment, wrapping, style, frame, hyperlink, layer and path function text. Gives the
 /// suggestion of the dictionaries chosen under the content, which `t` has taken.
 pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut TextItem) -> Option<translation::Suggestion> {
-    ui.label(RichText::new(if t.path_function { tr("Path function text") } else { tr("Text") }).strong());
+    let title = if t.rungs.is_some() { tr("Ladder rungs") } else if t.path_function { tr("Path function text") } else { tr("Text") };
+    ui.label(RichText::new(title).strong());
+    if let Some(rungs) = &mut t.rungs {
+        rung_rows(ui, rungs);
+    }
     let r = ui.add(egui::TextEdit::multiline(&mut t.text).desired_rows(3));
     let chosen = super::languages_ui::suggestion_popup(&r, prj, &t.text).map(|(text, chosen)| {
         t.text = text;
@@ -482,6 +596,23 @@ pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut Tex
     ui.checkbox(&mut t.path_function, tr("Path function text"))
         .on_hover_text(tr("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)"));
     chosen
+}
+
+/// The numbers of a placed ladder and the distance between them.
+fn rung_rows(ui: &mut egui::Ui, r: &mut frame::Rungs) {
+    egui::Grid::new("rungs").num_columns(2).show(ui, |ui| {
+        ui.label(tr("First rung"));
+        ui.add(egui::DragValue::new(&mut r.first).range(0..=99_999).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Number of rungs"));
+        ui.add(egui::DragValue::new(&mut r.count).range(1..=frame::Rungs::MOST).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Distance between rungs (mm)"));
+        ui.add(egui::DragValue::new(&mut r.distance).range(1.0..=500.0).clamp_existing_to_range(false).speed(0.5));
+        ui.end_row();
+    });
+    ui.checkbox(&mut r.page_prefix, tr("After the page (page 20: 2001)"));
+    ui.weak(tr("{rung} in the text is the number of the rung."));
 }
 
 /// What the context menu of a device in the navigator asks for.
@@ -536,6 +667,9 @@ pub fn dim_title(kind: DimKind) -> &'static str {
         DimKind::Aligned => tr("Aligned"),
         DimKind::Horizontal => tr("Horizontal"),
         DimKind::Vertical => tr("Vertical"),
+        DimKind::Radius => tr("Radius"),
+        DimKind::Diameter => tr("Diameter"),
+        DimKind::Angle => tr("Angle"),
     }
 }
 
@@ -833,18 +967,68 @@ fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Optio
         ui.weak(tr("Solid, dashed, dash-dot, dotted and dash-dot-dot are built in"));
         return (None, out);
     }
-    egui::Grid::new("line_types").num_columns(6).striped(true).show(ui, |ui| {
-        for h in [tr("Name"), tr("Pattern"), tr("Pattern length"), tr("Colour index"), tr("Projection"), ""] {
-            ui.label(RichText::new(h).strong());
+    let lt_cols = [
+        Column::new("name", tr("Name")),
+        Column::new("pattern", tr("Pattern")),
+        Column::new("length", tr("Pattern length")),
+        Column::new("color", tr("Colour index")),
+        Column::new("projection", tr("Projection")),
+        Column::new("actions", "").fixed(32.0),
+    ];
+    let mut lt_table = Table::new(ui, "line_types", &lt_cols).max_height(260.0);
+    let patterns: Vec<String> = rows.iter().map(|t| graphics::pattern_text(&t.pattern)).collect();
+    let lengths: Vec<String> = rows.iter().map(|t| format!("{:.1} mm", if t.length == 0.0 { t.own_length() } else { t.length })).collect();
+    let colors: Vec<String> = rows.iter().map(|t| t.color_index.to_string()).collect();
+    if lt_table.fit_all_requested() {
+        lt_table.fit_all_content(ui, |col| -> Vec<&str> {
+            match col {
+                0 => rows.iter().take(500).map(|t| t.name.as_str()).collect(),
+                1 => patterns.iter().take(500).map(String::as_str).collect(),
+                2 => lengths.iter().take(500).map(String::as_str).collect(),
+                3 => colors.iter().take(500).map(String::as_str).collect(),
+                4 => rows.iter().take(500).map(|t| projection_title(t.projection)).collect(),
+                _ => Vec::new(),
+            }
+        });
+    } else if let Some(col) = lt_table.auto_size_column() {
+        match col {
+            0 => lt_table.fit_content(ui, col, rows.iter().map(|t| t.name.as_str())),
+            1 => lt_table.fit_content(ui, col, patterns.iter().map(String::as_str)),
+            2 => lt_table.fit_content(ui, col, lengths.iter().map(String::as_str)),
+            3 => lt_table.fit_content(ui, col, colors.iter().map(String::as_str)),
+            4 => lt_table.fit_content(ui, col, rows.iter().map(|t| projection_title(t.projection))),
+            _ => {}
         }
-        ui.end_row();
-        for (i, t) in rows.iter_mut().enumerate() {
-            let menu = row_menu::begin(ui, ("line type", &t.name));
+    }
+    let mut lt_order: Vec<usize> = (0..rows.len()).collect();
+    if let Some(sort) = lt_table.sort() {
+        lt_order.sort_by(|&a, &b| {
+            let cell = |i: usize| match sort.column {
+                0 => rows[i].name.as_str(),
+                1 => patterns[i].as_str(),
+                2 => lengths[i].as_str(),
+                3 => colors[i].as_str(),
+                4 => projection_title(rows[i].projection),
+                _ => "",
+            };
+            sort.compare(cell(a), cell(b))
+        });
+    }
+    lt_table.hold_order(ui, &mut lt_order);
+    lt_table.show(ui, lt_order.len(), |_, _| {}, |row_ui, mut row| {
+        let i = lt_order[row.index()];
+        let t = &mut rows[i];
+        let menu = row_menu::begin(row_ui, ("line type", &t.name));
+        let mut renamed = None;
+        row.col(|ui| {
             // The name is edited in a scratch copy and renamed once on Enter or when the field is left.
             let buffer = ui.make_persistent_id(("line_type_name", &t.name));
-            let mut name = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| t.name.clone());
+            let typed = ui.data(|d| d.get_temp::<String>(buffer));
+            let pending = typed.is_some();
+            let mut name = typed.unwrap_or_else(|| t.name.clone());
             let problem = graphics::line_type_rename_problem(table, &t.name, &name);
-            let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut name, 110.0);
+            let w = ui.available_width().max(40.0);
+            let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut name, w);
             if problem.is_some() {
                 edit = edit.text_color(ui.visuals().error_fg_color);
             }
@@ -853,18 +1037,21 @@ fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Optio
                 Some(p) => r.on_hover_text(p),
                 None => r,
             };
-            let mut renamed = None;
-            if r.lost_focus() {
+            // Left, or scrolled out of the table while it was typed.
+            if r.lost_focus() || (pending && !r.has_focus()) {
                 ui.data_mut(|d| d.remove::<String>(buffer));
                 renamed = (name.trim() != t.name).then_some(name);
             } else if r.has_focus() {
                 ui.data_mut(|d| d.insert_temp(buffer, name));
             }
+        });
+        row.col(|ui| {
             // The pattern is edited as text and taken while it reads as numbers.
             let buffer = ui.make_persistent_id(("line_type_pattern", i));
             let mut text = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| graphics::pattern_text(&t.pattern));
             let parsed = graphics::parse_pattern(&text);
-            let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut text, 110.0);
+            let w = ui.available_width().max(40.0);
+            let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut text, w);
             if parsed.is_none() {
                 edit = edit.text_color(ui.visuals().error_fg_color);
             }
@@ -879,34 +1066,46 @@ fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Optio
             } else {
                 ui.data_mut(|d| d.remove::<String>(buffer));
             }
-            ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut t.length).range(0.0..=graphics::MAX_PATTERN).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
-                if t.length == 0.0 {
-                    ui.weak(tr_fmt!("{} mm", t.own_length()));
-                }
+        });
+        row.col(|ui| {
+            ui.push_id(i, |ui| {
+                ui.horizontal(|ui| {
+                    ui.add(egui::DragValue::new(&mut t.length).range(0.0..=graphics::MAX_PATTERN).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
+                    if t.length == 0.0 {
+                        ui.weak(tr_fmt!("{} mm", t.own_length()));
+                    }
+                });
             });
-            ui.horizontal(|ui| {
-                ui.add(egui::DragValue::new(&mut t.color_index).range(0..=255).clamp_existing_to_range(false)).on_hover_text(tr("AutoCAD colour index of the lines without a colour of their own; 0 = none"));
-                if t.color_index > 0 {
-                    let [r, g, b] = graphics::aci_rgb(t.color_index);
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(12.0, 12.0), egui::Sense::hover());
-                    ui.painter().rect_filled(rect, 2.0, egui::Color32::from_rgb(r, g, b));
-                }
+        });
+        row.col(|ui| {
+            ui.push_id(i, |ui| {
+                ui.horizontal(|ui| {
+                    ui.add(egui::DragValue::new(&mut t.color_index).range(0..=255).clamp_existing_to_range(false)).on_hover_text(tr("AutoCAD colour index of the lines without a colour of their own; 0 = none"));
+                    if t.color_index > 0 {
+                        let [r, g, b] = graphics::aci_rgb(t.color_index);
+                        let (rect, _) = ui.allocate_exact_size(egui::vec2(12.0, 12.0), egui::Sense::hover());
+                        ui.painter().rect_filled(rect, 2.0, egui::Color32::from_rgb(r, g, b));
+                    }
+                });
             });
-            egui::ComboBox::from_id_salt(("line_type_projection", i)).selected_text(projection_title(t.projection)).show_ui(ui, |ui| {
+        });
+        row.col(|ui| {
+            let w = ui.available_width().max(40.0);
+            egui::ComboBox::from_id_salt(("line_type_projection", i)).width(w).selected_text(projection_title(t.projection)).show_ui(ui, |ui| {
                 for p in graphics::Projection::ALL {
                     ui.selectable_value(&mut t.projection, p, projection_title(p));
                 }
             });
+        });
+        row.col(|ui| {
             if icons::button(ui, Icon::Delete, tr("Delete the line type; its shapes and layers keep the look older versions draw")).clicked() {
                 // The click also ends the editing of the name, which goes with the line type.
                 out.push(("remove_line_type", serde_json::json!({ "name": t.name })));
             } else if let Some(name) = renamed {
                 out.push(("rename_line_type", serde_json::json!({ "line_type": t.name, "name": name })));
             }
-            ui.end_row();
-            menu.end(ui);
-        }
+        });
+        menu.end_at(row_ui, &[row.response().rect]);
     });
     let edited = !same(&rows.as_slice(), &table);
     (edited.then_some(Step::OpenLineTypes(rows)), out)
@@ -1003,7 +1202,7 @@ impl PropertiesState<'_> {
         }
         if let Some(before) = pg.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id).cloned()) {
             ui.label(RichText::new(tr("Dimension")).strong());
-            ui.weak(format!("{} {:.2} mm", tr("Measured"), graphics::dim_length(&before).abs()));
+            ui.weak(format!("{} {:.2} {}", tr("Measured"), graphics::dim_length(&before).abs(), if before.kind == DimKind::Angle { "°" } else { "mm" }));
             self.object_cards(ui, pi, vec![Object::Dimension(Box::new(before))], &[], None);
             return true;
         }
@@ -1339,120 +1538,6 @@ impl PropertiesState<'_> {
         self.drawing_steps(steps);
     }
 
-    fn cable_def_properties(&mut self, ui: &mut egui::Ui, id: u64, cables: &[(String, Vec<String>)]) {
-        let pi = self.session.page;
-        ui.label(RichText::new(tr("Cable definition")).strong());
-        let Some(before) = self.session.prj.pages[pi].cable_defs.iter().find(|c| c.id == id).cloned() else { return };
-        let mut def = before.clone();
-        let crossed = cabledef::crossed_wires(&self.session.prj.pages[pi], def.a, def.b);
-        if let Some(cable) = self.session.prj.cable(&def.cable).map(|c| c.id) {
-            if ui.add_enabled(super::cable_rename::can_rename(self.plugins), egui::Button::new(tr("Rename cable…"))).clicked() { self.asked.rename_cable = Some(cable); }
-        }
-        let (mut picked, mut number_cores, mut assign) = (None, false, false);
-        // Picking a cable and numbering its cores assign the crossed wires too: they need the command.
-        let switched_off = self.plugins.command("apply_cable_definition").is_none();
-        let mut edits = Vec::new();
-        egui::Grid::new("cbdprops").num_columns(2).show(ui, |ui| {
-            ui.label(tr("Cable"));
-            ui.add_enabled_ui(!switched_off, |ui| {
-                egui::ComboBox::from_id_salt("cbdcable").selected_text(def.cable.clone()).show_ui(ui, |ui| {
-                    for (tag, _) in cables {
-                        if ui.selectable_label(def.cable == *tag, tag).clicked() && def.cable != *tag {
-                            picked = Some(tag.clone());
-                        }
-                    }
-                })
-                .response
-            })
-            .inner
-            .on_disabled_hover_text(tr("The plugin of this command is switched off"));
-            ui.end_row();
-            ui.label(tr("Shield"));
-            ui.checkbox(&mut def.shield, "");
-            ui.end_row();
-            ui.label(tr("Crossed wires"));
-            ui.label(crossed.len().to_string());
-            ui.end_row();
-        });
-        if let Some(row) = self.session.prj.cables.iter().position(|c| c.tag == def.cable) {
-            let was = self.session.prj.cables[row].clone();
-            let mut drawn = was.clone();
-            let c = &mut drawn;
-            ui.separator();
-            egui::Grid::new("cbdcable_data").num_columns(2).show(ui, |ui| {
-                ui.label(tr("Type"));
-                ui.text_edit_singleline(&mut c.cable_type);
-                ui.end_row();
-                ui.label(tr("Cores"));
-                ui.text_edit_singleline(&mut c.cores).on_hover_text(tr("Core designations separated by blanks"));
-                ui.end_row();
-                ui.label(tr("Cross-section"));
-                ui.text_edit_singleline(&mut c.cross_section);
-                ui.end_row();
-                ui.label(tr("Length"));
-                ui.add(egui::DragValue::new(&mut c.length).range(0.0..=10000.0).clamp_existing_to_range(false).speed(0.1).suffix(" m"));
-                ui.end_row();
-            });
-            ui.horizontal_wrapped(|ui| {
-                let button = ui.add_enabled(!switched_off, egui::Button::new(tr("Number cores"))).on_hover_text(tr("Cores 1, 2, 3 … for the wires crossed, plus GNYE"));
-                if command_hint(button, !switched_off).clicked() {
-                    number_cores = true;
-                }
-            });
-            if !drawn.same(&was) {
-                let mut cables = self.session.prj.cables.clone();
-                cables[row] = drawn;
-                edits.push(Step::OpenCables(cables));
-            }
-        }
-        let uses = openecraft_core::render::cable_wires(&self.session.prj, &self.session.analysis.connections).remove(&def.cable).unwrap_or_default();
-        let preview = cabledef::plan_with_uses(&self.session.prj, pi, def.a, def.b, &def.cable, &uses);
-        ui.label(preview.summary());
-        if !preview.can_apply() && preview.unassigned() > 0 {
-            ui.colored_label(crate::style::warning(), tr_fmt!("{} additional cores required; {} conflicting assignments. No wire assignments will be changed.", preview.missing.len(), preview.conflicts.len()));
-            ui.label(tr("Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties."));
-        }
-        ui.collapsing(tr("Assignment order from line start"), |ui| {
-            ui.label(tr("Order follows the line start. Existing assignments stay in place."));
-            for (index, wid) in preview.crossed.iter().enumerate() {
-                let Some(wire) = self.session.prj.pages[pi].wires.iter().find(|w| w.id == *wid) else { continue };
-                let shown = uses.iter().find(|u| u.0 == pi && u.1 == *wid).map_or(wire.core.as_str(), |u| u.2.as_str());
-                let core = preview.assignments.iter().find(|(id, _)| id == wid).map_or(shown, |(_, core)| core.as_str());
-                ui.horizontal(|ui| {
-                    ui.label(format!("{}. {}", index + 1, core));
-                    if preview.conflicts.contains(wid) { ui.label(&wire.cable); }
-                    if preview.missing.contains(wid) { ui.weak(tr("No free core")); }
-                });
-            }
-        });
-        ui.horizontal_wrapped(|ui| {
-            if ui.add_enabled(self.session.prj.cable(&def.cable).is_some() && preview.can_apply() && !switched_off, egui::Button::new(tr("Assign crossed wires")))
-                .on_hover_text(tr("The crossed wires get free cores of the cable in order"))
-                .on_disabled_hover_text(if switched_off { tr("The plugin of this command is switched off").to_string() } else { tr_fmt!("{} additional cores required; {} conflicting assignments. No wire assignments will be changed.", preview.missing.len(), preview.conflicts.len()) }).clicked() {
-                assign = true;
-            }
-            if ui.button(tr("Draw another line for this cable")).clicked() {
-                self.editor.cable_target = def.cable.clone();
-                self.editor.set_tool(Tool::CableDef);
-            }
-        });
-        if ui.button(tr("Align core labels…")).clicked() { self.asked.align_core_labels = true; }
-        if !same(&def, &before) {
-            edits.insert(0, Step::OpenObject { page: pi, before: Object::CableDef(Box::new(before)), after: Object::CableDef(Box::new(def)) });
-        }
-        // The edits of the frame first, then the click.
-        if let Some(tag) = picked {
-            edits.push(Step::PickCable(pi, id, tag));
-        }
-        if number_cores {
-            edits.push(Step::NumberCores(pi, id));
-        }
-        if assign {
-            edits.push(Step::AssignCrossed(pi, id));
-        }
-        self.drawing_steps(edits);
-    }
-
     /// The names of several interruption points: one field for all of them and one for each, from the top and from the
     /// left. Enter goes on to the next.
     pub fn interruption_names(&mut self, ui: &mut egui::Ui, pi: usize, syms: &[usize]) {
@@ -1565,6 +1650,7 @@ impl PropertiesState<'_> {
         let base_pins = symbols.get(&s.sym).map_or(0, |d| d.pins.len());
         // One row per designation place: the poles of a single-line symbol share one.
         let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
+        let tag_block = symbols.get(&s.sym).is_some_and(|d| d.show_tag);
         let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
         let unused: Vec<String> = props::unused_schemes(&self.session.prj).into_iter().map(|x| x.name.clone()).collect();
         let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
@@ -1576,6 +1662,9 @@ impl PropertiesState<'_> {
             let whole_list = super::properties_ui::whole_list_row(ui, &props::lists_at(&self.session.prj, pi, &before));
             let s = &mut drawn;
             ui.horizontal(|ui| {
+                if !tag_block {
+                    return;
+                }
                 if s.tag_offset.is_some() {
                     ui.weak(tr("Tag placed by hand"));
                     if ui.small_button(tr("Reset")).clicked() {

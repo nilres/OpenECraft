@@ -487,3 +487,34 @@ fn a_terminal_gets_a_part_of_its_own_by_a_command() {
         assert!(run(&mut s, "set_terminal_part", wrong.clone()).is_err(), "{wrong}");
     }
 }
+
+/// #2789: `get_strip` had the parts on the rail, the bill of materials had none.
+#[test]
+fn the_parts_of_a_strip_of_spare_terminals_are_in_the_bill_of_materials() {
+    let mut s = new_session();
+    run(&mut s, "add_strip", json!({ "strip": "-X1" })).unwrap();
+    for _ in 0..2 {
+        run(&mut s, "add_spare_terminal", json!({ "strip": "-X1" })).unwrap();
+    }
+    run(&mut s, "add_device_part", json!({ "tag": "-X1", "part": "GEN.TB-2.5" })).unwrap();
+    let rail = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap()["rail"].clone();
+    let on_rail = |part: &str| rail.as_array().unwrap().iter().filter(|e| e["part"] == part).count() as f32;
+    let prj = s.project().unwrap();
+    let bill = openecraft_core::bill::totals(&openecraft_core::bill::bill_of_parts(prj, &openecraft_core::index::Index::build(prj), openecraft_core::bill::Scope::Project));
+    assert_eq!(bill.len(), 3, "{bill:?}");
+    assert!(bill.iter().all(|(part, n)| *n == on_rail(part)), "{bill:?}");
+}
+
+/// #2790: an end bracket was taken as the part of a terminal.
+#[test]
+fn a_part_that_is_no_terminal_is_refused_for_a_terminal() {
+    let mut s = demo_session();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    for part in ["GEN.EB-35", "GEN.TB-END", "GEN.JMP-2.5-2", "GEN.TB-BUSBAR-10X3", "GEN.MARK-TB-5"] {
+        for scope in [json!({ "strip": "-X1", "terminals": "1", "part": part }), json!({ "strip": "-X1", "whole_strip": true, "part": part })] {
+            let refused = run(&mut s, "set_terminal_part", scope).unwrap_err();
+            assert!(refused.contains(part) && refused.contains("not a terminal part"), "{refused}");
+        }
+    }
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+}

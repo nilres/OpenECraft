@@ -170,24 +170,58 @@ fn function_kind(category: u32, group: u32, id: u32, description: &str) -> FnKin
     }
 }
 
-/// The EPLAN product subgroup of circuit breakers.
+/// The EPLAN product subgroups of the devices whose main contacts are recognised ([`main_contacts_kind`]).
+const CONTACTORS: u16 = 2;
+const MOTOR_OVERLOAD_SWITCH: u16 = 191;
+const SAFETY_SWITCH: u16 = 193;
 const CIRCUIT_BREAKER: u16 = 194;
 
-/// The contacts of a circuit breaker given as one function without a kind, an input and
-/// an output each (`N1 N2 1 2 3 4 5 6`), or as such a function for each pole (`1 2`,
-/// `3 4`, `5 6`), become a breaker of as many poles: inputs, then outputs. A number
-/// written twice where its pair asks for the odd one before it (`1 2 2 4` for `1 2 3 4`)
-/// is corrected; other data is left as it is.
-fn breaker(functions: &mut Vec<FunctionTemplate>) {
-    let poles = functions.len() > 1 && functions.len() <= 4 && functions.iter().all(|f| f.kind == FnKind::Generic && f.pin_list().len() == 2);
-    if poles {
-        let pins = functions.iter().map(|f| f.pins.trim()).collect::<Vec<_>>().join(" ");
-        functions.truncate(1);
-        functions[0].pins = pins;
+/// The function definition (category, group, id) of the three poles of a power circuit breaker.
+const POWER_BREAKER: (u32, u32, u32) = (506, 3, 1);
+
+/// What the main contacts of so many poles are in a part of the product subgroup. Moulded case breakers are
+/// among the safety switches too: there the function definition (`power_breaker`) tells them.
+fn main_contacts_kind(subgroup: u16, power_breaker: bool, poles: usize) -> Option<FnKind> {
+    match (subgroup, poles) {
+        (SAFETY_SWITCH, _) if !power_breaker => None,
+        (CIRCUIT_BREAKER | SAFETY_SWITCH, 1) => Some(FnKind::Breaker1),
+        (CIRCUIT_BREAKER | SAFETY_SWITCH, 2) => Some(FnKind::Breaker2),
+        (CIRCUIT_BREAKER | SAFETY_SWITCH, 3) => Some(FnKind::Breaker3),
+        (CIRCUIT_BREAKER | SAFETY_SWITCH, 4) => Some(FnKind::Breaker4),
+        (MOTOR_OVERLOAD_SWITCH, 3) => Some(FnKind::MotorProtection),
+        (CONTACTORS, 3) => Some(FnKind::MainContacts3),
+        (CONTACTORS, 4) => Some(FnKind::MainContacts4),
+        _ => None,
     }
-    let [f] = functions.as_mut_slice() else { return };
-    let mut pins = f.pin_list();
-    if f.kind != FnKind::Generic || pins.is_empty() || pins.len() > 8 || pins.len() % 2 != 0 {
+}
+
+/// Whether the connection points are those of poles, an input and its output each: `1 2 3 4`, `L1 T1`,
+/// `1/L1 2/T1`, `N1 N2`. Designations of two digits are auxiliary contacts (13, 14).
+fn are_poles(pins: &[String]) -> bool {
+    let neutral = |p: &str| matches!(p, "N" | "N1" | "N2" | "N'");
+    let pole = |pair: &[String]| {
+        let [a, b] = [0, 1].map(|i| pair[i].split('/').next().unwrap_or_default());
+        match (a.parse::<u32>(), b.parse::<u32>()) {
+            (Ok(a), Ok(b)) => a < 8 && a % 2 == 1 && b == a + 1,
+            _ => (neutral(a) && neutral(b)) || a.strip_prefix('L').is_some_and(|n| b.strip_prefix('T') == Some(n)),
+        }
+    };
+    !pins.is_empty() && pins.len().is_multiple_of(2) && pins.chunks(2).all(pole)
+}
+
+/// The main contacts of a switching device given as one function without a kind, an input and
+/// an output each (`N1 N2 1 2 3 4 5 6`), or as such a function for each pole (`1 2`,
+/// `3 4`, `5 6`), become one function of the `kind` of as many poles: inputs, then outputs.
+/// The other functions of the part (auxiliary contacts, coils, device connections) stay as they are;
+/// the designations tell them apart ([`are_poles`]). The only function of a circuit breaker (`sole`) is its
+/// contacts whatever they are called; a number written twice there, where its pair asks for the odd one
+/// before it (`1 2 2 4` for `1 2 3 4`), is corrected. Other data is left as it is.
+fn main_contacts(functions: &mut Vec<FunctionTemplate>, sole: bool, kind: impl Fn(usize) -> Option<FnKind>) {
+    let sole = sole && functions.len() == 1;
+    let main: Vec<usize> = (0..functions.len()).filter(|&i| functions[i].kind == FnKind::Generic && (sole || are_poles(&functions[i].pin_list()))).collect();
+    let mut pins: Vec<String> = main.iter().flat_map(|&i| functions[i].pin_list()).collect();
+    let one_each = pins.len() == 2 * main.len();
+    if pins.is_empty() || pins.len() > 8 || !pins.len().is_multiple_of(2) || (main.len() > 1 && !one_each) {
         return;
     }
     for i in (0..pins.len()).step_by(2) {
@@ -201,14 +235,17 @@ fn breaker(functions: &mut Vec<FunctionTemplate>) {
     if (1..pins.len()).any(|i| pins[..i].contains(&pins[i])) {
         return;
     }
-    f.kind = match pins.len() / 2 {
-        1 => FnKind::Breaker1,
-        2 => FnKind::Breaker2,
-        3 => FnKind::Breaker3,
-        _ => FnKind::Breaker4,
-    };
+    let Some(kind) = kind(pins.len() / 2) else { return };
     let (inputs, outputs): (Vec<_>, Vec<_>) = pins.chunks(2).map(|pair| (pair[0].as_str(), pair[1].as_str())).unzip();
-    f.pins = [inputs, outputs].concat().join(" ");
+    functions[main[0]].kind = kind;
+    functions[main[0]].pins = [inputs, outputs].concat().join(" ");
+    main[1..].iter().rev().for_each(|&i| drop(functions.remove(i)));
+}
+
+/// The function definition of a function template: category, group and id.
+fn definition(el: &Element) -> (u32, u32, u32) {
+    let n = |name: &str| num(attr(el, name)) as u32;
+    (n("functiondefcategory"), n("functiondefgroup"), n("functiondefid"))
 }
 
 /// A function template with a connection point; main functions without one (PLC box,
@@ -216,8 +253,8 @@ fn breaker(functions: &mut Vec<FunctionTemplate>) {
 fn function_template(el: &Element) -> Option<FunctionTemplate> {
     let designation = attr(el, "connectionDesignation")?;
     let description = attr(el, "connectiondescription").map(language_text).unwrap_or_default();
-    let n = |name: &str| num(attr(el, name)) as u32;
-    let kind = function_kind(n("functiondefcategory"), n("functiondefgroup"), n("functiondefid"), &description);
+    let (category, group, id) = definition(el);
+    let kind = function_kind(category, group, id, &description);
     // Several connection points are one designation per line, all of the same plug.
     let plug = attr(el, "terminalNr");
     let pins: Vec<String> = designation.split_whitespace().map(|name| pin_name(plug, name)).collect();
@@ -497,12 +534,13 @@ pub fn function_templates_from_export(el: &Element) -> Vec<Element> {
 
 /// The part of the properties of one `O117` record of an EPLAN project export (its `P11`
 /// attributes by their numbers, [`PROJECT_FIELDS`]) and its function templates
-/// ([`function_templates_from_export`]); `None` when the record names no part number.
-pub fn from_project_properties(props: &BTreeMap<String, String>, templates: &[Element]) -> Option<Part> {
+/// ([`function_templates_from_export`]), with the manufacturers of a parts database; `None`
+/// when the record names no part number.
+pub fn from_project_properties(props: &BTreeMap<String, String>, templates: &[Element], makers: &Manufacturers) -> Option<Part> {
     let get = |name: &str| {
         PROJECT_FIELDS.iter().find(|(n, _)| *n == name).and_then(|(_, number)| props.get(*number)).map(String::as_str)
     };
-    part_from(&get, templates.iter().collect(), &BUILT_IN)
+    part_from(&get, templates.iter().collect(), makers)
 }
 
 fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>, makers: &Manufacturers) -> Option<Part> {
@@ -596,6 +634,7 @@ fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>
     md.clearance_left = num(get("P_ARTICLE_SPACING_LEFT"));
     md.clearance_right = num(get("P_ARTICLE_SPACING_RIGHT"));
     md.clearance_front = num(get("P_ARTICLE_SPACING_FRONT"));
+    let power_breaker = templates.iter().any(|t| definition(t) == POWER_BREAKER);
     part.functions = templates.into_iter().filter_map(function_template).collect();
     let c = Classification {
         top_group: num(get("P_ARTICLE_PRODUCTTOPGROUP")) as u16,
@@ -603,9 +642,7 @@ fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>
         subgroup: num(get("P_ARTICLE_PRODUCTSUBGROUP")) as u16,
     };
     productgroups::apply(&mut part, c);
-    if c.subgroup == CIRCUIT_BREAKER {
-        breaker(&mut part.functions);
-    }
+    main_contacts(&mut part.functions, c.subgroup == CIRCUIT_BREAKER, |poles| main_contacts_kind(c.subgroup, power_breaker, poles));
     let texts = [part.description.clone(), part.note.clone()];
     crate::filter::complete_enclosure(&mut part, &[&texts[0], &texts[1]]);
     crate::tidy::part(&mut part, makers);

@@ -343,6 +343,14 @@ Le bouton *Convertir en configuration* sous les règles le fait avec la biblioth
 
 ## Édition en tableaux
 
+Faites glisser les séparations pour redimensionner les colonnes. Cliquez sur un en-tête
+pour trier dans l'ordre croissant ou décroissant (nombres par valeur, repères dans l'ordre
+naturel) ; double-cliquez sur l'en-tête ou sa séparation pour ajuster la colonne au contenu.
+**Ajuster à la largeur** répartit la largeur disponible, automatiquement à la première
+ouverture sans largeurs enregistrées. Les largeurs sont mémorisées par tableau sur cet
+ordinateur. L'en-tête reste visible pendant le défilement ; seuls les rangs visibles
+sont dessinés. Le tri modifie la vue, pas les données du projet.
+
 **Édition en tableaux** (*Données de projet › Modifier dans un tableau…*) : appareils
 (repère, texte de fonction, description, article), liaisons (numéro de fil, couleur,
 section, câble, conducteur), bornes (bornier, numéro, texte de fonction) et le rapport de
@@ -350,7 +358,8 @@ vérification (les résultats, une ligne par circuit ; ses données et l'examen 
 ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place,
 remplir une colonne ou rechercher et remplacer dans les lignes filtrées ; export / import
 CSV pour les modifications dans un tableur (lignes par clé, seules les cellules modifiées
-sont appliquées) ; les lignes sur des pages validées restent inchangées. Renommer un
+sont appliquées ;
+les lignes ajoutées sans clé ne sont pas reprises et sont nommées) ; les lignes sur des pages validées restent inchangées. Renommer un
 appareil entraîne ses données de bornier, de connecteur et de carte API.
 L'aller-retour fonctionne aussi avec des fichiers **Excel** (`.xlsx` : exporter,
 modifier, importer), et sans l'éditeur : `table_get --table devices --path devices.xlsx`

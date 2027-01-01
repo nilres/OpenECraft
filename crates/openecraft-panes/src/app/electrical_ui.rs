@@ -4,6 +4,7 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu;
+use openecraft_ui::table::{wrapped_cell_height, Column, Table as UiTable};
 use openecraft_i18n::{tr, tr_fmt};
 use super::typed_text::{parse_tags, typed_text};
 use crate::session::Session;
@@ -43,35 +44,79 @@ pub fn table_grid(ui: &mut egui::Ui, id: &str, t: &Table, jump: &mut Option<(usi
         ui.weak(tr("Nothing to show."));
         return;
     }
-    egui::ScrollArea::both().id_salt(id).max_height(260.0).auto_shrink([false, true]).show(ui, |ui| table_rows(ui, id, t, jump));
+    table_rows_with_height(ui, id, t, jump, Some(260.0));
 }
 
-/// The header and the rows of [`table_grid`], without a scroll area of their own.
+/// The header and the rows of [`table_grid`], without a height cap.
 pub fn table_rows(ui: &mut egui::Ui, id: &str, t: &Table, jump: &mut Option<(usize, u64)>) {
-    egui::Grid::new(id).striped(true).spacing([10.0, 3.0]).show(ui, |ui| {
-        ui.label("");
-        for h in t.header_texts() {
-            ui.label(RichText::new(h).strong());
-        }
-        ui.end_row();
-        for (row, target) in t.rows.iter().zip(&t.targets) {
-            let menu = row_menu::begin(ui, (target, row));
-            match target {
-                Some(tg) => {
-                    if icons::button(ui, Icon::Next, tr("Click to show")).clicked() {
-                        *jump = Some(*tg);
-                    }
-                }
-                None => {
-                    ui.label("");
+    table_rows_with_height(ui, id, t, jump, None);
+}
+
+fn table_rows_with_height(ui: &mut egui::Ui, id: &str, t: &Table, jump: &mut Option<(usize, u64)>, max_height: Option<f32>) {
+    let headers = t.header_texts();
+    let mut columns = vec![Column::new("jump", "").fixed(32.0)];
+    columns.extend(headers.iter().enumerate().map(|(index, &title)| Column::new(format!("col:{index}"), title)));
+    let mut ui_table = UiTable::new(ui, ("table_grid", id), &columns);
+    if let Some(height) = max_height {
+        ui_table = ui_table.max_height(height);
+    }
+    if ui_table.fit_all_requested() {
+        let sample: Vec<Vec<String>> = (0..columns.len()).map(|column| {
+            if column == 0 {
+                Vec::new()
+            } else {
+                t.rows.iter().take(500).filter_map(|row| row.get(column - 1)).map(|cell| cell.replace('\n', " ")).collect()
+            }
+        }).collect();
+        ui_table.fit_all_content(ui, |column| sample[column].iter().map(String::as_str));
+    } else if let Some(column) = ui_table.auto_size_column().filter(|&column| column > 0) {
+        let cells: Vec<_> = t.rows.iter().filter_map(|row| row.get(column - 1)).map(|cell| cell.replace('\n', " ")).collect();
+        ui_table.fit_content(ui, column, cells.iter().map(String::as_str));
+    }
+    let mut order: Vec<usize> = (0..t.rows.len()).collect();
+    if let Some(sort) = ui_table.sort() {
+        // The total rows stay at the end.
+        let data_rows = t.rows.len().saturating_sub(t.sum_rows);
+        order[..data_rows].sort_by(|&left, &right| {
+            sort.compare(
+                t.rows[left].get(sort.column - 1).map_or("", String::as_str),
+                t.rows[right].get(sort.column - 1).map_or("", String::as_str),
+            )
+        });
+    }
+    let wrap = ui_table.wrap();
+    ui_table.hold_order(ui, &mut order);
+    ui_table.show_wrapped(ui, order.len(), |ui, widths, base_height| {
+        let font = egui::TextStyle::Body.resolve(ui.style());
+        order.iter().map(|&row_index| {
+            t.rows[row_index].iter().enumerate().fold(base_height, |max_h, (column, cell)| {
+                let Some(&width) = widths.get(column + 1) else { return max_h };
+                max_h.max(wrapped_cell_height(ui, cell, &font, width))
+            })
+        }).collect()
+    }, |_, _| {}, |row_ui, mut row| {
+        let row_index = order[row.index()];
+        let data = &t.rows[row_index];
+        let target = t.targets.get(row_index).copied().flatten();
+        let menu = row_menu::begin(row_ui, (target, data));
+        row.col(|ui| {
+            if let Some(tg) = target {
+                if icons::button(ui, Icon::SchematicPage, tr("Click to show")).clicked() {
+                    *jump = Some(tg);
                 }
             }
-            for c in row {
-                ui.label(c);
-            }
-            ui.end_row();
-            menu.end(ui);
+        });
+        for cell in data {
+            row.col(|ui| {
+                let label = if wrap {
+                    egui::Label::new(cell.as_str()).wrap()
+                } else {
+                    egui::Label::new(cell.replace('\n', " ")).truncate()
+                };
+                ui.add(label).on_hover_text(cell);
+            });
         }
+        menu.end_at(row_ui, &[row.response().rect]);
     });
 }
 
@@ -520,7 +565,7 @@ fn supply_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, tables:
             ui.end_row();
         });
         match tables {
-            Some(t) if t.metric() => ui.weak(tr_fmt!("Current-carrying capacity: {} × IEC 60204-1, table 6", format!("{:.2}", el.conditions.factor()))),
+            Some(t) if t.metric() => ui.weak(tr_fmt!("Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5", format!("{:.2}", el.conditions.factor()))),
             Some(t) => ui.weak(tr_fmt!("Current-carrying capacity: {}. The values were read by software and not checked by a person against the standard.", t.title())),
             None => ui.weak(conductors::Gap::Tables.title()),
         };
@@ -579,25 +624,81 @@ fn short_circuit_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, 
         if table.is_empty() {
             return;
         }
-        egui::ScrollArea::horizontal().id_salt("el_coordination_scroll").auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("el_coordination").striped(true).spacing([8.0, 3.0]).show(ui, |ui| {
-                for h in [tr("Upstream part"), tr("Downstream part"), tr("Selective up to (kA)"), tr("Back-up up to (kA)"), ""] {
-                    ui.label(RichText::new(h).strong());
-                }
-                ui.end_row();
-                for (i, c) in table.iter_mut().enumerate() {
-                    let menu = row_menu::begin(ui, ("coordination", row_menu::content(c)));
-                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.upstream, 150.0));
-                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.downstream, 150.0));
-                    ui.add(egui::DragValue::new(&mut c.selectivity).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
-                    ui.add(egui::DragValue::new(&mut c.backup).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
-                    if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                        actions.push(Action::RemoveCoordination(i));
-                    }
-                    ui.end_row();
-                    menu.end(ui);
+        let cols = [
+            Column::new("upstream", tr("Upstream part")),
+            Column::new("downstream", tr("Downstream part")),
+            Column::new("selectivity", tr("Selective up to (kA)")),
+            Column::new("backup", tr("Back-up up to (kA)")),
+            Column::new("actions", "").fixed(32.0),
+        ];
+        let mut ui_table = UiTable::new(ui, "el_coordination", &cols).max_height(220.0);
+        let sels: Vec<String> = table.iter().map(|c| format!("{:.2}", c.selectivity)).collect();
+        let backs: Vec<String> = table.iter().map(|c| format!("{:.2}", c.backup)).collect();
+        if ui_table.fit_all_requested() {
+            ui_table.fit_all_content(ui, |col| -> Vec<&str> {
+                match col {
+                    0 => table.iter().take(500).map(|c| c.upstream.as_str()).collect(),
+                    1 => table.iter().take(500).map(|c| c.downstream.as_str()).collect(),
+                    2 => sels.iter().take(500).map(String::as_str).collect(),
+                    3 => backs.iter().take(500).map(String::as_str).collect(),
+                    _ => Vec::new(),
                 }
             });
+        } else if let Some(col) = ui_table.auto_size_column() {
+            match col {
+                0 => ui_table.fit_content(ui, col, table.iter().map(|c| c.upstream.as_str())),
+                1 => ui_table.fit_content(ui, col, table.iter().map(|c| c.downstream.as_str())),
+                2 => ui_table.fit_content(ui, col, sels.iter().map(String::as_str)),
+                3 => ui_table.fit_content(ui, col, backs.iter().map(String::as_str)),
+                _ => {}
+            }
+        }
+        let mut order: Vec<usize> = (0..table.len()).collect();
+        if let Some(sort) = ui_table.sort() {
+            order.sort_by(|&a, &b| {
+                let cell = |i: usize| match sort.column {
+                    0 => table[i].upstream.as_str(),
+                    1 => table[i].downstream.as_str(),
+                    2 => sels[i].as_str(),
+                    3 => backs[i].as_str(),
+                    _ => "",
+                };
+                sort.compare(cell(a), cell(b))
+            });
+        }
+        ui_table.hold_order(ui, &mut order);
+        ui_table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
+            let i = order[row.index()];
+            let c = &mut table[i];
+            let menu = row_menu::begin(row_ui, ("coordination", row_menu::content(c)));
+            row.col(|ui| {
+                ui.push_id(i, |ui| {
+                    let w = ui.available_width().max(40.0);
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.upstream, w));
+                });
+            });
+            row.col(|ui| {
+                ui.push_id(i, |ui| {
+                    let w = ui.available_width().max(40.0);
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.downstream, w));
+                });
+            });
+            row.col(|ui| {
+                ui.push_id(i, |ui| {
+                    ui.add(egui::DragValue::new(&mut c.selectivity).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
+                });
+            });
+            row.col(|ui| {
+                ui.push_id(i, |ui| {
+                    ui.add(egui::DragValue::new(&mut c.backup).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
+                });
+            });
+            row.col(|ui| {
+                if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
+                    actions.push(Action::RemoveCoordination(i));
+                }
+            });
+            menu.end_at(row_ui, &[row.response().rect]);
         });
     });
 }
@@ -619,6 +720,7 @@ fn loads_tab(session: &Session, ui: &mut egui::Ui, out: &mut ElectricalOut) {
     }
 }
 
+#[allow(clippy::too_many_lines)]
 fn safety_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, out: &mut ElectricalOut, actions: &mut Vec<Action>) {
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
@@ -647,43 +749,139 @@ fn safety_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, out: &m
                     actions.push(Action::RemoveSafety(fi));
                 }
             });
-            egui::ScrollArea::horizontal().id_salt(("sf_subs_scroll", fi)).auto_shrink([false, true]).show(ui, |ui| {
-                egui::Grid::new(("sf_subs", fi)).striped(true).spacing([8.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Subsystem"), tr("Devices"), tr("Second channel"), tr("Identical"), tr("Category"), tr("DCavg (%)"), tr("Operations / year"), tr("MTTFd (years)"), tr("CCF"), tr("PL"), ""] {
-                        ui.label(RichText::new(h).strong());
-                    }
-                    ui.end_row();
-                    for (si, (s, r)) in f.subsystems.iter_mut().zip(&e.subsystems).enumerate() {
-                        let menu = row_menu::begin(ui, ("subsystem", function, row_menu::content(s)));
-                        ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(90.0));
-                        for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel"))] {
-                            let shown = list.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(" ");
-                            let (resp, typed) = typed_text(ui, ("sf_devices", fi, si, k), &shown, |t| parse_tags(t).join(" "), hint, 120.0);
-                            resp.on_hover_text(tip);
-                            if let Some(text) = typed {
-                                openecraft_core::model::device_ref::set_texts(list, parse_tags(&text));
-                            }
-                        }
-                        // Said of a channel of its own there is nothing to state.
-                        ui.add_enabled(s.channel2.is_empty() || s.identical, egui::Checkbox::without_text(&mut s.identical)).on_hover_text(tr("The second channel is identical to the first: its devices are installed twice"));
-                        combo(ui, ("sf_cat", fi, si), &mut s.category, &[None, Some(Category::B), Some(Category::One), Some(Category::Two), Some(Category::Three), Some(Category::Four)], |c| c.map_or("–", Category::title).into());
-                        ui.add(egui::DragValue::new(&mut s.dc).speed(1.0).range(0.0..=100.0).clamp_existing_to_range(false)).on_hover_text(tr_fmt!("0 = from the DC of the devices ({} %)", format!("{:.0}", r.dc)));
-                        ui.add(egui::DragValue::new(&mut s.operations).speed(100.0).range(0.0..=1e8).clamp_existing_to_range(false));
-                        ui.add(egui::DragValue::new(&mut s.mttfd).speed(1.0).range(0.0..=2500.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = from the devices"));
-                        ui.checkbox(&mut s.ccf, "").on_hover_text(tr("Measures against common cause failure (at least 65 points)"));
-                        let text = r.mttfd.map(|m| format!("{} · MTTFd {m:.0}", r.pl_text())).unwrap_or_else(|| r.pl_text());
-                        let label = ui.label(RichText::new(text).color(result_color(r.verdict())));
-                        let hints: Vec<String> = r.problems.iter().chain(&r.missing).chain(&r.notes).map(|t| t.text()).collect();
-                        if !hints.is_empty() {
-                            label.on_hover_text(hints.join("\n"));
-                        }
-                        if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                            actions.push(Action::RemoveSubsystem(fi, si));
-                        }
-                        ui.end_row();
-                        menu.end(ui);
+            let cols = [
+                Column::new("subsystem", tr("Subsystem")),
+                Column::new("devices", tr("Devices")),
+                Column::new("channel2", tr("Second channel")),
+                Column::new("identical", tr("Identical")).fixed(64.0),
+                Column::new("category", tr("Category")),
+                Column::new("dc", tr("DCavg (%)")),
+                Column::new("ops", tr("Operations / year")),
+                Column::new("mttfd", tr("MTTFd (years)")),
+                Column::new("ccf", tr("CCF")).fixed(44.0),
+                Column::new("pl", tr("PL")),
+                Column::new("actions", "").fixed(32.0),
+            ];
+            let mut ui_table = UiTable::new(ui, ("sf_subs", fi), &cols).max_height(240.0);
+            let sub_count = f.subsystems.len().min(e.subsystems.len());
+            let devs1: Vec<String> = f.subsystems.iter().take(sub_count).map(|s| s.devices.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(" ")).collect();
+            let devs2: Vec<String> = f.subsystems.iter().take(sub_count).map(|s| s.channel2.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(" ")).collect();
+            let cats: Vec<&str> = f.subsystems.iter().take(sub_count).map(|s| s.category.map_or("–", Category::title)).collect();
+            let dcs: Vec<String> = f.subsystems.iter().take(sub_count).map(|s| format!("{:.0}", s.dc)).collect();
+            let ops_v: Vec<String> = f.subsystems.iter().take(sub_count).map(|s| format!("{:.0}", s.operations)).collect();
+            let mttfds: Vec<String> = f.subsystems.iter().take(sub_count).map(|s| format!("{:.0}", s.mttfd)).collect();
+            let pls: Vec<String> = e.subsystems.iter().take(sub_count).map(|r| r.mttfd.map(|m| format!("{} · MTTFd {m:.0}", r.pl_text())).unwrap_or_else(|| r.pl_text())).collect();
+            if ui_table.fit_all_requested() {
+                ui_table.fit_all_content(ui, |col| -> Vec<&str> {
+                    match col {
+                        0 => f.subsystems.iter().take(sub_count).take(500).map(|s| s.name.as_str()).collect(),
+                        1 => devs1.iter().take(500).map(String::as_str).collect(),
+                        2 => devs2.iter().take(500).map(String::as_str).collect(),
+                        4 => cats.iter().take(500).copied().collect(),
+                        5 => dcs.iter().take(500).map(String::as_str).collect(),
+                        6 => ops_v.iter().take(500).map(String::as_str).collect(),
+                        7 => mttfds.iter().take(500).map(String::as_str).collect(),
+                        9 => pls.iter().take(500).map(String::as_str).collect(),
+                        _ => Vec::new(),
                     }
                 });
+            } else if let Some(col) = ui_table.auto_size_column() {
+                match col {
+                    0 => ui_table.fit_content(ui, col, f.subsystems.iter().take(sub_count).map(|s| s.name.as_str())),
+                    1 => ui_table.fit_content(ui, col, devs1.iter().map(String::as_str)),
+                    2 => ui_table.fit_content(ui, col, devs2.iter().map(String::as_str)),
+                    4 => ui_table.fit_content(ui, col, cats.iter().copied()),
+                    5 => ui_table.fit_content(ui, col, dcs.iter().map(String::as_str)),
+                    6 => ui_table.fit_content(ui, col, ops_v.iter().map(String::as_str)),
+                    7 => ui_table.fit_content(ui, col, mttfds.iter().map(String::as_str)),
+                    9 => ui_table.fit_content(ui, col, pls.iter().map(String::as_str)),
+                    _ => {}
+                }
+            }
+            let mut order: Vec<usize> = (0..sub_count).collect();
+            if let Some(sort) = ui_table.sort() {
+                order.sort_by(|&a, &b| {
+                    let cell = |i: usize| match sort.column {
+                        0 => f.subsystems[i].name.as_str(),
+                        1 => devs1[i].as_str(),
+                        2 => devs2[i].as_str(),
+                        4 => cats[i],
+                        5 => dcs[i].as_str(),
+                        6 => ops_v[i].as_str(),
+                        7 => mttfds[i].as_str(),
+                        9 => pls[i].as_str(),
+                        _ => "",
+                    };
+                    sort.compare(cell(a), cell(b))
+                });
+            }
+            ui_table.hold_order(ui, &mut order);
+            ui_table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
+                let si = order[row.index()];
+                let s = &mut f.subsystems[si];
+                let r = &e.subsystems[si];
+                let menu = row_menu::begin(row_ui, ("subsystem", function, row_menu::content(s)));
+                row.col(|ui| {
+                    ui.push_id(si, |ui| {
+                        let w = ui.available_width().max(40.0);
+                        ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(w));
+                    });
+                });
+                for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel"))] {
+                    row.col(|ui| {
+                        let shown = list.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(" ");
+                        let w = ui.available_width().max(40.0);
+                        let (resp, typed) = typed_text(ui, ("sf_devices", fi, si, k), &shown, |t| parse_tags(t).join(" "), hint, w);
+                        resp.on_hover_text(tip);
+                        if let Some(text) = typed {
+                            openecraft_core::model::device_ref::set_texts(list, parse_tags(&text));
+                        }
+                    });
+                }
+                row.col(|ui| {
+                    ui.push_id(si, |ui| {
+                        // Said of a channel of its own there is nothing to state.
+                        ui.add_enabled(s.channel2.is_empty() || s.identical, egui::Checkbox::without_text(&mut s.identical)).on_hover_text(tr("The second channel is identical to the first: its devices are installed twice"));
+                    });
+                });
+                row.col(|ui| {
+                    combo(ui, ("sf_cat", fi, si), &mut s.category, &[None, Some(Category::B), Some(Category::One), Some(Category::Two), Some(Category::Three), Some(Category::Four)], |c| c.map_or("–", Category::title).into());
+                });
+                row.col(|ui| {
+                    ui.push_id(si, |ui| {
+                        ui.add(egui::DragValue::new(&mut s.dc).speed(1.0).range(0.0..=100.0).clamp_existing_to_range(false)).on_hover_text(tr_fmt!("0 = from the DC of the devices ({} %)", format!("{:.0}", r.dc)));
+                    });
+                });
+                row.col(|ui| {
+                    ui.push_id(si, |ui| {
+                        ui.add(egui::DragValue::new(&mut s.operations).speed(100.0).range(0.0..=1e8).clamp_existing_to_range(false));
+                    });
+                });
+                row.col(|ui| {
+                    ui.push_id(si, |ui| {
+                        ui.add(egui::DragValue::new(&mut s.mttfd).speed(1.0).range(0.0..=2500.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = from the devices"));
+                    });
+                });
+                row.col(|ui| {
+                    ui.push_id(si, |ui| {
+                        ui.checkbox(&mut s.ccf, "").on_hover_text(tr("Measures against common cause failure (at least 65 points)"));
+                    });
+                });
+                row.col(|ui| {
+                    let label = ui.add(egui::Label::new(RichText::new(&pls[si]).color(result_color(r.verdict()))).truncate());
+                    let hints: Vec<String> = r.problems.iter().chain(&r.missing).chain(&r.notes).map(|t| t.text()).collect();
+                    if !hints.is_empty() {
+                        label.on_hover_text(hints.join("\n"));
+                    } else {
+                        label.on_hover_text(&pls[si]);
+                    }
+                });
+                row.col(|ui| {
+                    if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
+                        actions.push(Action::RemoveSubsystem(fi, si));
+                    }
+                });
+                menu.end_at(row_ui, &[row.response().rect]);
             });
             if icons::text_button(ui, Icon::Plus, tr("Subsystem")).clicked() {
                 actions.push(Action::AddSubsystem(fi));

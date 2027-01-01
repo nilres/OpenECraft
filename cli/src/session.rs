@@ -22,6 +22,7 @@ use openecraft_core::store::{journal_history as folder_history, journal, layout,
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
+use openecraft_parts::Manufacturers;
 use openecraft_session::copies::{self, CopyNotice};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
@@ -166,6 +167,8 @@ pub struct Session {
     /// `OPENECRAFT_TEMPLATES`, otherwise in the data folder of the editor); `None` in
     /// the tests.
     pub templates: Option<PathBuf>,
+    /// The parts folder or JSON parts database whose manufacturers the commands use (`--parts_database`).
+    pub parts_database: Option<PathBuf>,
     /// The folder plugins are installed in (`plugin_install`).
     pub plugins_dir: Option<PathBuf>,
     /// Further folders of external plugins (`OPENECRAFT_PLUGINS`).
@@ -289,6 +292,7 @@ impl Session {
             mcp_root: None,
             mcp_kept: Default::default(),
             templates: None,
+            parts_database: None,
             plugins_dir: None,
             plugin_folders: Vec::new(),
             trusted_plugins: None,
@@ -305,6 +309,20 @@ impl Session {
             branch: None,
             mcp_branch: None,
         }
+    }
+
+    /// The manufacturers of the parts database in use: that of `--parts_database`, else the parts
+    /// server the user named, else the built-in ones. A server that does not answer holds up no work
+    /// on a project: the built-in ones with the error, for the answer of the tool.
+    pub fn manufacturers(&self) -> Result<(Manufacturers, Option<String>), String> {
+        Ok(match &self.parts_database {
+            Some(path) => (crate::tools::parts::manufacturers_of(path)?, None),
+            None if self.server.chosen => match self.server.manufacturers() {
+                Ok(makers) => (makers, None),
+                Err(e) => (Manufacturers::default(), Some(e)),
+            },
+            None => (Manufacturers::default(), None),
+        })
     }
 
     /// Refuses a path a tool takes from the project (a linked file, the master library) that no agent may use
@@ -344,6 +362,7 @@ impl Session {
         run.role_rights = self.role_rights.clone();
         run.follow_rights();
         run.templates = self.templates.clone();
+        run.parts_database = self.parts_database.clone();
         run.mcp_tools = self.mcp_tools.clone();
         run.mcp_tools_restricted = self.mcp_tools_restricted;
         run.mcp_root = self.mcp_root.clone();
@@ -454,7 +473,7 @@ impl Session {
             return Err(reason);
         }
         if let Some(h) = &mut self.history {
-            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::placements::refused(h.committed(), &next)).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
+            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::release_guard::refused(h.committed(), &next, command, &[])).or_else(|| openecraft_core::placements::refused(h.committed(), &next)).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
                 return Err(reason);
             }
             if let Some(reason) = openecraft_api::removal::ask(self.plugins.removal_checks(), h.committed(), &next).refused {
@@ -1791,6 +1810,19 @@ impl Session {
         self.warnings.push(warning);
     }
 
+    /// Reads another project only to read it ([`openecraft_core::projects::peek`]); what became of the changes only the
+    /// journal of a project folder holds is a warning.
+    pub fn read_project(&mut self, path: &Path) -> Result<Project, String> {
+        let read = openecraft_core::projects::peek(path)?;
+        self.warn_of(path, read.notes);
+        Ok(read.project)
+    }
+
+    /// Warnings about the project at `path`.
+    pub fn warn_of(&mut self, path: &Path, notes: Vec<String>) {
+        self.warnings.extend(notes.iter().map(|note| format!("{}: {note}", path.display())));
+    }
+
     /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
     /// written, pages of report blocks that could not follow a command, or what the writer of the revision lines has to
     /// tell (a lock taken over, lines given up).
@@ -2177,19 +2209,6 @@ impl Drop for Session {
     }
 }
 
-/// Reads a project file, the index of a split project or an archive (`true`), only to read
-/// it: a project folder gets no open cache and is not remembered for a save.
-pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    openecraft_core::projects::peek_path(path)
-}
-
-/// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
-/// the files of a project folder are remembered for the save that follows, its open cache is
-/// not written ([`openecraft_core::projects::read_path`]).
-pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    openecraft_core::projects::read_path(path)
-}
-
 /// The fixups after every change of a tool: devices placed in any way get their hidden id now (project folders), so it
 /// stays the same in every write; library items added, removed or renamed get and keep their ids, as in the editor.
 fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
@@ -2245,18 +2264,12 @@ pub fn not_kept(path: &Path, why: &str) -> String {
 /// project puts the replayed changes into the files ([`drop_replayed`]).
 fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>, replay::Replayed)> {
     let dir = manifest.parent()?;
-    let mut pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
-    let foreign = changed_elsewhere(manifest);
-    prj.normalize();
-    if foreign {
-        pending.judge(prj, &|before, after, line| gate(&Rights::default(), before, after, line));
-    }
-    let base = prj.clone();
-    let replayed = pending.replay(prj, foreign);
+    let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
+    let (base, replayed) = openecraft_core::projects::replay_over(manifest, pending, prj);
     if !replayed.report.other.is_empty() {
         log::warn!("the operation journal of {} creates objects under ids the files have for others or elsewhere: {:?}", dir.display(), replayed.report.other);
     }
-    Some((replayed.report.changed().then_some(base), replayed))
+    Some((base, replayed))
 }
 
 /// Why the step of `line`, made again on files another program changed, may not go in for a user with `rights`.
@@ -2359,7 +2372,7 @@ fn until_let_in<T>(client: &local::Client, wait: Duration, ask: impl Fn() -> Res
 
 /// The folder `dir` holds the replayed changes up to `seq`: the number is recorded as folded
 /// and the replayed segments go. Best effort: the lines left are applied already at the next replay.
-fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
+pub(crate) fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
     let fs = openecraft_core::fsys::Native;
     let _turn = openecraft_core::store::fold::turn(&fs, dir);
     let Ok(folded) = journal::folded_seq(&fs, dir) else { return };

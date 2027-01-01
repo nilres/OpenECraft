@@ -25,7 +25,7 @@
     "voltage": "12 - 240 V AC/DC",
     "current": "10 A",
     "power": "",
-    "tech_data": "Functions: on-delay, off-delay, flashing, pulse\nModules: 1",
+    "tech_data": "Functions: on-delay, off-delay, flashing, pulse\nModules: 1\nCoil power: 1.5 W",
     "certificates": "",
     "datasheet": "",
     "width": 17.5,

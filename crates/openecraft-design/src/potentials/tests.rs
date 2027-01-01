@@ -190,3 +190,23 @@ fn a_negative_supply_is_a_short_circuit_with_a_plus_and_a_phase() {
     assert_eq!(short(("intr", "-24V"), ("intr", "0V")), None);
     assert_eq!(short(("pot_24", "-24V"), ("pot_0v", "0V")), Some("-24V / 0V".into()));
 }
+
+#[test]
+fn the_sign_of_a_voltage_is_kept_for_a_direct_one_alone() {
+    use PotentialKind::{DcPlus, L};
+    let mut prj = Project::new_default();
+    let mut short = |a: (PotentialKind, &str), b: (PotentialKind, &str)| {
+        prj.potentials.clear();
+        define(&mut prj, "A.L1", a.0, a.1);
+        define(&mut prj, "B.L1", b.0, b.1);
+        let net = joined(&mut prj, &[("intr", "A.L1"), ("intr", "B.L1")]);
+        short_name(&prj, &net).is_some()
+    };
+    for minus in ["-48 V DC", "DC -48 V"] {
+        assert!(short((DcPlus, minus), (DcPlus, "48 V DC")), "{minus}");
+        assert!(short((L, minus), (DcPlus, "48 V DC")), "{minus}");
+        assert!(!short((DcPlus, minus), (DcPlus, "-48 V DC")), "{minus}");
+    }
+    assert!(!short((L, "-230 V AC"), (L, "230 V AC")));
+    assert!(!short((L, "-230 V AC"), (L, "-230 V AC")));
+}

@@ -98,6 +98,7 @@ Compressors	圧縮機
 Condensate drain	スチームトラップ
 Connect to a parts server	部品サーバーに接続
 Connection splicer / line connector	ケーブル分岐 / 接続器
+Connections of the EPLAN macro missing in its symbols: {}	EPLAN マクロの接続のうちシンボルにないもの: {}
 Contact block	接点ブロック
 Contact insert	コンタクトインサート
 Contactors	電磁接触器
@@ -411,6 +412,7 @@ Rail standoff	レールスペーサー
 Rails	レール
 Reactor	反応器
 Read only: sign in with a user who may change parts of this manufacturer	読み取り専用: このメーカーの部品を変更できるユーザーでサインインしてください
+Read only: sign in with a user who may change the catalogs of every manufacturer	読み取り専用: すべてのメーカーのカタログを変更できるユーザーでサインインしてください
 Read parts	部品の読み取り
 Reader	閲覧者
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	閲覧者はお気に入りを保存し、メーカーは自社の部品とカタログを、編集者はすべての部品を管理します。管理者はユーザーも管理します。
@@ -522,6 +524,7 @@ Switch NO	スイッチ a接点
 Switching jumper	スイッチングジャンパー
 Switching lock	スイッチングロック
 Swivel drives	揺動アクチュエーター
+Symbols of the EPLAN macro without connections that are not drawn: {}	EPLAN マクロの接続のないシンボルのうち描画されないもの: {}
 System monitoring	システム監視
 Temperature sensors	温度センサー
 Terminal label	端子ラベル
@@ -579,6 +582,7 @@ The upload is finished	アップロードが完了しました
 The users with their role, manufacturer, groups and last sign-in, without passwords.	ロール、メーカー、グループ、最終サインイン付きのユーザーです (パスワードは含みません)。
 Thermometers	温度計
 Thermostat valves	サーモスタット弁
+This server is of an older version and uses the built-in manufacturers.	このサーバーは古いバージョンのため、組み込みのメーカーを使用します。
 This user name cannot be used	このユーザー名は使用できません
 This user name is taken	このユーザー名は使用されています
 Three-phase motor	三相モーター
@@ -646,6 +650,7 @@ access denied – check the personal access token	アクセスが拒否されま
 by file name	ファイル名で
 changed, not saved	変更済み、未保存
 connection failed: {}	接続に失敗しました: {}
+connection points without designation: {}	名称のない接続点: {}
 directory:group	ディレクトリ:グループ
 from the name	名前から
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// または ldaps://。標準以外のポートの場合はポートを含めます
@@ -662,7 +667,6 @@ unchanged if empty	空欄の場合は変更なし
 unexpected answer: {}	予期しない応答: {}
 you	あなた
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	EPLAN マクロの {} 個の接続がシンボルにありません
 {} has no checksum in SHA256SUMS	SHA256SUMS に {} のチェックサムがありません
 {} parts in {} catalogs, revision {}	部品 {} 個 (カタログ {} 個)、リビジョン {}
 {} parts, {} catalogs, {}	部品 {} 個、カタログ {} 個、{}

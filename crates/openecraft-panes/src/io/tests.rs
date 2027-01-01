@@ -27,8 +27,9 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     let file = dir.join("demo.oec").display().to_string();
     assert_eq!(write_project(&file, &prj, &mut None, &mut None, false, None).map(|saved| saved.foreign), Ok(0));
     let bytes = std::fs::read(&file).unwrap();
-    let (back, _, archive) = read_project(&file, &bytes).unwrap();
-    assert!(back == prj && !archive);
+    let read = open_project(&file, &bytes).unwrap();
+    assert!(read.project == prj && !read.archive);
+    assert!(read_project(&file, &bytes).unwrap() == (prj.clone(), Vec::new()));
 
     // A split project is read from the folder of its index, whatever was loaded.
     let index = dir.join("split").join("demo.oecp").display().to_string();
@@ -46,13 +47,15 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     let merged = FolderStore::open(Path::new(&index)).unwrap().load().unwrap().project;
     assert_eq!((merged.info.name.as_str(), merged.pages[0].description.as_str()), ("Ours", "Theirs"));
     let prj = merged;
-    let (back, conv, archive) = read_project(&index, &std::fs::read(&index).unwrap()).unwrap();
-    assert!(back == prj && !archive && !conv.converted());
+    let read = open_project(&index, &std::fs::read(&index).unwrap()).unwrap();
+    assert!(read.project == prj && !read.archive && !read.conversion.converted());
+    assert!(read_project(&index, b"").unwrap().0 == prj);
     assert!(read_project(&dir.join("none.oecp").display().to_string(), b"").is_err());
 
     let zip = openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new()).unwrap();
-    let (back, _, archive) = read_project("demo.oecz", &zip).unwrap();
-    assert!(back == prj && archive);
+    let read = open_project("demo.oecz", &zip).unwrap();
+    assert!(read.project == prj && read.archive);
+    assert!(read_project("demo.oecz", &zip).unwrap().0 == prj);
 }
 
 #[test]
@@ -367,8 +370,8 @@ fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
     let ctx = openecraft_core::store::cache::Context::new(b"the user's secret", "test build");
     openecraft_core::store::layout::with_open_cache(ctx, || {
         // A comparison, a project template, a subproject: only read.
-        let (back, _, archive) = read_project(&name, b"").unwrap();
-        assert!(back.pages.len() == demo_project().pages.len() && !archive);
+        let (back, notes) = read_project(&name, b"").unwrap();
+        assert!(back.pages.len() == demo_project().pages.len() && notes.is_empty());
         assert!(!cache.exists(), "a folder only read keeps no open cache");
         // Opened to edit: the open writes it.
         open_project(&name, b"").unwrap();

@@ -275,7 +275,7 @@ pub fn reserved_in(s: &str) -> Option<char> {
 /// A structure identifier of `aspect` as entered (`CAB1`, `+CAB1`), without its
 /// prefix. Blanks, reserved characters, a leading `~` (the mark of a key by id,
 /// `device_ref::ID_MARK`) and the signs that separate the aspects of a tag are refused
-/// instead of dropped; a product may have levels (`U1-A2`).
+/// instead of dropped, and so is an empty level (`A1..B2`, `A1.`); a product may have levels (`U1-A2`).
 pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     identifier(aspect, s, true)
 }
@@ -291,7 +291,7 @@ pub fn check_identifier_in(n: &notation::Notation, aspect: Aspect, s: &str) -> R
 }
 
 /// An identifier of `aspect` that exists already (to rename, move or remove it): the rules of
-/// [`check_identifier`] without the reserved characters, which stored ones may hold (an import).
+/// [`check_identifier`] without the reserved characters and empty levels, which stored ones may hold (an import).
 pub fn existing_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     identifier(aspect, s, false)
 }
@@ -306,6 +306,10 @@ fn identifier(aspect: Aspect, s: &str, reserved: bool) -> Result<String, String>
     let bad = |c: char| c.is_whitespace() || c.is_control() || SIGNS.contains(&c) || (c == '-' && aspect != Aspect::Product);
     if id.chars().any(bad) {
         return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - & # / :", s.trim()));
+    }
+    // Stored ones (`reserved` is off) may have such a level, so that they can be renamed.
+    if reserved && !id.is_empty() && id.split('.').any(str::is_empty) {
+        return Err(tr_fmt!("Structure identifier {} must not have an empty level", s.trim()));
     }
     Ok(id.to_string())
 }
@@ -561,11 +565,30 @@ pub fn page_matches(page: &Page, dt: &Dt, codes: &BTreeMap<String, String>) -> b
 }
 
 /// Splits the device name of a tag (`-K12`, `-1CR2`) into the identifying letters
-/// (`K`, `CR`); None if it has none.
+/// (`K`, `CR`); None if it has none. A number before the letters may be that of a sub-page (`-2.12F`).
 pub fn letters_of(name: &str) -> Option<String> {
-    let s = name.trim_start_matches('-').trim_start_matches(|c: char| c.is_ascii_digit());
+    let number = |s: &str| s.len() - s.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    let mut s = name.trim_start_matches('-');
+    let mut digits = number(s);
+    while digits > 0 {
+        s = &s[digits..];
+        // The next part of the page name: a point and a number.
+        digits = match s.strip_prefix('.').map_or(0, number) {
+            0 => 0,
+            n => n + 1,
+        };
+    }
     let l: String = s.chars().take_while(|c| c.is_alphabetic()).collect();
     (!l.is_empty()).then_some(l)
+}
+
+/// Whether a device or cable tag is still to be numbered: a `?` in its name (`-K1?`, `-W?`), not one that
+/// stands for a structure row the file lacks (`?17-K1`).
+pub fn is_open_tag(tag: &str) -> bool {
+    tag.contains('?') && {
+        let name = Dt::parse(tag).name;
+        name.starts_with('-') && name.contains('?')
+    }
 }
 
 /// Page name with its designation, e.g. `=A1+CAB1&EFS/3` (just `3` without).

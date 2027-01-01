@@ -123,6 +123,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Kopie ohnehin aus diesen Ordnern übernimmt: Eine Verknüpfung zu einem Ordner, aus dem
   Projektordner hinaus oder ins Leere wird weggelassen, und die Antwort nennt sie in
   `left_out`. Dasselbe gilt für ein Archiv.
+- **Archivieren und wiederherstellen**: `archive_project --path <datei>.oecz` nimmt einen `--scope` wie eine Kopie (`full`, `without_reports`,
+  `header`, `interactive`); ein Archiv eines Teils sagt das und ist ein eigenes Projekt. `archive_info --path <datei>.oecz
+  --folder <ordner>` listet, ohne etwas zu schreiben, welche Dateien das Wiederherstellen dort ersetzen, entfernen,
+  hinzufügen oder unverändert lassen würde. `restore_archive --path <datei>.oecz --folder <ordner>` stellt es als Projektordner in einem neuen
+  oder leeren Ordner wieder her; über ein Projekt nur mit `--replace`, das dieses zuerst neben den Ordner legt als
+  `<ordner>.before-restore-<datum>.bak`. Ein Ordner mit anderen Dateien, ein git-Repository oder ein geöffnetes Projekt wird abgelehnt, und ein
+  KI-Agent ersetzt kein Projekt. Die Antwort enthält jede Meldung des Laufs. Im Editor: *Projektverwaltung › Archiv und Version › Archiv wiederherstellen…*.
 - **Ein Projekt retten**: `rescue_project` speichert eine Kopie eines Projekts, das sich
   nicht speichern oder öffnen lässt, weil es Zahlen enthält, die keine Datei aufnehmen
   kann (NaN, unendlich, zu groß für das Feld). `--path <Datei>` nennt eine Projektdatei,
@@ -152,6 +159,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Nur `copy_project --name` lehnt einen solchen Namen ab, mit einer Liste der Zeichen.
 - **Ersteller und Datum eines neuen Projekts**: `new_project` nimmt jetzt auch
   `--creator` und `--date`; leer bleiben die der Vorlage.
+- **Hersteller**: `--parts_database <Ordner oder Datei>` nennt einen Artikelordner oder eine
+  JSON-Artikeldatenbank, deren [Liste der Hersteller](features/parts.md) `import_project` und
+  `import_eplan_symbols` verwenden, zum Beispiel `import_project --path plant.epj
+  --parts_database D:\parts`. Ohne die Option verwenden sie die Liste des mit `--server`
+  genannten Artikelservers, sonst die eingebauten Namen; antwortet dieser Server nicht,
+  verwenden sie die eingebauten Namen und melden es in `manufacturers_error`. `check_parts`
+  verwendet die Liste des geprüften Ordners oder der geprüften Datei, `import` und der Export
+  nach EPLAN die des Servers.
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).
@@ -296,6 +311,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_macro_number --macros macros.json --name Motor --number 1.10.20`
   gibt einem Makro stattdessen eine eigene Nummer, sofern kein anderes Makro der Datei sie
   hat; eine leere `--number` nimmt sie zurück.
+  `move_macro_tree_entry --macros macros.json --entry Motors.Motor --before Motors.Fan`
+  verschiebt ein Makro oder eine Kategorie unter den Einträgen seiner Kategorie im Makrobaum (`--after`,
+  `--reset`: wieder nach Namen); die Reihenfolge steht in der Datei, und keine Nummer ändert sich.
   Die Nummern der mitgelieferten Elemente werden abgeleitet. Ein Symbol oder
   eine Funktionsdefinition des Projekts hat eine eigene Nummer:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` vergibt sie
@@ -309,6 +327,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   legt es fest und nennt die Elemente, deren Nummer nicht mehr passt (`misfits`),
   `--remove` kehrt zum mitgelieferten zurück.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` setzt ein mitgeliefertes Symbol oder eine Gruppe im Symbolbaum
+  des Einfügezentrums an eine andere Stelle ihrer Gruppe (`--after`; `--reset` sortiert die Gruppe wieder nach Nummer);
+  keine Nummer ändert sich.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   Schriftfelder, Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale
   Ersetzungstabellen, Beschriftungsschemata, Importschemata, Exportprofile und Nummerierungsschemata werden über ihren Schlüssel
@@ -680,7 +701,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ID mit Schlüssel, Typ, Auswahlwerten und Einheit. `--project` statt `--path` schreibt die
   Schemas eines Projekts, auch mit seinen eigenen Eigenschaftsdefinitionen, in sein
   `.cache/schemas/` und eine `.vscode/settings.json`, die jeder Datei ihr Schema zuordnet,
-  wenn der Ordner keine hat.
+  wenn der Ordner keine hat. `skill` schreibt die Skill-Sammlung für Agenten aus dem
+  Programm in einen Ordner (`--path`), für einen Agenten ohne das Repository: die Schritte,
+  um Projektdateien von Hand zu bearbeiten (`SKILL.md`), eine Kontextdatei mit einem Beispiel
+  und das Schema jeder Art von Datei sowie die Skripte, die ein Projekt prüfen. Führen Sie es
+  nach einem Update des Programms erneut aus: Abweichende Dateien des Skills werden ersetzt,
+  auch Ihre Änderungen darin, und in `replaced` genannt; andere Dateien bleiben, die in den
+  Ordnern des Skills werden in `other` genannt. Ein Ordner, der andere Dateien mit den Namen
+  des Skills hat, wird abgelehnt. `program` in der Antwort ist das Programm, das die Skripte
+  in `OPENECRAFT_CLI` brauchen, wenn `openecraft-cli` nicht im Pfad ist, wie bei einem
+  MCP-Bundle.
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -689,6 +719,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   openecraft-cli check_files --path plant
   openecraft-cli file_schemas --path schemas
   openecraft-cli file_schemas --project plant
+  openecraft-cli skill --path .claude/skills/openecraft-project-files
   ```
 
 - **Ein Lauf neben dem Editor.** Hat der Editor einen Projektordner geöffnet, ist er der
@@ -702,7 +733,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
   öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. Wurde der Editor beendet,
   bevor er sein Journal in die Dateien schrieb (ein Absturz, ein Stromausfall), spielt der
-  Lauf zuerst ab, was das Journal enthält. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
+  Lauf zuerst ab, was das Journal enthält. Die Befehle, die einen anderen Projektordner lesen (`convert_project`, `copy_project`,
+  `insert_subproject`, `copy_pages_from_project`, `new_project --template`), übernehmen diese Änderungen
+  auch und lassen jenen Ordner, wie er ist; `warning` nennt, wie viele sie übernahmen, und was fehlt: ein
+  Teil des Journals, der sich nicht lesen lässt, Änderungen, die nicht mehr passen, oder die eines Programms, das
+  noch läuft. `convert_project` an Ort und Stelle schreibt sie in die Dateien; es wird abgelehnt, solange ein Teil
+  des Journals nicht gelesen werden kann. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
   einen anderen Wert einer Eigenschaft, die auch das Journal geändert hat, behält das Projekt
   den Wert der Dateien: `open_project` zählt diese Konflikte in `replay_conflicts`, das
   Werkzeug `replay_conflicts` listet sie je Objekt und Eigenschaft mit beiden Werten, und

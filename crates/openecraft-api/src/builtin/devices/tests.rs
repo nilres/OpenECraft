@@ -135,9 +135,9 @@ fn invalid_literal_counts_and_assignment_indices_do_not_change_the_selected_slot
     assert!(run(&mut s,"add_device_part",json!({"tag":"-X1","part":number,"count":0})).is_err());
     assert!(run(&mut s,"add_device_part",json!({"tag":"","part":number,"count":1})).is_err());
     assert!(run(&mut s,"set_device_part_quantity",json!({"tag":"-X1","index":100,"count":2})).is_err());
-    run(&mut s,"add_device_part",json!({"tag":"-Maximum","part":number,"count":u32::MAX,"total":true})).unwrap();
+    run(&mut s,"add_device_part",json!({"tag":"-Maximum","part":number,"count":1_000_000,"total":true})).unwrap();
     assert!(run(&mut s,"add_device_part",json!({"tag":"-Maximum","part":number,"count":1,"total":true})).is_err());
-    assert_eq!(s.project().unwrap().devices["-Maximum"].parts[0].count,u32::MAX);
+    assert_eq!(s.project().unwrap().devices["-Maximum"].parts[0].count,1_000_000);
 }
 
 #[test]
@@ -169,6 +169,7 @@ mod typed {
     /// project exactly (ids included), redo makes the change again.
     fn step(prj: &Project, name: &str, args: Value, area: &'static str) -> Project {
         let plugins = Plugins::new(Vec::<String>::new());
+        crate::builtin::step_testing::on_released_pages(&plugins, prj, name, &args);
         let mut work = prj.clone();
         let mut h = History::new(&work);
         plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, Origin::Cli, true, args.as_object().unwrap()).unwrap();
@@ -258,6 +259,30 @@ fn the_device_commands_that_reach_the_whole_project_make_typed_steps_that_undo()
     step(&p, &renamed, "rename_symbol_device", json!({ "id": id, "new_tag": "-Z8" }), true, &[]);
     step(&p, &prj, "delete_device", json!({ "tag": tag }), true, &[]);
     step(&p, &prj, "renumber_devices", json!({ "format": "{letter}{page}{column}" }), true, &[]);
+}
+
+/// Two devices that exchange their tags keep their ids when the step is read from the journal of the project folder.
+#[test]
+fn devices_renumbered_into_each_others_tags_keep_their_ids_in_the_journal() {
+    use crate::builtin::step_testing::{setup, typed_ops};
+    use openecraft_core::engine::{journal::Line, replay, ClientId, Op, Origin, Txn};
+    let (p, _) = setup();
+    let mut s = new_session();
+    for (tag, x) in [("-K2", 100), ("-K1", 160)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": x, "y": 100, "tag": tag })).unwrap();
+    }
+    let mut prj = s.project().unwrap().clone();
+    prj.normalize();
+    let ids = (prj.names["-K1"], prj.names["-K2"]);
+    let (ops, after) = typed_ops(&p, &prj, "renumber_devices", json!({}));
+    assert_eq!((after.names["-K2"], after.names["-K1"]), ids, "{ops:?}");
+    let txn = Txn::new(ClientId(1), Origin::Cli, "renumber_devices", 0, ops.into_iter().map(Op::Typed).collect());
+    let line: Line = serde_json::from_str(&Line::at(1, 1, "a1b2", &txn, 0).to_json()).unwrap();
+    let mut report = replay::Report::default();
+    replay::replay(&mut prj, &line, &mut report);
+    assert!(report.conflicts.is_empty(), "{report:?}");
+    assert_eq!(prj.names, after.names);
+    assert!(prj == after);
 }
 
 #[test]
@@ -1293,7 +1318,7 @@ fn a_function_of_a_part_gets_its_symbol_and_the_mark_of_the_default() {
     let prj = step(&p, &prj, "set_part_function", json!({ "part": "T.K", "function": 2, "symbol": "user:own_no" }), true, &[]);
     let prj = step(&p, &prj, "set_part_function", json!({ "part": "T.K", "function": 3, "symbol": "user:own_no", "default": true }), true, &[]);
     let list = |prj: &Project, part: &str| -> Vec<Value> { run(&mut with_project(prj.clone()), "list_part_functions", json!({ "part": part })).unwrap()["functions"].as_array().unwrap().clone() };
-    assert_eq!(list(&prj, "T.K")[2], json!({ "function": 3, "kind": "No", "pins": "23 24", "description": "", "symbol": "user:own_no", "default": true }));
+    assert_eq!(list(&prj, "T.K")[2], json!({ "function": 3, "kind": "No", "pins": "23 24", "description": "", "symbol": "user:own_no", "default": true, "sizes": "" }));
     assert_eq!(list(&prj, "T.K")[0]["default"], false);
 
     // The part is placed with it, its other functions with theirs.
@@ -1306,6 +1331,12 @@ fn a_function_of_a_part_gets_its_symbol_and_the_mark_of_the_default() {
     assert_eq!(open, json!([{ "template": 1, "kind": "Coil", "pins": "A1 A2" }, { "template": 2, "kind": "No", "pins": "13 14", "symbol": "user:own_no" }]));
     let contact = run(&mut s, "place_open_template", json!({ "tag": tag, "template": 2, "page": page, "x": 150, "y": 100 })).unwrap();
     assert_eq!(symbol(&s, &contact["id"]), ("user:own_no".to_string(), "13 14".to_string()));
+
+    // The sizes of the ports, taken away again with an empty text.
+    let sized = step(&p, &prj, "set_part_function", json!({ "part": "T.K", "function": 1, "sizes": " G1/4; G1/8 " }), true, &[]);
+    assert_eq!((&list(&sized, "T.K")[0]["sizes"], &list(&sized, "T.K")[1]["sizes"]), (&json!("G1/4; G1/8"), &json!("")));
+    let plain = step(&p, &sized, "set_part_function", json!({ "part": "T.K", "function": 1, "sizes": "" }), true, &[]);
+    assert_eq!(list(&plain, "T.K"), list(&prj, "T.K"));
 
     // A variant has functions of its own once one is changed; the base keeps its own.
     let own = step(&p, &prj, "set_part_function", json!({ "part": "T.K-V2", "function": 3, "symbol": "", "default": false }), true, &[]);
@@ -1376,5 +1407,40 @@ fn a_part_takes_its_symbol_into_another_project() {
     for (name, args) in [("copy_part_symbols", json!({ "part": "T.NONE" })), ("use_part_symbols", json!({ "part": "T.NONE", "clash": "keep" }))] {
         let err = refused(&p, &prj, name, args);
         assert!(err.contains("Unknown part"), "{name}: {err}");
+    }
+}
+
+/// #2748: scope, group and own tags of the offline numbering, with a clash listed by the dry run and refused by the run.
+#[test]
+fn devices_are_numbered_by_scope_in_a_group_and_with_tags_of_their_own() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    for (i, tag) in ["-K1", "-K1?", "-KT1", "=A2-KA1", "=A2.P1-K7"].into_iter().enumerate() {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), pos: p_at(60.0 + 40.0 * i as f32), tag: tag.into(), ..Default::default() });
+    }
+    prj.normalize();
+    let tags = |prj: &Project| prj.pages[0].symbols.iter().map(|s| s.tag.clone()).collect::<Vec<_>>();
+    let numbered = |args: Value| tags(&step(&p, &prj, "renumber_devices", args, true, &[]));
+    assert_eq!(numbered(json!({ "group": true })), ["-K1", "-K2", "-KT3", "=A2-KA1", "=A2.P1-K1"]);
+    assert_eq!(numbered(json!({ "only_open": true })), ["-K1", "-K2", "-KT1", "=A2-KA1", "=A2.P1-K7"]);
+    assert_eq!(numbered(json!({ "structure": "=A2", "start": 5 })), ["-K1", "-K1?", "-KT1", "=A2-KA5", "=A2.P1-K5"]);
+    assert_eq!(numbered(json!({ "devices": "-KT1, =A2.P1-K7", "start": 5 })), ["-K1", "-K1?", "-KT5", "=A2-KA1", "=A2.P1-K5"]);
+    assert_eq!(numbered(json!({ "tags": { "-K1?": "-K30" } })), ["-K1", "-K30", "-KT1", "=A2-KA1", "=A2.P1-K1"]);
+
+    let clash = json!({ "devices": "-K1?", "tags": { "-K1?": "-KT1" } });
+    let e = refused(&p, &prj, "renumber_devices", clash.clone());
+    assert!(e.contains("-K1? › -KT1") && e.contains("already exists"), "{e}");
+    let mut dry = clash;
+    dry["dry_run"] = json!(true);
+    let command = p.command("renumber_devices").unwrap();
+    let mut copy = prj.clone();
+    let plan = p.run(command, &mut copy, dry.as_object().unwrap()).unwrap();
+    assert_eq!((&plan["renamed"][0]["new"], &plan["clashes"][0]["old"]), (&json!("-KT1"), &json!("-K1?")));
+    assert!(plan["clashes"][0]["reason"].is_string() && tags(&copy) == tags(&prj));
+
+    for wrong in [json!({ "devices": "-K99" }), json!({ "tags": { "-K99": "-K1" } }), json!({ "devices": "-K1", "tags": { "-KT1": "-KT9" } }), json!({ "structure": "A2" }), json!({ "tags": { "-K1": 7 } })] {
+        refused(&p, &prj, "renumber_devices", wrong);
     }
 }

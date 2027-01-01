@@ -7,6 +7,7 @@
 //! 3D route, without one as their way through the ducts, like wires.
 
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_parts::port_size;
 use crate::model::*;
 use crate::netlist::{chained_pins, pin_designation, Net, Netlist, PinRef};
 use crate::issue::Severity;
@@ -87,7 +88,7 @@ pub fn port_kind(def: &SymbolDef, label: &str) -> PortKind {
         "fl_pump" | "fl_compressor" => return if label == "S" { PortKind::Suction } else { PortKind::Supply },
         "fl_hyd_motor" => return PortKind::Working,
         "fl_accumulator" => return PortKind::Pressure,
-        "fl_check" | "fl_shutoff" | "fl_flow_valve" | "fl_regulator" | "fl_frl" | "fl_cooler" | "fl_receiver" | "fl_dryer" | "fl_lubricator" => return PortKind::Passage,
+        "fl_check" | "fl_shutoff" | "fl_flow_valve" | "fl_regulator" | "fl_frl" | "fl_cooler" | "fl_receiver" | "fl_dryer" | "fl_lubricator" | "fl_tee" | "fl_cross" | "fl_union" | "fl_elbow" => return PortKind::Passage,
         "fl_coupling" => return PortKind::Working,
         "fl_tank" => return PortKind::Return,
         "fl_silencer" => return PortKind::Exhaust,
@@ -396,6 +397,7 @@ pub fn problems(prj: &Project, open: &Netlist, hoses: &[Hose]) -> Vec<Problem> {
     }
     for h in hoses {
         let target = target_of(h.a);
+        v.extend(misfits(prj, h).into_iter().map(|(message, pin)| (Severity::Warning, message, target_of(pin))));
         match &h.routed {
             Some(r) if h.length > 0.0 && h.length + 0.0005 < r.length => v.push((
                 Severity::Warning,
@@ -437,6 +439,53 @@ pub fn problems(prj: &Project, open: &Netlist, hoses: &[Hose]) -> Vec<Problem> {
 /// Length text for reports.
 pub fn length_text(length: f32) -> String {
     if length > 0.0 { format!("{length:.2}") } else { "–".into() }
+}
+
+/// The size of a port, from the function templates of the parts of its device; none where they do not state one or
+/// several state different ones for its designation.
+pub fn port_size(prj: &Project, pin: PinRef) -> Option<String> {
+    let s = &prj.pages[pin.page].symbols[pin.sym];
+    let own = s.pins.get(pin.pin).filter(|p| !p.is_empty()).cloned();
+    let designation = own.or_else(|| Some(prj.symbol(&s.sym)?.pins.get(pin.pin)?.label.to_string()))?;
+    let parts = crate::parts::device_parts(prj, None, &s.tag);
+    let mut sizes = parts.iter().flat_map(|p| &p.functions).filter_map(|f| f.size_of(&designation));
+    let first = sizes.next()?;
+    sizes.all(|s| port_size::fits(s, first)).then(|| first.to_string())
+}
+
+/// The sizes of an end fitting: the one screwed into the port, then the one that takes the hose. Empty for a text that
+/// is no part, or a part that states none.
+fn fitting_sizes(prj: &Project, fitting: &str) -> Vec<String> {
+    let part = crate::parts::find_part(prj, None, fitting.trim());
+    let sizes = part.iter().flat_map(|p| &p.functions).flat_map(|f| f.sizes.split(';'));
+    sizes.map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()
+}
+
+/// The ends of `h` whose size is known on both sides and differs: a fitting in its port and on its hose, and a tube
+/// pushed into a port without a fitting.
+fn misfits(prj: &Project, h: &Hose) -> Vec<(String, PinRef)> {
+    let mut out = Vec::new();
+    for (pin, name, fitting) in [(h.a, &h.from, h.config.fitting_a.trim()), (h.b, &h.to, h.config.fitting_b.trim())] {
+        let port = port_size(prj, pin);
+        if fitting.is_empty() {
+            // A port with a thread takes a fitting nobody has named yet.
+            let pushed_in = |p: &String| port_size::diameter(p).is_some() && port_size::diameter(&h.size).is_some();
+            if let Some(port) = port.filter(|p| pushed_in(p) && !port_size::fits(p, &h.size)) {
+                out.push((tr_fmt!("Hose {}: size {} does not fit port {} ({})", h.name(), h.size, name, port), pin));
+            }
+            continue;
+        }
+        let sizes = fitting_sizes(prj, fitting);
+        if let (Some(size), Some(port)) = (sizes.first(), port) {
+            if !port_size::fits(size, &port) {
+                out.push((tr_fmt!("Hose {}: fitting {} ({}) does not fit port {} ({})", h.name(), fitting, size, name, port), pin));
+            }
+        }
+        if let Some(size) = sizes.get(1).filter(|s| !h.size.trim().is_empty() && !port_size::fits(s, &h.size)) {
+            out.push((tr_fmt!("Hose {}: fitting {} ({}) does not fit its size {}", h.name(), fitting, size, h.size), pin));
+        }
+    }
+    out
 }
 
 /// (severity, message, jump target)

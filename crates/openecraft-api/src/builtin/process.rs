@@ -170,7 +170,7 @@ fn list_hoses(prj: &Project, _: &Args) -> Result<Value, String> {
             let c = &h.config;
             json!({
                 "number": h.number, "key": h.key.to_string(), "net": h.net, "from": h.from, "to": h.to, "medium": h.medium.code(), "size": h.size, "color": h.color, "length_m": h.length,
-                "line": c.line.code(), "part": c.part, "fitting_a": c.fitting_a, "fitting_b": c.fitting_b, "max_pressure_bar": c.pressure, "bend_radius_mm": c.bend_radius,
+                "port_size_from": fluid::port_size(prj, h.a), "port_size_to": fluid::port_size(prj, h.b), "line": c.line.code(), "part": c.part, "fitting_a": c.fitting_a, "fitting_b": c.fitting_b, "max_pressure_bar": c.pressure, "bend_radius_mm": c.bend_radius,
                 "routed_m": h.routed.as_ref().map(|r| r.length), "cut_length_m": h.cut_length(f.allowance),
             })
         })
@@ -322,7 +322,7 @@ fn set_fluid_group(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             g.slots = n as u32;
         }
         if let Some(m) = a.str("members") {
-            openecraft_core::model::device_ref::set_texts(&mut g.members, crate::builtin::common::words(m).into_iter().map(String::from));
+            openecraft_core::model::device_ref::set_texts(&mut g.members, device_tags(m)?);
         }
         if let Some(new) = a.str("new_name") {
             g.tag.set(new.trim());
@@ -356,13 +356,23 @@ fn list_electro_fluid(prj: &Project, _: &Args) -> Result<Value, String> {
     electro_fluid_json(prj)
 }
 
+/// The device tags of a list. One with a connection point (`-K1:A1`) is refused: the project keeps the device, and
+/// the point would be gone when it is opened again.
+fn device_tags(list: &str) -> Result<Vec<String>, String> {
+    let tags = crate::builtin::common::words(list);
+    if let Some(point) = tags.iter().find(|t| t.contains(':')) {
+        openecraft_core::ops::check_tag(point)?;
+    }
+    Ok(tags.into_iter().map(String::from).collect())
+}
+
 fn link_fluid_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("tag").trim().to_string();
         if tag.is_empty() {
             return Err(tr_fmt!("Missing parameter: {}", "tag"));
         }
-        let devices: Vec<String> = crate::builtin::common::words(a.req("devices")).into_iter().map(String::from).collect();
+        let devices = device_tags(a.req("devices"))?;
         if devices.is_empty() {
             prj.fluid.links.remove(tag.as_str());
         } else {
@@ -431,7 +441,7 @@ fn set_pct_loop(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
         }
         if let Some(d) = a.str("devices") {
-            openecraft_core::model::device_ref::set_texts(&mut l.devices, crate::builtin::common::words(d).into_iter().map(String::from));
+            openecraft_core::model::device_ref::set_texts(&mut l.devices, device_tags(d)?);
         }
         if let Some(new) = a.str("new_name") {
             l.name = new.trim().into();

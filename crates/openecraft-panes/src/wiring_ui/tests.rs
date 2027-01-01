@@ -180,3 +180,71 @@ fn the_checklist_scrolls_to_a_wire_picked_in_the_view() {
         assert_eq!(seen(&mut panel), follow);
     }
 }
+
+#[test]
+fn a_chip_that_does_not_fit_the_row_begins_the_next() {
+    // Issue #2800: it was squeezed into the rest of the row, one letter wide and as high as its text is long.
+    let texts = ["Wire no. 12", "BK · 1.5 mm²", "Length 1250 mm", "-K1:13: strip 8 mm, ferrule 1.5 mm² (GEN.FER-1.5)", "Through the ducts", "Potential L1"];
+    for width in [140.0, 300.0, 420.0, 600.0, 2000.0] {
+        let (mut height, mut row, mut right) = (0.0, 0.0, 0.0);
+        frame(|ui| {
+            row = ui.text_style_height(&egui::TextStyle::Body) + 6.0;
+            let area = ui.max_rect();
+            let r = ui.scope_builder(egui::UiBuilder::new().max_rect(area.with_max_x(area.left() + width)), |ui| ui.horizontal_wrapped(|ui| texts.iter().for_each(|t| metric_chip(ui, t, false)))).response.rect;
+            (height, right) = (r.height(), r.right() - area.left());
+        });
+        assert!(right <= width + 1.0, "{width}: {right}");
+        // Each chip has at most a row of its own, the long one three on the narrowest.
+        assert!(height <= (row + 8.0) * if width < 300.0 { 10.0 } else { 6.0 }, "{width}: {height}");
+        assert!(width < 2000.0 || height < 2.0 * row, "one row: {height}");
+    }
+}
+
+#[test]
+fn a_code_selects_its_wire_and_the_next_one_when_it_comes_again() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let hits = |code: &str| {
+        let wires = workshop_code::wires(&prj, &an, code).into_iter().map(|i| an.wiring[i].key());
+        wires.collect::<std::collections::BTreeSet<_>>()
+    };
+    let devices = an.wiring.iter().filter_map(|w| w.from.rsplit_once(':')).map(|(device, _)| device.to_string());
+    let device = devices.max_by_key(|d| hits(d).len()).unwrap();
+    let all = hits(&device);
+    assert!(all.len() > 1);
+    // The first of them is wired: it comes last.
+    let (mut st, mut panel) = (WiringUi::default(), PanelUi::default());
+    let steps = st.steps(&prj, &an);
+    let first = an.wiring[steps.iter().find(|s| all.contains(&an.wiring[s.wire].key())).unwrap().wire].clone();
+    wiring::set_mark(&mut prj, &first, Some(Mark::Done), "");
+    let mut seen = Vec::new();
+    for _ in 0..all.len() {
+        st.find(&prj, &an, &mut panel, &device);
+        st.sync(&prj, &an, &mut panel);
+        seen.push(st.current.clone().unwrap());
+    }
+    assert_eq!(seen.iter().cloned().collect::<std::collections::BTreeSet<_>>(), all);
+    assert_eq!(seen.last(), Some(&first.key()));
+    // A wire that is done is found too; the list keeps its filter.
+    st.find(&prj, &an, &mut panel, &first.from);
+    assert_eq!(st.filter, Filter::Todo);
+    let current = st.current.clone();
+    st.find(&prj, &an, &mut panel, "no such code");
+    assert_eq!(st.current, current, "nothing has the code: the current wire stays");
+}
+
+#[test]
+fn a_code_goes_to_another_enclosure_only_if_the_one_shown_has_no_wire_of_it() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut an = Analysis::build(&prj);
+    let wire = |enclosure, to: &str| RoutedWire { enclosure, legs: Vec::new(), from: "-K1:A1".into(), to: to.into(), ..an.wiring[0].clone() };
+    an.wiring = vec![wire(0, "-X1:1"), wire(1, "-X1:2"), wire(1, "-X1:3")];
+    let (mut st, mut panel) = (WiringUi { enclosure: Some(1), ..Default::default() }, PanelUi::default());
+    let mut find = |code: &str| {
+        st.find(&prj, &an, &mut panel, code);
+        (st.current.clone().unwrap().1, st.enclosure)
+    };
+    assert_eq!(find("-K1"), ("-X1:2".to_string(), Some(1)));
+    assert_eq!(find("-K1"), ("-X1:3".to_string(), Some(1)));
+    assert_eq!(find("-K1"), ("-X1:1".to_string(), None));
+}

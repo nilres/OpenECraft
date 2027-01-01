@@ -99,6 +99,7 @@ Compressors	Kompresörler
 Condensate drain	Kondensat tahliyesi
 Connect to a parts server	Bir parça sunucusuna bağlan
 Connection splicer / line connector	Hat dağıtıcı / hat bağlayıcı
+Connections of the EPLAN macro missing in its symbols: {}	EPLAN makrosunun sembollerinde eksik olan bağlantıları: {}
 Contact block	Kontak bloğu
 Contact insert	Kontak ucu
 Contactors	Kontaktörler
@@ -413,6 +414,7 @@ Rail standoff	Ray mesafe parçası
 Rails	Raylar
 Reactor	Reaktör
 Read only: sign in with a user who may change parts of this manufacturer	Salt okunur: bu üreticinin parçalarını değiştirebilen bir kullanıcıyla oturum açın
+Read only: sign in with a user who may change the catalogs of every manufacturer	Salt okunur: tüm üreticilerin kataloglarını değiştirebilen bir kullanıcıyla oturum açın
 Read parts	Parçaları oku
 Reader	Okuyucu
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Okuyucular sık kullanılanları saklar, üreticiler kendi üreticilerine ait parçaları ve katalogları yönetir, düzenleyiciler tüm parçaları, yöneticiler ayrıca kullanıcıları da yönetir.
@@ -524,6 +526,7 @@ Switch NO	Şalter NA
 Switching jumper	Anahtarlama köprüsü
 Switching lock	Anahtarlama kilidi
 Swivel drives	Döner tahrikler
+Symbols of the EPLAN macro without connections that are not drawn: {}	EPLAN makrosunun çizilmeyen bağlantısız sembolleri: {}
 System monitoring	Sistem izleme
 Temperature sensors	Sıcaklık sensörleri
 Terminal label	Klemens etiketi
@@ -583,6 +586,7 @@ The upload is finished	Karşıya yükleme tamamlandı
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Rolü, üreticisi, grupları ve son oturum açmasıyla kullanıcılar; parolalar olmadan.
 Thermometers	Termometreler
 Thermostat valves	Termostatik valfler
+This server is of an older version and uses the built-in manufacturers.	Bu sunucu daha eski bir sürümdür ve yerleşik üreticileri kullanır.
 This user name cannot be used	Bu kullanıcı adı kullanılamaz
 This user name is taken	Bu kullanıcı adı alınmış
 Three-phase motor	Üç fazlı motor
@@ -651,6 +655,7 @@ access denied – check the personal access token	erişim reddedildi – kişise
 by file name	dosya adına göre
 changed, not saved	değiştirildi, kaydedilmedi
 connection failed: {}	bağlantı başarısız oldu: {}
+connection points without designation: {}	adı olmayan bağlantı noktaları: {}
 directory:group	dizin:grup
 from the name	addan
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// veya ldaps://, olağan değilse bağlantı noktasıyla
@@ -667,7 +672,6 @@ unchanged if empty	boşsa değişmez
 unexpected answer: {}	beklenmeyen yanıt: {}
 you	siz
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	EPLAN makrosunun {} bağlantısı sembollerinde eksik
 {} has no checksum in SHA256SUMS	{} için SHA256SUMS içinde sağlama toplamı yok
 {} parts in {} catalogs, revision {}	{} katalogda {} parça, revizyon {}
 {} parts, {} catalogs, {}	{} parça, {} katalog, {}

@@ -52,6 +52,7 @@ mod find_ui;
 mod help_pane;
 mod insert_center_ui;
 mod layout_panes;
+mod layout_views;
 mod navigator;
 mod maintenance_ui;
 mod collected_files_ui;
@@ -70,6 +71,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod schemes_ui;
 mod standards_ui;
 mod replay_ui;
 mod library_sync_ui;
@@ -149,6 +151,8 @@ pub struct App {
     docks: HashMap<Workspace, egui_tiles::Tree<Pane>>,
     /// Panes shown as windows (tools, pane menu › Float).
     floating: Vec<Pane>,
+    /// The panes shown when the frame began to draw (`open_requests`).
+    panes_before: Vec<Pane>,
     /// The floating pane to bring to the front.
     raise: Option<Pane>,
     /// The pane hidden to an edge shown over the dock (`edge_tabs_ui`).
@@ -248,6 +252,8 @@ pub struct App {
     layouts: Vec<crate::workspaces::Layout>,
     /// Name of the workspace being saved (the window is open while it is set).
     layout_name: Option<String>,
+    /// The name typed for the view of the 3D view to save.
+    view_name: String,
     /// Description typed for the workspace being saved.
     layout_description: String,
     /// View › Workspaces › Manage workspaces, while open.
@@ -379,6 +385,8 @@ pub struct App {
     message: Option<(Message, f64)>,
     /// The messages of this session (status bar › messages).
     messages: Vec<Message>,
+    /// The same with their times, for the *Session log* pane.
+    session_log: openecraft_panes::app::session_log_ui::SessionLog,
     title: String,
     /// Language the texts kept between frames were made in.
     shown_lang: openecraft_i18n::Lang,
@@ -405,6 +413,7 @@ pub struct App {
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
+    schemes_ui: schemes_ui::SchemesUi,
     standards_ui: standards_ui::StandardsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
@@ -468,6 +477,10 @@ pub struct App {
     /// The symbols of a part put into the project to place it, while nothing is placed: the redo steps before them
     /// and the state of the history after them (`App::end_symbol_trial`).
     symbol_trial: Option<(openecraft_core::history::BatchMark, u64)>,
+    /// The question with which symbol a part is placed whose imported one lacks poles.
+    poles_question: Option<self::insert_center_ui::PolesQuestion>,
+    /// The part being placed with the built-in symbol as the answer to it: so are its next devices.
+    built_in_poles: Option<String>,
     /// Favorite and recently used plugin commands.
     plugin_cmds: crate::plugin_commands::PluginCommands,
     help: help_pane::HelpUi,
@@ -733,6 +746,7 @@ impl App {
             dock,
             docks,
             floating: Vec::new(),
+            panes_before: Vec::new(),
             raise: None,
             peek: crate::dock::Peek::default(),
             dock_rect: egui::Rect::NOTHING,
@@ -790,6 +804,7 @@ impl App {
             show_shortcuts: false,
             layouts,
             layout_name: None,
+            view_name: String::new(),
             layout_description: String::new(),
             manage_layouts: None,
             discard: Default::default(),
@@ -868,6 +883,7 @@ impl App {
             section_props: None,
             message: None,
             messages: Vec::new(),
+            session_log: Default::default(),
             title: String::new(),
             shown_lang: openecraft_i18n::lang(),
             remote,
@@ -885,6 +901,7 @@ impl App {
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),
+            schemes_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
             library_reads: Default::default(),
@@ -920,6 +937,8 @@ impl App {
             insert_center,
             insert_catalog: Default::default(),
             symbol_trial: None,
+            poles_question: None,
+            built_in_poles: None,
             plugin_cmds,
             help: Default::default(),
             dialogs: Default::default(),
@@ -1049,13 +1068,12 @@ impl App {
     /// (`openecraft_core::share::server_project_of`), which [`App::start`] opens, or the
     /// server address of the link that is not one the editor opens
     /// (`openecraft_core::share::server_address`), which is told.
-    pub fn link(mut self, ctx: &egui::Context, link: Option<Result<crate::startup::ServerProject, String>>) -> Self {
+    pub fn link(&mut self, ctx: &egui::Context, link: Option<Result<crate::startup::ServerProject, String>>) {
         match link {
             Some(Ok(project)) => self.link = Some(project),
             Some(Err(server)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", server)),
             None => {}
         }
-        self
     }
 
     /// Opens the wiring assistant instead of the schematic and a project file, e.g. one
@@ -1064,7 +1082,7 @@ impl App {
     /// startup settings: the project of the last session is not opened on the server
     /// first, so that only one project is being opened. `system_title_bar`: the main
     /// window was opened with the frame of the system (`--system-title-bar`).
-    pub fn start(mut self, wiring: bool, system_title_bar: bool, file: Option<String>) -> Self {
+    pub fn start(&mut self, wiring: bool, system_title_bar: bool, file: Option<String>) {
         if wiring {
             self.set_workspace(Workspace::Wiring);
             self.shell.tablet_once = true;
@@ -1077,7 +1095,6 @@ impl App {
         self.open_first(file, discarded);
         self.autosave.started(&self.session);
         self.remote.restore_sign_in();
-        self
     }
 
     /// What the start opens: the file of the command line, the project of a link, else what
@@ -1465,6 +1482,7 @@ impl App {
     /// [`App::post`] at the time `time` of the input (0 before the first frame).
     fn post_at(&mut self, time: f64, msg: Message) {
         self.failures += u64::from(msg.level == crate::style::Level::Error);
+        self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
         self.messages.push(msg.clone());
         if self.messages.len() > 50 {
             self.messages.remove(0);
@@ -2087,8 +2105,12 @@ impl App {
     fn add_page(&mut self, kind: PageKind) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let mut page = at;
+        let defaults = self.shell.mounting_defaults.clone();
         match edit_copy(&mut self.session, "add_page", |prj| {
             page = ops::add_page(prj, kind, at);
+            if matches!(kind, PageKind::Mounting(_)) {
+                prj.pages[page].mounting_defaults = defaults;
+            }
             Ok(())
         }) {
             Ok(()) => {
@@ -2097,7 +2119,11 @@ impl App {
                 self.show_pane(self.page_pane_id());
             }
             // The callers have no frame context: the refusal goes to the message log.
-            Err(text) => self.messages.push(Message { text, detail: String::new(), level: crate::style::Level::Error }),
+            Err(text) => {
+                let msg = Message { text, detail: String::new(), level: crate::style::Level::Error };
+                self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
+                self.messages.push(msg);
+            }
         }
     }
 
@@ -2270,20 +2296,28 @@ impl App {
     }
 
     /// Tool windows asked for by a flag of the tools (`open = true`) become panes; a
-    /// flag follows whether its pane is shown.
-    fn open_requests(&mut self, before: bool) {
+    /// flag follows whether its pane is shown. Before the panes are drawn (`before`) the ones asked for open; after
+    /// that a flag set by a pane that was drawn stays for the next frame. Whether one does.
+    fn open_requests(&mut self, before: bool) -> bool {
         if std::mem::take(&mut self.replay_ui.close) {
             self.close_pane(Pane::Tool(ToolPane::ReplayConflicts));
         }
         let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).chain(self.shell.hidden.panes()).collect();
+        let was = std::mem::take(&mut self.panes_before);
         let mut show = Vec::new();
+        let mut asked = false;
         for (flag, pane) in self.request_flags() {
             let is = shown.contains(&pane);
             if before && *flag && !is {
                 show.push(pane);
+            } else if *flag && !is && !was.contains(&pane) {
+                asked = true;
             } else {
                 *flag = is;
             }
+        }
+        if before {
+            self.panes_before = shown.into_iter().chain(show.iter().copied()).collect();
         }
         for p in show {
             self.show_pane(p);
@@ -2300,6 +2334,7 @@ impl App {
                 self.settings.open_at(node);
             }
         }
+        asked
     }
 
     /// The flags of the tools with the pane each opens.
@@ -2373,7 +2408,9 @@ impl App {
             (&mut self.replay_ui.open, Pane::Tool(T::ReplayConflicts)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.standards_ui.open, Pane::Tool(T::Standards)),
+            (&mut self.schemes_ui.open, Pane::Tool(T::Schemes)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
+            (&mut self.session_log.open, Pane::Tool(T::SessionLog)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
@@ -2577,7 +2614,9 @@ impl eframe::App for App {
         self.resize_edges(&ctx);
         self.forms_typed_left(&ctx);
         self.run_deferred(&ctx);
-        self.open_requests(false);
+        if self.open_requests(false) {
+            ctx.request_repaint();
+        }
         self.layout_requests(&ctx, &idx);
         self.run_delete_request(&ctx);
         self.cross_select_frame();

@@ -2,7 +2,7 @@ use super::*;
 use crate::bill::{bill_of_parts, totals, Scope};
 use crate::index::Index;
 use crate::model::{PartRef, SymbolInst};
-use crate::parts::{FunctionTemplate, Part};
+use crate::parts::{FnKind, FunctionTemplate, Part};
 
 const GREY: &str = "WAGO 2006-1201";
 const PE: &str = "WAGO 2006-1207";

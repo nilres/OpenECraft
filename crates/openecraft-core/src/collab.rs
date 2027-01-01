@@ -42,10 +42,13 @@
 //! | POST | `/api/v1/folders/delete` | [`FolderRequest`] → [`FolderList`] (deletes a folder without projects) |
 //! | POST | `/api/v1/login` | [`LoginRequest`] → [`LoginResponse`] |
 //! | GET | `/api/v1/session` | [`CurrentAccount`] (signed-in user sessions only) |
+//! | PUT | `/api/v1/session/contact` | [`Contact`] → [`ProjectUser`] (the own one of a signed-in user) |
 //! | POST | `/api/v1/logout` | ends the session of the bearer token |
 //! | GET | `/api/v1/users` | [`ProjectUser`] list (administrators) |
+//! | POST | `/api/v1/users` | [`UserImport`] → [`UserImportResult`] (accounts from a table, all or none; administrators) |
 //! | PUT | `/api/v1/users/{name}` | [`UserUpdate`] → [`ProjectUser`] (administrators) |
 //! | DELETE | `/api/v1/users/{name}` | (administrators) |
+//! | GET | `/api/v1/users/{name}/projects` | [`UserProject`] list: what the user may see (administrators) |
 //! | GET | `/api/v1/access` | `Settings` of [`ProjectRight`] (administrators) |
 //! | PUT | `/api/v1/access` | `Policy` of [`ProjectRight`] (administrators) |
 //!
@@ -68,9 +71,13 @@ use std::sync::Arc;
 
 pub mod folders;
 mod kept;
+mod profile;
 mod section_rights;
+mod user_import;
 pub use folders::{folder_path, folders_path, valid_folder, valid_folder_name, FolderList, FolderRename, FolderRequest, ProjectMove};
+pub use profile::{named, Present, Profile};
 pub use kept::{keep, kept_from_json, kept_to_json, restore, Kept, KeptReason, MAX_KEPT};
+pub use user_import::{rows as user_rows, ImportedUser, Outcome, Row as ImportRow, UserImport, UserImportResult, COLUMNS as USER_COLUMNS, MAX_USERS};
 pub use section_rights::{held, check_section_grants, kept_boxes, kept_symbols, section_scope, ReadOnly, SectionRights};
 
 pub const API_PREFIX: &str = "/api/v1";
@@ -378,6 +385,9 @@ pub struct Opened {
     /// The edit rights limited to working sections: the server refuses what is outside, the editor shows it as read only.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sections: Option<SectionRights>,
+    /// As in [`Status::people`].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub people: Vec<Present>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -385,6 +395,10 @@ pub struct Opened {
 pub struct Status {
     pub revision: u64,
     pub locks: Vec<Lock>,
+    /// Who has the project open, the caller too, by name; their profiles only for callers who are not anonymous.
+    /// Nothing from older servers.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub people: Vec<Present>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -417,6 +431,9 @@ pub struct SessionRecord {
     /// its id; the rest is the key to it and never shown).
     pub number: u64,
     pub user: String,
+    /// Profile of the account (open sessions; filled in by the server).
+    #[serde(skip_serializing_if = "Profile::is_empty")]
+    pub profile: Profile,
     pub project: String,
     pub started: u64,
     /// Last request of the session.
@@ -820,6 +837,8 @@ pub struct ProjectUser {
     /// Groups for the grants (directory groups as `directory:group`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub groups: Vec<String>,
+    #[serde(skip_serializing_if = "Profile::is_empty")]
+    pub profile: Profile,
 }
 
 impl ProjectUser {
@@ -869,6 +888,22 @@ pub struct CurrentAccount {
     pub access: Access<ProjectRight>,
 }
 
+/// How to reach a user: the part of their [`Profile`] they change themselves.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Contact {
+    pub phone: String,
+    pub email: String,
+}
+
+/// A project a user may see and what they may do there.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UserProject {
+    pub name: String,
+    pub rights: Vec<ProjectRight>,
+}
+
 /// Creates or changes a user; a new local user needs a password (users of a
 /// directory have none on the server).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -882,6 +917,9 @@ pub struct UserUpdate {
     /// directory.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<String>>,
+    /// `None` keeps it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub profile: Option<Profile>,
 }
 
 /// Who may use a project (`GET /api/v1/projects/{name}/access`; `PUT` takes the grants).
@@ -1116,15 +1154,6 @@ fn rows_by_page(prj: &Project) -> std::collections::BTreeMap<u64, crate::model::
     prj.property_rows.group_by(|o| owner.get(&o).copied())
 }
 
-/// The property rows of the objects that are not on a page (project, devices, cables).
-fn project_rows(prj: &Project) -> crate::model::prop_rows::PropRows {
-    if prj.property_rows.is_empty() {
-        return Default::default();
-    }
-    let on_pages: BTreeSet<u64> = prj.pages.iter().flat_map(page_objects).collect();
-    prj.property_rows.extract(|id| !on_pages.contains(&id))
-}
-
 /// Combines the server's project (`theirs`) with a user's (`mine`): what `owned`
 /// covers comes from `mine`, everything else from `theirs`. Pages that only `mine`
 /// has are new pages of the project-wide data. `next_id` is the one of `mine`.
@@ -1342,7 +1371,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.preplanning = preplanning.clone();
 }
 
-/// Project-wide data equal (all but page contents, review and `next_id`; the page
+/// Project-wide data equal (all but page contents, property rows, review and `next_id`; the page
 /// list counts); a cable length or a frame measure that is not a number equals itself.
 /// The review needs no lock, its records are merged one by one.
 fn same_data(a: &Project, b: &Project) -> bool {
@@ -1494,27 +1523,39 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *xref == b.xref
         && *mounting_marks == b.mounting_marks
         && *preplanning == b.preplanning
-        && (a.property_rows == b.property_rows || project_rows(a) == project_rows(b))
 }
 
 /// What differs between `a` and `b`. Changes of pages that `a` does not have count
 /// as project-wide changes (new pages).
 pub fn changes(a: &Project, b: &Project) -> BTreeSet<Target> {
     let mut out = BTreeSet::new();
-    let rows_differ = a.property_rows != b.property_rows;
-    let (rows_a, rows_b) = if rows_differ { (rows_by_page(a), rows_by_page(b)) } else { Default::default() };
-    for pb in &b.pages {
-        match page(a, pb.id) {
-            Some(pa) if pa == pb && (!rows_differ || rows_a.get(&pa.id) == rows_b.get(&pb.id)) => {}
-            Some(_) => {
+    let rows = a.property_rows.changed_objects(&b.property_rows);
+    // The objects with other rows on the pages both have alike, and all objects of the other pages of each side.
+    let (mut on_same, mut on_a, mut on_b) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
+    for (i, pb) in b.pages.as_arcs().iter().enumerate() {
+        let pa = a.pages.as_arcs().get(i).filter(|p| p.id == pb.id).or_else(|| shared(a, pb.id));
+        match pa {
+            Some(pa) if Arc::ptr_eq(pa, pb) || pa == pb => {
+                let mut changed = page_objects(pb).filter(|id| !rows.is_empty() && rows.contains(id)).peekable();
+                if changed.peek().is_some() {
+                    out.insert(Target::Page(pb.id));
+                }
+                on_same.extend(changed);
+            }
+            Some(pa) => {
                 out.insert(Target::Page(pb.id));
+                on_a.extend(page_objects(pa));
+                on_b.extend(page_objects(pb));
             }
             None => {
                 out.insert(Target::Project);
             }
         }
     }
-    if !same_data(a, b) {
+    // The rows of an object that is on no page of its side belong to the project.
+    let of_project = |side: &Project, on: &BTreeSet<u64>, id: &u64| !on_same.contains(id) && !on.contains(id) && side.property_rows.has_object(*id);
+    let project_rows = || !rows.is_empty() && rows.iter().chain(on_a.symmetric_difference(&on_b)).any(|id| of_project(a, &on_a, id) || of_project(b, &on_b, id));
+    if !out.contains(&Target::Project) && (!same_data(a, b) || project_rows()) {
         out.insert(Target::Project);
     }
     out
@@ -1538,6 +1579,8 @@ pub struct Shared {
     pub fresh: BTreeSet<Target>,
     /// First object id after the session's id range.
     pub id_end: u64,
+    /// Who has the project open, as the server told last.
+    pub people: Vec<Present>,
 }
 
 impl Shared {
@@ -1556,6 +1599,7 @@ impl Shared {
             requested: BTreeSet::new(),
             fresh: BTreeSet::new(),
             id_end: opened.first_id + ID_BLOCK,
+            people: opened.people,
         };
         (shared, prj)
     }
@@ -1576,6 +1620,16 @@ impl Shared {
     /// The lock of another session on `target`.
     pub fn holder(&self, target: Target) -> Option<&Lock> {
         self.locks.iter().find(|l| l.target == target && l.session != self.session.session)
+    }
+
+    /// The user name with the profile of the account, as far as the server told it.
+    pub fn named(&self, user: &str) -> String {
+        named(&self.people, user)
+    }
+
+    /// The other users who have the project open.
+    pub fn others(&self) -> impl Iterator<Item = &Present> {
+        self.people.iter().filter(|p| !p.user.eq_ignore_ascii_case(&self.session.user))
     }
 
     /// Changes of `prj` that need a lock this session has neither got nor requested.
@@ -1612,6 +1666,7 @@ impl Shared {
             }
         } else {
             self.locks = status.locks;
+            self.people = status.people;
         }
         newer
     }

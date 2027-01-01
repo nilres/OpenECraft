@@ -13,7 +13,7 @@ use crate::model::macros::Macro;
 use crate::model::numbering_schemes::{ItemScheme, Segment};
 use crate::model::{Project, ReportKind};
 use crate::{forms, frame, functions, item_schemes, letter_codes, page_templates, panel, properties, props, symbols};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 
 /// The kinds whose numbers count the items of a group (`<kind>.<n>`, a plot frame's
@@ -202,10 +202,85 @@ pub const STORED: &[&str] = &["symbol", "function_definition"];
 /// ([`Project::library_numbering_scheme`]), else the shipped one.
 pub fn applying(prj: &Project, kind: &str) -> Option<ItemScheme> {
     let kind = STORED.iter().find(|k| **k == kind)?;
-    prj.library_numbering_scheme(kind).cloned().or_else(|| {
-        let segments = item_schemes::scheme(kind)?.segments.iter().map(|s| Segment { key: s.key.to_string(), name: String::new(), step: s.step }).collect();
-        Some(ItemScheme { kind: kind.to_string(), segments })
-    })
+    let mut scheme = prj.library_numbering_scheme(kind).cloned().unwrap_or_else(|| ItemScheme { kind: kind.to_string(), ..Default::default() });
+    if scheme.segments.is_empty() {
+        scheme.segments = item_schemes::scheme(kind)?.segments.iter().map(|s| Segment { key: s.key.to_string(), name: String::new(), step: s.step }).collect();
+    }
+    Some(scheme)
+}
+
+/// Where [`move_in_tree`] puts an entry among those of its node.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TreePlace<'a> {
+    Before(&'a str),
+    After(&'a str),
+    End,
+    /// All entries of the node by their numbers again.
+    ByNumber,
+}
+
+/// Moves the entry `number` of the tree of the shipped items of `kind` ([`STORED`]), an item or the node that stands for
+/// the number, among the entries of its node. Only sort keys of the project's scheme change
+/// ([`ItemScheme::order`]), never a number. Gives the numbers of the node in their new order.
+pub fn move_in_tree(prj: &mut Project, kind: &str, number: &str, to: TreePlace) -> Result<Vec<String>, String> {
+    use crate::model::numbering_schemes::KIND;
+    use openecraft_i18n::tr_fmt;
+    let (Some(scheme), Some(applying)) = (item_schemes::scheme(kind), applying(prj, kind)) else {
+        return Err(tr_fmt!("Unknown kind of library item: {}", kind));
+    };
+    prj.refuse_shadowed(KIND, kind)?;
+    let mut order = applying.order;
+    let entries = move_entry(scheme, &shipped(kind).into_iter().map(|(_, n)| n).collect::<Vec<_>>(), &mut order, number, to)?;
+    match prj.numbering_schemes.iter().position(|s| s.kind == kind) {
+        Some(i) => prj.numbering_schemes[i].order = order,
+        None if order.is_empty() => {}
+        None => prj.numbering_schemes.push(ItemScheme { kind: kind.to_string(), order, ..Default::default() }),
+    }
+    drop_empty_scheme(prj, kind);
+    Ok(entries)
+}
+
+/// Moves the entry `number` of the tree of `macros`, a macro by the place its category and name give ([`macro_number`]) or a
+/// category by its path, among the entries of its category: only sort keys of `order` (`MacroLibrary::order`) change. Gives the
+/// entries of the category in their new order.
+pub fn move_macro_in_tree(macros: &[&Macro], order: &mut BTreeMap<String, String>, number: &str, to: TreePlace) -> Result<Vec<String>, String> {
+    let Some(scheme) = item_schemes::scheme("macro") else { return Ok(Vec::new()) };
+    move_entry(scheme, &macros.iter().filter_map(|m| macro_number(&m.category, &m.name)).collect::<Vec<_>>(), order, number, to)
+}
+
+/// The move of [`move_in_tree`] in the tree of `numbers`; gives the entries of the node in their new order.
+fn move_entry(scheme: &item_schemes::NumberingScheme, numbers: &[ItemNumber], order: &mut BTreeMap<String, String>, number: &str, to: TreePlace) -> Result<Vec<String>, String> {
+    use openecraft_i18n::tr_fmt;
+    let listed = |order: &BTreeMap<String, String>| {
+        let mut tree = item_schemes::tree(scheme, numbers.iter().map(|n| (n.clone(), ())).collect());
+        tree.arrange(order);
+        tree.listed_with(number)
+    };
+    let entries = listed(order).ok_or_else(|| tr_fmt!("No entry {} in the tree", number))?;
+    if to == TreePlace::ByNumber {
+        entries.iter().for_each(|n| _ = order.remove(n));
+    } else {
+        let at = |n: &str| entries.iter().position(|x| x == n).ok_or_else(|| tr_fmt!("{} is not in the same node of the tree as {}", n, number));
+        let before = match to {
+            TreePlace::Before(n) => Some(at(n)?),
+            // After itself it stays where it is.
+            TreePlace::After(n) if n == number => Some(at(n)?),
+            TreePlace::After(n) => Some(at(n)? + 1).filter(|i| *i < entries.len()),
+            _ => None,
+        };
+        let mut keys: Vec<String> = entries.iter().map(|n| order.get(n).cloned().unwrap_or_default()).collect();
+        crate::sort_key::place(&mut keys, at(number)?, before);
+        order.extend(entries.iter().cloned().zip(keys).filter(|(_, key)| !key.is_empty()));
+    }
+    Ok(listed(order).unwrap_or_default())
+}
+
+/// Takes the project's scheme of `kind` out when it says nothing any more: the shipped one applies.
+pub fn drop_empty_scheme(prj: &mut Project, kind: &str) {
+    if let Some(i) = prj.numbering_schemes.iter().position(|s| s.kind == kind && s.segments.is_empty() && s.order.is_empty()) {
+        prj.numbering_schemes.remove(i);
+        prj.drop_general_pin(crate::model::numbering_schemes::KIND, kind);
+    }
 }
 
 /// The scheme of every kind of [`STORED`] as it applies in the project ([`applying`]).

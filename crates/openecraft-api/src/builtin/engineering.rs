@@ -282,7 +282,7 @@ fn assembly_ratings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn size_wires(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let changed = sizing::size_wires(prj);
+        let changed = sizing::size_wires(prj, openecraft_core::shortcircuit::rated_bars);
         Ok(json!({ "changed": changed }))
     })
 }
@@ -290,7 +290,7 @@ fn size_wires(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
 fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let an = Analysis::build(prj);
-    let wires = sizing::wires(prj, &nl, &open);
+    let wires = sizing::wires(prj, &nl, &open, &openecraft_core::shortcircuit::rated_bars(prj, &nl));
     let overloads: Vec<Value> = wires
         .thin
         .iter()
@@ -309,10 +309,13 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
                 "load": d.load,
                 "loads": d.loads.iter().map(|(device, current)| json!({ "device": device, "current_a": current })).collect::<Vec<_>>(),
                 "current_a": d.current,
+                "current_at_most": d.at_most,
                 "voltage_v": d.voltage,
                 "three_phase": d.three_phase,
                 "voltage_drop_v": d.drop.map(|x| x.0),
                 "voltage_drop_percent": d.drop.map(|x| x.1),
+                "voltage_drop_from_supply_percent": d.from_supply().map(|x| x.1),
+                "cables_before": d.line.as_ref().map_or(&[][..], |l| &l.before),
                 "capacity_a": d.ampacity,
                 "needed_a": d.need,
                 "basis": d.basis,
@@ -322,7 +325,7 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
             })
         })
         .collect();
-    Ok(json!({ "too_thin": overloads, "devices_too_large": devices, "not_verified": not_verified, "rests_on_statements": notes, "cables": cables, "voltage_drop_limit_percent": limit.is_finite().then_some(limit), "voltage_drop_recommended_percent": recommended.map(|r| r.branch) }))
+    Ok(json!({ "too_thin": overloads, "devices_too_large": devices, "not_verified": not_verified, "rests_on_statements": notes, "cables": cables, "voltage_drop_limit_percent": limit.is_finite().then_some(limit), "voltage_drop_recommended_percent": recommended.map(|r| r.branch), "voltage_drop_recommended_total_percent": recommended.map(|r| r.total) }))
 }
 
 #[cfg(test)]

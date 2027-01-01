@@ -236,7 +236,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
 - **Variantes de symbole** (onglet *Graphiques*) : les symboles qu'un import EPLAN (EDZ, XML d'articles) a donnés à
   l'article, chacun avec son dessin, sa clé, son type de fonction, son canal API, ses avertissements et ses placements
   non résolus. **Définir par défaut** fait d'une variante la fonction principale, placée quand aucune variante n'est
-  choisie (une macro du fabricant passe avant). **Retirer** en enlève une ; les symboles déjà placés gardent leur
+  choisie (une macro du fabricant passe avant). Sans choix par défaut, quand il manque au symbole importé les pôles d'un
+  disjoncteur, d'un disjoncteur-moteur ou d'un interrupteur principal, l'éditeur demande s'il faut placer le symbole
+  intégré ou le symbole importé. **Retirer** en enlève une ; les symboles déjà placés gardent leur
   dessin. **Modifier le symbole** ouvre le symbole dans l'éditeur de symboles dès que le projet l'a, donc après le
   placement de la variante ; la modification se voit sur chaque placement du projet, l'article lui-même garde le dessin
   importé. Le choix par défaut et les retraits restent quand l'article est importé de nouveau ou mis à jour depuis le
@@ -513,7 +515,7 @@ pièce.
 
 ### Placer un symbole EPLAN
 
-Ouvrez **Importer des articles** et sélectionnez l'EDZ ou le XML d'article du fabricant ; une boîte de dialogue annonce le résultat : pour chaque article, ce qu'il a reçu (modèles de fonction, points de connexion, plan de perçage, image, vue de face 2D, modèle 3D, les représentations de sa macro EPLAN) et ce qui n'a pas pu être lu, et **Afficher dans la gestion des articles** y ouvre l'article. Si l'import échoue, la boîte de dialogue en donne la raison ; **Signaler un bogue…** ouvre alors le rapport de bogue, rempli avec ce que l'import sait du fichier (aussi quand l'import a laissé quelque chose de côté). Sur le bureau, le XML d'article peut charger un EMA associé depuis le même répertoire. Sous **Centre d'insertion › Appareils**, cherchez l'article, sélectionnez-le, puis sélectionnez la variante avant de le placer. Chaque ligne a un aperçu et liste les propriétés ou les références de bibliothèque non résolues. Un EMA isolé peut aussi être ouvert avec **Importer une bibliothèque de symboles**. Les fenêtres à plusieurs appareils explicitement repérés peuvent être placées comme macros natives.
+Ouvrez **Importer des articles** et sélectionnez l'EDZ ou le XML d'article du fabricant ; une boîte de dialogue annonce le résultat : pour chaque article, ce qu'il a reçu (modèles de fonction, points de connexion, plan de perçage, image, vue de face 2D, modèle 3D, les représentations de sa macro EPLAN) et ce qui n'a pas pu être lu (pour une connexion de la macro absente de ses symboles : l'appareil, les désignations, le symbole de bibliothèque et la raison), et **Afficher dans la gestion des articles** y ouvre l'article. Si l'import échoue, la boîte de dialogue en donne la raison ; **Signaler un bogue…** ouvre alors le rapport de bogue, rempli avec ce que l'import sait du fichier (aussi quand l'import a laissé quelque chose de côté). Sur le bureau, le XML d'article peut charger un EMA associé depuis le même répertoire. Sous **Centre d'insertion › Appareils**, cherchez l'article, sélectionnez-le, puis sélectionnez la variante avant de le placer. Chaque ligne a un aperçu et liste les propriétés ou les références de bibliothèque non résolues. Un EMA isolé peut aussi être ouvert avec **Importer une bibliothèque de symboles**. Les fenêtres à plusieurs appareils explicitement repérés peuvent être placées comme macros natives.
 
 Le décodeur lit les macros de fenêtre PXF, les blocs de dessin incorporés, les transformations affines, les graphiques vectoriels de base, le texte, les images incorporées (jusqu'à 1 Mo chacune) et certains champs de propriétés. Ses correspondances SPECIAL intégrées couvrent les contacts d'API et d'appareil 13, 17 et 20, les formes de contact de connecteur et de bus 34, 35 et 37, la forme bilatérale 22 avec une désignation commune, et la forme de vue d'ensemble 40 ; le point de connexion d'appareil bilatéral 393 reçoit deux connexions comme la forme 22. Ces formes utilisent les dessins de contacts de la vue d'ensemble des symboles IEC d'EPLAN de 2007, p. 1–2. Les points de connexion d'appareil 391 et 392 des macros plus récentes (Festo, EPLAN 2025), absents de cette vue d'ensemble, sont des connexions simples dessinées comme la forme 17. Un point de connexion API ou d'appareil de la bibliothèque de symboles IEC à une seule connexion (les points L+, M et SH des macros ET 200SP de Siemens) est une connexion à son point d'insertion, et une fonction sans aucun point de connexion (la fonction principale d'une boîte API, SPECIAL 14) n'a rien à connecter, pas plus qu'une boîte noire dont les points de connexion restent ouverts (`n`, les capteurs des vannes de Festo), qui ne dessine que son cadre. Un contact de connecteur bilatéral de cette bibliothèque (les douilles et broches des servovariateurs de Festo, désignés `2:1` à l'extérieur et `2:1i` à l'intérieur) reçoit une connexion pour son côté extérieur au point d'insertion ; son côté intérieur, que la macro ne câble pas, n'en reçoit aucune. Une boîte API dessinée avec ses points de voie devient un module API complet : chaque point avec un type de données et une direction est une voie de la carte, numérotée par direction et par signal dans l'ordre de sa désignation de voie, de sorte que le module apparaît dans le navigateur API. Les points de connexion physiques XYZ continuent d'appartenir au modèle de l'armoire.
 
@@ -560,8 +562,12 @@ articles restent tels qu'ils sont enregistrés. Un nom intégré seulement écri
 (`Siemens AG`) couvre toujours les articles enregistrés sous `Siemens`. La liste appartient
 à la base d'articles : le dossier d'articles garde les modifications dans
 `manufacturers.json` (`{ "ACME": "Acme Controls", "GE": null }`, `null` pour une entrée
-supprimée), si bien que les codes intégrés plus tard s'y ajoutent. Le serveur d'articles,
-ses droits, la ligne de commande et l'import de projets EPLAN utilisent les codes intégrés.
+supprimée), si bien que les codes intégrés plus tard s'y ajoutent. Un serveur d'articles
+garde sa propre liste, que *Fabricants* dans Parts Manager montre et modifie ;
+*Télécharger dans la base* reprend ses entrées avec les articles. L'import
+de projets EPLAN utilise la liste de la base d'articles, la ligne de commande celle de
+`--parts_database` ou du serveur d'articles choisi. Les droits sur un serveur d'articles
+suivent les codes intégrés.
 
 Un import BMEcat construit un nouveau numéro à partir du premier mot du nom du
 fabricant ou du fournisseur, lettres et chiffres ASCII seulement, en majuscules

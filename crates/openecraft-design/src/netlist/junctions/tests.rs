@@ -804,3 +804,194 @@ fn meshed_junctions_end_and_leave_no_device_out() {
         assert!(search.steps <= MAX_STEPS, "{} steps for {n} pairs", search.steps);
     }
 }
+
+/// A device with one connection point, at `pos`.
+fn point(prj: &mut Project, page: usize, pos: P, tag: &str) {
+    placed(prj, page, pos, "user:point", tag, "");
+}
+
+/// An interruption point at `pos`.
+fn arrow(prj: &mut Project, page: usize, pos: P, name: &str) {
+    placed(prj, page, pos, "user:arrow", "", name);
+}
+
+fn placed(prj: &mut Project, page: usize, pos: P, key: &str, tag: &str, label: &str) {
+    while prj.pages.len() <= page {
+        let n = prj.pages.len() as u64 + 1;
+        prj.pages.push(Page::new(n, &n.to_string(), "", PageKind::Schematic));
+    }
+    if prj.symbols.is_empty() {
+        for (key, func) in [("user:point", Func::Main { mirror: false }), ("user:arrow", Func::Interruption)] {
+            prj.symbols.push(crate::symlib::UserSymbol { key: key.into(), func, pins: vec![Default::default()], ..Default::default() });
+        }
+    }
+    let id = prj.new_id();
+    prj.pages[page].symbols.push(SymbolInst { id, sym: key.into(), pos, tag: tag.into(), label: label.into(), ..Default::default() });
+}
+
+/// The ring of #2791: the source of the first T-junction leads over `Z2` to a target of the second one, whose source
+/// it feeds. The second arrow is on page `page`, with its wire to the second T-junction.
+fn ring_over_arrows(page: usize) -> Project {
+    let mut prj = Project::default();
+    point(&mut prj, 0, p(160.0, 80.0), "-A1");
+    arrow(&mut prj, 0, p(200.0, 40.0), "Z2");
+    arrow(&mut prj, page, p(280.0, 40.0), "Z2");
+    point(&mut prj, page, p(240.0, 160.0), "-A2");
+    wire(&mut prj, 0, p(160.0, 80.0), p(200.0, 80.0));
+    wire(&mut prj, 0, p(200.0, 80.0), p(200.0, 40.0));
+    tee(&mut prj, 0, p(200.0, 80.0), TeeDir::Up, 3);
+    if page > 0 {
+        // The wire between the T-junctions goes over a name of its own.
+        arrow(&mut prj, 0, p(240.0, 80.0), "Z1");
+        arrow(&mut prj, page, p(200.0, 80.0), "Z1");
+        wire(&mut prj, 0, p(200.0, 80.0), p(240.0, 80.0));
+    }
+    for (a, b) in [((280.0, 40.0), (240.0, 40.0)), ((240.0, 40.0), (240.0, 80.0)), ((200.0, 80.0), (240.0, 80.0)), ((240.0, 80.0), (240.0, 160.0))] {
+        wire(&mut prj, page, p(a.0, a.1), p(b.0, b.1));
+    }
+    tee(&mut prj, page, p(240.0, 80.0), TeeDir::Left, 3);
+    prj
+}
+
+/// The same ring drawn with wires only, with `beside` more devices on the wire of the first one.
+fn ring_of_junctions(beside: usize) -> Project {
+    let mut prj = ring_over_arrows(0);
+    prj.pages[0].symbols.retain(|s| s.label.is_empty());
+    wire(&mut prj, 0, p(200.0, 40.0), p(240.0, 40.0));
+    prj.pages[0].wires.retain(|w| w.a != p(280.0, 40.0));
+    for i in 0..beside {
+        let x = 120.0 - 40.0 * i as f32;
+        point(&mut prj, 0, p(x, 80.0), &format!("-A{}", i + 3));
+        wire(&mut prj, 0, p(x, 80.0), p(x + 40.0, 80.0));
+    }
+    prj
+}
+
+/// #2791: no T-junction of the ring has a device to start from.
+#[test]
+fn the_devices_around_a_ring_of_junctions_are_joined() {
+    let between = |got: Vec<(String, String)>| -> BTreeSet<[String; 2]> {
+        let n = got.len();
+        let out: BTreeSet<_> = got.into_iter().map(|(a, b)| if a < b { [a, b] } else { [b, a] }).collect();
+        assert_eq!(out.len(), n, "a pair twice");
+        out
+    };
+    let ends = |pairs: &[[&str; 2]]| -> BTreeSet<[String; 2]> { pairs.iter().map(|p| p.map(String::from)).collect() };
+    for (what, prj, want) in [
+        ("one page", ring_over_arrows(0), ends(&[["-A1", "-A2"]])),
+        ("two pages", ring_over_arrows(1), ends(&[["-A1", "-A2"]])),
+        ("junctions only", ring_of_junctions(0), ends(&[["-A1", "-A2"]])),
+        ("two devices on one side", ring_of_junctions(1), ends(&[["-A1", "-A3"], ["-A1", "-A2"]])),
+    ] {
+        for (mode, prj) in both_modes(prj).into_iter().enumerate() {
+            assert!(prj.pages.iter().all(|pg| pg.junctions.iter().all(|j| fits(&prj, pg, j))), "{what}");
+            assert_eq!(between(pairs(&prj)), want, "{what}, mode {mode}");
+            assert!(problems(&prj, &Netlist::build(&prj, false)).is_empty(), "{what}, mode {mode}: no loop");
+        }
+    }
+}
+
+/// Numbers below a limit, the same in every run.
+struct Dice(u64);
+
+impl Dice {
+    fn below(&mut self, n: usize) -> usize {
+        self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (self.0 >> 33) as usize % n
+    }
+
+    fn shuffle<T>(&mut self, items: &mut [T]) {
+        for i in (1..items.len()).rev() {
+            items.swap(i, self.below(i + 1));
+        }
+    }
+}
+
+/// Wires at random on a small grid on two pages, with devices, interruption points and connection symbols on them.
+fn random_drawing(dice: &mut Dice) -> Project {
+    const SIZE: [usize; 2] = [4, 4];
+    let mut prj = Project::default();
+    let mut devices = 0;
+    for page in 0..1 + dice.below(2) {
+        let at = |x: usize, y: usize| p(40.0 * x as f32 + 40.0, 40.0 * y as f32 + 40.0);
+        let mut arms: HashMap<(usize, usize), Vec<TeeDir>> = HashMap::new();
+        // An arrow of no use, so that the page is there.
+        arrow(&mut prj, page, p(400.0, 400.0), "Z0");
+        for (x, y) in (0..SIZE[0]).flat_map(|x| (0..SIZE[1]).map(move |y| (x, y))) {
+            for (to, dir) in [((x + 1, y), TeeDir::Right), ((x, y + 1), TeeDir::Down)] {
+                if to.0 < SIZE[0] && to.1 < SIZE[1] && dice.below(10) < 6 {
+                    wire(&mut prj, page, at(x, y), at(to.0, to.1));
+                    arms.entry((x, y)).or_default().push(dir);
+                    arms.entry(to).or_default().push(dir.opposite());
+                }
+            }
+        }
+        for (x, y) in (0..SIZE[0]).flat_map(|x| (0..SIZE[1]).map(move |y| (x, y))) {
+            let Some(arms) = arms.get(&(x, y)) else { continue };
+            let roll = dice.below(10);
+            if roll < [0, 5, 2, 1, 1][arms.len()] {
+                devices += 1;
+                point(&mut prj, page, at(x, y), &format!("-A{devices}"));
+            } else if arms.len() == 1 && roll < 9 {
+                arrow(&mut prj, page, at(x, y), ["Z1", "Z2", "Z3"][dice.below(3)]);
+            } else if let Some(stem) = stem_of(arms).filter(|_| roll < 9) {
+                tee(&mut prj, page, at(x, y), stem, VARIANTS[dice.below(4)]);
+            } else if arms.len() == 4 && roll < 7 {
+                let id = prj.new_id();
+                let kind = [JunctionKind::Crossing, JunctionKind::Bridge][dice.below(2)];
+                prj.pages[page].junctions.push(Junction { id, dir: TeeDir::ALL[dice.below(4)], ..Junction::new(kind, at(x, y)) });
+            }
+        }
+    }
+    prj
+}
+
+/// #2791: in drawings at random, with their rings, the connections join the devices of each net and no others, none of
+/// them is surplus but in a loop that is reported, and the order of the items in the file changes nothing.
+#[test]
+fn the_connections_of_random_drawings_join_the_devices_of_each_net() {
+    let mut dice = Dice(1);
+    let mut queries = NetQueries::default();
+    let mut joined = 0;
+    for n in 0..400 {
+        let prj = random_drawing(&mut dice);
+        let mut shuffled = prj.clone();
+        for pg in &mut shuffled.pages {
+            dice.shuffle(&mut pg.symbols);
+            dice.shuffle(&mut pg.wires);
+            dice.shuffle(&mut pg.junctions);
+        }
+        for (mode, (prj, shuffled)) in both_modes(prj).into_iter().zip(both_modes(shuffled)).enumerate() {
+            let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+            let all = connections(&prj, &nl, &open);
+            // Brought up to date from the drawing before.
+            queries.sync(&prj);
+            let (nl, bare) = queries.netlists(&prj);
+            assert!(*queries.connections(&prj, &nl, &bare) == all, "drawing {n}, mode {mode}: the queries");
+            let looped: HashSet<u64> = problems(&prj, &open).iter().filter(|i| i.message().contains("in a loop")).filter_map(|i| i.target).map(|t| t.1).collect();
+            let mut inside = 0;
+            for net in &open.nets {
+                let devices = chained_pins(&prj, net);
+                let on: Vec<[usize; 2]> = all.iter().filter_map(|c| Some([devices.iter().position(|d| *d == c.a)?, devices.iter().position(|d| *d == c.b)?])).collect();
+                let mut uf = Uf { parent: (0..devices.len()).collect() };
+                on.iter().for_each(|&[a, b]| uf.union(a, b));
+                assert!((1..devices.len()).all(|i| uf.find(i) == uf.find(0)), "drawing {n}, mode {mode}: devices apart, {on:?}");
+                let warned = net.wires.iter().any(|&(page, id)| {
+                    let w = prj.pages[page].wires.iter().find(|w| w.id == id).unwrap();
+                    prj.pages[page].junctions.iter().any(|j| looped.contains(&j.id) && touches(w, j.pos))
+                });
+                // With explicit junctions each wire drawn in a ring counts, and each device on a target wire gets its own.
+                assert!(on.len() < devices.len().max(1) || warned || mode == 1, "drawing {n}, mode {mode}: surplus, {on:?}");
+                inside += on.len();
+                joined += usize::from(devices.len() > 1);
+            }
+            assert_eq!(inside, all.len(), "drawing {n}, mode {mode}: only devices of one net are joined");
+            // With explicit junctions the order of the symbols still decides which end is the source.
+            let ends = |prj: &Project| -> BTreeSet<_> {
+                pairs(prj).into_iter().map(|(a, b)| if mode == 1 && b < a { (b, a) } else { (a, b) }).collect()
+            };
+            assert_eq!(ends(&prj), ends(&shuffled), "drawing {n}, mode {mode}: the items in another order");
+        }
+    }
+    assert!(joined > 500, "{joined} nets of several devices");
+}

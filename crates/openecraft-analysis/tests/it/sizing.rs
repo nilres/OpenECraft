@@ -439,8 +439,49 @@ fn a_protective_device_beside_the_load_of_a_cable_is_not_left_out() {
     let f3 = k.sym("cb1", 140.0, 100.0, "-F3", "");
     k.part("-F3", FnKind::Breaker1, "1 2", |p| p.current = "16 A".into());
     k.wire((e1, "1"), (f3, "1"));
+    // The most that flows over it is not too much: 1 A and the 16 A of -F3.
     let d = &drops(&k)[0];
-    assert_eq!((d.behind.as_deref(), d.verdict(5.0)), (Some("-F3"), Some(openecraft_core::issue::Verdict::NotVerified)), "{d:?}");
+    assert_eq!((d.current, d.at_most, d.behind.as_deref(), d.verdict(5.0)), (Some(17.0), true, None, Some(openecraft_core::issue::Verdict::Pass)), "{d:?}");
+    // Too much for a longer cable: whether it flows is not known, and only the heater fails nothing.
+    k.prj.cables[0].length = 1000.0;
+    let d = &drops(&k)[0];
+    assert_eq!((d.current, d.at_most, d.behind.as_deref(), d.verdict(5.0)), (Some(1.0), false, Some("-F3"), Some(openecraft_core::issue::Verdict::NotVerified)), "{d:?}");
+    // Nor is it known without the rated current of -F3.
+    k.prj.cables[0].length = 10.0;
+    k.prj.parts.last_mut().unwrap().current.clear();
+    assert_eq!(drops(&k)[0].behind.as_deref(), Some("-F3"));
+}
+
+#[test]
+fn the_protective_device_in_front_limits_what_those_behind_a_cable_draw() {
+    // -F1 (16 A) in front of a cable to two breakers of 16 A: not 32 A.
+    let (mut k, ends) = feeder(&["L1"]);
+    k.prj.cables[0].length = 10.0;
+    for (i, tag) in ["-F8", "-F9"].into_iter().enumerate() {
+        let f = k.sym("cb1", 60.0 + 60.0 * i as f32, 140.0, tag, "");
+        k.part(tag, FnKind::Breaker1, "1 2", |p| p.current = "16 A".into());
+        behind(&mut k, ends[0], f, "1");
+    }
+    let d = &drops_of(&k)[0];
+    assert_eq!((d.current, d.voltage.map(f32::round), d.verdict(5.0)), (Some(16.0), Some(231.0), Some(openecraft_core::issue::Verdict::Pass)), "{d:?}");
+    let said: Vec<String> = openecraft_analysis::checked_analysis(&k.prj).issues.iter().map(|i| i.message()).filter(|m| m.starts_with("-W1: voltage drop")).collect();
+    assert_eq!(said, ["-W1: voltage drop checked with 16.0 A, the most that flows by the rated currents of -F8 and of the protective device in front"]);
+}
+
+#[test]
+fn the_rated_voltage_set_for_a_device_is_that_of_the_load() {
+    // A PV string is at the voltage of its modules together, which no part states.
+    let mut k = Kit::new();
+    let g1 = k.sym("pv", 100.0, 40.0, "-G1", "");
+    let x1 = k.sym("term", 100.0, 120.0, "-X1", "1");
+    k.core((g1, "+"), (x1, ""), "-W1", "1");
+    k.cable("-W1", "1 2", "6 mm²", 30.0);
+    k.part("-G1", FnKind::PvGenerator, "+ -", |p| p.current = "13.9 A".into());
+    let missing = |k: &Kit| drops_of(k)[0].missing().iter().any(|t| t.text().contains("voltage of the load -G1 missing"));
+    assert!(missing(&k));
+    openecraft_core::properties::set(&mut k.prj, &openecraft_core::properties::Object::Device("-G1".into()), "device.rated_voltage", "293").unwrap();
+    let d = &drops_of(&k)[0];
+    assert!(!missing(&k) && d.voltage == Some(293.0) && d.drop.is_some(), "{d:?}");
 }
 
 /// A heater of `current` at 230 V.
@@ -678,7 +719,7 @@ fn every_walk_finds_the_same_behind_devices_fed_at_the_odd_and_at_the_even_side(
         (cables, thin, motors, faults, feeds, issues)
     };
     let odd = seen(false);
-    assert_eq!(odd.0, [("-W1".to_string(), Some(1.0), "-E1".to_string(), Some("-F2".to_string())), ("-W2".to_string(), Some(14.0), "-M1".to_string(), None)]);
+    assert_eq!(odd.0, [("-W1".to_string(), Some(19.0), "-E1, -F2".to_string(), None), ("-W2".to_string(), Some(14.0), "-M1".to_string(), None)]);
     assert_eq!((odd.2.len(), odd.3.len(), odd.4.len()), (1, 2, 2), "{odd:?}");
     assert_eq!(odd, seen(true));
     // The control voltage too.
@@ -763,4 +804,43 @@ fn a_lamp_that_does_not_state_its_consumption_is_not_left_out() {
     k.cable("-W1", "1 2", "0.75 mm²", 2.0);
     k.part("-P1", FnKind::Signal, "", |_| {});
     assert_eq!(drops_of(&k)[0].missing().iter().map(|t| t.text()).collect::<Vec<_>>(), ["-W1: not verified, what -P1 draws is not stated"]);
+}
+
+#[test]
+fn a_motor_current_in_ma_or_ka_is_read_for_the_sizing() {
+    for (text, amps) in [("800 mA", 0.8), ("0.02 kA", 20.0)] {
+        let mut k = starter("35 A", "4 - 6 A", text, "10 mm²");
+        let w = k.prj.pages[0].wires[1].id;
+        k.prj.pages[0].wires.iter_mut().find(|x| x.id == w).unwrap().set_cable("-W1");
+        k.cable("-W1", "1 2 GNYE", "10 mm²", 10.0);
+        k.prj.parts.last_mut().unwrap().voltage = "400 V AC".into();
+        let d = &cable_drops(&k.prj, &openecraft_core::analysis::Analysis::build(&k.prj).connections)[0];
+        assert_eq!((d.load.as_str(), d.current, d.missing().len()), ("-M1", Some(amps), 0), "{text}: {d:?}");
+    }
+}
+
+/// A -48 V supply for telecommunication: its loads are rated by the size of the voltage.
+#[test]
+fn a_load_at_a_negative_voltage_is_sized_like_at_a_positive_one() {
+    let drop = |name: &str, voltage: &str, rated: &str| {
+        let mut k = Kit::new();
+        k.prj.potentials.push(openecraft_core::model::potentials::PotentialDef { name: name.into(), kind: openecraft_core::model::potentials::PotentialKind::DcPlus, voltage: voltage.into(), ..Default::default() });
+        let plus = k.sym("pot_24", 100.0, 20.0, "", name);
+        let e1 = k.sym("heater", 100.0, 80.0, "-E1", "");
+        let minus = k.sym("pot_0v", 100.0, 120.0, "", "0V");
+        let f1 = k.sym("cb1", 100.0, 40.0, "-F1", "");
+        k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "6 A".into());
+        k.wire((plus, ""), (f1, "1"));
+        k.core((f1, "2"), (e1, "1"), "-W1", "1");
+        k.wire((e1, "2"), (minus, ""));
+        k.cable("-W1", "1 2", "1.5 mm²", 10.0);
+        k.part("-E1", FnKind::Heater, "1 2", |p| (p.power, p.voltage) = ("96 W".into(), rated.into()));
+        let d = cable_drops(&k.prj, &openecraft_core::analysis::Analysis::build(&k.prj).connections).remove(0);
+        assert_eq!(d.voltage, Some(48.0), "{name}: {d:?}");
+        (d.current, d.voltage, d.drop)
+    };
+    let plus = drop("+48V", "48 V DC", "48 V DC");
+    assert_eq!((plus.0, plus.1), (Some(2.0), Some(48.0)));
+    assert_eq!(drop("-48V", "-48 V DC", "-48 V DC"), plus);
+    assert_eq!(drop("-48V", "-48 V DC", ""), plus);
 }

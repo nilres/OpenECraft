@@ -17,6 +17,7 @@ pub mod prevent;
 pub mod removal;
 pub mod operations;
 pub mod scripts;
+pub mod scheme_kinds;
 pub mod trust;
 
 /// Typed parameters of commands (`openecraft_core::params`).

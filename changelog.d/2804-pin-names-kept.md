@@ -1,0 +1,1 @@
+- **Names of connection points:** `update_symbol` with the names of the first points only leaves the names of the others; before, they went back to those of the symbol (#2804).

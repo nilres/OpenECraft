@@ -140,6 +140,34 @@ conducteur. Les conducteurs déjà utilisés ailleurs dans le projet ne sont pas
 disponibles. Le texte du câble (par exemple `4x1.5`) décrit le câble saisi, pas le nombre
 de croisements.
 
+Une ligne de définition de câble sélectionnée a une poignée à chaque extrémité. Elle
+allonge ou raccourcit la ligne, par exemple par-dessus un fil ajouté pour le PE : les fils
+alors croisés prennent des conducteurs libres du câble comme au tracé de la ligne, dans la
+même étape d'annulation. Les fils qu'elle ne croise plus gardent leur câble et leur
+conducteur. Les textes de la ligne se glissent seuls tant qu'elle est sélectionnée, ainsi
+qu'en mode texte ; *Réinitialiser la position du texte* les ramène au bout de la ligne.
+
+Une ligne qui montre le blindage de son câble a une troisième poignée, au milieu du
+blindage : elle déplace le blindage seul, par exemple le long des fils à côté d'autres
+textes. *Réinitialiser la position du blindage* le ramène au milieu de la ligne.
+
+Pour raccorder un blindage, par exemple à la borne `-X1:PE`, placer le symbole *Blindage de
+câble* (catégorie boîtes noires) à chaque extrémité où il est raccordé, choisir dans ses
+propriétés le câble et son blindage et câbler son point de connexion. La liste des liaisons
+montre alors `-W1:SH` vers `-X1:PE` ; le blindage n'occupe aucun conducteur et n'est pas un
+appareil. Tous les symboles d'un blindage ont le même potentiel. Le symbole reste avec son
+blindage quand le câble est renommé ; une copie a le blindage du câble copié, ou aucun si le
+câble n'est pas copié avec elle. La vérification signale un symbole sans câble ou dont le
+blindage n'existe plus, et un blindage dessiné à d'autres extrémités que celles réglées pour
+le câble.
+
+Les propriétés de la ligne suivent l'ordre données, article et affichage : les données de
+son câble avec texte de fonction et description, l'article du câble, choisi comme dans
+*Liaisons › Câbles*, avec son fabricant, sa référence et sa description, et les propriétés du
+câble et de son article affichées près de la ligne. Ce sont le repère, le type et les
+conducteurs avec la section tant que d'autres ne sont pas choisies ; une propriété sans
+valeur n'occupe pas de ligne.
+
 S'il y a trop peu de conducteurs libres ou si un fil croisé a déjà une affectation
 contradictoire, **aucun des fils en attente n'est affecté**. La ligne reste dans le plan
 avec un avertissement de vérification et une indication de correction dans ses
@@ -164,6 +192,14 @@ et l'`id` de la définition, et rapporte `changed` ainsi que l'`assignment` qui 
 `add_cable_definition` garde ses champs de réponse existants et ajoute `assignment`,
 avec les nombres, les conducteurs libres, les conflits et les candidats fil/conducteur
 ordonnés.
+`update_cable_definition` prend `page` et l'`id` de la définition avec de nouveaux `points`,
+la liste `shown` de clés de propriétés, ou les deux. `move_text` et `reset_text` avec le
+champ `cable_definition` déplacent les textes de la ligne ; `apply_cable_part` fixe
+l'article du câble, `set_properties` son texte de fonction (`cable.function_text`).
+Avec `shield`, `shield_dx` et `shield_dy`, `update_cable_definition` dessine le blindage et
+fixe sa distance au milieu de la ligne en mm.
+`set_shield_point` (`id` du symbole, `cable`, `shield` facultatif) lie un symbole *Blindage de câble* ;
+`place_symbol` avec `cable_shield` et le câble comme `tag` le place déjà lié.
 
 Un point de définition de liaison sur un fil fixe
 le numéro, la couleur et la section de toute la liaison et le conducteur de son fil ; une
@@ -341,6 +377,18 @@ fils reçoit un schéma *Format* avec des espaces réservés (`{page}`, `{column
 valeur du reste), le nombre de chiffres du compteur et le pas, et les types de potentiel
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
+
+La numérotation des appareils prend tous les appareils, ceux de la page courante, ceux sélectionnés sur la
+page ou ceux d'une structure avec tout ce qui est en dessous (`=A1` prend aussi les appareils de
+`=A1.P2`). *Seulement les repères avec un point d'interrogation* numérote les appareils à numéroter plus
+tard (`-K1?`) et laisse tous les autres. *Un seul compteur pour différentes lettres d'identification*
+compte ensemble les appareils d'une structure : `-K1`, `-K1?`, `-KT1` et `-KA1` deviennent `-K1`, `-K2`,
+`-KT3` et `-KA4` ; sans cette option, chaque lettre compte à part. Un repère de la liste peut être corrigé
+avant la numérotation ; les autres appareils sont comptés comme sans lui, et *Abandonner les repères
+corrigés* reprend les numéros. Un repère qu'un autre appareil aurait aussi, ou qui ne peut pas en être un,
+est en rouge avec la raison, et rien n'est numéroté tant qu'il en reste un. `renumber_devices` accepte
+`devices`, `structure`, `only_open`, `group` et `tags` ; avec `dry_run`, il liste les nouveaux repères et
+les conflits.
 
 **Repères des nouveaux appareils** : *Appareils › Repères des appareils…* définit
 comment un appareil reçoit son repère quand il est placé. Par défaut, il reçoit ses

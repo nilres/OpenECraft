@@ -175,6 +175,11 @@ fn identifiers_keep_no_blanks_or_separators() {
         assert!(check_identifier(Aspect::Location, bad).is_err(), "{bad}");
     }
     assert_eq!(check_identifier(Aspect::Location, "").unwrap(), "");
+    // Issue #2803: a level without a name.
+    for bad in [".", "=.", "CAB.", ".CAB", "A..B"] {
+        assert!(check_identifier(Aspect::Function, bad).unwrap_err().contains("empty level"), "{bad}");
+        assert!(existing_identifier(Aspect::Function, bad).is_ok(), "{bad}: a stored one can be renamed");
+    }
 }
 
 /// `\\` and `?` are reserved (EPLAN E-03-010): refused where identifiers, codes and tags

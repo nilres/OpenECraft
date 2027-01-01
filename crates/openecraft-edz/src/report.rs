@@ -5,6 +5,7 @@
 //! a bug report are English.
 
 use crate::archive::{file_name, is_macro, text, unpack};
+use openecraft_core::symlib::ema::Reference;
 use openecraft_core::symlib::FrontViews;
 use openecraft_i18n::{tr, tr_fmt, with_lang, Lang};
 use openecraft_parts::Part;
@@ -17,6 +18,8 @@ const MANIFEST_CHARS: usize = 1200;
 const TEXT_CHARS: usize = 300;
 /// Parts the details of a bug report describe.
 const DESCRIBED_PARTS: usize = 5;
+/// Placements of a macro the details list for a problem.
+const LISTED_PLACEMENTS: usize = 30;
 
 /// What a parts file is, by its content.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -176,13 +179,89 @@ impl Item {
     }
 }
 
+/// A placement of the EPLAN macro that its symbols lack.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Missing {
+    /// Type and variant of the representations that lack it (`1/0, 1/1`).
+    pub representation: String,
+    pub placement: Reference,
+}
+
+impl Missing {
+    /// How many connections it stands for: one for each point the macro lists, at least one.
+    fn connections(&self) -> usize {
+        self.placement.designations.len().max(1)
+    }
+
+    /// The placements `part` lacks, those that several representations draw once and those
+    /// with designations first.
+    fn of(part: &Part) -> Vec<Missing> {
+        let mut out: Vec<Missing> = Vec::new();
+        for v in &part.eplan_variants {
+            let representation = format!("{}/{}", v["function_type"], v["variant_id"]);
+            // The placements of this representation, each met by one of those before it.
+            let mut met = vec![false; out.len()];
+            for r in v["unresolved"].as_array().into_iter().flatten() {
+                let placement: Reference = serde_json::from_value(r.clone()).unwrap_or_default();
+                match (0..met.len()).find(|&i| !met[i] && same(&out[i].placement, &placement)) {
+                    Some(i) => {
+                        met[i] = true;
+                        let _ = write!(out[i].representation, ", {representation}");
+                    }
+                    None => out.push(Missing { representation: representation.clone(), placement }),
+                }
+            }
+        }
+        out.sort_by_key(|m| m.placement.points().is_empty());
+        out
+    }
+
+    /// What is missing and why: device, connection points, library symbol, reason.
+    pub fn text(&self) -> String {
+        let r = &self.placement;
+        let master = if r.names_symbol() { r.master.clone() } else { String::new() };
+        let what: Vec<String> = [r.device.clone(), r.points().join(", "), master].into_iter().filter(|s| !s.is_empty()).collect();
+        let mut what = what.join(" · ");
+        if r.unnamed() > 1 {
+            what = format!("{what} ({})", tr_fmt!("connection points without designation: {}", r.unnamed()));
+        }
+        if what.is_empty() {
+            return r.why().to_string();
+        }
+        format!("{}: {}", what.trim_start(), r.why())
+    }
+
+    /// The same for a bug report (English), with what the macro says about the placement.
+    fn details(&self) -> String {
+        let r = &self.placement;
+        let mut out = format!("representation {}, {}", self.representation, r.record);
+        let unnamed = if r.unnamed() > 1 { r.unnamed().to_string() } else { String::new() };
+        let facts = [("device", &r.device), ("points", &r.points().join(", ")), ("points without designation", &unnamed), ("descriptions", &r.descriptions.join(";")), ("symbol", &r.master), ("function", &r.function)];
+        for (name, value) in facts {
+            if value.chars().any(|c| !matches!(c, ';' | '/' | ' ')) {
+                let _ = write!(out, ", {name} `{}`", value.replace('`', "'"));
+            }
+        }
+        let _ = write!(out, ": {}", r.reason);
+        out
+    }
+}
+
+/// Whether two representations of a macro lack the same with `a` and `b`.
+fn same(a: &Reference, b: &Reference) -> bool {
+    let key = |r: &Reference| (r.device.clone(), r.points(), r.designations.len(), r.master.clone(), r.function.clone(), r.record.clone(), r.reason.clone());
+    key(a) == key(b)
+}
+
 /// What the import could not read of a part.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Problem {
     /// A macro file and why it was not read.
     Macro { file: String, error: String },
     /// Connections of the EPLAN macro its symbols lack.
-    Unresolved(usize),
+    Unresolved(Vec<Missing>),
+    /// Placements of the EPLAN macro without a connection that are not drawn.
+    Undrawn(Vec<Missing>),
     /// The macro the part names is not in the file.
     MacroMissing(String),
     /// A macro file of the part is in the file but is no EPLAN macro this version reads.
@@ -193,9 +272,18 @@ impl Problem {
     pub fn text(&self) -> String {
         match self {
             Problem::Macro { file, error } => tr_fmt!("The macro {} was not read completely: {}", file, error),
-            Problem::Unresolved(n) => tr_fmt!("{} connections of the EPLAN macro are missing in its symbols", n),
+            Problem::Unresolved(list) => tr_fmt!("Connections of the EPLAN macro missing in its symbols: {}", list.iter().map(Missing::connections).sum::<usize>()),
+            Problem::Undrawn(list) => tr_fmt!("Symbols of the EPLAN macro without connections that are not drawn: {}", list.len()),
             Problem::MacroMissing(name) => tr_fmt!("The EPLAN macro {} of the part is not in the file", name),
             Problem::MacroUnreadable(name) => tr_fmt!("The EPLAN macro {} of the part is in the file but is not a window macro this version can read", name),
+        }
+    }
+
+    /// The placements the problem is about.
+    pub fn missing(&self) -> &[Missing] {
+        match self {
+            Problem::Unresolved(list) | Problem::Undrawn(list) => list,
+            _ => &[],
         }
     }
 }
@@ -265,9 +353,12 @@ impl PartFacts {
                 Some(Problem::Macro { file, error: v["error"].as_str()?.to_string() })
             })
             .collect();
-        let unresolved: usize = part.eplan_variants.iter().filter_map(|v| v["unresolved"].as_array()).map(Vec::len).sum();
-        if unresolved > 0 {
+        let (undrawn, unresolved): (Vec<_>, Vec<_>) = Missing::of(part).into_iter().partition(|m| m.placement.drawing_only);
+        if !unresolved.is_empty() {
             problems.push(Problem::Unresolved(unresolved));
+        }
+        if !undrawn.is_empty() {
+            problems.push(Problem::Undrawn(undrawn));
         }
         if kind.eplan() && !part.eplan_macro.is_empty() && part.eplan_variants.is_empty() {
             problems.push(Problem::MacroMissing(file_name(&part.eplan_macro).to_string()));
@@ -335,6 +426,13 @@ impl Report {
                         }
                         for problem in &part.problems {
                             let _ = writeln!(details, "- Problem: {}", problem.text());
+                            let missing = problem.missing();
+                            for m in missing.iter().take(LISTED_PLACEMENTS) {
+                                let _ = writeln!(details, "  - {}", m.details());
+                            }
+                            if missing.len() > LISTED_PLACEMENTS {
+                                let _ = writeln!(details, "  - … and {} more", missing.len() - LISTED_PLACEMENTS);
+                            }
                             if first.is_empty() {
                                 first = problem.text();
                             }

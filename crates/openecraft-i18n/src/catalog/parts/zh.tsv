@@ -98,6 +98,7 @@ Compressors	压缩机
 Condensate drain	疏水阀
 Connect to a parts server	连接到部件服务器
 Connection splicer / line connector	线路分接器 / 线路连接器
+Connections of the EPLAN macro missing in its symbols: {}	EPLAN 宏在其符号中缺失的连接：{}
 Contact block	触点元件
 Contact insert	触点插芯
 Contactors	接触器
@@ -411,6 +412,7 @@ Rail standoff	导轨支座
 Rails	导轨
 Reactor	反应器
 Read only: sign in with a user who may change parts of this manufacturer	只读：请使用可以更改该制造商部件的用户登录
+Read only: sign in with a user who may change the catalogs of every manufacturer	只读：请使用可以更改所有制造商目录的用户登录
 Read parts	读取部件
 Reader	读者
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	读者可保存收藏夹，制造商维护其所属制造商的部件和目录，编辑者维护所有部件，管理员还可维护用户。
@@ -522,6 +524,7 @@ Switch NO	开关 常开触点
 Switching jumper	开关跳线
 Switching lock	开关锁
 Swivel drives	摆动驱动器
+Symbols of the EPLAN macro without connections that are not drawn: {}	EPLAN 宏中没有连接且未绘制的符号：{}
 System monitoring	系统监控
 Temperature sensors	温度传感器
 Terminal label	端子标签
@@ -579,6 +582,7 @@ The upload is finished	上传已完成
 The users with their role, manufacturer, groups and last sign-in, without passwords.	用户及其角色、制造商、组和上次登录时间，不含密码。
 Thermometers	温度计
 Thermostat valves	恒温阀
+This server is of an older version and uses the built-in manufacturers.	此服务器版本较旧，使用内置制造商。
 This user name cannot be used	无法使用该用户名
 This user name is taken	该用户名已被使用
 Three-phase motor	三相电机
@@ -646,6 +650,7 @@ access denied – check the personal access token	访问被拒绝 – 请检查�
 by file name	按文件名
 changed, not saved	已更改，未保存
 connection failed: {}	连接失败：{}
+connection points without designation: {}	没有名称的连接点：{}
 directory:group	目录:组
 from the name	根据名称
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// 或 ldaps://，如端口不是常用端口则带上端口
@@ -662,7 +667,6 @@ unchanged if empty	留空则不更改
 unexpected answer: {}	意外的响应：{}
 you	您
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	EPLAN 宏的 {} 个连接在其符号中缺失
 {} has no checksum in SHA256SUMS	SHA256SUMS 中没有 {} 的校验和
 {} parts in {} catalogs, revision {}	{1} 个目录中共 {0} 个部件，修订 {2}
 {} parts, {} catalogs, {}	{} 个部件，{} 个目录，{}

@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use openecraft_i18n::tr;
 
-/// Highest voltage drop from the supply to a load (IEC 60204-1, 13.5): 5 %.
+/// Highest voltage drop from the supply to a load (IEC 60204-1): 5 %.
 pub const VOLTAGE_DROP_LIMIT: f32 = 5.0;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]

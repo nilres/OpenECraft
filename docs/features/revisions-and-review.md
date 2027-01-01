@@ -47,6 +47,14 @@ for another reason and are never unlocked this way. On the command line and in M
 that changes the project takes the parameter `start_revision` for that yes; without it the
 refusal names the pages and the parameter.
 
+What a release protects: the page with all it holds, the property values of the page and its symbols,
+and the data of its devices and cables where the page shows it (a placed property, the core of a
+wire). What a page only takes from the rest of the project goes on following it: the number of pages,
+cross references, the title block, the plot frame and the stamp, libraries and standards, the panel
+layout and reports. For an unchanged record keep the PDF exported at the release. Two commands put a
+new project in the place of the open one, its released pages included, and can be undone:
+`generate_from_specification` and `generate_meter_cabinet`.
+
 ## Programs and AI agents
 
 Releases and safety sign-offs are left to a person. A script, a plugin or an AI agent prepares them and is refused when a

@@ -168,7 +168,7 @@ pub fn keep_strips<'a>(prj: &'a Project, tags: &std::collections::BTreeSet<&str>
     let mut strips = std::collections::HashMap::new();
     for tag in tags.iter().copied() {
         let (main, terminal) = funcs.get(tag).copied().unwrap_or_default();
-        strips.insert(tag.to_string(), KeptStrip { is_strip: terminal && !main, terminals: lists.remove(tag).unwrap_or_default() });
+        strips.insert(tag.to_string(), KeptStrip { is_strip: !main && (terminal || has_spares(prj, tag)), terminals: lists.remove(tag).unwrap_or_default() });
     }
     let kept = StripsOf { project: prj, strips };
     KeptStrips { before: KEPT_STRIPS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
@@ -1584,13 +1584,18 @@ pub fn link_problems(prj: &Project, strip: &str) -> Vec<LinkProblem> {
     out
 }
 
-/// A device is a terminal strip: it has terminals and no main function.
+/// Whether strip `tag` has spare terminals, which are on no page.
+pub(crate) fn has_spares(prj: &Project, tag: &str) -> bool {
+    prj.strips.get(tag).is_some_and(|d| d.spares > 0)
+}
+
+/// A device is a terminal strip: it has terminals, if only spare ones, and no main function.
 pub fn is_strip(prj: &Project, tag: &str) -> bool {
     if let Some(strip) = kept_strip(prj, tag, |k| k.is_strip) {
         return strip;
     }
     let funcs = || prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).filter_map(|s| prj.symbol(&s.sym).map(|d| (s.func(&d), s.box_role)));
-    !funcs().any(|(f, role)| matches!(f, Func::Main { .. }) && role == DeviceBoxRole::Device) && funcs().any(|(f, _)| matches!(f, Func::Terminal))
+    !funcs().any(|(f, role)| matches!(f, Func::Main { .. }) && role == DeviceBoxRole::Device) && (has_spares(prj, tag) || funcs().any(|(f, _)| matches!(f, Func::Terminal)))
 }
 
 /// Terminals of `number` placed one by one in the panel layout that the strip layout does not draw.
@@ -1635,8 +1640,16 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
         out.push((0, j.part.clone(), j.length / 1000.0));
     }
     out.extend(accessories.iter().map(|p| (0, p.to_string(), 1.0)));
-    for r in data.parts.iter().filter(|r| r.quantity() > 0 && (r.total || !accessories.contains(&r.number.as_str()))) {
+    for r in data.parts.iter().filter(|r| r.quantity() > 0) {
         if !r.total && physical(&r.number) {
+            continue;
+        }
+        if !r.total && accessories.contains(&r.number.as_str()) {
+            // Counted above, but not where an older project has it as the part of a terminal: once for each of those.
+            let used = uses(prj, tag, &r.number, &layout);
+            if used > 0 && !out.iter().any(|(row, part, _)| *row != 0 && *part == r.number) {
+                out.push((r.id, r.number.clone(), used as f32));
+            }
             continue;
         }
         // Terminal parts as often as the strip layout uses them (PE terminals their own part), other parts once.

@@ -11,3 +11,5 @@
   (`openecraft-analysis/tests/it/sample.rs`; the kinds of message are in `testkit::known_gap`). The invented
   parts `GEN.*` get plausible example values (`example_energy` in the catalog) and say so in their note. A real
   manufacturer's part gets a value from its data sheet only, else it stays a gap.
+  The CI job `skill` (`skill/scripts/validate-examples.sh`) takes no gap: an example with one fails there, and
+  `examples_are_listed_and_opened` (`cli/src/tools/project/tests.rs`) holds how many each still has.

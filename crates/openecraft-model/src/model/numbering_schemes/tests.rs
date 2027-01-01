@@ -15,7 +15,7 @@ fn a_scheme_is_read_back_as_it_is_written() {
 
 #[test]
 fn a_scheme_needs_segments_with_keys_of_their_own_and_a_step() {
-    let of = |segments: Vec<Segment>| ItemScheme { kind: "symbol".into(), segments };
+    let of = |segments: Vec<Segment>| ItemScheme { kind: "symbol".into(), segments, ..Default::default() };
     assert!(of(vec![segment("a"), segment("b")]).is_valid());
     assert!(!of(vec![]).is_valid());
     assert!(!of(vec![segment("a"), segment("a")]).is_valid());
@@ -26,7 +26,7 @@ fn a_scheme_needs_segments_with_keys_of_their_own_and_a_step() {
 
 #[test]
 fn the_points_are_read_from_their_segment() {
-    let scheme = ItemScheme { kind: "symbol".into(), segments: vec![segment(POINTS), segment("symbol")] };
+    let scheme = ItemScheme { kind: "symbol".into(), segments: vec![segment(POINTS), segment("symbol")], ..Default::default() };
     let points = |text: &str| scheme.points(&ItemNumber::parse(text).unwrap());
     assert_eq!((points("4.1"), points("n.1")), (Some(4), None));
     assert!(scheme.fits(&ItemNumber::parse("4.1").unwrap()) && !scheme.fits(&ItemNumber::parse("4").unwrap()));

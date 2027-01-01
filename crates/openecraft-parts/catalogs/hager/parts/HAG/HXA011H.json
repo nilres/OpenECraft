@@ -25,7 +25,7 @@
     "voltage": "24 V DC",
     "current": "",
     "power": "",
-    "tech_data": "Only one undervoltage release per circuit breaker",
+    "tech_data": "Current consumption: 23 mA\nOnly one undervoltage release per circuit breaker",
     "certificates": "",
     "datasheet": "",
     "width": 0,

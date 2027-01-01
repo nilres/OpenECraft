@@ -176,7 +176,8 @@ fn an_export_and_a_report_of_the_editor_are_limited_to_a_working_section() {
         assert_eq!(openecraft_core::zip::read_zip(&zip).unwrap().len(), drawn);
     }
     let kind = openecraft_core::model::ReportKind::DeviceList.into();
-    let mut export = |section: &str| openecraft_panes::app::windows::report_to_export(&mut app.session, &app.plugins, kind, section).unwrap().unwrap();
+    app.session.analysis_now(&app.plugins);
+    let export = |section: &str| openecraft_panes::app::windows::report_to_export(&app.session.prj, &app.session.analysis, kind, section).unwrap().unwrap();
     let all = export("").rows.len();
     let own = export("contactor");
     assert!(!own.rows.is_empty() && own.rows.len() < all && own.rows.iter().all(|r| r[0] == "-K1"));
@@ -203,4 +204,28 @@ fn the_project_information_counts_the_devices() {
     out.shapes.iter().for_each(|s| texts(&s.shape, &mut shown));
     let at = shown.iter().position(|t| t == tr("Devices")).unwrap();
     assert_eq!(shown[at + 1], idx.devices.len().to_string());
+}
+
+/// The acceptance of F23.11: File › Help lists the system information and the loaded plugins.
+#[test]
+fn the_help_page_shows_the_system_and_the_plugins() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let idx = Index::default();
+    let screen = || egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600., 3000.))), ..Default::default() };
+    let mut out = ctx.run_ui(screen(), |ui| app.backstage_ui(ui, Page::Help, &idx));
+    out.textures_delta.clear();
+    fn texts(shape: &egui::Shape, out: &mut Vec<String>) {
+        match shape {
+            egui::Shape::Text(t) => out.push(t.galley.text().to_string()),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| texts(s, out)),
+            _ => {}
+        }
+    }
+    let mut shown = Vec::new();
+    out.shapes.iter().for_each(|s| texts(&s.shape, &mut shown));
+    let own = app.plugins.list().iter().filter(|p| matches!(p.origin, openecraft_api::Origin::BuiltIn)).count();
+    for text in [tr("System information").to_string(), openecraft_ui::io::platform(), tr("Installed plugins").to_string(), tr_fmt!("Plugins of the program ({})", own)] {
+        assert!(shown.contains(&text), "{text} is not in {shown:?}");
+    }
 }

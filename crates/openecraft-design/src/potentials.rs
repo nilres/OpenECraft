@@ -618,10 +618,10 @@ fn level(prj: &Project, name: &str) -> Option<Level> {
     let direct = matches!(kind, PotentialKind::DcPlus | PotentialKind::DcMinus) || (kind == PotentialKind::L && voltage.contains("DC"));
     let below = |t: &str| t.trim_start().strip_prefix(['-', '\u{2212}']).is_some_and(|t| t.trim_start().starts_with(|c: char| c.is_ascii_digit()));
     match kind {
-        _ if direct && (below(name) || below(voltage)) => Some(Level::Minus),
+        _ if direct && (below(name) || below(voltage) || volts.is_some_and(|u| u < 0.0)) => Some(Level::Minus),
         PotentialKind::Pe | PotentialKind::N | PotentialKind::DcMinus => Some(Level::Zero),
         _ if direct => Some(Level::Dc(volts)),
-        PotentialKind::L => Some(Level::Phase(phase_of(name), volts)),
+        PotentialKind::L => Some(Level::Phase(phase_of(name), volts.map(f32::abs))),
         _ => None,
     }
 }

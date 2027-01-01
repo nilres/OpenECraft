@@ -18,6 +18,24 @@ fn replace(prj: &mut Project, open: &Netlist, kind: TableKind, rows: &[Row], col
 }
 
 #[test]
+fn a_negative_price_or_length_is_refused() {
+    // Issue #2806: it was stored, and then shown empty.
+    let mut prj = demo_project();
+    let (_, open) = nets(&prj);
+    prj.cables.push(Cable { id: 900, tag: "-W90".into(), ..Default::default() });
+    let part = prj.parts[0].number.clone();
+    for (kind, key, column) in [(TableKind::Parts, part.as_str(), 5), (TableKind::Cables, "900", 4)] {
+        let before = prj.clone();
+        for value in ["-1", "-0,5"] {
+            let refused = set_cell(&mut prj, &open, kind, key, column, value, &ViewUnits::new()).unwrap_err();
+            assert!(refused.contains("must not be negative"), "{refused}");
+        }
+        assert_eq!(prj, before);
+        assert!(set_cell(&mut prj, &open, kind, key, column, "123,5", &ViewUnits::new()).unwrap());
+    }
+}
+
+#[test]
 fn devices_are_renamed_described_and_get_parts() {
     let mut prj = demo_project();
     let rows = table(&prj, TableKind::Devices);
@@ -964,6 +982,20 @@ fn a_cell_emptied_at_the_end_of_a_workbook_row_is_cleared() {
 }
 
 #[test]
+fn rows_without_a_key_are_told() {
+    let prj = demo_project();
+    let kind = TableKind::Terminals;
+    let expected = vec!["Row without a key not taken: -X1, 99".to_string()];
+    let csv = to_csv(&prj, kind, &table(&prj, kind)) + ";-X1;99\n;;\n; ;\n";
+    let book = edited_workbook(&prj, kind, &[], |rows| rows.extend([vec![String::new(), "-X1".into(), "99".into()], vec![String::new(); 3]]));
+    for file in [csv.as_bytes(), &book] {
+        let mut after = prj.clone();
+        assert_eq!(import(&mut after, kind, file).unwrap(), (0, expected.clone()));
+        assert!(after == prj);
+    }
+}
+
+#[test]
 fn a_formula_without_a_value_is_a_problem_and_leaves_the_cell() {
     let mut prj = demo_project();
     prj.devices.get_mut("-K1").unwrap().description = "Main contactor".into();
@@ -1046,4 +1078,24 @@ fn the_parts_table_has_the_language_and_the_currency_of_the_project() {
     assert!(set_cell(&mut prj, &open, TableKind::Parts, "A", 5, "6.5", &ViewUnits::new()).unwrap());
     assert_eq!((cells(&prj)[1].as_str(), cells(&prj)[5].as_str()), ("Leistungsschütz", "6.5"));
     assert_eq!((prj.parts[0].description.as_str(), prj.parts[0].price), ("Contactor", 5.0));
+}
+
+#[test]
+fn a_cross_section_entered_in_awg_shows_in_mm2_and_back() {
+    // Roadmap F09.15.
+    use crate::properties::{self, DataType, Group, Object, ObjectClass, PropDef};
+    let mut prj = demo_project();
+    let def = PropDef { key: "user.area".into(), name: "Area".into(), class: ObjectClass::Device, group: Group::User, ty: DataType::Quantity, unit_group: "area".into(), unit: "AWG".into(), ..Default::default() };
+    properties::define(&mut prj, def).unwrap();
+    let (nl, open) = nets(&prj);
+    let n = TableKind::Devices.columns().len();
+    let view = |unit: &str| -> ViewUnits { [("user.area".to_string(), unit.to_string())].into() };
+    for (entered, metric) in [("14 AWG", "2.080908 mm²"), ("2/0 AWG", "67.430882 mm²")] {
+        properties::set(&mut prj, &Object::Device("-K1".into()), "user.area", entered).unwrap();
+        let cell = |units: &ViewUnits| rows_in(&prj, &nl, &open, TableKind::Devices, units).into_iter().find(|r| r.key == "-K1").unwrap().cells[n].clone();
+        assert_eq!((cell(&ViewUnits::new()), cell(&view("mm2"))), (entered.to_string(), metric.to_string()));
+        // The text of the metric view typed again leaves the gauge.
+        set_cell(&mut prj, &open, TableKind::Devices, "-K1", n, metric, &view("mm2")).unwrap();
+        assert_eq!(rows_in(&prj, &nl, &open, TableKind::Devices, &view("AWG")).into_iter().find(|r| r.key == "-K1").unwrap().cells[n], entered);
+    }
 }

@@ -370,6 +370,10 @@ pub struct FunctionTemplate {
     /// Data type of a PLC point, which sets its data length (BOOL, WORD, ...).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub data_type: String,
+    /// Sizes of the ports of a fluid function (`G1/4`, `8 mm`, [`crate::port_size`]): one for all of `pins`, or one
+    /// for each in their order, separated by `;`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub sizes: String,
     /// Key of the symbol the function is placed with: a built-in one, one of the project or a symbol
     /// variant of the part ([`Part::eplan_variants`]); empty: the built-in one of its kind.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -397,6 +401,14 @@ impl FunctionTemplate {
     pub fn pin_list(&self) -> Vec<String> {
         self.pins.split_whitespace().map(String::from).collect()
     }
+
+    /// The size of the connection point `pin`; none where the function does not have or state it.
+    pub fn size_of(&self, pin: &str) -> Option<&str> {
+        let at = self.pins.split_whitespace().position(|p| p == pin)?;
+        let mut sizes = self.sizes.split(';').map(str::trim);
+        let size = if self.sizes.contains(';') { sizes.nth(at) } else { sizes.next() };
+        size.filter(|s| !s.is_empty())
+    }
 }
 
 /// A [`FunctionTemplate`] as it is written ([`FnKind::for_points`]).
@@ -410,14 +422,15 @@ struct StoredTemplate {
     signal_type: String,
     signal_range: String,
     data_type: String,
+    sizes: String,
     symbol: String,
     default: bool,
 }
 
 impl From<StoredTemplate> for FunctionTemplate {
     fn from(t: StoredTemplate) -> FunctionTemplate {
-        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, symbol, default } = t;
-        FunctionTemplate { description, channel, signal_type, signal_range, data_type, symbol, default, ..FunctionTemplate::new(kind, &pins) }
+        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, sizes, symbol, default } = t;
+        FunctionTemplate { description, channel, signal_type, signal_range, data_type, sizes, symbol, default, ..FunctionTemplate::new(kind, &pins) }
     }
 }
 

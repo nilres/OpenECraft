@@ -99,6 +99,7 @@ Compressors	Compressoren
 Condensate drain	Condensaatafleider
 Connect to a parts server	Verbinden met een artikelserver
 Connection splicer / line connector	Leidingverdeler / -verbinder
+Connections of the EPLAN macro missing in its symbols: {}	Aansluitingen van de EPLAN-macro die in de symbolen ervan ontbreken: {}
 Contact block	Contactelement
 Contact insert	Contactinsert
 Contactors	Magneetschakelaars
@@ -413,6 +414,7 @@ Rail standoff	Railafstandhouder
 Rails	Rails
 Reactor	Reactor
 Read only: sign in with a user who may change parts of this manufacturer	Alleen lezen: meld u aan met een gebruiker die artikelen van deze fabrikant mag wijzigen
+Read only: sign in with a user who may change the catalogs of every manufacturer	Alleen lezen: meld u aan als gebruiker die de catalogi van alle fabrikanten mag wijzigen
 Read parts	Artikelen lezen
 Reader	Lezer
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Lezers bewaren favorieten, fabrikanten onderhouden de artikelen en catalogi van hun fabrikant, bewerkers alle artikelen, beheerders ook de gebruikers.
@@ -524,6 +526,7 @@ Switch NO	Schakelaar maakcontact
 Switching jumper	Schakelbrug
 Switching lock	Schakelvergrendeling
 Swivel drives	Zwenkaandrijvingen
+Symbols of the EPLAN macro without connections that are not drawn: {}	Symbolen van de EPLAN-macro zonder aansluitingen die niet worden getekend: {}
 System monitoring	Systeembewaking
 Temperature sensors	Temperatuursensoren
 Terminal label	Klemmarkering
@@ -583,6 +586,7 @@ The upload is finished	Het uploaden is voltooid
 The users with their role, manufacturer, groups and last sign-in, without passwords.	De gebruikers met hun rol, fabrikant, groepen en laatste aanmelding, zonder wachtwoorden.
 Thermometers	Thermometers
 Thermostat valves	Thermostaatventielen
+This server is of an older version and uses the built-in manufacturers.	Deze server heeft een oudere versie en gebruikt de ingebouwde fabrikanten.
 This user name cannot be used	Deze gebruikersnaam kan niet worden gebruikt
 This user name is taken	Deze gebruikersnaam is al in gebruik
 Three-phase motor	Draaistroommotor
@@ -651,6 +655,7 @@ access denied – check the personal access token	toegang geweigerd – controle
 by file name	op bestandsnaam
 changed, not saved	gewijzigd, niet opgeslagen
 connection failed: {}	verbinding mislukt: {}
+connection points without designation: {}	aansluitpunten zonder aanduiding: {}
 directory:group	directory:groep
 from the name	uit de naam
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// of ldaps://, met de poort als het niet de gebruikelijke is
@@ -667,7 +672,6 @@ unchanged if empty	ongewijzigd als leeg
 unexpected answer: {}	onverwacht antwoord: {}
 you	u
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	{} aansluitingen van de EPLAN-macro ontbreken in de symbolen ervan
 {} has no checksum in SHA256SUMS	{} heeft geen controlesom in SHA256SUMS
 {} parts in {} catalogs, revision {}	{} artikelen in {} catalogi, revisie {}
 {} parts, {} catalogs, {}	{} artikelen, {} catalogi, {}

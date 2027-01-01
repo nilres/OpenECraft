@@ -12,7 +12,7 @@ use crate::properties::{self, Object};
 use crate::fsys;
 use crate::store::history::Writer;
 use crate::store::layout::working_key;
-use crate::store::{fold, journal_history, local, replay};
+use crate::store::{fold, journal, journal_history, local, replay, undecided};
 use crate::store::{is_split_index, ArchiveStore, FolderStore, Loaded, ProjectFolderStore, ProjectStore};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -84,8 +84,8 @@ impl Entry {
         }
         if crate::store::layout::is_manifest(file) {
             // An index reads the folder only: it writes no open cache (`ProjectFolder::peek`).
-            return match ProjectFolderStore::open(file).and_then(|f| f.peek()) {
-                Ok(Loaded { project: prj, conversion: conv, .. }) => Entry { format: conv.from, ..Entry::of(path, &prj, verify) },
+            return match peek(file) {
+                Ok(read) => Entry { format: read.conversion.from, ..Entry::of(path, &read.project, verify) },
                 Err(error) => failed(error),
             };
         }
@@ -339,18 +339,95 @@ pub fn check_free(path: &std::path::Path) -> Result<(), String> {
 
 // ------------------------------------------------------------------ files
 
-/// Reads the project of a file on disk: a project file or archive, a project folder (its
+/// A project read from the disk without opening it ([`peek`], [`read_to_save`]).
+#[derive(Debug)]
+pub struct Read {
+    pub project: Project,
+    pub conversion: archive::Conversion,
+    /// Read from an archive.
+    pub archive: bool,
+    /// What the journal of a project folder held that its files lack, made over them; with the conflicts that wait in the folder.
+    pub journal: replay::Replayed,
+    /// What the user has to know of the journal: how much of it the project holds, and what of it the project lacks.
+    pub notes: Vec<String>,
+}
+
+/// The project at `path` for a tool that only reads it (a copy, a conversion to another place, pages taken from it): a
+/// project folder with the changes only its journal holds (a program ended before its fold), as opening it gives them. The
+/// folder and its journal stay as they are ([`peek_path`]). An error when the journal cannot be read at all.
+pub fn peek(path: &std::path::Path) -> Result<Read, String> {
+    with_journal(path, false)
+}
+
+/// [`peek`] of a project that is saved over next ([`read_path`]). After the save its conflicts are kept
+/// ([`undecided::add`], before it) and the segments it replayed dropped ([`replay::drop_replayed`]).
+pub fn read_to_save(path: &std::path::Path) -> Result<Read, String> {
+    with_journal(path, true)
+}
+
+fn with_journal(path: &std::path::Path, remember: bool) -> Result<Read, String> {
+    let Some(dir) = path.parent().filter(|_| crate::store::layout::is_manifest(path)) else {
+        let (project, conversion, archive) = read(path, remember)?;
+        return Ok(Read { project, conversion, archive, journal: Default::default(), notes: Vec::new() });
+    };
+    let fs = fsys::native();
+    let unreadable = |e: std::io::Error| tr_fmt!("The operation journal cannot be read: {}", openecraft_i18n::io_error(&e));
+    let mut tries = 0;
+    let (pending, (mut project, conversion, archive)) = loop {
+        let folded = journal::folded_seq(&*fs, dir).map_err(unreadable)?;
+        // The journal before the files: lines folded between the two are in the files then, never in neither.
+        let pending = replay::pending(&*fs, dir).map_err(unreadable)?;
+        let files = read(path, remember)?;
+        tries += 1;
+        // Folded meanwhile (also by the read, which finishes a stopped fold): lines and files of one moment are read again.
+        if tries == 3 || journal::folded_seq(&*fs, dir).map_err(unreadable)? == folded {
+            break (pending, files);
+        }
+    };
+    let waits = !pending.is_empty() || pending.has_live() || pending.has_unreadable() || !pending.segments().is_empty();
+    let mut journal = if waits { replay_over(path, pending, &mut project).1 } else { Default::default() };
+    let mut notes = Vec::new();
+    match undecided::read(&*fs, dir) {
+        Ok(conflicts) => {
+            let mut kept = engine::replay::Report { conflicts, ..Default::default() };
+            kept.settle(&project);
+            let new = kept.conflicts.into_iter().filter(|c| !journal.report.conflicts.iter().any(|known| known.is(c))).collect::<Vec<_>>();
+            journal.report.conflicts.extend(new);
+        }
+        Err(e) => notes.push(e),
+    }
+    notes.extend(journal.notes());
+    Ok(Read { project, conversion, archive, journal, notes })
+}
+
+/// Makes the lines `pending` of the journal of the project folder `manifest` over `prj`, the project of its files, as
+/// opening the folder does: over files another program changed since the last fold only those that may go in
+/// ([`replay::Pending::judge`]). Gives the project of the files (normalised) when that changed `prj`, and what was done.
+pub fn replay_over(manifest: &std::path::Path, mut pending: replay::Pending, prj: &mut Project) -> (Option<Project>, replay::Replayed) {
+    let foreign = !pending.is_empty() && ProjectFolderStore::open(manifest).ok().and_then(|store| store.changed_since_fold()).is_none_or(|changed| !changed.is_empty());
+    prj.normalize();
+    if foreign {
+        pending.judge(prj, &|before, after, line| crate::signoff::gate(before, after, line, &|_, _, _| None));
+    }
+    let base = prj.clone();
+    let replayed = pending.replay(prj, foreign);
+    (replayed.report.changed().then_some(base), replayed)
+}
+
+/// Reads the files of a project on disk: a project file or archive, a project folder (its
 /// manifest) or the index of a split project. Returns the project, how it was converted
 /// and whether it was an archive. A project folder read so is the one the caller saves
 /// next: its files count as read, its open cache is not written
-/// (`ProjectFolderStore::load_to_save`; [`peek_path`] reads one without that).
+/// (`ProjectFolderStore::load_to_save`; [`peek_path`] reads one without that). What only the
+/// journal of a project folder holds is not in it: [`read_to_save`] gives the whole project.
 pub fn read_path(path: &std::path::Path) -> Result<(Project, archive::Conversion, bool), String> {
     read(path, true)
 }
 
 /// Like [`read_path`] for a tool that only reads: a project folder a session of the
 /// process may have open keeps the files that session read (`ProjectFolderStore::peek`),
-/// so its next save still tells the changes of other programs from its own.
+/// so its next save still tells the changes of other programs from its own. The files alone,
+/// for a tool that is about them: [`peek`] gives the whole project.
 pub fn peek_path(path: &std::path::Path) -> Result<(Project, archive::Conversion, bool), String> {
     read(path, false)
 }

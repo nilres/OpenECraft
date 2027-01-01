@@ -1,6 +1,7 @@
 use super::*;
 use crate::workspaces::{self, Layout};
 use openecraft_client::workspaces as file;
+use openecraft_ui::table::{Column, Table};
 
 /// The window View › Workspaces › Manage workspaces: the built-in workspace a saved one
 /// is overwritten from.
@@ -206,15 +207,14 @@ impl App {
     }
 
     /// Opens the workspace the command line left for this start (`workspace_open`).
-    pub fn open_workspace_of_command_line(mut self, ctx: &egui::Context) -> Self {
-        let Some(bytes) = openecraft_ui::io::read_setting(file::OPEN_FILE).filter(|b| !b.is_empty()) else { return self };
+    pub fn open_workspace_of_command_line(&mut self, ctx: &egui::Context) {
+        let Some(bytes) = openecraft_ui::io::read_setting(file::OPEN_FILE).filter(|b| !b.is_empty()) else { return };
         if let Err(e) = openecraft_ui::io::write_setting(file::OPEN_FILE, b"") {
             self.notify_error(ctx, e);
         }
         if let Err(e) = self.open_layout_file(&String::from_utf8_lossy(&bytes)) {
             self.notify_error(ctx, tr_fmt!("The workspace of the command line could not be opened: {}", e));
         }
-        self
     }
 
     /// Opens the first workspace of a workspace file: a saved one that is the same (also
@@ -256,26 +256,70 @@ impl App {
             ui.separator();
             if self.layouts.is_empty() {
                 ui.weak(tr("No saved workspaces yet."));
-            }
-            egui::Grid::new("manage_workspaces_grid").num_columns(6).striped(true).show(ui, |ui| {
-                for l in &mut self.layouts {
-                    ui.label(&l.name);
-                    ui.add(egui::TextEdit::singleline(&mut l.description).hint_text(tr("description")).desired_width(220.0));
-                    if icons::button(ui, Icon::Copy, tr("Copy this workspace")).clicked() {
-                        copy = Some(l.name.clone());
+            } else {
+                let cols = [
+                    Column::new("name", tr("Name")),
+                    Column::new("description", tr("Description")),
+                    Column::new("actions", "").fixed(112.0),
+                ];
+                let mut table = Table::new(ui, "manage_workspaces_grid", &cols).max_height(260.0);
+                if table.fit_all_requested() {
+                    table.fit_all_content(ui, |col| -> Vec<&str> {
+                        match col {
+                            0 => self.layouts.iter().take(500).map(|l| l.name.as_str()).collect(),
+                            1 => self.layouts.iter().take(500).map(|l| l.description.as_str()).collect(),
+                            _ => Vec::new(),
+                        }
+                    });
+                } else if let Some(col) = table.auto_size_column() {
+                    match col {
+                        0 => table.fit_content(ui, col, self.layouts.iter().map(|l| l.name.as_str())),
+                        1 => table.fit_content(ui, col, self.layouts.iter().map(|l| l.description.as_str())),
+                        _ => {}
                     }
-                    if icons::button(ui, Icon::Upload, tr("Export this workspace")).clicked() {
-                        export = Some(l.name.clone());
-                    }
-                    if icons::button(ui, Icon::Template, tr("Overwrite from the template: the panes of the built-in workspace at their default places")).clicked() {
-                        overwrite = Some(l.name.clone());
-                    }
-                    if icons::button(ui, Icon::Close, tr("Delete this workspace")).clicked() {
-                        remove = Some(l.name.clone());
-                    }
-                    ui.end_row();
                 }
-            });
+                let mut order: Vec<usize> = (0..self.layouts.len()).collect();
+                if let Some(sort) = table.sort() {
+                    order.sort_by(|&a, &b| {
+                        let cell = |i: usize| match sort.column {
+                            0 => self.layouts[i].name.as_str(),
+                            1 => self.layouts[i].description.as_str(),
+                            _ => "",
+                        };
+                        sort.compare(cell(a), cell(b))
+                    });
+                }
+                table.hold_order(ui, &mut order);
+                table.show(ui, order.len(), |_, _| {}, |_, mut row| {
+                    let i = order[row.index()];
+                    let l = &mut self.layouts[i];
+                    row.col(|ui| {
+                        ui.add(egui::Label::new(&l.name).truncate()).on_hover_text(&l.name);
+                    });
+                    row.col(|ui| {
+                        ui.push_id(&l.name, |ui| {
+                            let w = ui.available_width().max(40.0);
+                            ui.add(egui::TextEdit::singleline(&mut l.description).hint_text(tr("description")).desired_width(w));
+                        });
+                    });
+                    row.col(|ui| {
+                        ui.horizontal(|ui| {
+                            if icons::button(ui, Icon::Copy, tr("Copy this workspace")).clicked() {
+                                copy = Some(l.name.clone());
+                            }
+                            if icons::button(ui, Icon::Upload, tr("Export this workspace")).clicked() {
+                                export = Some(l.name.clone());
+                            }
+                            if icons::button(ui, Icon::Template, tr("Overwrite from the template: the panes of the built-in workspace at their default places")).clicked() {
+                                overwrite = Some(l.name.clone());
+                            }
+                            if icons::button(ui, Icon::Close, tr("Delete this workspace")).clicked() {
+                                remove = Some(l.name.clone());
+                            }
+                        });
+                    });
+                });
+            }
             ui.separator();
             ui.horizontal(|ui| {
                 import = icons::text_button(ui, Icon::Download, tr("Import…")).clicked();

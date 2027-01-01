@@ -335,7 +335,7 @@ fn a_clip_and_a_macro_bind_by_text_in_another_project() {
     let source = structured();
     // The exchange form of a macro holds the texts.
     let mac = openecraft_core::macros::from_page(&source.pages[2], "Pump page");
-    let lib = openecraft_core::macros::MacroLibrary { macros: vec![mac] };
+    let lib = openecraft_core::macros::MacroLibrary { macros: vec![mac], ..Default::default() };
     let text = lib.to_json();
     assert!(text.contains("A1.P3.M") && !text.contains("\"id\": {"), "{text}");
     let lib = openecraft_core::macros::MacroLibrary::from_json(&text).unwrap();

@@ -203,6 +203,10 @@ impl PageRef {
 #[derive(Clone, Debug)]
 pub enum Open {
     PageDescription { page: PageRef, text: String },
+    /// The views placed by hand of a mounting layout page.
+    MountingViews { page: PageRef, views: Vec<openecraft_core::model::FaceView> },
+    /// What a mounting layout page writes and its views take from it, with the views that changed with it.
+    MountingPage { page: PageRef, shows: Box<crate::app::mounting_views_ui::PageShows>, views: Option<Vec<openecraft_core::model::FaceView>> },
     /// The function text of several symbols.
     FunctionText { page: PageRef, symbols: Vec<u64>, text: String },
     Wire { page: PageRef, wire: u64, before: Box<WireFields>, after: Box<WireFields> },
@@ -249,6 +253,9 @@ pub enum Step {
     MacroValues { macro_box: u64, values: BTreeMap<String, Option<String>> },
     /// Moves the function to the device with the complete tag.
     MoveToDevice { page: PageRef, symbol: u64, tag: String },
+    /// Binds the cable shield symbol to a shield of the cable (none: the overall one) by the command
+    /// `set_shield_point` of the routing plugin.
+    ShieldPoint { symbol: u64, cable: String, shield: Option<u64> },
     RenumberContact { page: PageRef, symbol: u64 },
     /// Removes the part of the row `index` of the device, which must be `number`.
     /// Removes the part reference `id` with its accessories (roadmap 2.22).
@@ -329,6 +336,19 @@ impl Open {
             Open::PageDescription { page, text } => {
                 let pi = page_at(prj, page)?;
                 prj.pages[pi].description = text;
+            }
+            Open::MountingViews { page, views } => {
+                let pi = page_at(prj, page)?;
+                prj.pages[pi].mounting_views = views;
+            }
+            Open::MountingPage { page, shows, views } => {
+                let pi = page_at(prj, page)?;
+                let pg = &mut prj.pages[pi];
+                (pg.hide_enclosure_info, pg.hide_scale, pg.tag_legend_at) = (shows.hide_enclosure_info, shows.hide_scale, shows.legend_at);
+                pg.mounting_defaults = shows.defaults;
+                if let Some(views) = views {
+                    pg.mounting_views = views;
+                }
             }
             Open::FunctionText { page, symbols, text } => {
                 for id in symbols {
@@ -523,6 +543,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         })
         .map(|()| None),
         Step::SymbolInput { symbol, name, value } => run_named(session, plugins, "set_symbol_inputs", serde_json::json!({ "id": symbol, "values": { name: value } })).map(|_| None),
+        Step::ShieldPoint { symbol, cable, shield } => run_named(session, plugins, "set_shield_point", serde_json::json!({ "id": symbol, "cable": cable, "shield": shield })).map(|_| None),
         Step::MacroValues { macro_box, values } => {
             let done = run_named(session, plugins, "set_macro_values", serde_json::json!({ "macro_box": macro_box, "values": values }))?;
             let title = |key: &str| properties::valid_key(&session.prj, key).map_or(key.to_string(), |d| d.title().to_string());

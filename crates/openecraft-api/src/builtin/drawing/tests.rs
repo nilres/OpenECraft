@@ -42,6 +42,10 @@ fn drawing_commands_make_only_typed_ops() {
     go(&mut prj, "bring_forward", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "send_backward", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "add_cable_definition", json!({"page": pg, "points": [[50, 0], [50, 20]]}));
+    let line = prj.pages[0].cable_defs.last().unwrap().id;
+    go(&mut prj, "update_cable_definition", json!({"page": pg, "id": line, "points": [[50, 0], [50, 24]], "shown": ["cable.tag"], "shield": true, "shield_dy": 8}));
+    go(&mut prj, "move_text", json!({"page": pg, "id": line, "field": "cable_definition", "dx": 8, "dy": 4}));
+    go(&mut prj, "reset_text", json!({"page": pg, "id": line, "field": "cable_definition"}));
     go(&mut prj, "add_connection_definition", json!({"page": pg, "x": 70, "y": 10}));
     go(&mut prj, "place_definition_point", json!({"page": pg, "line": wire, "t": 0.25}));
     go(&mut prj, "add_t_junction", json!({"page": pg, "x": 40, "y": 10, "direction": "down"}));
@@ -758,6 +762,29 @@ fn texts_with_style_placeholders_and_links() {
     let item = s.project().unwrap().pages[0].texts.iter().find(|t| t.id == id).cloned().unwrap();
     assert!(item.path_function && item.link == "https://example.org" && item.width == 40.0);
     assert_eq!(run(&mut s, "update_text", json!({ "page": "1", "id": 999 })).unwrap_err(), "No text with id 999");
+}
+
+#[test]
+fn a_ladder_is_placed_and_changed_by_the_text_commands() {
+    let mut s = new_session();
+    s.project_mut().unwrap().pages[0].name = "20".into();
+    let t = run(&mut s, "add_text", json!({ "page": "20", "x": 40, "y": 60, "text": "{rung}", "rungs": 12, "first_rung": 0 })).unwrap();
+    assert_eq!(t["rungs"], json!({ "count": 12, "distance": 20.0, "first_rung": 0, "rungs_after_page": true }));
+    let id = t["id"].as_u64().unwrap();
+    let place = |s: &Session| openecraft_core::frame::reference(s.project().unwrap(), 0, p(60.0, 80.0));
+    assert_eq!(place(&s), "/2001");
+    // Only what is given changes.
+    let t = run(&mut s, "update_text", json!({ "page": "20", "id": id, "rung_distance": 10, "rungs_after_page": false })).unwrap();
+    assert_eq!(t["rungs"], json!({ "count": 12, "distance": 10.0, "first_rung": 0, "rungs_after_page": false }));
+    assert_eq!(place(&s), "/20.2");
+    for wrong in [json!({ "rungs": 1000 }), json!({ "rung_distance": 0 }), json!({ "first_rung": -1 })] {
+        let mut args = json!({ "page": "20", "id": id });
+        args.as_object_mut().unwrap().extend(wrong.as_object().unwrap().clone());
+        assert!(run(&mut s, "update_text", args).is_err(), "{wrong}");
+    }
+    let t = run(&mut s, "update_text", json!({ "page": "20", "id": id, "rungs": 0 })).unwrap();
+    assert!(t["rungs"].is_null());
+    assert!(run(&mut s, "update_text", json!({ "page": "20", "id": id, "first_rung": 3 })).unwrap_err().contains("rungs"));
 }
 
 #[test]
@@ -3976,4 +4003,108 @@ fn the_parts_that_name_a_symbol_are_told_when_it_is_retired_or_deleted_and_stay(
     let part = s.project().unwrap().parts[0].clone();
     assert_eq!(run(&mut s, "delete_symbol_definition", json!({ "symbol": "user:a" })).unwrap()["parts"], named);
     assert!(s.project().unwrap().symbols.is_empty() && s.project().unwrap().parts[0] == part);
+}
+
+#[test]
+fn a_cable_definition_is_made_longer_and_shows_chosen_properties() {
+    let mut session = new_session();
+    let prj = session.project_mut().unwrap();
+    for i in 0..3 {
+        prj.pages[0].wires.push(Wire { id: 100 + i, a: p(40. + i as f32 * 8., 40.), b: p(40. + i as f32 * 8., 100.), ..Default::default() });
+    }
+    prj.cables.push(Cable { id: 90, tag: "-W1".into(), cores: "BN BU GNYE".into(), cable_type: "NYM-J".into(), ..Default::default() });
+    prj.fix_next_id();
+    let id = run(&mut session, "add_cable_definition", json!({"page": "1", "points": [[36, 60], [52, 60]], "cable": "-W1"})).unwrap()["id"].clone();
+    let longer = run(&mut session, "update_cable_definition", json!({"page": "1", "id": id, "points": [[36, 60], [60, 60]]})).unwrap();
+    assert_eq!((&longer["assignment"]["unassigned"], &longer["text"]), (&json!(0), &json!(["-W1", "NYM-J"])));
+    let cores = |s: &Project| s.pages[0].wires.iter().map(|w| w.core.clone()).collect::<Vec<_>>();
+    assert_eq!(cores(session.project().unwrap()), ["BN", "BU", "GNYE"]);
+    let shown = run(&mut session, "update_cable_definition", json!({"page": "1", "id": id, "shown": ["cable.type", "cable.tag"]})).unwrap();
+    assert_eq!(shown["text"], json!(["NYM-J", "-W1"]));
+    let shield = run(&mut session, "update_cable_definition", json!({"page": "1", "id": id, "shield": true, "shield_dy": 12})).unwrap();
+    assert_eq!((&shield["shield"], &shield["shield_offset"], &shield["text"]), (&json!(true), &json!([0.0, 12.0]), &json!(["NYM-J", "-W1"])));
+    let before = session.project().unwrap().clone();
+    for (args, says) in [
+        (json!({"page": "1", "id": 5, "shown": []}), "No cable definition 5"),
+        (json!({"page": "1", "id": id, "shown": ["device.note"]}), "Unknown property: device.note"),
+        (json!({"page": "1", "id": id, "points": [[36, 200], [60, 200]]}), "crosses no wire"),
+    ] {
+        let e = run(&mut session, "update_cable_definition", args).unwrap_err();
+        assert!(e.contains(says), "{e}");
+    }
+    assert_eq!(session.project().unwrap(), &before);
+    assert!(run(&mut session, "update_cable_definition", json!({"page": "1", "id": id, "shown": []})).unwrap()["text"].as_array().unwrap().is_empty());
+}
+
+/// A breaker whose imported symbol draws only its device connection, issue #2767.
+fn breaker_without_poles() -> parts::Part {
+    let variant = serde_json::json!({
+        "function_type": 1, "variant_id": 0, "description": "", "warnings": [],
+        "symbol": { "key": "user:ema:T.Q:1:0", "name": "T.Q", "pins": [{ "label": "CT", "pos": { "x": 0, "y": 0 } }] }
+    });
+    let functions = vec![parts::FunctionTemplate::new(parts::FnKind::Breaker3, "1 3 5 2 4 6"), parts::FunctionTemplate::new(parts::FnKind::Generic, "CT")];
+    parts::Part { number: "T.Q".into(), functions, eplan_variants: vec![variant.into()], ..Default::default() }
+}
+
+#[test]
+fn place_part_tells_of_missing_poles_and_places_the_built_in_symbol() {
+    let mut s = new_session();
+    s.project_mut().unwrap().parts.push(breaker_without_poles());
+    let imported = run(&mut s, "place_part", json!({ "page": "1", "part": "T.Q", "x": 100, "y": 100 })).unwrap();
+    assert_eq!(imported["symbol"], "user:ema:T.Q:1:0");
+    assert_eq!(imported["missing_poles"], json!(["1", "3", "5", "2", "4", "6"]));
+    assert_eq!(imported["built_in_symbol"], "cb3");
+    assert!(imported["note"].as_str().unwrap().contains("cb3"));
+    let built_in = run(&mut s, "place_part", json!({ "page": "1", "part": "T.Q", "variant": "cb3", "x": 200, "y": 100 })).unwrap();
+    assert_eq!(built_in["symbol"], "cb3");
+    assert_eq!(built_in["pins"].as_array().unwrap().len(), 6);
+    assert!(built_in["note"].is_null() && built_in["missing_poles"].is_null());
+}
+
+#[test]
+fn names_for_some_connection_points_leave_the_others() {
+    // Issue #2804: the points not named went back to the names of the symbol.
+    let mut s = new_session();
+    let placed = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100, "tag": "-K1", "pins": "11,12" })).unwrap();
+    let pins = |s: &Session| s.project().unwrap().pages[0].symbols.last().unwrap().pins.clone();
+    assert_eq!(pins(&s), ["11", "12"]);
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": placed["id"], "pins": "21" })).unwrap();
+    assert_eq!(pins(&s), ["21", "12"]);
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": placed["id"], "pins": "31,32" })).unwrap();
+    assert_eq!(pins(&s), ["31", "32"]);
+}
+
+/// A device keeps the properties set for it, its material owner too, when the macro it was placed with is updated, also
+/// while the tags of the macro itself are free.
+#[test]
+fn an_updated_macro_keeps_the_properties_set_for_its_devices() {
+    let (plugins, _) = setup();
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].name.clone();
+    let go = |prj: &Project, name: &str, args: Value| step(&plugins, prj, name, args, false, &[]);
+    for (tag, x) in [("-K1", 100), ("-K2", 140), ("-K9", 300)] {
+        prj = go(&prj, "place_symbol", json!({"page": page, "symbol": "coil", "x": x, "y": 100, "tag": tag}));
+    }
+    let two: BTreeSet<u64> = prj.pages[0].symbols.iter().filter(|s| s.tag != "-K9").map(|s| s.id).collect();
+    let m = macros::from_selection(&prj.pages[0], &two, "Pair");
+    macro_boxes::place(&mut prj, 0, &m, &Default::default(), p(100.0, 200.0)).unwrap();
+    prj = go(&prj, "delete_items", json!({"page": page, "ids": two}));
+    let mut placed: Vec<String> = prj.pages[0].symbols.iter().filter(|s| s.tag != "-K9").map(|s| s.tag.clone()).collect();
+    placed.sort();
+    let [owner, owned] = [&placed[0], &placed[1]];
+    assert!(owner != "-K1" && owned != "-K2", "{placed:?}");
+    prj = go(&prj, "set_properties", json!({"object": format!("device:{owned}"), "values": {"device.material_owner": owner, "device.rated_power": "5.5 kW"}}));
+    prj = go(&prj, "set_properties", json!({"object": "device:-K9", "values": {"device.material_owner": owner}}));
+    let mut lib = MacroLibrary::default();
+    let mut newer = m.clone();
+    let pos = newer.clip.symbols[0].pos;
+    newer.clip.texts.push(TextItem { id: 1, pos, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(newer);
+    let after = go(&prj, "update_macro", json!({"macro": lib.to_json(), "name": "Pair"}));
+    assert!(after.pages[0].texts.iter().any(|t| t.text == "NEW"));
+    for (tag, key) in [(owned.as_str(), "device.material_owner"), (owned, "device.rated_power"), ("-K9", "device.material_owner")] {
+        assert_eq!(after.device_own(tag, key), prj.device_own(tag, key), "{tag} {key}");
+        assert!(after.device_own(tag, key).is_some());
+    }
+    assert_eq!([owner, owned].map(|t| after.device_id(t)), [owner, owned].map(|t| prj.device_id(t)));
 }

@@ -408,7 +408,7 @@ impl PropDef {
             DataType::Quantity if self.unit_group().is_some() => match self.parse_value(value) {
                 PropValue::Quantity { si, group } => {
                     let unit = group.unit(&self.unit).unwrap_or(group.base());
-                    format!("{} {}", value::shown(unit.from_si(si)), unit.display)
+                    unit.written(&value::shown(unit.from_si(si)))
                 }
                 _ => value.into(),
             },
@@ -1213,6 +1213,7 @@ pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     prj.devices.update(|_, d| purge(&mut d.values));
     prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
     prj.each_symbol_mut(&mut |s| s.props.retain(|pp| split_key(&pp.key).0 != key));
+    prj.each_cable_def_mut(&mut |c| c.shown.iter_mut().for_each(|keys| keys.retain(|k| split_key(k).0 != key)));
     Ok(n + hidden)
 }
 
@@ -1776,16 +1777,18 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut dyn Valu
 }
 
 /// Built-in properties the model reads where it has no project (the wiring of a page, the
-/// cable of a symbol, the scope of an interruption point, the pins left free on purpose)
-/// and the values the views of a PLC channel share (`plc_hw::bindings`): fields of the values
-/// of a page or a symbol ([`PageValues`], [`SymbolValues`]), written under `values` as before.
-pub const MODEL_KEYS: [&str; 10] = [
+/// cable of a symbol, the scope of an interruption point and whether it is the source of a star,
+/// the pins left free on purpose) and the values the views of a PLC channel share
+/// (`plc_hw::bindings`): in the values of a page or a symbol ([`PageValues`], [`SymbolValues`]),
+/// most of them as fields, written under `values` as before.
+pub const MODEL_KEYS: [&str; 11] = [
     "page.explicit_wire_junctions",
     "page.use_drawn_wire_targets",
     "page.cable_per_connection",
     "function.cable",
     "function.connection_scope",
     "function.unused_pins",
+    "function.star_source",
     "function.plc_address",
     "function.plc_symbol",
     "function.plc_comment",
@@ -2424,7 +2427,7 @@ pub fn enter_automatic_texts(prj: &mut Project, ids: &[u64]) -> Result<Vec<u64>,
     }
     let texts: Vec<(u64, String)> = {
         let _kept = keep_device_symbols(prj);
-        let functions = prj.pages.iter().filter(|pg| pg.is_editable()).flat_map(|pg| pg.symbols.iter()).filter(|s| !s.is_placement() && prj.function_of(s).function_text.trim().is_empty() && (ids.is_empty() || ids.contains(&s.id)));
+        let functions = prj.pages.iter().filter(|pg| prj.page_editable(pg)).flat_map(|pg| pg.symbols.iter()).filter(|s| !s.is_placement() && prj.function_of(s).function_text.trim().is_empty() && (ids.is_empty() || ids.contains(&s.id)));
         functions
             .filter(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag()))
             .filter(|s| automatic_text_error(prj, &Object::Function(s.id)).is_none())
@@ -2482,6 +2485,9 @@ fn set_function_part_index(prj: &mut Project, id: u64, value: &str) -> Result<()
     let selected = value.parse::<usize>().ok().and_then(|i| s.assigned_part_number(prj, i)).map(str::to_owned);
     if !value.is_empty() && selected.is_none() {
         return Err(tr_fmt!("Assigned part position {} does not exist on this device", value));
+    }
+    if let Some(part) = selected.as_deref().filter(|_| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal)).and_then(|n| crate::parts::find_part(prj, None, n)) {
+        crate::parts::refuse_no_terminal(prj, &part)?;
     }
     let s = find_symbol_mut(prj, id).ok_or_else(|| tr_fmt!("No such object: {}", id))?;
     if let Some(number) = selected { s.values.insert("function.part_number".into(), number); }
@@ -2577,10 +2583,14 @@ pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
         let number = find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s));
         if key == "part.number" { return number.unwrap_or_default().to_string(); }
     }
+    if let (Object::Cable(tag), "part.number") = (obj, key) {
+        return prj.cable(tag).map(|c| c.part.clone()).unwrap_or_default();
+    }
     let parts: Vec<std::borrow::Cow<Part>> = match obj {
         Object::Part(number) => project_part(prj, number).into_iter().collect(),
         Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number)).collect()).unwrap_or_default(),
         Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
+        Object::Cable(tag) => prj.cable(tag).and_then(|c| project_part(prj, &c.part)).into_iter().collect(),
         _ => Vec::new(),
     };
     let own = matches!(key, "part.description" | "part.note" | "part.price" | "part.currency" | "part.price_unit");
@@ -2634,7 +2644,17 @@ pub fn part_field(p: &Part, key: &str) -> String {
 /// price in the chosen currency: a sum without it would be a wrong price.
 fn device_price(prj: &Project, parts: Vec<(std::borrow::Cow<crate::parts::Part>, u32)>) -> Option<f64> {
     let price = |(p, n)| Some(crate::parts::shown(prj, p)).filter(|p| !crate::parts::price_missing(prj, p)).map(|p| p.total_price(n as f32) as f64);
-    parts.into_iter().map(price).sum()
+    // The sum of nothing is -0.
+    parts.into_iter().map(price).sum::<Option<f64>>().map(|sum| sum + 0.0)
+}
+
+/// The number of cores with the cross-section (`4x1.5`); empty while one of them is missing.
+fn cable_size(c: &Cable) -> String {
+    match c.core_list().len() {
+        0 => String::new(),
+        _ if c.cross_section.is_empty() => String::new(),
+        n => format!("{n}x{}", c.cross_section),
+    }
 }
 
 pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
@@ -2736,7 +2756,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "device.suppliers" => join(parts.iter().map(|(p, _)| p.supplier.as_str()).collect()),
                 "device.part_count" => dev.map(|d| d.parts.iter().map(|r| r.pieces()).sum::<u32>().to_string()).unwrap_or_else(|| "0".into()),
                 "device.price" => device_price(prj, parts).map(num).unwrap_or_default(),
-                "device.total_weight" => num(parts.iter().map(|(p, n)| (p.weight * *n as f32) as f64).sum()),
+                "device.total_weight" => num(parts.iter().map(|(p, n)| (p.weight * *n as f32) as f64).sum::<f64>() + 0.0),
                 _ => return None,
             })
         }
@@ -2779,6 +2799,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "cable.cores" => c.cores.clone(),
                 "cable.core_count" => c.core_list().len().to_string(),
                 "cable.cross_section" => c.cross_section.clone(),
+                "cable.size" => cable_size(c),
                 "cable.length" => if c.length == 0.0 { String::new() } else { num(c.length as f64) },
                 "cable.part" => c.part.clone(),
                 "cable.diameter" => if c.diameter == 0.0 { String::new() } else { num(c.diameter as f64) },
@@ -2803,7 +2824,7 @@ pub enum DeviceRole {
 }
 
 /// The role of a symbol on a page of which the devices have `scope` ([`Project::device_scope`]); none without a device
-/// tag, for a symbol that is no function of a device, and for one its page does not count.
+/// tag, for a symbol that is no function of a device (a shield point), and for one its page does not count.
 pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
     let func = s.func(def);
     let counts = match scope {
@@ -2811,7 +2832,7 @@ pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Optio
         DeviceScope::Overviews => func == Func::Overview,
         DeviceScope::Nothing => false,
     };
-    if s.tag.is_empty() || !counts {
+    if s.tag.is_empty() || !counts || s.is_shield_point() {
         return None;
     }
     Some(match func {

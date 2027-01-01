@@ -128,6 +128,14 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   editor (*Forms › Title blocks › Company library*) and the command line publish and
   load. Everybody who may read parts reads them; changing them needs the right to edit
   catalogs for the whole server (editors, administrators).
+- Manufacturers: the short and long names of the
+  [list of manufacturers](features/parts.md) (`GET` / `PUT /api/v1/manufacturers`), edited in the
+  Parts Manager. Search, filters, dashboard, imports and the part check of the server follow
+  it. Everybody who may read parts reads it; changing it needs the right to edit catalogs for
+  the whole server (editors, administrators). `PUT` sends the changed entries as they were and
+  as they are to be (`{"before": {}, "after": {"ACME": "Acme Controls"}}`), so two users keep
+  the entries of both; the server keeps at most 1000 changed entries with names of at most 200
+  bytes. The rights never follow the list: they go by the built-in names.
 - EDZ uploads: who may edit parts uploads EPLAN Data Portal archives of up to 10 GB each
   in *Administration › Import parts › Upload EDZ files* (`POST /api/v1/uploads?name=`,
   `GET` lists the uploads with their state). The server writes each file to the folder
@@ -136,7 +144,13 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   beside the server; without it nothing can be uploaded) and the rights of the user who
   uploaded it. `--master-data <folder>` gives the import a folder of EPLAN symbol
   library exports (.esl) for the symbols the macros only name; the server ships no
-  such data. `--max-upload-gb` changes the limit; a reverse proxy in front of the
+  such data.
+  The same page lists these libraries under *EPLAN symbol libraries*
+  (`GET /api/v1/master-data`): who may change the catalogs of the whole server uploads
+  further exports (`POST ?name=`, kept in the folder `<data>.master-data`), switches
+  each on or off for the imports (`PUT ?id=&enabled=`) and deletes uploaded ones
+  (`DELETE ?id=`); an uploaded library comes before one of the folder with the same name.
+  `--max-upload-gb` changes the limit; a reverse proxy in front of the
   server must let requests of this size through.
 - Users: readers keep favorites, manufacturers change the parts and catalogs of their
   own manufacturer, editors all parts, administrators also manage the users. The

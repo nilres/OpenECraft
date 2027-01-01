@@ -3,11 +3,28 @@
 //! released job keeps the checksums of its programs, so that changes of the layout
 //! after the hand-off are found.
 
-use super::{bars, checksum, machines, post, strategy};
+use super::{bars, checksum, machines, post, strategy, template};
 use crate::model::Project;
+use crate::panel::Sheet;
 use openecraft_i18n::tr_fmt;
 use serde_json::{json, Value};
 pub use crate::model::manufacturing::{Job, Program, ProgramRef};
+
+/// The sheets of an enclosure with machining.
+fn cut_sheets(prj: &Project, enc: usize) -> impl Iterator<Item = Sheet> + '_ {
+    let e = &prj.layout.enclosures[enc];
+    let cut = |s: &Sheet| !crate::production::sheet_holes(e, &prj.parts, *s).is_empty() || !crate::production::sheet_openings(e, &prj.parts, *s).is_empty();
+    crate::production::sheets(e).into_iter().filter(cut)
+}
+
+fn has_bars(prj: &Project, enc: usize) -> bool {
+    bars::pieces(prj).iter().any(|p| p.enclosure == prj.layout.enclosures[enc].name)
+}
+
+/// The enclosure has [`programs`].
+pub(super) fn is_machined(prj: &Project, enc: usize) -> bool {
+    !prj.layout.enclosures[enc].is_room() && (cut_sheets(prj, enc).next().is_some() || has_bars(prj, enc))
+}
 
 /// The programs of an enclosure: one per sheet with machining (a face, each leaf of a
 /// door of several leaves), and one for its copper bars and busbar systems; none for a
@@ -19,23 +36,20 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
     if e.is_room() {
         return Ok(v);
     }
-    for sheet in crate::production::sheets(e) {
-        if crate::production::sheet_holes(e, &prj.parts, sheet).is_empty() && crate::production::sheet_openings(e, &prj.parts, sheet).is_empty() {
-            continue;
-        }
+    for sheet in cut_sheets(prj, enc) {
         let m = machines::get(prj, mf.machine_of(sheet.face))?;
+        template::check(&m)?;
         let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
         let content = post::program(&plan, &m);
-        v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, content });
+        v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, content });
     }
-    let has_bars = bars::pieces(prj).iter().any(|p| p.enclosure == e.name);
-    if has_bars {
+    if has_bars(prj, enc) {
         let m = machines::get(prj, &mf.bar_machine)?;
         let (content, problems) = bars::program(prj, &m, Some(&e.name));
         let operations = content.lines().count().saturating_sub(1);
         let time = operations as f32 * m.hit_time * m.time_factor.max(0.01);
-        let name = format!("{}_bars.{}", super::file_stem(&e.name), m.dialect.extension());
-        v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, content });
+        let name = format!("{}_bars.{}", super::program_stem(prj, enc), m.dialect.extension());
+        v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, other_size: Vec::new(), content });
     }
     Ok(v)
 }
@@ -51,8 +65,12 @@ pub fn release(prj: &mut Project, enc: usize, date: &str) -> Result<(Job, Vec<Pr
     if list.is_empty() {
         return Err(tr_fmt!("{} has nothing to manufacture", e.name));
     }
-    let n = prj.layout.manufacturing.jobs.iter().filter(|j| j.enclosure == e.name).count() + 1;
-    let job = Job { id: format!("{}-{n}", super::file_stem(&e.name)), enclosure: e.name.clone(), date: date.into(), revision: prj.info.revision.clone(), programs: list.iter().map(reference).collect() };
+    let jobs = &prj.layout.manufacturing.jobs;
+    let stem = super::program_stem(prj, enc);
+    let first = jobs.iter().filter(|j| j.enclosure == e.name).count() + 1;
+    // An enclosure renamed or deleted since may have had the name.
+    let id = (first..).map(|n| format!("{stem}-{n}")).find(|id| !jobs.iter().any(|j| j.id == *id)).unwrap_or_default();
+    let job = Job { id, enclosure: e.name.clone(), date: date.into(), revision: prj.info.revision.clone(), programs: list.iter().map(reference).collect() };
     prj.layout.manufacturing.jobs.push(job.clone());
     Ok((job, list))
 }
@@ -65,7 +83,7 @@ pub fn package(prj: &Project, job: Option<&Job>, list: &[Program]) -> Value {
         "revision": prj.info.revision,
         "programs": list.iter().map(|p| {
             let r = reference(p);
-            json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "content": p.content })
+            json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "other_size": p.other_size, "content": p.content })
         }).collect::<Vec<_>>(),
     });
     // A package handed off as a job names it; the plain export has no job.

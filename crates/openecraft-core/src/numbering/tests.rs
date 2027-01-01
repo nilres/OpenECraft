@@ -37,6 +37,24 @@ fn letters_of_device_names() {
     assert_eq!(letters_of("-KF3").as_deref(), Some("KF"));
     assert_eq!(letters_of("-1CR2").as_deref(), Some("CR"));
     assert_eq!(letters_of("-12"), None);
+    // Page first on a page with a sub-page (#2808).
+    assert_eq!(letters_of("-2.12F").as_deref(), Some("F"));
+    assert_eq!(letters_of("-2.1.12CR3").as_deref(), Some("CR"));
+    assert_eq!(letters_of("-2.12"), None);
+    assert_eq!(letters_of("-.F1"), None);
+}
+
+#[test]
+fn a_second_run_numbers_tags_that_begin_with_a_sub_page() {
+    // Issue #2808: `-2.13K` had no letters for the next run, which left it as it was.
+    let mut prj = project();
+    prj.pages[0].name = "2.1".into();
+    let by_page = DeviceNumbering { format: "page & column & letter".into(), ..Default::default() };
+    renumber_devices(&mut prj, &by_page);
+    assert!(tags(&prj).iter().any(|t| t.starts_with("-2.1") && t.ends_with('K')), "{:?}", tags(&prj));
+    assert_eq!(renumber_devices(&mut prj, &by_page), []);
+    renumber_devices(&mut prj, &DeviceNumbering::default());
+    assert_eq!(tags(&prj), ["-K1", "-K2", "-K3", "-X4", "=A2-K1"]);
 }
 
 #[test]
@@ -130,6 +148,26 @@ fn pages_are_renumbered_with_subpages_and_structures() {
     prj.pages[0].locked = true;
     let plan = plan_pages(&prj, &PageNumbering { pages: vec![0, 1], ..Default::default() });
     assert_eq!(plan, [(1, "2".to_string())], "released pages keep their name");
+}
+
+#[test]
+fn sub_pages_stay_below_a_released_page() {
+    // Issue #2802: page 2 is released and keeps its name, so 2.a must not become 51.a.
+    let named = |names: &[&str], locked: usize, start: u32| {
+        let mut prj = Project { pages: Vec::new().into(), ..Default::default() };
+        for name in names {
+            let id = prj.new_id();
+            prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+        }
+        prj.pages[locked].locked = true;
+        renumber_pages(&mut prj, &PageNumbering { start, ..Default::default() });
+        prj.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(named(&["1", "2", "2.a", "2.b", "3", "3.a"], 1, 50), ["50", "2", "2.a", "2.b", "52", "52.a"]);
+    // A released sub-page keeps its name; the others follow their page.
+    assert_eq!(named(&["1", "1.a", "1.b"], 1, 50), ["50", "1.a", "50.b"]);
+    // The run starts at a released sub-page.
+    assert_eq!(named(&["7.a", "7.b", "8"], 0, 50), ["7.a", "7.b", "51"]);
 }
 
 #[test]
@@ -239,4 +277,101 @@ fn devices_are_numbered_by_the_types_of_their_pages() {
     // The drafts keep their tags, and no other device takes them.
     assert_eq!(renumber_devices(&mut prj, &DeviceNumbering::default()), [("-K8".to_string(), "-K3".to_string())]);
     assert_eq!(tags(&prj), ["-K1", "-K2", "-K3"]);
+}
+
+#[test]
+fn a_device_beside_a_placed_ladder_is_numbered_by_its_rung() {
+    let mut prj = project();
+    prj.pages[0].name = "20".into();
+    let q = prj.pages[0].symbols[0].pos;
+    let rungs = crate::frame::Rungs { first: 5, count: 1, ..Default::default() };
+    prj.pages[0].texts.push(crate::model::TextItem { id: 900, pos: q - p(4.0, 0.0), rungs: Some(rungs), ..Default::default() });
+    let opts = DeviceNumbering { format: "page & column & letter".into(), ..Default::default() };
+    let plan = plan_devices(&prj, &opts);
+    let new = |tag: &str| plan.iter().find(|(old, _)| old == tag).map(|(_, new)| new.as_str());
+    assert_eq!(new("-K7"), Some("-2005K"));
+    assert_eq!(new("-K3"), Some("-202K"), "left of the ladder: page and column");
+}
+
+/// One page with a coil for every tag, side by side.
+fn row(tags: &[&str]) -> Project {
+    let mut prj = Project::default();
+    let frame = crate::frame::of_page(&prj, 0);
+    for (i, tag) in tags.iter().enumerate() {
+        let id = prj.new_id();
+        let x = frame.area().min.x + frame.column_width() * (i as f32 + 0.5);
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(x, 100.0), tag: (*tag).into(), ..Default::default() });
+    }
+    prj
+}
+
+fn pairs(list: &[(&str, &str)]) -> Vec<(String, String)> {
+    list.iter().map(|(a, b)| (a.to_string(), b.to_string())).collect()
+}
+
+/// The example of F25.9: K1, K1, KT1, KA1. Two devices of one structure cannot have the same tag here (their symbols would
+/// be functions of one device), so that the second K1 is one to be numbered later: `-K1?`.
+#[test]
+fn a_group_counts_the_letters_together() {
+    let group = DeviceNumbering { group: true, ..Default::default() };
+    let mut prj = row(&["-K1", "-K1?", "-KT1", "-KA1"]);
+    assert_eq!(plan_devices(&prj, &DeviceNumbering::default()), pairs(&[("-K1?", "-K2")]));
+    assert_eq!(renumber_devices(&mut prj, &group), pairs(&[("-K1?", "-K2"), ("-KT1", "-KT3"), ("-KA1", "-KA4")]));
+    assert_eq!(tags(&prj), ["-K1", "-K2", "-KA4", "-KT3"]);
+    assert!(renumber_devices(&mut prj, &group).is_empty());
+    // Every structure counts on its own, and with letters in the middle the format groups all the same.
+    assert_eq!(plan_devices(&row(&["-K7", "=A2-KT7", "-KA7"]), &group), pairs(&[("-K7", "-K1"), ("=A2-KT7", "=A2-KT1"), ("-KA7", "-KA2")]));
+    let middle = DeviceNumbering { format: "page & letter & pad(n, 2)".into(), ..group.clone() };
+    assert_eq!(plan_devices(&row(&["-K7", "-KT7"]), &middle), pairs(&[("-K7", "-1K01"), ("-KT7", "-1KT02")]));
+    // The numbers of devices that keep their tags are taken for the group, those of terminal strips are not.
+    let mut prj = row(&["-KT1", "-K8", "-X2"]);
+    prj.pages[0].symbols[2].sym = "term".into();
+    let one = DeviceNumbering { devices: BTreeSet::from(["-K8".to_string()]), ..Default::default() };
+    assert_eq!(plan_devices(&prj, &one), pairs(&[("-K8", "-K1")]));
+    assert_eq!(plan_devices(&prj, &DeviceNumbering { group: true, ..one }), pairs(&[("-K8", "-K2")]));
+}
+
+#[test]
+fn only_the_devices_to_be_numbered_later_get_numbers() {
+    let prj = row(&["-K5", "-K1?", "-Q9", "-K2", "=A2-Q1?"]);
+    let open = DeviceNumbering { only_open: true, ..Default::default() };
+    assert_eq!(plan_devices(&prj, &open), pairs(&[("-K1?", "-K1"), ("=A2-Q1?", "=A2-Q1")]));
+    // Without it such a device is numbered with the others.
+    assert_eq!(plan_devices(&prj, &DeviceNumbering::default()), pairs(&[("-K5", "-K1"), ("-K1?", "-K2"), ("-Q9", "-Q1"), ("-K2", "-K3"), ("=A2-Q1?", "=A2-Q1")]));
+    assert!(!structure::is_open_tag("?17-K1") && !structure::is_open_tag("-K1"));
+}
+
+#[test]
+fn a_run_numbers_only_the_devices_or_the_structure_given() {
+    let prj = row(&["-K9", "=A2-K9", "=A2.P1-K9", "=A2.P1+C1-K8", "=A20-K9", "-K7", "-K1"]);
+    let only = DeviceNumbering { devices: BTreeSet::from(["-K7".to_string(), "=A20-K9".to_string()]), ..Default::default() };
+    assert_eq!(plan_devices(&prj, &only), pairs(&[("=A20-K9", "=A20-K1"), ("-K7", "-K2")]), "-K1 keeps its tag");
+    let within = |structure: &str| plan_devices(&prj, &DeviceNumbering { structure: structure.into(), ..Default::default() });
+    assert_eq!(within("=A2"), pairs(&[("=A2-K9", "=A2-K1"), ("=A2.P1-K9", "=A2.P1-K1"), ("=A2.P1+C1-K8", "=A2.P1+C1-K1")]));
+    assert_eq!(within("+C1"), pairs(&[("=A2.P1+C1-K8", "=A2.P1+C1-K1")]));
+    assert!(within("A2").is_empty(), "no structure");
+    assert_eq!(within("").len(), 7);
+}
+
+#[test]
+fn tags_given_by_hand_replace_those_of_the_numbering_and_a_clash_renames_none() {
+    let mut prj = row(&["-K4", "-K5", "-K6", "-Q1"]);
+    prj.cables.push(crate::model::Cable { id: 900, tag: "-W1".into(), ..Default::default() });
+    let with = |tags: &[(&str, &str)]| DeviceNumbering { letters: vec!["K".into()], tags: pairs(tags).into_iter().collect(), ..Default::default() };
+    let problems = |prj: &Project, opts: &DeviceNumbering| device_plan(prj, opts).into_iter().filter_map(|d| Some((d.old, d.problem?))).collect::<Vec<_>>();
+    // Outside the run, a cable, twice in the run, no tags.
+    for (tag, wrong) in [("-Q1", 1), ("-W1", 1), ("-K3", 2), ("", 1), ("K7", 1), ("-K7?", 1), ("-K 7", 1)] {
+        let opts = with(&[("-K4", tag)]);
+        assert_eq!(problems(&prj, &opts).len(), wrong, "{tag}");
+        let before = prj.clone();
+        assert!(renumber_devices(&mut prj, &opts).is_empty() && prj == before, "{tag}");
+    }
+    // The other devices are counted as without it; one that is not in the run is left alone.
+    let opts = with(&[("-K4", " -K9 "), ("-Q1", "-Q5")]);
+    assert_eq!((plan_devices(&prj, &opts), problems(&prj, &opts)), (pairs(&[("-K4", "-K9"), ("-K5", "-K2"), ("-K6", "-K3")]), Vec::new()));
+    // The tag a device of the run gives up is free, and a tag typed is not marked as given automatically.
+    let opts = with(&[("-K4", "-K6")]);
+    assert_eq!(renumber_devices(&mut prj, &opts), pairs(&[("-K4", "-K6"), ("-K5", "-K2"), ("-K6", "-K3")]));
+    assert_eq!(prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-K6", "-K2", "-K3", "-Q1"]);
+    assert_eq!(prj.numbering.given.iter().map(|g| g.value.as_str()).collect::<Vec<_>>(), ["-K2", "-K3"]);
 }

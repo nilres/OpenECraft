@@ -11,6 +11,7 @@
 3D routing	Pozare 3D
 3D view	Vedere 3D
 A connection class needs a name	O clasă de conexiune are nevoie de un nume
+A cutout needs a width and a height	Un decupaj are nevoie de o lățime și o înălțime
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Un corp de iluminat este calculat numai după fluxul său luminos: atribuiți articolului său o distribuție luminoasă
 A motion named {} already exists	Există deja o mișcare cu numele {}
 A routing path needs {} points at least	O cale de pozare necesită cel puțin {} puncte
@@ -69,6 +70,7 @@ CPU	CPU
 Cable	Cablu
 Cable clamp rail	Șină de fixare a cablurilor
 Cable core	Fir de cablu
+Cable definition	Definire cablu
 Cable duct	Canal de cablu
 Cable overview	Prezentare cabluri
 Cable tag	Identificator cablu
@@ -91,6 +93,7 @@ Centre point	Centru
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
+Changed	Modificat
 Changing the data or the results afterwards takes the signature away.	Modificarea ulterioară a datelor sau rezultatelor anulează semnătura.
 Channel	Canal
 Characteristic	Caracteristică
@@ -117,10 +120,12 @@ Coding: {}	Codificare: {}
 Coil voltage	Tensiunea bobinei
 Collision class	Clasă de coliziune
 Colour	Culoare
+Column	Coloană
 Comment	Comentariu
 Commercial data	Date comerciale
 Compacting the database…	Se compactează baza de date…
 Company	Companie
+Comparison schemes	Scheme de comparare
 Component	Componentă individuală
 Components (assembly)	Componente (ansamblu)
 Condition	Condiție
@@ -144,6 +149,7 @@ Contact voltage UB (V)	Tensiune de atingere UB (V)
 Contactor	Contactor
 Contacts bounce when they close	Contactele vibrează la închidere
 Content	Conținut
+Contents	Conținut
 Control	Comandă
 Control voltage	Tensiune de comandă
 Controller	Controler
@@ -153,6 +159,7 @@ Copper bars	Bare de cupru
 Core	Fir
 Cores	Fire
 Corner	Colț
+Corner radius	Rază de colț
 Cost of running closer than the segregation distance	Costul trecerii mai aproape decât distanța de separare
 Count	Număr
 Counterpart	Contrapiesă
@@ -172,6 +179,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Desen DWG
 DXF drawing	Desen DXF
 Dark	Întunecat
+Data	Date
 Data portal	Portal de date
 Data type	Tip de date
 Datasheet	Fișă tehnică
@@ -228,10 +236,12 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Număr ERP
 Earth electrode resistance RA (Ω)	Rezistența prizei de pământ RA (Ω)
 Edit	Editare
+Edit cover sheet layout	Editați aspectul paginii de copertă
 Editor	Editor
 Electrical engineering	Electrotehnică
 Electrical separation	Separare electrică
 Electro-fluid cross reference	Referințe încrucișate electro-fluid
+Elements	Elemente
 Email	E-mail
 Emergency stop	Oprire de urgență
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Gol: valoarea implicită. Setați alte valori unde ediția standardului după care se verifică instalația diferă.
@@ -248,6 +258,7 @@ Export	Export
 Export as CSV…	Export ca CSV…
 Export as JSON…	Export ca JSON…
 Export failed: {}	Exportul nu a reușit: {}
+Export profiles	Profiluri de export
 External	Extern
 External (top)	Extern (sus)
 External loop impedance Ze (Ω)	Impedanța buclei externe Ze (Ω)
@@ -255,8 +266,11 @@ Face	Față
 Failed	Eșuat
 Fastening	Fixare
 Favorites	Favorite
+Ferrule	Manșon de capăt
+Field	Câmp
 Field cables	Cabluri de câmp
 Field wiring	Cablare de câmp
+Fields	Câmpuri
 File	Fișier
 Files	Fișiere
 Fill level	Grad de umplere
@@ -275,6 +289,7 @@ Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Format	Format
+Forms and frames	Formulare și chenare
 Frame	Cadru
 Frequency	Frecvență
 Frequency converter	Convertizor de frecvență
@@ -323,9 +338,11 @@ Illuminance of the walls	Iluminarea pereților
 Image	Imagine
 Images (PNG, JPEG)	Imagini (PNG, JPEG)
 Import	Import
+Import schemes	Scheme de import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
 Inch	Țol
 Incomplete	Incomplet
+Info	Informație
 Input	Intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)
 Inspection and test report	Raport de verificare
@@ -351,6 +368,7 @@ Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
 Item ids (default: the whole page)	ID-uri elemente (implicit: întreaga pagină)
+Item number	Număr de element
 Items	Elemente
 Its MPP tracker (input), from 1	Urmăritorul său MPP (intrare), de la 1
 Job	Comandă de lucru
@@ -419,7 +437,9 @@ Main	Principal
 Main earthing busbar (device) it is connected to; empty: none	Bara principală de împământare (aparat) la care este conectată; gol: niciuna
 Main earthing terminal	Bornă principală de împământare
 Main equipotential bonding (Ω)	Legătură de echipotențializare principală (Ω)
+Main function	Funcție principală
 Maintenance factor	Factor de mentenanță
+Manual	Manual
 Manufacturer	Producător
 Manufacturers	Producători
 Manufacturing	Fabricație
@@ -449,6 +469,7 @@ Mounted	Montat
 Mounting	Montaj
 Mounting data	Date de montaj
 Mounting holes	Găuri de fixare
+Mounting layout	Plan de montaj
 Mounting layout {}	Plan de montaj {}
 Mounting plate	Placă de montaj
 Mounting rail	Șină de montaj
@@ -464,6 +485,7 @@ Name of the template	Numele șablonului
 Name of the title block	Numele cartușului
 Net	Rețea
 Never	Niciodată
+New	Nou
 New accessory list	Listă nouă de accesorii
 New group	Grup nou
 New installation	Instalație nouă
@@ -481,6 +503,7 @@ No connection point {}	Niciun punct de conectare {}
 No connection {}	Nicio conexiune {}
 No core {} on cable {}	Niciun fir {} pe cablul {}
 No device {}	Niciun dispozitiv {}
+No enclosure named {}	Nicio carcasă cu numele {}
 No enclosure {}	Nicio carcasă {}
 No escape route {}	Nicio cale de evacuare {}
 No fixing {}	Nicio fixare {}
@@ -556,6 +579,7 @@ Number	Număr
 Number of cables	Număr de cabluri
 Number of down conductors (0: as many as the class needs for the walls)	Numărul conductoarelor de coborâre (0: câte cere clasa pentru pereți)
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
+Numbering schemes of the revision index	Scheme de numerotare a indicelui de revizie
 OK	OK
 Object	Obiect
 Off	Dezactivat
@@ -573,6 +597,7 @@ Operating pressure	Presiune de lucru
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
 Orientation	Orientare
+Origin	Origine
 Other	Altele
 Other aspect	Alt aspect
 Outer diameter	Diametru exterior
@@ -615,6 +640,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagini: nume și inter
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Perechi de puncte de conexiune prin care trece curentul, de ex. 1:2 3:4 5:6 N:N' (un contor de energie direct); gol: niciuna
 Panel layout	Amplasare în tablou
 Parameter {} has the wrong type	Parametrul {} are tipul greșit
+Parameters	Parametri
 Part	Articol
 Part data	Date articol
 Part data is maintained in the parts management	Datele articolelor sunt gestionate în administrarea articolelor
@@ -770,6 +796,7 @@ Revision {}	Revizia {}
 Rework	Remaniere
 Right	Dreapta
 Right side	Partea dreaptă
+Rights	Drepturi
 Role	Rol
 Roles	Roluri
 Roof	Plafon
@@ -808,6 +835,7 @@ Select a part in the tree or create a new one.	Selectați un articol din arbore 
 Selection list	Listă de selecție
 Sensor	Senzor
 Sensors, switches, pushbuttons	Senzori, comutatoare, butoane
+Separator text	Text separator
 Server	Server
 Service space	Spațiu de service
 Settings	Setări
@@ -853,11 +881,13 @@ Stairs	Scări
 Stand-offs	Distanțiere
 Standard	Standard
 Standards	Standarde
+Star source	Sursa stelei
 Start	Start
 Started	Început
 State	Stare
 Station	Stație
 Status	Stare
+Step	Pas
 Step {} of the batch ({}) failed, the batch was taken back: {}	Pasul {} al lotului ({}) a eșuat, lotul a fost anulat: {}
 Stop	Oprire
 Stored scripts	Scripturi salvate
@@ -932,12 +962,16 @@ The reference drawing {} has no linked file	Desenul de referință {} nu are fi�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Punctul de referință al terenului nu are latitudine și longitudine: soarele nu poate fi poziționat
 The required values are not reached	Valorile necesare nu sunt atinse
 The required values are reached	Valorile necesare sunt atinse
+The scheme needs a name	Schema necesită un nume
+The short and long names of the manufacturers and suppliers	Numele scurte și lungi ale producătorilor și furnizorilor
 The sign-in was cancelled	Autentificarea a fost anulată
 The symbol is placed in the project	Simbolul este plasat în proiect
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
+There is no room for the items side by side	Nu este loc pentru elemente unul lângă altul
 Thermal	Termic
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filete sau diametre exterioare ale porturilor unui articol de fluide, de ex. G1/4 sau 8 mm: unul pentru toate punctele de conexiune sau câte unul pentru fiecare în ordinea lor, separate prin punct și virgulă
 Thyristor, triac, transistor	Tiristor, triac, tranzistor
 Time	Timp
 Title block	Cartuș
@@ -995,6 +1029,7 @@ Update	Actualizare
 Upload	Încărcare
 Uploading {}…	Se încarcă {}…
 Use	Utilizare
+Used	Utilizat
 User	Utilizator
 User name	Nume de utilizator
 Users	Utilizatori

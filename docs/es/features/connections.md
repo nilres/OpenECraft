@@ -138,6 +138,33 @@ orden para los conductores libres; las asignaciones existentes conservan su cond
 Los conductores ya usados en otro lugar del proyecto no están disponibles. El texto del
 cable (por ejemplo `4x1.5`) describe el cable introducido, no el número de cruces.
 
+Una línea de definición de manguera seleccionada tiene un tirador en cada extremo. Con él se
+alarga o acorta la línea, por ejemplo sobre un hilo añadido para PE: los hilos que cruza
+entonces toman conductores libres del cable como al trazar la línea, en el mismo paso de
+deshacer. Los hilos que ya no cruza conservan su cable y su conductor. Los textos de la línea
+se arrastran por sí solos mientras está seleccionada, y en el modo de texto; *Restablecer la
+posición del texto* los devuelve al extremo de la línea.
+
+Una línea que muestra la pantalla de su cable tiene un tercer tirador, en el centro de la
+pantalla: con él se mueve solo la pantalla, por ejemplo a lo largo de los hilos junto a otros
+textos. *Restablecer la posición de la pantalla* la devuelve al centro de la línea.
+
+Para conectar una pantalla, por ejemplo al borne `-X1:PE`, coloque el símbolo *Pantalla de
+cable* (categoría cajas negras) en cada extremo donde está conectada, elija en sus
+propiedades el cable y su pantalla y cablee su punto de conexión. La lista de conexiones
+muestra entonces `-W1:SH` hacia `-X1:PE`; la pantalla no ocupa ningún conductor y no es un
+dispositivo. Todos los símbolos de una pantalla tienen el mismo potencial. El símbolo sigue
+con su pantalla cuando se cambia el nombre del cable; una copia tiene la pantalla del cable
+copiado, o ninguna si el cable no se copia con ella. La comprobación informa de un símbolo
+sin cable o cuya pantalla ya no existe, y de una pantalla dibujada en otros extremos que los
+configurados para el cable.
+
+Las propiedades de la línea siguen el orden datos, artículo y presentación: los datos de su
+cable con texto de función y descripción, el artículo del cable, elegido como en
+*Conexiones › Cables*, con su fabricante, número de tipo y descripción, y las propiedades del
+cable y de su artículo mostradas en la línea. Son la identificación, el tipo y los
+conductores con la sección mientras no se elijan otras; una sin valor no ocupa ninguna línea.
+
 Si hay demasiado pocos conductores libres o un hilo cruzado ya tiene una asignación en
 conflicto, **no se asigna ninguno de los hilos pendientes**. La línea permanece en el
 plano con una advertencia de la comprobación y una indicación de corrección en sus
@@ -162,6 +189,14 @@ el `id` de la definición, y devuelve `changed` además de su `assignment` resul
 `add_cable_definition` conserva sus campos de respuesta existentes y añade `assignment`,
 con los recuentos, los conductores libres, los conflictos y los candidatos ordenados de
 hilo/conductor.
+`update_cable_definition` toma `page` y el `id` de la definición con nuevos `points`, la
+lista `shown` de claves de propiedades, o ambos. `move_text` y `reset_text` con el campo
+`cable_definition` mueven los textos de la línea; `apply_cable_part` establece el artículo
+del cable, `set_properties` su texto de función (`cable.function_text`).
+Con `shield`, `shield_dx` y `shield_dy`, `update_cable_definition` dibuja la pantalla y
+establece su distancia al centro de la línea en mm.
+`set_shield_point` (`id` del símbolo, `cable`, `shield` opcional) vincula un símbolo *Pantalla de cable*;
+`place_symbol` con `cable_shield` y el cable como `tag` lo coloca ya vinculado.
 
 Un punto de definición de conexión sobre un hilo fija
 el número, el color y la sección de toda la conexión y el conductor de su hilo; una
@@ -340,6 +375,18 @@ hilos recibe un esquema de *Formato* con marcadores de posición (`{page}`, `{co
 contado por cada valor del resto), dígitos y paso del contador, y tipos de potencial que
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
+
+La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
+página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de
+`=A1.P2`). *Solo identificadores con signo de interrogación* numera los dispositivos que se numeran después
+(`-K1?`) y deja todos los demás. *Un solo contador para letras identificativas distintas* cuenta juntos los
+dispositivos de una estructura: `-K1`, `-K1?`, `-KT1` y `-KA1` pasan a ser `-K1`, `-K2`, `-KT3` y `-KA4`;
+sin él, cada letra cuenta por separado. Un identificador de la lista se puede corregir antes de numerar;
+los demás dispositivos se cuentan como sin él, y *Descartar los identificadores corregidos* vuelve a tomar
+los números. Un identificador que otro dispositivo tendría también, o que no puede serlo, aparece en rojo
+con el motivo, y no se numera nada mientras quede alguno. `renumber_devices` admite `devices`,
+`structure`, `only_open`, `group` y `tags`; con `dry_run` lista los identificadores nuevos y los
+conflictos.
 
 **Identificadores de los equipos nuevos**: *Dispositivos › Identificadores de los
 equipos…* define cómo recibe su designación un dispositivo al colocarlo. Por defecto

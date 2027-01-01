@@ -98,6 +98,7 @@ Compressors	압축기
 Condensate drain	응축수 배출기
 Connect to a parts server	부품 서버에 연결
 Connection splicer / line connector	연결 스플라이서 / 라인 커넥터
+Connections of the EPLAN macro missing in its symbols: {}	심볼에 없는 EPLAN 매크로의 연결: {}
 Contact block	접점 블록
 Contact insert	접점 인서트
 Contactors	접촉기
@@ -411,6 +412,7 @@ Rail standoff	레일 스페이서
 Rails	레일
 Reactor	반응기
 Read only: sign in with a user who may change parts of this manufacturer	읽기 전용: 이 제조업체의 부품을 변경할 수 있는 사용자로 로그인하십시오
+Read only: sign in with a user who may change the catalogs of every manufacturer	읽기 전용: 모든 제조사의 카탈로그를 변경할 수 있는 사용자로 로그인하세요
 Read parts	부품 읽기
 Reader	읽기 사용자
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	읽기 사용자는 즐겨찾기를 유지하고, 제조업체는 자사의 부품과 카탈로그를, 편집자는 모든 부품을, 관리자는 사용자까지 관리합니다.
@@ -522,6 +524,7 @@ Switch NO	스위치 a접점
 Switching jumper	스위칭 점퍼
 Switching lock	스위칭 잠금
 Swivel drives	회전 구동 장치
+Symbols of the EPLAN macro without connections that are not drawn: {}	연결이 없고 그려지지 않는 EPLAN 매크로의 심볼: {}
 System monitoring	시스템 모니터링
 Temperature sensors	온도 센서
 Terminal label	단자 라벨
@@ -579,6 +582,7 @@ The upload is finished	업로드가 완료되었습니다
 The users with their role, manufacturer, groups and last sign-in, without passwords.	역할, 제조업체, 그룹 및 마지막 로그인이 포함된 사용자입니다(암호 제외).
 Thermometers	온도계
 Thermostat valves	서모스탯 밸브
+This server is of an older version and uses the built-in manufacturers.	이 서버는 이전 버전이며 기본 제조사를 사용합니다.
 This user name cannot be used	이 사용자 이름은 사용할 수 없습니다
 This user name is taken	이 사용자 이름은 이미 사용 중입니다
 Three-phase motor	3상 모터
@@ -646,6 +650,7 @@ access denied – check the personal access token	액세스 거부됨 – 개인
 by file name	파일 이름 기준
 changed, not saved	변경됨, 저장되지 않음
 connection failed: {}	연결 실패: {}
+connection points without designation: {}	이름 없는 연결점: {}
 directory:group	디렉터리:그룹
 from the name	이름에서
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// 또는 ldaps://, 일반적인 포트가 아니면 포트 포함
@@ -662,7 +667,6 @@ unchanged if empty	비워 두면 변경 안 함
 unexpected answer: {}	예기치 않은 응답: {}
 you	나
 {} ({}, {})	{}({}, {})
-{} connections of the EPLAN macro are missing in its symbols	EPLAN 매크로의 연결 {}개가 심볼에 없음
 {} has no checksum in SHA256SUMS	SHA256SUMS에 {}의 SHA-256 값이 없습니다
 {} parts in {} catalogs, revision {}	부품 {}개, 카탈로그 {}개, 개정 {}
 {} parts, {} catalogs, {}	부품 {}개, 카탈로그 {}개, {}

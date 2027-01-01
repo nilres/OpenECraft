@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
 mod shipped;
-pub use shipped::{alias, aliases, drawing, has_inputs, holds, iec_equivalent, iec_kind, read_file, shipped_class, source, source_of, standards_of, Alias, STANDARDS};
+pub use shipped::{alias, aliases, drawing, has_inputs, holds, iec_equivalent, iec_kind, kind_of_class, read_file, shipped_class, source, source_of, standards_of, Alias, STANDARDS};
 
 /// A hand-operated switch that stays in its position until it is operated again
 /// (detent, turning or a key to reset it); a push button returns when it is let go.
@@ -83,6 +83,8 @@ pub enum PinKind {
 pub const DEVICE_BOX: &str = "devbox";
 /// Symbol of a device connection point.
 pub const DEVICE_POINT: &str = "devconn";
+/// Symbol of the connection point of a cable shield ([`crate::model::SymbolInst::is_shield_point`]).
+pub const CABLE_SHIELD: &str = "cable_shield";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Func {

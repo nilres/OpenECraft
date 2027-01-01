@@ -1,4 +1,4 @@
-//! The text fields of the symbols and wires of a schematic page as text mode shows them
+//! The text fields of the symbols, wires and cable definition lines of a schematic page as text mode shows them
 //! (`openecraft_core::text_fields`): listed, moved, formatted and reset by name.
 
 use super::anchor_code;
@@ -43,31 +43,31 @@ fn field_json(prj: &Project, page_i: usize, f: &TextField) -> Value {
     })
 }
 
+/// Refuses an id that is of no symbol, wire or cable definition line of page `page_i`.
+fn owner(prj: &Project, page_i: usize, id: u64) -> Result<(), String> {
+    let page = &prj.pages[page_i];
+    let known = page.symbols.iter().any(|s| s.id == id) || page.wires.iter().any(|w| w.id == id) || page.cable_defs.iter().any(|c| c.id == id);
+    known.then_some(()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol, wire or cable definition line with id {} on this page", id)))
+}
+
 /// The field named by the arguments `id` and `field` on page `page_i`, as it is now.
 fn field_of(prj: &Project, page_i: usize, a: &Args) -> Result<TextField, String> {
     let id = a.int("id").unwrap_or_default() as u64;
     let name = a.req("field");
-    let key = FieldKey::parse(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core or cable)", name)))?;
-    let page = &prj.pages[page_i];
-    if !page.symbols.iter().any(|s| s.id == id) && !page.wires.iter().any(|w| w.id == id) {
-        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol or wire with id {} on this page", id)));
-    }
+    let key = FieldKey::parse(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)", name)))?;
+    owner(prj, page_i, id)?;
     text_fields::page_fields(prj, page_i, Some(&BTreeSet::from([id])))
         .into_iter()
         .find(|f| f.key == key)
-        .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Symbol or wire {} has no text field {}", id, key.id())))
+        .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Object {} has no text field {}", id, key.id())))
 }
 
 pub(super) fn list_text_fields(prj: &Project, a: &Args) -> Result<Value, String> {
     let i = page_index(prj, a.req("page"))?;
     let owners = match a.int("id") {
         Some(id) => {
-            let page = &prj.pages[i];
-            let id = id as u64;
-            if !page.symbols.iter().any(|s| s.id == id) && !page.wires.iter().any(|w| w.id == id) {
-                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol or wire with id {} on this page", id)));
-            }
-            Some(BTreeSet::from([id]))
+            owner(prj, i, id as u64)?;
+            Some(BTreeSet::from([id as u64]))
         }
         None => None,
     };
@@ -76,7 +76,7 @@ pub(super) fn list_text_fields(prj: &Project, a: &Args) -> Result<Value, String>
 }
 
 pub(super) fn move_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let f = field_of(prj, i, a)?;
     let (dx, dy) = (num_in(a, "dx", -10_000.0, 10_000.0)?.unwrap_or(0.0), num_in(a, "dy", -10_000.0, 10_000.0)?.unwrap_or(0.0));
     text_fields::move_by(prj, i, f.owner, f.key, p(dx, dy));
@@ -86,7 +86,7 @@ pub(super) fn move_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 pub(super) fn format_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let f = field_of(prj, i, a)?;
     let anchor = match a.str("align") {
         None => None,
@@ -125,7 +125,7 @@ pub(super) fn format_text(prj: &mut Project, a: &Args) -> Result<Value, String> 
 }
 
 pub(super) fn reset_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     if a.str("field").is_none() {
         let id = a.int("id").unwrap_or_default() as u64;
         if !prj.pages[i].symbols.iter().any(|s| s.id == id) {
@@ -140,7 +140,7 @@ pub(super) fn reset_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 pub(super) fn copy_text_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let i = editable(prj, a.req("page"))?;
+    let i = drawable(prj, a.req("page"))?;
     let from = a.int("id").unwrap_or_default() as u64;
     let to: BTreeSet<u64> = a.ids("ids").into_iter().filter(|id| *id != from).collect();
     if let Some(id) = std::iter::once(&from).chain(&to).find(|id| !prj.pages[i].symbols.iter().any(|s| s.id == **id)) {

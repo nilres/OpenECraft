@@ -285,7 +285,7 @@ fn the_pane_runs_its_clicks_without_the_app_and_gives_back_the_rest() {
     assert!(matches!(out.told[..], [Ok(_)]) && out.export.is_none() && out.open.is_none());
     let (before, rev) = (project(&session), session.history.rev);
     let out = click(&ctx, tr("Export AutomationML…"), |ui| plc_hw_pane(&mut session, &plugins, &mut state, &[], ui));
-    assert!(out.export.is_some_and(|(name, _, text)| name.ends_with(".aml") && text.contains("CAEXFile")));
+    assert!(matches!(out.export, Some(PlcFile::AutomationMl)));
     let out = click(&ctx, tr("Import AutomationML…"), |ui| plc_hw_pane(&mut session, &plugins, &mut state, &[], ui));
     assert_eq!(out.open, Some(Purpose::Aml));
     // A refused click is told and changes nothing.

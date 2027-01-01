@@ -62,7 +62,7 @@ impl PlaceCtx {
                 }
             }
             Func::Plug(_) => self.last_plug = Some(s.tag.clone()),
-            Func::Connection => {
+            Func::Connection if !s.is_shield_point() => {
                 self.last_main.insert(def.letter.to_string(), s.tag.clone());
             }
             _ => {}
@@ -287,8 +287,8 @@ fn adoption_group(f: Func) -> Option<u8> {
 /// of any PLC symbol, whatever its letter). `None` without a search direction; `Some(None)` when
 /// none lies that way (a new strip or device).
 pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<Option<String>> {
-    // A main function and a PLC module, which is the card itself, keep tags of their own.
-    let group = adoption_group(def.func).filter(|_| !matches!(def.func, Func::Main { .. }) && def.plc_channels.is_empty())?;
+    // A shield point has a cable, no device. A main function and a PLC module, which is the card itself, keep tags of their own.
+    let group = adoption_group(def.func).filter(|_| def.key != crate::symbols::CABLE_SHIELD && !matches!(def.func, Func::Main { .. }) && def.plc_channels.is_empty())?;
     let dir = search_direction(prj, page)?;
     let letter = crate::letter_codes::letter(prj, def);
     let found = prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty()).filter_map(|s| {
@@ -402,6 +402,8 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                 s.label = next_plc_address(prj, def, &s.tag);
             }
         }
+        // Its cable and shield are chosen once it is placed (`shield_point::choose`).
+        Func::Connection if def.key == crate::symbols::CABLE_SHIELD => {}
         Func::Connection => {
             s.set_tag(crate::device_boxes::tag_at(prj, page, pos)
                 .or_else(|| last(ctx.last_main.get(def.letter)))
@@ -427,7 +429,7 @@ pub fn place_scheme_again(prj: &Project, s: &mut SymbolInst) {
 /// Area of a text as written (placeholders not filled in; `render::text_bounds`
 /// knows the project).
 pub fn text_bounds(t: &TextItem) -> R {
-    crate::text::bounds(t, &t.text)
+    crate::text::rows_bounds(t, t.text.clone(), "")
 }
 
 /// Bounding box of any item on a page.
@@ -512,8 +514,12 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
             crate::graphics::map_shape(s, &f);
         }
         for d in page.graphics_mut().dimensions_mut().iter_mut().filter(|d| sel.contains(&d.id)) {
+            let leg = f(d.a + d.leg);
             d.a = f(d.a);
             d.b = f(d.b);
+            if d.kind == DimKind::Angle {
+                d.leg = leg - d.a;
+            }
         }
         for i in page.graphics_mut().images_mut().iter_mut().filter(|i| sel.contains(&i.id)) {
             let (a, b) = (f(i.a), f(i.b));
@@ -526,8 +532,7 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
         c.pos = f(c.pos);
     }
     for c in page.cable_defs.iter_mut().filter(|c| sel.contains(&c.id)) {
-        c.a = f(c.a);
-        c.b = f(c.b);
+        c.map(&f);
     }
     for j in page.junctions.iter_mut().filter(|j| sel.contains(&j.id)) {
         j.pos = f(j.pos);
@@ -821,21 +826,22 @@ pub fn of_symbol_type(prj: &Project, key: &str, held: &BTreeSet<u64>) -> OfSymbo
     let mut out = OfSymbolType::default();
     for (i, pg) in prj.pages.iter().enumerate() {
         let ids: Vec<u64> = pg.symbols.iter().filter(|s| crate::symlib::library_key(&s.sym) == key).map(|s| s.id).collect();
-        out.add(i, pg, ids, held);
+        out.add(prj, i, ids, held);
     }
     out
 }
 
 impl OfSymbolType {
-    /// Counts the placements `ids` of page `pg` (index `i`) by what may change on it.
-    fn add(&mut self, i: usize, pg: &Page, ids: Vec<u64>, held: &BTreeSet<u64>) {
+    /// Counts the placements `ids` of the page of index `i` by what may change on it.
+    fn add(&mut self, prj: &Project, i: usize, ids: Vec<u64>, held: &BTreeSet<u64>) {
+        let pg = &prj.pages[i];
         if ids.is_empty() {
             return;
         }
         if pg.locked {
             self.released += ids.len();
             self.released_pages.push(pg.id);
-        } else if !pg.is_editable() {
+        } else if !prj.page_editable(pg) {
             self.generated += ids.len();
         } else if held.contains(&pg.id) {
             self.held += ids.len();
@@ -866,7 +872,7 @@ pub fn symbol_types(prj: &Project, held: &BTreeSet<u64>) -> BTreeMap<String, OfS
             }
         }
         for (key, ids) in ids {
-            out.entry(key.to_string()).or_default().add(i, pg, ids, held);
+            out.entry(key.to_string()).or_default().add(prj, i, ids, held);
         }
     }
     out
@@ -1627,6 +1633,15 @@ pub struct Pasted {
     pub renamed: Vec<(String, String)>,
 }
 
+/// Binds the pasted shield point `s` to the shield of the pasted cable, which was `clip_tag` in the clip; to none when
+/// the clip does not bring the cable, as with a cable definition line.
+fn paste_shield(prj: &Project, clip: &Clip, clip_tag: &str, s: &mut SymbolInst) {
+    let cable = s.shield_cable().to_string();
+    let copy = |from: &Cable| prj.cable(&cable).and_then(|to| from.shields_in(to).find(|(old, _)| *old == s.shield)).map(|(_, new)| new);
+    let shield = clip.cables.iter().find(|c| c.tag == clip_tag).and_then(copy).unwrap_or(0);
+    s.set_shield(&cable, shield);
+}
+
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
     let clip = &*with_main_functions(prj, clip);
@@ -1680,10 +1695,10 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     let own_device = |s: &&SymbolInst| s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }));
     let copied: BTreeSet<&str> = clip.symbols.iter().filter(own_device).map(|s| s.tag.as_str()).collect();
     let continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(|s| target.complete(&source.relative(&s.tag))).collect();
-    let own_function = |s: &&SymbolInst| prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection));
+    let own_function = |s: &&SymbolInst| !s.is_shield_point() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection));
     let placed_tag = |s: &SymbolInst| target.complete(&source.relative(&s.tag));
     let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| existing.contains(t) && !continuing.contains(t)).collect();
-    let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
+    let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty() && !s.is_shield_point()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
     renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
     // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
     let mut new_ids: Vec<(u64, u64)> = Vec::new();
@@ -1728,9 +1743,10 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
             s.set_tag(target.complete(&source.relative(&s.tag)));
             if let Some(tag)=rename.get(&s.tag) {s.set_tag(tag.clone());}
         }
+        if s.is_shield_point() { paste_shield(prj, clip, &clip_tag, &mut s); }
         if let Some(def) = prj.symbol(&s.sym) {
             match s.func(&def) {
-                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
                     } else {

@@ -43,6 +43,7 @@ pub mod modules;
 pub mod network;
 pub mod order;
 pub mod constraints;
+pub mod dimensions;
 pub mod pairs;
 pub mod part_points;
 pub mod poses;
@@ -85,7 +86,7 @@ pub use rooms::{
 pub use rooms::inner_footprint;
 pub use weight::{enclosure_weight, pieces, Weight};
 pub use system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
-pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, ItemLabel, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
+pub use crate::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, ItemLabel, Layout, LayoutDimension, LayoutUnits, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 
 /// Distance between enclosure wall and mounting plate edge.
 pub const PLATE_MARGIN: f32 = 25.0;
@@ -364,8 +365,12 @@ pub fn bars_along_x(parts: &[crate::parts::Part], bar: &PanelItem) -> bool {
 /// Rails, ducts and busbars: the longest stretch along the item (start and end in face
 /// coordinates) that no item drawn over it covers, the place of its label.
 pub fn free_stretch(e: &Enclosure, it: &PanelItem) -> (f32, f32) {
+    free_stretch_between(e, it, if it.horizontal() { (it.x, it.x + it.w) } else { (it.y, it.y + it.h) })
+}
+
+/// As [`free_stretch`], of the part of the item from `start` to `end`.
+pub fn free_stretch_between(e: &Enclosure, it: &PanelItem, (start, end): (f32, f32)) -> (f32, f32) {
     let along = it.horizontal();
-    let (start, end) = if along { (it.x, it.x + it.w) } else { (it.y, it.y + it.h) };
     let r = it.rect();
     let mut covered: Vec<(f32, f32)> = e
         .items
@@ -522,6 +527,9 @@ pub struct DeviceSize {
     pub from_part: bool,
 }
 
+/// The most copies of a model side by side in one item, 50 m of 5 mm terminals: one stretched model stands for more.
+const MAX_TILES: f32 = 10_000.0;
+
 /// Number of copies of a model of width `model_w` side by side in an item of width
 /// `item_w` (terminal strips show one model per terminal).
 pub fn tiles(item_w: f32, model_w: f32) -> usize {
@@ -529,7 +537,7 @@ pub fn tiles(item_w: f32, model_w: f32) -> usize {
         return 1;
     }
     let n = (item_w / model_w).round();
-    if n >= 2.0 && (n * model_w - item_w).abs() < 0.5 {
+    if (2.0..=MAX_TILES).contains(&n) && (n * model_w - item_w).abs() < 0.5 {
         n as usize
     } else {
         1
@@ -1167,6 +1175,13 @@ impl<'a> DeviceItems<'a> {
     pub fn locate(&self,prj:&'a Project,s:&crate::model::SymbolInst)->Option<(usize,&'a PanelItem)> {
         locate_symbol_by(prj,s,&|tag| self.0.get(tag).cloned().unwrap_or_default())
     }
+
+    /// The enclosures the device `tag` has items in, else the one [`locate`] finds it in; an enclosure may come twice.
+    pub fn enclosures(&self,prj:&'a Project,tag:&str)->Vec<usize> {
+        let own:Vec<usize>=self.0.get(tag).into_iter().flatten().map(|(ei,_)|*ei).collect();
+        if !own.is_empty() {return own;}
+        locate_by(prj,tag,&|t|self.0.get(t).and_then(|v|v.first().copied())).map(|(ei,_)|ei).into_iter().collect()
+    }
 }
 
 /// [`DeviceItems`] that borrow nothing, to be kept beside the project they are of.
@@ -1299,6 +1314,22 @@ pub fn allowed_faces(part: &crate::parts::Part) -> Vec<Face> {
         Some(list) => list.split([',', ';']).filter_map(Face::from_key).collect(),
         None => Face::ALL.to_vec(),
     }
+}
+
+/// A cutout item over `area` of a face, through its sheet.
+pub fn new_cutout(prj: &mut Project, ei: usize, face: Face, area: R) -> PanelItem {
+    let e = &prj.layout.enclosures[ei];
+    let (z, d) = match face {
+        Face::Plate => (-PLATE_THICKNESS, PLATE_THICKNESS),
+        Face::Door => (0.0, 2.0),
+        // Through the sheet of a mounting plane.
+        Face::Plane(..) => {
+            let sheet = plane_of(e, face).map_or(PLATE_THICKNESS, |pl| pl.thickness);
+            (-sheet, sheet)
+        }
+        _ => (-e.wall(), e.wall()),
+    };
+    PanelItem { id: prj.new_id(), kind: ItemKind::Cutout, x: area.min.x, y: area.min.y, w: area.width(), h: area.height(), z, d, face, ..Default::default() }
 }
 
 /// An accessory (fan, gland, light, …) of a part with its top left corner at `at` on
@@ -1497,8 +1528,9 @@ pub fn collisions(e: &Enclosure, parts: &[crate::parts::Part]) -> Vec<(u64, u64)
     let mut v = Vec::new();
     for (i, a) in e.items.iter().enumerate() {
         for b in &e.items[i + 1..] {
-            let ra = a.rect();
-            let rb = b.rect();
+            // A turned cutout reaches over its width and height.
+            let area = |i: &PanelItem| if i.kind == ItemKind::Cutout && i.cutout.angle != 0.0 { crate::production::item_opening(i).bounds() } else { i.rect() };
+            let (ra, rb) = (area(a), area(b));
             let eps = 0.01;
             let xy = ra.min.x < rb.max.x - eps && rb.min.x < ra.max.x - eps && ra.min.y < rb.max.y - eps && rb.min.y < ra.max.y - eps;
             if a.kind == ItemKind::Cutout || b.kind == ItemKind::Cutout {
@@ -2345,6 +2377,8 @@ pub struct OpenWire {
     pub potential: String,
     /// Wire number of the connection.
     pub number: String,
+    /// Cable the wire is a core of; empty for a single wire.
+    pub cable: String,
     pub reason: &'static str,
 }
 
@@ -2441,7 +2475,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
             _ => {}
         }
         let (Some((ea, ia)), Some((eb, ib))) = (items.locate(prj, sa), items.locate(prj, sb)) else {
-            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason: NOT_PLACED });
+            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason: NOT_PLACED });
             open_at.push(n);
             continue;
         };
@@ -2533,7 +2567,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
                         (r, plate + la + lb, (ra, rb), legs)
                     }
                     Err(reason) => {
-                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
+                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason });
                         open_at.push(n);
                         continue;
                     }
@@ -3033,7 +3067,10 @@ pub trait PanelItemExt {
     fn profile_section(&self) -> String;
 
     /// Rails, ducts and busbars: cross-section and cut length for the drawing.
-    fn profile_label(&self) -> String;
+    fn profile_label(&self, units: LayoutUnits) -> String;
+
+    /// [`Self::profile_label`] without the cross-section.
+    fn length_label(&self, units: LayoutUnits) -> String;
 }
 
 impl PanelItemExt for PanelItem {
@@ -3041,8 +3078,18 @@ impl PanelItemExt for PanelItem {
         format!("{} × {}", mm_text(self.w.min(self.h)), mm_text(self.d))
     }
 
-    fn profile_label(&self) -> String {
-        tr_fmt!("{} mm, L = {} mm", self.profile_section(), mm_text(self.length()))
+    fn profile_label(&self, units: LayoutUnits) -> String {
+        if units == LayoutUnits::Millimetres {
+            return tr_fmt!("{} mm, L = {} mm", self.profile_section(), mm_text(self.length()));
+        }
+        tr_fmt!("{}, L = {}", units.size(&[self.w.min(self.h), self.d]), units.length(self.length()))
+    }
+
+    fn length_label(&self, units: LayoutUnits) -> String {
+        if units == LayoutUnits::Millimetres {
+            return tr_fmt!("L = {} mm", mm_text(self.length()));
+        }
+        tr_fmt!("L = {}", units.length(self.length()))
     }
 }
 

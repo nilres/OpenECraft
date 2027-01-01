@@ -111,14 +111,8 @@ impl App {
         self.plugins.may_export()?;
         match what {
             What::Project => self.session.not_shown().and_then(|()| self.session.prj.checked_json()).map(String::into_bytes),
-            What::Export(name) => {
-                let e = self.plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
-                let mut extra = Map::new();
-                if let Some(h) = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).filter(|_| e.params.iter().any(|p| p.name == "harness")) {
-                    extra.insert("harness".into(), h.into());
-                }
-                self.exporter_output(&e, None, extra).map(|(_, bytes)| bytes)
-            }
+            // Made beside the window ([`App::upload_export`]).
+            What::Export(name) => Err(tr_fmt!("Unknown format: {}", name)),
             What::Connector(i) => {
                 let c = CONNECTORS.get(*i).ok_or_else(|| tr_fmt!("Unknown connector: {}", i))?;
                 let today = self.today();
@@ -128,6 +122,16 @@ impl App {
                 }
             }
         }
+    }
+
+    /// Makes the file of the exporter `format` beside the window and uploads it as `name` into `folder`.
+    fn upload_export(&mut self, ctx: &egui::Context, format: &str, folder: String, name: String, comment: String) {
+        let Some(e) = self.plugins.exporter(format).cloned() else { return self.notify_error(ctx, tr_fmt!("Unknown format: {}", format)) };
+        let mut extra = Map::new();
+        if let Some(h) = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).filter(|_| e.params.iter().any(|p| p.name == "harness")) {
+            extra.insert("harness".into(), h.into());
+        }
+        self.export_to_vault(ctx, &e, extra, (folder, name, comment));
     }
 
     pub(super) fn vault_action(&mut self, ctx: &egui::Context, a: Action) {
@@ -148,20 +152,21 @@ impl App {
                 }
                 let (folder, comment) = (self.vault.folder(), self.vault_ui.comment.clone());
                 let key = format!("vault_upload {folder} {what:?} {name}");
+                let (to, file, said) = (folder.clone(), name.clone(), comment.clone());
                 let upload = move |app: &mut App, ctx: &egui::Context| match app.vault_content(&what) {
                     Ok(data) => {
                         app.vault_ui.saving_rev = app.session.history.rev;
-                        if app.vault_ui.comment == comment {
+                        if app.vault_ui.comment == said {
                             app.vault_ui.comment.clear();
                         }
-                        app.vault.upload(&folder, &name, data, &comment, what == What::Project);
+                        app.vault.upload(&to, &file, data, &said, what == What::Project);
                     }
                     Err(e) => app.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
                 };
-                match self.vault_ui.what {
+                match self.vault_ui.what.clone() {
                     // The file of the project needs no analysis.
                     What::Project => upload(self, ctx),
-                    What::Export(_) => self.when_analysed(ctx, key, Vec::new(), upload),
+                    What::Export(format) => self.upload_export(ctx, &format, folder, name, comment),
                     What::Connector(_) => self.when_analysed_edit(ctx, key, Vec::new(), upload),
                 }
             }

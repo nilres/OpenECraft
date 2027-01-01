@@ -405,7 +405,7 @@ fn a_macro_update_keeps_the_links_of_the_replaced_function() {
     // The library macro gets a single-line placement of the breaker.
     let mut newer = m.clone();
     newer.clip.symbols.push(SymbolInst { function: FUNCTION, pos: p(200.0, 100.0), ..symbol(7, "sl_cb", "-Q5") });
-    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![newer] }).updated, 1);
+    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![newer], ..Default::default() }).updated, 1);
     let f = prj.pages[0].symbols.iter().find(|s| s.sym == "cb3").unwrap();
     assert_ne!(f.id, FUNCTION);
     for s in [prj.pages[0].symbols.iter().find(|s| s.sym == "sl_cb").unwrap(), &prj.pages[1].symbols[0]] {
@@ -569,7 +569,7 @@ fn a_macro_update_keeps_an_auxiliary_function() {
     macro_boxes::record(&mut prj, 0, &m, &Default::default(), &BTreeSet::from([400]));
     let mut newer = m.clone();
     newer.clip.symbols[0].function_text = "New".into();
-    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![newer] }).updated, 1);
+    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![newer], ..Default::default() }).updated, 1);
     let coils: Vec<bool> = prj.pages[0].symbols.iter().filter(|s| s.sym == "coil").map(|s| s.auxiliary).collect();
     assert_eq!(coils.iter().filter(|a| !**a).count(), 1, "{coils:?}");
 }

@@ -10,6 +10,11 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
 (`H1`, `H2` …), avec fluide, diamètre nominal, couleur et longueur, listés dans la
 *liste des flexibles*.
 
+- *Raccords* : les symboles *Raccord en T*, *Raccord en croix*, *Raccord droit* et *Raccord coudé* relient des lignes
+  comme des appareils avec un repère et un article : un flexible se termine à chaque bras, et l'article figure dans la
+  nomenclature. Une simple dérivation des
+  lignes dessinées reste un té sans article.
+
 - *Liste des réseaux fluidiques* : chaque orifice reçoit sa fonction d'après sa
   désignation ISO 1219 / ISO 5599 (alimentation, pression P/1, travail A/B/2/4,
   échappement R/S/3/5, retour T, pilotage X/Y/Z/12/14, fuite L, en ligne) et chaque
@@ -22,6 +27,9 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
   comme dans un local, et la longueur de ce parcours compte lorsqu'aucune n'est fixée ;
   sans parcours 3D, c'est leur chemin par les goulottes de la plaque de montage. La *liste des tubes / tuyauteries* totalise les pièces, les longueurs
   de coupe, les coudes et les raccords par type, diamètre et article.
+- *Tailles des raccordements* : une fonction d'un article indique les filetages ou les
+  diamètres extérieurs de ses orifices (`G1/4`, `8 mm`), une taille pour tous ou une pour
+  chacun ; un raccord indique d'abord la taille avec laquelle il se visse, puis celle du flexible.
 - *Groupes d'appareils fluidiques* : terminaux de distributeurs, unités de traitement,
   blocs de distribution et groupes hydrauliques avec leurs appareils dans l'ordre des
   emplacements et le nombre de places.
@@ -33,6 +41,7 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
 - Contrôles : lignes de pression sur un retour / échappement, fluides ou diamètres
   différents sur un même flexible ou un même appareil, flexibles prévus pour une
   pression inférieure à la pression de service ou plus courts que leur parcours,
+  raccords qui ne conviennent pas à leur orifice ou à leur flexible,
   électrovannes sans bobine, bobines sans vanne, liens erronés ou manquants, groupes
   pleins ou en double ; les échappements ouverts des appareils pneumatiques
   s'évacuent à l'atmosphère au lieu d'être des points de connexion ouverts.
@@ -57,7 +66,10 @@ le schéma.
 d'arborescence de segments (installation, zone, unité, …) avec la fonction et le lieu
 hérités le long de l'arborescence et les appareils qui y sont planifiés (repère, type,
 description, puissance, tension, article, macro) ; la puissance planifiée par
-segment, des modèles de segments, l'état de chaque appareil planifié par rapport au
+segment, des modèles de segments (les appareils d'un segment, ainsi que la description, la
+fonction, le lieu et le niveau de détail avec lesquels commence un nouveau segment créé à partir
+du modèle : *Nouveau sous-segment à partir du modèle*, `add_segment` avec `template`,
+`set_segment_template`), l'état de chaque appareil planifié par rapport au
 schéma (planifié, étudié, article différent ; également un contrôle et le rapport
 *Préplanification*), des pages de schéma générées à partir des macros des
 appareils non encore étudiés, et l'échange en CSV / Excel (commandes

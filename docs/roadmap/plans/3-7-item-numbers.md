@@ -95,11 +95,75 @@ tested.
 - **Slice 2, part 5 (3.7, built):** a macro can keep a number of its own (`Macro::number`), set in the Macros pane or with
   `set_macro_number` and unique in its library; its place in the tree stays that of its category, which the user reads there.
   No scheme applies to it: a library belongs to no project.
-- **Slice 2, part 6:** the project feature `item_numbers`; editing a scheme in the generic editor of the scheme kinds
+- **Slice 2, part 6:** the project feature `item_numbers` (built: an entry of `PROJECT_FEATURES`); left: editing a scheme in the generic editor of the scheme kinds
   (#1126).
 - **Slice 3, part 1 (built):** the plot frames in the Forms pane and in the page properties are listed by paper size and
   orientation (`item_numbers::plot_frames`), the number beside a shipped one. Title blocks and reports keep their order:
   their numbers (`title_block.1`, `<report kind>.1`) say no more than their names.
 - **Slice 3, part 2:** the device list by product group, once F04.13 (#2309) has built it.
-- **Slice 4:** sort keys for drag-to-reorder in the tree; the item number as the key 3.6 resolves by.
-- **Slice 5:** the website's symbol pages by segment, with redirects from the old addresses.
+- **Slice 4** ([#2822](https://github.com/nilres/OpenECraft/issues/2822)), designed in [Order of the tree](#order-of-the-tree):
+  part 1 (built) the order of the symbol tree; part 2 (built) the same for the macro tree; part 3 (built) the item number as the
+  key 3.6 resolves by, designed in [The number as key](#the-number-as-key).
+- **Slice 5, part 1 (built):** a category page of the website groups its symbols by trade, area and
+  category of their numbers, and the page of a symbol names its number. A group has an address
+  (`symbols/contacts/#1.10.20`). The addresses of the pages stay.
+- **Slice 5, part 2 (decided, nothing to build):** the pages keep their addresses. The folder of a symbol is its English
+  name because people search for it, and search engines know these addresses (review of
+  [#2754](https://github.com/nilres/OpenECraft/pull/2754)).
+
+## Order of the tree
+
+**What was there.** Manual order (2.15) keeps a sort key on the project's own symbols (`UserSymbol::sort_key`,
+`move_symbol`), by which the Insert center lists the symbols of a project library, and an order of the favorites. The
+shipped symbols, the nodes of the tree (trade, area, category) and the macros always stand in number order: a shipped item and a node
+have no record in the project that could hold a key.
+
+**Storage.** The keys are data of the numbering scheme of the kind, since the scheme already describes its tree:
+
+```json
+{"kind": "symbol", "order": {"1.10": "V", "1.10.20.10.2.0.1.A": "k"}}
+```
+
+- `ItemScheme::order` maps the number of an item, or the number a node stands for, to a sort key of
+  `openecraft_base::sort_key`. It is left out when empty.
+- A scheme without `segments` has those of the shipped scheme. So an order alone does not freeze the segments a later
+  version ships, and `set_numbering_scheme` changes the segments and keeps the order.
+- The order belongs to a library item, so a standard can hold it, a master library can hand it on, and it is
+  compared, merged and undone as the scheme is. A scheme that a standard in front shadows is not edited.
+- The file format is the one of the unreleased work; an older build refuses it and cannot drop the order.
+
+**Rules.**
+
+- Only the entries of one node are ordered among each other. Those with a key come first, by key; the others follow by
+  number. No move changes a number or leaves its node.
+- The first move in a node gives its entries keys in the order shown. After that a move changes the key of the entry moved
+  alone, and an entry put between two others gets a key between theirs (`sort_key::place`).
+- An entry a later version ships has no key yet: it comes after the ordered ones until it is moved.
+- The symbol sets (IEC, NFPA, …) share the numbers, so they share the order. A copy of a shipped symbol stays behind it.
+- *Sort by number* takes the keys of the node back.
+
+**Macros (part 2).** A macro library belongs to the user, not to a project, so its order is data of the library file
+(`MacroLibrary::order`), by the place a macro or category has in the tree: the category path, then the name. A number of its own
+(`Macro::number`) does not move a macro, so it is not the key. A renamed macro comes after the ordered ones again. A move is no undo
+step, as every change of the macro library. During a search nothing can be moved, since the tree leaves entries out.
+
+**Not in part 1.** Function definitions are chosen from lists by category, not from this tree, so their scheme has no
+order to show.
+
+## The number as key
+
+The item number of a symbol is the same in every library ([ids and names](../../architecture/ids-and-names.md)), its key is not: a
+company calls its normally open contact as it likes. So a standard's symbol is found by its number too.
+
+- **What is stored stays.** A placed symbol keeps its string key (`no`), pins and lists too. No file changes.
+- **Lookup.** A standard of the list draws the shipped key `no` with its symbol of that key, else with its symbol that has the item
+  number of `no`, else with the shipped drawing of its name. The next standard of the list follows. The symbol is drawn under the key placed, so
+  everything that asks for the key works on.
+- **Kinds.** Of the kinds a standard can hold only symbols keep a number of their own (`item_numbers::STORED`). Function definitions live in
+  General alone. The other kinds are found by their names.
+- **Single-line symbols** share the numbers of the multi-line ones and are a set of their own: they never stand for each other.
+- **General's own symbols** are placed by their keys and take the place of no shipped symbol, as before.
+- **Safety.** The checks that tell and refuse other connection points, another function or other connections compare these symbols as
+  those found by their key.
+- **Left out:** a symbol of one standard in place of a project symbol (`user:…`) of the same number. Two companies may give one number to different
+  symbols of their own, and only the shipped numbers are known to mean the same.

@@ -21,7 +21,7 @@ fn us() -> Kit {
 /// The findings but the one that stands in every US project and what is said of the preset conditions and feed sides.
 fn all_found(k: &Kit) -> Vec<(Severity, String)> {
     let (nl, open) = (Netlist::build(&k.prj, true), Netlist::build(&k.prj, false));
-    let mut all: Vec<_> = problems(&k.prj, &nl, &open, &connections(&k.prj, &nl, &open)).into_iter().map(|i| (i.severity, i.message())).collect();
+    let mut all: Vec<_> = problems(&k.prj, &nl, &open, &connections(&k.prj, &nl, &open), &[]).into_iter().map(|i| (i.severity, i.message())).collect();
     all.retain(|i| !["Neutral and other return conductors", "No potential is drawn that feeds", "Current-carrying capacities: the preset"].iter().any(|x| i.1.starts_with(x)));
     all
 }
@@ -127,9 +127,9 @@ fn a_motor_branch_at_480_v() {
     assert!(!thin.is_empty() && thin.iter().all(|i| i.0 == Severity::Error && i.1.starts_with("Cross-section 14 AWG carries 15 A, -M1 behind -Q1 needs 17.5 A (NFPA 79 12.5.3; ")), "{thin:?}");
     assert!(thin[0].1.contains("table 12.5.1: 14 AWG at 75 °C") && thin[0].1.contains("NFPA 70:2026, table 430.250"), "{thin:?}");
     // Sized to the next conductor that fits, in AWG.
-    assert_eq!(size_wires(&mut k.prj), 9);
+    assert_eq!(size_wires(&mut k.prj, |_, _| Vec::new()), 9);
     assert!(k.prj.pages[0].wires.iter().all(|w| w.cross_section == "12 AWG"));
-    assert_eq!((found(&k), size_wires(&mut k.prj)), (vec![], 0));
+    assert_eq!((found(&k), size_wires(&mut k.prj, |_, _| Vec::new())), (vec![], 0));
     // 2.5 mm² counts as 14 AWG, 4 mm² as 12 AWG.
     size_all(&mut k, "2.5 mm²");
     assert!(!found(&k).is_empty());
@@ -158,7 +158,7 @@ fn a_missing_temperature_that_decides_is_told_once() {
     size_all(&mut k, "18 AWG");
     assert!(found(&k).iter().any(|i| i.0 == Severity::Error));
     size_all(&mut k, "14 AWG");
-    assert_eq!(size_wires(&mut k.prj), 9);
+    assert_eq!(size_wires(&mut k.prj, |_, _| Vec::new()), 9);
     assert!(k.prj.pages[0].wires.iter().all(|w| w.cross_section == "12 AWG"));
     assert_eq!(found(&k), []);
     // Both kinds of rule sets: NFPA decides and the user is told.
@@ -412,6 +412,33 @@ fn the_voltage_drop_recommended_is_no_requirement() {
     assert!(about(&k).iter().any(|i| i.0 == Severity::Error && i.1.starts_with("-W1: 14 AWG carries 15 A, the load -M1 of 14 A needs 17.5 A")));
 }
 
+/// 14 A over 12 AWG, 9.6 V for 60 m: two cables of 80 m have 2.8 % of 460 V each, below the 3 % recommended for one, and
+/// together more than the 5 % recommended from the supply on.
+#[test]
+fn the_voltage_drop_recommended_in_total_counts_over_cables_in_series() {
+    use openecraft_core::model::potentials::PotentialKind;
+    let mut k = us();
+    let x = k.sym("cb3", 100.0, 40.0, "-Q1", "");
+    let m = k.sym("motor3", 100.0, 200.0, "-M1", "");
+    for (i, (((line, load), u), core)) in POLES.into_iter().zip(["U1", "V1", "W1"]).zip(["1", "2", "3"]).enumerate() {
+        let at = k.prj.symbol("cb3").unwrap().pin_world(2 * i + 1, p(100.0, 40.0), 0, false);
+        let l = k.sym(["pot_l1", "pot_l2", "pot_l3"][i], at.x, 10.0, "", ["L1", "L2", "L3"][i]);
+        k.wire((l, ""), (x, line));
+        let t = k.sym("term", at.x, 120.0, "-X1", core);
+        k.prj.pages[0].symbols.last_mut().unwrap().pins = vec!["in".into(), "out".into()];
+        k.core((x, load), (t, "in"), "-W1", core);
+        k.core((t, "out"), (m, u), "-W2", core);
+    }
+    k.prj.potentials.iter_mut().filter(|d| d.kind == PotentialKind::L).for_each(|d| d.voltage = "480 V".into());
+    k.cable("-W1", "1 2 3 GNYE", "12 AWG", 80.0);
+    k.cable("-W2", "1 2 3 GNYE", "12 AWG", 80.0);
+    k.part("-M1", FnKind::Motor3, "U1 V1 W1", |p| (p.power, p.voltage, p.current) = ("10 hp".into(), "460 V".into(), "14 A".into()));
+    let about = |k: &Kit| found(k).into_iter().filter(|i| i.1.contains("voltage drop")).collect::<Vec<_>>();
+    assert_eq!(about(&k), [(Severity::Warning, "-W2: voltage drop 25.6 V (5.6 %) from the supply to -M1, above the 5 % NFPA 70 recommends in total (a recommendation, not a requirement): 2.8 % in this cable, 2.8 % in -W1".into())]);
+    k.prj.cables[0].length = 60.0;
+    assert_eq!(about(&k), []);
+}
+
 /// What the next steps bring is said, once for each drive and transformer, however large the wires are.
 #[test]
 fn drives_and_transformers_never_pass_silently() {
@@ -441,7 +468,7 @@ fn an_iec_circuit_does_not_change() {
     size_all(&mut k, "1.5 mm²");
     let found = |k: &Kit| found(k).into_iter().filter(|i| !i.1.starts_with("-F1: not verified, rated current of the motor -M1 missing")).collect::<Vec<_>>();
     assert!(found(&k).iter().all(|i| *i == (Severity::Error, "Cross-section 1.5 mm² carries 13.5 A, less than the 16 A of -Q1".into())));
-    assert_eq!(size_wires(&mut k.prj), 9);
+    assert_eq!(size_wires(&mut k.prj, |_, _| Vec::new()), 9);
     assert!(k.prj.pages[0].wires.iter().all(|w| w.cross_section == "2.5 mm²"));
     assert_eq!(found(&k), []);
 }
@@ -541,7 +568,7 @@ fn a_wire_carries_at_least_each_load_beyond_it() {
     let all = found(&k);
     // 125 % of a heater: 50 A.
     assert!(all.len() == 1 && all[0].0 == Severity::Error && all[0].1.starts_with("Cross-section 14 AWG carries 15 A, -E1 behind -F1 needs 50 A"), "{all:?}");
-    assert_eq!(size_wires(&mut k.prj), 1);
+    assert_eq!(size_wires(&mut k.prj, |_, _| Vec::new()), 1);
     assert_eq!(k.prj.pages[0].wires[0].cross_section, "6 AWG");
     assert_eq!(found(&k), []);
 }
@@ -582,7 +609,7 @@ fn a_branch_of_a_feeder_is_not_charged_with_all_motors() {
         size_at(&mut k, tag, line, "14 AWG");
     }
     assert_eq!(but_taps(&k), []);
-    assert_eq!(size_wires(&mut k.prj), 0);
+    assert_eq!(size_wires(&mut k.prj, |_, _| Vec::new()), 0);
     // A coil beside a motor is not charged with it: 18 AWG is a matter of the control circuit.
     let mut k = us();
     let q = branch(&mut k, 1, 100.0, 40.0, "10 hp", "35 A");
@@ -697,7 +724,7 @@ fn many_branches_are_sized_fast() {
     size_all(&mut k, "12 AWG");
     let (nl, open) = (Netlist::build(&k.prj, true), Netlist::build(&k.prj, false));
     let start = std::time::Instant::now();
-    let found = openecraft_core::sizing::wires(&k.prj, &nl, &open);
+    let found = openecraft_core::sizing::wires(&k.prj, &nl, &open, &[]);
     let time = start.elapsed();
     assert_eq!(found.thin.iter().map(|o| o.wires.len()).sum::<usize>(), 401);
     assert!(time < openecraft_base::timing::limit(std::time::Duration::from_secs(2)), "{time:?}");
@@ -1054,7 +1081,7 @@ fn many_feeders_of_a_bar_are_sized_fast() {
     size_all(&mut k, "14 AWG");
     let (nl, open) = (Netlist::build(&k.prj, true), Netlist::build(&k.prj, false));
     let start = std::time::Instant::now();
-    let found = openecraft_core::sizing::wires(&k.prj, &nl, &open);
+    let found = openecraft_core::sizing::wires(&k.prj, &nl, &open, &[]);
     let time = start.elapsed();
     assert_eq!(found.unknown.iter().filter(|u| u.0.text().contains("feed is not known")).count(), 60);
     assert!(time < openecraft_base::timing::limit(std::time::Duration::from_secs(3)), "{time:?}");
@@ -1086,11 +1113,11 @@ fn sizing_never_makes_a_wire_thinner() {
         for (insulation, ambient) in [(None, 40.0), (Some(75), 30.0)] {
             (k.prj.electrical.conditions.nfpa.insulation, k.prj.electrical.conditions.ambient) = (insulation, ambient);
             let (before, errors) = (area(&k), found(&k).iter().filter(|i| i.0 == Severity::Error).count());
-            size_wires(&mut k.prj);
+            size_wires(&mut k.prj, |_, _| Vec::new());
             assert!(area(&k).iter().zip(&before).all(|(a, b)| a >= b), "{name} {insulation:?}: thinner");
             let after = found(&k);
             assert!(after.iter().filter(|i| i.0 == Severity::Error).count() <= errors && !after.iter().any(|i| i.0 == Severity::Error && i.1.starts_with("Cross-section")), "{name} {insulation:?}: {after:?}");
-            assert_eq!(size_wires(&mut k.prj), 0, "{name} {insulation:?}: not done in one go");
+            assert_eq!(size_wires(&mut k.prj, |_, _| Vec::new()), 0, "{name} {insulation:?}: not done in one go");
         }
     }
 }
@@ -1315,7 +1342,7 @@ fn preset_conditions_are_named() {
     branch(&mut k, 1, 100.0, 40.0, "10 hp", "35 A");
     k.prj.electrical.conditions.ambient = 40.0;
     let (nl, open) = (Netlist::build(&k.prj, true), Netlist::build(&k.prj, false));
-    let all = problems(&k.prj, &nl, &open, &connections(&k.prj, &nl, &open));
+    let all = problems(&k.prj, &nl, &open, &connections(&k.prj, &nl, &open), &[]);
     assert!(all.iter().any(|i| i.message().starts_with("Current-carrying capacities: the preset 40 °C")));
 }
 
@@ -1608,7 +1635,7 @@ fn a_cancelled_check_ends_in_a_us_project_too() {
         let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
         let conns = connections(&prj, &nl, &open);
         let times = AtomicUsize::new(0);
-        let (_, told) = until(&|| times.fetch_add(1, SeqCst) >= limit, || problems(&prj, &nl, &open, &conns));
+        let (_, told) = until(&|| times.fetch_add(1, SeqCst) >= limit, || problems(&prj, &nl, &open, &conns, &[]));
         (times.into_inner(), told)
     };
     let ((iec, _), (us, told)) = (asked(None, usize::MAX), asked(Some("nfpa79"), usize::MAX));

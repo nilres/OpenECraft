@@ -77,14 +77,19 @@ fn next_list() -> u64 {
     LISTS.fetch_add(1, Ordering::Relaxed)
 }
 
-/// The reports the window asks for by itself once an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
-fn reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
-    let shown = prj.pages.get(page).filter(|p| p.report.as_ref().is_none_or(|r| r.frozen.is_none())).and_then(|p| match p.kind {
+/// The report whose table page `page` is drawn from; none for a frozen one, which keeps its rows.
+fn report_on(prj: &Project, page: usize) -> Option<ReportId> {
+    let p = prj.pages.get(page).filter(|p| p.report.as_ref().is_none_or(|r| r.frozen.is_none()))?;
+    match p.kind {
         PageKind::Report(kind) => Some(kind),
         _ => None,
-    });
+    }
+}
+
+/// The reports the window asks for by itself once an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
+fn reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
     let following = prj.report_blocks.iter().filter(|b| b.auto).map(|b| b.kind);
-    following.chain(shown).chain(wanted.iter().copied()).collect()
+    following.chain(report_on(prj, page)).chain(wanted.iter().copied()).collect()
 }
 
 fn next_generation() -> u64 {
@@ -2591,6 +2596,13 @@ impl Session {
         }
     }
 
+    /// Has a command that only reads the project take the weights of the analysis while the result lives, so that the
+    /// window does not wait for another routing; none while the analysis or its routes are not of the project as it is.
+    pub fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        let current = self.analysis_current() && !self.analysis.routes_pending && self.prj.open.is_empty() && self.analysis.id != 0;
+        current.then(|| openecraft_core::analysis::given::give_weights(self.analysis.weights.clone()))
+    }
+
     /// Runs a command of `plugins` as one transaction (see `Plugins::run_txn`): when it fails
     /// the project is as it was; the fixups of structure boxes and cable glands are part of
     /// its undo step. An edit still open or written but not committed is committed first, as a step of its own, so that
@@ -2602,7 +2614,10 @@ impl Session {
         self.history.set_known(self.prj.open.is_empty());
         self.prj.changed();
         let before = self.history.state();
+        // A command that changes the project changes its weights.
+        let given = if command.effect == openecraft_api::Effect::Read { self.give_weights() } else { None };
         let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);
+        drop(given);
         self.history.set_known(false);
         let (value, kept) = ran?;
         // A stored script is a batch of its commands.
@@ -2814,12 +2829,17 @@ impl Session {
             }
             kept
         };
+        let unlocks = |op: &Op| match op {
+            Op::Typed(TypedOp::SetProp { object, prop: openecraft_core::engine::PropRef::PageLocked, after: openecraft_core::engine::Value::Flag(false), .. }) => Some(*object),
+            _ => None,
+        };
+        let released = || openecraft_core::release_guard::refused(self.history.committed(), &self.prj, command, &self.prj.open.iter().filter_map(unlocks).collect::<Vec<_>>());
         let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
         let held = || openecraft_core::collab::held::refused(self.history.committed(), &self.prj, command);
         let rights = || rights_refuse(&self.rights, self.history.committed(), &self.prj, command);
         // An error an update brings is one of the project already; one of both together is refused by the merge.
         let prevented = || if update { None } else { openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj) };
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(held).or_else(rights).or_else(prevented) {
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(released).or_else(placed).or_else(held).or_else(rights).or_else(prevented) {
             self.drop_open();
             return Err(reason);
         }
@@ -3320,9 +3340,18 @@ impl Session {
     /// [`Analysis::report`] itself.
     pub fn report(&self, id: impl Into<ReportId>) -> Option<Arc<Table>> {
         let id = id.into();
+        if self.runner.is_some() {
+            if let Ok(mut st) = self.reports.lock() {
+                st.wanted.insert(id);
+            }
+        }
+        self.table_beside(id)
+    }
+
+    /// [`Session::report`] without asking for the table again with every later analysis.
+    fn table_beside(&self, id: ReportId) -> Option<Arc<Table>> {
         let Some(runner) = &self.runner else { return self.analysis.report(&self.prj, id) };
         let Ok(mut st) = self.reports.lock() else { return self.analysis.report(&self.prj, id) };
-        st.wanted.insert(id);
         let earlier = st.tables.get(&id).cloned();
         let an = self.analysis.id;
         let of_issues = self.reads_issues(id);
@@ -3471,12 +3500,17 @@ impl Session {
     /// Takes the report tables made beside the window; one that cannot be made there is made here the next time it is asked for.
     fn take_reports(&mut self) {
         let an = self.analysis.id;
-        let Ok(mut st) = self.reports.lock() else { return };
+        // Read with the page shown (`draw_analysis`): it is drawn from the analysis, which would compute the table here.
+        let drawn = report_on(&self.prj, self.page);
+        let Ok(st) = self.reports.get_mut() else { return };
         for (id, outcome) in st.jobs.finished() {
             let made_for = st.running.remove(&id).unwrap_or(0);
             match outcome {
                 Outcome::Done(Some(table)) if made_for == an => {
-                    st.tables.insert(id, (made_for, table));
+                    st.tables.insert(id, (made_for, table.clone()));
+                    if drawn == Some(id) {
+                        tables::hold(&mut self.analysis, id, table);
+                    }
                 }
                 Outcome::Done(None) => {
                     st.absent.insert((id, made_for));
@@ -4408,7 +4442,7 @@ impl Session {
     /// (reports, mounting layouts), not read only for this user (locked by another user
     /// of a shared project, a viewer).
     pub fn may_edit_page(&self, page: usize, read_only: bool) -> bool {
-        self.prj.pages.get(page).is_some_and(|p| p.is_editable()) && !read_only
+        self.prj.pages.get(page).is_some_and(|p| self.prj.page_editable(p)) && !read_only
     }
 
     /// Whether page `page` may be deleted: not the last one, not released, not locked

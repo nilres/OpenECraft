@@ -99,6 +99,7 @@ Compressors	Kompressorer
 Condensate drain	Kondensatafleder
 Connect to a parts server	Opret forbindelse til en artikelserver
 Connection splicer / line connector	Ledningsfordeler / -forbinder
+Connections of the EPLAN macro missing in its symbols: {}	Tilslutninger i EPLAN-makroen, der mangler i dens symboler: {}
 Contact block	Kontaktblok
 Contact insert	Kontaktindsats
 Contactors	Kontaktorer
@@ -413,6 +414,7 @@ Rail standoff	Skinneafstandsholder
 Rails	Skinner
 Reactor	Reaktor
 Read only: sign in with a user who may change parts of this manufacturer	Skrivebeskyttet: log ind med en bruger, der må ændre artikler fra denne producent
+Read only: sign in with a user who may change the catalogs of every manufacturer	Skrivebeskyttet: log ind med en bruger, der må ændre alle producenters kataloger
 Read parts	Læs artikler
 Reader	Læser
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Læsere gemmer favoritter, producenter vedligeholder artiklerne og katalogerne for deres producent, redaktører alle artikler, administratorer også brugerne.
@@ -524,6 +526,7 @@ Switch NO	Afbryder sluttekontakt
 Switching jumper	Koblingsbro
 Switching lock	Koblingsspærre
 Swivel drives	Drejeaktuatorer
+Symbols of the EPLAN macro without connections that are not drawn: {}	Symboler i EPLAN-makroen uden tilslutninger, der ikke tegnes: {}
 System monitoring	Systemovervågning
 Temperature sensors	Temperatursensorer
 Terminal label	Klemmeskilt
@@ -583,6 +586,7 @@ The upload is finished	Uploaden er fuldført
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Brugerne med rolle, producent, grupper og seneste login, uden adgangskoder.
 Thermometers	Termometre
 Thermostat valves	Termostatventiler
+This server is of an older version and uses the built-in manufacturers.	Denne server har en ældre version og bruger de indbyggede producenter.
 This user name cannot be used	Brugernavnet kan ikke bruges
 This user name is taken	Brugernavnet er optaget
 Three-phase motor	Trefasemotor
@@ -651,6 +655,7 @@ access denied – check the personal access token	adgang nægtet – kontrollér
 by file name	efter filnavn
 changed, not saved	ændret, ikke gemt
 connection failed: {}	forbindelsen mislykkedes: {}
+connection points without designation: {}	tilslutningspunkter uden betegnelse: {}
 directory:group	katalog:gruppe
 from the name	fra navnet
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// eller ldaps://, med porten, hvis det ikke er den sædvanlige
@@ -667,7 +672,6 @@ unchanged if empty	uændret, hvis tom
 unexpected answer: {}	uventet svar: {}
 you	dig
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	{} tilslutninger i EPLAN-makroen mangler i dens symboler
 {} has no checksum in SHA256SUMS	{} har ingen kontrolsum i SHA256SUMS
 {} parts in {} catalogs, revision {}	{} artikler i {} kataloger, revision {}
 {} parts, {} catalogs, {}	{} artikler, {} kataloger, {}

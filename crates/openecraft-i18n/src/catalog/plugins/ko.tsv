@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	페이지 유형 키는 
 A page type that connects automatically must be analysed	자동으로 연결하는 페이지 유형은 분석되어야 합니다
 A pipe run keeps its corners: remove it and add it anew	배관 경로의 모서리는 변경할 수 없습니다: 제거한 후 다시 추가하십시오
 A report definition named {} exists already	{}라는 이름의 보고서 정의가 이미 있습니다
+A round cutout, a hexagon and an octagon have one size: give a diameter	원형 컷아웃, 6각형, 8각형은 크기가 하나입니다: 직경을 지정하십시오
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	배선 경로 규칙에는 통과하거나 피할 케이블 덕트, 배선 경로 또는 도어 통과부가 필요합니다
 A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 이동할 수 없습니다
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
@@ -35,6 +36,7 @@ Adds a bent and drilled copper bar (or replaces the one of the same name in the 
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 각 케이블에 크기에 맞는 케이블 글랜드를 추가합니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	오른쪽 인접 외함으로의 케이블 통로를 추가합니다: 양쪽 측벽에 서로 마주 보는 원형 컷아웃. 외함 사이의 전선이 이를 통과합니다
 Adds a configurator rule: insert a macro when the condition holds	컨피규레이터 규칙을 추가합니다: 조건이 충족되면 매크로 삽입
+Adds a dimension between two points on a face of an enclosure; an end on a point of an item follows the item	캐비닛 면의 두 점 사이에 치수를 추가합니다. 요소의 점에 놓인 끝은 요소를 따라갑니다
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
@@ -61,7 +63,7 @@ Adds the outline of a machine, building or area to the plant layout	플랜트 �
 Adds, replaces or removes a profile: a connector with the column names the other system uses	프로필(다른 시스템에서 사용하는 열 이름을 가진 커넥터)을 추가, 대체 또는 제거합니다
 After it instead of before	앞이 아니라 뒤로
 Air-termination rod: its name	피뢰침: 이름
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	항목을 정렬하거나, 균등 간격으로 배치하거나, 레일에 장치를 정렬하거나, 패턴으로 항목을 복사합니다
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	항목을 정렬하거나, 균등 간격으로 배치하거나, 나란히 붙이거나, 레일과 케이블 덕트를 덕트 사이에 맞추거나, 레일에 장치를 정렬하거나, 패턴으로 항목을 복사합니다
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	심볼, 텍스트 및 그래픽을 공통 가장자리 또는 가운데에 맞춥니다. 연결된 전선 끝이 따라 움직입니다
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	건물 평면도에서 중심선의 모든 점 (x, z, mm), 시작점부터 출구까지
 Allow renaming onto an identifier in use: both become one	사용 중인 식별자로 이름 바꾸기 허용: 둘이 하나가 됩니다
@@ -81,6 +83,7 @@ Also what inactive project options switch off; these hits name their option	비�
 Altitude of the site in m	설치 장소의 고도(m)
 Ambient temperature of the conductors in °C	도체의 주위 온도(°C)
 An object without a value of its own takes the value of the innermost region that contains it and has one	자체 값이 없는 개체는 그것을 포함하고 값이 있는 가장 안쪽 영역의 값을 받습니다
+An outline is the shape and the size of the cutout	외곽선은 컷아웃의 모양이자 크기입니다
 An outline needs {} points at least	외곽선에는 최소 {}개의 점이 필요합니다
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	축 방향 앵커: free, start:<mm>, center:<mm>, end:<mm> 또는 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
@@ -93,6 +96,7 @@ Asynchronous motors add to the short-circuit current	비동기 모터가 단락 
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	자동 하드웨어 구성: CPU와 버스 커플러용 스테이션, 버스 시스템, 스테이션에 카드 지정, 슬롯, 시작 주소, 점 주소, IP 주소 및 라인 토폴로지
 AutomationML content	AutomationML 내용
 Back to the default rules first	먼저 기본 규칙으로 되돌리기
+Back to the default settings first	먼저 기본 설정으로 되돌리기
 Back to the default strategy first	먼저 기본 전략으로 되돌리기
 Back to the defaults first: no use, no required values	먼저 기본값으로 되돌림: 용도 없음, 필요 값 없음
 Back to the place above the project name	프로젝트 이름 위 위치로 되돌리기
@@ -110,6 +114,7 @@ Bend radius of tubes as a multiple of the diameter	직경의 배수로 나타낸
 Bend radius of wires as a multiple of the diameter	직경의 배수로 나타낸 전선 굽힘 반경
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	구간 사이의 굽힘: 각도, e는 에지와이즈, r<반경>(예: 90; -90 e; 45 r10)
 Between page and column (default .)	페이지와 열 사이(기본값 .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	케이블 실드 심볼을 케이블의 실드에 연결합니다: 그 연결은 실드의 연결입니다
 Black on white, as printed in black and white	흰색 위에 검은색, 단색 인쇄처럼
 Bonding point	본딩 지점
 Border around the text	텍스트 주위 테두리
@@ -141,6 +146,7 @@ Category, e.g. coils, contacts, terminals, plc	범주(예: coils, contacts, term
 Centre from the rear wall in mm	후면벽부터 중심까지(mm)
 Centre from the top of the enclosure in mm	외함 위쪽부터 중심까지(mm)
 Changes a T-junction (direction, variant, representation), a corner (arms), a crossing (line, variant, representation) or a bridge (direction, representation)	T분기점(방향, 변형, 표시), 모서리(가지), 교차(선, 변형, 표시) 또는 브리지(방향, 표시)를 변경합니다
+Changes a cable definition line: its ends (the wires it crosses then take free cores as when it is drawn, those it no longer crosses keep theirs) and the properties of the cable shown at it	케이블 정의 선을 변경합니다: 끝점(교차하는 전선은 그릴 때처럼 빈 심선을 받고, 더 이상 교차하지 않는 전선은 심선을 유지합니다)과 선에 표시되는 케이블 속성
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	표의 셀을 변경합니다: 장치 태그, 기능 텍스트, 설명, 부품, 전선 번호, 색상, 단면적, 케이블, 심선, 단자대, 단자
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	실의 문 또는 창을 변경합니다: 열림 방식(왼쪽 또는 오른쪽 경첩, 안쪽 또는 바깥쪽으로 열림, 또는 미닫이), 벽을 따른 위치, 크기와 창대
 Changes a placed symbol; when it moves, connected wire ends follow	배치된 심볼을 변경합니다. 심볼을 이동하면 연결된 전선 끝이 따라갑니다
@@ -157,6 +163,7 @@ Changes name, description, function, location or parent of a segment	세그먼�
 Changes position, face, fastening or anchors of a panel item	패널 항목의 위치, 면, 고정 방식 또는 앵커를 변경합니다
 Changes project properties	프로젝트 속성을 변경합니다
 Changes the device, connection and terminal tables	장치, 연결 및 단자 테이블을 변경합니다
+Changes the direction, the ends or the place of the line of a dimension of the panel layout	레이아웃 치수의 방향, 끝 또는 선의 위치를 변경합니다
 Changes the level of a kind of message (code as shown by check)	메시지 종류의 수준을 변경합니다(check에 표시되는 코드)
 Changes the name and description of the open project as a template (save_project_template saves it)	열린 프로젝트의 템플릿 이름과 설명을 변경합니다(save_project_template로 저장)
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	장착면의 이름, 위치, 크기, 종류 또는 부품을 변경합니다. 그 위에 장착된 것은 함께 이동합니다
@@ -170,6 +177,7 @@ Checks the project (errors, warnings, hints), or a part of it: pages, a structur
 Checks the project and explains its errors and warnings	프로젝트를 검사하고 오류와 경고를 설명합니다
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	전선 끝단 마감 방식 선택: 피복 제거, 페룰 또는 압착 단자; 연결점, 장치의 모든 연결점 또는 전선 하나에만
 Chosen value	선택한 값
+Circle of a tapped hole: both (tap drill as a hole, nominal diameter as a thread), core (only the tap drill) or nominal	나사 구멍의 원: both(기초 구멍은 구멍으로, 호칭 직경은 나사산으로), core(기초 구멍만) 또는 nominal
 Class name	클래스 이름
 Class name, e.g. Control 24 V	클래스 이름 (예: 제어 24 V)
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	피뢰 시스템 등급, 1 … 4 (I … IV, 기본값 III)
@@ -217,6 +225,8 @@ Core designation	심선 명칭
 Core designation to put it before; without it: at the end	그 앞에 둘 심선의 명칭, 생략 시: 끝에
 Corner points in metres	꼭짓점(m)
 Corner points on the mounting plate in mm	장착 플레이트 위의 꺾임점(mm)
+Corner radius of a rectangular cutout in mm	사각형 컷아웃의 모서리 반경(mm)
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	임의의 점에서 본 자유 컷아웃의 모서리(mm), x는 오른쪽, y는 아래쪽, 예: 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	윤곽의 꼭짓점(mm), 최소 3개. 예: 0,0 100,0 100,80
 Correction of the time estimate	시간 추정 보정
 Cost of free air against ducts and routing paths	덕트 및 배선 경로 대비 자유 공간의 비용
@@ -244,7 +254,7 @@ Creates or replaces a report scheme	보고서 스키마를 만들거나 교체�
 Creator	작성자
 Cross reference placed by hand: X offset from the insertion point in mm	수동으로 배치된 상호 참조: 삽입점으로부터의 X 오프셋(mm)
 Cross reference placed by hand: Y offset from the insertion point in mm	수동으로 배치된 상호 참조: 삽입점으로부터의 Y 오프셋(mm)
-Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	중단점의 상호 참조 텍스트, 자리 표시자: {ref} (기본값), {page}, {column}, {device}, {device.short}, {pin}, {label}
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	중단점의 상호 참조 텍스트, 자리 표시자: {ref} (기본값), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	상호 참조: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
 Cross section, e.g. 0.75 mm²	단면적(예: 0.75 mm²)
 Cross section, e.g. 1.5 mm²	단면적(예: 1.5 mm²)
@@ -259,6 +269,7 @@ Cut lengths of tubes rounded up to this step in mm	이 단위(mm)로 올림한 �
 Cut lengths of wires rounded up to this step in mm	이 단위(mm)로 올림한 전선 절단 길이
 Cut lengths rounded up to this step in metres	이 단위(m)로 올림한 절단 길이
 Cut threads on the machine	기계에서 나사 가공
+Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	외함의 면에 개구부를 만듭니다: 사각형, 원형, 슬롯, 6각형 또는 8각형
 Cutting allowance per tube end in mm	튜브 끝당 절단 여유(mm)
 Cycle time in ms (default: 10)	사이클 타임(ms, 기본값: 10)
 Date (YYYY-MM-DD)	날짜(YYYY-MM-DD)
@@ -279,6 +290,7 @@ Deletes a PCT loop of the pre-planning	사전 계획의 PCT 루프를 삭제합�
 Deletes a configurator option	컨피규레이터 옵션을 삭제합니다
 Deletes a configurator rule	컨피규레이터 규칙을 삭제합니다
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	장치를 전체 프로젝트에서 삭제합니다: 모든 페이지의 기능, 패널 레이아웃의 위치, 장치 데이터
+Deletes a dimension of the panel layout	레이아웃의 치수를 삭제합니다
 Deletes a fluid device group	유체 장치 그룹을 삭제합니다
 Deletes a motion of the simulation	시뮬레이션의 모션을 삭제합니다
 Deletes a page template of the project	프로젝트의 페이지 템플릿을 삭제합니다
@@ -312,15 +324,20 @@ Device tag: the accessories that can still be added to its parts	장치 태그: 
 Device tags (text)	장치 태그(텍스트)
 Device tags of the members in slot order, separated by commas or blanks	쉼표나 공백으로 구분된 구성원의 장치 태그(자리 순서)
 Device {} already exists; with merge, {} joins it	장치 {}이(가) 이미 있습니다. merge를 사용하면 {}을(를) 결합합니다
+Device {} is not numbered: it is on a released page or not among the devices to number	장치 {}에 번호를 매기지 않습니다: 릴리스된 페이지에 있거나 번호를 매길 장치에 포함되지 않습니다
 Devices with parts that are phased out or discontinued, and their change to the successors	단종 예정 또는 단종된 부품을 사용하는 장치 및 후속 부품으로의 전환
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	장치, 전선, 전위, 케이블, 단자대, PLC, 패널, 유체, 전기 계산, 구조 및 번역
 Diameter in mm	직경(mm)
 Diameter of a hole at both ends (0: none)	양쪽 끝 구멍의 직경(0: 없음)
+Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	원형 컷아웃의 직경, 6각형 또는 8각형의 맞변 거리(mm)
 Diameter of the conductors, mm (default 8)	도체 직경, mm (기본값 8)
 Diameter of the rod, mm (default 16)	피뢰침 직경, mm (기본값 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	다른 크기의 드릴 또는 원형 펀치로 가공하는 직경(예: 4.1 T4; 22 T116). 비어 있음: 없음
+Dimension id	치수 ID
 Direction of the stem: left, right, up or down (default: from the wires there)	줄기의 방향: left, right, up 또는 down (기본: 해당 지점의 연결선에 따라)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	시선 방향(도), 평면도에서 시계 방향: 0은 x축 방향을 봅니다
 Distance between power and signal or fluid in mm	전력과 신호 또는 유체 간의 거리(mm)
+Distance between two rungs in mm (1 to 500, default 20)	두 가로줄 사이의 거리(mm, 1 ~ 500, 기본값 20)
 Distance from devices, rails and busbars in mm	장치, 레일 및 부스바와의 거리(mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	평지붕 또는 지상형의 열 간격 (mm) (0: 겨울에 그늘 없음)
 Distance from the face in mm (rails: standoff height)	면으로부터의 거리(mm, 레일: 스탠드오프 높이)
@@ -330,6 +347,7 @@ Distance in Y (mm)	Y 거리(mm)
 Distance of devices to cable ducts	장치와 케이블 덕트 간 거리
 Distance of devices to the plate edge	장치와 플레이트 가장자리 간 거리
 Distance of the border from the paper edge in mm	용지 가장자리에서 테두리까지의 거리(mm)
+Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	첫 번째 점에서 선까지의 거리(mm): 양수이면 수평 치수의 위, 수직 치수의 오른쪽
 Distance of the points of the calculation in mm; 0: by the size of the room	계산 점의 간격(mm); 0: 방의 크기에 따름
 Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
@@ -339,6 +357,7 @@ Doors and windows: left_in (default, hinged left seen from inside, opens into th
 Draw a circuit	회로 그리기
 Draw the contact image of coils and overload relays (default true)	코일과 열동형 과부하 계전기의 접점 이미지 그리기(기본값 true)
 Draw the junction as a connection dot; its routing stays	분기점을 연결점으로 그립니다. 경로는 유지됩니다
+Draw the shield of the cable at the line	선에 케이블의 차폐 그리기
 Draw wires in their colour	전선을 해당 색상으로 그리기
 Draw wires to the connection points facing its free arms	비어 있는 가지를 마주하는 접속점까지 연결선을 그립니다
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	도면 배율: 페이지의 밀리미터당 실제 길이(예: 1 : 50은 50, 도형 크기와 새 치수)
@@ -350,7 +369,9 @@ Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for a
 Draws a wire through two or more points	두 개 이상의 점을 지나는 전선을 그립니다
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	회로도 페이지와 PDF / SVG 내보내기에서 전선을 해당 색상 또는 검정으로 그립니다
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	서로 마주하는 기호의 빈 접속점 사이와 T분기점 및 모서리의 빈 가지까지 연결선을 그립니다
+Drilling list of a sheet (CSV)	판의 드릴 목록 (CSV)
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	케이블의 EMC 클래스(드라이브 출력, 아날로그, 전력, 신호, 차폐) 및 EMC 문제
+Each end of a dimension needs a place (x and y) or an item	치수의 각 끝에는 위치(x와 y) 또는 요소가 필요합니다
 Earth electrode: its name	접지극: 이름
 Earth rod: its length, mm (default 3000)	접지봉: 길이, mm (기본값 3000)
 Earth rod: x of its place in the floor plan of the building, mm	접지봉: 건물 평면도에서 위치의 x, mm
@@ -363,6 +384,8 @@ Elements (Line, Rect, Text, Image) in mm from the top left corner of the title b
 Emergency lighting: escape routes, open areas and high-risk task areas	비상 조명: 피난 경로, 개방 영역, 고위험 작업 영역
 Enclosure (location, e.g. +CAB1)	외함(위치, 예: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	설정을 변경할 외함(위치, 예: +CAB1)
+Enclosure (location, e.g. +CAB1; default: all)	외함(위치, 예: +CAB1, 기본값: 모두)
+Enclosure (location, e.g. +CAB1; default: the only one of the project)	외함(위치, 예: +CAB1, 기본값: 프로젝트의 유일한 외함)
 Enclosure it stands right of; empty to take it out of its line-up	이 외함이 오른쪽에 위치할 기준 외함. 비우면 열 배치에서 제외
 Enclosure name (all if missing)	외함 이름(없으면 모두)
 Enclosure or room it goes before or after	앞이나 뒤로 이동할 기준 외함 또는 방
@@ -385,7 +408,9 @@ Explains the circuits and devices of a page	페이지의 회로와 장치를 설
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports의 형식으로 프로젝트를 내보냅니다. 이진 형식(dwg, jt)에는 출력 파일이 필요합니다
 Fabric: the share of the light it lets through in all, 0 to 1	직물: 전체적으로 통과시키는 빛의 비율, 0~1
 Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance	직물: 개구부의 비율로, 빛이 그대로 통과하는 부분입니다. 0에서 투과율까지
+Face (default: plate), door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	면: plate(기본값), door, left, right, rear, roof 또는 bottom. 양문 도어의 도어에는 door_left와 door_right. 장착면의 판에는 plane1, plane2, ...
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	장착면이 평행한 면: plate, left, right, rear, roof 또는 bottom(회전 프레임: plate)
+Face with the points, the mounting plate by default	점이 있는 면, 기본값은 장착판
 Face: plate, door, left, right, rear, roof or bottom	면: plate, door, left, right, rear, roof 또는 bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	면: plate, door, left, right, rear, roof 또는 bottom. 양문 도어의 도어에는 door_left와 door_right. 장착면의 판에는 plane1, plane2, ...
 Field plan: nodes, segments, outlines, routes, bonds and accessories	필드 계획: 노드, 구간, 외곽선, 경로, 본딩 및 부속품
@@ -393,10 +418,12 @@ Figure	지표
 File to write (xlsx)	쓸 파일(xlsx)
 Files cannot be read here: give the content instead	여기서는 파일을 읽을 수 없습니다: 내용을 지정하십시오
 Files cannot be written here: leave out the path to get the content	여기서는 파일을 쓸 수 없습니다: 내용을 받으려면 경로를 생략하십시오
+Files: dxf (default), dwg or csv	파일: dxf(기본값), dwg 또는 csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	모든 (필터링된) 행의 열에서 텍스트를 찾아 바꿉니다. 찾을 텍스트가 없으면 열을 바꿀 텍스트로 채웁니다
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	프로젝트 전체에서 텍스트를 찾습니다: 페이지, 장치 태그, 기능 텍스트, 자유 텍스트, 전선 번호, 단자, 케이블, 부품, 설명 및 정의된 속성의 값
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	방 천장에 놓을 수 있는 부품의 가장 작은 규칙적 조명기구 배열 중 요구 조도에 도달하는 것을 행과 열의 배열을 계산해 찾습니다: 조명기구 수, 열, 행과 그 간격(mm), 방 평면도에서의 위치(x, z, mm), 그리고 이 배열로 방이 얻는 값: 평균과 가장 어두운 점의 유지 조도(lx), 균제도, 조도와 균제도의 도달 여부, 작업면에 닿는 광속의 비율, 전력(W, W/m²). 벽의 조명기구는 그대로 유지되며 계산에 포함됩니다. 아무것도 변경하지 않습니다
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	레이아웃을 수용하는 외함 시스템의 가장 작은 표준 크기를 찾아 적용합니다
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	작업장의 라벨이나 목록에 있는 코드가 가리키는 것을 찾습니다: 전선은 번호, 연결점, 장치 또는 전선 가공기 목록의 ID로, 패널 항목은 장치 태그 또는 부품 번호로 찾습니다
 Fingerprint of the message as shown by check	check에 표시되는 메시지의 지문
 First address of the subnet, e.g. 192.168.0.0	서브넷의 첫 번째 주소(예: 192.168.0.0)
 First byte of the inputs (and outputs)	입력(및 출력)의 첫 번째 바이트
@@ -443,7 +470,7 @@ Further device tags of the loop, separated by commas or blanks	쉼표나 공백�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분, list_exports 참조, 예: harness=-WH1)
 Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
-Gap between the devices on the rail in mm	레일 위 장치 간 간격(mm)
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	레일 위 장치 또는 붙인 항목 사이의 간격, 또는 항목을 맞출 덕트나 가장자리 앞의 간격(mm)
 General always comes last: {}	General은 항상 마지막입니다: {}
 Generates a report as table	보고서를 표로 생성합니다
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
@@ -456,8 +483,10 @@ Give a macro or the name of one the project has	매크로 또는 프로젝트에
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give only one of {}	{} 중 하나만 지정하십시오
+Give the corners of the outline or a drawing, not both	외곽선의 모서리 또는 도면 중 하나만 지정하십시오
 Give the latitude and the longitude together	위도와 경도를 함께 지정하세요
 Give the latitude and the longitude: the reference point of the plot has none	위도와 경도를 지정하세요: 부지의 기준점에 없습니다
+Give the length	길이를 지정하십시오
 Give the month and the day together	월과 일을 함께 지정하세요
 Give the name and the text of the file, or remove	파일의 이름과 텍스트를 지정하거나 remove
 Give the text of a weather file (epw), synthetic or remove	기상 파일(epw)의 텍스트, synthetic 또는 remove를 지정하세요
@@ -487,6 +516,7 @@ Height in mm without plinth; negative: unknown (wall mounted)	받침대를 제�
 Height in mm; the image keeps its aspect ratio inside	높이(mm). 이미지는 그 안에서 가로세로 비율을 유지합니다
 Height in mm; the logo keeps its aspect ratio inside	높이(mm). 로고는 그 안에서 가로세로 비율을 유지합니다
 Height of its lower edge above the floor in mm (0: it stands on the floor)	아래쪽 가장자리의 바닥에서의 높이(mm) (0: 바닥에 놓임)
+Height of the column strip in mm (2 to 20), also the width of the row strip unless row_strip is given	열 눈금의 높이(mm, 2 ~ 20), row_strip이 없으면 행 눈금의 너비도 됩니다
 Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing	바닥에서 눈까지의 높이(mm): 앉은 자세 1200(기본값), 선 자세 1700
 Height of the rod above the covering, mm (default 1500)	지붕재 위 피뢰침 높이, mm (기본값 1500)
 Height of the test joints above the ground, mm (default 1000)	시험 단자의 지면 위 높이, mm (기본값 1000)
@@ -498,6 +528,7 @@ Highest ambient temperature in °C	최고 주위 온도(°C)
 Highest device above the floor (0: not checked)	바닥으로부터 가장 높은 장치 높이(0: 검사 안 함)
 Highest inside temperature in °C	최고 내부 온도(°C)
 Highest three-phase short-circuit current at the supply in kA	전원 공급부의 최대 3상 단락 전류(kA)
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	같은 크기의 공구가 없는 구멍: none(밀링, 니블링 또는 수동 작업), smaller 또는 bigger(다음으로 작거나 큰 드릴 또는 펀치, 나사에는 사용 안 함)
 Horizontal alignment: left, center or right	가로 맞춤: left, center 또는 right
 Horizontal pitch of the pattern in mm	패턴의 가로 간격(mm)
 Hose colour	호스 색상
@@ -507,8 +538,10 @@ Hoses / pipes: length in m	호스 / 배관: 길이(m)
 Hoses / pipes: medium (compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product; empty = project default)	호스 / 배관: 매체(compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam, product, 비우면 프로젝트 기본값)
 Hoses, fluid nets and groups, electro-fluid links and PCT loops	호스, 유체 네트 및 그룹, 전기-유체 링크 및 PCT 루프
 How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)	접점 이미지를 그리는 방식: mirror(접점과 연결 지점, 기본값) 또는 cross(a접점과 b접점 아래의 상호 참조)
+How far below the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 아래로 얼마나 떨어져 그릴지 (mm)
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
+How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소
@@ -522,6 +555,8 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
 Id of the region	영역의 id
+Id of the shield (without it the overall shield, else the only one)	실드의 ID (없으면 전체 실드, 그것도 없으면 유일한 실드)
+Id of the symbol, wire or cable definition line the text belongs to	텍스트가 속한 심볼, 전선 또는 케이블 정의 선의 ID
 Id of the text	텍스트의 ID
 Id of the wire	전선 ID
 Identifier or code of the same level to put it before; empty: at the end	그 앞에 둘 같은 레벨의 식별자 또는 코드, 비어 있음: 끝에
@@ -567,9 +602,12 @@ Item id of the symbol of the function or of one of its placements (list_placemen
 Item id of the symbol or the panel item (list_placements)	심볼 또는 패널 레이아웃 항목의 항목 ID(list_placements)
 Item ids	항목 ID
 Item numbers	항목 번호
+Item the first end follows, 0 for the face	첫 번째 끝이 따라가는 요소, 면은 0
+Item the second end follows, 0 for the face	두 번째 끝이 따라가는 요소, 면은 0
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	항목 {}은(는) 패널 레이아웃에 있습니다: set_panel_item 또는 place_panel_device로 변경하십시오
 Items drawn selected, which centre_view shows (in the editor: default the selection)	선택된 상태로 그려지는 항목, centre_view가 표시합니다(편집기에서: 기본값은 선택 항목)
 Items of these kinds belong to the plant or to this project, whatever the standard: a change of the list must not change parts, connections or data	이 종류의 항목은 표준과 관계없이 설비 또는 이 프로젝트에 속합니다. 목록을 변경해도 부품, 연결, 데이터가 변경되어서는 안 됩니다
+Its colour (AutoCAD colour index, 1 to 255)	그 색상(AutoCAD 색상 번호, 1~255)
 Its name	이름
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	새 이름의 장치가 있으면 결합합니다: 기능, 부품 및 데이터가 그 장치로 이동합니다(기본값 꺼짐)
 Jumper number	점퍼 번호
@@ -586,6 +624,7 @@ Key of the type	유형의 키
 Key of the type (list_page_types)	유형의 키 (list_page_types)
 Key, e.g. user.coupling_relay	키(예: user.coupling_relay)
 Key, e.g. user.customer_code	키(예: user.customer_code)
+Keys of the properties of the cable and its part shown at the line, in order; as a rule cable.tag, cable.type and cable.size, an empty list shows none	선에 순서대로 표시되는 케이블 및 부품 속성의 키. 일반적으로 cable.tag, cable.type 및 cable.size이며, 빈 목록은 아무것도 표시하지 않습니다
 Keys of the routes, comma separated (all if missing)	쉼표로 구분된 경로 키(없으면 모두)
 Kind of furniture: desk, shelf, partition or machine	가구 종류: desk, shelf, partition 또는 machine
 Kind of library item a standard can hold, as can_hold of list_standards names it: e.g. plot_frame, title_block or symbol	표준에 넣을 수 있는 라이브러리 항목 종류(list_standards의 can_hold에 있는 이름): 예 plot_frame, title_block 또는 symbol
@@ -594,14 +633,21 @@ Kind: machining, punching or busbar	종류: machining, punching 또는 busbar
 Known length of the cable in m (taken instead of the 3D route)	케이블의 알려진 길이 m(3D 경로 대신 사용)
 Label shown when the value is asked for	값을 입력받을 때 표시되는 레이블
 Label shown with the value	값과 함께 표시되는 레이블
+Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	래더: 텍스트가 그 위치에서 아래로 번호를 매기는 가로줄의 수(1 ~ 999), 텍스트의 {rung}이 번호입니다. 상호 참조는 오른쪽의 심볼을 가로줄로 나타냅니다. 0: 일반 텍스트
 Landscape (true) or portrait (false)	가로(true) 또는 세로(false)
 Language of the project texts and reports (a project language, default the source language)	프로젝트 텍스트 및 보고서의 언어(프로젝트 언어, 기본값은 원본 언어)
 Language the project texts are written in, e.g. en	프로젝트 텍스트가 작성된 언어(예: en)
 Larger round holes are milled, mm	이보다 큰 원형 구멍은 밀링 가공(mm)
 Largest difference between hole and tool, mm	구멍과 공구 간 최대 차이(mm)
+Largest difference of the next tool from the hole, mm	다음 공구와 구멍 간 최대 차이(mm)
 Latitude in degrees, north positive; give it with the longitude	위도(도), 북쪽이 양수. 경도와 함께 지정하세요
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	파일 없는 한 해의 위도(도), 북쪽이 양수; 없으면: 부지의 값 (경도와 함께)
 Layer name	레이어 이름
+Layer of the cutouts (placeholder {face})	컷아웃의 레이어(자리 표시자 {face})
+Layer of the holes (placeholders {face}, {diameter})	구멍의 레이어(자리 표시자 {face}, {diameter})
+Layer of the outline of the sheet (placeholder {face})	판 외곽선의 레이어(자리 표시자 {face})
+Layer of the threads (placeholders {face}, {diameter}, {thread})	나사산의 레이어(자리 표시자 {face}, {diameter}, {thread})
+Layer of the weld studs (placeholders {face}, {diameter}, {thread})	용접 스터드의 레이어(자리 표시자 {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	그 앞에 둘 레이어, 생략 시: 끝에
 Layers not to print, separated by commas (* for all)	인쇄하지 않을 레이어, 쉼표로 구분(* 는 모두)
 Layers to hide, separated by commas (* for all)	숨길 레이어, 쉼표로 구분(* 는 모두)
@@ -618,8 +664,12 @@ Left side bayed (no side panel)	왼쪽 측면 결합(측면 패널 없음)
 Length added at each cable end in metres	각 케이블 끝에 추가되는 길이(m)
 Length added to each cable end in mm	각 케이블 끝에 더해지는 길이(mm)
 Length from the node to the device in metres	노드에서 장치까지의 길이(m)
+Length from which an edge of a cutout gets one holding tab, mm	컷아웃 가장자리에 고정 탭 1개를 두는 길이(mm)
+Length from which an edge of a cutout gets three holding tabs, mm	컷아웃 가장자리에 고정 탭 3개를 두는 길이(mm)
+Length from which an edge of a cutout gets two holding tabs, mm	컷아웃 가장자리에 고정 탭 2개를 두는 길이(mm)
 Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
+Length in mm (action length)	길이(mm)(작업 length)
 Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
 Length of a shield pigtail in mm	차폐 피그테일 길이(mm)
 Letter-code class (list_letter_codes), e.g. relay	문자 코드 클래스(list_letter_codes), 예: relay
@@ -652,6 +702,7 @@ Lists the devices of the simulated circuit: what moves them, whether they can be
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	단선도의 장치와 회로도의 전력 장치를 상태(계획됨, 설계됨, 단선도에 없음, 일치하지 않음)와 함께 나열합니다
 Lists the devices with cross references and assigned parts	상호 참조 및 지정된 부품과 함께 장치를 나열합니다
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	장치와 그 문자 코드 클래스(device.letter_class에서 장치에 설정, 심볼에서 또는 부품의 제품 그룹에서)를 나열하고 문자가 프로젝트 체계에 맞는지 표시합니다
+Lists the dimensions on the faces of an enclosure with what they measure	캐비닛 면의 치수와 측정값을 나열합니다
 Lists the enclosures with their system, components (assembly), items per face and assemblies	시스템, 구성 요소(어셈블리), 면별 항목 및 어셈블리와 함께 외함을 나열합니다
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	내보내기(기본 제공 및 플러그인)를 나열합니다: export에 사용할 이름, 제목, 파일 확장명 및 매개 변수
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	유체 장치 그룹(밸브 터미널, 서비스 유닛, 매니폴드)을 자리 순서대로 장치와 함께 나열합니다
@@ -695,6 +746,7 @@ Lists the subprojects taken out of the project, or the project it was taken from
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	삽입점을 기준으로 한 연결 지점과 함께 배치 가능한 심볼을 나열합니다. 사용 중지된 심볼은 검색어가 해당 키 또는 이름일 때만 나열합니다
 Lists the terminal strips with their number of terminals and length on the rail	단자대를 단자 수 및 레일 위 길이와 함께 나열합니다
 Lists the terminations chosen for wire ends and the kinds there are	전선 끝단에 선택한 마감 방식과 사용 가능한 종류를 나열합니다
+Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	페이지의 심볼, 전선 및 케이블 정의 선의 텍스트를 텍스트 모드에 표시되는 대로 빈 텍스트도 포함하여 나열합니다: 필드 이름, 텍스트, mm 단위 영역 및 설정
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	표제란(기본 제공 및 프로젝트 자체)을 요소, 프로젝트 기본값, 자리 표시자와 함께 나열합니다
 Lists the translation dictionary of the project texts (source line and translations)	프로젝트 텍스트의 번역 사전(원본 줄 및 번역)을 나열합니다
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	조명 계산에서 방이 가질 수 있는 용도를 각각이 요구하는 조도(lx), 균제도, 눈부심 등급(UGR) 한계와 함께 나열합니다
@@ -751,6 +803,8 @@ Measuring range or set point	측정 범위 또는 설정값
 Message code, e.g. wires.3f9a1c	메시지 코드(예: wires.3f9a1c)
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), x in mm	건물 평면도에서 태양광 어레이의 중심 (지상형: 설비 안), x (mm)
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	건물 평면도에서 태양광 어레이의 중심 (지상형: 설비 안), z (mm)
+Middle of the cutout from the left edge of the face in mm	면의 왼쪽 가장자리에서 컷아웃 중심까지(mm)
+Middle of the cutout from the top edge of the face in mm	면의 위쪽 가장자리에서 컷아웃 중심까지(mm)
 Milling feed, mm/min	밀링 이송(mm/min)
 Mirror the symbol	심볼 대칭
 Modification time of the linked file, seconds since 1970	연결된 파일의 수정 시간, 1970년부터의 초
@@ -775,6 +829,7 @@ Moves a structure identifier among the identifiers of its level, or a code of a 
 Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	장치의 심볼을 이동합니다. 다른 페이지로도 이동할 수 있습니다. ID, 태그 및 링크는 유지되며, 원래 페이지의 전선은 그 페이지에 남습니다. 같은 페이지에서는 move_items로 여러 항목을 이동합니다
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	삽입 센터에서 프로젝트 라이브러리의 심볼을 같은 라이브러리의 다른 심볼 앞으로 옮깁니다. 정렬 키만 바뀝니다
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	단자를 단자대의 다른 단자 앞으로 옮깁니다. 심볼에 단이 있는 단자대에서는 블록 전체가 옮겨집니다. 번호는 다시 매기지 않습니다
+Moves a text of a symbol, wire or cable definition line by an offset in mm, as dragging it in text mode does	심볼, 전선 또는 케이블 정의 선의 텍스트를 mm 단위 오프셋만큼 이동합니다. 텍스트 모드에서 끄는 것과 같습니다
 Moves an air-termination rod, changes its height, renames or removes it	피뢰침을 이동하고 높이를 변경하며 이름을 바꾸거나 삭제합니다
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	외함 또는 방을 외함과 방 트리의 순서에서 다른 항목의 앞이나 뒤로 이동합니다(결합된 외함은 열 배치 안에서 다시 결합되거나 열 배치와 함께, 방은 방들 사이에서 다른 방의 층으로)
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	전선의 한쪽 끝을 이동합니다. 끝은 연결된 대상에서 떨어지고 만나는 대상에 연결됩니다. 전선은 직각을 유지합니다
@@ -785,6 +840,9 @@ Moves the page before this page of its section (or of the section given)	페이�
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	구역을 상위 구역(또는 지정한 상위 구역)의 이 구역 앞으로 이동합니다. 번호는 그곳에서 이미 사용 중이 아니면 그대로 유지됩니다(번호 다시 매기기: renumber_pages sections)
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	방의 가구를 이동, 회전, 크기 변경하거나, 바닥에서 띄우거나(벽의 선반), 이름 또는 반사율을 변경합니다
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	방의 작업 영역을 이동, 회전, 크기 변경하거나, 이름, 높이, 용도, 도달해야 하는 값을 변경합니다
+NC data of a sheet (DWG)	판의 NC 데이터 (DWG)
+NC data of a sheet (DXF)	판의 NC 데이터 (DXF)
+NC data of all sheets (ZIP)	모든 판의 NC 데이터 (ZIP)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	하네스의 네일보드 레이아웃: 공통 노드에서 커넥터까지의 분기(길이, 방향, 번들 직경 및 핀 포함)와 도면 축척
 Name (default E1, E2, …)	이름 (기본값 E1, E2, …)
 Name (default F1, F2, …)	이름 (기본값 F1, F2, …)
@@ -799,6 +857,7 @@ Name of the block	블록 이름
 Name of the check	검사 이름
 Name of the customer rule set to remove	제거할 고객 규칙 세트 이름
 Name of the file with its extension (.ldt or .ies)	파일 이름(확장자 포함) (.ldt 또는 .ies)
+Name of the files without extension (placeholders {project}, {enclosure}, {face})	확장자 없는 파일 이름(자리 표시자 {project}, {enclosure}, {face})
 Name of the frame	프레임 이름
 Name of the machine	기계 이름
 Name of the main earthing terminal	주 접지 단자의 이름
@@ -857,8 +916,8 @@ No control point {}	경유점 {} 없음
 No copper bar {}	동바 {}이(가) 없습니다
 No device description {}	장치 설명 {} 없음
 No device group {}	장치 그룹 {} 없음
+No dimension {}	치수 {} 없음
 No earth electrode {} in building {}	건물 {1}에 접지극 {0}이(가) 없습니다
-No enclosure named {}	이름이 {}인 외함 없음
 No entry for {} and {}	{}과(와) {}에 대한 항목이 없습니다
 No freestanding PV array {}	지상형 태양광 어레이 {}이(가) 없습니다
 No hose {}	호스 {} 없음
@@ -888,6 +947,7 @@ No sky is \"{}\": clear, partly_cloudy or overcast	\"{}\"은(는) 하늘이 아�
 No source {}	전원 {} 없음
 No standard of the project has {} {}	프로젝트의 어느 표준에도 {} {}이(가) 없습니다
 No standard size of {} holds the layout of {}	{}의 표준 크기 중 {}의 레이아웃을 수용하는 크기가 없습니다
+No symbol, wire or cable definition line with id {} on this page	이 페이지에 ID가 {}인 심볼, 전선 또는 케이블 정의 선이 없습니다
 No text with id {}	ID가 {}인 텍스트가 없습니다
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm 지점에서 세 연결선이 만나지 않습니다: 줄기의 방향을 지정하십시오
 No transformer: set {} first	변압기가 없습니다. 먼저 {}을(를) 설정하세요
@@ -925,15 +985,19 @@ Numbers the pages with a start value and step; released pages keep their name	�
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	단자대 순서에 따라 단자 번호를 1 … n으로 매깁니다. PE 같은 숫자가 아닌 명칭은 유지됩니다
 Numbers the wires by the numbering scheme of the project	프로젝트의 번호 지정 체계에 따라 전선 번호를 지정합니다
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=값, OPTION!=값, OPTION=a|b를 &로 결합(비우면 항상)
+Object {} has no text field {}	객체 {}에 텍스트 필드 {}이(가) 없습니다
 Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	열린 프로젝트의 개체 ID가 중복됩니다: 먼저 복구하십시오 (프로젝트 검증, check_project_data와 repair)
 Observer: its id as list_lighting shows it	관찰자: list_lighting이 표시하는 ID
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	전선에 표시되는 케이블 태그의 자동 위치로부터의 오프셋, 점 하나 [dx, dy] (mm) (점 없음 = 자동)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	심선 표시의 자동 위치로부터의 오프셋, 점 하나 [dx, dy] (mm) (점 없음 = 자동)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	프로젝트 템플릿의 페이지에서: OPTION=값, OPTION!=값, OPTION=a|b를 &로 연결(get_template의 매개 변수와 수식). 템플릿에서 시작한 프로젝트는 조건이 맞지 않으면 해당 페이지를 제외합니다. 비어 있음: 항상
+One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	문자마다 하나가 아니라 서로 다른 식별 문자의 장치에 하나의 카운터 (-K1, -KT2, -KA3)
 One end of the connection, e.g. -K1:13	연결의 한쪽 끝, 예: -K1:13
 One end, e.g. -K1:A1	한쪽 끝(예: -K1:A1)
 One row per printed label instead of a count	개수 대신 인쇄된 라벨당 한 행
 Only a cable duct can be closed or preferred	케이블 덕트만 닫거나 우선으로 지정할 수 있습니다
+Only a cutout has a shape, a diameter, a turn and a corner radius	컷아웃에만 모양, 직경, 회전, 모서리 반경이 있습니다
+Only a round cutout, a hexagon and an octagon have a diameter	원형 컷아웃, 6각형, 8각형에만 직경이 있습니다
 Only a symbol can be copied under another key, that of a shipped symbol: {}	다른 키(기본 제공 심볼의 키)로 복사할 수 있는 것은 심볼뿐입니다: {}
 Only devices on these pages (names separated by commas)	이 페이지의 장치만(이름은 쉼표로 구분)
 Only doors and windows open	문과 창만 열립니다
@@ -947,6 +1011,8 @@ Only schematic, overview and graphics pages keep a grid size	회로도, 개요 �
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
 Only shows what would change	변경될 내용만 표시
 Only the area around the items, in the middle	항목 주변 영역만, 가운데에
+Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	이 구조와 그 아래에 있는 장치만, 예: =A1, +L1 또는 =A1+L1
+Only the devices pasted to be numbered later (-K1?); all others keep their tags	나중에 번호를 매기려고 붙여넣은 장치만 (-K1?); 다른 장치는 모두 태그를 유지합니다
 Only the items of this kind, e.g. part, symbol or title_block	이 종류의 항목만 (예: part, symbol 또는 title_block)
 Only the items whose number starts with these segments, e.g. 1.10	번호가 이 세그먼트로 시작하는 항목만, 예: 1.10
 Only the objects of this work area	이 작업 영역의 객체만
@@ -954,6 +1020,8 @@ Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	이 구조 노드
 Only the pages of this work area (list_structure)	이 작업 영역의 페이지만(list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	이 수준에서 온 설정만: default, company, workstation, user 또는 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	이 장치의 기호 또는 이 케이블의 케이블 정의만(태그)
+Only the texts of this symbol, wire or cable definition line	이 심볼, 전선 또는 케이블 정의 선의 텍스트만
+Only these devices (tags separated by commas)	이 장치만 (쉼표로 구분한 태그)
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	이 항목만, <kind>:<key> 형식으로 쉼표로 구분 (응답이 나열하는 이름). uncertain으로 표시된 항목은 여기에 지정한 경우에만 전송됩니다. 해당 상태가 마스터 라이브러리의 상태에서 만든 것임을 기록이 보여 주지 않으며, 전송하면 모든 사용자의 상태를 덮어씁니다
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property
@@ -981,6 +1049,7 @@ Other aspect filter (#)	기타 측면 필터(#)
 Other end of the wire, e.g. -X1:3: only this wire	전선의 다른 끝(예: -X1:3): 이 전선만
 Other end, e.g. -X1:3	다른 쪽 끝(예: -X1:3)
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	다른 주 기능(모터 보호 스위치, 차단기 …)도 보조 접점의 접점 이미지 그리기(기본값 false)
+Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it	개별 장치에 번호 지정과 다른 태그: {\"-K1\": \"-K7\"}; 다른 장치는 이것이 없는 것처럼 셉니다
 Outer diameter in mm, 0 = estimated	외경(mm), 0 = 추정
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	직선 구간의 외부 길이(mm, 예: 200, 150, 300)
 Outlines on a page whose objects take their structure identifiers and property values	페이지의 윤곽으로, 안의 개체가 구조 식별자와 속성 값을 받습니다
@@ -1037,7 +1106,9 @@ Pin designation	핀 명칭
 Pin designation to put it before; without it: at the end	그 앞에 둘 핀의 명칭, 생략 시: 끝에
 Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	라이브러리 항목을 프로젝트의 리비전에 고정합니다: 라이브러리 동기화는 이를 고정됨으로 나열하며, 원본이 더 새로워도 고정이 해제될 때까지 교체하거나 제거하지 않습니다
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	라이브러리 항목을 해당 종류 목록의 표준에 고정하여 앞에 무엇이 있든 키가 그곳에서 찾아지게 합니다
+Place of the first end on the face in mm, without item	item 없이 면 위 첫 번째 끝의 위치(mm)
 Place of the handle on the line in mm from the start of the rail; the place nearest to the device by default	선에서 기준점의 위치 (레일 시작점에서 mm), 기본값은 기기에 가장 가까운 위치
+Place of the second end on the face in mm, without other	other 없이 면 위 두 번째 끝의 위치(mm)
 Placed by hand: X offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 X 오프셋(mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 Y 오프셋(mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	자리 표시자 값 KEY=값; KEY2=값({OPTION} 사용 가능)
@@ -1079,6 +1150,7 @@ Plugin {}: the symbol key '{}' must start with user: and be its own	플러그인
 Plugin {}: unknown event {}	플러그인 {}: 알 수 없는 알림 {}
 Plugin {}: {}	플러그인 {}: {}
 Plugs and their pins	플러그 및 해당 핀
+Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	요소 또는 면의 점: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	항목의 점: origin (장착면에서의 왼쪽 위 모서리, 기본값), 기기의 레일 장착부 또는 레일의 start, center 또는 end, 또는 mount_panel_item과 같은 이름의 후면의 점이나 구멍
 Points in between: [[x, y], …]	중간 점: [[x, y], …]
 Points in mm: [[x, y], …]	점(mm): [[x, y], …]
@@ -1100,7 +1172,7 @@ Product (-) the region gives; empty = inherited	영역이 주는 제품(-). 비�
 Product filter (-)	제품 필터(-)
 Production status	생산 상태
 Profile name, e.g. SAP	프로필 이름(예: SAP)
-Program format: iso, heidenhain, punch or csv	프로그램 형식: iso, heidenhain, punch 또는 csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	프로그램 형식: iso, heidenhain, punch, csv 또는 template(기계의 템플릿에 따름)
 Programs	프로그램
 Progress (%)	진행률(%)
 Project checks	프로젝트 검사
@@ -1218,6 +1290,7 @@ Room {} exists already	방 {}이(가) 이미 있습니다
 Room {} stands on no level of a building: an escape route belongs to a level	방 {}이(가) 건물의 어느 레벨에도 없습니다: 피난 경로는 레벨에 속합니다
 Rotation in degrees clockwise: 0, 90, 180 or 270	시계 방향 회전 각도: 0, 90, 180 또는 270
 Rotation in degrees, counter-clockwise (90 reads from bottom to top)	회전 각도(도), 시계 반대 방향(90이면 아래에서 위로 읽음)
+Round holes and cutouts up to this diameter are holes, larger ones cutouts, mm (0: each as it is defined)	이 직경까지의 원형 구멍과 컷아웃은 구멍, 더 큰 것은 컷아웃, mm(0: 각각 정의된 대로)
 Route the connections of moved items anew: shortest way with the fewest bends and crossings	이동한 항목의 연결을 다시 배선: 꺾임과 교차가 가장 적은 최단 경로
 Route the wires in 3D as well (otherwise through the cable ducts)	전선도 3D로 배선 경로 지정(그렇지 않으면 케이블 덕트를 통해)
 Routing rules, paths, reservations, frozen routes and cable shields	경로 설정 규칙, 경로, 예약, 고정된 경로 및 케이블 차폐
@@ -1276,12 +1349,14 @@ Sets the stamp drawn across all pages by the state of the revision workflow (e.g
 Sets the standards of the project in their order; General always comes last and may only be named there	프로젝트의 표준을 순서대로 설정합니다. General은 항상 마지막이며 그 자리에만 쓸 수 있습니다
 Sets the title block of all pages that do not choose one, or of the pages of one type	표제란을 선택하지 않은 모든 페이지 또는 한 유형의 페이지 표제란을 설정합니다
 Sets the translation of a line of the project texts (empty removes it)	프로젝트 텍스트 줄의 번역을 설정합니다(비우면 제거)
+Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	레이아웃이 크기와 치수를 표시하는 단위를 설정합니다. 모든 값은 계속 mm로 저장되고 입력됩니다
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	정의된 전위가 없는 네트의 전선 색상과 단면적을 설정합니다(비우면 없음)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	페이지 이름에서 구역과 페이지 번호 사이에 올 문자를 설정합니다(C.1, C1, C-1). 페이지 이름도 함께 변경됩니다
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	조명 계산이 방에 대해 아는 것을 설정합니다: 용도 또는 필요 조도, 작업면, 천장, 벽, 바닥의 반사율, 보수율
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	외함을 나가면서 빈 글랜드를 찾지 못한 케이블이 크기에 맞는 글랜드를 받을지 설정합니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면(기본값: 켜짐)
 Settings levels	설정 수준
 Settings of the project resolved through the program default, company, workstation, user and project levels	프로그램 기본값, 회사, 워크스테이션, 사용자, 프로젝트 수준을 거쳐 정해지는 프로젝트 설정
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	컷아웃의 모양: rect, round, slot, hexagon 또는 octagon (자유 모양은 outline 또는 dxf)
 Share of the capacity kept free in percent	비워 두는 용량 비율(%)
 Share of the opening that frame and bars take, 0 to less than 1	프레임과 창살이 차지하는 개구부의 비율, 0 이상 1 미만
 Share of the wire's length from its start, 0 to 1	시작점부터의 전선 길이 비율, 0에서 1
@@ -1304,6 +1379,7 @@ Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or par
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	단자대를 표시합니다: 단자대 순서에 따른 단자(단, 점퍼 및 대상 포함), 레일 위의 블록 및 점퍼
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	페이지에서 전선이 교차하고 연결되는 방식과 항목을 이동할 때 연결을 다시 배선할지 여부를 표시하고 지정한 값을 변경합니다
 Shows one group of a view: the groups below it with their number of objects and the objects directly in it	보기의 한 그룹을 표시합니다: 그 아래의 그룹과 객체 수, 그리고 그룹에 직접 있는 객체
+Shows or changes how the NC data of the sheets is written as DXF and DWG: layers and their colours, limit diameter, circles of the threads and file name. Layer names may hold {face}, {diameter} and {thread}	판의 NC 데이터를 DXF와 DWG로 쓰는 방법을 표시하거나 변경합니다: 레이어와 색상, 한계 직경, 나사산의 원, 파일 이름. 레이어 이름에는 {face}, {diameter}, {thread}를 쓸 수 있습니다
 Shows or changes the machining strategy and which machine makes which face	가공 전략과 어떤 기계가 어떤 면을 가공하는지 표시하거나 변경합니다
 Shows or changes the rules of copper bars; lengths in mm	동바 규칙을 표시하거나 변경합니다. 길이는 mm
 Shows or changes the rules of the panel layout checks; values in mm (temperature in °C)	패널 레이아웃 검사 규칙을 표시하거나 변경합니다. 값은 mm(온도는 °C)
@@ -1406,6 +1482,7 @@ Take the light distribution away	배광 제거
 Take the year of weather away	기상 연도 제거
 Takes a piece of furniture out of its room	방에서 가구를 제거합니다
 Takes a task area out of its room	방에서 작업 영역을 제거합니다
+Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	심볼, 전선 또는 케이블 정의 선의 텍스트를 자동 위치와 설정으로 되돌립니다. 필드를 지정하지 않으면 심볼의 태그, 이름, 상호 참조 및 그래픽 텍스트의 위치만 되돌립니다
 Takes an escape route off its level	레벨에서 피난 경로를 제거합니다
 Takes an observer out of its room	방에서 관찰자를 제거합니다
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	외함 제조업체 컨피규레이터에서 구성한 외함(JSON)을 적용합니다: 시스템, 크기, 구성 요소, 부속품 및 컷아웃
@@ -1422,11 +1499,13 @@ Terminal designation to put it before; without it: at the end	그 앞에 둘 단
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	단자 명칭 또는 기호에 단이 있는 단자의 키 (3@2)
 Terminal designations in strip order, separated by commas	단자대 순서에 따른 단자 명칭(쉼표로 구분)
 Terminal order, levels, jumpers, spare terminals and accessories	단자 순서, 단, 점퍼, 예비 단자 및 부속품
+Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	list_text_fields가 표시하는 텍스트 필드 이름: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 또는 cable_definition
 Text height in mm (0: fitted to the page)	텍스트 높이(mm)(0: 페이지에 맞춤)
 Text height in mm (default 3.5)	텍스트 높이(mm, 기본값 3.5)
 Text in id, name or order number	ID, 이름 또는 주문 번호의 텍스트
 Text in the key or name	키 또는 이름의 텍스트
 Text in the line or a translation	줄 또는 번역의 텍스트
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	가장 큰 닫힌 외곽선이 컷아웃인 DXF 도면의 텍스트(선, 호, 폴리라인, 원, 도면 단위)
 Text of the file	파일의 텍스트
 Text to find; empty: fill	찾을 텍스트(비우면 채우기)
 Text when everything is released, e.g. AS BUILT	모두 릴리스된 경우의 텍스트(예: 준공)
@@ -1466,6 +1545,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The kind of the item, e.g. part, symbol or title_block	항목의 종류(예: part, symbol 또는 title_block)
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	라벨링 스키마 {}은(는) 마킹 내보내기에 선택되어 있습니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
 The length must not be negative	길이는 음수일 수 없습니다
+The lengths for one, two and three holding tabs must not fall	고정 탭 1개, 2개, 3개의 길이는 점점 작아질 수 없습니다
 The library items of the project with their IDs and content hashes	프로젝트의 라이브러리 항목과 해당 ID 및 내용 해시
 The line of a crossing is vertical or horizontal, not {}	교차의 선은 vertical 또는 horizontal입니다. {}은(는) 아닙니다
 The linked file, relative to the project folder or absolute	연결된 파일, 프로젝트 폴더 기준 상대 경로 또는 절대 경로
@@ -1477,8 +1557,8 @@ The name of a view definition must be snake_case: {}	보기 정의의 이름은 
 The name of that file	해당 파일의 이름
 The number of copies must be between 1 and 100	복사본 수는 1에서 100 사이여야 합니다
 The number of cores must be from 1 to 60	심선 수는 1에서 60 사이여야 합니다
+The number of the first rung of the ladder (default 1)	래더의 첫 번째 가로줄 번호(기본값 1)
 The ordered standards of the project that library items are looked up in, first match down to General	라이브러리 항목을 찾는 프로젝트의 순서 있는 표준. 첫 일치부터 General까지
-The page is released	페이지가 릴리스되었습니다
 The pages to move (names separated by commas)	이동할 페이지(이름을 쉼표로 구분)
 The plinth height must not be negative	받침대 높이는 음수일 수 없습니다
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다
@@ -1489,6 +1569,7 @@ The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	방 평면도에서 중심선의 점(x, z, mm), 시작점부터 출구까지; 없으면: 방 중앙에서 도어까지
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	전위가 극을 통과합니다(1에서 2, 3에서 4, N에서 N'): 그 뒤의 전선은 색상과 단면적을 이어받습니다. 지정하지 않으면 기능 템플릿을 따릅니다
 The program as Structured Text	구조화 텍스트로 작성한 프로그램
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	프로그램 형식의 템플릿: 설정 다음에 [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch], [footer]와 같은 행 구역이 오며 자리 표시자는 중괄호로 씁니다. 비우면 ISO 형식으로 시작합니다
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	보낼 프로젝트 폴더(또는 매니페스트) 또는 라이브러리 폴더; 기본값: 프로젝트의 마스터 라이브러리 (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	프로젝트에 검사 스키마 {}이(가) 없고 파일로도 읽을 수 없습니다: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
@@ -1502,6 +1583,8 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	보고서 스키마 {}은(는) {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
 The report {} has no column with device tags	보고서 {}에 장치 태그 열이 없습니다
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
+The rung numbers start with the page name (page 20: 2001)	가로줄 번호가 페이지 이름으로 시작합니다(페이지 20: 2001)
+The scanned or typed code	읽거나 입력한 코드
 The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	순서대로 된 세그먼트: 키 key(세그먼트 points는 항목의 연결점과 비교됨), 표시되는 이름 name(기본값: 해당 키의 제공된 세그먼트 이름), 새 번호의 간격 step(기본값 1)을 가진 객체
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	창문 유리에 오염이 남기는 주광의 비율, 0 초과 1 이하 (기본값 0.9)
@@ -1516,17 +1599,20 @@ The standard; empty takes the pin back	표준. 비우면 고정을 해제합니�
 The straight line of a crossing: vertical or horizontal (default vertical)	교차의 직선: vertical 또는 horizontal (기본 vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	심볼 {}은(는) 페이지 {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어느 표준에도 없게 됩니다
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	심볼 {}(표준 {})은(는) 프로그램과 함께 제공됩니다. 프로젝트로 복사하고(copy_symbol_to_project) 복사본을 변경한 다음 as = {}로 표준에 복사하십시오
+The text has no ladder rungs: give rungs	텍스트에 래더 가로줄이 없습니다: rungs를 지정하십시오
 The text height must be at least 0.5 mm	텍스트 높이는 0.5 mm 이상이어야 합니다
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	보기의 각 입력에 입력한 텍스트 (입력 이름별), 예: {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	모션 시간은 0.01에서 3600 s 사이여야 합니다
 The title block {} is used by the pages {}: after this change no standard of the project would have it	표제란 {}은(는) 페이지 {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어느 표준에도 없게 됩니다
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	모서리의 두 가지, 세로와 가로, 예: down left (기본: 해당 지점의 연결선에 따라, 없으면 down right)
+The two ends of the dimension have no distance in its direction	치수의 두 끝은 치수 방향으로 거리가 없습니다
 The value must be a number	값은 숫자여야 합니다
 The value of the input {} must be a text	입력 {}의 값은 텍스트여야 합니다
 The value of {} must be a text, a number or true/false	{}의 값은 텍스트, 숫자 또는 true/false여야 합니다
 The value; empty removes the project's value	값. 비워 두면 프로젝트의 값을 제거합니다
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	값은 원본 언어의 텍스트입니다: 사전이 번역하고 missing_words가 나열합니다(텍스트 속성만; 생략하면 재정의 시 표시가 유지됨)
 The view {} has no group {}	보기 {}에 그룹 {}이(가) 없습니다
+The walls of a room have doors and windows, no cutouts	방의 벽에는 문과 창문이 있고 컷아웃은 없습니다
 The width factor must be from 0.1 to 10	폭 계수는 0.1에서 10 사이여야 합니다
 The wire has no length	연결의 길이가 없습니다
 The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는 horizontal
@@ -1550,12 +1636,13 @@ Top edge in mm from the top of the title block area	위쪽 가장자리, 표제�
 Top edge in the coordinates of the face it is parallel to, mm	평행한 면의 좌표에서 위쪽 가장자리, mm
 Top edge on the face in mm	면에서의 위쪽 가장자리(mm)
 Top edge on the mounting plate in mm	장착 플레이트 위의 위쪽 가장자리(mm)
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	외함의 총 중량(kg): 외함 자체 부품(본체, 벽, 받침대)과 그 안에 장착된 기기, 레일, 덕트, 부스바, 액세서리. 무게가 없는 부품과 부품이 없는 요소는 0 kg으로 계산하고 나열합니다
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	외함의 총 중량(kg): 외함 자체 부품(본체, 벽, 받침대), 그 안에 장착된 기기, 레일, 덕트, 부스바, 액세서리, 외함의 동바와 그 안의 케이블. 합계에 빠진 것이 있으면 complete는 false입니다: 무게가 없는 부품, 부품이 없는 요소, 무게 또는 경로가 없는 케이블, 단일 전선. 모두 나열하거나 개수로 표시합니다
 Translated line	번역된 줄
 Turn about the origin in degrees, counter-clockwise	원점을 중심으로 한 회전 각도(도), 시계 반대 방향
 Turn about the vertical in degrees, clockwise on the plan	수직축을 기준으로 한 회전(도), 평면도에서 시계 방향
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	수직축 기준 회전 각도(도), 위에서 볼 때 시계 반대 방향(90: 전면이 오른쪽을 향함)
 Turn about the vertical in degrees: 0, 90, 180 or 270	수직축을 기준으로 한 회전(도): 0, 90, 180 또는 270
+Turn of a cutout about its middle in degrees, counter-clockwise	컷아웃 중심을 기준으로 한 회전 각도, 반시계 방향
 Two wires at a connection point share a twin ferrule	연결 지점의 두 전선이 이중 페룰 하나를 공유합니다
 Undoes the last change	마지막 변경을 실행 취소합니다
 Unit, e.g. A	단위(예: A)
@@ -1573,6 +1660,7 @@ Unknown bonding point: {}	알 수 없는 본딩 지점: {}
 Unknown bus system: {}	알 수 없는 버스 시스템: {}
 Unknown cable: {}	알 수 없는 케이블: {}
 Unknown check: {}	알 수 없는 검사: {}
+Unknown circle {}: both, core or nominal	알 수 없는 원 {}: both, core 또는 nominal
 Unknown class: {}	알 수 없는 클래스: {}
 Unknown column numbering: {}	알 수 없는 열 번호 매기기: {}
 Unknown connection end: {}	알 수 없는 연결 끝: {}
@@ -1591,6 +1679,7 @@ Unknown insulation: {}	알 수 없는 절연: {}
 Unknown jump style: {}	알 수 없는 점프 스타일: {}
 Unknown jumper kind: {}	알 수 없는 점퍼 종류: {}
 Unknown jumping wire: {}	알 수 없는 점프 전선: {}
+Unknown kind of dimension: {} (horizontal, vertical or aligned)	알 수 없는 치수 종류: {}(horizontal, vertical 또는 aligned)
 Unknown kind of library item: {} (one of {})	알 수 없는 라이브러리 항목 종류: {} ({} 중 하나)
 Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}
@@ -1615,8 +1704,10 @@ Unknown preset: {}	알 수 없는 사전 설정: {}
 Unknown program format {}	알 수 없는 프로그램 형식 {}
 Unknown prompt: {}	알 수 없는 지시문: {}
 Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
+Unknown rule {}: none, smaller or bigger	알 수 없는 규칙 {}: none, smaller 또는 bigger
 Unknown segment kind: {}	알 수 없는 구간 종류: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
+Unknown shape {}: rect, round, slot, hexagon or octagon	알 수 없는 모양 {}: rect, round, slot, hexagon 또는 octagon
 Unknown shield ends: {}	알 수 없는 차폐 끝: {}
 Unknown side of a rack: {} (front or rear)	알 수 없는 랙의 쪽: {}(front 또는 rear)
 Unknown side {} (socket or pin)	알 수 없는 측 {} (socket 또는 pin)
@@ -1626,6 +1717,8 @@ Unknown state: {}	알 수 없는 상태: {}
 Unknown station kind: {}	알 수 없는 스테이션 종류: {}
 Unknown table: {}	알 수 없는 표: {}
 Unknown termination: {}	알 수 없는 마감 방식: {}
+Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	알 수 없는 텍스트 필드: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 또는 cable_definition)
+Unknown units: {} (mm, in or fraction)	알 수 없는 단위: {}(mm, in 또는 fraction)
 Unknown value for per: {} (connection or wire)	per의 알 수 없는 값: {} (connection 또는 wire)
 Unknown vertical anchor: {}	알 수 없는 세로 앵커: {}
 Unknown way of opening: {}	알 수 없는 열림 방식: {}
@@ -1665,9 +1758,11 @@ Which line the position is on: top (first), middle or bottom (last)	위치가 �
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
 Width in mm	너비(mm)
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	밀링한 컷아웃의 조각을 판에 고정하는 탭의 너비(mm), 0: 없음
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	평소 폭에 대한 글자의 폭, 0.1 … 10(0.8: 좁은 글자, 기본값 1)
 Width of the path in mm (default 50)	경로 너비(mm, 기본값 50)
 Width of the route in mm, 500 to 2000 (default 1000)	경로 너비(mm), 500~2000 (기본값 1000)
+Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	행 눈금의 너비(mm, 2 ~ 20), null 또는 strip과 같으면 열 눈금과 같음
 Width, depth and height of a room are at least {} mm	방의 너비, 깊이, 높이는 최소 {} mm입니다
 Width, height and depth of an enclosure are at least {} mm	외함의 너비, 높이, 깊이는 최소 {} mm입니다
 Window: its id as list_lighting shows it	창문: list_lighting이 표시하는 ID
@@ -1695,6 +1790,7 @@ X of the point in mm from the left of the enclosure	외함 왼쪽부터 점의 X
 X position in mm	X 위치(mm)
 Y of the point in mm from the top of the enclosure	외함 위쪽부터 점의 Y(mm)
 Y position in mm (downwards)	Y 위치(mm, 아래쪽 방향)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\"은(는) 모서리가 아닙니다: 쉼표로 구분한 두 숫자, 예: 60,40
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment(==), function(=), installation(++), location(+), other(#), product(-) 또는 document(&)
@@ -1714,16 +1810,19 @@ foundation, ring or rod	foundation, ring 또는 rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted 또는 middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker 또는 other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (지붕 위 피뢰침 지지대) 또는 concrete_base (평지붕)
+horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical 또는 aligned(점 사이의 직선, 기본값)
 hose, tube or pipe	hose, tube 또는 pipe
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204(기계, 선도체 BK) 또는 iec60445(선도체 BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json(기본값), csv 또는 xlsx(Excel, path 필요)
 keepout (default), power, control, signal or fluid	keepout(기본값), power, control, signal 또는 fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal 또는 other
 left, center, right, top, middle or bottom	left, center, right, top, middle 또는 bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (해당 끝 쪽으로 나란히), fit (레일, 케이블 덕트, 부스바의 양쪽 끝을 가장 가까운 덕트 또는 가장자리까지), fit_left, fit_right, fit_top, fit_bottom (해당 끝만), length (모두 같은 길이, fit 및 length는 변경하지 않은 항목의 ID를 refused로 반환), rotate, rail 또는 pattern
 left, right, above or below in the symbol's own orientation, or auto	심볼 자체 방향 기준 left, right, above 또는 below, 또는 auto
 left, right, above or below on the page, or auto (default)	페이지 기준 left, right, above 또는 below, 또는 auto (기본값)
 limit must be at least 1 and offset at least 0	limit은 1 이상, offset은 0 이상이어야 합니다
 main (default), supplementary or functional	main(기본값), supplementary 또는 functional
+mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in(소수 인치) 또는 fraction(1/16까지의 분수 인치)
 mounted, problem or open	mounted, problem 또는 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 또는 accessory
 numbers or letters	numbers 또는 letters

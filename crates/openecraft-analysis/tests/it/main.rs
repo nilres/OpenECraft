@@ -28,6 +28,7 @@ mod incremental;
 mod index;
 mod installation;
 mod integration;
+mod line_drops;
 mod loads;
 mod marking;
 mod model_crate;

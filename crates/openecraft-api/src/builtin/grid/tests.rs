@@ -88,11 +88,11 @@ fn the_grid_commands_make_typed_steps_that_undo() {
 fn answers_of_the_wizard_that_are_no_finite_number_are_refused() {
     let mut s = demo_session();
     let before = s.project().unwrap().clone();
-    for (key, bad) in [("pv_kwp", json!(1e39)), ("heat_pump_kw", json!(-1e39)), ("reserve", json!(1e300))] {
+    for (key, bad, most) in [("pv_kwp", json!(1e39), ""), ("heat_pump_kw", json!(-1e39), ""), ("reserve", json!(1e300), " (at most 10000000)")] {
         let answers = json!({ "building": "single_family", "operator": "de-bs-netz", key: bad });
         for name in ["plan_meter_cabinet", "generate_meter_cabinet"] {
             let e = run(&mut s, name, json!({ "wizard": answers })).unwrap_err();
-            assert_eq!(e, format!("{key}: {bad} is too large"), "{name}");
+            assert_eq!(e, format!("{key}: {bad} is too large{most}"), "{name}");
         }
     }
     assert_eq!(s.project().unwrap(), &before);
@@ -129,4 +129,95 @@ fn a_generated_project_is_created_by_the_identity_as_in_the_editor() {
     let levels = Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
     with_levels(levels, || run(&mut s, "generate_meter_cabinet", json!({ "wizard": answers }))).unwrap();
     assert_eq!(s.project().unwrap().info.creator, "J. Doe");
+}
+
+/// A small generator of numbers, the same run after run.
+struct Dice(u64);
+
+impl Dice {
+    fn roll(&mut self, n: usize) -> usize {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        (self.0 % n.max(1) as u64) as usize
+    }
+
+    fn of<T: Clone>(&mut self, list: &[T]) -> Option<T> {
+        (!list.is_empty()).then(|| list[self.roll(list.len())].clone())
+    }
+
+    /// Arguments of `command` that name what is in the project.
+    fn args(&mut self, prj: &Project, command: &crate::Command) -> Value {
+        use crate::params::Kind;
+        let ids: Vec<u64> = prj.pages.iter().flat_map(|pg| pg.symbols.iter().map(|s| s.id).chain(pg.wires.iter().map(|w| w.id)).chain(pg.texts.iter().map(|t| t.id))).collect();
+        let tags: Vec<String> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| !s.tag.is_empty()).map(|s| s.tag.clone()).collect();
+        let pages: Vec<String> = prj.pages.iter().map(|pg| pg.full_name()).collect();
+        let mut out = serde_json::Map::new();
+        for p in &command.params {
+            if !p.required && self.roll(3) > 0 {
+                continue;
+            }
+            let name = p.name.to_string();
+            let value = match p.kind {
+                _ if p.values.is_some() => json!(self.of(&p.values.as_ref().unwrap().list())),
+                Kind::Str if name.contains("structure") || name == "function" || name == "location" => json!(["=A1", "+CAB1", "A1", "+NEW"][self.roll(4)]),
+                Kind::Str if name.contains("page") => json!(self.of(&pages)),
+                Kind::Str if self.roll(3) > 0 => json!(self.of(&tags)),
+                Kind::Str => json!(["X1", "New", "", "2", "red"][self.roll(5)]),
+                Kind::Int if name.contains("id") => json!(self.of(&ids)),
+                Kind::Int => json!(self.roll(5)),
+                Kind::Num => json!(self.roll(200)),
+                Kind::Bool => json!(self.roll(2) == 0),
+                Kind::Ids => json!([self.of(&ids), self.of(&ids)]),
+                Kind::Points => json!([[self.roll(300), self.roll(200)], [self.roll(300), self.roll(200)]]),
+                Kind::Object => json!({}),
+                Kind::List => json!([]),
+            };
+            out.insert(name, value);
+        }
+        Value::Object(out)
+    }
+}
+
+/// The fields of the files of two projects that differ.
+fn differing(a: &Project, b: &Project) -> Vec<String> {
+    let (a, b) = (serde_json::to_value(a).unwrap(), serde_json::to_value(b).unwrap());
+    let (a, b) = (a.as_object().unwrap(), b.as_object().unwrap());
+    let keys: std::collections::BTreeSet<&String> = a.keys().chain(b.keys()).collect();
+    keys.into_iter().filter(|k| a.get(*k) != b.get(*k)).cloned().collect()
+}
+
+/// Issue #2798: whatever commands ran before, the undo of the generated project gives the one before. The numbers are
+/// fixed, so a failure comes again; more of them found nothing either (1,980 projects).
+#[test]
+fn the_undo_of_a_generated_project_restores_what_random_commands_left() {
+    use openecraft_core::{engine::Origin, history::History};
+    let plugins = crate::builtin::testing::signing();
+    let wizard = json!({ "wizard": { "building": "two_family", "units": 2, "operator": "de-bs-netz" } });
+    let commands: Vec<&crate::Command> = plugins.commands().filter(|c| c.ctx.is_some() && c.name != "generate_meter_cabinet" && crate::builtin::effect(&c.name) == crate::Effect::Change).collect();
+    let mut compared = 0;
+    for seed in 1..=4u64 {
+        let mut dice = Dice(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15));
+        let mut prj = openecraft_core::sample::demo_project();
+        prj.normalize();
+        let (mut h, mut last) = (History::new(&prj), String::new());
+        for _ in 0..120 {
+            let c = commands[dice.roll(commands.len())];
+            let args = dice.args(&prj, c);
+            let steps = h.log().entries().len();
+            let ran = plugins.run_txn(c, &mut h, &mut prj, Origin::Cli, true, args.as_object().unwrap()).is_ok();
+            if !ran || h.log().entries().len() == steps {
+                continue;
+            }
+            last = format!("{last}\n{} {args}", c.name);
+            let (mut work, mut undo) = (prj.clone(), History::new(&prj));
+            if plugins.run_txn(plugins.command("generate_meter_cabinet").unwrap(), &mut undo, &mut work, Origin::Cli, true, wizard.as_object().unwrap()).is_err() {
+                continue;
+            }
+            assert_eq!(undo.undo(&mut work), None, "seed {seed}, after:{last}");
+            assert!(work == prj && crate::builtin::step_testing::ids(&work) == crate::builtin::step_testing::ids(&prj), "seed {seed}: {:?} differ after:{last}", differing(&prj, &work));
+            compared += 1;
+        }
+    }
+    assert!(compared > 15, "only {compared} projects were compared");
 }

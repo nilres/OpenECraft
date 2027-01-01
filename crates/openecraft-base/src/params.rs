@@ -297,23 +297,30 @@ impl Kind {
 }
 
 /// The first number in the parameter `name` with the value `v`, at any depth, that no field of the project can hold
-/// (`1e39` would become infinite, and a project with it could not be opened again), with the name it stands under.
-fn unheld<'a>(name: &'a str, v: &'a Value) -> Option<(&'a str, &'a Value)> {
+/// (`1e39` would become infinite, and a project with it could not be opened again), with the name it stands under,
+/// or beyond the limit of what has that name ([`crate::limits`]), given with it.
+fn unheld<'a>(name: &'a str, v: &'a Value) -> Option<(&'a str, &'a Value, Option<f64>)> {
     match v {
-        Value::Number(n) => n.as_f64().is_some_and(|n| !(n as f32).is_finite()).then_some((name, v)),
+        Value::Number(n) => {
+            let n = n.as_f64()?;
+            let most = crate::limits::exceeded(name, n);
+            (most.is_some() || !(n as f32).is_finite()).then_some((name, v, most))
+        }
         Value::Array(a) => a.iter().find_map(|v| unheld(name, v)),
         Value::Object(o) => o.iter().find_map(|(name, v)| unheld(name, v)),
         _ => None,
     }
 }
 
-/// The refusal of the number `value` under `name`, finite as JSON but too large to be kept (an infinite `f32`).
-fn too_large(name: &str, value: &Value) -> String {
-    crate::error_kind::coded(crate::error_kind::ErrorKind::OutOfRange, tr_fmt!("{}: {} is too large", name, value))
+/// The refusal of the number `value` under `name`, finite as JSON but too large to be kept (an infinite `f32`)
+/// or beyond the limit `most`.
+fn too_large(name: &str, value: &Value, most: Option<f64>) -> String {
+    let text = most.map_or_else(|| tr_fmt!("{}: {} is too large", name, value), |most| crate::limits::message(name, value, most));
+    crate::error_kind::coded(crate::error_kind::ErrorKind::OutOfRange, text)
 }
 
 /// Checks JSON arguments against the parameters: no unknown ones (`not_found`), all required ones,
-/// each of the declared type, value set and range, and no number too large to be kept. An optional parameter may be left out or null.
+/// each of the declared type, value set and range, and no number too large to be kept or beyond its limit ([`crate::limits`]). An optional parameter may be left out or null.
 pub fn check(params: &[Param], values: &Map<String, Value>) -> Result<(), String> {
     for name in values.keys() {
         if !params.iter().any(|p| p.name == name.as_str()) {
@@ -334,8 +341,9 @@ pub fn check(params: &[Param], values: &Map<String, Value>) -> Result<(), String
                 return Err(tr_fmt!("Parameter {} must be {} (got {})", p.name, p.kind.type_name(), type_name(v)));
             }
             Some(v) => {
-                if let Some((name, n)) = unheld(&p.name, v) {
-                    return Err(too_large(name, n));
+                let odd = unheld(&p.name, v).filter(|(_, _, most)| most.is_none() || p.maximum.is_none());
+                if let Some((name, n, None)) = odd {
+                    return Err(too_large(name, n, None));
                 }
                 if let (Some(allowed), Some(given)) = (&p.values, v.as_str()) {
                     if !allowed.contains(given) {
@@ -360,6 +368,9 @@ pub fn check(params: &[Param], values: &Map<String, Value>) -> Result<(), String
                             ),
                         ));
                     }
+                }
+                if let Some((name, n, most)) = odd {
+                    return Err(too_large(name, n, most));
                 }
             }
         }

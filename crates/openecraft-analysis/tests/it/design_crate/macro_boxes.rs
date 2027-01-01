@@ -21,7 +21,7 @@ fn setup() -> (Project, MacroLibrary) {
     let m = from_selection(&prj.pages[src], &sel, "Unit");
     let id = prj.new_id();
     prj.pages.push(openecraft_core::model::Page::new(id, "99", "Macro test", openecraft_core::model::PageKind::Schematic));
-    (prj, MacroLibrary { macros: vec![m] })
+    (prj, MacroLibrary { macros: vec![m], ..Default::default() })
 }
 
 #[test]
@@ -136,7 +136,7 @@ fn updates_keep_the_content_in_place() {
     let m = from_selection(&prj.pages[src], &[sym].into(), "Unit");
     let id = prj.new_id();
     prj.pages.push(openecraft_core::model::Page::new(id, "99", "Macro test", openecraft_core::model::PageKind::Schematic));
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     let pi = prj.pages.len() - 1;
     place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     let before = prj.pages[pi].symbols[0].pos;
@@ -193,7 +193,7 @@ fn automatic_connections_of_a_macro_belong_to_its_box() {
 #[test]
 fn boxes_with_automatic_connections_are_updated_and_saved_with_their_wires() {
     let (mut prj, m) = wireless();
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     // The library moves the left facing pin: the old wire goes, the new one is the box's.
     let mut moved = m.clone();
@@ -241,6 +241,57 @@ fn a_cable_core_follows_the_symbols_of_an_updated_box() {
     assert_eq!(prj.cable(&tag).unwrap().core_row(&core).unwrap().connection, Some(ConnectionKey::new((new, 0), (other, 1))));
 }
 
+/// Regression: the devices of a box keep their ids and the properties set for them when the tags of the macro are free, and
+/// what names them by id (loops, groups, a cable core, a terminal strip) still names them.
+#[test]
+fn the_devices_of_an_updated_box_keep_their_ids_and_what_names_them() {
+    use openecraft_core::model::connection::ConnectionKey;
+    use openecraft_core::model::{electrofluid, process, Cable, SymbolInst, TextItem};
+    use openecraft_core::properties::{set, Object};
+    let mut prj = Project { next_id: 1000, ..Default::default() };
+    let sym = |id: u64, sym: &str, tag: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, 20.0), ..Default::default() };
+    prj.pages[0].symbols = vec![sym(900, "coil", "-K1", 20.0), sym(901, "coil", "-K2", 60.0), sym(902, "terminal", "-X1", 100.0), sym(903, "coil", "-K9", 200.0)];
+    let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900, 901, 902]), "Unit");
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
+    let ids = place(&mut prj, 0, &m, &BTreeMap::new(), p(20.0, 100.0)).unwrap();
+    ops::delete(&mut prj.pages[0], &BTreeSet::from([900, 901, 902]));
+    prj.sync_device_ids();
+    let tags: Vec<String> = prj.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)).map(|s| s.tag.clone()).collect();
+    let [first, second, strip] = &tags[..] else { panic!("{tags:?}") };
+    assert!(tags.iter().all(|t| !["-K1", "-K2"].contains(&t.as_str())), "{tags:?}");
+    set(&mut prj, &Object::Device(first.clone()), "device.rated_power", "5.5 kW").unwrap();
+    set(&mut prj, &Object::Device(second.clone()), "device.material_owner", first).unwrap();
+    set(&mut prj, &Object::Device(strip.clone()), "device.material_owner", second).unwrap();
+    prj.pct_loops.push(process::PctLoop { name: "101".into(), devices: vec![first.as_str().into(), strip.as_str().into()], ..Default::default() });
+    prj.fluid.groups.push(electrofluid::DeviceGroup { tag: "-QM1".into(), members: vec![second.as_str().into()], ..Default::default() });
+    let symbol = |prj: &Project, tag: &str| prj.pages[0].symbols.iter().find(|s| s.tag == tag).unwrap().id;
+    let row = prj.new_id();
+    let mut cable = Cable { id: 2000, tag: "-W1".into(), cores: "1".into(), ..Default::default() };
+    cable.core_row_mut("1", || row).unwrap().connection = Some(ConnectionKey::new((symbol(&prj, second), 0), (symbol(&prj, strip), 0)));
+    prj.cables.push(cable);
+    prj.sync_device_ids();
+    prj.format = prj.file_format();
+    let stored = |prj: &Project| serde_json::from_str::<serde_json::Value>(&prj.to_json()).unwrap();
+    let before = prj.clone();
+    m.clip.texts.push(TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
+    lib.upsert(m);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    for tag in &tags {
+        assert_eq!((prj.device_id(tag), prj.pages[0].symbols.iter().filter(|s| s.tag == *tag).count()), (before.device_id(tag), 1), "{tag}");
+        for key in ["device.rated_power", "device.material_owner"] {
+            assert_eq!(prj.device_own(tag, key), before.device_own(tag, key), "{tag} {key}");
+        }
+        assert_eq!(prj.pages[0].symbols.iter().find(|s| s.tag == *tag).unwrap().device.0, prj.device_id(tag).unwrap());
+    }
+    assert!(prj.side_refs_agree() && prj.device_tables_agree() && prj.device_ids_current());
+    for table in ["pct_loops", "fluid", "property_rows"] {
+        assert_eq!(stored(&prj)[table], stored(&before)[table], "{table}");
+    }
+    assert_eq!(prj.cable("-W1").unwrap().core_row("1").unwrap().connection, Some(ConnectionKey::new((symbol(&prj, second), 0), (symbol(&prj, strip), 0))));
+    let read = Project::from_json(&prj.to_json()).unwrap();
+    assert!(read.names == prj.names && read.property_rows == prj.property_rows && read.side_refs_agree());
+}
+
 /// Regression: an update keeps the device of a box together and uses up no number (roadmap 2.31).
 #[test]
 fn an_updated_box_keeps_its_device_and_the_numbers() {
@@ -249,7 +300,7 @@ fn an_updated_box_keeps_its_device_and_the_numbers() {
     let coil = |id: u64, at| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: at, ..Default::default() };
     prj.pages[0].symbols.push(coil(900, p(20.0, 20.0)));
     let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900]), "Relay");
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     assert_eq!(prj.next_tag("", "K"), "-K3");
     let origin = m.clip.symbols[0].pos;
@@ -272,7 +323,7 @@ fn an_updated_box_with_device_data_leaves_no_device_behind() {
     prj.devices.insert("-K1".into(), DeviceData { description: "Relay".into(), ..Default::default() });
     let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900]), "Relay");
     m.clip.include_project_data(&prj);
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     prj.devices.get_mut("-K2").unwrap().description = "Mine".into();
     m.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
@@ -345,7 +396,7 @@ fn a_box_of_a_further_representation_type_is_saved_back_to_that_type() {
 fn the_box_of_a_generated_page_is_left_to_the_generator() {
     let mut prj = demo_project();
     let mut m = openecraft_core::macros::from_page(&prj.pages[1], "Motor page");
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     prj.configuration.rules.push(openecraft_core::config::Rule { macro_name: m.name.clone(), ..Default::default() });
     openecraft_core::config::generate(&mut prj, &lib).unwrap();
     let pi = prj.pages.len() - 1;

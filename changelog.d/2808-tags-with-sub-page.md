@@ -1,0 +1,1 @@
+- **Tags that begin with a sub-page:** devices numbered with the page first on a page like 2.1 (`-2.12F`) are recognised by later numbering runs and keep their letters when they are copied (#2808).

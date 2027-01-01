@@ -1,0 +1,1 @@
+- **Negative prices and lengths in tables:** a negative price of a part or length of a cable is refused with a message instead of being stored and shown empty (#2806).

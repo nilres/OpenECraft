@@ -1,0 +1,1 @@
+- **Closed project folders are free at once:** when a project folder was closed at the moment the editor started another program such as `git`, its lock could stay taken for an instant. A repair could then be refused because another program had the project open.

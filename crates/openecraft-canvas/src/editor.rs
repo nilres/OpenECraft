@@ -42,6 +42,7 @@ use std::sync::{Arc, Mutex};
 mod preview;
 mod views;
 mod dynamic_input;
+mod mounting;
 mod text_frame;
 mod text_mode;
 pub use text_frame::TextFrame;
@@ -63,6 +64,8 @@ pub enum Tool {
     /// Smooth curve through the clicked points.
     Spline,
     Dimension(DimKind),
+    /// Distances between more points, each from the one before in one line, or from the first (`baseline`).
+    DimensionChain { baseline: bool },
     /// Connection definition point on a wire.
     ConnDef,
     /// Cable definition line across wires.
@@ -96,7 +99,8 @@ impl Tool {
     fn points(&self) -> Option<usize> {
         match self {
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse | Tool::CableDef | Tool::DeviceBox | Tool::StructureBox => Some(2),
-            Tool::Arc | Tool::Sector | Tool::Dimension(_) => Some(3),
+            Tool::Dimension(DimKind::Angle) => Some(4),
+            Tool::Arc | Tool::Sector | Tool::Dimension(_) | Tool::DimensionChain { .. } => Some(3),
             _ => None,
         }
     }
@@ -126,13 +130,13 @@ fn direction(c: P, q: P) -> f32 {
 }
 
 /// Text that can be dragged on its own: the tag block, a placed property, a connection point
-/// designation, the interruption texts or the contact image of a symbol, or a placed label or a
-/// cable core text of a wire ([`text_fields::FieldKey`]).
+/// designation, the interruption texts or the contact image of a symbol, the texts of a cable
+/// definition line, or a placed label or a cable core text of a wire ([`text_fields::FieldKey`]).
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct PropHandle(u64, FieldKey);
 
 impl PropHandle {
-    /// The symbol or wire the text belongs to.
+    /// The symbol, wire or cable definition line the text belongs to.
     fn id(self) -> u64 {
         self.0
     }
@@ -877,6 +881,29 @@ pub struct Editor {
     /// plan when the drag began (the page is laid out anew with every change) and
     /// where it was grabbed: from its middle to the pointer, in the plant.
     plan_drag: Option<(openecraft_core::installation::PlanHit, render::installation_plan::Map, [f32; 2])>,
+    /// The view dragged on a mounting layout page: the ID of the page, its number, and where it was grabbed, from
+    /// its middle to the pointer.
+    view_drag: Option<(u64, usize, P)>,
+    /// The view clicked on a mounting layout page, whose settings the Properties pane shows: the ID of the page, its number.
+    pub view_selected: Option<(u64, usize)>,
+    /// What Ctrl selected before it on that page: other views, or other dimensions with the numbers of their views.
+    view_more: Vec<(usize, Option<DimRef>)>,
+    /// The view selected gets dimensions: the points of the face taken for the next one.
+    view_measure: Option<Vec<[f32; 2]>>,
+    /// The dimension of the view selected whose line is dragged.
+    view_dim_drag: Option<DimRef>,
+    /// The end of the dimension selected that is dragged: its number, and whether the second end.
+    view_dim_end: Option<(usize, bool)>,
+    /// The dimension selected of the view selected.
+    pub view_dim_selected: Option<DimRef>,
+    /// What a point of a view snaps to now.
+    view_snap: Option<(P, SnapKind)>,
+    /// The lines a view dragged is in line with.
+    view_guides: Vec<crate::align::Guide>,
+    /// A region of the view selected is drawn: for a detail of its own (else for the view itself), and its first corner.
+    view_region: Option<(bool, Option<[f32; 2]>)>,
+    /// The legend of a mounting layout page dragged: from its corner to the pointer.
+    legend_drag: Option<P>,
     /// What was clicked on an installation plan page: it stays marked.
     plan_selected: Option<openecraft_core::installation::PlanHit>,
     /// What is marked on the plan page this frame: its points on the page, the
@@ -1132,6 +1159,17 @@ impl Default for Editor {
             pts: Vec::new(),
             drag: Drag::None,
             plan_drag: None,
+            view_drag: None,
+            view_selected: None,
+            view_more: Vec::new(),
+            view_measure: None,
+            view_dim_drag: None,
+            view_dim_end: None,
+            view_dim_selected: None,
+            view_snap: None,
+            view_guides: Vec::new(),
+            view_region: None,
+            legend_drag: None,
             plan_selected: None,
             plan_marks: Vec::new(),
             canvas_size: vec2(800.0, 600.0),
@@ -1422,6 +1460,10 @@ impl Editor {
             Tool::Sector => tr("Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
             Tool::Spline => tr_fmt!("Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish", self.key(finish)),
+            Tool::DimensionChain { .. } if self.pts.len() >= 3 => tr("Click the next point of the chain · Esc or right click ends the chain").to_string(),
+            Tool::DimensionChain { .. } => tr("Click the first two points, then the position of the dimension line; each further point continues the chain").to_string(),
+            Tool::Dimension(DimKind::Radius | DimKind::Diameter) => tr("Click the centre, a point on the circle, then the position of the text · Esc or right click to finish").to_string(),
+            Tool::Dimension(DimKind::Angle) => tr("Click the corner, a point on each leg, then the position of the arc · Esc or right click to finish").to_string(),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
             Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
@@ -1630,7 +1672,7 @@ impl Editor {
     /// The grips of the single selected item that can be dragged: none for several
     /// selected items or on a page that cannot be changed.
     fn selected_grips(&self, prj: &Project, page_i: usize) -> (u64, Vec<(Grip, P)>) {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = self.may_edit(prj, page_i);
         match (self.tool == Tool::Select && editable && self.selection.len() == 1).then(|| *self.selection.iter().next().unwrap()) {
             Some(id) => (id, grips::grips(prj, page_i, id)),
             None => (0, Vec::new()),
@@ -1647,7 +1689,7 @@ impl Editor {
     /// The turning handle of the single selected item that can be turned (screen): the
     /// point it grows from on the item, the handle, and the middle it turns about.
     fn turn_handle(&self, prj: &Project, page_i: usize, rect: Rect) -> Option<(Pos2, Pos2, P)> {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = self.may_edit(prj, page_i);
         if self.tool != Tool::Select || !editable || self.selection.len() != 1 {
             return None;
         }
@@ -1834,6 +1876,17 @@ impl Editor {
         self.hit_with(prj, page_i, q, prj.pages[page_i].graphics_ready())
     }
 
+    /// Whether the page can be changed with the tool: a mounting layout page takes texts and graphics only.
+    fn may_edit(&self, prj: &Project, page_i: usize) -> bool {
+        let page = &prj.pages[page_i];
+        let draws = match self.tool {
+            Tool::Select | Tool::Text | Tool::Dimension(_) | Tool::DimensionChain { .. } => true,
+            Tool::Insert => self.insert_macro.is_none() && self.insert.as_ref().is_some_and(Clip::only_graphics),
+            _ => self.tool.shape_kind().is_some(),
+        };
+        !self.read_only && (prj.page_editable(page) || (page.takes_graphics() && draws && !self.text_mode))
+    }
+
     /// [`Self::hit`] for a user action (click, right click, drag start, simulation click): shapes,
     /// dimensions and images are always hit (their fields load).
     pub fn hit_for_action(&self, prj: &Project, page_i: usize, q: P) -> Option<u64> {
@@ -1890,7 +1943,7 @@ impl Editor {
                 return Some(w.id);
             }
         }
-        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol) {
+        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol || device_boxes::outline_hit(&c.shield_outline(), q, tol)) {
             return Some(c.id);
         }
         if let Some((_, id)) = graphic {
@@ -1946,8 +1999,8 @@ impl Editor {
         self.wire_labels.iter().rev().find(|l| graphics::shown(prj, &l.layer, false) && !graphics::locked(prj, &l.layer) && in_corners(&l.corners(), q, tol))
     }
 
-    /// A text of a wire under `q`, or the tag block, a placed property or another text of a
-    /// selected symbol, unless its layer is hidden or locked.
+    /// A text of a wire under `q`, the texts of a selected cable definition line, or the tag block, a
+    /// placed property or another text of a selected symbol, unless its layer is hidden or locked.
     fn prop_hit(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<PropHandle> {
         let page = &prj.pages[page_i];
         if let Some((id, which, _)) = self.core_label_hits.iter().find(|(_,_,r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) {
@@ -1955,6 +2008,9 @@ impl Editor {
         }
         if let Some(l) = self.wire_label_at(prj, q) {
             return Some(PropHandle(l.wire, FieldKey::Label(l.index)));
+        }
+        if let Some(c) = page.cable_defs.iter().find(|c| self.selection.contains(&c.id) && render::cable_def_text_bounds(prj, page, c).iter().any(|r| r.expand(0.3).contains(q))) {
+            return Some(PropHandle(c.id, FieldKey::CableDef));
         }
         for s in page.symbols.iter().filter(|s| self.selection.contains(&s.id)) {
             let def = prj.symbol(&s.sym);
@@ -2129,7 +2185,9 @@ impl Editor {
         let pointer_tools = !navigating || !matches!(self.drag, Drag::None);
 
         let locked = prj.pages[page_i].locked;
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        // A mounting layout page takes no symbols and parts.
+        let dropped = resp.dnd_hover_payload::<PlacePayload>().is_some() || resp.dnd_hover_payload::<PartDrag>().is_some();
+        let editable = self.may_edit(prj, page_i) && (prj.page_editable(&prj.pages[page_i]) || !dropped);
         if !editable && matches!(self.drag, Drag::Row { .. }) {
             self.drag = Drag::None;
         }
@@ -2169,6 +2227,7 @@ impl Editor {
         let world = key_at.or(mouse_at);
         if pointer_tools {
             self.plan_page(ui, &resp, rect, prj, an, page_i, mouse_at, &mut out);
+            self.placed_views(ui, &resp, rect, prj, page_i, mouse_at);
         }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
@@ -2295,6 +2354,8 @@ impl Editor {
             // The fingers navigate.
         } else if self.tool.is_review() {
             self.review_mouse(&resp, world, &mut out);
+        } else if self.view_measure.is_some() || self.view_region.is_some() {
+            // The points go to the view of the mounting layout.
         } else if editable && self.text_mode {
             self.text_mouse(ui, &resp, prj, an, idx, page_i, rect, world, &mut out);
         } else if editable {
@@ -2339,7 +2400,7 @@ impl Editor {
         let page_rect = Rect::from_min_max(self.w2s(rect, p(0.0, 0.0)), self.w2s(rect, p(self.frame.width(), self.frame.height())));
         painter.rect_filled(page_rect.translate(vec2(3.0, 3.0)), 0.0, Color32::from_black_alpha(60));
         painter.rect_filled(page_rect, 0.0, pal.paper);
-        if self.show_grid && editable {
+        if self.show_grid && editable && prj.page_editable(&prj.pages[page_i]) {
             self.draw_grid(&painter, page_rect, &pal);
         }
 
@@ -2561,7 +2622,7 @@ impl Editor {
                 }
             }
         }
-        // Handles of the movable texts of a single selected symbol or wire.
+        // Handles of the movable texts of a single selected symbol, wire or cable definition line.
         if self.tool == Tool::Select && !self.text_mode && self.selection.len() == 1 && editable {
             let page = &seen.pages[page_i];
             let mut boxes: Vec<R> = Vec::new();
@@ -2584,6 +2645,9 @@ impl Editor {
             if let Some(w) = page.wires.iter().find(|w| self.selection.contains(&w.id)) {
                 boxes.extend(self.core_label_hits.iter().filter(|(id,_,_)| *id == w.id).map(|(_,_,r)| *r));
                 boxes.extend(self.wire_labels.iter().filter(|l| l.wire == w.id && layer_usable(seen, &l.layer)).map(render::PlacedWireLabel::bounds));
+            }
+            if let Some(c) = page.cable_defs.iter().find(|c| self.selection.contains(&c.id)) {
+                boxes.extend(render::cable_def_text_field(seen, page, c).map(|f| f.1));
             }
             for r in boxes {
                 let sr = Rect::from_min_max(self.w2s(rect, r.min), self.w2s(rect, r.max)).expand(1.0);
@@ -2622,13 +2686,23 @@ impl Editor {
             let sr = Rect::from_min_max(self.w2s(rect, label.bounds.min), self.w2s(rect, label.bounds.max)).expand(2.);
             painter.rect_stroke(sr, 0., Stroke::new(1., if label.conflict { pal.error } else { pal.ghost }), egui::StrokeKind::Outside);
         }
-        if !editable {
-            let msg = if locked {
+        let mounting = editable && self.tool == Tool::Select && matches!(prj.pages[page_i].kind, PageKind::Mounting(_));
+        if !editable || mounting {
+            let cover = prj.built_in_cover_hint(&prj.pages[page_i]).filter(|_| !self.read_only);
+            let msg = if mounting && self.view_region.is_some() {
+                tr("Drag a rectangle over the view, Esc cancels")
+            } else if mounting && self.view_measure.is_some() {
+                tr("Drag from one point to the other or click both, then click where the line goes; Esc ends")
+            } else if mounting {
+                tr("Mounting layout – drag a view to move those of its enclosure, with Shift this one alone, with Alt without snapping; click a view or a dimension for its settings in the Properties pane")
+            } else if locked {
                 tr("Released page – unlock it in Project data › Revisions to change it")
             } else if self.read_only && !self.read_only_reason.is_empty() {
                 self.read_only_reason.as_str()
             } else if matches!(prj.pages[page_i].kind, PageKind::InstallationPlan(_)) && !self.read_only {
                 tr("Installation plan – drag devices, doors and walls to move them in the layout; what the page shows is set in the page properties")
+            } else if let Some(hint) = &cover {
+                hint
             } else {
                 tr("Generated page – edit via page properties")
             };
@@ -2643,8 +2717,8 @@ impl Editor {
         // Status line
         self.status = match world {
             Some(w) => {
-                let mut s = match self.frame.rung(&prj.pages[page_i].name, w) {
-                    Some(rung) => tr_fmt!("Rung {}", rung),
+                let mut s = match openecraft_core::frame::rung_at(prj, &self.frame, page_i, &prj.pages[page_i].name, w) {
+                    Some((rung, _)) => tr_fmt!("Rung {}", rung),
                     None => tr_fmt!("Column {}  Row {}", self.frame.column_label(self.frame.column_index(w), openecraft_core::frame::column_offset(prj, page_i, self.frame.column_numbering)), self.frame.row_of(w)),
                 };
                 if let Some(id) = pointer_hit {
@@ -2767,13 +2841,23 @@ impl Editor {
             }
             Tool::Dimension(kind) => match self.pts.as_slice() {
                 [a] => g.line(*a, sn, render::SYMBOL_W * 0.7, Ink::Ghost, true),
-                [a, b] => {
-                    let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
-                    let mut dm = Dimension { kind, a: *a, b: *b, scale, unit: unit.into(), decimals, ..Default::default() };
-                    dm.offset = graphics::dim_offset_through(&dm, sn);
-                    render::draw_dimension(g, &dm, Ink::Ghost);
+                [a, b] if kind == DimKind::Angle => {
+                    g.line(*a, *b, render::SYMBOL_W * 0.7, Ink::Ghost, true);
+                    g.line(*a, sn, render::SYMBOL_W * 0.7, Ink::Ghost, true);
                 }
-                _ => {}
+                [_, ..] => render::draw_dimension(g, &dimension_through(prj, page_i, kind, &self.pts, sn), Ink::Ghost),
+                [] => {}
+            },
+            Tool::DimensionChain { baseline } => match self.pts.as_slice() {
+                [] => {}
+                [a] => g.line(*a, sn, render::SYMBOL_W * 0.7, Ink::Ghost, true),
+                _ => {
+                    let mut pts = self.pts.clone();
+                    pts.push(sn);
+                    if let Some(dm) = chain_end(prj, page_i, baseline, &pts) {
+                        render::draw_dimension(g, &dm, Ink::Ghost);
+                    }
+                }
             },
             Tool::CableDef => {
                 if let Some(&a) = self.pts.first() {
@@ -2928,6 +3012,18 @@ impl Editor {
     /// around the symbol of a device, a bar along a window or wall, a door along all
     /// that is drawn of it.
     fn paint_plan_marks(&self, painter: &Painter, rect: Rect, pal: &Palette) {
+        for guide in &self.view_guides {
+            let line = guide.line.map(|q| self.w2s(rect, q));
+            let stroke = Stroke::new(1.0, crate::style::snap());
+            if guide.middle {
+                painter.extend(EShape::dashed_line(&line, stroke, 6.0, 4.0));
+            } else {
+                painter.line_segment(line, stroke);
+            }
+        }
+        if let Some((at, kind)) = self.view_snap {
+            snap_marker(painter, self.w2s(rect, at), kind);
+        }
         for (marks, radius, strong) in &self.plan_marks {
             let ink = if *strong { pal.selected } else { pal.selected.gamma_multiply(0.55) };
             match marks.as_slice() {
@@ -2944,7 +3040,7 @@ impl Editor {
     }
 
     fn keyboard(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
-        let editable = prj.pages[page_i].is_editable() && !self.read_only;
+        let editable = self.may_edit(prj, page_i);
         // The arrow keys step by the increment (the grid size unless one is chosen).
         let g = self.coords.increment(self.grid);
         let sc = &self.shortcuts;
@@ -3001,6 +3097,9 @@ impl Editor {
                 ui.ctx().copy_text(text.clone());
                 self.copied(clip, text, prj.pages[page_i].id);
             }
+        }
+        if del && self.selection.is_empty() && !prj.pages[page_i].locked && !self.read_only && self.delete_of_views(prj, page_i) {
+            return;
         }
         if !editable {
             return;
@@ -3134,7 +3233,7 @@ impl Editor {
         }
         self.key_cursor.at = Some((page, at));
         if enter {
-            let editable = prj.pages[page_i].is_editable() && !self.read_only;
+            let editable = self.may_edit(prj, page_i);
             let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline);
             if ends && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
                 self.finish_shape(prj, page_i, out);
@@ -3230,13 +3329,25 @@ impl Editor {
         match self.tool.clone() {
             Tool::Dimension(kind) => {
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
-                let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
-                let mut dm = Dimension { kind, a: pts[0], b: pts[1], layer, scale, unit: unit.into(), decimals, ..Default::default() };
-                dm.offset = graphics::dim_offset_through(&dm, pts[2]);
+                let mut dm = Dimension { layer, ..dimension_through(prj, page_i, kind, &pts, pts[pts.len() - 1]) };
                 if graphics::dim_length(&dm).abs() > 0.01 {
                     dm.id = prj.new_id();
                     prj.pages[page_i].graphics_mut().dimensions_mut().push(dm);
                 }
+            }
+            Tool::DimensionChain { baseline } => {
+                let mut pts = pts;
+                let dm = chain_end(prj, page_i, baseline, &pts).filter(|dm| graphics::dim_length(dm).abs() > 0.01);
+                if let Some(dm) = dm {
+                    let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
+                    let id = prj.new_id();
+                    prj.pages[page_i].graphics_mut().dimensions_mut().push(Dimension { id, layer, ..dm });
+                } else {
+                    // A point with no distance from the one before: the chain waits for another.
+                    pts.pop();
+                }
+                // The next click goes on from here.
+                self.pts = pts;
             }
             Tool::StructureBox => {
                 let r = R::from_points(pts[0], pts[1]);
@@ -3373,7 +3484,7 @@ impl Editor {
             (ctx.last_strip, ctx.last_plug) = (Some(tag.clone()), Some(tag.clone()));
         }
         let mut s = ops::new_symbol(prj, page_i, &ctx, &def, inst.pos, inst.rot, inst.mirror);
-        if let (Some(tag), true) = (&self.place_tag, def.func.has_tag()) {
+        if let (Some(tag), true) = (&self.place_tag, def.func.has_tag() && !s.is_shield_point()) {
             if def.func == Func::Connection && s.tag != *tag {
                 s.pins = vec![device_boxes::next_designation(prj, tag)];
             }
@@ -3978,7 +4089,7 @@ impl Editor {
                 let lines = snap_lines::SnapLines::without(prj, page, self.grid, &points);
                 let known = Some(known(self.state_now, prj, page_i));
                 self.drag = Drag::Move { page: page.id, known, start: ow, applied: p(0.0, 0.0), moving, items, points, lines, preview: None, else_wrote: false };
-            } else if self.plan_drag.is_none() {
+            } else if self.plan_drag.is_none() && self.view_drag.is_none() && self.legend_drag.is_none() && self.view_dim_drag.is_none() && self.view_measure.is_none() && self.view_region.is_none() {
                 self.drag = Drag::Box { start: origin };
             }
         }
@@ -4008,6 +4119,11 @@ impl Editor {
                     // Dropped where it was, a text of the graphics is not user defined.
                     self.text_seen.extend(moving.iter().filter(|(h, _)| matches!(h.1, FieldKey::Symbol(_))).map(|(h, _)| h.0));
                     self.reattach_labels(prj, page_i, &moving);
+                }
+                Drag::Grip { grab, last: Some(_) } if prj.pages[page_i].cable_defs.iter().any(|c| c.id == grab.id) => {
+                    if let Some(plan) = grips::finish(prj.write(), page_i, &grab) {
+                        out.message = Some(plan.summary());
+                    }
                 }
                 Drag::Prop { .. } | Drag::FieldTurn { .. } | Drag::FieldWidth { .. } | Drag::Grip { .. } | Drag::Turn { .. } | Drag::Bend { .. } | Drag::Row { .. } | Drag::None => {}
             }
@@ -4222,6 +4338,22 @@ pub fn take_keys(ui: &egui::Ui, resp: &egui::Response) {
     }
 }
 
+
+/// The last distance of a chain: of its first two points, the place of its line and the points after that.
+fn chain_end(prj: &Project, page_i: usize, baseline: bool, pts: &[P]) -> Option<Dimension> {
+    let [a, b, place, rest @ ..] = pts else { return None };
+    let first = dimension_through(prj, page_i, graphics::dim_kind_at(*a, *b, *place), &[*a, *b], *place);
+    let all: Vec<P> = [*a, *b].into_iter().chain(rest.iter().copied()).collect();
+    graphics::dim_chain(&first, &all, baseline.then(|| openecraft_core::settings::dimension_spacing(prj, graphics::BASELINE_SPACING))).pop()
+}
+
+/// The dimension of the points clicked on a page whose line, text or arc goes through `place`.
+fn dimension_through(prj: &Project, page_i: usize, kind: DimKind, pts: &[P], place: P) -> Dimension {
+    let leg = if kind == DimKind::Angle { pts[2] - pts[0] } else { P::default() };
+    let mut dm = Dimension { kind, a: pts[0], b: pts[1], leg, ..openecraft_core::us::new_dimension(prj, graphics::page_scale(&prj.pages[page_i])) };
+    dm.offset = graphics::dim_offset_through(&dm, place);
+    dm
+}
 
 #[cfg(test)]
 mod tests;

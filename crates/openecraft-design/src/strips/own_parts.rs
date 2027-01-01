@@ -5,7 +5,7 @@
 
 use super::{base_of, own_part, terminal_blocks, terminals, uses, Element, ElementKind};
 use crate::model::Project;
-use crate::parts::{self, FnKind, PartRole, PartsDb};
+use crate::parts::{self, PartRole, PartsDb};
 use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
 
@@ -87,10 +87,7 @@ fn checked(prj: &Project, db: &PartsDb, strip: &str, number: &str) -> Result<Str
     let number = openecraft_model::variant_rules::by_rule(prj, Some(db), strip, number)?;
     let part = parts::find_part(prj, Some(db), &number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
     parts::refuse_list(&part)?;
-    // A part without function templates may be a terminal: many imported ones have none.
-    if part.accessory || (!part.functions.is_empty() && !part.functions.iter().any(|f| f.kind == FnKind::Terminal)) {
-        return Err(tr_fmt!("{} is not a terminal part", number));
-    }
+    parts::refuse_no_terminal(prj, &part)?;
     Ok(number)
 }
 

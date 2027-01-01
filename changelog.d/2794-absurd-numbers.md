@@ -1,0 +1,1 @@
+- **Absurd numbers are refused:** a count of four billion, an enclosure of 1,000 km or an item at y = 1e30 is refused with a message that names the value and the most a project takes, in commands and in the fields of the editor, instead of hanging the program or filling the memory. A project that holds such a number already still opens, and the number can be corrected (#2794).

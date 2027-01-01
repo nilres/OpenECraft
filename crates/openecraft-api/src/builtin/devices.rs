@@ -13,6 +13,7 @@ use openecraft_core::numbering::{self, DeviceNumbering};
 use openecraft_core::ops;
 use openecraft_core::panel;
 use openecraft_core::parts::{self, PartsDb};
+use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -193,6 +194,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("function", Kind::Int, tr_const!("Number of the function (list_part_functions)")),
             optional("symbol", Kind::Str, tr_const!("Key of a built-in symbol, of a symbol of the project or of a symbol variant of the part, with as many connection points as the function; empty: the built-in symbol of its kind")),
             optional("default", Kind::Bool, tr_const!("The part is placed with this function; false takes the mark away")),
+            optional("sizes", Kind::Str, tr_const!("Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons")),
         ],
         run: set_part_function,
     },
@@ -325,6 +327,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("letters", Kind::Str, tr_const!("Only these identifying letters (separated by commas, e.g. K,Q)")),
             optional("terminals", Kind::Bool, tr_const!("Also renumber terminal strips, plugs and PLC cards")),
             optional("rows", Kind::Bool, tr_const!("Row by row (left to right, then down) instead of column by column (top to bottom, then right)")),
+            optional("devices", Kind::Str, tr_const!("Only these devices (tags separated by commas)")),
+            optional("structure", Kind::Str, tr_const!("Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1")),
+            optional("only_open", Kind::Bool, tr_const!("Only the devices pasted to be numbered later (-K1?); all others keep their tags")),
+            optional("group", Kind::Bool, tr_const!("One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter")),
+            optional("tags", Kind::Object, tr_const!("Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it")),
             optional("dry_run", Kind::Bool, tr_const!("Only list the new tags, change nothing")),
             optional("letter_codes", Kind::Bool, tr_const!("First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)")),
         ],
@@ -731,7 +738,7 @@ fn set_part_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn list_part_functions(prj: &Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim();
     let part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
-    let functions: Vec<Value> = part.functions.iter().zip(1..).map(|(f, n)| json!({ "function": n, "kind": f.kind, "pins": f.pins, "description": f.description, "symbol": f.symbol, "default": f.default })).collect();
+    let functions: Vec<Value> = part.functions.iter().zip(1..).map(|(f, n)| json!({ "function": n, "kind": f.kind, "pins": f.pins, "description": f.description, "symbol": f.symbol, "default": f.default, "sizes": f.sizes })).collect();
     Ok(json!({ "part": number, "functions": functions, "symbols": parts::symbol_copies::list(&part) }))
 }
 
@@ -780,6 +787,9 @@ fn set_part_function(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if !symbol.is_empty() {
                 parts::check_function_symbol(prj, &part, &part.functions[at]).map_err(|e| super::drawing::symbol_refused(&part, symbol, e))?;
             }
+        }
+        if let Some(sizes) = a.str("sizes") {
+            part.functions[at].sizes = sizes.trim().into();
         }
         match a.value("default").and_then(Value::as_bool) {
             Some(true) => part.set_default_function(Some(at)),
@@ -1007,14 +1017,33 @@ pub(crate) fn page_list(prj: &Project, list: Option<&str>) -> Result<Vec<usize>,
     list.unwrap_or_default().split(',').map(str::trim).filter(|s| !s.is_empty()).map(|name| page_index(prj, name)).collect()
 }
 
+/// Takes the devices and the tags given for single devices into `opts`, with the tags the letter codes `retagged` gave them.
+fn single_devices(prj: &Project, a: &Args, retagged: &[(String, String)], opts: &mut DeviceNumbering) -> Result<(), String> {
+    let device = |tag: &str| {
+        let now = retagged.iter().find(|(old, _)| old == tag).map_or(tag, |(_, new)| new.as_str());
+        check_tag(prj, now).map(|()| now.to_string())
+    };
+    opts.devices = a.str("devices").unwrap_or_default().split(',').map(str::trim).filter(|t| !t.is_empty()).map(device).collect::<Result<_, _>>()?;
+    for (tag, new) in a.value("tags").and_then(Value::as_object).into_iter().flatten() {
+        opts.tags.insert(device(tag.trim())?, new.as_str().unwrap_or_default().into());
+    }
+    let plan = if opts.tags.is_empty() { Vec::new() } else { numbering::device_plan(prj, opts) };
+    match opts.tags.keys().find(|t| !plan.iter().any(|d| d.old == **t)) {
+        Some(tag) => Err(tr_fmt!("Device {} is not numbered: it is on a released page or not among the devices to number", tag)),
+        None => Ok(()),
+    }
+}
+
 fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let defaults = DeviceNumbering::default();
     let own = &prj.device_tags;
     let format = a.str("format").map(str::trim).filter(|f| !f.is_empty()).map(str::to_string)
-        .unwrap_or_else(|| if own.by_format { own.format.clone() } else { defaults.format });
+        .unwrap_or_else(|| if own.by_format { own.format.clone() } else { defaults.format.clone() });
     TagFormat::parse(&format)?;
-    let opts = DeviceNumbering {
+    let structure = a.str("structure").unwrap_or_default().trim().to_string();
+    Dt::filter(&structure)?;
+    let mut opts = DeviceNumbering {
         format,
         start: int_in(a, "start", 0, u32::MAX.into())?.map_or(defaults.start, |v| v as u32),
         step: int_in(a, "step", 1, u32::MAX.into())?.map_or(defaults.step, |v| v as u32),
@@ -1022,6 +1051,10 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         letters: crate::builtin::common::words(a.str("letters").unwrap_or_default()).into_iter().map(String::from).collect(),
         skip_terminals: !a.flag("terminals"),
         by_rows: a.flag("rows"),
+        only_open: a.flag("only_open"),
+        structure,
+        group: a.flag("group"),
+        ..defaults
     };
     let (dry, retag) = (a.flag("dry_run"), a.flag("letter_codes"));
     let mut copy = None;
@@ -1031,9 +1064,17 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         Some(None) => return Err(tr("The project has no letter codes: choose a scheme or set the codes of the classes").into()),
         None => Vec::new(),
     };
-    let renamed = if dry && !retag { numbering::plan_devices(prj, &opts) } else { numbering::renumber_devices(prj, &opts) };
+    single_devices(prj, a, &retagged, &mut opts)?;
+    let clashes: Vec<_> = if opts.tags.is_empty() { Vec::new() } else { numbering::device_plan(prj, &opts).into_iter().filter(|d| d.problem.is_some()).collect() };
+    if !dry && !clashes.is_empty() {
+        return Err(clashes.iter().map(|d| format!("{} › {}: {}", d.old, d.new, d.problem.as_deref().unwrap_or_default())).collect::<Vec<_>>().join("\n"));
+    }
+    let renamed = if dry { numbering::plan_devices(prj, &opts) } else { numbering::renumber_devices(prj, &opts) };
     let pairs = |v: &[(String, String)]| v.iter().map(|(old, new)| json!({ "old": old, "new": new })).collect::<Vec<_>>();
     let mut v = json!({ "renamed": pairs(&renamed) });
+    if !clashes.is_empty() {
+        v["clashes"] = clashes.iter().map(|d| json!({ "old": d.old, "new": d.new, "reason": d.problem })).collect::<Vec<_>>().into();
+    }
     if retag {
         v["letter_codes"] = pairs(&retagged).into();
     }

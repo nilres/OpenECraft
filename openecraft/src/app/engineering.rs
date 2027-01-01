@@ -67,7 +67,7 @@ impl App {
         let listed = &self.macro_lib.macros[i];
         let m = macros::find(&self.session.prj, &self.macro_lib, &listed.name).unwrap_or(listed);
         // That of a standard may lack the variant chosen in the list.
-        let picked = macros::MacroLibrary { macros: vec![m.clone()] }.pick(None, &self.eng.macro_variant);
+        let picked = macros::MacroLibrary { macros: vec![m.clone()], ..Default::default() }.pick(None, &self.eng.macro_variant);
         let m = match picked {
             Ok(m) => m,
             Err(e) => {

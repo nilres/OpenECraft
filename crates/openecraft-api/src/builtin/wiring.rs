@@ -6,6 +6,7 @@ use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::limits::COUNTER;
 use openecraft_core::model::potentials::PotentialKind;
 use openecraft_core::model::{ConnectionEnd, NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
@@ -59,6 +60,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| mounting_list(c.project(), a),
     },
     CtxSpec {
+        name: "find_by_code",
+        help: tr_const!("Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number"),
+        params: &[param("code", Kind::Str, tr_const!("The scanned or typed code"))],
+        run: |c, a| Ok(find_by_code(c.project(), a.req("code"))),
+    },
+    CtxSpec {
         name: "terminations",
         help: tr_const!("Lists the terminations chosen for wire ends and the kinds there are"),
         params: &[],
@@ -78,8 +85,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional_values("per", tr_const!("connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)"), &NumberPer::KEYS),
             optional("format", Kind::Str, tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}")),
             optional("prefix", Kind::Str, tr_const!("Put in front of the numbers, e.g. W")),
-            optional("start", Kind::Int, tr_const!("First counter value (default 1)")).range(0, u32::MAX as i64),
-            optional("step", Kind::Int, tr_const!("Counting step (default 1)")).range(1, u32::MAX as i64),
+            optional("start", Kind::Int, tr_const!("First counter value (default 1)")).range(0, COUNTER as i64),
+            optional("step", Kind::Int, tr_const!("Counting step (default 1)")).range(1, COUNTER as i64),
             optional("digits", Kind::Int, tr_const!("Minimum digits of the counter (leading zeros)")).range(0, 9),
             optional("skip_kinds", Kind::Str, tr_const!("Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)")),
         ],
@@ -401,12 +408,6 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => Some(prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?),
         None => None,
     };
-    let code = |s: mounting::Status| match s {
-        mounting::Status::Open => "open",
-        mounting::Status::Done => "mounted",
-        mounting::Status::Changed => "changed",
-        mounting::Status::Problem => "problem",
-    };
     let steps: Vec<Value> = mounting::steps(prj, enclosure)
         .into_iter()
         .map(|s| {
@@ -414,7 +415,7 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
             let it = &e.items[s.item];
             json!({
                 "enclosure": e.name, "item": it.id, "title": mounting::item_title(it), "phase": s.phase.title(), "part": it.part,
-                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": code(s.status), "note": s.note
+                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": mounted_code(s.status), "note": s.note
             })
         })
         .collect();
@@ -440,6 +441,33 @@ fn mark_mounted(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn remove_old_mounting_marks(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     ctx.edit(|prj| Ok(json!({ "removed": openecraft_core::mounting::remove_stale(prj) })))
+}
+
+/// The wires and the panel items of a code, each with its state.
+fn find_by_code(prj: &Project, code: &str) -> Value {
+    use openecraft_core::mounting;
+    use openecraft_harness_formats::workshop_code;
+    let an = Analysis::build(prj);
+    let wires = workshop_code::wires(prj, &an, code).into_iter().map(|i| {
+        let w = &an.wiring[i];
+        json!({ "enclosure": w.enclosure_names(&prj.layout), "from": w.from, "to": w.to, "number": w.number, "status": status_code(wiring::status(prj, w)) })
+    });
+    let items = workshop_code::items(prj, code).into_iter().filter_map(|(e, id)| {
+        let e = &prj.layout.enclosures[e];
+        let it = e.item(id)?;
+        Some(json!({ "enclosure": e.name, "item": id, "title": mounting::item_title(it), "part": it.part, "state": mounted_code(mounting::status(prj, it)) }))
+    });
+    json!({ "wires": wires.collect::<Vec<_>>(), "items": items.collect::<Vec<_>>() })
+}
+
+fn mounted_code(s: openecraft_core::mounting::Status) -> &'static str {
+    use openecraft_core::mounting::Status;
+    match s {
+        Status::Open => "open",
+        Status::Done => "mounted",
+        Status::Changed => "changed",
+        Status::Problem => "problem",
+    }
 }
 
 fn status_code(s: Status) -> &'static str {

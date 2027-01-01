@@ -154,12 +154,34 @@ pub fn open_card(session: &mut Session, card: &str, data: PlcCard) -> Result<(),
 pub struct PlcOut {
     /// Messages of what was done, and why something was refused.
     pub told: Vec<Result<String, String>>,
-    /// A file to export: its name, the kind of file and the text.
-    pub export: Option<(String, (&'static str, &'static str), String)>,
-    /// The export that waits for the analysis of the project as it is now: [`plc_action`] runs it then.
-    pub later: Option<Action>,
+    /// The file to export, from the analysis of the project as it is now.
+    pub export: Option<PlcFile>,
     /// A file to choose and import.
     pub open: Option<Purpose>,
+}
+
+/// A file of the PLC hardware.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PlcFile {
+    AutomationMl,
+    Variables,
+}
+
+impl PlcFile {
+    /// Its name for the project `name`, and the kind of file.
+    pub fn name(self, name: &str) -> (String, (&'static str, &'static str)) {
+        match self {
+            PlcFile::AutomationMl => (format!("{name}.aml"), ("AutomationML", "aml")),
+            PlcFile::Variables => ("plc_variables.st".into(), ("IEC 61131-3", "st")),
+        }
+    }
+
+    pub fn text(self, prj: &Project, an: &openecraft_core::analysis::Analysis) -> String {
+        match self {
+            PlcFile::AutomationMl => aml::export(prj, &an.netlist),
+            PlcFile::Variables => plc::global_variables(prj, &an.netlist),
+        }
+    }
 }
 
 /// A box of the topology: a station, or a device with bus ports of its own.
@@ -932,10 +954,6 @@ fn plc_run(session: &mut Session, plugins: &Plugins, out: &mut PlcOut, name: &st
 #[allow(clippy::too_many_lines)]
 pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a: Action, out: &mut PlcOut) {
     let count = |v: &serde_json::Value, key: &str| v[key].as_u64().unwrap_or(0);
-    if matches!(a, Action::ExportAml | Action::ExportIec) && !session.reports_ready(&[]) {
-        out.later = Some(a);
-        return;
-    }
     match a {
         Action::Auto => {
             if let Some(v) = plc_run(session, plugins, out, "configure_plc_hardware", json!({ "cables": !state.no_cables })) {
@@ -943,17 +961,9 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
                 out.told.push(Ok(tr_fmt!("{} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables", count(r, "stations"), count(r, "bus_systems"), count(r, "cards_assigned"), count(r, "addresses_changed"), count(r, "connections"), count(r, "cables"))));
             }
         }
-        Action::ExportAml => {
-            session.analysis_now(plugins);
-            let text = aml::export(&session.prj, &session.analysis.netlist);
-            out.export = Some((format!("{}.aml", session.prj.info.name), ("AutomationML", "aml"), text));
-        }
+        Action::ExportAml => out.export = Some(PlcFile::AutomationMl),
         Action::ImportAml => out.open = Some(Purpose::Aml),
-        Action::ExportIec => {
-            session.analysis_now(plugins);
-            let text = plc::global_variables(&session.prj, &session.analysis.netlist);
-            out.export = Some(("plc_variables.st".into(), ("IEC 61131-3", "st"), text));
-        }
+        Action::ExportIec => out.export = Some(PlcFile::Variables),
         Action::ImportDescriptions => out.open = Some(Purpose::DeviceDescription),
         Action::MoveCard(args) => {
             plc_run(session, plugins, out, "move_plc_card", args);

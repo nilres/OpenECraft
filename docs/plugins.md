@@ -20,7 +20,9 @@ parameters of an importer (`Registry::importer_with`) are what the user may choo
 editor asks for them before the import, the command line takes them as `--options`. An
 importer can also say what to know about a file before it is imported
 (`Registry::notes`): the editor shows these sentences above the parameters, the command
-line with `import_project --inspect`. The built-in plugin `project_imports` reads the
+line with `import_project --inspect`. An importer that declares an optional parameter
+`manufacturers` of the type `object` gets the changed manufacturers of the parts database in
+use (`{ "ACME": "Acme Controls", "GE": null }`) in it; nobody is asked for it. The built-in plugin `project_imports` reads the
 projects of Elektroplanung (`.epr`), the project exports of EPLAN (`.epj`) and Visio drawings
 (`.vsdx`, `.vdx`); for `.epr` it
 also names the sheets that do not fit their page.
@@ -607,7 +609,11 @@ parameter (`path`, `output`, `folder`, `target`, `base`, `template`, …), so de
 only called like one. A host before it ignores `file`.
 
 A number beyond the range of a 32-bit float (about ±3.4e38) is refused, at any depth of a
-parameter: most fields of a project could not hold it.
+parameter: most fields of a project could not hold it. So is an absurd number under a name that
+tells what it measures, at any depth too: over 1,000,000 for `count`, `columns` and `rows`, over
+1,000,000,000 for `start` and `step`, beyond ±10,000,000 for sizes and distances (`width`,
+`length`, `distance`, …) and beyond ±10,000,000,000 for places (`x`, `y`, `z`, `points`, …). A
+number parameter that declares a `maximum` has only that one.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,
@@ -643,7 +649,7 @@ The numbering schemes of the revision index are `revision_marking.index_schemes`
 
 The look of the revision markers is `revision_marking.marker` (#1362): `hidden` (true: no triangle with the revision index, also where the revision style puts one), `color` (`[r, g, b]`, absent: the colour of the style's mark) and `size` (the height in mm; 0 or absent: 3.8). `set_revision_marking` sets them with `marker` (bool), `marker_color` (`#rrggbb`, empty clears) and `marker_size` (1.5 to 20, 0 the default) and reports them as `marker` (`shown`, `color`, `size`). `edit_revision` (`revision`, `date`, `author`, `description`) corrects a revision or checkpoint in any state; `delete_revision` (`revision`) deletes one in any state: a released one takes back `info.revision` to the last released one left and `revision_marking.since` when it named it. A cover page with the page property `page.cover_layout` = `own` draws no built-in title, description and box: `edit_cover_layout` (`page`) puts them on the page as texts and a rectangle and sets the property, `copy_page_template` (`name`, `new_name`) copies any page template, a built-in one too, into the project (a cover sheet with the built-in layout gets the same items). The additions are backwards compatible; `API_VERSION` is unchanged.
 
-Property values are SI (#1211): the built-in numbers with a unit (`device.rated_power` in kW, lengths in mm, times in ms, temperatures in °C …) are quantities, kept in `property_rows` in the SI unit of their group and no longer in the `values` of their object. `get_properties` gives `value` in SI (`"5500"` for 5.5 kW) and `unit`, that SI unit (`"W"`; `null` for a property that is no quantity); `display` stays in the unit of the property (`"5.5 kW"`). `set_properties`, `set_project_defaults` and the `values` of a region take a number in SI or a number with a unit (`"5.5 kW"`). Every other stored built-in value is a row of `property_rows` too (#1211, step a2) and no longer an entry of `values`: numbers and yes / no values typed, other values and a text that does not read as its type (`"007"`) as text. Only the values the model reads without the project stay in `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` stays 2.
+Property values are SI (#1211): the built-in numbers with a unit (`device.rated_power` in kW, lengths in mm, times in ms, temperatures in °C …) are quantities, kept in `property_rows` in the SI unit of their group and no longer in the `values` of their object. `get_properties` gives `value` in SI (`"5500"` for 5.5 kW) and `unit`, that SI unit (`"W"`; `null` for a property that is no quantity); `display` stays in the unit of the property (`"5.5 kW"`). `set_properties`, `set_project_defaults` and the `values` of a region take a number in SI or a number with a unit (`"5.5 kW"`). An area also takes and shows wire sizes: `"14 AWG"`, `"2/0 AWG"`, `"250 kcmil"`. Every other stored built-in value is a row of `property_rows` too (#1211, step a2) and no longer an entry of `values`: numbers and yes / no values typed, other values and a text that does not read as its type (`"007"`) as text. Only the values the model reads without the project stay in `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` stays 2.
 
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
@@ -725,6 +731,7 @@ description of the command): when the change would edit released pages, the host
 those pages and runs the command again, in the same undo step; without it the command fails with an error that names the
 pages and the parameter. A command refuses released pages with `openecraft_core::model::released::Refusal` (its `refuse()`
 is the error text); a plugin in Rust or an external plugin gets the parameter only when it declares it itself.
+The host refuses the step of any command, also of a plugin, that changes a released page and leaves it released.
 
 Scoped check runs (a page, the selection, a structure node, a device, only the accepted
 messages; tool `check`) run a local check with an entry for some pages only on the pages of the
@@ -997,7 +1004,7 @@ connection another core carries, `set_core_spare` marks a spare core, `add_shiel
 and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
 IDs and ends. The shield over all cores, or one of extent `none`, tells whether the cable is
 shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
-and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
+and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. `set_shield_point` (`id`, `cable`, optional `shield`) binds a placed symbol `cable_shield` to a shield, whose connection it then draws. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
 connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
 carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
 their `cable` and `core` until the cores are read instead.
@@ -1093,6 +1100,10 @@ Use `add_enclosure` / `set_enclosure` with `assembly:true`, `place_mounting_plat
 
 `add_constraint` states how points of two items of an enclosure lie to each other: `coincide`, `align`, `distance`, `offset`, `angle`, or `fix` for one item that stays where it is. A `point` is `origin` (the left top corner on the mounting surface), `start`, `center` or `end` of a rail or a rail clip, or one of the nine points or a drill hole of the item's back; an `axis` is a direction in the enclosure. Without a `value` the present one is taken. `list_constraints` gives what is measured now and the `state` (`satisfied`, `broken`). No item follows a constraint: the check `layout_constraints` warns of a broken one unless `driving` is false, and of one whose item was deleted. `edit_constraint` and `delete_constraint` change and remove it.
 
+`add_panel_dimension` draws a dimension (`kind`: `horizontal`, `vertical` or `aligned`) on a `face` of an enclosure. Each end is a place in mm (`x1`, `y1` and `x2`, `y2`) or a point of an item (`item`, `point` and `other`, `other_point`; item 0 is the face), which it then follows. `offset` is the distance of the line from the first point. `list_panel_dimensions` gives the `length` in mm and the `text` in the units of the layout, which `set_layout_units` sets: `mm`, `in` or `fraction`. All other commands stay in mm.
+
+`save_layout_view` keeps a view of the 3D view under the name `view`: its `enclosure`, the direction it is looked from (`yaw` and `pitch` in degrees), the `distance` in mm from the point looked at (`x`, `y`, `z`) and the view settings that are on (`shown`). Without a `distance` everything shown is fitted. `section_axis`, `section_at` and `section_flip` cut it open at a plane. A view of the same name is replaced. `set_layout_view` gives it a `new_name` or makes it the `home` of its enclosure, `delete_layout_view` deletes it and `list_layout_views` lists them all. Only the editor shows a view.
+
 A panel item of a device comes twice in `list_placements` (roadmap 2.26), as `panel_2d` and as `layout_3d`, both with the same `id`: it is one item, and an edit of it shows in both. The row `layout_3d` also has its `pose` in the enclosure, its `size` along its own axes, `support` with the `id` of the rail, plate or device it is mounted on and its pose against that, and `room` with the `name` of the room the enclosure stands in and its pose there; `support` and `room` are `null` without one. A pose is a place `at` in mm and a `rotation` as a quaternion `[x, y, z, w]`, in the coordinates of the 3D view: x to the right, y up from the bottom of the enclosure, z to the front. The item's own axes start at its left bottom rear corner; a rail has x along it. A client that counts items counts each `id` once.
 
 The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty designation binds a footprint and its own part to one terminal of a strip. Empty retains whole-strip layout. Physical points, meshes, virtual wiring and 3D cable endpoints resolve each terminal separately; ambiguous repeated placements do not select an arbitrary item. Function-specific selected parts also drive terminal strip layout. `place_panel_device` creates an explicitly dimensioned device or terminal; `set_panel_item` can edit its terminal designation. `place_panel_device` refuses a whole device or a terminal that is already placed; footprints with `single_part` or without a tag may repeat. `get_panel_points` exposes generated or exact physical points through the shared API.
@@ -1148,7 +1159,7 @@ macro, in one group with the item placed, and list them in `macro_items`; a devi
 moves, on the same face with what is mounted on it.
 
 `list_part_functions` gives the functions of a part of the project: `function` (its number), `kind`, `pins`,
-`description`, `symbol` and `default`. `set_part_function` sets the `symbol` the `function` is placed with (the key of a
+`description`, `symbol`, `default` and `sizes` (of the ports of a fluid part; `set_part_function` sets them too). `set_part_function` sets the `symbol` the `function` is placed with (the key of a
 built-in symbol, of one of the project or of a symbol variant of the part, with as many connection points; empty for
 the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
 `open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.
@@ -1165,7 +1176,9 @@ part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `defau
 `unresolved` and the `error` of a macro that could not be read. `set_part_variant_default` makes the `variant` with
 that key the one `place_part` places without `variant`, `remove_part_variant` takes it away; both answer with the list.
 The part data keeps the choices as `eplan_choices` (`default`, `removed`), so that another import does not undo them.
-The function types of the variants stay as imported.
+The function types of the variants stay as imported. When the imported symbol `place_part` places lacks poles of a circuit
+breaker, motor protection switch or main switch, the answer has them in `missing_poles`, a `note` and in
+`built_in_symbol` the key that places the built-in symbol as `variant`; the editor asks the user instead.
 
 `place_part` and `assign_part` add the required accessories of a part the device did not have, and
 list the ones added in `accessories` and those still to choose in `offered_accessories` (so does
@@ -1520,6 +1533,12 @@ footprint. `infer_rotation: true` clears the explicit angle; supplying both is a
 error. Item queries return `rotation` and `effective_rotation`.
 `arrange_panel_items(action: "rotate")` turns selected items 90 degrees around their
 centres and swaps width and height, matching the editor Rotate action.
+The actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom` push items
+together `gap` mm apart, `fit` (or one end:
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) fits rails, ducts and busbars in up to
+the nearest duct or the edge, and `length` gives them the `length`. For `fit` and `length`
+the answer has `refused`, the ids of the items left as they are. Packing without room is an
+error and changes nothing. The additions are backwards compatible.
 
 Optional boolean parameters in the editor offer Use plugin default, Enabled and
 Disabled. The first omits the argument so external plugins retain their documented
@@ -1603,7 +1622,9 @@ Hosts advertising `form_customization` accept these further fields of
   paper edges (left out: `margin`, then the distance on all sides); `right_strip` and
   `bottom_strip` repeat the row labels right of the drawing area and the column labels
   below it (left out: false). `set_frame` stores no `margin_y` for null or the value of
-  `margin`, and `list_frames` gives null for a frame without one.
+  `margin`, and `list_frames` gives null for a frame without one. `strip` is the height of
+  the column strip and `row_strip` the width of the row strip in mm (left out: `strip`, then
+  the size of both), stored and listed the same way.
 - `forms.stamp` (`draft`, `review`, `approved`, `released`, `size`, `angle`, `color`)
   is a text drawn across every page by the state of the revision workflow; placeholders
   `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` and
@@ -1615,7 +1636,7 @@ Hosts advertising `form_customization` accept these further fields of
   `totals`, `shade_rows` and `align` of their table.
 
 Commands: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
-(`title_block`, `title_height`, `margin_y`, `right_strip`, `bottom_strip`, `ladder`, `first_rung`,
+(`title_block`, `title_height`, `margin_y`, `strip`, `row_strip`, `right_strip`, `bottom_strip`, `ladder`, `first_rung`,
 `rungs_after_page`: the rows of a ladder frame are numbered rungs, one ladder per column, after NFPA 79;
 `list_frames` gives `ladder` as null or `{first_rung, rungs_after_page}`); `set_title_block` takes the new element fields. The form library
 (file and the parts server library `forms`, `GET` / `PUT /api/v1/libraries/forms`)
@@ -1718,6 +1739,8 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 ### Item numbers of the project
 
 The symbols and function definitions of the project keep an item number of their own (roadmap 3.7), by the numbering scheme of their kind (`list_numbering_schemes`): `number` of a symbol and of a function definition in the project file, left out when empty (a project that holds one is written in format 2026.12.27). `set_item_number` (plugin `numbering`; `kind` `symbol` or `function_definition`, `key`, `number`, empty takes it back) gives it in one undo step and refuses a number that does not fit the scheme, that another item of the kind has (for a function definition also a shipped one), or whose connection points segment (the fifth; `n` for any number) differs from the item's connection points; `set_numbering_scheme` (`kind`, `segments`: objects with `key`, `name` and `step`, or `remove`) gives the project a scheme of its own for one of the two kinds (`numbering_schemes` in the project file, left out when empty; the library kind `numbering_scheme`, which a standard can hold too), changes no number and answers with the items whose number does not fit (`misfits`), and the segment `points` of such a scheme is the one compared; `list_numbering_schemes` gives the schemes that apply in the open project with the standard they come from (`standard`; `null`: shipped); `list_item_numbers` (`kind`, optional) lists the items with their `number` (`null`: none). `list_function_definitions` and `define_function` show `number` (a shipped definition its derived one); a copy under another key (`from`) does not take the number of its base. The check `item_numbers` reports such numbers written into the files by hand. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+Hosts advertising `item_numbers` in `project_features` keep these numbers, the schemes and the order below in the project. The order of the symbol tree of the Insert center (roadmap 3.7) is `order` of the project's numbering scheme of the kind `symbol`: the number of a symbol, or the one a group stands for, and its sort key; left out when empty, and a scheme without `segments` has the shipped ones. `move_symbol_tree_entry` (plugin `numbering`; `number`, and `before`, `after` or `reset`) moves an entry among those of its group in one undo step, changes only sort keys and answers with the numbers of the group in their `order`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.27, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 

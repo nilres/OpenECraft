@@ -349,6 +349,8 @@ pub fn value_with_unit(text: &str, unit: &str) -> Option<f32> {
 pub trait ConditionsExt {
     /// Factor applied to the current-carrying capacity of the table.
     fn factor(&self) -> f32;
+    /// The part of it for the circuits bunched together.
+    fn grouping(&self) -> f32;
 }
 
 impl ConditionsExt for Conditions {
@@ -363,8 +365,32 @@ impl ConditionsExt for Conditions {
             Material::Copper => 1.0,
             Material::Aluminium => 0.78,
         };
+        temp * insulation * material * self.grouping()
+    }
+
+    fn grouping(&self) -> f32 {
         // Between two numbers of the table the factor of the larger one, above the table its last.
-        let group = GROUPING.iter().find(|g| self.grouped <= g.0).unwrap_or(&GROUPING[GROUPING.len() - 1]).1;
-        temp * insulation * material * group
+        GROUPING.iter().find(|g| self.grouped <= g.0).unwrap_or(&GROUPING[GROUPING.len() - 1]).1
+    }
+}
+
+/// Rated diversity factor of IEC 61439-1, table 101, by the number of circuits.
+pub fn rated_diversity(circuits: usize) -> f32 {
+    match circuits {
+        0 | 1 => 1.0,
+        2 | 3 => 0.9,
+        4 | 5 => 0.8,
+        6..=9 => 0.7,
+        _ => 0.6,
+    }
+}
+
+/// The diversity factor of `circuits` circuits: the one of the project, otherwise the
+/// rated one ([`rated_diversity`]).
+pub fn diversity(el: &Electrical, circuits: usize) -> f32 {
+    if el.diversity > 0.0 {
+        el.diversity.min(1.0)
+    } else {
+        rated_diversity(circuits)
     }
 }

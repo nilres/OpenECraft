@@ -195,7 +195,14 @@ impl History {
         let known = std::mem::take(&mut self.known);
         let pages = known.then(|| ChangeSet::of_ops_in(&ops, prj).only_pages()).flatten();
         let txn = Txn { cause: self.cause.clone(), operation: self.operation.clone(), sent: self.sent.clone(), told_only: self.told_only, author: self.author.clone(), ..Txn::new(self.client, self.origin, command, self.time_ms, ops) };
+        let before = &self.engine.project().pages;
+        let before = before.iter().any(|pg| pg.locked).then(|| before.clone());
         let done = self.engine.apply_over_in(txn, prj, pages.as_deref())?.is_some();
+        if let (true, Some(before)) = (done, before) {
+            // Not a page the step unlocked: released again by another program since, it is held by that release.
+            let released = crate::model::released::changed_pages(&before, &self.engine.project().pages, |now| now.is_none_or(|now| now.locked));
+            self.engine.note_released(self.client, released.iter().map(|pg| pg.id).collect());
+        }
         Ok(self.stepped(done))
     }
 
@@ -477,11 +484,12 @@ impl History {
             }
             return Some(if rest { format!("{notice}\n{}", openecraft_i18n::tr("Undo the rest takes back what of the step nobody else changed.")) } else { notice });
         }
+        let known = self.next_undo().map(|t| t.released.clone()).unwrap_or_default();
         let before = self.protected_before();
         if !self.step_back(prj) {
             return self.can_undo().then(|| self.drop_unfit());
         }
-        let reason = before.and_then(|b| step_refused(&b, prj));
+        let reason = before.and_then(|b| step_refused(&b, prj, &known));
         if reason.is_some() {
             self.step_forward(prj);
         }
@@ -512,6 +520,7 @@ impl History {
             return self.undo(prj);
         }
         let conflicts = self.engine.undo_conflicts(self.client);
+        let known = self.next_undo().map(|t| t.released.clone()).unwrap_or_default();
         let before = self.protected_before();
         // Fails without changes of others only when the engine's project was changed behind its back, as in `step_back`.
         let Ok(Some(_)) = self.engine.undo_rest(self.client, self.time_ms) else {
@@ -522,7 +531,7 @@ impl History {
         let state = self.new_state();
         self.redo.push(std::mem::replace(&mut self.state, state));
         self.restore(prj);
-        let reason = before.and_then(|b| step_refused(&b, prj));
+        let reason = before.and_then(|b| step_refused(&b, prj, &known));
         if reason.is_some() {
             self.step_forward(prj);
         }
@@ -540,11 +549,12 @@ impl History {
             }
             return Some(notice);
         }
+        let known = self.next_redo().map(|t| t.released.clone()).unwrap_or_default();
         let before = self.protected_before();
         if !self.step_forward(prj) {
             return None;
         }
-        let reason = before.and_then(|b| step_refused(&b, prj));
+        let reason = before.and_then(|b| step_refused(&b, prj, &known));
         if reason.is_some() {
             self.step_back(prj);
         }
@@ -622,16 +632,18 @@ impl History {
 }
 
 /// Why an undo or redo from `before` to `after` is refused for what is protected or released: a page another program
-/// released since the step was made (an own release is a later step, undone first). One that gives a branch another start takes
+/// released since the step was made (an own release is a later step, undone first), so none of those the step changed as
+/// released ones when it was made, `known`. One that gives a branch another start takes
 /// back or repeats an update of the branch, which brings the project with what was protected and changed there.
-fn step_refused(before: &Project, after: &Project) -> Option<String> {
+fn step_refused(before: &Project, after: &Project, known: &[u64]) -> Option<String> {
     use crate::model::protection::{refused, SET_PROTECTION};
     if before.subprojects.start != after.subprojects.start {
         return None;
     }
     refused(before, after, SET_PROTECTION).or_else(|| {
         use openecraft_base::error_kind::{coded, ErrorKind};
-        let names = crate::model::released::changed(before, after, |now| now.is_none_or(|now| now.locked));
+        let pages = crate::model::released::changed_pages(&before.pages, &after.pages, |now| now.is_none_or(|now| now.locked));
+        let names: Vec<&str> = pages.into_iter().filter(|pg| !known.contains(&pg.id)).map(|pg| pg.name.as_str()).collect();
         let text = || openecraft_i18n::tr_fmt!("The pages {} were released meanwhile: start the next revision to change them, or leave the step as it is", names.join(", "));
         (!names.is_empty()).then(|| coded(ErrorKind::Locked, text()))
     })

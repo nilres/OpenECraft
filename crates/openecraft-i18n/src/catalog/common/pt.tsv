@@ -11,6 +11,7 @@
 3D routing	Roteamento 3D
 3D view	Vista 3D
 A connection class needs a name	Uma classe de conexão precisa de um nome
+A cutout needs a width and a height	Um recorte precisa de uma largura e de uma altura
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Uma luminária é calculada apenas pelo seu fluxo luminoso: dê uma distribuição luminosa à sua peça
 A motion named {} already exists	Já existe um movimento chamado {}
 A routing path needs {} points at least	Um caminho de roteamento requer pelo menos {} pontos
@@ -69,6 +70,7 @@ CPU	CPU
 Cable	Cabo
 Cable clamp rail	Trilho de fixação de cabos
 Cable core	Veia do cabo
+Cable definition	Definição de cabo
 Cable duct	Canaleta
 Cable overview	Visão geral de cabos
 Cable tag	Identificador do cabo
@@ -91,6 +93,7 @@ Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
 Change	Alteração
+Changed	Alterado
 Changing the data or the results afterwards takes the signature away.	Alterar depois os dados ou os resultados remove a assinatura.
 Channel	Canal
 Characteristic	Característica
@@ -117,10 +120,12 @@ Coding: {}	Codificação: {}
 Coil voltage	Tensão da bobina
 Collision class	Classe de colisão
 Colour	Cor
+Column	Coluna
 Comment	Comentário
 Commercial data	Dados comerciais
 Compacting the database…	Compactando o banco de dados…
 Company	Empresa
+Comparison schemes	Esquemas de comparação
 Component	Componente
 Components (assembly)	Componentes (conjunto)
 Condition	Condição
@@ -144,6 +149,7 @@ Contact voltage UB (V)	Tensão de contato UB (V)
 Contactor	Contator
 Contacts bounce when they close	Os contatos repicam ao fechar
 Content	Conteúdo
+Contents	Conteúdo
 Control	Comando
 Control voltage	Tensão de comando
 Controller	Controlador
@@ -153,6 +159,7 @@ Copper bars	Barras de cobre
 Core	Veia
 Cores	Veias
 Corner	Canto
+Corner radius	Raio do canto
 Cost of running closer than the segregation distance	Custo de passar mais perto que a distância de segregação
 Count	Quantidade
 Counterpart	Contraparte
@@ -172,6 +179,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	Desenho DWG
 DXF drawing	Desenho DXF
 Dark	Escuro
+Data	Dados
 Data portal	Portal de dados
 Data type	Tipo de dados
 Datasheet	Folha de dados
@@ -228,10 +236,12 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	Número ERP
 Earth electrode resistance RA (Ω)	Resistência do eletrodo de aterramento RA (Ω)
 Edit	Editar
+Edit cover sheet layout	Editar layout da folha de rosto
 Editor	Editor
 Electrical engineering	Engenharia elétrica
 Electrical separation	Separação elétrica
 Electro-fluid cross reference	Referência cruzada eletrofluídica
+Elements	Elementos
 Email	E-mail
 Emergency stop	Parada de emergência
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Vazio: o padrão. Defina outros valores onde a edição da norma pela qual a instalação é verificada for diferente.
@@ -248,6 +258,7 @@ Export	Exportação
 Export as CSV…	Exportar como CSV…
 Export as JSON…	Exportar como JSON…
 Export failed: {}	Falha na exportação: {}
+Export profiles	Perfis de exportação
 External	Externo
 External (top)	Externo (em cima)
 External loop impedance Ze (Ω)	Impedância de laço externa Ze (Ω)
@@ -255,8 +266,11 @@ Face	Face
 Failed	Falhou
 Fastening	Fixação
 Favorites	Favoritos
+Ferrule	Ponteira
+Field	Campo
 Field cables	Cabos de campo
 Field wiring	Fiação de campo
+Fields	Colunas
 File	Arquivo
 Files	Arquivos
 Fill level	Grau de ocupação
@@ -275,6 +289,7 @@ Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Format	Formato
+Forms and frames	Formulários e molduras
 Frame	Moldura
 Frequency	Frequência
 Frequency converter	Inversor de frequência
@@ -323,9 +338,11 @@ Illuminance of the walls	Iluminância das paredes
 Image	Imagem
 Images (PNG, JPEG)	Imagens (PNG, JPEG)
 Import	Importação
+Import schemes	Esquemas de importação
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa uma configuração de hardware de CLP do AutomationML (por exemplo, exportada do TIA Portal): estações, módulos, endereços, sub-redes, conexões de portas e comentários de variáveis
 Inch	Polegada
 Incomplete	Incompleto
+Info	Informação
 Input	Entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
@@ -351,6 +368,7 @@ Invalid segment name: {}	Nome de segmento inválido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
 Item ids (default: the whole page)	IDs dos itens (padrão: a página inteira)
+Item number	Número de item
 Items	Itens
 Its MPP tracker (input), from 1	O seu rastreador MPP (entrada), a partir de 1
 Job	Ordem de serviço
@@ -419,7 +437,9 @@ Main	Principal
 Main earthing busbar (device) it is connected to; empty: none	Barramento de equipotencialização principal (dispositivo) ao qual está ligado; vazio: nenhum
 Main earthing terminal	Barramento de aterramento principal
 Main equipotential bonding (Ω)	Equipotencialização principal (Ω)
+Main function	Função principal
 Maintenance factor	Fator de manutenção
+Manual	Manual
 Manufacturer	Fabricante
 Manufacturers	Fabricantes
 Manufacturing	Fabricação
@@ -449,6 +469,7 @@ Mounted	Montado
 Mounting	Montagem
 Mounting data	Dados de montagem
 Mounting holes	Furos de fixação
+Mounting layout	Layout de montagem
 Mounting layout {}	Layout de montagem {}
 Mounting plate	Placa de montagem
 Mounting rail	Trilho de montagem
@@ -464,6 +485,7 @@ Name of the template	Nome do modelo
 Name of the title block	Nome do selo
 Net	Rede
 Never	Nunca
+New	Novo
 New accessory list	Nova lista de acessórios
 New group	Novo grupo
 New installation	Instalação nova
@@ -481,6 +503,7 @@ No connection point {}	Nenhum ponto de conexão {}
 No connection {}	Nenhuma conexão {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No device {}	Nenhum dispositivo {}
+No enclosure named {}	Nenhum gabinete chamado {}
 No enclosure {}	Nenhum gabinete {}
 No escape route {}	Nenhuma rota de fuga {}
 No fixing {}	Nenhuma fixação {}
@@ -556,6 +579,7 @@ Number	Número
 Number of cables	Número de cabos
 Number of down conductors (0: as many as the class needs for the walls)	Número de descidas (0: tantas quanto a classe exige para as paredes)
 Number the sections 1, 2, 3 … on every level first	Numerar primeiro as seções 1, 2, 3 … em cada nível
+Numbering schemes of the revision index	Esquemas de numeração do índice de revisão
 OK	OK
 Object	Objeto
 Off	Desativado
@@ -573,6 +597,7 @@ Operating pressure	Pressão de operação
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
 Orientation	Orientação
+Origin	Origem
 Other	Outro
 Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
@@ -615,6 +640,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Páginas: nomes e inte
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Pares de pontos de conexão pelos quais a corrente passa, p. ex. 1:2 3:4 5:6 N:N' (um medidor de energia direto); vazio: nenhum
 Panel layout	Layout do painel
 Parameter {} has the wrong type	O parâmetro {} tem o tipo errado
+Parameters	Parâmetros
 Part	Peça
 Part data	Dados da peça
 Part data is maintained in the parts management	Os dados de peças são mantidos no gerenciamento de peças
@@ -770,6 +796,7 @@ Revision {}	Revisão {}
 Rework	Retrabalho
 Right	Direita
 Right side	Lado direito
+Rights	Direitos
 Role	Função
 Roles	Funções
 Roof	Teto
@@ -808,6 +835,7 @@ Select a part in the tree or create a new one.	Selecione uma peça na árvore ou
 Selection list	Lista de seleção
 Sensor	Sensor
 Sensors, switches, pushbuttons	Sensores, chaves, botões
+Separator text	Texto separador
 Server	Servidor
 Service space	Espaço de serviço
 Settings	Configurações
@@ -853,11 +881,13 @@ Stairs	Escadas
 Stand-offs	Espaçadores
 Standard	Norma
 Standards	Normas
+Star source	Origem da estrela
 Start	Início
 Started	Iniciado
 State	Estado
 Station	Estação
 Status	Status
+Step	Passo
 Step {} of the batch ({}) failed, the batch was taken back: {}	A etapa {} do lote ({}) falhou, o lote foi desfeito: {}
 Stop	Desligar
 Stored scripts	Scripts armazenados
@@ -932,12 +962,16 @@ The reference drawing {} has no linked file	O desenho de referência {} não tem
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	O ponto de referência do terreno não tem latitude nem longitude: o sol não pode ser posicionado
 The required values are not reached	Os valores exigidos não são atingidos
 The required values are reached	Os valores exigidos são atingidos
+The scheme needs a name	O esquema precisa de um nome
+The short and long names of the manufacturers and suppliers	Os nomes curtos e longos dos fabricantes e fornecedores
 The sign-in was cancelled	O login foi cancelado
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
+There is no room for the items side by side	Não há espaço para os itens lado a lado
 Thermal	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula
 Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Tempo
 Title block	Selo
@@ -995,6 +1029,7 @@ Update	Atualizar
 Upload	Enviar
 Uploading {}…	Enviando {}…
 Use	Uso
+Used	Usado
 User	Usuário
 User name	Nome de usuário
 Users	Usuários

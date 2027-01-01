@@ -11,6 +11,8 @@ use crate::panel_ui::PanelUi;
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Mark, Order, Status, Step};
+use openecraft_harness_formats::workshop_code;
+use crate::code_field::CodeField;
 use crate::session::Session;
 use crate::style::WORKBENCH_TARGET;
 use openecraft_core::engine::TypedOp;
@@ -92,6 +94,7 @@ pub struct WiringUi {
     /// The checklist scrolls to the current wire when it is drawn next.
     scroll: bool,
     note: String,
+    code: CodeField<(String, String)>,
     /// Export of the checklist as CSV requested.
     pub export: bool,
 }
@@ -213,18 +216,19 @@ pub(crate) fn hero_card<R>(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui) -
         .inner
 }
 
-/// Compact metric chip for workshop step details (replaces vertical separators in wrapped rows).
+/// Compact metric chip for workshop step details (replaces vertical separators in wrapped rows). One that does not fit
+/// the rest of the row begins the next; a text wider than a whole row is broken.
 pub(crate) fn metric_chip(ui: &mut egui::Ui, text: &str, strong: bool) {
     let s = crate::style::tones(ui.visuals());
-    egui::Frame::new()
-        .fill(s.header)
-        .stroke(Stroke::new(1.0, s.card_border))
-        .corner_radius(egui::CornerRadius::same(6))
-        .inner_margin(egui::Margin::symmetric(8, 3))
-        .show(ui, |ui| {
-            let rt = if strong { RichText::new(text).strong() } else { RichText::new(text) };
-            ui.label(rt);
-        });
+    let rt = if strong { RichText::new(text).strong() } else { RichText::new(text) };
+    let margin = vec2(8.0, 3.0);
+    let row = (ui.max_rect().width() - 2.0 * margin.x).max(1.0);
+    // A frame does not wrap with the row: it would be squeezed into what is left of it.
+    let galley = egui::WidgetText::from(rt).into_galley(ui, Some(egui::TextWrapMode::Wrap), row, egui::TextStyle::Body);
+    let (rect, _) = ui.allocate_exact_size(galley.size() + 2.0 * margin, egui::Sense::hover());
+    ui.painter().rect(rect, 6.0, s.header, Stroke::new(1.0, s.card_border), egui::StrokeKind::Inside);
+    // `put` would move the cursor back to the end of the text: the next chip would touch this one.
+    ui.place(rect.shrink2(margin), egui::Label::new(galley));
 }
 
 fn badge_of(s: Status) -> StepBadge {
@@ -269,6 +273,29 @@ impl WiringUi {
         self.current = Some(w.key());
         self.note = wiring::mark_of(prj, w).map(|m| m.note.clone()).unwrap_or_default();
         panel.focus_wire(prj, w);
+    }
+
+    /// Makes the wire the current one that `code` stands for: of several the first that needs work, those of the enclosure
+    /// shown before the others, and the next one each time the code comes again.
+    pub fn find(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, code: &str) {
+        let hits = workshop_code::wires(prj, an, code);
+        let mut found = Vec::new();
+        for s in wiring::steps(prj, &an.ends, &an.wiring, None, self.order).iter().filter(|s| hits.contains(&s.wire)) {
+            let w = &an.wiring[s.wire];
+            let key = w.key();
+            // Parallel cores between the same points are one wire here.
+            if !found.iter().any(|(k, _)| *k == key) {
+                found.push((key, (self.enclosure.is_some_and(|e| !w.in_enclosure(e)), s.status == Status::Done)));
+            }
+        }
+        let Some((key, (elsewhere, _))) = self.code.pick(code, &found).map(|i| &found[i]) else { return };
+        if *elsewhere {
+            self.enclosure = None;
+        }
+        if let Some(w) = an.wiring.iter().find(|w| w.key() == *key) {
+            self.select(prj, panel, w);
+            self.scroll = true;
+        }
     }
 
     /// Goes on with the next wire that needs work after `wire` (an index of `an.wiring`).
@@ -327,6 +354,7 @@ impl WiringUi {
                 if advance {
                     self.advance(&session.prj, &session.analysis, panel, wire);
                 }
+                self.code.take_keyboard();
                 Ok(())
             }
             Action::RemoveStale => {
@@ -359,6 +387,9 @@ impl WiringUi {
                 ui.colored_label(crate::style::warning(), tr_fmt!("{} changed since wired · {} problems", prog.changed, prog.problems));
             }
             openecraft_ui::ui_kit::hairline(ui);
+            if let Some(code) = self.code.ui(ui, tr("Selects the wire with this number, connection point or device, or this ID of the lists for wire machines")) {
+                self.find(prj, an, panel, &code);
+            }
             let all = tr("All enclosures");
             let name = |e: Option<usize>| e.and_then(|e| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_else(|| all.to_string());
             egui::ComboBox::from_id_salt("wiring_enc").width(ui.available_width()).selected_text(name(self.enclosure)).show_ui(ui, |ui| {

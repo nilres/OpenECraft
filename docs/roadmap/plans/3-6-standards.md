@@ -274,7 +274,8 @@ standard; General's copy stays behind it and is found again when the standard le
 - A file of a folder the manifest does not name is not applied. The editor tells it once.
 - The watcher may add a file that shadows a used item. The message names the item and its standard.
 
-**With 3.7.** The key stays today's name or string key. Item numbers as the key are slice 4 of plan 3.7.
+**With 3.7.** The key stays today's name or string key. A symbol of a standard is also found by its item number
+([3.7](3-7-item-numbers.md#the-number-as-key)).
 
 **With F05.8** (change of standard as one command). It builds on this plan. Mapping, rotation and a target copy stay
 there.

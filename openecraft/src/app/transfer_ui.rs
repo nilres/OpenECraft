@@ -71,11 +71,11 @@ impl App {
         let sh = self.remote.shared.as_ref()?;
         // New pages and the data of devices, parts and symbols are project data.
         if let Some(holder) = sh.holder(openecraft_core::collab::Target::Project) {
-            return Some(tr_fmt!("The project data of {} is locked by {}: nothing can be copied into it.", name, holder.user));
+            return Some(tr_fmt!("The project data of {} is locked by {}: nothing can be copied into it.", name, sh.named(&holder.user)));
         }
         let pg = self.session_of(to)?.prj.pages.get(page?)?;
         let holder = sh.holder(openecraft_core::collab::Target::Page(pg.id))?;
-        Some(tr_fmt!("Page {} is locked by {}: nothing can be copied onto it.", pg.name, holder.user))
+        Some(tr_fmt!("Page {} is locked by {}: nothing can be copied onto it.", pg.name, sh.named(&holder.user)))
     }
 
     /// The pages chosen in the page list that can be copied: those marked, else the
@@ -280,12 +280,12 @@ impl App {
     /// What objects released over the window of the project `to` do, or why they cannot go there.
     fn describe_objects_copy(&self, to: u32) -> Result<String, String> {
         let name = self.plain_name(to);
-        let target = self.session_of(to).and_then(|s| Some((s.page, s.prj.pages.get(s.page)?)));
-        let Some((i, page)) = target else { return Err(tr_fmt!("{} has no page to copy the objects onto.", name)) };
+        let target = self.session_of(to).and_then(|s| Some((s.page, &s.prj, s.prj.pages.get(s.page)?)));
+        let Some((i, prj, page)) = target else { return Err(tr_fmt!("{} has no page to copy the objects onto.", name)) };
         if let Some(e) = self.copy_refused(to, Some(i)) {
             return Err(e);
         }
-        transfer::takes_objects(page)?;
+        transfer::takes_objects(prj, page)?;
         Ok(tr_fmt!("Copies to {}", name))
     }
 

@@ -99,6 +99,7 @@ Compressors	Kompresory
 Condensate drain	Odvaděč kondenzátu
 Connect to a parts server	Připojit k serveru artiklů
 Connection splicer / line connector	Rozbočovač / spojka vedení
+Connections of the EPLAN macro missing in its symbols: {}	Přípoje makra EPLAN chybějící v jeho symbolech: {}
 Contact block	Kontaktní prvek
 Contact insert	Kontaktní vložka
 Contactors	Stykače
@@ -413,6 +414,7 @@ Rail standoff	Distanční držák lišty
 Rails	Lišty
 Reactor	Reaktor
 Read only: sign in with a user who may change parts of this manufacturer	Jen pro čtení: přihlaste se jako uživatel, který smí měnit díly tohoto výrobce
+Read only: sign in with a user who may change the catalogs of every manufacturer	Jen pro čtení: přihlaste se jako uživatel, který smí měnit katalogy všech výrobců
 Read parts	Číst artikly
 Reader	Čtenář
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Čtenáři ukládají oblíbené, výrobci spravují artikly a katalogy svého výrobce, editoři všechny artikly, správci také uživatele.
@@ -524,6 +526,7 @@ Switch NO	Spínač spínací
 Switching jumper	Spínací můstek
 Switching lock	Spínací blokování
 Swivel drives	Kyvné pohony
+Symbols of the EPLAN macro without connections that are not drawn: {}	Symboly makra EPLAN bez přípojů, které se nekreslí: {}
 System monitoring	Monitorování systému
 Temperature sensors	Teplotní senzory
 Terminal label	Štítek svorky
@@ -583,6 +586,7 @@ The upload is finished	Nahrávání je dokončeno
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Uživatelé s rolí, výrobcem, skupinami a posledním přihlášením, bez hesel.
 Thermometers	Teploměry
 Thermostat valves	Termostatické ventily
+This server is of an older version and uses the built-in manufacturers.	Tento server má starší verzi a používá vestavěné výrobce.
 This user name cannot be used	Toto uživatelské jméno nelze použít
 This user name is taken	Toto uživatelské jméno je obsazené
 Three-phase motor	Třífázový motor
@@ -651,6 +655,7 @@ access denied – check the personal access token	přístup odepřen – zkontro
 by file name	podle názvu souboru
 changed, not saved	změněno, neuloženo
 connection failed: {}	připojení se nezdařilo: {}
+connection points without designation: {}	přípojné body bez označení: {}
 directory:group	adresář:skupina
 from the name	z názvu
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// nebo ldaps://, s portem, pokud není obvyklý
@@ -667,7 +672,6 @@ unchanged if empty	beze změny, pokud je prázdné
 unexpected answer: {}	neočekávaná odpověď: {}
 you	vy
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	V symbolech makra EPLAN chybí přípoje: {}
 {} has no checksum in SHA256SUMS	{} nemá kontrolní součet v SHA256SUMS
 {} parts in {} catalogs, revision {}	Artikly: {}, katalogy: {}, revize {}
 {} parts, {} catalogs, {}	Artikly: {}, katalogy: {}, {}

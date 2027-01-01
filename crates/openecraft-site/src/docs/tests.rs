@@ -110,6 +110,41 @@ fn the_documents_of_the_repository_become_pages() {
     assert!(text("docs/schematic/fr.html").contains("src=\"../../images/schematic.webp\""));
 }
 
+/// The names in backticks of each section, as far as they have an underscore (`set_page`): these are never translated.
+fn names(markdown: &str) -> Vec<BTreeSet<String>> {
+    let (mut sections, mut code) = (vec![String::new()], false);
+    for line in markdown.lines() {
+        if line.trim_start().starts_with("```") {
+            code = !code;
+        } else if !code && line.starts_with('#') {
+            sections.push(String::new());
+        } else if !code {
+            let text = sections.last_mut().expect("begins with one");
+            text.push_str(line);
+            text.push('\n');
+        }
+    }
+    let name = |t: &&str| t.contains('_') && t.chars().all(|c| c.is_ascii_alphanumeric() || "_.:".contains(c));
+    sections.iter().map(|s| s.split('`').skip(1).step_by(2).filter(name).map(String::from).collect()).collect()
+}
+
+#[test]
+fn a_translation_names_what_its_document_names() {
+    // Issue #2805: whole paragraphs were missing.
+    let read = |file: &str| std::fs::read_to_string(root().join(file)).unwrap().replace("\r\n", "\n");
+    let mut missing = Vec::new();
+    for file in DOCUMENTS {
+        let english = names(&read(file));
+        for lang in LANGS.list().into_iter().filter(|lang| *lang != Lang::En) {
+            let from = source(file, lang);
+            for (i, (own, other)) in english.iter().zip(names(&read(&from))).enumerate() {
+                missing.extend(own.difference(&other).map(|name| format!("{from}, section {i}: {name}")));
+            }
+        }
+    }
+    assert!(missing.is_empty(), "{missing:#?}");
+}
+
 /// What a document is made of, without its words: the headings by level, the code
 /// blocks with their content, the rows of the tables, the pictures and the links.
 fn structure(markdown: &str) -> (Vec<usize>, Vec<String>, usize, usize, usize) {

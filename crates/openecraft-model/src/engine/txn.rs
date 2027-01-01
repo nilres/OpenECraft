@@ -75,12 +75,16 @@ pub struct Txn {
     /// ([`super::Engine::rebase_over`]). Only of an undo or redo step.
     #[serde(skip)]
     pub overwritten: Vec<super::Conflict>,
+    /// The released pages (ids) the step changed and left released, or deleted, when it was made: it may change them again at its undo and redo. Only of
+    /// the running program: a step read back from a file does not tell whether they were released before or after it.
+    #[serde(skip)]
+    pub released: Vec<u64>,
     pub ops: Vec<Op>,
 }
 
 impl Txn {
     pub fn new(client: ClientId, origin: Origin, command: &str, time_ms: u64, ops: Vec<Op>) -> Txn {
-        Txn { client, origin, command: command.to_string(), time_ms, cause: None, operation: None, sent: String::new(), told_only: false, author: String::new(), overwritten: Vec::new(), ops }
+        Txn { client, origin, command: command.to_string(), time_ms, cause: None, operation: None, sent: String::new(), told_only: false, author: String::new(), overwritten: Vec::new(), released: Vec::new(), ops }
     }
 
     /// Takes this transaction back: the inverse ops in reverse order.

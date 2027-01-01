@@ -45,3 +45,16 @@ fn the_texts_of_a_page_have_a_font() {
     let tree = tree(svg, fonts).unwrap();
     assert!(tree.root().abs_bounding_box().unwrap().width() > 10.0, "the text is laid out");
 }
+
+#[test]
+fn why_a_print_beside_the_window_failed_is_reported_from_its_thread() {
+    let (told, heard) = std::sync::mpsc::channel();
+    let told = std::sync::Mutex::new(told);
+    let here = std::thread::current().id();
+    let report: Report = std::sync::Arc::new(move |e| told.lock().unwrap().send((std::thread::current().id(), e)).unwrap());
+    beside(report.clone(), || Ok(())).unwrap();
+    beside(report, || Err("no paper".into())).unwrap();
+    let (thread, why) = heard.recv().unwrap();
+    assert!(thread != here && why == "no paper");
+    assert!(heard.recv().is_err(), "nothing of the one that went well");
+}

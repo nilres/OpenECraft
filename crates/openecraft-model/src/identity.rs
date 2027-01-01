@@ -32,7 +32,7 @@ impl Project {
             ids.push(e.id);
             ids.extend(e.items.iter().map(|i| i.id));
             ids.extend(e.inner_walls.iter().map(|w| w.id).chain(e.paths.iter().map(|p| p.id)).chain(e.door_crossings.iter().map(|c| c.id)));
-            ids.extend(e.planes.iter().map(|p| p.id).chain(e.constraints.iter().map(|c| c.id)));
+            ids.extend(e.planes.iter().map(|p| p.id).chain(e.constraints.iter().map(|c| c.id)).chain(e.face_dimensions.iter().map(|d| d.id)));
             ids.extend(e.obstructions.iter().map(|o| o.id).chain(e.task_areas.iter().map(|t| t.id)).chain(e.observers.iter().map(|o| o.id)));
         }
         for b in &self.layout.buildings {
@@ -40,7 +40,7 @@ impl Project {
             ids.extend(b.levels.iter().map(|l| l.id).chain(b.shafts.iter().map(|s| s.id)));
             ids.extend(b.levels.iter().flat_map(|l| l.escape_routes.iter().map(|r| r.id)));
         }
-        ids.extend(self.layout.site_links.iter().map(|l| l.id).chain(self.layout.route_rules.iter().map(|r| r.id)));
+        ids.extend(self.layout.site_links.iter().map(|l| l.id).chain(self.layout.route_rules.iter().map(|r| r.id)).chain(self.layout.views.iter().map(|v| v.id)));
         ids.extend(self.cables.iter().map(|c| c.id));
         ids.extend(self.cables.iter().flat_map(|c| c.row_ids()));
         ids.extend(self.harnesses.iter().map(|h| h.id));
@@ -143,13 +143,17 @@ impl Project {
     /// levels of the structure identifiers get theirs too ([`Project::sync_structure_ids`]).
     pub fn sync_device_ids(&mut self) {
         self.sync_structure_ids();
-        let tags: BTreeSet<String> = self.device_tags().into_iter().map(String::from).collect();
-        // The id of a name whose structure row the file lacks stays (`verify` lists it): its values stay with it.
-        self.names.retain(|t, _| tags.contains(t) || !crate::model::names::lost_rows(t).is_empty());
-        for tag in tags {
-            if !self.names.contains_key(&tag) {
-                let id = self.new_id();
-                self.names.insert(tag, id);
+        // Both are in the order of the tags: a project that is current copies none of them.
+        let tags = self.device_tags();
+        if !tags.iter().copied().eq(self.names.keys().map(String::as_str)) {
+            let tags: BTreeSet<String> = tags.into_iter().map(String::from).collect();
+            // The id of a name whose structure row the file lacks stays (`verify` lists it): its values stay with it.
+            self.names.retain(|t, _| tags.contains(t) || !crate::model::names::lost_rows(t).is_empty());
+            for tag in tags {
+                if !self.names.contains_key(&tag) {
+                    let id = self.new_id();
+                    self.names.insert(tag, id);
+                }
             }
         }
         self.adopt_device_ids();
@@ -947,11 +951,13 @@ type Maps<'a> = (std::collections::HashMap<&'a str, u64>, std::collections::Hash
 pub(crate) struct Cables<'a> {
     cables: &'a [crate::model::Cable],
     maps: std::cell::OnceCell<Maps<'a>>,
+    /// The cable of each shield, by the id of the shield row.
+    shields: std::cell::OnceCell<std::collections::HashMap<u64, u64>>,
 }
 
 impl<'a> Cables<'a> {
     pub(crate) fn of(cables: &'a [crate::model::Cable]) -> Self {
-        Cables { cables, maps: std::cell::OnceCell::new() }
+        Cables { cables, maps: Default::default(), shields: Default::default() }
     }
 
     fn maps(&self) -> &Maps<'a> {
@@ -977,6 +983,12 @@ impl<'a> Cables<'a> {
     /// The tag of the cable `id`.
     fn tag_of(&self, id: u64) -> Option<&'a str> {
         self.maps().1.get(&id).copied()
+    }
+
+    /// The id and the tag of the cable with the shield `shield`.
+    fn of_shield(&self, shield: u64) -> Option<(u64, &'a str)> {
+        let shields = self.shields.get_or_init(|| self.cables.iter().flat_map(|c| c.shields.iter().map(|s| (s.id, c.id))).collect());
+        shields.get(&shield).and_then(|id| Some((*id, self.tag_of(*id)?)))
     }
 
     /// The id of the cable with `tag`, 0 when there is none.
@@ -1075,8 +1087,14 @@ pub(crate) fn page_refs(
     }
 }
 
-/// Binds a symbol to the device, a cable symbol to the cable, of its tag ([`Project::bind_devices`]).
+/// Binds a symbol to the device, a cable symbol to the cable, of its tag ([`Project::bind_devices`]). A shield point
+/// belongs to the cable of its shield, whatever its tag says.
 pub(crate) fn bind_symbol(names: &crate::model::name_table::NameTable, cables: &Cables, s: &mut crate::model::SymbolInst) {
+    if let Some((id, tag)) = Some(s.shield).filter(|id| *id != 0 && s.is_shield_point()).and_then(|id| cables.of_shield(id)) {
+        if s.cable_ref.0 != id || s.tag != tag || s.shield_cable() != tag {
+            s.set_shield(tag, s.shield);
+        }
+    }
     let cable_symbol = !s.tag.is_empty() && s.is_cable_symbol();
     if s.tag.is_empty() || cable_symbol {
         s.device = Default::default();
@@ -1140,8 +1158,8 @@ pub(crate) fn page_settled(pg: &crate::model::Page, names: &crate::model::name_t
     };
     let sym = |s: &crate::model::SymbolInst| {
         let cable_symbol = !s.tag.is_empty() && s.is_cable_symbol();
-        let id = if cable_symbol { 0 } else { names.get(s.tag.as_str()).copied().unwrap_or(0) };
-        s.device.0 == id && (id == 0 || names.tag_of(id) == Some(s.tag.as_str())) && cable(if cable_symbol { &s.tag } else { "" }, s.cable_ref)
+        let device = if cable_symbol { s.device.0 == 0 } else { bound(names, &s.tag, s.device) };
+        device && cable(if cable_symbol { &s.tag } else { "" }, s.cable_ref)
     };
     pg.symbols.iter().all(sym)
         && pg.wires.iter().all(|w| cable(&w.cable, w.cable_ref))
@@ -1157,12 +1175,15 @@ pub(crate) fn page_settled(pg: &crate::model::Page, names: &crate::model::name_t
         })
 }
 
+/// Whether `r` is bound as `text` says: to the device whose row has that name, or to none when there is no such device. A row
+/// with the name is the device of the tag ([`crate::model::name_table::NameTable`]), so the tags are searched for the unbound alone.
+fn bound(names: &crate::model::name_table::NameTable, text: &str, r: crate::model::device_ref::DeviceRef) -> bool {
+    if r.0 == 0 { names.get(text).is_none_or(|id| *id == 0) } else { names.tag_of(r.0) == Some(text) }
+}
+
 /// [`page_settled`] for the devices of an enclosure and its items.
 fn enclosure_settled(e: &crate::model::panel::Enclosure, names: &crate::model::name_table::NameTable) -> bool {
-    let device = |text: &str, r: crate::model::device_ref::DeviceRef| {
-        let id = names.get(text).copied().unwrap_or(0);
-        r.0 == id && (id == 0 || names.tag_of(id) == Some(text))
-    };
+    let device = |text: &str, r: crate::model::device_ref::DeviceRef| bound(names, text, r);
     device(&e.device_tag, e.device) && device(&e.owner_device, e.owner) && e.items.iter().all(|i| device(&i.tag, i.device) && device(&i.owner_device, i.owner))
 }
 

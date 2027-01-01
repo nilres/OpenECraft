@@ -233,7 +233,9 @@ rápido.
 - **Variantes de símbolo** (pestaña *Gráficos*): los símbolos que una importación de EPLAN (EDZ, XML de artículos) dio
   al artículo, cada uno con su dibujo, clave, tipo de función, canal de PLC, avisos y colocaciones sin resolver.
   **Establecer como predeterminada** convierte una en la función principal, que se coloca cuando no se elige ninguna
-  variante (una macro del fabricante va antes). **Quitar** retira una; los símbolos ya colocados conservan su dibujo.
+  variante (una macro del fabricante va antes). Sin una predeterminada, cuando al símbolo importado le faltan los polos
+  de un interruptor automático, un guardamotor o un interruptor principal, el editor pregunta si se coloca el símbolo
+  integrado o el importado. **Quitar** retira una; los símbolos ya colocados conservan su dibujo.
   **Editar símbolo** abre el símbolo en el editor de símbolos en cuanto el proyecto lo tiene, es decir, después de
   colocar la variante; el cambio se ve en cada colocación del proyecto, el propio artículo conserva el dibujo
   importado. La predeterminada y las retiradas se mantienen al importar de nuevo el artículo o al actualizarlo desde el
@@ -506,7 +508,7 @@ una sala.
 
 ### Colocar un símbolo de EPLAN
 
-Abra **Importar artículos** y seleccione el EDZ o el XML de artículo del proveedor; un diálogo indica el resultado: para cada artículo, lo que ha recibido (plantillas de función, puntos de conexión, patrón de taladrado, imagen, vista frontal 2D, modelo 3D, las representaciones de su macro EPLAN) y lo que no se pudo leer, y **Mostrar en la gestión de artículos** abre el artículo allí. Si la importación falla, el diálogo indica el motivo; **Informar de un error…** abre entonces el informe de error, rellenado con lo que la importación sabe del archivo (también cuando la importación ha dejado algo fuera). En el escritorio, el XML de artículo puede cargar un EMA asociado del mismo directorio. En **Centro de inserción › Dispositivos**, busque el artículo, selecciónelo y después seleccione la variante antes de colocarlo. Cada fila tiene una vista previa y lista las propiedades o las referencias de biblioteca sin resolver. Un EMA suelto también se puede abrir con **Importar biblioteca de símbolos**. Las ventanas de varios dispositivos etiquetadas explícitamente se pueden colocar como macros nativas.
+Abra **Importar artículos** y seleccione el EDZ o el XML de artículo del proveedor; un diálogo indica el resultado: para cada artículo, lo que ha recibido (plantillas de función, puntos de conexión, patrón de taladrado, imagen, vista frontal 2D, modelo 3D, las representaciones de su macro EPLAN) y lo que no se pudo leer (de una conexión de la macro que falta en sus símbolos: el dispositivo, las designaciones, el símbolo de biblioteca y el motivo), y **Mostrar en la gestión de artículos** abre el artículo allí. Si la importación falla, el diálogo indica el motivo; **Informar de un error…** abre entonces el informe de error, rellenado con lo que la importación sabe del archivo (también cuando la importación ha dejado algo fuera). En el escritorio, el XML de artículo puede cargar un EMA asociado del mismo directorio. En **Centro de inserción › Dispositivos**, busque el artículo, selecciónelo y después seleccione la variante antes de colocarlo. Cada fila tiene una vista previa y lista las propiedades o las referencias de biblioteca sin resolver. Un EMA suelto también se puede abrir con **Importar biblioteca de símbolos**. Las ventanas de varios dispositivos etiquetadas explícitamente se pueden colocar como macros nativas.
 
 El decodificador lee macros de ventana PXF, bloques de dibujo incrustados, transformaciones afines, gráficos vectoriales básicos, texto, imágenes incrustadas (hasta 1 MB cada una) y campos de propiedades seleccionados. Sus asignaciones SPECIAL integradas cubren los contactos de PLC y de dispositivo 13, 17 y 20, las formas de contacto de conector y de bus 34, 35 y 37, la forma 22 de dos lados con una designación común y la forma de vista general 40; el punto de conexión de dispositivo de dos lados 393 recibe dos conexiones como la forma 22. Estas formas usan los dibujos de contactos de la vista general de símbolos IEC de EPLAN de 2007, págs. 1–2. Los puntos de conexión de dispositivo 391 y 392 de macros más recientes (Festo, EPLAN 2025), que esa vista general no incluye, son conexiones simples dibujadas como la forma 17. Un punto de conexión de PLC o de dispositivo de la biblioteca de símbolos IEC con una sola conexión (los puntos L+, M y SH de las macros ET 200SP de Siemens) es una conexión en su punto de inserción, y una función sin ningún punto de conexión (la función principal de una caja de PLC, SPECIAL 14) no tiene nada que conectar, ni tampoco una caja negra cuyos puntos de conexión quedan abiertos (`n`, los sensores de las válvulas de Festo), que solo dibuja su marco. Un contacto de conector de dos lados de esa biblioteca (los zócalos y clavijas de los servoaccionamientos de Festo, designados `2:1` por fuera y `2:1i` por dentro) recibe una conexión para su lado exterior en el punto de inserción; su lado interior, que la macro no cablea, no recibe ninguna. Una caja de PLC dibujada con sus puntos de canal se convierte en un módulo de PLC completo: cada punto con un tipo de datos y una dirección es un canal de la tarjeta, numerado por dirección y señal en el orden de su designación de canal, de modo que el módulo aparece en el navegador de PLC. Los puntos de conexión físicos XYZ siguen perteneciendo al modelo del armario.
 
@@ -554,9 +556,12 @@ los artículos quedan como están guardados. Un nombre integrado que solo se esc
 forma (`Siemens AG`) sigue abarcando los artículos guardados como `Siemens`. La lista
 pertenece a la base de datos de artículos: la carpeta de artículos guarda los cambios en
 `manufacturers.json` (`{ "ACME": "Acme Controls", "GE": null }`, `null` para una entrada
-eliminada), de modo que los códigos integrados más adelante se añaden a ella. El servidor
-de artículos, sus permisos, la línea de comandos y la importación de proyectos de EPLAN
-usan los códigos integrados.
+eliminada), de modo que los códigos integrados más adelante se añaden a ella. Un servidor
+de artículos tiene una lista propia, que *Fabricantes* en Parts Manager muestra y
+modifica; *Descargar a la base de datos* toma sus entradas con los artículos. La
+importación de proyectos de EPLAN usa la lista de la base de datos de artículos, la línea de
+comandos la de `--parts_database` o la del servidor de artículos elegido. Los permisos en un
+servidor de artículos siguen los códigos integrados.
 
 Una importación BMEcat construye un número nuevo a partir de la primera palabra
 del nombre del fabricante o del proveedor, solo letras y dígitos ASCII, en mayúsculas

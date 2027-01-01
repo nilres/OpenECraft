@@ -966,3 +966,12 @@ fn a_wire_in_the_wall_of_a_cable_duct_lies_beside_the_one_there() {
     let (laid, _) = on_free_lanes(&way, &[], &[0.0; 2], 1.5, &[(way[0], way[1], 1.5)], &[duct], &|_, _| true).unwrap();
     assert!(laid.windows(2).any(|s| dist(s[0], s[1]) > 150.0 && s[0][1] > 0.0 && s[1][1] > 0.0), "{laid:?}");
 }
+
+#[test]
+fn a_way_from_an_absurd_place_is_no_row_of_neighbouring_cells() {
+    // (The cells of ±1e30 lie at the ends of i32, whose difference is none.)
+    for far in [1e6, 1.5e6, 5e6, 1e10, 1e30] {
+        assert_eq!(edges_along(&keys_along(&[[-far, 0.0, 0.0], [far, 0.0, 0.0]], 25.0)).count(), 0, "{far}");
+    }
+    assert_eq!(edges_along(&keys_along(&[[0.0; 3], [100.0, 0.0, 0.0]], 25.0)).count(), 4);
+}

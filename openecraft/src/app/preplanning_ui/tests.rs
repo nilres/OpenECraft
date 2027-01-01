@@ -26,7 +26,7 @@ fn setup() -> (Session, u64, MacroLibrary) {
     m.kind = MacroKind::Page;
     let plant = pp::add_segment(&mut prj, 0, "Plant");
     pp::segment_mut(&mut prj, plant).unwrap().devices.push(PlannedDevice { tag: "-M50".into(), macro_name: "Motor DOL".into(), ..Default::default() });
-    (Session::new(prj, None), plant, MacroLibrary { macros: vec![m] })
+    (Session::new(prj, None), plant, MacroLibrary { macros: vec![m], ..Default::default() })
 }
 
 /// Runs `action`, checks that it wrote one undo step that takes the project back exactly, and redoes it.
@@ -41,6 +41,24 @@ fn one_step(session: &mut Session, plugins: &Plugins, st: &mut PreplanningUi, ma
     assert_eq!(project(session), before, "{action:?}");
     session.redo();
     assert_eq!(project(session), after, "{action:?}");
+}
+
+#[test]
+fn a_segment_from_a_template_is_one_step_with_its_values_and_devices() {
+    let (mut session, plant, macros) = setup();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut st = PreplanningUi { selected: Some(plant), ..Default::default() };
+    session.prj.test_edit().preplanning.segments.iter_mut().find(|s| s.id == plant).unwrap().description = "Pumps".into();
+    session.commit(true);
+    one_step(&mut session, &plugins, &mut st, &macros, Action::SaveTemplate(plant, "Skid".into()));
+    one_step(&mut session, &plugins, &mut st, &macros, Action::AddFromTemplate(plant, "Skid".into()));
+    let made = session.prj.preplanning.segments.iter().find(|s| s.parent == plant).unwrap();
+    assert_eq!((made.description.as_str(), made.devices.len()), ("Pumps", 1));
+    // The values of the chosen template are drawn without writing.
+    st.template = "Skid".into();
+    let rev = session.history.rev;
+    frame(&mut session, &plugins, &mut st, &macros);
+    assert_eq!((session.history.rev, session.has_open_ops()), (rev, false));
 }
 
 #[test]

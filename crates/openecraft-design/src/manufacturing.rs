@@ -1,19 +1,22 @@
 //! Panel manufacturing (in the spirit of EPLAN Pro Panel Production): CNC machines
 //! with their tools and controller dialects ([`machines`]), drilling, milling and
-//! punching strategies for the faces of an enclosure ([`strategy`]), the programs of
-//! the machines ([`post`]), bending and drilling of copper bars with cut optimisation
+//! punching strategies for the faces of an enclosure ([`strategy`], tool paths: [`contour`]), the programs of
+//! the machines ([`post`], or a format of their own: [`template`]), bending and drilling of copper bars with cut optimisation
 //! ([`bars`]), the exchange with enclosure-system configurators ([`configurator`]),
 //! the hand-off of manufacturing jobs to the machines ([`handoff`]) and the feedback
 //! of the panel production ([`feedback`]). The drilling pattern itself is in
-//! [`crate::production`].
+//! [`crate::production`], its files for other machines in [`nc_files`].
 
 pub mod bars;
 pub mod configurator;
+pub mod contour;
 pub mod feedback;
 pub mod handoff;
 pub mod machines;
+pub mod nc_files;
 pub mod post;
 pub mod strategy;
+pub mod template;
 
 pub use bars::{BarPlace, BarRules, Bend, CopperBar};
 pub use feedback::Feedback;
@@ -33,6 +36,21 @@ pub fn enclosure_index(prj: &Project, name: &str) -> Option<usize> {
 pub fn file_stem(s: &str) -> String {
     let v: String = s.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' { c } else { '_' }).collect();
     v.trim_matches('_').to_string()
+}
+
+/// File name part of the programs and jobs of an enclosure: its [`file_stem`], unless that is empty or another
+/// enclosure with programs has the same but for upper and lower case. Then each of them gets a checksum of its name
+/// and id, whatever their order.
+pub fn program_stem(prj: &Project, enc: usize) -> String {
+    let all = &prj.layout.enclosures;
+    let e = &all[enc];
+    let stem = file_stem(&e.name);
+    let taken = || (0..all.len()).any(|i| i != enc && file_stem(&all[i].name).eq_ignore_ascii_case(&stem) && handoff::is_machined(prj, i));
+    if !stem.is_empty() && !taken() {
+        return stem;
+    }
+    let own = checksum(&format!("{} {}", e.name, e.id));
+    format!("{}-{}", if stem.is_empty() { "enclosure" } else { &stem }, &own[..8])
 }
 
 /// Checksum of a program (FNV-1a, 64 bit, hex): programs changed since their hand-off.

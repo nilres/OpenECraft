@@ -111,6 +111,7 @@ A numbering scheme of the revision index needs exactly one counter	Revisioindeks
 A page named {} already exists	Sivu nimeltä {} on jo olemassa
 A page named {} already exists: {}	Sivu nimeltä {} on jo olemassa: {}
 A page needs a name	Sivulla on oltava nimi
+A page of the PDF file has no size or is too large	PDF-tiedoston sivulla ei ole kokoa tai se on liian suuri
 A page template needs a name	Sivumallilla on oltava nimi
 A pair the current passes through joins connection point {} to itself	Pari, jonka läpi virta kulkee, yhdistää liitäntäpisteen {} itseensä
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Paperitilan asettelu sivua kohden (AutoCAD 2004) mallitilassa vierekkäin olevien sivujen sijaan
@@ -122,6 +123,7 @@ A picture of {} x {} pixels is too large (at most {} million pixels): choose a s
 A pin needs a designation	Nasta tarvitsee merkinnän
 A pin of a plug is placed more than once, the plug has more pins than its parts, or its counterpart is no plug, does not exist, is of the same side (both male or both female) or is not coupled back to it. Fix: give the pin another designation, choose a part with enough pins, correct the side in the definition, or couple the two plugs with each other.	Pistokkeen nasta on sijoitettu useammin kuin kerran, pistokkeessa on enemmän nastoja kuin sen osissa, tai sen vastakappale ei ole pistoke, sitä ei ole, se on samalta puolelta (molemmat uros- tai molemmat naaraspuoleisia) tai sitä ei ole kytketty takaisin siihen. Korjaus: anna nastalle toinen merkintä, valitse osa jossa on tarpeeksi nastoja, korjaa puoli määrityksessä tai kytke pistokkeet toisiinsa.
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
+A place, a size or the feed is no usable number	Paikka, mitta tai syöttö ei ole käyttökelpoinen luku
 A placed macro with parameters has a value the macro does not take, values of a combination it does not have any more, or a symbol that was deleted from the page; or the project does not have the macro. It cannot be changed with other values, or is not drawn whole. Fix: give it other values with set_macro_values, insert it anew, or remove the macro box so that its items are ordinary ones.	Sijoitetulla parametrisella makrolla on arvo, jota makro ei hyväksy, arvoja yhdistelmästä, jota sillä ei enää ole, tai symboli, joka on poistettu sivulta; tai projektissa ei ole makroa. Sitä ei voi muuttaa muilla arvoilla tai sitä ei ole piirretty kokonaan. Korjaus: anna sille muut arvot komennolla set_macro_values, lisää se uudelleen tai poista makrokehys niin, että sen kohteet ovat tavallisia.
 A planned device and the schematic have drifted apart: it is not drawn yet, is planned twice, has another part in the schematic, or the device it was refined into was deleted; or its level of detail is above the highest one set. Fix: place the planned device, delete the plan that is left over, or give both the same part.	Suunniteltu laite ja kytkentäkaavio ovat ajautuneet erilleen: sitä ei ole vielä piirretty, se on suunniteltu kahdesti, sillä on eri osa kytkentäkaaviossa tai laite, joksi se tarkennettiin, on poistettu; tai sen tarkkuustaso ylittää asetetun enimmäistason. Korjaus: sijoita suunniteltu laite, poista ylimääräinen suunnitelma tai anna molemmille sama osa.
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Suunnittelun apuväline, ei standardin mukainen todentaminen: tilan ylläpidetty valaistusvoimakkuus valaisimien valonjaoista sekä pintojen ja kalusteiden heijastamasta valosta, ilman päivänvaloa
@@ -146,6 +148,7 @@ A released revision is changed or deleted by a person only: in the Revisions pan
 A revision or checkpoint {} exists already	Revisio tai tarkistuspiste {} on jo olemassa
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
+A round cutout has no turn and no corner radius	Pyöreällä aukolla ei ole kiertoa eikä kulman sädettä
 A route cannot lie under or over itself	Reitti ei voi kulkea itsensä alla tai päällä
 A routing rule leads a wire, or all wires and cables it applies to, through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit them or lies on no way of theirs; the other steps still hold. Fix: change or remove the rule, or open the way.	Reitityssääntö ohjaa johdon tai kaikki sitä koskevat johdot ja kaapelit johtokourujen ja reitityspolkujen kautta tai niiden ohi. Vaihe ohitetaan, jos sen kouru tai polku puuttuu, on suljettu, ei salli niitä tai ei ole millään niiden reitillä; muut vaiheet pysyvät voimassa. Korjaus: muuta sääntöä tai poista se, tai avaa reitti.
 A rule of electromagnetic compatibility is not kept: a motor cable of a converter or a cable with analogue signals is not shielded, a shield is not connected at both ends, power and signals share a cable, or the supply has no surge protection. Fix: choose a shielded cable, connect its shield, lead the signals in a cable of their own, or add a surge protective device.	Sähkömagneettisen yhteensopivuuden sääntöä ei ole noudatettu: taajuusmuuttajan moottorikaapelia tai analogisignaaleja sisältävää kaapelia ei ole suojattu, suojavaippaa ei ole kytketty molemmista päistä, teho ja signaalit jakavat saman kaapelin tai syötössä ei ole ylijännitesuojaa. Korjaus: valitse suojattu kaapeli, kytke sen suojavaippa, vie signaalit omassa kaapelissaan tai lisää ylijännitesuojalaite.
@@ -176,6 +179,7 @@ A symbol shows a tag other than the name of its device	Symboli näyttää muun t
 A symbol was moved and one of its lines could not follow, so a connection point lost its line or a line ends where the symbol was. Fix: draw the line to the connection point again, or delete the piece that is left.	Symbolia siirrettiin eikä yksi sen viivoista pystynyt seuraamaan, joten liitäntäpiste menetti viivansa tai viiva päättyy symbolin aiempaan paikkaan. Korjaus: piirrä viiva uudelleen liitäntäpisteeseen tai poista jäljelle jäänyt pätkä.
 A task area is at least 100 mm wide and deep	Tehtäväalue on vähintään 100 mm leveä ja syvä
 A task area lies between the floor and the ceiling at {} mm	Tehtäväalue on lattian ja katon välissä korkeudella {} mm
+A template writes programs of sheets, not of copper bars	Malli kirjoittaa ohjelmia levyille, ei kuparikiskoille
 A terminal on a jumper has a connection point without a wire. The jumper connects the terminal, so the open point is often intended. Fix: connect the point if a wire is missing; otherwise nothing has to be done.	Sillassa olevalla riviliittimellä on liitäntäpiste ilman johtoa. Silta yhdistää riviliittimen, joten avoin piste on usein tarkoituksellinen. Korjaus: kytke piste, jos johto puuttuu; muuten mitään ei tarvitse tehdä.
 A text is hard to read in print: it overlaps another text, a symbol or a wire, runs into the title block or out of the drawing area, or is smaller than the least height set. Fix: move or turn the text, shorten it, or make it larger.	Tekstiä on vaikea lukea tulosteessa: se menee toisen tekstin, symbolin tai johdon päälle, ulottuu nimiöön tai piirustusalueen ulkopuolelle tai on asetettua vähimmäiskorkeutta pienempi. Korjaus: siirrä tai käännä tekstiä, lyhennä sitä tai suurenna sitä.
 A text of {} is closer than {} mm to a text of {}	Kohteen {} teksti on lähempänä kuin {} mm kohteen {} tekstiä
@@ -258,6 +262,7 @@ All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
 All symbols of the library instead of those the project uses	Kaikki kirjaston symbolit projektin käyttämien sijaan
+American wire gauge	Amerikkalainen lankamitta (AWG)
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
@@ -280,6 +285,7 @@ An interruption point goes on at another point of the same name, and there is no
 An object of the PLC hardware refers to another one that was deleted or renamed. Fix: choose an existing one in the PLC hardware, or create the missing one again.	PLC-laitteiston objekti viittaa toiseen objektiin, joka on poistettu tai nimetty uudelleen. Korjaus: valitse olemassa oleva PLC-laitteistosta tai luo puuttuva uudelleen.
 An observer has to stand in the floor plan of {}	Tarkkailijan on seisottava tilan {} pohjapiirroksessa
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
+An outline has 3 to {} corners, not {}	Ääriviivassa on 3–{} kulmaa, ei {}
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
 Analysis	Analyysi
@@ -329,7 +335,6 @@ Autotransformer 1-phase, adjustable	Säästömuuntaja, 1-vaiheinen, säädettäv
 Autotransformer 3-phase	Säästömuuntaja, 3-vaiheinen
 Autotransformer 3-phase, star connection	Säästömuuntaja, 3-vaiheinen, tähtikytkentä
 Aux. functions	Aputoiminnot
-Auxiliary function	Aputoiminto
 Auxiliary function: NC contact	Aputoiminto: avautuva kosketin
 Auxiliary function: NC contact, off-delay	Aputoiminto: avautuva kosketin, poiskytkentähidastettu
 Auxiliary function: NC contact, on-delay	Aputoiminto: avautuva kosketin, päällekytkentähidastettu
@@ -465,6 +470,8 @@ Cable ladder	Kaapelitikas
 Cable marker	Kaapelimerkki
 Cable of each connection at its connection points	Kunkin yhteyden kaapeli sen liitäntäpisteissä
 Cable route	Kaapelireitti
+Cable shield	Kaapelin suoja
+Cable shield on page {}: no cable is chosen	Kaapelin suoja sivulla {}: kaapelia ei ole valittu
 Cable sizing	Kaapelien mitoitus
 Cable sizing (voltage drop)	Kaapelien mitoitus (jännitteenalenema)
 Cable tie	Nippuside
@@ -482,6 +489,8 @@ Cable {} carries analogue signals of {} and must be shielded	Kaapeli {} siirtä�
 Cable {} carries power and signal conductors together	Kaapeli {} siirtää teho- ja signaalijohtimia yhdessä
 Cable {} defined {} times	Kaapeli {} määritetty {} kertaa
 Cable {} ends at {}: its cores to {} are not laid. Strip its sheath at this end	Kaapeli {} päättyy kohteeseen {}: sen johtimia kohteeseen {} ei ole reititetty. Kuori sen vaippa tässä päässä
+Cable {} has no shield: add one first	Kaapelissa {} ei ole suojaa: lisää ensin suoja
+Cable {} has several shields: give the id of one	Kaapelissa {} on useita suojia: anna yhden ID
 Cable {} is a {} cable on a {} connection	Kaapeli {} on {}-kaapeli {}-yhteydessä
 Cable {} is used for {} bus connections	Kaapelia {} käytetään {} väyläyhteydelle
 Cable {} is {} mm thick, the slots of the cable duct it runs through are {} mm wide: strip its sheath in the duct, or break fingers out.	Kaapeli {} on {} mm paksu, ja sen kulkeman johtokourun raot ovat {} mm leveitä: kuori sen vaippa kourussa tai taita kourun sakaroita pois.
@@ -613,7 +622,6 @@ Communication	Tiedonsiirto
 Communication and data	Tiedonsiirto ja data
 Communication module	Tiedonsiirtomoduuli
 Compact enclosure (wall-mounted)	Kompakti kotelo (seinäasennus)
-Comparison schemes	Vertailukaaviot
 Completed	Valmistunut
 Component {}: {}	Komponentti {}: {}
 Components must be UL listed or recognized (UL 508A, 29)	Komponenttien on oltava UL-listattuja tai -tunnustettuja (UL 508A, 29)
@@ -667,7 +675,6 @@ Contactor main contacts KM (GOST)	Kontaktorin pääkoskettimet KM (GOST)
 Contactor main contacts MC (JIS)	Kontaktorin pääkoskettimet MC (JIS)
 Contacts	Koskettimet
 Contacts of relays, contactors and timers	Releiden, kontaktorien ja aikareleiden koskettimet
-Contents	Sisältö
 Continued on the next page	Jatkuu seuraavalla sivulla
 Contractor	Urakoitsija
 Control cabinet	Ohjauskaappi
@@ -711,9 +718,11 @@ Copy ({}) of the archive of {}: {}	Kopio ({}) arkistosta {}: {}
 Core {}	Johdin {}
 Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores against the cable part	Johtimet kaapeliosaa vasten
+Cores and cross-section	Johtimet ja poikkipinta
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
+Corner radius (mm)	Kulman säde (mm)
 Corridor	Käytävä
 Corrugated tube	Suojaputki
 Counter contact NC	Laskurin kosketin, avautuva
@@ -727,10 +736,11 @@ Coupling	Kytkentä
 Cover	Kansilehti
 Cover and front matter	Kansilehti ja alkusivut
 Cover sheet layout	Kansilehden asettelu
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	Kansilehti {} piirtää sisäänrakennetun asettelun – {} ({} › {}, komento edit_cover_layout) asettaa sen sivulle muokattavina teksteinä ja laatikkona
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
-Cross reference	Ristiviittaus
+Cross fitting	Ristiliitin
 Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
 Cross-section of the motor circuit	Moottoripiirin poikkipinta-ala
@@ -764,6 +774,7 @@ Customs tariff number	Tullinimike
 Cut length (m)	Katkaisupituus (m)
 Cut length (mm)	Katkaisupituus (mm)
 Cut length {} mm	Katkaisupituus {} mm
+Cutout legend	Aukkoluettelo
 Cylinder	Sylinteri
 Cylinder, double-acting	Sylinteri, kaksitoiminen
 Cylinder, single-acting	Sylinteri, yksitoiminen
@@ -958,6 +969,7 @@ Edit the library	Muokkaa kirjastoa
 Edits of {} are in its journal only: open it, which writes them into the files, and commit them	Kohteen {} muokkaukset ovat vain sen lokissa: avaa se, mikä kirjoittaa ne tiedostoihin, ja committaa ne
 Efficiency	Hyötysuhde
 Efficiency class	Hyötysuhdeluokka
+Elbow fitting	Kulmaliitin
 Electrical data	Sähköiset tiedot
 Electrical device	Sähkölaite
 Electrical endurance (operating cycles)	Sähköinen kestoikä (kytkentäjaksot)
@@ -1036,7 +1048,6 @@ Excel workbook	Excel-työkirja
 Exhaust {} open to the atmosphere (no silencer)	Poisto {} avoin ilmakehään (ei äänenvaimenninta)
 Expensive formats	Raskaat muotoilut
 Explosion protection marking	Räjähdyssuojausmerkintä
-Export profiles	Vientiprofiilit
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Vie osaluettelon nimikerekisterin tietoineen; tuo ERP-numerot, hinnat, varastosaldot ja toimitusajat
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Vie laitteet ja pisteestä pisteeseen -yhteydet piirilevysuunnittelua varten; tuo komponenttien osamääritykset ja kuvaukset
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Vie laitteet ja potentiaalit KiCad-netlistana piirilevyeditoria varten; tuo osanumerot ja kuvaukset KiCad-netlistasta tai -osaluettelosta (CSV)
@@ -1058,7 +1069,6 @@ Fan\n5.5 kW	Puhallin\n5,5 kW
 Faulty part properties	Virheelliset osan ominaisuudet
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2
-Ferrule	Pääteholkki
 Ferrule from	Pääteholkki alkaen
 Ferrule sizes	Pääteholkkien koot
 Ferrule to	Pääteholkki päättyen
@@ -1144,6 +1154,7 @@ Foundation earth electrode	Perustusmaadoitus
 Frame size	Runkokoko
 Free	Vapaa
 Free air (mm)	Vapaa reititys (mm)
+Free outline	Vapaa ääriviiva
 Free run	Vapaa asennus
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-kaappiasennus (makro, .FCStd)
 Freestanding on posts	Maa-asennus paaluilla
@@ -1305,8 +1316,10 @@ Heating element (installation)	Lämmitysvastus / sähkölämmitin (asennus)
 Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating water	Lämmitysvesi
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
+Height (mm)	Korkeus (mm)
 Height of the room	Tilan korkeus
 Hertz	Hertsi
+Hexagon	Kuusikulmio
 Hide the axis triad of the 3D view	Piilota 3D-näkymän akselisto
 High-risk task area	Korkean riskin tehtäväalue
 Higher-level product (-)	Ylemmän tason tuote (-)
@@ -1342,9 +1355,12 @@ Hose {} – {} without length	Letku {} – {} ilman pituutta
 Hose {} – {}: length {} m shorter than the routed {} m	Letku {} – {}: pituus {} m lyhyempi kuin reititetty {} m
 Hose {}: different media on its wires ({})	Letku {}: eri väliaineita sen johdoissa ({})
 Hose {}: different nominal sizes on its wires ({})	Letku {}: eri nimelliskokoja sen johdoissa ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Letku {}: liitin {} ({}) ei sovi sen kokoon {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Letku {}: liitin {} ({}) ei sovi porttiin {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Letku {}: pituus {} m lyhyempi kuin sen {} m:n 3D-reitti
 Hose {}: pressure line {} connected to return / exhaust {}	Letku {}: painelinja {} yhdistetty paluuseen / poistoon {}
 Hose {}: rated for {} bar, operating pressure {} bar	Letku {}: mitoitettu {} barille, käyttöpaine {} bar
+Hose {}: size {} does not fit port {} ({})	Letku {}: koko {} ei sovi porttiin {} ({})
 Hoses	Letkut
 Hot water	Lämmin käyttövesi
 Hour	Tunti
@@ -1378,7 +1394,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Iskunkestävyys (IK)
-Import schemes	Tuontikaaviot
 Imported A3 landscape, {} columns	Tuotu A3 vaaka, {} saraketta
 Imported A3 portrait, {} columns	Tuotu A3 pysty, {} saraketta
 Imported A4 landscape, {} columns	Tuotu A4 vaaka, {} saraketta
@@ -1389,6 +1404,8 @@ In production	Tuotannossa
 In the ceiling, along the walls	Katossa, seinien vierellä
 In the floor, along the walls	Lattiassa, seinien vierellä
 InA (A)	InA (A)
+Inches, decimal	Tuumat, desimaalit
+Inches, fractions	Tuumat, murtoluvut
 Incoming	Syöttö
 Incoming supply	Syöttö
 Indicator lamp	Merkkivalo
@@ -1402,7 +1419,6 @@ Inductive sensor, 3-wire	Induktiivinen anturi, 3-johtiminen
 Inductor	Induktori
 Inductor, choke	Induktori, kuristin
 Industrial control panels for North America: listed components, with the rules of NFPA 79	Teollisuuden ohjauskeskukset Pohjois-Amerikkaan: listatut komponentit NFPA 79 -sääntöjen mukaan
-Info	Tieto
 Initial value	Alkuarvo
 Inner wall	Väliseinä
 Inner wall {}, side {}	Väliseinä {}, puoli {}
@@ -1528,6 +1544,7 @@ Kilovolt-ampere	Kilovolttiampeeri
 Kilowatt	Kilowatti
 Kilowatt-hour	Kilowattitunti
 Kitchen	Keittiö
+L = {}	L = {}
 L = {} mm	L = {} mm
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Merkintäskeema (oletus: projektissa valittu skeema)
@@ -1654,7 +1671,6 @@ Main contacts 3-pole NC	Pääkoskettimet, 3-napainen, avautuva
 Main contacts 3-pole, automatic tripping	Pääkoskettimet, 3-napainen, automaattinen laukaisu
 Main contacts 4-pole	Pääkoskettimet 4-napaiset
 Main distribution board	Pääkeskus
-Main function	Päätoiminto
 Main function with contact image	Päätoiminto kosketinkuvalla
 Main functions	Päätoiminnot
 Main supply	Pääsyöttö
@@ -1678,7 +1694,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Te
 Maker's enclosure models	Valmistajan kotelomallit
 Manage project access	Hallitse projektin käyttöoikeuksia
 Manifold	Jakotukki
-Manual	Käsikirja
 Manual switch NC	Käsikytkin, avautuva
 Manual switch NC, latching	Käsikytkin, avautuva, lukittuva
 Manual switch NO	Käsikytkin, sulkeutuva
@@ -1731,6 +1746,7 @@ Meters, current transformers and drives in the main circuit	Mittarit, virtamuunt
 Metric horsepower	Hevosvoima (metrinen)
 Milliampere	Milliampeeri
 Millibar	Millibaari
+Millimetres	Millimetrit
 Millisecond	Millisekunti
 Millivolt	Millivoltti
 Minimum	Minimi
@@ -1799,7 +1815,6 @@ Motors and drives	Moottorit ja käytöt
 Mounting arrangement	Asennusmuoto
 Mounting clearance	Asennusetäisyys
 Mounting diameter	Asennushalkaisija
-Mounting layout	Asennuskuva
 Mounting layout pages	Asennuskuvan sivut
 Mounting marks	Asennusmerkinnät
 Mounting plane	Asennustaso
@@ -1875,6 +1890,8 @@ No device box with this id on the page	Sivulla ei ole laitelaatikkoa tällä tun
 No device connection point with this id on the page	Sivulla ei ole laitteen liitäntäpistettä tällä tunnuksella
 No devices to add to the single-line diagram	Ei laitteita lisättäväksi yksinapaiseen kaavioon
 No document embedded - choose a file in the page properties	Dokumenttia ei ole upotettu - valitse tiedosto sivun ominaisuuksissa
+No enclosure has a hole or a cutout	Missään kotelossa ei ole reikää eikä aukkoa
+No enclosure in the panel layout yet.	Keskuksen asettelussa ei ole vielä koteloa.
 No enclosure: an open assembly	Ei koteloa: avoin kojeisto
 No ferrule for {} at {} (wire to {})	Ei pääteholkkia kohteelle {} kohdassa {} (johdin kohteeseen {})
 No ferrule of the colour code set for the project takes the cross-section of a wire, so the ferrule is missing in the bill of materials. Fix: choose a colour code with that size, another termination of the wire end, or another cross-section.	Mikään projektille asetetun värikoodin pääteholkki ei sovi johdon poikkipinta-alalle, joten pääteholkki puuttuu osaluettelosta. Korjaus: valitse värikoodi, jossa kyseinen koko on, toinen johdonpään päätetapa tai toinen poikkipinta-ala.
@@ -2043,7 +2060,6 @@ Number of symbols	Symbolien määrä
 Number of undo steps	Kumoamisvaiheiden määrä
 Number replaced in a rescue copy	Luku korvattu pelastuskopiossa
 Numbering schemes of the library items	Kirjaston nimikkeiden numerointikaaviot
-Numbering schemes of the revision index	Revisioindeksin numerointikaaviot
 Numbering units	Numerointiyksiköt
 Numbers (0, 1, 2)	Numerot (0, 1, 2)
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
@@ -2053,6 +2069,7 @@ Object {} is protected: remove its protection to change or delete it	Kohde {} on
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektit kopioidaan vain piirikaavio-, yleiskatsaus- tai grafiikkasivulle; sivu {} ei ole mikään niistä
 Objects of records	Tietueiden kohteet
 Observer {}	Tarkkailija {}
+Octagon	Kahdeksankulmio
 Office	Toimisto
 Ohm	Ohmi
 Ohmmeter	Resistanssimittari
@@ -2071,6 +2088,7 @@ Only a luminaire on the ceiling hangs below it	Vain katon valaisin riippuu sen a
 Only a luminaire on the ceiling is moved on the floor plan	Vain katon valaisinta siirretään pohjapiirroksessa
 Only a person says that a limit does not hold: {}	Vain henkilö voi todeta, ettei raja-arvo päde: {}
 Only a place on the line of the rail takes an offset	Vain paikalla kiskon viivalla on etäisyys
+Only a rectangular cutout has a corner radius	Vain suorakulmaisella aukolla on kulman säde
 Only another enclosure can be bayed there	Siihen voidaan liittää vain toinen kotelo
 Only devices are mounted on a rail	Kiskoon asennetaan vain laitteita
 Only making, merging, discarding and releasing a branch changes which working sections are held	Vain haaran luominen, yhdistäminen, hylkääminen ja vapauttaminen muuttaa sitä, mitkä työosiot ovat varattuina
@@ -2219,6 +2237,10 @@ PV generator	Aurinkosähkögeneraattori (PV)
 PV generator (single-line)	Aurinkosähkögeneraattori (yksiviivakaavio)
 PV inverter	Aurinkosähköinvertteri
 PV strings	Aurinkopaneeliketjut
+Pack downwards	Siirrä yhteen alas
+Pack to the left	Siirrä yhteen vasemmalle
+Pack to the right	Siirrä yhteen oikealle
+Pack upwards	Siirrä yhteen ylös
 Page / column (3.4.1)	Sivu / sarake (3.4.1)
 Page designation	Sivun tunnus
 Page designation (=A1+CAB1&EFS)	Sivun tunnus (=A1+CAB1&EFS)
@@ -2766,6 +2788,7 @@ Routing rule {}: the {} does not admit them, step {} is skipped for {}	Reitityss
 Routing rule {}: the {} is closed, step {} is skipped	Reitityssääntö {}: {} on suljettu, vaihe {} ohitetaan
 Routing rule {}: what has control points or follows another route is not led by it: {}	Reitityssääntö {}: se ei ohjaa kohteita, joilla on ohjauspisteitä tai jotka seuraavat toista reittiä: {}
 Routing rule {}: {} is no longer in the panel layout, its control points are kept	Reitityssääntö {}: {} ei ole enää kaappiasennuksessa, sen ohjauspisteet säilytetään
+Row without a key not taken: {}	Riviä ilman avainta ei otettu: {}
 Row {} not found	Riviä {} ei löytynyt
 Row {}: no job	Rivi {}: ei työtä
 Row {}: unknown status {}	Rivi {}: tuntematon tila {}
@@ -2960,6 +2983,7 @@ Slats are tilted by -90 to 90 degrees	Lamellit kallistetaan -90...90 astetta
 Slats reflect 0 to less than 1 of the light	Lamellit heijastavat 0 – alle 1 valosta
 Sliding to the left	Liukuva vasemmalle
 Sliding to the right	Liukuva oikealle
+Slotted hole	Pitkä reikä
 Slotted holes	Urareiät
 Smallest (lx)	Pienin (lx)
 Smallest size not verified for {} conductors ({} and others): the location of their ends is not known, and it decides (NFPA 79, 12.6)	Pienintä johdinkokoa ei voitu todentaa {} johtimelle ({} ja muut): niiden päiden asennuspaikkaa ei tunneta, ja se ratkaisee (NFPA 79, 12.6)
@@ -3039,6 +3063,7 @@ Stop category	Pysäytysluokka
 Storage temperature range	Varastointilämpötila-alue
 Storeroom	Varasto
 Straight	Suorat
+Straight fitting	Suora liitin
 Straight through from {} to {}, across from {} to {} and from {} to {}	Suoraan {} – {}, poikittain {} – {} ja {} – {}
 Strain relief	Vedonpoisto
 Stretched	Venytetty
@@ -3055,6 +3080,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Rakennetunnusta {} ei ole määritetty rakennetunnusten hallinnassa
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Rakennetunnus {} ei saa sisältää välilyöntejä eikä merkkejä = + - & # / :
 Structure identifier {} must not contain the reserved character {}	Rakennetunnus {} ei saa sisältää varattua merkkiä {}
+Structure identifier {} must not have an empty level	Rakennetunnuksessa {} ei saa olla tyhjää tasoa
 Structure identifiers	Rakennetunnukset
 Structure overview	Rakennetunnusten yleiskatsaus
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Vuoden 2009 painoksen alaluokat: -KF1 rele, -QA1 kontaktori, -SF1 painike
@@ -3113,6 +3139,7 @@ Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
 Symbol {} belongs to no device: it is no placement of a function	Symboli {} ei kuulu mihinkään laitteeseen: se ei ole toiminnon sijoitus
 Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symboli {} piirretään standardin {} mukaisesti, joka on symboliluettelossa standardin {} jälkeen tai ei ole siinä lainkaan
+Symbol {} is no cable shield	Symboli {} ei ole kaapelin suoja
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolilla {} standardissa {} on eri toiminto kuin mukana toimitetulla symbolilla, jonka se korvaa: sen sivujen verkot voivat poiketa
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Symbolilla {} standardissa {} on eri liitäntäpisteet kuin mukana toimitetulla symbolilla, jonka se korvaa: johtimet eivät ehkä enää ulotu siihen
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Symboli {} standardissa {} yhdistää liitäntäpisteensä eri tavalla kuin mukana toimitettu symboli, jonka se korvaa: sen sivujen verkot voivat poiketa
@@ -3124,6 +3151,7 @@ Symbols of part functions	Osien toimintojen symbolit
 Symbols {} and {} have the same item number {}	Symboleilla {} ja {} on sama nimikenumero {}
 Syntax error in the formula at {}	Syntaksivirhe kaavassa kohdassa {}
 System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)	Järjestelmä, jonka ID:t tiedostoon kirjoitetaan, esim. erp (oletus: openecraft, tämän projektin ID:t, jotta tiedosto voidaan tuoda uudelleen muualla muokkaamisen jälkeen)
+T fitting	T-liitin
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sivun {} T-haara ei sovi johtimiinsa: se tarvitsee yhden johtimen suunnassaan, kaksi poikittain eikä liitäntäpistettä siinä
 TIFF picture (one page)	TIFF-kuva (yksi sivu)
 TN system	TN-järjestelmä
@@ -3156,6 +3184,7 @@ Temperature switch	Lämpötilakytkin
 Temperature switch NC	Lämpötilakytkin avautuva
 Temperature switch NC (NFPA)	Lämpötilakytkin, avautuva (NFPA)
 Temperature switch NO (NFPA)	Lämpötilakytkin, sulkeutuva (NFPA)
+Template, line {}: {}	Malli, rivi {}: {}
 Terminal XT (GB)	Riviliitin XT (GB)
 Terminal XT (GOST)	Riviliitin XT (GOST)
 Terminal block TB (JIS)	Riviliitinrima TB (JIS)
@@ -3313,6 +3342,7 @@ The copy {} cannot be opened: {}	Kopiota {} ei voi avata: {}
 The core table and the schematic disagree about the connection a core carries. Fix: assign the cores of the cable again; a connection that was deleted on purpose leaves its core free.	Johdintaulukko ja kytkentäkaavio ovat eri mieltä siitä, minkä kytkennän johdin kuljettaa. Korjaus: määritä kaapelin johtimet uudelleen; tarkoituksella poistettu kytkentä jättää johtimensa vapaaksi.
 The core table of a cable does not fit the cable or the schematic: data for a core the cable does not have, a core that carries a connection no longer drawn, or a connection carried by several cores. Fix: assign the cores of the cable again, or remove the core or shield that is left over.	Kaapelin johdintaulukko ei vastaa kaapelia tai kytkentäkaaviota: tietoja johtimesta, jota kaapelissa ei ole, johdin jolla on kytkentä jota ei enää ole piirretty, tai usean johtimen kuljettama kytkentä. Korjaus: määritä kaapelin johtimet uudelleen tai poista ylimääräinen johdin tai suojavaippa.
 The cores of {} do not part at a device at this end	Kohteen {} johtimet eivät jakaudu laitteella tässä päässä
+The corner radius is at most half the short side: {} mm	Kulman säde on enintään puolet lyhyestä sivusta: {} mm
 The corners of the plot boundary must be numbers	Tontin rajan kulmien on oltava lukuja
 The counter n stands alone in the format or as pad(n, width)	Laskuri n esiintyy muotoilussa yksin tai muodossa pad(n, width)
 The cover sheet {} has its own layout already	Kansilehdellä {} on jo oma asettelunsa
@@ -3344,6 +3374,7 @@ The drawing has more than one symbol (block OEC_SYMBOL)	Piirustuksessa on useamp
 The drawing has more than {} MB	Piirustus on suurempi kuin {} Mt
 The drawing has more than {} points	Piirustuksessa on yli {} pistettä
 The drawing has no block named {}	Piirustuksessa ei ole lohkoa nimeltä {}
+The drawing has no closed outline	Piirustuksessa ei ole suljettua ääriviivaa
 The drawing has nothing in the area of the title block	Piirustuksessa ei ole mitään nimiön alueella
 The drawing of page {} cannot be read: {}	Sivun {} piirustusta ei voi lukea: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} lehden piirros on suurempi kuin sivun piirustusalue: sovitusvalinta pienentää sen
@@ -3353,6 +3384,7 @@ The edit would change the released pages {}: start the next revision to change t
 The embedded copy of the reference drawing is damaged	Viitepiirustuksen upotettu kopio on vioittunut
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The emergency stop ends the run, and its release does not start the motor again	Hätäpysäytys lopettaa ajon, eikä sen vapauttaminen käynnistä moottoria uudelleen
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Poikkeus halkaisijalle Ø{} tarvitsee poran, lävistyskoneessa pyöreän lävistimen: T{} ei ole sellainen
 The export holds no schematic pages	Vienti ei sisällä piirikaaviosivuja
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Vientiprofiili {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Tarkkailijan silmät ovat vähintään 300 mm lattian yläpuolella ja katon alapuolella korkeudella {} mm
@@ -3422,6 +3454,7 @@ The harness is laid out in an enclosure, and the enclosure or a device of the ha
 The harness tag {} cannot be built from its structure and name; it is kept as written	Johtosarjan tunnusta {} ei voi muodostaa sen rakenteesta ja nimestä; se säilytetään kirjoitetussa muodossa
 The history holds no change after the backup of {}: later changes of the damaged files are not recovered	Historiassa ei ole muutoksia varmuuskopion {} jälkeen: vioittuneiden tiedostojen myöhempiä muutoksia ei palauteta
 The history was cleaned up to {}, after the backup of {}: changes between them are not recovered	Historia siivottiin ajankohtaan {} asti varmuuskopion {} jälkeen: niiden välisiä muutoksia ei palauteta
+The hole of the thread is not made on the machine	Kierteen reikää ei tehdä koneella
 The hooks of this branch are not those you allowed, so post-checkout was not run. The next step here asks about them	Tämän haaran hookit eivät ole sallimiasi, joten post-checkout-hookia ei suoritettu. Seuraava vaihe kysyy niistä
 The host calls itself \"{}\" (\"{}\"). Ask your user to compare its key {} with the one the host's program shows, then confirm it: --confirm-host {} on the command line, share_confirm_host in MCP.	Isäntä ilmoittaa nimekseen \"{}\" (\"{}\"). Pyydä käyttäjää vertaamaan sen avainta {} isännän ohjelman näyttämään avaimeen ja vahvista se sitten: --confirm-host {} komentorivillä, share_confirm_host MCP:ssä.
 The host did not let this computer in	Isäntä ei päästänyt tätä tietokonetta sisään
@@ -3450,6 +3483,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Merkintäskeema {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The last commit has {} only in the form of a git filter (such as large file storage), and its content is not on this computer	Viimeisimmässä commitissa {} on vain git-suodattimen muodossa (kuten Large File Storage), eikä sen sisältöä ole tällä tietokoneella
 The last page cannot be deleted	Viimeistä sivua ei voi poistaa
+The layer {} has two colours	Tasolla {} on kaksi väriä
 The letter code of a device tag does not fit the class of its symbol in the letter code standard of the project, or the class does not exist there. Fix: change the letters of the tag, correct the class of the symbol, or choose the standard the project uses.	Laitetunnuksen kirjaintunnus ei vastaa sen symbolin luokkaa projektin kirjaintunnusstandardissa, tai luokkaa ei ole siinä. Korjaus: muuta tunnuksen kirjaimia, korjaa symbolin luokka tai valitse projektin käyttämä standardi.
 The letter code scheme needs a name	Kirjaintunnusskeema tarvitsee nimen
 The level has no floor plan	Kerroksella ei ole pohjapiirrosta
@@ -3460,6 +3494,7 @@ The library files in {} are not read: the project does not name this standard. A
 The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
 The light transmittance of a glass is above 0 and at most 1	Lasin valonläpäisykerroin on yli 0 ja enintään 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Toimistokerroksen valaistus: avokonttori, käytävä ja kokoushuone käyttötarkoituksineen, LED-paneelit omalla valonjaollaan ja alasvalot kenttinä, jotka Valaistus-alue järjestää kunkin käyttötarkoituksen vaatimalle valaistusvoimakkuudelle; kerroksen luksikartta, tilojen raportti vaatimuksineen ja saavutettuine arvoineen, valaisimet asennuskaaviossa.
+The limit diameter is not a length	Rajahalkaisija ei ole pituus
 The line type {} is built in	Viivatyyppi {} on sisäänrakennettu
 The link does not hold a project	Linkki ei sisällä projektia
 The list has more than {} entries	Luettelossa on yli {} merkintää
@@ -3521,6 +3556,7 @@ The operation journal stopped: its lines are not written	Toimintoloki pysähtyi:
 The option needs a name	Vaihtoehto tarvitsee nimen
 The other side has another {}, a file the settings of this repository include: it can name programs for git to run. Read it, and bring it here with git in a terminal	Toisella puolella on toinen versio tiedostosta {}, jonka tämän tietovaraston asetukset sisällyttävät: se voi nimetä gitin suoritettavaksi ohjelmia. Lue se ja tuo se tänne gitillä päätteessä
 The outer walls of a room are 0 to 2000 mm thick	Tilan ulkoseinät ovat 0–2000 mm paksut
+The outline encloses no area	Ääriviiva ei rajaa mitään pinta-alaa
 The outline of region {} on page {} crosses itself	Alueen {} ääriviiva sivulla {} leikkaa itsensä
 The outline of the device box crosses itself	Laitelaatikon ääriviiva leikkaa itseään
 The outline of the region crosses itself	Alueen ääriviiva leikkaa itseään
@@ -3554,6 +3590,7 @@ The pattern of a property cannot use the flag x: {}	Ominaisuuden mallissa ei voi
 The pattern {} is not valid	Malli {} ei ole kelvollinen
 The phases reach U, V and W of the motor in the order of anticlockwise rotation, and no contactor exchanges them. Fix: exchange two of the wires if they are swapped; if the motor is to turn that way, leave them as they are.	Vaiheet tulevat moottorin liittimiin U, V ja W vastapäivään pyörimisen järjestyksessä, eikä yksikään kontaktori vaihda niitä keskenään. Korjaus: vaihda kaksi johtoa keskenään, jos ne ovat ristissä; jos moottorin on tarkoitus pyöriä näin päin, jätä ne ennalleen.
 The picture is too large	Kuva on liian suuri
+The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Kaavio piirtää suojan muihin päihin kuin kaapeli ilmoittaa; johdotusluettelo noudattaa kaaviota. Korjaus: sijoita kaapelin suojan symboli jokaiseen päähän, jossa suoja on liitetty, tai muuta kaapelin suojan päitä.
 The planning and the schematic, or two places of the planning, say different things about one device. Fix: decide which is right and change the other.	Suunnittelu ja kytkentäkaavio, tai kaksi suunnittelun kohtaa, antavat ristiriitaisia tietoja samasta laitteesta. Korjaus: päätä kumpi on oikein ja muuta toista.
 The plant layout cannot carry its cables as planned: a cable finds no way or a device has no place, a tray is too full or carries power beside signals, a gland or drag chain does not fit its cable, or an item is not bonded. Fix: place the device, complete or enlarge the segments of the way, choose a fitting accessory, or add the bonding conductor.	Laitosasettelu ei pysty kuljettamaan kaapeleitaan suunnitellusti: kaapeli ei löydä reittiä tai laitteella ei ole paikkaa, hylly on liian täynnä tai kuljettaa tehoa signaalien vieressä, läpivientiholkki tai energiaketju ei sovi kaapelilleen, tai kohdetta ei ole potentiaalintasattu. Korjaus: sijoita laite, täydennä tai suurenna reitin osia, valitse sopiva lisävaruste tai lisää potentiaalintasausjohdin.
 The plant of level 15 with an office building: the office on the ground level and the attic under a gable roof whose slopes cut its ceiling down to the knee wall, a stair turned at a quarter landing, roof windows in the front slope; Gira socket outlets, a network outlet and a switch, an MDT KNX push button and room temperature controller, a TV outlet at their mounting heights, a COSMO heating circuit manifold and a single-room control box.	Tason 15 laitos toimistorakennuksella: toimisto pohjakerroksessa ja ullakko harjakaton alla, jonka lappeet viistävät katon polviseinään asti, porras käännettynä välitasanteella ja kattoikkunat etulappeessa; Gira-pistorasiat, verkkorasia ja kytkin, MDT KNX -painike ja huonelämpötilasäädin, TV-rasia asennuskorkeuksillaan sekä COSMO-lämmityspiirijakotukki ja huonekohtainen säätölaatikko.
@@ -3593,6 +3630,7 @@ The project has changes that are not committed: commit them first, then pull	Pro
 The project has no harnesses	Projektissa ei ole johtosarjoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
 The project has no report blocks	Projektissa ei ole raporttilohkoja
+The project has several enclosures: name one	Projektissa on useita koteloita: nimeä yksi
 The project has several harnesses: {}	Projektissa on useita johtosarjoja: {}
 The project holds a number that is infinite or no number, from a file with one too large for its field or from another program. What is calculated from it cannot be right, and other checks may pass over it in silence; the project cannot be saved with it either. Fix: correct the value at the place named, or save a copy without it (Rescue copy).	Projekti sisältää luvun, joka on ääretön tai ei ole luku, kenttäänsä liian suuren luvun sisältävästä tiedostosta tai toisesta ohjelmasta. Siitä lasketut arvot eivät voi olla oikein, ja muut tarkistukset saattavat ohittaa sen hiljaisesti; projektia ei myöskään voi tallentaa sen kanssa. Korjaus: korjaa arvo mainitussa paikassa tai tallenna kopio ilman sitä (Pelastuskopio).
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekti on tiedostomuodossa {}, jonka on kirjoittanut OpenECraftin uudempi versio; tämä versio ({}) avaa tiedostomuodot {} asti. Päivitä OpenECraft avataksesi sen.
@@ -3665,7 +3703,8 @@ The same function of the device is drawn more than once, so its wires and its pa
 The same wire number stands for different potentials, so someone who measures at one of the wires can be misled. Fix: number the wires again, or change the number typed by hand.	Sama johdonnumero edustaa eri potentiaaleja, joten johtoa mittaava henkilö voi harhautua. Korjaus: numeroi johdot uudelleen tai muuta käsin kirjoitettua numeroa.
 The scale must be greater than 0	Mittakaavan on oltava suurempi kuin 0
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
-The scheme needs a name	Skeema tarvitsee nimen
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Osion [mill_lift] on nostettava työkalu rivillä ennen paikkamerkkejä {x} ja {y} ja laskettava se rivillä niiden jälkeen
+The section [{}] needs the placeholders {}	Osio [{}] tarvitsee paikkamerkit {}
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
 The session was not renewed in time	Istuntoa ei uusittu ajoissa
@@ -3675,6 +3714,7 @@ The settings hide or lower {} findings of the safety check {}	Asetukset piilotta
 The sheath of the shielded cable {} is stripped by {} mm at {}: connect its shield with a clamp where the sheath ends	Suojatun kaapelin {} vaippa on kuorittu {} mm matkalta kohteessa {}: kytke sen suojavaippa puristimella vaipan päättymiskohtaan
 The sheath of {} ends {} mm before {}: its cores need {} mm to bend to their connection points	Kohteen {} vaippa päättyy {} mm ennen kohdetta {}: sen johtimet tarvitsevat {} mm taipumiseen liitäntäpisteisiinsä
 The sheath of {} would end outside of {}: set the place where it ends inside of it	Kohteen {} vaippa päättyisi kohteen {} ulkopuolelle: aseta sen päättymiskohta sisäpuolelle
+The sides of the outline cross or touch each other	Ääriviivan sivut risteävät tai koskettavat toisiaan
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulaatio pysähtyi ajassa {} s askeleeseen {}: piirillä ja PLC-ohjelmalla on liikaa laskettavaa. Odota lyhyempi aika tai anna PLC:lle pidempi kierto
 The single-line diagram and the schematic do not show the same: a device or a connection is only in one of them, or the symbols or function texts of a device differ. Fix: add what is missing in the other diagram, or correct the symbol or text in one of them.	Yksiviivakaavio ja kytkentäkaavio eivät näytä samaa: laite tai kytkentä on vain toisessa niistä, tai laitteen symbolit tai toimintotekstit eroavat. Korjaus: lisää puuttuva toiseen kaavioon tai korjaa symboli tai teksti jommassakummassa.
 The slanted walls of {} rooms: they got corners at right angles	{} tilan vinot seinät: ne saivat suorakulmaiset nurkat
@@ -3689,6 +3729,7 @@ The subproject needs a name	Aliprojekti tarvitsee nimen
 The supply is {}, the grid operator provides a {} ({})	Syöttö on {}, verkkoyhtiö tarjoaa järjestelmän {} ({})
 The supply of {} A needs transformer-rated metering above {} A ({})	Syöttö {} A vaatii virtamuuntajamittauksen yli {} A:n virralla ({})
 The surge arrester of the main supply is not of type 1 ({})	Pääsyötön ylijännitesuoja ei ole tyyppiä 1 ({})
+The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symboli liittää kaapelin suojan, mutta kaapelia ei ole valittu tai suoja on poistettu. Korjaus: valitse kaapeli ja sen suoja symbolin ominaisuuksissa tai poista symboli.
 The symbol definitions of the export could not be read, so devices are not drawn: {}	Viennin symbolimäärittelyjä ei voitu lukea, joten laitteita ei piirretä: {}
 The symbol has no connection points.	Symbolilla ei ole liitäntäpisteitä.
 The symbol has no inputs	Symbolilla ei ole syötteitä
@@ -3703,6 +3744,9 @@ The table must be the name of a table or a list of pairs	Taulukon on oltava taul
 The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.	Laitteen, kaapelin tai johtosarjan tunnus ei koostu rakenteesta ja nimestä projektin kirjoitustavan mukaisesti, joten se säilyy kirjoitetussa muodossa eikä seuraa rakenteen muutoksia. Korjaus: kirjoita tunnus rakennetunnuksineen ja nimineen projektin järjestyksessä; jos tämä on tarkoituksellista, mitään ei tarvitse tehdä.
 The tag of the device names another structure than the box or region it is drawn in. Fix: give the device the structure of the box, or move it out of the box.	Laitteen tunnus ilmoittaa eri rakenteen kuin laatikko tai alue, johon se on piirretty. Korjaus: anna laitteelle laatikon rakenne tai siirrä se ulos laatikosta.
 The tags of the devices the signal of a function leads to, through terminals, plugs and interruption points	Niiden laitteiden tunnukset, joihin toiminnon signaali johtaa riviliittimien, liittimien ja katkospisteiden kautta
+The template has no section	Mallissa ei ole yhtään osiota
+The template is longer than {} characters	Malli on pidempi kuin {} merkkiä
+The template of {} has no section [{}]	Koneen {} mallissa ei ole osiota [{}]
 The text is gone	Tekstiä ei enää ole
 The text is on the list of the texts that are not translated	Teksti on kääntämättä jätettävien tekstien luettelossa
 The text is smaller than the height set for the project, so it cannot be read on a printed sheet. Fix: make the text larger, or change the least height in the project settings.	Teksti on pienempi kuin projektille asetettu korkeus, joten sitä ei voi lukea tulostetulta arkilta. Korjaus: suurenna tekstiä tai muuta vähimmäiskorkeutta projektin asetuksissa.
@@ -3714,6 +3758,7 @@ The topology of the harness has a gap, so lengths and bundle diameters cannot be
 The translation \"{}\" lacks a placeholder of \"{}\"	Käännöksestä \"{}\" puuttuu paikkamerkki tekstistä \"{}\"
 The translation \"{}\" names the placeholder {}, which \"{}\" does not have	Käännös \"{}\" mainitsee paikkamerkin {}, jota tekstissä \"{}\" ei ole
 The translator {} gave {} answers for {} lines	Kääntäjä {} antoi {} vastausta {} riville
+The turn or the corner radius is not a number	Kierto tai kulman säde ei ole luku
 The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed	Kahdella puolella on {} yhdistämiskantaa: git yhdistää niistä kaikista yhden, kun taas tämä tarkistus vertaa vain kantaan {}, joten yhdistäminen voi poiketa luetellusta
 The type of a connection point is derived from its symbol and cannot be set	Liitäntäpisteen tyyppi määräytyy sen symbolin mukaan eikä sitä voi asettaa
 The upstream branch has another name ({}): push with git, which asks which one is meant	Upstream-haaralla on toinen nimi ({}): tee push gitillä, joka kysyy mitä tarkoitetaan
@@ -3790,7 +3835,9 @@ This project is not a subproject	Tämä projekti ei ole aliprojekti
 This project lets programs change no check settings: use suggest_check_change, a person confirms it in the check settings of the editor	Tämä projekti ei salli ohjelmien muuttaa tarkistusasetuksia: käytä komentoa suggest_check_change, ja henkilö vahvistaa muutoksen editorin tarkistusasetuksissa
 This project lets programs only suggest changes of the safety checks and the rule sets, and lower performance levels of the safety functions: use suggest_check_change, a person confirms it in the check settings of the editor	Tämä projekti sallii ohjelmien vain ehdottaa muutoksia turvallisuustarkistuksiin ja sääntöjoukkoihin sekä turvatoimintojen alempiin suoritustasoihin: käytä komentoa suggest_check_change, ja henkilö vahvistaa muutoksen editorin tarkistusasetuksissa
 This report cannot be limited to the working section {}: its rows are not each about one object of the kind it selects	Tätä raporttia ei voi rajata työosioon {}: sen rivit eivät kukin koske yhtä sen valitseman tyypin objektia
+Thousand circular mils	Tuhat circular miliä
 Thread	Kierre
+Threads	Kierteet
 Through hole	Läpireikä
 Through hole with nut	Läpireikä mutterilla
 Through-beam receiver, 3-wire	Läpisäteilyvalokennon vastaanotin, 3-johtiminen
@@ -3865,6 +3912,7 @@ Tubes	Putket
 Tubing	Putket
 Tubing / piping list	Putki- / putkistoluettelo
 Tubing {}	Putki {}
+Turn (°)	Kierto (°)
 Turned once (quarter landing)	Kerran kääntyvät (kulmatasanne)
 Turned twice (two quarter landings)	Kahdesti kääntyvät (kaksi kulmatasannetta)
 Twin ferrule	Kaksoispääteholkki
@@ -3883,6 +3931,7 @@ Two connection points are named {}.	Kahden liitäntäpisteen nimi on {}.
 Two connection symbols on page {} lie on the same point	Sivun {} kaksi liitossymbolia ovat samassa pisteessä
 Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read. Fix: delete one of the points, or give both the same values.	Kaksi määrityspistettä samassa yhteydessä antaa sille eri arvot, tai piste suunnittelee yhteyden, joka on jo piirretty, joten sen arvoja ei lueta. Korjaus: poista toinen pisteistä tai anna molemmille samat arvot.
 Two definitions of one potential can give its wires different values. Fix: delete one of the definitions in the Potentials pane, or give it another name.	Kaksi saman potentiaalin määritystä voi antaa sen johdoille eri arvot. Korjaus: poista toinen määrityksistä Potentiaalit-paneelissa tai anna sille toinen nimi.
+Two devices of this run would get the tag {}	Kaksi tämän numeroinnin laitetta saisi tunnuksen {}
 Two objects of the PLC hardware have the same name, address or slot, which the controller cannot tell apart. Fix: give one of them a free one.	Kahdella PLC-laitteiston objektilla on sama nimi, osoite tai korttipaikka, eikä ohjain pysty erottamaan niitä toisistaan. Korjaus: anna toiselle vapaa arvo.
 Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.	Kahdella sivulla on sama nimi, joten sivun nimeävä ristiviittaus tai katkospiste ei pysty erottamaan niitä toisistaan. Korjaus: nimeä tai numeroi toinen sivuista uudelleen.
 Two pages would get the same name	Kaksi sivua saisi saman nimen
@@ -4025,6 +4074,7 @@ Wattmeter, recording	Tehomittari, piirtävä
 Wavemeter	Aallonpituusmittari
 Wearing part	Kulutusosa
 Weld stud	Hitsauspultti
+Weld studs	Hitsauspultit
 Wetted material	Väliaineen kanssa kosketuksissa oleva materiaali
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Se, minkä lika jättää päivänvalosta lasille, on yli 0 ja enintään 1
 What programs may change of the check settings is set by a person: in the check settings of the editor	Henkilö määrittää, mitä ohjelmat saavat muuttaa tarkistusasetuksista: editorin tarkistusasetuksissa
@@ -4100,6 +4150,11 @@ Wrong number of values for {}	Väärä määrä arvoja kohteelle {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Valmistusvuosi
 Zener diode	Zener-diodi
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	”{}” ei ole poikkeus: halkaisija ja työkalu, esim. 4.1 T4
+\"{}\" is no setting	\"{}\" ei ole asetus
+\"{}\" is no value of {}	\"{}\" ei ole asetuksen {} arvo
+\"{}\" is not a file name	\"{}\" ei ole tiedostonimi
+a brace has no counterpart	aaltosulkeella ei ole paria
 a part file with variants belongs in a parts folder, not in a project	osatiedosto, jossa on variantteja, kuuluu osakansioon, ei projektiin
 above	ylhäällä
 accepted	hyväksytty
@@ -4229,6 +4284,7 @@ pink	vaaleanpunainen
 potential {}	potentiaali {}
 power and voltage of the part	osan teho ja jännite
 pressure	paine
+rated current of the busbar {}	kokoojakiskon {} mitoitusvirta
 rated current set for the device	laitteelle asetettu nimellisvirta
 red	punainen
 released	vapautettu
@@ -4251,6 +4307,7 @@ temperature rating of the terminals missing (Electrical calculations, installati
 terminals not stated, by the size (NFPA 70, 110.14(C))	liittimiä ei ilmoitettu, johdinkoon mukaan (NFPA 70, 110.14(C))
 terminals {} – {}	riviliittimet {} – {}
 the catalog cannot be read: {}	luetteloa ei voi lukea: {}
+the definition of the library symbol has other connection points	kirjastosymbolin määrityksessä on muut liitäntäpisteet
 the file belongs to no part (a part file of the same name, or the folder of its files)	tiedosto ei kuulu millekään osalle (samannimiselle osatiedostolle tai sen tiedostojen kansiolle)
 the file cannot be read: {}	tiedostoa ei voi lukea: {}
 the file holds a part but has the name of the 3D model of the part beside it	tiedosto sisältää osan, mutta sen nimi on vieressä olevan osan 3D-mallin nimi
@@ -4264,15 +4321,22 @@ the file of the part would have the name of a 3D model: {}	osan tiedostolla olis
 the file {} of the operation journal cannot be read: {}	toimintolokin tiedostoa {} ei voi lukea: {}
 the file {} of the part '{}' is not in its folder {} of the parts folder	osan '{1}' tiedosto {0} ei ole omassa kansiossaan {2} osakansiossa
 the insulation is not suitable for the ambient temperature	eristys ei sovellu ympäristön lämpötilaan
+the library symbol is not in the file	kirjastosymboli ei ole tiedostossa
+the line has a control character	rivillä on ohjausmerkki
+the macro names no library symbol for it	makro ei nimeä sille kirjastosymbolia
 the part '{}' cannot be written	osaa '{}' ei voi kirjoittaa
 the part file names a file of the folder: the files of a part are found by its folder	osatiedosto mainitsee kansion tiedoston: osan tiedostot löytyvät sen kansion perusteella
 the parts '{}' and '{}' would have the same file {}	osilla '{}' ja '{}' olisi sama tiedosto {}
 the picture of the part '{}' is no base64	osan '{}' kuva ei ole base64-muodossa
 the picture of the part is no base64	osan kuva ei ole base64-muodossa
 the picture or the 3D model is in the part file: it belongs in a file beside it	kuva tai 3D-malli on osatiedoston sisällä: sen kuuluu olla erillisessä tiedostossa sen vieressä
+the section [{}] has no placeholder \"{}\"	osiolla [{}] ei ole paikkamerkkiä \"{}\"
+the section [{}] is there twice	osio [{}] on kahdesti
 the sizing table has no value for this size, material, installation or temperature	mitoitustaulukossa ei ole arvoa tälle koolle, materiaalille, asennustavalle tai lämpötilalle
 the sizing tables the project names are not in this version	projektin nimeämiä mitoitustaulukoita ei ole tässä versiossa
 the variant {} of the file cannot be read: {}	tiedoston varianttia {} ei voi lukea: {}
+there is no section [{}]	osiota [{}] ei ole
+this version cannot read the object	tämä versio ei pysty lukemaan objektia
 through cable passages into the neighbouring enclosure	kaapelin läpivientiaukkojen kautta viereiseen koteloon
 turquoise	turkoosi
 unknown row {}	tuntematon rivi {}
@@ -4368,6 +4432,7 @@ yellow	keltainen
 {} from the right	{} oikealta
 {} frozen routes changed their length	{} lukittua reittiä muutti pituuttaan
 {} further placements repaired	{} lisäsijoitusta korjattu
+{} has an unknown placeholder. Known are: {}	{} sisältää tuntemattoman paikkamerkin. Tunnetut ovat: {}
 {} has neither a light distribution nor a luminous flux	{} ei ole valonjakoa eikä valovirtaa
 {} has no MTTFd, B10d, PL or PFHd	Kohteella {} ei ole MTTFd-, B10d-, PL- eikä PFHd-arvoa
 {} has no accessory {}	Kohteella {} ei ole lisävarustetta {}
@@ -4651,7 +4716,9 @@ yellow	keltainen
 {} {}: the stretch to its end finds no free way with two bends at most: the automatic routing lays it. Add or move a control point, or let the stretch run slanted.	{} {}: osuudelle sen päähän asti ei löydy vapaata reittiä enintään kahdella taivutuksella: automaattinen reititys reitittää sen. Lisää tai siirrä ohjauspistettä tai anna osuuden kulkea vinosti.
 {} {}: the stretch to its end goes a long way round: on the short one the bend at its control point has no room for the bend radius of {} mm. Move the control point or add one.	{} {}: osuus sen päähän asti kiertää kaukaa: lyhyellä reitillä sen ohjauspisteen taivutuksella ei ole tilaa {} mm:n taivutussäteelle. Siirrä ohjauspistettä tai lisää uusi.
 {} × RDF {} = {}	{} × RDF {} = {}
+{} – nothing is made on it	{} – sillä ei valmisteta mitään
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: yhdistetty yksinapaisessa kaaviossa mutta ei piirikaaviossa
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-seurain {}: paneeliketjujen jännitteet eroavat ({} V ja {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-seurain {}: paneeliketjut antavat {} A, enemmän kuin sen käyttämät {} A (teho rajoittuu)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-seurain {}: paneeliketjujen oikosulkuvirta on {} A, enemmän kuin sen kestämät {} A
@@ -4660,6 +4727,7 @@ yellow	keltainen
 {}, {} m apart	{}, {} m välein
 {}, {} meter places	{}, {} mittaripaikkaa
 {}, {} × {}	{}, {} × {}
+{}, {}, installation method {}, {} × {}	{}, {}, asennustapa {}, {} × {}
 {}, {}: {} at {} °C, ambient {} °C × {}, {} conductors × {}	{}, {}: {} lämpötilassa {} °C, ympäristö {} °C × {}, {} johdinta × {}
 {}. A person makes this copy in the editor (File › Rescue copy)	{}. Henkilö tekee tämän kopion editorissa (Tiedosto › Pelastuskopio)
 {}. A save was stopped; its content is kept in {}: rename the copy to open it	{}. Tallennus keskeytyi; sen sisältö on tallessa tiedostossa {}: nimeä kopio uudelleen avataksesi sen
@@ -4681,8 +4749,11 @@ yellow	keltainen
 {}: a further placement has the connection points of its function; these values would change them	{}: toisella sijoituksella on toimintonsa liitäntäpisteet; nämä arvot muuttaisivat niitä
 {}: a jumper joins no terminals of the strip	{}: silta ei yhdistä yhtään riviliitinriman riviliitintä
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
+{}: a layer name has at most {} characters	{}: tason nimessä on enintään {} merkkiä
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: tason nimessä on vain kirjaimia A–Z, numeroita ja merkkejä _ - $ .
 {}: a roof window of roof {} lies across a ridge, a hip or the edge of the roof	{}: katon {} kattoikkuna ylittää harjan, taitteen tai katon reunan
 {}: a roof window of roof {} lies outside the roof	{}: katon {} kattoikkuna sijaitsee katon ulkopuolella
+{}: a shield is drawn, but the cable is set to have none	{}: suoja on piirretty, mutta kaapeli on asetettu suojaamattomaksi
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: kerroksellisen riviliitinnumeron asettaa set_terminal, riviliitintaulukko tai editorin ominaisuudet
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm²:n johto on paksumpi kuin liitäntäpiste ottaa (enintään {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: {} mm²:n johto on ohuempi kuin liitäntäpiste ottaa (vähintään {} mm²)
@@ -4712,6 +4783,7 @@ yellow	keltainen
 {}: characteristic C assumed, its part states none	{}: laukaisukäyräksi oletettu C, osa ei ilmoita sitä
 {}: characteristic {} disconnects within {} s at the same rated current	{}: laukaisukäyrä {} katkaisee {} s kuluessa samalla nimellisvirralla
 {}: characteristic {} disconnects within {} s up to a rated current of {} A	{}: laukaisukäyrä {} katkaisee {} s kuluessa nimellisvirtaan {} A asti
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: tämän nimen merkit, jotka voisivat päättää kommentin tai rivin, kirjoitetaan ohjelmaan merkkinä _
 {}: column {} holds a formula without a value: {}	{}: sarakkeessa {} on kaava ilman arvoa: {}
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolin liitäntäpisteet {} on johdotettu; vain piirros ilman johtimia voi olla pariristiviittaus
@@ -4752,6 +4824,7 @@ yellow	keltainen
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: funktiomäärittely {} ei ilmoita liitäntäpisteisiin sopivia pareja, potentiaali päättyy siihen
 {}: function texts differ in the single-line diagram and the schematic	{}: toimintotekstit eroavat yksinapaisessa kaaviossa ja piirikaaviossa
 {}: has a value for {}, which is no input of its symbol	{}: arvo syötteelle {}, joka ei ole sen symbolin syöte
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: {} mm:n pitokannakset eivät pysty pitämään tämän aukon palaa, se irtoaa
 {}: hole of {} is too close to the cutout of {} on the {}	{}: kohteen {} reikä on liian lähellä kohteen {} aukkoa kohteessa {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}: kohteen {1} reikä kohteessa {2} on aukoilta kielletyllä alueella
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{0}: kohteen {2} reikä Ø{1} kohteessa {3} on {4} mm:n päässä reunasta, vähintään {5} mm vaaditaan
@@ -4853,6 +4926,7 @@ yellow	keltainen
 {}: not verified, the drawing does not tell whether it is ahead of the windings of {} or in them: its overload protection	{}: ei todennettu, piirustus ei kerro, onko se laitteen {} käämitysten edessä vai niissä: sen ylikuormitussuoja
 {}: not verified, the drawing does not tell which connections it has	{}: ei todennettu, piirustus ei kerro, mitkä yhteydet sillä on
 {}: not verified, the motor behind {} is not followed: its overload protection	{}: ei todennettu, kohteen {} takana olevaa moottoria ei seurata: sen ylikuormitussuoja
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: ei todennettu, takana olevan kokoojakiskon {} osatiedoista puuttuu mitoitusvirta tai kiskon koko
 {}: not verified, the primary and secondary protection of transformers is not checked yet (NFPA 70, 450.5)	{}: ei todennettu, muuntajien ensiö- ja toisiosuojausta ei vielä tarkisteta (NFPA 70, 450.5)
 {}: not verified, the rules for the DC motor {} are not checked	{}: ei todennettu, tasavirtamoottorin {} sääntöjä ei tarkisteta
 {}: not verified, the voltage of its circuit is not known and its part does not state one alone: calculated for {} V	{}: ei todennettu, virtapiirin jännitettä ei tunneta eikä osa ilmoita vain yhtä arvoa: laskettu jännitteelle {} V
@@ -4926,6 +5000,7 @@ yellow	keltainen
 {}: shaft {} has no valid levels or size	{}: kuilulla {} ei ole kelvollisia kerroksia tai mittoja
 {}: shaft {} joins no two rooms	{}: kuilu {} ei yhdistä kahta tilaa
 {}: shield {} covers a core the cable does not have	{}: suojavaippa {} peittää johtimen, jota kaapelissa ei ole
+{}: shield {} is drawn at {} points, but its ends are set to: {}	{}: suoja {} on piirretty {} pisteeseen, mutta sen päiden asetus on: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: oikosulkuvirta {} kA kiskojärjestelmässä {} yli sen nimellisen lyhytaikaisen kestovirran {} kA
 {}: short-circuit current {} kA at the incoming terminals above the rated conditional short-circuit current of the assembly {} kA	{}: oikosulkuvirta {} kA syöttöliittimissä ylittää kojeiston ehdollisen mitoitusoikosulkuvirran {} kA
 {}: short-circuit current {} kA at the incoming terminals above the rated short-time withstand current of the assembly {} kA	{}: oikosulkuvirta {} kA syöttöliittimissä ylittää kojeiston lyhytaikaisen mitoituskestovirran {} kA
@@ -4963,6 +5038,7 @@ yellow	keltainen
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: kiskojärjestelmä, jossa on {} kiskoa, yhdistää {} johdinta ({}): oikosulku
 {}: the busbar {} of earth electrode {} does not exist	{0}: maadoituselektrodin {2} kiskoa {1} ei ole
 {}: the class {} has the letter code {} in {}	{}: luokan {} kirjaintunnus on {} skeemassa {}
+{}: the colour is a number from 1 to 255	{}: väri on luku 1–255
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: ehto {} ({}) viittaa osaan tai pisteeseen, jota ei ole
 {}: the constraint {} ({}) of {} is off by {}	{}: ehto {} ({}), {}: poikkeama {}
 {}: the counterpart plug no longer exists	{}: vastapistoketta ei enää ole
@@ -4995,6 +5071,7 @@ yellow	keltainen
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projektin historiaa ei voi lukea kokonaan, ja projekti on voinut poistaa kohteen. Se otetaan vain, kun valitset sen
 {}: the input {} of its symbol has no value	{}: sen symbolin syötteellä {} ei ole arvoa
 {}: the labels of the two symbols differ	{}: kahden symbolin tunnisteet eroavat
+{}: the layer has no name	{}: tasolla ei ole nimeä
 {}: the level of the room no longer exists	{}: tilan kerrosta ei enää ole
 {}: the lightning protection has no earth electrode	{}: ukkossuojauksella ei ole maadoituselektrodia
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ukkossuojauksella ei ole seiniä, joita seurata: rakennuksessa ei ole huoneita eikä kattoja
@@ -5011,6 +5088,7 @@ yellow	keltainen
 {}: the result rests on the statement at the device that the motors behind it do not all run together	{}: tulos perustuu laitteella annettuun tietoon, etteivät kaikki sen takana olevat moottorit käy samanaikaisesti
 {}: the result rests on the statement at the device that the motors behind it run together	{}: tulos perustuu laitteella annettuun tietoon, että sen takana olevat moottorit käyvät samanaikaisesti
 {}: the result rests on the statement for the project that the motors behind a protective device run together	{}: tulos perustuu projektille annettuun tietoon, että suojalaitteen takana olevat moottorit käyvät samanaikaisesti
+{}: the shield of this symbol is no longer there	{}: tämän symbolin suojaa ei enää ole
 {}: the station has no port {}	{}: asemalla ei ole porttia {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: aurinkopaneelikentän {} paneeliketjut kytkevät {} moduulia, kentässä on {}
 {}: the supply delivers {} A, above the rated current of the assembly {} A, and no protective device limits it	{}: syöttö antaa {} A, mikä ylittää kojeiston mitoitusvirran {} A, eikä mikään suojalaite rajoita sitä
@@ -5026,11 +5104,15 @@ yellow	keltainen
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: tämä on päätoiminnon ainoa sijoitus; siirrä rooli komennolla set_main_function tai poista laite komennolla delete_device
 {}: unknown, said by {}	{}: tuntematon, ilmoittaja {}
 {}: value {} of an input of its symbol: {}	{}: sen symbolin syötteen arvo {}: {}
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: jännitehäviö tarkistettu virralla {} A, joka on suurin virta kohteiden {} ja edeltävän suojalaitteen nimellisvirtojen mukaan
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: jännitehäviötä syötöstä kohteeseen {} ei todennettu: {} %, jos kuormat ottavat suurimman virtansa, yli {} %
 {}: voltage drop not verified, length missing	{}: jännitehäviötä ei ole todennettu, pituus puuttuu
 {}: voltage drop not verified, voltage of the load {} missing	{}: jännitehäviötä ei ole todennettu, kuorman {} jännite puuttuu
 {}: voltage drop not verified, {} may be fed over it, the current is not known	{}: jännitehäviötä ei ole todennettu, kohdetta {} saatetaan syöttää sen kautta, virtaa ei tiedetä
 {}: voltage drop {} V ({} %) above the {} % NFPA 70 recommends (a recommendation, not a requirement)	{}: jännitehäviö {} V ({} %) ylittää NFPA 70:n suositteleman {} % (suositus, ei vaatimus)
 {}: voltage drop {} V ({} %) above {} %	{}: jännitteenalenema {} V ({} %) yli {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: jännitehäviö {} V ({} %) syötöstä kohteeseen {}, yli NFPA 70:n yhteensä suositteleman {} % (suositus, ei vaatimus): {} % tässä kaapelissa, {} % kaapeleissa {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: jännitehäviö {} V ({} %) syötöstä kohteeseen {}, yli {} %: {} % tässä kaapelissa, {} % kaapeleissa {}
 {}: wire colour {} differs from the potential definition ({})	{}: johtoväri {} poikkeaa potentiaalin määrityksestä ({})
 {}: wire without core designation	{}: johto ilman johdinmerkintää
 {}: {} ({})	{}: {} ({})
@@ -5067,6 +5149,7 @@ yellow	keltainen
 {}: {} is in both channels: a device installed twice is stated with Identical	{}: {} on molemmissa kanavissa: kahdesti asennettu laite ilmoitetaan valinnalla Identtinen
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} on kohteen {} EMC-etäisyyden sisällä ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} on kohteen {} tuuletusetäisyyden sisällä
+{}: {} is left to the hand: {}	{}: {} jää käsityöksi: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} on tarkoitettu asennuskiskoon, mutta se on suoraan levyllä
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} on tehty kiskojärjestelmiin, joiden keskiöväli on {} mm, kiskot, joilla se on, ovat {} mm:n päässä toisistaan
 {}: {} is no 19-inch part, mount it on a shelf or a mounting plate	{}: {} ei ole 19 tuuman osa, asenna se hyllylle tai asennuslevylle
@@ -5077,9 +5160,11 @@ yellow	keltainen
 {}: {} is on the roof of the room, but another room is above it	{}: {} on tilan katolla, mutta sen yläpuolella on toinen tila
 {}: {} is outside the rack units	{}: {} on räkkikorkeusyksiköiden ulkopuolella
 {}: {} is rated {} A, the rated conditional short-circuit current of the assembly holds for protective devices up to {} A	{}: kohteen {} mitoitusvirta on {} A, kojeiston ehdollinen mitoitusoikosulkuvirta pätee suojalaitteille enintään {} A
+{}: {} is too large (at most {})	{}: {} on liian suuri (enintään {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg kohteessa {} ylittää sen kantavuuden {} kg
 {}: {} leads into no room	{}: {} ei johda mihinkään tilaan
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} jättää enintään {} mm ääriviivasta kulmaan tai ahtaaseen kohtaan, viimeisteltävä käsin
 {}: {} let {} A flow in, above the rated current of the assembly {} A	{}: {} päästää sisään {} A, mikä ylittää kojeiston mitoitusvirran {} A
 {}: {} lets through {} A²s at {} kA, the assembly withstands {} A²s (Icw {} kA for {} s)	{}: {} päästää läpi {} A²s virralla {} kA, kojeisto kestää {} A²s (Icw {} kA ajalla {} s)
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} päästää läpi {} A²s virralla {} kA, kiskojärjestelmä {} kestää {} A²s
@@ -5118,10 +5203,12 @@ yellow	keltainen
 {}: {}, entered by {}	{}: {}, syöttäjä {}
 {}: {}. Open the project once and save it	{}: {}. Avaa projekti kerran ja tallenna se
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} sijoitettu, määritetyt osat tarjoavat {}
+{}: Ø{} with {}	{}: Ø{} työkalulla {}
 {}; the new content is kept in {}	{}; uusi sisältö on tallessa tiedostossa {}
 {}{} has to be reworked: {}	{}{} on työstettävä uudelleen: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} poikkeaa paikastaan {} mm (toleranssi {} mm)
 ~ length assumed: no wire of the connector has a length	~ pituus oletettu: millään liittimen johtimella ei ole pituutta
+Ø{} has two exceptions	Halkaisijalla Ø{} on kaksi poikkeusta
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille

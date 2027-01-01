@@ -587,3 +587,50 @@ fn the_price_properties_are_in_the_chosen_currency_or_empty() {
     prj.parts[1].prices.insert("CHF".into(), ListPrice { price: 1.0, price_unit: 1 });
     assert_eq!(get(&prj, &device, "device.price"), "14");
 }
+
+/// A file may hold any count: the list of a device ends, and adding to the count does not overflow (#2794).
+#[test]
+fn an_absurd_count_of_a_file_lists_functions_up_to_a_limit() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.K".into(), functions: vec![FunctionTemplate::new(FnKind::No, "13 14")], ..Default::default() });
+    db.upsert(Part { number: "T.BARE".into(), ..Default::default() });
+    let mut prj = Project::default();
+    add_to_device(&mut prj, &db, "-K1", "T.BARE", u32::MAX);
+    add_to_device(&mut prj, &db, "-K1", "T.K", u32::MAX);
+    add_to_device(&mut prj, &db, "-K1", "T.K", 1);
+    assert_eq!(prj.devices["-K1"].parts[1].count, u32::MAX);
+    assert_eq!(available_functions(&prj, None, "-K1").len(), MAX_FUNCTIONS);
+}
+
+/// #2790: brackets, plates and jumpers have no function templates, as many imported terminals.
+#[test]
+fn a_part_without_templates_is_a_terminal_unless_its_group_or_a_terminal_says_otherwise() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.TB".into(), functions: vec![FunctionTemplate::new(FnKind::Terminal, "")], tech_data: "End plate: T.PLATE\nJumper: T.J2, T.J3".into(), ..Default::default() });
+    let plain = |number: &str, group: &str, subgroup: &str| Part { number: number.into(), group: group.into(), subgroup: subgroup.into(), ..Default::default() };
+    for (group, subgroup) in [("", ""), ("Terminals", ""), ("Terminals", "Terminal"), ("Terminals", "PE terminal"), ("General", "General"), ("Klemmen", "Reihenklemme")] {
+        assert_eq!(refuse_no_terminal(&prj, &plain("T.X", group, subgroup)), Ok(()), "{group} / {subgroup}");
+    }
+    for (group, subgroup) in [("Terminals", "End bracket"), ("Terminals", "End clamp"), ("", "end bracket"), ("Terminals", "Accessories"), ("Terminals", "Jumper"), ("Terminals", "Cross-connector"), ("Terminals", "Partition"), ("Motors", "")] {
+        assert!(refuse_no_terminal(&prj, &plain("T.X", group, subgroup)).unwrap_err().contains("T.X"), "{group} / {subgroup}");
+    }
+    for number in ["T.PLATE", "T.J2", "T.J3"] {
+        assert!(refuse_no_terminal(&prj, &plain(number, "", "")).is_err(), "{number}");
+    }
+}
+
+/// #2790: the position of the part among those of the device sets the same as `set_terminal_part`.
+#[test]
+fn a_terminal_does_not_select_an_end_bracket_by_its_position() {
+    use crate::properties::{get, set, Object};
+    let mut prj = Project::default();
+    for number in ["GEN.TB-2.5", "GEN.EB-35", "GEN.TB-35"] {
+        add_to_device(&mut prj, &PartsDb::default(), "-X1", number, 1);
+    }
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "term".into(), tag: "-X1".into(), label: "1".into(), ..Default::default() });
+    let terminal = Object::Function(7);
+    assert!(set(&mut prj, &terminal, "function.part_index", "2").unwrap_err().contains("GEN.EB-35"));
+    assert_eq!(get(&prj, &terminal, "function.part_number"), "GEN.TB-2.5");
+    set(&mut prj, &terminal, "function.part_index", "3").unwrap();
+    assert_eq!(get(&prj, &terminal, "function.part_number"), "GEN.TB-35");
+}

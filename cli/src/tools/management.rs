@@ -8,8 +8,8 @@ use openecraft_core::project_copy;
 use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::rescue::Rescue;
 use openecraft_core::storage::{merge, INDEX_EXT};
-use openecraft_core::store::{layout, is_split_index, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
-use openecraft_core::{subproject, transfer};
+use openecraft_core::store::{layout, is_split_index, undecided, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
+use openecraft_core::{restore, subproject, transfer};
 use openecraft_core::working_copy;
 use openecraft_git::setup::{register_post_merge, register_settings, Hook, HookState, Program, Settings};
 use openecraft_git::merge_check::{renumber_args, this_computer};
@@ -112,16 +112,31 @@ pub static TOOLS: &[Tool] = &[
             optional("pdf", Kind::Bool, tr_const!("Add a PDF of all pages")),
             optional("compact", Kind::Bool, tr_const!("Leave out checkpoints, release projects and wiring marks")),
             optional("no_history", Kind::Bool, tr_const!("Leave out the history of the project folder (who changed what and when)")),
+            optional("scope", Kind::Str, tr_const!("What the archive holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)")).no_file(),
         ],
         needs_project: true,
         run: archive_project,
     },
     Tool {
         name: "archive_info",
-        help: tr_const!("Shows the manifest of a project archive"),
-        params: &[param("path", Kind::Str, tr_const!("Archive file (.oecz)"))],
+        help: tr_const!("Shows the manifest of a project archive and, with a folder, what restoring it there would replace, remove and add"),
+        params: &[
+            param("path", Kind::Str, tr_const!("Archive file (.oecz)")),
+            optional("folder", Kind::Str, tr_const!("Folder the archive would be restored into")),
+        ],
         needs_project: false,
         run: archive_info,
+    },
+    Tool {
+        name: "restore_archive",
+        help: tr_const!("Restores a project archive into a new or empty folder as a project folder; with replace also over the project of the folder, which is kept beside it"),
+        params: &[
+            param("path", Kind::Str, tr_const!("Archive file (.oecz)")),
+            param("folder", Kind::Str, tr_const!("Folder of the restored project")),
+            optional("replace", Kind::Bool, tr_const!("Replace the project that is in the folder; it is moved beside it and named in the messages")),
+        ],
+        needs_project: false,
+        run: restore_archive,
     },
     Tool {
         name: "convert_project",
@@ -660,7 +675,10 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             continue;
         }
         let item = match project_copy::copy_into(&file, to, scope, name, &opts, &|p| s.plugins.reports_of(p)) {
-            Ok(copied) => with_left_out(json!({ "from": file.display().to_string(), "file": copied.path.display().to_string(), "scope": scope.key() }), &copied.left_out),
+            Ok(copied) => {
+                s.warn_of(&file, copied.notes);
+                with_left_out(json!({ "from": file.display().to_string(), "file": copied.path.display().to_string(), "scope": scope.key() }), &copied.left_out)
+            }
             Err(e) => json!({ "from": file.display().to_string(), "error": e }),
         };
         out.push(item);
@@ -686,30 +704,62 @@ fn folder_archive(folder: &Path, prj: &openecraft_core::model::Project, opts: &A
 }
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact"), no_history: a.flag("no_history") };
+    let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact"), no_history: a.flag("no_history"), ..Default::default() };
+    let scope = a.str("scope").map_or(Ok(project_copy::Scope::Full), project_copy::Scope::parse)?;
     let prj = s.project()?;
     let reports = s.plugins.reports_of(prj);
     let path = Path::new(a.req("path"));
     // A project folder is archived as the files of the folder.
     let (bytes, left_out) = match s.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file()) {
         Some(folder) => {
-            let (bytes, left_out) = folder_archive(folder, prj, &opts, reports)?;
+            let mut left_out = Vec::new();
+            let bytes = project_copy::archive_scoped(prj, scope, &opts, reports, |opts, reports| {
+                let (bytes, left) = folder_archive(folder, prj, opts, reports)?;
+                left_out = left;
+                Ok(bytes)
+            })?;
             s.may_replace(path)?;
             write(path, &bytes)?;
             (bytes, left_out)
         }
-        None => {
+        None if scope == project_copy::Scope::Full => {
             s.may_replace(path)?;
             (ArchiveStore::write(path, prj, &opts, reports)?, Vec::new())
         }
+        None => {
+            let bytes = project_copy::archive_scoped(prj, scope, &opts, reports, |opts, reports| archive::archive_with(prj, opts, reports))?;
+            s.may_replace(path)?;
+            write(path, &bytes)?;
+            (bytes, Vec::new())
+        }
     };
     let m = archive::manifest(&bytes)?;
-    Ok(with_left_out(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "files": m.files }), &left_out))
+    Ok(with_left_out(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "scope": scope.key(), "files": m.files }), &left_out))
 }
 
 fn archive_info(_: &mut Session, a: &Args) -> Result<Value, String> {
-    let m = archive::manifest(&read(Path::new(a.req("path")))?)?;
-    Ok(serde_json::to_value(m).unwrap_or_default())
+    let bytes = read(Path::new(a.req("path")))?;
+    let mut out = serde_json::to_value(archive::manifest(&bytes)?).unwrap_or_default();
+    if let Some(folder) = a.str("folder") {
+        let plan = restore::plan(&bytes, Path::new(folder))?;
+        let items: Vec<Value> = plan.items.iter().map(|i| json!({ "name": i.name, "bytes": i.bytes, "change": i.change.key() })).collect();
+        let counts: Map<String, Value> = restore::Change::ALL.into_iter().map(|c| (c.key().to_string(), json!(plan.count(c)))).collect();
+        out["restore"] = json!({ "project_there": plan.there.as_ref().map(|p| p.display().to_string()), "refused": plan.refused, "counts": counts, "files": items, "messages": plan.notes });
+    }
+    Ok(out)
+}
+
+fn restore_archive(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let bytes = read(Path::new(a.req("path")))?;
+    let folder = Path::new(a.req("folder"));
+    let replace = a.flag("replace");
+    if replace && folder.exists() {
+        // An agent replaces no project; the one kept goes beside the folder.
+        s.may_replace_other(folder)?;
+        s.may_use(crate::mcp::resolve(folder).parent().unwrap_or(Path::new("")))?;
+    }
+    let done = restore::restore(&bytes, folder, replace)?;
+    Ok(json!({ "path": done.path.display().to_string(), "kept": done.kept.map(|k| k.display().to_string()), "messages": done.messages }))
 }
 
 fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -722,7 +772,15 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // The folder this MCP server hosts is read with the steps of its journal.
     s.files_current(path)?;
-    let (prj, conv, is_archive) = if in_place { crate::session::read_project_to_write(path)? } else { crate::session::read_project(path)? };
+    let projects::Read { project: prj, conversion: conv, archive: is_archive, journal, notes } = if in_place { projects::read_to_save(path)? } else { projects::peek(path)? };
+    // What stayed in the journal was made on the files as they were: over the converted ones it would be made or count as made.
+    if in_place && journal.live {
+        return Err(tr_fmt!("{} is open in another program: close it there or choose another place", path.display()));
+    }
+    if in_place && !journal.errors.is_empty() {
+        return Err(tr_fmt!("The operation journal cannot be read: {}", journal.errors.join("; ")));
+    }
+    s.warn_of(path, notes);
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
     }
@@ -781,12 +839,18 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             let mut writer = s.new_writer();
             writer.set_origin(s.origin);
             writer.command = "convert_project".into();
+            // As every write of replayed changes: the conflicts are kept before it, the lines go after it.
+            let dir = path.parent().unwrap_or(Path::new(""));
+            undecided::add(&openecraft_core::fsys::Native, dir, &journal.report.conflicts)?;
             let saved = ProjectFolderStore::save_to(&output, &prj, Some(&mut writer));
             writer.close();
             for note in writer.take_notes() {
                 s.warn(note.message());
             }
-            saved?;
+            // Files another program changed meanwhile were kept: the lines stay, to be made over them.
+            if saved?.foreign == 0 && !journal.segments.is_empty() {
+                crate::session::drop_replayed(dir, &journal.segments, journal.seq);
+            }
         }
         layout::EXT => {
             ProjectFolderStore::create(&output, &prj)?;
@@ -938,7 +1002,7 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn insert_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let (sub, _, _) = crate::session::read_project(Path::new(a.req("path")))?;
+    let sub = s.read_project(Path::new(a.req("path")))?;
     let r = super::edit_copy(s, "insert_subproject", |prj| subproject::insert(prj, &sub, &today()))?;
     Ok(json!({ "name": r.name, "pages_removed": r.pages_removed, "pages_inserted": r.pages_inserted, "devices": r.devices, "parts": r.parts, "renumbered": r.renumbered }))
 }
@@ -976,7 +1040,7 @@ fn map_tags(prj: &mut openecraft_core::model::Project, map: &str) -> Result<(), 
 
 fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
-    let (mut from, _, _) = crate::session::read_project(path)?;
+    let mut from = s.read_project(path)?;
     map_tags(&mut from, a.str("tag_map").unwrap_or_default())?;
     if a.flag("without_parts") {
         from.devices.values_mut().for_each(|d| d.parts.clear());

@@ -99,6 +99,7 @@ Compressors	Compresoare
 Condensate drain	Separator de condens
 Connect to a parts server	Conectare la un server de articole
 Connection splicer / line connector	Distribuitor / conector de linie
+Connections of the EPLAN macro missing in its symbols: {}	Conexiuni ale macroului EPLAN care lipsesc din simbolurile sale: {}
 Contact block	Bloc de contacte
 Contact insert	Inserție de contacte
 Contactors	Contactoare
@@ -413,6 +414,7 @@ Rail standoff	Distanțier pentru șină
 Rails	Șine
 Reactor	Reactor
 Read only: sign in with a user who may change parts of this manufacturer	Doar citire: autentificați-vă cu un utilizator care poate modifica articolele acestui producător
+Read only: sign in with a user who may change the catalogs of every manufacturer	Doar citire: conectați-vă cu un utilizator care poate modifica cataloagele tuturor producătorilor
 Read parts	Citire articole
 Reader	Cititor
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Cititorii păstrează favorite, producătorii întrețin articolele și cataloagele producătorului lor, editorii toate articolele, administratorii și utilizatorii.
@@ -524,6 +526,7 @@ Switch NO	Comutator ND
 Switching jumper	Punte de comutare
 Switching lock	Blocaj de comutare
 Swivel drives	Actuatoare pivotante
+Symbols of the EPLAN macro without connections that are not drawn: {}	Simboluri ale macroului EPLAN fără conexiuni care nu sunt desenate: {}
 System monitoring	Monitorizarea sistemului
 Temperature sensors	Senzori de temperatură
 Terminal label	Etichetă de bornă
@@ -583,6 +586,7 @@ The upload is finished	Încărcarea s-a încheiat
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Utilizatorii cu rolul, producătorul, grupurile și ultima conectare, fără parole.
 Thermometers	Termometre
 Thermostat valves	Supape termostatice
+This server is of an older version and uses the built-in manufacturers.	Acest server are o versiune mai veche și folosește producătorii predefiniți.
 This user name cannot be used	Acest nume de utilizator nu poate fi folosit
 This user name is taken	Acest nume de utilizator este ocupat
 Three-phase motor	Motor trifazat
@@ -651,6 +655,7 @@ access denied – check the personal access token	acces refuzat – verificați 
 by file name	după numele fișierului
 changed, not saved	modificat, nesalvat
 connection failed: {}	conexiunea nu a reușit: {}
+connection points without designation: {}	puncte de conexiune fără denumire: {}
 directory:group	director:grup
 from the name	din nume
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// sau ldaps://, cu portul dacă nu este cel obișnuit
@@ -667,7 +672,6 @@ unchanged if empty	neschimbat dacă este gol
 unexpected answer: {}	răspuns neașteptat: {}
 you	tu
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	{} conexiuni ale macroului EPLAN lipsesc din simbolurile sale
 {} has no checksum in SHA256SUMS	{} nu are sumă de control în SHA256SUMS
 {} parts in {} catalogs, revision {}	{} articole în {} cataloage, revizia {}
 {} parts, {} catalogs, {}	{} articole, {} cataloage, {}

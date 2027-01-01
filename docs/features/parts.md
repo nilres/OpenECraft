@@ -201,7 +201,9 @@ used, so a large database opens quickly.
   `copy_part_symbols`, `use_part_symbols`.
 - **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
   drawing, key, function type, PLC channel, warnings and unresolved placements. **Set as default** makes one the main
-  function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). **Remove** takes
+  function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). When no default
+  is set and the imported symbol lacks the poles of a circuit breaker, motor protection switch or main switch, the
+  editor asks whether to place the built-in symbol or the imported one. **Remove** takes
   one away; symbols already placed keep their drawing. **Edit symbol** opens the symbol in the symbol editor once the
   project has it, that is after the variant was placed; the change shows on every placement in the project, the part
   itself keeps the imported drawing. The default and the removals stay when the part is imported again or updated from
@@ -441,7 +443,7 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 
 ### Placing an EPLAN symbol
 
-Open **Import parts** and select the EDZ or the vendor's article XML; a dialog tells the result: for each part what it got (function templates, connection points, drilling pattern, picture, 2D front view, 3D model, the representations of its EPLAN macro) and what could not be read, and **Show in parts management** opens the part there. When the import fails, the dialog says why; **Report a bug…** then opens the bug report with what the import knows about the file filled in (also when the import left something out). On desktop, article XML can load a companion EMA from the same directory. Under **Insert center → Devices**, search for the part, select it, then select the variant before placing it. Each row has a preview and lists unresolved properties or library references. A loose EMA can also be opened using **Import symbol library**. Explicitly tagged multi-device windows can be placed as native macros.
+Open **Import parts** and select the EDZ or the vendor's article XML; a dialog tells the result: for each part what it got (function templates, connection points, drilling pattern, picture, 2D front view, 3D model, the representations of its EPLAN macro) and what could not be read (of a connection its macro has but its symbols lack: the device, the designations, the library symbol and the reason), and **Show in parts management** opens the part there. When the import fails, the dialog says why; **Report a bug…** then opens the bug report with what the import knows about the file filled in (also when the import left something out). On desktop, article XML can load a companion EMA from the same directory. Under **Insert center → Devices**, search for the part, select it, then select the variant before placing it. Each row has a preview and lists unresolved properties or library references. A loose EMA can also be opened using **Import symbol library**. Explicitly tagged multi-device windows can be placed as native macros.
 
 The decoder reads PXF window macros, embedded drawing blocks, affine transforms, basic vector graphics, text, embedded pictures (up to 1 MB each) and selected property fields. Its built-in SPECIAL mappings cover PLC and device contacts 13, 17 and 20, plug and bus contact forms 34, 35 and 37, two-sided form 22 with a common designation, and overview form 40. These forms use the contact drawings in the 2007 EPLAN IEC symbol overview, pp. 1–2. The device connection points 391 and 392 of newer macros (Festo, EPLAN 2025), which that overview lacks, are single pins drawn as form 17, and the two-sided 393 has two pins as form 22. A PLC or device connection point of the IEC symbol library with one connection (the L+, M and SH points of Siemens' ET 200SP macros) is a pin at its insertion point, and a function without any connection point (the main function of a PLC box, SPECIAL 14) has nothing to connect, nor has a black box whose connection points are left open (`n`, the sensors of Festo's valves), which only draws its frame. A two-sided plug contact of that library (the sockets and pins of Festo's servo drives, designated `2:1` outside and `2:1i` inside) gets a pin for its outer side at the insertion point; its inner side, which the macro does not wire, gets none. A PLC box drawn together with its channel points becomes a complete PLC module: each point with a data type and a direction is a channel of the card, numbered per direction and signal in the order of its channel designation, so that the module appears in the PLC navigator. Physical XYZ connection points continue to belong to the panel model.
 
@@ -486,8 +488,11 @@ parts stay as they are stored. A built-in name that was only written differently
 (`Siemens AG`) still covers the parts stored as `Siemens`. The list belongs to the parts
 database: the parts folder keeps the changes in `manufacturers.json`
 (`{ "ACME": "Acme Controls", "GE": null }`, `null` for a deleted entry), so later built-in
-codes are added to it. The parts server, its rights, the command line and the import of
-EPLAN projects use the built-in codes.
+codes are added to it. A parts server keeps a list of its own, which *Manufacturers* in the
+Parts Manager shows and edits; *Download into database* takes its entries over with the
+parts. The import of EPLAN projects uses the list of the parts database, the command line
+that of `--parts_database` or of the chosen parts server. The rights on a parts server go
+by the built-in codes.
 
 A BMEcat import
 builds a new number from the first word of the manufacturer or supplier name, ASCII

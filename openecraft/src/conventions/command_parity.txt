@@ -236,12 +236,15 @@ write_cable_lengths	command	write_circuit_cables
 crates/openecraft-canvas/src/editor.rs::drag_step	gap	not certain for turning shapes, bending wires and the width of text fields
 crates/openecraft-canvas/src/editor.rs::finish_poly	command	add_shape add_region
 crates/openecraft-canvas/src/editor.rs::keyboard	gap	as cut, delete, paste, rotate and mirror
-crates/openecraft-canvas/src/editor.rs::mouse	gap	most tools have a command (add_wire, place_symbol, add_text, add_shape); dimensions have none
+crates/openecraft-canvas/src/editor.rs::mouse	gap	the tools have commands (add_wire, place_symbol, add_text, add_shape, add_dimension) but comments and markups have none
 crates/openecraft-canvas/src/editor.rs::place_row	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation plan shows; not certain that set_panel_item covers every kind
 crates/openecraft-canvas/src/editor.rs::rotate_while_dragging	gap	as rotate
 crates/openecraft-canvas/src/editor.rs::select_mouse	command	move_items move_wire_end autoconnect
 crates/openecraft-canvas/src/editor.rs::settle	command	move_items
+crates/openecraft-canvas/src/editor/mounting.rs::delete_of_views	command	set_mounting_view set_mounting_dimension
+crates/openecraft-canvas/src/editor/mounting.rs::drag_legend	command	set_page
+crates/openecraft-canvas/src/editor/mounting.rs::views_mut	command	set_mounting_view set_mounting_dimension
 crates/openecraft-canvas/src/editor/text_frame.rs::write_text_frame	gap	update_text for free texts; not certain for the texts of symbols and wires
 crates/openecraft-canvas/src/editor/text_mode.rs::format_bar	command	format_text reset_text copy_text_settings
 crates/openecraft-canvas/src/editor/text_mode.rs::reattach_labels	gap	puts the label of a core on another piece of its wire
@@ -259,6 +262,8 @@ crates/openecraft-canvas/src/panel_ui.rs::select_and_move	command	set_panel_item
 crates/openecraft-canvas/src/panel_ui.rs::site_canvas	command	set_plot
 crates/openecraft-canvas/src/panel_ui/accessory_drop.rs::accessory_drop_2d	command	place_accessory
 crates/openecraft-canvas/src/panel_ui/accessory_drop.rs::accessory_drop_3d	command	place_accessory
+crates/openecraft-canvas/src/panel_ui/dimensions_ui.rs::dimension_click	command	add_panel_dimension
+crates/openecraft-canvas/src/panel_ui/dimensions_ui.rs::drag_dimension	command	edit_panel_dimension
 crates/openecraft-canvas/src/panel_ui/follow_ui.rs::follow_again	command	follow_route
 crates/openecraft-canvas/src/panel_ui/follow_ui.rs::follow_click	command	follow_route
 crates/openecraft-canvas/src/panel_ui/grips_ui.rs::grips_2d	command	set_panel_item

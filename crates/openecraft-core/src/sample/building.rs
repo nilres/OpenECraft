@@ -136,12 +136,20 @@ pub(super) fn project() -> Project {
     for (fluid, electric) in [("=WAT+HR-QM2", "=WAT+HR-MA1"), ("=WAT+TR-GP1", "=WAT+TR-M1"), ("=WAT+TR-GP2", "=WAT+TR-M2"), ("=AIR+TR-GQ1", "=AIR+TR-M1")] {
         prj.fluid.links.insert(fluid.into(), vec![electric.into()]);
     }
+    // Nine modules of 32.6 V at maximum power in series.
+    for tag in ["=PV+ROOF-G1", "=PV+ROOF-G2"] {
+        let string = crate::properties::Object::Device(tag.into());
+        crate::properties::set(&mut prj, &string, "device.rated_voltage", "293").expect("a property of devices");
+    }
     layout::cables(&mut prj, &db);
     layout::rooms(&mut prj, &db, layout);
     crate::sections::sort_pages(&mut prj);
-    crate::sizing::size_wires(&mut prj);
+    crate::sizing::size_wires(&mut prj, crate::shortcircuit::rated_bars);
     number_wires(&mut prj);
     super::bare_large_conductors(&mut prj);
+    // The rooms of a building, not a machine: 25 °C around the conductors. The wires in the cabinets, where it is
+    // warmer, are sized above for 40 °C.
+    prj.electrical.conditions.ambient = 25.0;
     prj
 }
 

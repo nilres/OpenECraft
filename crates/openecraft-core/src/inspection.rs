@@ -1259,12 +1259,12 @@ pub fn circuits(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Circui
         .collect()
 }
 
-/// The output voltage of a power supply or transformer: the part's `Voltage` after
+/// The size of the output voltage of a power supply or transformer: the part's `Voltage` after
 /// the `/` (`230 V / 24 V DC`), else a `Output voltage` of its tech data.
 fn output_voltage(prj: &Project, tag: &str) -> Option<f32> {
     crate::sizing::device_parts(prj, tag).iter().find_map(|p| {
         let after = p.voltage.split_once('/').map(|(_, b)| b.trim());
-        after.and_then(crate::sizing::parse_voltage).or_else(|| p.tech_value("Output voltage").and_then(crate::sizing::parse_voltage))
+        after.and_then(crate::units::voltage_size).or_else(|| p.tech_value("Output voltage").and_then(crate::units::voltage_size))
     })
 }
 

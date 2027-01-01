@@ -93,7 +93,7 @@ diferencial que lo protege, el texto de función (*Reserva* cuando no hay nada
 conectado detrás; sin texto, lo que alimenta: `Toma de corriente: -XD1 – -XD5`), las
 salas de su circuito, los cables que salen del cuadro con su tipo y dónde está
 dibujado (un clic en el panel *Informes* lleva allí). En las propiedades del
-dispositivo (pestaña *Dispositivo*), *Resumen de los cuadros de distribución* añade
+dispositivo (pestaña *Datos*), *Resumen de los cuadros de distribución* añade
 con *Mostrar* cualquier otro dispositivo que se maniobra en un cuadro (p. ej. un
 temporizador de escalera) y quita uno con *Ocultar*; con *Automático* decide el
 artículo: sus datos técnicos `Distribution board overview: Show` o `Hide`, si no sus
@@ -238,7 +238,7 @@ cópielo para cambiarlo. `{rev.status}`, `{rev.approved_by}` y `{rev.approved_da
 de trabajo de revisiones y quién aprobó la última revisión.
 **Marcos de impresión**: fijan el papel, la distancia del marco al borde del papel
 (izquierda y derecha, arriba y abajo por separado si hace falta), las columnas y filas de
-las referencias cruzadas y sus bandas, también repetidas a la derecha del área de dibujo
+las referencias cruzadas y sus bandas, cada una con su tamaño (`strip`, `row_strip`), también repetidas a la derecha del área de dibujo
 y debajo de ella (*Rótulos de filas también a la derecha*, *Rótulos de columnas también
 abajo*; `set_frame` con `margin_y`, `right_strip`, `bottom_strip`). Un marco tomado de una
 norma del proyecto (*Normas* abajo) se lista con su norma y no se puede editar: cópielo para

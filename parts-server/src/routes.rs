@@ -19,7 +19,7 @@ use openecraft_auth::{log_text, unix_now, AccessConfig, AccessFile, ClientIp, Di
 use openecraft_parts::access::{groups_of, with_groups, Access, Grant, Group, Policy, Right, Settings, Subject, SERVER};
 use openecraft_parts::api::error_codes;
 use openecraft_parts::api::{
-    bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportFailure, ImportResult, Installed, Login, PartList,
+    bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportFailure, ImportResult, Installed, Login, ManufacturersChange, PartList,
     PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER, Compact, Compacted, HistoryRetention,
 };
 use openecraft_parts::dashboard::Dashboard;
@@ -27,7 +27,8 @@ use openecraft_parts::portal::{
     catalog_scope, content_type, scopes, AttachmentKind, Catalog, HistoryEntry, PartsRight, Role, SearchResult, Submission, SubmissionKind, User,
 };
 use openecraft_core::store::parts_folder;
-use openecraft_parts::{import, quality, to_csv, Part};
+use openecraft_parts::manufacturers::{MAX_CHANGES, MAX_NAME};
+use openecraft_parts::{import_with, quality, to_csv, Manufacturers, Part};
 use serde::Deserialize;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Instant;
@@ -214,6 +215,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/files/{id}"), get(file))
         .route(&api("/import"), post(import_parts))
         .route(&api("/uploads"), get(uploads).post(upload).layer(DefaultBodyLimit::disable()))
+        .route(&api("/master-data"), get(master_data).post(upload_master_data).put(switch_master_data).delete(delete_master_data).layer(DefaultBodyLimit::disable()))
         .route(&api("/export.csv"), get(export_csv))
         .route(&api("/export.json"), get(export_json))
         .route(&api("/backup"), get(backup))
@@ -231,6 +233,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/dashboard"), get(dashboard))
         .route(&api("/dashboard/settings"), get(dashboard_settings).put(set_dashboard_settings))
         .route(&api("/libraries/{name}"), get(get_library).put(put_library))
+        .route(&api("/manufacturers"), get(manufacturers).put(change_manufacturers).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&api("/login"), post(login).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&api("/logout"), post(logout))
         .route(&api("/register"), post(register).layer(DefaultBodyLimit::max(SMALL_BODY)))
@@ -683,7 +686,8 @@ async fn import_parts(State(state): State<AppState>, headers: HeaderMap, body: S
     if !access.anywhere(PartsRight::EditParts) {
         return Err(forbidden(format!("user '{}' is not allowed to do this", user.name)));
     }
-    let mut parts = import(&body).map_err(|e| bad(format!("invalid parts data: {e}")))?;
+    let makers = store(&state).makers().clone();
+    let mut parts = import_with(&body, &makers).map_err(|e| bad(format!("invalid parts data: {e}")))?;
     if parts.iter().any(|p| p.number.trim().is_empty()) {
         return Err(bad("every part needs a part number"));
     }
@@ -770,8 +774,11 @@ async fn import_catalog_zip(State(state): State<AppState>, headers: HeaderMap, P
     }
     // A part that names no licence has the one of its catalog (decision 7): that of the archive's
     // catalog.json, else that of the stored catalog the part goes into.
-    let stored_licence = store(&state).catalog(&id)?.map(|c| c.licence).unwrap_or_default();
-    let unpacked = crate::folder_zip::unpack(&body, &stored_licence, state.shared_parts).map_err(|e| bad(format!("invalid parts folder: {e}")))?;
+    let (stored_licence, makers) = {
+        let store = store(&state);
+        (store.catalog(&id)?.map(|c| c.licence).unwrap_or_default(), store.makers().clone())
+    };
+    let unpacked = crate::folder_zip::unpack(&body, &stored_licence, state.shared_parts, &makers).map_err(|e| bad(format!("invalid parts folder: {e}")))?;
     let mut store = store(&state);
     let catalog = match store.catalog(&id)? {
         Some(catalog) => {
@@ -835,7 +842,8 @@ async fn import_catalog_zip(State(state): State<AppState>, headers: HeaderMap, P
 /// [`openecraft_auth::announced_size`] for every request but uploads, which have their
 /// own limit ([`crate::uploads::Config::max_bytes`]).
 async fn announced_size(max: State<usize>, req: Request, next: Next) -> Response {
-    if req.uri().path().ends_with(&format!("{API_PREFIX}/uploads")) {
+    let path = req.uri().path();
+    if path.ends_with(&format!("{API_PREFIX}/uploads")) || path.ends_with(&format!("{API_PREFIX}/master-data")) {
         next.run(req).await
     } else {
         openecraft_auth::announced_size(max, req, next).await
@@ -870,14 +878,12 @@ struct UploadList {
 async fn uploads(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<UploadList>> {
     let (_, uploads) = uploads_of(&state, &headers)?;
     let c = uploads.config();
-    Ok(Json(UploadList { max_bytes: c.max_bytes, master_data: c.master_data.is_some(), jobs: uploads.list() }))
+    Ok(Json(UploadList { max_bytes: c.max_bytes, master_data: !uploads.libraries().sources().is_empty(), jobs: uploads.list() }))
 }
 
 /// Takes an EDZ archive (`?name=<file>`) of at most the configured size, written to disk
 /// as it arrives, and queues its import with the token of the request.
 async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<UploadQuery>, body: axum::body::Body) -> Result<Json<crate::uploads::Job>> {
-    use http_body_util::BodyExt;
-    use tokio::io::AsyncWriteExt;
     let (user, uploads) = uploads_of(&state, &headers)?;
     let token = presented(&headers).ok_or_else(|| bad("uploading needs a sign-in with a user name and password or the access token"))?.to_string();
     let name = crate::uploads::file_name(&q.name).map_err(bad)?;
@@ -890,28 +896,7 @@ async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Que
     let (job, path) = uploads.begin(&name, &user.name);
     // Removes the file and fails the job unless it is queued, also when the request is dropped.
     let arriving = crate::uploads::Arriving::new(uploads.clone(), job.id, path.clone());
-    let result: Result<u64> = async {
-        let mut file = tokio::io::BufWriter::new(tokio::fs::File::create(&path).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?);
-        let mut body = body;
-        let mut written = 0u64;
-        let mut noted = 0u64;
-        while let Some(frame) = body.frame().await {
-            let frame = frame.map_err(|e| bad(format!("upload broken off: {e}")))?;
-            let Ok(data) = frame.into_data() else { continue };
-            written += data.len() as u64;
-            if written > max {
-                return Err(too_large());
-            }
-            file.write_all(&data).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
-            if written - noted >= 16 << 20 {
-                uploads.received(job.id, written);
-                noted = written;
-            }
-        }
-        file.flush().await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
-        Ok(written)
-    }
-    .await;
+    let result = receive(body, &path, max, |written| uploads.received(job.id, written)).await;
     match result {
         Ok(written) => {
             uploads.received(job.id, written);
@@ -926,6 +911,88 @@ async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Que
             Err(e)
         }
     }
+}
+
+/// Writes `body` to `path` as it arrives, at most `max` bytes, and tells `noted` the bytes
+/// written every 16 MB.
+async fn receive(body: axum::body::Body, path: &std::path::Path, max: u64, noted: impl Fn(u64)) -> Result<u64> {
+    use http_body_util::BodyExt;
+    use tokio::io::AsyncWriteExt;
+    let internal = |e: std::io::Error| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string());
+    let mut file = tokio::io::BufWriter::new(tokio::fs::File::create(path).await.map_err(internal)?);
+    let mut body = body;
+    let (mut written, mut told) = (0u64, 0u64);
+    while let Some(frame) = body.frame().await {
+        let frame = frame.map_err(|e| bad(format!("upload broken off: {e}")))?;
+        let Ok(data) = frame.into_data() else { continue };
+        written += data.len() as u64;
+        if written > max {
+            return Err(AppError::new(StatusCode::PAYLOAD_TOO_LARGE, format!("a file has at most {} MB", max >> 20)));
+        }
+        file.write_all(&data).await.map_err(internal)?;
+        if written - told >= 16 << 20 {
+            noted(written);
+            told = written;
+        }
+    }
+    file.flush().await.map_err(internal)?;
+    Ok(written)
+}
+
+/// The EPLAN symbol libraries the imports of uploads use, for those who may import parts.
+async fn master_data(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Vec<crate::master_data::Library>>> {
+    let (_, uploads) = uploads_of(&state, &headers)?;
+    Ok(Json(uploads.libraries().list()))
+}
+
+/// The libraries of the server, for those who may change the catalogs of the whole server.
+fn libraries_to_change(state: &AppState, headers: &HeaderMap) -> Result<(User, Arc<crate::uploads::Uploads>)> {
+    let (user, uploads) = uploads_of(state, headers)?;
+    with_right(state, headers, PartsRight::EditCatalogs, SERVER)?;
+    Ok((user, uploads))
+}
+
+/// Takes a symbol library export (`?name=<file>.esl`) of at most the size of uploads; it
+/// replaces an uploaded one of that name.
+async fn upload_master_data(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<UploadQuery>, body: axum::body::Body) -> Result<Json<crate::master_data::Library>> {
+    let (user, uploads) = libraries_to_change(&state, &headers)?;
+    let name = crate::master_data::file_name(&q.name).map_err(bad)?;
+    let max = uploads.config().max_bytes;
+    let announced = headers.get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<u64>().ok());
+    if announced.is_some_and(|n| n > max) {
+        return Err(AppError::new(StatusCode::PAYLOAD_TOO_LARGE, format!("a file has at most {} MB", max >> 20)));
+    }
+    let libraries = uploads.libraries();
+    // Removed when the upload fails, also when the request is dropped.
+    let part = libraries.receiving(&name);
+    receive(body, part.path(), max, |_| {}).await?;
+    let library = libraries.received(&name, &part).map_err(bad)?;
+    log::info!("symbol library {name} uploaded ({})", user.name);
+    Ok(Json(library))
+}
+
+#[derive(Deserialize)]
+struct LibraryQuery {
+    id: String,
+    #[serde(default)]
+    enabled: Option<bool>,
+}
+
+/// Switches a library on or off for the imports (`?id=…&enabled=true|false`).
+async fn switch_master_data(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<LibraryQuery>) -> Result<Json<crate::master_data::Library>> {
+    let (user, uploads) = libraries_to_change(&state, &headers)?;
+    let enabled = q.enabled.ok_or_else(|| bad("enabled is missing"))?;
+    let library = uploads.libraries().set_enabled(&q.id, enabled).map_err(|e| AppError::new(StatusCode::NOT_FOUND, e))?;
+    log::info!("symbol library {} switched {} ({})", q.id, if enabled { "on" } else { "off" }, user.name);
+    Ok(Json(library))
+}
+
+/// Deletes an uploaded library (`?id=uploaded/<file>`).
+async fn delete_master_data(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<LibraryQuery>) -> Result<StatusCode> {
+    let (user, uploads) = libraries_to_change(&state, &headers)?;
+    uploads.libraries().delete(&q.id).map_err(bad)?;
+    log::info!("symbol library {} deleted ({})", q.id, user.name);
+    Ok(StatusCode::NO_CONTENT)
 }
 
 /// Who writes an export: this server, its version and the revision of the database.
@@ -1107,6 +1174,27 @@ async fn put_library(State(state): State<AppState>, headers: HeaderMap, Path(nam
     store(&state).put_library(&name, body.to_string())?;
     log::info!("saved library {name} ({})", user.name);
     Ok(StatusCode::NO_CONTENT)
+}
+
+async fn manufacturers(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Manufacturers>> {
+    reader(&state, &headers)?;
+    Ok(Json(store(&state).makers().clone()))
+}
+
+/// Changes the list of the manufacturers, which belongs to every catalog of the server: the right
+/// to edit the catalogs of the whole server. The rights never read the list (they go by the
+/// built-in names), so no entry gives anyone a right on a part.
+async fn change_manufacturers(State(state): State<AppState>, headers: HeaderMap, Json(change): Json<ManufacturersChange>) -> Result<Json<Manufacturers>> {
+    let (user, _) = with_right(&state, &headers, PartsRight::EditCatalogs, SERVER)?;
+    let mut store = store(&state);
+    let mut makers = store.makers().clone();
+    makers.take_changes(&change.before, &change.after);
+    if !makers.storable() {
+        return Err(bad(format!("the list takes at most {MAX_CHANGES} changed manufacturers, their names at most {MAX_NAME} bytes without control characters")));
+    }
+    store.set_makers(makers.clone())?;
+    log::info!("changed the manufacturers ({})", user.name);
+    Ok(Json(makers))
 }
 
 async fn delete_catalog(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<String>) -> Result<StatusCode> {
@@ -1427,7 +1515,7 @@ fn check_suggestion(store: &Store, part: &Part, shared: bool) -> Result<()> {
         id => store.catalog(id)?.map(|c| c.licence).unwrap_or_default(),
     };
     let gated = Part { licence: if part.licence.trim().is_empty() { licence } else { part.licence.clone() }, ..part.clone() };
-    let mut problems = quality::problems(&gated, &store.manufacturers()?, shared);
+    let mut problems = quality::problems_with(&gated, &store.manufacturers()?, shared, store.makers());
     problems.extend(parts_folder::check_unwritten(std::slice::from_ref(part)).map_err(bad)?.into_iter().map(|(_, f)| f.finding.message));
     if !problems.is_empty() {
         return Err(bad(format!("part '{}': {}", part.number, problems.join("; "))));

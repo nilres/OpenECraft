@@ -79,6 +79,11 @@ pub struct Clip {
 }
 
 impl Clip {
+    /// Whether it holds texts, graphics and pictures only, which every page with drawings takes.
+    pub fn only_graphics(&self) -> bool {
+        self.symbols.is_empty() && self.wires.is_empty() && self.conn_defs.is_empty() && self.cable_defs.is_empty() && self.junctions.is_empty() && self.structure_boxes.is_empty() && self.regions.is_empty() && self.devices.is_empty()
+    }
+
     /// Scales the shapes and texts of a drawing around the origin.
     pub fn scale_drawing(&mut self, scale: f32) {
         self.anchor = self.anchor.map(|q| q * scale);
@@ -145,8 +150,7 @@ impl Clip {
             c.pos = f(c.pos);
         }
         for c in &mut self.cable_defs {
-            c.a = f(c.a);
-            c.b = f(c.b);
+            c.map(f);
         }
         for j in &mut self.junctions {
             j.pos = f(j.pos);
@@ -194,7 +198,7 @@ impl Clip {
         for instance in &self.symbols {
             let key = crate::symlib::library_key(&instance.sym);
             if !self.symbol_defs.iter().any(|s| s.key == key) {
-                if let Some(definition) = crate::symlib::project_symbol(project, key).filter(|s| s.key.starts_with(crate::symlib::PREFIX)) {
+                if let Some(definition) = crate::symlib::project_symbol(project, key).filter(|_| key.starts_with(crate::symlib::PREFIX)) {
                     self.symbol_defs.push(definition.clone());
                 }
             }

@@ -7,7 +7,8 @@ use crate::model::Project;
 use crate::parts::{FnKind, Part};
 use crate::properties::{stored, Object};
 use crate::ratings::{part_of, rated_part, OwnRatings};
-use crate::sizing::{parse_current, parse_voltage};
+use crate::sizing::parse_current;
+use crate::units::voltage_size;
 use openecraft_i18n::tr;
 
 /// Power of a load.
@@ -142,7 +143,7 @@ pub(super) fn of_load(prj: &Project, tag: &str, kind: FnKind, u: f64, three_phas
         _ => None,
     }
     .or_else(|| number(prj, tag, "device.rated_voltage"))
-    .or_else(|| part.and_then(|p| parse_voltage(&p.voltage)).map(f64::from));
+    .or_else(|| part.and_then(|p| voltage_size(&p.voltage)).map(f64::from));
     let at = voltage.unwrap_or(u);
     // By the ratings set for the device, as the load calculation reads them.
     let set = || demand(part.filter(|_| own.any())?, kind, at as f32, three_phase).map(|d| f64::from(d.1));
@@ -177,7 +178,7 @@ pub(super) fn start(prj: &Project, tag: &str, kind: FnKind) -> (Option<f64>, Opt
 
 /// Voltage of a battery or a generator.
 pub(super) fn source_voltage(prj: &Project, tag: &str, kind: FnKind) -> Option<f64> {
-    number(prj, tag, "device.rated_voltage").or_else(|| part_of(prj, tag, kind).and_then(|p| parse_voltage(&p.voltage)).map(f64::from))
+    number(prj, tag, "device.rated_voltage").or_else(|| part_of(prj, tag, kind).and_then(|p| voltage_size(&p.voltage)).map(f64::from))
 }
 
 pub(super) struct ConverterData {
@@ -190,11 +191,11 @@ pub(super) struct ConverterData {
     pub efficiency: f64,
 }
 
-/// The voltages of a text like "230 V AC / 24 V DC".
+/// The sizes of the voltages of a text like "230 V AC / 24 V DC".
 fn two_voltages(text: &str) -> (Option<f64>, Option<f64>) {
     match text.split_once('/') {
-        Some((a, b)) => (parse_voltage(a.trim()).map(f64::from), parse_voltage(b.trim()).map(f64::from)),
-        None => (None, parse_voltage(text).map(f64::from)),
+        Some((a, b)) => (voltage_size(a.trim()).map(f64::from), voltage_size(b.trim()).map(f64::from)),
+        None => (None, voltage_size(text).map(f64::from)),
     }
 }
 

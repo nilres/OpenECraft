@@ -62,3 +62,26 @@ fn null_is_a_value_and_no_word() {
         assert!(!holds_null(text), "{text}");
     }
 }
+
+#[test]
+fn a_number_beyond_its_limit_is_found_by_the_name_of_its_field_and_may_stay() {
+    #[derive(Serialize, Clone)]
+    struct Item {
+        id: u64,
+        count: u32,
+        width: f32,
+        points: Vec<[f32; 2]>,
+        power: f32,
+    }
+    let sound = Item { id: u64::MAX, count: 3, width: 60.0, points: vec![[1.0, 2.0]], power: 1e30 };
+    let found = |before: Option<&[Item]>, after: &[Item]| first_beyond(before, after).map(|b| (b.path, b.value, b.most));
+    assert_eq!(found(None, std::slice::from_ref(&sound)), None);
+    let wide = Item { width: 1e9, ..sound.clone() };
+    assert_eq!(found(None, &[sound.clone(), wide.clone()]), Some(("[1].width".into(), 1e9, 1e7)));
+    assert_eq!(found(None, &[Item { count: u32::MAX, ..sound.clone() }]), Some(("[0].count".into(), 4_294_967_295.0, 1e6)));
+    assert_eq!(found(None, &[Item { points: vec![[0.0, 0.0], [0.0, -2e10]], ..sound.clone() }]).map(|f| f.0).as_deref(), Some("[0].points[1][1]"));
+    // One from the file stays, wherever it goes in the list; no other joins it.
+    assert_eq!(found(Some(&[sound.clone(), wide.clone()]), std::slice::from_ref(&wide)), None);
+    assert_eq!(found(Some(&[wide.clone(), sound]), &[wide.clone(), wide.clone()]), Some(("[1].width".into(), 1e9, 1e7)));
+    assert!(found(Some(std::slice::from_ref(&wide)), &[Item { count: u32::MAX, ..wide.clone() }]).is_some(), "another field");
+}

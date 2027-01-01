@@ -420,6 +420,24 @@ fn a_program_that_asks_whether_a_file_is_held_is_no_holder_to_another() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
+/// A child process has a copy of every open file from its start until its program runs.
+#[test]
+fn a_lock_given_back_is_free_though_a_starting_program_has_a_copy_of_the_file() {
+    let dir = disk_folder("native-held-copy");
+    Native.create_dir_all(&dir).unwrap();
+    let path = dir.join(".lock");
+    let file = std::fs::File::create(&path).unwrap();
+    file.lock().unwrap();
+    let copy = file.try_clone().unwrap();
+    let held = Held(file);
+    assert!(Native.is_held(&path));
+    drop(held);
+    assert!(!Native.is_held(&path));
+    assert!(Native.try_hold(&path).unwrap().is_some());
+    drop(copy);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
 #[test]
 fn a_link_that_cannot_be_removed_is_neither_written_through_nor_taken_for_a_folder_of_its_own() {
     let fs = Shared::default();

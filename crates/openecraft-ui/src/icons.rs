@@ -65,6 +65,7 @@ pub enum Icon {
     Macro,
     Text,
     PathText,
+    LadderRungs,
     SpecialText,
     Line,
     Rect,
@@ -214,17 +215,21 @@ pub enum Icon {
     ConnectionPoint,
     LabelField,
     TextMode,
+    FitWidth,
+    FitContents,
+    WrapText,
+    ClearSort,
 }
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 200] = [
+    pub const ALL: [Icon; 205] = [
         Icon::File, Icon::FileNew, Icon::SchematicPage, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
         Icon::SelectAll, Icon::PageProperties, Icon::Renumber, Icon::Previous, Icon::Next, Icon::Report, Icon::Table, Icon::Symbol,
         Icon::Device, Icon::InsertCenter, Icon::Wire, Icon::ConnDef, Icon::Junction, Icon::Corner, Icon::Crossing, Icon::Bridge, Icon::CableDef, Icon::Interruption, Icon::Potential, Icon::Macro,
-        Icon::Text, Icon::PathText, Icon::SpecialText, Icon::Line, Icon::Rect, Icon::Circle, Icon::Ellipse, Icon::Arc, Icon::Sector, Icon::Spline, Icon::Polyline,
+        Icon::Text, Icon::PathText, Icon::LadderRungs, Icon::SpecialText, Icon::Line, Icon::Rect, Icon::Circle, Icon::Ellipse, Icon::Arc, Icon::Sector, Icon::Spline, Icon::Polyline,
         Icon::Polygon, Icon::Image, Icon::Dimension, Icon::Comment, Icon::Markup, Icon::AutoConnect, Icon::KeepConnections, Icon::Route, Icon::SnapEndpoint, Icon::SnapMidpoint, Icon::SnapIntersection, Icon::SnapPerpendicular, Icon::SnapTangent, Icon::SnapCentre, Icon::Join, Icon::Layer,
         Icon::Properties, Icon::Fit, Icon::Grid, Icon::Pins, Icon::RevisionMarks, Icon::MacroBoxes, Icon::SwitchedOffOptions, Icon::WireColours, Icon::Panes,
         Icon::Workspace, Icon::Theme, Icon::Scale, Icon::Language, Icon::Numbering, Icon::Terminal, Icon::Plug, Icon::Plc, Icon::Parts,
@@ -265,6 +270,10 @@ impl Icon {
         Icon::ConnectionPoint,
         Icon::LabelField,
         Icon::TextMode,
+        Icon::FitWidth,
+        Icon::FitContents,
+        Icon::WrapText,
+        Icon::ClearSort,
     ];
 
     /// The path of the icon (see the module documentation).
@@ -339,6 +348,7 @@ impl Icon {
             Icon::Macro => "R 1.5 4.5 9 9 ; M 4.5 4.5 4.5 1.5 14.5 1.5 14.5 11.5 10.5 11.5",
             Icon::Text => "M 3 3 13 3 ; M 8 3 8 14 ; M 3 3 3 5 ; M 13 3 13 5 ; M 6 14 10 14",
             Icon::PathText => "M 2 3 9 3 ; M 5.5 3 5.5 11 ; M 11.5 5 11.5 14.5 ; M 9.5 12.5 11.5 14.5 13.5 12.5",
+            Icon::LadderRungs => "M 7 1.5 7 14.5 ; M 13.5 1.5 13.5 14.5 ; M 7 4 13.5 4 ; M 7 8 13.5 8 ; M 7 12 13.5 12 ; M 2 4 4.5 4 ; M 2 8 4.5 8 ; M 2 12 4.5 12",
             Icon::SpecialText => "M 6 2 4.5 2 4 3 4 7 2.5 8 4 9 4 13 4.5 14 6 14 ; M 10 2 11.5 2 12 3 12 7 13.5 8 12 9 12 13 11.5 14 10 14",
             Icon::Line => "M 2.5 13.5 13.5 2.5",
             Icon::Rect => "R 2 3.5 12 9",
@@ -349,6 +359,10 @@ impl Icon {
             Icon::ConnectionPoint => "M 1.5 8 8 8 ; C 11 8 3",
             Icon::LabelField => "R 1.5 4 13 8 ; M 4.5 6.5 4.5 9.5 ; M 7 8 11.5 8",
             Icon::TextMode => "M 2 5 2 2 5 2 ; M 11 2 14 2 14 5 ; M 14 11 14 14 11 14 ; M 5 14 2 14 2 11 ; M 5 5 11 5 ; M 8 5 8 11.5",
+            Icon::FitWidth => "M 2 2.5 2 13.5 ; M 14 2.5 14 13.5 ; M 4.5 8 11.5 8 ; M 6.5 5.5 4 8 6.5 10.5 ; M 9.5 5.5 12 8 9.5 10.5",
+            Icon::FitContents => "M 4 3.5 12 3.5 ; M 3 12.5 13 12.5 ; M 1.5 8 14.5 8 ; M 4 6 1.5 8 4 10 ; M 12 6 14.5 8 12 10",
+            Icon::WrapText => "M 2 3.5 14 3.5 ; M 2 8 11.5 8 13.5 9.2 13.5 11.3 11.5 12.5 8 12.5 ; M 10 10.5 7.5 12.5 10 14.5 ; M 2 12.5 5.5 12.5",
+            Icon::ClearSort => "M 5 3 5 13 ; M 2.5 5.5 5 3 7.5 5.5 ; M 2.5 10.5 5 13 7.5 10.5 ; M 10 6 14 10 ; M 14 6 10 10",
             Icon::Sector => "A 3 13 10 270 360 ; M 3 3 3 13 13 13",
             Icon::Spline => "A 4.75 8 3.25 180 360 ; A 11.25 8 3.25 0 180 ; D 1.5 8 1 ; D 4.75 4.75 1 ; D 11.25 11.25 1 ; D 14.5 8 1",
             Icon::Polyline => "M 2 13 5 4 10 11 14 3",

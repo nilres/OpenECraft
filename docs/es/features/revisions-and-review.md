@@ -50,6 +50,15 @@ por otra razón y nunca se desbloquean así. En la línea de comandos y en MCP, 
 cambia el proyecto admite el parámetro `start_revision` para ese sí; sin él, el rechazo nombra
 las páginas y el parámetro.
 
+Lo que protege una liberación: la página con todo lo que contiene, los valores de las propiedades de la
+página y de sus símbolos, y los datos de sus dispositivos y cables donde la página los muestra (una
+propiedad colocada, el núcleo de un hilo). Lo que una página solo toma del resto del proyecto
+sigue cambiando con él: el número de páginas, las referencias cruzadas, el cajetín, el marco y el
+sello, las bibliotecas y las normas, el diseño del armario y los informes. Para conservar un
+estado sin cambios, guarde el PDF exportado en la liberación. Dos comandos ponen un proyecto nuevo en
+el lugar del abierto, también de sus páginas liberadas, y se pueden deshacer:
+`generate_from_specification` y `generate_meter_cabinet`.
+
 ## Programas y agentes de IA
 
 Las liberaciones y las aprobaciones de seguridad corresponden a una persona. Un script, un plugin o un agente de IA las prepara y

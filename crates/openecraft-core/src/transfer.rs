@@ -228,7 +228,7 @@ fn copy_library(from: &Project, to: &mut Project, pages: &crate::model::PageList
             continue;
         }
         // Also one that only a standard of the source holds; a shipped key is drawn by the standards of the target.
-        if let Some(def) = crate::symlib::project_symbol(from, key).filter(|s| s.key.starts_with(crate::symlib::PREFIX)) {
+        if let Some(def) = crate::symlib::project_symbol(from, key).filter(|_| key.starts_with(crate::symlib::PREFIX)) {
             // Its place in the order of the source says nothing here.
             to.symbols.push(crate::symlib::UserSymbol { sort_key: String::new(), ..def.clone() });
             copied.symbols.push(key.to_string());
@@ -562,6 +562,8 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     let first_cable = to.cables.len();
     let parts = copy_device_data(&stage, to, &mut copied);
     let tags = tags_of(&stage.pages);
+    // The shields of the copied cables by their ids in `from`.
+    let shields: BTreeMap<u64, u64> = stage.cables.iter().filter(|c| tags.contains(&c.tag)).zip(&to.cables[first_cable..]).flat_map(|(c, copy)| c.shields_in(copy)).collect();
     // The keys of the fields of a page or a symbol are built in: no definition to copy.
     let values = stage.pages.iter().flat_map(|p| p.values.rest().keys().chain(p.symbols.iter().flat_map(|s| s.values.rest().keys())))
         .chain(tags.iter().filter_map(|t| stage.devices.get(t)).flat_map(|d| d.values.keys()))
@@ -595,6 +597,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         };
         renew(&mut page.id);
         crate::options::item_ids_mut(&mut page, renew);
+        page.map_shields(|id| shields.get(&id).copied().unwrap_or(0));
         let (name, given) = page_name(to, at, crate::sections::local_name(from, i), &page);
         page.name = name;
         page.drop_provenance();
@@ -682,7 +685,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
 /// `to`, their top left corner at `at` (`None`: where they were), as a paste: device
 /// tags taken in the target get new numbers. Options, PLC stations and property
 /// definitions follow the rules of [`copy_pages_between`]. The target page must be a
-/// drawing page that is not released.
+/// page drawn by hand that is not released.
 pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Project, target: u64, at: Option<P>) -> Result<Copied, String> {
     copy_objects_to(from, page, sel, to, target, |corner| at.unwrap_or(corner))
 }
@@ -692,13 +695,13 @@ pub fn copy_objects_by(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut 
     copy_objects_to(from, page, sel, to, target, |corner| corner + by)
 }
 
-/// Why no objects can be copied onto the page: it is released, or no drawing page.
-pub fn takes_objects(page: &Page) -> Result<(), String> {
+/// Why no objects can be copied onto the page: it is released, or not drawn by hand.
+pub fn takes_objects(prj: &Project, page: &Page) -> Result<(), String> {
     if page.locked {
         return Err(tr_fmt!("Page {} is released: it cannot be changed", page.name));
     }
-    if !page.kind.is_drawing() {
-        return Err(tr_fmt!("Objects are copied onto a schematic, overview or graphics page only; page {} is none of them", page.name));
+    if !prj.drawn_by_hand(page) {
+        return Err(prj.built_in_cover_hint(page).unwrap_or_else(|| tr_fmt!("Objects are copied onto a schematic, overview or graphics page only; page {} is none of them", page.name)));
     }
     Ok(())
 }
@@ -707,7 +710,7 @@ pub fn takes_objects(page: &Page) -> Result<(), String> {
 fn copy_objects_to(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Project, target: u64, place: impl FnOnce(P) -> P) -> Result<Copied, String> {
     let i = from.pages.iter().position(|p| p.id == page).ok_or_else(|| tr_fmt!("No page with id {}", page))?;
     let k = to.pages.iter().position(|p| p.id == target).ok_or_else(|| tr_fmt!("No page with id {}", target))?;
-    takes_objects(&to.pages[k])?;
+    takes_objects(to, &to.pages[k])?;
     let mut clip = clip_for(from, i, sel, to);
     if clip.is_empty() {
         return Err(tr("Choose the objects to copy").into());

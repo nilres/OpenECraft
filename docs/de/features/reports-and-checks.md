@@ -95,7 +95,7 @@ Fehlerstrom-Schutzeinrichtung, den Funktionstext (*Reserve*, wenn dahinter nicht
 angeschlossen ist; ohne Funktionstext, was es speist: `Steckdose: -XD1 – -XD5`), die
 Räume seines Stromkreises, die Kabel, die den Verteiler verlassen, mit ihrem Typ und wo
 es gezeichnet ist (ein Klick im Bereich *Berichte* springt dorthin). In den
-Eigenschaften des Betriebsmittels (Reiter *Betriebsmittel*) nimmt *Verteilerübersicht*
+Eigenschaften des Betriebsmittels (Reiter *Daten*) nimmt *Verteilerübersicht*
 mit *Anzeigen* jedes andere im Verteiler bediente Betriebsmittel auf (z. B. einen
 Treppenlichtautomaten) und lässt mit *Ausblenden* eines weg; bei *Automatisch* entscheidet
 der Artikel: seine technischen Daten `Distribution board overview: Show` oder `Hide`,
@@ -246,7 +246,7 @@ Kopieren Sie es, um es zu ändern. `{rev.status}`,
 und wer die letzte Revision genehmigt hat.
 **Plotrahmen** legen das Papier, den Abstand des Rahmens vom Papierrand (links und rechts,
 bei Bedarf oben und unten eigens), die Spalten und Zeilen der Querverweise und ihre
-Leisten fest, auch rechts der Zeichenfläche und darunter wiederholt (*Zeilenbeschriftung
+Leisten fest, jede mit eigenem Maß (`strip`, `row_strip`), auch rechts der Zeichenfläche und darunter wiederholt (*Zeilenbeschriftung
 auch rechts*, *Spaltenbeschriftung auch unten*; `set_frame` mit `margin_y`,
 `right_strip`, `bottom_strip`). Ein Rahmen aus einer Norm des Projekts (*Normen* unten)
 wird mit seiner Norm aufgeführt und kann nicht bearbeitet werden: Kopieren Sie ihn, um ihn

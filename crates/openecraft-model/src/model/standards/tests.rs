@@ -648,6 +648,36 @@ fn a_symbol_of_the_project_is_drawn_in_place_of_the_shipped_one() {
     assert_eq!(prj.pages[0].symbols[0].sym, plain.pages[0].symbols[0].sym, "no placed symbol changes");
 }
 
+/// Roadmap 3.7: the item number is the same in every library, so a standard's symbol needs no shipped key to be drawn.
+#[test]
+fn a_symbol_of_a_standard_is_found_by_its_item_number() {
+    let numbered = |key: &str, of: &str| crate::symlib::UserSymbol { key: key.into(), number: crate::item_schemes::symbol_number(of).unwrap().to_string(), ..own_drawing(of) };
+    let mut prj = placing(&["coil", "no"]);
+    let plain = prj.clone();
+    prj.standards.order = vec!["acme".into()];
+    prj.standards.libraries.entry("acme".into()).or_default().symbol.push(numbered("user:relay", "coil"));
+    let drawn = prj.symbol("coil").unwrap();
+    assert_eq!((drawn.key, drawn.prims.len()), ("coil", 1), "under the key placed");
+    assert_eq!(prj.symbol("user:relay").unwrap().key, "user:relay");
+    assert_eq!(prj.symbol_standard("coil"), Some(Resolved { standard: "acme", pinned: false }));
+    assert_eq!(crate::symlib::project_symbol(&prj, "coil").unwrap().key, "user:relay");
+    assert_eq!(prj.symbol("no").unwrap().prims, plain.symbol("no").unwrap().prims, "another number");
+    // A symbol with the key itself is the closer one.
+    prj.standards.libraries.get_mut("acme").unwrap().symbol.push(crate::symlib::UserSymbol { prims: Vec::new(), ..own_drawing("coil") });
+    assert!(prj.symbol("coil").unwrap().prims.is_empty());
+    prj.standards.libraries.get_mut("acme").unwrap().symbol.pop();
+    // Other connection points are told and refused as for a symbol of that key.
+    prj.standards.libraries.get_mut("acme").unwrap().symbol[0].pins[0].pos.x += 2.5;
+    assert!(crate::symlib::other_than_shipped(&prj).iter().any(|d| d.key == "coil" && d.points));
+    assert!(crate::symlib::refuse_other_points(&plain, &prj).is_err());
+    // The single-line symbol of the number is another drawing; General's own symbols stay what they are.
+    prj.standards.libraries.get_mut("acme").unwrap().symbol[0].single_line = true;
+    assert_eq!(prj.symbol("coil").unwrap().prims, plain.symbol("coil").unwrap().prims);
+    let mut general = plain.clone();
+    general.symbols.push(numbered("user:relay", "coil"));
+    assert_eq!(general.symbol("coil").unwrap().prims, plain.symbol("coil").unwrap().prims);
+}
+
 #[test]
 fn the_library_of_the_project_is_asked_before_the_shipped_standard_of_its_name() {
     let mut prj = placing(&["coil", "no"]);

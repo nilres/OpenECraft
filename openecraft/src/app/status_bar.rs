@@ -4,6 +4,9 @@ use crate::remote::Link;
 use crate::server_save::State;
 pub(crate) use openecraft_panes::app::status_bar::*;
 
+/// The width a message of the status bar has at least, in points, where a narrow window leaves it less.
+const LEAST_MESSAGE: f32 = 160.0;
+
 impl App {
     #[allow(clippy::too_many_lines)]
     pub(super) fn status_bar(&mut self, ui: &mut egui::Ui) {
@@ -99,9 +102,17 @@ impl App {
                 }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                // What the segments left of the message took in the last frame: a long message leaves them their place.
+                let segments = egui::Id::unique("status_segments");
+                let others: f32 = ui.data(|d| d.get_temp(segments)).unwrap_or_default();
                 // Messages of the session: the newest for a few seconds, all on click.
                 let r = icons::button(ui, Icon::List, tr("Messages of this session"));
+                let unseen = self.session_log.unseen();
+                if unseen > 0 && openecraft_ui::ui_kit::severity_chip(ui, crate::style::Level::Error, &unseen.to_string(), true).on_hover_text(tr("New errors: open the session log")).clicked() {
+                    self.show_pane(Pane::Tool(ToolPane::SessionLog));
+                }
                 egui::Popup::menu(&r).show(|ui| {
+                    self.session_log.seen();
                     egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                         let normal = ui.visuals().text_color();
                         for m in self.messages.iter().rev() {
@@ -127,12 +138,16 @@ impl App {
                     // Errors stay longer than the other messages.
                     let shown = if msg.level == crate::style::Level::Error { 12.0 } else { 6.0 };
                     if ctx.input(|i| i.time) - t < shown {
-                        let r = ui.label(RichText::new(&msg.text).color(msg.level.color(self.dark, ui.visuals().text_color())));
+                        let room = egui::vec2((ui.available_width() - others).max(LEAST_MESSAGE), ui.available_height());
+                        let text = RichText::new(&msg.text).color(msg.level.color(self.dark, ui.visuals().text_color()));
+                        // Cut off, the whole text shows on hover.
+                        let r = ui.allocate_ui_with_layout(room, egui::Layout::right_to_left(egui::Align::Center), |ui| ui.add(egui::Label::new(text).truncate())).inner;
                         if !msg.detail.is_empty() {
                             r.on_hover_text(&msg.detail);
                         }
                     }
                 }
+                let after_message = ui.min_rect().left();
                 ui.separator();
                 // Where the project is and where Save puts it, in words (not only a colour):
                 // a local file, the project server or a local copy of a server project.
@@ -267,6 +282,8 @@ impl App {
                         ui.label(tr("Work area"));
                     }
                 }
+                let taken = after_message - ui.min_rect().left();
+                ui.data_mut(|d| d.insert_temp(segments, taken));
                 // Long hints are cut off (the whole text shows on hover).
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                     ui.add(egui::Label::new(RichText::new(hint).small()).truncate());
@@ -383,3 +400,6 @@ impl App {
         r.clicked() && origin.is_server()
     }
 }
+
+#[cfg(test)]
+mod tests;

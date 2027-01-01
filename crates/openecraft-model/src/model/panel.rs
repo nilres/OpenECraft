@@ -95,6 +95,86 @@ pub struct Layout {
     /// A year of weather at the place of the plot, for the daylight over a year.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub weather: Option<super::lighting::WeatherYear>,
+    /// The units of the sizes and dimensions shown.
+    #[serde(skip_serializing_if = "LayoutUnits::is_millimetres")]
+    pub units: LayoutUnits,
+    /// Saved views of the 3D view.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub views: Vec<LayoutView>,
+}
+
+/// A saved view of the 3D view: where it is looked from and what is shown, to come back to.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LayoutView {
+    pub id: u64,
+    pub name: String,
+    /// Id of the enclosure or room shown.
+    pub enclosure: u64,
+    /// The direction looked from in degrees: around the vertical axis from the front, and up.
+    pub yaw: f32,
+    pub pitch: f32,
+    /// Distance of the eye from `target`, mm; 0: everything shown fits, `target` is not used.
+    #[serde(skip_serializing_if = "is_zero_mm")]
+    pub distance: f32,
+    /// The point looked at, in the coordinates of the 3D view.
+    pub target: [f32; 3],
+    /// What is shown: the keys of [`LayoutView::SETTINGS`] that are on.
+    pub shown: Vec<String>,
+    /// The plane it is cut open at, in the coordinates of the 3D view.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub section: Option<super::SectionPlane>,
+    /// Home of the view cube goes to it while its enclosure is shown. One per enclosure.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub home: bool,
+}
+
+fn is_zero_mm(v: &f32) -> bool {
+    *v == 0.0
+}
+
+impl LayoutView {
+    /// The view settings a view keeps, named as the commands of the editor that switch them.
+    pub const SETTINGS: [&'static str; 17] = [
+        "layout_wires",
+        "layout_duct_fill",
+        "layout_network",
+        "layout_heat_map",
+        "layout_lineup",
+        "layout_door_open",
+        "layout_frames_open",
+        "layout_all_enclosures",
+        "layout_building",
+        "layout_zones",
+        "layout_paper_plan",
+        "layout_open_walls",
+        "layout_hide_front_walls",
+        "layout_hide_ceiling",
+        "layout_hide_pv_modules",
+        "layout_see_through_pv",
+        "layout_open_ducts",
+    ];
+    /// The largest pitch in degrees: the 3D view never looks straight down or up.
+    pub const MAX_PITCH: f32 = 86.0;
+}
+
+/// The units the panel layout shows its sizes and dimensions in; everything is stored in mm
+/// (written out by `crate::us`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LayoutUnits {
+    #[default]
+    Millimetres,
+    /// Decimal inches.
+    Inches,
+    /// Inches with fractions down to 1/16.
+    FractionalInches,
+}
+
+impl LayoutUnits {
+    fn is_millimetres(&self) -> bool {
+        *self == LayoutUnits::Millimetres
+    }
 }
 
 /// Colour code of the insulating collars of ferrules; the sizes are those of
@@ -954,6 +1034,9 @@ pub struct Enclosure {
     /// `crate::panel::constraints`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub constraints: Vec<Constraint>,
+    /// Dimensions drawn on its faces (see `crate::panel::dimensions`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub face_dimensions: Vec<LayoutDimension>,
     /// Ratings of the assembly (IEC 61439): set on the left enclosure of a line-up,
     /// they hold for the whole line-up (see `crate::assembly`).
     #[serde(skip_serializing_if = "AssemblyRatings::is_default")]
@@ -1126,6 +1209,12 @@ pub struct PanelItem {
     /// Round cutout (diameter = width).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub round: bool,
+    /// The shape of a cutout that is not round.
+    #[serde(skip_serializing_if = "CutoutForm::is_upright")]
+    pub cutout: CutoutForm,
+    /// The corners of a cutout of the shape [`CutoutShape::Free`], as parts of its width and height from the top left.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub outline: Vec<[f32; 2]>,
     #[serde(skip_serializing_if = "is_plate")]
     pub face: Face,
     #[serde(skip_serializing_if = "Fastening::is_auto")]
@@ -1605,6 +1694,35 @@ pub struct ConstraintRef {
     pub point: String,
 }
 
+/// A dimension on a face of an enclosure, in the coordinates of the face (as its items).
+/// Its value is measured when it is drawn, never stored.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LayoutDimension {
+    pub id: u64,
+    #[serde(skip_serializing_if = "is_plate")]
+    pub face: Face,
+    pub kind: super::DimKind,
+    pub a: DimensionEnd,
+    pub b: DimensionEnd,
+    /// Distance of the dimension line from `a`, mm: above a horizontal, to the right of a
+    /// vertical dimension where positive.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub offset: f32,
+}
+
+/// An end of a [`LayoutDimension`].
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DimensionEnd {
+    /// Where it was put, mm.
+    pub at: P,
+    /// The point it follows: of an item, or with item 0 of the face itself. While that point
+    /// does not exist, the end is at `at`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on: Option<ConstraintRef>,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ConstraintKind {
@@ -1905,6 +2023,8 @@ impl Default for Layout {
             plot: Default::default(),
             daylight: Default::default(),
             weather: None,
+            units: Default::default(),
+            views: Vec::new(),
             installation_pages: Vec::new(),
         }
     }
@@ -1955,6 +2075,7 @@ impl Default for Enclosure {
             level: 0,
             planes: Vec::new(),
             constraints: Vec::new(),
+            face_dimensions: Vec::new(),
             ratings: Default::default(),
             separation: None,
         }
@@ -2020,7 +2141,123 @@ impl PanelRules {
     }
 }
 
+/// The shape of a cutout within its width and height, and how it is turned about its middle.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CutoutForm {
+    pub shape: CutoutShape,
+    /// Degrees counter-clockwise, seen from the front.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub angle: f32,
+    /// Radius of the corners of a rectangle, mm.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub radius: f32,
+}
+
+impl CutoutForm {
+    /// A rectangle along the axes with sharp corners, as every cutout was before.
+    pub fn is_upright(&self) -> bool {
+        *self == CutoutForm::default()
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CutoutShape {
+    #[default]
+    Rect,
+    /// Both short ends are half circles.
+    Slot,
+    /// Flat sides at the top and the bottom: the height is the size across the flats.
+    Hexagon,
+    /// Flat sides at the top, the bottom, the left and the right.
+    Octagon,
+    /// Its own outline ([`PanelItem::outline`]).
+    #[serde(rename = "outline")]
+    Free,
+}
+
+impl CutoutShape {
+    pub const ALL: [CutoutShape; 5] = [CutoutShape::Rect, CutoutShape::Slot, CutoutShape::Hexagon, CutoutShape::Octagon, CutoutShape::Free];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            CutoutShape::Rect => "rect",
+            CutoutShape::Slot => "slot",
+            CutoutShape::Hexagon => "hexagon",
+            CutoutShape::Octagon => "octagon",
+            CutoutShape::Free => "outline",
+        }
+    }
+
+    pub fn from_key(s: &str) -> Option<CutoutShape> {
+        CutoutShape::ALL.into_iter().find(|c| c.key() == s.trim())
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            CutoutShape::Rect => tr("Rectangular"),
+            CutoutShape::Slot => tr("Slotted hole"),
+            CutoutShape::Hexagon => tr("Hexagon"),
+            CutoutShape::Octagon => tr("Octagon"),
+            CutoutShape::Free => tr("Free outline"),
+        }
+    }
+
+    /// A regular shape, given by one size: that across its flats.
+    pub fn is_regular(self) -> bool {
+        matches!(self, CutoutShape::Hexagon | CutoutShape::Octagon)
+    }
+
+    /// The width and height of a regular shape of the size `across` its flats.
+    pub fn size(self, across: f32) -> (f32, f32) {
+        if self == CutoutShape::Hexagon { (across * 2.0 / 3.0_f32.sqrt(), across) } else { (across, across) }
+    }
+}
+
 impl PanelItem {
+    /// Gives a cutout another shape (`None`: round) about the same middle, a regular one the size of its height.
+    pub fn set_cutout_shape(&mut self, shape: Option<CutoutShape>) {
+        self.round = shape.is_none();
+        let shape = shape.unwrap_or_default();
+        let radius = if shape == CutoutShape::Rect && !self.round { self.cutout.radius } else { 0.0 };
+        self.cutout = CutoutForm { shape, angle: if self.round { 0.0 } else { self.cutout.angle }, radius };
+        if shape != CutoutShape::Free {
+            self.outline.clear();
+        }
+        if self.round || shape.is_regular() {
+            self.set_across_flats(self.h);
+        }
+    }
+
+    /// Gives a cutout its own outline through `corners` (mm, y down) and the size of it, about the same middle. Corners
+    /// that fall together, also the first one repeated at the end, are one.
+    pub fn set_cutout_outline(&mut self, corners: &[P]) {
+        const SAME: f32 = 0.01;
+        let mut corners = corners.to_vec();
+        corners.dedup_by(|a, b| a.dist(*b) < SAME);
+        while corners.len() > 1 && corners[0].dist(corners[corners.len() - 1]) < SAME {
+            corners.pop();
+        }
+        let c = self.center();
+        let r = corners.iter().fold(R::nothing(), |mut r, q| {
+            r.extend(*q);
+            r
+        });
+        self.set_cutout_shape(Some(CutoutShape::Free));
+        (self.w, self.h) = (r.width().max(0.0), r.height().max(0.0));
+        (self.x, self.y) = (c.x - self.w / 2.0, c.y - self.h / 2.0);
+        let part = |v: f32, size: f32| if size > 0.0 { v / size } else { 0.0 };
+        self.outline = corners.iter().map(|q| [part(q.x - r.min.x, self.w), part(q.y - r.min.y, self.h)]).collect();
+    }
+
+    /// The size of a round or regular cutout, about the same middle.
+    pub fn set_across_flats(&mut self, across: f32) {
+        let c = self.center();
+        (self.w, self.h) = self.cutout.shape.size(across);
+        (self.x, self.y) = (c.x - self.w / 2.0, c.y - self.h / 2.0);
+    }
+
     pub fn rect(&self) -> R {
         R::from_points(p(self.x, self.y), p(self.x + self.w, self.y + self.h))
     }
@@ -2114,9 +2351,19 @@ impl PanelItem {
     pub fn rotate(&mut self) {
         let c = self.center();
         self.rotation=self.rotation.map(PanelRotation::next);
-        std::mem::swap(&mut self.w, &mut self.h);
+        self.turn_area();
         self.x = c.x - self.w / 2.0;
         self.y = c.y - self.h / 2.0;
+    }
+
+    /// Turns the area it covers by 90° clockwise: its width and height change places. A hexagon or a free
+    /// outline of the swapped size is none that is turned, so it keeps its size and takes the turn.
+    pub fn turn_area(&mut self) {
+        if matches!(self.cutout.shape, CutoutShape::Hexagon | CutoutShape::Free) {
+            self.cutout.angle = (self.cutout.angle - 90.0) % 360.0;
+        } else {
+            std::mem::swap(&mut self.w, &mut self.h);
+        }
     }
 }
 
@@ -2742,10 +2989,12 @@ impl Layout {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, route_rules, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, route_rules, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather, units, views } = self;
         enclosures.len() == other.enclosures.len()
             && enclosures.as_arcs().iter().zip(other.enclosures.as_arcs()).all(|(a, b)| std::sync::Arc::ptr_eq(a, b) || one(&**a, &**b))
             && one(wire_reserve, &other.wire_reserve)
+            && *units == other.units
+            && list(views, &other.views, one)
             && *ferrules == other.ferrules
             && *twin_ferrules == other.twin_ferrules
             && *ferrule_code == other.ferrule_code

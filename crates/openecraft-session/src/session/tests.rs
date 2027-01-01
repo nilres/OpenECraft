@@ -8741,6 +8741,23 @@ fn the_step_of_an_agent_on_a_page_released_meanwhile_is_refused_and_named() {
     assert!(notes.iter().any(|n| n.starts_with("rename_page was not made again")), "{notes:?}");
 }
 
+/// #2787: the steps of the editor and of agents leave a released page as it is; the steps before it can still be undone.
+#[test]
+fn a_step_that_changes_a_released_page_is_refused_and_blocks_no_undo() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let mut s = Session::new(prj, None);
+    rename_page(&mut s, 1, "Ours");
+    let before = s.prj.project.clone();
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, openecraft_core::engine::PropRef::PageName, openecraft_core::engine::Value::Text("Other".into())).unwrap();
+    let e = s.edit_ops(openecraft_core::engine::Origin::Mcp, "rename_page", vec![Op::Typed(op)]).unwrap_err().to_string();
+    assert!(e.contains(&before.pages[0].name), "{e}");
+    assert!(s.prj.project == before);
+    s.undo();
+    assert_ne!(s.prj.pages[1].name, "Ours");
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+}
+
 #[test]
 fn a_redo_does_not_change_a_page_released_elsewhere_since() {
     let mut s = Session::new(demo_project(), None);
@@ -8756,6 +8773,27 @@ fn a_redo_does_not_change_a_page_released_elsewhere_since() {
     s.redo();
     assert_eq!(s.prj.pages[0].name, before);
     assert!(s.refused.last().is_some_and(|r| r.contains("released meanwhile")), "{:?}", s.refused);
+}
+
+/// A step that started the next revision of a page is not taken back on it once another program released it again.
+#[test]
+fn an_undo_does_not_change_a_page_unlocked_by_the_step_and_released_again_elsewhere() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let mut s = Session::new(prj, None);
+    s.edit(openecraft_core::engine::Origin::Editor, "start_revision", |p| {
+        p.pages[0].locked = false;
+        p.pages[0].name = "Ours".into();
+    });
+    assert!(!s.prj.pages[0].locked && s.history.next_undo().is_some_and(|t| t.released.is_empty()));
+    s.sync(|p| {
+        let mut p = p.clone();
+        p.pages[0].locked = true;
+        p
+    });
+    s.undo();
+    s.undo_rest();
+    assert!(s.prj.pages[0].locked && s.prj.pages[0].name == "Ours", "{:?}", s.refused);
 }
 
 #[test]
@@ -8941,4 +8979,58 @@ fn an_edit_before_the_checks_of_the_open_end_gets_its_own_issues() {
     settle(&mut s, &plugins, &queue);
     assert!(s.issues_current());
     assert_eq!(named(&s), vec!["Edited".to_string()]);
+}
+
+#[test]
+fn the_table_of_a_report_page_turned_to_is_made_beside_the_window() {
+    let (mut s, plugins, queue, calls, ids) = with_two_tables();
+    s.edit(openecraft_core::engine::Origin::default(), "add_page", |p| _ = openecraft_core::ops::add_page(p, PageKind::Report(ids[0]), p.pages.len()));
+    let (report, other) = (s.prj.pages.len() - 1, s.prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap());
+    s.reports.lock().unwrap().wanted.clear();
+    s.page = other;
+    settle(&mut s, &plugins, &queue);
+    rename(&mut s, "Second");
+    settle(&mut s, &plugins, &queue);
+    calls.lock().unwrap().clear();
+    s.page = report;
+    assert_ne!(drawn(&mut s, ids[0]), Some(vec![vec!["Second".to_string()]]), "not made in the frame");
+    drawn(&mut s, ids[0]);
+    s.draw_analysis(true);
+    assert!(s.analysis.awaits(ids[0]), "the page says that it is being generated");
+    s.draw_analysis(false);
+    assert!(calls.lock().unwrap().is_empty());
+    assert_eq!(queue.lock().unwrap().len(), 1, "one job, also when it is drawn again");
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert_eq!(drawn(&mut s, ids[0]).unwrap(), [["Second"]]);
+    let (here, ran) = (std::thread::current().id(), calls.lock().unwrap().clone());
+    assert!(ran.len() == 1 && ran[0].0 != here, "{ran:?}");
+    assert!(!s.reports.lock().unwrap().wanted.contains(&ids[0]), "only while its page is shown");
+}
+
+/// The command routed the cables of the project again to weigh them, on the thread of the window.
+#[test]
+fn the_weight_of_an_enclosure_comes_from_the_analysis_while_that_is_current() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.wait_opened(&plugins);
+    let command = plugins.command("enclosure_weight").unwrap().clone();
+    let total = |s: &mut Session| s.run_command(&plugins, &command, openecraft_core::engine::Origin::Editor, &Default::default()).unwrap()[0]["own"].as_f64().unwrap();
+    let own = total(&mut s);
+    // A weight only this analysis has shows where the answer comes from.
+    s.analysis.weights[0].own = 1234.0;
+    assert_eq!(total(&mut s), 1234.0);
+    // Its cables are still to be routed: not the figure to answer with.
+    s.analysis.routes_pending = true;
+    assert_eq!(total(&mut s), own);
+    s.analysis.routes_pending = false;
+    assert!(s.give_weights().is_some());
+    // After an edit it is worked out from the project until the next analysis.
+    s.prj.test_edit().pages[2].description = "Edited".into();
+    assert!(s.commit(true));
+    assert!(s.give_weights().is_none());
+    assert_eq!(total(&mut s), own);
+    s.analysis_now(&plugins);
+    assert!(s.give_weights().is_some() && s.analysis.weights[0].own < 1234.0);
+    assert_eq!(total(&mut s), own);
 }

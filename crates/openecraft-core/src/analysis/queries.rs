@@ -50,7 +50,7 @@
 //! - `duct_fill(enclosure)`: the fill of the ducts of one enclosure from the wires and
 //!   cables running through them ([`PanelQueries::duct_fill`]).
 //! - `enclosure_weight(enclosure)`: [`panel::enclosure_weight`] of one enclosure from it,
-//!   its devices (`rows_at`), the parts of `rest`, the symbols of the pages with its devices (`weight_pages`; terminal
+//!   its devices (`rows_at`), the parts and the copper bars of `rest`, the symbols of the pages with its devices (`weight_pages`; terminal
 //!   strips) and the stubs of the other enclosures; a part swapped in a device of it runs it again.
 //!
 //! The legacy functions stay beside them as the oracle of the equality tests.
@@ -624,7 +624,7 @@ fn open_wires(db: &Db, (): ()) -> Result<Vec<OpenWire>, Error> {
         let reason = if unplaced.binary_search(&t.n).is_ok() { Some(panel::NOT_PLACED) } else { left.get(&t.n).map(|w| w.reason) };
         if let Some(reason) = reason.filter(|_| wired) {
             let c = &conns[t.n];
-            open.push(OpenWire { from: from.into(), to: to.into(), net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
+            open.push(OpenWire { from: from.into(), to: to.into(), net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason });
         }
     }
     Ok(open)

@@ -99,6 +99,7 @@ Compressors	Sprężarki
 Condensate drain	Odwadniacz kondensatu
 Connect to a parts server	Połącz z serwerem artykułów
 Connection splicer / line connector	Rozdzielacz / łącznik przewodów
+Connections of the EPLAN macro missing in its symbols: {}	Połączenia makra EPLAN brakujące w jego symbolach: {}
 Contact block	Blok styków
 Contact insert	Wkład stykowy
 Contactors	Styczniki
@@ -413,6 +414,7 @@ Rail standoff	Dystans szyny
 Rails	Szyny
 Reactor	Reaktor
 Read only: sign in with a user who may change parts of this manufacturer	Tylko do odczytu: zaloguj się jako użytkownik, który może zmieniać części tego producenta
+Read only: sign in with a user who may change the catalogs of every manufacturer	Tylko do odczytu: zaloguj się jako użytkownik, który może zmieniać katalogi wszystkich producentów
 Read parts	Odczyt artykułów
 Reader	Czytelnik
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Czytelnicy zapisują ulubione, producenci utrzymują artykuły i katalogi swojego producenta, redaktorzy wszystkie artykuły, a administratorzy także użytkowników.
@@ -524,6 +526,7 @@ Switch NO	Łącznik NO
 Switching jumper	Mostek łączeniowy
 Switching lock	Blokada łączeniowa
 Swivel drives	Napędy obrotowe
+Symbols of the EPLAN macro without connections that are not drawn: {}	Symbole makra EPLAN bez połączeń, które nie są rysowane: {}
 System monitoring	Monitorowanie systemu
 Temperature sensors	Czujniki temperatury
 Terminal label	Oznacznik zacisku
@@ -583,6 +586,7 @@ The upload is finished	Przekazywanie zostało zakończone
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Użytkownicy z rolą, producentem, grupami i ostatnim logowaniem, bez haseł.
 Thermometers	Termometry
 Thermostat valves	Zawory termostatyczne
+This server is of an older version and uses the built-in manufacturers.	Ten serwer ma starszą wersję i używa wbudowanych producentów.
 This user name cannot be used	Tej nazwy użytkownika nie można użyć
 This user name is taken	Ta nazwa użytkownika jest zajęta
 Three-phase motor	Silnik trójfazowy
@@ -651,6 +655,7 @@ access denied – check the personal access token	odmowa dostępu – sprawdź o
 by file name	według nazwy pliku
 changed, not saved	zmieniono, nie zapisano
 connection failed: {}	połączenie nie powiodło się: {}
+connection points without designation: {}	punkty połączeń bez oznaczenia: {}
 directory:group	katalog:grupa
 from the name	z nazwy
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// lub ldaps://, z portem, jeśli nie jest standardowy
@@ -667,7 +672,6 @@ unchanged if empty	bez zmian, jeśli puste
 unexpected answer: {}	nieoczekiwana odpowiedź: {}
 you	ty
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	W symbolach makra EPLAN brakuje połączeń: {}
 {} has no checksum in SHA256SUMS	{} nie ma sumy kontrolnej w SHA256SUMS
 {} parts in {} catalogs, revision {}	Artykuły: {} w katalogach: {}, rewizja {}
 {} parts, {} catalogs, {}	Artykuły: {}, katalogi: {}, {}

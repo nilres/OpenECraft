@@ -147,6 +147,7 @@ use super::edit_step as step;
 use super::after_files::Need;
 use crate::session::{KeptRead, LastLook};
 use openecraft_core::error_kind::{kind_of, ErrorKind};
+use openecraft_core::analysis::Analysis;
 use openecraft_dxf::dxf_import;
 
 impl App {
@@ -1328,7 +1329,7 @@ impl App {
         if run {
             match self.export_form_args(&e, lang.as_deref(), &texts) {
                 Ok((name, args)) => {
-                    self.start_export(ctx, &e, lang.as_deref(), name, args);
+                    self.start_export(ctx, &e, lang.as_deref(), name, args, None);
                     return;
                 }
                 Err(err) => self.notify_error(ctx, err),
@@ -1343,7 +1344,31 @@ impl App {
     /// editor goes on); the file is saved once it is ready.
     pub(super) fn run_exporter_with(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) {
         let (name, args) = self.export_args(e, lang, extra, true);
-        self.start_export(ctx, e, lang, name, args);
+        self.start_export(ctx, e, lang, name, args, None);
+    }
+
+    /// Runs an export as [`App::run_exporter_with`] does and uploads the file: `to` is the folder of the vault, the name of
+    /// the file there and the comment.
+    pub(super) fn export_to_vault(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, extra: Map<String, serde_json::Value>, to: (String, String, String)) {
+        let (name, args) = self.export_args(e, None, extra, true);
+        self.start_export(ctx, e, None, name, args, Some(to));
+    }
+
+    /// Makes a file from the project and its analysis as they are now on another thread and saves it once it is ready. For a
+    /// command that waited for the analysis ([`App::when_analysed`]).
+    pub(super) fn export_beside(&mut self, ctx: &egui::Context, name: String, (title, extension): (&str, &str), make: impl FnOnce(&Project, &Analysis) -> Result<Vec<u8>, String> + Send + 'static) {
+        if !self.may_export(ctx) {
+            return;
+        }
+        let (title, extension) = (title.to_string(), extension.to_string());
+        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new() });
+    }
+
+    /// Runs `work` on another thread with the project and its analysis as they are now.
+    pub(super) fn job_of_analysis(&mut self, ctx: &egui::Context, label: String, work: impl FnOnce(&Project, &Analysis) -> Done + Send + 'static) {
+        self.session.analysis_now(&self.plugins);
+        let (prj, an, lang) = (self.session.prj.clone(), self.session.analysis.copy(), openecraft_i18n::lang());
+        self.jobs.push(Job::start(label, ctx, move || openecraft_i18n::with_lang(lang, || work(&prj, &an))));
     }
 
     /// File name and arguments of an export from the texts of its form; a page left
@@ -1361,7 +1386,7 @@ impl App {
         Ok(self.export_args(e, lang, args, false))
     }
 
-    fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>) {
+    fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>, to: Option<(String, String, String)>) {
         if !self.may_export(ctx) {
             return;
         }
@@ -1389,7 +1414,10 @@ impl App {
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
-            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() }
+            match to {
+                Some((folder, name, comment)) => Done::Upload { folder, name, comment, out: out.map(|o| o.content.into_bytes()) },
+                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() },
+            }
         }));
     }
 
@@ -1413,8 +1441,9 @@ impl App {
         }
     }
 
-    /// File name and content of an export, made at once; exporters that take a page get
+    /// For tests: file name and content of an export, made at once; exporters that take a page get
     /// the current one.
+    #[cfg(test)]
     pub(super) fn exporter_output(&mut self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>) -> Result<(String, Vec<u8>), String> {
         self.plugins.may_export()?;
         if lang.is_none() {
@@ -1447,11 +1476,31 @@ impl App {
             };
             match done {
                 Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out }) => {
+                    if extension == openecraft_core::archive::ARCHIVE_EXT {
+                        let m = openecraft_core::archive::manifest(&out).unwrap_or_default();
+                        let made = tr_fmt!("Archive {} made: {} files, {} pages", name, m.files.len(), m.pages);
+                        self.projects_ui.messages = std::iter::once(made).chain(left_out.iter().map(|l| tr_fmt!("Left out: {}", l))).collect();
+                    }
                     self.export_bytes(ctx, name, (&title, &extension), &out);
                     self.notify_changed_names(ctx, &changed);
                     self.notify_left_out(ctx, &left_out);
                 }
-                Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
+                Ok(Done::Upload { folder, name, comment, out: Ok(out) }) => {
+                    if self.may_export(ctx) {
+                        if self.vault_ui.comment == comment {
+                            self.vault_ui.comment.clear();
+                        }
+                        self.vault.upload(&folder, &name, out, &comment, false);
+                    }
+                }
+                Ok(Done::ReportsOutput { name, out }) => {
+                    let done = out
+                        .and_then(|(json, n)| self.io.save_to(&name, &json).map(|_| n))
+                        .map(|n| tr_fmt!("{} report pages output to {}", n, io::short_name(&name)))
+                        .map_err(|e| tr_fmt!("Output failed: {}", e));
+                    self.notify_result(ctx, done);
+                }
+                Ok(Done::Export { out: Err(err), .. } | Done::Upload { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => self.model_read(ctx, &name, model),
                 Ok(Done::Parts { list, merge, source, found }) => {
                     self.add_found(ctx, &found);
@@ -1556,13 +1605,12 @@ impl App {
 
     /// Opens the project of a share link: the code after `#project=` in the address of
     /// the web editor. Unsaved work of the last session is asked about first.
-    pub fn open_shared(mut self, ctx: &egui::Context, code: Option<&str>) -> Self {
+    pub fn open_shared(&mut self, ctx: &egui::Context, code: Option<&str>) {
         match code.map(openecraft_core::share::project) {
             Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
             Some(Err(e)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", e)),
             None => {}
         }
-        self
     }
 
     /// Whether the rights on the open project let something of it out (roadmap 4.11); a refusal is shown.
@@ -1788,6 +1836,36 @@ impl App {
         self.take_loaded(ctx, loaded);
     }
 
+    /// The project of `loaded`, only read beside the open one; tells what became of the changes only the journal of a
+    /// project folder held.
+    fn read_beside(&mut self, ctx: &egui::Context, loaded: &Loaded) -> Result<openecraft_core::model::Project, String> {
+        let (prj, notes) = io::read_project(&loaded.name, &loaded.bytes)?;
+        if !notes.is_empty() {
+            self.notify(ctx, format!("{}: {}", io::short_name(&loaded.name), notes.join("\n")));
+        }
+        Ok(prj)
+    }
+
+    fn import_pdf_comments(&mut self, ctx: &egui::Context, bytes: &[u8]) {
+        let (user, date) = (self.user_name(), self.today());
+        match step(&mut self.session, "import_pdf_comments", |prj| {
+            openecraft_pdf::pdf_comments::import(prj, bytes, &user, &openecraft_core::settings::default_names(), &date)
+        }) {
+            Ok(r) => {
+                self.editor.review_layer = true;
+                let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
+                if r.skipped > 0 {
+                    msg = format!("{msg}\n{}", tr_fmt!("{} comments were imported before", r.skipped));
+                }
+                if r.outside > 0 {
+                    msg = format!("{msg}\n{}", tr_fmt!("{} comments are on pages the project does not have", r.outside));
+                }
+                self.notify(ctx, msg);
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1796,10 +1874,11 @@ impl App {
                 self.open_loaded_project(ctx, &mut loaded, new_window);
                 self.release_handles();
             }
+            Purpose::RestoreArchive => self.projects_ui.restoring = Some(openecraft_panes::app::projects_ui::Restoring::new(loaded.name, loaded.bytes)),
             Purpose::Rescue => self.read_rescue(ctx, loaded.name.clone(), loaded.bytes, true),
             // Asked for like a template of the library: name, creator, date and parameters.
-            Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
-                Ok((t, _, _)) => self.ask_start(t),
+            Purpose::ProjectTemplate => match self.read_beside(ctx, &loaded) {
+                Ok(t) => self.ask_start(t),
                 Err(e) => self.notify_failure(ctx, tr_fmt!("{} is not an OpenECraft project template.", io::short_name(&loaded.name)), e),
             },
             Purpose::Parts => self.import_parts(ctx, &loaded.name, &loaded.bytes),
@@ -1844,6 +1923,7 @@ impl App {
             Purpose::ImportInto => self.import_into_loaded(ctx, &loaded),
             Purpose::MissingWords => self.missing_words_loaded(ctx, &loaded),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
+            Purpose::CutoutOutline(id) => self.cutout_outline(ctx, id, &loaded.bytes),
             Purpose::RefDrawing(target) => self.ref_drawing_file(ctx, target, &loaded),
             Purpose::KicadBoard => self.import_kicad_board(ctx, &loaded),
             Purpose::FloorPlan(level) => {
@@ -1885,33 +1965,15 @@ impl App {
                 },
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a page template file: {}", e)),
             },
-            Purpose::Compare => match io::read_project(&loaded.name, &loaded.bytes) {
-                Ok((prj, _, _)) => self.compare_ui.set_file(io::short_name(&loaded.name), prj),
+            Purpose::Compare => match self.read_beside(ctx, &loaded) {
+                Ok(prj) => self.compare_ui.set_file(io::short_name(&loaded.name), prj),
                 Err(e) => self.notify_error(ctx, e),
             },
             Purpose::ChangeRequests => match step(&mut self.session, "import_change_requests", |prj| openecraft_core::review::import_requests(prj, &loaded.text())) {
                 Ok((added, updated)) => self.notify(ctx, tr_fmt!("{} change requests added, {} updated", added, updated)),
                 Err(e) => self.notify_error(ctx, e),
             },
-            Purpose::PdfComments => {
-                let (user, date) = (self.user_name(), self.today());
-                match step(&mut self.session, "import_pdf_comments", |prj| {
-                    openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date)
-                }) {
-                    Ok(r) => {
-                        self.editor.review_layer = true;
-                        let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
-                        if r.skipped > 0 {
-                            msg = format!("{msg}\n{}", tr_fmt!("{} comments were imported before", r.skipped));
-                        }
-                        if r.outside > 0 {
-                            msg = format!("{msg}\n{}", tr_fmt!("{} comments are on pages the project does not have", r.outside));
-                        }
-                        self.notify(ctx, msg);
-                    }
-                    Err(e) => self.notify_error(ctx, e),
-                }
-            }
+            Purpose::PdfComments => self.import_pdf_comments(ctx, &loaded.bytes),
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
@@ -1928,6 +1990,7 @@ impl App {
                 Ok(()) => self.notify(ctx, tr("Check scheme taken over")),
                 Err(e) => self.notify_error(ctx, e),
             },
+            Purpose::Scheme => self.scheme_loaded(ctx, &loaded.text()),
             Purpose::RuleSets => self.import_rule_sets(ctx, &loaded.text()),
             Purpose::PropertyLibrary => self.import_property_library(ctx, &loaded.text()),
             Purpose::Subproject => self.insert_subproject(ctx, &loaded),
@@ -1969,10 +2032,11 @@ impl App {
         let Some(importer) = self.plugins.importer_for(name).cloned() else {
             return self.notify_error(ctx, tr_fmt!("No importer reads {}", name));
         };
-        if importer.params.is_empty() {
+        let asked = importer.asked();
+        if asked.is_empty() {
             self.run_importer(ctx, &importer, name, &loaded.bytes, Map::new());
         } else {
-            let texts = importer.params.iter().map(|_| String::new()).collect();
+            let texts = asked.iter().map(|_| String::new()).collect();
             // A file the importer cannot read says so when it is imported.
             let notes = importer.notes_of(&loaded.bytes).unwrap_or_default();
             self.import_form = Some(ImportForm { importer, name: name.to_string(), bytes: loaded.bytes.clone(), texts, notes });
@@ -2040,6 +2104,7 @@ impl App {
         let mut open = !esc;
         let mut run = false;
         let mut cancel = false;
+        let asked = importer.asked();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(name.as_str());
             // What the importer says about the file: sentences, each with its details.
@@ -2058,7 +2123,7 @@ impl App {
             if !notes.is_empty() {
                 ui.separator();
             }
-            for (p, t) in importer.params.iter().zip(texts.iter_mut()) {
+            for (p, t) in asked.iter().zip(texts.iter_mut()) {
                 super::plugins_ui::param_row(ui, p, t);
             }
             ui.horizontal(|ui| {
@@ -2067,7 +2132,7 @@ impl App {
             });
         });
         if run {
-            match super::plugins_ui::form_args(&importer.params, &texts) {
+            match super::plugins_ui::form_args(&asked, &texts) {
                 Ok(args) => return self.run_importer(ctx, &importer, &name, &bytes, args),
                 Err(err) => self.notify_error(ctx, err),
             }
@@ -2078,7 +2143,7 @@ impl App {
     }
 
     fn run_importer(&mut self, ctx: &egui::Context, importer: &openecraft_api::Importer, name: &str, bytes: &[u8], args: Map<String, serde_json::Value>) {
-        match (importer.run)(bytes, &Args(&args)) {
+        match importer.import(bytes, args, &self.parts_db.manufacturers) {
             Ok(got) => {
                 self.opened = None;
                 self.replace_project(got.project, None);

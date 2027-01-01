@@ -52,6 +52,15 @@ anderen Grund gesperrt und werden so nie entsperrt. In der Befehlszeile und in M
 Befehl, der das Projekt ändert, den Parameter `start_revision` für dieses Ja; ohne ihn nennt die
 Ablehnung die Seiten und den Parameter.
 
+Was eine Freigabe schützt: die Seite mit allem, was sie enthält, die Eigenschaftswerte der Seite und
+ihrer Symbole und die Daten ihrer Geräte und Kabel, soweit die Seite sie zeigt (eine platzierte
+Eigenschaft, die Ader eines Drahts). Was eine Seite nur aus dem übrigen Projekt übernimmt, folgt ihm
+weiter: die Anzahl der Seiten, Querverweise, Schriftfeld, Plotrahmen und Stempel, Bibliotheken
+und Normen, der Schaltschrankaufbau und Auswertungen. Für einen unveränderten Stand behalten Sie das
+bei der Freigabe exportierte PDF. Zwei Befehle setzen ein neues Projekt an die Stelle des offenen,
+auch seiner freigegebenen Seiten, und lassen sich rückgängig machen: `generate_from_specification`
+und `generate_meter_cabinet`.
+
 ## Programme und KI-Agenten
 
 Freigaben und sicherheitsrelevante Abnahmen bleiben einer Person vorbehalten. Ein Skript, ein Plugin oder ein KI-Agent

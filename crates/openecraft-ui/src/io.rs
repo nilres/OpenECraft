@@ -681,7 +681,8 @@ fn download(name: &str, mime: &str, content: &[u8]) -> Result<(), wasm_bindgen::
 
 /// What File › Print prints: the pages offered in the print dialog, each drawn only
 /// when it is chosen.
-pub struct PrintJob<'a> {
+/// What makes the pages runs on the thread that prints where the system lets it (Windows, Linux, the browser of a desktop).
+pub struct PrintJob {
     /// The name of the print job (the project).
     pub title: String,
     /// The pages offered, as the caller counts them (its page indices).
@@ -689,12 +690,15 @@ pub struct PrintJob<'a> {
     /// The position in `pages` of the page shown (the dialog's current page).
     pub current: usize,
     /// The SVG of a page of `pages` and its size in mm (Windows).
-    pub svg: &'a dyn Fn(usize) -> Result<(String, (f32, f32)), String>,
+    pub svg: Make<usize, (String, (f32, f32))>,
     /// The PDF of all of `pages` (Linux, macOS).
-    pub pdf: &'a dyn Fn() -> Result<Vec<u8>, String>,
+    pub pdf: Make<(), Vec<u8>>,
     /// The HTML print document of all of `pages` (the browser).
-    pub html: &'a dyn Fn() -> Result<String, String>,
+    pub html: Make<(), String>,
 }
+
+/// Makes a form of the pages of a [`PrintJob`].
+pub type Make<A, T> = Arc<dyn Fn(A) -> Result<T, String> + Send + Sync>;
 
 #[cfg(not(target_arch = "wasm32"))]
 mod print;
@@ -707,19 +711,24 @@ impl<K> FileIo<K> {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let (failed, repaint) = (self.failed.clone(), ctx.clone());
-            let report: print::Report = Box::new(move |e| {
+            let report: print::Report = Arc::new(move |e| {
                 if let Ok(mut failed) = failed.lock() {
-                    failed.push(e);
+                    failed.push(openecraft_i18n::tr_fmt!("Printing failed: {}", e));
                 }
                 repaint.request_repaint();
             });
-            match print::native(job, report)? {
+            match print::native(job, report.clone())? {
                 print::Outcome::Unavailable(why) => log::info!("no print dialog of the system ({why}), printing through the browser"),
                 print::Outcome::Started | print::Outcome::Cancelled => return Ok(()),
             }
+            let html = job.html.clone();
+            print::beside(report, move || print_html(&html(())?))
         }
-        let _ = ctx;
-        print_html(&(job.html)()?)
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = ctx;
+            print_html(&(job.html)(())?)
+        }
     }
 }
 

@@ -11,6 +11,7 @@ use openecraft_core::raster::{luma, Gray, MAX_PIXELS};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, HashMap};
 
+use crate::picture::fits;
 use crate::Sheet;
 
 /// Resolution of the pages without images, dots per inch.
@@ -575,8 +576,10 @@ fn predicted(data: &[u8], p: &Dict, file: &File) -> Vec<u8> {
     let colors = file.num(p, "Colors").unwrap_or(1.0).max(1.0) as usize;
     let bpc = file.num(p, "BitsPerComponent").unwrap_or(8.0).max(1.0) as usize;
     let columns = file.num(p, "Columns").unwrap_or(1.0).max(1.0) as usize;
-    let bpp = (colors * bpc).div_ceil(8).max(1);
-    let row = (colors * bpc * columns).div_ceil(8);
+    let bits = colors.saturating_mul(bpc);
+    let bpp = bits.div_ceil(8).max(1);
+    // A row longer than the data is the only one: no more memory than the data needs.
+    let row = bits.saturating_mul(columns).div_ceil(8).min(data.len().max(1));
     if predictor == 2 {
         let mut out = data.to_vec();
         if bpc == 8 {
@@ -736,7 +739,7 @@ fn image(file: &File, o: &Obj) -> Result<Image, String> {
     let Some(d) = o.dict() else { return Err(tr("Not an image").to_string()) };
     let w = file.num(d, "Width").unwrap_or(0.0).max(0.0) as usize;
     let h = file.num(d, "Height").unwrap_or(0.0).max(0.0) as usize;
-    if w == 0 || h == 0 || w * h > MAX_PIXELS {
+    if !fits(w, h) {
         return Err(tr("An image of the PDF file has no size or is too large").to_string());
     }
     let is_mask = matches!(file.key(d, "ImageMask"), Obj::Bool(true));
@@ -750,17 +753,27 @@ fn image(file: &File, o: &Obj) -> Result<Image, String> {
     // One sample per pixel (0 black … 255 white), or grey levels straight from a codec.
     let samples = match rest.first().map(|(f, p)| (f.as_str(), p)) {
         Some(("DCTDecode" | "DCT", _)) => {
-            let img = image::load_from_memory_with_format(&data, image::ImageFormat::Jpeg).map_err(|e| tr_fmt!("An image of the PDF file cannot be read: {}", e))?;
-            let g = img.to_luma8();
-            if g.width() as usize != w || g.height() as usize != h {
+            let bad = |e: image::ImageError| tr_fmt!("An image of the PDF file cannot be read: {}", e);
+            let format = image::ImageFormat::Jpeg;
+            // The size from the header, before the decoder reserves the pixels.
+            let (jw, jh) = image::ImageReader::with_format(std::io::Cursor::new(&data), format).into_dimensions().map_err(bad)?;
+            if (jw as usize, jh as usize) != (w, h) {
                 return Err(tr("An image of the PDF file has no size or is too large").to_string());
             }
-            return Ok(Image { w, h, grey: g.into_raw(), mask: None });
+            let img = image::load_from_memory_with_format(&data, format).map_err(bad)?;
+            return Ok(Image { w, h, grey: img.to_luma8().into_raw(), mask: None });
         }
         Some(("CCITTFaxDecode" | "CCF", p)) => ccitt(&data, p, file, w, h)?,
         Some((f, _)) => return Err(tr_fmt!("Unsupported PDF filter {}", f)),
         None => {
             let (space, n) = if is_mask { (Obj::Null, 1) } else { colour_space(file, file.key(d, "ColorSpace")) };
+            if !matches!(bpc, 1 | 2 | 4 | 8 | 16) {
+                return Err(tr_fmt!("An image of the PDF file cannot be read: {}", format!("BitsPerComponent {bpc}")));
+            }
+            // A byte per component: as many as the largest image has in four colours.
+            if n > 4 * MAX_PIXELS / (w * h) {
+                return Err(tr("An image of the PDF file has no size or is too large").to_string());
+            }
             let bits = unpack(&data, w, h, n, bpc);
             if !is_mask {
                 return Ok(Image { w, h, grey: to_grey(file, &space, &bits, n, bpc, inverted), mask: None });
@@ -782,15 +795,20 @@ pub fn ccitt(data: &[u8], p: &Dict, file: &File, w: usize, h: usize) -> Result<V
     let k = file.num(p, "K").unwrap_or(0.0);
     let columns = file.num(p, "Columns").unwrap_or(1728.0) as usize;
     let black_is_1 = matches!(file.key(p, "BlackIs1"), Obj::Bool(true));
-    if columns > u16::MAX as usize || h > u16::MAX as usize {
+    if columns > u16::MAX as usize || h > u16::MAX as usize || !fits(columns, h) {
         return Err(tr("An image of the PDF file has no size or is too large").to_string());
     }
     let mut rows: Vec<Vec<u8>> = Vec::with_capacity(h);
     let line = |t: &[u16]| -> Vec<u8> { fax::decoder::pels(t, columns as u16).map(|c| if c == fax::Color::Black { 0 } else { 255 }).collect() };
+    let push = |t: &[u16]| {
+        if rows.len() < h {
+            rows.push(line(t));
+        }
+    };
     let ok = if k < 0.0 {
-        fax::decoder::decode_g4(data.iter().copied(), columns as u16, Some(h as u16), |t| rows.push(line(t)))
+        fax::decoder::decode_g4(data.iter().copied(), columns as u16, Some(h as u16), push)
     } else {
-        fax::decoder::decode_g3(data.iter().copied(), |t| rows.push(line(t)))
+        fax::decoder::decode_g3(data.iter().copied(), push)
     };
     if ok.is_none() && rows.is_empty() {
         return Err(tr("A fax image of the PDF file cannot be read").to_string());
@@ -864,13 +882,13 @@ fn to_grey(file: &File, space: &Obj, s: &[u8], n: usize, bpc: usize, inverted: b
     if let Obj::Array(v) = space {
         if v.first().map(|x| file.get(x)).and_then(Obj::name) == Some("Indexed") {
             let (base, bn) = colour_space(file, v.get(1).map(|x| file.get(x)).unwrap_or(&Obj::Null));
-            let hival = v.get(2).map(|x| file.get(x)).and_then(Obj::num).unwrap_or(255.0) as usize;
+            let hival = v.get(2).map(|x| file.get(x)).and_then(Obj::num).unwrap_or(255.0).min(255.0) as usize;
             let lookup = match v.get(3).map(|x| file.get(x)) {
                 Some(Obj::Str(b)) => b.clone(),
                 Some(st @ Obj::Stream(..)) => file.decoded(st).unwrap_or_default(),
                 _ => Vec::new(),
             };
-            let table: Vec<u8> = (0..=hival).map(|i| colour(&base, lookup.get(i * bn..(i + 1) * bn).unwrap_or(&[255, 255, 255, 0][..bn.min(4)]), bn)).collect();
+            let table: Vec<u8> = (0..=hival).map(|i| colour(&base, lookup.get(i.saturating_mul(bn)..(i + 1).saturating_mul(bn)).unwrap_or(&[255, 255, 255, 0][..bn.min(4)]), bn)).collect();
             return s.iter().map(|&i| *table.get(usize::from(i)).unwrap_or(&255)).collect();
         }
     }
@@ -1156,6 +1174,27 @@ fn fill(img: &mut Gray, paths: &[Vec<(f64, f64)>], even_odd: bool, grey: u8) {
     }
 }
 
+/// The resolution (`dpi` or, where that is too large, lower) and the pixels of a page of
+/// `w` × `h` points; `None` for a page without a size and one too large even at 10 dpi.
+fn page_size(w: f64, h: f64, dpi: f32) -> Option<(f32, usize, usize)> {
+    // Also false for what is not a number.
+    if !(w > 0.0 && h > 0.0) {
+        return None;
+    }
+    let mut dpi = dpi.min(MAX_DPI);
+    loop {
+        let px = |pt: f64| ((pt * f64::from(dpi) / 72.0).round() as usize).max(1);
+        let (pw, ph) = (px(w), px(h));
+        if fits(pw, ph) {
+            return Some((dpi, pw, ph));
+        }
+        if dpi <= 10.0 {
+            return None;
+        }
+        dpi *= 0.8;
+    }
+}
+
 /// The pages of a PDF file drawn as grey pictures.
 pub fn pages(bytes: &[u8]) -> Result<Vec<Sheet>, String> {
     let file = File::parse(bytes)?;
@@ -1205,13 +1244,11 @@ pub fn pages(bytes: &[u8]) -> Result<Vec<Sheet>, String> {
         if dpi <= 0.0 {
             dpi = DRAWING_DPI;
         }
-        let (w_pt, h_pt) = (x1 - x0, y1 - y0);
-        let mut dpi = dpi.min(MAX_DPI);
-        while (w_pt * h_pt) as f32 * (dpi / 72.0).powi(2) > MAX_PIXELS as f32 && dpi > 10.0 {
-            dpi *= 0.8;
-        }
+        let Some((dpi, w, h)) = page_size(x1 - x0, y1 - y0, dpi) else {
+            errors.push(tr("A page of the PDF file has no size or is too large").to_string());
+            continue;
+        };
         let k = f64::from(dpi) / 72.0;
-        let (w, h) = (((w_pt * k).round() as usize).max(1), ((h_pt * k).round() as usize).max(1));
         let mut page = Gray::new(w, h, 255);
         let to_px = |(x, y): (f64, f64)| ((x - x0) * k, (y1 - y) * k);
         let mut drawn = false;

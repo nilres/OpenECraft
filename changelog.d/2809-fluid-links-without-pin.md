@@ -1,0 +1,1 @@
+- **Fluid links with a connection point:** `link_fluid_device`, `set_fluid_group` and `set_pct_loop` refuse a tag with a connection point (`-MB2:A1`), which was lost when the project was opened again (#2809).

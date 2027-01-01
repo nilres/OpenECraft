@@ -19,8 +19,18 @@ pub enum Outcome {
     Unavailable(String),
 }
 
-/// A message of a print that failed after the dialog, from the thread that spools.
-pub type Report = Box<dyn Fn(String) + Send>;
+/// Takes why a print failed after the dialog, from the thread that spools.
+pub type Report = std::sync::Arc<dyn Fn(String) + Send + Sync>;
+
+/// Runs `work` of a print on a thread of its own; `report` gets why it failed.
+pub fn beside(report: Report, work: impl FnOnce() -> Result<(), String> + Send + 'static) -> Result<(), String> {
+    let run = move || {
+        if let Err(e) = work() {
+            report(e);
+        }
+    };
+    std::thread::Builder::new().name("print".into()).spawn(run).map(drop).map_err(|e| e.to_string())
+}
 
 /// The highest resolution of what is sent to the printer as a picture.
 #[cfg(target_os = "windows")]
@@ -43,16 +53,8 @@ pub fn native(job: &PrintJob, report: Report) -> Result<Outcome, String> {
     if let Err(e) = linux::available(&conn) {
         return Ok(Outcome::Unavailable(e));
     }
-    let pdf = (job.pdf)()?;
-    let title = job.title.clone();
-    std::thread::Builder::new()
-        .name("print".into())
-        .spawn(move || {
-            if let Err(e) = linux::print(&conn, &title, pdf) {
-                report(openecraft_i18n::tr_fmt!("Printing failed: {}", e));
-            }
-        })
-        .map_err(|e| e.to_string())?;
+    let (pdf, title) = (job.pdf.clone(), job.title.clone());
+    beside(report, move || linux::print(&conn, &title, pdf(())?))?;
     Ok(Outcome::Started)
 }
 
@@ -157,6 +159,13 @@ mod windows {
     // SAFETY: the context is handed to one thread and used and deleted only there.
     unsafe impl Send for Printer {}
 
+    impl Drop for Printer {
+        fn drop(&mut self) {
+            // SAFETY: the context of the dialog, used by nothing else any more.
+            unsafe { DeleteDC(self.0) };
+        }
+    }
+
     /// Ranges the dialog can return.
     const MAX_RANGES: usize = 32;
 
@@ -212,28 +221,13 @@ mod windows {
         let current = pd.Flags & PD_CURRENTPAGE != 0;
         let chosen = super::chosen(count, &ranges, current.then_some(job.current));
         let printer = Printer(hdc);
-        let pages: Result<Vec<_>, String> = chosen.iter().map(|&k| (job.svg)(job.pages[k])).collect();
-        let pages = match pages {
-            Ok(pages) => pages,
-            Err(e) => {
-                // SAFETY: as above.
-                unsafe { DeleteDC(printer.0) };
-                return Err(e);
-            }
-        };
-        let title = job.title.clone();
-        std::thread::Builder::new()
-            .name("print".into())
-            .spawn(move || {
-                let printer = printer;
-                let result = spool(printer.0, &title, &pages);
-                // SAFETY: the context is not used after this.
-                unsafe { DeleteDC(printer.0) };
-                if let Err(e) = result {
-                    report(openecraft_i18n::tr_fmt!("Printing failed: {}", e));
-                }
-            })
-            .map_err(|e| e.to_string())?;
+        let (title, svg, chosen) = (job.title.clone(), job.svg.clone(), chosen.into_iter().map(|k| job.pages[k]).collect::<Vec<_>>());
+        super::beside(report, move || {
+            let printer = printer;
+            // All pages before the first is sent: one that cannot be drawn leaves no half document.
+            let pages: Result<Vec<_>, String> = chosen.into_iter().map(|page| svg(page)).collect();
+            spool(printer.0, &title, &pages?)
+        })?;
         Ok(Outcome::Started)
     }
 
@@ -386,7 +380,7 @@ mod mac {
         let Some(mtm) = MainThreadMarker::new() else {
             return Ok(Outcome::Unavailable("not on the main thread".into()));
         };
-        let pdf = (job.pdf)()?;
+        let pdf = (job.pdf)(())?;
         let data = NSData::with_bytes(&pdf);
         // SAFETY: PDFKit reads the data; an unreadable PDF gives none.
         let doc = unsafe { PDFDocument::initWithData(PDFDocument::alloc(), &data) }.ok_or("PDFKit cannot read the PDF")?;

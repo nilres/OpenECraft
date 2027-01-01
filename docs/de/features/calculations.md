@@ -7,13 +7,27 @@ Leiterdimensionierung, Kurzschluss und Schutzkoordination, Lastberechnung, EMV, 
 **Elektrische Dimensionierung** (IEC 60204-1): Die Leitungen hinter einer
 Schutzeinrichtung – von ihrer Lastseite über Hauptkontakte und Überlastrelais – müssen
 ihren Bemessungsstrom führen können (Artikel `Current`, der obere Wert eines
-Einstellbereichs; Strombelastbarkeit nach Tabelle 6, Verlegeart B2); Kabel erhalten
+Einstellbereichs; Strombelastbarkeit nach Tabelle 6, Verlegeart B1); Kabel erhalten
 ihren Spannungsfall bis zu den Lasten dahinter (√3
 bei drei Adern, Kupfer bei Betriebstemperatur), Auswertung *Kabeldimensionierung*; die
-Prüfung meldet zu dünne Leitungen und Kabel (Fehler) und Spannungsfälle über 5 %. Die
+Prüfung meldet zu dünne Leitungen und Kabel (Fehler) und Spannungsfälle über 5 %. Ein
+Kabel, das Schutzeinrichtungen speist, etwa das zu einer Unterverteilung, wird mit dem
+höchsten möglichen Strom geprüft: ihren Bemessungsströmen, höchstens dem, was die
+Einrichtung davor durchlässt, dreipolige Geräte als gleichmäßig auf den Außenleitern
+belastet angenommen. Ein Hinweis der Prüfung nennt diesen Strom; wäre der Spannungsfall
+damit zu groß, bleibt das Kabel *nicht nachgewiesen* (nicht in NFPA-Projekten). Die
 Belastbarkeit wird für Umgebungstemperatur, Häufung von Stromkreisen
 (IEC 60364-5-52, B.52.17; eine Anzahl zwischen zweien der Tabelle erhält den Faktor
-der größeren), Aluminium und VPE-Isolierung korrigiert. Ein
+der größeren), Aluminium und VPE-Isolierung korrigiert. Von 150 bis 300 mm² gelten die
+Werte nach IEC 60364-5-52 (Tabellen B.52.4 und B.52.5, Verlegeart B1, drei belastete
+Leiter, für 30 °C und ebenso korrigiert); Meldungen und Auswertung nennen diese Quelle.
+Ein Kabel zählt mit dem Leitermaterial, das es selbst oder sein Artikel angibt
+(Artikeldaten `Conductor material: Aluminium`), sonst mit dem des Projekts. Eine Schiene
+eines Sammelschienensystems im Schaltschrankaufbau trägt den Bemessungsstrom, den ihr
+Artikel angibt (`Rated current: 800 A`), ohne Korrektur: Ein Draht auf ihren Leitern mit
+dem Querschnitt der Schiene (`Bar: Cu 30 x 10 mm`: 300 mm²), der zu keinem Kabel gehört
+und keinen Drahttyp hat, ist die Schiene. Ein Artikel ohne diese Angaben ist *nicht
+nachgewiesen*. Ein
 Sicherungslasttrennschalter, der mit Trennmessern bestückt ist (Artikel-Untergruppe
 `Solid link`, die Freischaltung vor und hinter den Wandlern einer Messung), trennt nur:
 Er schützt nichts, hat keine eigene Selektivität und der Strom fließt durch ihn
@@ -60,6 +74,19 @@ eine Warnung. Ergebnisse mit den Beispielwerten eines erfundenen Artikels (`GEN.
 den Artikel.
 Ein Strom des Artikels wird als `63 A`, `3 x 63 A` oder Bereich wie `10 - 16 A`,
 `10...16 A` oder `10 to 16 A` gelesen; ein anderer Text wird gemeldet.
+
+**Der Spannungsfall zählt von der Einspeisung bis zur Last**: Die Spannungsfälle von Kabeln
+in Reihe werden addiert, über Klemmen, Kontakte und Schutzeinrichtungen, und mit dem
+Grenzwert verglichen. Eine Meldung je Last, an ihrem letzten Kabel, nennt den gesamten
+Spannungsfall, den Anteil dieses Kabels und die Kabel davor; die Auswertung zeigt die Summe
+als *Ab Einspeisung (%)*. Von mehreren Wegen zu einer Last (Stern-Dreieck, zwei
+Einspeisungen) zählt der mit dem höchsten Spannungsfall. Hinter einem Netzteil, einem
+Transformator und einem Umrichter beginnt die Summe neu. Lasten hinter Schutzeinrichtungen
+zählen auf den Kabeln davor mit dem Gleichzeitigkeitsfaktor der Lastberechnung, höchstens
+mit dem, was die Einrichtung vor dem Kabel durchlässt, und auf drei Außenleitern als
+gleichmäßig verteilt; jede mindestens mit ihrem eigenen Strom. Ist nur der höchste Strom,
+den Lasten aufnehmen können, zu viel, ist das Kabel *Nicht nachgewiesen*. Ein Kabel ohne
+Länge oder Querschnitt oder mit unbekannter Einspeiseseite ist nicht in der Summe.
 
 **Die Lasten hinter einem Kabel werden addiert**, je Leiter und als gleichzeitig in Betrieb
 angenommen, über Klemmen, weitere Kabel, Kontakte und Schütze; eine Information nennt sie,
@@ -116,7 +143,7 @@ verglichen.
   und Drehmomentmotoren, Spaltrohrpumpen und nur in Ampere gekennzeichnete Motoren.
 - Sicherungen nennen ihre Klasse in den technischen Daten `Fuse class` (`J time-delay`, `J fast`);
   ohne Angabe der Trägheit zählt der niedrigere Grenzwert.
-- Ein Spannungsfall über 3 % ist eine Warnung: Der NEC empfiehlt es, er fordert es nicht.
+- Ein Spannungsfall über 3 % in einem Kabel oder über 5 % von der Einspeisung bis zu einer Last ist eine Warnung: Der NEC empfiehlt es, er fordert es nicht.
 - Noch nicht abgedeckt, und *nicht nachgewiesen*: Leiter von Antrieben (430.122), der Schutz
   von Transformatoren (450.5) und, wo es davon abhängt, Abzweige, DC-Motoren und Leiter der
   Stern-Dreieck-Schaltung.
@@ -178,8 +205,9 @@ Einspeisepunkt, ein aus dem größten abgeleiteter kleinster Fehlerstrom, Schutz
 wie die Außenleiter, 40 °C und ein Stromkreis allein.
 
 Jeder Draht zählt mit seinem eigenen Querschnitt, die Ader eines Kabels mit dem, den ihre
-Zeile im Kabel angibt, sonst mit dem des Kabels; ein Querschnitt über 120 mm² zählt mit dem
-Strom von 120 mm² und ist nicht nachgewiesen, wo dieser nicht genügt. Parallele Leiter
+Zeile im Kabel angibt, sonst mit dem des Kabels; einer zwischen zweien der Tabellen zählt mit
+dem Strom des kleineren, einer über 300 mm² mit dem von 300 mm² und ist nicht nachgewiesen,
+wo dieser nicht genügt. Parallele Leiter
 zwischen denselben zwei Anschlusspunkten zählen zusammen, wenn sie gleich sind, sonst sind
 sie nicht nachgewiesen. Kabel in Reihe hinter einer Schutzeinrichtung werden addiert, und
 jedes muss der Energie standhalten, die an seinem Anfang durchgelassen wird; wo die

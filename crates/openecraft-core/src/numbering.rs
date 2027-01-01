@@ -18,8 +18,9 @@ use crate::model::Project;
 use crate::ops;
 use crate::sections;
 use crate::structure::{self, Dt};
+use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// Formats offered for device tags: (format, example).
 pub const DEVICE_FORMATS: [(&str, &str); 5] = [
@@ -50,11 +51,41 @@ pub struct DeviceNumbering {
     pub skip_terminals: bool,
     /// Counts row by row (left to right, then down) instead of column by column.
     pub by_rows: bool,
+    /// Only the devices whose tag is to be numbered later (`-K1?`), terminal strips, plugs and PLC cards too; all
+    /// others keep their tags.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub only_open: bool,
+    /// Only these devices, by tag; empty = all.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub devices: BTreeSet<String>,
+    /// Only the devices of this structure and of what lies below it, as entered ([`Dt::filter`]); empty = all.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub structure: String,
+    /// One counter for the devices of different identifying letters (`-K1`, `-KT2`) instead of one per letter.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub group: bool,
+    /// Tags given by hand in the preview, by the tag of the device, in place of the one the numbering gives. The other
+    /// devices are counted as without them.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub tags: BTreeMap<String, String>,
 }
 
 impl Default for DeviceNumbering {
     fn default() -> Self {
-        DeviceNumbering { format: DEVICE_FORMATS[0].0.into(), start: 1, step: 1, pages: Vec::new(), letters: Vec::new(), skip_terminals: true, by_rows: false }
+        DeviceNumbering {
+            format: DEVICE_FORMATS[0].0.into(),
+            start: 1,
+            step: 1,
+            pages: Vec::new(),
+            letters: Vec::new(),
+            skip_terminals: true,
+            by_rows: false,
+            only_open: false,
+            devices: BTreeSet::new(),
+            structure: String::new(),
+            group: false,
+            tags: BTreeMap::new(),
+        }
     }
 }
 
@@ -81,11 +112,27 @@ fn key(prj: &Project, l: &Loc, by_rows: bool) -> Order {
     (l.page, frame.column_index(l.pos), y, x)
 }
 
+/// A device a run numbers.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlannedDevice {
+    pub old: String,
+    /// The same as `old` when the device has its number already.
+    pub new: String,
+    /// Why the device cannot get the tag `new`: it is none, or another device has it then too.
+    pub problem: Option<String>,
+}
+
 /// The new tags of the devices the settings cover: (old, new), only changed ones, in
-/// schematic order. Devices with a function on a released page are left out; a format
-/// that cannot be read ([`TagFormat::parse`]) renames none.
+/// schematic order (see [`device_plan`]).
 pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, String)> {
-    let Ok(format) = TagFormat::parse(&opts.format) else { return Vec::new() };
+    device_plan(prj, opts).into_iter().filter(|d| d.new != d.old).map(|d| (d.old, d.new)).collect()
+}
+
+/// The devices the settings cover with their new tags, in schematic order. Devices with a function on a
+/// released page are left out; a format or a structure that cannot be read ([`TagFormat::parse`],
+/// [`Dt::filter`]) covers none.
+pub fn device_plan(prj: &Project, opts: &DeviceNumbering) -> Vec<PlannedDevice> {
+    let (Ok(format), Ok(within)) = (TagFormat::parse(&opts.format), Dt::filter(&opts.structure)) else { return Vec::new() };
     let idx = Index::build(prj);
     let locked: HashSet<&str> = prj.pages.iter().filter(|pg| pg.locked).flat_map(|pg| pg.symbols.iter().map(|s| s.tag.as_str())).collect();
     let terminal = |tag: &str| {
@@ -96,17 +143,26 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
     };
     let mut todo: Vec<(Order, String, Loc)> = Vec::new();
     let mut keep: HashSet<String> = HashSet::new();
+    // The letters of the devices that count with the others but keep their tags: their numbers are taken too.
+    let mut beside: BTreeSet<String> = BTreeSet::new();
     for tag in idx.devices.keys() {
         let dt = Dt::parse(tag);
+        let letters = letters_of(&dt.name).filter(|l| opts.letters.is_empty() || opts.letters.iter().any(|x| x.eq_ignore_ascii_case(l)));
         let covered = anchor(prj, &idx, tag, opts.by_rows).filter(|l| {
-            letters_of(&dt.name).is_some_and(|l| opts.letters.is_empty() || opts.letters.iter().any(|x| x.eq_ignore_ascii_case(&l)))
+            letters.is_some()
                 && (opts.pages.is_empty() || opts.pages.contains(&l.page))
+                && (opts.devices.is_empty() || opts.devices.contains(tag))
+                && within.as_ref().is_none_or(|w| w.accepts(&dt))
                 && !locked.contains(tag.as_str())
-                && !(opts.skip_terminals && terminal(tag))
+                && (!opts.only_open || structure::is_open_tag(tag))
+                && !(opts.skip_terminals && !opts.only_open && terminal(tag))
         });
         match covered {
             Some(l) => todo.push((key(prj, &l, opts.by_rows), tag.clone(), l)),
             None => {
+                if opts.group && !(opts.skip_terminals && terminal(tag)) {
+                    beside.extend(letters);
+                }
                 keep.insert(tag.clone());
             }
         }
@@ -122,25 +178,32 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
     // Counted in u64: a start near the largest u32 cannot overflow.
     let step = u64::from(opts.step.max(1));
     let mut counters: BTreeMap<String, u64> = BTreeMap::new();
-    let mut used = keep;
-    let mut out = Vec::new();
+    let mut used = keep.clone();
+    let mut out: Vec<PlannedDevice> = Vec::new();
     for (_, tag, loc) in todo {
         let dt = Dt::parse(&tag);
         let letter = letters_of(&dt.name).unwrap_or_default();
         let frame = crate::frame::of_page(prj, loc.page);
-        // The rung of a ladder frame numbered after the page names the page itself.
-        let page = if crate::frame::rungs_name_page(prj, loc.page) { "" } else { prj.pages[loc.page].name.as_str() };
+        // A rung numbered after the page names the page itself.
+        let page = if crate::frame::rung_names_page(prj, loc.page, loc.pos) { "" } else { prj.pages[loc.page].name.as_str() };
         let (column, row) = (crate::frame::column_of(prj, loc.page, loc.pos), frame.row_of(loc.pos));
         let filled = format.fill(&letter, page, &column, &row);
         let base = filled.head;
         let make = |dt: &Dt, name: String| Dt { name: format!("-{name}"), ..dt.clone() }.tag();
+        let numbered = |letter: &str, n: u64| {
+            let f = format.fill(letter, page, &column, &row);
+            f.counter.map(|(digits, after)| make(&dt, format!("{}{n:0digits$}{after}", f.head)))
+        };
         let new = if let Some((digits, after)) = filled.counter {
-            let group = format!("{}{base}{{n}}{after}", dt.structure());
-            let c = counters.entry(group).or_insert(opts.start.into());
+            // The counter of a group is the one of the format without the letters.
+            let shared = opts.group.then(|| format.fill("", page, &column, &row)).and_then(|f| Some((f.head, f.counter?.1)));
+            let (head, tail) = shared.as_ref().map_or((&base, &after), |(head, tail)| (head, tail));
+            let c = counters.entry(format!("{}{head}{{n}}{tail}", dt.structure())).or_insert(opts.start.into());
             loop {
-                let t = make(&dt, format!("{base}{:0digits$}{after}", *c));
+                let n = *c;
+                let t = make(&dt, format!("{base}{n:0digits$}{after}"));
                 *c += step;
-                if !used.contains(&t) {
+                if !used.contains(&t) && !beside.iter().any(|l| numbered(l, n).is_some_and(|t| keep.contains(&t))) {
                     break t;
                 }
             }
@@ -153,24 +216,47 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
             }
         };
         used.insert(new.clone());
-        if new != tag {
-            out.push((tag, new));
-        }
+        let new = opts.tags.get(&tag).map_or(new, |own| own.trim().to_string());
+        out.push(PlannedDevice { old: tag, new, problem: None });
+    }
+    if out.iter().any(|d| opts.tags.contains_key(&d.old)) {
+        mark_problems(&mut out, &keep, &opts.tags);
     }
     out
 }
 
-/// Renumbers the devices (see [`plan_devices`]); returns the renamed ones. Every new tag is
-/// marked as given automatically.
+/// Marks the devices of `plan` whose new tag is none or is one of `keep` or of another device of the plan. Only tags
+/// given by hand (`own`) can be so: the numbering gives each once.
+fn mark_problems(plan: &mut [PlannedDevice], keep: &HashSet<String>, own: &BTreeMap<String, String>) {
+    let mut times: HashMap<String, usize> = HashMap::new();
+    for d in plan.iter() {
+        *times.entry(d.new.clone()).or_default() += 1;
+    }
+    for d in plan {
+        let wrong = if own.contains_key(&d.old) && d.new != d.old { ops::check_renamed_tag(&d.old, &d.new).err() } else { None };
+        d.problem = wrong
+            .or_else(|| keep.contains(&d.new).then(|| tr_fmt!("Device {} already exists", d.new)))
+            .or_else(|| (times[&d.new] > 1).then(|| tr_fmt!("Two devices of this run would get the tag {}", d.new)));
+    }
+}
+
+/// Renumbers the devices (see [`device_plan`]); returns the renamed ones. Every new tag is
+/// marked as given automatically, but for those given by hand. A plan with a problem renames none.
 pub fn renumber_devices(prj: &mut Project, opts: &DeviceNumbering) -> Vec<(String, String)> {
-    let plan = plan_devices(prj, opts);
+    let plan = device_plan(prj, opts);
+    if plan.iter().any(|d| d.problem.is_some()) {
+        return Vec::new();
+    }
+    let plan: Vec<(String, String)> = plan.into_iter().filter(|d| d.new != d.old).map(|d| (d.old, d.new)).collect();
     // Through temporary tags, so that swapped tags do not merge two devices.
     for (i, (old, _)) in plan.iter().enumerate() {
         ops::rename_device(prj, old, &format!("\u{1}{i}"));
     }
-    for (i, (_, new)) in plan.iter().enumerate() {
+    for (i, (old, new)) in plan.iter().enumerate() {
         ops::rename_device(prj, &format!("\u{1}{i}"), new);
-        prj.numbering.record(DEVICE, new, new, None);
+        if !opts.tags.contains_key(old) {
+            prj.numbering.record(DEVICE, new, new, None);
+        }
     }
     plan
 }
@@ -201,11 +287,13 @@ impl Default for PageNumbering {
 }
 
 /// New page names: (page index, new name) of the pages that change. Released pages
-/// keep their name.
+/// keep their name, and their sub-pages stay below it.
 pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
     let step = u64::from(opts.step.max(1));
     let renumbered = if opts.sections { sections::renumbered(prj) } else { Default::default() };
     let mut n: Option<u64> = None;
+    // The page the sub-pages that follow belong to, by its new name; a released one keeps its own.
+    let mut parent = String::new();
     let mut structure_before: Option<String> = None;
     let mut section_before: Option<u64> = None;
     let mut out = Vec::new();
@@ -226,12 +314,17 @@ pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
         };
         let suffix = sections::local_name(prj, i).split_once('.').map(|(_, x)| x).filter(|x| !x.is_empty());
         let name = match (opts.subpages, suffix, n) {
-            (true, Some(sfx), Some(cur)) => format!("{prefix}{cur}.{sfx}"),
+            (true, Some(sfx), Some(_)) => format!("{parent}.{sfx}"),
             _ => {
                 let next = n.map_or(opts.start.into(), |c| c + step);
                 n = Some(next);
+                parent = match (pg.locked, suffix) {
+                    (false, _) => format!("{prefix}{next}"),
+                    (true, Some(sfx)) if opts.subpages => pg.name.strip_suffix(&format!(".{sfx}")).unwrap_or(&pg.name).to_string(),
+                    (true, _) => pg.name.clone(),
+                };
                 match (opts.subpages, suffix) {
-                    (true, Some(sfx)) => format!("{prefix}{next}.{sfx}"),
+                    (true, Some(sfx)) => format!("{parent}.{sfx}"),
                     _ => format!("{prefix}{next}"),
                 }
             }

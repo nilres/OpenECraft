@@ -4,6 +4,7 @@
 
 use super::*;
 use openecraft_ui::row_menu::{self, Offered};
+use openecraft_ui::table::{wrapped_cell_height, Column, Table};
 use super::report_page_ui::ReportAction;
 use openecraft_core::parts::PartsDb;
 use crate::parts_ui::{PartsAction, PartsUi};
@@ -340,6 +341,9 @@ pub fn model_page_options(ui: &mut egui::Ui, pg: &mut openecraft_core::model::Pa
         let dir = if m.dir == ViewDir::Iso { ViewDir::Front } else { ViewDir::Iso };
         m.views.push(ViewPlace { dir, ..ViewPlace::default() });
     }
+    if ui.button(tr("Front, top and bottom")).on_hover_text(tr("The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places")).clicked() {
+        m.front_top_bottom();
+    }
     if !m.views.is_empty() {
         ui.weak(tr("Section, exploded view and dimensions below belong to view 1."));
     }
@@ -640,7 +644,7 @@ impl PageAt {
 }
 
 /// The fields of a page the page properties edit by typing and dragging, and those the options of report, model
-/// view and installation plan pages change.
+/// view, installation plan and mounting layout pages change.
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PageFields {
     pub name: String,
@@ -653,6 +657,11 @@ pub struct PageFields {
     pub plan: PlanView,
     pub model: ModelView,
     pub report: Option<ReportPart>,
+    pub hide_enclosure_info: bool,
+    pub hide_scale: bool,
+    pub tag_legend_at: Option<[f32; 2]>,
+    pub mounting_defaults: openecraft_core::model::MountingDefaults,
+    pub mounting_views: Vec<openecraft_core::model::FaceView>,
 }
 
 impl PageFields {
@@ -668,6 +677,11 @@ impl PageFields {
             plan: pg.plan.clone(),
             model: pg.model.clone(),
             report: pg.report.clone(),
+            hide_enclosure_info: pg.hide_enclosure_info,
+            hide_scale: pg.hide_scale,
+            tag_legend_at: pg.tag_legend_at,
+            mounting_defaults: pg.mounting_defaults.clone(),
+            mounting_views: pg.mounting_views.clone(),
         }
     }
 
@@ -682,6 +696,9 @@ impl PageFields {
         out.plan = self.plan.clone();
         out.model = self.model.clone();
         out.report = self.report.clone();
+        (out.hide_enclosure_info, out.hide_scale, out.tag_legend_at) = (self.hide_enclosure_info, self.hide_scale, self.tag_legend_at);
+        out.mounting_defaults = self.mounting_defaults.clone();
+        out.mounting_views = self.mounting_views.clone();
         out.assignment = pg.assignment.clone();
         out.function = pg.function.clone();
         out.installation = pg.installation.clone();
@@ -706,7 +723,7 @@ impl PageFields {
                 pg.$f = self.$f.clone();
             })*};
         }
-        put!(name, description, kind, title_block, frame, scale, generated, plan, model, report);
+        put!(name, description, kind, title_block, frame, scale, generated, plan, model, report, hide_enclosure_info, hide_scale, tag_legend_at, mounting_defaults, mounting_views);
     }
 }
 
@@ -868,23 +885,16 @@ pub struct ReportsOut {
     pub blocks: bool,
     /// The report a page is added for.
     pub add_page: Option<ReportId>,
-    /// File name and content.
-    pub csv: Option<(String, String)>,
-    pub xlsx: Option<(String, Vec<u8>)>,
-    /// The file that waits for the table of its report: the report, the working section and whether it is an Excel file
-    /// ([`export_report`]).
-    pub later: Option<(ReportId, String, bool)>,
-    /// Why a file could not be made.
-    pub failure: Option<String>,
+    /// The file to make from the table of a report ([`report_file`]): the report, the working section and whether it is an
+    /// Excel file.
+    pub export: Option<(ReportId, String, bool)>,
 }
 
 /// The table of a report for a file, limited to the working section named `section` (empty: the entire project).
-pub fn report_to_export(session: &mut Session, plugins: &openecraft_api::Plugins, kind: ReportId, section: &str) -> Result<Option<std::sync::Arc<openecraft_core::table::Table>>, String> {
-    session.analysis_now(plugins);
-    let (prj, an) = (&session.prj, &session.analysis);
+pub fn report_to_export(prj: &Project, an: &openecraft_core::analysis::Analysis, kind: ReportId, section: &str) -> Result<Option<std::sync::Arc<openecraft_core::table::Table>>, String> {
     // A section deleted meanwhile is shown as the entire project.
     let Ok(section) = openecraft_core::working_sections::find(prj, section) else { return Ok(an.report(prj, kind)) };
-    openecraft_core::working_sections::limited_report(prj, an, &plugins.reports_of(prj), kind, section).map(|t| Some(std::sync::Arc::new(t)))
+    openecraft_core::working_sections::limited_report(prj, an, an.reports(), kind, section).map(|t| Some(std::sync::Arc::new(t)))
 }
 
 /// The reports whose tables a file of `kind` limited to `section` is made from ([`report_to_export`] limits a table itself).
@@ -892,28 +902,10 @@ pub fn tables_to_export(kind: ReportId, section: &str) -> Vec<ReportId> {
     if section.is_empty() { vec![kind] } else { Vec::new() }
 }
 
-/// Makes the file of report `kind`, limited to `section`, once its table is there; until then the window waits
-/// ([`ReportsOut::later`]).
-pub fn export_report(session: &mut Session, plugins: &openecraft_api::Plugins, kind: ReportId, section: &str, excel: bool, out: &mut ReportsOut) {
-    if !session.reports_ready(&tables_to_export(kind, section)) {
-        out.later = Some((kind, section.to_string(), excel));
-        return;
-    }
-    let table = match report_to_export(session, plugins, kind, section) {
-        Ok(Some(t)) => t,
-        Ok(None) => return,
-        Err(e) => {
-            out.failure = Some(e);
-            return;
-        }
-    };
-    let title = report_title(session, plugins, kind);
-    let name = title.replace(' ', "_").to_lowercase();
-    if excel {
-        out.xlsx = Some((format!("{name}.xlsx"), openecraft_core::xlsx::write(&[(title, table.sheet_rows())])));
-    } else {
-        out.csv = Some((format!("{name}.csv"), table.to_csv_bom()));
-    }
+/// The file of report `kind` with the heading `title`, limited to `section`; it takes the title in the name.
+pub fn report_file(prj: &Project, an: &openecraft_core::analysis::Analysis, kind: ReportId, section: &str, title: String, excel: bool) -> Result<Vec<u8>, String> {
+    let table = report_to_export(prj, an, kind, section)?.ok_or_else(|| tr_fmt!("Unknown report: {}", kind.as_str()))?;
+    Ok(if excel { openecraft_core::xlsx::write(&[(title, table.sheet_rows())]) } else { table.to_csv_bom().into_bytes() })
 }
 
 /// The Reports pane: the reports of the registry on the left, the table on the right. `section`: the working section
@@ -976,54 +968,96 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
             return;
         };
         openecraft_ui::ui_kit::card(ui, |ui| {
-            egui::ScrollArea::both().id_salt("report_table").auto_shrink([false, false]).show(ui, |ui| {
-                egui::Grid::new("report").striped(true).spacing([14.0, 4.0]).show(ui, |ui| {
-                    for h in table.header_texts() {
-                        ui.label(RichText::new(h).strong());
-                    }
-                    ui.end_row();
-                    // A row is looked up in the bill of materials of the analysis shown: only a table made for it can be clicked.
-                    let is_bom = kind == ReportKind::BillOfMaterials.into() && session.report_current(kind);
-                    let bom = if is_bom { openecraft_integration::integration::bom(&session.prj, &session.analysis) } else { Vec::new() };
-                    let shown = session.probe.shown(&session.prj, &session.analysis, session.page, &bom, &[]);
-                    // `integration::bom` leaves out the rows without a part: count the lines it keeps.
-                    let mut line = 0;
-                    for (row, target) in table.rows.iter().zip(&table.targets) {
-                        let menu = row_menu::begin(ui, (target, row));
-                        let index = (is_bom && row.len() > 7 && !row[3].is_empty()).then(|| {
-                            line += 1;
-                            line - 1
-                        });
-                        let here = index.is_some_and(|i| shown.bom.contains(&i));
-                        for (i, cell) in row.iter().enumerate() {
-                            if is_bom && i == 3 {
-                                let text = if here { RichText::new(cell).strong() } else { RichText::new(cell) };
-                                if ui.selectable_label(here, text).clicked() {
-                                    out.probe_row = index;
-                                }
-                            } else if i == 0 && target.is_some() {
-                                if ui.link(cell).offered(tr("Show")).clicked() {
-                                    out.jump = *target;
-                                }
-                            } else {
-                                ui.label(cell);
-                            }
-                        }
-                        ui.end_row();
-                        menu.end(ui);
-                    }
+            let headers = table.header_texts();
+            let table_columns: Vec<Column> = headers.iter().enumerate().map(|(index, &title)| Column::new(format!("col:{index}"), title)).collect();
+            let mut ui_table = Table::new(ui, ("report_table", kind.as_str()), &table_columns);
+            if ui_table.fit_all_requested() {
+                let sample: Vec<Vec<String>> = (0..table_columns.len()).map(|column| {
+                    table.rows.iter().take(500).filter_map(|row| row.get(column)).map(|cell| cell.replace('\n', " ")).collect()
+                }).collect();
+                ui_table.fit_all_content(ui, |column| sample[column].iter().map(String::as_str));
+            } else if let Some(column) = ui_table.auto_size_column() {
+                let cells: Vec<_> = table.rows.iter().filter_map(|row| row.get(column)).map(|cell| cell.replace('\n', " ")).collect();
+                ui_table.fit_content(ui, column, cells.iter().map(String::as_str));
+            }
+            // A row is looked up in the bill of materials of the analysis shown: only a table made for it can be clicked.
+            let is_bom = kind == ReportKind::BillOfMaterials.into() && session.report_current(kind);
+            let bom = if is_bom { openecraft_integration::integration::bom(&session.prj, &session.analysis) } else { Vec::new() };
+            let shown = session.probe.shown(&session.prj, &session.analysis, session.page, &bom, &[]);
+            // `integration::bom` leaves out the rows without a part: count the lines it keeps before sorting the view.
+            let mut line = 0;
+            let mut view_rows: Vec<(usize, Option<usize>)> = table.rows.iter().enumerate().map(|(row_index, row)| {
+                let index = (is_bom && row.len() > 7 && !row[3].is_empty()).then(|| {
+                    line += 1;
+                    line - 1
                 });
-                if table.rows.is_empty() {
-                    ui.weak(tr("(no entries)"));
+                (row_index, index)
+            }).collect();
+            if let Some(sort) = ui_table.sort() {
+                // The total rows stay at the end.
+                let data_rows = table.rows.len().saturating_sub(table.sum_rows);
+                view_rows[..data_rows].sort_by(|&(left, _), &(right, _)| {
+                    sort.compare(
+                        table.rows[left].get(sort.column).map_or("", String::as_str),
+                        table.rows[right].get(sort.column).map_or("", String::as_str),
+                    )
+                });
+            }
+            let wrap = ui_table.wrap();
+            if table.rows.is_empty() {
+                ui.weak(tr("(no entries)"));
+                return;
+            }
+            ui_table.show_wrapped(ui, view_rows.len(), |ui, widths, base_height| {
+                let font = egui::TextStyle::Body.resolve(ui.style());
+                view_rows.iter().map(|&(row_index, _)| {
+                    table.rows[row_index].iter().enumerate().fold(base_height, |max_h, (column, cell)| {
+                        let Some(&width) = widths.get(column) else { return max_h };
+                        max_h.max(wrapped_cell_height(ui, cell, &font, width))
+                    })
+                }).collect()
+            }, |_, _| {}, |row_ui, mut row| {
+                let (row_index, index) = view_rows[row.index()];
+                let data = &table.rows[row_index];
+                let target = table.targets.get(row_index).copied().flatten();
+                let menu = row_menu::begin(row_ui, (target, data));
+                let here = index.is_some_and(|i| shown.bom.contains(&i));
+                for (i, cell) in data.iter().enumerate() {
+                    row.col(|ui| {
+                        if wrap {
+                            ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+                        }
+                        if is_bom && i == 3 {
+                            let text = if here { RichText::new(cell).strong() } else { RichText::new(cell) };
+                            if ui.selectable_label(here, text).clicked() {
+                                out.probe_row = index;
+                            }
+                        } else if i == 0 && target.is_some() {
+                            if ui.link(cell).on_hover_text(cell).offered(tr("Show")).clicked() {
+                                out.jump = target;
+                            }
+                        } else {
+                            let label = if wrap {
+                                egui::Label::new(cell.as_str()).wrap()
+                            } else {
+                                egui::Label::new(cell.replace('\n', " ")).truncate()
+                            };
+                            ui.add(label).on_hover_text(cell);
+                        }
+                    });
                 }
+                if data.is_empty() {
+                    row.col(|_| {});
+                }
+                menu.end_at(row_ui, &[row.response().rect]);
             });
         });
     });
     if let Some(kind) = export_xlsx {
-        export_report(session, plugins, kind, section, true, &mut out);
+        out.export = Some((kind, section.clone(), true));
     }
     if let Some(kind) = export {
-        export_report(session, plugins, kind, section, false, &mut out);
+        out.export = Some((kind, section.clone(), false));
     }
     out
 }
@@ -1046,9 +1080,10 @@ pub struct PagePropertiesOut {
 /// the user typed or dragged is an edit that stays open (`open_page`), a click or a choice
 /// one undo step (`page_step`), both refused when the row holds another page by then.
 /// `ref_folder`: where the files of reference drawings are looked for; `grid_editable`: by the rule of the Grid size menu
-/// and `set_page --grid`; `read_only`: why the page may not be edited.
+/// and `set_page --grid`; `read_only`: why the page may not be edited; `mounting_defaults`: what new mounting
+/// layout pages get.
 #[allow(clippy::too_many_lines)]
-pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path::Path>, grid_editable: bool, read_only: Option<&str>, ui: &mut egui::Ui) -> PagePropertiesOut {
+pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path::Path>, grid_editable: bool, read_only: Option<&str>, mounting_defaults: &openecraft_core::model::MountingDefaults, ui: &mut egui::Ui) -> PagePropertiesOut {
     let pi = session.page;
     let mut out = PagePropertiesOut::default();
     let mut steps = Vec::new();
@@ -1082,7 +1117,7 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
             }
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
-                egui::Grid::new("pgprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
+                openecraft_ui::ui_kit::fold_group(ui, "pggeneral", tr("General"), &pg.kind.label(), false, true, |ui| egui::Grid::new("pgprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                     ui.label(tr("Page name / number"));
                     ui.add(egui::TextEdit::singleline(&mut pg.name).desired_width(ui.available_width().max(140.0)));
                     ui.end_row();
@@ -1122,6 +1157,8 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                         steps.push(PageStep::Kind(kind));
                     }
                     ui.end_row();
+                }).inner);
+                openecraft_ui::ui_kit::fold_group(ui, "pgsheet", tr("Sheet"), "", false, true, |ui| egui::Grid::new("pgsheetrows").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                     ui.label(tr("Title block"));
                     let mut title_block = pg.title_block.clone();
                     let shown = if title_block.is_empty() { tr("(project default)").to_string() } else { title_block.clone() };
@@ -1149,7 +1186,7 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                         steps.push(PageStep::Frame(frame));
                     }
                     ui.end_row();
-                    if pg.kind.is_drawing() {
+                    if prj.drawn_by_hand(pg) {
                         ui.label(tr("Scale"));
                         ui.horizontal_wrapped(|ui| {
                             let mut scale = pg.scale;
@@ -1171,8 +1208,11 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                         }
                         ui.end_row();
                     }
-                });
-                if matches!(pg.kind, PageKind::Overview | PageKind::Graphic) {
+                }).inner);
+                if matches!(pg.kind, PageKind::Mounting(_)) {
+                    ui.add_enabled_ui(read_only.is_none(), |ui| mounting_views_ui::page_settings(ui, prj, pg, mounting_defaults));
+                }
+                if matches!(pg.kind, PageKind::Overview | PageKind::Graphic) || prj.own_cover_layout(pg) {
                     openecraft_ui::ui_kit::hairline(ui);
                     ui.weak(tr("Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports)."));
                 } else if !pg.kind.is_drawing() && !empty {
@@ -1228,13 +1268,15 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
             }
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
-                let label_width = identifier_label_width(ui, pg, &page_aspects, &structures);
-                if let Some((dt, move_devices)) = page_structure_ui(ui, pg, pi, &page_aspects, &structures, label_width) {
-                    steps.push(PageStep::Structure(dt, move_devices));
-                }
-                if let Some((kind, code)) = page_aspects_ui(ui, pg, pi, &structures, label_width) {
-                    steps.push(PageStep::Aspect(kind, code));
-                }
+                openecraft_ui::ui_kit::fold_group(ui, "pgstructure", tr("Structure"), &page_title, false, true, |ui| {
+                    let label_width = identifier_label_width(ui, pg, &page_aspects, &structures);
+                    if let Some((dt, move_devices)) = page_structure_ui(ui, pg, pi, &page_aspects, &structures, label_width) {
+                        steps.push(PageStep::Structure(dt, move_devices));
+                    }
+                    if let Some((kind, code)) = page_aspects_ui(ui, pg, pi, &structures, label_width) {
+                        steps.push(PageStep::Aspect(kind, code));
+                    }
+                });
             });
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {

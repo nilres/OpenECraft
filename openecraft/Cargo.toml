@@ -58,13 +58,15 @@ proc-macro2 = "1"
 quote = "1"
 syn = { version = "2.0.119", features = ["full", "visit"] }
 
-# Not used either, there is no build script: the feature for the build scripts of
+# Not used either, not by `build.rs`: the feature for the build scripts of
 # blake3, ring and wayland-backend, see the comment below.
 [build-dependencies]
 cc = { version = "1", features = ["parallel"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 env_logger = { workspace = true }
+# The manual in every language it is written in; the web editor has it in English (its size).
+openecraft-panes = { path = "../crates/openecraft-panes", features = ["manual-languages"] }
 # Not used by the code: these and `cc` above turn on features that other members of the
 # workspace turn on in the same crates. Cargo resolves the features for the packages it
 # builds, so without them `cargo build -p openecraft` after a build of the workspace

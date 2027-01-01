@@ -929,3 +929,62 @@ fn a_route_stays_in_the_slot_of_a_control_point() {
     assert!(!s.keeps_to_slots(&next, &was, &[at], 1.0));
     assert!(s.keeps_to_slots(&through(slot + 0.2), &was, &[at], 1.0));
 }
+
+#[test]
+fn the_cells_along_a_way_to_an_absurd_place_are_those_up_to_the_edge() {
+    let s = space(&project(single()));
+    let from = s.centre(s.index([3, 3, 3]));
+    let along = |y: f32| s.cells_along(&[from, [from[0], y, from[2]]]);
+    let edge = along(s.origin[1] + s.n[1] as f32 * s.cell + 5000.0);
+    assert_eq!(edge.len(), s.n[1] - 3);
+    for y in [1e10, 1e30, f32::MAX] {
+        assert_eq!(along(y), edge, "{y}");
+    }
+}
+
+#[test]
+fn a_grid_of_an_absurd_size_has_no_more_cells() {
+    for size in [1e9, 1e30] {
+        assert!(Space::empty([0.0; 3], [size; 3], 25.0).block.len() <= MAX_CELLS, "{size}");
+    }
+}
+
+#[test]
+fn boxes_of_an_absurd_size_are_listed_by_larger_cells() {
+    let item = |size: f32| ([0.0; 3], [size, 100.0, 50.0]);
+    assert_eq!(box_edge(100.0, vec![item(20_000.0); 1000].into_iter()), 100.0, "a large plant keeps its cells");
+    for boxes in [vec![([-1e30; 3], [1e30; 3])], vec![([f32::MIN; 3], [f32::MAX; 3])], vec![item(1e9); 100]] {
+        assert!(box_edge(100.0, boxes.into_iter()) > 100.0);
+    }
+    let mut e = with_block();
+    (e.items[0].w, e.items[0].h) = (1e30, 1e30);
+    let prj = project(e);
+    assert!(space(&prj).solid_cells.values().map(Vec::len).sum::<usize>() as f64 <= 2.0 * MAX_LISTED);
+}
+
+#[test]
+fn a_stretch_of_an_absurd_length_is_looked_at_in_longer_pieces() {
+    assert_eq!([0.0, 12.0, 12.5, 1_000_000.0].map(|l| pieces(l, 12.5)), [1, 1, 1, 80_000], "a kilometre in the pieces asked for");
+    for length in [1e10, 1e30, f32::INFINITY] {
+        assert_eq!(pieces(length, 12.5), MAX_PIECES, "{length}");
+        assert!(crate::routing3d::bundles::tie_points(&[[0.0; 3], [length.min(1e30), 0.0, 0.0]], 0.0, 150.0).len() <= MAX_PIECES + 1);
+    }
+}
+
+#[test]
+fn a_search_ends_where_its_goal_is_cut_off() {
+    let mut e = single();
+    // A niche with a gap at its side, too narrow for a wide bend into it.
+    for (id, min, max) in [(1, [300.0, 60.0], [440.0, 300.0]), (2, [500.0, 60.0], [600.0, 420.0]), (3, [300.0, 360.0], [500.0, 420.0]), (4, [300.0, 40.0], [500.0, 100.0])] {
+        e.reservations.push(Reservation { id, min: [min[0], min[1], 0.0], max: [max[0], max[1], 250.0], ..Default::default() });
+    }
+    let s = space(&project(e));
+    let (a, b) = ([100.0, 600.0, 100.0], [470.0, 150.0, 100.0]);
+    let route = |turn: f32| s.route(a, b, &Request { at: [a, b], turn, ..req(&[]) }, &RoutingRules::default());
+    let way = route(50.0).expect("a tighter bend finds its way in");
+    assert!((length(&way.points) - 990.85).abs() < 0.1, "{}", length(&way.points));
+    assert!(route(100.0).is_none());
+    // Without looking back from the goal it goes on from more than 10,000 states.
+    let expanded = SEARCH.with_borrow(|s| s.expanded);
+    assert!(expanded < 2_000, "{expanded}");
+}

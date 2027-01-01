@@ -24,7 +24,7 @@ use openecraft_core::geom::P;
 use openecraft_core::history::History;
 use openecraft_core::model::prop_value::PropValue;
 use openecraft_core::interchange;
-use openecraft_core::model::{DeviceData, Page, Project, ReportId, ReportKind, Shape, SymbolInst};
+use openecraft_core::model::{DeviceData, Page, PageKind, Project, ReportId, ReportKind, Shape, SymbolInst};
 use openecraft_core::phases;
 use openecraft_core::{frame, ops};
 use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
@@ -87,6 +87,10 @@ const EDIT_FRAME_WORKER: Budget = Budget { name: "edit frame, analysis on worker
 /// (`Session::reports_ready`, roadmap 1.3), and the time the same run takes where it holds up the window.
 const REPORT_FRAME_WORKER: Budget = Budget { name: "report run frame, on worker", target_ms: Some(100.0), limit_ms: [120.0, 200_000.0, 200_000.0] };
 const REPORT_FRAME_INLINE: Budget = Budget { name: "report run frame, inline", target_ms: None, limit_ms: [20_000.0, 400_000.0, 400_000.0] };
+/// The longest frame while a report page is shown for the first time since the analysis was built
+/// (`Session::draw_analysis`), and what a print or an export takes of the frame of its click: the copies its thread works on.
+const TURN_FRAME: Budget = Budget { name: "report page turned to, frame", target_ms: Some(100.0), limit_ms: [120.0, 1_000.0, 3_000.0] };
+const EXPORT_FRAME: Budget = Budget { name: "print or export handed over", target_ms: Some(100.0), limit_ms: [50.0, 300.0, 1_000.0] };
 const REPORTS: [ReportKind; 4] = [ReportKind::DeviceList, ReportKind::BillOfMaterials, ReportKind::TerminalDiagram, ReportKind::ConnectionList];
 /// The goal of phase 2 of the roadmap: from an edit ([`GOAL_EDITS`]) until the visible page is
 /// drawn from the analysis of the edited project, and until the tables of [`REPORTS`], open in panes, are of it too
@@ -584,6 +588,43 @@ fn longest_report_frame(s: &mut Session, plugins: &Plugins, edits: usize, on_wor
         assert!(!on_worker || waited > 0, "the reports never ran beside the window");
         assert!(!again, "no edit came while the tables were made");
         assert!(s.analysis_current(), "the tables are of the project as it is now");
+    }
+    longest
+}
+
+/// Turns to a page of each of [`REPORTS`] whose table nothing asked for yet, polled frame by frame until the page has
+/// its table. Gives the longest time the UI thread spent in one frame.
+fn longest_turn_frame(s: &Session, plugins: &Plugins) -> f64 {
+    let (first, count) = (s.prj.pages.len(), REPORTS.len());
+    let mut prj = Project::clone(&s.prj);
+    for kind in REPORTS {
+        let at = prj.pages.len();
+        ops::add_page(&mut prj, PageKind::Report(kind.into()), at);
+    }
+    // A session of its own: that one has the tables of the report runs.
+    let mut turned = Session::new(prj, None);
+    turned.wait_opened(plugins);
+    turned.set_runner(Some(Runner::new(|work| drop(std::thread::spawn(work)), || {})));
+    let mut longest = 0.0f64;
+    for page in first..first + count {
+        let PageKind::Report(id) = turned.prj.pages[page].kind else { panic!("a report page") };
+        turned.page = page;
+        let mut waited = 0;
+        loop {
+            let at = Instant::now();
+            turned.refresh(plugins, false);
+            turned.draw_analysis(true);
+            let waits = turned.analysis.awaits(id);
+            draw_page(&mut Count::default(), &turned.prj, &turned.index, &turned.analysis, page, &Opts::default());
+            turned.draw_analysis(false);
+            longest = longest.max(at.elapsed().as_secs_f64() * 1000.0);
+            if !waits {
+                break;
+            }
+            waited += 1;
+            std::thread::sleep(std::time::Duration::from_millis(2));
+        }
+        assert!(waited > 0, "the table was made in the frame");
     }
     longest
 }
@@ -1207,6 +1248,8 @@ fn main() {
         ok &= report(pages, size, &EDIT_FRAME_WORKER, longest_frame(&mut session, &plugins, runs(5), true));
         ok &= report(pages, size, &EDIT_FRAME_INLINE, longest_frame(&mut session, &plugins, runs(3), false));
         ok &= report(pages, size, &REPORT_FRAME_WORKER, longest_report_frame(&mut session, &plugins, runs(5), true));
+        ok &= report(pages, size, &TURN_FRAME, longest_turn_frame(&session, &plugins));
+        ok &= report(pages, size, &EXPORT_FRAME, median_ms(runs(5), || drop((session.prj.clone(), session.analysis.copy()))));
         ok &= report(pages, size, &REPORT_FRAME_INLINE, longest_report_frame(&mut session, &plugins, runs(3), false));
         drop(session);
 

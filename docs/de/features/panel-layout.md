@@ -227,19 +227,131 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   jedem Betriebsmittel sein Beschriftungsschild mit dem Text der Eigenschaft
   *Schildtext* (`device.legend`, Zeilen durch `|` getrennt), damit eine
   Tür mit Leuchtmeldern und Schaltern mit lesbaren Schildern gedruckt werden kann.
+- Die Ansichten einer Aufbauplanseite stehen automatisch nebeneinander, bis zur ersten
+  Änderung: Eine gezogene, hinzugefügte oder gelöschte Ansicht gibt jeder Ansicht ihren eigenen
+  Platz, ausgehend von dem, an dem die Seite sie zeigt, und *Automatische Plätze* stellt die
+  Flächen wieder nebeneinander. *Ansicht hinzufügen* des Registers *Montageplan* im Menüband
+  ergänzt jede Fläche, auch eine ohne Betriebsmittel, so dass das Dach über dem Boden neben der
+  Montageplatte stehen kann. Die Ansichten eines Gehäuses werden gemeinsam gezogen und haben
+  einen Maßstab; eine *Eigenständige* oder mit Umschalt gezogene bewegt sich allein. Entf löscht
+  die gewählte Ansicht. Befehl: `set_mounting_view --view --face --at --scale --independent --region --remove`.
+  Eine gezogene Ansicht rastet in einer Linie mit den anderen ein, eine Gruppe auch an den Rändern
+  und der Mitte der Seite und der Mitte anderer Gruppen; Alt schaltet das aus. *Horizontaler
+  Abstand* und *Vertikaler Abstand* halten den Platz zwischen den Ansichten eines Gehäuses bei
+  jedem Maßstab (`--horizontal_gap`, `--vertical_gap`).
+  Strg wählt mehrere Ansichten oder mehrere Maße: Eine Änderung im Fenster Eigenschaften gilt für alle.
+  Ein Klick auf eine Ansicht zeigt ihre Einstellungen im Fenster Eigenschaften; *Ansicht
+  zuschneiden* zeigt einen gezeichneten Teil der Fläche, etwa eine Klemmenleiste in größerem Maßstab
+  (`--region x,y,width,height`).
+  *Ansichtsname* schreibt über eine Ansicht, von sich aus den Namen der Fläche: einen eigenen Text
+  oder einen mit den Feldern `{default}`, `{view}`, `{enclosure}` und `{scale}`; *Beschreibung*
+  schreibt darunter (`--title`, `--title_below`).
+  *Bemaßung hinzufügen* misst zwischen zwei Punkten, die an Ecken, Kanten und Mitten von
+  Betriebsmitteln und Schienen einrasten: die wirkliche Länge in jedem Maßstab, mit der Ansicht
+  verschoben (`--dimension x1,y1,x2,y2`). Ein Klick wählt ein Maß: Es wird an seiner Linie und
+  seinen Enden gezogen und hat eigenen Text, Texthöhe, Nachkommastellen, Linienenden, Farbe und Einheit
+  (`set_mounting_dimension`). Die *Gesamtmaße* stehen links und unten, auf der anderen Seite oder
+  gar nicht (`--overall_dimensions`, `--overall_width top,8`, `--overall_height right`).
+  Eine Seite kann mehrere Gehäuse zeigen (`--enclosure`): dieselbe Fläche eines zweiten wird
+  direkt neben die erste gestellt, wie die Schränke stehen.
+  Jede Ansicht hat ihren eigenen Inhalt: *Betriebsmittel*, *Schienen und Kanäle*, *Kennzeichen*
+  und auf der Montageplatte gestrichelt den *Umriss der Tür* (`--hide devices,rails,tags`,
+  `--door_outline`). *Legende* schaltet die Nummern kleiner Betriebsmittel aus, die dann ihre
+  Kennzeichen zeigen, passend verkleinert (`--numbers false`); *Höhe der Kennzeichen* gibt die
+  Texthöhe vor (`--tag_height`). *Ausrichtung der Kennzeichen* schreibt sie waagerecht, senkrecht
+  oder *Automatisch*: waagerecht, wo das Kennzeichen auf sein Gerät passt, wenn nötig verkleinert
+  bis zur *Kleinsten Kennzeichenhöhe*, sonst senkrecht, sonst als Nummer (`--tag_orientation`,
+  `--smallest_tag`). Auch Namen, Beschreibungen und Bezeichnungsschilder haben
+  Texthöhen (`--name_height`, `--description_height`, `--name_color`, `--plate_height`; `--hide plates`). Die Legende wird an ihren Platz gezogen
+  (`set_page --tag_legend_at x,y`).
+  *Detailansicht hinzufügen* vergrößert einen mit der Maus aufgezogenen Ausschnitt als eigene Ansicht, in der
+  Ansicht, aus der er stammt, mit seinem Buchstaben umrahmt (`--region`, `--detail A`).
+  Ohne gewählte Ansicht listet das Fenster Eigenschaften die Ansichten mit Platz und Maßstab und
+  schaltet die Zeile über die Gehäuse unten und den Maßstab aus (*Gehäuseangaben*, *Maßstab
+  anzeigen*; `set_page --enclosure_info`, `--show_scale`). Die Gruppen *Standard* enthalten den
+  Namen der Ansicht, die Abstände, die Einstellungen der Kennzeichen, die Lage der Gesamtmaße und das Aussehen der
+  Maße für jede Ansicht und jedes Maß ohne eigene Einstellung (`set_mounting_defaults`); *Als
+  Seitenstandard verwenden* übernimmt sie von der gewählten Ansicht oder dem gewählten Maß.
+  Einstellungen › *Montageplan* legt fest, was neue Seiten erhalten.
+  Texte, Grafik, Bilder und Zeichnungsmaße lassen sich auf der Seite über den Ansichten zeichnen;
+  sie bleiben stehen, wenn eine Ansicht verschoben wird. Symbole und Leitungen nimmt sie nicht auf.
 - Seiten mit Modellansicht (*Neue Seite mit Modellansicht*): das Gehäuse, oder mit *Ganze
   Anreihung* die daran angereihten Gehäuse, in 3D als flach schattierte Polygone
   gezeichnet, so dass PDF, SVG und DXF den gebauten Schaltschrank zeigen. Eine Seite
   trägt mehrere Ansichten nebeneinander in einem Maßstab (dem der Seite oder dem
-  größten, der passt): vorne, hinten, linke oder rechte Seite, oben oder isometrisch,
+  größten, der passt): vorne, hinten, linke oder rechte Seite, oben, unten oder isometrisch,
   jede mit geschlossenen oder weggelassenen Türen (*Türen geschlossen*), bemaßter
   Gesamtbreite und -höhe (*Gesamtmaße*) und, falls gewünscht, an einen Punkt der Seite
   gesetzt (*Platziert*). Die erste Ansicht kann geschnitten, explodiert und mit
   Handbemaßungen versehen werden. Befehle: `add_page --kind model_view`,
   `set_page --view --lineup --scale`,
   `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  *Vorne, oben und unten* legt diese drei Ansichten an: links die Vorderansicht, daneben
+  oben über unten.
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
+
+## Anordnen, zusammenschieben und einpassen
+
+Die Eigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das
+erste Element einer Reihe bleibt, die anderen rücken zu ihm. Jede Reihe wird für sich
+zusammengeschoben, ebenso die Elemente jeder Schiene und jedes Türflügels. Geräte gehen mit ihrer
+Schiene mit. Was nicht gewählt ist, etwa ein Kabelkanal, bleibt stehen und wird nicht überfahren.
+Würde ein Element seine Schiene oder die Platte verlassen oder an etwas stoßen, bewegt sich
+nichts, und die Statuszeile sagt es.
+
+*Dazwischen einpassen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen
+an beiden Enden bis zum nächsten Kabelkanal, sonst bis zum Rand der Platte, der Fläche oder des
+Türflügels, mit einem Abstand. Ein Ende, das länger wird, hält auch vor einem Gerät oder einer
+anderen Schiene in seinem Weg. Kanäle werden vor Schienen eingepasst. Was auf einer Schiene montiert
+ist, bleibt, wo es ist. *Länge* gibt allen eine Länge; ihr linkes oder oberes Ende bleibt. Eine
+Schiene bleibt unverändert, wo kein Platz ist, wo ein Kanal quer über ihrer Mitte liegt oder wo ein
+Gerät auf ihr hinter ihrem Ende läge; die Statuszeile zählt diese. Bedingungen zwischen Elementen
+halten nichts zurück: Die Prüfung meldet die, die nicht mehr gelten.
+
+Der Befehl ist `arrange_panel_items` mit den Aktionen `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+Bei `fit` und `length` nennt seine Antwort die unveränderten Elemente in `refused`.
+
+## Bemaßungen und Einheiten
+
+*Layoutbereich › Bemaßung* zeichnet Bemaßungen auf die in der Frontansicht gezeigte
+Fläche, auf die Montageplatte, die Türen, die Wände und die Montageebenen: **Horizontal**,
+**Vertikal** oder **Ausgerichtet**. Klicken Sie die beiden Punkte an, dann die Lage der
+Linie. Ein Ende rastet an den Ecken, Kanten und der Mitte der Elemente ein, an ihren
+Bohrungen und Montagepunkten, an der Montagefläche und den Ecken des Gehäuses, sonst am
+Raster. Ein Ende auf einem Punkt eines Elements oder der Montagefläche folgt ihm, wenn es
+verschoben wird oder seine Größe ändert; wird das Element gelöscht, bleibt das Ende, wo es
+war.
+
+Ein Klick wählt eine Bemaßung aus. Ziehen Sie ihre Enden oder ihre Linie, ändern Sie ihre
+Richtung und den Abstand ihrer Linie in den Eigenschaften, oder löschen Sie sie mit *Entf*.
+Die Bemaßungen stehen auch auf den Montageplanseiten, mit allem, was daraus exportiert
+oder gedruckt wird.
+
+*Einheiten des Aufbaus* in den Eigenschaften eines Gehäuses oder Raums legt Millimeter,
+Dezimalzoll (`23.62 in`) oder Zoll mit Brüchen bis 1/16 (`23 5/8"`) für den ganzen Aufbau
+fest: für seine Bemaßungen, *Messen* im Lageplan, die in den 2D-Ansichten gezeigten Größen
+und Koordinaten und die Größen auf Montageplanseiten. Eingabefelder für Größen und die
+3D-Ansicht bleiben in mm; so wird auch gespeichert.
+
+Befehle: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` und `set_layout_units`.
+
+*Layoutbereich › Ansicht › Gespeicherte Ansichten* legt Ansichten der 3D-Ansicht im Projekt
+ab: Geben Sie einen Namen ein und klicken Sie auf *Ansicht speichern*. Eine Ansicht enthält
+ihr Gehäuse, Richtung und Ort, von denen aus geschaut wird, und was unter *Anzeigen*
+eingeschaltet ist; ein Klick auf ihren Namen stellt all das wieder her. Mit dem Stern führt
+*Start* am Ansichtswürfel zu dieser Ansicht, solange ihr Gehäuse gezeigt wird.
+
+*Anzeigen › Schnitt in 3D* schneidet die 3D-Ansicht an einer Ebene auf: Wählen Sie unten in
+der Ansicht ihre Achse, ziehen Sie den Schieber, und nehmen Sie *Andere Seite* für den Rest.
+Was geschnitten ist, zeigt sein Inneres in Rot. Angeklickt wird nur, was übrig ist. Eine
+gespeicherte Ansicht behält den Schnitt.
+
+Befehle: `save_layout_view`, `set_layout_view`, `delete_layout_view` und
+`list_layout_views`.
 
 ## Kollisions- und Grenzprüfungen
 
@@ -358,7 +470,10 @@ Größe, Gewinde und Bearbeitung; eine Bohrung mit glattem Durchmesser
 *Durchgangsbohrung*. Eine Seite *Bohrbild* eines Gehäuses (*Neue
 Bohrbild-Seite*, `add_page kind=drilling enclosure=+CAB1`) zeichnet seine Flächen mit
 ihren Bohrungen und Ausschnitten in einem Maßstab, bemaßt von dieser Ecke, daneben die
-Arten der Bohrungen und Ausschnitte mit ihrer Anzahl.
+Arten der Bohrungen und Ausschnitte mit ihrer Anzahl. Die Auswertung *Ausschnittlegende*
+(`cutout_legend`) listet nur die Ausschnitte, jeden mit seinem Buchstaben auf dieser Seite,
+seiner Form, seiner Mitte von der linken unteren Ecke der Fläche, seiner Breite und Höhe vor der
+Drehung, seinem Eckenradius, seiner Drehung und dem Element, für das er ist.
 
 Eine zweiflügelige Tür (siehe [Gehäusetür](#gehäusetür)) wird Flügel für Flügel
 gebohrt: Auswertung, Seite und *NC-Daten* nehmen jeden Flügel als eigenes Blech, bemaßt
@@ -370,6 +485,90 @@ gedrehter bleibt auf dem Flügel unter seiner Mitte und wird von Hand gemacht. D
 Konfiguration für den Gehäusehersteller (`export_enclosure_configuration`) listet die
 Flügel (`door_leaves`) und für alles auf der Tür seinen Flügel und seinen Platz darauf
 (`leaf`, `leaf_x`); der Import liest sie zurück.
+
+Ein Ausschnitt im Schaltschrankaufbau ist rechteckig, rund, ein Langloch, ein Sechseck oder ein
+Achteck (*Form* in seinen Eigenschaften). Ein Rechteck kann einen *Eckenradius* haben und jeder
+Ausschnitt außer einem runden eine *Drehung* um seine Mitte; Sechseck und Achteck erhalten ihre
+Größe als *Schlüsselweite*. Die Seite des Montageaufbaus, das Bohrbild, die NC-Daten und die
+Programme zeigen die Form; die 3D-Ansicht zeigt nur Breite und Höhe. Die Befehle sind
+`place_cutout` (nach der Mitte) und `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
+*Aus einer Zeichnung…* nimmt die größte geschlossene Kontur einer DXF- oder DWG-Zeichnung als
+Form: eine geschlossene Polylinie, einen Kreis oder Linien und Bögen, die sich treffen. Die
+Befehle nehmen sie als `dxf` oder die Ecken als `outline` (`0,0; 60,0; 60,40; 20,40`, y nach
+unten). Die Kontur wird mit dem dicksten Werkzeug gefräst, das ganz an ihr entlangkommt. Wo
+jedes Werkzeug in einer spitzen Ecke oder engen Stelle etwas stehen lässt, sagt der Plan, wie
+viel; ein Ausschnitt, um den kein Werkzeug herumkommt, bleibt Handarbeit.
+
+Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gefräst, mit dem
+dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
+Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius
+zu dick, sagen der Plan und die Prüfung, welchen Radius die Ecken erhalten.
+
+Das Teil eines gefrästen Ausschnitts löst sich am Ende des Schnitts und kann das Werkzeug
+verklemmen. Die Strategie kann es mit Haltestegen im Blech halten: Geben Sie ihre Breite an und die
+Längen, ab denen eine Kante einen, zwei oder drei erhält
+(`machining_strategy tab_width=2 one_tab_from=100`). Das Werkzeug wird über jedem Steg abgehoben; er
+bleibt so dick wie das Blech und ist von Hand zu entfernen. Ein Viertel eines Kreises zählt als
+Kante. Hielten weniger als drei Stege ein Teil, erhält jede dieser Kanten einen mehr, damit es nicht
+kippt. Der Plan zählt die Stege (`tabs`) und nennt einen Ausschnitt, dessen Teil sie nicht halten
+können, weil es zu schmal ist, in Stücke zerfällt oder nur an einer Kante Stege hätte: Er wird ohne
+Stege geschnitten. Programme für Stanzmaschinen haben keine, und die CSV-Liste zählt sie nur: Eine
+Maschine, die sie liest, muss die Stege selbst stehen lassen.
+
+Für eine Maschine, die eine Zeichnung liest, legt der Befehl `nc_dxf_settings` fest, wie die
+NC-Daten der Bleche als DXF und DWG geschrieben werden (im Editor: *Plugins ›
+Plugin-Befehle*): die Ebene und die Farbe der Kontur, der Bohrungen, der Gewinde, der
+Schweißbolzen und der Ausschnitte (`hole_layer`, `hole_color`, …). Ein Ebenenname kann
+`{face}`, `{diameter}` und `{thread}` enthalten: `HOLE_D{diameter}` ergibt eine Ebene je
+Durchmesser. `limit_diameter` entscheidet, was gebohrt wird: runde Bohrungen und Ausschnitte
+bis zu ihm werden als Bohrungen geschrieben, größere als Ausschnitte, eine Gewindebohrung ist
+aber immer eine Bohrung. Eine Gewindebohrung erhält ihr Kernloch und ihren Nenndurchmesser
+oder nur eines davon, dann auf der Ebene der Gewinde (`thread_circle`). `file_name` nimmt
+`{project}`, `{enclosure}` und `{face}`; auch der Editor benennt die Dateien danach, die er
+speichert. Die Exporte sind `nc_dxf`, `nc_dwg` und `nc_csv` (`enclosure`, `face`) und `nc_zip`
+(`files=dxf`, `dwg` oder `csv`), der jedes Blech mit einer Bohrung oder einem Ausschnitt in
+eine ZIP-Datei schreibt. Abgerundete Ecken von Ausschnitten und die Enden von Langlöchern
+sind in DXF und DWG Bögen.
+
+Eine Bohrung ohne Bohrer oder Stempel ihrer Größe wird gefräst oder genibbelt oder bleibt
+Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrößere Werkzeug nehmen
+(`machining_strategy next_tool=bigger next_limit=0.3`), aber nicht für das Kernloch eines
+Gewindes und nicht für Ausschnitte. Die Ausnahmen einer Maschine sagen, welcher Bohrer oder runde
+Stempel runde Bohrungen und Ausschnitte eines Durchmessers macht
+(`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), auch ein Kernloch. Der Plan nennt jede
+Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`
+und jedes Programms im Fertigungspaket).
+
+Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat
+(`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als Beispiel beginnt. Die
+Vorlage ist ein Text: Einstellungen, dann ein Abschnitt mit Zeilen für jeden Schritt. Zeilen mit `#` vor
+dem ersten Abschnitt sind Kommentare; in einem Abschnitt kommt jede Zeile ins Programm.
+
+| Einstellungen | |
+| --- | --- |
+| `extension` | Endung der Dateien |
+| `decimals` | 2 bis 6, sonst 3 |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` oder `no`: `10.000`, `10.`, `+10` bei Koordinaten |
+| `line_end` | `lf` oder `crlf` |
+| `line_numbers`, `line_prefix` | Schritt der Zeilennummern (0: keine) und der Text davor |
+
+| Abschnitte | Platzhalter |
+| --- | --- |
+| alle | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm unter dem Blech) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | die von `[tool]` und `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | die von `[drill]` und `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | die von `[drill]` und die Mitte: `{i}`, `{j}` vom Anfang des Bogens aus oder `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: Arbeiten, die von Hand gemacht werden |
+
+`[mill_lift]` führt das Werkzeug über einen Haltesteg; ohne diesen Abschnitt endet der Schnitt und beginnt
+hinter dem Steg neu. Ein Platzhalter in Großbuchstaben schreibt seinen Wert groß, und `{{` ist eine
+Klammer. Wofür eine Vorlage keinen Abschnitt hat, das bleibt Handarbeit, und der Plan nennt es. Eine
+Vorlage mit einer unbekannten Einstellung, einem unbekannten Abschnitt oder Platzhalter, einer Bewegung
+ohne ihren Ort oder einem Bogen ohne seine Mitte wird abgelehnt. Nichts prüft, ob die Maschine die Zeilen
+versteht: Probieren Sie eine neue Vorlage zuerst ohne Werkstück aus.
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 
@@ -443,9 +642,26 @@ Artikel; Tragschienen, Kabelkanäle und Sammelschienen ihre Schnittlänge (nach 
 einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des Artikels).
 Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
 aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
-im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
-Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
-Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+im Gehäuse ändert. Ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
+Die für das Gehäuse gefertigten *Kupferschienen* zählen als Kupfer (8,93 g/cm³) mit ihrer gestreckten
+Länge, ihrem Querschnitt und ihrer Anzahl, ohne die Löcher. Ein *Kabel* zählt mit seiner
+verlegten Länge im Gehäuse, die Reserve an seinen Enden eingeschlossen; eines, das durch
+mehrere Gehäuse einer Anreihung oder in einen Raum läuft, zählt in jedem mit seiner Länge dort. Es wiegt,
+was seine Eigenschaft *Kabelgewicht* (kg/km) angibt, sonst was sein Artikel wiegt, wenn er
+nach Metern verkauft wird. Die Adern sind im Gewicht des Kabels enthalten und zählen nicht noch einmal.
+
+Nichts wird geschätzt. Solange im Wert etwas aus dem Gehäuse fehlt, steht *unvollständig*
+dabei, und die Zeilen darunter sagen, was: Artikel ohne Gewicht, Elemente ohne
+Artikel, Kabel ohne Gewicht oder ohne Weg mit ihrem Kennzeichen sowie die Anzahl und die verlegte
+Länge der Einzeldrähte, deren Gewicht das Projekt noch nicht kennt. Dasselbe gilt,
+solange die Kabel noch verlegt werden. Nie gezählt und dort nicht genannt werden
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter, Schläuche und Rohre: Rechnen Sie
+sie hinzu, bevor Sie den Wert zum Heben oder für die Last auf einem Boden verwenden.
+
+Der Befehl `enclosure_weight` liefert denselben Wert mit seinen Anteilen; `complete` ist false,
+wenn etwas fehlt. Für einen Raum liefert er, was darin eingebaut und verlegt ist, und nennt
+die Schränke, die dort stehen: sie haben ein eigenes Gewicht.
 
 ## Anreihungen
 

@@ -783,6 +783,7 @@ fn app_with_rows(pane: Pane) -> (egui::Context, App) {
         Pane::Tool(T::Integration) => app.integration_ui.tab = integration_ui::Tab::Profiles,
         Pane::Tool(T::Projects) => app.projects_ui.db.entries.push(openecraft_core::projects::Entry { path: "plant.oecproj".into(), name: name(), ..Default::default() }),
         Pane::Tool(T::Forms) => app.forms_ui.form = name(),
+        Pane::Tool(T::SessionLog) => app.session_log.add(0, &Message { text: name(), detail: String::new(), level: crate::style::Level::Info }),
         Pane::Tool(T::BulkReplace) => app.bulk_replace.source = symbols.iter().find(|s| !s.tag.is_empty()).map(|s| s.sym.to_string()),
         Pane::Tool(T::Parts) => app.parts_ui.filter.text = "contactor".into(),
         Pane::Tool(T::PluginCommands) => app.plugin_cmds.query = "statistics".into(),
@@ -872,4 +873,73 @@ fn the_context_menu_of_an_item_has_its_properties_and_its_layer() {
     app.simulation.sim.start(&app.session.prj, &app.session.analysis, &app.plugins);
     let texts = context_menu(&mut app, &ctx);
     assert!(texts.iter().any(|t| t == "Properties…") && !texts.iter().any(|t| t == "Layer"), "{texts:?}");
+}
+
+/// The texts of a whole frame of the application with `events`, with their places.
+fn app_texts(app: &mut App, ctx: &egui::Context, events: Vec<egui::Event>, time: f64) -> Vec<(String, egui::Rect)> {
+    fn find(shape: &egui::Shape, at: &mut Vec<(String, egui::Rect)>) {
+        match shape {
+            egui::Shape::Text(t) => at.push((t.galley.text().to_string(), t.galley.rect.translate(t.pos.to_vec2()))),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| find(s, at)),
+            _ => {}
+        }
+    }
+    let mut frame = eframe::Frame::_new_kittest();
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events, time: Some(time), ..Default::default() };
+    let mut full = ctx.run_ui(input, |ui| eframe::App::ui(app, ui, &mut frame));
+    let mut at = Vec::new();
+    full.shapes.iter().for_each(|c| find(&c.shape, &mut at));
+    full.textures_delta.clear();
+    at
+}
+
+#[test]
+fn a_button_of_a_docked_pane_opens_another_pane() {
+    // Issue #2799: the request made while the pane was drawn was forgotten at the end of the frame.
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let cables = Pane::Tool(ToolPane::Cables);
+    app.close_pane(cables);
+    app.show_tab(LeftTab::Cables);
+    app.session.refresh(&app.plugins, false);
+    while app.session.opening().is_some() {
+        app.session.opening_shown();
+        app.session.refresh(&app.plugins, false);
+    }
+    let mut time = 0.0;
+    let mut frame = |app: &mut App, events: Vec<egui::Event>| {
+        time += 0.1;
+        app_texts(app, &ctx, events, time)
+    };
+    let texts = (0..4).map(|_| frame(&mut app, Vec::new())).last().unwrap();
+    assert!(!app.pane_shown(cables));
+    let pos = texts.iter().find(|(t, _)| t == "Cables…").unwrap_or_else(|| panic!("no button in {texts:?}")).1.center();
+    let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    frame(&mut app, vec![egui::Event::PointerMoved(pos), button(true)]);
+    frame(&mut app, vec![button(false)]);
+    frame(&mut app, Vec::new());
+    assert!(app.pane_shown(cables), "the button opened it");
+    // Closed, it stays closed.
+    app.close_pane(cables);
+    app.forget_request(cables);
+    frame(&mut app, Vec::new());
+    assert!(!app.pane_shown(cables));
+}
+
+#[test]
+fn floating_pane_uses_left_top_pivot_and_converts_legacy_right_top_state() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let pane = Pane::Tool(ToolPane::Tables);
+    let id = egui::Id::unique(("floating", pane));
+    let layer = egui::LayerId::new(egui::Order::Middle, id);
+    app.floating.push(pane);
+    ctx.memory_mut(|mem| {
+        mem.areas_mut().set_state(layer, egui::AreaState { pivot: egui::Align2::RIGHT_TOP, pivot_pos: Some(egui::pos2(1200.0, 140.0)), size: Some(egui::vec2(500.0, 300.0)), interactable: true, last_became_visible_at: None });
+    });
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400.0, 900.0));
+    ctx.run_ui(egui::RawInput { screen_rect: Some(screen), ..Default::default() }, |ui| {
+        app.floating_panes(ui.ctx());
+    }).drop_without_applying_deltas();
+    let area = egui::AreaState::load(&ctx, id).unwrap();
+    assert_eq!(area.pivot, egui::Align2::LEFT_TOP);
+    assert!((area.left_top_pos().x - 700.0).abs() < 1.0, "{:?}", area.left_top_pos());
 }

@@ -122,6 +122,32 @@ existing assignments keep their core. Cores already used elsewhere in the projec
 are unavailable. The cable label (for example `4x1.5`) describes the entered cable,
 not the number of crossings.
 
+A selected cable definition line has a grip at each end. Drag one to make the line
+longer or shorter, for example over a wire added for PE: the wires it then crosses take
+free cores of the cable as when the line is drawn, in the same undo step. Wires it no
+longer crosses keep their cable and core. The texts at the line are dragged on their own
+while it is selected, and in text mode; *Reset text position* takes them back to the end
+of the line.
+
+A line that shows the shield of its cable has a third grip, at the middle of the shield:
+drag it to move the shield alone, for example along the wires past other labels.
+*Reset shield position* takes it back to the middle of the line.
+
+To connect a shield, for example to the terminal `-X1:PE`, place the symbol *Cable shield*
+(category black boxes) at each end where the shield is connected, choose the cable and its
+shield in its properties and wire its connection point. The connection list then shows
+`-W1:SH` to `-X1:PE`; the shield takes no core and is no device. All symbols of one shield
+have the same potential. The symbol stays with its shield when the cable is renamed; a copy
+has the shield of the copied cable, or none if the cable is not copied with it. The check
+reports a symbol without a cable or with a shield that is gone, and a shield drawn at other
+ends than those set for the cable.
+
+The properties of the line are in the order data, part and display: the data of its cable
+with function text and description, the part of the cable, chosen as in
+*Connections › Cables*, with its manufacturer, type number and description, and the
+properties of the cable and its part shown at the line. These are the tag, the type and
+the cores with cross-section until others are chosen; one without a value takes no line.
+
 If there are too few free cores or a crossed wire already has a conflicting
 assignment, **none of the pending wires is assigned**. The line remains in the
 plan with a check warning and a correction hint in its properties. Edit the core
@@ -143,6 +169,14 @@ optional `cable` for a read-only preview. `apply_cable_definition` takes `page` 
 the definition `id`, and reports `changed` plus its resulting `assignment`.
 `add_cable_definition` keeps its existing response fields and adds `assignment`,
 including counts, free cores, conflicts and ordered wire/core candidates.
+`update_cable_definition` takes `page` and the definition `id` with new `points`, the
+list `shown` of property keys, or both. `move_text` and `reset_text` with the field
+`cable_definition` move the texts of the line; `apply_cable_part` sets the part of the
+cable, `set_properties` its function text (`cable.function_text`).
+With `shield`, `shield_dx` and `shield_dy`, `update_cable_definition` draws the shield and
+sets its distance from the middle of the line in mm.
+`set_shield_point` (`id` of the symbol, `cable`, optional `shield`) binds a *Cable shield* symbol;
+`place_symbol` with `cable_shield` and the cable as `tag` places it bound.
 
 A connection definition point on a wire sets
 number, colour and cross-section of the whole connection and the core of its wire; a
@@ -304,6 +338,17 @@ numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, counter `{n}` counted per
 value of the rest), counter digits and step, and potential kinds that get no number
 (e.g. PE). Commands: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
+
+The device numbering takes all devices, those on the current page, the devices selected on the page or
+those of a structure with everything below it (`=A1` also takes the devices of `=A1.P2`). *Only tags with
+a question mark* numbers the devices to be numbered later (`-K1?`) and leaves all others. *One counter for
+different identifying letters* counts the devices of a structure together: `-K1`, `-K1?`, `-KT1` and
+`-KA1` become `-K1`, `-K2`, `-KT3` and `-KA4`; without it every letter counts on its own. A tag in the
+list can be corrected before the devices are numbered; the other devices are counted as without it, and
+*Discard the corrected tags* takes the numbers again. A tag another device has then too, or one that
+cannot be a tag, is red with the reason, and nothing is numbered until none is left. `renumber_devices`
+takes `devices`, `structure`, `only_open`, `group` and `tags`; with `dry_run` it lists the new tags and
+the clashes.
 
 **Tags of new devices**: *Devices › Device tags…* sets how a device gets its tag when
 it is placed. By default it gets its identifying letters and the next number of its

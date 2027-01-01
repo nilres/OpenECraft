@@ -15,11 +15,14 @@ fn the_buttons_of_the_reports_pane_come_back_as_what_the_window_is_to_do() {
     let (ctx, rev) = (egui::Context::default(), session.history.rev);
     let (mut filter, mut shown, mut section) = (String::new(), ReportId::from(ReportKind::DeviceList), String::new());
     let mut ask = |text| click(&ctx, text, egui::Modifiers::NONE, &mut |ui| reports_pane(&mut session, &plugins, &mut filter, &mut shown, &mut section, ui));
-    let (name, csv) = ask("Export CSV").csv.expect("a file");
-    assert!(name.ends_with(".csv") && csv.contains("K1"), "{name}: {csv}");
+    let (kind, asked, excel) = ask("Export CSV").export.expect("a file");
+    assert_eq!((kind, asked.as_str(), excel), (ReportKind::DeviceList.into(), "", false));
     assert_eq!(ask("Insert as report page").add_page, Some(ReportKind::DeviceList.into()));
     assert!(ask("Report blocks").blocks);
     assert_eq!(session.history.rev, rev, "the pane writes nothing");
+    let file = |excel| report_file(&session.prj, &session.analysis, kind, &asked, "Devices".into(), excel).unwrap();
+    assert!(String::from_utf8(file(false)).unwrap().contains("K1"));
+    assert!(file(true).starts_with(b"PK"), "an Excel file");
 }
 
 #[test]
@@ -30,7 +33,7 @@ fn a_text_typed_in_the_page_properties_is_an_edit_that_stays_open() {
     session.commit(true);
     session.page = 0;
     let rev = session.history.rev;
-    let mut draw = |ui: &mut egui::Ui| page_properties_pane(&mut session, None, true, None, ui);
+    let mut draw = |ui: &mut egui::Ui| page_properties_pane(&mut session, None, true, None, &Default::default(), ui);
     // The first text is the title of the pane.
     let (_, texts) = frame(&ctx, Vec::new(), &mut draw);
     assert!(texts.iter().any(|(t, _)| t == "Sheet of the test"), "{texts:?}");
@@ -57,7 +60,7 @@ fn the_identifiers_of_a_page_have_fields_of_one_width_with_their_descriptions_be
         prj.structures.define_code("document", "DK1", "Text of the kind", None);
     }
     let ctx = egui::Context::default();
-    let mut draw = |ui: &mut egui::Ui| page_properties_pane(&mut session, None, true, None, ui);
+    let mut draw = |ui: &mut egui::Ui| page_properties_pane(&mut session, None, true, None, &Default::default(), ui);
     frame(&ctx, Vec::new(), &mut draw);
     let (_, texts) = frame(&ctx, Vec::new(), &mut draw);
     let left = |text: &str| texts.iter().find(|(t, _)| t == text).unwrap_or_else(|| panic!("{text}: {texts:?}")).1.left();
@@ -67,4 +70,21 @@ fn the_identifiers_of_a_page_have_fields_of_one_width_with_their_descriptions_be
         assert!((left(description) - left("Text of the function")).abs() < 1.0, "the field of {id} has another width");
         assert!(left(description) - left(id) >= IDENTIFIER_WIDTH, "the field of {id} is too narrow");
     }
+}
+
+#[test]
+fn the_page_properties_hold_the_defaults_of_a_mounting_layout() {
+    let prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap();
+    let mut session = Session::new(prj, None);
+    session.page = page;
+    let ctx = egui::Context::default();
+    let mut draw = |ui: &mut egui::Ui| page_properties_pane(&mut session, None, true, None, &Default::default(), ui);
+    frame(&ctx, Vec::new(), &mut draw);
+    let (_, texts) = frame(&ctx, Vec::new(), &mut draw);
+    for text in ["Default: views", "Default: tags", "Default: overall dimensions", "Default: dimension style"] {
+        assert!(texts.iter().any(|(t, _)| t == text), "{text}");
+    }
+    click(&ctx, "Show scale", egui::Modifiers::NONE, &mut draw);
+    assert!(session.prj.pages[page].hide_scale);
 }

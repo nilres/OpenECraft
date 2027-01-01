@@ -10,6 +10,10 @@ conexión de fluido en una red eléctrica es un error), numeradas aparte de los 
 (`H1`, `H2` …), con medio, diámetro nominal, color y longitud, y enumeradas en la *Lista
 de mangueras*.
 
+- *Racores*: los símbolos *Racor en T*, *Racor en cruz*, *Racor recto* y *Racor acodado* unen líneas como aparatos con
+  una identificación y un artículo: en cada brazo termina una manguera, y el artículo figura en la lista de materiales. Una simple derivación de las líneas dibujadas
+  sigue siendo una T sin artículo.
+
 - *Lista de redes de fluidos*: cada conexión recibe su función a partir de su designación
   ISO 1219 / ISO 5599 (alimentación, presión P/1, trabajo A/B/2/4, escape R/S/3/5,
   retorno T, pilotaje X/Y/Z/12/14, fuga L, en línea) y cada línea de manguera su tipo
@@ -23,6 +27,9 @@ de mangueras*.
   cuenta su camino por las canaletas de la placa de montaje. La
   *Lista de tubos / tuberías* suma piezas, longitudes de corte, curvas y racores por
   tipo, tamaño y artículo.
+- *Tamaños de conexión*: una función de un artículo indica las roscas o los diámetros
+  exteriores de sus conexiones (`G1/4`, `8 mm`), uno para todas o uno para cada una; un racor
+  indica primero el tamaño con el que se enrosca y después el de la manguera.
 - *Grupos de dispositivos de fluidos*: terminales de válvulas, unidades de mantenimiento,
   bloques de distribución y grupos hidráulicos con sus dispositivos en el orden de las
   posiciones y el número de plazas.
@@ -33,7 +40,7 @@ de mangueras*.
   `-MB3`) y copia los textos de función.
 - Comprobaciones: líneas de presión en un retorno / escape, medios o tamaños distintos en
   una manguera o en un dispositivo, mangueras con presión asignada inferior a la presión
-  de servicio o más cortas que su recorrido, electroválvulas sin bobina, bobinas sin
+  de servicio o más cortas que su recorrido, racores que no encajan en su conexión o su manguera, electroválvulas sin bobina, bobinas sin
   válvula, vínculos erróneos o ausentes, grupos llenos o duplicados; los escapes abiertos
   de los dispositivos neumáticos descargan a la atmósfera en lugar de ser puntos de
   conexión abiertos.
@@ -56,7 +63,9 @@ PCT* muestra si cada lazo está planificado, en ingeniería o diseñado en el es
 segmentos (planta, área, unidad, …) con la función y el lugar heredados árbol abajo y los
 dispositivos planificados en ellos (designación, tipo, descripción, potencia, tensión,
 artículo, macro); la potencia planificada por segmento, plantillas de
-segmentos, el estado de cada dispositivo planificado frente al esquema (planificado,
+segmentos (los dispositivos de un segmento y la descripción, la función, el lugar y el nivel de
+detalle con los que empieza un segmento nuevo creado a partir de la plantilla: *Nuevo subsegmento
+a partir de la plantilla*, `add_segment` con `template`, `set_segment_template`), el estado de cada dispositivo planificado frente al esquema (planificado,
 diseñado, artículo distinto; también una comprobación y el informe *Preplanificación*),
 páginas de esquema generadas a partir de las macros de los dispositivos aún no
 diseñados, y el intercambio como CSV / Excel (comandos `preplanning`, `add_segment`,

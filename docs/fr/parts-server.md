@@ -139,6 +139,15 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   la ligne de commande publient et chargent. Quiconque peut lire les articles les lit ; les
   modifier demande le droit de modifier les catalogues pour tout le serveur (éditeurs,
   administrateurs).
+- Fabricants : les noms courts et longs de la [liste des fabricants](features/parts.md)
+  (`GET` / `PUT /api/v1/manufacturers`), modifiée dans Parts Manager. La recherche,
+  les filtres, le tableau de bord, les imports et le contrôle des articles du serveur la
+  suivent. Quiconque peut lire les articles la lit ; la modifier demande le droit de modifier
+  les catalogues pour tout le serveur (éditeurs, administrateurs). `PUT` envoie les entrées
+  modifiées telles qu'elles étaient et telles qu'elles doivent être
+  (`{"before": {}, "after": {"ACME": "Acme Controls"}}`), si bien que les entrées de deux
+  utilisateurs sont gardées ; le serveur garde au plus 1000 entrées modifiées, aux noms d'au
+  plus 200 octets. Les droits ne suivent jamais la liste : ils s'en tiennent aux noms intégrés.
 - Téléversements EDZ : quiconque peut modifier les articles téléverse des archives de
   l'EPLAN Data Portal de 10 Go au plus chacune dans *Administration › Importer des articles ›
   Téléverser des fichiers EDZ* (`POST /api/v1/uploads?name=`, `GET` liste les
@@ -148,7 +157,14 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   du serveur ; sans lui rien ne peut être téléversé) et les droits de l'utilisateur qui l'a
   téléversé. `--master-data <dossier>` donne à l'import un dossier d'exports de
   bibliothèques de symboles EPLAN (.esl) pour les symboles que les macros ne font que
-  nommer ; le serveur ne fournit pas de telles données. `--max-upload-gb` change la
+  nommer ; le serveur ne fournit pas de telles données.
+  La même page liste ces bibliothèques sous
+  *Bibliothèques de symboles EPLAN* (`GET /api/v1/master-data`) : quiconque peut modifier
+  les catalogues de tout le serveur téléverse d'autres exports (`POST ?name=`, gardés dans
+  le dossier `<data>.master-data`), active ou désactive chacune pour les imports
+  (`PUT ?id=&enabled=`) et supprime celles téléversées (`DELETE ?id=`) ; une bibliothèque
+  téléversée passe avant celle du même nom du dossier.
+  `--max-upload-gb` change la
   limite ; un proxy inverse devant le serveur doit laisser passer des requêtes de cette
   taille.
 - Utilisateurs : les lecteurs gardent des favoris, les fabricants modifient les articles et

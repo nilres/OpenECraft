@@ -4,26 +4,35 @@ use crate::pull_requests::Gh;
 use std::path::PathBuf;
 
 /// Each call gets a folder of its own. A `POST` puts the answers of `after` in place of those before.
+/// It starts as few programs as it can: Windows refuses to start one now and then, which is tried again.
 const SCRIPT: &str = r#"#!/bin/sh
-folder=$(dirname "$0")
+folder=${0%/*}
+[ -d "$folder" ] || exit 1
 n=0
-while ! mkdir "$folder/call-$n" 2>/dev/null; do n=$((n+1)); done
+until [ ! -d "$folder/call-$n" ] && mkdir "$folder/call-$n" 2>/dev/null; do [ ! -d "$folder/call-$n" ] || n=$((n+1)); done
 for arg; do printf '%s\n' "$arg"; done > "$folder/call-$n/args"
 [ "$1" != --version ] || exit 0
-cat > "$folder/call-$n/input"
-key=$(printf '%s %s' "$5" "$6" | tr -c 'A-Za-z0-9' '_')
+until cat > "$folder/call-$n/input"; do :; done
+key= rest="$5 $6"
+while [ -n "$rest" ]; do
+  next=${rest#?}
+  case ${rest%"$next"} in
+    [A-Za-z0-9]) key=$key${rest%"$next"} ;;
+    *) key=${key}_ ;;
+  esac
+  rest=$next
+done
 if [ ! -f "$folder/$key" ]; then
   echo 'gh: Not Found (HTTP 404)' >&2
   exit 1
 fi
-cat "$folder/$key"
+until cat "$folder/$key"; do :; done
 code=0
 if [ -f "$folder/$key.fails" ]; then
-  code=$(head -n 1 "$folder/$key.fails")
-  tail -n +2 "$folder/$key.fails" >&2
+  { read -r code; while IFS= read -r line; do printf '%s\n' "$line"; done; } < "$folder/$key.fails" >&2
 fi
 if [ "$5" = POST ] && [ -d "$folder/after" ]; then
-  cp "$folder/after/"* "$folder/"
+  until cp "$folder/after/"* "$folder/"; do :; done
 fi
 exit "$code"
 "#;

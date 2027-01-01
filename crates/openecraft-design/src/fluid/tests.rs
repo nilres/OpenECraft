@@ -287,3 +287,90 @@ fn a_hose_on_a_core_the_line_no_longer_has_keeps_the_number_of_its_net() {
     prj.cables[0].cores = "1".into();
     assert_eq!(numbers(&prj)[..2], ["-H1".to_string(), plain[1].number.clone()]);
 }
+
+/// The pneumatic circuit with a valve with G1/4 ports and a cylinder with G1/8 ports, and fittings for them.
+fn sized_pneumatics() -> Project {
+    use openecraft_parts::{FnKind, FunctionTemplate, Part};
+    let part = |number: &str, kind: FnKind, pins: &str, sizes: &str| Part { number: number.into(), functions: vec![FunctionTemplate { sizes: sizes.into(), ..FunctionTemplate::new(kind, pins) }], ..Default::default() };
+    let mut prj = pneumatics();
+    prj.parts.push(part("T.VALVE", FnKind::Valve, "1 2 3 4 5", "G 1/4"));
+    prj.parts.push(part("T.CYL", FnKind::Cylinder, "1 2", "G1/8"));
+    prj.parts.push(part("T.PUSH", FnKind::Cylinder, "1 2", "10 mm"));
+    prj.parts.push(part("T.G14-8", FnKind::FluidComponent, "1 2", "G1/4; 8 mm"));
+    prj.parts.push(part("T.G18-8", FnKind::FluidComponent, "1 2", "G1/8; 8 mm"));
+    prj.parts.push(part("T.G18-6", FnKind::FluidComponent, "1 2", "G1/8; 6 mm"));
+    for (tag, number) in [("-QM1", "T.VALVE"), ("-MM1", "T.CYL")] {
+        let mut d = DeviceData::default();
+        d.parts.push(crate::model::PartRef { number: number.into(), count: 1, ..Default::default() });
+        prj.devices.insert(tag.into(), d);
+    }
+    prj
+}
+
+/// The messages about sizes that do not fit, with `(fitting, fitting)` on the hose between valve and cylinder, named
+/// from the valve.
+fn size_messages(prj: &mut Project, at_valve: &str, at_cylinder: &str) -> Vec<String> {
+    let open = Netlist::build(prj, false);
+    let h = hoses(prj, &open).into_iter().find(|h| h.from.contains(":4") || h.to.contains(":4")).unwrap();
+    let (a, b) = if h.from.starts_with("-QM1") { (at_valve, at_cylinder) } else { (at_cylinder, at_valve) };
+    let wire = prj.pages[0].wires.iter_mut().find(|w| w.id == 11).unwrap();
+    wire.hose = Some(HoseConfig { fitting_a: a.into(), fitting_b: b.into(), ..Default::default() });
+    let open = Netlist::build(prj, false);
+    problems(prj, &open, &hoses(prj, &open)).into_iter().map(|p| p.1).filter(|m| m.contains("does not fit")).collect()
+}
+
+#[test]
+fn a_fitting_has_to_fit_its_port_and_its_hose() {
+    let mut prj = sized_pneumatics();
+    let open = Netlist::build(&prj, false);
+    let h = hoses(&prj, &open).into_iter().find(|h| h.from == "-QM1:4" || h.to == "-QM1:4").unwrap();
+    let (valve, cylinder) = if h.from == "-QM1:4" { (h.a, h.b) } else { (h.b, h.a) };
+    assert_eq!((port_size(&prj, valve).as_deref(), port_size(&prj, cylinder).as_deref()), (Some("G 1/4"), Some("G1/8")));
+    assert_eq!(size_messages(&mut prj, "T.G14-8", "T.G18-8"), Vec::<String>::new());
+    // The thread of the valve at the cylinder.
+    let wrong = size_messages(&mut prj, "T.G14-8", "T.G14-8");
+    assert!(wrong.len() == 1 && wrong[0].contains("T.G14-8 (G1/4) does not fit port -MM1:1 (G1/8)"), "{wrong:?}");
+    // A 6 mm fitting on the 8 mm tube of the project.
+    let wrong = size_messages(&mut prj, "T.G14-8", "T.G18-6");
+    assert!(wrong.len() == 1 && wrong[0].contains("T.G18-6 (6 mm) does not fit its size 8 mm"), "{wrong:?}");
+    // What nobody states is no finding: a fitting that is no part, none at a thread.
+    assert_eq!(size_messages(&mut prj, "QS-8", ""), Vec::<String>::new());
+}
+
+#[test]
+fn a_tube_has_to_fit_a_push_in_port() {
+    let mut prj = sized_pneumatics();
+    prj.devices.get_mut("-MM1").unwrap().parts[0].number = "T.PUSH".into();
+    let wrong = size_messages(&mut prj, "T.G14-8", "");
+    // Both tubes of the cylinder.
+    assert!(wrong.len() == 2 && (1..=2).all(|pin| wrong.iter().any(|m| m.contains(&format!("size 8 mm does not fit port -MM1:{pin} (10 mm)")))), "{wrong:?}");
+    prj.fluid.size = "10".into();
+    let wrong = size_messages(&mut prj, "T.G14-8", "");
+    assert!(wrong.len() == 1 && wrong[0].contains("T.G14-8 (8 mm) does not fit its size 10"), "{wrong:?}");
+}
+
+/// A source over a ball valve and a T fitting to two cylinders.
+#[test]
+fn a_fitting_ends_the_hoses_of_its_arms_like_a_device() {
+    let mut prj = Project { next_id: 100, ..Default::default() };
+    let pg = &mut prj.pages[0];
+    pg.symbols.push(sym(1, "fl_tee", p(100.0, 100.0), "-XM1"));
+    pg.symbols.push(sym(2, "fl_source", p(100.0, 120.0), "-GQ1"));
+    pg.symbols.push(sym(3, "fl_gauge", p(100.0, 60.0), "-PG1"));
+    pg.symbols.push(sym(4, "fl_elbow", p(140.0, 100.0), "-XM2"));
+    let at = |prj: &Project, i: usize, pin: usize| {
+        let s = &prj.pages[0].symbols[i];
+        prj.symbol(&s.sym).unwrap().pin_world(pin, s.pos, s.rot, s.mirror)
+    };
+    let ends = [(at(&prj, 0, 1), at(&prj, 1, 0)), (at(&prj, 0, 0), at(&prj, 2, 0)), (at(&prj, 0, 2), at(&prj, 3, 0))];
+    for (i, (a, b)) in ends.into_iter().enumerate() {
+        prj.pages[0].wires.push(wire(10 + i as u64, a, b));
+    }
+    let nl = Netlist::build(&prj, false);
+    let hoses = hoses(&prj, &nl);
+    assert_eq!(hoses.len(), 3, "{hoses:?}");
+    assert!(hoses.iter().all(|h| h.from.starts_with("-XM1:") || h.to.starts_with("-XM1:")), "{hoses:?}");
+    let nets = fluid_nets(&prj, &nl);
+    assert!(nets.iter().all(|n| n.branches() == 0), "the fitting is the branch");
+    assert!(nets.iter().flat_map(|n| &n.ports).filter(|q| q.designation.starts_with("-XM")).all(|q| q.kind == PortKind::Passage));
+}

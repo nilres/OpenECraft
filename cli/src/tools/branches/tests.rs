@@ -121,7 +121,7 @@ fn a_branch_writes_no_file_of_the_project() {
     let (mut s, page) = folder("branch-files");
     run(&mut s, "branch_create", json!({ "name": "a" })).unwrap();
     let manifest = s.path.clone().unwrap();
-    let stored = || crate::session::read_project(&manifest).unwrap().0;
+    let stored = || openecraft_core::projects::peek_path(&manifest).unwrap().0;
     let before = stored();
     run(&mut s, "branch_switch", json!({ "name": "a" })).unwrap();
     run(&mut s, "set_page", json!({ "page": page, "description": "Branch" })).unwrap();
@@ -209,7 +209,7 @@ fn an_agent_kept_on_a_branch_writes_no_project_past_it() {
     let before = s.project().unwrap().clone();
     let e = run(&mut s, "new_project", json!({ "path": manifest, "overwrite": true })).unwrap_err();
     assert!(e.contains("OPENECRAFT_MCP_BRANCH"), "{e}");
-    assert!(crate::session::read_project(std::path::Path::new(&manifest)).unwrap().0 == before);
+    assert!(openecraft_core::projects::peek_path(std::path::Path::new(&manifest)).unwrap().0 == before);
 }
 
 #[test]
