@@ -247,6 +247,7 @@ Add I/O point texts	Texte eines E/A-Punkts hinzufügen	Ajouter les textes d'un p
 Add New	Neu hinzufügen	Ajouter	Añadir nuevo
 Add a command	Befehl hinzufügen	Ajouter une commande	Añadir un comando
 Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
+Add a rule	Regel hinzufügen	Ajouter une règle	Añadir una regla
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a standard	Norm hinzufügen	Ajouter une norme	Añadir una norma
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
@@ -473,6 +474,7 @@ As placed	Wie platziert	Comme placé	Como se colocó
 As set all year	Ganzjährig wie eingestellt	Comme réglés toute l'année	Como ajustadas todo el año
 As set for the device	Wie am Gerät eingestellt	Comme défini pour l'appareil	Según el dispositivo
 As set for the project	Wie im Projekt eingestellt	Comme défini pour le projet	Según el proyecto
+As the first rule for this net in Connections › Wire crossings… says; without one the shortest wires between the devices as they are placed	Wie die erste Regel für dieses Netz in Verbindungen › Leitungskreuzungen… sagt; ohne eine die kürzesten Leitungen zwischen den Betriebsmitteln, wie sie platziert sind	Comme le dit la première règle pour ce réseau dans Liaisons › Croisements de fils… ; sans règle, les fils les plus courts entre les appareils tels qu'ils sont placés	Como dice la primera regla para esta red en Conexiones › Cruces de cables…; sin ninguna, los hilos más cortos entre los aparatos tal como están colocados
 As the grid operator expects	Wie der Netzbetreiber erwartet	Comme le gestionnaire de réseau l'attend	Como espera la distribuidora
 As the grid operator prefers	Wie der Netzbetreiber bevorzugt	Comme le gestionnaire de réseau le préfère	Como prefiere la distribuidora
 As the line	Wie die Linie	Comme la ligne	Como la línea
@@ -631,8 +633,10 @@ Bus system	Bussystem	Système de bus	Sistema de bus
 Bus systems	Bussysteme	Systèmes de bus	Sistemas de bus
 Bus topology	Bustopologie	Topologie de bus	Topología de bus
 Busbar systems in the duct and rail totals	Sammelschienensysteme in den Summen der Kanäle und Schienen	Systèmes de barres dans les totaux des goulottes et rails	Sistemas de pletinas en los totales de canaletas y carriles
+By enclosure	Je Gehäuse	Par armoire	Por armario
 By placement: the end placed first	Nach Platzierung: das zuerst platzierte Ende	Par placement : l'extrémité placée en premier	Por colocación: el extremo colocado primero
 By tag order: the end whose device tag comes first	Nach BMK-Reihenfolge: das Ende, dessen BMK zuerst kommt	Par ordre des repères : l'extrémité dont le repère vient en premier	Por orden de identificación: el extremo cuya identificación va primero
+By the rules	Nach den Regeln	Selon les règles	Según las reglas
 By the size (NFPA 70, 110.14(C))	Nach der Leitergröße (NFPA 70, 110.14(C))	Selon la section (NFPA 70, 110.14(C))	Según el tamaño (NFPA 70, 110.14(C))
 By the standard of the project	Nach der Norm des Projekts	Selon la norme du projet	Según la norma del proyecto
 Byte order mark	Byte-Order-Mark	Marque d'ordre des octets	Marca de orden de bytes
@@ -1802,6 +1806,7 @@ Finish the merge with these	Merge damit abschließen	Terminer la fusion avec ceu
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Abgeschlossene Änderungen eines vom Projektserver geöffneten Projekts werden von selbst dort gespeichert; laufende Eingaben werden gespeichert, sobald sie abgeschlossen sind. Sperren bleiben erhalten. Speichern (Strg+S) speichert weiterhin sofort.	Les modifications terminées d'un projet ouvert depuis le serveur de projets y sont enregistrées d'elles-mêmes ; une saisie en cours est enregistrée une fois terminée. Les verrous sont conservés. Enregistrer (Ctrl+S) enregistre toujours immédiatement.	Los cambios terminados de un proyecto abierto desde el servidor de proyectos se guardan en él por sí solos; una entrada en curso se guarda cuando termina. Los bloqueos se conservan. Guardar (Ctrl+S) sigue guardando de inmediato.
 Finishing the merge	Der Merge wird abgeschlossen	Fin de la fusion en cours	Terminando la fusión
 Finishing the sign-in changes on this device…	Änderungen an der Anmeldung auf diesem Gerät werden abgeschlossen…	Finalisation des modifications de connexion sur cet appareil…	Finalizando los cambios de inicio de sesión en este dispositivo…
+First device	Erstes Betriebsmittel	Premier appareil	Primer aparato
 First of the list	Erste der Liste	Première de la liste	Primera de la lista
 First row	Erste Zeile	Première ligne	Primera fila
 First rung	Erste Sprosse	Premier barreau	Primer peldaño
@@ -2727,6 +2732,7 @@ Name; Data Type; Logical Address; Comment – for PLC programming tools	Name; Da
 Named copy of this form, for report blocks	Benannte Kopie dieses Formulars, für Auswertungsblöcke	Copie nommée de ce formulaire, pour les blocs de rapports	Copia con nombre de este formulario, para bloques de informes
 Named {} in the project	Im Projekt {} genannt	Nommé {} dans le projet	Llamado {} en el proyecto
 Names as its author	Nennt als Autor	Nomme comme auteur	Nombra como autor
+Names separated by commas, * stands for any characters; empty: all	Namen durch Kommas getrennt, * steht für beliebige Zeichen; leer: alle	Noms séparés par des virgules, * remplace n'importe quels caractères ; vide : tous	Nombres separados por comas, * representa cualquier carácter; vacío: todos
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namen: letter (Kennbuchstaben), n (Zähler), page, column und row (Ort, an dem das Betriebsmittel platziert wird), verbunden mit &; pad_digits(page, 2) schreibt Seite 9 als 09. Ohne n erhält ein zweites Betriebsmittel am selben Ort .2.	Noms : letter (lettres repères), n (compteur), page, column et row (emplacement où l'appareil est placé), reliés par & ; pad_digits(page, 2) écrit la page 9 comme 09. Sans n, un deuxième appareil au même emplacement reçoit .2.	Nombres: letter (letras de código), n (contador), page, column y row (lugar donde se coloca el dispositivo), unidos con &; pad_digits(page, 2) escribe la página 9 como 09. Sin n, un segundo dispositivo en el mismo lugar recibe .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (Kennbuchstaben), n (Zähler), page, column und row (Ort der Hauptfunktion), verbunden mit &	Noms : letter (lettres repères), n (compteur), page, column et row (emplacement de la fonction principale), reliés par &	Nombres: letter (letras de código), n (contador), page, column y row (donde está la función principal), unidos con &
 Navigators	Navigatoren	Navigateurs	Navegadores
@@ -3213,6 +3219,7 @@ Orbit direction	Drehrichtung	Sens de rotation	Dirección de giro
 Orbit the 3D view	3D-Ansicht drehen	Faire pivoter la vue 3D	Orbitar la vista 3D
 Order	Reihenfolge	Ordre	Orden
 Order follows the line start. Existing assignments stay in place.	Die Reihenfolge beginnt am Linienanfang. Vorhandene Zuordnungen bleiben bestehen.	L'ordre suit le début de la ligne. Les affectations existantes sont conservées.	El orden sigue el inicio de la línea. Las asignaciones existentes se conservan.
+Ordered by rule {}	Nach Regel {} geordnet	Ordonné selon la règle {}	Ordenada según la regla {}
 Ordinary cable	Normales Kabel	Câble ordinaire	Cable normal
 Origin of the building's floor plan in the plant; its rooms move with it	Ursprung des Gebäudegrundrisses in der Anlage; seine Räume bewegen sich mit	Origine du plan du bâtiment dans l'installation ; ses pièces le suivent	Origen de la planta del edificio en la instalación; sus salas se mueven con él
 Origin of the plant	Ursprung der Anlage	Origine de l'installation	Origen de la instalación
@@ -4636,6 +4643,7 @@ Tablet mode	Tablet-Modus	Mode tablette	Modo tableta
 Tag field	Kennzeichenfeld	Champ de repère	Campo de designación
 Tag height	Höhe der Kennzeichen	Hauteur des repères	Altura de los identificadores
 Tag new devices by format	Neue Betriebsmittel nach Format kennzeichnen	Repérer les nouveaux appareils selon un format	Designar los nuevos dispositivos según un formato
+Tag of the device that comes first, e.g. -X1 or -XPE*; empty: the one with the shortest wires	Kennzeichen des Betriebsmittels, das zuerst kommt, z. B. -X1 oder -XPE*; leer: das mit den kürzesten Leitungen	Repère de l'appareil qui vient en premier, p. ex. -X1 ou -XPE* ; vide : celui aux fils les plus courts	Identificador del aparato que va primero, p. ej. -X1 o -XPE*; vacío: el de los hilos más cortos
 Tag placed by hand	Kennzeichen von Hand platziert	Repère placé manuellement	Identificación colocada a mano
 Tags	Kennzeichen	Repères	Identificadores
 Tags shown as	BMK anzeigen als	Repères affichés	Identificadores mostrados como
@@ -4853,6 +4861,7 @@ The device tag, the designation, the function text, the connection point designa
 The device tags of the view selected, else of all views of the page	Die Betriebsmittelkennzeichen der gewählten Ansicht, sonst aller Ansichten der Seite	Les repères d'appareil de la vue sélectionnée, sinon de toutes les vues de la page	Los identificadores de la vista seleccionada o, si no hay, de todas las vistas de la página
 The device this function belongs to. Another tag moves the function to that device (Enter applies, Esc restores); Rename device below renames the whole device.	Das Betriebsmittel, zu dem diese Funktion gehört. Ein anderes BMK verschiebt die Funktion zu diesem Betriebsmittel (Enter übernimmt, Esc stellt wieder her); Betriebsmittel umbenennen weiter unten benennt das ganze Betriebsmittel um.	L'appareil auquel appartient cette fonction. Un autre repère déplace la fonction vers cet appareil (Entrée applique, Échap rétablit) ; Renommer l'appareil plus bas renomme l'appareil entier.	El dispositivo al que pertenece esta función. Otra identificación mueve la función a ese dispositivo (Intro aplica, Esc restablece); Renombrar dispositivo más abajo renombra el dispositivo completo.
 The devices do not fit onto the rail	Die Geräte passen nicht auf die Schiene	Les appareils ne tiennent pas sur le rail	Los aparatos no caben en el carril
+The devices of an enclosure one after the other, so that few wires leave it	Die Betriebsmittel eines Gehäuses nacheinander, damit wenige Leitungen es verlassen	Les appareils d'une armoire l'un après l'autre, pour que peu de fils en sortent	Los aparatos de un armario uno tras otro, para que salgan pocos hilos de él
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Die Betriebsmittel der Simulation mit Zustand, Spannung und Strom sowie die Szenarien des Projekts	Les appareils de la simulation avec leur état, leur tension et leur courant, et les scénarios du projet	Los dispositivos de la simulación con su estado, tensión y corriente, y los escenarios del proyecto
 The dictionary is empty: collect the texts from the project.	Das Wörterbuch ist leer: Sammeln Sie die Texte aus dem Projekt.	Le dictionnaire est vide : collectez les textes du projet.	El diccionario está vacío: recopile los textos del proyecto.
 The differences changed meanwhile	Die Unterschiede wurden inzwischen geändert	Les différences ont changé entre-temps	Las diferencias cambiaron entretanto
@@ -4884,6 +4893,7 @@ The files' values were kept	Die Werte der Dateien wurden beibehalten	Les valeurs
 The finding is not among the messages shown: check the project again	Die Meldung ist nicht unter den gezeigten: Prüfen Sie das Projekt erneut	Le message n'est pas parmi ceux affichés : vérifiez le projet de nouveau	El mensaje no está entre los mostrados: compruebe el proyecto de nuevo
 The first hour	Die erste Stunde	La première heure	La primera hora
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Die erste Hauptfunktion und Gerätebox, keine Liste aller; die Hilfskontakte einer Hauptfunktion werden immer aufgeführt	La première fonction principale et boîte d'appareil, pas une liste de toutes ; les contacts auxiliaires d'une fonction principale sont toujours listés	La primera función principal y caja de dispositivo, no una lista de todas; los contactos auxiliares de una función principal se listan siempre
+The first rule for a net says how its order is worked out; without one it gets the shortest wires in the panel layout. Drawn targets and an order set by hand win.	Die erste Regel für ein Netz sagt, wie seine Reihenfolge ermittelt wird; ohne eine bekommt es die kürzesten Leitungen im Schaltschrankaufbau. Gezeichnete Ziele und eine von Hand gesetzte Reihenfolge gehen vor.	La première règle pour un réseau dit comment son ordre est déterminé ; sans règle, il reçoit les fils les plus courts dans l'implantation. Les cibles dessinées et un ordre fixé à la main l'emportent.	La primera regla para una red dice cómo se determina su orden; sin ninguna recibe los hilos más cortos en la disposición del armario. Los destinos dibujados y un orden fijado a mano prevalecen.
 The folder and its files stay where they are	Der Ordner und seine Dateien bleiben, wo sie sind	Le dossier et ses fichiers restent où ils sont	La carpeta y sus archivos se quedan donde están
 The folder holds no project folder (.oecproj file).	Der Ordner enthält keinen Projektordner (.oecproj-Datei).	Le dossier ne contient aucun dossier de projet (fichier .oecproj).	La carpeta no contiene ninguna carpeta de proyecto (archivo .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Der Ordner enthält mehrere Projektordner: Wählen Sie den Ordner eines davon.	Le dossier contient plusieurs dossiers de projet : choisissez le dossier de l'un d'eux.	La carpeta contiene varias carpetas de proyecto: elija la carpeta de una de ellas.

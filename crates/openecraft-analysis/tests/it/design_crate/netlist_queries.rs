@@ -1669,12 +1669,12 @@ fn a_wiring_order_reaches_the_connections_of_its_net() {
     let mut order: Vec<_> = openecraft_core::netlist::order::joined(&prj, net).iter().map(|p| openecraft_core::model::connection::PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
     order.reverse();
     let hub = order[0].0;
-    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, order, true).unwrap();
+    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, order, true, false).unwrap();
     assert_same(&prj, &mut q, "ordered");
     let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
     let all = openecraft_core::netlist::connections(&prj, &nl, &open);
     let own = all.iter().filter(|c| c.wires.contains(&(page, wire)));
     assert!(own.clone().count() > 1 && own.clone().all(|c| [c.a, c.b].iter().any(|p| prj.pages[p.page].symbols[p.sym].id == hub)), "all from the first");
-    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, Vec::new(), false).unwrap();
+    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, Vec::new(), false, false).unwrap();
     assert_same(&prj, &mut q, "as drawn");
 }

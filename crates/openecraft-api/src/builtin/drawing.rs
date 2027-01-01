@@ -4038,7 +4038,7 @@ fn set_wiring_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     refuse_locked(prj, net.wires.iter().map(|w| w.0))?;
     let page = net.wires.iter().find(|w| w.1 == wire).map_or(0, |w| w.0);
-    let id = conndef::set_order(prj, &open, page, wire, points, a.flag("star"))?;
+    let id = conndef::set_order(prj, &open, page, wire, points, a.flag("star"), false)?;
     let nl = Netlist::build(prj, true);
     let conns = connections(prj, &nl, &open);
     let wires: Vec<Value> = conns.iter().filter(|c| c.wires.iter().any(|w| net.wires.contains(w))).map(|c| json!({ "from": pin_designation(prj, c.a), "to": pin_designation(prj, c.b) })).collect();

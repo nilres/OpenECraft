@@ -4,6 +4,8 @@
 
 use super::{chained_pins, junctions, pin_designation, shields_apart, sourced_pairs, Connection, Net, Netlist, PinRef};
 use crate::model::connection::{Index, PinKey};
+use crate::model::potentials::PotentialKind;
+use crate::model::wiring_rules::WiringRule;
 use crate::model::{ConnDef, Project};
 
 fn key(prj: &Project, p: PinRef) -> PinKey {
@@ -80,4 +82,19 @@ pub fn named(prj: &Project, net: &Net, text: &str) -> Option<PinKey> {
     let pins = joined(prj, net);
     let by_name = pins.iter().copied().find(|p| pin_designation(prj, *p) == text);
     by_name.or_else(|| pins.iter().copied().find(|p| text.parse::<PinKey>().is_ok_and(|k| k == key(prj, *p)))).map(|p| key(prj, p))
+}
+
+/// The first rule of the project for `net` with its place in the list; `potential`: that of its connections.
+pub fn rule_of<'a>(prj: &'a Project, net: &Net, potential: &str) -> Option<(usize, &'a WiringRule)> {
+    let rules = &prj.wire_settings.wiring_rules.0;
+    if rules.is_empty() {
+        return None;
+    }
+    let name = if potential.is_empty() { net.name.as_str() } else { potential };
+    let kind = match prj.potential(name) {
+        Some(d) => d.kind,
+        None if crate::potentials::is_protective(prj, name) => PotentialKind::Pe,
+        None => PotentialKind::Other,
+    };
+    rules.iter().enumerate().find(|(_, r)| r.is_for(name, kind))
 }

@@ -1480,8 +1480,8 @@ impl PropertiesState<'_> {
         });
         let shown = self.session.prj.pages[pi].wires[wi].clone();
         self.object_cards(ui, pi, vec![openecraft_core::engine::Object::Wire(Box::new(shown))], &[], None);
-        if let Some(args) = super::drawing_ui::wiring_order(ui, self.session, id) {
-            out.steps.push(Step::Command { name: "set_wiring_order", args });
+        if let Some((name, args)) = super::drawing_ui::wiring_order(ui, self.session, id) {
+            out.steps.push(Step::Command { name, args });
         }
         if let Some(cable) = rename_cable {
             self.asked.rename_cable = Some(cable);

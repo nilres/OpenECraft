@@ -52,8 +52,15 @@ panel layout; *As drawn* takes it off. Drawn targets win: a net with a T-junctio
 devices when they are renamed, moved or copied; the check of contradicting definition points reports one that names a connection point no longer on the
 net. Command: `set_wiring_order`.
 *Shortest in the panel layout* puts the connection points into the one chain with the shortest wires between the devices as they are placed, led through the
-cable ducts. `order_wiring` does it for every net (`dry_run`: only lists what it would save); a net with a wiring order is left alone unless
-one of its wires is named, and one with drawn targets, jumpers, cables or devices not placed always.
+cable ducts. `order_wiring` does it for every net (`dry_run`: only lists what it would save); a net with a wiring order set by hand is left alone unless
+one of its wires is named, and one with drawn targets, jumpers, cables or devices not placed always. An order it worked out before it works out again.
+
+**Rules for the wiring order**: *Wiring order of nets* in *Connections › Wire crossings…* (`wiring_rules`) says how a net without drawn targets is wired.
+The first rule for the type and the name of its potential counts: *One after the other* with the shortest wires, *All from the first*, or *As drawn*, which
+leaves the net alone, for example a safety circuit whose order is part of the design. *First device* names the device it starts from, such as the bar of the
+protective earth `-XPE*`; *By enclosure* keeps the devices of an enclosure together, so that few wires leave it. *By the rules* in *Wiring order* applies
+them to one net, `order_wiring` to all. The check *Wiring order of nets* reports a net whose order cannot be worked out, for example because a device is not
+placed. An order once worked out stays when devices are moved, until it is worked out again; on a released page it does not change.
 
 **Several points on one connection** are joined with *Merge the points of the connection* in the properties of one of them, or for the whole project with
 `merge_definition_points` (`dry_run`: only lists them): the point that counts first takes the values only the others give and their descriptions, and the others

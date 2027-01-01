@@ -380,7 +380,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
                 }
                 // The order that counts, not one it overrules.
                 if order == Some(c.id) {
-                    (point.order, point.star) = (c.order.clone(), c.star);
+                    (point.order, point.star, point.worked_out) = (c.order.clone(), c.star, c.worked_out);
                 }
             }
             let left: Vec<&ConnDef> = all.iter().map(|c| if c.id == point.id { &point } else { c }).filter(|c| !gone.iter().any(|g| g.id == c.id)).collect();
@@ -430,9 +430,10 @@ pub fn lost_orders(prj: &Project, open: &Netlist) -> Vec<Issue> {
 }
 
 /// Sets how the net of the wire `line` (on the page `page`) is wired ([`crate::netlist::order`]): the connection points `order`,
-/// at least three on the net, one after the other or with `star` all from the first; empty: as drawn again. It is kept at a
-/// definition point placed by hand on the net, a new one in the middle of the wire where there is none.
-pub fn set_order(prj: &mut Project, open: &Netlist, page: usize, line: u64, order: Vec<PinKey>, star: bool) -> Result<Option<u64>, String> {
+/// at least three on the net, one after the other or with `star` all from the first; empty: as drawn again. It is kept
+/// at a definition point placed by hand on the net, a new one in the middle of the wire where there is none. `worked_out`: by
+/// the software, which may do it again.
+pub fn set_order(prj: &mut Project, open: &Netlist, page: usize, line: u64, order: Vec<PinKey>, star: bool, worked_out: bool) -> Result<Option<u64>, String> {
     let net = open.net_of_wire(line).cloned().ok_or_else(|| tr_fmt!("No wire with id {}", line))?;
     if !order.is_empty() && crate::netlist::order::joined(prj, &net).len() < 3 {
         return Err(tr("Only a net of three or more connection points has a wiring order").to_string());
@@ -448,7 +449,7 @@ pub fn set_order(prj: &mut Project, open: &Netlist, page: usize, line: u64, orde
     let on: HashSet<(usize, u64)> = net.wires.iter().copied().collect();
     let held: Vec<(usize, u64)> = on.iter().copied().filter(|&(pi, w)| prj.pages[pi].conn_defs.iter().any(|c| c.line == w && !c.order.is_empty())).collect();
     for (pi, w) in held {
-        prj.pages[pi].conn_defs.iter_mut().filter(|c| c.line == w).for_each(|c| (c.order, c.star) = (Vec::new(), false));
+        prj.pages[pi].conn_defs.iter_mut().filter(|c| c.line == w).for_each(|c| (c.order, c.star, c.worked_out) = (Vec::new(), false, false));
     }
     if order.is_empty() {
         return Ok(None);
@@ -466,7 +467,7 @@ pub fn set_order(prj: &mut Project, open: &Netlist, page: usize, line: u64, orde
     let at = prj.pages.iter().enumerate().find_map(|(pi, p)| p.conn_defs.iter().position(|c| c.id == id).map(|i| (pi, i)));
     if let Some((pi, i)) = at {
         let c = &mut prj.pages[pi].conn_defs[i];
-        (c.order, c.star) = (order, star);
+        (c.order, c.star, c.worked_out) = (order, star, worked_out);
     }
     Ok(Some(id))
 }

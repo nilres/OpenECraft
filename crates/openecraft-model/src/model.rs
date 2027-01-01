@@ -39,6 +39,7 @@ pub mod numbering_schemes;
 pub mod scripts;
 pub mod graphics;
 pub mod potentials;
+pub mod wiring_rules;
 pub mod checks;
 pub mod mounting;
 pub mod preplanning;
@@ -174,7 +175,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports and the wiring
-/// order of a net ([`ConnDef::order`]), which it would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
+/// order of a net ([`ConnDef::order`]) with the rules for it ([`wiring_rules`]), which it would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
@@ -3957,6 +3958,9 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
+    #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
+    pub wiring_rules: wiring_rules::WiringRules,
 }
 
 /// How the source of a connection is chosen.
@@ -4623,6 +4627,9 @@ pub struct ConnDef {
     /// With `order`: every other connection point is joined to the first one, not one to the next.
     #[serde(skip_serializing_if = "is_zero")]
     pub star: bool,
+    /// With `order`: the software worked it out ([`wiring_rules`]) and may do so again; one set by hand it leaves alone.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub worked_out: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,

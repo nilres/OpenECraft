@@ -123,7 +123,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-const KINDS: [(&str, PotentialKind); 7] = [
+pub(super) const KINDS: [(&str, PotentialKind); 7] = [
     ("l", PotentialKind::L),
     ("n", PotentialKind::N),
     ("pe", PotentialKind::Pe),
@@ -132,6 +132,11 @@ const KINDS: [(&str, PotentialKind); 7] = [
     ("signal", PotentialKind::Signal),
     ("other", PotentialKind::Other),
 ];
+
+/// The type of potential of the name `k`.
+pub(super) fn kind_of(k: &str) -> Result<PotentialKind, String> {
+    KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))
+}
 
 fn kind_name(k: PotentialKind) -> &'static str {
     KINDS.iter().find(|x| x.1 == k).map(|x| x.0).unwrap_or("other")
@@ -192,7 +197,7 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
         let kind = match a.str("kind") {
-            Some(k) => Some(KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))?),
+            Some(k) => Some(kind_of(k)?),
             None => None,
         };
         if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != name) {
