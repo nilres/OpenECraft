@@ -46,7 +46,7 @@ fn hose_configuration_and_fluid_netlist() {
     let net = nets[0]["net"].as_str().unwrap().to_string();
     let h = run(&mut s, "configure_hose", json!({ "hose": net, "line": "tube", "part": "PUN-8", "fitting_a": "QS-8", "pressure": 10, "length": 1.5 })).unwrap();
     assert_eq!((h[0]["line"].as_str(), h[0]["part"].as_str(), h[0]["length_m"].as_f64()), (Some("tube"), Some("PUN-8"), Some(1.5)), "{h}");
-    let line = |v: &Value| v["hoses"][0]["line"].as_str().unwrap().to_string();
+    let line = |v: &serde_json::Value| v["hoses"][0]["line"].as_str().unwrap().to_string();
     let d = run(&mut s, "set_medium_defaults", json!({ "medium": "compressed_air", "line": "pipe" })).unwrap();
     assert_eq!((line(&d).as_str(), d["defaults"]["media"]["compressed_air"]["line"].as_str()), ("tube", Some("pipe")), "its own line type wins");
     run(&mut s, "configure_hose", json!({ "hose": net, "line": "" })).unwrap();

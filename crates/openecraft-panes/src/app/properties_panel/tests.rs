@@ -66,7 +66,7 @@ fn a_hose_is_edited_without_the_window() {
     let mut kit = PropertiesKit::new((press.build)(), 0);
     let hose = |w: &&Wire| kit.session.analysis.open.net_of_wire(w.id).is_some_and(|n| n.fluid && !n.mixed);
     let id = kit.session.prj.pages.iter().flat_map(|pg| &pg.wires).find(hose).expect("a hose").id;
-    let line = |kit: &PropertiesKit| fluid::config_of(&kit.session.prj, kit.session.analysis.open.net_of_wire(id).unwrap()).line;
+    let line = |kit: &PropertiesKit| fluid::config_of(&kit.session.prj, kit.session.analysis.open.net_of_wire(id).unwrap()).line();
     let now = line(&kit);
     let other = LineType::ALL.into_iter().find(|t| *t != now).unwrap();
     let ctx = egui::Context::default();
