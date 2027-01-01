@@ -289,6 +289,7 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
+Fluid power	Fluïdtechniek
 Format	Indeling
 Forms and frames	Formulieren en kaders
 Frame	Kader
@@ -379,6 +380,7 @@ Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
 Label	Label
+Labeling scheme	Markeringsschema
 Language	Taal
 Languages	Talen
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
@@ -717,6 +719,7 @@ Project management	Projectbeheer
 Project manager	Projectleider
 Project name	Projectnaam
 Project properties	Projecteigenschappen
+Project the macro was made in	Project waarin de macro is gemaakt
 Properties	Eigenschappen
 Property	Eigenschap
 Prospective fault current at the origin (kA)	Prospectieve foutstroom bij de oorsprong (kA)
@@ -792,6 +795,7 @@ Restore	Herstellen
 Result	Resultaat
 Reviewer	Reviewer
 Revision	Revisie
+Revision style	Revisiestijl
 Revision {}	Revisie {}
 Rework	Nabewerking
 Right	Rechts
@@ -875,6 +879,7 @@ Smallest illuminance	Kleinste verlichtingssterkte
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
 Source	Bron
+Source of the macro, e.g. a drawing number	Bron van de macro, bijv. een tekeningnummer
 Spare	Reserve
 Stairs	Trappen
 Stand-offs	Afstandsbouten
@@ -1035,6 +1040,7 @@ Value	Waarde
 Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
+Version of the macro, e.g. 1.2	Versie van de macro, bijv. 1.2
 View	Beeld
 Viewer	Kijker
 Visual inspection	Visuele inspectie
@@ -1062,6 +1068,7 @@ Wired	Bedraad
 Wires	Draden
 Wiring	Bedrading
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Hier wordt werk gedaan dat in het donker gevaarlijk is: het gebied behoudt in noodbedrijf een tiende van zijn verlichtingssterkte, minstens 15 lx
+Workflow bundles	Schemabundels
 Working plane	Werkvlak
 X position in mm (not for a whole page)	X-positie in mm (niet voor een hele pagina)
 Y position in mm, downwards (not for a whole page)	Y-positie in mm, naar beneden (niet voor een hele pagina)

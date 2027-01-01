@@ -780,7 +780,6 @@ Flow switch NO (NFPA)	Strømningsafbryder, slutte (NFPA)
 Fluid	Fluid
 Fluid component	Fluidkomponent
 Fluid port connected to an electrical connection point: {}	Fluidport forbundet med et elektrisk tilslutningspunkt: {}
-Fluid power	Fluidteknik
 Fluid power (ISO 1219)	Fluidteknik (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidteknik og el i ét projekt: pneumatikdiagram med luftbehandlingsenhed, ventilø, 5/2-ventiler, drøvlekontraventiler og cylindre; magnetspoler og positionsafbrydere er knyttet til ventilerne og cylindrene.
 Fluid power and process	Fluidteknik og procesteknik
@@ -1170,6 +1169,8 @@ Machine frame	Maskinramme
 Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer fra standarden {}, længere nede i listen end {}
 Macro {} has no variant {}	Makroen {} har ingen variant {}
+Macro {} has version {} and version {} (page {})	Makroen {} har version {} og version {} (side {})
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makroen er ændret, siden denne boks blev placeret. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
 Macros {} and {} have the same item number {}	Makroerne {} og {} har samme elementnummer {}
@@ -1368,6 +1369,7 @@ No enclosure in the panel layout yet.	Der er endnu ingen kapsling i tavlelayoute
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plads til en kabelforskruning på de flader, kablet kan gå ud gennem: skab plads eller tilføj en kabelindføringsflange
 No furniture and no task area {}	Intet møbel og intet synsopgaveområde {}
 No identifying letter for the device tag.	Intet kendebogstav til enhedsmærkningen.
+No item with id {} on page {}	Intet element med id {} på side {}
 No known column in the header row	Ingen kendt kolonne i overskriftsrækken
 No level {}	Intet niveau {}
 No light	Intet lys
@@ -1439,6 +1441,7 @@ Nothing required	Intet krævet
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Intet blev sendt: et andet program har imens ændret {} i hovedbiblioteket. Prøv igen
 Nothing was sent: {} cannot be written ({})	Intet blev sendt: {} kan ikke skrives ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Intet blev sendt: {} sender bibliotekselementer til dette hovedbibliotek lige nu ({}). Prøv igen om et øjeblik
+Nothing would be left in the macro box of {}: remove the box instead	Der ville ikke være noget tilbage i makroboksen for {}: fjern i stedet boksen
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter
 Number of auxiliary functions	Antal hjælpefunktioner
@@ -1493,6 +1496,7 @@ Operator desk	Betjeningspult
 Operator panel	Betjeningspanel
 Option content {} is kept without a page: its page {} no longer exists	Optionsindhold {} bevares uden side: dets side {} findes ikke længere
 Option content {} is kept without a page: the project holds another state of it	Optionsindhold {} bevares uden side: projektet har en anden tilstand af det
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Optionsgruppe {}: {} er aktive samtidig, men kun én option i en gruppe kan være det. Slå en af dem til igen for at slå de andre fra
 Option {} is inactive: its content is hidden	Option {} er inaktiv: dens indhold er skjult
 Option {}: {}	Option {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} tildelte objekter findes ikke længere
@@ -2237,6 +2241,7 @@ Surge protective device	Overspændingsbeskyttelse
 Surge suppressor	Overspændingsafleder
 Surroundings (lx)	Omgivelser (lx)
 Swing frame {}	Svingramme {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Slå først optionen {} fra: kun indholdet af en slukket option slettes sammen med den
 Switch, 1-pole (installation)	Afbryder, 1-polet (installation)
 Switch-disconnector (single-line)	Lastadskiller (enstreget)
 Switch-disconnector 1-pole	Lastadskiller 1-polet
@@ -2338,6 +2343,7 @@ The comment does not end	Kommentaren afsluttes ikke
 The comparison scheme {} has more than one rule for the kind {}	Sammenligningsskemaet {} har mere end én regel for typen {}
 The comparison scheme {} has no usable matching key for the kind {}	Sammenligningsskemaet {} har ingen brugbar tilordningsnøgle for typen {}
 The computer ID does not belong to project {}	Computer-ID'et hører ikke til projektet {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Betingelserne for optionerne {} og {} er begge opfyldt, men kun én option i gruppen {} kan være aktiv
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The connection point at {} has no name.	Tilslutningspunktet ved {} har intet navn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
@@ -2454,6 +2460,7 @@ The program name is longer than {} characters	Programnavnet er længere end {} t
 The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project cannot send its library items to its own folder	Projektet kan ikke sende sine bibliotekselementer til sin egen mappe
+The project does not have the macro {}: its macro library is needed to change the values	Projektet har ikke makroen {}: dens makrobibliotek er nødvendigt for at ændre værdierne
 The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
