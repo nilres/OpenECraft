@@ -16,7 +16,8 @@ einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezei
 in mehreren Sprachen des Projekts in einer Datei (`languages`, z. B. `de, en`: alle Seiten einmal je
 Sprache, jede Sprache mit eigenen Lesezeichen), auf Wunsch mit einer Seite je Betriebsmittel hinter den Zeichnungen
 (`device_pages`: seine Eigenschaften, seine Artikel und ein Link zu jeder Stelle, an der es gezeichnet ist; seine
-Hauptfunktion in der Zeichnung führt dorthin), auf Wunsch schreibgeschützt
+Hauptfunktion in der Zeichnung führt dorthin; `device_filter` nimmt nur die Betriebsmittel mit passendem Kennzeichen, z. B.
+`*-K*, =A1*`), auf Wunsch schreibgeschützt
 (`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
 Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
 schnelle Webanzeige (`fast_web_view`: ein Leseprogramm zeigt die Seiten einer Datei auf einem Webserver, bevor es sie ganz

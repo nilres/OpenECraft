@@ -34,7 +34,7 @@ fn a_page_lists_the_data_the_parts_and_every_placement_of_a_device() {
     let mut prj = demo_project();
     prj.devices.get_mut("-K1").unwrap().description = "Main contactor".into();
     let an = Analysis::build(&prj);
-    let pages = pages(&prj, &an, &all(&prj));
+    let pages = pages(&prj, &an, &all(&prj), "");
     let tags: Vec<&str> = pages.iter().filter(|p| p.nth == 0).map(|p| p.tag.as_str()).collect();
     assert_eq!(tags, an.index.sorted_tags().into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>());
     let k1 = drawn(&prj, pages.iter().find(|p| p.tag == "-K1").unwrap());
@@ -60,15 +60,20 @@ fn only_devices_of_the_chosen_pages_have_one_and_link_only_to_them() {
     let prj = demo_project();
     let an = Analysis::build(&prj);
     let home = an.index.devices["-K1"].mains[0].page;
-    let some = pages(&prj, &an, &[home]);
-    assert!(some.iter().any(|p| p.tag == "-K1") && some.len() < pages(&prj, &an, &all(&prj)).len());
+    let some = pages(&prj, &an, &[home], "");
+    assert!(some.iter().any(|p| p.tag == "-K1") && some.len() < pages(&prj, &an, &all(&prj), "").len());
     assert!(some.iter().flat_map(|p| drawn(&prj, p).links).all(|(_, page, _)| page == home));
     let links = links(&prj, &an, &some);
     let links = &links[&home];
     let k1 = some.iter().position(|p| p.tag == "-K1").unwrap();
     let main = an.index.devices["-K1"].mains[0].pos;
     assert!(links.iter().any(|(r, k)| *k == k1 && r.min.x <= main.x && main.x <= r.max.x && r.min.y <= main.y && main.y <= r.max.y));
-    assert!(pages(&prj, &an, &[]).is_empty());
+    assert!(pages(&prj, &an, &[], "").is_empty());
+    // The filter takes whole tags, whatever their case.
+    let tags = |filter: &str| devices(&an, &all(&prj), filter).cloned().collect::<Vec<_>>();
+    assert_eq!(tags("-k1"), ["-K1"]);
+    assert_eq!(tags("-S*, -m1"), ["-M1", "-S1", "-S2", "-S3", "-S4"]);
+    assert!(tags("K1").is_empty() && tags("").len() == an.index.devices.len());
 }
 
 #[test]
@@ -76,7 +81,7 @@ fn a_long_list_goes_on_on_a_further_page() {
     let mut prj = demo_project();
     prj.devices.get_mut("-K1").unwrap().description = vec!["A line of the description"; 150].join("\n");
     let an = Analysis::build(&prj);
-    let of: Vec<DevicePage> = pages(&prj, &an, &all(&prj)).into_iter().filter(|p| p.tag == "-K1").collect();
+    let of: Vec<DevicePage> = pages(&prj, &an, &all(&prj), "").into_iter().filter(|p| p.tag == "-K1").collect();
     assert!(of.len() >= 3 && of.iter().enumerate().all(|(i, p)| p.nth == i));
     assert_eq!((of[0].title(), of[1].title()), ("-K1".to_string(), "-K1 (2)".to_string()));
     let texts: Vec<(P, String)> = of.iter().flat_map(|p| drawn(&prj, p).texts).collect();

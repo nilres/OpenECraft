@@ -18,7 +18,8 @@ pages ou par type de page (`bookmarks`) avec un texte de votre choix (`bookmark_
 en plusieurs langues du projet dans un fichier (`languages`, p. ex. `de, en` :
 toutes les pages une fois par langue, chaque langue avec ses propres signets), sur demande avec une page par appareil
 après les dessins (`device_pages` : ses propriétés, ses articles et un lien vers chaque endroit où il est dessiné ; sa
-fonction principale dans le dessin y mène),
+fonction principale dans le dessin y mène ; `device_filter` ne prend que les appareils dont le repère correspond, p. ex.
+`*-K*, =A1*`),
 sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
 verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
 ou pour l'affichage web rapide (`fast_web_view` : un lecteur montre les pages d'un fichier sur un serveur web avant de l'avoir

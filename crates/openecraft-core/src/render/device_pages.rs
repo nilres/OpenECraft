@@ -120,17 +120,20 @@ fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, sel: &[usiz
     out
 }
 
-/// The pages of the devices drawn on the pages `sel`, in the order of their tags.
-pub fn pages(prj: &Project, an: &Analysis, sel: &[usize]) -> Vec<DevicePage> {
+/// The devices drawn on the pages `sel` whose tag matches `filter` ([`crate::report_blocks::matches`]; empty: all), in the order of their tags.
+pub fn devices<'a>(an: &'a Analysis, sel: &'a [usize], filter: &'a str) -> impl Iterator<Item = &'a String> {
+    let drawn = |e: &crate::index::DeviceEntry| places(e).iter().any(|(_, locs)| locs.iter().any(|l| sel.contains(&l.page)));
+    an.index.sorted_tags().into_iter().filter(move |tag| !tag.is_empty() && crate::report_blocks::matches(filter, tag) && drawn(&an.index.devices[*tag]))
+}
+
+/// The pages of the [`devices`] of `sel` and `filter`.
+pub fn pages(prj: &Project, an: &Analysis, sel: &[usize], filter: &str) -> Vec<DevicePage> {
     let mut out = Vec::new();
     // Every device and function is asked for its properties.
     let _kept = properties::keep_device_symbols(prj);
     let room = SHEET.1 - 2.0 * MARGIN - TITLE * 1.4 - 3.0;
-    for tag in an.index.sorted_tags() {
+    for tag in devices(an, sel, filter) {
         let e = &an.index.devices[tag];
-        if tag.is_empty() || !places(e).iter().any(|(_, locs)| locs.iter().any(|l| sel.contains(&l.page))) {
-            continue;
-        }
         let (mut nth, mut used, mut page) = (0, 0.0, Vec::new());
         let mut lines = lines_of(prj, tag, e, sel).into_iter().peekable();
         while let Some(line) = lines.next() {

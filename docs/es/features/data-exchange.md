@@ -17,7 +17,7 @@ abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según e
 en varios idiomas del proyecto en un archivo (`languages`, p. ej. `de, en`: todas las páginas una vez por
 idioma, cada idioma con sus propios marcadores), si se desea con una página por dispositivo tras los dibujos
 (`device_pages`: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado; su función principal en el
-dibujo lleva allí), si se desea de solo lectura
+dibujo lleva allí; `device_filter` toma solo los dispositivos cuyo identificador coincide, p. ej. `*-K*, =A1*`), si se desea de solo lectura
 (`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
 (`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
 vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
