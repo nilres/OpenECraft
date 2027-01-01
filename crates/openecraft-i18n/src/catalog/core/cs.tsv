@@ -2204,6 +2204,7 @@ Strip (mm)	Odizolování (mm)
 Strip element {}	Prvek svorkovnice {}
 Strip elements	Prvky svorkovnice
 Strip {} already has {} spare terminals	Svorkovnice {} už má {} rezervních svorek
+Strip {} does not use main terminals: its parts are those of the whole strip	Svorkovnice {} nepoužívá hlavní svorky: její artikly jsou artikly celé svorkovnice
 Stripping from (mm)	Odizolování od (mm)
 Stripping to (mm)	Odizolování do (mm)
 Stroke	Zdvih
@@ -2312,6 +2313,7 @@ Terminal strip overview	Přehled svorkovnic
 Terminal strip {}	Svorkovnice {}
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Terminal {}	Svorka {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Svorka {} svorkovnice {} má artikl {} své oblasti: změňte artikl oblasti u její hlavní svorky
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
@@ -3180,6 +3182,8 @@ yellow	žlutá
 {}: operations per year needed for the B10d of {}	{}: pro B10d {} je potřeba počet operací za rok
 {}: part {} is not in the project parts	{}: artikl {} není mezi artikly projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikl {} není mezi artikly projektu (Správa artiklů › synchronizovat)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artikl {} hlavní svorky {} nemá šablonu funkce pro svorky {}, nemají žádný artikl
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artikl {} hlavní svorky {} není znám, svorky {} nemají žádný artikl
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: nárazový zkratový proud {} kA na přípojnicovém systému {} nad jeho jmenovitým vrcholovým výdržným proudem {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} není pinem dílu {}
 {}: pin {} placed {} times	{}: kolík {} umístěn {}krát
@@ -3214,7 +3218,9 @@ yellow	žlutá
 {}: terminal {} does not stand next to its block {}	{}: svorka {} nestojí vedle svého bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: svorka {} je na jednom bloku se svorkou {} před ní, hlavní svorkou může být jen první svorka bloku
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: svorka {} stojí na bloku svorky, která není na svorkovnici
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: svorka {} je na bloku svorky {}, ale v jiné oblasti
 {}: terminal {} uses {} levels, its part {} has {}	{}: svorka {} používá {} pater, její artikl {} má {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: svorky {} jsou {} mm nad podlahou, vyžaduje se alespoň {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D model {} má {} mm, skříň {} mm: nepoužije se, 3D pohled ukazuje jednoduché stěny

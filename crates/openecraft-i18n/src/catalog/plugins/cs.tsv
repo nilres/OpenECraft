@@ -509,6 +509,7 @@ Gives a building a lightning protection system or changes it: its class, the num
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Přidělí stránce typ založený na vestavěném typu jejího druhu; grafický typ je pro stránku s funkcemi odmítnut
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Přiřadí artiklu projektu rozložení svítivosti jeho výrobce z textu souboru EULUMDAT (.ldt) nebo IES (.ies), nebo ho odebere; výpočet osvětlení ho použije pro každé svítidlo s tímto artiklem
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Přiřadí oknu ve stěně nebo střešnímu oknu – nebo každému oknu místnosti – stínění pro denní světlo v určitém okamžiku, nebo změní stávající: tkaninu s podílem světla, který propouští, a podílem otvorů, nebo lamely s jejich šířkou, vzdáleností, sklonem a činitelem odrazu a s údajem, jak daleko je spuštěno. Nové stínění je zcela dole. Část okna, kterou stínění zakrývá, propouští slunce a oblohu jen tak, jak je propouští stínění, a zbytek toho, co stínění propustí, rozptyluje do místnosti; činitel denní osvětlenosti se počítá bez stínění
+Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Dá oblasti, která začíná u svorky, artikl svorky, který se počítá jednou a jehož šablony funkcí obsazují svorky oblasti v pořadí svorkovnice, nikdy svorka další oblasti; ze svorky se stane hlavní svorka. get_strip vypíše oblasti s dosud volnými šablonami a svorky bez šablony
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Dá číslům položek symbolů nebo definic funkcí projektu schéma číslování projektu, položku knihovny, místo dodaného; s remove platí opět dodané. Nemění žádné číslo: odpověď uvádí položky, jejichž číslo schématu neodpovídá
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Přiřadí pozemku meteorologický rok pro denní světlo místností za rok (calculate_daylight_year): text souboru počasí (EPW) se zářením slunce a oblohy v každé z 8760 hodin roku, nebo, pokud není po ruce soubor daného místa, rok složený z jasných, polojasných a zatažených dnů pro určitou zeměpisnou šířku a délku, který není počasím žádného místa. Osvětlenost, kterou dosáhne polovina denních hodin roku, se stane osvětleností pozemku (set_daylight). Vrátí denní světlo pozemku s místem roku, jeho hodinami slunečního svitu a tím, co posílá na rovinu na zemi
 Greatest distance of the conductor holders, mm (default 1000)	Největší vzdálenost podpěr vedení, mm (výchozí 1000)
@@ -564,6 +565,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id kabelu pro kabely se stejným označením (staré soubory)
 Id of the door or window (as listed by list_rooms)	Id dveří nebo okna (jak je uvádí list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID prvku, na který se montuje, 0 pro plochu; výchozí je lišta, u úchopového bodu zadní strany to, na čem prvek již je
+Id of the main terminal (see get_strip)	Id hlavní svorky (viz get_strip)
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
 Id of the region	Id oblasti
@@ -810,9 +812,11 @@ Machine of the sheet metal faces	Stroj pro plechové plochy
 Machine {} is in use	Stroj {} se používá
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Makro knihovny (výchozí: její jediné makro) nebo projektu; makro, které mají pod tímto názvem normy projektu, má přednost
 Macro that generates its schematic	Makro, které generuje jeho schéma
+Main terminals (default); false: ordinary ones	Hlavní svorky (výchozí); false: běžné
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Udržovací činitel: podíl světla, který zbývá při zestárlých zdrojích a znečištěných plochách, nad 0 až po 1 (výchozí 0,8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Učiní funkci hlavní funkcí jejího přístroje: jeho ostatní symboly hlavní funkce se stanou pomocnými
 Makes pages or page items content of a project option	Udělá ze stránek nebo prvků stránek obsah projektové volby
+Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Udělá ze svorek svorkovnice hlavní svorky, nebo z nich opět běžné. Hlavní svorka začíná oblast, která sahá po další hlavní svorku: přístroj na liště, který může mít vlastní artikl (set_area_part); běžná svorka se vzdá artiklu své oblasti. V bloku jí může být jen první svorka
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Udělá z vodičů na pinech konektoru žíly plochého kabelu: pin n dostane žílu n, jako u konektorů IDC
 Manufacturer to prefer	Preferovaný výrobce
 Manufacturing package (CNC programs, JSON)	Výrobní balíček (programy CNC, JSON)
@@ -1112,6 +1116,7 @@ Parameter {} does not go with {}	Parametr {} nelze použít spolu s {}
 Parameters of the prompt	Parametry promptu
 Part lifecycle	Životní cyklus artiklu
 Part number of a luminaire for the ceiling	Číslo artiklu stropního svítidla
+Part number of a terminal part; empty: the area has the parts of the strip	Číslo artiklu svorky; prázdné: oblast má artikly svorkovnice
 Part number of the base	Číslo artiklu základní desky
 Part number of the cable	Číslo dílu kabelu
 Part number of the carrier (per metre)	Číslo artiklu nosné konstrukce (na metr)
@@ -1599,6 +1604,7 @@ The library items of the project with their IDs and content hashes	Položky knih
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
 The linked file, relative to the project folder or absolute	Propojený soubor, relativní ke složce projektu nebo absolutní
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Svítidla na stropě místnosti zůstávají a svítí spolu s polem; bez zadání: pole zaujme jejich místo
+The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts	Hlavní svorky dělí svorkovnici na oblasti s vlastními artikly (výchozí); false: svorkovnice je jeden přístroj s vlastními artikly
 The message text, kept for the list of accepted messages	Text hlášení, uchovaný pro seznam přijatých hlášení
 The name must not be empty	Název nesmí být prázdný
 The name of a report definition must be snake_case: {}	Název definice výkazu musí být snake_case: {}

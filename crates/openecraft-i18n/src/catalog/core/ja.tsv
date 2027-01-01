@@ -2129,6 +2129,7 @@ Strip (mm)	被覆剥き (mm)
 Strip element {}	端子台の要素 {}
 Strip elements	端子台の要素
 Strip {} already has {} spare terminals	端子台 {} には既に {} 個の予備端子があります
+Strip {} does not use main terminals: its parts are those of the whole strip	端子台 {} は主端子を使用していません。部品は端子台全体のものです
 Stripping from (mm)	接続元側の被覆剥き長 (mm)
 Stripping to (mm)	接続先側の被覆剥き長 (mm)
 Stroke	ストローク
@@ -2235,6 +2236,7 @@ Terminal strip overview	端子台概要
 Terminal strip {}	端子台 {}
 Terminal strips and PLC addresses	端子台と PLC アドレス
 Terminal {}	端子 {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子台 {1} の端子 {0} はその領域の部品 {2} を使用します: 領域の部品は主端子で変更してください
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
@@ -3058,6 +3060,8 @@ yellow	黄
 {}: operations per year needed for the B10d of {}	{}: {} の B10d に必要な年間動作回数
 {}: part {} is not in the project parts	{}: 部品 {} はプロジェクトの部品にありません
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: 部品 {} がプロジェクト部品にありません (部品管理 › 同期)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{0}: 主端子 {2} の部品 {1} には端子 {3} 用の機能テンプレートがないため、これらの端子に部品はありません
+{}: part {} of main terminal {} is not known, terminals {} have no part	{0}: 主端子 {2} の部品 {1} が不明なため、端子 {3} に部品はありません
 {}: pin {} is not a pin of the part {}	{}: ピン {} は部品 {} のピンではありません
 {}: pin {} placed {} times	{}: ピン {} が {} 回配置されています
 {}: pipe run {} crosses an opening ({})	{}: 配管ルート {} が開口部を横切っています ({})
@@ -3090,7 +3094,9 @@ yellow	黄
 {}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: 端子 {} は、その前の端子 {} と同じブロックにあります。主端子にできるのはブロックの最初の端子だけです
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 端子 {} は端子台にない端子のブロックにあります
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: 端子 {} は端子 {} のブロックにありますが、別の領域です
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません

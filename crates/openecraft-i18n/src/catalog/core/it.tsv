@@ -2206,6 +2206,7 @@ Strip (mm)	Spelatura (mm)
 Strip element {}	Elemento della morsettiera {}
 Strip elements	Elementi della morsettiera
 Strip {} already has {} spare terminals	La morsettiera {} ha già {} morsetti di riserva
+Strip {} does not use main terminals: its parts are those of the whole strip	La morsettiera {} non usa morsetti principali: i suoi articoli sono quelli dell’intera morsettiera
 Stripping from (mm)	Spelatura da (mm)
 Stripping to (mm)	Spelatura a (mm)
 Stroke	Corsa
@@ -2314,6 +2315,7 @@ Terminal strip overview	Panoramica morsettiere
 Terminal strip {}	Morsettiera {}
 Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
 Terminal {}	Morsetto {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Il morsetto {} della morsettiera {} ha l'articolo {} della sua area: cambiare l'articolo dell'area nel suo morsetto principale
 Terminal, square (CH)	Morsetto, quadrato (CH)
 Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
@@ -3186,6 +3188,8 @@ yellow	giallo
 {}: operations per year needed for the B10d of {}	{}: manovre all'anno necessarie per il B10d di {}
 {}: part {} is not in the project parts	{}: l'articolo {} non è negli articoli del progetto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: l'articolo {} non è negli articoli del progetto (Gestione articoli › sincronizza)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: l’articolo {} del morsetto principale {} non ha un modello di funzione per i morsetti {}, che restano senza articolo
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: l’articolo {} del morsetto principale {} non è noto, i morsetti {} non hanno articolo
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: corrente di picco di cortocircuito {} kA sul sistema di sbarre {} sopra la sua corrente nominale di picco ammissibile {} kA
 {}: pin {} is not a pin of the part {}	{}: il pin {} non è un pin dell'articolo {}
 {}: pin {} placed {} times	{}: pin {} posizionato {} volte
@@ -3220,7 +3224,9 @@ yellow	giallo
 {}: terminal {} does not stand next to its block {}	{}: il morsetto {} non è accanto al suo blocco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: il morsetto {} esiste già; un secondo simbolo su quel livello sarebbe lo stesso morsetto
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: il morsetto {} ha nel file del progetto un livello che non è da 1 a 9; conta come nessun livello
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: il morsetto {} è sullo stesso blocco del morsetto {} che lo precede, solo il primo morsetto di un blocco può essere un morsetto principale
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: il morsetto {} è sul blocco di un morsetto che non è nella morsettiera
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: il morsetto {} è sul blocco del morsetto {}, ma in un’altra area
 {}: terminal {} uses {} levels, its part {} has {}	{}: il morsetto {} usa {} livelli, il suo articolo {} ne ha {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: i morsetti {} sono a {} mm dal pavimento, sono richiesti almeno {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: il modello 3D di {} misura {} mm, l'armadio {} mm: non viene usato, la vista 3D mostra pareti semplici

@@ -2201,6 +2201,7 @@ Strip (mm)	Csupaszolás (mm)
 Strip element {}	{}. sorkapocsléc-elem
 Strip elements	Sorkapocsléc-elemek
 Strip {} already has {} spare terminals	A(z) {} sorkapocslécnek már {} tartalék sorkapcsa van
+Strip {} does not use main terminals: its parts are those of the whole strip	A(z) {} sorkapocsléc nem használ fő sorkapcsokat: alkatrészei az egész léc alkatrészei
 Stripping from (mm)	Csupaszítás kezdete (mm)
 Stripping to (mm)	Csupaszítás vége (mm)
 Stroke	Löket
@@ -2309,6 +2310,7 @@ Terminal strip overview	Sorkapocsléc-áttekintés
 Terminal strip {}	{}. sorkapocsléc
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Terminal {}	{}. sorkapocs
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	A(z) {1} sorkapocsléc {0} sorkapcsa a tartománya {2} cikkét kapja: a tartomány cikkét a fő sorkapcsánál módosítsa
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
@@ -3175,6 +3177,8 @@ yellow	sárga
 {}: operations per year needed for the B10d of {}	{}: a(z) {} B10d-értékéhez szükséges az évenkénti kapcsolási szám
 {}: part {} is not in the project parts	{}: a(z) {} alkatrész nem szerepel a projekt alkatrészei között
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a(z) {} alkatrész nincs a projekt alkatrészei között (Alkatrészkezelés › szinkronizálás)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: a(z) {} alkatrésznek (fő sorkapocs: {}) nincs funkciósablonja a(z) {} sorkapcsokhoz, ezeknek nincs alkatrészük
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: a(z) {} alkatrész (fő sorkapocs: {}) ismeretlen, a(z) {} sorkapcsoknak nincs alkatrészük
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: {} kA csúcszárlati áram a(z) {} gyűjtősínrendszeren, a névleges csúcszárlatállósági áram ({} kA) felett
 {}: pin {} is not a pin of the part {}	{}: a(z) {} láb nem a(z) {} alkatrész lába
 {}: pin {} placed {} times	{}: a(z) {} érintkezőtű {}-szor van elhelyezve
@@ -3209,7 +3213,9 @@ yellow	sárga
 {}: terminal {} does not stand next to its block {}	{}: a(z) {} sorkapocs nem a(z) {} blokkja mellett áll
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: a(z) {} sorkapocs már létezik; egy második szimbólum ezen a szinten ugyanaz a sorkapocs lenne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: a(z) {} sorkapocs szintje a projektfájlban nem 1 és 9 közötti; szint nélkülinek számít
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: a(z) {} sorkapocs egy blokkon van az előtte lévő {} sorkapoccsal, csak a blokk első sorkapcsa lehet fő sorkapocs
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: a(z) {} sorkapocs olyan sorkapocs blokkján áll, amely nincs a lécen
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: a(z) {} sorkapocs a(z) {} sorkapocs blokkján van, de másik tartományban
 {}: terminal {} uses {} levels, its part {} has {}	{}: a(z) {} sorkapocs {} szintet használ, a(z) {} alkatrésze {} szintes
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: a(z) {} sorkapcsok {} mm-rel vannak a padló felett, legalább {} mm szükséges
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: {} 3D-modellje {} mm, a szekrény {} mm: nincs használva, a 3D-nézet egyszerű falakat mutat

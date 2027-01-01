@@ -503,6 +503,7 @@ Gives a building a lightning protection system or changes it: its class, the num
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	페이지에 그 종류의 기본 제공 유형을 기반으로 한 유형을 지정합니다. 기능이 있는 페이지에는 그래픽 유형을 지정할 수 없습니다
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	프로젝트의 부품에 EULUMDAT(.ldt) 또는 IES(.ies) 파일 텍스트의 제조사 배광을 지정하거나 제거합니다. 조명 계산은 이 부품을 사용하는 모든 조명기구에 이를 사용합니다
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	벽 또는 지붕의 창문, 또는 방의 모든 창문에 특정 시점의 주광을 위한 블라인드를 지정하거나 기존 블라인드를 변경합니다: 빛의 투과 비율과 개구부 비율을 가진 직물, 또는 너비, 간격, 기울기, 반사율을 가진 슬랫, 그리고 내려간 정도. 새 블라인드는 끝까지 내려갑니다. 블라인드가 덮는 창문 부분은 블라인드를 통해서만 햇빛과 하늘빛을 통과시키며, 블라인드를 통과한 나머지는 방 안으로 산란시킵니다. 주광률은 블라인드 없이 계산됩니다
+Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	단자에서 시작하는 영역에 단자 부품을 지정합니다. 이 부품은 한 번만 계수되며, 영역의 단자가 단자대 순서대로 그 기능 템플릿을 채우고 다음 영역의 단자는 채우지 않습니다. 해당 단자는 주 단자가 됩니다. get_strip은 영역별로 아직 비어 있는 템플릿과 템플릿이 없는 단자를 나열합니다
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	프로젝트의 심볼 또는 기능 정의의 항목 번호에 제공된 것 대신 프로젝트의 번호 체계(라이브러리 항목)를 지정합니다. remove를 사용하면 제공된 번호 체계가 다시 적용됩니다. 번호는 변경하지 않습니다: 번호가 체계에 맞지 않는 항목을 반환합니다
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	방의 연간 주광을 위해 부지에 한 해의 기상을 지정합니다(calculate_daylight_year): 한 해 8760시간 각각의 태양과 하늘의 복사량을 담은 기상 파일(EPW)의 텍스트, 또는 그 장소의 파일이 없을 때 위도와 경도에서 맑은 날, 부분적으로 흐린 날, 흐린 날로 구성한 한 해이며 어느 장소의 실제 기상도 아닙니다. 한 해 주광 시간의 절반이 도달하는 조도가 부지의 조도(set_daylight)가 됩니다. 연중 위치, 일조 시간, 지상 평면이 받는 양을 포함한 부지의 주광을 제공합니다
 Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 최대 간격, mm (기본값 1000)
@@ -558,6 +559,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	같은 식별자를 쓰는 케이블을 위한 케이블 ID (이전 파일)
 Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_rooms에 나열된 대로)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	장착할 항목의 ID, 면은 0. 기본값은 레일이며 후면의 기준점은 이미 놓인 항목
+Id of the main terminal (see get_strip)	주 단자의 ID(get_strip 참조)
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
 Id of the region	영역의 id
@@ -798,9 +800,11 @@ Machine of the sheet metal faces	판금 면의 기계
 Machine {} is in use	기계 {}이(가) 사용 중입니다
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	라이브러리의 매크로(기본값: 유일한 매크로) 또는 프로젝트의 매크로. 프로젝트의 표준에 이 이름의 매크로가 있으면 그것이 우선합니다
 Macro that generates its schematic	회로도를 생성하는 매크로
+Main terminals (default); false: ordinary ones	주 단자(기본값). false: 일반 단자
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	보수율: 노후한 램프와 더러워진 표면에서 남는 빛의 비율, 0 초과 1 이하 (기본값 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	기능을 해당 장치의 주 기능으로 만듭니다. 장치의 다른 주 기능 심볼은 보조 기능이 됩니다
 Makes pages or page items content of a project option	페이지 또는 페이지 항목을 프로젝트 옵션의 내용으로 지정합니다
+Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	단자대의 단자를 주 단자로 지정하거나 다시 일반 단자로 지정합니다. 주 단자는 다음 주 단자까지 이어지는 영역의 시작이며, 자체 부품을 가질 수 있는 레일 위의 장치입니다(set_area_part). 일반 단자는 해당 영역의 부품을 내놓습니다. 블록에서는 첫 번째 단자만 주 단자가 될 수 있습니다
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	플러그 핀의 전선을 리본 케이블의 심선으로 만듭니다: IDC 커넥터처럼 핀 n에 심선 n
 Manufacturer to prefer	선호 제조업체
 Manufacturing package (CNC programs, JSON)	제조 패키지(CNC 프로그램, JSON)
@@ -1095,6 +1099,7 @@ Parameter {} does not go with {}	매개변수 {}은(는) {}와(과) 함께 사�
 Parameters of the prompt	지시문 매개변수
 Part lifecycle	부품 수명 주기
 Part number of a luminaire for the ceiling	천장용 조명기구의 부품 번호
+Part number of a terminal part; empty: the area has the parts of the strip	단자 부품의 부품 번호. 비우면 영역에는 단자대의 부품이 적용됩니다
 Part number of the base	베이스의 부품 번호
 Part number of the cable	케이블의 부품 번호
 Part number of the carrier (per metre)	케이블 지지대의 부품 번호(미터당)
@@ -1576,6 +1581,7 @@ The library items of the project with their IDs and content hashes	프로젝트�
 The line of a crossing is vertical or horizontal, not {}	교차의 선은 vertical 또는 horizontal입니다. {}은(는) 아닙니다
 The linked file, relative to the project folder or absolute	연결된 파일, 프로젝트 폴더 기준 상대 경로 또는 절대 경로
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	방의 천장에 있는 조명기구는 그대로 배열과 함께 빛을 냅니다. 없으면: 배열이 그 자리를 대신합니다
+The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts	주 단자는 단자대를 자체 부품이 있는 영역으로 분할합니다(기본값). false: 단자대는 자체 부품을 가진 하나의 장치입니다
 The message text, kept for the list of accepted messages	승인된 메시지 목록에 보관되는 메시지 텍스트
 The name must not be empty	이름은 비워 둘 수 없습니다
 The name of a report definition must be snake_case: {}	보고서 정의의 이름은 snake_case여야 합니다: {}

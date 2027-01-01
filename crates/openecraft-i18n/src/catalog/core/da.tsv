@@ -2205,6 +2205,7 @@ Strip (mm)	Afisolering (mm)
 Strip element {}	Klemrækkeelement {}
 Strip elements	Klemrækkeelementer
 Strip {} already has {} spare terminals	Klemrækken {} har allerede {} reserveklemmer
+Strip {} does not use main terminals: its parts are those of the whole strip	Klemrækken {} bruger ikke hovedklemmer: dens artikler er hele klemrækkens
 Stripping from (mm)	Afisolering fra (mm)
 Stripping to (mm)	Afisolering til (mm)
 Stroke	Slaglængde
@@ -2313,6 +2314,7 @@ Terminal strip overview	Klemrækkeoversigt
 Terminal strip {}	Klemrække {}
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} på klemrækken {} har artiklen {} fra sit område: skift områdets artikel ved dets hovedklemme
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
@@ -3181,6 +3183,8 @@ yellow	gul
 {}: operations per year needed for the B10d of {}	{}: Antal koblinger pr. år kræves til B10d for {}
 {}: part {} is not in the project parts	{}: artikel {} er ikke blandt projektets artikler
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artiklen {} er ikke i projektets artikler (Artikelstyring › synkroniser)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artikel {} for hovedklemme {} har ingen funktionsskabelon til klemmerne {}, de har ingen artikel
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artikel {} for hovedklemme {} er ukendt, klemmerne {} har ingen artikel
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: stødkortslutningsstrøm {} kA ved samleskinnesystemet {} over dets mærkestødstrøm {} kA
 {}: pin {} is not a pin of the part {}	{}: ben {} er ikke et ben i artiklen {}
 {}: pin {} placed {} times	{}: Benet {} er placeret {} gange
@@ -3215,7 +3219,9 @@ yellow	gul
 {}: terminal {} does not stand next to its block {}	{}: klemme {} står ikke ved siden af sin blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: klemme {} står på samme blok som klemme {} foran den, kun den første klemme i en blok kan være hovedklemme
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klemme {} står på blokken af en klemme, der ikke er i klemrækken
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: klemme {} står på blokken for klemme {}, men i et andet område
 {}: terminal {} uses {} levels, its part {} has {}	{}: klemme {} bruger {} etager, dens artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmer {} er {} mm over gulvet, mindst {} mm påkrævet
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen af {} er {} mm, kapslingen {} mm: den bruges ikke, 3D-visningen viser enkle vægge
