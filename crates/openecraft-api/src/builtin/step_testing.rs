@@ -4,7 +4,7 @@ use crate::Plugins;
 use openecraft_core::changes::{ChangeSet, Input};
 use openecraft_core::engine::{Op, Origin as EngineOrigin};
 use openecraft_core::history::History;
-use openecraft_core::model::Project;
+use openecraft_core::model::{PageKind, Project};
 use openecraft_core::sample::demo_project;
 
 /// The ids of the pages and of what they hold, in order.
@@ -16,6 +16,7 @@ pub fn ids(prj: &Project) -> Vec<u64> {
 /// undo restores the project and its ids exactly, redo makes the change again, and the
 /// change set holds the keys of `touched` pages. Returns the project after the command.
 pub fn step(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value, typed: bool, touched: &[u64]) -> Project {
+    on_released_pages(plugins, prj, name, &args);
     let mut work = prj.clone();
     let mut h = History::new(&work);
     h.program.person = "Kim".into();
@@ -171,4 +172,71 @@ pub fn changes(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::V
     h.program.person = "Kim".into();
     plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap();
     ChangeSet::of_ops_in(&h.log().entries().last().unwrap().txn.ops, &work)
+}
+
+/// The commands that may change how a released page is drawn, on purpose, and why.
+const REDRAWS: [(&str, &str); 17] = [
+    ("generate_from_specification", "a new project in the place of the open one"),
+    ("generate_meter_cabinet", "a new project in the place of the open one"),
+    ("define_page_type", "a definition of the whole project"),
+    ("set_cross_references", "a setting of the whole project"),
+    ("set_stamp", "a setting of the whole project"),
+    ("set_default_frame", "a setting of the whole project"),
+    ("set_default_title_block", "a setting of the whole project"),
+    ("delete_title_block", "a library of the whole project"),
+    ("set_revision_marking", "the marks of the revisions"),
+    ("delete_revision", "the revision in the title block"),
+    ("add_accessory", "the contact image, a reference to the contacts of the part"),
+    ("replace_part", "the contact image, a reference to the contacts of the part"),
+    ("set_device_part_quantity", "the contact image, a reference to the contacts of the part"),
+    ("couple_plugs", "a reference to another device"),
+    ("uncouple_plugs", "a reference to another device"),
+    ("link_fluid_device", "a reference to another device"),
+    ("sync_electro_fluid", "a reference to another device"),
+];
+
+/// Runs `name` on `prj` with every page released: the pages are drawn as before or the command is one of [`REDRAWS`], and
+/// what it was allowed to do is undone and done again. One refused for them does its work with the next revision.
+pub fn on_released_pages(plugins: &Plugins, prj: &Project, name: &str, args: &serde_json::Value) {
+    let mut was = prj.clone();
+    was.pages.iter_mut().for_each(|pg| pg.locked = true);
+    let mut work = was.clone();
+    let mut h = History::new(&work);
+    h.program.person = "Kim".into();
+    let command = plugins.command(name).unwrap();
+    let ran = plugins.run_txn(command, &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap());
+    if let Err(e) = &ran {
+        assert!(work == was && h.log().entries().is_empty(), "{name}: refused on released pages, but it changed the project");
+        if !e.contains(crate::START_REVISION) {
+            return;
+        }
+        let mut args = args.clone();
+        args[crate::START_REVISION] = true.into();
+        plugins.run_txn(command, &mut h, &mut work, EngineOrigin::Editor, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name} with the next revision: {e}"));
+    } else if !REDRAWS.iter().any(|(n, _)| *n == name) {
+        assert_draws_the_same(&was, &work, name);
+    }
+    if h.log().entries().is_empty() {
+        return;
+    }
+    let after = work.clone();
+    assert_eq!(h.undo(&mut work), None, "{name}: undo on released pages");
+    assert!(work == was, "{name}: undo on released pages restores the project");
+    assert_eq!(h.redo(&mut work), None, "{name}: redo on released pages");
+    assert!(work == after, "{name}: redo on released pages makes the change again");
+}
+
+/// The pages of `was` are drawn in `now` as they were. Not looked at: pages that draw the panel layout, which follow it, and
+/// pages whose number in the project changed, as others came, went or moved (it is in every title block).
+fn assert_draws_the_same(was: &Project, now: &Project, name: &str) {
+    use openecraft_core::analysis::Analysis;
+    if was.pages.iter().map(|pg| pg.id).ne(now.pages.iter().map(|pg| pg.id)) {
+        return;
+    }
+    let (before, after) = (Analysis::build(was), Analysis::build(now));
+    for (i, pg) in was.pages.iter().enumerate().filter(|(_, pg)| !matches!(pg.kind, PageKind::Mounting(_) | PageKind::Drilling(_) | PageKind::Model(_))) {
+        let (a, b) = (openecraft_core::svg::page_svg_with(was, &before, i), openecraft_core::svg::page_svg_with(now, &after, i));
+        let differs = a.split('<').zip(b.split('<')).find(|(x, y)| x != y);
+        assert!(a == b, "{name} changed how the released page {} is drawn: {differs:?}", pg.name);
+    }
 }

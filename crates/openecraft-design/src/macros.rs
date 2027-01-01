@@ -159,6 +159,10 @@ pub fn chosen_window(part: &Part) -> Option<(crate::symlib::ema::Variant, Macro)
 #[serde(default)]
 pub struct MacroLibrary {
     pub macros: Vec<Macro>,
+    /// The order the user gave the macro tree (roadmap 3.7): the category path or place of a macro
+    /// (`item_numbers::macro_number`) by its sort key, as `ItemScheme::order` for the symbols.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub order: BTreeMap<String, String>,
 }
 
 impl MacroLibrary {
@@ -169,7 +173,7 @@ impl MacroLibrary {
         if value.get("macros").is_some() {
             serde_json::from_value(value).map_err(|e| e.to_string())
         } else {
-            serde_json::from_value::<Macro>(value).map(|m| MacroLibrary { macros: vec![m] }).map_err(|e| e.to_string())
+            serde_json::from_value::<Macro>(value).map(|m| MacroLibrary { macros: vec![m], ..Default::default() }).map_err(|e| e.to_string())
         }
     }
 
@@ -239,11 +243,15 @@ impl MacroLibrary {
         if m.remove_variant(variant) { Ok(()) } else { Err(tr_fmt!("Macro {} has no variant {}", name, variant)) }
     }
 
-    /// Adds the macros of another library (same names are replaced). Returns the count.
+    /// Adds the macros of another library (same names are replaced), with its order of the entries this one has
+    /// not ordered. Returns the count.
     pub fn merge(&mut self, other: MacroLibrary) -> usize {
         let n = other.macros.len();
         for m in other.macros {
             self.upsert(m);
+        }
+        for (entry, key) in other.order {
+            self.order.entry(entry).or_insert(key);
         }
         n
     }

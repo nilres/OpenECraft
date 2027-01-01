@@ -21,7 +21,7 @@ fn setup() -> (Project, MacroLibrary) {
     let m = from_selection(&prj.pages[src], &sel, "Unit");
     let id = prj.new_id();
     prj.pages.push(openecraft_core::model::Page::new(id, "99", "Macro test", openecraft_core::model::PageKind::Schematic));
-    (prj, MacroLibrary { macros: vec![m] })
+    (prj, MacroLibrary { macros: vec![m], ..Default::default() })
 }
 
 #[test]
@@ -136,7 +136,7 @@ fn updates_keep_the_content_in_place() {
     let m = from_selection(&prj.pages[src], &[sym].into(), "Unit");
     let id = prj.new_id();
     prj.pages.push(openecraft_core::model::Page::new(id, "99", "Macro test", openecraft_core::model::PageKind::Schematic));
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     let pi = prj.pages.len() - 1;
     place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     let before = prj.pages[pi].symbols[0].pos;
@@ -193,7 +193,7 @@ fn automatic_connections_of_a_macro_belong_to_its_box() {
 #[test]
 fn boxes_with_automatic_connections_are_updated_and_saved_with_their_wires() {
     let (mut prj, m) = wireless();
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     // The library moves the left facing pin: the old wire goes, the new one is the box's.
     let mut moved = m.clone();
@@ -249,7 +249,7 @@ fn an_updated_box_keeps_its_device_and_the_numbers() {
     let coil = |id: u64, at| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: at, ..Default::default() };
     prj.pages[0].symbols.push(coil(900, p(20.0, 20.0)));
     let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900]), "Relay");
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     assert_eq!(prj.next_tag("", "K"), "-K3");
     let origin = m.clip.symbols[0].pos;
@@ -272,7 +272,7 @@ fn an_updated_box_with_device_data_leaves_no_device_behind() {
     prj.devices.insert("-K1".into(), DeviceData { description: "Relay".into(), ..Default::default() });
     let mut m = from_selection(&prj.pages[0], &BTreeSet::from([900]), "Relay");
     m.clip.include_project_data(&prj);
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     place(&mut prj, 0, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
     prj.devices.get_mut("-K2").unwrap().description = "Mine".into();
     m.clip.texts.push(openecraft_core::model::TextItem { id: 1, pos: m.clip.bounds().min, text: "NEW".into(), size: 3.0, ..Default::default() });
@@ -345,7 +345,7 @@ fn a_box_of_a_further_representation_type_is_saved_back_to_that_type() {
 fn the_box_of_a_generated_page_is_left_to_the_generator() {
     let mut prj = demo_project();
     let mut m = openecraft_core::macros::from_page(&prj.pages[1], "Motor page");
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     prj.configuration.rules.push(openecraft_core::config::Rule { macro_name: m.name.clone(), ..Default::default() });
     openecraft_core::config::generate(&mut prj, &lib).unwrap();
     let pi = prj.pages.len() - 1;

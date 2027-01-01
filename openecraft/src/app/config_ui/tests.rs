@@ -220,7 +220,7 @@ fn station_app() -> (egui::Context, App) {
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
     app.replace_project(openecraft_core::model::Project::new_default(), None);
     let example = openecraft_core::sample::example("configured_pump_station").unwrap();
-    app.macro_lib = MacroLibrary { macros: example.component_classes.iter().map(|m| (**m).clone()).collect() };
+    app.macro_lib = MacroLibrary { macros: example.component_classes.iter().map(|m| (**m).clone()).collect(), ..Default::default() };
     (ctx, app)
 }
 

@@ -139,6 +139,14 @@ pub(super) fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[Repor
     made.into_iter().flatten().for_each(|made| analysis.put_report(made));
 }
 
+/// Has `analysis` give `table` without asking the queries, which the tables still being made may hold: the window would
+/// compute it here. Not one that reads more than the project and the settings.
+pub(super) fn hold(analysis: &mut Analysis, id: ReportId, table: std::sync::Arc<openecraft_core::table::Table>) {
+    if analysis.reports().iter().any(|r| r.name == id.as_str() && r.stamp.is_none()) {
+        analysis.hold_report(id, table, openecraft_core::settings::stamp);
+    }
+}
+
 impl Session {
     /// The analysis just built is the one shown: the tables made for the one before are not of it, and those of `drawn` are
     /// put into it, or made beside the window.
@@ -283,11 +291,7 @@ impl Session {
             return;
         }
         st.tables.insert(id, (an, table.clone()));
-        // Given without asking the queries, which the tables still being made may hold: the window would compute it here. Not
-        // one that reads more than the project and the settings.
-        if self.analysis.reports().iter().any(|r| r.name == id.as_str() && r.stamp.is_none()) {
-            self.analysis.hold_report(id, table, openecraft_core::settings::stamp);
-        }
+        hold(&mut self.analysis, id, table);
     }
 
     /// The jobs making tables of the analysis shown stop. The pages of the report blocks stay owed until an analysis is
@@ -309,5 +313,26 @@ impl Session {
     pub fn draw_analysis(&mut self, on: bool) {
         self.analysis.behind = on && !self.analysis_current();
         self.analysis.late = if on { self.making.left.clone() } else { Vec::new() };
+        if on {
+            let turned_to = self.table_turned_to();
+            self.analysis.late.extend(turned_to);
+        }
+    }
+
+    /// The report of the page shown when its table is not there yet: a page turned to for the first time since the analysis
+    /// was built. Its table is made beside the window.
+    fn table_turned_to(&self) -> Option<ReportId> {
+        let id = super::report_on(&self.prj, self.page)?;
+        // While a text is typed the project is not the one the analysis was built from: the page is drawn from it here.
+        if self.runner.is_none() || self.analysis.id == 0 || !self.analysis_current() || self.has_open_ops() || self.reads_issues(id) || self.making.waits_for(id) {
+            return None;
+        }
+        // One held since the build, or made for a pane meanwhile.
+        if self.report_current(id) {
+            return None;
+        }
+        self.table_beside(id);
+        let st = self.reports.lock().ok()?;
+        st.running.contains_key(&id).then_some(id)
     }
 }

@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Färglägg kabelkanalerna efter fylln
 Colour, cross-section and wire type that wires take by class, without joining their nets	Färg, tvärsnitt och ledningstyp som ledningar får efter klass, utan att deras nät förbinds
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Färg, tvärsnitt och ledningstyp där ledningen inte har någon (Förbindelser › Förbindelseklasser)
 Colours	Färger
-Column	Kolumn
 Column / row strips	Kolumn- / radlister
 Column labels	Kolumnetiketter
 Column numbering	Kolumnnumrering
@@ -1029,7 +1028,6 @@ Electrical calculations	Elektriska beräkningar
 Electrical devices	Elektriska apparater
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektriska apparater som manövrerar eller övervakar en fluidapparat (magnetspolar, gränslägesbrytare och tryckvakter); båda scheman visar korsreferenser till varandra.
 Electro-fluid	Elektro-fluid
-Elements	Element
 Ellipse	Ellips
 Embed as document page	Bädda in som dokumentsida
 Embeds a file (PDF, Word, Excel, image …) as a page	Bäddar in en fil (PDF, Word, Excel, bild …) som en sida
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Fästelement i stycklistan
 Fault	Fel
 Favorite	Favorit
 Favorites (JSON)	Favoriter (JSON)
-Field	Fält
 Field (name, description, company, creator, date, revision) or project property	Fält (name, description, company, creator, date, revision) eller projektegenskap
 Field length	Fältlängd
 Field of luminaires	Armaturfält
 Field widths and rows of meter and distribution cabinets	Fältbredder och rader i mätar- och fördelningsskåp
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Fält; tech:<name> för tekniska data för artiklar, prop:<name> för projektegenskaper
-Fields	Fält
 Fields / rows	Fält / rader
 File format version {}. Files of older versions are converted when they are opened.	Filformatsversion {}. Filer från äldre versioner konverteras när de öppnas.
 File name	Filnamn
@@ -2200,7 +2196,6 @@ Panes	Paneler
 Paper	Papper
 Parallel to	Parallell med
 Parameter	Parameter
-Parameters	Parametrar
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrar efterfrågas när ett projekt startas från mallen; formler beräknar ytterligare värden. Båda fyller i {NAME} i projektets texter. En sida med ett villkor (REPORTS=yes) utelämnas när villkoret inte är uppfyllt.
 Parent section	Överordnat avsnitt
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer för distanserna till stycklistan; tomt: katalogens distans med avståndets längd
@@ -2804,7 +2799,6 @@ Send backward	Flytta bakåt
 Send back…	Skicka tillbaka…
 Send to back	Flytta längst bak
 Separator	Avskiljare
-Separator text	Avgränsartext
 Server URL	Server-URL
 Server address and sign-in	Serveradress och inloggning
 Server project properties	Egenskaper för serverprojektet
@@ -2952,6 +2946,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Någon på en plats som tittar åt ett håll: armaturernas bländning värderas där, och inte längre vid antagna sittplatser
 Sort	Sortering
 Sort by designation	Sortera efter beteckning
+Sort by number	Sortera efter nummer
 Sort order	Sorteringsordning
 Sort pages by designation	Sortera sidor efter beteckning
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
@@ -2993,7 +2988,6 @@ Stations and racks	Stationer och rack
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stationer för CPU:er och busskopplare, bussystem, kortplatser, startadresser, punktadresser, IP-adresser och en linjetopologi
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stationer, moduler, adresser, subnät och variabelkommentarer från ett PLC-verktyg
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stationer, rack, moduler, bussystem, AutomationML-utbyte med PLC-verktyg
-Step	Steg
 Still reported	Rapporteras fortfarande
 Stock length	Lagerlängd
 Stop placing for this device	Sluta placera för den här apparaten

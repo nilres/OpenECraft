@@ -353,7 +353,7 @@ pub const TYPED: &[&str] = &[
     "set_report_block", "generate_report_blocks", "set_report_scheme", "remove_report_block", "detach_report_pages", "define_report", "delete_report", "move_report_column", "set_report_page", "continue_report_page", "list_report_tree", "update_report_level", "delete_report_level",
     "use_successor_parts",
     // numbering
-    "list_numbering_schemes", "library_items", "list_item_numbers", "set_item_number", "set_numbering_scheme",
+    "list_numbering_schemes", "library_items", "list_item_numbers", "set_item_number", "set_numbering_scheme", "move_symbol_tree_entry",
     // buildings, panel layout, routing
     "list_buildings", "plot", "locate", "measure", "list_cable_parts", "list_routing", "list_cables",
     "add_building", "set_building", "add_level", "set_level", "set_floor_plan", "calibrate_floor_plan", "detect_floor_plan", "trace_floor_plan", "place_on_level",

@@ -111,6 +111,7 @@ A numbering scheme of the revision index needs exactly one counter	Revisioindeks
 A page named {} already exists	Sivu nimeltä {} on jo olemassa
 A page named {} already exists: {}	Sivu nimeltä {} on jo olemassa: {}
 A page needs a name	Sivulla on oltava nimi
+A page of the PDF file has no size or is too large	PDF-tiedoston sivulla ei ole kokoa tai se on liian suuri
 A page template needs a name	Sivumallilla on oltava nimi
 A pair the current passes through joins connection point {} to itself	Pari, jonka läpi virta kulkee, yhdistää liitäntäpisteen {} itseensä
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Paperitilan asettelu sivua kohden (AutoCAD 2004) mallitilassa vierekkäin olevien sivujen sijaan
@@ -613,7 +614,6 @@ Communication	Tiedonsiirto
 Communication and data	Tiedonsiirto ja data
 Communication module	Tiedonsiirtomoduuli
 Compact enclosure (wall-mounted)	Kompakti kotelo (seinäasennus)
-Comparison schemes	Vertailukaaviot
 Completed	Valmistunut
 Component {}: {}	Komponentti {}: {}
 Components must be UL listed or recognized (UL 508A, 29)	Komponenttien on oltava UL-listattuja tai -tunnustettuja (UL 508A, 29)
@@ -1038,7 +1038,6 @@ Excel workbook	Excel-työkirja
 Exhaust {} open to the atmosphere (no silencer)	Poisto {} avoin ilmakehään (ei äänenvaimenninta)
 Expensive formats	Raskaat muotoilut
 Explosion protection marking	Räjähdyssuojausmerkintä
-Export profiles	Vientiprofiilit
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Vie osaluettelon nimikerekisterin tietoineen; tuo ERP-numerot, hinnat, varastosaldot ja toimitusajat
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Vie laitteet ja pisteestä pisteeseen -yhteydet piirilevysuunnittelua varten; tuo komponenttien osamääritykset ja kuvaukset
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Vie laitteet ja potentiaalit KiCad-netlistana piirilevyeditoria varten; tuo osanumerot ja kuvaukset KiCad-netlistasta tai -osaluettelosta (CSV)
@@ -1380,7 +1379,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Iskunkestävyys (IK)
-Import schemes	Tuontikaaviot
 Imported A3 landscape, {} columns	Tuotu A3 vaaka, {} saraketta
 Imported A3 portrait, {} columns	Tuotu A3 pysty, {} saraketta
 Imported A4 landscape, {} columns	Tuotu A4 vaaka, {} saraketta
@@ -2048,7 +2046,6 @@ Number of symbols	Symbolien määrä
 Number of undo steps	Kumoamisvaiheiden määrä
 Number replaced in a rescue copy	Luku korvattu pelastuskopiossa
 Numbering schemes of the library items	Kirjaston nimikkeiden numerointikaaviot
-Numbering schemes of the revision index	Revisioindeksin numerointikaaviot
 Numbering units	Numerointiyksiköt
 Numbers (0, 1, 2)	Numerot (0, 1, 2)
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
@@ -3672,7 +3669,6 @@ The same function of the device is drawn more than once, so its wires and its pa
 The same wire number stands for different potentials, so someone who measures at one of the wires can be misled. Fix: number the wires again, or change the number typed by hand.	Sama johdonnumero edustaa eri potentiaaleja, joten johtoa mittaava henkilö voi harhautua. Korjaus: numeroi johdot uudelleen tai muuta käsin kirjoitettua numeroa.
 The scale must be greater than 0	Mittakaavan on oltava suurempi kuin 0
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
-The scheme needs a name	Skeema tarvitsee nimen
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
 The session was not renewed in time	Istuntoa ei uusittu ajoissa
