@@ -196,6 +196,8 @@ fn the_strips_pane_lists_the_findings_of_its_strip() {
     let second = &strips::terminals(&prj, "-X1")[1];
     let (page, sym, id) = (second.page, second.sym, second.id);
     strips::set_symbol_level(&mut prj, "-X1", page, sym, 3).unwrap();
+    let without_data = prj.clone();
+    prj.strips.entry("-X1".into()).or_default();
     let mut session = crate::session::Session::new(prj, None);
     let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
     // Before the first check nothing is said to be fine.
@@ -207,6 +209,14 @@ fn the_strips_pane_lists_the_findings_of_its_strip() {
     assert!(ids.contains(&id) && session.analysis.issues.iter().filter(|i| i.message() == message).count() == 1);
     let out = click(&ctx, &message, |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
     assert!(out.jump.is_some_and(|(_, at)| ids.contains(&at)) && out.steps.is_empty());
+    // The check leaves out a strip without data: the window names the problem, and does not say that nothing was found.
+    let mut session = crate::session::Session::new(without_data, None);
+    session.wait_opened(&plugins);
+    session.refresh(&plugins, false);
+    assert!(session.issues_current() && session.analysis.issues.iter().all(|i| i.message() != message));
+    let ctx = egui::Context::default();
+    let seen = super::super::test_steps::texts_seen(&ctx, |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert!(!seen.iter().any(|t| t == tr("The check found nothing about the terminals of this strip")), "{seen:?}");
 }
 
 #[test]

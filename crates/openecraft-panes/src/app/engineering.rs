@@ -929,8 +929,10 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             let covers = scope.covering(&session.prj);
             let findings: Vec<_> = session.analysis.issues.iter().filter(|i| !i.accepted && covers(i)).collect();
             let shown: Vec<String> = findings.iter().map(|i| i.message()).collect();
-            for problem in level_problems.iter().filter(|p| !shown.contains(p)) {
-                ui.colored_label(crate::style::lock(), problem);
+            // The check leaves out the levels of a strip without data of its own.
+            let others: Vec<&String> = level_problems.iter().filter(|p| !shown.contains(p)).collect();
+            for problem in &others {
+                ui.colored_label(crate::style::lock(), *problem);
             }
             ui.horizontal(|ui| {
                 // Without a check of the project as it is, none found is no result.
@@ -938,9 +940,9 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     ui.weak(tr("The findings are those of an earlier state of the project"));
                     let why = tr("Only while the messages are of an earlier state and the project as it is now is analysed");
                     check = ui.add_enabled(session.can_check_scoped(), egui::Button::new(tr("Check this strip"))).on_disabled_hover_text(why).clicked();
-                } else if findings.is_empty() {
+                } else if findings.is_empty() && others.is_empty() {
                     ui.weak(tr("The check found nothing about the terminals of this strip"));
-                } else {
+                } else if !findings.is_empty() {
                     ui.label(tr_fmt!("Findings of the check: {}", findings.len()));
                 }
             });
