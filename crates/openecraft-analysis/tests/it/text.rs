@@ -67,6 +67,22 @@ fn the_setting_says_which_path_function_text_counts() {
 }
 
 #[test]
+fn the_terminal_diagram_shows_the_path_function_text_of_the_setting() {
+    use openecraft_core::settings::{set, PATH_TEXT, PATH_TEXT_TERMINALS};
+    let mut prj = column_of_texts();
+    prj.pages[0].symbols[1].label = "1".into();
+    let shows = |prj: &Project, text: &str| {
+        let table = openecraft_analysis::builtin_analysis(prj).report(prj, openecraft_core::model::ReportKind::TerminalDiagram).unwrap();
+        table.rows.iter().any(|r| r.iter().any(|cell| cell == text))
+    };
+    assert!(shows(&prj, "Top"));
+    set(&mut prj, PATH_TEXT, "field").unwrap();
+    assert!(shows(&prj, "Middle") && !shows(&prj, "Top"));
+    set(&mut prj, PATH_TEXT_TERMINALS, "below").unwrap();
+    assert!(shows(&prj, "Bottom") && !shows(&prj, "Middle"));
+}
+
+#[test]
 fn a_path_function_text_follows_a_moved_function() {
     let mut prj = column_of_texts();
     openecraft_core::settings::set(&mut prj, openecraft_core::settings::PATH_TEXT, "field").unwrap();
