@@ -567,8 +567,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id kabla dla kabli o tym samym oznaczeniu (stare pliki)
 Id of the door or window (as listed by list_rooms)	Id drzwi lub okna (jak w list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID elementu, na którym jest montowany, 0 dla płaszczyzny; domyślnie szyna, a dla punktu chwytu tylnej strony to, na czym już jest
-Id of the one to put them before, together; without it and without steps: at the end	Id elementu, przed którym umieścić je razem; bez niego i bez steps: na końcu
 Id of the main terminal (see get_strip)	Id zacisku głównego (zob. get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id elementu, przed którym umieścić je razem; bez niego i bez steps: na końcu
 Id of the panel item (from mounting_list)	Identyfikator elementu zabudowy (z mounting_list)
 Id of the path or reservation	Identyfikator ścieżki lub rezerwacji
 Id of the region	Id obszaru

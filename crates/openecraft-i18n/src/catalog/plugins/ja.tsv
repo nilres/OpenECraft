@@ -560,8 +560,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	同じ識別記号を持つケーブルのためのケーブルの ID (古いファイル)
 Id of the door or window (as listed by list_rooms)	ドアまたは窓の Id（list_rooms の一覧どおり）
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	取り付け先の部品の ID、面は 0。既定ではレール、背面の基準点では現在の取り付け先
-Id of the one to put them before, together; without it and without steps: at the end	まとめてその前に置く対象の ID。これも steps もない場合: 末尾
 Id of the main terminal (see get_strip)	主端子の ID (get_strip を参照)
+Id of the one to put them before, together; without it and without steps: at the end	まとめてその前に置く対象の ID。これも steps もない場合: 末尾
 Id of the panel item (from mounting_list)	盤アイテムの ID (mounting_list から)
 Id of the path or reservation	経路または予約領域の ID
 Id of the region	領域の id

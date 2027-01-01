@@ -1022,8 +1022,8 @@ Id of the device box whose device the point belongs to	Laitelaatikon ID, jonka l
 Id of the door or window (as listed by list_rooms)	Oven tai ikkunan tunnus (kuten list_rooms luettelee)
 Id of the fixing, e.g. F1	Kiinnityksen ID, esim. F1
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Sen osan tunniste, johon se asennetaan, 0 pinnalle; oletuksena kisko, takapuolen tartuntapisteellä se, minkä päällä osa jo on
-Id of the one to put them before, together; without it and without steps: at the end	Sen kohteen id, jonka eteen ne sijoitetaan yhdessä; ilman sitä ja ilman steps-arvoa: loppuun
 Id of the main terminal (see get_strip)	Pääriviliittimen id (katso get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Sen kohteen id, jonka eteen ne sijoitetaan yhdessä; ilman sitä ja ilman steps-arvoa: loppuun
 Id of the panel item (from mounting_list)	Asennusosan ID (komennosta mounting_list)
 Id of the part reference (list_devices)	Osaviittauksen ID (list_devices)
 Id of the path or reservation	Polun tai varauksen tunniste
