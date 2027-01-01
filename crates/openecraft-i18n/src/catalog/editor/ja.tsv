@@ -143,6 +143,7 @@ Accepted messages ({})	承認済みメッセージ ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	見つからなくなった承認済みメッセージは消え、その他のメッセージはそのまま残ります
 Across flats	二面幅
 Active	有効
+Active: a filter that is not active stays in the form and keeps every row	有効: 有効でないフィルターはフォームに残り、すべての行を表示します
 Actuators on the door	扉の操作部
 Add I/O point texts	I/O点のテキストを追加
 Add a command	コマンドを追加
@@ -1463,6 +1464,7 @@ Keep the luminaires on the ceiling	照明器具を天井に残す
 Keep the values	値を保持
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
+Keeps the rows that do not match the filter	フィルターに一致しない行を表示します
 Kept changes	保管された変更
 Kept in the settings file of the user and used by every project.	ユーザーの設定ファイルに保存され、すべてのプロジェクトで使用されます。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	ユーザーの設定ファイルに保存されます。プロジェクトは独自の元に戻す手順の数を設定できます。名前と最近のプロジェクトはこのコンピューターの設定です。
@@ -1751,6 +1753,7 @@ Names as its author	作成者として記載
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名前：letter（識別文字）、n（カウンター）、page、column と row（デバイスを配置する位置）を & で連結。pad_digits(page, 2) はページ 9 を 09 と書きます。n がない場合、同じ位置の 2 つ目のデバイスは .2 になります。
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名前：letter（識別文字）、n（カウンター）、page、column と row（メイン機能の位置）を & で連結
 Navigators	ナビゲーター
+Negated	否定
 Neutral exchange file…	ニュートラル交換ファイル…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	常に計算外: 固定用部品、レールのスペーサー、ブスバーホルダー、ホースとチューブ
 New block	新しいブロック
