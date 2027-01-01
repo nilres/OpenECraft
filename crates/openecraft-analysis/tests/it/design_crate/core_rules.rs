@@ -87,14 +87,14 @@ fn a_protective_conductor_never_lands_on_another_core_nor_another_on_its() {
     assert_eq!(done.iter().filter_map(|p| p.misfit).collect::<Vec<_>>(), [Misfit::NoneFree]);
 }
 
-/// The done-when of F09.4: a core of 5 mm² takes a connection that states none, a core that
-/// states none no connection of 5 mm².
+/// The done-when of F09.4: a core of 4 mm² takes a connection that states none, a core that
+/// states none no connection of 4 mm².
 #[test]
 fn a_core_without_a_cross_section_is_no_answer_to_a_connection_that_asks_for_one() {
-    let mut prj = motor("1 2 3 GNYE", "5 mm²", ["", "", "", ""]);
+    let mut prj = motor("1 2 3 GNYE", "4 mm²", ["", "", "", ""]);
     assert!(run(&mut prj, true).iter().all(|p| p.misfit.is_none() && p.core.is_some()));
     let mut prj = motor("1 2 3 GNYE", "", ["1", "2", "3", "GNYE"]);
-    wire(&mut prj, 0).cross_section = "5 mm²".into();
+    wire(&mut prj, 0).cross_section = "4 mm²".into();
     let done = run(&mut prj, true);
     assert_eq!(done.iter().filter_map(|p| p.misfit).collect::<Vec<_>>(), [Misfit::CrossSection]);
     assert!(done.iter().all(|p| !p.moves()), "named, not moved");
