@@ -252,7 +252,7 @@ fn choice(ui: &mut egui::Ui, row: &Row) -> Option<String> {
             ui.selectable_value(&mut value, Some(v.clone()), title);
         }
     });
-    value.filter(|_| value != row.own)
+    value.filter(|v| row.own.as_ref() != Some(v))
 }
 
 /// The text field of a property; what was typed once the field is left. Esc drops it.

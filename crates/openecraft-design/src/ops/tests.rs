@@ -418,8 +418,8 @@ fn the_same_type_is_the_symbol_the_form_of_a_shape_or_the_kind() {
 
 #[test]
 fn the_same_type_leaves_out_what_a_hidden_or_locked_layer_holds() {
-    let mut prj = Project::default();
-    prj.layers = vec![crate::model::graphics::Layer { name: "Off".into(), visible: false, ..Default::default() }, crate::model::graphics::Layer { name: "Shut".into(), visible: true, locked: true, ..Default::default() }];
+    let layer = |name: &str, visible, locked| crate::model::graphics::Layer { name: name.into(), visible, locked, ..Default::default() };
+    let mut prj = Project { layers: vec![layer("Off", false, false), layer("Shut", true, true)], ..Default::default() };
     prj.pages[0].texts = [(1, ""), (2, "Off"), (3, "Shut"), (4, "")].map(|(id, layer)| TextItem { id, text: "a".into(), layer: layer.into(), ..Default::default() }).to_vec();
     assert_eq!(same_type(&prj, 0, &BTreeSet::from([1])), BTreeSet::from([1, 4]));
 }
