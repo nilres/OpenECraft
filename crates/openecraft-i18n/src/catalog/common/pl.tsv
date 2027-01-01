@@ -327,6 +327,7 @@ Harness data	Dane wiązki
 Harness tag, e.g. -WH1	Oznaczenie wiązki, np. -WH1
 Harness {} has no wires	Wiązka {} nie ma przewodów
 Harnesses	Wiązki przewodów
+Harnesses in the bill of materials	Wiązki przewodów w zestawieniu materiałów
 Heating	Ogrzewanie
 Height	Wysokość
 Height above floor	Wysokość nad podłogą
@@ -592,6 +593,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
+Only {} connected	Podłączono tylko {}
 Open	Otwarte
 Open link	Otwórz łącze
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
@@ -835,6 +837,7 @@ Search	Wyszukaj
 Search parts	Wyszukaj artykuły
 Searching…	Wyszukiwanie…
 Section	Sekcja
+Section of the option	Sekcja opcji
 Segment	Odcinek
 Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz

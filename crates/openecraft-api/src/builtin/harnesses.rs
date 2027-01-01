@@ -72,6 +72,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"))],
         run: |c, a| harness_data(c.project(), a),
     },
+    CtxSpec {
+        name: "harness_material",
+        help: tr_const!("Material of a harness: terminals, seals, cavity plugs, protections by the length they cover, fixings and further parts, and whether the bill of materials has the part of the harness, its material or both (setting project.harness_material)"),
+        params: &[optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"))],
+        run: |c, a| harness_material(c.project(), a),
+    },
     CtxSpec { name: "harness_topology", help: tr_const!("3D topology of a harness: nodes, segments with centre curve, length and bundle diameter, the way of each wire and the problems"), params: &[HARNESS], run: |c, a| harness_topology(c.project(), a) },
     CtxSpec { name: "store_harness_topology", help: tr_const!("Stores the derived 3D topology of a harness for editing (replaces a stored one)"), params: &[HARNESS], run: store_topology },
     CtxSpec { name: "clear_harness_topology", help: tr_const!("Drops the stored 3D topology of a harness; it is derived from the panel layout again"), params: &[HARNESS], run: clear_topology },
@@ -311,6 +317,37 @@ fn assign(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn harness_data(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = openecraft_analysis::checked_analysis(prj);
     openecraft_harness_formats::harness_export::document(prj, &an, a.str("harness"))
+}
+
+fn harness_material(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::harness::material;
+    let tag = a.str("harness").map(str::trim).filter(|t| !t.is_empty());
+    if let Some(tag) = tag.filter(|t| !prj.harnesses.iter().any(|h| h.tag == *t)) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No harness {}", tag)));
+    }
+    let an = openecraft_analysis::checked_analysis(prj);
+    let mut taken = Default::default();
+    let mut list: Vec<Value> = Vec::new();
+    for h in &prj.harnesses {
+        // Of all of them, one after the other: a twin ferrule two harnesses share is the first one's.
+        let lines = material::lines(prj, &an, &an.ends, h, &mut taken);
+        if tag.is_some_and(|t| t != h.tag) {
+            continue;
+        }
+        let (part_billed, material_billed) = material::billed(prj, h);
+        let lines: Vec<Value> = lines
+            .iter()
+            .map(|l| {
+                let part = openecraft_core::parts::shown_part(prj, &l.part);
+                json!({
+                    "kind": l.kind.key(), "part": l.part, "description": part.as_ref().map_or("", |p| p.description.as_str()),
+                    "quantity": (f64::from(l.quantity) * 100.0).round() / 100.0, "unit": part.as_ref().map_or("", |p| p.quantity_unit.as_str()), "length_unknown": l.unknown,
+                })
+            })
+            .collect();
+        list.push(json!({ "harness": h.tag, "part": h.part, "part_billed": part_billed, "material_billed": material_billed, "material": lines }));
+    }
+    Ok(json!({ "harnesses": list }))
 }
 
 fn problem_json(p: &Problem) -> Value {
