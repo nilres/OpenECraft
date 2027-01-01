@@ -7,6 +7,7 @@
 use crate::issue::{Issue, Severity};
 use crate::model::{Project, structure::{Aspect, Dt}};
 use crate::properties::{self, Object};
+use crate::tag_parts::Level;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeMap;
 
@@ -90,33 +91,50 @@ impl Rules {
         }
         let dt = Dt::parse(tag);
         for aspect in Aspect::ALL.into_iter().filter(|a| *a != Aspect::Product) {
-            for id in dt.get(aspect).split('.').filter(|id| !id.is_empty()) {
-                self.characters(self.identifiers, aspect.title(), id, &mut out);
-            }
+            self.identifier(aspect, dt.get(aspect), &mut out);
         }
         // A nested tag (`-U1-K1`) has the parts of a device in every level.
         for device in dt.product.split('-').chain([dt.name.trim_start_matches('-')]).filter(|d| !d.is_empty()) {
-            self.device(device, &mut out);
+            self.device(&Level::parse(device), &mut out);
         }
         out
     }
 
-    fn device(&self, device: &str, out: &mut Vec<Fault>) {
-        let digits = device.find(|c: char| !c.is_ascii_digit()).unwrap_or(device.len());
-        let (prefix, rest) = device.split_at(digits);
-        // Only digits: a counter without letters.
-        if rest.is_empty() || rest.starts_with('.') {
-            out.extend(self.letters.map(|_| Fault { part: device.to_string(), reason: tr("The tag has no letters").to_string() }));
-            return self.count(device, out);
+    /// What is against the rules in the identifier `id` of `aspect`.
+    pub fn identifier_faults(&self, aspect: Aspect, id: &str) -> Vec<Fault> {
+        let mut out = Vec::new();
+        self.identifier(aspect, id, &mut out);
+        out
+    }
+
+    /// What is against the rules in one device of a tag; nothing in one without any part.
+    pub fn level_faults(&self, level: &Level) -> Vec<Fault> {
+        let mut out = Vec::new();
+        if !self.is_empty() && !level.is_empty() {
+            self.device(level, &mut out);
         }
-        match self.prefix {
-            Some(true) if prefix.is_empty() => out.push(Fault { part: device.to_string(), reason: tr("Digits are missing before the letters").to_string() }),
-            Some(false) if !prefix.is_empty() => out.push(Fault { part: prefix.to_string(), reason: tr("No digits may stand before the letters").to_string() }),
-            _ => {}
+        out
+    }
+
+    fn identifier(&self, aspect: Aspect, id: &str, out: &mut Vec<Fault>) {
+        for id in id.split('.').filter(|id| !id.is_empty()) {
+            self.characters(self.identifiers, aspect.title(), id, out);
         }
-        let (letters, counter) = rest.split_at(rest.find(|c: char| c.is_ascii_digit() || c == '.').unwrap_or(rest.len()));
-        self.characters(self.letters, tr("Letters of the tag"), letters, out);
-        self.count(counter, out);
+    }
+
+    fn device(&self, level: &Level, out: &mut Vec<Fault>) {
+        if level.letters.is_empty() {
+            out.extend(self.letters.map(|_| Fault { part: level.text(), reason: tr("The tag has no letters").to_string() }));
+        } else {
+            match self.prefix {
+                Some(true) if level.digits.is_empty() => out.push(Fault { part: level.text(), reason: tr("Digits are missing before the letters").to_string() }),
+                Some(false) if !level.digits.is_empty() => out.push(Fault { part: level.digits.clone(), reason: tr("No digits may stand before the letters").to_string() }),
+                _ => {}
+            }
+            self.characters(self.letters, tr("Letters of the tag"), &level.letters, out);
+        }
+        self.count(&level.counter, out);
+        self.count(&level.subcounter, out);
     }
 
     fn count(&self, counter: &str, out: &mut Vec<Fault>) {

@@ -815,7 +815,6 @@ Function of the page	Funcția paginii
 Function text shown	Text de funcție afișat
 Function, installation site and location	Funcție, amplasament și loc de montare
 Functional assignment	Alocare funcțională
-Functional assignment (==)	Alocare funcțională (==)
 Functional bonding	Legătură echipotențială funcțională
 Furniture is at least 10 mm wide, deep and high	Mobilierul are cel puțin 10 mm lățime, adâncime și înălțime
 Furniture stands between the floor and the ceiling at {} mm	Mobilierul se află între podea și tavan, la {} mm
@@ -1016,7 +1015,6 @@ Installation devices	Aparataj de instalații
 Installation method	Mod de pozare
 Installation of {}	Instalația {}
 Installation plan (IEC 60617-11)	Plan de instalații (IEC 60617-11)
-Installation site (++)	Amplasament (++)
 Installation site and location	Amplasament și loc de montare
 Installation site of the page	Amplasamentul paginii
 Installation switch	Întrerupător de instalații
@@ -1506,7 +1504,6 @@ Optocoupler	Optocuplor
 Order numbers	Numere de comandă
 Order status	Stare comandă
 Ordered	Comandat
-Other aspect (#)	Alt aspect (#)
 Other bus device	Alt participant la magistrală
 Other module	Alt modul
 Other properties	Alte proprietăți

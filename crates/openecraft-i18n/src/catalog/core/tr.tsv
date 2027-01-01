@@ -819,7 +819,6 @@ Function of the page	Sayfanın fonksiyonu
 Function text shown	Gösterilen işlev metni
 Function, installation site and location	Fonksiyon, kurulum yeri ve konum
 Functional assignment	Fonksiyonel atama
-Functional assignment (==)	Fonksiyonel atama (==)
 Functional bonding	Fonksiyonel eş potansiyel kuşaklama
 Furniture is at least 10 mm wide, deep and high	Mobilya en az 10 mm genişlik, derinlik ve yüksekliktedir
 Furniture stands between the floor and the ceiling at {} mm	Mobilya tabanla tavan arasında {} mm yükseklikte durur
@@ -1020,7 +1019,6 @@ Installation devices	Tesisat cihazları
 Installation method	Döşeme yöntemi
 Installation of {}	{} tesisatı
 Installation plan (IEC 60617-11)	Tesisat planı (IEC 60617-11)
-Installation site (++)	Kurulum yeri (++)
 Installation site and location	Kurulum yeri ve konum
 Installation site of the page	Sayfanın kurulum yeri
 Installation switch	Tesisat anahtarı
@@ -1510,7 +1508,6 @@ Optocoupler	Optokuplör
 Order numbers	Sipariş numaraları
 Order status	Sipariş durumu
 Ordered	Sipariş edildi
-Other aspect (#)	Diğer yön (#)
 Other bus device	Diğer bus cihazı
 Other module	Diğer modül
 Other properties	Diğer özellikler

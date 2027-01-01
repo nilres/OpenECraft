@@ -78,6 +78,8 @@ pub struct PropertiesOut {
     pub rename_cable: Option<u64>,
     /// The dialog to rename a device opens with the new tag.
     pub rename_device: Option<(String, String)>,
+    /// The dialog with the parts of the tag of the symbol with the id opens.
+    pub tag_parts: Option<u64>,
     /// The picker of Replace symbol opens.
     pub replace_symbol: Option<super::replace_symbol::Picker>,
     /// The device is shown in the panel layout.
@@ -879,6 +881,11 @@ impl PropertiesState<'_> {
                                 })
                                 .response
                                 .on_hover_text(tr("Assign to existing device"));
+                                let known = self.plugins.command("change_tag_parts").is_some();
+                                // The tag of a cable symbol is the cable's.
+                                if !s.is_cable_symbol() && ui.add_enabled(known, egui::Button::new(tr("Parts of the tag…"))).on_hover_text(tr("The structure identifiers, letters and counters of the tag, each in a field of its own")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
+                                    self.asked.tag_parts = Some(s.id);
+                                }
                             });
                         });
                         ui.end_row();

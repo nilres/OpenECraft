@@ -247,6 +247,7 @@ Actuators on the door	Bedienteile in der Tür	Organes de commande sur la porte	A
 Add I/O point texts	Texte eines E/A-Punkts hinzufügen	Ajouter les textes d'un point d'E/S	Añadir los textos de un punto de E/S
 Add New	Neu hinzufügen	Ajouter	Añadir nuevo
 Add a command	Befehl hinzufügen	Ajouter une commande	Añadir un comando
+Add a device above	Übergeordnetes Betriebsmittel hinzufügen	Ajouter un appareil supérieur	Añadir un dispositivo superior
 Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a standard	Norm hinzufügen	Ajouter une norme	Añadir una norma
@@ -407,6 +408,7 @@ An agent works on a branch in a folder of its own, and the project open here sta
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Ein Archiv (.oecz) ist eine ZIP-Datei mit dem Projekt, einem Manifest und den eingebetteten Dokumenten und Bildern als eigene Dateien.	Une archive (.oecz) est un fichier ZIP contenant le projet, un manifeste ainsi que les documents et images incorporés sous forme de fichiers distincts.	Un archivo comprimido (.oecz) es un archivo ZIP con el proyecto, un manifiesto y los documentos e imágenes incrustados como archivos propios.
 An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Eine Abschätzung zur Auslegung von Lüftern und Kühlgeräten (lineare Wärmebilanz), nicht der Nachweis der Erwärmung nach IEC 61439-1, 10.10	Une estimation pour dimensionner ventilateurs et climatiseurs (bilan thermique linéaire), pas la vérification de l'échauffement selon la CEI 61439-1, 10.10	Una estimación para dimensionar ventiladores y equipos de refrigeración (balance térmico lineal), no la verificación del calentamiento según IEC 61439-1, 10.10
 An expression of the format language over value, the text of the column, e.g. \"-\" & upper(value); empty: the text as it is	Ein Ausdruck der Formatsprache über value, den Text der Spalte, z. B. \"-\" & upper(value); leer: der Text, wie er ist	Une expression du langage de format sur value, le texte de la colonne, par ex. \"-\" & upper(value) ; vide : le texte tel quel	Una expresión del lenguaje de formato sobre value, el texto de la columna, p. ej. \"-\" & upper(value); vacío: el texto tal cual
+An identifier left empty is taken from the page or the structure box the function lies in.	Ein leeres Strukturkennzeichen kommt von der Seite oder dem Strukturkasten, in dem die Funktion liegt.	Un identifiant laissé vide est repris de la page ou du cadre de structure où se trouve la fonction.	Un identificador vacío se toma de la página o del recuadro de estructura en el que está la función.
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Ein Ein- oder Ausgang bleibt, wie er gesetzt ist, bis er freigegeben wird, auch mit einem Klick auf sein Symbol auf der Seite; eine Variable des Programms wird einmal geschrieben.	Une entrée ou une sortie reste comme elle est réglée jusqu'à ce qu'elle soit libérée, aussi par un clic sur son symbole sur la page ; une variable du programme est écrite une fois.	Una entrada o salida queda como se fija hasta que se libera, también con un clic en su símbolo en la página; una variable del programa se escribe una vez.
 An interruption point can have its own in its property Cross reference text	Ein Unterbrechungspunkt kann einen eigenen in seiner Eigenschaft Querverweistext haben	Un point d'interruption peut avoir le sien dans sa propriété Texte du renvoi	Un punto de interrupción puede tener el suyo en su propiedad Texto de la referencia cruzada
 An item is taken from the first standard that has it, down to General. Drag a standard to reorder the list.	Ein Element kommt aus der ersten Norm, die es hat, bis hinunter zu General. Ziehen Sie eine Norm, um die Liste umzuordnen.	Un élément vient de la première norme qui le contient, jusqu'à General. Faites glisser une norme pour réordonner la liste.	Un elemento se toma de la primera norma que lo tiene, hasta General. Arrastre una norma para reordenar la lista.
@@ -1020,6 +1022,7 @@ Comparing the project	Projekt wird verglichen	Comparaison du projet	Comparando e
 Comparison scheme {}	Vergleichsschema {}	Schéma de comparaison {}	Esquema de comparación {}
 Compartments: {}	Abteile: {}	Compartiments : {}	Compartimentos: {}
 Complete harness data for machines and tools	Vollständige Kabelbaumdaten für Maschinen und Werkzeuge	Données complètes du faisceau pour machines et outils	Datos completos del mazo para máquinas y herramientas
+Complete tag: {}	Vollständiges Kennzeichen: {}	Repère complet : {}	Identificador completo: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Vollständiges Kennzeichen: {}\nFehlende Aspekte werden von der Seite (=Funktion +Ort) oder dem Strukturkasten übernommen, in dem das Symbol liegt.	Repère complet : {}\nLes aspects manquants sont repris de la page (=fonction +emplacement) ou du cadre de structure dans lequel se trouve le symbole.	Designación completa: {}\nLos aspectos que faltan se toman de la página (=función +ubicación) o del recuadro de estructura en el que está el símbolo.
 Completed planning data ({})	Abgeschlossene Planungsdaten ({})	Données de planification achevées ({})	Datos de planificación terminados ({})
 Compress project	Projekt komprimieren	Compresser le projet	Comprimir proyecto
@@ -1140,6 +1143,7 @@ Could not save the sign-in preference on this device.	Anmeldeeinstellung konnte 
 Counted as 0 kg, no part: {}	Mit 0 kg gezählt, ohne Artikel: {}	Comptés pour 0 kg, sans article : {}	Contados como 0 kg, sin artículo: {}
 Counted as 0 kg, no weight: {}	Mit 0 kg gezählt, ohne Gewicht: {}	Comptées pour 0 kg, sans poids : {}	Contadas como 0 kg, sin peso: {}
 Counter-clockwise, about the middle of the cutout	Gegen den Uhrzeigersinn, um die Mitte des Ausschnitts	Dans le sens inverse des aiguilles d'une montre, autour du milieu de la découpe	En sentido antihorario, alrededor del centro del recorte
+Counter	Zähler	Compteur	Contador
 Counter-clockwise, e.g. 90 for texts running upwards	Gegen den Uhrzeigersinn, z. B. 90 für nach oben laufende Texte	Dans le sens antihoraire, p. ex. 90 pour des textes montants	En sentido antihorario, p. ej. 90 para textos que suben
 Counting the findings of the safety checks	Meldungen der Sicherheitsprüfungen werden gezählt	Comptage des messages des vérifications de sécurité	Recuento de los mensajes de las comprobaciones de seguridad
 Country	Land	Pays	País
@@ -1349,6 +1353,7 @@ Detach pages	Seiten lösen	Détacher les pages	Separar las páginas
 Detail letter	Buchstabe des Details	Lettre du détail	Letra del detalle
 Determined by target tracking: {}	Durch Zielverfolgung ermittelt: {}	Déterminée par suivi de cible : {}	Determinada por seguimiento de destino: {}
 Device ID	Betriebsmittel-ID	ID de l'appareil	ID del dispositivo
+Device above	Übergeordnetes Betriebsmittel	Appareil supérieur	Dispositivo superior
 Device box with corners	Gerätebox mit Ecken	Boîte d'appareil à coins	Caja de dispositivo con esquinas
 Device box with corners: draw a device box with an outline of any shape, corner by corner	Gerätebox mit Ecken: eine Gerätebox mit einem Umriss beliebiger Form Ecke für Ecke zeichnen	Boîte d'appareil à coins : dessiner une boîte d'appareil au contour de forme quelconque, coin par coin	Caja de dispositivo con esquinas: dibujar una caja de dispositivo con un contorno de cualquier forma, esquina a esquina
 Device box: draw a box of any size as a device (power supply, measuring instrument, control module)	Gerätebox: einen Kasten beliebiger Größe als Betriebsmittel zeichnen (Netzteil, Messgerät, Steuerbaugruppe)	Boîte d'appareil : dessiner une boîte de taille quelconque comme appareil (alimentation, appareil de mesure, module de commande)	Caja de dispositivo: dibuja una caja de cualquier tamaño como dispositivo (fuente de alimentación, instrumento de medida, módulo de control)
@@ -2139,6 +2144,7 @@ Id {}	ID {}	ID {}	ID {}
 Identical	Identisch	Identique	Idéntico
 Identifiers	Kennzeichen	Identificateurs	Identificadores
 Identifiers in use that are not defined are reported by the check.	Verwendete Kennzeichen ohne Definition meldet die Prüfung.	Les identificateurs utilisés mais non définis sont signalés par la vérification.	La comprobación informa de los identificadores usados que no están definidos.
+Identifiers of the project	Kennzeichen des Projekts	Identifiants du projet	Identificadores del proyecto
 Identifiers of the structure management	Kennzeichen der Strukturkennzeichenverwaltung	Identificateurs de la gestion de structure	Identificadores de la gestión de estructura
 Identifying letter: {}	Kennbuchstabe: {}	Lettre d'identification : {}	Letra de identificación: {}
 Identifying letters	Kennbuchstaben	Lettres repères	Letras de código
@@ -2439,6 +2445,7 @@ Let go	Freigeben	Libérer	Liberar
 Let it run	Laufen lassen	Le laisser s'exécuter	Dejar que se ejecute
 Lets 10 ms of the simulation pass while it is paused	Lässt 10 ms der Simulation vergehen, während sie pausiert	Laisse passer 10 ms de la simulation pendant qu'elle est en pause	Deja pasar 10 ms de la simulación mientras está en pausa
 Letter codes	Kennbuchstaben	Codes lettres	Códigos de letras
+Letters	Kennbuchstaben	Lettres	Letras
 Letters of the symbols	Buchstaben der Symbole	Lettres des symboles	Letras de los símbolos
 Letters of the symbols (not checked)	Buchstaben der Symbole (nicht geprüft)	Lettres des symboles (non vérifiées)	Letras de los símbolos (sin comprobar)
 Letters, digits, - and _	Buchstaben, Ziffern, - und _	Lettres, chiffres, - et _	Letras, dígitos, - y _
@@ -2745,6 +2752,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (Kennbuchstaben), n (Zähler), page, column und row (Ort der Hauptfunktion), verbunden mit &	Noms : letter (lettres repères), n (compteur), page, column et row (emplacement de la fonction principale), reliés par &	Nombres: letter (letras de código), n (contador), page, column y row (donde está la función principal), unidos con &
 Navigators	Navigatoren	Navigateurs	Navegadores
 Nested in {}	Geschachtelt in {}	Imbriqué dans {}	Anidado en {}
+Nests the device in another one, as -K1 in -U1-K1	Verschachtelt das Betriebsmittel in einem anderen, wie -K1 in -U1-K1	Imbrique l'appareil dans un autre, comme -K1 dans -U1-K1	Anida el dispositivo en otro, como -K1 en -U1-K1
 Network system	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
 Neutral exchange file…	Neutrale Austauschdatei…	Fichier d'échange neutre…	Archivo de intercambio neutro…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nie gezählt: Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter, Schläuche und Rohre	Jamais comptés : visserie, entretoises des rails, supports de jeux de barres, flexibles et tubes	Nunca se cuentan: tornillería, separadores de los carriles, soportes de las barras colectoras, mangueras y tubos
@@ -3384,6 +3392,8 @@ Parts nothing in the project names ({})	Artikel, die nichts im Projekt nennt ({}
 Parts of the device tags	Teile der Betriebsmittelkennzeichen	Parties des repères d'appareils	Partes de los identificadores de los equipos
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Artikel der Produktgruppe SPS liefern ebenfalls Beschreibungen (technische Daten: Inputs, Outputs, Slots, Bus, Ports).	Les articles du groupe de produits automate fournissent aussi des descriptions (données techniques : Inputs, Outputs, Slots, Bus, Ports).	Los artículos del grupo de productos PLC también dan descripciones (datos técnicos: Inputs, Outputs, Slots, Bus, Ports).
 Parts of the whole strip {}	Artikel der ganzen Leiste {}	Articles du bornier entier {}	Artículos de la regleta completa {}
+Parts of the tag	Teile des Kennzeichens	Parties du repère	Partes del identificador
+Parts of the tag…	Teile des Kennzeichens…	Parties du repère…	Partes del identificador…
 Parts of {}	Artikel von {}	Articles de {}	Artículos de {}
 Parts store	Artikelstamm	Base d'articles	Base de artículos
 Parts with functions: the device gets the part, its first function is placed.	Artikel mit Funktionen: das Betriebsmittel erhält den Artikel, seine erste Funktion wird platziert.	Articles avec fonctions : l'appareil reçoit l'article, sa première fonction est placée.	Artículos con funciones: el dispositivo recibe el artículo y se coloca su primera función.
@@ -3802,6 +3812,7 @@ Remove shield	Schirm entfernen	Supprimer le blindage	Quitar pantalla
 Remove station	Station entfernen	Supprimer la station	Eliminar estación
 Remove the control points of the wire, cable, hose or pipe selected and what it follows: the automatic routing lays it again	Die Stützpunkte und die Folge-Beziehung der gewählten Leitung, des Kabels, Schlauchs oder Rohrs entfernen: Die automatische Verlegung verlegt sie neu	Supprimer les points de passage du fil, câble, flexible ou tuyau sélectionné et ce qu'il suit : le routage automatique le pose à nouveau	Eliminar los puntos de paso del hilo, cable, manguera o tubería seleccionado y lo que sigue: el enrutado automático lo tiende de nuevo
 Remove the definition (pages and devices keep the identifier)	Definition entfernen (Seiten und Betriebsmittel behalten das Kennzeichen)	Supprimer la définition (les pages et appareils gardent l'identificateur)	Eliminar la definición (páginas y dispositivos conservan el identificador)
+Remove the device above from the tag	Übergeordnetes Betriebsmittel aus dem Kennzeichen entfernen	Retirer l'appareil supérieur du repère	Quitar el dispositivo superior del identificador
 Remove the floor plan; the rooms stay	Grundriss entfernen; die Räume bleiben	Supprimer le plan ; les pièces restent	Eliminar el plano; las salas se mantienen
 Remove the folder from the database	Ordner aus der Datenbank entfernen	Retirer le dossier de la base de données	Quitar la carpeta de la base de datos
 Remove the inner wall with everything on it	Innenwand mit allem, was daran ist, entfernen	Supprimer le mur intérieur avec tout ce qu'il porte	Eliminar la pared interior con todo lo que lleva
@@ -4590,6 +4601,7 @@ Structure of the target page	Struktur der Zielseite	Structure de la page cible	E
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturierter Text (IEC 61131-3): die Ein- und Ausgänge der SPS über Namen oder Adresse, Zeiten, Zähler und Flanken werden zwischen VAR und END_VAR deklariert.	Texte structuré (CEI 61131-3) : les entrées et sorties de l'automate par leur nom ou leur adresse, les temporisations, compteurs et fronts déclarés entre VAR et END_VAR.	Texto estructurado (IEC 61131-3): las entradas y salidas del PLC por su nombre o dirección, los temporizadores, contadores y flancos declarados entre VAR y END_VAR.
 Style	Stil	Style	Estilo
 Sub-segment	Untersegment	Sous-segment	Subsegmento
+Subcounter	Unterzähler	Sous-compteur	Subcontador
 Subdevice	Untergerät	Sous-appareil	Subdispositivo
 Subdevice {}	Untergerät {}	Sous-appareil {}	Subdispositivo {}
 Subdevices	Untergeräte	Sous-appareils	Subdispositivos
@@ -4664,6 +4676,7 @@ Tab	Tabulator	Tabulation	Tabulador
 Table	Tabelle	Tableau	Tabla
 Table import failed: {}	Tabellenimport fehlgeschlagen: {}	Échec de l'import du tableau : {}	Error al importar la tabla: {}
 Tablet mode	Tablet-Modus	Mode tablette	Modo tableta
+Tag as shown	Angezeigtes Kennzeichen	Repère affiché	Identificador mostrado
 Tag field	Kennzeichenfeld	Champ de repère	Campo de designación
 Tag height	Höhe der Kennzeichen	Hauteur des repères	Altura de los identificadores
 Tag new devices by format	Neue Betriebsmittel nach Format kennzeichnen	Repérer les nouveaux appareils selon un format	Designar los nuevos dispositivos según un formato
@@ -5268,6 +5281,7 @@ The states of the devices and the values at the probes over the time of the simu
 The status bar counts the coordinates in steps of the grid instead of mm	Die Statusleiste zählt die Koordinaten in Rasterschritten statt in mm	La barre d'état compte les coordonnées en pas de grille au lieu de mm	La barra de estado cuenta las coordenadas en pasos de rejilla en lugar de mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Der Schritt der Pfeiltasten, die die Auswahl oder den Tastaturcursor verschieben: die Rastergröße oder ein eigener	Le pas des touches fléchées qui déplacent la sélection ou le curseur clavier : la taille de la grille ou un pas propre	El paso de las teclas de flecha que mueven la selección o el cursor de teclado: el tamaño de la rejilla o un paso propio
 The style this dimension sets becomes that of all dimensions of the page	Der Stil, den dieses Maß setzt, gilt dann für alle Maße der Seite	Le style défini par cette cote devient celui de toutes les cotes de la page	El estilo de esta cota pasa a ser el de todas las cotas de la página
+The structure identifiers, letters and counters of the tag, each in a field of its own	Strukturkennzeichen, Kennbuchstaben und Zähler des Kennzeichens, jeweils in einem eigenen Feld	Les identifiants de structure, les lettres et les compteurs du repère, chacun dans son propre champ	Los identificadores de estructura, las letras y los contadores del identificador, cada uno en su propio campo
 The sun does not rise or set on this day	Die Sonne geht an diesem Tag nicht auf oder unter	Le soleil ne se lève ni ne se couche ce jour-là	El sol no sale ni se pone este día
 The sun is below the horizon	Die Sonne steht unter dem Horizont	Le soleil est sous l'horizon	El sol está bajo el horizonte
 The sun is seen from a seat	Von einem Sitzplatz aus ist die Sonne zu sehen	Le soleil est vu depuis une place	El sol se ve desde un puesto
@@ -5275,6 +5289,7 @@ The symbol is no longer in the library	Das Symbol ist nicht mehr in der Biblioth
 The symbol that stands for the whole device, such as the coil of a contactor. The parts of the device are kept there.	Das Symbol, das für das ganze Betriebsmittel steht, etwa die Spule eines Schützes. Dort sind die Artikel des Betriebsmittels hinterlegt.	Le symbole qui représente tout l'appareil, par exemple la bobine d'un contacteur. Les articles de l'appareil y sont enregistrés.	El símbolo que representa todo el dispositivo, por ejemplo la bobina de un contactor. Allí se guardan los artículos del dispositivo.
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Das System gibt nicht an, wo die Fenster liegen: Kopieren Sie die Seite über ihr Kontextmenü › In Projekt kopieren.	Le système n'indique pas où se trouvent les fenêtres : copiez la page par son menu contextuel › Copier dans le projet.	El sistema no indica dónde están las ventanas: copie la página con su menú contextual › Copiar al proyecto.
 The tables the plugins show of the open project, up to date after every change	Die Tabellen, die die Plugins zum geöffneten Projekt zeigen, nach jeder Änderung aktuell	Les tableaux que les plugins affichent du projet ouvert, à jour après chaque modification	Las tablas que los plugins muestran del proyecto abierto, actualizadas tras cada cambio
+The tag as the page shows it, without what it takes from the page. Typed here, it fills the fields below.	Das Kennzeichen, wie die Seite es zeigt, ohne das, was es von der Seite übernimmt. Hier eingegeben, füllt es die Felder darunter.	Le repère tel que la page l'affiche, sans ce qu'il reprend de la page. Saisi ici, il remplit les champs ci-dessous.	El identificador tal como lo muestra la página, sin lo que toma de ella. Escrito aquí, rellena los campos de abajo.
 The target languages changed meanwhile	Die Zielsprachen wurden inzwischen geändert	Les langues cibles ont changé entre-temps	Los idiomas de destino cambiaron entretanto
 The target's state is never overwritten: synchronize the item first	Der Stand des Ziels wird nie überschrieben: Gleichen Sie das Element zuerst ab	L'état de la cible n'est jamais écrasé : synchronisez d'abord l'élément	El estado del destino nunca se sobrescribe: sincronice primero el elemento
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Die Klemmenartikel nennen keine Endhalter oder Abschlussdeckel (technische Daten End bracket, End plate).	Les articles de bornes n'indiquent ni butées d'arrêt ni flasques d'extrémité (données techniques End bracket, End plate).	Los artículos de bornas no indican soportes finales ni tapas finales (datos técnicos End bracket, End plate).

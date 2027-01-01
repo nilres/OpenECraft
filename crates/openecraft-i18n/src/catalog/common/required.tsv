@@ -245,6 +245,7 @@ Device {}	Betriebsmittel {}	Appareil {}	Dispositivo {}
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Devices	Betriebsmittel	Appareils	Dispositivos
 Diameter (mm)	Durchmesser (mm)	Diamètre (mm)	Diámetro (mm)
+Digits before the letters	Ziffern vor den Kennbuchstaben	Chiffres avant les lettres	Cifras antes de las letras
 Dimensions	Abmessungen	Dimensions	Dimensiones
 Diode	Diode	Diode	Diodo
 Direction	Richtung	Direction	Dirección
@@ -356,6 +357,7 @@ Function definitions	Funktionsdefinitionen	Définitions de fonction	Definiciones
 Function template	Funktionsvorlage	Modèle de fonction	Plantilla de función
 Function test	Funktionsprüfung	Essai de fonctionnement	Prueba de funcionamiento
 Function text	Funktionstext	Texte de fonction	Texto de función
+Functional assignment (==)	Funktionale Zuordnung (==)	Affectation fonctionnelle (==)	Asignación funcional (==)
 Functional safety	Funktionale Sicherheit	Sécurité fonctionnelle	Seguridad funcional
 Functions	Funktionen	Fonctions	Funciones
 Fuse	Sicherung	Fusible	Fusible
@@ -415,6 +417,7 @@ Inspector	Prüfer	Vérificateur	Inspector
 Install	Installieren	Installer	Instalar
 Installation	Aufstellung	Installation	Instalación
 Installation site	Aufstellungsort	Lieu d'installation	Lugar de instalación
+Installation site (++)	Anlage (++)	Site d'installation (++)	Emplazamiento (++)
 Installer	Errichter	Installateur	Instalador
 Insulating floors and walls (kΩ)	Isolierende Fußböden und Wände (kΩ)	Sols et parois isolants (kΩ)	Suelos y paredes aislantes (kΩ)
 Insulation	Isolierung	Isolant	Aislamiento
@@ -715,6 +718,7 @@ Origin	Herkunft	Origine	Origen
 Other	Sonstiges	Autre	Otro
 Other aspect	Sonstiger Aspekt	Autre aspect	Otro aspecto
 Out of date	Veraltet	Périmé	Desactualizado
+Other aspect (#)	Sonstiger Aspekt (#)	Autre aspect (#)	Otro aspecto (#)
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
 Outline	Kontur	Contour	Contorno
 Output	Ausgang	Sortie	Salida
@@ -1042,6 +1046,7 @@ Stored scripts	Gespeicherte Skripte	Scripts enregistrés	Scripts guardados
 String	String	Chaîne	String
 Strip	Klemmenleiste	Bornier	Regleta
 Structure	Struktur	Structure	Estructura
+Subcounter, the part after the point	Unterzähler, der Teil nach dem Punkt	Sous-compteur, la partie après le point	Subcontador, la parte después del punto
 Subproject name	Name des Teilprojekts	Nom du sous-projet	Nombre del subproyecto
 Subsystem	Teilsystem	Sous-système	Subsistema
 Successor	Nachfolger	Successeur	Sucesor

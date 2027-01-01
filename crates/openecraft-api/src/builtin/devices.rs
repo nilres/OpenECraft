@@ -122,6 +122,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: rename_symbol_device,
     },
     CtxSpec {
+        name: "change_tag_parts",
+        help: tr_const!("Changes single parts of the tag of a placed function and moves it to the device of the new tag; parts not given stay, an empty structure identifier is taken from where the function lies"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Symbol id")),
+            optional("assignment", Kind::Str, tr_const!("Functional assignment (==)")),
+            optional("function", Kind::Str, tr_const!("Function (=)")),
+            optional("installation", Kind::Str, tr_const!("Installation site (++)")),
+            optional("location", Kind::Str, tr_const!("Location (+)")),
+            optional("other", Kind::Str, tr_const!("Other aspect (#)")),
+            optional("above", Kind::Str, tr_const!("Devices above it, e.g. U1 or U1-A2; empty: none")),
+            optional("digits", Kind::Str, tr_const!("Digits before the letters")),
+            optional("letters", Kind::Str, tr_const!("Letters of the tag, e.g. K")),
+            optional("counter", Kind::Str, tr_const!("Counter of the tag, e.g. 15")),
+            optional("subcounter", Kind::Str, tr_const!("Subcounter, the part after the point")),
+        ],
+        run: change_tag_parts,
+    },
+    CtxSpec {
         name: "add_accessory",
         help: tr_const!("Adds an accessory to a device, or all accessories of an accessory list; it must fit one of the device's parts"),
         params: &[
@@ -1233,6 +1251,34 @@ fn rename_symbol_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let id=a.int("id").unwrap_or_default() as u64;let new=a.req("new_tag").trim();
     let changed=ops::rename_symbol_device(prj,id,new)?;
     Ok(json!({"id":id,"new_tag":new,"changed":changed}))
+    })
+}
+
+fn change_tag_parts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::structure::Aspect;
+    use openecraft_core::tag_parts::{Level, TagForm};
+    ctx.edit(|prj| {
+        let id = a.int("id").unwrap_or_default() as u64;
+        let missing = || crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id));
+        let mut form = TagForm::of(&openecraft_core::properties::find_symbol(prj, id).ok_or_else(missing)?.1.tag);
+        for (name, aspect) in [("assignment", Aspect::Assignment), ("function", Aspect::Function), ("installation", Aspect::Installation), ("location", Aspect::Location), ("other", Aspect::Other)] {
+            if let Some(v) = a.str(name) {
+                *form.structure.get_mut(aspect) = v.trim().to_string();
+            }
+        }
+        if let Some(above) = a.str("above") {
+            let device = form.device_mut().clone();
+            form.levels = above.split('-').map(str::trim).filter(|d| !d.is_empty()).map(Level::parse).chain([device]).collect();
+        }
+        let device = form.device_mut();
+        for (name, part) in [("digits", &mut device.digits), ("letters", &mut device.letters), ("counter", &mut device.counter), ("subcounter", &mut device.subcounter)] {
+            if let Some(v) = a.str(name) {
+                *part = v.trim().to_string();
+            }
+        }
+        let changed = openecraft_core::tag_form::set(prj, id, &form)?;
+        let tag = openecraft_core::properties::find_symbol(prj, id).ok_or_else(missing)?.1.tag.clone();
+        Ok(json!({ "id": id, "tag": tag, "changed": changed }))
     })
 }
 

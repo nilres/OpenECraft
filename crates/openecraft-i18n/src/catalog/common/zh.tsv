@@ -296,6 +296,7 @@ Function definitions	功能定义
 Function template	功能模板
 Function test	功能测试
 Function text	功能文本
+Functional assignment (==)	功能分配 (==)
 Functional safety	功能安全
 Functions	功能
 Fuse	熔断器
@@ -344,6 +345,7 @@ Inspector	检验员
 Install	安装
 Installation	安装方式
 Installation site	安装地点
+Installation site (++)	安装地点 (++)
 Installer	安装单位
 Insulating floors and walls (kΩ)	绝缘地面和墙壁 (kΩ)
 Insulation	绝缘
@@ -593,6 +595,7 @@ Orientation	方向
 Origin	来源
 Other	其他
 Other aspect	其他方面
+Other aspect (#)	其他方面 (#)
 Outer diameter	外径
 Outline	轮廓
 Output	输出

@@ -42,6 +42,7 @@ pub mod solidcraft;
 pub mod structure;
 pub mod symbols;
 pub mod symlib;
+pub mod tag_parts;
 pub mod tag_syntax;
 pub mod text;
 pub mod text_sizes;

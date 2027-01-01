@@ -816,7 +816,6 @@ Function of the page	Sidens funktion
 Function text shown	Vist funktionstekst
 Function, installation site and location	Funktion, opstillingssted og placering
 Functional assignment	Funktionel tilordning
-Functional assignment (==)	Funktionel tilordning (==)
 Functional bonding	Funktionel udligning
 Furniture is at least 10 mm wide, deep and high	Møbler er mindst 10 mm brede, dybe og høje
 Furniture stands between the floor and the ceiling at {} mm	Møbler står mellem gulvet og loftet i {} mm højde
@@ -1017,7 +1016,6 @@ Installation devices	Installationsenheder
 Installation method	Installationsmetode
 Installation of {}	Installation af {}
 Installation plan (IEC 60617-11)	Installationsplan (IEC 60617-11)
-Installation site (++)	Anlæg (++)
 Installation site and location	Opstillingssted og placering
 Installation site of the page	Sidens opstillingssted
 Installation switch	Installationsafbryder
@@ -1508,7 +1506,6 @@ Optocoupler	Optokobler
 Order numbers	Bestillingsnumre
 Order status	Ordrestatus
 Ordered	Bestilt
-Other aspect (#)	Andet aspekt (#)
 Other bus device	Anden busenhed
 Other module	Andet modul
 Other properties	Andre egenskaber

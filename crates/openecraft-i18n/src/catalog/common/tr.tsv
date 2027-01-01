@@ -304,6 +304,7 @@ Function definitions	Fonksiyon tanımları
 Function template	Fonksiyon şablonu
 Function test	Fonksiyon testi
 Function text	Fonksiyon metni
+Functional assignment (==)	Fonksiyonel atama (==)
 Functional safety	Fonksiyonel güvenlik
 Functions	Fonksiyonlar
 Fuse	Sigorta
@@ -352,6 +353,7 @@ Inspector	Muayene eden
 Install	Yükle
 Installation	Kurulum tipi
 Installation site	Kurulum yeri
+Installation site (++)	Kurulum yeri (++)
 Installer	Tesisatçı
 Insulating floors and walls (kΩ)	Yalıtkan zemin ve duvarlar (kΩ)
 Insulation	Yalıtım
@@ -603,6 +605,7 @@ Orientation	Yön
 Origin	Köken
 Other	Diğer
 Other aspect	Diğer yön
+Other aspect (#)	Diğer yön (#)
 Outer diameter	Dış çap
 Outline	Dış hat
 Output	Çıkış

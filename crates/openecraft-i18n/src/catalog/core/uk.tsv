@@ -814,7 +814,6 @@ Function of the page	Функція сторінки
 Function text shown	Показаний текст функції
 Function, installation site and location	Функція, місце встановлення та розташування
 Functional assignment	Функціональна належність
-Functional assignment (==)	Функціональна належність (==)
 Functional bonding	Функціональне вирівнювання потенціалів
 Furniture is at least 10 mm wide, deep and high	Меблі мають ширину, глибину та висоту щонайменше 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Меблі стоять між підлогою та стелею на висоті {} mm
@@ -1015,7 +1014,6 @@ Installation devices	Електроустановчі пристрої
 Installation method	Спосіб прокладання
 Installation of {}	Електроустановка {}
 Installation plan (IEC 60617-11)	План електроустановки (IEC 60617-11)
-Installation site (++)	Місце встановлення (++)
 Installation site and location	Місце встановлення та розташування
 Installation site of the page	Місце встановлення сторінки
 Installation switch	Електроустановчий вимикач
@@ -1505,7 +1503,6 @@ Optocoupler	Оптрон
 Order numbers	Номери для замовлення
 Order status	Стан замовлення
 Ordered	Замовлено
-Other aspect (#)	Інший аспект (#)
 Other bus device	Інший абонент шини
 Other module	Інший модуль
 Other properties	Інші властивості

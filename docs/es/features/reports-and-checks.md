@@ -430,6 +430,9 @@ cifras antes de las letras y qué otros caracteres se permiten (`project.tag_ide
 `project.tag_prefix_digits`, `project.tag_special_characters`).
 Un identificador escrito que los incumple se señala parte por parte bajo su campo y se acepta igualmente; la
 comprobación enumera los existentes. Sin ajustes no se comprueba nada.
+*Partes del identificador…* junto al campo abre un diálogo con un campo para cada parte: los identificadores de
+estructura y, para el dispositivo y los dispositivos superiores, las cifras, las letras, el contador y el subcontador. Lo que
+incumple las reglas se indica en la fila de su parte. Los scripts cambian partes con `change_tag_parts`.
 
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, cajetines,
 formularios, esquemas y definiciones de informe, macros 3D, plantillas de página, su tabla de estilos de trazado, tablas de

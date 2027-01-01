@@ -296,6 +296,7 @@ Function definitions	기능 정의
 Function template	기능 템플릿
 Function test	기능 시험
 Function text	기능 텍스트
+Functional assignment (==)	기능 할당(==)
 Functional safety	기능 안전
 Functions	기능
 Fuse	퓨즈
@@ -344,6 +345,7 @@ Inspector	검사자
 Install	설치
 Installation	설치 방식
 Installation site	설치 장소
+Installation site (++)	설치 장소 (++)
 Installer	시공자
 Insulating floors and walls (kΩ)	절연성 바닥과 벽 (kΩ)
 Insulation	절연
@@ -593,6 +595,7 @@ Orientation	방향
 Origin	출처
 Other	기타
 Other aspect	기타 측면
+Other aspect (#)	기타 측면(#)
 Outer diameter	외경
 Outline	외곽선
 Output	출력

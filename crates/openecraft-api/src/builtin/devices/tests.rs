@@ -1207,6 +1207,31 @@ fn a_device_placed_on_another_face_leaves_what_was_on_it() {
     assert_eq!((it.mounted_on, it.pair.is_empty()), (0, true));
 }
 
+/// F04.6: the parts of a tag, one by one.
+#[test]
+fn a_part_of_a_tag_is_changed_alone() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: "=A1+CAB1-U1-2K15.1".into(), pos: openecraft_core::geom::p(40.0, 40.0), ..Default::default() });
+    prj.sync_device_ids();
+    let of = |prj: &Project| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().tag.clone();
+    for (args, tag) in [
+        (json!({ "id": id, "counter": "16" }), "=A1+CAB1-U1-2K16.1"),
+        (json!({ "id": id, "location": "+CAB2", "digits": "", "subcounter": "" }), "=A1+CAB2-U1-K15"),
+        (json!({ "id": id, "above": "U2-A3", "letters": "KM" }), "=A1+CAB1-U2-A3-2KM15.1"),
+    ] {
+        assert_eq!(of(&step(&p, &prj, "change_tag_parts", args.clone(), true, &[page])), tag, "{args}");
+    }
+    let flat = step(&p, &prj, "change_tag_parts", json!({ "id": id, "above": "" }), true, &[page]);
+    assert_eq!(openecraft_core::structure::Dt::parse(&of(&flat)).name, "-2K15.1");
+    for args in [json!({ "id": id, "letters": "" }), json!({ "id": id, "counter": "x" }), json!({ "id": id, "location": "A B" }), json!({ "id": 9999, "counter": "1" })] {
+        refused(&p, &prj, "change_tag_parts", args);
+    }
+}
+
 #[test]
 fn a_part_is_saved_in_the_project() {
     let mut s = demo_session();

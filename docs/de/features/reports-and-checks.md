@@ -454,6 +454,9 @@ den Kennbuchstaben stehen und welche weiteren Zeichen erlaubt sind (`project.tag
 `project.tag_prefix_digits`, `project.tag_special_characters`).
 Ein Kennzeichen, das dagegen verstößt, wird bei der Eingabe Teil für Teil unter seinem Feld gemeldet und trotzdem
 übernommen; die Prüfung listet die vorhandenen. Ohne Einstellung wird nichts geprüft.
+*Teile des Kennzeichens…* neben dem Feld öffnet einen Dialog mit einem Feld für jeden Teil: die Strukturkennzeichen und
+für das Betriebsmittel und die übergeordneten die Ziffern, die Kennbuchstaben, den Zähler und den Unterzähler. Was gegen
+die Regeln verstößt, steht in der Zeile seines Teils. Skripte ändern einzelne Teile mit `change_tag_parts`.
 
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, Schriftfelder,
 Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale

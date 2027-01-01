@@ -889,6 +889,7 @@ Digital input module	Digitaleingabebaugruppe	Module d'entrées TOR	Módulo de en
 Digital input/output module	Digitalein-/-ausgabebaugruppe	Module d'entrées/sorties TOR	Módulo de entradas/salidas digitales
 Digital output module	Digitalausgabebaugruppe	Module de sorties TOR	Módulo de salidas digitales
 Digits are missing before the letters	Vor den Kennbuchstaben fehlen Ziffern	Il manque des chiffres avant les lettres	Faltan cifras antes de las letras
+Digits before the letters need letters after them	Nach den Ziffern vor den Kennbuchstaben fehlen die Kennbuchstaben	Les chiffres avant les lettres doivent être suivis de lettres	Las cifras antes de las letras necesitan letras después
 Digits before the letters of tags	Ziffern vor den Kennbuchstaben	Chiffres avant les lettres des repères	Cifras antes de las letras de los identificadores
 Digits only	Nur Ziffern	Chiffres seulement	Solo cifras
 Dimmer (installation)	Dimmer (Installation)	Variateur (installation)	Regulador (instalación)
@@ -1191,7 +1192,6 @@ Function of the page	Funktion der Seite	Fonction de la page	Función de la pági
 Function text shown	Angezeigter Funktionstext	Texte de fonction affiché	Texto de función mostrado
 Function, installation site and location	Funktion, Aufstellungsort und Ort	Fonction, lieu d'installation et emplacement	Función, lugar de instalación y ubicación
 Functional assignment	Funktionale Zuordnung	Affectation fonctionnelle	Asignación funcional
-Functional assignment (==)	Funktionale Zuordnung (==)	Affectation fonctionnelle (==)	Asignación funcional (==)
 Functional bonding	Funktionspotentialausgleich	Liaison équipotentielle fonctionnelle	Conexión equipotencial funcional
 Functions of a device	Funktionen eines Betriebsmittels	Fonctions d'un appareil	Funciones de un aparato
 Functions placed	Platzierte Funktionen	Fonctions placées	Funciones colocadas
@@ -1462,7 +1462,6 @@ Installation of {}	Installation von {}	Installation de {}	Instalación de {}
 Installation plan	Installationsplan	Plan d'installation	Plano de instalación
 Installation plan (IEC 60617-11)	Installationsplan (IEC 60617-11)	Plan d'installation (IEC 60617-11)	Plano de instalación (IEC 60617-11)
 Installation plan {}	Installationsplan {}	Plan d'installation {}	Plano de instalación {}
-Installation site (++)	Anlage (++)	Site d'installation (++)	Emplazamiento (++)
 Installation site and location	Aufstellungsort und Ort	Lieu d'installation et emplacement	Lugar de instalación y ubicación
 Installation site of the page	Aufstellungsort der Seite	Lieu d'installation de la page	Lugar de instalación de la página
 Installation switch	Installationsschalter	Interrupteur d'installation	Interruptor de instalación
@@ -2156,7 +2155,6 @@ Optocoupler	Optokoppler	Optocoupleur	Optoacoplador
 Order numbers	Bestellnummern	Références de commande	Números de pedido
 Order status	Bestellstatus	État de commande	Estado del pedido
 Ordered	Bestellt	Commandé	Pedido
-Other aspect (#)	Sonstiger Aspekt (#)	Autre aspect (#)	Otro aspecto (#)
 Other bus device	Sonstiger Busteilnehmer	Autre appareil de bus	Otro dispositivo de bus
 Other module	Sonstige Baugruppe	Autre module	Otro módulo
 Other properties	Weitere Eigenschaften	Autres propriétés	Otras propiedades
@@ -3181,6 +3179,7 @@ Switchgear assembly {}	Schaltgerätekombination {}	Ensemble d'appareillage {}	Co
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
+Symbol {} has no device tag	Symbol {} hat kein Betriebsmittelkennzeichen	Le symbole {} n'a pas de repère d'appareil	El símbolo {} no tiene identificador de dispositivo
 Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symbol {} wird wie in der Norm {} gezeichnet, die in der Liste der Symbole nach {} kommt oder nicht in ihr steht	Le symbole {} est dessiné comme dans la norme {}, qui vient après {} dans la liste des symboles ou n'y figure pas	El símbolo {} se dibuja como en la norma {}, que va después de {} en la lista de símbolos o no está en ella
 Symbol {} is no cable shield	Symbol {} ist kein Kabelschirm	Le symbole {} n'est pas un blindage de câble	El símbolo {} no es una pantalla de cable
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbol {} der Norm {} hat eine andere Funktion als das mitgelieferte, das es ersetzt: Die Netze seiner Seiten können andere sein	Le symbole {} de la norme {} a une autre fonction que le symbole fourni qu'il remplace : les réseaux de ses pages peuvent différer	El símbolo {} de la norma {} tiene otra función que el incluido al que sustituye: las redes de sus páginas pueden ser otras
@@ -3806,6 +3805,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The table must be a list of pairs	Die Tabelle muss eine Liste von Paaren sein	La table doit être une liste de paires	La tabla debe ser una lista de pares
 The table must be the name of a table or a list of pairs	Die Tabelle muss der Name einer Tabelle oder eine Liste von Paaren sein	La table doit être le nom d'une table ou une liste de paires	La tabla debe ser el nombre de una tabla o una lista de pares
 The tag has no letters	Das Kennzeichen hat keine Kennbuchstaben	Le repère n'a pas de lettres	El identificador no tiene letras
+The tag needs letters or a counter	Das Kennzeichen braucht Kennbuchstaben oder einen Zähler	Le repère doit avoir des lettres ou un compteur	El identificador necesita letras o un contador
 The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.	Das Kennzeichen eines Betriebsmittels, Kabels oder Kabelbaums besteht nicht aus Struktur und Name, wie das Projekt sie schreibt. Es bleibt daher wie eingegeben und folgt keiner Änderung der Struktur. Behebung: Das Kennzeichen mit Strukturkennzeichen und Name in der Reihenfolge des Projekts schreiben; ist es so gewollt, ist nichts zu tun.	Le repère d'un appareil, d'un câble ou d'un faisceau n'est pas formé d'une structure et d'un nom comme le projet les écrit : il est gardé tel que saisi et ne suit pas une modification de la structure. Correction : écrire le repère avec ses identificateurs de structure et son nom dans l'ordre du projet ; si c'est voulu, rien à faire.	El identificador de un aparato, cable o mazo no se compone de estructura y nombre como los escribe el proyecto, así que se conserva como se escribió y no sigue un cambio de la estructura. Corrección: escribir el identificador con sus identificadores de estructura y su nombre en el orden del proyecto; si se quiere así, no hay que hacer nada.
 The tag of the device names another structure than the box or region it is drawn in. Fix: give the device the structure of the box, or move it out of the box.	Das Kennzeichen des Betriebsmittels nennt eine andere Struktur als der Kasten oder Bereich, in dem es gezeichnet ist. Behebung: Dem Betriebsmittel die Struktur des Kastens geben oder es aus dem Kasten verschieben.	Le repère de l'appareil nomme une autre structure que la boîte ou la zone où il est dessiné. Correction : donner à l'appareil la structure de la boîte ou le sortir de la boîte.	El identificador del equipo nombra otra estructura que la caja o zona en la que está dibujado. Corrección: dar al equipo la estructura de la caja o sacarlo de ella.
 The tags of the devices the signal of a function leads to, through terminals, plugs and interruption points	Die Kennzeichen der Betriebsmittel, zu denen das Signal einer Funktion führt, durch Klemmen, Stecker und Abbruchstellen	Les repères des appareils auxquels mène le signal d'une fonction, à travers les bornes, les connecteurs et les points d'interruption	Las identificaciones de los aparatos a los que lleva la señal de una función, a través de bornes, conectores y puntos de interrupción
@@ -4833,6 +4833,7 @@ yellow	gelb	jaune	amarillo
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: eine Brücke der Klemme {} endet an einer Klemme, die nicht auf der Leiste ist	{} : un pont de la borne {} aboutit à une borne qui n'est pas sur le bornier	{}: un puente del borne {} termina en un borne que no está en la regleta
 {}: a layer name has at most {} characters	{}: Ein Ebenenname hat höchstens {} Zeichen	{} : un nom de calque a au plus {} caractères	{}: un nombre de capa tiene como máximo {} caracteres
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: Ein Ebenenname hat nur Buchstaben A bis Z, Ziffern und die Zeichen _ - $ .	{} : un nom de calque n'a que des lettres de A à Z, des chiffres et les caractères _ - $ .	{}: un nombre de capa solo tiene letras de la A a la Z, cifras y los caracteres _ - $ .
+{}: a part has characters of another one: digits before the letters, letters without digits, a counter that starts with a digit	{}: Ein Teil enthält Zeichen eines anderen: Ziffern vor den Kennbuchstaben, Kennbuchstaben ohne Ziffern, ein Zähler, der mit einer Ziffer beginnt	{} : une partie contient des caractères d'une autre : chiffres avant les lettres, lettres sans chiffres, compteur commençant par un chiffre	{}: una parte tiene caracteres de otra: cifras antes de las letras, letras sin cifras, un contador que empieza por una cifra
 {}: a roof window of roof {} lies across a ridge, a hip or the edge of the roof	{}: ein Dachfenster von Dach {} liegt über einem First, einem Grat oder dem Dachrand	{} : une fenêtre du toit {} chevauche un faîtage, une arête ou le bord du toit	{}: una ventana de la cubierta {} cruza una cumbrera, una lima o el borde de la cubierta
 {}: a roof window of roof {} lies outside the roof	{}: ein Dachfenster von Dach {} liegt außerhalb des Dachs	{} : une fenêtre du toit {} se trouve hors du toit	{}: una ventana de la cubierta {} queda fuera de la cubierta
 {}: a shield is drawn, but the cable is set to have none	{}: Ein Schirm ist gezeichnet, aber für das Kabel ist kein Schirm eingestellt	{} : un blindage est dessiné, mais le câble est réglé sans blindage	{}: hay una pantalla dibujada, pero el cable está configurado sin pantalla

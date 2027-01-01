@@ -303,6 +303,7 @@ Function definitions	Funktionsdefinitioner
 Function template	Funktionsmall
 Function test	Funktionsprov
 Function text	Funktionstext
+Functional assignment (==)	Funktionell tillordning (==)
 Functional safety	Funktionssäkerhet
 Functions	Funktioner
 Fuse	Säkring
@@ -351,6 +352,7 @@ Inspector	Besiktningsman
 Install	Installera
 Installation	Uppställning
 Installation site	Uppställningsplats
+Installation site (++)	Uppställningsplats (++)
 Installer	Installatör
 Insulating floors and walls (kΩ)	Isolerande golv och väggar (kΩ)
 Insulation	Isolering
@@ -602,6 +604,7 @@ Orientation	Orientering
 Origin	Ursprung
 Other	Övrigt
 Other aspect	Annan aspekt
+Other aspect (#)	Annan aspekt (#)
 Outer diameter	Ytterdiameter
 Outline	Kontur
 Output	Utgång
