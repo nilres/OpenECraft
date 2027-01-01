@@ -1048,6 +1048,7 @@ Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat 
 End	Sfârșit
 End angle	Unghi de sfârșit
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Opritoare de capăt și plăci de capăt din datele tehnice ale articolelor de bornă (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Sfârșitul unei mutări: etichetele preluate ale dispozitivelor rămân cum sunt
 End of the arc	Sfârșitul arcului
 End point	Punct de sfârșit
 Enter a user name: other users see it on your locks.	Introduceți un nume de utilizator: ceilalți utilizatori îl văd la blocările dvs.
@@ -1911,6 +1912,7 @@ No longer reported	Nu mai este raportat
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nu se cunoaște niciun corp de iluminat de tavan cu distribuție luminoasă sau flux luminos
 No macros yet. Select items in a schematic and save them as a macro.	Încă nu există macro-uri. Selectați elemente într-o schemă și salvați-le ca macro.
 No modules: plug in PLC cards of the schematic.	Nu există module: inserați carduri PLC din schemă.
+No neighbour to adopt the tag from; it keeps the one it had	Niciun vecin de la care să se preia eticheta; rămâne cea anterioară
 No numbers for	Fără numere pentru
 No other symbol fits these placements	Niciun alt simbol nu se potrivește acestor amplasări
 No panel items: place the devices in the panel layout.	Niciun element de tablou: plasați dispozitivele în amplasarea în tablou.

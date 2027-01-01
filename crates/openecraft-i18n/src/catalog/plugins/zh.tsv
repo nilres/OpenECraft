@@ -465,6 +465,7 @@ Functional assignment (==) the box sets; empty = inherited	结构框设置的功
 Functional assignment (==) the region gives; empty = inherited	区域给出的功能分配 (==)；空 = 继承
 Functional assignment aspect (==) of the page; the devices on the page move along	页的功能分配方面 (==)；页上的设备随之移动
 Functional assignment filter (==)	功能分配筛选 (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	具有获取的标识符的功能保留该标识符，而不获取新相邻功能的标识符
 Furniture: its id as list_lighting shows it	家具：其 id，如 list_lighting 所示
 Further device tags of the loop, separated by commas or blanks	回路的其他设备标识符，以逗号或空格分隔
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	导出的其他参数，格式为 name=value，以逗号分隔（参见 list_exports），例如 harness=-WH1

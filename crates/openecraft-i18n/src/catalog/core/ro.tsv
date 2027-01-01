@@ -34,6 +34,7 @@ A corner of the region lies more than {} mm from the origin	Un colț al regiunii
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	O funcție preia eticheta de la vecinul din direcția de căutare, dar acolo nu se află niciunul sau vecinul are acum altă etichetă. Funcția păstrează eticheta pe care o avea. Remediu: mutați-o lângă dispozitivul ei, preluați eticheta în proprietățile ei sau introduceți eticheta, ca să fie a ei.
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
 A let line is a variable, not an element	O linie let este o variabilă, nu un element
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
@@ -97,6 +98,7 @@ Accessory {} refers to the unknown cable {}	Accesoriul {} face referire la cablu
 Accumulator	Acumulator
 Accuracy	Precizie
 Accuracy class	Clasă de precizie
+Across	Transversal
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
 Active channel of a safety pair	Canal activ al unei perechi de siguranță
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	Adresa {} este folosită de {} și {}
 Adhesive	Lipire
 Adjustable output voltage	Tensiune de ieșire reglabilă
 Administer the server	Administrare server
+Adopted tags	Etichete preluate
 Alarm limit H	Limită de alarmă H
 Alarm limit HH	Limită de alarmă HH
 Alarm limit L	Limită de alarmă L
@@ -207,6 +210,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductor
 Bonding {}	Legătură echipotențială {}
 Both ends	Ambele capete
 Bounce time	Timp de vibrație
+Boxes only	Doar casete de dispozitiv
 Brake (electromagnetic)	Frână (electromagnetică)
 Brake torque	Cuplu de frânare
 Brake voltage	Tensiune de frână
@@ -2006,6 +2010,7 @@ Scenario step	Pas de scenariu
 Schematic (multi-line)	Schemă (multifilar)
 Schematic A4 portrait	Schemă A4 portret
 Screen fabric, 5 % open	Țesătură screen, 5 % deschidere
+Search direction of tag adoption	Direcția de căutare pentru preluarea etichetei
 Second	Secundă
 Second end only	Doar al doilea capăt
 Secondary voltage	Tensiune secundară
@@ -3069,6 +3074,8 @@ yellow	galben
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: un conductor de {} mm² este mai subțire decât primește punctul de conexiune (cel puțin {} mm²)
 {}: accessory {} fits none of the device's parts	{}: accesoriul {} nu se potrivește cu niciun articol al aparatului
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: elementul de acționare {} este la {} mm deasupra podelei, recomandat {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: își preia eticheta, dar în direcția sa de căutare nu se află nicio funcție; păstrează eticheta pe care o avea
+{}: adopts its tag, but the function in its search direction is {} now	{}: își preia eticheta, dar funcția din direcția sa de căutare este acum {}
 {}: air-termination rod {} stands off the roofs	{}: tija de captare {} stă în afara acoperișurilor
 {}: auxiliary function(s) without main function	{}: funcție (funcții) auxiliară (auxiliare) fără funcție principală
 {}: block {} has no terminal on level {}	{}: blocul {} nu are bornă pe nivelul {}

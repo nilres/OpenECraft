@@ -1021,6 +1021,7 @@ Enclosures and rooms	筐体と部屋
 Enclosures, devices to place and placed devices	筐体、配置するデバイスと配置済みのデバイス
 End	終点
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	端子部品の技術データ (End bracket、End plate) からのエンドクランプとエンドカバー
+End of a move: adopted device tags stay as they are	移動の終了: 引き継いだ機器記号はそのまま残ります
 Enter a user name: other users see it on your locks.	ユーザー名を入力してください: 他のユーザーにはロックにこの名前が表示されます。
 Enter coordinates	座標を入力
 Enter coordinates…	座標を入力…
@@ -1860,6 +1861,7 @@ No longer reported	報告されなくなりました
 No luminaire for the ceiling with a light distribution or a luminous flux is known	配光または光束が分かる天井用の照明器具がありません
 No macros yet. Select items in a schematic and save them as a macro.	マクロはまだありません。回路図で要素を選択し、マクロとして保存してください。
 No modules: plug in PLC cards of the schematic.	モジュールがありません: 回路図の PLC カードを装着してください。
+No neighbour to adopt the tag from; it keeps the one it had	記号を引き継ぐ隣がありません。以前の記号を保持します
 No numbers for	番号を付けない対象
 No panel items: place the devices in the panel layout.	盤アイテムがありません。盤レイアウトにデバイスを配置してください。
 No part matches.	一致する部品はありません。

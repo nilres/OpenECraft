@@ -470,6 +470,7 @@ Functional assignment (==) the box sets; empty = inherited	Funkční přiřazen�
 Functional assignment (==) the region gives; empty = inherited	Funkční přiřazení (==), které oblast dává; prázdné = zděděno
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspekt funkčního přiřazení (==) stránky; přístroje na stránce se přesunou s ním
 Functional assignment filter (==)	Filtr funkčního přiřazení (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funkce s převzatým označením si je ponechají místo převzetí označení nového souseda
 Furniture: its id as list_lighting shows it	Nábytek: jeho id, jak ho zobrazuje list_lighting
 Further device tags of the loop, separated by commas or blanks	Další označení přístrojů smyčky, oddělená čárkami nebo mezerami
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Další parametry exportu jako název=hodnota, oddělené čárkou (viz list_exports), např. harness=-WH1

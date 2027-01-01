@@ -34,6 +34,7 @@ A corner of the region lies more than {} mm from the origin	Кут област�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіцієнт денного світла лежить між 0 і 100 %; 0 бере значення призначення
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Тканина пропускає від 0 до 1 світла, а її отвори становлять не більше цього
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Функція переймає позначення в сусіда в напрямку пошуку, але там нікого немає, або сусід тепер має інше позначення. Функція зберігає попереднє позначення. Рішення: перемістіть її до її пристрою, перейміть позначення в її властивостях або введіть позначення, щоб воно стало власним.
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
 A let line is a variable, not an element	Рядок let — це змінна, а не елемент
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
@@ -97,6 +98,7 @@ Accessory {} refers to the unknown cable {}	Аксесуар {} посилаєт
 Accumulator	Гідроакумулятор
 Accuracy	Точність
 Accuracy class	Клас точності
+Across	Поперек
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
 Active channel of a safety pair	Активний канал пари безпеки
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	Адресу {} використовують {} 
 Adhesive	Клей
 Adjustable output voltage	Регульована вихідна напруга
 Administer the server	Адмініструвати сервер
+Adopted tags	Перейняті позначення
 Alarm limit H	Межа тривоги H
 Alarm limit HH	Межа тривоги HH
 Alarm limit L	Межа тривоги L
@@ -206,6 +209,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	Пров�
 Bonding {}	Вирівнювання потенціалів {}
 Both ends	Обидва кінці
 Bounce time	Час брязкоту
+Boxes only	Лише блоки пристроїв
 Brake (electromagnetic)	Гальмо (електромагнітне)
 Brake torque	Гальмівний момент
 Brake voltage	Напруга гальма
@@ -2004,6 +2008,7 @@ Scenario step	Крок сценарію
 Schematic (multi-line)	Схема (багатолінійна)
 Schematic A4 portrait	Схема A4 книжкова
 Screen fabric, 5 % open	Тканина screen, 5 % відкрито
+Search direction of tag adoption	Напрямок пошуку для переймання позначення
 Second	Секунда
 Second end only	Лише другий кінець
 Secondary voltage	Вторинна напруга
@@ -3067,6 +3072,8 @@ yellow	жовтий
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: провід {} мм² тонший, ніж приймає точка підключення (не менше {} мм²)
 {}: accessory {} fits none of the device's parts	{}: приладдя {} не підходить до жодного виробу пристрою
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: орган керування {} розташовано на {} мм над підлогою, рекомендовано {} … {} мм
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: переймає позначення, але в напрямку пошуку немає жодної функції; зберігається попереднє позначення
+{}: adopts its tag, but the function in its search direction is {} now	{}: переймає позначення, але функція в напрямку пошуку тепер {}
 {}: air-termination rod {} stands off the roofs	{}: блискавкоприймальний стрижень {} стоїть поза дахами
 {}: auxiliary function(s) without main function	{}: допоміжні функції без головної функції
 {}: block {} has no terminal on level {}	{}: у блоці {} немає клеми на ярусі {}

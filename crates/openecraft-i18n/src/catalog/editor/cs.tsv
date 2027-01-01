@@ -1048,6 +1048,7 @@ Enclosures, devices to place and placed devices	Skříně, přístroje k umíst�
 End	Konec
 End angle	Koncový úhel
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Koncové příchytky a koncové kryty z technických údajů artiklů svorek (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Konec přesunu: převzatá označení zařízení zůstanou, jak jsou
 End of the arc	Konec oblouku
 End point	Koncový bod
 Enter a user name: other users see it on your locks.	Zadejte uživatelské jméno: ostatní uživatelé je uvidí u vašich zámků.
@@ -1911,6 +1912,7 @@ No longer reported	Již se nehlásí
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Není znám žádné stropní svítidlo s rozložením svítivosti nebo světelným tokem
 No macros yet. Select items in a schematic and save them as a macro.	Zatím žádná makra. Vyberte prvky ve schématu a uložte je jako makro.
 No modules: plug in PLC cards of the schematic.	Žádné moduly: zasuňte karty PLC ze schématu.
+No neighbour to adopt the tag from; it keeps the one it had	Žádný soused, od kterého by se dalo označení převzít; dosavadní zůstává
 No numbers for	Bez čísel pro
 No other symbol fits these placements	Těmto umístěním nevyhovuje žádný jiný symbol
 No panel items: place the devices in the panel layout.	Žádné prvky rozváděče: umístěte přístroje v rozvržení rozváděče.

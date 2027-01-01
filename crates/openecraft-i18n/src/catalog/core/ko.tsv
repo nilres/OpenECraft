@@ -31,6 +31,7 @@ A corner of the region lies more than {} mm from the origin	영역의 꼭짓점�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A fabric lets 0 to 1 of the light through, and its openings are at most that	직물은 빛의 0~1을 통과시키며, 개구부는 그 이하입니다
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	기능은 검색 방향에 있는 이웃에서 태그를 가져오지만, 그곳에 이웃이 없거나 이웃의 태그가 바뀌었습니다. 기능은 이전 태그를 유지합니다. 해결: 장치 옆으로 이동하거나, 속성에서 태그를 가져오거나, 태그를 입력하여 자체 태그로 만드십시오.
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
@@ -89,6 +90,7 @@ Accessory {} refers to the unknown cable {}	부속품 {}이(가) 알 수 없는 
 Accumulator	어큐뮬레이터
 Accuracy	정확도
 Accuracy class	정확도 등급
+Across	가로질러
 Activate option {} first: it hides content of these pages	먼저 옵션 {}을(를) 활성화하세요. 이 옵션이 해당 페이지의 내용을 숨깁니다
 Activate option {} in the target project first	먼저 대상 프로젝트에서 옵션 {}을(를) 활성화하세요
 Active representation types	활성 표현 유형
@@ -102,6 +104,7 @@ Address {} is used by {} and {}	주소 {0}을(를) {1}와(과) {2}이(가) 사�
 Adhesive	접착
 Adjustable output voltage	조정 가능한 출력 전압
 Administer the server	서버 관리
+Adopted tags	가져온 태그
 Alarm limit H	경보 한계 H
 Alarm limit HH	경보 한계 HH
 Alarm limit L	경보 한계 L
@@ -191,6 +194,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	본딩 �
 Bonding {}	등전위 본딩 {}
 Both ends	양쪽 끝
 Bounce time	바운스 시간
+Boxes only	장치 박스만
 Brake (electromagnetic)	브레이크(전자식)
 Brake torque	제동 토크
 Brake voltage	브레이크 전압
@@ -1917,6 +1921,7 @@ Scenario step	시나리오 단계
 Schematic (multi-line)	회로도(복선)
 Schematic A4 portrait	회로도 A4 세로
 Screen fabric, 5 % open	스크린 직물, 5 % 개방
+Search direction of tag adoption	태그 가져오기의 검색 방향
 Second	초
 Second end only	두 번째 끝만
 Secondary voltage	2차 전압
@@ -2931,6 +2936,8 @@ yellow	노랑
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: {} mm² 전선이 연결 지점이 받는 것보다 작습니다 (최소 {} mm²)
 {}: accessory {} fits none of the device's parts	{}: 액세서리 {}은(는) 장치의 어떤 부품에도 맞지 않습니다
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: 조작부 {}이(가) 바닥에서 {} mm 높이에 있습니다. 권장 {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: 태그를 가져오지만 검색 방향에 기능이 없습니다. 이전 태그를 유지합니다
+{}: adopts its tag, but the function in its search direction is {} now	{}: 태그를 가져오지만 검색 방향의 기능은 이제 {}입니다
 {}: air-termination rod {} stands off the roofs	{}: 피뢰침 {}이(가) 지붕 밖에 있습니다
 {}: auxiliary function(s) without main function	{}: 주 기능 없는 보조 기능
 {}: block {} has no terminal on level {}	{}: 블록 {}의 단 {}에 단자가 없습니다

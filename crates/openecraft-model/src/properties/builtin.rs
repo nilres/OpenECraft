@@ -672,4 +672,6 @@ pub(super) const ROWS: &[Row] = &[
     r("project.path_text_plc", tr_const!("Path function text of PLC connection points"), Project, General, Choice, "").of(&crate::text::PathSearch::KEYS).setting(),
     // An interruption point all others of its name refer to (F07.3).
     r("function.star_source", tr_const!("Star source"), Function, General, Bool, ""),
+    // Where a function looks for the tag it adopts, other than its page (F04.4, `ops::SearchMode`).
+    r("function.tag_search_direction", tr_const!("Search direction of tag adoption"), Function, General, Choice, "").of(&["Across", "Boxes only"]),
 ];

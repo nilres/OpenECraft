@@ -470,6 +470,7 @@ Functional assignment (==) the box sets; empty = inherited	Przyporządkowanie fu
 Functional assignment (==) the region gives; empty = inherited	Przyporządkowanie funkcjonalne (==) nadawane przez obszar; puste = dziedziczone
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspekt przyporządkowania funkcjonalnego (==) strony; urządzenia na stronie są przenoszone razem z nią
 Functional assignment filter (==)	Filtr przyporządkowania funkcjonalnego (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funkcje z przejętym oznaczeniem zachowują je zamiast przejmować oznaczenie nowego sąsiada
 Furniture: its id as list_lighting shows it	Mebel: jego id tak, jak pokazuje je list_lighting
 Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia urządzeń pętli, oddzielone przecinkami lub spacjami
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1

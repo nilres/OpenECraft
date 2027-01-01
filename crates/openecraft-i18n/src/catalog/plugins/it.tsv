@@ -470,6 +470,7 @@ Functional assignment (==) the box sets; empty = inherited	Assegnazione funziona
 Functional assignment (==) the region gives; empty = inherited	Assegnazione funzionale (==) data dalla regione; vuoto = ereditata
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspetto assegnazione funzionale (==) della pagina; i dispositivi della pagina lo seguono
 Functional assignment filter (==)	Filtro assegnazione funzionale (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Le funzioni con una sigla ripresa la mantengono invece di riprendere quella del nuovo vicino
 Furniture: its id as list_lighting shows it	Arredo: il suo id come lo mostra list_lighting
 Further device tags of the loop, separated by commas or blanks	Altre sigle dispositivo del loop, separate da virgole o spazi
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Altri parametri dell'esportazione come nome=valore, separati da virgola (vedi list_exports), ad es. harness=-WH1

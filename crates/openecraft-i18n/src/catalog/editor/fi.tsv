@@ -1569,6 +1569,7 @@ End	Loppu
 End angle	Loppukulma
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Päätypidikkeet ja päätylevyt riviliitinosien teknisistä tiedoista (End bracket, End plate)
 End editing	Lopeta muokkaus
+End of a move: adopted device tags stay as they are	Siirron loppu: periytyneet laitetunnukset pysyvät ennallaan
 End of the arc	Kaaren loppu
 End point	Loppupiste
 End treatment of the connectors	Liittimien päänkäsittely
@@ -2782,6 +2783,7 @@ No longer reported	Ei enää ilmoiteta
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Tiedossa ei ole yhtään katon valaisinta, jolla on valonjako tai valovirta
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
+No neighbour to adopt the tag from; it keeps the one it had	Ei naapuria, jolta tunnuksen voisi periä; entinen säilyy
 No numbers for	Ei numeroita kohteille
 No object of this project gives a text for it	Mikään tämän projektin objekti ei tuota sille tekstiä
 No other symbol fits the selected symbols	Mikään muu symboli ei sovi valittuihin symboleihin

@@ -469,6 +469,7 @@ Functional assignment (==) the box sets; empty = inherited	A keret által beáll
 Functional assignment (==) the region gives; empty = inherited	A tartomány által adott funkcionális hozzárendelés (==); üres = öröklött
 Functional assignment aspect (==) of the page; the devices on the page move along	Az oldal funkcionális hozzárendelési aspektusa (==); az oldalon lévő készülékek vele mozognak
 Functional assignment filter (==)	Funkcionálishozzárendelés-szűrő (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Az átvett jelölésű funkciók megtartják azt, és nem veszik át az új szomszédjukét
 Furniture: its id as list_lighting shows it	Bútor: azonosítója, ahogy a list_lighting mutatja
 Further device tags of the loop, separated by commas or blanks	A kör további készülékazonosítói vesszővel vagy szóközzel elválasztva
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1

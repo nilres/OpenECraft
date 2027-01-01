@@ -465,6 +465,7 @@ Functional assignment (==) the box sets; empty = inherited	박스가 설정하�
 Functional assignment (==) the region gives; empty = inherited	영역이 주는 기능 할당(==). 비우면 상속
 Functional assignment aspect (==) of the page; the devices on the page move along	페이지의 기능 할당 측면(==). 페이지의 장치가 함께 이동합니다
 Functional assignment filter (==)	기능 할당 필터(==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	가져온 태그가 있는 기능은 새 이웃의 태그를 가져오지 않고 태그를 유지합니다
 Furniture: its id as list_lighting shows it	가구: list_lighting이 표시하는 ID
 Further device tags of the loop, separated by commas or blanks	쉼표나 공백으로 구분된 루프의 추가 장치 태그
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분, list_exports 참조, 예: harness=-WH1)

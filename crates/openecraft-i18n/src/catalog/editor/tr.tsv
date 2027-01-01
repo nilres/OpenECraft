@@ -1090,6 +1090,7 @@ Enclosures, devices to place and placed devices	Kabinler, yerleştirilecek ve ye
 End	Bitiş
 End angle	Bitiş açısı
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Klemens parçalarının teknik verilerinden klemens stoperleri ve uç kapakları (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Taşımanın sonu: alınan cihaz etiketleri olduğu gibi kalır
 End of the arc	Yayın sonu
 End point	Bitiş noktası
 Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin: diğer kullanıcılar bunu kilitlerinizde görür.
@@ -1974,6 +1975,7 @@ No longer reported	Artık bildirilmiyor
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Işık dağılımı veya ışık akısı bilinen bir tavan armatürü yok
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
 No modules: plug in PLC cards of the schematic.	Modül yok: şemadaki PLC kartlarını takın.
+No neighbour to adopt the tag from; it keeps the one it had	Etiketin alınabileceği komşu yok; önceki etiket korunur
 No numbers for	Numara verilmeyecekler
 No other symbol fits these placements	Bu yerleşimlere başka bir sembol uymuyor
 No panel items: place the devices in the panel layout.	Pano öğesi yok: cihazları pano yerleşimine yerleştirin.

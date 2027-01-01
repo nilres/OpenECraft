@@ -34,6 +34,7 @@ A corner of the region lies more than {} mm from the origin	Um canto da região 
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Um fator de luz do dia fica entre 0 e 100 %; 0 adota o do uso
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Um tecido deixa passar 0 a 1 da luz, e suas aberturas são no máximo isso
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Uma função assume sua identificação do vizinho na direção de busca, mas não há nenhum ali, ou o vizinho tem agora outra identificação. A função mantém a identificação que tinha. Solução: mova-a para junto do seu dispositivo, assuma a identificação nas suas propriedades ou digite a identificação para que seja própria.
 A harness or a cable accessory shows a tag other than the name of its device	Um chicote ou acessório de cabo mostra um identificador diferente do nome do seu dispositivo
 A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
 A letter code has the letters A to Z only: {}	Um código de letras tem apenas as letras de A a Z: {}
@@ -97,6 +98,7 @@ Accessory {} refers to the unknown cable {}	O acessório {} faz referência ao c
 Accumulator	Acumulador
 Accuracy	Exatidão
 Accuracy class	Classe de exatidão
+Across	Transversal
 Activate option {} first: it hides content of these pages	Ative primeiro a opção {}: ela oculta conteúdo destas páginas
 Activate option {} in the target project first	Ative primeiro a opção {} no projeto de destino
 Active channel of a safety pair	Canal ativo de um par de segurança
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	O endereço {} é usado por {} e {}
 Adhesive	Adesivo
 Adjustable output voltage	Tensão de saída ajustável
 Administer the server	Administrar o servidor
+Adopted tags	Identificações assumidas
 Alarm limit H	Limite de alarme H
 Alarm limit HH	Limite de alarme HH
 Alarm limit L	Limite de alarme L
@@ -208,6 +211,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	O conduto
 Bonding {}	Equipotencialização {}
 Both ends	Ambas as extremidades
 Bounce time	Tempo de repique
+Boxes only	Somente caixas de dispositivo
 Brake (electromagnetic)	Freio (eletromagnético)
 Brake torque	Torque de frenagem
 Brake voltage	Tensão do freio
@@ -2009,6 +2013,7 @@ Scenario step	Passo do cenário
 Schematic (multi-line)	Esquema elétrico (multifilar)
 Schematic A4 portrait	Esquema elétrico A4 retrato
 Screen fabric, 5 % open	Tecido screen, 5 % aberto
+Search direction of tag adoption	Direção de busca para assumir a identificação
 Second	Segundo
 Second end only	Somente a segunda extremidade
 Secondary voltage	Tensão secundária
@@ -3078,6 +3083,8 @@ yellow	amarelo
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: um fio de {} mm² é mais fino do que o ponto de conexão aceita (no mínimo {} mm²)
 {}: accessory {} fits none of the device's parts	{}: o acessório {} não serve para nenhuma peça do dispositivo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: o atuador {} está a {} mm acima do piso, recomendado {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: assume sua identificação, mas não há nenhuma função na sua direção de busca; mantém a identificação que tinha
+{}: adopts its tag, but the function in its search direction is {} now	{}: assume sua identificação, mas a função na sua direção de busca é agora {}
 {}: air-termination rod {} stands off the roofs	{}: o captor tipo haste {} está fora dos telhados
 {}: auxiliary function(s) without main function	{}: função(ões) auxiliar(es) sem função principal
 {}: block {} has no terminal on level {}	{}: o bloco {} não tem borne no nível {}

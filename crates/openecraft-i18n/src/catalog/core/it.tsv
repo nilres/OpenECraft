@@ -34,6 +34,7 @@ A corner of the region lies more than {} mm from the origin	Un vertice della reg
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Una funzione riprende la sua sigla dal vicino nella direzione di ricerca, ma lì non ce n'è nessuno, oppure il vicino ha ora un'altra sigla. La funzione mantiene la sigla che aveva. Rimedio: spostarla accanto al suo dispositivo, riprendere la sigla nelle sue proprietà o digitare la sigla in modo che sia la sua.
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaggio o un accessorio di cavo mostra una sigla diversa dal nome del suo dispositivo
 A let line is a variable, not an element	Una riga let è una variabile, non un elemento
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
@@ -97,6 +98,7 @@ Accessory {} refers to the unknown cable {}	L'accessorio {} fa riferimento al ca
 Accumulator	Accumulatore idraulico
 Accuracy	Precisione
 Accuracy class	Classe di precisione
+Across	Trasversale
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
 Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
 Active channel of a safety pair	Canale attivo di una coppia di sicurezza
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	L'indirizzo {} è usato da {} e {}
 Adhesive	Adesivo
 Adjustable output voltage	Tensione di uscita regolabile
 Administer the server	Amministra il server
+Adopted tags	Sigle riprese
 Alarm limit H	Limite di allarme H
 Alarm limit HH	Limite di allarme HH
 Alarm limit L	Limite di allarme L
@@ -208,6 +211,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il condut
 Bonding {}	Collegamento equipotenziale {}
 Both ends	Entrambe le estremità
 Bounce time	Tempo di rimbalzo
+Boxes only	Solo box dispositivo
 Brake (electromagnetic)	Freno (elettromagnetico)
 Brake torque	Coppia frenante
 Brake voltage	Tensione del freno
@@ -2009,6 +2013,7 @@ Scenario step	Passo dello scenario
 Schematic (multi-line)	Schema (multifilare)
 Schematic A4 portrait	Schema A4 verticale
 Screen fabric, 5 % open	Tessuto screen, apertura 5 %
+Search direction of tag adoption	Direzione di ricerca per la ripresa della sigla
 Second	Secondo
 Second end only	Solo seconda estremità
 Secondary voltage	Tensione secondaria
@@ -3078,6 +3083,8 @@ yellow	giallo
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: un conduttore da {} mm² è più sottile di quanto accetti il punto di connessione (almeno {} mm²)
 {}: accessory {} fits none of the device's parts	{}: l'accessorio {} non è compatibile con nessun articolo del dispositivo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: l'attuatore {} è a {} mm dal pavimento, consigliati {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: riprende la sua sigla, ma nella sua direzione di ricerca non c'è alcuna funzione; mantiene la sigla che aveva
+{}: adopts its tag, but the function in its search direction is {} now	{}: riprende la sua sigla, ma la funzione nella sua direzione di ricerca è ora {}
 {}: air-termination rod {} stands off the roofs	{}: l'asta di captazione {} è fuori dai tetti
 {}: auxiliary function(s) without main function	{}: funzioni ausiliarie senza funzione principale
 {}: block {} has no terminal on level {}	{}: il blocco {} non ha morsetti al livello {}

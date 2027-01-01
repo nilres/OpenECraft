@@ -1048,6 +1048,7 @@ Enclosures, devices to place and placed devices	Skåp, apparater att placera och
 End	Slut
 End angle	Slutvinkel
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Ändstopp och gavelplattor från plintartiklarnas tekniska data (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Slutet av en flytt: övertagna apparatbeteckningar förblir som de är
 End of the arc	Bågens slut
 End point	Slutpunkt
 Enter a user name: other users see it on your locks.	Ange ett användarnamn: andra användare ser det på dina lås.
@@ -1911,6 +1912,7 @@ No longer reported	Rapporteras inte längre
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Ingen takarmatur med ljusfördelning eller ljusflöde är känd
 No macros yet. Select items in a schematic and save them as a macro.	Inga makron ännu. Markera objekt i ett schema och spara dem som ett makro.
 No modules: plug in PLC cards of the schematic.	Inga moduler: sätt i PLC-kort från schemat.
+No neighbour to adopt the tag from; it keeps the one it had	Ingen granne att överta beteckningen från; den tidigare behålls
 No numbers for	Inga nummer för
 No other symbol fits these placements	Ingen annan symbol passar dessa placeringar
 No panel items: place the devices in the panel layout.	Inga layoutobjekt: placera apparaterna i skåplayouten.

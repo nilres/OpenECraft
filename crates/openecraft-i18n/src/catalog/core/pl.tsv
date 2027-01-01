@@ -34,6 +34,7 @@ A corner of the region lies more than {} mm from the origin	Narożnik obszaru le
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynnik światła dziennego mieści się między 0 a 100 %; 0 przyjmuje wartość dla przeznaczenia
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina przepuszcza od 0 do 1 światła, a jej otwory zajmują co najwyżej tyle
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Funkcja przejmuje swoje oznaczenie od sąsiada w kierunku wyszukiwania, ale nikogo tam nie ma albo sąsiad ma teraz inne oznaczenie. Funkcja zachowuje dotychczasowe oznaczenie. Rozwiązanie: przesuń ją obok jej urządzenia, przejmij oznaczenie w jej właściwościach lub wpisz oznaczenie, aby było jej własne.
 A harness or a cable accessory shows a tag other than the name of its device	Wiązka przewodów lub akcesorium kabla pokazuje oznaczenie inne niż nazwa jego urządzenia
 A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
@@ -97,6 +98,7 @@ Accessory {} refers to the unknown cable {}	Akcesorium {} odwołuje się do niez
 Accumulator	Akumulator hydrauliczny
 Accuracy	Dokładność
 Accuracy class	Klasa dokładności
+Across	W poprzek
 Activate option {} first: it hides content of these pages	Najpierw aktywuj opcję {}: ukrywa ona zawartość tych stron
 Activate option {} in the target project first	Najpierw aktywuj opcję {} w projekcie docelowym
 Active channel of a safety pair	Aktywny kanał pary bezpieczeństwa
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	Adres {} jest używany przez {} i {}
 Adhesive	Klejenie
 Adjustable output voltage	Regulowane napięcie wyjściowe
 Administer the server	Administrowanie serwerem
+Adopted tags	Przejęte oznaczenia
 Alarm limit H	Próg alarmowy H
 Alarm limit HH	Próg alarmowy HH
 Alarm limit L	Próg alarmowy L
@@ -209,6 +212,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód 
 Bonding {}	Połączenie wyrównawcze {}
 Both ends	Oba końce
 Bounce time	Czas drgań styków
+Boxes only	Tylko skrzynki urządzeń
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
 Brake torque	Moment hamowania
 Brake voltage	Napięcie hamulca
@@ -2019,6 +2023,7 @@ Scenario step	Krok scenariusza
 Schematic (multi-line)	Schemat (wielokreskowy)
 Schematic A4 portrait	Schemat A4 pionowo
 Screen fabric, 5 % open	Tkanina screen, 5 % otwarcia
+Search direction of tag adoption	Kierunek wyszukiwania przy przejmowaniu oznaczenia
 Second	Sekunda
 Second end only	Tylko drugi koniec
 Secondary voltage	Napięcie wtórne
@@ -3090,6 +3095,8 @@ yellow	żółty
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: przewód {} mm² jest cieńszy, niż przyjmuje punkt połączenia (co najmniej {} mm²)
 {}: accessory {} fits none of the device's parts	{}: akcesorium {} nie pasuje do żadnej części urządzenia
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: element sterowniczy {} znajduje się {} mm nad podłogą, zalecane {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: przejmuje swoje oznaczenie, ale w jego kierunku wyszukiwania nie ma żadnej funkcji; zachowuje dotychczasowe oznaczenie
+{}: adopts its tag, but the function in its search direction is {} now	{}: przejmuje swoje oznaczenie, ale funkcja w jego kierunku wyszukiwania to teraz {}
 {}: air-termination rod {} stands off the roofs	{}: iglica odgromowa {} stoi poza dachami
 {}: auxiliary function(s) without main function	{}: funkcje pomocnicze bez funkcji głównej
 {}: block {} has no terminal on level {}	{}: blok {} nie ma zacisku na piętrze {}

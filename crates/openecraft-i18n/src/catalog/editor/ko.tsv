@@ -1019,6 +1019,7 @@ Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
 End	끝
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	단자 부품의 기술 데이터(End bracket, End plate)에서 가져온 엔드 브래킷과 엔드 플레이트
+End of a move: adopted device tags stay as they are	이동 끝: 가져온 장치 태그가 그대로 유지됩니다
 Enter a user name: other users see it on your locks.	사용자 이름을 입력하세요. 다른 사용자가 내 잠금에서 이 이름을 봅니다.
 Enter coordinates	좌표 입력
 Enter coordinates…	좌표 입력…
@@ -1858,6 +1859,7 @@ No longer reported	더 이상 보고되지 않음
 No luminaire for the ceiling with a light distribution or a luminous flux is known	배광이나 광속을 아는 천장용 조명기구가 없습니다
 No macros yet. Select items in a schematic and save them as a macro.	아직 매크로가 없습니다. 회로도에서 항목을 선택하고 매크로로 저장하세요.
 No modules: plug in PLC cards of the schematic.	모듈이 없습니다. 회로도의 PLC 카드를 장착하세요.
+No neighbour to adopt the tag from; it keeps the one it had	태그를 가져올 이웃이 없습니다. 이전 태그를 유지합니다
 No numbers for	번호를 붙이지 않을 대상
 No panel items: place the devices in the panel layout.	패널 항목이 없습니다. 패널 레이아웃에 장치를 배치하세요.
 No part matches.	일치하는 부품이 없습니다.

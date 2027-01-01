@@ -34,6 +34,7 @@ A corner of the region lies more than {} mm from the origin	Ett hörn av område
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagsljusfaktor ligger mellan 0 och 100 %; 0 tar den för användningen
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ett tyg släpper igenom 0 till 1 av ljuset, och dess öppningar är högst så stora
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	En funktion övertar sin beteckning från grannen i sökriktningen, men där ligger ingen, eller så har grannen nu en annan beteckning. Funktionen behåller den beteckning den hade. Åtgärd: flytta den bredvid sin apparat, överta beteckningen i dess egenskaper eller skriv in beteckningen så att den är dess egen.
 A harness or a cable accessory shows a tag other than the name of its device	En kabelstam eller ett kabeltillbehör visar en annan beteckning än namnet på sin apparat
 A let line is a variable, not an element	En let-rad är en variabel, inte ett element
 A letter code has the letters A to Z only: {}	En bokstavskod har bara bokstäverna A till Z: {}
@@ -97,6 +98,7 @@ Accessory {} refers to the unknown cable {}	Tillbehör {} hänvisar till den ok�
 Accumulator	Hydraulackumulator
 Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
+Across	Tvärs över
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
 Active channel of a safety pair	Aktiv kanal i ett säkerhetspar
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	Adress {} används av {} och {}
 Adhesive	Lim
 Adjustable output voltage	Justerbar utspänning
 Administer the server	Administrera servern
+Adopted tags	Övertagna beteckningar
 Alarm limit H	Larmgräns H
 Alarm limit HH	Larmgräns HH
 Alarm limit L	Larmgräns L
@@ -208,6 +211,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potential
 Bonding {}	Potentialutjämning {}
 Both ends	Båda ändar
 Bounce time	Studstid
+Boxes only	Endast apparatboxar
 Brake (electromagnetic)	Broms (elektromagnetisk)
 Brake torque	Bromsmoment
 Brake voltage	Bromsspänning
@@ -2008,6 +2012,7 @@ Scenario step	Scenariosteg
 Schematic (multi-line)	Kretsschema (flerlinje)
 Schematic A4 portrait	Kretsschema A4 stående
 Screen fabric, 5 % open	Screentyg, 5 % öppet
+Search direction of tag adoption	Sökriktning för övertagande av beteckning
 Second	Sekund
 Second end only	Endast andra änden
 Secondary voltage	Sekundärspänning
@@ -3074,6 +3079,8 @@ yellow	gul
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: en ledning på {} mm² är klenare än anslutningspunkten tar (minst {} mm²)
 {}: accessory {} fits none of the device's parts	{}: tillbehöret {} passar inte till någon av enhetens artiklar
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: manöverdonet {} ligger {} mm över golvet, rekommenderat {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: övertar sin beteckning, men ingen funktion ligger i dess sökriktning; den behåller den beteckning den hade
+{}: adopts its tag, but the function in its search direction is {} now	{}: övertar sin beteckning, men funktionen i dess sökriktning är nu {}
 {}: air-termination rod {} stands off the roofs	{}: spetsledare {} står utanför taken
 {}: auxiliary function(s) without main function	{}: hjälpfunktion(er) utan huvudfunktion
 {}: block {} has no terminal on level {}	{}: block {} har ingen plint på våning {}

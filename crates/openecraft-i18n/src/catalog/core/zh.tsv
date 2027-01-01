@@ -31,6 +31,7 @@ A corner of the region lies more than {} mm from the origin	区域的一个角�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	功能从搜索方向上的相邻功能获取标识符，但那里没有相邻功能，或相邻功能现在使用其他标识符。该功能保留原有标识符。解决方法：将其移到所属设备旁，在其属性中获取标识符，或输入标识符使其成为自己的标识符。
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
@@ -88,6 +89,7 @@ Accessory {} refers to the unknown cable {}	附件 {} 引用了未知电缆 {}
 Accumulator	蓄能器
 Accuracy	精度
 Accuracy class	精度等级
+Across	横向
 Activate option {} first: it hides content of these pages	请先激活选项 {}：它会隐藏这些页的内容
 Activate option {} in the target project first	请先在目标项目中激活选项 {}
 Active representation types	启用的表示类型
@@ -101,6 +103,7 @@ Address {} is used by {} and {}	地址 {} 被 {} 和 {} 使用
 Adhesive	粘接
 Adjustable output voltage	可调输出电压
 Administer the server	管理服务器
+Adopted tags	获取的标识符
 Alarm limit H	报警限值 H
 Alarm limit HH	报警限值 HH
 Alarm limit L	报警限值 L
@@ -189,6 +192,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	等电位
 Bonding {}	等电位联结 {}
 Both ends	两端
 Bounce time	弹跳时间
+Boxes only	仅设备框
 Brake (electromagnetic)	制动器（电磁）
 Brake torque	制动转矩
 Brake voltage	制动电压
@@ -1908,6 +1912,7 @@ Scenario step	场景步骤
 Schematic (multi-line)	原理图（多线）
 Schematic A4 portrait	原理图 A4 纵向
 Screen fabric, 5 % open	织物遮阳帘，5 % 开孔
+Search direction of tag adoption	获取标识符的搜索方向
 Second	秒
 Second end only	仅第二端
 Secondary voltage	二次电压
@@ -2920,6 +2925,8 @@ yellow	黄色
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}：{} mm² 的导线比连接点可接的细（至少 {} mm²）
 {}: accessory {} fits none of the device's parts	{}：附件 {} 不适配设备的任何部件
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}：操作元件 {} 离地 {} mm，建议 {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}：获取标识符，但其搜索方向上没有功能；保留原有标识符
+{}: adopts its tag, but the function in its search direction is {} now	{}：获取标识符，但其搜索方向上的功能现在是 {}
 {}: air-termination rod {} stands off the roofs	{}：接闪杆 {} 不在屋顶上
 {}: auxiliary function(s) without main function	{}：辅助功能没有主功能
 {}: block {} has no terminal on level {}	{}：端子块 {} 的第 {} 层没有端子

@@ -494,6 +494,7 @@ Functional assignment (==) the box sets; empty = inherited	Kutunun belirlediği 
 Functional assignment (==) the region gives; empty = inherited	Bölgenin verdiği fonksiyonel atama (==); boş = devralınır
 Functional assignment aspect (==) of the page; the devices on the page move along	Sayfanın fonksiyonel atama yönü (==); sayfadaki cihazlar da birlikte taşınır
 Functional assignment filter (==)	Fonksiyonel atama filtresi (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Alınmış etiketi olan fonksiyonlar, yeni komşularınınkini almak yerine onu korur
 Furniture: its id as list_lighting shows it	Mobilya: list_lighting'in gösterdiği şekliyle kimliği
 Further device tags of the loop, separated by commas or blanks	Döngünün diğer cihaz etiketleri, virgül veya boşlukla ayrılmış
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış (bkz. list_exports), ör. harness=-WH1

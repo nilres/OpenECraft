@@ -469,6 +469,7 @@ Functional assignment (==) the box sets; empty = inherited	Функціонал�
 Functional assignment (==) the region gives; empty = inherited	Функціональна належність (==), яку задає область; порожньо = успадковується
 Functional assignment aspect (==) of the page; the devices on the page move along	Аспект функціональної належності (==) сторінки; пристрої сторінки переміщуються разом із нею
 Functional assignment filter (==)	Фільтр функціональної належності (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Функції з перейнятим позначенням зберігають його й не переймають позначення нового сусіда
 Furniture: its id as list_lighting shows it	Меблі: їхній id, як його показує list_lighting
 Further device tags of the loop, separated by commas or blanks	Інші позначення пристроїв контуру, розділені комами або пробілами
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Додаткові параметри експорту у вигляді назва=значення через кому (див. list_exports), напр. harness=-WH1

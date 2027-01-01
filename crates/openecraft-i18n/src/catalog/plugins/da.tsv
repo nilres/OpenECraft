@@ -470,6 +470,7 @@ Functional assignment (==) the box sets; empty = inherited	Funktionel tilordning
 Functional assignment (==) the region gives; empty = inherited	Funktionel tilordning (==), som området giver; tom = arvet
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspektet funktionel tilordning (==) for siden; enhederne på siden flytter med
 Functional assignment filter (==)	Filter for funktionel tilordning (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funktioner med et overtaget mærke beholder det i stedet for at overtage den nye nabos
 Furniture: its id as list_lighting shows it	Møbel: dets id, som list_lighting viser det
 Further device tags of the loop, separated by commas or blanks	Yderligere enhedsmærkninger for sløjfen, adskilt af kommaer eller mellemrum
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1

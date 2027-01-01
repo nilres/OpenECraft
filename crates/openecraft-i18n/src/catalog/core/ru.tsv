@@ -34,6 +34,7 @@ A corner of the region lies more than {} mm from the origin	Угол облас�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Функция перенимает обозначение у соседа в направлении поиска, но там никого нет, или у соседа теперь другое обозначение. Функция сохраняет прежнее обозначение. Решение: переместите её к её устройству, переймите обозначение в её свойствах или введите обозначение, чтобы оно стало собственным.
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
@@ -97,6 +98,7 @@ Accessory {} refers to the unknown cable {}	Принадлежность {} сс
 Accumulator	Гидроаккумулятор
 Accuracy	Точность
 Accuracy class	Класс точности
+Across	Поперёк
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
 Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
 Active channel of a safety pair	Активный канал пары безопасности
@@ -111,6 +113,7 @@ Address {} is used by {} and {}	Адрес {} используется {} и {}
 Adhesive	Клей
 Adjustable output voltage	Регулируемое выходное напряжение
 Administer the server	Администрирование сервера
+Adopted tags	Перенятые обозначения
 Alarm limit H	Аварийный предел H
 Alarm limit HH	Аварийный предел HH
 Alarm limit L	Аварийный предел L
@@ -206,6 +209,7 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	Пров�
 Bonding {}	Уравнивание потенциалов {}
 Both ends	Оба конца
 Bounce time	Время дребезга
+Boxes only	Только блоки устройств
 Brake (electromagnetic)	Тормоз (электромагнитный)
 Brake torque	Тормозной момент
 Brake voltage	Напряжение тормоза
@@ -2005,6 +2009,7 @@ Scenario step	Шаг сценария
 Schematic (multi-line)	Схема (многолинейное изображение)
 Schematic A4 portrait	Схема A4 книжная
 Screen fabric, 5 % open	Экранная ткань, 5 % открыто
+Search direction of tag adoption	Направление поиска при перенятии обозначения
 Second	Секунда
 Second end only	Только второй конец
 Secondary voltage	Вторичное напряжение
@@ -3068,6 +3073,8 @@ yellow	жёлтый
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: провод {} мм² тоньше, чем принимает точка подключения (не менее {} мм²)
 {}: accessory {} fits none of the device's parts	{}: принадлежность {} не подходит ни к одному изделию устройства
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: орган управления {} находится на высоте {} мм над полом, рекомендуется {} … {} мм
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: перенимает обозначение, но в направлении поиска нет ни одной функции; сохраняется прежнее обозначение
+{}: adopts its tag, but the function in its search direction is {} now	{}: перенимает обозначение, но функция в направлении поиска теперь {}
 {}: air-termination rod {} stands off the roofs	{}: молниеприёмный стержень {} стоит вне крыш
 {}: auxiliary function(s) without main function	{}: вспомогательные функции без главной функции
 {}: block {} has no terminal on level {}	{}: в блоке {} нет клеммы на ярусе {}

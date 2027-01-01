@@ -849,6 +849,7 @@ Functional assignment (==) the box sets; empty = inherited	Laatikon asettama toi
 Functional assignment (==) the region gives; empty = inherited	Alueen antama toiminnallinen kohdistus (==); tyhjä = peritty
 Functional assignment aspect (==) of the page; the devices on the page move along	Sivun toiminnallisen kohdistuksen aspekti (==); sivun laitteet siirtyvät mukana
 Functional assignment filter (==)	Toiminnallisen kohdistuksen suodatin (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Toiminnot, joilla on periytynyt tunnus, pitävät sen eivätkä peri uuden naapurin tunnusta
 Furniture: its id as list_lighting shows it	Kaluste: sen tunnus, kuten list_lighting sen näyttää
 Further device tags of the loop, separated by commas or blanks	Piirin muut laitetunnukset pilkuilla tai välilyönneillä erotettuina
 Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is taken only when named here: the project went back to its state, or the history does not show that the source's was made from it	Muut tapauksestaan huolimatta mukaan otettavat kohteet muodossa <kind>:<key> pilkuin erotettuina (vastauksen luettelemat nimet). Kohde, jonka merkintä on uncertain, otetaan vain, kun se nimetään tässä: projekti palasi tilaansa, tai historia ei osoita, että lähteen tila on tehty siitä

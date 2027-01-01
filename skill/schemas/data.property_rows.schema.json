@@ -8632,6 +8632,30 @@
           "description": "Function text",
           "title": "cable.function_text"
         },
+        "0.562": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "enum": [
+                    "Across",
+                    "Boxes only"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Search direction of tag adoption",
+          "title": "function.tag_search_direction"
+        },
         "0.76": {
           "anyOf": [
             {

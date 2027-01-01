@@ -1048,6 +1048,7 @@ Enclosures, devices to place and placed devices	Obudowy, urządzenia do umieszcz
 End	Koniec
 End angle	Kąt końcowy
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Uchwyty końcowe i pokrywy końcowe z danych technicznych artykułów zacisków (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Koniec przesunięcia: przejęte oznaczenia urządzeń pozostają bez zmian
 End of the arc	Koniec łuku
 End point	Punkt końcowy
 Enter a user name: other users see it on your locks.	Wprowadź nazwę użytkownika: inni użytkownicy widzą ją przy Twoich blokadach.
@@ -1912,6 +1913,7 @@ No longer reported	Już niezgłaszany
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nie jest znana żadna oprawa sufitowa z rozsyłem światła lub strumieniem świetlnym
 No macros yet. Select items in a schematic and save them as a macro.	Brak makr. Zaznacz elementy na schemacie i zapisz je jako makro.
 No modules: plug in PLC cards of the schematic.	Brak modułów: wstaw karty PLC ze schematu.
+No neighbour to adopt the tag from; it keeps the one it had	Brak sąsiada, od którego można przejąć oznaczenie; dotychczasowe pozostaje
 No numbers for	Bez numerów dla
 No other symbol fits these placements	Żaden inny symbol nie pasuje do tych umieszczeń
 No panel items: place the devices in the panel layout.	Brak elementów zabudowy: umieść urządzenia w zabudowie szafy.

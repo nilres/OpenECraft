@@ -559,3 +559,4 @@
 559	project.path_text_plugs
 560	project.path_text_plc
 561	function.star_source
+562	function.tag_search_direction
