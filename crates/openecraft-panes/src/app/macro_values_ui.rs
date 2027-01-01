@@ -76,7 +76,8 @@ pub fn set_menu(ui: &mut egui::Ui, id: egui::Id, sets: &[SetChoice], given: &Val
     let filled = |values: &Values| values.iter().filter(|(_, v)| !v.trim().is_empty()).map(|(n, v)| (n.clone(), v.clone())).collect::<Values>();
     let before = filled(given);
     let (fitting, refused): (Vec<&SetChoice>, Vec<&SetChoice>) = sets.iter().partition(|set| set.refused.is_none());
-    let now = fitting.iter().find(|set| filled(&set.values) == before).map(|set| set.name.as_str());
+    // Of several the one that says most; one that leaves every value open goes with any.
+    let now = fitting.iter().rev().filter(|set| set.gives > 0 && filled(&set.values) == before).max_by_key(|set| set.gives).map(|set| set.name.as_str());
     let mut chosen = None;
     egui::ComboBox::from_id_salt(id).selected_text(now.unwrap_or(tr("value set…"))).show_ui(ui, |ui| {
         for set in &fitting {

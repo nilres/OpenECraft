@@ -75,6 +75,8 @@ pub struct SetChoice {
     pub values: Values,
     /// Why the macro refuses them; none: the set fits.
     pub refused: Option<String>,
+    /// How many values the set gives; none: it leaves all of them open.
+    pub gives: usize,
 }
 
 /// The values to give `m` with its value set `set` in place of those `given`: a parameter the set leaves open follows
@@ -104,7 +106,8 @@ pub fn value_sets(m: &Macro, given: &Values) -> Vec<SetChoice> {
     let names = read_names(m);
     let choice = |set: &ValueSet| {
         let values = with(m, &names, given, set);
-        SetChoice { name: set.name.clone(), refused: m.complete(&values).err(), values }
+        let gives = set.values.values().filter(|v| !v.trim().is_empty()).count();
+        SetChoice { name: set.name.clone(), refused: m.complete(&values).err(), values, gives }
     };
     m.value_sets.iter().map(choice).collect()
 }
