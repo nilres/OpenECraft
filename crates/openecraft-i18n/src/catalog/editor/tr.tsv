@@ -146,6 +146,7 @@ Accepted messages ({})	Kabul edilen mesajlar ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Artık bulunmayan kabul edilmiş mesajlar kaybolur; diğer mesajlar olduğu gibi kalır
 Across flats	Anahtar ağzı
 Active	Etkin
+Active: a filter that is not active stays in the form and keeps every row	Etkin: etkin olmayan bir filtre formda kalır ve tüm satırları korur
 Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
 Add a command	Komut ekle
@@ -1584,6 +1585,7 @@ Keep the luminaires on the ceiling	Armatürleri tavanda tut
 Keep the values	Değerleri koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
+Keeps the rows that do not match the filter	Filtreye uymayan satırları korur
 Kept changes	Saklanan değişiklikler
 Kept in the settings file of the user and used by every project.	Kullanıcının ayar dosyasında tutulur ve her proje tarafından kullanılır.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Kullanıcının ayar dosyasında tutulur. Bir proje kendi geri alma adımı sayısını belirleyebilir; ad ve son projeler bu bilgisayarın ayarlarıdır.
@@ -1891,6 +1893,7 @@ Names as its author	Yazarı olarak belirttiği
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Adlar: letter (tanım harfleri), n (sayaç), page, column ve row (cihazın yerleştirildiği yer), & ile birleştirilir; pad_digits(page, 2) sayfa 9'u 09 olarak yazar. n olmadan aynı yerdeki ikinci cihaz .2 alır.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Adlar: letter (tanım harfleri), n (sayaç), page, column ve row (ana işlevin bulunduğu yer), & ile birleştirilir
 Navigators	Gezginler
+Negated	Ters
 Nested in {}	{} içinde
 Neutral exchange file…	Nötr değişim dosyası…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Hiçbir zaman sayılmaz: bağlantı elemanları, ray ara parçaları, bara tutucular, hortumlar ve borular
@@ -2971,7 +2974,6 @@ Shafts	Şaftlar
 Share of the capacity kept free for later additions	Sonraki eklemeler için boş bırakılan kapasite oranı
 Share of the working plane that has it	Bunu sağlayan çalışma düzlemi payı
 Shared project {} – revision {}, user {}	Paylaşılan proje {} – revizyon {}, kullanıcı {}
-Shield	Ekran
 Shield pigtail	Ekran pigtail
 Shielded	Ekranlı
 Shielded analogue cables	Ekranlı analog kabloları

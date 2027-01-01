@@ -145,6 +145,7 @@ Accepted messages ({})	Accepterede meddelelser ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Accepterede meddelelser, der ikke længere findes, forsvinder; de andre meddelelser forbliver, som de er
 Across flats	Nøglevidde
 Active	Aktiv
+Active: a filter that is not active stays in the form and keeps every row	Aktiv: et filter, der ikke er aktivt, bliver i formularen og beholder alle rækker
 Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
 Add a command	Tilføj en kommando
@@ -1526,6 +1527,7 @@ Keep the luminaires on the ceiling	Behold armaturerne på loftet
 Keep the values	Behold værdierne
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
+Keeps the rows that do not match the filter	Beholder de rækker, der ikke passer til filteret
 Kept changes	Gemte ændringer
 Kept in the settings file of the user and used by every project.	Gemmes i brugerens indstillingsfil og bruges af hvert projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Gemmes i brugerens indstillingsfil. Et projekt kan angive sit eget antal fortryd-trin; navnet og de seneste projekter er indstillinger for denne computer.
@@ -1823,6 +1825,7 @@ Names as its author	Angiver som sin forfatter
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor enheden placeres), forbundet med &; pad_digits(page, 2) skriver side 9 som 09. Uden n får en anden enhed på samme sted .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor hovedfunktionen står), forbundet med &
 Navigators	Navigatorer
+Negated	Negeret
 Nested in {}	Indlejret i {}
 Neutral exchange file…	Neutral udvekslingsfil…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Tælles aldrig med: fastgørelsesmateriale, afstandsstykker til skinner, samleskinneholdere, slanger og rør
@@ -2884,7 +2887,6 @@ Shafts	Skakte
 Share of the capacity kept free for later additions	Andel af kapaciteten, der holdes fri til senere tilføjelser
 Share of the working plane that has it	Andel af arbejdsplanet, der har den
 Shared project {} – revision {}, user {}	Delt projekt {} – revision {}, bruger {}
-Shield	Skærm
 Shield pigtail	Skærmpigtail
 Shielded	Skærmet
 Shielded analogue cables	Skærmede analogkabler
