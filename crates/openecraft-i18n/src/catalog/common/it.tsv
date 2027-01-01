@@ -289,6 +289,7 @@ Floor plan	Pianta
 Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
+Fluid power	Fluidica
 Format	Formato
 Forms and frames	Moduli e cornici
 Frame	Cornice
@@ -379,6 +380,7 @@ Key	Chiave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazione, ad es. project.warn_moved o warn_moved
 Kind	Tipo
 Label	Etichetta
+Labeling scheme	Schema di marcatura
 Language	Lingua
 Languages	Lingue
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Indice di abbagliamento (UGR) massimo ammesso, da 10 a 40; 0: quello dell'uso
@@ -717,6 +719,7 @@ Project management	Gestione progetti
 Project manager	Capo progetto
 Project name	Nome progetto
 Project properties	Proprietà progetto
+Project the macro was made in	Progetto in cui è stata creata la macro
 Properties	Proprietà
 Property	Proprietà
 Prospective fault current at the origin (kA)	Corrente di guasto presunta all'origine (kA)
@@ -792,6 +795,7 @@ Restore	Ripristina
 Result	Risultato
 Reviewer	Revisore
 Revision	Revisione
+Revision style	Stile di revisione
 Revision {}	Revisione {}
 Rework	Rilavorazione
 Right	Destra
@@ -875,6 +879,7 @@ Smallest illuminance	Illuminamento minimo
 Solenoid not linked	Bobina non collegata
 Sort by	Ordina per
 Source	Fonte
+Source of the macro, e.g. a drawing number	Fonte della macro, ad es. un numero di disegno
 Spare	Riserva
 Stairs	Scale
 Stand-offs	Distanziali
@@ -1037,6 +1042,7 @@ Value	Valore
 Variant	Variante
 Variant of the macro (default: its first)	Variante della macro (predefinito: la prima)
 Version	Versione
+Version of the macro, e.g. 1.2	Versione della macro, ad es. 1.2
 View	Visualizza
 Viewer	Visualizzatore
 Visual inspection	Esame a vista
@@ -1064,6 +1070,7 @@ Wired	Cablato
 Wires	Conduttori
 Wiring	Cablatura
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Vi si svolge un lavoro pericoloso al buio: l'area mantiene un decimo del suo illuminamento, almeno 15 lx, in funzionamento di emergenza
+Workflow bundles	Gruppi di schemi
 Working plane	Piano di lavoro
 X position in mm (not for a whole page)	Posizione X in mm (non per una pagina intera)
 Y position in mm, downwards (not for a whole page)	Posizione Y in mm, verso il basso (non per una pagina intera)

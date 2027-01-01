@@ -7,7 +7,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_core::model::Project;
 use openecraft_core::panel::RoutedWire;
-use crate::panel_ui::PanelUi;
+use crate::panel_ui::{Others, PanelUi};
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Mark, Order, Status, Step};
@@ -31,6 +31,16 @@ pub enum Action {
     /// What the 3D view changed (a drag, a drop, a deletion), as the ops from the project it
     /// was drawn on.
     View(Vec<TypedOp>),
+}
+
+/// The settings of the 3D view both assistants have.
+pub(crate) fn view_options(ui: &mut egui::Ui, panel: &mut PanelUi) {
+    ui.checkbox(&mut panel.hold_view, tr("Hold the view")).on_hover_text(tr("The view keeps its angle, zoom and place while you go from one to the next"));
+    egui::ComboBox::from_id_salt("assistant_others").selected_text(panel.others.title()).show_ui(ui, |ui| {
+        for o in Others::ALL {
+            ui.selectable_value(&mut panel.others, o, o.title());
+        }
+    });
 }
 
 /// Draws the 3D view of the current enclosure on a copy of `prj` (the view takes the project
@@ -329,6 +339,14 @@ impl WiringUi {
                 self.select(prj, panel, &an.wiring[steps[i].wire]);
             }
         }
+        // Back from the mounting assistant, or after a click on nothing.
+        if let Some(w) = self.current_index(an).map(|i| &an.wiring[i]).filter(|_| panel.selected_wire.is_none() && panel.selected_route.is_none()) {
+            if panel.enclosure == w.enclosure {
+                panel.select_wire(w.key());
+            } else {
+                panel.focus_wire(prj, w);
+            }
+        }
         self.enclosure = self.enclosure.filter(|e| *e < prj.layout.enclosures.len());
         panel.done_wires = an.wiring.iter().filter(|w| matches!(wiring::status(prj, w), Status::Done | Status::Changed)).map(|w| w.key()).collect();
     }
@@ -596,9 +614,10 @@ impl WiringUi {
     /// The 3D view of the current enclosure; it is drawn on a copy of the project, whose
     /// changes it gives as [`Action::View`].
     fn view(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Action> {
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.checkbox(&mut self.show_others, tr("Show the other wires"));
             panel.door_button(ui);
+            view_options(ui, panel);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
                 panel.reset_camera();
                 if let Some(w) = self.current_index(an).map(|i| an.wiring[i].clone()) {
