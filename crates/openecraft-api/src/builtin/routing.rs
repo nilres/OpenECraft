@@ -12,10 +12,11 @@ use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::{cable_ends, cable_numbering, cable_selection, cablegen};
 use openecraft_core::model::cable_ends::{EndBy, EndRule, EndRules};
 use openecraft_core::model::cable_selection::{CableChoice, CableSelection};
+use openecraft_core::core_rules;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
-use openecraft_core::model::{Cable, ConnectionEnd, Project};
+use openecraft_core::model::{Cable, ConnectionEnd, CoreOrder, Project};
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::parts::Part;
 use openecraft_core::shield_point;
@@ -427,6 +428,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: assign_core,
     },
     CtxSpec {
+        name: "standard_cable",
+        help: tr_const!("Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type"),
+        params: &[optional("part", Kind::Str, tr_const!("Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered"))],
+        run: standard_cable,
+    },
+    CtxSpec {
+        name: "reassign_cores",
+        help: tr_const!("Puts the connections of a cable on its cores by rule: protective conductors on protective cores, shields on shields, and only cores that state the colour and cross-section a connection asks for. Names the connections no core fits, which stay where they are"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("all", Kind::Bool, tr_const!("Reassign all in the order set in the project (core_order of cable_end_rules); otherwise a connection on a core that fits stays there unless another one needs it")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the cores, change nothing")),
+        ],
+        run: reassign_cores,
+    },
+    CtxSpec {
         name: "set_core_spare",
         help: tr_const!("Marks a core of a cable as spare (reserved, not used) or clears the mark"),
         params: &[
@@ -523,6 +540,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("rules", Kind::List, tr_const!("The rules in their order: objects with by (terminal: the end at a terminal or plug; structure: the end whose structure identifiers come first; letters: the end whose device has one of the letters; tag: the end whose device tag comes first), letters (identifying letters separated by blanks) and end (source or target: what that end is)")),
             optional("default", Kind::Bool, tr_const!("Takes the rules of a new project")),
             optional("superior_devices", Kind::Bool, tr_const!("Cables lead to the outermost device their ends are nested in: to the box -E5 instead of its strip -E5-XD4. Holds for generated cables, their numbering by ends and the reports of cables")),
+            optional("core_order", Kind::Str, tr_const!("The order in which connections take the cores of a cable where they are given by rule: drawing, source (device by device at the source, a strip or plug in its own order) or plug_pins (as source, but by the pins of the plug where only the target is one)")),
         ],
         run: cable_end_rules,
     },
@@ -1996,6 +2014,42 @@ fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let cable = &prj.cables[cable_index(prj, &tag)?];
+    if cable.media.is_fluid() {
+        return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
+    }
+    let plan = core_rules::plan(prj, &drawn(prj), &tag, !a.flag("all"));
+    let moves = plan.iter().any(core_rules::Place::moves);
+    if moves && !a.flag("dry_run") {
+        let released = openecraft_core::ops::cable_released(prj, cable.id);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+    }
+    let why = |m| match m {
+        core_rules::Misfit::Kind => "kind",
+        core_rules::Misfit::Color => "color",
+        core_rules::Misfit::CrossSection => "cross_section",
+        core_rules::Misfit::NoneFree => "none_free",
+    };
+    let answer = json!({
+        "cable": tag,
+        "moved": plan.iter().filter(|p| p.moves()).map(|p| json!({ "connection": p.key.to_string(), "from": p.was, "core": p.core })).collect::<Vec<_>>(),
+        "kept": plan.iter().filter(|p| !p.moves() && p.misfit.is_none()).count(),
+        "not_fitting": plan.iter().filter_map(|p| Some(json!({ "connection": p.key.to_string(), "core": p.core, "reason": why(p.misfit?) }))).collect::<Vec<_>>(),
+    });
+    if !moves || a.flag("dry_run") {
+        return Ok(answer);
+    }
+    ctx.edit(|prj| {
+        core_rules::apply(prj, &tag, &plan);
+        Ok(answer)
+    })
+}
+
 fn set_core_spare(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let (tag, core) = (a.req("cable"), a.req("core"));
@@ -2245,6 +2299,10 @@ fn selection_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let settings = &ctx.project().wire_settings;
     let (now, superior) = (&settings.cable_ends, a.value("superior_devices").and_then(Value::as_bool).unwrap_or(settings.superior_ends));
+    let order = match a.str("core_order") {
+        Some(k) => CoreOrder::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown order of the cores: {} (drawing, source or plug_pins)", k)))?,
+        None => settings.core_order,
+    };
     let mut rules = if a.flag("default") { EndRules::standard() } else { now.clone() };
     if let Some(list) = a.value("rules").and_then(Value::as_array) {
         rules.0 = list.iter().map(|v| {
@@ -2266,12 +2324,13 @@ fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         out
     });
-    let answer = json!({ "rules": list.collect::<Vec<_>>(), "superior_devices": superior });
-    if rules == *now && superior == settings.superior_ends {
+    let answer = json!({ "rules": list.collect::<Vec<_>>(), "superior_devices": superior, "core_order": order.key() });
+    if rules == *now && superior == settings.superior_ends && order == settings.core_order {
         return Ok(answer);
     }
     ctx.edit(|prj| {
-        (prj.wire_settings.cable_ends, prj.wire_settings.superior_ends) = (rules, superior);
+        let set = &mut prj.wire_settings;
+        (set.cable_ends, set.superior_ends, set.core_order) = (rules, superior, order);
         Ok(answer)
     })
 }
@@ -2359,6 +2418,23 @@ fn keep_generated_cables(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let (kept, released) = cablegen::keep(prj, tags.as_ref());
         Ok(json!({ "kept": kept, "released": released }))
     })
+}
+
+fn standard_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let now = ctx.project().wire_settings.standard_cable.clone();
+    let number = a.value("part").and_then(Value::as_str).map_or(now.as_str(), str::trim).to_string();
+    if number != now {
+        ctx.edit(|prj| {
+            if !number.is_empty() && part_cores(&cable_part(prj, &number)?) == 0 {
+                return Err(tr_fmt!("Part {} states no cores", number));
+            }
+            prj.wire_settings.standard_cable = number.clone();
+            Ok(())
+        })?;
+    }
+    let found = core_rules::standard_cable(ctx.project());
+    let tech = |k: &str| found.as_ref().and_then(|p| p.tech_value(k)).unwrap_or_default();
+    Ok(json!({ "part": number, "found": found.is_some(), "cores": tech("Cores"), "cross_section": tech("Cross-section") }))
 }
 
 #[cfg(test)]

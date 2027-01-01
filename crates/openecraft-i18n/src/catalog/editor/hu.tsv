@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadben tervezett NYÁK eszközdobozként, csatlakozóinak minden érintkezőjéhez egy csatlakozási ponttal, a hálózati listája alapján
 A box that shades the light and reflects it	Egy doboz, amely árnyékolja és visszaveri a fényt
 A bug report takes along what the import knows about the file; the file itself is not sent.	A hibajelentés tartalmazza, amit az importálás a fájlról tud; maga a fájl nem kerül elküldésre.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	A kézzel rajzolt kábeldefiníciós vonal a keresztezett összeköttetéseknek e kábel megfelelő ereit adja. Az új kábel nem veszi át sem a cikkét, sem a típusát. Egy kábel vezetékei fölött a vonal azt a kábelt folytatja.
 A cable for each symbol of a device	Külön kábel az eszköz minden szimbólumához
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
@@ -405,6 +406,8 @@ Bus topology	Busztopológia
 Busbar systems in the duct and rail totals	Gyűjtősínrendszerek a csatornák és sínek összesítőjében
 By placement: the end placed first	Elhelyezés szerint: az elsőként elhelyezett vég
 By tag order: the end whose device tag comes first	Jelölési sorrend szerint: az a vég, amelynek eszközjelölése előbb következik
+By the source, or by the pins of the plug where only the target is one	A forrás szerint, vagy a csatlakozó érintkezői szerint, ha csak a cél csatlakozó
+By the source: device by device, terminals and pins in the order of their strip or plug	A forrás szerint: eszközönként, a sorkapcsok és érintkezők a lécük vagy csatlakozójuk sorrendjében
 Byte order mark	Bájtsorrendjel (BOM)
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	A CAD-programok a kép helyén keretet mutatnak, az OpenECraft visszaolvassa a képet
 CAD programs show the pictures and can move them	A CAD-programok megjelenítik és áthelyezhetik a képeket
@@ -498,6 +501,7 @@ Choices	Választható értékek
 Choices (separated by commas)	Választható értékek (vesszővel elválasztva)
 Choose	Kiválasztás
 Choose a cabinet first: mounting planes divide its inside.	Előbb válasszon szekrényt: a szerelősíkok a belsejét osztják fel.
+Choose a cable part…	Kábelcikk választása…
 Choose a fill first: a shape without a fill needs its outline	Először válasszon kitöltést: a kitöltés nélküli alakzatnak szüksége van a körvonalára
 Choose a model of the service	Válassza ki a szolgáltatás egy modelljét
 Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
@@ -717,6 +721,7 @@ Counted as 0 kg, no part: {}	0 kg-mal számolva, alkatrész nélkül: {}
 Counted as 0 kg, no weight: {}	0 kg-mal számolva, tömeg nélkül: {}
 Counter-clockwise, about the middle of the cutout	Az óramutató járásával ellentétesen, a kivágás közepe körül
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	Ott érvényes, ahol az erek szabály szerint kerülnek kiosztásra: létrehozott kábelek, az összes ér újrarendelése és a szabványos kábel. Az érrel rendelkező összeköttetések megtartják azt.
 Cover sheet, overview, graphics, report, mounting layout or a page template	Fedőlap, áttekintés, grafika, kimutatás, szerelési elrendezés vagy oldalsablon
 Covers	Lefed
 Covers what is behind the text	Eltakarja, ami a szöveg mögött van
@@ -1445,6 +1450,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	A szűrt sorokban
 In the middle of the first wire	Az első vezeték közepén
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Az első vagy jobb tetősík közepén, lapostetőn előre döntve; mozgassa a helyére
+In the order of the drawing	A rajz sorrendjében
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Az oldalszerkesztőben, a szimbólumszerkesztőben, az alaprajzon és a terepi nézetben; soha nem kerül nyomtatásra vagy exportálásra
 In the project	A projektben
 In the structure of the current page	Az aktuális oldal struktúrájában
@@ -1975,6 +1981,7 @@ No segments yet: draw them in the plant layout.	Még nincsenek szakaszok: rajzol
 No shortcut	Nincs billentyűparancs
 No signature	Nincs aláírás
 No single-line symbols and no power devices in the schematic.	Nincsenek egyvonalas szimbólumok és erősáramú készülékek a kapcsolási rajzon.
+No standard cable	Nincs szabványos kábel
 No stations: add one or use the automatic configuration.	Nincsenek állomások: adjon hozzá egyet, vagy használja az automatikus konfigurációt.
 No string yet: the modules are not connected.	Még nincs string: a modulok nincsenek bekötve.
 No subprojects were taken out of this project.	Ebből a projektből nem emeltek ki alprojektet.
@@ -1989,6 +1996,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Nincs – ra
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 None: it stays dark	Nincs: sötét marad
 None: no daylight comes into the room	Nincs: nem jut nappali fény a helyiségbe
+None: the cores are numbered	Nincs: az erek számozódnak
 None: the room is calculated empty	Nincs: a helyiség üresen számítódik
 Normal	Normál
 Not a page template file: {}	Nem oldalsablonfájl: {}
@@ -2166,6 +2174,7 @@ Options	Opciók
 Orbit direction	Forgatási irány
 Orbit the 3D view	A 3D nézet forgatása
 Order	Sorrend
+Order of the cores of cables	A kábelek ereinek sorrendje
 Ordinary cable	Normál kábel
 Origin of the plant	A létesítmény origója
 Origin x	Eredet x
@@ -3032,6 +3041,7 @@ Split down	Felosztás lefelé
 Split project	Felosztott projekt
 Split right	Felosztás jobbra
 Stamp	Bélyegző
+Standard cable	Szabványos kábel
 Standard form of the report	A kimutatás szabványos űrlapja
 Standard size	Szabványos méret
 Standard symbols	Szabványos szimbólumok
@@ -3422,6 +3432,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Egy szint helyiségei a lámpatesteikkel és a számított megvilágítás térképként; a mennyezeti lámpatestek itt mozgathatók
 The rooms of the level side by side; click the level again for all of the plant	A szint helyiségei egymás mellett; kattintson ismét a szintre a teljes létesítményhez
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	A helyiségek az előírt és elért megvilágítással és egyenletességgel; egy kattintás megmutatja a helyiséget
+The same rules, all cores anew in the order set in the project	Ugyanazok a szabályok, minden ér újra a projektben beállított sorrendben
 The second fault is checked at the line-to-earth voltage	A második hibát a fázis–föld feszültséggel ellenőrzi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	A kijelölt készülék minden oldalon ki van emelve: a tekercs az összes érintkezőjével, a készülék többi funkciója
 The selected devices side by side on the selected rail, from its left end	A kijelölt készülékek egymás mellett a kijelölt sínen, annak bal végétől

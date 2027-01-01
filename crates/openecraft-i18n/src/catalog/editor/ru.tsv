@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, разработанная в KiCad, как блок устройства с точкой подключения для каждого контакта её разъёмов, по её списку цепей
 A box that shades the light and reflects it	Короб, который затеняет свет и отражает его
 A bug report takes along what the import knows about the file; the file itself is not sent.	Сообщение об ошибке содержит то, что импорт знает о файле; сам файл не отправляется.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Нарисованная вручную линия определения кабеля даёт пересекаемым соединениям подходящие жилы этого кабеля. Новый кабель не получает ни его изделия, ни типа. По проводам кабеля линия продолжает этот кабель.
 A cable for each symbol of a device	Отдельный кабель для каждого символа устройства
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
@@ -404,6 +405,8 @@ Bus topology	Топология шины
 Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
 By placement: the end placed first	По размещению: конец, размещённый первым
 By tag order: the end whose device tag comes first	По порядку обозначений: конец, обозначение устройства которого идёт первым
+By the source, or by the pins of the plug where only the target is one	По источнику или по контактам разъёма, если разъём только на стороне цели
+By the source: device by device, terminals and pins in the order of their strip or plug	По источнику: устройство за устройством, клеммы и контакты в порядке своей колодки или разъёма
 Byte order mark	Метка порядка байтов (BOM)
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	Программы САПР показывают рамку вместо изображения, OpenECraft снова считывает изображение
 CAD programs show the pictures and can move them	Программы САПР показывают изображения и могут их перемещать
@@ -497,6 +500,7 @@ Choices	Варианты выбора
 Choices (separated by commas)	Варианты выбора (через запятую)
 Choose	Выбрать
 Choose a cabinet first: mounting planes divide its inside.	Сначала выберите шкаф: монтажные плоскости делят его внутреннее пространство.
+Choose a cable part…	Выбрать кабельное изделие…
 Choose a fill first: a shape without a fill needs its outline	Сначала выберите заливку: фигуре без заливки нужен контур
 Choose a model of the service	Выберите модель службы
 Choose a revision, a checkpoint or a project file to compare the project with.	Выберите ревизию, контрольную точку или файл проекта для сравнения с проектом.
@@ -715,6 +719,7 @@ Counted as 0 kg, no part: {}	Учтены как 0 кг, без изделия: 
 Counted as 0 kg, no weight: {}	Учтены как 0 кг, без массы: {}
 Counter-clockwise, about the middle of the cutout	Против часовой стрелки, вокруг центра выреза
 Counter-clockwise, e.g. 90 for texts running upwards	Против часовой стрелки, например 90 для текстов, идущих вверх
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	Действует там, где жилы назначаются по правилам: созданные кабели, переназначение всех жил и стандартный кабель. Соединения, у которых есть жила, сохраняют её.
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульный лист, обзор, графика, отчёт, монтажная компоновка или шаблон листа
 Covers	Покрывает
 Covers what is behind the text	Закрывает то, что находится за текстом
@@ -1442,6 +1447,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	В отфильтрованных строках
 In the middle of the first wire	В середине первого провода
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	В середине передного или правого ската, на плоской крыше с наклоном вперёд; переместите его на место
+In the order of the drawing	В порядке чертежа
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	В редакторе страниц, редакторе символов, на плане помещения и в виде поля; никогда не печатается и не экспортируется
 In the project	В проекте
 In the structure of the current page	В структуре текущего листа
@@ -1971,6 +1977,7 @@ No segments yet: draw them in the plant layout.	Участков пока нет
 No shortcut	Нет сочетания клавиш
 No signature	Без подписи
 No single-line symbols and no power devices in the schematic.	Нет однолинейных символов и силовых устройств на схеме.
+No standard cable	Без стандартного кабеля
 No stations: add one or use the automatic configuration.	Станций нет: добавьте станцию или используйте автоматическую конфигурацию.
 No string yet: the modules are not connected.	Строк ещё нет: модули не соединены.
 No subprojects were taken out of this project.	Из этого проекта не выносилось подпроектов.
@@ -1985,6 +1992,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Нет – �
 None – editing a page or the project data locks it.	Нет – изменение листа или данных проекта блокирует их.
 None: it stays dark	Нет: остаётся тёмным
 None: no daylight comes into the room	Нет: дневной свет в помещение не попадает
+None: the cores are numbered	Нет: жилы нумеруются
 None: the room is calculated empty	Нет: помещение рассчитывается пустым
 Normal	Обычное
 Not a page template file: {}	Не файл шаблонов листов: {}
@@ -2161,6 +2169,7 @@ Options	Параметры
 Orbit direction	Направление вращения
 Orbit the 3D view	Вращать 3D-вид
 Order	Порядок
+Order of the cores of cables	Порядок жил кабелей
 Ordinary cable	Обычный кабель
 Origin of the plant	Начало координат установки
 Origin x	Начало координат x
@@ -3027,6 +3036,7 @@ Split down	Разделить вниз
 Split project	Разделённый проект
 Split right	Разделить вправо
 Stamp	Штамп
+Standard cable	Стандартный кабель
 Standard form of the report	Стандартная форма отчёта
 Standard size	Стандартный размер
 Standard symbols	Стандартные символы
@@ -3417,6 +3427,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Помещения уровня с их светильниками и рассчитанной освещённостью в виде карты; светильники на потолке перемещаются здесь
 The rooms of the level side by side; click the level again for all of the plant	Помещения этажа рядом друг с другом; щёлкните этаж ещё раз, чтобы увидеть всю установку
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Помещения с требуемой и достигнутой освещённостью и равномерностью; щелчок показывает помещение
+The same rules, all cores anew in the order set in the project	Те же правила, все жилы заново в порядке, заданном в проекте
 The second fault is checked at the line-to-earth voltage	Двойное замыкание проверяется при напряжении между фазой и землёй
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Выбранное устройство выделяется на всех страницах: катушка со всеми её контактами, остальные функции устройства
 The selected devices side by side on the selected rail, from its left end	Выбранные устройства рядом друг с другом на выбранной рейке, начиная с её левого конца

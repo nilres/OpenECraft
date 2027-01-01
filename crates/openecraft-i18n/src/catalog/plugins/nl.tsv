@@ -1122,6 +1122,7 @@ Part of the key or name	Deel van de sleutel of naam
 Part of the rod (empty: the one of its material and diameter)	Artikel van de staaf (leeg: dat van zijn materiaal en diameter)
 Part {} has no function with a symbol	Artikel {} heeft geen functie met symbool
 Part {} has no symbol variant {} that can be used	Artikel {} heeft geen bruikbare symboolvariant {}
+Part {} states no cores	Artikel {} noemt geen aders
 Parts phased out or discontinued	Uitlopende of niet meer leverbare artikelen
 Pass ids or pages	Geef ID's of pagina's op
 Path function text: function text of the functions in its column that have none	Padfunctietekst: functietekst van de functies in de kolom ervan die er geen hebben
@@ -1730,6 +1731,7 @@ Unknown material: {}	Onbekend materiaal: {}
 Unknown medium: {}	Onbekend medium: {}
 Unknown method {}	Onbekende methode {}
 Unknown numbering scheme: {}	Onbekend nummeringsschema: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Onbekende volgorde van de aders: {} (drawing, source of plug_pins)
 Unknown order: {}	Onbekende volgorde: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Onbekend kenmerk van paginatype {} (gebruik analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Onbekend paginatype: {}

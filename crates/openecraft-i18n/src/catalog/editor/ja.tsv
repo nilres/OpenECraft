@@ -67,6 +67,7 @@ A DXF or DWG of another trade under the drawing: linked to its file, kept as an 
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM プラグインはファイルとネットワークにアクセスせずに動作します。plugin.json とモジュールを含む ZIP ファイルから読み込まれ、次回以降のセッションのために保存されます。
 A box that shades the light and reflects it	光を遮り反射する箱
 A bug report takes along what the import knows about the file; the file itself is not sent.	不具合の報告には、インポートで分かったファイルの情報が含まれます。ファイル自体は送信されません。
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	手で描いたケーブル定義線は、交差する接続にこのケーブルの適合する芯線を割り当てます。新しいケーブルは部品も型式も引き継ぎません。ケーブルの電線上に描くと、そのケーブルの続きになります。
 A cable for each symbol of a device	機器のシンボルごとに 1 本のケーブル
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
@@ -394,6 +395,8 @@ Bus topology	バストポロジー
 Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
 By placement: the end placed first	配置順：先に配置された端
 By tag order: the end whose device tag comes first	タグ順：機器タグが先に来る端
+By the source, or by the pins of the plug where only the target is one	ソース順、接続先だけがプラグの場合はそのピン順
+By the source: device by device, terminals and pins in the order of their strip or plug	ソース順: 機器ごとに、端子とピンは端子台またはプラグの順序で
 Byte order mark	バイトオーダーマーク
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD プログラムは画像の代わりに枠を表示し、OpenECraft は画像を読み込みます
 CAD programs show the pictures and can move them	CAD プログラムは画像を表示し、移動できます
@@ -485,6 +488,7 @@ Choices	選択肢
 Choices (separated by commas)	選択肢 (カンマ区切り)
 Choose	選択
 Choose a cabinet first: mounting planes divide its inside.	先にエンクロージャーを選択してください: 取付面はその内部を仕切ります。
+Choose a cable part…	ケーブル部品を 1 つ選択…
 Choose a fill first: a shape without a fill needs its outline	先にフィルを選択してください：フィルのない図形にはストロークが必要です
 Choose a model of the service	サービスのモデルを選択
 Choose a revision, a checkpoint or a project file to compare the project with.	プロジェクトの比較対象として、リビジョン、チェックポイント、またはプロジェクトファイルを選択してください。
@@ -698,6 +702,7 @@ Counted as 0 kg, no part: {}	0 kg として計算、部品なし: {}
 Counted as 0 kg, no weight: {}	0 kg として計算、重量なし: {}
 Counter-clockwise, about the middle of the cutout	切り欠きの中心を軸に反時計回り
 Counter-clockwise, e.g. 90 for texts running upwards	反時計回り。例: 上向きの文字は 90
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	芯線を規則で割り当てる場合に適用されます: 生成したケーブル、すべての芯線の再割り当て、標準ケーブル。芯線のある接続はそのままです。
 Cover sheet, overview, graphics, report, mounting layout or a page template	表紙、概要、グラフィック、レポート、取付レイアウト、またはページテンプレート
 Covers	範囲
 Covers what is behind the text	テキストの背後にあるものを隠します
@@ -1407,6 +1412,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	フィルター処理された行内
 In the middle of the first wire	最初の電線の中央
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	前面または右側の屋根面の中央、陸屋根では前方へ傾斜。所定の位置へ移動してください
+In the order of the drawing	図面の順序
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	ページエディター、シンボルエディター、平面図、フィールドの表示に使われます。印刷やエクスポートはされません
 In the project	プロジェクト内
 In the structure of the current page	現在のページの構造内
@@ -1919,6 +1925,7 @@ No segments yet: draw them in the plant layout.	区間はまだありません�
 No shortcut	ショートカットなし
 No signature	サインなし
 No single-line symbols and no power devices in the schematic.	単線シンボルも回路図の動力デバイスもありません。
+No standard cable	標準ケーブルなし
 No stations: add one or use the automatic configuration.	ステーションがありません: ステーションを追加するか、自動構成を使用してください。
 No string yet: the modules are not connected.	ストリングはまだありません。モジュールは接続されていません。
 No subprojects were taken out of this project.	このプロジェクトから切り出されたサブプロジェクトはありません。
@@ -1931,6 +1938,7 @@ None – draw it with the redline / greenline tools of the toolbar.	なし – �
 None – editing a page or the project data locks it.	なし – ページまたはプロジェクトデータを編集するとロックされます。
 None: it stays dark	なし: 消灯のまま
 None: no daylight comes into the room	なし: 部屋に昼光が入りません
+None: the cores are numbered	なし: 芯線に番号を付けます
 None: the room is calculated empty	なし: 部屋は空のまま計算されます
 Not a page template file: {}	ページテンプレートファイルではありません: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	点ではありません：x y、@dx dy、@長さ<角度 または !x y を入力
@@ -2100,6 +2108,7 @@ Options	オプション
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Order	順序
+Order of the cores of cables	ケーブルの芯線の順序
 Ordinary cable	通常のケーブル
 Origin of the plant	設備の原点
 Origin x	原点 x
@@ -2937,6 +2946,7 @@ Split down	下に分割
 Split project	分割プロジェクト
 Split right	右に分割
 Stamp	印
+Standard cable	標準ケーブル
 Standard form of the report	レポートの標準フォーム
 Standard size	標準サイズ
 Standard symbols	標準シンボル
@@ -3310,6 +3320,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	レベルの部屋とその照明器具、および計算された照度のマップ。天井の照明器具はここで移動します
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	求められた照度と均斉度、および達成した値を持つ部屋。クリックすると部屋が表示されます
+The same rules, all cores anew in the order set in the project	同じ規則で、すべての芯線をプロジェクトで設定した順序で割り当て直します
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します

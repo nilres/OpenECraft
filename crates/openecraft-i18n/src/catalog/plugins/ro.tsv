@@ -1121,6 +1121,7 @@ Part of the key or name	Parte din cheie sau din nume
 Part of the rod (empty: the one of its material and diameter)	Articolul tijei (gol: cel după materialul și diametrul ei)
 Part {} has no function with a symbol	Articolul {} nu are nicio funcție cu simbol
 Part {} has no symbol variant {} that can be used	Articolul {} nu are o variantă de simbol {} care poate fi folosită
+Part {} states no cores	Articolul {} nu indică niciun conductor
 Parts phased out or discontinued	Articole în curs de retragere sau scoase din fabricație
 Pass ids or pages	Indicați ID-uri sau pagini
 Path function text: function text of the functions in its column that have none	Text de funcție de cale: textul de funcție al funcțiilor din coloana sa care nu au unul
@@ -1729,6 +1730,7 @@ Unknown material: {}	Material necunoscut: {}
 Unknown medium: {}	Mediu necunoscut: {}
 Unknown method {}	Metodă necunoscută {}
 Unknown numbering scheme: {}	Schemă de numerotare necunoscută: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Ordine necunoscută a conductoarelor: {} (drawing, source sau plug_pins)
 Unknown order: {}	Ordine necunoscută: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Indicator de tip de pagină necunoscut {} (folosiți analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Tip de pagină necunoscut: {}

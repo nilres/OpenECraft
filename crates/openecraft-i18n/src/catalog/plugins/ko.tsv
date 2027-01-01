@@ -1105,6 +1105,7 @@ Part of the key or name	키 또는 이름의 일부
 Part of the rod (empty: the one of its material and diameter)	피뢰침의 부품 (비어 있음: 재질과 직경에 맞는 것)
 Part {} has no function with a symbol	부품 {}에는 기호가 있는 기능이 없습니다
 Part {} has no symbol variant {} that can be used	부품 {}에 사용할 수 있는 심볼 변형 {}이(가) 없습니다
+Part {} states no cores	부품 {}에 심선이 명시되어 있지 않습니다
 Parts phased out or discontinued	단종 예정 또는 단종된 부품
 Pass ids or pages	ID 또는 페이지를 지정하세요
 Path function text: function text of the functions in its column that have none	경로 기능 텍스트: 해당 열에서 기능 텍스트가 없는 기능의 기능 텍스트
@@ -1704,6 +1705,7 @@ Unknown material: {}	알 수 없는 재질: {}
 Unknown medium: {}	알 수 없는 매체: {}
 Unknown method {}	알 수 없는 방법 {}
 Unknown numbering scheme: {}	알 수 없는 번호 지정 체계: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	알 수 없는 심선 순서: {} (drawing, source 또는 plug_pins)
 Unknown order: {}	알 수 없는 순서: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	알 수 없는 페이지 유형 플래그 {} (analysed, autoconnect, report, graphic, planning, topology 사용)
 Unknown page type: {}	알 수 없는 페이지 유형: {}

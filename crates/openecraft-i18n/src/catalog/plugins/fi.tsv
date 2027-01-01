@@ -2083,6 +2083,7 @@ Part for a device without one (default: the generic part of its kind)	Osa laitte
 Part lifecycle	Osan elinkaari
 Part number assigned now	Tällä hetkellä määritetty osanumero
 Part number of a cable part, which gives type, cores and cross-section	Kaapeliosan osanumero, joka määrittää tyypin, johtimet ja poikkipinta-alan
+Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered	Kaapelin tuotenumero, joka tuodaan projektiin; tyhjä: ei vakiokaapelia, johtimet numeroidaan
 Part number of a housing, added to the parts of the plug	Kotelon osanumero, joka lisätään pistokkeen osiin
 Part number of a luminaire for the ceiling	Katon valaisimen osanumero
 Part number of a mounting rail, cable duct or busbar system, e.g. GEN.RAIL-TS35-1M	Asennuskiskon, johtokourun tai virtakiskojärjestelmän osanumero, esim. GEN.RAIL-TS35-1M
@@ -2126,6 +2127,7 @@ Part {} is not a cable	Osa {} ei ole kaapeli
 Part {} is not a mounting rail, cable duct or busbar system	Osa {} ei ole asennuskisko, johtokouru eikä virtakiskojärjestelmä
 Part {} is not in the project	Osa {} ei ole projektissa
 Part {} is still used in the project or shown by one of its revisions	Osa {} on yhä käytössä projektissa tai näkyy jossakin sen revisiossa
+Part {} states no cores	Tuote {} ei ilmoita johtimia
 Parts nothing in the project names (default: true)	Osat, joihin mikään projektissa ei viittaa (oletus: true)
 Parts of the entries to show, separated by commas (default: all)	Näytettävät merkintöjen osat pilkuilla erotettuina (oletus: kaikki)
 Parts phased out or discontinued	Poistumassa olevat tai valikoimasta poistuneet osat
@@ -2326,6 +2328,7 @@ Rear left corner of the covered rectangle (outer walls) in the floor plan of the
 Rear left corner of the covered rectangle (outer walls) in the floor plan of the building, z in mm	Peitetyn suorakulmion (ulkoseinien) takavasen kulma rakennuksen pohjapiirroksessa, z millimetreinä
 Rear left corner of the line-up in mm, to the right	Kaappirivin vasen takakulma mm, oikealle
 Rear left corner of the line-up in mm, towards the front	Kaappirivin vasen takakulma mm, eteenpäin
+Reassign all in the order set in the project (core_order of cable_end_rules); otherwise a connection on a core that fits stays there unless another one needs it	Määritä kaikki uudelleen projektissa asetetussa järjestyksessä (cable_end_rules-komennon core_order); muuten sopivalla johtimella oleva yhteys pysyy siinä, ellei toinen tarvitse sitä
 Rebuild channel addresses from the card configuration	Luo kanavaosoitteet uudelleen kortin kokoonpanosta
 Record {} is of the kind {}	Tietue {} on tyyppiä {}
 Rectangles and ellipses: rotation about their middle in degrees, counter-clockwise	Suorakulmiot ja ellipsit: kääntö keskipisteensä ympäri asteina vastapäivään
@@ -2664,6 +2667,7 @@ Shows the rules of the field cable planning and changes those given	Näyttää k
 Shows the rules that say which end of a cable is its source, and sets those given. The first rule that tells the ends apart decides; without one the source of the first connection of the cable is that of the cable	Näyttää säännöt, jotka kertovat kumpi kaapelin pää on sen lähde, ja asettaa annetut. Ensimmäinen sääntö, joka erottaa päät toisistaan, ratkaisee; ilman sitä kaapelin lähde on sen ensimmäisen yhteyden lähde
 Shows the settings of the automatic cable selection and changes those given: the preselection list of cable parts and the cores to leave free	Näyttää automaattisen kaapelivalinnan asetukset ja muuttaa annettuja: kaapelituotteiden esivalintaluettelon ja vapaaksi jätettävät johtimet
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Näyttää projektin tarkistuksen asetukset: käytöstä poistetut tarkistukset, muutetut ilmoitustasot ja hyväksytyt ilmoitukset
+Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type	Näyttää projektin vakiokaapelin tai asettaa sen: käsin piirretyn kaapelimäärityksen viivan ylittämät yhteydet saavat sen johtimista ne, jotka sopivat niiden lajiin, väriin ja poikkipinta-alaan. Uusi kaapeli ei saa tuotetta eikä sen tyyppiä
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Näyttää projektin standardit järjestyksessään, yksittäisten lajien listat, kiinnitetyt kohteet ja kuinka monta kohdetta kukin standardi sisältää
 Shows the tag a new device of the identifying letters would get, placed at a point of a page (nothing changes)	Näyttää tunnuksen, jonka annettujen tunnuskirjainten uusi laite saisi sivun pisteeseen sijoitettuna (mitään ei muuteta)
 Shows which standard a key of a library item resolves from and which standards have it	Näyttää, mistä standardista kirjaston kohteen avain löytyy ja missä standardeissa se on
@@ -2982,6 +2986,7 @@ The number of the first rung of the ladder (default 1)	Tikapuun ensimmäisen ask
 The numbering scheme of the revision index {} is the one the project uses: after this change no standard of the project would have it	Revisioindeksin numerointimalli {} on projektin käytössä: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
 The open project holds no working section named {} for a branch; on a branch, switch back to the project first	Avoimessa projektissa ei ole työosiota nimeltä {} haaralle; jos olet haarassa, vaihda ensin takaisin projektiin
 The operation {} changes {}, which it does not declare	Toiminto {} muuttaa kohdetta {}, mitä se ei ilmoita
+The order in which connections take the cores of a cable where they are given by rule: drawing, source (device by device at the source, a strip or plug in its own order) or plug_pins (as source, but by the pins of the plug where only the target is one)	Järjestys, jossa yhteydet saavat kaapelin johtimet, kun ne annetaan säännön mukaan: drawing (piirustus), source (laite kerrallaan lähteessä, rivi tai pistoke omassa järjestyksessään) tai plug_pins (kuten source, mutta pistokkeen nastojen mukaan, jos vain kohde on pistoke)
 The ordered standards of the project that library items are looked up in, first match down to General	Projektin järjestetyt standardit, joista kirjaston kohteita haetaan, ensimmäisestä osumasta Generaliin asti
 The pages to copy (names separated by commas)	Kopioitavat sivut (nimet pilkuin erotettuina)
 The pages to move (names separated by commas)	Siirrettävät sivut (nimet pilkuilla erotettuina)
@@ -3260,6 +3265,7 @@ Unknown method {}	Tuntematon menetelmä {}
 Unknown mode {}: offer or apply	Tuntematon tila {}: offer tai apply
 Unknown mounting: {}	Tuntematon asennustapa: {}
 Unknown numbering scheme: {}	Tuntematon numerointiskeema: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Tuntematon johtimien järjestys: {} (drawing, source tai plug_pins)
 Unknown order: {}	Tuntematon järjestys: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Tuntematon sivutyypin lippu {} (käytä: analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Tuntematon sivutyyppi: {}

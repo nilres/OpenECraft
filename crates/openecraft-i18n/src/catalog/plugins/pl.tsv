@@ -1123,6 +1123,7 @@ Part of the key or name	Część klucza lub nazwy
 Part of the rod (empty: the one of its material and diameter)	Część iglicy (puste: ta z jej materiału i średnicy)
 Part {} has no function with a symbol	Artykuł {} nie ma funkcji z symbolem
 Part {} has no symbol variant {} that can be used	Artykuł {} nie ma wariantu symbolu {}, którego można użyć
+Part {} states no cores	Artykuł {} nie podaje żył
 Parts phased out or discontinued	Artykuły wycofywane lub wycofane
 Pass ids or pages	Podaj identyfikatory lub strony
 Path function text: function text of the functions in its column that have none	Tekst funkcji ścieżki: tekst funkcji dla funkcji w jego kolumnie, które nie mają własnego
@@ -1733,6 +1734,7 @@ Unknown material: {}	Nieznany materiał: {}
 Unknown medium: {}	Nieznane medium: {}
 Unknown method {}	Nieznana metoda {}
 Unknown numbering scheme: {}	Nieznany schemat numeracji: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Nieznana kolejność żył: {} (drawing, source lub plug_pins)
 Unknown order: {}	Nieznana kolejność: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Nieznana flaga typu strony {} (użyj analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Nieznany typ strony: {}

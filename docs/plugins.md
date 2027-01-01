@@ -1013,7 +1013,11 @@ reads where its wires set none (empty: the colour its designation names and the 
 the cable). `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
-core whose designation the part lacks takes a free one. `generate_lines` makes a cable with the
+core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
+of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fitting` those no core fits.
+`standard_cable` (`part`; empty: none) shows and sets the cable whose cores `add_cable_definition` gives the connections it
+crosses, without its part and type.
+`generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`; the protective conductor takes the core `GNYE`, and a cable definition line is drawn across the wires
@@ -1032,6 +1036,7 @@ parts of the generated cables from it (`cables`, `manual`: those made by hand to
 `by`, one of `terminal`, `structure`, `letters` and `tag`, `letters` and `end`; `default`); `set_cable` with
 `exchange_ends` turns one cable round, and `list_cables` gives the devices at its `source` and `target`.
 `superior_devices` of `cable_end_rules` takes the outermost device an end is nested in (`-E5` for `-E5-XD4`), also for `generate_lines`.
+`core_order` of `cable_end_rules` (`drawing`, `source`, `plug_pins`) sets the order in which connections take cores given by rule.
 `generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or

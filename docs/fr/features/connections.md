@@ -104,6 +104,25 @@ et la tension de chaque entrée appartiennent au projet ; sans liste, chaque câ
 *Choisir l'article à la main seulement* dans le navigateur des câbles exclut un câble de la sélection.
 *Générer des câbles…* peut numéroter les câbles et choisir leurs articles dans la même étape.
 Les câbles des pages libérées gardent leur article et sont nommés.
+**Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
+liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
+protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une
+section, ou dont le fil indique une couleur, seulement sur un conducteur qui l'indique aussi. Un
+conducteur sans section ne répond pas à une liaison qui en demande une. Les liaisons qui conviennent
+restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
+convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
+
+*Ordre des conducteurs des câbles* dans *Liaisons › Croisements de fils…* (`cable_end_rules --core_order plug_pins`) dit
+dans quel ordre les liaisons prennent les conducteurs là où ils sont attribués par règle, aussi sur les câbles générés.
+*D'après la source* procède appareil par appareil, les bornes d'un bornier et les broches d'un connecteur dans leur propre
+ordre ; le dernier choix suit les broches du connecteur si seule la cible du câble en est un. Les lignes de définition de
+câble sans câble standard numérotent les conducteurs le long de la ligne.
+
+Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
+*Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
+qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.
+Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
+nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
 
 ## Définitions de liaison et de câble
 

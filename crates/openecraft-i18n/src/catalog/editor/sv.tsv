@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Ett kretskort konstruerat i KiCad som apparatbox med en anslutningspunkt för varje stift i dess kontaktdon, utifrån dess nätlista
 A box that shades the light and reflects it	En låda som skuggar ljuset och reflekterar det
 A bug report takes along what the import knows about the file; the file itself is not sent.	En felrapport tar med det som importen vet om filen; själva filen skickas inte.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	En kabeldefinitionslinje som ritas för hand ger de korsade förbindelserna passande ledare i denna kabel. Den nya kabeln får varken dess artikel eller typ. Över ledningar i en kabel fortsätter linjen den kabeln.
 A cable for each symbol of a device	En kabel för varje symbol i en apparat
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelförskruvning för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning som tar den
 A cable of the bus type for every connection without cable	En kabel av busstypen för varje anslutning utan kabel
@@ -404,6 +405,8 @@ Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
 By placement: the end placed first	Efter placering: änden som placerades först
 By tag order: the end whose device tag comes first	Efter beteckningsordning: änden vars apparatbeteckning kommer först
+By the source, or by the pins of the plug where only the target is one	Efter källan, eller efter kontaktens stift om bara målet är en kontakt
+By the source: device by device, terminals and pins in the order of their strip or plug	Efter källan: apparat för apparat, plintar och stift i radens eller kontaktens ordning
 Byte order mark	Byteordningsmarkering (BOM)
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD-program visar en ruta i stället för en bild, OpenECraft läser tillbaka bilden
 CAD programs show the pictures and can move them	CAD-program visar bilderna och kan flytta dem
@@ -497,6 +500,7 @@ Choices	Val
 Choices (separated by commas)	Val (åtskilda med kommatecken)
 Choose	Välj
 Choose a cabinet first: mounting planes divide its inside.	Välj först ett skåp: monteringsplan delar dess inre.
+Choose a cable part…	Välj en kabelartikel…
 Choose a fill first: a shape without a fill needs its outline	Välj först en fyllning: en form utan fyllning behöver sin kontur
 Choose a model of the service	Välj en modell från tjänsten
 Choose a revision, a checkpoint or a project file to compare the project with.	Välj en revision, en kontrollpunkt eller en projektfil att jämföra projektet med.
@@ -716,6 +720,7 @@ Counted as 0 kg, no part: {}	Räknas som 0 kg, utan del: {}
 Counted as 0 kg, no weight: {}	Räknas som 0 kg, utan vikt: {}
 Counter-clockwise, about the middle of the cutout	Moturs, kring urtagets mitt
 Counter-clockwise, e.g. 90 for texts running upwards	Moturs, t.ex. 90 för text som löper uppåt
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	Gäller där ledare tilldelas enligt regler: genererade kablar, ny tilldelning av alla ledare och standardkabeln. Förbindelser som har en ledare behåller den.
 Cover sheet, overview, graphics, report, mounting layout or a page template	Försättsblad, översikt, grafik, rapport, monteringslayout eller en sidmall
 Covers	Täcker
 Covers what is behind the text	Täcker det som ligger bakom texten
@@ -1443,6 +1448,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	I de filtrerade raderna
 In the middle of the first wire	I mitten av den första ledningen
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Mitt på det främre eller högra takfallet, på platt tak lutat framåt; flytta det till sin plats
+In the order of the drawing	I ritningens ordning
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	I sidredigeraren, symbolredigeraren, planritningen och fältvyn; skrivs aldrig ut eller exporteras
 In the project	I projektet
 In the structure of the current page	I den aktuella sidans struktur
@@ -1972,6 +1978,7 @@ No segments yet: draw them in the plant layout.	Inga avsnitt ännu: rita dem i a
 No shortcut	Inget kortkommando
 No signature	Ingen signatur
 No single-line symbols and no power devices in the schematic.	Inga enlinjesymboler och inga kraftapparater i kretsschemat.
+No standard cable	Ingen standardkabel
 No stations: add one or use the automatic configuration.	Inga stationer: lägg till en eller använd den automatiska konfigurationen.
 No string yet: the modules are not connected.	Ingen sträng ännu: modulerna är inte anslutna.
 No subprojects were taken out of this project.	Inga delprojekt har lyfts ut ur det här projektet.
@@ -1986,6 +1993,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Inga – rit
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 None: it stays dark	Ingen: den förblir mörk
 None: no daylight comes into the room	Inget: inget dagsljus kommer in i rummet
+None: the cores are numbered	Ingen: ledarna numreras
 None: the room is calculated empty	Inga: rummet beräknas tomt
 Normal	Normal
 Not a page template file: {}	Inte en sidmallsfil: {}
@@ -2162,6 +2170,7 @@ Options	Alternativ
 Orbit direction	Rotationsriktning
 Orbit the 3D view	Rotera 3D-vyn
 Order	Ordning
+Order of the cores of cables	Ordning på kablarnas ledare
 Ordinary cable	Vanlig kabel
 Origin of the plant	Anläggningens origo
 Origin x	Ursprung x
@@ -3028,6 +3037,7 @@ Split down	Dela nedåt
 Split project	Delat projekt
 Split right	Dela åt höger
 Stamp	Stämpel
+Standard cable	Standardkabel
 Standard form of the report	Rapportens standardformulär
 Standard size	Standardstorlek
 Standard symbols	Standardsymboler
@@ -3418,6 +3428,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Rummen på en nivå med sina armaturer och den beräknade belysningsstyrkan som karta; armaturer i taket flyttas här
 The rooms of the level side by side; click the level again for all of the plant	Planets rum sida vid sida; klicka på planet igen för hela anläggningen
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Rummen med krävd och uppnådd belysningsstyrka och jämnhet; ett klick visar rummet
+The same rules, all cores anew in the order set in the project	Samma regler, alla ledare på nytt i den ordning som är inställd i projektet
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valda apparaten markeras på alla sidor: en spole med alla dess kontakter, apparatens övriga funktioner
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände

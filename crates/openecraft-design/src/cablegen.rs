@@ -197,16 +197,14 @@ pub fn generate(prj: &mut Project, conns: &[Connection], o: &Options) -> Outcome
             list.push(c);
         }
     }
-    let place = |c: &Connection| {
-        let at = c.a.world(prj).unwrap_or_default();
-        (c.a.page, (at.x * 10.0) as i64, (at.y * 10.0) as i64)
-    };
     let mut groups: Vec<(Group, Vec<&Connection>)> = groups.into_iter().collect();
-    for (_, list) in &mut groups {
-        list.sort_by_key(|c| (protective(prj, c), place(c)));
-    }
-    groups.sort_by_key(|(g, list)| (list.iter().map(|c| place(c)).min(), g.clone()));
+    groups.sort_by_key(|(g, list)| (list.iter().map(|c| crate::core_order::drawn(prj, c)).min(), g.clone()));
     let old = reused(&groups, &earlier, prj);
+    let mut sorter = crate::core_order::Sorter::new(prj);
+    for ((_, list), old) in groups.iter_mut().zip(&old) {
+        sorter.sort(old.as_ref().and_then(|t| prj.cable(t)), list);
+        list.sort_by_key(|c| protective(prj, c));
+    }
     let mut out = Outcome { released: released.into_iter().collect(), held: held.len(), ..Default::default() };
     // Replaced and not used again, or without a connection that is still drawn.
     let used: HashSet<&String> = old.iter().flatten().collect();

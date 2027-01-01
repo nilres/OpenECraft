@@ -256,6 +256,9 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("cable_end_rules", json!({ "rules": [{ "by": "letters", "letters": "M", "end": "source" }] }));
     c.step("select_cable_parts", json!({ "manual": true }));
     c.step("delete_cable", json!({ "cable": "-W5" }));
+    c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
+    c.step("reassign_cores", json!({ "cable": "-W1" }));
+    c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1662,4 +1665,42 @@ fn the_ends_of_a_cable_follow_the_rules() {
     let set = run(&mut s, "cable_end_rules", json!({ "superior_devices": true })).unwrap();
     assert_eq!((set["superior_devices"].as_bool(), set["rules"].as_array().unwrap().len()), (Some(true), 4));
     assert_eq!(run(&mut s, "cable_end_rules", json!({})).unwrap(), set);
+}
+
+/// F09.10: a line drawn by hand takes the cores of the standard cable, not its part.
+#[test]
+fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (a, b) = (k.sym("term", 100.0, 60.0, "-X1", "3"), k.sym("term", 100.0, 150.0, "-X2", "3"));
+    let pin = |k: &openecraft_core::testkit::Kit, id: u64, i: usize| k.prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins[i].clone();
+    let (from, to) = (pin(&k, a, 1), pin(&k, b, 0));
+    k.wire((a, &from), (b, &to));
+    let mut s = with_project(k.prj);
+    assert_eq!(run(&mut s, "standard_cable", json!({})).unwrap()["part"], "");
+    assert!(run(&mut s, "standard_cable", json!({ "part": "GEN.NONE" })).unwrap_err().contains("GEN.NONE"));
+    let set = run(&mut s, "standard_cable", json!({ "part": "GEN.CBL-5G2.5" })).unwrap();
+    assert_eq!((&set["found"], &set["cross_section"]), (&json!(true), &json!("2.5 mm²")));
+    assert_eq!(run(&mut s, "standard_cable", json!({})).unwrap(), set, "a call without a part shows it");
+    assert!(s.project().unwrap().parts.iter().any(|p| p.number == "GEN.CBL-5G2.5"));
+    let line = json!({ "page": "1", "points": [[90, 100], [110, 100]] });
+    let before = s.project().unwrap().to_json();
+    let preview = run(&mut s, "preview_cable_definition", line.clone()).unwrap();
+    assert_eq!(s.project().unwrap().to_json(), before);
+    let done = run(&mut s, "add_cable_definition", line).unwrap();
+    assert_eq!(done["assignment"], preview);
+    assert_eq!((&preview["assigned"], &preview["free_cores"]), (&json!(1), &json!(0)));
+    let cable = s.project().unwrap().cable(done["cable"].as_str().unwrap()).unwrap().clone();
+    assert_eq!((cable.part.as_str(), cable.cable_type.as_str(), cable.cross_section.as_str(), cable.core_list().len()), ("", "", "2.5 mm²", 1));
+    assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
+}
+
+/// F09.10: the order of the cores is a setting of the project beside the ends of its cables.
+#[test]
+fn the_order_of_the_cores_is_set_with_the_ends_of_cables() {
+    let mut s = new_session();
+    assert_eq!(run(&mut s, "cable_end_rules", json!({})).unwrap()["core_order"], "drawing");
+    assert!(run(&mut s, "cable_end_rules", json!({ "core_order": "colour" })).unwrap_err().contains("colour"));
+    let set = run(&mut s, "cable_end_rules", json!({ "core_order": "plug_pins" })).unwrap();
+    assert_eq!((&set["core_order"], s.project().unwrap().wire_settings.core_order.key()), (&json!("plug_pins"), "plug_pins"));
+    assert_eq!(run(&mut s, "cable_end_rules", json!({ "superior_devices": true })).unwrap()["core_order"], "plug_pins");
 }

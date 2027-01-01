@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
 A box that shades the light and reflects it	Uma caixa que faz sombra à luz e a reflete
 A bug report takes along what the import knows about the file; the file itself is not sent.	Um relatório de bug leva o que a importação sabe sobre o arquivo; o arquivo em si não é enviado.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Uma linha de definição de cabo desenhada à mão dá às conexões que cruza os condutores deste cabo que lhes servem. O novo cabo não recebe nem a peça nem o tipo. Sobre fios de um cabo, a linha continua esse cabo.
 A cable for each symbol of a device	Um cabo para cada símbolo de um dispositivo
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Um prensa-cabo para cada cabo que sai de um invólucro e não encontra prensa-cabo livre que o aceite
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
@@ -404,6 +405,8 @@ Bus topology	Topologia de barramento
 Busbar systems in the duct and rail totals	Sistemas de barramentos nos totais de canaletas e trilhos
 By placement: the end placed first	Por posicionamento: a extremidade posicionada primeiro
 By tag order: the end whose device tag comes first	Por ordem de identificação: a extremidade cuja identificação vem primeiro
+By the source, or by the pins of the plug where only the target is one	Pela origem, ou pelos pinos do conector se só o destino for um
+By the source: device by device, terminals and pins in the order of their strip or plug	Pela origem: dispositivo por dispositivo, bornes e pinos na ordem da régua ou do conector
 Byte order mark	Marca de ordem de bytes
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	Os programas CAD mostram uma caixa no lugar de uma imagem, o OpenECraft lê a imagem de volta
 CAD programs show the pictures and can move them	Os programas CAD mostram as imagens e podem movê-las
@@ -497,6 +500,7 @@ Choices	Opções
 Choices (separated by commas)	Opções (separadas por vírgulas)
 Choose	Escolher
 Choose a cabinet first: mounting planes divide its inside.	Escolha primeiro um armário: os planos de montagem dividem seu interior.
+Choose a cable part…	Escolher uma peça de cabo…
 Choose a fill first: a shape without a fill needs its outline	Escolha primeiro um preenchimento: uma forma sem preenchimento precisa do seu contorno
 Choose a model of the service	Escolha um modelo do serviço
 Choose a revision, a checkpoint or a project file to compare the project with.	Escolha uma revisão, um ponto de verificação ou um arquivo de projeto para comparar com o projeto.
@@ -716,6 +720,7 @@ Counted as 0 kg, no part: {}	Contados como 0 kg, sem peça: {}
 Counted as 0 kg, no weight: {}	Contadas como 0 kg, sem peso: {}
 Counter-clockwise, about the middle of the cutout	No sentido anti-horário, em torno do centro do recorte
 Counter-clockwise, e.g. 90 for texts running upwards	Sentido anti-horário, p. ex. 90 para textos que sobem
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	Vale onde os condutores são atribuídos por regra: cabos gerados, reatribuição de todos os condutores e cabo padrão. Conexões que já têm um condutor o mantêm.
 Cover sheet, overview, graphics, report, mounting layout or a page template	Capa, visão geral, gráfico, relatório, layout de montagem ou um modelo de página
 Covers	Cobre
 Covers what is behind the text	Cobre o que está atrás do texto
@@ -1443,6 +1448,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Nas linhas filtradas
 In the middle of the first wire	No meio do primeiro fio
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	No meio da água frontal ou direita, num telhado plano inclinado para a frente; mova-o para o seu lugar
+In the order of the drawing	Na ordem do desenho
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	No editor de páginas, no editor de símbolos, na planta baixa e na vista de campo; nunca é impressa nem exportada
 In the project	No projeto
 In the structure of the current page	Na estrutura da página atual
@@ -1972,6 +1978,7 @@ No segments yet: draw them in the plant layout.	Ainda não há trechos: desenhe-
 No shortcut	Nenhum atalho
 No signature	Sem assinatura
 No single-line symbols and no power devices in the schematic.	Nenhum símbolo unifilar e nenhum dispositivo de potência no esquema elétrico.
+No standard cable	Nenhum cabo padrão
 No stations: add one or use the automatic configuration.	Nenhuma estação: adicione uma ou use a configuração automática.
 No string yet: the modules are not connected.	Ainda sem string: os módulos não estão conectados.
 No subprojects were taken out of this project.	Nenhum subprojeto foi retirado deste projeto.
@@ -1986,6 +1993,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Nenhuma – 
 None – editing a page or the project data locks it.	Nenhum – editar uma página ou os dados do projeto os bloqueia.
 None: it stays dark	Nenhuma: permanece apagada
 None: no daylight comes into the room	Nenhuma: nenhuma luz do dia entra na sala
+None: the cores are numbered	Nenhum: os condutores são numerados
 None: the room is calculated empty	Nenhuma: a sala é calculada vazia
 Normal	Normal
 Not a page template file: {}	Não é um arquivo de modelos de página: {}
@@ -2162,6 +2170,7 @@ Options	Opções
 Orbit direction	Direção de rotação
 Orbit the 3D view	Orbitar a vista 3D
 Order	Ordem
+Order of the cores of cables	Ordem dos condutores dos cabos
 Ordinary cable	Cabo comum
 Origin of the plant	Origem da instalação
 Origin x	Origem x
@@ -3028,6 +3037,7 @@ Split down	Dividir para baixo
 Split project	Projeto dividido
 Split right	Dividir à direita
 Stamp	Carimbo
+Standard cable	Cabo padrão
 Standard form of the report	Formulário padrão do relatório
 Standard size	Tamanho padrão
 Standard symbols	Símbolos padrão
@@ -3418,6 +3428,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	As salas de um nível com suas luminárias e a iluminância calculada como um mapa; as luminárias no teto são movidas aqui
 The rooms of the level side by side; click the level again for all of the plant	As salas do pavimento lado a lado; clique de novo no pavimento para toda a instalação
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	As salas com a iluminância e a uniformidade exigidas e atingidas; um clique mostra a sala
+The same rules, all cores anew in the order set in the project	As mesmas regras, todos os condutores de novo na ordem definida no projeto
 The second fault is checked at the line-to-earth voltage	A segunda falta é verificada com a tensão fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	O dispositivo selecionado é destacado em todas as páginas: uma bobina com todos os seus contatos, as demais funções do dispositivo
 The selected devices side by side on the selected rail, from its left end	Os dispositivos selecionados lado a lado no trilho selecionado, a partir de sua extremidade esquerda

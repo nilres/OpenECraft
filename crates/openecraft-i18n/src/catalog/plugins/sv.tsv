@@ -1122,6 +1122,7 @@ Part of the key or name	Del av nyckeln eller namnet
 Part of the rod (empty: the one of its material and diameter)	Artikel för staven (tom: den för dess material och diameter)
 Part {} has no function with a symbol	Artikeln {} har ingen funktion med symbol
 Part {} has no symbol variant {} that can be used	Artikel {} har ingen symbolvariant {} som kan användas
+Part {} states no cores	Artikel {} anger inga ledare
 Parts phased out or discontinued	Artiklar som fasas ut eller har utgått
 Pass ids or pages	Ange ID:n eller sidor
 Path function text: function text of the functions in its column that have none	Strömvägens funktionstext: funktionstext för de funktioner i dess kolumn som saknar egen
@@ -1730,6 +1731,7 @@ Unknown material: {}	Okänt material: {}
 Unknown medium: {}	Okänt medium: {}
 Unknown method {}	Okänd metod {}
 Unknown numbering scheme: {}	Okänt numreringsschema: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Okänd ordning på ledarna: {} (drawing, source eller plug_pins)
 Unknown order: {}	Okänd ordning: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Okänd sidtypsflagga {} (använd analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Okänd sidtyp: {}

@@ -104,6 +104,25 @@ entrada pertenecen al proyecto; sin lista, todo cable es candidato. *Elegir el a
 en el navegador de cables excluye un cable de la selección. *Generar cables…* puede numerar los
 cables y elegir sus artículos en el mismo paso. Los cables de páginas liberadas conservan su artículo y se
 nombran.
+**Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
+conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
+pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
+un color, solo en un conductor que también lo indica. Un conductor sin sección no responde a una
+conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
+toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
+conductores de reserva quedan libres.
+
+*Orden de los conductores de los cables* en *Conexiones › Cruces de cables…* (`cable_end_rules --core_order plug_pins`) dice
+en qué orden toman las conexiones los conductores donde se asignan por regla, también en los cables generados. *Según el
+origen* va aparato por aparato, los bornes de un regletero y los pines de un conector en su propio orden; la última opción
+sigue los pines del conector si solo el destino del cable lo es. Las líneas de definición de cable sin cable estándar
+numeran los conductores a lo largo de la línea.
+
+Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
+*Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
+que les corresponden, con su sección; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
+conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
+nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
 
 ## Definiciones de conexión y de cable
 

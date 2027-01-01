@@ -5,8 +5,9 @@ use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_i18n::tr;
 use openecraft_core::geom::{p, P};
+use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::model::cable_ends::{EndBy, EndRule, EndRules};
-use openecraft_core::model::{ConnectionEnd, JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
+use openecraft_core::model::{ConnectionEnd, CoreOrder, JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
 use openecraft_core::render::jumps;
 use openecraft_ui::icons::{self, Icon};
 
@@ -29,6 +30,39 @@ pub fn open_wire_settings(session: &mut Session, after: WireSettings) -> Result<
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
 }
 
+/// The standard cable of the project and the parts to choose from; gives the part chosen (empty: none).
+pub fn standard_cable(ui: &mut egui::Ui, prj: &Project, db: &PartsDb) -> Option<String> {
+    let now = &prj.wire_settings.standard_cable;
+    let mut chosen = None;
+    ui.horizontal_wrapped(|ui| {
+        if now.is_empty() {
+            ui.label(tr("None: the cores are numbered"));
+        } else {
+            ui.monospace(now);
+            match openecraft_core::core_rules::standard_cable(prj) {
+                Some(p) => ui.label(p.tech_value("Cores").unwrap_or_default()).on_hover_text(&p.description),
+                None => ui.colored_label(ui.visuals().warn_fg_color, tr("Not in the project")),
+            };
+            if icons::button(ui, Icon::Delete, tr("No standard cable")).clicked() {
+                chosen = Some(String::new());
+            }
+        }
+        ui.menu_button(tr("Choose a cable part…"), |ui| {
+            egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+                let parts = parts::group_choices(&prj.parts, Some(db), "Cables");
+                for p in parts.iter().filter(|p| p.number != *now && p.tech_value("Cores").is_some_and(|c| !c.trim().is_empty())) {
+                    if ui.button(format!("{}  {}", p.number, p.description)).clicked() {
+                        chosen = Some(p.number.clone());
+                        ui.close();
+                    }
+                }
+            });
+        });
+    });
+    ui.weak(tr("A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable."));
+    chosen
+}
+
 pub fn jump_title(s: JumpStyle) -> &'static str {
     match s {
         JumpStyle::None => tr("No jump: plain crossing, connections have dots"),
@@ -42,6 +76,14 @@ pub fn source_by_title(s: SourceBy) -> &'static str {
     match s {
         SourceBy::Placement => tr("By placement: the end placed first"),
         SourceBy::TagOrder => tr("By tag order: the end whose device tag comes first"),
+    }
+}
+
+pub fn core_order_title(o: CoreOrder) -> &'static str {
+    match o {
+        CoreOrder::Drawing => tr("In the order of the drawing"),
+        CoreOrder::Source => tr("By the source: device by device, terminals and pins in the order of their strip or plug"),
+        CoreOrder::PlugPins => tr("By the source, or by the pins of the plug where only the target is one"),
     }
 }
 

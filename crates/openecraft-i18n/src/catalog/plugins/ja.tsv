@@ -1105,6 +1105,7 @@ Part of the key or name	キーまたは名前の一部
 Part of the rod (empty: the one of its material and diameter)	突針の部品 (空欄: 材料と直径に合うもの)
 Part {} has no function with a symbol	部品 {} にはシンボル付きの機能がありません
 Part {} has no symbol variant {} that can be used	部品 {} に使用できるシンボルバリアント {} がありません
+Part {} states no cores	部品 {} に芯線の記載がありません
 Parts phased out or discontinued	生産終了予定または生産終了の部品
 Pass ids or pages	ID またはページを指定してください
 Path function text: function text of the functions in its column that have none	パス機能テキスト: その列にある、機能テキストを持たない機能の機能テキスト
@@ -1704,6 +1705,7 @@ Unknown material: {}	不明な材質: {}
 Unknown medium: {}	不明な媒体: {}
 Unknown method {}	不明な方法 {}
 Unknown numbering scheme: {}	不明な番号付けスキーム: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	不明な芯線の順序: {} (drawing、source または plug_pins)
 Unknown order: {}	不明な順序: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	不明なページタイプフラグ {}（analysed, autoconnect, report, graphic, planning, topology を使用）
 Unknown page type: {}	不明なページの種類: {}

@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Deska navržená v KiCadu jako box zařízení s připojovacím bodem pro každý pin jejích konektorů, podle jejího seznamu sítí
 A box that shades the light and reflects it	Kvádr, který stíní světlo a odráží je
 A bug report takes along what the import knows about the file; the file itself is not sent.	Hlášení chyby obsahuje to, co import o souboru ví; samotný soubor se neodesílá.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Ručně nakreslená čára definice kabelu dá křížovaným spojením vhodné žíly tohoto kabelu. Nový kabel nepřevezme ani jeho artikl, ani typ. Přes vodiče kabelu čára v tomto kabelu pokračuje.
 A cable for each symbol of a device	Kabel pro každý symbol přístroje
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kabelová vývodka pro každý kabel, který opouští skříň a nenajde volnou vývodku, která jej pojme
 A cable of the bus type for every connection without cable	Kabel typu sběrnice pro každé spojení bez kabelu
@@ -404,6 +405,8 @@ Bus topology	Topologie sběrnice
 Busbar systems in the duct and rail totals	Přípojnicové systémy v součtech kanálů a lišt
 By placement: the end placed first	Podle umístění: konec umístěný jako první
 By tag order: the end whose device tag comes first	Podle pořadí označení: konec, jehož označení zařízení je první
+By the source, or by the pins of the plug where only the target is one	Podle zdroje, nebo podle pinů konektoru, je-li jím jen cíl
+By the source: device by device, terminals and pins in the order of their strip or plug	Podle zdroje: přístroj po přístroji, svorky a piny v pořadí své svorkovnice nebo konektoru
 Byte order mark	Značka pořadí bajtů (BOM)
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	Programy CAD zobrazí místo obrázku rámeček, OpenECraft obrázek opět načte
 CAD programs show the pictures and can move them	Programy CAD obrázky zobrazí a mohou je přesouvat
@@ -497,6 +500,7 @@ Choices	Možnosti výběru
 Choices (separated by commas)	Možnosti výběru (oddělené čárkami)
 Choose	Vybrat
 Choose a cabinet first: mounting planes divide its inside.	Nejprve vyberte rozváděč: montážní roviny dělí jeho vnitřek.
+Choose a cable part…	Vybrat kabelový artikl…
 Choose a fill first: a shape without a fill needs its outline	Nejprve zvolte výplň: tvar bez výplně potřebuje svůj obrys
 Choose a model of the service	Vyberte model služby
 Choose a revision, a checkpoint or a project file to compare the project with.	Vyberte revizi, kontrolní bod nebo soubor projektu, se kterým se projekt porovná.
@@ -716,6 +720,7 @@ Counted as 0 kg, no part: {}	Počítáno jako 0 kg, bez dílu: {}
 Counted as 0 kg, no weight: {}	Počítáno jako 0 kg, bez hmotnosti: {}
 Counter-clockwise, about the middle of the cutout	Proti směru hodinových ručiček, kolem středu výřezu
 Counter-clockwise, e.g. 90 for texts running upwards	Proti směru hodinových ručiček, např. 90 pro texty směřující nahoru
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	Platí tam, kde se žíly přidělují podle pravidel: vytvořené kabely, nové přiřazení všech žil a standardní kabel. Spojení, která žílu mají, si ji ponechají.
 Cover sheet, overview, graphics, report, mounting layout or a page template	Titulní list, přehled, grafika, výkaz, montážní rozvržení nebo šablona stránky
 Covers	Zakrývá
 Covers what is behind the text	Zakryje to, co je za textem
@@ -1443,6 +1448,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Ve filtrovaných řádcích
 In the middle of the first wire	Uprostřed prvního vodiče
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Uprostřed přední nebo pravé střešní plochy, na ploché střeše skloněné dopředu; přesuňte jej na místo
+In the order of the drawing	V pořadí výkresu
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	V editoru stránek, editoru symbolů, půdorysu a pohledu na pole; nikdy se netiskne ani neexportuje
 In the project	V projektu
 In the structure of the current page	Ve struktuře aktuální stránky
@@ -1972,6 +1978,7 @@ No segments yet: draw them in the plant layout.	Zatím žádné úseky: nakresle
 No shortcut	Bez klávesové zkratky
 No signature	Bez podpisu
 No single-line symbols and no power devices in the schematic.	Žádné jednopólové symboly a žádné silové přístroje ve schématu zapojení.
+No standard cable	Žádný standardní kabel
 No stations: add one or use the automatic configuration.	Žádné stanice: přidejte stanici nebo použijte automatickou konfiguraci.
 No string yet: the modules are not connected.	Zatím žádný string: moduly nejsou zapojeny.
 No subprojects were taken out of this project.	Z tohoto projektu nebyly vyčleněny žádné podprojekty.
@@ -1986,6 +1993,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Žádné –
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 None: it stays dark	Žádný: zůstává tmavé
 None: no daylight comes into the room	Žádné: do místnosti nepřichází žádné denní světlo
+None: the cores are numbered	Žádný: žíly se číslují
 None: the room is calculated empty	Žádný: místnost se počítá prázdná
 Normal	Normální
 Not a page template file: {}	Nejde o soubor šablon stránek: {}
@@ -2162,6 +2170,7 @@ Options	Volby
 Orbit direction	Směr otáčení
 Orbit the 3D view	Otáčet 3D pohled
 Order	Pořadí
+Order of the cores of cables	Pořadí žil kabelů
 Ordinary cable	Běžný kabel
 Origin of the plant	Počátek zařízení
 Origin x	Původ x
@@ -3028,6 +3037,7 @@ Split down	Rozdělit dolů
 Split project	Rozdělený projekt
 Split right	Rozdělit vpravo
 Stamp	Razítko
+Standard cable	Standardní kabel
 Standard form of the report	Standardní formulář výkazu
 Standard size	Standardní velikost
 Standard symbols	Standardní symboly
@@ -3418,6 +3428,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Místnosti podlaží s jejich svítidly a vypočtená osvětlenost jako mapa; svítidla na stropě se přesouvají zde
 The rooms of the level side by side; click the level again for all of the plant	Místnosti podlaží vedle sebe; dalším kliknutím na podlaží celé zařízení
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Místnosti s požadovanou a dosaženou osvětleností a rovnoměrností; kliknutí zobrazí místnost
+The same rules, all cores anew in the order set in the project	Stejná pravidla, všechny žíly znovu v pořadí nastaveném v projektu
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce

@@ -96,6 +96,23 @@ listed as *Not verified*. The list, the spare cores and the voltage of each entr
 project; without a list every cable part is a candidate. *Choose the part by hand only* in the cable
 navigator keeps a cable out of the selection. *Generate cables…* can number the cables and choose
 their parts in the same step. Cables of released pages keep the part they have and are named.
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
+
+*Order of the cores of cables* in *Connections › Wire crossings…* (`cable_end_rules --core_order plug_pins`) says in which
+order connections take the cores wherever they are given by rule, also on generated cables. *By the source* goes device by
+device, the terminals of a strip and the pins of a plug in their own order; the last choice goes by the pins of the plug
+where only the target of the cable is one. Cable definition lines without a standard cable number the cores along the line.
+
+A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
+Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
+fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
+connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
+is one of that cable and gives its free cores to the other connections.
 
 ## Connection and cable definitions
 

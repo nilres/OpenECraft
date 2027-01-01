@@ -1122,6 +1122,7 @@ Part of the key or name	Del af nøglen eller navnet
 Part of the rod (empty: the one of its material and diameter)	Del til stangen (tom: den til dens materiale og diameter)
 Part {} has no function with a symbol	Artiklen {} har ingen funktion med symbol
 Part {} has no symbol variant {} that can be used	Artikel {} har ingen symbolvariant {}, der kan bruges
+Part {} states no cores	Artikel {} angiver ingen ledere
 Parts phased out or discontinued	Artikler, der udfases eller er udgået
 Pass ids or pages	Angiv id'er eller sider
 Path function text: function text of the functions in its column that have none	Strømvejsfunktionstekst: funktionstekst for de funktioner i dens kolonne, der ikke har nogen
@@ -1730,6 +1731,7 @@ Unknown material: {}	Ukendt materiale: {}
 Unknown medium: {}	Ukendt medie: {}
 Unknown method {}	Ukendt metode {}
 Unknown numbering scheme: {}	Ukendt nummereringsskema: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Ukendt rækkefølge af lederne: {} (drawing, source eller plug_pins)
 Unknown order: {}	Ukendt rækkefølge: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Ukendt sidetypeflag {} (brug analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Ukendt sidetype: {}

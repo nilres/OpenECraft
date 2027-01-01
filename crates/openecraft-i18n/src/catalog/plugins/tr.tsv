@@ -1181,6 +1181,7 @@ Part of the rod (empty: the one of its material and diameter)	Çubuğun parças�
 Part {} has no function with a symbol	{} parçasının sembollü işlevi yok
 Part {} has no symbol variant {} that can be used	{} parçasının kullanılabilecek {} sembol varyantı yok
 Part {} is not a mounting rail, cable duct or busbar system	{} parçası montaj rayı, kablo kanalı veya bara sistemi değil
+Part {} states no cores	{} parçası damar belirtmiyor
 Parts phased out or discontinued	Üretimden kalkan veya üretimi durdurulan parçalar
 Pass ids or pages	Kimlikler veya sayfalar belirtin
 Path function text: function text of the functions in its column that have none	Yol fonksiyon metni: sütunundaki fonksiyon metni olmayan fonksiyonların fonksiyon metni
@@ -1812,6 +1813,7 @@ Unknown material: {}	Bilinmeyen malzeme: {}
 Unknown medium: {}	Bilinmeyen ortam: {}
 Unknown method {}	Bilinmeyen yöntem {}
 Unknown numbering scheme: {}	Bilinmeyen numaralandırma şeması: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Bilinmeyen damar sırası: {} (drawing, source veya plug_pins)
 Unknown order: {}	Bilinmeyen sıralama: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Bilinmeyen sayfa tipi işareti {} (analysed, autoconnect, report, graphic, planning, topology kullanın)
 Unknown page type: {}	Bilinmeyen sayfa türü: {}

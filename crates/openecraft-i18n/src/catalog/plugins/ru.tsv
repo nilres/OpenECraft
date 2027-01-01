@@ -1121,6 +1121,7 @@ Part of the key or name	Часть ключа или имени
 Part of the rod (empty: the one of its material and diameter)	Изделие стержня (пусто: по его материалу и диаметру)
 Part {} has no function with a symbol	У изделия {} нет функции с символом
 Part {} has no symbol variant {} that can be used	У изделия {} нет варианта символа {}, который можно использовать
+Part {} states no cores	Изделие {} не указывает жил
 Parts phased out or discontinued	Изделия, снимаемые или снятые с производства
 Pass ids or pages	Укажите идентификаторы или листы
 Path function text: function text of the functions in its column that have none	Текст функции пути: текст функции для функций в его столбце, у которых нет собственного
@@ -1729,6 +1730,7 @@ Unknown material: {}	Неизвестный материал: {}
 Unknown medium: {}	Неизвестная среда: {}
 Unknown method {}	Неизвестный метод {}
 Unknown numbering scheme: {}	Неизвестная схема нумерации: {}
+Unknown order of the cores: {} (drawing, source or plug_pins)	Неизвестный порядок жил: {} (drawing, source или plug_pins)
 Unknown order: {}	Неизвестный порядок: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Неизвестный признак типа листа {} (используйте analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Неизвестный тип листа: {}

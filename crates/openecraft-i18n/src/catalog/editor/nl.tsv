@@ -68,6 +68,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Een in KiCad ontworpen printplaat als apparaatbox met een aansluitpunt voor elke pen van de connectoren, op basis van de netlijst
 A box that shades the light and reflects it	Een kast die het licht afschermt en weerkaatst
 A bug report takes along what the import knows about the file; the file itself is not sent.	Een foutmelding neemt mee wat de import over het bestand weet; het bestand zelf wordt niet verzonden.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Een met de hand getekende kabeldefinitielijn geeft de gekruiste verbindingen de passende aders van deze kabel. De nieuwe kabel neemt artikel noch type over. Over draden van een kabel zet de lijn die kabel voort.
 A cable for each symbol of a device	Een kabel voor elk symbool van een apparaat
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Een kabelwartel voor elke kabel die een kast verlaat en geen vrije wartel vindt die hem opneemt
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
@@ -404,6 +405,8 @@ Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
 By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
 By tag order: the end whose device tag comes first	Op volgorde van codes: het uiteinde waarvan de apparaatcode eerst komt
+By the source, or by the pins of the plug where only the target is one	Volgens de bron, of volgens de pennen van de stekker als alleen het doel er een is
+By the source: device by device, terminals and pins in the order of their strip or plug	Volgens de bron: apparaat voor apparaat, klemmen en pennen in de volgorde van hun strook of stekker
 Byte order mark	Bytevolgordemarkering (BOM)
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD-programma's tonen een kader in plaats van een afbeelding, OpenECraft leest de afbeelding weer in
 CAD programs show the pictures and can move them	CAD-programma's tonen de afbeeldingen en kunnen ze verplaatsen
@@ -497,6 +500,7 @@ Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
+Choose a cable part…	Kabelartikel kiezen…
 Choose a fill first: a shape without a fill needs its outline	Kies eerst een vulling: een vorm zonder vulling heeft zijn omtrek nodig
 Choose a model of the service	Kies een model van de dienst
 Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
@@ -716,6 +720,7 @@ Counted as 0 kg, no part: {}	Geteld als 0 kg, zonder onderdeel: {}
 Counted as 0 kg, no weight: {}	Geteld als 0 kg, zonder gewicht: {}
 Counter-clockwise, about the middle of the cutout	Tegen de klok in, om het midden van de uitsparing
 Counter-clockwise, e.g. 90 for texts running upwards	Tegen de klok in, bijv. 90 voor teksten die omhoog lopen
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	Geldt waar aders volgens regels worden toegewezen: gegenereerde kabels, alle aders opnieuw toewijzen en de standaardkabel. Verbindingen die een ader hebben, houden die.
 Cover sheet, overview, graphics, report, mounting layout or a page template	Voorblad, overzicht, grafiek, rapport, montagelay-out of een paginasjabloon
 Covers	Bedekt
 Covers what is behind the text	Bedekt wat achter de tekst ligt
@@ -1443,6 +1448,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	In de gefilterde rijen
 In the middle of the first wire	In het midden van de eerste draad
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	In het midden van het voorste of rechter dakvlak, op een plat dak naar voren gekanteld; verplaats het naar zijn plek
+In the order of the drawing	In de volgorde van de tekening
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	In de pagina-editor, de symbooleditor, de plattegrond en de veldweergave; wordt nooit afgedrukt of geëxporteerd
 In the project	In het project
 In the structure of the current page	In de structuur van de huidige pagina
@@ -1972,6 +1978,7 @@ No segments yet: draw them in the plant layout.	Nog geen segmenten: teken ze in 
 No shortcut	Geen sneltoets
 No signature	Geen handtekening
 No single-line symbols and no power devices in the schematic.	Geen eenlijnige symbolen en geen vermogensapparaten in het schema.
+No standard cable	Geen standaardkabel
 No stations: add one or use the automatic configuration.	Geen stations: voeg er een toe of gebruik de automatische configuratie.
 No string yet: the modules are not connected.	Nog geen string: de modules zijn niet aangesloten.
 No subprojects were taken out of this project.	Uit dit project zijn geen deelprojecten afgesplitst.
@@ -1986,6 +1993,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Geen – tek
 None – editing a page or the project data locks it.	Geen – als je een pagina of de projectgegevens bewerkt, worden die vergrendeld.
 None: it stays dark	Geen: het blijft donker
 None: no daylight comes into the room	Geen: er komt geen daglicht in de ruimte
+None: the cores are numbered	Geen: de aders worden genummerd
 None: the room is calculated empty	Geen: de ruimte wordt leeg berekend
 Normal	Normaal
 Not a page template file: {}	Geen paginasjabloonbestand: {}
@@ -2162,6 +2170,7 @@ Options	Opties
 Orbit direction	Draairichting
 Orbit the 3D view	De 3D-weergave draaien
 Order	Volgorde
+Order of the cores of cables	Volgorde van de aders van kabels
 Ordinary cable	Gewone kabel
 Origin of the plant	Oorsprong van de installatie
 Origin x	Oorsprong x
@@ -3028,6 +3037,7 @@ Split down	Onder splitsen
 Split project	Gesplitst project
 Split right	Rechts splitsen
 Stamp	Stempel
+Standard cable	Standaardkabel
 Standard form of the report	Standaardformulier van het rapport
 Standard size	Standaardformaat
 Standard symbols	Standaardsymbolen
@@ -3418,6 +3428,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	De ruimtes van een niveau met hun armaturen en de berekende verlichtingssterkte als kaart; armaturen op het plafond worden hier verplaatst
 The rooms of the level side by side; click the level again for all of the plant	De ruimtes van de verdieping naast elkaar; klik opnieuw op de verdieping voor de hele installatie
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	De ruimtes met de gevraagde en gehaalde verlichtingssterkte en gelijkmatigheid; een klik toont de ruimte
+The same rules, all cores anew in the order set in the project	Dezelfde regels, alle aders opnieuw in de volgorde die in het project is ingesteld
 The second fault is checked at the line-to-earth voltage	De dubbele fout wordt gecontroleerd met de spanning fase–aarde
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Het geselecteerde apparaat wordt op alle pagina's gemarkeerd: een spoel met al zijn contacten, de andere functies van het apparaat
 The selected devices side by side on the selected rail, from its left end	De geselecteerde apparaten naast elkaar op de geselecteerde rail, vanaf het linkeruiteinde

@@ -3977,6 +3977,12 @@ pub struct WireSettings {
     /// A cable leads to the outermost device its end is nested in (`-E5` for the strip `-E5-XD4`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub superior_ends: bool,
+    /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub standard_cable: String,
+    /// The order in which the connections of a cable take its cores where they are given by rule.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub core_order: CoreOrder,
 }
 
 /// How the source of a connection is chosen.
@@ -3988,6 +3994,18 @@ pub enum SourceBy {
     Placement,
     /// The end whose device tag (with its structure identifiers) comes first.
     TagOrder,
+}
+
+/// The order in which the connections of a cable take its cores.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoreOrder {
+    /// As they are drawn: page, then left to right, top to bottom.
+    #[default]
+    Drawing,
+    /// Device by device at the source of the cable, a terminal strip or plug in its own order.
+    Source,
+    /// As [`CoreOrder::Source`], but in the order of the plug at the target where the source is none.
+    PlugPins,
 }
 
 /// The end of a connection a connection point presets.
@@ -4024,6 +4042,7 @@ keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
+keyed!(CoreOrder { Drawing => "drawing", Source => "source", PlugPins => "plug_pins" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
 
 /// Settings of the automatic wire numbering.

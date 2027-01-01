@@ -1064,7 +1064,11 @@ section du câble). `unused_cores` liste les conducteurs d'un câble qui ne port
 sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
 de conducteurs d'abord) : le premier ayant assez
 de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l'article n'a pas
-la désignation en prend une libre. `generate_lines` crée, pour chaque paire d'appareils dont les
+la désignation en prend une libre. `reassign_cores` place les liaisons d'un câble sur des conducteurs de leur type,
+couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun ne convient.
+`standard_cable` (`part` ; vide : aucun) affiche et définit le câble dont `add_cable_definition` donne les conducteurs aux
+liaisons croisées, sans son article ni son type.
+`generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
 `dry_run` ; le conducteur de protection prend le conducteur `GNYE`, et une ligne de définition de câble est dessinée
@@ -1083,6 +1087,7 @@ pas été comparé faute de données. Un câble avec `manual_part` (`set_cable`)
 extrémité d'un câble est sa source (`rules` : objets avec `by`, l'un de `terminal`, `structure`, `letters` et `tag`, `letters` et
 `end` ; `default`) ; `set_cable` avec `exchange_ends` retourne un câble, et `list_cables` donne les appareils à `source` et `target`.
 `superior_devices` de `cable_end_rules` prend l'appareil le plus extérieur dans lequel une extrémité est imbriquée (`-E5` pour `-E5-XD4`), aussi pour `generate_lines`.
+`core_order` de `cable_end_rules` (`drawing`, `source`, `plug_pins`) définit l'ordre dans lequel les liaisons prennent les conducteurs attribués par règle.
 `generate_lines` numérote et
 choisit dans la même étape avec `number` et `select`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.

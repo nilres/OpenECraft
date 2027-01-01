@@ -1059,7 +1059,11 @@ cable). `unused_cores` lista los conductores de un cable que no llevan ninguna c
 ella los artículos de cable con al menos la sección del cable, primero la más cercana y luego
 menos conductores): el primero con suficientes
 conductores para los conductores en uso y `spares`; un conductor cuya designación no tiene el
-artículo toma una libre. `generate_lines` crea, para cada par de dispositivos cuyas conexiones no
+artículo toma una libre. `reassign_cores` pone las conexiones de un cable en conductores de su tipo, color y
+sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `standard_cable` (`part`; vacío: ninguno) muestra y define el cable cuyos conductores da `add_cable_definition` a las
+conexiones cruzadas, sin su artículo ni su tipo.
+`generate_lines` crea,
+para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
 `connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`; el
 conductor de protección toma el conductor `GNYE`, y se dibuja una línea de definición de cable sobre los hilos, salvo
@@ -1079,6 +1083,7 @@ artículos de los cables generados (`cables`, `manual`: también los creados a m
 `by`, uno de `terminal`, `structure`, `letters` y `tag`, `letters` y `end`; `default`); `set_cable` con
 `exchange_ends` da la vuelta a un cable, y `list_cables` indica los aparatos en su `source` y `target`.
 `superior_devices` de `cable_end_rules` toma el aparato más exterior en el que está anidado un extremo (`-E5` para `-E5-XD4`), también para `generate_lines`.
+`core_order` de `cable_end_rules` (`drawing`, `source`, `plug_pins`) define el orden en que las conexiones toman los conductores asignados por regla.
 `generate_lines` numera y elige en el mismo paso con `number` y `select`. La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o

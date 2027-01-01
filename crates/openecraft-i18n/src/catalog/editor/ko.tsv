@@ -67,6 +67,7 @@ A DXF or DWG of another trade under the drawing: linked to its file, kept as an 
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 플러그인은 파일과 네트워크에 액세스하지 않고 실행됩니다. plugin.json과 모듈이 들어 있는 ZIP 파일에서 불러오며 다음 세션을 위해 보관됩니다.
 A box that shades the light and reflects it	빛을 가리고 반사하는 상자
 A bug report takes along what the import knows about the file; the file itself is not sent.	버그 신고에는 가져오기에서 확인한 파일 정보가 포함됩니다. 파일 자체는 전송되지 않습니다.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	손으로 그린 케이블 정의선은 교차하는 연결에 이 케이블의 맞는 심선을 줍니다. 새 케이블은 부품도 유형도 가져오지 않습니다. 케이블의 전선 위에 그리면 그 케이블을 이어 갑니다.
 A cable for each symbol of a device	장치의 각 심볼마다 케이블 하나
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
@@ -394,6 +395,8 @@ Bus topology	버스 토폴로지
 Busbar systems in the duct and rail totals	덕트 및 레일 합계에 부스바 시스템 포함
 By placement: the end placed first	배치 기준: 먼저 배치된 끝
 By tag order: the end whose device tag comes first	태그 순서 기준: 장치 태그가 먼저 오는 끝
+By the source, or by the pins of the plug where only the target is one	원본 순서, 대상만 플러그인 경우 플러그 핀 순서
+By the source: device by device, terminals and pins in the order of their strip or plug	원본 순서: 장치별로, 단자와 핀은 해당 단자대 또는 플러그 순서
 Byte order mark	바이트 순서 표시
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD 프로그램은 이미지 대신 상자를 표시하고 OpenECraft는 이미지를 다시 읽습니다
 CAD programs show the pictures and can move them	CAD 프로그램이 이미지를 표시하고 이동할 수 있습니다
@@ -484,6 +487,7 @@ Choices	선택 항목
 Choices (separated by commas)	선택 항목(쉼표로 구분)
 Choose	선택
 Choose a cabinet first: mounting planes divide its inside.	먼저 외함을 선택하십시오: 장착면은 그 내부를 구분합니다.
+Choose a cable part…	케이블 부품 하나 선택…
 Choose a fill first: a shape without a fill needs its outline	먼저 채움을 선택하세요: 채움이 없는 도형에는 자획이 필요합니다
 Choose a model of the service	서비스의 모델 선택
 Choose a revision, a checkpoint or a project file to compare the project with.	프로젝트와 비교할 개정, 체크포인트 또는 프로젝트 파일을 선택하세요.
@@ -696,6 +700,7 @@ Counted as 0 kg, no part: {}	0 kg로 계산, 부품 없음: {}
 Counted as 0 kg, no weight: {}	0 kg로 계산, 무게 없음: {}
 Counter-clockwise, about the middle of the cutout	컷아웃의 중심을 기준으로 반시계 방향
 Counter-clockwise, e.g. 90 for texts running upwards	시계 반대 방향, 예: 위쪽으로 쓰는 텍스트는 90
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	심선을 규칙으로 배정하는 곳에 적용됩니다: 생성된 케이블, 모든 심선 재배정, 표준 케이블. 심선이 있는 연결은 그대로 유지합니다.
 Cover sheet, overview, graphics, report, mounting layout or a page template	표지, 개요, 그래픽, 보고서, 장착 레이아웃 또는 페이지 템플릿
 Covers	범위
 Covers what is behind the text	텍스트 뒤에 있는 내용을 가립니다
@@ -1405,6 +1410,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	필터링된 행에서
 In the middle of the first wire	첫 번째 전선의 가운데에
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	앞쪽 또는 오른쪽 지붕면 가운데, 평지붕에서는 앞쪽으로 기울임; 제자리로 옮기세요
+In the order of the drawing	도면 순서
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	페이지 편집기, 심볼 편집기, 평면도, 필드 보기에 표시되며 인쇄되거나 내보내지지 않습니다
 In the project	프로젝트 내
 In the structure of the current page	현재 페이지의 구조로
@@ -1917,6 +1923,7 @@ No segments yet: draw them in the plant layout.	아직 구간이 없습니다. �
 No shortcut	바로 가기 키 없음
 No signature	서명 없음
 No single-line symbols and no power devices in the schematic.	회로도에 단선 심볼과 전력 장치가 없습니다.
+No standard cable	표준 케이블 없음
 No stations: add one or use the automatic configuration.	스테이션이 없습니다. 스테이션을 추가하거나 자동 구성을 사용하세요.
 No string yet: the modules are not connected.	아직 스트링이 없습니다: 모듈이 연결되지 않았습니다.
 No subprojects were taken out of this project.	이 프로젝트에서 반출된 하위 프로젝트가 없습니다.
@@ -1929,6 +1936,7 @@ None – draw it with the redline / greenline tools of the toolbar.	없음 – �
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 None: it stays dark	없음: 어두운 상태로 남습니다
 None: no daylight comes into the room	없음: 방에 주광이 들어오지 않습니다
+None: the cores are numbered	없음: 심선에 번호를 매깁니다
 None: the room is calculated empty	없음: 방을 비운 상태로 계산합니다
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	점이 아닙니다: x y, @dx dy, @길이<각도 또는 !x y 를 입력
@@ -2098,6 +2106,7 @@ Options	옵션
 Orbit direction	회전 방향
 Orbit the 3D view	3D 보기 회전
 Order	순서
+Order of the cores of cables	케이블 심선의 순서
 Ordinary cable	일반 케이블
 Origin of the plant	설비 원점
 Origin x	원점 x
@@ -2934,6 +2943,7 @@ Split down	아래로 분할
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할
 Stamp	도장
+Standard cable	표준 케이블
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기
 Standard symbols	표준 기호
@@ -3307,6 +3317,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	레벨의 방과 조명기구, 계산된 조도를 지도로 표시합니다. 천장의 조명기구는 여기서 이동합니다
 The rooms of the level side by side; click the level again for all of the plant	층의 실을 나란히 표시. 층을 다시 클릭하면 설비 전체
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	요구된 조도와 균제도 및 도달한 값이 있는 방. 클릭하면 방이 표시됩니다
+The same rules, all cores anew in the order set in the project	같은 규칙으로 모든 심선을 프로젝트에 설정된 순서로 다시 배정
 The second fault is checked at the line-to-earth voltage	이중 고장은 대지 전압으로 검사됩니다
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	선택한 장치를 모든 페이지에서 강조 표시합니다: 코일과 모든 접점, 장치의 다른 기능
 The selected devices side by side on the selected rail, from its left end	선택한 장치를 선택한 레일의 왼쪽 끝부터 나란히 배치

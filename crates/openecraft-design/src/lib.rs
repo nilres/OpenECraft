@@ -14,6 +14,8 @@ pub mod cablegen;
 pub mod climate;
 pub mod conductors;
 pub mod conndef;
+pub mod core_order;
+pub mod core_rules;
 pub mod device_boxes;
 pub mod dxf_header;
 pub mod electrical;

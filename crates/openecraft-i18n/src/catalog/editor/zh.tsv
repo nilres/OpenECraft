@@ -67,6 +67,7 @@ A DXF or DWG of another trade under the drawing: linked to its file, kept as an 
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 插件运行时无法访问文件和网络。它从包含其 plugin.json 和模块的 ZIP 文件加载，并为以后的会话保留。
 A box that shades the light and reflects it	一个遮挡并反射光线的长方体
 A bug report takes along what the import knows about the file; the file itself is not sent.	错误报告会附上导入时获知的文件信息；文件本身不会发送。
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	手动绘制的电缆定义线会为其穿过的连接分配此电缆中合适的线芯。新电缆不采用其部件和类型。画在某电缆的导线上时，该线延续该电缆。
 A cable for each symbol of a device	设备的每个符号一根电缆
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	为每根离开机柜且找不到可容纳它的空闲密封接头的电缆添加一个电缆密封接头
 A cable of the bus type for every connection without cable	为每个没有电缆的连接创建一根总线类型的电缆
@@ -392,6 +393,8 @@ Bus topology	总线拓扑
 Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母线系统
 By placement: the end placed first	按放置：先放置的一端
 By tag order: the end whose device tag comes first	按标识顺序：设备标识在前的一端
+By the source, or by the pins of the plug where only the target is one	按来源，或仅目标为插头时按插头的针脚
+By the source: device by device, terminals and pins in the order of their strip or plug	按来源：逐个设备，端子和针脚按其端子排或插头的顺序
 Byte order mark	字节顺序标记
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD 程序在图片位置显示方框，OpenECraft 可重新读取图片
 CAD programs show the pictures and can move them	CAD 程序显示图片并可移动图片
@@ -483,6 +486,7 @@ Choices	选项值
 Choices (separated by commas)	选项值（以逗号分隔）
 Choose	选择
 Choose a cabinet first: mounting planes divide its inside.	请先选择一个机柜：安装平面划分其内部。
+Choose a cable part…	选择一个电缆部件…
 Choose a fill first: a shape without a fill needs its outline	请先选择填充：没有填充的形状需要描边
 Choose a model of the service	选择服务的模型
 Choose a revision, a checkpoint or a project file to compare the project with.	选择要与项目进行比较的修订、检查点或项目文件。
@@ -695,6 +699,7 @@ Counted as 0 kg, no part: {}	按 0 kg 计，无部件：{}
 Counted as 0 kg, no weight: {}	按 0 kg 计，无重量：{}
 Counter-clockwise, about the middle of the cutout	绕开孔中心逆时针
 Counter-clockwise, e.g. 90 for texts running upwards	逆时针，例如 90 表示向上书写的文字
+Counts where cores are given by rule: generated cables, Reassign all cores and the standard cable. Connections that have a core keep it.	适用于按规则分配线芯之处：生成的电缆、重新分配所有线芯以及标准电缆。已有线芯的连接保持不变。
 Cover sheet, overview, graphics, report, mounting layout or a page template	封面、概览、图形、报表、安装布局或页模板
 Covers	覆盖
 Covers what is behind the text	遮盖文本后面的内容
@@ -1404,6 +1409,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	在已筛选的行中
 In the middle of the first wire	在第一条导线的中间
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	在前坡或右坡中间，平屋顶上向前倾斜；将其移到位置
+In the order of the drawing	按图纸顺序
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	用于页面编辑器、符号编辑器、平面图和现场视图；不会打印或导出
 In the project	项目中
 In the structure of the current page	在当前页的结构中
@@ -1915,6 +1921,7 @@ No segments yet: draw them in the plant layout.	尚无布线段：请在工厂�
 No shortcut	无快捷方式
 No signature	无签名
 No single-line symbols and no power devices in the schematic.	原理图中没有单线符号，也没有动力设备。
+No standard cable	无标准电缆
 No stations: add one or use the automatic configuration.	没有站：请添加一个站或使用自动组态。
 No string yet: the modules are not connected.	尚无组串：组件未连接。
 No subprojects were taken out of this project.	尚未从此项目中移出任何子项目。
@@ -1927,6 +1934,7 @@ None – draw it with the redline / greenline tools of the toolbar.	无 – 使�
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 None: it stays dark	无：保持不亮
 None: no daylight comes into the room	无：房间没有日光进入
+None: the cores are numbered	无：线芯按编号
 None: the room is calculated empty	无：房间按空房间计算
 Not a page template file: {}	不是页模板文件：{}
 Not a point: type x y, @dx dy, @length<angle or !x y	不是点：请输入 x y、@dx dy、@长度<角度 或 !x y
@@ -2095,6 +2103,7 @@ Options	选项
 Orbit direction	旋转方向
 Orbit the 3D view	旋转 3D 视图
 Order	顺序
+Order of the cores of cables	电缆线芯的顺序
 Ordinary cable	普通电缆
 Origin of the plant	设施原点
 Origin x	原点 x
@@ -2931,6 +2940,7 @@ Split down	向下拆分
 Split project	拆分项目
 Split right	向右拆分
 Stamp	水印
+Standard cable	标准电缆
 Standard form of the report	报表的标准表单
 Standard size	标准尺寸
 Standard symbols	标准符号
@@ -3304,6 +3314,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	楼层的房间及其灯具，以及作为分布图的计算照度；天花板上的灯具在此移动
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	达到和未达到所要求照度和均匀度的房间；点击会显示该房间
+The same rules, all cores anew in the order set in the project	相同规则，所有线芯按项目中设置的顺序重新分配
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置
