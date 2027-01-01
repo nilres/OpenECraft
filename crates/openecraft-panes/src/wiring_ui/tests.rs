@@ -311,5 +311,44 @@ fn the_changed_wires_are_listed_with_those_that_are_gone() {
         let seen = |text: &str| texts.iter().any(|t| t == text);
         assert_eq!(seen("-Z1:1 – -Z1:2"), filter == Filter::Changed, "{texts:?}");
         assert!(!seen("-Z1:1 – -Z1:3"), "nothing of it is in the cabinet");
+}
+
+#[test]
+fn the_current_wire_is_shown_again_after_the_mounting_assistant() {
+    let session = demo(openecraft_core::sample::demo_project());
+    let (mut st, mut panel) = (WiringUi::default(), PanelUi::default());
+    st.sync(&session.prj, &session.analysis, &mut panel);
+    let current = st.current.clone();
+    assert!(current.is_some() && panel.selected_wire == current);
+    crate::mounting_ui::MountingUi::default().sync(&session.prj, &mut panel);
+    assert_eq!(panel.selected_wire, None);
+    st.sync(&session.prj, &session.analysis, &mut panel);
+    assert_eq!((&panel.selected_wire, &st.current), (&current, &current));
+}
+
+#[test]
+fn the_settings_of_the_view_stay_in_a_narrow_pane() {
+    let session = demo(openecraft_core::sample::demo_project());
+    let (mut wiring, mut mounting, mut panel) = (WiringUi::default(), crate::mounting_ui::MountingUi::default(), PanelUi::default());
+    let ctx = egui::Context::default();
+    for mounts in [false, true] {
+        let mut draw = |ui: &mut egui::Ui| {
+            let narrow = ui.max_rect().with_max_x(ui.max_rect().left() + 420.0);
+            ui.scope_builder(egui::UiBuilder::new().max_rect(narrow), |ui| {
+                if mounts {
+                    mounting.sync(&session.prj, &mut panel);
+                    mounting.workbench(ui, &session.prj, &session.analysis, &mut panel);
+                } else {
+                    wiring.sync(&session.prj, &session.analysis, &mut panel);
+                    wiring.workbench(ui, &session.prj, &session.analysis, &mut panel);
+                }
+            });
+        };
+        crate::app::testkit::frame(&ctx, Vec::new(), &mut draw);
+        let (_, texts) = crate::app::testkit::frame(&ctx, Vec::new(), &mut draw);
+        for text in [tr("Hold the view"), Others::default().title(), tr("Fit")] {
+            let (_, at) = texts.iter().find(|(t, _)| t == text).unwrap_or_else(|| panic!("no {text}"));
+            assert!(at.right() <= 430.0, "mounting {mounts}: {text} ends at {}", at.right());
+        }
     }
 }

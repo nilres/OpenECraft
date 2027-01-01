@@ -1631,7 +1631,8 @@ impl PanelUi {
         self.delete_completely_entry(ui);
     }
 
-    fn select_wire(&mut self, key: (String, String)) {
+    /// Makes the wire the selected one; the view stays where it is.
+    pub fn select_wire(&mut self, key: (String, String)) {
         if self.selected_wire.as_ref() != Some(&key) {
             self.hand.marker = None;
             self.end_rule_pick();
