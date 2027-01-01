@@ -502,6 +502,7 @@ No connection point {}	Nincs {} csatlakozási pont
 No connection {}	Nincs {} összeköttetés
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No device {}	Nincs {} készülék
+No enclosure named {}	Nincs {} nevű szekrény
 No enclosure {}	Nincs {} szekrény
 No escape route {}	Nincs ilyen menekülési útvonal: {}
 No fixing {}	Nincs rögzítés: {}

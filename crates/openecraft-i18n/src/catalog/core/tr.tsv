@@ -917,6 +917,7 @@ Hip roof	Kırma çatı
 Hold-up time	Şebeke kesintisi köprüleme süresi
 Holding power	Tutma gücü
 Holds both sides of a merge conflict of git	Bir git birleştirme çakışmasının iki tarafını da içeriyor
+Holes	Delikler
 Horizontal, above the floor	Yatay, zeminin üstünde
 Horizontal, below the ceiling	Yatay, tavanın altında
 Horn (NFPA)	Korna (NFPA)
@@ -1355,6 +1356,8 @@ No client number is left for this working copy	Bu çalışma kopyası için iste
 No connection between {} and {}	{} ile {} arasında bağlantı yok
 No devices to add to the single-line diagram	Tek hat şemasına eklenecek cihaz yok
 No document embedded - choose a file in the page properties	Gömülü belge yok - sayfa özelliklerinde bir dosya seçin
+No enclosure has a hole or a cutout	Hiçbir panoda delik veya kesim yok
+No enclosure in the panel layout yet.	Pano yerleşiminde henüz pano yok.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kablonun çıkabileceği yüzeylerde rakor için boş yer yok: yer açın veya bir kablo giriş flanşı ekleyin
 No furniture and no task area {}	Mobilya ve görev alanı {} yok
 No identifying letter for the device tag.	Cihaz etiketi için tanıtıcı harf yok.
@@ -2379,12 +2382,14 @@ The key {} is written more than once	{} anahtarı birden fazla kez yazılmış
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Kat planlarında {} olarak çizilen cihazların türü: odalarında cihaz bağlantı kutusu olarak dururlar
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Etiketleme şeması {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The last page cannot be deleted	Son sayfa silinemez
+The layer {} has two colours	{} katmanının iki rengi var
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
 The library files could not be applied: {}	Kütüphane dosyaları uygulanamadı: {}
 The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
 The light transmittance of a glass is above 0 and at most 1	Bir camın ışık geçirgenliği 0'ın üzerinde ve en çok 1'dir
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Bir ofis katının aydınlatması: kullanımlarıyla bir açık plan ofis, bir koridor ve bir toplantı odası, kendi ışık dağılımlı LED paneller ve her kullanımın istediği aydınlık şiddeti için Aydınlatma alanının düzenlediği alanlar olarak spot armatürler; seviyenin lüks haritası, odaların istediği ve ulaştığı değerlerle raporu, kurulum planındaki armatürler.
+The limit diameter is not a length	Sınır çapı bir uzunluk değil
 The lock {} was left by a program that stopped and was taken over	Durmuş bir programın bıraktığı {} kilidi devralındı
 The loop does not end within a cycle	Döngü bir çevrim içinde sonlanmıyor
 The luminaire can hang 0 to {} mm below the ceiling	Armatür tavanın 0 ila {} mm altında asılabilir
@@ -2437,6 +2442,7 @@ The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir ye
 The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
 The project has no panel layout	Projede pano yerleşimi yok
 The project has no report blocks	Projede rapor bloğu yok
+The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proje {} dosya biçiminde, OpenECraft'ın daha yeni bir sürümüyle yazılmış; bu sürüm ({}) {} dosya biçimine kadar olan dosya biçimlerini açar. Açmak için OpenECraft'ı güncelleyin.
 The project is in the older file format {}: upgrade it first	Proje eski dosya biçimi {} içinde: önce yükseltin
 The project name must not contain these characters: {}	Proje adı şu karakterleri içeremez: {}
@@ -2512,6 +2518,7 @@ This format needs a page	Bu biçim bir sayfa gerektirir
 This is subproject {} of {}	Bu, {1} projesinin {0} alt projesidir
 This project is not a subproject	Bu proje bir alt proje değil
 Thousand circular mils	Bin dairesel mil
+Threads	Dişler
 Through hole	Geçiş deliği
 Through hole with nut	Somunlu geçiş deliği
 Through-beam receiver, 3-wire	Karşılıklı tip alıcı, 3 telli
@@ -2692,6 +2699,7 @@ Wattmeter, recording	Vatmetre, kaydedici
 Wavemeter	Dalga ölçer
 Wearing part	Aşınan parça
 Weld stud	Kaynak saplaması
+Weld studs	Kaynak saplamaları
 Wetted material	Akışkanla temas eden malzeme
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Camdaki kirin gün ışığından bıraktığı pay 0'ın üzerinde ve en çok 1'dir
 What the floor plan sheets draw beside their rooms, such as legends and notes	Kat planı sayfalarının odalarının yanına çizdikleri, örneğin lejantlar ve notlar
@@ -2737,6 +2745,7 @@ Wrong number of values for {}	{} için yanlış sayıda değer
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı
 Zener diode	Zener diyot
+\"{}\" is not a file name	\"{}\" bir dosya adı değil
 above	üstte
 accepted	kabul edildi
 added	eklendi
@@ -2895,6 +2904,7 @@ yellow	sarı
 {} from the right	{} – sağdan
 {} frozen routes changed their length	{} dondurulmuş güzergâhın uzunluğu değişti
 {} further placements repaired	{} ek yerleştirme onarıldı
+{} has an unknown placeholder. Known are: {}	{} bilinmeyen bir yer tutucu içeriyor. Bilinenler: {}
 {} has neither a light distribution nor a luminous flux	{} öğesinin ne ışık dağılımı ne de ışık akısı var
 {} has no MTTFd, B10d, PL or PFHd	{} için MTTFd, B10d, PL veya PFHd yok
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
@@ -3038,6 +3048,8 @@ yellow	sarı
 {}: PV arrays {} and {} lie over each other	{}: PV dizileri {} ve {} üst üste biniyor
 {}: \"{}\" is not one of {}	{}: \"{}\", {} değerlerinden biri değil
 {}: a TT system needs a residual current device	{}: TT sistemi bir kaçak akım koruma cihazı gerektirir
+{}: a layer name has at most {} characters	{}: katman adı en çok {} karakterdir
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: katman adında yalnızca A ile Z arası harfler, rakamlar ve _ - $ . karakterleri bulunur
 {}: a shield is drawn, but the cable is set to have none	{}: bir ekran çizilmiş, ancak kablo ekransız olarak ayarlı
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: katlı bir klemens numarası set_terminal, klemens tablosu ya da düzenleyici özellikleriyle ayarlanır
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm² tel, bağlantı noktasının aldığından kalın (en fazla {} mm²)
@@ -3161,6 +3173,7 @@ yellow	sarı
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: {} baralı bara sistemi {} iletkeni birleştiriyor ({}): kısa devre
 {}: the busbar {} of earth electrode {} does not exist	{0}: topraklama elektrodu {2} için {1} barası yok
 {}: the class {} has the letter code {} in {}	{}: {} sınıfının harf kodu {} ({})
+{}: the colour is a number from 1 to 255	{}: renk 1 ile 255 arasında bir sayıdır
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: {} kısıtı ({}) var olmayan bir öğeyi veya noktayı gösteriyor
 {}: the constraint {} ({}) of {} is off by {}	{}: {} kısıtı ({}), {} için {} sapıyor
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} için kesim kapı kanatları arasındaki ek yerinin üzerine taşıyor ve elle yapılır
@@ -3183,6 +3196,7 @@ yellow	sarı
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: geçmiş, projedeki durumun ana kitaplıktakinden ({}) yapıldığını göstermiyor. Gönderim bu durumu herkes için değiştirir
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projenin geçmişi tam olarak okunamıyor ve proje öğeyi kaldırmış olabilir. Yalnızca seçtiğinizde alınır
 {}: the labels of the two symbols differ	{}: iki sembolün etiketleri farklı
+{}: the layer has no name	{}: katmanın adı yok
 {}: the lightning protection has no earth electrode	{}: yıldırımdan korunmanın topraklama elektrodu yok
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
 {}: the module {} of PV array {} has no electrical data	{0}: PV dizisi {2} içindeki {1} modülünün elektrik verisi yok

@@ -15,6 +15,9 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 
+pub mod nc_dxf;
+pub use nc_dxf::nc_dxf;
+
 /// Rails: M5 holes 12.5 mm from the ends, at most every 200 mm.
 pub const RAIL_HOLES: (f32, f32, &str) = (12.5, 200.0, "M5");
 /// Cable ducts: M4 holes 20 mm from the ends, at most every 300 mm.
@@ -790,82 +793,6 @@ pub fn nc_csv(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
         let (angle, radius) = (if o.angle != 0.0 { csv_num(o.angle) } else { String::new() }, if o.radius > 0.0 { csv_num(o.radius) } else { String::new() });
         let _ = writeln!(out, "{};{title};{};{op};{};{};{dia};;{};{};{angle};{radius}", e.name, name(o.item), csv_num(o.center.x), csv_num(fh - o.center.y), csv_num(o.w), csv_num(o.h));
     }
-    out
-}
-
-/// A sheet (face or leaf of the door) as DXF for NC machines: outline, holes on one
-/// layer per diameter (`HOLE_D4.2`), thread marks, weld studs (`STUD_M5`), cutouts;
-/// millimetres, origin bottom left.
-pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
-    let sheet = sheet.into();
-    let e = &prj.layout.enclosures[enc];
-    let (fw, fh) = sheet.size(e);
-    let all = sheet_holes(e, &prj.parts, sheet);
-    let (studs, hs): (Vec<Hole>, Vec<Hole>) = all.into_iter().partition(|h| h.fastening == Fastening::Stud);
-    let mut diameters: Vec<f32> = Vec::new();
-    for h in &hs {
-        if !diameters.iter().any(|d| (d - h.diameter).abs() < 0.01) {
-            diameters.push(h.diameter);
-        }
-    }
-    let hole_layer = |d: f32| format!("HOLE_D{d:.1}");
-    let stud_layer = |h: &Hole| format!("STUD_{}", h.thread_size);
-    let outline = sheet.key(e).to_uppercase();
-    let outline = outline.as_str();
-    let mut layers: Vec<(String, u8)> = vec![(outline.into(), 7), ("CUTOUT".into(), 1), ("THREAD".into(), 3)];
-    layers.extend(diameters.iter().map(|d| (hole_layer(*d), 5)));
-    for h in &studs {
-        if !layers.iter().any(|l| l.0 == stud_layer(h)) {
-            layers.push((stud_layer(h), 6));
-        }
-    }
-    let mut out = String::new();
-    crate::dxf_header::header(&mut out, &layers);
-    out.push_str("0\nSECTION\n2\nENTITIES\n");
-    let pt = |out: &mut String, code: u16, q: P| {
-        let _ = write!(out, "{}\n{:.3}\n{}\n{:.3}\n{}\n0.0\n", code, q.x, code + 10, fh - q.y, code + 20);
-    };
-    let rect = |out: &mut String, layer: &str, r: R| {
-        let _ = write!(out, "0\nPOLYLINE\n8\n{layer}\n66\n1\n70\n1\n10\n0.0\n20\n0.0\n30\n0.0\n");
-        for q in [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)] {
-            let _ = write!(out, "0\nVERTEX\n8\n{layer}\n");
-            pt(out, 10, q);
-        }
-        let _ = write!(out, "0\nSEQEND\n8\n{layer}\n");
-    };
-    let circle = |out: &mut String, layer: &str, c: P, r: f32| {
-        let _ = write!(out, "0\nCIRCLE\n8\n{layer}\n");
-        pt(out, 10, c);
-        let _ = write!(out, "40\n{r:.3}\n");
-    };
-    rect(&mut out, outline, R::from_points(p(0.0, 0.0), p(fw, fh)));
-    for h in &hs {
-        circle(&mut out, &hole_layer(h.diameter), h.pos, h.diameter / 2.0);
-        if !h.thread.is_empty() {
-            // Thread marking: the nominal diameter on its own layer.
-            let nominal: f32 = h.thread.trim_start_matches('M').parse().unwrap_or(h.diameter);
-            circle(&mut out, "THREAD", h.pos, nominal / 2.0);
-        }
-    }
-    for h in &studs {
-        circle(&mut out, &stud_layer(h), h.pos, h.diameter / 2.0);
-    }
-    for o in sheet_openings(e, &prj.parts, sheet) {
-        if o.round {
-            circle(&mut out, "CUTOUT", o.center, o.w / 2.0);
-        } else if o.angle == 0.0 && o.radius == 0.0 && !o.shape.is_regular() {
-            let half = p(o.w / 2.0, o.h / 2.0);
-            rect(&mut out, "CUTOUT", R::from_points(o.center - half, o.center + half));
-        } else {
-            let _ = write!(out, "0\nPOLYLINE\n8\nCUTOUT\n66\n1\n70\n1\n10\n0.0\n20\n0.0\n30\n0.0\n");
-            for q in o.outline() {
-                let _ = write!(out, "0\nVERTEX\n8\nCUTOUT\n");
-                pt(&mut out, 10, q);
-            }
-            let _ = write!(out, "0\nSEQEND\n8\nCUTOUT\n");
-        }
-    }
-    out.push_str("0\nENDSEC\n0\nEOF\n");
     out
 }
 
