@@ -185,6 +185,8 @@ Changes the name of a symbol of the project; its key and its placements stay	Pro
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Bir montaj düzleminin adını, yerini, boyutunu, türünü veya parçalarını değiştirir; üzerine monte edilenler onunla birlikte taşınır
 Changes the properties of a wire	Bir telin özelliklerini değiştirir
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Bir panonun sistemini, boyutunu ve bileşenlerini (kaide, yan yana bağlı taraflar, rakor plakası) değiştirir; ankrajlı öğeler izler
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Bir makro kutusunun sürümünü, kaynağını ve açıklamasını değiştirir; verilmeyenler kalır. Kutudan oluşturulan ya da kaydedilen makro bunları alır; kutunun güncellenmesi bunları makronunkilerle değiştirir ve neyi değiştirdiğini bildirir
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Yerleştirilmiş bir makronun değerlerini yerinde değiştirir: sembolleri cihaz etiketlerini ve tellerini korur. Ekleneni, kaldırılanı ve elle yapılan değişikliklerin üzerine yazılanı listeler. Makro dışındaki bir tel bağlantı noktasını kaybedecekse reddedilir
 Changes, adds or removes a view of a mounting layout page: the face, its place on the page and its own scale. The first change starts from the views the page shows; set_page --mounting_face all places them automatically again	Montaj planı sayfasının bir görünüşünü değiştirir, ekler veya kaldırır: yüz, sayfadaki yeri ve kendi ölçeği. İlk değişiklik sayfanın gösterdiği görünüşlerden başlar; set_page --mounting_face all onları yeniden otomatik yerleştirir
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Yalnızca kontrol edildi olarak kabul edilen mesajları kontrol et: hâlâ bulunanlar kalır, diğerleri çözülmüş olarak listelenir
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Yalnızca bu çalıştırma için kontrol şeması: adına veya ID'sine göre projenin bir şeması, bir kontrol şeması dosyası veya JSON'u
@@ -334,6 +336,7 @@ Deletes the items mounted on them too	Üzerlerine monte edilen öğeleri de sile
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Bir yapı seviyesindeki ve altındaki rapor bloklarını oluşturdukları sayfalarla birlikte siler; başka bir projeden gelen sabit sayfalar kalır
 Depth in mm	mm cinsinden derinlik
 Description below the view, with the fields of the title	Görünümün altındaki açıklama, başlığın alanlarıyla
+Description of the macro	Makronun açıklaması
 Device boxes	Cihaz kutuları
 Device description id (empty: from the parts)	Cihaz tanımı kimliği (boş: parçalardan)
 Device description id of the head (list_device_descriptions)	Kafa modülünün cihaz tanımı kimliği (list_device_descriptions)
@@ -431,6 +434,7 @@ End brackets and end plates from the tech data of the terminal parts	Klemens par
 End holes from the bar end as a multiple of the width	Genişliğin katı olarak bara ucundan uç delikleri
 End: device tag and connection point, e.g. -S1:14	Bitiş: cihaz etiketi ve bağlantı noktası, ör. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Kaçış yolu: calculate_emergency_lighting'in gösterdiği şekliyle kimliği
+Every macro box of the project	Projenin tüm makro kutuları
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bir bağlantının kaynağını ve hedefini tek adımda değiştirir; her ucun sonlandırmaları ve diğer verileri bağlantı noktasında kalır
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Bir yerleştirmenin sembolünü aynı sayıda bağlantı noktası olan bir sembolle değiştirir; veriler ve teller korunur. update_symbol farklı sayıda bağlantı noktası olan bir sembolü de kabul eder
 Explain a page	Sayfayı açıkla
@@ -510,10 +514,12 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Bir yapı seviyesindeki ve altındaki rapor bloklarının sayfalarını yeniden oluşturur; diğer bloklar ve sabit sayfalar olduğu gibi kalır
 Generates the program of the busbar machine: cuts, punched holes and bends	Bara işleme makinesinin programını oluşturur: kesimler, zımbalanmış delikler ve bükümler
 Give a device tag or a part number	Bir cihaz etiketi veya parça numarası girin
+Give a macro box, the name of a macro or all	Bir makro kutusu, bir makronun adını ya da tümünü verin
 Give a macro or the name of one the project has	Bir makro ya da projedeki bir makronun adını verin
 Give a tag or untagged, not both	tag veya untagged verin, ikisini birden değil
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
+Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
 Give only one of {}	{} içinden yalnızca birini verin
 Give the corners of the outline or a drawing, not both	Dış hattın köşelerini veya bir çizim verin, ikisini birden değil
 Give the latitude and the longitude together	Enlemi ve boylamı birlikte verin
@@ -524,6 +530,7 @@ Give the name and the text of the file, or remove	Dosyanın adını ve metnini v
 Give the segments or the scheme of a plugin, not both	Segmentleri veya bir eklentinin şemasını verin, ikisini birden değil
 Give the text of a weather file (epw), synthetic or remove	Bir hava durumu dosyasının (epw) metnini, synthetic veya remove verin
 Give the window (id) or the room	Pencereyi (id) veya odayı verin
+Give values or a value set	Değer ya da değer kümesi verin
 Give x and y or a symbol	x ve y ya da bir sembol verin
 Give x and z together	x ve z'yi birlikte verin
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	x ve z'yi bir noktanın numarasıyla verin: taşınan nokta veya ardına yenisinin ekleneceği nokta
@@ -638,6 +645,8 @@ Item id of the symbol (list_placements)	Sembolün öğe kimliği (list_placement
 Item id of the symbol of the function or of one of its placements (list_placements)	Fonksiyonun sembolünün veya yerleştirmelerinden birinin sembolünün öğe kimliği (list_placements)
 Item id of the symbol or the panel item (list_placements)	Sembolün veya pano yerleşimindeki öğenin öğe kimliği (list_placements)
 Item ids	Öğe kimlikleri
+Item ids to release from the box	Kutudan çıkarılacak öğelerin kimlikleri
+Item ids to take into the box	Kutuya alınacak öğelerin kimlikleri
 Item numbers	Öğe numaraları
 Item the first end follows, 0 for the face	Birinci ucun izlediği öğe, yüzey için 0
 Item the second end follows, 0 for the face	İkinci ucun izlediği öğe, yüzey için 0
@@ -1100,7 +1109,7 @@ Only the texts of this symbol, wire or cable definition line	Yalnızca bu sembol
 Only these devices (tags separated by commas)	Yalnızca bu cihazlar (virgülle ayrılmış etiketler)
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Yalnızca bu öğeler, virgülle ayrılmış <kind>:<key> olarak (yanıtın listelediği adlar). uncertain olarak işaretlenen bir öğe yalnızca burada belirtilirse gönderilir: geçmiş, durumunun ana kitaplıktakinden yapıldığını göstermiyor ve gönderim onu herkes için değiştirir
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Yalnızca bu türler, virgülle ayrılmış: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Yalnızca bu türler, virgülle ayrılmış: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Yalnızca bu türler, virgülle ayrılmış: page, function_text, text, description
 Only these objects (ids of page items)	Yalnızca bu nesneler (sayfa öğelerinin kimlikleri)
 Only these pages (names separated by commas)	Yalnızca bu sayfalar (adlar virgülle ayrılmış)
@@ -1331,6 +1340,7 @@ Removes a segment with everything below it	Bir segmenti altındaki her şeyle bi
 Removes a station; its cards stay unassigned, its bus connections are removed	Bir istasyonu kaldırır; kartları atanmamış kalır, bus bağlantıları kaldırılır
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Bir cihazın sembolünü kaldırır. Sembol fonksiyonunun verilerini taşıyorsa, verileri bir ek yerleştirme devralır; bir ana fonksiyonun tek yerleştirmesi kaldırılmaz (delete_device cihazı siler). Bir cihazı pano yerleşiminden de kaldırır
 Removes a user property with all its values and placements	Bir kullanıcı özelliğini tüm değerleri ve yerleştirmeleriyle birlikte kaldırır
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Makro kutularını kaldırır; öğeleri sayfalarda kalır ve artık makroyu izlemez. Bir kutu, bir makronun adını ya da tümünü verin. Oluşturulmuş, yayımlanmış ve kilitli sayfaların kutuları kalır
 Removes the bus connection of a port	Bir portun bus bağlantısını kaldırır
 Removes the bus system with its connections	Bus sistemini bağlantılarıyla birlikte kaldırır
 Removes the definition of a structure identifier (pages and devices keep it)	Bir yapı tanımlayıcısının tanımını kaldırır (sayfalar ve cihazlar tanımlayıcıyı korur)
@@ -1582,6 +1592,7 @@ Takes a task area out of its room	Bir görev alanını odasından çıkarır
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Bir sembolün, telin veya kablo tanımı çizgisinin metnini otomatik yerine ve ayarlarına döndürür; alan verilmezse yalnızca bir sembolün etiketinin, adının, çapraz referansının ve grafik metinlerinin yerlerini
 Takes an escape route off its level	Bir kaçış yolunu seviyesinden çıkarır
 Takes an observer out of its room	Bir gözlemciyi odasından çıkarır
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Sayfanın öğelerini bir makro kutusuna alır, bulundukları başka bir kutudan, o kutu bunu çevrelemiyorsa, çıkarır ya da bu kutudan çıkarır; sayfada hiçbir şey yer değiştirmez. Kutunun güncellenmesi, o anda içindeki öğeleri değiştirir
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Pano üreticisinin yapılandırıcısında yapılandırılmış bir panoyu devralır (JSON): sistem, boyut, bileşenler, aksesuarlar ve kesimler
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Üretimden gelen geri bildirimi devralır (CSV veya JSON): iş emri, program, işlem, öğe, durum, sapmalar, süre, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Sayfaları veya sayfa öğelerini proje seçeneklerinden çıkarır (gizli içerik yeniden gösterilir)
@@ -1618,6 +1629,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Metin;
 The ID this computer has in the project, as its entry in the client table holds it	Bu bilgisayarın projedeki kimliği, istemci tablosundaki kaydında olduğu gibi
 The archive has no {}	Arşivde {} yok
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Bir köşenin kolları bir dikey ve bir yatay yöndür, örn. down left, {} değil
+The boxes of the macro of this name	Bu adlı makronun kutuları
 The cable definition line crosses no wire	Kablo tanımlama çizgisi hiçbir teli kesmiyor
 The cable definition line has no length	Kablo tanımlama çizgisinin uzunluğu yok
 The cable has an overall shield	Kablonun genel ekranı var
@@ -1658,6 +1670,7 @@ The library items of the project with their IDs and content hashes	Projenin küt
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
 The linked file, relative to the project folder or absolute	İlişkilendirilmiş dosya, proje klasörüne göre göreli veya mutlak
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Odanın tavanındaki armatürler kalır ve alanla birlikte yanar; verilmezse: alan onların yerini alır
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makro ya da onu içeren bir makro kitaplığı (JSON); projenin saklamadığı, parametresiz bir makro için gereklidir
 The message text, kept for the list of accepted messages	Kabul edilen mesajlar listesi için saklanan mesaj metni
 The middle of the view on the page in mm from the top left corner of the drawing area: x,y	Görünüşün sayfadaki ortası, çizim alanının sol üst köşesinden mm olarak: x,y
 The name must not be empty	Ad boş olamaz

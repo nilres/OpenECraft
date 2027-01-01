@@ -175,6 +175,8 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Ändrar namn, plats, storlek, typ eller artiklar för ett monteringsplan; det som är monterat på det följer med
 Changes the properties of a wire	Ändrar egenskaperna för en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ändrar system, storlek och komponenter för en kapsling (sockel, sammanbyggda sidor, genomföringsplåt); förankrade objekt följer med
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Ändrar version, källa och beskrivning för en makroruta; det som inte anges stannar. Ett makro som genereras eller sparas från rutan får dem; en uppdatering av rutan ersätter dem med makrots och anger vad den ersatte
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Ändrar värden för ett placerat makro på plats: dess symboler behåller sina apparatbeteckningar och ledningar. Listar vad som lades till, togs bort och skrevs över manuella ändringar. Nekas om en ledning utanför makrot skulle förlora sin anslutningspunkt
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollera endast meddelanden som godkänts som kontrollerade: de som fortfarande hittas finns kvar, de andra listas som lösta
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Kontrollschema endast för denna körning: ett av projektets efter namn eller ID, en kontrollschemafil eller dess JSON
 Check the entire project whatever the scope says	Kontrollera hela projektet oavsett omfång
@@ -313,6 +315,7 @@ Deletes a work area	Tar bort ett arbetsområde
 Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter och former
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Tar bort rapportblocken på och under en strukturnivå med sidorna de genererade; fasta sidor från ett annat projekt finns kvar
 Depth in mm	Djup i mm
+Description of the macro	Makrots beskrivning
 Device boxes	Apparatboxar
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
 Device description id of the head (list_device_descriptions)	ID för huvudenhetens enhetsbeskrivning (list_device_descriptions)
@@ -408,6 +411,7 @@ End brackets and end plates from the tech data of the terminal parts	Ändstöd o
 End holes from the bar end as a multiple of the width	Ändhål från skenänden som en multipel av bredden
 End: device tag and connection point, e.g. -S1:14	Slut: apparatbeteckning och anslutningspunkt, t.ex. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Utrymningsväg: dess id som calculate_emergency_lighting visar det
+Every macro box of the project	Alla makrorutor i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Byter källa och mål för en förbindelse i ett steg; avslutningarna och övriga data för varje ände stannar vid dess anslutningspunkt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Byter symbolen för en placering mot en med samma antal anslutningspunkter; data och ledningar behålls. update_symbol tar även en med ett annat antal
 Explain a page	Förklara en sida
@@ -486,9 +490,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genererar sidorna för rapportblocken på och under en strukturnivå på nytt; de andra blocken och fasta sidor förblir som de är
 Generates the program of the busbar machine: cuts, punched holes and bends	Genererar programmet för skenbearbetningsmaskinen: kapningar, stansade hål och bockningar
 Give a device tag or a part number	Ange en enhetsbeteckning eller ett artikelnummer
+Give a macro box, the name of a macro or all	Ange en makroruta, namnet på ett makro eller alla
 Give a macro or the name of one the project has	Ange ett makro eller namnet på ett av projektets makron
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Give either view or definition	Ange antingen view eller definition
+Give items to add or to release	Ange objekt att lägga till eller släppa
 Give only one of {}	Ange endast en av {}
 Give the corners of the outline or a drawing, not both	Ange konturens hörn eller en ritning, inte båda
 Give the latitude and the longitude together	Ange latitud och longitud tillsammans
@@ -499,6 +505,7 @@ Give the name and the text of the file, or remove	Ange filens namn och text, ell
 Give the segments or the scheme of a plugin, not both	Ange segmenten eller schemat från ett plugin, inte båda
 Give the text of a weather file (epw), synthetic or remove	Ange texten i en väderfil (epw), synthetic eller remove
 Give the window (id) or the room	Ange fönstret (id) eller rummet
+Give values or a value set	Ange värden eller en värdeuppsättning
 Give x and y or a symbol	Ange x och y eller en symbol
 Give x and z together	Ange x och z tillsammans
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Ange x och z med numret på en punkt: punkten som flyttas eller punkten som en ny läggs till efter
@@ -612,6 +619,8 @@ Item id of the symbol (list_placements)	Objekt-ID för symbolen (list_placements
 Item id of the symbol of the function or of one of its placements (list_placements)	Objekt-ID för symbolen för funktionen eller för en av dess placeringar (list_placements)
 Item id of the symbol or the panel item (list_placements)	Objekt-ID för symbolen eller objektet i skåplayouten (list_placements)
 Item ids	Objekt-ID:n
+Item ids to release from the box	Id för objekt som släpps från rutan
+Item ids to take into the box	Id för objekt som tas in i rutan
 Item numbers	Objektnummer
 Item the first end follows, 0 for the face	Element som den första änden följer, 0 för ytan
 Item the second end follows, 0 for the face	Element som den andra änden följer, 0 för ytan
@@ -1045,7 +1054,7 @@ Only the texts of this symbol, wire or cable definition line	Endast texterna fö
 Only these devices (tags separated by commas)	Endast dessa apparater (beteckningar åtskilda med kommatecken)
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Endast dessa objekt, som <kind>:<key> åtskilda av kommatecken (namnen som svaret listar). Ett objekt markerat uncertain skickas bara när det anges här: historiken visar inte att dess läge gjordes av det i huvudbiblioteket, som sändningen skriver över för alla
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Endast de här typerna, åtskilda med kommatecken: page, function_text, text, description
 Only these objects (ids of page items)	Endast dessa objekt (ID:n för sidobjekt)
 Only these pages (names separated by commas)	Endast de här sidorna (namn åtskilda med kommatecken)
@@ -1270,6 +1279,7 @@ Removes a segment with everything below it	Tar bort ett segment med allt under d
 Removes a station; its cards stay unassigned, its bus connections are removed	Tar bort en station; dess kort förblir otilldelade, dess bussanslutningar tas bort
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Tar bort en symbol för en apparat. Om den innehåller sin funktions data tar en ytterligare placering över dem; den enda placeringen av en huvudfunktion tas inte bort (delete_device tar bort apparaten). Tar även bort en apparat från skåplayouten
 Removes a user property with all its values and placements	Tar bort en användaregenskap med alla dess värden och placeringar
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Tar bort makrorutor; deras objekt stannar på sidorna och följer inte längre makrot. Ange en ruta, namnet på ett makro eller alla. Rutor på genererade, frisläppta och låsta sidor stannar
 Removes the bus connection of a port	Tar bort bussanslutningen för en port
 Removes the bus system with its connections	Tar bort bussystemet med dess anslutningar
 Removes the definition of a structure identifier (pages and devices keep it)	Tar bort definitionen av en strukturbeteckning (sidor och apparater behåller den)
@@ -1512,6 +1522,7 @@ Takes a task area out of its room	Tar bort ett synuppgiftsområde från dess rum
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Återställer en text för en symbol, ledning eller kabeldefinitionslinje till dess automatiska plats och inställningar; utan fält endast platserna för beteckningen, namnet, korsreferensen och texterna i en symbols grafik
 Takes an escape route off its level	Tar bort en utrymningsväg från dess nivå
 Takes an observer out of its room	Tar bort en observatör från dess rum
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Tar in objekt från sidan i en makroruta, ut ur en annan som de ligger i om den inte omger rutan, eller släpper dem ur den; inget flyttas på sidan. En uppdatering av rutan ersätter de objekt den då har
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Överför en kapsling som konfigurerats i kapslingstillverkarens konfigurator (JSON): system, storlek, komponenter, tillbehör och urtag
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Överför återkoppling från produktionen (CSV eller JSON): order, program, operation, objekt, status, avvikelser, tid, meddelande
 Takes pages or page items out of their project option (hidden content is shown again)	Tar ut sidor eller sidobjekt ur deras projektalternativ (dolt innehåll visas igen)
@@ -1543,6 +1554,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; 
 The ID this computer has in the project, as its entry in the client table holds it	Det ID den här datorn har i projektet, så som dess post i klienttabellen anger det
 The archive has no {}	Arkivet har ingen {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ett hörns armar är en lodrät och en vågrät riktning, t.ex. down left, inte {}
+The boxes of the macro of this name	Rutorna för makrot med detta namn
 The cable definition line crosses no wire	Kabeldefinitionslinjen korsar ingen ledning
 The cable definition line has no length	Kabeldefinitionslinjen har ingen längd
 The cable has an overall shield	Kabeln har en totalskärm
@@ -1581,6 +1593,7 @@ The library items of the project with their IDs and content hashes	Projektets bi
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
 The linked file, relative to the project folder or absolute	Den länkade filen, relativ till projektmappen eller absolut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Armaturerna i rummets tak finns kvar och lyser med fältet; utan: fältet tar deras plats
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makrot, eller ett makrobibliotek med det (JSON); behövs för ett makro utan parametrar, som projektet inte behåller
 The message text, kept for the list of accepted messages	Meddelandetexten, som sparas för listan över godkända meddelanden
 The name must not be empty	Namnet får inte vara tomt
 The name of a report definition must be snake_case: {}	Namnet på en rapportdefinition måste vara snake_case: {}

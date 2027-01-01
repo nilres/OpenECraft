@@ -777,7 +777,6 @@ Flow switch NO (NFPA)	Comutator de debit ND (NFPA)
 Fluid	Fluid
 Fluid component	Componentă de fluid
 Fluid port connected to an electrical connection point: {}	Port de fluid conectat la un punct de conexiune electric: {}
-Fluid power	Tehnică fluidică
 Fluid power (ISO 1219)	Acționări hidraulice și pneumatice (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidică și electrică într-un singur proiect: schemă pneumatică cu unitate de preparare a aerului, terminal de supape, supape 5/2, regulatoare de debit și cilindri; bobinele și limitatoarele de cursă sunt legate de supape și cilindri.
 Fluid power and process	Tehnică fluidică și de proces
@@ -1166,6 +1165,8 @@ Machine frame	Cadrul mașinii
 Machine number	Număr mașină
 Macro {} comes from standard {}, further down the list than {}	Macro-ul {} provine din standardul {}, mai jos în listă decât {}
 Macro {} has no variant {}	Macro-ul {} nu are varianta {}
+Macro {} has version {} and version {} (page {})	Macro-ul {} are versiunea {} și versiunea {} (pagina {})
+Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: macro-ul s-a schimbat de la plasarea acestei casete. Actualizați mai întâi caseta
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizați mai întâi caseta
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizarea casetei desenează în locul lui pe cel al standardului {}
 Macros {} and {} have the same item number {}	Macrocomenzile {} și {} au același număr de element {}
@@ -1364,6 +1365,7 @@ No enclosure in the panel layout yet.	Nu există încă nicio carcasă în ampla
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nu există loc liber pentru o presetupă pe fețele prin care poate ieși cablul: faceți loc sau adăugați o flanșă de intrare a cablurilor
 No furniture and no task area {}	Nicio piesă de mobilier și nicio zonă de lucru {}
 No identifying letter for the device tag.	Nicio literă de identificare pentru identificatorul de dispozitiv.
+No item with id {} on page {}	Niciun element cu id-ul {} pe pagina {}
 No known column in the header row	Nicio coloană cunoscută în rândul de antet
 No level {}	Niciun nivel {}
 No light	Fără lumină
@@ -1435,6 +1437,7 @@ Nothing required	Nimic necesar
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nu s-a trimis nimic: între timp alt program a modificat {} în biblioteca principală. Încercați din nou
 Nothing was sent: {} cannot be written ({})	Nu s-a trimis nimic: {} nu poate fi scris ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nu s-a trimis nimic: {} trimite chiar acum elemente în această bibliotecă principală ({}). Încercați din nou peste o clipă
+Nothing would be left in the macro box of {}: remove the box instead	Nu ar mai rămâne nimic în caseta macro a lui {}: eliminați în schimb caseta
 Number of NC contacts	Număr de contacte NÎ
 Number of NO contacts	Număr de contacte ND
 Number of auxiliary functions	Număr de funcții auxiliare
@@ -2453,6 +2456,7 @@ The program name is longer than {} characters	Numele programului are peste {} ca
 The program name {} is taken, reserved or too long: the program is called {}	Numele de program {} este ocupat, rezervat sau prea lung: programul se numește {}
 The project cannot be written as files: {}	Proiectul nu poate fi scris ca fișiere: {}
 The project cannot send its library items to its own folder	Proiectul nu își poate trimite elementele de bibliotecă în propriul folder
+The project does not have the macro {}: its macro library is needed to change the values	Proiectul nu are macro-ul {}: pentru a schimba valorile este nevoie de biblioteca lui de macro-uri
 The project does not open: {}	Proiectul nu se deschide: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}

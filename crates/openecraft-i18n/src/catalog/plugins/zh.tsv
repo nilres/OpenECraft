@@ -171,6 +171,8 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	更改安装平面的名称、位置、尺寸、类型或部件；安装在其上的内容随之移动
 Changes the properties of a wire	更改导线的属性
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	更改机柜的系统、尺寸和构件（底座、并柜侧、法兰板）；锚定的元素随之调整
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	更改宏边框的版本、来源和描述；未指定的保持不变。从边框生成或保存的宏会得到这些数据；更新边框会将其替换为宏的数据，并列出所替换的内容
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	就地更改已放置宏的值：其符号保留设备标识和导线。列出添加、删除以及覆盖手动更改的内容。如果宏外的导线会失去连接点，则拒绝
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	仅检查已接受为已检查的消息：仍找到的保留，其余列为已解决
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	仅用于此次运行的检查方案：项目的方案（名称或 ID）、检查方案文件或其 JSON
 Check the entire project whatever the scope says	检查整个项目，不论范围
@@ -308,6 +310,7 @@ Deletes a work area	删除工作区
 Deletes symbols, wires, texts and shapes	删除符号、导线、文本和形状
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	删除某一结构层级及其下层的报表块及其生成的页面；从其他项目输出的固定页面保留
 Depth in mm	深度 (mm)
+Description of the macro	宏的描述
 Device boxes	设备框
 Device description id (empty: from the parts)	设备描述 ID（空：取自部件）
 Device description id of the head (list_device_descriptions)	头模块的设备描述 ID (list_device_descriptions)
@@ -403,6 +406,7 @@ End brackets and end plates from the tech data of the terminal parts	根据端�
 End holes from the bar end as a multiple of the width	端孔距铜排端部的距离，为宽度的倍数
 End: device tag and connection point, e.g. -S1:14	终点：设备标识符和连接点，例如 -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	疏散路线：其 id，如 calculate_emergency_lighting 所示
+Every macro box of the project	项目的所有宏边框
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	一步交换连接的来源和目标；每一端的端接和其他数据保留在其连接点上
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	将放置的符号更换为连接点数量相同的符号；数据和导线保持不变。update_symbol 也接受连接点数量不同的符号
 Explain a page	解释页
@@ -481,9 +485,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	重新生成某一结构层级及其下层的报表块页面；其他报表块和固定页面保持不变
 Generates the program of the busbar machine: cuts, punched holes and bends	生成母线加工机的程序：切割、冲孔和折弯
 Give a device tag or a part number	请给出设备标识或部件号
+Give a macro box, the name of a macro or all	请指定一个宏边框、宏的名称或全部
 Give a macro or the name of one the project has	请给出宏，或项目中某个宏的名称
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give either view or definition	请指定 view 或 definition 之一
+Give items to add or to release	请指定要添加或移出的元素
 Give only one of {}	仅提供 {} 中的一个
 Give the corners of the outline or a drawing, not both	请给出轮廓的角或图纸，不要同时给出两者
 Give the latitude and the longitude together	请同时给出纬度和经度
@@ -493,6 +499,7 @@ Give the month and the day together	请同时给出月份和日期
 Give the name and the text of the file, or remove	请给出文件的名称和文本，或删除
 Give the text of a weather file (epw), synthetic or remove	请给出气象文件 (epw) 的文本、synthetic，或删除
 Give the window (id) or the room	请给出窗 (id) 或房间
+Give values or a value set	请指定值或值集
 Give x and y or a symbol	请给出 x 和 y 或一个符号
 Give x and z together	请同时给出 x 和 z
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	请给出 x 和 z 以及某个点的编号：被移动的点，或在其后添加新点的点
@@ -605,6 +612,8 @@ Item id of the symbol (list_placements)	符号的元素 ID (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	功能的符号或其某个放置的符号的元素 ID (list_placements)
 Item id of the symbol or the panel item (list_placements)	符号或安装板布局元素的元素 ID (list_placements)
 Item ids	元素 ID
+Item ids to release from the box	要从边框移出的元素 id
+Item ids to take into the box	要加入边框的元素 id
 Item numbers	条目编号
 Item the first end follows, 0 for the face	第一个端点所跟随的元件，0 表示面
 Item the second end follows, 0 for the face	第二个端点所跟随的元件，0 表示面
@@ -1029,7 +1038,7 @@ Only the texts of this symbol, wire or cable definition line	仅此符号、导�
 Only these devices (tags separated by commas)	仅限这些设备（标识符以逗号分隔）
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	仅这些条目，格式为 <kind>:<key>，以逗号分隔（回答中列出的名称）。标记为 uncertain 的条目仅在此处指定时才发送：历史未显示其状态是由主库中的状态生成的，发送会为所有人覆盖该状态
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	仅限这些类型，以逗号分隔：page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	仅限这些类型，以逗号分隔：page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
 Only these objects (ids of page items)	仅这些对象（页元素的 ID）
 Only these pages (names separated by commas)	仅限这些页（名称以逗号分隔）
@@ -1251,6 +1260,7 @@ Removes a segment with everything below it	删除规划段及其下的所有内�
 Removes a station; its cards stay unassigned, its bus connections are removed	移除站；其卡件保持未分配，其总线连接将被移除
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	删除设备的一个符号。如果该符号保存着其功能的数据，则由一个附加放置接管这些数据；主功能仅有的一个放置不会被删除（delete_device 删除设备）。也可以从安装板布局中移除设备
 Removes a user property with all its values and placements	删除用户属性及其所有值和放置
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	删除宏边框；其元素保留在页面上，不再跟随宏。指定一个边框、宏的名称或全部。已生成、已发布和已锁定页面的边框保留
 Removes the bus connection of a port	移除端口的总线连接
 Removes the bus system with its connections	移除总线系统及其连接
 Removes the definition of a structure identifier (pages and devices keep it)	移除结构标识符的定义（页和设备保留该标识符）
@@ -1492,6 +1502,7 @@ Takes a task area out of its room	将任务区从其房间中移除
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	将符号、导线或电缆定义线的文本恢复到自动位置和设置；不指定字段时，仅恢复符号的标识、名称、交叉引用和图形文本的位置
 Takes an escape route off its level	将疏散路线从其楼层中移除
 Takes an observer out of its room	将观察者从其房间中移除
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	将页面元素加入宏边框，并从其所在的其他边框中移出（除非该边框包围此边框），或将其从边框移出；页面上没有任何移动。更新边框会替换其当时包含的元素
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	采用在机柜制造商配置器中配置的机柜 (JSON)：系统、尺寸、组件、附件和开孔
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	采用生产反馈（CSV 或 JSON）：作业、程序、工序、元素、状态、偏差、时间、消息
 Takes pages or page items out of their project option (hidden content is shown again)	将页或页元素从其项目选项中移出（隐藏的内容将重新显示）
@@ -1522,6 +1533,7 @@ Text while a revision is in review or was rejected	修订审阅中或被拒绝�
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	文本；绘制时将填入占位符，例如 {page} 或 {prop:Name}
 The archive has no {}	存档中没有 {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	拐角的分支是一个垂直方向和一个水平方向，例如 down left，而不是 {}
+The boxes of the macro of this name	具有此名称的宏的边框
 The cable definition line crosses no wire	电缆定义线未穿过任何导线
 The cable definition line has no length	电缆定义线没有长度
 The cable has an overall shield	电缆有总屏蔽
@@ -1558,6 +1570,7 @@ The library items of the project with their IDs and content hashes	项目的库�
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	房间天花板上的灯具保留并与阵列一起发光；不选：阵列取代它们
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	宏或包含它的宏库（JSON）；没有参数的宏需要它，因为项目不保留这种宏
 The message text, kept for the list of accepted messages	消息文本，保留用于已接受消息列表
 The name must not be empty	名称不能为空
 The name of a report definition must be snake_case: {}	报表定义的名称必须为 snake_case：{}

@@ -167,6 +167,7 @@ Add point	Lägg till punkt
 Add profile for this connector	Lägg till profil för den här anslutningen
 Add property	Lägg till egenskap
 Add rule	Lägg till regel
+Add selection	Lägg till markering
 Add sort key	Lägg till sorteringsnyckel
 Add task area	Lägg till synuppgiftsområde
 Add the facing cutout in {}	Lägg till motstående urtag i {}
@@ -230,6 +231,7 @@ All own title blocks as library file	Alla egna ritningshuvuden som biblioteksfil
 All pages	Alla sidor
 All pages in the simulated state (PDF)	Alla sidor i simulerat tillstånd (PDF)
 All report pages	Alla rapportsidor
+All states	Alla tillstånd
 All the way down	Helt nere
 All user symbols as library file	Alla användarsymboler som biblioteksfil
 All wires of this potential are highlighted.	Alla ledningar med den här potentialen är markerade.
@@ -398,6 +400,8 @@ Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
+By macro	Efter makro
+By page	Efter sida
 By placement: the end placed first	Efter placering: änden som placerades först
 By tag order: the end whose device tag comes first	Efter beteckningsordning: änden vars apparatbeteckning kommer först
 Byte order mark	Byteordningsmarkering (BOM)
@@ -761,6 +765,7 @@ Dark grey	Mörkgrå
 Dark grid	Mörkt rutnät
 Dash-dot	Streckprickad
 Dashed	Streckad
+Data entered by hand was replaced in {} macro boxes	Data som angetts för hand ersattes i {} makrorutor
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagsljus
@@ -1077,6 +1082,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt
+Everything solid	Allt ogenomskinligt
 Example projects	Exempelprojekt
 Example: {}	Exempel: {}
 Exchange log	Utbyteslogg
@@ -1330,6 +1336,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Högsta: den lägsta spänningen
 Highlight device	Markera apparat
 Hinge	Gångjärn
+Hold the view	Håll kvar vyn
 Holder distance	Hållaravstånd
 Holders on the roof	Hållare på taket
 Holders on the walls	Hållare på väggarna
@@ -1654,6 +1661,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makrot sparat i biblioteket
 Macro {} inserted as page {}	Makro {} infogat som sida {}
 Macro {} saved	Makro {} sparat
+Macro, page or state	Makro, sida eller tillstånd
 Macros ({})	Makron ({})
 Macros inserted from now on are recorded as macro boxes.	Makron som infogas från och med nu registreras som makrorutor.
 Macros not read ({})	Ej lästa makron ({})
@@ -1916,6 +1924,7 @@ No jump: plain crossing, connections have dots	Inget hopp: enkel korsning, förb
 No local recovery copy of these changes has been written yet	Ingen lokal återställningskopia av dessa ändringar har skrivits ännu
 No longer reported	Rapporteras inte längre
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Ingen takarmatur med ljusfördelning eller ljusflöde är känd
+No macro box fits the filter.	Ingen makroruta passar filtret.
 No macros yet. Select items in a schematic and save them as a macro.	Inga makron ännu. Markera objekt i ett schema och spara dem som ett makro.
 No modules: plug in PLC cards of the schematic.	Inga moduler: sätt i PLC-kort från schemat.
 No numbers for	Inga nummer för
@@ -2978,6 +2987,7 @@ Source and target	Källa och mål
 Source and target of connections	Källa och mål för förbindelser
 Source language	Källspråk
 Source or target	Källa eller mål
+Source project	Källprojekt
 Space	Blanksteg
 Space behind the door that devices must keep free (door-mounted devices, handles)	Utrymme bakom dörren som apparater måste hålla fritt (dörrmonterade apparater, handtag)
 Space kept free of routes, or for one class only: click two corners	Utrymme som hålls fritt från dragningar, eller endast för en klass: klicka på två hörn
@@ -3106,11 +3116,14 @@ Take over selected ({})	Överför markerade ({})
 Take over {} changes	Överför {} ändringar
 Take page out of its option	Ta ut sidan ur dess alternativ
 Take pre-planning from the selected segment	Ta förplanering från det valda segmentet
+Take selection out	Ta ut markering
 Take selection out of its option	Ta ut markeringen ur dess alternativ
 Take single-line from the open page	Ta enpolig från den öppna sidan
 Take the acceptance back	Ta tillbaka godkännandet
 Take the panel layout from the open mounting layout	Ta skåplayouten från den öppna monteringsplanen
 Take the room out of the building; it stays where it stands	Ta ut rummet ur byggnaden; det står kvar där det står
+Take the selection into the macro box; an update of the box replaces it	Ta in markeringen i makrorutan; en uppdatering av rutan ersätter den
+Take the selection out of the macro box; its items stay on the page	Ta ut markeringen ur makrorutan; dess objekt stannar på sidan
 Taken into the drawing: drawn faded	Överförd till ritningen: ritas blekt
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
 Takes the comments as function texts (matched by address)	Hämtar kommentarerna som funktionstexter (matchas via adress)
@@ -3369,6 +3382,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Rapporten som tabeller och rapportsidor
 The report block has changed	Rapportblocket har ändrats
 The report definition comes from the standard {}: give it another name to store it as the project's own	Rapportdefinitionen kommer från standarden {}: ge den ett annat namn för att spara den som projektets egen
+The rest hidden	Resten dold
+The rest see-through	Resten genomskinlig
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Menyfliksområdet med fliken Arkiv ersätter menyerna; Ctrl+Shift+P hittar alla kommandon.
 The room has no window to the sky	Rummet har inget fönster mot himlen
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Rummet eller armaturen som valts i belysningsvyn: användning, krävd belysningsstyrka, arbetsplan och reflektanser för ett rum; plats, upphängning, vridning och ljus för en armatur
@@ -3425,6 +3440,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Enhet
 The update failed	Uppdateringen misslyckades
 The values are texts in the source language: the dictionary translates them and the missing words list them	Värdena är texter på källspråket: ordlistan översätter dem och listan över saknade ord visar dem
 The vertical wire	Den lodräta ledningen
+The view keeps its angle, zoom and place while you go from one to the next	Vyn behåller vinkel, zoom och plats när du går från den ena till nästa
 The web version is updated on its server.	Webbversionen uppdateras på sin server.
 The wire tool routes around symbols and other wires	Ledningsverktyget drar runt symboler och andra ledningar
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Ledningarna efter dess poler (1 till 2, 3 till 4, N till N') får potentialen före dem, med dess färg och tvärsnitt: ledningen efter en dvärgbrytare är fortfarande L1
@@ -3592,6 +3608,7 @@ Verify the project against it	Kontrollera projektet mot det
 Verify while reading	Verifiera vid inläsning
 Version history	Versionshistorik
 Version {}	Version {}
+Version, source and description of the macro	Makrots version, källa och beskrivning
 Vertical	Vertikal
 Vertical (mm, downwards)	Lodrätt (mm, nedåt)
 Vertical centres	Lodräta mittlinjer
@@ -3967,6 +3984,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} apparater placerade, {} ledningar dragna ({} m)
 {} devices renamed	{} apparater har bytt namn
 {} differences to {}	{} skillnader mot {}
+{} do not fit	{} passar inte
 {} doors	{} dörrar
 {} down conductors with test joints, {} m of conductors	{} nedledare med provklämmor, {} m ledare
 {} entries in {}	{} poster i {}

@@ -772,7 +772,7 @@ fn app_with_rows(pane: Pane) -> (egui::Context, App) {
         Pane::Tool(T::PropertyDatabase) => app.properties_ui.filter = name(),
         Pane::Tool(T::Find) => {
             let query = openecraft_core::search::Query { text: "a".into(), ..Default::default() };
-            (app.find_ui.hits, app.find_ui.searched) = (openecraft_core::search::find(prj, &query), true);
+            (app.find_ui.hits, app.find_ui.searched) = (openecraft_core::search::find(prj, &query).unwrap(), true);
         }
         Pane::Tool(T::Macros) => app.macro_lib.macros = vec![openecraft_core::macros::Macro { name: name(), ..Default::default() }],
         Pane::Tool(T::Compare) => {

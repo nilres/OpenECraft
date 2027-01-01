@@ -1438,13 +1438,25 @@ Platzhalter und in die Eingänge ihrer Symbole; seine Bindungen erreichen nur se
 Zeichnungen.
 
 `set_macro_values` (`macro_box`: die Kennung aus `insert_macro` oder `list_macro_boxes`,
-`values`: `{"outlets": 3, "usb": null}`) ändert die Werte eines platzierten Makros mit
-Parametern an Ort und Stelle, in einem Schritt; null nimmt einen Wert zurück, nicht genannte
-bleiben. Die Antwort enthält die Kennungen `added` und `removed`, `removed_devices`,
+`values`: `{"outlets": 3, "usb": null}`) ändert die Werte eines platzierten Makros
+an Ort und Stelle, in einem Schritt; null nimmt einen Wert zurück, nicht genannte
+bleiben. `preset` nennt einen Wertesatz des Makros, dem `values` vorgehen; eines von beiden ist nötig. `macro` (das Makro
+oder eine Bibliothek, JSON) braucht ein Makro ohne Parameter, das das Projekt nicht behält. Die Antwort enthält die Kennungen `added` und `removed`, `removed_devices`,
 `overwritten` (von Hand gesetzte Werte, die das Makro überschrieb, mit `id` oder `device`,
 `property` und dem früheren `value`) und `left` (von Hand geänderte Drähte und Grafiken, die
 bleiben, wie sie sind; Klemmen, Steckerstifte und SPS-Punkte, die ihre Nummer oder Adresse
 behalten, wo das Makro nun eine andere hat). `set_symbol_inputs` lehnt eine Eingabe ab, die ein Makro vorgibt.
+
+`set_macro_box_items` (`macro_box`, `add`, `release`: Kennungen von Elementen seiner Seite) nimmt Elemente in einen Makrokasten auf,
+aus einem anderen heraus, in dem sie sind (außer er liegt um den Kasten herum), oder gibt sie frei, und gibt die `ids` zurück, die er dann hat, und wie viele sich
+geändert haben (`changed`). `remove_macro_boxes` (`macro_box`, `name` oder `all`) entfernt Kästen und lässt ihre Elemente; die Antwort
+nennt die Kennungen `removed` und wie viele auf freigegebenen oder von einem Arbeitsabschnitt gehaltenen Seiten bleiben (`locked`).
+
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) ändert die Daten eines Makrokastens; was nicht
+angegeben ist, bleibt, ein leerer Wert wird entfernt. `define_macro_box`, `make_macro` und `define_macro` nehmen dieselben,
+`list_macro_boxes` gibt sie aus. Im JSON eines Makros stehen sie in `data` (`version`, `source_project`, `reference`), leer weggelassen. Ein Kasten
+ist veraltet, wenn sein Makro eine andere `version` hat, sofern beide eine haben. `update_macro` nennt in `data_replaced`, was an den
+Kästen eingegeben war (`macro_box` mit den früheren Werten) und nun das des Makros ist.
 
 `define_macro` nimmt auch `components` an, die Makros, die ein Makro enthält, in einem
 `items`-Array mit `key`, `macro`, `count`, `enable`, `values` und `structure`; `macro` muss

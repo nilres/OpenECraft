@@ -739,7 +739,6 @@ Flow switch NO (NFPA)	流量开关，常开 (NFPA)
 Fluid	流体
 Fluid component	流体元件
 Fluid port connected to an electrical connection point: {}	流体接口连接到了电气连接点：{}
-Fluid power	流体动力
 Fluid power (ISO 1219)	流体技术 (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	流体动力与电气同在一个项目中：带气源处理单元、阀岛、5/2 阀、流量控制阀和气缸的气动回路；电磁线圈和位置开关与阀和气缸相关联。
 Fluid power and process	流体动力和过程工程
@@ -1097,6 +1096,8 @@ Machine frame	机器框架
 Machine number	机器编号
 Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标准 {}，在列表中位于 {} 之后
 Macro {} has no variant {}	宏 {} 没有变体 {}
+Macro {} has version {} and version {} (page {})	宏 {} 有版本 {} 和版本 {}（页 {}）
+Macro {}: the macro changed since this box was placed. Update the box first	宏 {}：放置此边框后宏已更改。请先更新边框
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
 Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
@@ -1285,6 +1286,7 @@ No enclosure in the panel layout yet.	面板布局中还没有机柜。
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	电缆可穿出的面上没有空位安装电缆密封接头：请留出空间或添加电缆入口法兰
 No furniture and no task area {}	没有家具和任务区 {}
 No identifying letter for the device tag.	设备标识符没有标识字母。
+No item with id {} on page {}	页面 {1} 上没有 id 为 {0} 的元素
 No known column in the header row	标题行中没有已知列
 No level {}	没有楼层 {}
 No light	无光
@@ -1349,6 +1351,7 @@ Nothing required	无要求
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	未发送任何内容：其间另一个程序更改了主库中的 {}。请重试
 Nothing was sent: {} cannot be written ({})	未发送任何内容：无法写入 {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	未发送任何内容：{} 正在向此主库发送库条目 ({})。请稍后重试
+Nothing would be left in the macro box of {}: remove the box instead	{} 的宏边框中将不再有任何元素：请改为删除边框
 Number of NC contacts	常闭触点数
 Number of NO contacts	常开触点数
 Number of auxiliary functions	辅助功能数
@@ -2329,6 +2332,7 @@ The plot style table comes from the standard {}: to change the project's own, re
 The program name is longer than {} characters	程序名称超过 {} 个字符
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
 The project cannot send its library items to its own folder	项目不能将其库条目发送到自己的文件夹
+The project does not have the macro {}: its macro library is needed to change the values	项目中没有宏 {}：更改值需要其宏库
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）

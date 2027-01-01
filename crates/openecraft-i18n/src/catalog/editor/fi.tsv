@@ -268,6 +268,7 @@ Add profile for this connector	Lisää profiili tälle konnektorille
 Add property	Lisää ominaisuus
 Add row	Lisää rivi
 Add rule	Lisää sääntö
+Add selection	Lisää valinta
 Add shield	Lisää suojavaippa
 Add sort key	Lisää lajitteluavain
 Add task area	Lisää tehtäväalue
@@ -358,6 +359,7 @@ All properties	Kaikki ominaisuudet
 All recent projects (File › Open project)	Kaikki viimeisimmät projektit (Tiedosto › Avaa projekti)
 All report pages	Kaikki raporttisivut
 All segments	Kaikki segmentit
+All states	Kaikki tilat
 All tabs	Kaikki välilehdet
 All the way down	Aivan alas
 All user symbols as library file	Kaikki käyttäjän symbolit kirjastotiedostona
@@ -601,6 +603,8 @@ Bus system	Väyläjärjestelmä
 Bus systems	Väyläjärjestelmät
 Bus topology	Väylätopologia
 Busbar systems in the duct and rail totals	Kokoojakiskojärjestelmät kourujen ja kiskojen summiin
+By macro	Makron mukaan
+By page	Sivun mukaan
 By placement: the end placed first	Sijoituksen mukaan: ensin sijoitettu pää
 By tag order: the end whose device tag comes first	Tunnusjärjestyksen mukaan: pää, jonka laitetunnus tulee ensin
 By the size (NFPA 70, 110.14(C))	Johdinkoon mukaan (NFPA 70, 110.14(C))
@@ -1169,6 +1173,7 @@ Dark grid	Tumma ruudukko
 Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
 Dashed	Katkoviiva
+Data entered by hand was replaced in {} macro boxes	Käsin syötetyt tiedot korvattiin {} makrolaatikossa
 Data of the project: {}	Projektin tiedot: {}
 Date format	Päivämäärämuoto
 Day	Päivä
@@ -1610,6 +1615,7 @@ Every tool is a pane: drag its tab beside the page, into the navigators or out a
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Everyone who can see the repository sees it at once	Kaikki, jotka näkevät tietovaraston, näkevät sen heti
 Everything	Kaikki
+Everything solid	Kaikki läpinäkymätöntä
 Example projects	Esimerkkiprojektit
 Example: {}	Esimerkki: {}
 Exchange log	Siirtoloki
@@ -1983,6 +1989,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Korkein: pienin jännite
 Highlight device	Korosta laite
 Hinge	Sarana
+Hold the view	Pidä näkymä
 Holder distance	Pidikeväli
 Holders on the roof	Pidikkeet katolla
 Holders on the walls	Pidikkeet seinillä
@@ -2422,6 +2429,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makro tallennettiin kirjastoon
 Macro {} inserted as page {}	Makro {} lisätty sivuksi {}
 Macro {} saved	Makro {} tallennettu
+Macro, page or state	Makro, sivu tai tila
 Macros (JSON, EMA, EDZ)	Makrot (JSON, EMA, EDZ)
 Macros ({})	Makrot ({})
 Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisätyt makrot tallennetaan makrolaatikoina.
@@ -2786,6 +2794,7 @@ No link of the project names a file by a path.	Mikään projektin linkki ei viit
 No local recovery copy of these changes has been written yet	Näistä muutoksista ei ole vielä kirjoitettu paikallista palautuskopiota
 No longer reported	Ei enää ilmoiteta
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Tiedossa ei ole yhtään katon valaisinta, jolla on valonjako tai valovirta
+No macro box fits the filter.	Mikään makrolaatikko ei vastaa suodatinta.
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
 No numbers for	Ei numeroita kohteille
@@ -4308,6 +4317,7 @@ Source and target	Lähde ja kohde
 Source and target of connections	Liitäntöjen lähde ja kohde
 Source language	Lähdekieli
 Source or target	Lähde tai kohde
+Source project	Lähdeprojekti
 Source: {}	Lähde: {}
 Space	Välilyönti
 Space behind the door that devices must keep free (door-mounted devices, handles)	Oven takana oleva tila, joka laitteiden on pidettävä vapaana (oveen asennettavat laitteet, kahvat)
@@ -4491,6 +4501,7 @@ Take over {} changes	Ota käyttöön {} muutosta
 Take page out of its option	Poista sivu vaihtoehdostaan
 Take pre-planning from the selected segment	Ota esisuunnittelu valitusta segmentistä
 Take project changes	Ota projektin muutokset
+Take selection out	Ota valinta pois
 Take selection out of its option	Poista valinta vaihtoehdostaan
 Take single-line from the open page	Ota yksinapainen avoimelta sivulta
 Take the acceptance back	Peru hyväksyntä
@@ -4501,6 +4512,8 @@ Take the merge back	Peruuta yhdistäminen
 Take the panel layout from the open mounting layout	Ota kaappiasettelu avoimesta asennuskuvasta
 Take the room out of the building; it stays where it stands	Poista tila rakennuksesta; se jää paikalleen
 Take the selection	Ota valinta
+Take the selection into the macro box; an update of the box replaces it	Ota valinta makrolaatikkoon; laatikon päivitys korvaa sen
+Take the selection out of the macro box; its items stay on the page	Ota valinta pois makrolaatikosta; sen kohteet jäävät sivulle
 Take what the project changed since into the branch as one undo step; the branch then goes on from the project as it is	Ottaa projektissa sen jälkeen tehdyt muutokset haaraan yhtenä kumoamisaskeleena; haara jatkaa sen jälkeen projektin nykyisestä tilasta
 Take with these sides	Ota näillä puolilla
 Take {} files into the project ({})	Ota {} tiedostoa projektiin ({})
@@ -4968,6 +4981,8 @@ The report of this page is frozen	Tämän sivun raportti on jäädytetty
 The repository is set up	Tietovarasto on määritetty
 The repository is set up. The set-up can be run again, for example to add the workflow:	Tietovarasto on määritetty. Määrityksen voi ajaa uudelleen esimerkiksi työnkulun lisäämiseksi:
 The repository names submodules, which were not fetched: git submodule update --init gets them	Tietovarasto nimeää alimoduuleja, joita ei noudettu: git submodule update --init hakee ne
+The rest hidden	Muut piilotettu
+The rest see-through	Muut läpinäkyviä
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Valintanauha Tiedosto-välilehtineen korvaa valikot; Ctrl+Shift+P löytää minkä tahansa komennon.
 The ribbon: File opens, saves, imports, exports and prints; the tabs hold the commands by topic. Alt shows the key tips, Ctrl+Shift+P finds any command, F6 moves between the panes, F1 opens the help of the pane in use.	Valintanauha: Tiedosto avaa, tallentaa, tuo, vie ja tulostaa; välilehdet ryhmittelevät komennot aiheittain. Alt näyttää näppäinvihjeet, Ctrl+Shift+P hakee minkä tahansa komennon, F6 siirtyy ruutujen välillä ja F1 avaa käytössä olevan ruudun ohjeen.
 The roofs of the building with their windows and PV arrays	Rakennuksen katot ikkunoineen ja aurinkopaneelikenttineen
@@ -5056,6 +5071,7 @@ The users and computers met over a project folder on a share, with their keys, a
 The values are texts in the source language: the dictionary translates them and the missing words list them	Arvot ovat lähdekielisiä tekstejä: sanasto kääntää ne ja puuttuvien sanojen luettelo näyttää ne
 The values that exist together, each with its part. Without a combination every value can be inserted.	Yhdessä esiintyvät arvot, kukin osansa kanssa. Ilman yhdistelmää jokainen arvo voidaan syöttää.
 The vertical wire	Pystysuora johdin
+The view keeps its angle, zoom and place while you go from one to the next	Näkymä säilyttää kulman, zoomauksen ja paikan, kun siirryt yhdestä seuraavaan
 The web version is updated on its server.	Verkkoversio päivitetään sen palvelimella.
 The wire tool routes around symbols and other wires	Johtotyökalu reitittää symbolien ja muiden johtojen ympäri
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Napojen jälkeiset johdot (1 ja 2, 3 ja 4, N ja N') saavat niitä edeltävän potentiaalin värineen ja poikkipinta-aloineen: johdonsuojakatkaisijan jälkeinen johto on edelleen L1
@@ -5305,6 +5321,7 @@ Verify while reading	Validoi luettaessa
 Version and project page	Versio ja projektisivu
 Version history	Versiohistoria
 Version {}	Versio {}
+Version, source and description of the macro	Makron versio, lähde ja kuvaus
 Vertical	Pystysuora
 Vertical (mm, downwards)	Pystysuunnassa (mm, alaspäin)
 Vertical alignment	Pystytasaus
@@ -5810,6 +5827,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} laitetta sijoitettu, {} johtoa reititetty ({} m)
 {} devices renamed	{} laitetta nimettiin uudelleen
 {} differences to {}	{} eroa kohteeseen {}
+{} do not fit	{} ei sovi
 {} does not exist	{} ei ole olemassa
 {} doors	{} ovea
 {} down conductors with test joints, {} m of conductors	{} alastulojohdinta mittausliitoksin, {} m johtimia

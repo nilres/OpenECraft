@@ -1436,13 +1436,26 @@ de posición y en las entradas de sus símbolos; sus enlaces solo llegan a sus p
 dibujos.
 
 `set_macro_values` (`macro_box`: el identificador de `insert_macro` o `list_macro_boxes`,
-`values`: `{"outlets": 3, "usb": null}`) cambia en su sitio los valores de una macro colocada con
-parámetros, en un paso; null retira un valor, los no nombrados se conservan. Devuelve los
+`values`: `{"outlets": 3, "usb": null}`) cambia en su sitio los valores de una macro colocada,
+en un paso; null retira un valor, los no nombrados se conservan. `preset` nombra un conjunto de valores de la macro, sobre el
+que `values` tiene prioridad; hace falta uno de los dos. `macro` (la macro o una biblioteca, JSON) hace falta para una macro
+sin parámetros, que el proyecto no conserva. Devuelve los
 identificadores `added` y `removed`, `removed_devices`, `overwritten` (valores puestos a mano que
 la macro sobrescribió, con `id` o `device`, `property` y el `value` anterior) y `left` (hilos y
 gráficos cambiados a mano que quedan como están; bornes, pines de conector y puntos de PLC que
 conservan su número o dirección donde la macro tiene ahora otro). `set_symbol_inputs` rechaza una entrada que da
 una macro.
+
+`set_macro_box_items` (`macro_box`, `add`, `release`: identificadores de elementos de su página) incluye elementos en una caja de
+macro, sacándolos de otra en la que estén (salvo que rodee a la caja), o los libera, y devuelve los `ids` que tiene entonces y cuántos cambiaron (`changed`).
+`remove_macro_boxes` (`macro_box`, `name` o `all`) elimina cajas y deja sus elementos; devuelve los identificadores `removed` y
+cuántas se conservan en páginas liberadas o retenidas por una sección de trabajo (`locked`).
+
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) cambia los datos de una caja de macro; lo que no se
+indica se conserva, un valor vacío se quita. `define_macro_box`, `make_macro` y `define_macro` toman los mismos, `list_macro_boxes` los
+da. En el JSON de una macro están en `data` (`version`, `source_project`, `reference`), omitidos si están vacíos. Una caja está anticuada
+cuando su macro tiene otra `version`, si ambas tienen una. `update_macro` indica en `data_replaced` lo que se había introducido en las cajas
+(`macro_box` con los valores que tenía) y ahora es lo de la macro.
 
 `define_macro` toma también `components`, las macros que contiene una macro, en una matriz
 `items` con `key`, `macro`, `count`, `enable`, `values` y `structure`; `macro` tiene que ser

@@ -281,6 +281,7 @@ Floor plan	平面图
 Fluid device	流体设备
 Fluid device groups	流体设备组
 Fluid netlist	流体网络表
+Fluid power	流体动力
 Format	格式
 Forms and frames	表单和图框
 Frame	外框
@@ -708,6 +709,7 @@ Project management	项目管理
 Project manager	项目经理
 Project name	项目名称
 Project properties	项目属性
+Project the macro was made in	创建宏的项目
 Properties	属性
 Property	属性
 Prospective fault current at the origin (kA)	电源进线处的预期故障电流 (kA)
@@ -865,6 +867,7 @@ Smallest illuminance	最小照度
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
 Source	来源
+Source of the macro, e.g. a drawing number	宏的来源，例如图纸编号
 Spare	备用
 Stairs	楼梯
 Stand-offs	支座
@@ -1021,6 +1024,7 @@ Value	值
 Variant	变体
 Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本
+Version of the macro, e.g. 1.2	宏的版本，例如 1.2
 View	视图
 Viewer	查看者
 Visual inspection	目视检查
