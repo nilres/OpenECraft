@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Окрашивать кабельны
 Colour, cross-section and wire type that wires take by class, without joining their nets	Цвет, сечение и тип провода, которые провода получают по классу, не объединяя их цепи
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Цвет, сечение и тип провода, где у провода их нет (Соединения › Классы соединений)
 Colours	Цвета
-Column	Столбец
 Column / row strips	Полосы столбцов / строк
 Column labels	Подписи столбцов
 Column numbering	Нумерация столбцов
@@ -1028,7 +1027,6 @@ Electrical calculations	Электрические расчёты
 Electrical devices	Электрические устройства
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Электрические устройства, которые приводят в действие или контролируют устройство гидропневматики (катушки электромагнитов, путевые выключатели и реле давления); обе схемы показывают перекрёстные ссылки друг на друга.
 Electro-fluid	Электрика – гидропневматика
-Elements	Элементы
 Ellipse	Эллипс
 Embed as document page	Внедрить как лист документа
 Embeds a file (PDF, Word, Excel, image …) as a page	Встраивает файл (PDF, Word, Excel, изображение …) как лист
@@ -1118,13 +1116,11 @@ Fastening hardware in the bill of materials	Крепёж в спецификац
 Fault	Неисправность
 Favorite	Избранное
 Favorites (JSON)	Избранное (JSON)
-Field	Поле
 Field (name, description, company, creator, date, revision) or project property	Поле (name, description, company, creator, date, revision) или свойство проекта
 Field length	Длина поля
 Field of luminaires	Поле светильников
 Field widths and rows of meter and distribution cabinets	Ширина полей и ряды счётчиковых и распределительных шкафов
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Поле; tech:<name> для технических данных изделий, prop:<name> для свойств проекта
-Fields	Поля
 Fields / rows	Поля / ряды
 File format version {}. Files of older versions are converted when they are opened.	Версия формата файла {}. Файлы старых версий преобразуются при открытии.
 File name	Имя файла
@@ -2199,7 +2195,6 @@ Panes	Панели
 Paper	Бумага
 Parallel to	Параллельно
 Parameter	Параметр
-Parameters	Параметры
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметры запрашиваются при создании проекта из шаблона; формулы вычисляют дальнейшие значения. И те, и другие заполняют {NAME} в текстах проекта. Лист с условием (REPORTS=yes) исключается, если условие не выполняется.
 Parent section	Родительский раздел
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Артикул стоек для спецификации; пусто: стойка из каталога длиной, равной расстоянию
@@ -2803,7 +2798,6 @@ Send backward	Переместить назад
 Send back…	Отправить обратно…
 Send to back	На задний план
 Separator	Сепаратор
-Separator text	Текст-разделитель
 Server URL	URL сервера
 Server address and sign-in	Адрес сервера и вход
 Server project properties	Свойства проекта сервера
@@ -2951,6 +2945,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Кто-то в некотором месте смотрит в одну сторону: блескость светильников оценивается там, а не на предполагаемых местах
 Sort	Сортировка
 Sort by designation	Сортировать по обозначению
+Sort by number	Сортировать по номеру
 Sort order	Порядок сортировки
 Sort pages by designation	Сортировать листы по обозначению
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортирует листы внутри их разделов по обозначению: уровни дерева листов и порядок видов документов (управление структурой)
@@ -2992,7 +2987,6 @@ Stations and racks	Станции и стойки
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Станции для CPU и шинных соединителей, шинные системы, слоты, начальные адреса, адреса точек, IP-адреса и линейная топология
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Станции, модули, адреса, подсети и комментарии тегов из средства ПЛК
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Станции, стойки, модули, шинные системы, обмен AutomationML со средствами ПЛК
-Step	Шаг
 Still reported	Всё ещё выдаётся
 Stock length	Складская длина
 Stop placing for this device	Завершить размещение для этого устройства

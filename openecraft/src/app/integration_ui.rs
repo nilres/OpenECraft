@@ -28,9 +28,7 @@ impl App {
                 app.export(ctx, name, (filter, c.extension), text);
             }),
             Action::ExportExchange => self.when_analysed(ctx, "exchange", Vec::new(), |app, ctx| {
-                app.session.analysis_now(&app.plugins);
-                let text = integration::exchange(&app.session.prj, &app.session.analysis);
-                app.export(ctx, format!("{}_exchange.json", app.session.prj.info.name), ("JSON", "json"), text);
+                app.export_beside(ctx, format!("{}_exchange.json", app.session.prj.info.name), ("JSON", "json"), |prj, an| Ok(integration::exchange(prj, an).into_bytes()));
             }),
             Action::Import => self.io.open(ctx, Purpose::Integration),
             Action::Apply => {

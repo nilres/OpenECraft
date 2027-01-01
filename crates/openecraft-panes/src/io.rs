@@ -95,6 +95,8 @@ pub enum Purpose {
     Preplanning,
     /// Check scheme (JSON): checks switched off and message levels.
     CheckScheme,
+    /// A scheme of the pane *Schemes* (#1126).
+    Scheme,
     /// Settings scheme (JSON) of a project.
     SettingsScheme,
     /// Plot style table (.ctb, .stb) of AutoCAD.
@@ -146,6 +148,7 @@ impl FileKind for Purpose {
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
+            Purpose::Scheme => (tr("Scheme (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),
             Purpose::PlotStyles => (tr("Plot style table (CTB, STB)"), &["ctb", "stb"]),
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),
@@ -286,12 +289,16 @@ pub fn is_split(path: &str) -> bool {
     store::is_split_index(Path::new(path))
 }
 
-/// The project of a file the user opened: a project file or an archive (`true`)
+/// The project of a file the user opened: a project file or an archive
 /// from its content, a split project from the folder of its index file. Only read (a
 /// comparison, a template, a subproject): a project folder is peeked at, its files are not
-/// remembered for a save and its open cache is not written.
-pub fn read_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bool), String> {
-    open_as(name, bytes, false).map(|o| (o.project, o.conversion, o.archive))
+/// remembered for a save and its open cache is not written. With what the user has to know of
+/// the changes only the journal of the folder holds ([`openecraft_core::projects::peek`]).
+pub fn read_project(name: &str, bytes: &[u8]) -> Result<(Project, Vec<String>), String> {
+    if reads_beside(name) {
+        return openecraft_core::projects::peek(Path::new(name)).map(|read| (read.project, read.notes));
+    }
+    open_project(name, bytes).map(|o| (o.project, Vec::new()))
 }
 
 /// A project opened to edit ([`open_project`]).
@@ -313,24 +320,11 @@ pub struct Opened {
 /// Like [`read_project`], for the project to edit: with the files of a split
 /// project as they were read, for saving it.
 pub fn open_project(name: &str, bytes: &[u8]) -> Result<Opened, String> {
-    open_as(name, bytes, true)
-}
-
-/// The project `name` is a project folder the editor reads beside its window
-/// ([`open_project`] on a job): its files, or its open cache, can take long on a slow disk
-/// or share. In the browser, which has no folders, it is refused at once.
-pub fn reads_beside(name: &str) -> bool {
-    layout::is_manifest(Path::new(name)) && openecraft_ui::io::has_file_system()
-}
-
-/// [`open_project`] (`edit`: a project folder is loaded for its saves) or [`read_project`].
-fn open_as(name: &str, bytes: &[u8], edit: bool) -> Result<Opened, String> {
     if layout::is_manifest(Path::new(name)) {
         if !openecraft_ui::io::has_file_system() {
             return Err(tr("A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.").into());
         }
-        let store = ProjectFolderStore::open(Path::new(name))?;
-        let loaded = if edit { store.load()? } else { store.peek()? };
+        let loaded = ProjectFolderStore::open(Path::new(name))?.load()?;
         return Ok(Opened { project: loaded.project, conversion: loaded.conversion, archive: false, tracked: None, seen: None, changed: loaded.changed, notes: Vec::new() });
     }
     if !is_split(name) {
@@ -347,6 +341,13 @@ fn open_as(name: &str, bytes: &[u8], edit: bool) -> Result<Opened, String> {
     let mut tracked = store.into_seen();
     let notes = tracked.as_mut().map(openecraft_core::store::Tracked::take_notes).unwrap_or_default();
     Ok(Opened { project, conversion, archive: false, tracked, seen: None, changed: Vec::new(), notes })
+}
+
+/// The project `name` is a project folder the editor reads beside its window
+/// ([`open_project`] on a job): its files, or its open cache, can take long on a slow disk
+/// or share. In the browser, which has no folders, it is refused at once.
+pub fn reads_beside(name: &str) -> bool {
+    layout::is_manifest(Path::new(name)) && openecraft_ui::io::has_file_system()
 }
 
 /// The note for a project folder whose files changed since this app last wrote them (a
