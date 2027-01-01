@@ -315,12 +315,12 @@ impl PageScan {
     /// Whether a netlist joins this scan as it joins `now`: the same but for the tags and designations of devices, which
     /// only pin views join by ([`Views`]), and, with the sides of terminals apart, the terminals and plugs.
     fn joins_alike(&self, now: &PageScan, bridge_terminals: bool) -> bool {
-        let PageScan { nodes, pins, connection_points, wires, terminals, plug_pins, named, shown, device_pins: _, unused } = self;
+        let PageScan { nodes, pins, connection_points, wires, terminals, pieces, plug_pins, named, shown, device_pins: _, unused } = self;
         *nodes == now.nodes
             && *pins == now.pins
             && *connection_points == now.connection_points
             && *wires == now.wires
-            && (!bridge_terminals || *terminals == now.terminals && *plug_pins == now.plug_pins)
+            && (!bridge_terminals || *terminals == now.terminals && *pieces == now.pieces && *plug_pins == now.plug_pins)
             && *named == now.named
             && shown.len() == now.shown.len()
             && shown.iter().zip(&now.shown).all(|(a, b)| (a.sym, a.id, a.pin, a.node) == (b.sym, b.id, b.pin, b.node))
