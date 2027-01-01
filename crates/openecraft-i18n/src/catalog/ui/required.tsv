@@ -51,6 +51,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Verbinden Sie sich mit einem Artikelserver und suchen Sie.	Connectez-vous à un serveur d'articles et lancez une recherche.	Conéctese a un servidor de artículos y busque.
 Connected: {} {} – {} parts, revision {}, {}	Verbunden: {} {} – {} Artikel, Revision {}, {}	Connecté : {} {} – {} articles, révision {}, {}	Conectado: {} {} – {} artículos, revisión {}, {}
 Connection designations	Verbindungsbezeichnungen	Désignations des liaisons	Designaciones de conexión
+Connection sizes	Anschlussgrößen	Tailles des raccordements	Tamaños de conexión
 Copy report	Bericht kopieren	Copier le rapport	Copiar el informe
 Copy screenshot	Bildschirmfoto kopieren	Copier la capture d'écran	Copiar la captura de pantalla
 Copy symbols into the part	Symbole in den Artikel kopieren	Copier les symboles dans l'article	Copiar los símbolos al artículo
@@ -245,6 +246,7 @@ The parts server has no library {} yet	Der Artikelserver hat noch keine Biblioth
 The privacy policy of OpenECraft has the details: {}	Einzelheiten stehen in der Datenschutzerklärung von OpenECraft: {}	La politique de confidentialité d'OpenECraft donne les détails : {}	La política de privacidad de OpenECraft contiene los detalles: {}
 The project does not have this symbol yet: place the variant first	Das Projekt hat dieses Symbol noch nicht: zuerst die Variante platzieren	Le projet n'a pas encore ce symbole : placer d'abord la variante	El proyecto aún no tiene este símbolo: coloque primero la variante
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Der Bericht enthält die Version, das System und Anzahlen dessen, was das offene Projekt enthält, aber keine Projektinhalte. Prüfen Sie die Angaben, bevor Sie sie teilen.	Le rapport contient la version, le système et le nombre d'éléments du projet ouvert, mais aucun contenu du projet. Vérifiez les détails avant de les partager.	El informe incluye la versión, el sistema y cuántos elementos contiene el proyecto abierto, pero ningún contenido del proyecto. Revise los detalles antes de compartirlos.
+The saved view chosen for Home	Die für Start gewählte gespeicherte Ansicht	La vue enregistrée choisie pour Accueil	La vista guardada elegida para Inicio
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Das Bildschirmfoto wird nicht von selbst angehängt: Kopieren oder speichern Sie es und fügen Sie es dann in das GitHub-Formular ein.	La capture d'écran n'est pas jointe d'elle-même : copiez-la ou enregistrez-la, puis ajoutez-la au formulaire de ticket GitHub.	La captura de pantalla no se adjunta sola: cópiela o guárdela y luego añádala al formulario de incidencia de GitHub.
 The short name is missing.	Der Kurzname fehlt.	Le nom court manque.	Falta el nombre corto.
 The successor is not in this parts list	Der Nachfolger ist nicht in dieser Artikelliste	Le successeur n'est pas dans cette liste d'articles	El sucesor no está en esta lista de artículos

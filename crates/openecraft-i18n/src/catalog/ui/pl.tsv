@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Połącz się z serwerem artykułów i wyszukaj.
 Connected: {} {} – {} parts, revision {}, {}	Połączono: {} {} – artykuły: {}, rewizja {}, {}
 Connection designations	Oznaczenia połączeń
+Connection sizes	Rozmiary przyłączy
 Copy report	Kopiuj zgłoszenie
 Copy screenshot	Kopiuj zrzut ekranu
 Copy symbols into the part	Kopiuj symbole do artykułu

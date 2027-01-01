@@ -546,6 +546,15 @@ fill and layer and returns its id; `update_shape` changes its points and pen. `s
 makes a polyline or polygon the smooth curve through its points. A shape
 draws dash-dot on a layer of that line type.
 
+**Dimensions** (*Insert › Dimension*): besides distances, *Radius* and *Diameter* take the centre, a point on
+the circle and the place of the text, inside or outside the circle; *Angle* takes the corner, a point on each leg and
+the place of the arc, which measures the angle on the side it lies on. *Chain* and *Baseline* take two points and the place of
+the line, across or upright by where it lies, then every further point: each measured from the one before in one line, or all
+from the first, line above line, until Esc. The properties give a dimension a *Prefix* and a
+*Suffix* around the measured value and its *Line ends* (arrow, oblique stroke, dot or none). Command line / MCP:
+`list_dimensions`, `add_dimension` and `update_dimension`; `add_dimension` with more than two points draws a
+chain, `continued` in one line or as `baseline` from the first point.
+
 ## Wire crossings and T-connections
 
 Wires that cross without a connection are drawn as a plain crossing, or the vertical

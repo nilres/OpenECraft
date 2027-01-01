@@ -338,6 +338,7 @@ Import schemes	Схемы импорта
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Inch	Дюйм
 Incomplete	Не завершено
+Info	Информация
 Input	Вход
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
 Inspection and test report	Протокол осмотра и испытаний
@@ -956,6 +957,7 @@ The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
 Thermal	Тепловой режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Резьбы или наружные диаметры портов гидравлического или пневматического изделия, например G1/4 или 8 mm: один для всех точек подключения или по одному для каждой в их порядке, через точку с запятой
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
 Time	Время
 Title block	Основная надпись

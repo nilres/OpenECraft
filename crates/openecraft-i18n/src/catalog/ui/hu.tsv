@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Csatlakozzon egy alkatrészszerverhez, és keressen.
 Connected: {} {} – {} parts, revision {}, {}	Csatlakozva: {} {} – {} alkatrész, {}. revízió, {}
 Connection designations	Összeköttetés-megnevezések
+Connection sizes	Csatlakozási méretek
 Copy report	Jelentés másolása
 Copy screenshot	Képernyőkép másolása
 Copy symbols into the part	Szimbólumok másolása az alkatrészbe

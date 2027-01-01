@@ -833,6 +833,7 @@ Delete the group	Grubu sil
 Delete the layer; its items move to the default layer	Katmanı sil; öğeleri varsayılan katmana taşınır
 Delete the property and all its values	Özelliği ve tüm değerlerini sil
 Delete the symbol {}?	{} sembolü silinsin mi?
+Delete this view	Bu görünümü sil
 Delete this workspace	Bu çalışma alanını sil
 Delete variant	Varyantı sil
 Delete view (Del)	Görünümü sil (Del)
@@ -1871,6 +1872,7 @@ New enclosure	Yeni pano
 New enclosure in this room…	Bu odada yeni pano…
 New enclosure like this one	Bunun gibi yeni pano
 New enclosure…	Yeni pano…
+New errors: open the session log	Yeni hatalar: oturum günlüğünü aç
 New graphics page	Yeni grafik sayfası
 New harness	Yeni kablo demeti
 New items go onto this layer	Yeni öğeler bu katmana eklenir
@@ -1989,6 +1991,7 @@ No report pages to output	Çıktısı alınacak rapor sayfası yok
 No revision yet. Changes are tracked from the first revision on.	Henüz revizyon yok. Değişiklikler ilk revizyondan itibaren izlenir.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Oda yok: odaları yerleşim alanına çizin ve tavanlarına armatür yerleştirin
 No routed wires: place the devices in the panel layout.	Yönlendirilmiş tel yok: cihazları pano yerleşimine yerleştirin.
+No saved views yet.	Henüz kaydedilmiş görünüm yok.
 No saved workspaces yet.	Henüz kaydedilmiş çalışma alanı yok.
 No segments yet: add one, or import a CSV / Excel file.	Henüz segment yok: bir segment ekleyin veya bir CSV / Excel dosyası içe aktarın.
 No segments yet: draw them in the plant layout.	Henüz segment yok: bunları tesis yerleşiminde çizin.
@@ -2776,6 +2779,7 @@ Save the box content as the macro in the library	Kutu içeriğini kütüphanede 
 Save to project server	Proje sunucusuna kaydet
 Save to project server: {}	Proje sunucusuna kaydet: {}
 Save to project server: {} – the connection is lost, saving tries again	Proje sunucusuna kaydet: {} – bağlantı kesildi, kaydetme yeniden dener
+Save view	Görünümü kaydet
 Save workspace	Çalışma alanını kaydet
 Save workspace…	Çalışma alanını kaydet…
 Saved in the browser	Tarayıcıda kaydedildi
@@ -2783,6 +2787,7 @@ Saved in {}, where the command line finds it too	{} konumuna kaydedildi; komut s
 Saved the properties of {} (revision {})	{} özellikleri kaydedildi (revizyon {})
 Saved to	Kaydedildiği yer
 Saved to the project server (revision {})	Proje sunucusuna kaydedildi (revizyon {})
+Saved views	Kaydedilmiş görünümler
 Saved workspaces	Kaydedilmiş çalışma alanları
 Saved {}, but the changes of another program could not be read: {}	{} kaydedildi, ancak başka bir programın değişiklikleri okunamadı: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} kaydedildi. Bu arada başka bir program projenin dosyalarını değiştirdi ({}): proje bu değişikliklerle yeniden okundu
@@ -2884,6 +2889,7 @@ Server project properties	Sunucu projesinin özellikleri
 Server type	Sunucu türü
 Servers	Sunucular
 Service space in front	Öndeki servis alanı
+Session log	Oturum günlüğü
 Set base point	Temel noktayı ayarla
 Set by hand	Elle ayarla
 Set length	Belirlenen uzunluk
@@ -3608,6 +3614,7 @@ UGR at most {}	UGR en fazla {}
 UGR {}, at most {}	UGR {}, en fazla {}
 UI scale	Arayüz ölçeği
 UTC {} h	UTC {} sa
+UTC; first at {}	UTC; ilk kez {}
 Understood	Anlaşıldı
 Undo brings it back.	Geri al ile geri gelir.
 Undo list	Geri alma listesi
@@ -3709,6 +3716,7 @@ Wall {}: moved by {}	Duvar {}: {} taşındı
 Wall-mounted part	Duvara monte parça
 Walls	Duvarlar
 Walls and ceiling	Duvarlar ve tavan
+Warnings and errors	Uyarılar ve hatalar
 Weather	Hava durumu
 Weather file …	Hava durumu dosyası …
 Web at cutouts	Kesimlerdeki ara
@@ -3723,6 +3731,7 @@ What it may do	Neler yapabilir
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Cihazlarının ne işe yaradığı (IEC 81346-2): onlara projenin şemasındaki harfleri verir ve kontrolün etiketlerini karşılaştırmasını sağlar
 What should be checked or changed?	Ne kontrol edilmeli veya değiştirilmeli?
 What the copy holds	Kopyanın içeriği
+What the program told since it was started: messages, warnings and errors with their time	Programın başlatıldığından beri bildirdikleri: zamanlarıyla iletiler, uyarılar ve hatalar
 What waited for the files of the project was not done: another project or branch is shown there now	Projenin dosyalarını bekleyen işlem yapılmadı: orada artık başka bir proje veya dal gösteriliyor
 What waited for the files of the project was not done: the window closes	Projenin dosyalarını bekleyen işlem yapılmadı: pencere kapanıyor
 What's new in OpenECraft {}	OpenECraft {} sürümündeki yenilikler

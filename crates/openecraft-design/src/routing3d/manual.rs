@@ -2529,7 +2529,7 @@ impl Laying<'_> {
     /// from the start of `line`.
     fn goes_over(&self, line: &[V3], q: V3, ahead: bool) -> Option<(V3, f32)> {
         let total = grid::length(line);
-        let n = (total / PIECE).ceil().max(1.0) as usize;
+        let n = grid::pieces(total, PIECE);
         let (nearest, own) = (nearest_on(line, q), nearest_along(line, q));
         let cost = |k: usize| {
             let s = total * k as f32 / n as f32;
@@ -2554,7 +2554,7 @@ impl Laying<'_> {
             start + nearest_along(&between(&lane, start, (s + reach).min(total)), q)
         };
         let (s0, s1) = (near(out.0), near(out.1));
-        let n = (total / PIECE).ceil().max(1.0) as usize;
+        let n = grid::pieces(total, PIECE);
         let step = total / n as f32;
         let mut run: Option<(f32, f32)> = None;
         let mut open: Option<f32> = None;
@@ -3817,7 +3817,7 @@ fn leaves_towards(prj: &Project, routing: &Routing, leader: &str, from: (V3, Opt
     let (mut places, mut total): (Vec<(f32, V3, bool)>, f32) = (Vec::new(), 0.0);
     for way in ways.iter().filter(|w| w.points.len() > 1) {
         let length = grid::length(&way.points);
-        let n = (length / PIECE).ceil().max(1.0) as usize;
+        let n = grid::pieces(length, PIECE);
         let at = |k: usize| length * k as f32 / n as f32;
         places.extend((0..=n).filter_map(|k| Some((total + at(k), between(&way.points, at(k), at(k)).first().copied()?, way.door.is_some()))));
         total += length;

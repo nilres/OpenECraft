@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Conectați-vă la un server de articole și căutați.
 Connected: {} {} – {} parts, revision {}, {}	Conectat: {} {} – {} articole, revizia {}, {}
 Connection designations	Denumiri de conexiuni
+Connection sizes	Dimensiuni de racordare
 Copy report	Copiază raportul
 Copy screenshot	Copiază captura de ecran
 Copy symbols into the part	Copiază simbolurile în articol

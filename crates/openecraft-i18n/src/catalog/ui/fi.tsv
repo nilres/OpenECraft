@@ -51,6 +51,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Muodosta yhteys osapalvelimeen ja hae.
 Connected: {} {} – {} parts, revision {}, {}	Yhdistetty: {} {} – {} osaa, revisio {}, {}
 Connection designations	Yhteysmerkinnät
+Connection sizes	Liitäntäkoot
 Copy report	Kopioi raportti
 Copy screenshot	Kopioi kuvakaappaus
 Copy symbols into the part	Kopioi symbolit osaan

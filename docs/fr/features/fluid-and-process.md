@@ -22,6 +22,9 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
   comme dans un local, et la longueur de ce parcours compte lorsqu'aucune n'est fixée ;
   sans parcours 3D, c'est leur chemin par les goulottes de la plaque de montage. La *liste des tubes / tuyauteries* totalise les pièces, les longueurs
   de coupe, les coudes et les raccords par type, diamètre et article.
+- *Tailles des raccordements* : une fonction d'un article indique les filetages ou les
+  diamètres extérieurs de ses orifices (`G1/4`, `8 mm`), une taille pour tous ou une pour
+  chacun ; un raccord indique d'abord la taille avec laquelle il se visse, puis celle du flexible.
 - *Groupes d'appareils fluidiques* : terminaux de distributeurs, unités de traitement,
   blocs de distribution et groupes hydrauliques avec leurs appareils dans l'ordre des
   emplacements et le nombre de places.
@@ -33,6 +36,7 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
 - Contrôles : lignes de pression sur un retour / échappement, fluides ou diamètres
   différents sur un même flexible ou un même appareil, flexibles prévus pour une
   pression inférieure à la pression de service ou plus courts que leur parcours,
+  raccords qui ne conviennent pas à leur orifice ou à leur flexible,
   électrovannes sans bobine, bobines sans vanne, liens erronés ou manquants, groupes
   pleins ou en double ; les échappements ouverts des appareils pneumatiques
   s'évacuent à l'atmosphère au lieu d'être des points de connexion ouverts.

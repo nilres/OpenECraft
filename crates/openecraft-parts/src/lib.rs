@@ -21,6 +21,7 @@
 //! - pin layouts and mating faces of plug connectors ([`connector`])
 //! - light distributions of luminaires from LDT and IES files ([`photometry`])
 //! - the version history of `CHANGELOG.md` ([`changelog`])
+//! - sizes of fluid ports ([`port_size`])
 //! - the file name of a part ([`part_file`]) and the quality gate of parts ([`quality`])
 
 pub mod access;
@@ -58,6 +59,7 @@ mod part;
 pub mod part_file;
 mod parts_db;
 pub mod photometry;
+pub mod port_size;
 pub mod portal;
 pub mod productgroups;
 pub mod quality;

@@ -338,6 +338,7 @@ Import schemes	Importskemaer
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
 Inch	Tomme
 Incomplete	Ufuldstændig
+Info	Info
 Input	Indgang
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
 Inspection and test report	Eftersyns- og afprøvningsrapport
@@ -956,6 +957,7 @@ The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gevind eller udvendige diametre for portene på en fluidkomponent, f.eks. G1/4 eller 8 mm: én for alle tilslutningspunkter eller én for hvert i deres rækkefølge, adskilt af semikolon
 Time	Tid
 Title block	Tegningshoved
 Title blocks	Tegningshoveder

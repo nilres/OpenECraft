@@ -119,6 +119,7 @@ Align top	Zarovnat nahoru
 All aspects (with product)	Všechny aspekty (s produktem)
 All devices of page {} are in the schematic already	Všechny přístroje stránky {} už jsou ve schématu zapojení
 All symbols of the library instead of those the project uses	Všechny symboly knihovny místo těch, které projekt používá
+American wire gauge	Americký průměr vodičů (AWG)
 Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
 Ampere	Ampér
@@ -924,9 +925,12 @@ Hose {} – {} without length	Hadice {} – {} bez délky
 Hose {} – {}: length {} m shorter than the routed {} m	Hadice {} – {}: délka {} m je kratší než vedených {} m
 Hose {}: different media on its wires ({})	Hadice {}: různá média na jejích vodičích ({})
 Hose {}: different nominal sizes on its wires ({})	Hadice {}: různé jmenovité světlosti na jejích vodičích ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Hadice {}: šroubení {} ({}) se nehodí k její velikosti {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Hadice {}: šroubení {} ({}) se nehodí k přípoji {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Hadice {}: délka {} m je kratší než její 3D trasa {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Hadice {}: tlakové vedení {} spojeno se zpětným vedením / odfukem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Hadice {}: dimenzována na {} bar, provozní tlak {} bar
+Hose {}: size {} does not fit port {} ({})	Hadice {}: velikost {} se nehodí k přípoji {} ({})
 Hoses	Hadice
 Hour	Hodina
 Hour meter	Počítadlo provozních hodin
@@ -976,7 +980,6 @@ Inductive sensor, 2-wire	Indukční senzor, 2vodičový
 Inductive sensor, 3-wire	Indukční senzor, 3vodičový
 Inductor	Tlumivka (indukčnost)
 Inductor, choke	Induktor, tlumivka
-Info	Informace
 Initial value	Počáteční hodnota
 Inner wall	Vnitřní stěna
 Inner wall {}, side {}	Vnitřní stěna {}, strana {}
@@ -2483,6 +2486,7 @@ This computer keeps no record of its working copies	Tento počítač nevede záz
 This format needs a page	Tento formát vyžaduje stránku
 This is subproject {} of {}	Toto je podprojekt {} projektu {}
 This project is not a subproject	Tento projekt není podprojekt
+Thousand circular mils	Tisíc kruhových milů
 Through hole	Průchozí otvor
 Through hole with nut	Průchozí otvor s maticí
 Through-beam receiver, 3-wire	Přijímač jednocestné závory, 3vodičový
@@ -3159,7 +3163,10 @@ yellow	žlutá
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: toto je jediné umístění hlavní funkce; přesuňte roli pomocí set_main_function nebo odstraňte přístroj pomocí delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: úbytek napětí ověřen s {} A, největším proudem podle jmenovitých proudů {} a předřazeného jisticího přístroje
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: úbytek napětí od napájení k {} neověřen: {} %, když spotřebiče odebírají největší proud, nad {} %
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: úbytek napětí {} V ({} %) od napájení k {}, nad {} %, která celkem doporučuje NFPA 70 (doporučení, ne požadavek): {} % v tomto kabelu, {} % v {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: úbytek napětí {} V ({} %) od napájení k {}, nad {} %: {} % v tomto kabelu, {} % v {}
 {}: wire colour {} differs from the potential definition ({})	{}: barva vodiče {} se liší od definice potenciálu ({})
 {}: wire without core designation	{}: vodič bez označení žíly
 {}: {} ({})	{}: {} ({})
@@ -3185,6 +3192,7 @@ yellow	žlutá
 {}: {} is not a number	{}: {} není číslo
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} není určen pro montáž na stěnu, namontujte jej na lištu
 {}: {} is not one of its choices	{}: {} není jednou z jeho možností výběru
+{}: {} is too large (at most {})	{}: {} je příliš velké (nejvýše {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} je {} … {} mm nad podlahou, povoleno {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} překračuje nosnost {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} propouští {} A²s při {} kA, přípojnicový systém {} vydrží {} A²s

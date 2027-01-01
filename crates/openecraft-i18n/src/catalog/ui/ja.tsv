@@ -35,6 +35,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	部品サーバーに接続して検索してください。
 Connected: {} {} – {} parts, revision {}, {}	接続済み: {} {} – 部品 {} 個、リビジョン {}、{}
 Connection designations	接続名称
+Connection sizes	接続サイズ
 Copy report	報告をコピー
 Copy screenshot	スクリーンショットをコピー
 Copy symbols into the part	シンボルを部品にコピー

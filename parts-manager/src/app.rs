@@ -885,7 +885,7 @@ impl eframe::App for ManagerApp {
         self.legal_window(&ctx);
         openecraft_ui::encryption::trust_dialog(&ctx);
 
-        let title = format!("{} – {}{}", tr("OpenECraft parts manager"), self.client.url, if self.session.dirty() { " *" } else { "" });
+        let title = format!("{} – {}{}", tr("OpenECraft parts manager"), self.client.url, if self.session.dirty() || self.session.makers_dirty() { " *" } else { "" });
         if title != self.title {
             openecraft_ui::io::set_title(&ctx, &title);
             self.title = title;

@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Підключіться до сервера виробів і виконайте пошук.
 Connected: {} {} – {} parts, revision {}, {}	Підключено: {} {} – виробів: {}, ревізія {}, {}
 Connection designations	Позначення підключень
+Connection sizes	Розміри приєднань
 Copy report	Копіювати звіт
 Copy screenshot	Копіювати знімок екрана
 Copy symbols into the part	Копіювати символи у виріб

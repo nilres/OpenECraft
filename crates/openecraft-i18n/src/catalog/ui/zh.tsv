@@ -35,6 +35,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	请连接到部件服务器并进行搜索。
 Connected: {} {} – {} parts, revision {}, {}	已连接：{} {} – {} 个部件，修订 {}，{}
 Connection designations	连接标识
+Connection sizes	连接尺寸
 Copy report	复制报告
 Copy screenshot	复制屏幕截图
 Copy symbols into the part	将符号复制到部件

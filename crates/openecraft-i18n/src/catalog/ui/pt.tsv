@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Conecte-se a um servidor de peças e pesquise.
 Connected: {} {} – {} parts, revision {}, {}	Conectado: {} {} – {} peças, revisão {}, {}
 Connection designations	Designações de conexão
+Connection sizes	Tamanhos de conexão
 Copy report	Copiar o relatório
 Copy screenshot	Copiar a captura de tela
 Copy symbols into the part	Copiar os símbolos para a peça
