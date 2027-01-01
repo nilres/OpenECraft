@@ -2205,6 +2205,7 @@ Strip (mm)	Зачистка (мм)
 Strip element {}	Элемент клеммной колодки {}
 Strip elements	Элементы клеммной колодки
 Strip {} already has {} spare terminals	У клеммной колодки {} уже {} резервных клемм
+Strip {} does not use main terminals: its parts are those of the whole strip	Колодка {} не использует главные клеммы: её изделия — это изделия всей колодки
 Stripping from (mm)	Зачистка, начало (мм)
 Stripping to (mm)	Зачистка, конец (мм)
 Stroke	Ход
@@ -2313,6 +2314,7 @@ Terminal strip overview	Обзор клеммных колодок
 Terminal strip {}	Клеммная колодка {}
 Terminal strips and PLC addresses	Клеммники и адреса ПЛК
 Terminal {}	Клемма {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клемма {} клеммника {} имеет изделие {} своей области: измените изделие области у её главной клеммы
 Terminal, square (CH)	Клемма, квадратная (CH)
 Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
@@ -3178,6 +3180,8 @@ yellow	жёлтый
 {}: operations per year needed for the B10d of {}	{}: для B10d {} нужно число срабатываний в год
 {}: part {} is not in the project parts	{}: изделия {} нет среди изделий проекта
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: изделия {} нет в изделиях проекта (Управление изделиями › синхронизировать)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: у изделия {} главной клеммы {} нет шаблона функции для клемм {}, у них нет изделия
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: изделие {} главной клеммы {} неизвестно, у клемм {} нет изделия
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: ударный ток короткого замыкания {} kA на системе сборных шин {} выше её номинального пикового выдерживаемого тока {} kA
 {}: pin {} is not a pin of the part {}	{}: контакт {} не является контактом изделия {}
 {}: pin {} placed {} times	{}: контакт {} размещён {} раз
@@ -3212,7 +3216,9 @@ yellow	жёлтый
 {}: terminal {} does not stand next to its block {}	{}: клемма {} стоит не рядом со своим блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: клемма {} стоит на одном блоке с клеммой {} перед ней, главной клеммой может быть только первая клемма блока
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клемма {} стоит на блоке клеммы, которой нет на колодке
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: клемма {} стоит на блоке клеммы {}, но в другой области
 {}: terminal {} uses {} levels, its part {} has {}	{}: клемма {} занимает ярусов: {}, а у её изделия {}: {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеммы {} находятся на высоте {} мм над полом, требуется не менее {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} имеет размер {} мм, корпус {} мм: она не используется, 3D-вид показывает простые стенки

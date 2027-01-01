@@ -792,7 +792,7 @@ impl NetQueries {
             let mut rest = rest(prj);
             // The spare terminals and end brackets of a strip and the thickness of a cable take room in the panel only,
             // and which side of a terminal is external is a matter of the reports.
-            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories, d.external_below) = (0, false, false));
+            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories, d.external_below, d.no_main_terminals) = (0, false, false, false));
             rest.cables.iter_mut().for_each(|c| c.diameter = 0.0);
             self.db.set_input("rest", &(), rest, Durability::High);
             let members: Vec<Harness> = prj.harnesses.iter().map(|h| Harness { tag: h.tag.clone(), lines: h.lines.clone(), wires: h.wires.clone(), ..Harness::default() }).collect();

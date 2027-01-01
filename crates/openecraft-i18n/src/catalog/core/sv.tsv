@@ -2208,6 +2208,7 @@ Strip (mm)	Avskalning (mm)
 Strip element {}	Plintradselement {}
 Strip elements	Plintradselement
 Strip {} already has {} spare terminals	Plintraden {} har redan {} reservplintar
+Strip {} does not use main terminals: its parts are those of the whole strip	Plintraden {} använder inga huvudplintar: dess artiklar är hela plintradens
 Stripping from (mm)	Avisolering från (mm)
 Stripping to (mm)	Avisolering till (mm)
 Stroke	Slaglängd
@@ -2316,6 +2317,7 @@ Terminal strip overview	Plintradsöversikt
 Terminal strip {}	Plintrad {}
 Terminal strips and PLC addresses	Plintrader och PLC-adresser
 Terminal {}	Plint {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Plint {} på plintraden {} har artikeln {} från sitt område: ändra områdets artikel vid dess huvudplint
 Terminal, square (CH)	Plint, kvadratisk (CH)
 Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
@@ -3184,6 +3186,8 @@ yellow	gul
 {}: operations per year needed for the B10d of {}	{}: antal manövrer per år krävs för B10d för {}
 {}: part {} is not in the project parts	{}: artikel {} finns inte bland projektets artiklar
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikel {} finns inte bland projektartiklarna (Artikelhantering › synkronisera)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artikel {} för huvudplint {} har ingen funktionsmall för plintarna {}, de har ingen artikel
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artikel {} för huvudplint {} är okänd, plintarna {} har ingen artikel
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: stötkortslutningsström {} kA vid samlingsskensystemet {} över dess märktoppström {} kA
 {}: pin {} is not a pin of the part {}	{}: stift {} är inte ett stift i artikeln {}
 {}: pin {} placed {} times	{}: stift {} placerat {} gånger
@@ -3218,7 +3222,9 @@ yellow	gul
 {}: terminal {} does not stand next to its block {}	{}: plint {} står inte bredvid sitt block {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: plint {} står på samma block som plint {} före den, bara den första plinten i ett block kan vara huvudplint
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: plint {} står på blocket av en plint som inte finns på plintraden
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: plint {} står på blocket för plint {}, men i ett annat område
 {}: terminal {} uses {} levels, its part {} has {}	{}: plint {} använder {} våningar, dess artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen av {} är {} mm, kapslingen {} mm: den används inte, 3D-vyn visar enkla väggar

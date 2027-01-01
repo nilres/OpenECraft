@@ -92,6 +92,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Een verdieping boven de hoogste
 A local file opens locally, a server project is opened on the project server again	Een lokaal bestand opent lokaal, een serverproject wordt opnieuw op de projectserver geopend
 A local file or a project on the project server	Een lokaal bestand of een project op de projectserver
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Een hoofdklem begint een gebied van de strook dat tot de volgende reikt: een apparaat op de rail dat een eigen artikel kan hebben
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Een beweging is wat de schakeling beweegt: een cilinder schuift uit zolang zijn ventiel aan is, een werkstuk verplaatst zich zolang de motor draait. Positieschakelaars zijn op een deel van de weg bediend.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Montagevlak op afstandsbouten: klik in de 3D-weergave op de montageplaat of een wand van de kast (of op het getoonde vlak) om het ervoor te plaatsen en sleep daarna de grepen om het te verplaatsen
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Een naam die de projectserver kent (de aangemelde gebruiker, of een daarvoor getypte gebruikersnaam) ondertekent opmerkingen, markeringen, goedkeuringen en nieuwe revisies, en is de naam die met de goedkeurders wordt vergeleken. Zonder die wordt de naam hierboven geschreven; zonder deze de accountnaam van deze computer of de maker van het project.
@@ -282,6 +283,8 @@ Approving needs an approver; you are \"{}\".	Alleen een goedkeurder kan goedkeur
 Arc	Boog
 Archive and version	Archief en versie
 Archive project…	Project archiveren…
+Area {}	Gebied {}
+Area {} to {}	Gebied {} tot {}
 Arrange	Rangschikken
 Array	Veld
 Arrow at the end	Pijl aan het eind
@@ -1665,6 +1668,8 @@ Macro…	Macro…
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
 Main working window	Hoofdwerkvenster
+Make main terminals	Tot hoofdklemmen maken
+Make ordinary terminals	Tot gewone klemmen maken
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Maak eigen rapporten van indelingen: de objecten, filter, groepen, sorteringen en kolommen, met voorbeeld
 Make the selected elements of this project equal to the compared ones	De geselecteerde elementen van dit project gelijkmaken aan de vergeleken elementen
 Maker	Fabrikant
@@ -2233,6 +2238,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Artikel van het apparaat op positie
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Alleen deel van de pagina-aanduiding (=A1+CAB1&EFS/3): apparaten erven het niet. Uitschakelen verwijdert de codes ervan
 Part of the profile: generic types or parts from the parts store	Artikel van het profiel: generieke typen of artikelen uit het artikelbestand
+Part of the strip	Artikel van de strook
 Part of this function	Artikel van deze functie
 Part prices	Artikelprijzen
 Part selection from the parts database	Artikelselectie uit de artikeldatabase
@@ -3281,6 +3287,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	De macro heeft handmatig gewijzigde waarden overschreven: {}
 The macro {} does not hold a whole page	Macro {} bevat geen hele pagina
 The main project is closed: nothing can be copied into it.	Het hoofdproject is gesloten: er kan niets naartoe worden gekopieerd.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	De hoofdklemmen verdelen de strook in gebieden met eigen artikelen; zonder is de strook één apparaat met eigen artikelen
 The merge or update of a branch of {} needs your answer in the Project branches pane	Het samenvoegen of bijwerken van een branch van {} heeft uw antwoord nodig in het paneel Project branches
 The messages are those of an earlier state: check the project again before exporting them	De meldingen zijn die van een eerdere toestand: controleer het project opnieuw voordat u ze exporteert
 The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
@@ -3576,6 +3583,7 @@ Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
+Use main terminals	Hoofdklemmen gebruiken
 Use the project's list	Lijst van het project gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
 Used by {} pages	Gebruikt door {} pagina's
@@ -4081,6 +4089,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} op vrijgegeven pagina's zijn ongewijzigd gelaten
 {} on {}	{} op {}
 {} on {}: {}	{} op {}: {}
+{} open templates	{} vrije sjablonen
 {} options switched	{} opties geschakeld
 {} pages copied to {}	{} pagina's gekopieerd naar {}
 {} pages copied to {}, with 1 definition it lacked	{} pagina's gekopieerd naar {}, met 1 definitie die er ontbrak

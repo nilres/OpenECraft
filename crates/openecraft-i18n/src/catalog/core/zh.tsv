@@ -2106,6 +2106,7 @@ Strip (mm)	剥线 (mm)
 Strip element {}	端子排元件 {}
 Strip elements	端子排元件
 Strip {} already has {} spare terminals	端子排 {} 已有 {} 个备用端子
+Strip {} does not use main terminals: its parts are those of the whole strip	端子排 {} 不使用主端子：其部件即整个端子排的部件
 Stripping from (mm)	起点端剥线长度 (mm)
 Stripping to (mm)	终点端剥线长度 (mm)
 Stroke	行程
@@ -2212,6 +2213,7 @@ Terminal strip overview	端子排概览
 Terminal strip {}	端子排 {}
 Terminal strips and PLC addresses	端子排和 PLC 地址
 Terminal {}	端子 {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子排 {1} 的端子 {0} 使用其区域的部件 {2}：请在其主端子处更改该区域的部件
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
@@ -3030,6 +3032,8 @@ yellow	黄色
 {}: operations per year needed for the B10d of {}	{}：计算 {} 的 B10d 需要每年操作次数
 {}: part {} is not in the project parts	{}：部件 {} 不在项目部件中
 {}: part {} is not in the project parts (Parts management › synchronize)	{}：部件 {} 不在项目部件中（部件管理 › 同步）
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{0}：主端子 {2} 的部件 {1} 没有用于端子 {3} 的功能模板，这些端子没有部件
+{}: part {} of main terminal {} is not known, terminals {} have no part	{0}：主端子 {2} 的部件 {1} 未知，端子 {3} 没有部件
 {}: pin {} is not a pin of the part {}	{}：引脚 {} 不是部件 {} 的引脚
 {}: pin {} placed {} times	{}：插针 {} 放置了 {} 次
 {}: pipe run {} crosses an opening ({})	{}：管道走线 {} 穿过开口（{}）
@@ -3062,7 +3066,9 @@ yellow	黄色
 {}: terminal {} does not stand next to its block {}	{}：端子 {} 不在其端子块 {} 旁边
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}：端子 {} 已存在；该层上的第二个符号将是同一个端子
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}：端子 {} 在项目文件中的层不在 1 到 9 之间；按无层处理
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}：端子 {} 与其前面的端子 {} 位于同一个块上，只有块的第一个端子可以作为主端子
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}：端子 {} 位于不在端子排上的端子的端子块上
+{}: terminal {} stands on the block of terminal {}, but in another area	{}：端子 {} 位于端子 {} 的块上，但处于另一个区域
 {}: terminal {} uses {} levels, its part {} has {}	{}：端子 {} 使用 {} 层，其部件 {} 有 {} 层
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}：端子 {} 离地 {} mm，至少需要 {} mm
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在

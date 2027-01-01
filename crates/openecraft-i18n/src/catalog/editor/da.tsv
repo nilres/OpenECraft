@@ -92,6 +92,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	En etage over den øverste
 A local file opens locally, a server project is opened on the project server again	En lokal fil åbnes lokalt, et serverprojekt åbnes igen på projektserveren
 A local file or a project on the project server	En lokal fil eller et projekt på projektserveren
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	En hovedklemme indleder et område af klemrækken, der rækker til den næste: en enhed på skinnen, der kan have sin egen artikel
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	En bevægelse er det, kredsløbet bevæger: en cylinder kører ud, så længe dens ventil er til, et emne vandrer, så længe motoren kører. Positionsafbrydere er aktiveret på en del af vejen.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Monteringsplan på afstandsbolte: klik på monteringspladen eller en væg i skabet i 3D-visningen (eller på den viste flade) for at placere det foran, og træk derefter i håndtagene for at flytte det
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Et navn, som projektserveren kender (den loggede ind bruger eller et brugernavn indtastet til den), signerer kommentarer, markeringer, godkendelser og nye revisioner og er det navn, der sammenlignes med godkenderne. Uden det skrives navnet ovenfor; uden dette kontonavnet på denne computer eller projektets opretter.
@@ -282,6 +283,8 @@ Approving needs an approver; you are \"{}\".	Kun en godkender kan godkende; du e
 Arc	Bue
 Archive and version	Arkiv og version
 Archive project…	Arkivér projekt…
+Area {}	Område {}
+Area {} to {}	Område {} til {}
 Arrange	Arranger
 Array	Felt
 Arrow at the end	Pil i slutningen
@@ -1665,6 +1668,8 @@ Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
 Main part of the device	Enhedens hovedartikel
 Main working window	Hovedarbejdsvindue
+Make main terminals	Gør til hovedklemmer
+Make ordinary terminals	Gør til almindelige klemmer
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Opret egne rapporter ud fra formater: objekterne, filter, grupper, sorteringer og kolonner, med forhåndsvisning
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
@@ -2233,6 +2238,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Enhedens artikel efter position
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Kun en del af sidebetegnelsen (=A1+CAB1&EFS/3): enheder arver den ikke. Slås den fra, fjernes dens koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiske typer eller artikler fra artikellageret
+Part of the strip	Klemrækkens artikel
 Part of this function	Artikel for denne funktion
 Part prices	Artikelpriser
 Part selection from the parts database	Artikelvalg fra artikeldatabasen
@@ -3281,6 +3287,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makroen har overskrevet værdier, der var ændret i hånden: {}
 The macro {} does not hold a whole page	Makroen {} indeholder ikke en hel side
 The main project is closed: nothing can be copied into it.	Hovedprojektet er lukket: intet kan kopieres ind i det.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Hovedklemmerne deler klemrækken i områder med egne artikler; uden dette er klemrækken én enhed med egne artikler
 The merge or update of a branch of {} needs your answer in the Project branches pane	Fletningen eller opdateringen af en gren i {} kræver dit svar i panelet Project branches
 The messages are those of an earlier state: check the project again before exporting them	Meddelelserne er fra en tidligere tilstand: kontrollér projektet igen, før du eksporterer dem
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
@@ -3576,6 +3583,7 @@ Use as my default	Brug som min standard
 Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
+Use main terminals	Brug hovedklemmer
 Use the project's list	Brug projektets liste
 Use the title bar of the system	Brug systemets titellinje
 Used by {} pages	Bruges af {} sider
@@ -4081,6 +4089,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} på frigivne sider blev ikke ændret
 {} on {}	{} på {}
 {} on {}: {}	{} på {}: {}
+{} open templates	{} åbne skabeloner
 {} options switched	{} optioner skiftet
 {} pages copied to {}	{} sider kopieret til {}
 {} pages copied to {}, with 1 definition it lacked	{} sider kopieret til {}, med 1 definition, som manglede
