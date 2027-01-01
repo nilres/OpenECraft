@@ -1375,6 +1375,7 @@ fn with_data(out: &mut Project, src: &Project) {
 /// Project-wide data equal (all but page contents, property rows, review and `next_id`; the page
 /// list counts); a cable length or a frame measure that is not a number equals itself.
 /// The review needs no lock, its records are merged one by one.
+#[allow(clippy::too_many_lines)] // two lines for every field of the project
 fn same_data(a: &Project, b: &Project) -> bool {
     let Project {
         info,
