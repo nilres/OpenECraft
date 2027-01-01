@@ -2194,6 +2194,7 @@ PFHd	PFHd	PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)	PFHd (1/h)	PFHd (1/h)
 PLC I/O list	SPS-E/A-Liste	Liste des E/S d'automate	Lista de E/S de PLC
 PLC I/O table	SPS-E/A-Tabelle	Tableau des E/S d'automate	Tabla de E/S de PLC
+PLC address	SPS-Adresse	Adresse API	Dirección de PLC
 PLC analog input	SPS-Analogeingang	Entrée analogique API	Entrada analógica PLC
 PLC analog output	SPS-Analogausgang	Sortie analogique API	Salida analógica PLC
 PLC assignment list	SPS-Zuordnungsliste	Liste d'affectation API	Lista de asignación PLC
