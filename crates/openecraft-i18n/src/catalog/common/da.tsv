@@ -288,6 +288,7 @@ Floor plan	Plantegning
 Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
+Fluid power	Fluidteknik
 Format	Format
 Forms and frames	Formularer og rammer
 Frame	Ramme
@@ -322,6 +323,7 @@ Harness data	Ledningsnetdata
 Harness tag, e.g. -WH1	Ledningsnettets betegnelse, f.eks. -WH1
 Harness {} has no wires	Ledningsnet {} har ingen ledninger
 Harnesses	Ledningsnet
+Harnesses in the bill of materials	Ledningsnet i styklisten
 Heating	Opvarmning
 Height	Højde
 Height above floor	Højde over gulv
@@ -590,6 +592,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
+Only {} connected	Kun {} tilsluttet
 Open	Åben
 Open link	Åbn link
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
@@ -720,6 +723,7 @@ Project management	Projektstyring
 Project manager	Projektleder
 Project name	Projektnavn
 Project properties	Projektegenskaber
+Project the macro was made in	Projektet, makroen blev lavet i
 Properties	Egenskaber
 Property	Egenskab
 Prospective fault current at the origin (kA)	Forventet fejlstrøm ved forsyningspunktet (kA)
@@ -832,12 +836,12 @@ Search	Søg
 Search parts	Søg efter artikler
 Searching…	Søger…
 Section	Afsnit
+Section of the option	Optionens afsnit
 Segment	Afsnit
 Segment {} already exists	Segment {} findes allerede
 Select	Vælg
 Select a part in the tree or create a new one.	Vælg en artikel i træet, eller opret en ny.
 Selection list	Valgliste
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensorer, afbrydere, trykknapper
 Separator text	Skilletekst
 Server	Server
@@ -845,6 +849,7 @@ Service space	Serviceområde
 Settings	Indstillinger
 Shape	Form
 Sheets	Ark
+Shield	Skærm
 Short-circuit current	Kortslutningsstrøm
 Short-circuit voltage	Kortslutningsspænding
 Show history	Vis historik
@@ -879,6 +884,7 @@ Smallest illuminance	Mindste belysningsstyrke
 Solenoid not linked	Magnetspole ikke tilknyttet
 Sort by	Sortér efter
 Source	Kilde
+Source of the macro, e.g. a drawing number	Makroens kilde, f.eks. et tegningsnummer
 Spare	Reserve
 Stairs	Trapper
 Stand-offs	Afstandsbolte
@@ -1041,6 +1047,7 @@ Value	Værdi
 Variant	Variant
 Variant of the macro (default: its first)	Makroens variant (standard: den første)
 Version	Version
+Version of the macro, e.g. 1.2	Makroens version, f.eks. 1.2
 View	Vis
 Viewer	Fremviser
 Visual inspection	Visuel kontrol
