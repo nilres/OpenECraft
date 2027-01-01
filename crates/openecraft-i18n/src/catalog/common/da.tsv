@@ -378,6 +378,7 @@ Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
 Kind	Type
 Label	Etiket
+Labeling scheme	Mærkningsskema
 Language	Sprog
 Languages	Sprog
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Største tilladte blændingsvurdering (UGR), 10 til 40; 0: den for anvendelsen
@@ -791,6 +792,7 @@ Restore	Gendan
 Result	Resultat
 Reviewer	Korrekturlæser
 Revision	Revision
+Revision style	Revisionsstil
 Revision {}	Revision {}
 Rework	Efterbearbejdning
 Right	Højre
@@ -1061,6 +1063,7 @@ Wired	Trukket
 Wires	Ledninger
 Wiring	Ledningsføring
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Der udføres arbejde, som er farligt i mørke: området bevarer en tiendedel af sin belysningsstyrke, mindst 15 lx, i nøddrift
+Workflow bundles	Skemapakker
 Working plane	Arbejdsplan
 X position in mm (not for a whole page)	X-position i mm (ikke for en hel side)
 Y position in mm, downwards (not for a whole page)	Y-position i mm, nedad (ikke for en hel side)
