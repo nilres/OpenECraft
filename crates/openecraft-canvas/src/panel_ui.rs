@@ -52,9 +52,11 @@ mod planes_ui;
 mod routing_ui;
 mod rules_ui;
 mod scene3d;
+mod section3d;
 pub mod site_plan;
 mod site_tools;
 mod terminations;
+mod views_ui;
 pub use menu_write::MenuWrite;
 pub use new_enclosure::PartDrop;
 pub use site_tools::SiteTool;
@@ -723,6 +725,12 @@ pub struct PanelUi {
     pub show_heat: bool,
     /// The 3D view shows the enclosures bayed to the current one as well.
     pub show_lineup: bool,
+    /// The plane the 3D view is cut open at, in its coordinates.
+    pub section: Option<openecraft_core::model::SectionPlane>,
+    /// Where the plane is while it is dragged.
+    section_at: Option<f32>,
+    /// What the section was first shown with: the enclosure (its id), whether all of the plant, and the level.
+    section_of: Option<(u64, bool, Option<u64>)>,
     /// The 3D view shows all enclosures at their places in the room.
     pub show_site: bool,
     /// The site (the root of the navigator) is shown instead of an enclosure: the site
@@ -1051,6 +1059,9 @@ impl Default for PanelUi {
             kept: Default::default(),
             show_heat: false,
             show_lineup: true,
+            section: None,
+            section_at: None,
+            section_of: None,
             show_site: false,
             site: false,
             site_plan: site_plan::SitePlan::default(),
@@ -1732,6 +1743,7 @@ impl PanelUi {
             self.enclosure = ei;
             self.fit_pending = true;
             self.cam = None;
+            self.section = None;
             self.dimension_ends.clear();
         }
     }
@@ -3668,17 +3680,17 @@ impl PanelUi {
 
     pub fn toggle_lineup(&mut self) {
         self.show_lineup = !self.show_lineup;
-        self.cam = None;
+        (self.cam, self.section) = (None, None);
     }
 
     pub fn toggle_site(&mut self) {
         self.show_site = !self.show_site;
-        self.cam = None;
+        (self.cam, self.section) = (None, None);
     }
 
     pub fn toggle_building(&mut self) {
         self.show_building = !self.show_building;
-        self.cam = None;
+        (self.cam, self.section) = (None, None);
     }
 
     pub fn fit(&mut self) {
@@ -3708,7 +3720,8 @@ impl PanelUi {
             }
         }
         panel::unbay(prj, i);
-        prj.layout.enclosures.remove(i);
+        let gone = prj.layout.enclosures.remove(i).id;
+        prj.layout.views.retain(|v| v.enclosure != gone);
         self.selection.clear();
     }
 

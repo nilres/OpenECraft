@@ -808,6 +808,7 @@ Delete the group	Ta bort gruppen
 Delete the layer; its items move to the default layer	Ta bort lagret; dess objekt flyttas till standardlagret
 Delete the property and all its values	Ta bort egenskapen och alla dess värden
 Delete the symbol {}?	Ta bort symbolen {}?
+Delete this view	Ta bort den här vyn
 Delete this workspace	Ta bort den här arbetsytan
 Delete variant	Ta bort variant
 Delete zone	Ta bort zon
@@ -1927,6 +1928,7 @@ No report pages to output	Inga rapportsidor att mata ut
 No revision yet. Changes are tracked from the first revision on.	Ingen revision ännu. Ändringar spåras från och med den första revisionen.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Inga rum: rita rummen i layoutytan och placera armaturer i deras tak
 No routed wires: place the devices in the panel layout.	Inga dragna ledningar: placera apparaterna i skåplayouten.
+No saved views yet.	Inga sparade vyer ännu.
 No saved workspaces yet.	Inga sparade arbetsytor ännu.
 No segments yet: add one, or import a CSV / Excel file.	Inga segment ännu: lägg till ett eller importera en CSV- / Excel-fil.
 No segments yet: draw them in the plant layout.	Inga avsnitt ännu: rita dem i anläggningslayouten.
@@ -2698,6 +2700,7 @@ Save the box content as the macro in the library	Spara rutans innehåll som makr
 Save to project server	Spara på projektservern
 Save to project server: {}	Spara på projektservern: {}
 Save to project server: {} – the connection is lost, saving tries again	Spara på projektservern: {} – anslutningen är förlorad, sparandet försöker igen
+Save view	Spara vy
 Save workspace	Spara arbetsyta
 Save workspace…	Spara arbetsyta…
 Saved in the browser	Sparad i webbläsaren
@@ -2705,6 +2708,7 @@ Saved in {}, where the command line finds it too	Sparad i {}, där även kommand
 Saved the properties of {} (revision {})	Egenskaperna för {} sparades (revision {})
 Saved to	Sparat i
 Saved to the project server (revision {})	Sparat på projektservern (revision {})
+Saved views	Sparade vyer
 Saved workspaces	Sparade arbetsytor
 Saved {}, but the changes of another program could not be read: {}	{} sparades, men ändringarna från ett annat program kunde inte läsas: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} sparades. Ett annat program har under tiden ändrat filer i projektet ({}): projektet lästes in igen med deras ändringar

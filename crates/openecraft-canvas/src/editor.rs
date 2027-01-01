@@ -1880,7 +1880,7 @@ impl Editor {
     fn may_edit(&self, prj: &Project, page_i: usize) -> bool {
         let page = &prj.pages[page_i];
         let draws = match self.tool {
-            Tool::Select | Tool::Text | Tool::Dimension(_) => true,
+            Tool::Select | Tool::Text | Tool::Dimension(_) | Tool::DimensionChain { .. } => true,
             Tool::Insert => self.insert_macro.is_none() && self.insert.as_ref().is_some_and(Clip::only_graphics),
             _ => self.tool.shape_kind().is_some(),
         };

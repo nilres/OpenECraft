@@ -538,6 +538,20 @@ fn a_chain_goes_on_with_every_click_until_it_is_ended() {
 }
 
 #[test]
+fn a_mounting_layout_page_takes_every_dimension_tool() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|pg| matches!(pg.kind, PageKind::Mounting(_))).unwrap();
+    prj.pages[page].locked = false;
+    let mut ed = Editor::default();
+    for tool in [Tool::Dimension(DimKind::Radius), Tool::DimensionChain { baseline: false }, Tool::DimensionChain { baseline: true }] {
+        ed.set_tool(tool.clone());
+        assert!(ed.may_edit(&prj, page), "{tool:?}");
+    }
+    ed.set_tool(Tool::Wire);
+    assert!(!ed.may_edit(&prj, page));
+}
+
+#[test]
 fn cable_definition_tool_makes_a_new_cable_for_every_line() {
     let mut prj = Project::default();
     for (i, x) in [40.0, 48.0, 80.0, 88.0, 96.0].into_iter().enumerate() {

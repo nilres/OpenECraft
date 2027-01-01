@@ -784,6 +784,7 @@ Delete the group	그룹 삭제
 Delete the layer; its items move to the default layer	레이어 삭제. 레이어의 항목은 기본 레이어로 이동합니다
 Delete the property and all its values	속성 및 모든 값 삭제
 Delete the symbol {}?	심볼 {}을(를) 삭제하시겠습니까?
+Delete this view	이 보기 삭제
 Delete this workspace	이 작업 공간 삭제
 Delete variant	변형 삭제
 Delete zone	구역 삭제
@@ -1872,6 +1873,7 @@ No report pages to output	출력할 보고서 페이지가 없습니다
 No revision yet. Changes are tracked from the first revision on.	아직 개정이 없습니다. 변경 내용은 첫 번째 개정부터 추적됩니다.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	방 없음: 레이아웃 공간에 방을 그리고 그 천장에 조명기구를 놓으세요
 No routed wires: place the devices in the panel layout.	배선 경로가 지정된 전선이 없습니다. 패널 레이아웃에 장치를 배치하세요.
+No saved views yet.	아직 저장된 보기가 없습니다.
 No saved workspaces yet.	아직 저장된 작업 공간이 없습니다.
 No segments yet: add one, or import a CSV / Excel file.	아직 세그먼트가 없습니다. 세그먼트를 추가하거나 CSV / Excel 파일을 가져오세요.
 No segments yet: draw them in the plant layout.	아직 구간이 없습니다. 플랜트 레이아웃에서 그리세요.
@@ -2613,6 +2615,7 @@ Save the box content as the macro in the library	박스 내용을 라이브러�
 Save to project server	프로젝트 서버에 저장
 Save to project server: {}	프로젝트 서버에 저장: {}
 Save to project server: {} – the connection is lost, saving tries again	프로젝트 서버에 저장: {} – 연결이 손실되었습니다. 저장을 다시 시도합니다
+Save view	보기 저장
 Save workspace	작업 공간 저장
 Save workspace…	작업 공간 저장…
 Saved in the browser	브라우저에 저장됨
@@ -2620,6 +2623,7 @@ Saved in {}, where the command line finds it too	{}에 저장됨. 명령줄에�
 Saved the properties of {} (revision {})	{}의 속성을 저장했습니다(개정 {})
 Saved to	저장 위치
 Saved to the project server (revision {})	프로젝트 서버에 저장됨(개정 {})
+Saved views	저장된 보기
 Saved workspaces	저장된 작업 공간
 Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	프로젝트 사본을 다른 이름으로 저장합니다: 전체 프로젝트, 보고서 제외, 헤더 데이터만 또는 헤더 데이터와 대화형 페이지
 Saves the layers with their settings as a settings scheme for other projects	레이어와 그 설정을 다른 프로젝트용 설정 스키마로 저장합니다

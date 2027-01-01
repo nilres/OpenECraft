@@ -1157,11 +1157,15 @@ Customer rule sets	Kundenregelwerke	Jeux de règles client	Conjuntos de reglas d
 Customer, plant or standard	Kunde, Werk oder Norm	Client, usine ou norme	Cliente, planta o norma
 Customize the ribbon…	Menüband anpassen…	Personnaliser le ruban…	Personalizar la cinta de opciones…
 Cut	Ausschneiden	Couper	Cortar
+Cut along the front	Schnitt längs der Front	Coupe parallèle à la face avant	Corte paralelo al frente
+Cut from the front to the rear	Schnitt von vorn nach hinten	Coupe de l'avant vers l'arrière	Corte de delante hacia atrás
 Cut length	Ablänglänge	Longueur de coupe	Longitud de corte
 Cut length step	Schrittweite der Schnittlänge	Pas de la longueur de coupe	Paso de la longitud de corte
 Cut length step cables	Ablängschritt Kabel	Pas de coupe câbles	Paso de corte mangueras
 Cut length step tubes	Ablängschritt Schläuche	Pas de coupe tuyaux	Paso de corte tubos
 Cut length step wires	Ablängschritt Drähte	Pas de coupe fils	Paso de corte cables
+Cut level	Waagerechter Schnitt	Coupe horizontale	Corte horizontal
+Cut the 3D view open at a plane: what lies beyond it is left out	Die 3D-Ansicht an einer Ebene aufschneiden: Was dahinter liegt, wird weggelassen	Ouvrir la vue 3D selon un plan : ce qui se trouve au-delà est omis	Abrir la vista 3D por un plano: se omite lo que queda más allá
 Cutout {}	Ausschnitt {}	Découpe {}	Recorte {}
 Cuts the model open at a plane: what lies beyond it is left out	Schneidet das Modell an einer Ebene auf: was dahinter liegt, entfällt	Coupe le modèle selon un plan : ce qui est au-delà est omis	Corta el modelo por un plano: lo que queda más allá se omite
 Cutting allowance per end	Schnittzugabe je Ende	Surlongueur de coupe par extrémité	Margen de corte por extremo
@@ -1263,6 +1267,7 @@ Delete the released revision {}? The pages it kept are lost; the project goes ba
 Delete the symbol {}?	Das Symbol {} löschen?	Supprimer le symbole {} ?	¿Eliminar el símbolo {}?
 Delete the workspace {}?	Arbeitsbereich {} löschen?	Supprimer l'espace de travail {} ?	¿Eliminar el espacio de trabajo {}?
 Delete the {} checked parts?	Die {} angehakten Artikel löschen?	Supprimer les {} articles cochés ?	¿Eliminar los {} artículos marcados?
+Delete this view	Diese Ansicht löschen	Supprimer cette vue	Eliminar esta vista
 Delete this workspace	Diesen Arbeitsbereich löschen	Supprimer cet espace de travail	Eliminar este espacio de trabajo
 Delete variant	Variante löschen	Supprimer la variante	Eliminar variante
 Delete view (Del)	Ansicht löschen (Entf)	Supprimer la vue (Suppr)	Eliminar vista (Supr)
@@ -1610,6 +1615,7 @@ End brackets and end plates from the tech data of the terminal parts (End bracke
 End editing	Bearbeiten beenden	Terminer l'édition	Terminar la edición
 End of the arc	Bogenende	Fin de l'arc	Fin del arco
 End point	Endpunkt	Point d'arrivée	Punto final
+End the section	Schnitt beenden	Terminer la coupe	Terminar el corte
 End treatment of the connectors	Leitungsenden an den Steckverbindern	Traitement des extrémités aux connecteurs	Tratamiento de los extremos en los conectores
 Ends the shared session; the project with your changes stays open as a local recovery copy, Save saves it to a file	Beendet die gemeinsame Sitzung; das Projekt bleibt mit Ihren Änderungen als lokale Wiederherstellungskopie geöffnet, Speichern speichert es in eine Datei	Termine la session partagée ; le projet reste ouvert avec vos modifications en copie de récupération locale, Enregistrer l'enregistre dans un fichier	Termina la sesión compartida; el proyecto sigue abierto con sus cambios como copia de recuperación local, Guardar lo guarda en un archivo
 Enter a device tag – an empty tag is not applied.	BMK eingeben – ein leeres BMK wird nicht übernommen.	Saisissez un repère – un repère vide n'est pas appliqué.	Introduzca una identificación – una identificación vacía no se aplica.
@@ -2030,6 +2036,8 @@ Holds the program at its next step until you resume it	Hält das Programm beim n
 Holds the time of the simulation; devices can still be operated	Hält die Zeit der Simulation an; Betriebsmittel lassen sich weiter betätigen	Arrête le temps de la simulation ; les appareils peuvent toujours être actionnés	Detiene el tiempo de la simulación; los dispositivos se pueden seguir accionando
 Hole to sheet edge	Bohrung zum Blechrand	Perçage au bord de la tôle	Taladro al borde de la chapa
 Home	Start	Accueil	Inicio
+Home of the view cube goes to this view; click for the usual one	Start am Ansichtswürfel führt zu dieser Ansicht; Klick für die übliche	Accueil du cube de vue mène à cette vue ; cliquez pour la vue habituelle	Inicio del cubo de vistas lleva a esta vista; clic para la habitual
+Home of the view cube is to go to this view	Start am Ansichtswürfel soll zu dieser Ansicht führen	Accueil du cube de vue doit mener à cette vue	Inicio del cubo de vistas debe llevar a esta vista
 Hook distance	Hakenabstand	Distance des crochets	Distancia de ganchos
 Horizontal	Horizontal	Horizontale	Horizontal
 Horizontal (mm)	Horizontal (mm)	Horizontal (mm)	Horizontal (mm)
@@ -2259,6 +2267,7 @@ Keep the values	Die Werte behalten	Garder les valeurs	Mantener los valores
 Keep this route when recalculating, as long as it is still possible	Diese Verlegung beim Neuberechnen beibehalten, solange sie möglich ist	Conserver ce tracé lors du recalcul tant qu'il reste possible	Mantener este recorrido al recalcular mientras siga siendo posible
 Keep working on a local copy	Mit einer lokalen Kopie weiterarbeiten	Continuer sur une copie locale	Seguir trabajando en una copia local
 Keeps a copy of the folder beside it, writes every file again in the current layout, removes files of pages and records the project no longer has and checks the data. The project itself and the undo steps stay as they are.	Legt eine Kopie des Ordners daneben ab, schreibt jede Datei neu im aktuellen Aufbau, entfernt Dateien von Seiten und Datensätzen, die das Projekt nicht mehr hat, und prüft die Daten. Das Projekt selbst und die Schritte zum Rückgängigmachen bleiben, wie sie sind.	Garde une copie du dossier à côté, réécrit chaque fichier dans l'organisation actuelle, supprime les fichiers des pages et des enregistrements que le projet n'a plus et contrôle les données. Le projet lui-même et les étapes d'annulation restent tels quels.	Guarda una copia de la carpeta a su lado, reescribe cada archivo con la estructura actual, elimina los archivos de páginas y registros que el proyecto ya no tiene y comprueba los datos. El proyecto y los pasos para deshacer quedan como están.
+Keeps the 3D view as it is now under this name	Legt die 3D-Ansicht, wie sie jetzt ist, unter diesem Namen ab	Conserve la vue 3D telle qu'elle est maintenant sous ce nom	Conserva la vista 3D tal como está ahora con este nombre
 Keeps the files' values	Behält die Werte der Dateien	Garde les valeurs des fichiers	Conserva los valores de los archivos
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Hält die Seite fest: Querverweise und Sprünge aus den Navigatoren öffnen ihr Ziel in einer zweiten Seite	Garde la page telle quelle : les renvois et les sauts depuis les navigateurs ouvrent leur cible dans une deuxième page	Mantiene la página donde está: las referencias cruzadas y los saltos desde los navegadores abren su destino en una segunda página
 Kept as	Gespeichert als	Enregistré comme	Guardado como
@@ -2875,6 +2884,7 @@ No rooms in the plant yet	Noch keine Räume in der Anlage	Aucune pièce dans l'i
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Keine Räume: Zeichnen Sie die Räume im Layoutbereich und setzen Sie Leuchten an ihre Decken	Pas de salles : dessinez les salles dans l'espace de montage et placez des luminaires à leurs plafonds	Sin salas: dibuje las salas en el espacio de montaje y coloque luminarias en sus techos
 No routed wires: place the devices in the panel layout.	Keine verlegten Drähte: Platzieren Sie die Geräte im Schaltschrankaufbau.	Aucun fil acheminé : placez les appareils dans l'implantation d'armoire.	No hay cables enrutados: coloque los equipos en la disposición del armario.
 No saved sign-in is available. Sign in with your password.	Keine gespeicherte Anmeldung vorhanden. Melden Sie sich mit Ihrem Passwort an.	Aucune connexion enregistrée n'est disponible. Connectez-vous avec votre mot de passe.	No hay ninguna sesión guardada disponible. Inicie sesión con su contraseña.
+No saved views yet.	Noch keine gespeicherten Ansichten.	Aucune vue enregistrée pour l'instant.	Aún no hay vistas guardadas.
 No saved workspaces yet.	Noch keine gespeicherten Arbeitsbereiche.	Aucun espace de travail enregistré.	Aún no hay espacios de trabajo guardados.
 No segments yet: add one, or import a CSV / Excel file.	Noch keine Segmente: eines hinzufügen oder eine CSV- / Excel-Datei importieren.	Pas encore de segments : ajoutez-en un ou importez un fichier CSV / Excel.	Aún no hay segmentos: añada uno o importe un archivo CSV / Excel.
 No segments yet: draw them in the plant layout.	Noch keine Abschnitte: im Anlagenlayout zeichnen.	Aucun tronçon : dessinez-les dans le plan d'installation.	Aún no hay tramos: dibújelos en el plano de la instalación.
@@ -3981,6 +3991,7 @@ Save to project server: {} – sign in again first	Auf dem Projektserver speiche
 Save to project server: {} – the connection is lost, saving tries again	Auf dem Projektserver speichern: {} – die Verbindung ist verloren, Speichern versucht es erneut	Enregistrer sur le serveur de projets : {} – la connexion est perdue, l'enregistrement réessaie	Guardar en el servidor de proyectos: {} – la conexión se ha perdido, guardar lo vuelve a intentar
 Save to project server: {} – the project is being opened again first	Auf dem Projektserver speichern: {} – das Projekt wird zuerst erneut geöffnet	Enregistrer sur le serveur de projets : {} – le projet est d'abord rouvert	Guardar en el servidor de proyectos: {} – primero se vuelve a abrir el proyecto
 Save under another name…	Unter anderem Namen speichern…	Enregistrer sous un autre nom…	Guardar con otro nombre…
+Save view	Ansicht speichern	Enregistrer la vue	Guardar vista
 Save workspace	Arbeitsbereich speichern	Enregistrer l'espace de travail	Guardar espacio de trabajo
 Save workspace…	Arbeitsbereich speichern…	Enregistrer l'espace de travail…	Guardar espacio de trabajo…
 Save {} before closing its window.	{} speichern, bevor sein Fenster geschlossen wird.	Enregistrez {} avant de fermer sa fenêtre.	Guarda {} antes de cerrar su ventana.
@@ -3989,6 +4000,7 @@ Saved in {}, where the command line finds it too	Gespeichert in {}, wo auch die 
 Saved the properties of {} (revision {})	Eigenschaften von {} gespeichert (Revision {})	Propriétés de {} enregistrées (révision {})	Propiedades de {} guardadas (revisión {})
 Saved to	Gespeichert in	Enregistré dans	Guardado en
 Saved to the project server (revision {})	Auf dem Projektserver gespeichert (Revision {})	Enregistré sur le serveur de projets (révision {})	Guardado en el servidor de proyectos (revisión {})
+Saved views	Gespeicherte Ansichten	Vues enregistrées	Vistas guardadas
 Saved workspaces	Gespeicherte Arbeitsbereiche	Espaces de travail enregistrés	Espacios de trabajo guardados
 Saved {}, but the changes of another program could not be read: {}	{} gespeichert, aber die Änderungen eines anderen Programms konnten nicht gelesen werden: {}	{} enregistré, mais les modifications d'un autre programme n'ont pas pu être lues : {}	{} guardado, pero no se pudieron leer los cambios de otro programa: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} gespeichert. Ein anderes Programm hat inzwischen Dateien des Projekts geändert ({}): das Projekt wurde mit deren Änderungen neu gelesen	{} enregistré. Un autre programme a modifié entre-temps des fichiers du projet ({}) : le projet a été relu avec leurs modifications	{} guardado. Otro programa modificó entretanto archivos del proyecto ({}): el proyecto se leyó de nuevo con sus cambios
@@ -4046,6 +4058,7 @@ Second page below	Zweite Seite unten	Deuxième page en dessous	Segunda página d
 Second page in new window	Zweite Seite in neuem Programmfenster	Deuxième page dans une nouvelle fenêtre	Segunda página en una ventana nueva
 Second page on the right	Zweite Seite rechts	Deuxième page à droite	Segunda página a la derecha
 Seconds from a change to its automatic save (10 to 600)	Sekunden von einer Änderung bis zu ihrer automatischen Speicherung (10 bis 600)	Secondes entre une modification et son enregistrement automatique (10 à 600)	Segundos desde un cambio hasta su guardado automático (de 10 a 600)
+Section in 3D	Schnitt in 3D	Coupe en 3D	Corte en 3D
 Section of its first page	Abschnitt seiner ersten Seite	Section de sa première page	Sección de su primera página
 Section properties	Abschnittseigenschaften	Propriétés de la section	Propiedades de la sección
 Section properties…	Abschnittseigenschaften…	Propriétés de la section…	Propiedades de la sección…
@@ -4178,6 +4191,7 @@ Show a row of buttons for the view settings at the top of the 3D view	Eine Reihe
 Show all duct covers	Alle Deckel einblenden	Afficher tous les couvercles de goulotte	Mostrar todas las tapas de canaleta
 Show all enclosures side by side at their places in the room	Alle Gehäuse nebeneinander an ihrem Platz im Raum zeigen	Afficher toutes les armoires côte à côte à leur place dans la salle	Mostrar todos los armarios uno al lado del otro en su lugar en la sala
 Show all sections	Alle Bereiche anzeigen	Afficher toutes les sections	Mostrar todas las secciones
+Show an enclosure or a room in 3D to save its view	Zeigen Sie ein Gehäuse oder einen Raum in 3D, um seine Ansicht zu speichern	Affichez une armoire ou une pièce en 3D pour enregistrer sa vue	Muestre un armario o una sala en 3D para guardar su vista
 Show and equip this face	Diese Fläche zeigen und bestücken	Afficher et équiper cette face	Mostrar y equipar esta cara
 Show as list	Als Liste anzeigen	Afficher en liste	Mostrar como lista
 Show as tiles	Als Kacheln anzeigen	Afficher en vignettes	Mostrar como mosaico
@@ -4752,6 +4766,7 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Die Zeichnung dieser Seite kann nicht gelesen werden und wird nicht gespeichert, bis die Datei repariert ist: {}	Le dessin de cette page ne peut pas être lu et n'est pas enregistré tant que le fichier n'est pas réparé : {}	El dibujo de esta página no se puede leer y no se guarda hasta que se repare el archivo: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Das Element wird nur gezeichnet, wenn dieser Text mit seinen Platzhaltern nicht leer ist, z. B. die Zeilen einer Revisionstabelle	L'élément n'est dessiné que si ce texte avec ses variables n'est pas vide, p. ex. les lignes d'un tableau des révisions	El elemento solo se dibuja si este texto con sus marcadores no está vacío, p. ej. las filas de una tabla de revisiones
 The element is there while this holds for the inputs of the symbol, e.g. usb or outlets >= 2; empty: always	Das Element ist da, solange dies für die Eingaben des Symbols gilt, z. B. usb oder outlets >= 2; leer: immer	L'élément est présent tant que ceci est vrai pour les entrées du symbole, p. ex. usb ou outlets >= 2 ; vide : toujours	El elemento está presente mientras esto se cumple para las entradas del símbolo, p. ej. usb u outlets >= 2; vacío: siempre
+The enclosure of this view is gone	Das Gehäuse dieser Ansicht gibt es nicht mehr	L'armoire de cette vue n'existe plus	El armario de esta vista ya no existe
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Der gezeigte Schrank oder Raum (sein Name) und seine Ansicht: eine Seite, der Grundriss oder 3D	L'armoire ou la pièce affichée (son nom) et sa vue : une face, le plan ou la 3D	El armario o la sala mostrados (su nombre) y su vista: una cara, la planta o 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Der Schrank steht mit seiner linken Seite an der rechten Seite des gewählten; Drähte laufen durch Kabeldurchführungen hinüber	L'armoire est placée avec son côté gauche contre le côté droit de celle choisie ; les fils passent par des passages de câbles	El armario se coloca con su lado izquierdo contra el lado derecho del elegido; los cables pasan por pasos de cables
 The enclosures bayed with this one beside it, as they stand in the line-up	Die an dieses Gehäuse angereihten Gehäuse daneben, wie sie in der Anreihung stehen	Les armoires juxtaposées à celle-ci à côté d'elle, telles qu'elles se trouvent dans la juxtaposition	Las envolventes acopladas a esta a su lado, tal como están en la fila
@@ -5399,6 +5414,7 @@ View forward	Ansicht vorwärts	Vue suivante	Vista siguiente
 View name	Ansichtsname	Nom de la vue	Nombre de la vista
 View {}	Ansicht {}	Vue {}	Vista {}
 Views	Ansichten	Vues	Vistas
+Views of the 3D view kept in the project: the direction, the place and what is shown	Im Projekt abgelegte Ansichten der 3D-Ansicht: Richtung, Ort und was gezeigt wird	Vues de la vue 3D conservées dans le projet : la direction, l'endroit et ce qui est affiché	Vistas de la vista 3D conservadas en el proyecto: la dirección, el lugar y lo que se muestra
 Violated planning rules: {}	Verletzte Planungsregeln: {}	Règles de conception enfreintes : {}	Reglas de planificación incumplidas: {}
 Visibility	Sichtbarkeit	Visibilité	Visibilidad
 Visible	Sichtbar	Visible	Visible
