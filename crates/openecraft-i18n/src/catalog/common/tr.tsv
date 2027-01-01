@@ -836,7 +836,6 @@ Segment {} already exists	{} segmenti zaten var
 Select	Seç
 Select a part in the tree or create a new one.	Ağaçta bir parça seçin veya yeni bir parça oluşturun.
 Selection list	Seçim listesi
-Sensor	Sensör
 Sensors, switches, pushbuttons	Sensörler, şalterler, butonlar
 Separator text	Ayırıcı metin
 Server	Sunucu
@@ -844,6 +843,7 @@ Service space	Servis alanı
 Settings	Ayarlar
 Shape	Şekil
 Sheets	Paftalar
+Shield	Ekran
 Short-circuit current	Kısa devre akımı
 Short-circuit voltage	Kısa devre gerilimi
 Show history	Geçmişi göster

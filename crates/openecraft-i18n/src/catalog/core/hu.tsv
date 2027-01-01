@@ -2069,6 +2069,7 @@ Semiconductor contactor 3-pole	Félvezetős mágneskapcsoló, 3 pólusú
 Sending stopped and the master library was changed: {} cannot be written ({})	A küldés leállt, és a törzskönyvtár megváltozott: {} nem írható ({})
 Sensing distance	Kapcsolási távolság
 Sensing principle	Érzékelési elv
+Sensor	Érzékelő
 Sensor and measurement	Érzékelés és mérés
 Sensor, measuring transducer	Érzékelő, mérőátalakító
 Sensors	Érzékelők
