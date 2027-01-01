@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Додає, замінює або вилучає профіль: конектор із назвами стовпців, які використовує інша система
 After it instead of before	Після, а не перед
 Air-termination rod: its name	Блискавкоприймальний стрижень: його назва
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Вирівнює елементи, розподіляє їх рівномірно, шикує пристрої на рейці або копіює елементи масивом
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Вирівнює елементи, розподіляє їх рівномірно, зсуває впритул, вписує рейки та кабельні канали між каналами, шикує пристрої на рейці або копіює елементи масивом
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Вирівнює символи, тексти й графіку за спільним краєм або центром; під’єднані кінці проводів переміщуються разом
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Усі точки його осьової лінії на плані будівлі (x, z у mm), від початку до виходу
 Allow renaming onto an identifier in use: both become one	Дозволити перейменування на використовуване позначення: обидва стануть одним
@@ -429,6 +429,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Шукає текст в усьому проєкті: сторінки, позначення пристроїв, тексти функцій, вільні тексти, номери проводів, клеми, кабелі, вироби, описи та значення визначених властивостей
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Знаходить найменше регулярне поле світильників виробу на стелі приміщення, яке досягає потрібної освітленості, розраховуючи поля з рядків і стовпців: кількість світильників, стовпці, рядки та їхній крок (mm), місця на плані приміщення (x, z у mm) і що приміщення отримує з ними: підтримувану освітленість у середньому та в найтемнішій точці (lx), рівномірність, чи досягаються освітленість і рівномірність, частку світлового потоку, що потрапляє на робочу площину, і потужність (W, W/m²). Світильники на стінах залишаються й враховуються. Нічого не змінює
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Знаходить найменший стандартний розмір системи корпусів, що вміщує компонування, і застосовує його
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Знаходить, що означає код на етикетці або в списку цеху: прокладені проводи за номером, точкою підключення, пристроєм або ID зі списків для верстатів обробки проводів і елементи шафи за позначенням пристрою або артикулом
 Fingerprint of the message as shown by check	Відбиток повідомлення, як його показує check
 First address of the subnet, e.g. 192.168.0.0	Перша адреса підмережі, напр. 192.168.0.0
 First byte of the inputs (and outputs)	Перший байт входів (і виходів)
@@ -475,7 +476,7 @@ Further device tags of the loop, separated by commas or blanks	Інші позн
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Додаткові параметри експорту у вигляді назва=значення через кому (див. list_exports), напр. harness=-WH1
 Fuse overview	Огляд запобіжників
 Gap between devices side by side	Проміжок між пристроями, розташованими поруч
-Gap between the devices on the rail in mm	Проміжок між пристроями на рейці в мм
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Проміжок у мм між пристроями на рейці або зсунутими елементами чи перед каналом або краєм, до якого припасовується елемент
 General always comes last: {}	General завжди останній: {}
 Generates a report as table	Створює звіт у вигляді таблиці
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Генерує однолінійну схему для силових пристроїв схеми, які її ще не мають, на новій оглядовій сторінці після вказаної сторінки
@@ -491,6 +492,7 @@ Give only one of {}	Вкажіть лише одне з {}
 Give the corners of the outline or a drawing, not both	Вкажіть кути контуру або креслення, але не обидва
 Give the latitude and the longitude together	Вкажіть широту та довготу разом
 Give the latitude and the longitude: the reference point of the plot has none	Вкажіть широту та довготу: опорна точка ділянки їх не має
+Give the length	Укажіть довжину
 Give the month and the day together	Вкажіть місяць і день разом
 Give the name and the text of the file, or remove	Вкажіть назву та текст файлу або remove
 Give the segments or the scheme of a plugin, not both	Вкажіть сегменти або схему плагіна, але не обидва
@@ -680,6 +682,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	Довжина
 Length from which an edge of a cutout gets two holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує дві утримувальні перемички, мм
 Length in metres	Довжина в метрах
 Length in metres (default from the node positions)	Довжина в метрах (за замовчуванням – за позиціями вузлів)
+Length in mm (action length)	Довжина в мм (дія length)
 Length inside an enclosure per end in metres	Довжина всередині шафи на кожен кінець у метрах
 Length of a shield pigtail in mm	Довжина косички екрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Клас літерного коду (list_letter_codes), напр. relay
@@ -1613,6 +1616,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	У звіті {} немає стовпця з позначеннями пристроїв
 The rotation must be 0, 90, 180 or 270	Поворот має бути 0, 90, 180 або 270
 The rung numbers start with the page name (page 20: 2001)	Номери щаблів починаються з назви сторінки (сторінка 20: 2001)
+The scanned or typed code	Відсканований або введений код
 The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменти за порядком: об'єкти з ключем key (сегмент points порівнюється з точками підключення елемента), показуваною назвою name (типово назва постаченого сегмента з цим ключем) і кроком step нових номерів (типово 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Частка денного світла, яку забруднення залишає на склі вікон, понад 0 до 1 (типово 0,9)
@@ -1665,7 +1669,7 @@ Top edge in mm from the top of the title block area	Верхній край у �
 Top edge in the coordinates of the face it is parallel to, mm	Верхній край у координатах поверхні, до якої вона паралельна, мм
 Top edge on the face in mm	Верхній край на грані в мм
 Top edge on the mounting plate in mm	Верхній край на монтажній панелі в мм
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Загальна маса корпусів у кг: їхні власні вироби (корпус, стінки, цоколь) і встановлені в них пристрої, рейки, кабельні канали, шини та приладдя; вироби без маси та елементи без виробу враховуються як 0 кг і перелічуються
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Загальна маса корпусів у кг: їхні власні вироби (корпус, стінки, цоколь), встановлені в них пристрої, рейки, кабельні канали, шини та приладдя, їхні мідні шини та кабелі в них; complete дорівнює false, коли в сумі чогось бракує: вироби без маси, елементи без виробу, кабелі без маси або без траси та одиночні проводи, усі перелічені або пораховані
 Translated line	Перекладений рядок
 Turn about the origin in degrees, counter-clockwise	Поворот навколо початкової точки в градусах, проти годинникової стрілки
 Turn about the vertical in degrees, clockwise on the plan	Поворот навколо вертикалі в градусах, за годинниковою стрілкою на плані
@@ -1846,6 +1850,7 @@ json (default), csv or xlsx (Excel, needs path)	json (за замовчуван�
 keepout (default), power, control, signal or fluid	keepout (за замовчуванням), power, control, signal або fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal або other
 left, center, right, top, middle or bottom	left, center, right, top, middle або bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (поруч один з одним до цього кінця), fit (рейки, кабельні канали та збірні шини з обох кінців до найближчого каналу або краю), fit_left, fit_right, fit_top, fit_bottom (лише з цього кінця), length (одна довжина для всіх; fit і length повертають refused, ідентифікатори залишених без змін), rotate, rail або pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above або below у власній орієнтації символу чи auto
 left, right, above or below on the page, or auto (default)	left, right, above або below на сторінці чи auto (за замовчуванням)
 limit must be at least 1 and offset at least 0	limit має бути не менше 1, а offset не менше 0

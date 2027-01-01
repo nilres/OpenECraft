@@ -63,7 +63,7 @@ Adds the outline of a machine, building or area to the plant layout	機械、建
 Adds, replaces or removes a profile: a connector with the column names the other system uses	プロファイル (相手システムで使用される列名を持つコネクター) を追加、置換、または削除します
 After it instead of before	前ではなく後ろへ
 Air-termination rod: its name	突針：その名前
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	アイテムの整列、均等配置、レール上へのデバイスの整列、パターンでのアイテムのコピーを行います
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	アイテムの整列、均等配置、寄せて並べる配置、ダクト間へのレールと配線ダクトの調整、レール上へのデバイスの整列、パターンでのアイテムのコピーを行います
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	シンボル、テキスト、グラフィックを共通の端または中央に揃えます。接続された電線の端も追従します
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	建物の平面図(x、z、mm)における中心線のすべての点、始点から出口まで
 Allow renaming onto an identifier in use: both become one	使用中の識別子への名前変更を許可: 両方が 1 つになります
@@ -425,6 +425,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	プロジェクト全体でテキストを検索します: ページ、デバイスタグ、機能テキスト、フリーテキスト、電線番号、端子、ケーブル、部品、説明、定義済みプロパティの値
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	行と列のフィールドを計算して、求められた照度に達する、部屋の天井上の部品の最小の規則的な照明器具フィールドを求めます: 照明器具の数、列、行とその間隔(mm)、部屋の平面図での位置(x、z、mm)、そしてそれによる部屋の値: 維持照度の平均と最も暗い点(lx)、均斉度、照度と均斉度に達するか、作業面に届く光束の割合、電力(W、W/m²)。壁の照明器具はそのまま残り、含まれます。何も変更しません
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	レイアウトが収まるエンクロージャーシステムの最小標準サイズを検索して適用します
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	作業場のラベルやリストのコードが示すものを検索します: 電線は番号、接続点、デバイス、電線加工機用リストの ID で、盤のアイテムはデバイスタグまたは部品番号で検索します
 Fingerprint of the message as shown by check	check で表示されるメッセージのフィンガープリント
 First address of the subnet, e.g. 192.168.0.0	サブネットの先頭アドレス (例: 192.168.0.0)
 First byte of the inputs (and outputs)	入力 (および出力) の先頭バイト
@@ -471,7 +472,7 @@ Further device tags of the loop, separated by commas or blanks	ループのそ�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
-Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	レール上のデバイス間または寄せたアイテム間の間隔、あるいはアイテムを合わせるダクトや端の手前の間隔 (mm)
 General always comes last: {}	General は常に最後です: {}
 Generates a report as table	レポートを表として生成します
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
@@ -487,6 +488,7 @@ Give only one of {}	{} のうち 1 つだけを指定してください
 Give the corners of the outline or a drawing, not both	輪郭の角または図面のどちらか一方を指定してください
 Give the latitude and the longitude together	緯度と経度を一緒に指定してください
 Give the latitude and the longitude: the reference point of the plot has none	緯度と経度を指定してください: 敷地の基準点にはありません
+Give the length	長さを指定してください
 Give the month and the day together	月と日を一緒に指定してください
 Give the name and the text of the file, or remove	ファイルの名前とテキストを指定するか、削除してください
 Give the text of a weather file (epw), synthetic or remove	気象ファイル(epw)のテキストまたは synthetic を指定するか、削除してください
@@ -670,6 +672,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	切り欠き�
 Length from which an edge of a cutout gets two holding tabs, mm	切り欠きの辺に保持タブを 2 つ付ける長さ (mm)
 Length in metres	長さ (m)
 Length in metres (default from the node positions)	長さ (m) (既定はノード位置から算出)
+Length in mm (action length)	長さ (mm)（アクション length）
 Length inside an enclosure per end in metres	端ごとのエンクロージャー内の長さ (m)
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
@@ -1588,6 +1591,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	レポート {} にはデバイスタグの列がありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The rung numbers start with the page name (page 20: 2001)	ラング番号はページ名で始まります (ページ 20: 2001)
+The scanned or typed code	入力されたコード
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窓のガラスに汚れが残す昼光の割合、0より大きく1まで(初期値 0.9)
@@ -1640,7 +1644,7 @@ Top edge in mm from the top of the title block area	上端。表題欄領域の�
 Top edge in the coordinates of the face it is parallel to, mm	平行になる面の座標での上端、mm
 Top edge on the face in mm	面上の上端の位置 (mm)
 Top edge on the mounting plate in mm	取付板上の上端の位置 (mm)
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	エンクロージャーの総重量 (kg): 自身の部品 (本体、側板、台座) と、内部に取り付けた機器、レール、ダクト、ブスバー、付属品。重量のない部品と部品のない要素は 0 kg として数え、一覧にします
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	エンクロージャーの総重量 (kg): 自身の部品 (本体、側板、台座)、内部に取り付けた機器、レール、ダクト、ブスバー、付属品、銅バー、内部のケーブル。合計に含まれないものがあるとき complete は false です: 重量のない部品、部品のない要素、重量または経路のないケーブル、単線。すべて一覧または数で示します
 Translated line	翻訳された行
 Turn about the origin in degrees, counter-clockwise	原点を中心とした回転角（度）、反時計回り
 Turn about the vertical in degrees, clockwise on the plan	鉛直軸まわりの回転(度)、平面図で時計回り
@@ -1821,6 +1825,7 @@ json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xl
 keepout (default), power, control, signal or fluid	keepout (既定)、power、control、signal、または fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l、n、pe、dc_plus、dc_minus、signal、または other
 left, center, right, top, middle or bottom	left、center、right、top、middle または bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (その端に向けて並べる), fit (レール、配線ダクト、ブスバーの両端を最も近いダクトまたは端まで), fit_left, fit_right, fit_top, fit_bottom (その端のみ), length (すべて同じ長さ。fit と length は変更しなかったものの ID を refused で返します), rotate, rail または pattern
 left, right, above or below in the symbol's own orientation, or auto	シンボル自身の向きでの left, right, above または below, または auto
 left, right, above or below on the page, or auto (default)	ページ上の left, right, above または below, または auto (既定)
 limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0 以上である必要があります

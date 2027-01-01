@@ -1579,6 +1579,10 @@ PLC variables for Schneider Control Expert (XSY)	PLC-variabler för Schneider Co
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-konstruktionsstycklista (JSON)
 PV strings	Solcellssträngar
+Pack downwards	Skjut ihop nedåt
+Pack to the left	Skjut ihop åt vänster
+Pack to the right	Skjut ihop åt höger
+Pack upwards	Skjut ihop uppåt
 Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)

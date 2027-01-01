@@ -291,6 +291,29 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Anordnen, zusammenschieben und einpassen
+
+Die Eigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das
+erste Element einer Reihe bleibt, die anderen rücken zu ihm. Jede Reihe wird für sich
+zusammengeschoben, ebenso die Elemente jeder Schiene und jedes Türflügels. Geräte gehen mit ihrer
+Schiene mit. Was nicht gewählt ist, etwa ein Kabelkanal, bleibt stehen und wird nicht überfahren.
+Würde ein Element seine Schiene oder die Platte verlassen oder an etwas stoßen, bewegt sich
+nichts, und die Statuszeile sagt es.
+
+*Dazwischen einpassen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen
+an beiden Enden bis zum nächsten Kabelkanal, sonst bis zum Rand der Platte, der Fläche oder des
+Türflügels, mit einem Abstand. Ein Ende, das länger wird, hält auch vor einem Gerät oder einer
+anderen Schiene in seinem Weg. Kanäle werden vor Schienen eingepasst. Was auf einer Schiene montiert
+ist, bleibt, wo es ist. *Länge* gibt allen eine Länge; ihr linkes oder oberes Ende bleibt. Eine
+Schiene bleibt unverändert, wo kein Platz ist, wo ein Kanal quer über ihrer Mitte liegt oder wo ein
+Gerät auf ihr hinter ihrem Ende läge; die Statuszeile zählt diese. Bedingungen zwischen Elementen
+halten nichts zurück: Die Prüfung meldet die, die nicht mehr gelten.
+
+Der Befehl ist `arrange_panel_items` mit den Aktionen `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+Bei `fit` und `length` nennt seine Antwort die unveränderten Elemente in `refused`.
+
 ## Bemaßungen und Einheiten
 
 *Layoutbereich › Bemaßung* zeichnet Bemaßungen auf die in der Frontansicht gezeigte
@@ -635,9 +658,26 @@ Artikel; Tragschienen, Kabelkanäle und Sammelschienen ihre Schnittlänge (nach 
 einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des Artikels).
 Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
 aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
-im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
-Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
-Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+im Gehäuse ändert. Ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
+Die für das Gehäuse gefertigten *Kupferschienen* zählen als Kupfer (8,93 g/cm³) mit ihrer gestreckten
+Länge, ihrem Querschnitt und ihrer Anzahl, ohne die Löcher. Ein *Kabel* zählt mit seiner
+verlegten Länge im Gehäuse, die Reserve an seinen Enden eingeschlossen; eines, das durch
+mehrere Gehäuse einer Anreihung oder in einen Raum läuft, zählt in jedem mit seiner Länge dort. Es wiegt,
+was seine Eigenschaft *Kabelgewicht* (kg/km) angibt, sonst was sein Artikel wiegt, wenn er
+nach Metern verkauft wird. Die Adern sind im Gewicht des Kabels enthalten und zählen nicht noch einmal.
+
+Nichts wird geschätzt. Solange im Wert etwas aus dem Gehäuse fehlt, steht *unvollständig*
+dabei, und die Zeilen darunter sagen, was: Artikel ohne Gewicht, Elemente ohne
+Artikel, Kabel ohne Gewicht oder ohne Weg mit ihrem Kennzeichen sowie die Anzahl und die verlegte
+Länge der Einzeldrähte, deren Gewicht das Projekt noch nicht kennt. Dasselbe gilt,
+solange die Kabel noch verlegt werden. Nie gezählt und dort nicht genannt werden
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter, Schläuche und Rohre: Rechnen Sie
+sie hinzu, bevor Sie den Wert zum Heben oder für die Last auf einem Boden verwenden.
+
+Der Befehl `enclosure_weight` liefert denselben Wert mit seinen Anteilen; `complete` ist false,
+wenn etwas fehlt. Für einen Raum liefert er, was darin eingebaut und verlegt ist, und nennt
+die Schränke, die dort stehen: sie haben ein eigenes Gewicht.
 
 ## Anreihungen
 

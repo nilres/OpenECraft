@@ -63,7 +63,7 @@ Adds the outline of a machine, building or area to the plant layout	플랜트 �
 Adds, replaces or removes a profile: a connector with the column names the other system uses	프로필(다른 시스템에서 사용하는 열 이름을 가진 커넥터)을 추가, 대체 또는 제거합니다
 After it instead of before	앞이 아니라 뒤로
 Air-termination rod: its name	피뢰침: 이름
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	항목을 정렬하거나, 균등 간격으로 배치하거나, 레일에 장치를 정렬하거나, 패턴으로 항목을 복사합니다
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	항목을 정렬하거나, 균등 간격으로 배치하거나, 나란히 붙이거나, 레일과 케이블 덕트를 덕트 사이에 맞추거나, 레일에 장치를 정렬하거나, 패턴으로 항목을 복사합니다
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	심볼, 텍스트 및 그래픽을 공통 가장자리 또는 가운데에 맞춥니다. 연결된 전선 끝이 따라 움직입니다
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	건물 평면도에서 중심선의 모든 점 (x, z, mm), 시작점부터 출구까지
 Allow renaming onto an identifier in use: both become one	사용 중인 식별자로 이름 바꾸기 허용: 둘이 하나가 됩니다
@@ -425,6 +425,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	프로젝트 전체에서 텍스트를 찾습니다: 페이지, 장치 태그, 기능 텍스트, 자유 텍스트, 전선 번호, 단자, 케이블, 부품, 설명 및 정의된 속성의 값
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	방 천장에 놓을 수 있는 부품의 가장 작은 규칙적 조명기구 배열 중 요구 조도에 도달하는 것을 행과 열의 배열을 계산해 찾습니다: 조명기구 수, 열, 행과 그 간격(mm), 방 평면도에서의 위치(x, z, mm), 그리고 이 배열로 방이 얻는 값: 평균과 가장 어두운 점의 유지 조도(lx), 균제도, 조도와 균제도의 도달 여부, 작업면에 닿는 광속의 비율, 전력(W, W/m²). 벽의 조명기구는 그대로 유지되며 계산에 포함됩니다. 아무것도 변경하지 않습니다
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	레이아웃을 수용하는 외함 시스템의 가장 작은 표준 크기를 찾아 적용합니다
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	작업장의 라벨이나 목록에 있는 코드가 가리키는 것을 찾습니다: 전선은 번호, 연결점, 장치 또는 전선 가공기 목록의 ID로, 패널 항목은 장치 태그 또는 부품 번호로 찾습니다
 Fingerprint of the message as shown by check	check에 표시되는 메시지의 지문
 First address of the subnet, e.g. 192.168.0.0	서브넷의 첫 번째 주소(예: 192.168.0.0)
 First byte of the inputs (and outputs)	입력(및 출력)의 첫 번째 바이트
@@ -471,7 +472,7 @@ Further device tags of the loop, separated by commas or blanks	쉼표나 공백�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분, list_exports 참조, 예: harness=-WH1)
 Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
-Gap between the devices on the rail in mm	레일 위 장치 간 간격(mm)
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	레일 위 장치 또는 붙인 항목 사이의 간격, 또는 항목을 맞출 덕트나 가장자리 앞의 간격(mm)
 General always comes last: {}	General은 항상 마지막입니다: {}
 Generates a report as table	보고서를 표로 생성합니다
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
@@ -487,6 +488,7 @@ Give only one of {}	{} 중 하나만 지정하십시오
 Give the corners of the outline or a drawing, not both	외곽선의 모서리 또는 도면 중 하나만 지정하십시오
 Give the latitude and the longitude together	위도와 경도를 함께 지정하세요
 Give the latitude and the longitude: the reference point of the plot has none	위도와 경도를 지정하세요: 부지의 기준점에 없습니다
+Give the length	길이를 지정하십시오
 Give the month and the day together	월과 일을 함께 지정하세요
 Give the name and the text of the file, or remove	파일의 이름과 텍스트를 지정하거나 remove
 Give the text of a weather file (epw), synthetic or remove	기상 파일(epw)의 텍스트, synthetic 또는 remove를 지정하세요
@@ -670,6 +672,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	컷아웃 가�
 Length from which an edge of a cutout gets two holding tabs, mm	컷아웃 가장자리에 고정 탭 2개를 두는 길이(mm)
 Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
+Length in mm (action length)	길이(mm)(작업 length)
 Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
 Length of a shield pigtail in mm	차폐 피그테일 길이(mm)
 Letter-code class (list_letter_codes), e.g. relay	문자 코드 클래스(list_letter_codes), 예: relay
@@ -1588,6 +1591,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	보고서 {}에 장치 태그 열이 없습니다
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
 The rung numbers start with the page name (page 20: 2001)	가로줄 번호가 페이지 이름으로 시작합니다(페이지 20: 2001)
+The scanned or typed code	읽거나 입력한 코드
 The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	순서대로 된 세그먼트: 키 key(세그먼트 points는 항목의 연결점과 비교됨), 표시되는 이름 name(기본값: 해당 키의 제공된 세그먼트 이름), 새 번호의 간격 step(기본값 1)을 가진 객체
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	창문 유리에 오염이 남기는 주광의 비율, 0 초과 1 이하 (기본값 0.9)
@@ -1640,7 +1644,7 @@ Top edge in mm from the top of the title block area	위쪽 가장자리, 표제�
 Top edge in the coordinates of the face it is parallel to, mm	평행한 면의 좌표에서 위쪽 가장자리, mm
 Top edge on the face in mm	면에서의 위쪽 가장자리(mm)
 Top edge on the mounting plate in mm	장착 플레이트 위의 위쪽 가장자리(mm)
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	외함의 총 중량(kg): 외함 자체 부품(본체, 벽, 받침대)과 그 안에 장착된 기기, 레일, 덕트, 부스바, 액세서리. 무게가 없는 부품과 부품이 없는 요소는 0 kg으로 계산하고 나열합니다
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	외함의 총 중량(kg): 외함 자체 부품(본체, 벽, 받침대), 그 안에 장착된 기기, 레일, 덕트, 부스바, 액세서리, 외함의 동바와 그 안의 케이블. 합계에 빠진 것이 있으면 complete는 false입니다: 무게가 없는 부품, 부품이 없는 요소, 무게 또는 경로가 없는 케이블, 단일 전선. 모두 나열하거나 개수로 표시합니다
 Translated line	번역된 줄
 Turn about the origin in degrees, counter-clockwise	원점을 중심으로 한 회전 각도(도), 시계 반대 방향
 Turn about the vertical in degrees, clockwise on the plan	수직축을 기준으로 한 회전(도), 평면도에서 시계 방향
@@ -1821,6 +1825,7 @@ json (default), csv or xlsx (Excel, needs path)	json(기본값), csv 또는 xlsx
 keepout (default), power, control, signal or fluid	keepout(기본값), power, control, signal 또는 fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal 또는 other
 left, center, right, top, middle or bottom	left, center, right, top, middle 또는 bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (해당 끝 쪽으로 나란히), fit (레일, 케이블 덕트, 부스바의 양쪽 끝을 가장 가까운 덕트 또는 가장자리까지), fit_left, fit_right, fit_top, fit_bottom (해당 끝만), length (모두 같은 길이, fit 및 length는 변경하지 않은 항목의 ID를 refused로 반환), rotate, rail 또는 pattern
 left, right, above or below in the symbol's own orientation, or auto	심볼 자체 방향 기준 left, right, above 또는 below, 또는 auto
 left, right, above or below on the page, or auto (default)	페이지 기준 left, right, above 또는 below, 또는 auto (기본값)
 limit must be at least 1 and offset at least 0	limit은 1 이상, offset은 0 이상이어야 합니다

@@ -1589,6 +1589,10 @@ PLC variables for Schneider Control Expert (XSY)	Zmienne PLC dla Schneider Contr
 PLM	PLM
 PLM engineering BOM (JSON)	Konstrukcyjne zestawienie materiałów PLM (JSON)
 PV strings	Łańcuchy PV
+Pack downwards	Dosuń w dół
+Pack to the left	Dosuń w lewo
+Pack to the right	Dosuń w prawo
+Pack upwards	Dosuń w górę
 Page / column (3.4.1)	Strona / kolumna (3.4.1)
 Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)

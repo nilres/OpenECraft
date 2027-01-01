@@ -1041,7 +1041,7 @@ Emergency unit	Moduł awaryjny
 Enclosure system	System obudów
 Enclosure {} added	Dodano obudowę {}
 Enclosure {} added in room {}	Dodano obudowę {} w pomieszczeniu {}
-Enclosure {} kg, mounted parts {} kg	Obudowa {} kg, zamontowane części {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Obudowa {} kg, zamontowane części {} kg, szyny miedziane {} kg, kable {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Obudowy (+CAB1), urządzenia (-M1) i lokalizacje maszyn (+M1) w węzłach
 Enclosures and rooms	Obudowy i pomieszczenia
 Enclosures, devices to place and placed devices	Obudowy, urządzenia do umieszczenia i umieszczone
@@ -1156,6 +1156,7 @@ First row	Pierwszy wiersz
 First rung	Pierwszy szczebel
 First value	Pierwsza wartość
 Fit all plastic covers	Załóż wszystkie osłony z tworzywa
+Fit in	Dopasuj pomiędzy
 Fit into the drawing area	Dopasuj do obszaru rysunku
 Fit level	Dopasuj poziom
 Fit page	Dopasuj stronę
@@ -1554,6 +1555,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Pomiń moduły pól PV w widoku 3D: widać szyny, haki dachowe, wsporniki, uziemienie i okablowanie
 Leave repeated values of the first column blank	Pozostaw puste powtarzające się wartości pierwszej kolumny
 Left / top edge	Lewa / górna krawędź
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Pozostawiono bez zmian ({}): brak miejsca, kanał kablowy w poprzek lub coś na nich zamontowanego znalazłoby się za końcem
 Left button	Lewy przycisk
 Left edges	Lewe krawędzie
 Left leaf	Lewe skrzydło
@@ -1567,6 +1569,7 @@ Length of the rod	Długość uziomu
 Length of wires that are not routed in the panel layout	Długość przewodów, które nie są poprowadzone w zabudowie szafy
 Length {}	Długość {}
 Length {} mm	Długość {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Wydłuża lub skraca zaznaczone szyny, kanały i szyny zbiorcze na obu końcach do najbliższego kanału kablowego lub krawędzi
 Let AI agents use the open project	Pozwól agentom AI korzystać z otwartego projektu
 Let go	Zwolnij
 Lets 10 ms of the simulation pass while it is paused	Pozwala upłynąć 10 ms symulacji, gdy jest wstrzymana
@@ -1797,6 +1800,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Nawigatory
 Nested in {}	Zagnieżdżone w {}
 Neutral exchange file…	Neutralny plik wymiany…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nigdy nie liczone: elementy mocujące, dystanse szyn, uchwyty szyn zbiorczych, węże i rury
 New barrier	Nowa osłona
 New block	Nowy blok
 New building	Nowy budynek
@@ -1961,6 +1965,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nie zmieniono: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nie zmieniono: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Jeszcze nie podłączone: brak urządzenia, brak kabla. Wybierz urządzenie zabezpieczające jego obwodu.
+Not counted, cables without a weight or a route: {}	Nie policzono, kable bez masy lub bez trasy: {}
+Not counted, single wires: {} ({} m routed)	Nie policzono, pojedyncze przewody: {} ({} m ułożone)
 Not declared	Nie podano
 Not every setting of the settings files of this computer could be read	Nie wszystkie ustawienia z plików ustawień tego komputera udało się odczytać
 Not found: {}	Nie znaleziono: {}
@@ -1983,6 +1989,7 @@ Not working	Nie pracuje
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	W folderze projektu nie można nic zapisać: zmiany są tylko w pamięci tego programu. Pozostaw go otwarty i zwolnij miejsce na dysku, zezwól na zapis w folderze albo przywróć połączenie z nim: program sam ponawia próby. Możesz też zapisać projekt w innym miejscu poleceniem Zapisz jako; jeśli nie można do tego odczytać rysunku, pozostaw program otwarty, aż folder będzie znów dostępny.
 Nothing exchanged yet.	Jeszcze niczego nie wymieniono.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Nic się jeszcze nie zmieniło. Przełącz urządzenie albo kliknij z klawiszem Alt przewód lub symbol na stronie, aby śledzić jego napięcie lub prąd.
+Nothing has the code {}	Nic nie ma kodu {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nic w projekcie nie odwołuje się do tych elementów, ale są używane ręcznie lub zastępują element wbudowany.
 Nothing is measured here	Tutaj nic nie jest mierzone
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nic nie jest zaznaczane ani przejmowane automatycznie, dopóki historii projektu nie da się znów odczytać w całości: {}
@@ -2024,6 +2031,7 @@ One category a line, shown first in this order	Jedna kategoria w wierszu, pokazy
 One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden licznik dla różnych liter kodu (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden format na wiersz: obiekty równe we wszystkich dzielą wiersz
 One leaf	Jedno skrzydło
+One length for the rails, ducts and busbars selected	Jedna długość dla zaznaczonych szyn, kanałów i szyn zbiorczych
 One level down	Poziom niżej
 One level up	Poziom wyżej
 One row per label	Jeden wiersz na etykietę
@@ -2162,6 +2170,7 @@ PV array {} lies outside the protection of the air-termination system	Pole PV {}
 PV array {} of building {}: {} modules	Pole PV {} budynku {}: {} modułów
 PV array {} of building {}: {} modules, {} kWp	Pole PV {} budynku {}: {} modułów, {} kWp
 PV arrays	Instalacje PV
+Pack	Dosuń do siebie
 Page back to main window	Strona z powrotem w oknie głównym
 Page beside the 3D view	Strona obok widoku 3D
 Page conditions	Warunki stron
@@ -2729,6 +2738,7 @@ Saving to the project server…	Zapisywanie na serwerze projektów…
 Scale 1 :	Skala 1 :
 Scale and round to 0.1 mm	Skaluj i zaokrąglij do 0,1 mm
 Scale to keep the printed height	Skaluj, aby zachować wysokość wydruku
+Scan or type a code	Zeskanuj lub wpisz kod
 Schematic crosshair	Celownik schematu
 Scheme	Wzorzec
 Scheme name	Nazwa wzorca
@@ -2799,6 +2809,8 @@ Selection ({})	Zaznaczenie ({})
 Selection: {}	Zaznaczenie: {}
 Selective up to (kA)	Selektywny do (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektywność i ochrona wsteczna par urządzeń zgodnie z badaniami producenta, według numeru artykułu. Zastępują one oszacowanie na podstawie charakterystyk czasowo-prądowych.
+Selects the item with this device tag or part number	Wybiera element o tym oznaczeniu lub numerze artykułu
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Wybiera przewód o tym numerze, punkcie przyłączenia lub aparacie albo o tym ID z list dla maszyn do przewodów
 Semicircle	Półokrąg
 Semicolon	Średnik
 Send	Wyślij
@@ -3147,6 +3159,7 @@ The browser keeps no settings file: the environment keeps the program default.	P
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: nazwa i ostatnie projekty zachowują wartość domyślną programu; liczba kroków cofania pochodzi z projektu lub z wartości domyślnej programu.
 The browser's file system cannot be used	Nie można użyć systemu plików przeglądarki
 The cable whose shield this symbol connects	Kabel, którego ekran podłącza ten symbol
+The cables are still being routed: their weight may change	Trasy kabli są jeszcze wyznaczane: ich masa może się zmienić
 The change request is gone	Wniosek o zmianę już nie istnieje
 The changes are written in English.	Zmiany są opisane po angielsku.
 The check failed: {}	Kontrola nie powiodła się: {}
@@ -4001,6 +4014,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Usunięto elementy: {}
 {} items selected	Zaznaczone elementy: {}
 {} items, {} %	Elementy: {}, {} %
+{} kg, incomplete	{} kg, niepełna
 {} library items removed	Usunięte elementy biblioteki: {}
 {} library items sent	Wysłane elementy biblioteki: {}
 {} links created, {} function texts copied	Utworzone powiązania: {}, skopiowane teksty funkcji: {}
@@ -4146,6 +4160,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} na wschód, {} na północ, {}° od północy
 {}: {} holes, {} cutouts	{}: otwory: {}, wycięcia: {}
 {}: {} is on	{}: włączone {}
+{}: {} of {}, Enter for the next one	{}: {} z {}, Enter przechodzi do następnego
 {}: {} slots, ports {}	{}: gniazda: {}, porty {}
 {}: {} terminals renumbered	{}: przenumerowane zaciski: {}
 {}: {} wires, {} m wire in total	{}: przewody: {}, łącznie {} m przewodu
