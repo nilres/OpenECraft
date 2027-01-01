@@ -598,8 +598,7 @@ const VIEW: &str = tr_const!("Name of the saved view");
 const VIEW_TARGET: &str = tr_const!("Point looked at, in mm in the 3D view: x to the right, y up, z to the front");
 const VIEW_HOME: &str = tr_const!("Home of the view cube goes to this view while its enclosure is shown");
 
-pub(super) const ENCLOSURE: &str = tr_const!("Enclosure
- (location, e.g. +CAB1)");
+pub(super) const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 
 const IDS: &str = tr_const!("Item ids");
 
