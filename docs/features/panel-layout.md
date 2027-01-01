@@ -251,6 +251,27 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   bottom beside it.
 - Jump between a device in the schematic and its place in the panel layout.
 
+## Arrange, pack and fit in
+
+The properties of several selected items align them, space them evenly and **pack** them side by
+side to the left, the right, the top or the bottom, with a gap. The first item of a row stays, the
+others go towards it. Each row is packed for itself, and so are the items of each rail and each
+door leaf. Devices go along with their rail. What is not selected, a cable duct for example, stays
+and is not run over. When an item would leave its rail or the plate or run into something,
+nothing moves and the status line says so.
+
+*Fit in* lengthens or shortens the selected rails, cable ducts and busbars at both ends to the
+nearest cable duct, else to the edge of the plate, the face or the door leaf, with a gap. An end
+that gets longer also stops before a device or another rail in its way. Ducts are fitted before
+rails. What is mounted on a rail stays where it is. *Length* gives all of them one length; their left
+or upper end stays. A rail stays as it is where there is no room, where a duct lies across its
+middle, or where a device on it would be left beyond its end; the status line counts these.
+Constraints hold nothing back: the check reports those that no longer hold.
+
+The command is `arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
+For `fit` and `length` its answer names the items left as they are in `refused`.
+
 ## Dimensions and units
 
 *Layout space › Dimension* draws dimensions on the face shown in the front view, on the
@@ -387,7 +408,10 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the
+bottom left corner of the face, its width and height before it is turned, its corner radius,
+its turn and the item it is for.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned
@@ -407,10 +431,26 @@ layout page, the drilling pattern, the NC data and the programs show the shape; 
 shows the width and height only. The commands are `place_cutout` (by its middle) and
 `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
 
+*From a drawing…* takes the largest closed outline of a DXF or DWG drawing as the shape: a
+closed polyline, a circle, or lines and arcs that meet. The commands take it as `dxf`, or the
+corners as `outline` (`0,0; 60,0; 60,40; 20,40`, y down). The outline is milled with the
+thickest tool that gets along all of it. Where every tool leaves something in a sharp corner or
+a narrow place, the plan says how much; a cutout no tool gets round is left to the hand.
+
 Turned cutouts and those with rounded corners are milled along their contour, with the
 thickest tool that gets into the corners; a punching machine nibbles them with a round
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the
 corner radius, the plan and the check say which radius the corners get.
+
+A milled cutout comes loose at the end of its cut and can catch the tool. The strategy can keep the
+piece in the sheet with holding tabs: give their width, and the lengths from which an edge gets one,
+two or three (`machining_strategy tab_width=2 one_tab_from=100`). The tool is lifted over each tab,
+which stays as thick as the sheet and has to be removed by hand. A quarter of a circle counts as an
+edge. Where less than three tabs would hold a piece, each of these edges gets one more, so that the
+piece does not tilt. The plan counts the tabs (`tabs`) and names a cutout whose piece they cannot
+hold, because it is too narrow, falls into parts or has tabs on one edge only: it is cut without
+tabs. Programs for punching machines have none, and the CSV list only counts them: a machine that
+reads it has to leave the tabs itself.
 
 For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
 sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
@@ -424,6 +464,43 @@ then on the layer of the threads (`thread_circle`). `file_name` takes `{project}
 `nc_dxf`, `nc_dwg` and `nc_csv` (`enclosure`, `face`) and `nc_zip` (`files=dxf`, `dwg` or
 `csv`), which writes every sheet with a hole or a cutout into one ZIP file. Rounded corners of
 cutouts and the ends of slots are arcs in the DXF and DWG.
+
+A hole without a drill or punch of its size is milled or nibbled, or left to the hand. The
+strategy can take the next smaller or the next bigger tool instead
+(`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
+not for cutouts. The exceptions of a machine say which drill or round punch makes round holes and
+cutouts of a diameter (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), a tap drill too.
+The plan names every hole made with another size (`other_size` of `machining_plan`
+and of each program in the manufacturing package).
+
+A machine whose control wants something else gets a program format of its own
+(`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an example. The
+template is a text: settings, then a section of lines for every step. Lines with `#` before the first
+section are comments; in a section every line is written to the program.
+
+| Settings | |
+| --- | --- |
+| `extension` | extension of the files |
+| `decimals` | 2 to 6, 3 by default |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` or `no`: `10.000`, `10.`, `+10` for coordinates |
+| `line_end` | `lf` or `crlf` |
+| `line_numbers`, `line_prefix` | step of the line numbers (0: none) and the text before them |
+
+| Sections | Placeholders |
+| --- | --- |
+| all | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | those of `[drill]`, and `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | those of `[drill]`, and the centre: `{i}`, `{j}` from the start of the arc or `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: work that is done by hand |
+
+`[mill_lift]` leads the tool over a holding tab; without it the cut ends and starts again behind the tab.
+A placeholder in capitals writes its value in capitals, and `{{` is a brace. What a template has no
+section for is left to the hand, and the plan names it. A template with an unknown setting, section or
+placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
+machine understands the lines: try a new template without a workpiece first.
 
 ## Virtual wiring and duct fill levels
 
@@ -489,9 +566,26 @@ accessories and mounting plates count their part; rails, ducts and busbars their
 length (by the metre for a part sold by the metre, otherwise in pieces of the part's
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
-enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+enclosure changes. A device placed in several enclosures counts in full in each.
+
+The *copper bars* made for the enclosure count as copper (8.93 g/cm³) with their developed
+length, their section and their number, without the holes. A *cable* counts with its
+routed length in the enclosure, the reserve at its ends included; one that runs through
+several enclosures of a line-up, or into a room, counts in each with its length there. It weighs
+what its property *Cable weight* (kg/km) says, otherwise what its part does where that is
+sold by the metre. The cores are in the weight of the cable and not counted again.
+
+Nothing is estimated. While something in the enclosure is missing in the figure it reads
+*incomplete*, and the lines below it say what: parts without a weight, items without a
+part, cables without a weight or a route by their designation, and the number and routed
+length of the single wires, whose weight the project does not know yet. So does the
+figure while the cables are still being routed. Never counted, and not named there, are
+fastening hardware, rail standoffs, busbar holders, hoses and tubes: add them before you
+use the figure for lifting or for the load on a floor.
+
+The command `enclosure_weight` gives the same figure with its shares; `complete` is false
+when something is missing. For a room it gives what is mounted and laid in it and names
+the cabinets standing there, which have a weight of their own.
 
 ## Line-ups
 

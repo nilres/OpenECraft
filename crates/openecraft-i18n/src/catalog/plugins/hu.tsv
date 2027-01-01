@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Profilt ad hozzá, cserél le vagy távolít el: egy összekötő a másik rendszer által használt oszlopnevekkel
 After it instead of before	Mögé, nem elé
 Air-termination rod: its name	Felfogórúd: a neve
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Elemeket igazít, egyenletesen eloszt, készülékeket sorakoztat fel egy sínen, vagy elemeket másol mintában
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Elemeket igazít, egyenletesen eloszt, összetol, síneket és kábelcsatornákat illeszt csatornák közé, készülékeket sorakoztat fel egy sínen, vagy elemeket másol mintában
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Szimbólumokat, szövegeket és grafikákat igazít egy közös élhez vagy középvonalhoz; a csatlakoztatott vezetékvégek követik őket
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Középvonalának összes pontja az épület alaprajzán (x, z mm-ben), a kezdettől a kijáratig
 Allow renaming onto an identifier in use: both become one	Átnevezés engedélyezése egy használt azonosítóra: a kettő eggyé válik
@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Az i
 Altitude of the site in m	A telepítési hely tengerszint feletti magassága m-ben
 Ambient temperature of the conductors in °C	A vezetők környezeti hőmérséklete °C-ban
 An object without a value of its own takes the value of the innermost region that contains it and has one	A saját érték nélküli objektum az őt tartalmazó legbelső olyan tartomány értékét kapja, amelynek van értéke
+An outline is the shape and the size of the cutout	A körvonal a kivágás alakja és mérete
 An outline needs {} points at least	A körvonalhoz legalább {} pont szükséges
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Horgony a tengely mentén: free, start:<mm>, center:<mm>, end:<mm> vagy stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Szög fokban, az óramutatóval ellentétesen
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Annak az érnek a megn
 Corner points in metres	Sarokpontok méterben
 Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Corner radius of a rectangular cutout in mm	Téglalap alakú kivágás sarokrádiusza mm-ben
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Szabad kivágás sarkai mm-ben egy tetszőleges ponttól, x jobbra és y lefelé, pl. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	A körvonal sarkai mm-ben, legalább 3, pl. 0,0 100,0 100,80
 Correction of the time estimate	Az időbecslés korrekciója
 Cost of free air against ducts and routing paths	A szabad vezetés költsége a csatornákhoz és fektetési utakhoz képest
@@ -334,6 +336,7 @@ Diameter of a hole at both ends (0: none)	Furat átmérője mindkét végen (0: 
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Kerek kivágás átmérője, hatszög vagy nyolcszög laptávolsága, mm-ben
 Diameter of the conductors, mm (default 8)	A vezetők átmérője, mm (alapértelmezés 8)
 Diameter of the rod, mm (default 16)	A rúd átmérője, mm (alapértelmezés 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Más méretű fúróval vagy kerek lyukasztóval készülő átmérők, pl. 4.1 T4; 22 T116; üres: nincs
 Dimension id	A méretezés azonosítója
 Direction of the stem: left, right, up or down (default: from the wires there)	A szár iránya: left, right, up vagy down (alapértelmezés: az ottani vezetékek szerint)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Látásirány fokban, az alaprajzon az óramutató járásával megegyezően: a 0 az x mentén néz
@@ -424,6 +427,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Szöveget keres a teljes projektben: oldalak, készülékazonosítók, funkciószövegek, szabad szövegek, vezetékszámok, sorkapcsok, kábelek, alkatrészek, leírások és a definiált tulajdonságok értékei
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Megkeresi egy alkatrész lámpatesteinek legkisebb szabályos mezőjét egy helyiség mennyezetén, amely eléri az előírt megvilágítást, sorokból és oszlopokból álló mezők számításával: a lámpatestek számát, az oszlopokat, a sorokat és a távolságukat (mm), a helyeket a helyiség alaprajzán (x, z mm-ben) és hogy mit kap velük a helyiség: a karbantartott megvilágítást átlagosan és a legsötétebb ponton (lx), az egyenletességet, elérődik-e a megvilágítás és az egyenletesség, a fényáram hányadát, amely a munkasíkra jut, és a teljesítményt (W, W/m²). A falakon lévő lámpatestek megmaradnak és beleszámítanak. Nem változtat semmin
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Megkeresi egy szekrényrendszer legkisebb szabványos méretét, amely befogadja az elrendezést, és alkalmazza
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Megkeresi, mit jelöl egy kód a műhely címkéjén vagy listáján: lefektetett vezetékeket szám, csatlakozási pont, készülék vagy a vezetékgépek listáinak azonosítója szerint, és a szekrény elemeit készülékjelölés vagy cikkszám szerint
 Fingerprint of the message as shown by check	Az üzenet ujjlenyomata a check szerint
 First address of the subnet, e.g. 192.168.0.0	Az alhálózat első címe, pl. 192.168.0.0
 First byte of the inputs (and outputs)	A bemenetek (és kimenetek) első bájtja
@@ -470,7 +474,7 @@ Further device tags of the loop, separated by commas or blanks	A kör további k
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1
 Fuse overview	Biztosítékáttekintés
 Gap between devices side by side	Egymás melletti készülékek közötti távolság
-Gap between the devices on the rail in mm	A készülékek közötti hézag a sínen, mm-ben
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Hézag mm-ben a sínen lévő készülékek vagy az összetolt elemek között, illetve azelőtt a csatorna vagy szél előtt, amelyhez az elem illeszkedik
 General always comes last: {}	A General mindig az utolsó: {}
 Generates a report as table	Kimutatást készít táblázatként
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generálja a kapcsolási rajz azon erősáramú készülékeinek egyvonalas rajzát, amelyeknek még nincs, egy adott oldal utáni új áttekintő oldalon
@@ -483,8 +487,10 @@ Give a macro or the name of one the project has	Adjon meg egy makrót vagy a pro
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
 Give only one of {}	Csak egyet adjon meg ezek közül: {}
+Give the corners of the outline or a drawing, not both	A körvonal sarkait vagy egy rajzot adjon meg, ne mindkettőt
 Give the latitude and the longitude together	Adja meg együtt a szélességet és a hosszúságot
 Give the latitude and the longitude: the reference point of the plot has none	Adja meg a szélességet és a hosszúságot: a telek vonatkoztatási pontjának nincs
+Give the length	Adja meg a hosszt
 Give the month and the day together	Adja meg együtt a hónapot és a napot
 Give the name and the text of the file, or remove	Adja meg a fájl nevét és szövegét, vagy remove
 Give the segments or the scheme of a plugin, not both	Adja meg a szegmenseket vagy egy bővítmény sémáját, ne mindkettőt
@@ -527,6 +533,7 @@ Highest ambient temperature in °C	Legmagasabb környezeti hőmérséklet °C-ba
 Highest device above the floor (0: not checked)	A legmagasabb készülék a padló felett (0: nincs ellenőrzés)
 Highest inside temperature in °C	Legmagasabb belső hőmérséklet °C-ban
 Highest three-phase short-circuit current at the supply in kA	Legnagyobb háromfázisú zárlati áram a betáplálásnál kA-ben
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Furatok, amelyek méretéhez nincs szerszám: none (marás, nibbelés vagy kézi munka), smaller vagy bigger (a következő kisebb vagy nagyobb fúró vagy lyukasztó; menethez nem)
 Horizontal alignment: left, center or right	Vízszintes igazítás: left, center vagy right
 Horizontal pitch of the pattern in mm	A minta vízszintes osztása mm-ben
 Hose colour	Tömlőszín
@@ -642,6 +649,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
 Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
 Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
+Largest difference of the next tool from the hole, mm	A következő szerszám legnagyobb eltérése a furattól, mm
 Latitude in degrees, north positive; give it with the longitude	Szélesség fokban, észak pozitív; a hosszúsággal együtt adja meg
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	A fájl nélküli év szélessége fokban, észak pozitív; megadás nélkül: a teleké (a hosszúsággal)
 Layer name	Réteg neve
@@ -666,8 +674,12 @@ Left side bayed (no side panel)	Bal oldal sorolva (nincs oldalfal)
 Length added at each cable end in metres	Ráhagyás kábelvégenként, méterben
 Length added to each cable end in mm	Minden kábelvéghez hozzáadott hossz mm-ben
 Length from the node to the device in metres	Hossz a csomóponttól a készülékig, méterben
+Length from which an edge of a cutout gets one holding tab, mm	Az a hossz, amelytől a kivágás éle egy tartóhidat kap, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Az a hossz, amelytől a kivágás éle három tartóhidat kap, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Az a hossz, amelytől a kivágás éle két tartóhidat kap, mm
 Length in metres	Hossz méterben
 Length in metres (default from the node positions)	Hossz méterben (alapértelmezés: a csomópontok pozíciójából)
+Length in mm (action length)	Hossz mm-ben (length művelet)
 Length inside an enclosure per end in metres	Hossz a szekrényen belül végenként, méterben
 Length of a shield pigtail in mm	Az árnyékolás-pigtail hossza mm-ben
 Letter-code class (list_letter_codes), e.g. relay	Betűkód-osztály (list_letter_codes), pl. relay
@@ -1177,7 +1189,7 @@ Product (-) the region gives; empty = inherited	A tartomány által adott termé
 Product filter (-)	Termékszűrő (-)
 Production status	Gyártási állapot
 Profile name, e.g. SAP	Profilnév, pl. SAP
-Program format: iso, heidenhain, punch or csv	Programformátum: iso, heidenhain, punch vagy csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programformátum: iso, heidenhain, punch, csv vagy template (ahogy a gép sablonja megadja)
 Programs	Programok
 Progress (%)	Előrehaladás (%)
 Project checks	Projektellenőrzések
@@ -1363,7 +1375,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Beállítja, hogy a szekrényből kilépő kábel, amely nem talál szabad tömszelencét, kapjon-e a méretének megfelelőt: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél (alapértelmezetten be)
 Settings levels	Beállítási szintek
 Settings of the project resolved through the program default, company, workstation, user and project levels	A projekt beállításai a program alapértéke, vállalat, munkaállomás, felhasználó és projekt szinteken át
-Shape of a cutout: rect, round, slot, hexagon or octagon	A kivágás alakja: rect, round, slot, hexagon vagy octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	A kivágás alakja: rect, round, slot, hexagon vagy octagon (szabad: outline vagy dxf)
 Share of the capacity kept free in percent	A kapacitás szabadon tartott része százalékban
 Share of the opening that frame and bars take, 0 to less than 1	A nyílásból a keret és a bordák által elfoglalt hányad, 0-tól 1 alattig
 Share of the wire's length from its start, 0 to 1	A vezeték hosszának aránya a kezdetétől, 0 és 1 között
@@ -1512,6 +1524,7 @@ Text height in mm (default 3.5)	Szövegmagasság mm-ben (alapértelmezés: 3.5)
 Text in id, name or order number	Szöveg az azonosítóban, a névben vagy a rendelési számban
 Text in the key or name	Szöveg a kulcsban vagy a névben
 Text in the line or a translation	Szöveg a sorban vagy egy fordításban
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	DXF-rajz szövege, amelynek legnagyobb zárt körvonala a kivágás (vonalak, ívek, vonalláncok és körök, a rajz mértékegységében)
 Text of the file	A fájl szövege
 Text to find; empty: fill	Keresendő szöveg; üres: kitöltés
 Text when everything is released, e.g. AS BUILT	Szöveg, ha minden ki van adva, pl. MEGVALÓSULT
@@ -1554,6 +1567,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Az elem fajtája, pl. part, symbol vagy title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	A(z) {} feliratozási séma van kiválasztva a jelölések exportálásához: a módosítás után a projekt egyik szabványában sem lenne meg
 The length must not be negative	A hossz nem lehet negatív
+The lengths for one, two and three holding tabs must not fall	Az egy, két és három tartóhídhoz tartozó hosszak nem csökkenhetnek
 The library items of the project with their IDs and content hashes	A projekt könyvtárelemei azonosítóikkal és tartalom-hash-eikkel
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
 The linked file, relative to the project folder or absolute	A kapcsolt fájl, a projektmappához képest relatív vagy abszolút
@@ -1578,6 +1592,7 @@ The point is the active one of its safety channel pair	A pont a biztonsági csat
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Középvonalának pontjai a helyiség alaprajzán (x, z mm-ben), a kezdettől a kijáratig; megadás nélkül: a helyiség közepétől az ajtajáig
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The program as Structured Text	A program strukturált szövegként
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	A programformátum sablonja: beállítások, majd sorokból álló szakaszok, például [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] és [footer], kapcsos zárójelbe tett helyőrzőkkel; üres: kezdésként az ISO formátum
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	A projektmappa (vagy a manifesztje) vagy könyvtármappa, ahová küldeni kell; alapértelmezés: a projekt törzskönyvtára (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	A projektnek nincs {} ellenőrzési sémája, és fájlként sem olvasható: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
@@ -1594,6 +1609,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	A(z) {} jelentésnek nincs készülékazonosítókat tartalmazó oszlopa
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
 The rung numbers start with the page name (page 20: 2001)	A létrafokok száma az oldalnévvel kezdődik (20. oldal: 2001)
+The scanned or typed code	A beolvasott vagy beírt kód
 The scheme names columns the report does not have: {}	A séma olyan oszlopokat nevez meg, amelyek nincsenek a kimutatásban: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	A szegmensek sorrendben: objektumok key kulccsal (a points szegmenst az elem csatlakozási pontjaival veti össze), megjelenített name névvel (alapértelmezés: az adott kulcsú szállított szegmensé) és az új számok step lépésközével (alapértelmezés: 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	A nappali fény hányada, amelyet a szennyeződés az ablakok üvegén meghagy, 0 fölött 1-ig (alapérték 0,9)
@@ -1645,7 +1661,7 @@ Top edge in mm from the top of the title block area	Felső szél mm-ben a szöve
 Top edge in the coordinates of the face it is parallel to, mm	Felső él annak a felületnek a koordinátáiban, amellyel párhuzamos, mm
 Top edge on the face in mm	Felső él a felületen, mm-ben
 Top edge on the mounting plate in mm	Felső él a szerelőlapon mm-ben
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	A szekrények össztömege kg-ban: saját alkatrészeik (test, falak, lábazat) és a beléjük szerelt készülékek, sínek, kábelcsatornák, gyűjtősínek és tartozékok; a tömeg nélküli alkatrészek és az alkatrész nélküli elemek 0 kg-mal számítanak és fel vannak sorolva
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	A szekrények össztömege kg-ban: saját alkatrészeik (test, falak, lábazat), a beléjük szerelt készülékek, sínek, kábelcsatornák, gyűjtősínek és tartozékok, a rézsíneik és a bennük lévő kábelek; a complete értéke false, ha valami hiányzik az összegből: tömeg nélküli alkatrészek, alkatrész nélküli elemek, tömeg vagy útvonal nélküli kábelek és egyes vezetékek, mind felsorolva vagy megszámolva
 Translated line	Lefordított sor
 Turn about the origin in degrees, counter-clockwise	Elforgatás az eredet körül fokban, az óramutató járásával ellentétesen
 Turn about the vertical in degrees, clockwise on the plan	Elforgatás a függőleges körül fokban, az alaprajzon az óramutató járásával megegyezően
@@ -1713,6 +1729,7 @@ Unknown preset: {}	Ismeretlen előbeállítás: {}
 Unknown program format {}	Ismeretlen programformátum: {}
 Unknown prompt: {}	Ismeretlen prompt: {}
 Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
+Unknown rule {}: none, smaller or bigger	Ismeretlen szabály: {}; none, smaller vagy bigger
 Unknown segment kind: {}	Ismeretlen szakasztípus: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Ismeretlen alak: {}: rect, round, slot, hexagon vagy octagon
@@ -1766,6 +1783,7 @@ Which line the position is on: top (first), middle or bottom (last)	Melyik sor v
 Who accepted it	Ki fogadta el
 Whole words only	Csak teljes szavak
 Width in mm	Szélesség mm-ben
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	A mart kivágás darabját a lemezben tartó hidak szélessége, mm; 0: nincs
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	A betűk szélessége a szokásos szélességükhöz képest, 0,1 … 10 (0,8: keskeny írás; alapértelmezett 1)
 Width of the path in mm (default 50)	Az út szélessége mm-ben (alapértelmezés: 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Az útvonal szélessége mm-ben, 500–2000 (alapérték 1000)
@@ -1797,6 +1815,7 @@ X of the point in mm from the left of the enclosure	A pont X koordinátája mm-b
 X position in mm	X pozíció mm-ben
 Y of the point in mm from the top of the enclosure	A pont Y koordinátája mm-ben a szekrény tetejétől
 Y position in mm (downwards)	Y pozíció mm-ben (lefelé)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}” nem sarok: két szám vesszővel, pl. 60,40
 along needs the side auto	az along az auto oldalt igényli
 any, wires, cables or tubes	any, wires, cables vagy tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) vagy document (&)
@@ -1823,6 +1842,7 @@ json (default), csv or xlsx (Excel, needs path)	json (alapértelmezett), csv vag
 keepout (default), power, control, signal or fluid	keepout (alapértelmezés), power, control, signal vagy fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal vagy other
 left, center, right, top, middle or bottom	left, center, right, top, middle vagy bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (egymás mellé e vég felé), fit (sínek, kábelcsatornák és gyűjtősínek mindkét végükön a legközelebbi csatornáig vagy a szélig), fit_left, fit_right, fit_top, fit_bottom (csak ezen a végen), length (egy hossz mindnek; a fit és a length válasza a refused, a változatlanul hagyottak azonosítói), rotate, rail vagy pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above vagy below a szimbólum saját tájolásában, vagy auto
 left, right, above or below on the page, or auto (default)	left, right, above vagy below a lapon, vagy auto (alapértelmezett)
 limit must be at least 1 and offset at least 0	A limit legalább 1, az offset legalább 0 legyen

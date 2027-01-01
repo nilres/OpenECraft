@@ -1041,7 +1041,7 @@ Emergency unit	Modulo di emergenza
 Enclosure system	Sistema di armadi
 Enclosure {} added	Armadio {} aggiunto
 Enclosure {} added in room {}	Armadio {} aggiunto nel locale {}
-Enclosure {} kg, mounted parts {} kg	Armadio {} kg, parti montate {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Armadio {} kg, parti montate {} kg, barre di rame {} kg, cavi {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Armadi (+CAB1), dispositivi (-M1) e luoghi macchina (+M1) sui nodi
 Enclosures and rooms	Armadi e locali
 Enclosures, devices to place and placed devices	Armadi, dispositivi da posizionare e posizionati
@@ -1156,6 +1156,7 @@ First row	Prima riga
 First rung	Primo piolo
 First value	Primo valore
 Fit all plastic covers	Monta tutte le coperture in plastica
+Fit in	Inserisci tra
 Fit into the drawing area	Adatta all'area di disegno
 Fit level	Adatta livello
 Fit page	Adatta pagina
@@ -1205,6 +1206,7 @@ Freeze page	Blocca pagina
 Freeze page: cross references and jumps from the navigators open their target in a second page	Blocca pagina: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Freeze route	Congela percorso
 From / to	Da / a
+From a drawing…	Da un disegno…
 From a region that contains it	Da una regione che lo contiene
 From a template file…	Da un file modello…
 From row to row; 0: free of shade in winter	Da fila a fila; 0: senza ombra in inverno
@@ -1552,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omettere i moduli dei campi FV nella vista 3D: si vedono binari, ganci da tetto, supporti, messa a terra e cablaggio
 Leave repeated values of the first column blank	Lascia vuoti i valori ripetuti della prima colonna
 Left / top edge	Bordo sinistro / superiore
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lasciati invariati ({}): manca lo spazio, una canalina li attraversa o qualcosa montato su di essi sarebbe oltre l'estremità
 Left button	Tasto sinistro
 Left edges	Bordi sinistri
 Left leaf	Anta sinistra
@@ -1565,6 +1568,7 @@ Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
 Length {}	Lunghezza {}
 Length {} mm	Lunghezza {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Allunga o accorcia le guide, le canaline e le sbarre selezionate fino alla canalina più vicina o al bordo a entrambe le estremità
 Let AI agents use the open project	Consenti agli agenti IA di usare il progetto aperto
 Let go	Rilascia
 Lets 10 ms of the simulation pass while it is paused	Lascia passare 10 ms della simulazione mentre è in pausa
@@ -1795,6 +1799,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatori
 Nested in {}	Annidato in {}
 Neutral exchange file…	File di scambio neutro…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Mai contati: materiale di fissaggio, distanziali delle guide, supporti per sbarre, tubi flessibili e tubi
 New barrier	Nuova barriera
 New block	Nuovo blocco
 New building	Nuovo edificio
@@ -1959,6 +1964,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Non modificato: {}
 Not changed: {}. Your version is kept in the Project server pane.	Non modificato: {}. La tua versione resta nel pannello Server di progetto.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Non ancora collegato: nessun apparecchio, nessun cavo. Scegliere il dispositivo di protezione del suo circuito.
+Not counted, cables without a weight or a route: {}	Non contati, cavi senza peso o senza percorso: {}
+Not counted, single wires: {} ({} m routed)	Non contati, fili singoli: {} ({} m tracciati)
 Not declared	Non dichiarata
 Not every setting of the settings files of this computer could be read	Non è stato possibile leggere tutte le impostazioni dei file di impostazioni di questo computer
 Not found: {}	Non trovato: {}
@@ -1981,6 +1988,7 @@ Not working	Non in funzione
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Non è possibile scrivere nulla nella cartella del progetto: le modifiche sono solo nella memoria di questo programma. Lasciarlo aperto e liberare spazio sull'unità, consentire la scrittura nella cartella o ripristinare la connessione: il programma riprova da solo. Oppure salvare il progetto in un altro posto con Salva con nome; se per questo un disegno non può essere letto, lasciare aperto il programma finché la cartella non torna disponibile.
 Nothing exchanged yet.	Ancora nessuno scambio.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Non è ancora cambiato nulla. Aziona un dispositivo, oppure fai Alt+clic su un conduttore o un simbolo della pagina per seguirne la tensione o la corrente.
+Nothing has the code {}	Nessun elemento ha il codice {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nulla nel progetto fa riferimento a questi elementi, ma si usano a mano o sostituiscono un elemento integrato.
 Nothing is measured here	Qui non viene misurato nulla
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nulla viene selezionato o preso automaticamente finché la cronologia del progetto non è di nuovo leggibile per intero: {}
@@ -2022,6 +2030,7 @@ One category a line, shown first in this order	Una categoria per riga, mostrate 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Un solo contatore per lettere identificative diverse (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Un formato per riga: gli oggetti uguali in tutti condividono una riga
 One leaf	Un'anta
+One length for the rails, ducts and busbars selected	Una sola lunghezza per le guide, le canaline e le sbarre selezionate
 One level down	Un livello più in basso
 One level up	Un livello più in alto
 One row per label	Una riga per etichetta
@@ -2160,6 +2169,7 @@ PV array {} lies outside the protection of the air-termination system	Il campo F
 PV array {} of building {}: {} modules	Campo FV {} dell'edificio {}: {} moduli
 PV array {} of building {}: {} modules, {} kWp	Campo FV {} dell'edificio {}: {} moduli, {} kWp
 PV arrays	Campi fotovoltaici
+Pack	Accosta
 Page back to main window	Pagina nella finestra principale
 Page beside the 3D view	Pagina accanto alla vista 3D
 Page conditions	Condizioni di pagina
@@ -2611,7 +2621,6 @@ Right edges	Bordi destri
 Right neighbour	Vicino a destra
 Right or bottom end	Estremità destra o inferiore
 Right-click the route to add a control point, then drag it	Fare clic con il tasto destro sul percorso per aggiungere un punto di passaggio, poi trascinarlo
-Rights	Diritti
 Risers	Alzate
 Rod holder	Supporto per asta
 Roof pitch	Pendenza del tetto
@@ -2728,6 +2737,7 @@ Saving to the project server…	Salvataggio sul server di progetto…
 Scale 1 :	Scala 1 :
 Scale and round to 0.1 mm	Scala e arrotonda a 0,1 mm
 Scale to keep the printed height	Scala per mantenere l'altezza stampata
+Scan or type a code	Scansionare o digitare un codice
 Schematic crosshair	Mirino dello schema elettrico
 Scheme	Schema
 Scheme name	Nome dello schema
@@ -2798,6 +2808,8 @@ Selection ({})	Selezione ({})
 Selection: {}	Selezione: {}
 Selective up to (kA)	Selettivo fino a (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selettività e protezione di back-up di coppie di dispositivi come testate dal produttore, per codice articolo. Sostituiscono la stima ricavata dalle curve tempo-corrente.
+Selects the item with this device tag or part number	Seleziona l'elemento con questa sigla o questo codice articolo
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Seleziona il conduttore con questo numero, punto di connessione o dispositivo, o con questo ID delle liste per macchine per cavi
 Semicircle	Semicerchio
 Semicolon	Punto e virgola
 Send	Invia
@@ -3146,6 +3158,7 @@ The browser keeps no settings file: the environment keeps the program default.	I
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
 The browser's file system cannot be used	Il file system del browser non può essere utilizzato
 The cable whose shield this symbol connects	Il cavo il cui schermo è collegato da questo simbolo
+The cables are still being routed: their weight may change	I cavi sono ancora in fase di tracciamento: il loro peso può cambiare
 The change request is gone	La richiesta di modifica non esiste più
 The changes are written in English.	Le modifiche sono scritte in inglese.
 The check failed: {}	Il controllo non è riuscito: {}
@@ -3165,6 +3178,7 @@ The copy is created from the state saved on the project server. Changes other us
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	La copia dell'ultima sessione può contenere modifiche che mancano nella cartella riparata: resta aperta e il progetto riparato si apre in una finestra propria.
 The crossed wires get free cores of the cable in order	I conduttori attraversati ricevono in ordine le anime libere del cavo
 The current page belongs to option {}.	La pagina corrente appartiene all'opzione {}.
+The cutout has the outline of the drawing	L'apertura ha il contorno del disegno
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	Il punto più buio sui bordi della fascia larga la metà del percorso: la metà di ciò che richiede l'asse
 The day, the time and the sky the daylight at a moment is shown at, and where the sun stands then	Il giorno, l'ora e il cielo a cui viene mostrata la luce diurna in un momento, e dove si trova allora il sole
 The daylight factor half of the working plane has to reach under an overcast sky; 0: that of the use	Il fattore di luce diurna che metà del piano di lavoro deve raggiungere con cielo coperto; 0: quello dell'uso
@@ -3220,6 +3234,7 @@ The items are written into this folder for everyone who uses it. Undo does not t
 The items selected on the page go along with the request	Gli elementi selezionati nella pagina accompagnano la richiesta
 The key {} cannot be written in a format.	La chiave {} non può essere scritta in un formato.
 The labeling scheme comes from the standard {}: copy it to change it	Lo schema di marcatura viene dalla norma {}: copialo per modificarlo
+The largest closed outline of a DXF or DWG drawing becomes the cutout	Il maggiore contorno chiuso di un disegno DXF o DWG diventa l'apertura
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
 The level whose rooms the lighting view shows, or all levels beside each other	Il livello i cui locali sono mostrati nella vista illuminazione, oppure tutti i livelli affiancati
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
@@ -3994,6 +4009,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elementi eliminati
 {} items selected	{} elementi selezionati
 {} items, {} %	{} elementi, {} %
+{} kg, incomplete	{} kg, incompleto
 {} library items removed	{} elementi di libreria rimossi
 {} library items sent	{} elementi di libreria inviati
 {} links created, {} function texts copied	{} collegamenti creati, {} testi funzione copiati
@@ -4139,6 +4155,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} a est, {} a nord, {}° da nord
 {}: {} holes, {} cutouts	{}: {} fori, {} aperture
 {}: {} is on	{}: {} è attivo
+{}: {} of {}, Enter for the next one	{}: {} di {}, Invio per il successivo
 {}: {} slots, ports {}	{}: {} slot, porte {}
 {}: {} terminals renumbered	{}: {} morsetti rinumerati
 {}: {} wires, {} m wire in total	{}: {} conduttori, {} m di conduttore in totale

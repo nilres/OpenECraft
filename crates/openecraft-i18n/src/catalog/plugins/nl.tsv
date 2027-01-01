@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Voegt een profiel toe, vervangt of verwijdert het: een connector met de kolomnamen die het andere systeem gebruikt
 After it instead of before	Erna in plaats van ervoor
 Air-termination rod: its name	Opvangstaaf: de naam
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Lijnt elementen uit, verdeelt ze gelijkmatig, plaatst apparaten op een rij op een rail of kopieert elementen in een patroon
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Lijnt elementen uit, verdeelt ze gelijkmatig, schuift ze aaneen, past rails en kabelgoten tussen goten in, plaatst apparaten op een rij op een rail of kopieert elementen in een patroon
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Lijnt symbolen, teksten en grafiek uit op een gemeenschappelijke rand of middenlijn; aangesloten draadeinden volgen mee
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alle punten van de hartlijn in de plattegrond van het gebouw (x, z in mm), van het begin tot de uitgang
 Allow renaming onto an identifier in use: both become one	Hernoemen naar een gebruikte aanduiding toestaan: beide worden één
@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Ook 
 Altitude of the site in m	Hoogte van de opstellingsplaats in m
 Ambient temperature of the conductors in °C	Omgevingstemperatuur van de geleiders in °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Een object zonder eigen waarde krijgt de waarde van het binnenste gebied dat het bevat en er een heeft
+An outline is the shape and the size of the cutout	Een contour is de vorm en de grootte van de uitsparing
 An outline needs {} points at least	Een contour heeft minimaal {} punten nodig
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Verankering langs de as: free, start:<mm>, center:<mm>, end:<mm> of stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Hoek in graden, tegen de klok in
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Aanduiding van de ader
 Corner points in metres	Hoekpunten in meter
 Corner points on the mounting plate in mm	Hoekpunten op de montageplaat in mm
 Corner radius of a rectangular cutout in mm	Hoekradius van een rechthoekige uitsparing in mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Hoeken van een vrije uitsparing in mm vanaf een willekeurig punt, x naar rechts en y naar beneden, bijv. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Hoeken van de omtrek in mm, minstens 3, bijv. 0,0 100,0 100,80
 Correction of the time estimate	Correctie van de tijdschatting
 Cost of free air against ducts and routing paths	Kosten van vrij in de lucht ten opzichte van goten en routeringspaden
@@ -335,6 +337,7 @@ Diameter of a hole at both ends (0: none)	Diameter van een boring aan beide eind
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diameter van een ronde uitsparing, sleutelwijdte van een zeshoek of achthoek, in mm
 Diameter of the conductors, mm (default 8)	Diameter van de geleiders, mm (standaard 8)
 Diameter of the rod, mm (default 16)	Diameter van de staaf, mm (standaard 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diameters die met een boor of ronde stempel van een andere maat worden gemaakt, bijv. 4.1 T4; 22 T116; leeg: geen
 Dimension id	Id van de maat
 Direction of the stem: left, right, up or down (default: from the wires there)	Richting van de steel: left, right, up of down (standaard: volgens de draden daar)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Kijkrichting in graden, rechtsom op de plattegrond: 0 kijkt langs x
@@ -425,6 +428,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Zoekt tekst in het hele project: pagina's, apparaataanduidingen, functieteksten, vrije teksten, draadnummers, klemmen, kabels, artikelen, beschrijvingen en de waarden van gedefinieerde eigenschappen
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Zoekt het kleinste regelmatige veld van armaturen van een artikel op het plafond van een ruimte dat de gevraagde verlichtingssterkte haalt, door velden van rijen en kolommen te berekenen: het aantal armaturen, de kolommen, de rijen en hun afstand (mm), de plaatsen in de plattegrond van de ruimte (x, z in mm) en wat de ruimte ermee krijgt: de onderhoudsverlichtingssterkte gemiddeld en in het donkerste punt (lx), de gelijkmatigheid, of verlichtingssterkte en gelijkmatigheid worden gehaald, het aandeel van de lichtstroom dat op het werkvlak komt en het vermogen (W, W/m²). Armaturen aan de wanden blijven en tellen mee. Wijzigt niets
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Zoekt de kleinste standaardmaat van een behuizingssysteem die plaats biedt aan de lay-out en past deze toe
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Vindt waar een code op een label of lijst van de werkplaats voor staat: gelegde draden op nummer, aansluitpunt, apparaat of ID van de lijsten voor draadmachines, en elementen van de kast op apparaatcodering of artikelnummer
 Fingerprint of the message as shown by check	Vingerafdruk van de melding zoals weergegeven door check
 First address of the subnet, e.g. 192.168.0.0	Eerste adres van het subnet, bijv. 192.168.0.0
 First byte of the inputs (and outputs)	Eerste byte van de ingangen (en uitgangen)
@@ -471,7 +475,7 @@ Further device tags of the loop, separated by commas or blanks	Verdere apparaata
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
 Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
-Gap between the devices on the rail in mm	Tussenruimte tussen de apparaten op de rail in mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Tussenruimte in mm tussen de apparaten op de rail of de aaneengeschoven elementen, of vóór de goot of rand waarop een element wordt ingepast
 General always comes last: {}	General komt altijd als laatste: {}
 Generates a report as table	Genereert een rapport als tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genereert een eenlijnschema van de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina na een pagina
@@ -484,8 +488,10 @@ Give a macro or the name of one the project has	Geef een macro of de naam van ee
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
 Give either view or definition	Geef view of definition op, niet beide
 Give only one of {}	Geef slechts een van {} op
+Give the corners of the outline or a drawing, not both	Geef de hoeken van de contour of een tekening op, niet beide
 Give the latitude and the longitude together	Geef de breedtegraad en de lengtegraad samen op
 Give the latitude and the longitude: the reference point of the plot has none	Geef de breedtegraad en de lengtegraad op: het referentiepunt van het perceel heeft er geen
+Give the length	Geef de lengte op
 Give the month and the day together	Geef de maand en de dag samen op
 Give the name and the text of the file, or remove	Geef de naam en de tekst van het bestand op, of verwijder
 Give the segments or the scheme of a plugin, not both	Geef de segmenten of het schema van een plugin op, niet beide
@@ -528,6 +534,7 @@ Highest ambient temperature in °C	Hoogste omgevingstemperatuur in °C
 Highest device above the floor (0: not checked)	Hoogste apparaat boven de vloer (0: niet gecontroleerd)
 Highest inside temperature in °C	Hoogste binnentemperatuur in °C
 Highest three-phase short-circuit current at the supply in kA	Hoogste driefasige kortsluitstroom bij de voeding in kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Gaten zonder gereedschap van hun maat: none (gefreesd, genibbeld of handwerk), smaller of bigger (de eerstvolgende kleinere of grotere boor of stempel; niet voor schroefdraad)
 Horizontal alignment: left, center or right	Horizontale uitlijning: left, center of right
 Horizontal pitch of the pattern in mm	Horizontale steek van het patroon in mm
 Hose colour	Slangkleur
@@ -643,6 +650,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Taal waarin de projectteksten zijn geschreven, bijv. en
 Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
 Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
+Largest difference of the next tool from the hole, mm	Grootste verschil tussen het volgende gereedschap en het gat, mm
 Latitude in degrees, north positive; give it with the longitude	Breedtegraad in graden, noord positief; geef die samen met de lengtegraad op
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Breedtegraad van het jaar zonder bestand in graden, noord positief; zonder: die van het perceel (met de lengtegraad)
 Layer name	Laagnaam
@@ -667,8 +675,12 @@ Left side bayed (no side panel)	Linkerzijde gekoppeld (geen zijwand)
 Length added at each cable end in metres	Toeslag per kabeleinde in meter
 Length added to each cable end in mm	Lengte die aan elk kabeleinde wordt toegevoegd, in mm
 Length from the node to the device in metres	Lengte van het knooppunt tot het apparaat in meter
+Length from which an edge of a cutout gets one holding tab, mm	Lengte vanaf waar een rand van een uitsparing één bevestigingsbrug krijgt, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Lengte vanaf waar een rand van een uitsparing drie bevestigingsbruggen krijgt, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Lengte vanaf waar een rand van een uitsparing twee bevestigingsbruggen krijgt, mm
 Length in metres	Lengte in meter
 Length in metres (default from the node positions)	Lengte in meter (standaard uit de knooppuntposities)
+Length in mm (action length)	Lengte in mm (actie length)
 Length inside an enclosure per end in metres	Lengte in de behuizing per einde in meter
 Length of a shield pigtail in mm	Lengte van een afschermingspigtail in mm
 Letter-code class (list_letter_codes), e.g. relay	Lettercodeklasse (list_letter_codes), bijv. relay
@@ -1178,7 +1190,7 @@ Product (-) the region gives; empty = inherited	Product (-) dat het gebied geeft
 Product filter (-)	Filter product (-)
 Production status	Productiestatus
 Profile name, e.g. SAP	Profielnaam, bijv. SAP
-Program format: iso, heidenhain, punch or csv	Programma-indeling: iso, heidenhain, punch of csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programma-indeling: iso, heidenhain, punch, csv of template (zoals het sjabloon van de machine zegt)
 Programs	Programma's
 Progress (%)	Voortgang (%)
 Project checks	Projectcontroles
@@ -1364,7 +1376,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stelt in of een kabel die een kast verlaat en geen vrije wartel vindt, er een van zijn maat krijgt: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast (standaard aan)
 Settings levels	Instellingenniveaus
 Settings of the project resolved through the program default, company, workstation, user and project levels	Instellingen van het project, bepaald via de niveaus programmastandaard, bedrijf, werkplek, gebruiker en project
-Shape of a cutout: rect, round, slot, hexagon or octagon	Vorm van een uitsparing: rect, round, slot, hexagon of octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Vorm van een uitsparing: rect, round, slot, hexagon of octagon (een vrije via outline of dxf)
 Share of the capacity kept free in percent	Deel van de capaciteit dat vrij blijft, in procent
 Share of the opening that frame and bars take, 0 to less than 1	Aandeel van de opening dat kozijn en roedes innemen, 0 tot minder dan 1
 Share of the wire's length from its start, 0 to 1	Aandeel van de draadlengte vanaf het begin, 0 tot 1
@@ -1513,6 +1525,7 @@ Text height in mm (default 3.5)	Teksthoogte in mm (standaard 3.5)
 Text in id, name or order number	Tekst in id, naam of bestelnummer
 Text in the key or name	Tekst in de sleutel of naam
 Text in the line or a translation	Tekst in de regel of een vertaling
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Tekst van een DXF-tekening waarvan de grootste gesloten contour de uitsparing is (lijnen, bogen, polylijnen en cirkels, in de eenheid van de tekening)
 Text of the file	Tekst van het bestand
 Text to find; empty: fill	Te zoeken tekst; leeg: vullen
 Text when everything is released, e.g. AS BUILT	Tekst als alles is vrijgegeven, bijv. ZOALS GEBOUWD
@@ -1555,6 +1568,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	De soort van het element, bijv. part, symbol of title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Het markeringsschema {} is gekozen voor de export van de markering: na deze wijziging zou geen norm van het project het hebben
 The length must not be negative	De lengte mag niet negatief zijn
+The lengths for one, two and three holding tabs must not fall	De lengtes voor één, twee en drie bevestigingsbruggen mogen niet kleiner worden
 The library items of the project with their IDs and content hashes	De bibliotheekitems van het project met hun ID's en inhoudshashes
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
@@ -1579,6 +1593,7 @@ The point is the active one of its safety channel pair	Het punt is het actieve v
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	De punten van zijn hartlijn in de plattegrond van de ruimte (x, z in mm), van het begin tot de uitgang; zonder: van het midden van de ruimte tot zijn deur
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Het sjabloon van de programma-indeling: instellingen, daarna secties met regels zoals [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] en [footer] met plaatsaanduidingen tussen accolades; leeg: de ISO-indeling als begin
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	De projectmap (of haar manifest) of bibliotheekmap waarnaar wordt verzonden; standaard: de hoofdbibliotheek van het project (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Het project heeft geen controleschema {}, en het kan niet als bestand worden gelezen: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
@@ -1595,6 +1610,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	Het rapport {} heeft geen kolom met apparaataanduidingen
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
 The rung numbers start with the page name (page 20: 2001)	De rungnummers beginnen met de paginanaam (pagina 20: 2001)
+The scanned or typed code	De gescande of getypte code
 The scheme names columns the report does not have: {}	Het schema noemt kolommen die het rapport niet heeft: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	De segmenten in hun volgorde: objecten met een sleutel key (een segment points wordt vergeleken met de aansluitpunten van het item), een getoonde naam name (standaard: die van het meegeleverde segment met de sleutel) en de stap step van nieuwe nummers (standaard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Het aandeel van het daglicht dat vuil op het glas van de ramen overlaat, boven 0 tot 1 (standaard 0,9)
@@ -1646,7 +1662,7 @@ Top edge in mm from the top of the title block area	Bovenrand in mm vanaf de bov
 Top edge in the coordinates of the face it is parallel to, mm	Bovenrand in de coördinaten van het vlak waaraan het evenwijdig is, mm
 Top edge on the face in mm	Bovenrand op het vlak in mm
 Top edge on the mounting plate in mm	Bovenrand op de montageplaat in mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Totaal gewicht van de behuizingen in kg: hun eigen onderdelen (kast, wanden, sokkel) en de daarin ingebouwde apparaten, rails, kabelgoten, stroomrails en accessoires; onderdelen zonder gewicht en elementen zonder onderdeel tellen als 0 kg en worden vermeld
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Totaal gewicht van de behuizingen in kg: hun eigen onderdelen (kast, wanden, sokkel), de daarin ingebouwde apparaten, rails, kabelgoten, stroomrails en accessoires, hun koperrails en de kabels erin; complete is false als er iets in het totaal ontbreekt: onderdelen zonder gewicht, elementen zonder onderdeel, kabels zonder gewicht of zonder route en losse draden, allemaal vermeld of geteld
 Translated line	Vertaalde regel
 Turn about the origin in degrees, counter-clockwise	Draaiing om de oorsprong in graden, tegen de klok in
 Turn about the vertical in degrees, clockwise on the plan	Draaiing om de verticaal in graden, rechtsom op de plattegrond
@@ -1714,6 +1730,7 @@ Unknown preset: {}	Onbekende voorinstelling: {}
 Unknown program format {}	Onbekende programma-indeling {}
 Unknown prompt: {}	Onbekende prompt: {}
 Unknown report scheme: {}	Onbekend rapportschema: {}
+Unknown rule {}: none, smaller or bigger	Onbekende regel {}: none, smaller of bigger
 Unknown segment kind: {}	Onbekende segmentsoort: {}
 Unknown separator: {}	Onbekend scheidingsteken: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Onbekende vorm {}: rect, round, slot, hexagon of octagon
@@ -1767,6 +1784,7 @@ Which line the position is on: top (first), middle or bottom (last)	Op welke reg
 Who accepted it	Wie de melding heeft geaccepteerd
 Whole words only	Alleen hele woorden
 Width in mm	Breedte in mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Breedte van de bevestigingsbruggen die het stuk van een gefreesde uitsparing in de plaat houden, mm; 0: geen
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Breedte van de letters ten opzichte van hun gewone breedte, 0,1 … 10 (0,8: smalle letters; standaard 1)
 Width of the path in mm (default 50)	Breedte van het pad in mm (standaard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Breedte van de route in mm, 500 tot 2000 (standaard 1000)
@@ -1798,6 +1816,7 @@ X of the point in mm from the left of the enclosure	X van het punt in mm vanaf l
 X position in mm	X-positie in mm
 Y of the point in mm from the top of the enclosure	Y van het punt in mm vanaf boven in de behuizing
 Y position in mm (downwards)	Y-positie in mm (naar beneden)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" is geen hoek: twee getallen met een komma, bijv. 60,40
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) of document (&)
@@ -1824,6 +1843,7 @@ json (default), csv or xlsx (Excel, needs path)	json (standaard), csv of xlsx (E
 keepout (default), power, control, signal or fluid	keepout (standaard), power, control, signal of fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal of other
 left, center, right, top, middle or bottom	left, center, right, top, middle of bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (naast elkaar naar dat uiteinde toe), fit (rails, kabelgoten en stroomrails aan beide uiteinden tot de dichtstbijzijnde goot of de rand), fit_left, fit_right, fit_top, fit_bottom (alleen aan dat uiteinde), length (één lengte voor alle; fit en length antwoorden met refused, de id's van de ongewijzigde), rotate, rail of pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above of below in de eigen oriëntatie van het symbool, of auto
 left, right, above or below on the page, or auto (default)	left, right, above of below op de pagina, of auto (standaard)
 limit must be at least 1 and offset at least 0	limit moet minstens 1 zijn en offset minstens 0

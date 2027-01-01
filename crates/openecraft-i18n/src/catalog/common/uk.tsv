@@ -266,6 +266,7 @@ Face	Грань
 Failed	Збій
 Fastening	Кріплення
 Favorites	Вибране
+Ferrule	Наконечник
 Field	Поле
 Field cables	Польові кабелі
 Field wiring	Польовий монтаж
@@ -436,7 +437,9 @@ Main	Головн.
 Main earthing busbar (device) it is connected to; empty: none	Головна заземлювальна шина (пристрій), до якої він під'єднаний; порожньо: немає
 Main earthing terminal	Головна заземлювальна шина
 Main equipotential bonding (Ω)	Основне зрівнювання потенціалів (Ом)
+Main function	Головна функція
 Maintenance factor	Коефіцієнт обслуговування
+Manual	Посібник
 Manufacturer	Виробник
 Manufacturers	Виробники
 Manufacturing	Виготовлення
@@ -792,6 +795,7 @@ Revision {}	Ревізія {}
 Rework	Доопрацювання
 Right	Праворуч
 Right side	Права сторона
+Rights	Права
 Role	Роль
 Roles	Ролі
 Roof	Дах
@@ -875,6 +879,7 @@ Stairs	Сходи
 Stand-offs	Дистанційні стійки
 Standard	Стандарт
 Standards	Стандарти
+Star source	Джерело зірки
 Start	Пуск
 Started	Розпочато
 State	Стан
@@ -960,6 +965,7 @@ The sign-in was cancelled	Вхід скасовано
 The symbol is placed in the project	Символ використовується в проєкті
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
+There is no room for the items side by side	Немає місця, щоб розмістити елементи поруч
 Thermal	Тепловий режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою

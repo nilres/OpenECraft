@@ -155,6 +155,43 @@ pub struct Strategy {
     pub nibble_overlap: f32,
     /// Improves the path between the hits of a tool (2-opt) after the nearest neighbour.
     pub optimize: bool,
+    /// The tool of a hole that has none of its size; a tapped hole keeps its tap drill.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub next_tool: NextTool,
+    /// Largest difference of the next tool from the diameter of the hole, mm.
+    #[serde(skip_serializing_if = "is_next_limit")]
+    pub next_limit: f32,
+    /// Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub tab_width: f32,
+    /// Lengths from which an edge of a cutout gets one, two and three tabs, mm.
+    #[serde(skip_serializing_if = "is_tabs_from")]
+    pub tabs_from: [f32; 3],
+}
+
+/// Which tool makes a hole that has none of its size.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NextTool {
+    /// None: it is milled or nibbled, or left to the hand.
+    #[default]
+    None,
+    Smaller,
+    Bigger,
+}
+
+/// The largest difference of the next tool in a new project, mm.
+const NEXT_LIMIT: f32 = 0.5;
+
+fn is_next_limit(v: &f32) -> bool {
+    *v == NEXT_LIMIT
+}
+
+/// The edge lengths for one, two and three tabs in a new project, mm.
+const TABS_FROM: [f32; 3] = [100.0, 250.0, 500.0];
+
+fn is_tabs_from(v: &[f32; 3]) -> bool {
+    *v == TABS_FROM
 }
 
 /// How the holes and cutouts of a sheet are written as DXF and DWG (`crate::production::nc_dxf`).
@@ -259,6 +296,8 @@ pub struct Program {
     /// Time factor of the machine in the estimate.
     pub factor: f32,
     pub problems: Vec<String>,
+    /// Holes made with a tool of another size.
+    pub other_size: Vec<String>,
     pub content: String,
 }
 
@@ -272,6 +311,8 @@ pub struct Operation {
     /// Face coordinates (origin top left, y down).
     pub pos: P,
     pub kind: OpKind,
+    /// Where the tool is lifted over a holding tab: from and to along its path, mm, in order.
+    pub tabs: Vec<[f32; 2]>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -299,13 +340,15 @@ pub enum ToolKind {
     PunchRect,
 }
 
-/// A move of a tool along a contour, counter-clockwise seen from the front.
+/// A move of a tool along a contour, which it follows counter-clockwise seen from the front.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ContourMove {
     /// Where it ends (face coordinates).
     pub to: P,
     /// The centre of an arc; none: straight.
     pub centre: Option<P>,
+    /// The arc runs clockwise: round a corner that points into the opening.
+    pub clockwise: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -366,6 +409,12 @@ pub struct Machine {
     /// Thickest sheet or bar in mm.
     pub max_thickness: f32,
     pub tools: Vec<Tool>,
+    /// Diameters made with a tool of another size.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub exceptions: Vec<Exception>,
+    /// How [`Dialect::Template`] writes a program (`crate::manufacturing::template`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub template: String,
     /// Rapid traverse, mm/min.
     pub rapid: f32,
     /// Milling feed, mm/min.
@@ -376,6 +425,15 @@ pub struct Machine {
     pub tool_change: f32,
     /// Correction of the time estimate, calibrated from the production feedback.
     pub time_factor: f32,
+}
+
+/// A diameter of round holes and cutouts a machine makes with this tool.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Exception {
+    pub diameter: f32,
+    /// Number of the drill or round punch.
+    pub tool: u32,
 }
 
 /// Program format of the machine's controller.
@@ -391,6 +449,8 @@ pub enum Dialect {
     Punch,
     /// Neutral operation list (CSV), also for busbar machines.
     Csv,
+    /// As the machine describes it itself ([`Machine::template`]).
+    Template,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -427,6 +487,8 @@ impl Default for Machine {
             area: (2000.0, 1500.0),
             max_thickness: 4.0,
             tools: Vec::new(),
+            exceptions: Vec::new(),
+            template: String::new(),
             rapid: 20000.0,
             feed: 600.0,
             hit_time: 2.0,
@@ -477,7 +539,7 @@ impl NcDxf {
 
 impl Default for Strategy {
     fn default() -> Self {
-        Strategy { cutouts: Method::Auto, tap: true, drill_max: 13.0, tolerance: 0.1, nibble_overlap: 0.2, optimize: true }
+        Strategy { cutouts: Method::Auto, tap: true, drill_max: 13.0, tolerance: 0.1, nibble_overlap: 0.2, optimize: true, next_tool: NextTool::None, next_limit: NEXT_LIMIT, tab_width: 0.0, tabs_from: TABS_FROM }
     }
 }
 
@@ -589,7 +651,7 @@ impl ToolKind {
 }
 
 impl Dialect {
-    pub const ALL: [Dialect; 4] = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv];
+    pub const ALL: [Dialect; 5] = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv, Dialect::Template];
 
     pub fn key(self) -> &'static str {
         match self {
@@ -597,6 +659,7 @@ impl Dialect {
             Dialect::Heidenhain => "heidenhain",
             Dialect::Punch => "punch",
             Dialect::Csv => "csv",
+            Dialect::Template => "template",
         }
     }
 
@@ -604,10 +667,10 @@ impl Dialect {
         Dialect::ALL.into_iter().find(|d| d.key() == s.trim())
     }
 
-    /// File extension of the programs.
+    /// File extension of the programs; a template may name its own.
     pub fn extension(self) -> &'static str {
         match self {
-            Dialect::Iso => "nc",
+            Dialect::Iso | Dialect::Template => "nc",
             Dialect::Heidenhain => "h",
             Dialect::Punch => "pun",
             Dialect::Csv => "csv",
@@ -631,6 +694,15 @@ impl MachineKind {
             MachineKind::Machining => "machining",
             MachineKind::Punching => "punching",
             MachineKind::Busbar => "busbar",
+        }
+    }
+
+    /// The tool that makes a round hole of a sheet in one stroke; none: the machine makes no sheets.
+    pub fn hole_tool(self) -> Option<ToolKind> {
+        match self {
+            MachineKind::Machining => Some(ToolKind::Drill),
+            MachineKind::Punching => Some(ToolKind::PunchRound),
+            MachineKind::Busbar => None,
         }
     }
 
@@ -691,5 +763,19 @@ impl ThreadCircle {
 
     pub fn from_key(s: &str) -> Option<ThreadCircle> {
         ThreadCircle::ALL.into_iter().find(|t| t.key() == s.trim())
+    }
+}
+
+impl NextTool {
+    pub fn key(self) -> &'static str {
+        match self {
+            NextTool::None => "none",
+            NextTool::Smaller => "smaller",
+            NextTool::Bigger => "bigger",
+        }
+    }
+
+    pub fn from_key(s: &str) -> Option<NextTool> {
+        [NextTool::None, NextTool::Smaller, NextTool::Bigger].into_iter().find(|n| n.key() == s.trim())
     }
 }
