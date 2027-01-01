@@ -439,6 +439,7 @@ First byte of the inputs (and outputs)	Eerste byte van de ingangen (en uitgangen
 First byte of the outputs if it differs; -1 removes it	Eerste byte van de uitgangen als die afwijkt; -1 verwijdert deze
 First counter value (default 1)	Eerste tellerwaarde (standaard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Geef eerst de apparaten waarvan de letters niet bij de lettercodes van het project passen de code van hun klasse (-K3 naar -QA3, met al hun functies)
+First number (default 1)	Eerste nummer (standaard 1)
 First page number (default 1)	Eerste paginanummer (standaard 1)
 First row with the column names	Eerste rij met de kolomnamen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Brengt de kunststof afdekkingen van alle velden van het veldraster van een behuizing, of van elke behuizing, aan of neemt ze allemaal af

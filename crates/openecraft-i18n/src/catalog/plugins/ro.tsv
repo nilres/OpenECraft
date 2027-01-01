@@ -438,6 +438,7 @@ First byte of the inputs (and outputs)	Primul octet al intrărilor (și ieșiril
 First byte of the outputs if it differs; -1 removes it	Primul octet al ieșirilor, dacă diferă; -1 îl elimină
 First counter value (default 1)	Prima valoare a contorului (implicit 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dă mai întâi dispozitivelor ale căror litere nu se potrivesc cu codurile de litere ale proiectului codul clasei lor (-K3 în -QA3, cu toate funcțiile lor)
+First number (default 1)	Primul număr (implicit 1)
 First page number (default 1)	Numărul primei pagini (implicit 1)
 First row with the column names	Primul rând cu numele coloanelor
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Montează capacele din plastic ale tuturor câmpurilor grilei unei carcase, sau ale fiecărei carcase, sau le scoate pe toate

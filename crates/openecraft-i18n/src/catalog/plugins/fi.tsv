@@ -799,6 +799,7 @@ First byte of the outputs; -1 removes it	Lähtöjen ensimmäinen tavu; -1 poista
 First counter value (default 1)	Laskurin ensimmäinen arvo (oletus 1)
 First device number (default 1); numbers other devices of the line have are skipped	Ensimmäinen laitenumero (oletus 1); linjan muilla laitteilla olevat numerot ohitetaan
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Anna ensin laitteille, joiden kirjaimet eivät sovi projektin kirjaintunnuksiin, niiden luokan tunnus (-K3:sta -QA3, kaikkine toimintoineen)
+First number (default 1)	Ensimmäinen numero (oletus 1)
 First page number (default 1)	Ensimmäinen sivunumero (oletus 1)
 First port as station:port or device:port, e.g. PLC1:X1 P2	Ensimmäinen portti muodossa asema:portti tai laite:portti, esim. PLC1:X1 P2
 First row with the column names	Ensimmäinen rivi sarakkeiden nimillä
