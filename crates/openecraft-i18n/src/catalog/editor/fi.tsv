@@ -3075,6 +3075,7 @@ Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa järjestelmän tunnistetietojen säilö. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot
 Options with new names: {}	Uudelleennimetyt vaihtoehdot: {}
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Tai johtimet ja poikkipinta: 4x1.5, 4G1.5 (suojajohtimen kanssa), 2x2x0.5 (parit)
 Orbit direction	Kiertosuunta
 Orbit the 3D view	Kierrä 3D-näkymää
 Order	Järjestys

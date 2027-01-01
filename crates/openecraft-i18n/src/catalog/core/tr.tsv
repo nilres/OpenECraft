@@ -3092,6 +3092,7 @@ yellow	sarı
 {}: PV arrays {} and {} lie over each other	{}: PV dizileri {} ve {} üst üste biniyor
 {}: \"{}\" is not one of {}	{}: \"{}\", {} değerlerinden biri değil
 {}: a TT system needs a residual current device	{}: TT sistemi bir kaçak akım koruma cihazı gerektirir
+{}: a cable has 1 to {} cores	{}: bir kabloda 1 ile {} arası damar bulunur
 {}: a layer name has at most {} characters	{}: katman adı en çok {} karakterdir
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: katman adında yalnızca A ile Z arası harfler, rakamlar ve _ - $ . karakterleri bulunur
 {}: a shield is drawn, but the cable is set to have none	{}: bir ekran çizilmiş, ancak kablo ekransız olarak ayarlı
@@ -3116,6 +3117,7 @@ yellow	sarı
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: bu adın bir yorumu veya satırı bitirebilecek karakterleri programda _ olarak yazılır
 {}: column {} holds a formula without a value: {}	{}: {} sütununda değeri olmayan bir formül var: {}
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
+{}: conductors of different cross-sections are entered as a list of cores	{}: farklı kesitli iletkenler damar listesi olarak girilir
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: sembolün {} bağlantı noktaları kablolu; yalnızca kablosuz bir çizim çift çapraz referans olabilir
 {}: connection points {} used by {} functions (pages {})	{}: {} bağlantı noktaları {} fonksiyon tarafından kullanılıyor (sayfalar {})
 {}: core {} is not a core of the cable ({})	{}: {} damarı kablonun bir damarı değil ({})
@@ -3163,6 +3165,7 @@ yellow	sarı
 {}: mounting planes {} and {} run into each other	{}: {} ve {} montaj düzlemleri birbirinin içinden geçiyor
 {}: mounting problem {}: {}	{}: montaj sorunu {}: {}
 {}: no consumption data for {}	{}: {} için tüketim verisi yok
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: kesit yok, örn. 4x1.5 veya 4G1.5
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok

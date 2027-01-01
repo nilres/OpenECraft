@@ -119,6 +119,17 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+The cores of a cable are typed as designations separated by blanks (`BN BK GY GNYE`) or as a
+notation: `4x1.5` gives the cores 1 to 4 of 1.5 mm², `4G1.5` three cores and the protective conductor
+GNYE, `2x2x0.5` two twisted pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
+cores at their place. Enter or leaving the field takes the cores; a notation that gives no cable
+(`3x120+70`, `0x1.5`) is refused with the reason. `add_cable` and `set_cable` take the same in `cores`.
+
+**Core pairs** in the context menu of a cable in the cable navigator says which cores are twisted with each other: in pairs or in star quads, in the order of the
+cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them
+(`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
+navigator, and the check `cable_cores` reports a pair with a single core.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

@@ -742,6 +742,7 @@ impl DerivedRows {
                     text_value(c.administration()),
                     text_value(&c.part),
                     measured(c.length, UnitGroup::Length, "m"),
+                    text_value(prj.cable(&c.cable).map_or("", |cable| cable.pair_of(&c.core))),
                 ]);
                 let made = ends.filter(|_| c.joint.is_empty()).map_or([None, None], |ends| {
                     let [a, b] = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(prj, p));

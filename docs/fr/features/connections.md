@@ -128,6 +128,17 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+Les conducteurs d'un câble se saisissent comme désignations séparées par des espaces (`BN BK GY GNYE`)
+ou en notation abrégée : `4x1.5` donne les conducteurs 1 à 4 de 1,5 mm², `4G1.5` trois conducteurs et le
+conducteur de protection GNYE, `2x2x0.5` deux paires torsadées, `3x14 AWG` une taille en AWG, et `4G` les conducteurs
+seuls. Les fils restent sur les conducteurs à leur place. Entrée ou la sortie du champ prend les
+conducteurs ; une notation qui ne donne pas de câble (`3x120+70`, `0x1.5`) est refusée avec la raison. `add_cable` et `set_cable` prennent la même chose dans `cores`.
+
+**Paires de conducteurs** dans le menu contextuel d'un câble du navigateur des câbles dit quels conducteurs sont torsadés entre eux : par paires ou en quartes étoile, dans
+l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteurs comme `2x2x0.5` le fait aussi, de même qu'un article
+de câble dont les données les nomment (`Core pairs: 1 1 2 2`). La propriété *Paires de conducteurs* du câble accepte toute autre
+répartition. Chaque conducteur montre sa paire dans le navigateur, et la vérification `cable_cores` signale une paire d'un seul conducteur.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

@@ -2364,12 +2364,19 @@ fn edit_cable_references(prj:&mut Project,old:&str,new:&str) {
     });
 }
 
-/// Takes the catalog type, cores, cross section and declared outer diameter.
+/// Takes the catalog type, cores with their pairs, cross section and declared outer diameter.
 pub fn apply_cable_part(cable: &mut Cable, part: &Part) {
     cable.part = part.number.clone();
     cable.cable_type = part.type_number.clone();
     if let Some(cores) = part.tech_value("Cores") {
+        // Pairs typed by hand stay for a part that says nothing about them, as long as it has as many cores.
+        let same = cable.core_list().len() == cores.split_whitespace().count();
         cable.cores = cores.to_string();
+        match part.tech_value("Core pairs") {
+            Some(pairs) => cable.set_pairs(pairs.split_whitespace()),
+            None if !same => cable.core_pairs.clear(),
+            None => {}
+        }
     }
     if let Some(cs) = part.tech_value("Cross-section") {
         cable.cross_section = cs.to_string();
@@ -2458,7 +2465,7 @@ pub fn move_cable_core(prj: &mut Project, tag: &str, core: &str, before: Option<
     let i = index(core)?;
     let at = before.map(index).transpose()?;
     if move_in_list(&mut cores, i, at) {
-        cable.cores = cores.join(" ");
+        cable.order_cores(&cores);
     }
     Ok(())
 }

@@ -230,6 +230,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Lista rozkroju szyn miedzianych
 Core designation	Oznaczenie żyły
 Core designation to put it before; without it: at the end	Oznaczenie żyły, przed którą ją umieścić; bez niego: na końcu
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Oznaczenia żył oddzielone spacjami, np. BN BK GY GNYE, albo liczba żył z ich przekrojem: 4x1.5, 4G1.5 (jedna z nich to przewód ochronny GNYE), 2x2x0.5 (pary)
 Corner points in metres	Punkty narożne w metrach
 Corner points on the mounting plate in mm	Punkty narożne na płycie montażowej w mm
 Corner radius of a rectangular cutout in mm	Promień narożnika prostokątnego wycięcia w mm

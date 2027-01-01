@@ -1064,7 +1064,10 @@ deux conducteurs, et des données ou un blindage de groupe sur un conducteur que
 pas. Les fils gardent `cable` et `core` jusqu'à ce que les conducteurs soient lus à leur place.
 `set_core_values` donne à un conducteur ses propres `color` et `cross_section`, que lit la liaison
 qu'il porte là où ses fils n'en fixent pas (vide : la couleur que nomme sa désignation et la
-section du câble). `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
+section du câble). `set_core_pairs` dit quels conducteurs sont torsadés entre eux : `pairs` donne l'indice de paire de chaque
+conducteur dans leur ordre (`1 1 2 2`, `-` pour aucun), `size` les groupe (2 pour des paires, 4 pour des quartes étoile ; les
+conducteurs de protection et ceux qui restent ne sont dans aucune). `list_cable_cores` et `list_connections` le donnent comme
+`pair`, et `cable_cores` signale une paire d'un seul conducteur. `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
 `select_line` choisit l'article d'un câble dans une liste de présélection (`parts`, dans l'ordre ;
 sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
 de conducteurs d'abord) : le premier ayant assez

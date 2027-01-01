@@ -230,6 +230,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Rézsínek szabási listája
 Core designation	Ér megnevezése
 Core designation to put it before; without it: at the end	Annak az érnek a megnevezése, amely elé kerül; nélküle: a végére
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Érmegnevezések szóközzel elválasztva, pl. BN BK GY GNYE, vagy az erek száma a keresztmetszetükkel: 4x1.5, 4G1.5 (az egyik a GNYE védővezető), 2x2x0.5 (érpárok)
 Corner points in metres	Sarokpontok méterben
 Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Corner radius of a rectangular cutout in mm	Téglalap alakú kivágás sarokrádiusza mm-ben

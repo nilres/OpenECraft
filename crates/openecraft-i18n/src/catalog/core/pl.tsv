@@ -3097,6 +3097,7 @@ yellow	żółty
 {}: PV arrays {} and {} lie over each other	{}: instalacje PV {} i {} nachodzą na siebie
 {}: \"{}\" is not one of {}	{}: \"{}\" nie należy do {}
 {}: a TT system needs a residual current device	{}: układ TT wymaga wyłącznika różnicowoprądowego
+{}: a cable has 1 to {} cores	{}: kabel ma od 1 do {} żył
 {}: a layer name has at most {} characters	{}: nazwa warstwy ma najwyżej {} znaków
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: nazwa warstwy ma tylko litery od A do Z, cyfry i znaki _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: ekran jest narysowany, ale kabel ustawiono bez ekranu
@@ -3120,6 +3121,7 @@ yellow	żółty
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaki tej nazwy, które mogłyby zakończyć komentarz lub wiersz, są zapisywane w programie jako _
 {}: column {} holds a formula without a value: {}	{}: kolumna {} zawiera formułę bez wartości: {}
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
+{}: conductors of different cross-sections are entered as a list of cores	{}: przewody o różnych przekrojach podaje się jako listę żył
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
 {}: connection points {} used by {} functions (pages {})	{}: punkty przyłączeniowe {} używane przez {} funkcje (strony {})
 {}: copper bar {} collides with copper bar {}	{}: szyna miedziana {} koliduje z szyną miedzianą {}
@@ -3172,6 +3174,7 @@ yellow	żółty
 {}: mounting planes {} and {} run into each other	{}: płaszczyzny montażowe {} i {} przenikają się
 {}: mounting problem {}: {}	{}: problem montażowy {}: {}
 {}: no consumption data for {}	{}: brak danych o poborze dla {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: brak przekroju, np. 4x1.5 lub 4G1.5
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu

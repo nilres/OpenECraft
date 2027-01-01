@@ -230,6 +230,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Карта розкрою мідних шин
 Core designation	Позначення жили
 Core designation to put it before; without it: at the end	Позначення жили, перед якою її поставити; без нього: в кінець
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Позначення жил, розділені пробілами, наприклад BN BK GY GNYE, або кількість жил з їхнім перерізом: 4x1.5, 4G1.5 (одна з них — захисний провідник GNYE), 2x2x0.5 (пари)
 Corner points in metres	Кутові точки в метрах
 Corner points on the mounting plate in mm	Кутові точки на монтажній панелі в мм
 Corner radius of a rectangular cutout in mm	Радіус кута прямокутного вирізу в мм

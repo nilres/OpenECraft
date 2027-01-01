@@ -1592,6 +1592,24 @@ fn cable_cores_report_stale_rows_keys_and_shields_and_a_connection_carried_twice
     assert!(found.iter().any(|m| m.contains("is carried by 2 cores")) && found.iter().any(|m| m.contains("is not drawn")), "{found:?}");
 }
 
+#[test]
+fn a_pair_of_one_core_is_reported() {
+    let mut prj = demo_project();
+    prj.normalize();
+    let open = Netlist::build(&prj, false);
+    let connections = openecraft_core::netlist::connections(&prj, &Netlist::build(&prj, true), &open);
+    let before = check_cable_cores(&prj, &open, &connections).len();
+    let mut found = |pairs: &str| {
+        prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().core_pairs = pairs.into();
+        check_cable_cores(&prj, &open, &connections).iter().map(|i| i.message()).skip_while(|m| !m.contains("pair")).collect::<Vec<_>>()
+    };
+    assert!(found("1 1").is_empty());
+    let alone = found("1 1 2");
+    assert_eq!(alone.len(), 1, "{alone:?}");
+    assert!(alone[0].starts_with("-W1: pair 2 has only the core "), "{alone:?}");
+    assert_eq!(before, check_cable_cores(&demo_project(), &open, &connections).len());
+}
+
 /// Plan 2.29, PR 4: a core of a hose line carries a hose, one of a cable an electrical connection; a core on
 /// a connection of the other medium is reported, not as one that is not drawn.
 #[test]

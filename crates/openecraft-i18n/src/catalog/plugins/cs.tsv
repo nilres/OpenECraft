@@ -230,6 +230,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Seznam dělení měděných přípojnic
 Core designation	Označení žíly
 Core designation to put it before; without it: at the end	Označení žíly, před kterou ji umístit; bez něj: na konec
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Označení žil oddělená mezerami, např. BN BK GY GNYE, nebo počet žil s jejich průřezem: 4x1.5, 4G1.5 (jedna z nich je ochranný vodič GNYE), 2x2x0.5 (páry)
 Corner points in metres	Rohové body v metrech
 Corner points on the mounting plate in mm	Rohové body na montážní desce v mm
 Corner radius of a rectangular cutout in mm	Poloměr rohu obdélníkového výřezu v mm
