@@ -161,7 +161,7 @@ Air-termination rod: its name	Ukkosenjohdatintanko: sen nimi
 Alignment of the designation: left, center or right	Tunnuksen tasaus: left, center tai right
 Alignment: left, center or right	Tasaus: left, center tai right
 Aligns core labels only when the preview has no placement conflicts; replaces manual core label positions	Tasaa johdinmerkinnät vain, jos esikatselussa ei ole sijoitusristiriitoja; korvaa manuaaliset johdinmerkintöjen sijainnit
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Tasaa kohteet, jakaa ne tasaisesti, rivittää laitteet kiskolle tai kopioi kohteet kuvioksi
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Tasaa kohteet, jakaa ne tasaisesti, siirtää ne vierekkäin, sovittaa kiskot ja johtokourut kourujen väliin, rivittää laitteet kiskolle tai kopioi kohteet kuvioksi
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Tasaa symbolit, tekstit ja grafiikan yhteiseen reunaan tai keskikohtaan; liitetyt johtojen päät seuraavat
 All allowed combinations in an items array: values by parameter, and part	Kaikki sallitut yhdistelmät items-taulukossa: values parametrin mukaan ja part
 All bindings in an items array: child (key of a symbol or text; empty: the macro), property (input.<name>, part, text, variant or a property key) and value, an expression over the parameters	Kaikki sidonnat items-taulukossa: child (symbolin tai tekstin avain; tyhjä: makro), property (input.<name>, part, text, variant tai ominaisuusavain) ja value, joka on lauseke parametreista
@@ -787,6 +787,7 @@ Finds the objects whose property path has a value, or one that satisfies a compa
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Etsii osan pienimmän säännöllisen valaisinkentän tilan katolla, joka saavuttaa vaaditun valaistusvoimakkuuden laskemalla rivien ja sarakkeiden kenttiä: valaisimien määrän, sarakkeet, rivit ja niiden välin (mm), paikat tilan pohjapiirroksessa (x, z mm:nä) sekä sen, mitä tila niillä saa: ylläpidetyn valaistusvoimakkuuden keskimäärin ja tummimmassa pisteessä (lx), tasaisuuden, saavutetaanko valaistusvoimakkuus ja tasaisuus, työtasolle osuvan valovirran osuuden ja tehon (W, W/m²). Seinillä olevat valaisimet pysyvät ja ne lasketaan mukaan. Ei muuta mitään
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Etsii kotelojärjestelmän pienimmän vakiokoon, johon asennus mahtuu, ja käyttää sitä
 Finds the walls, doors, windows and rooms in the floor plan under a level without changing the project: the rooms with their outlines and areas, the openings with their width and the rooms on either side (mm in the floor plan of the building)	Tunnistaa kerroksen alla olevasta pohjapiirroksesta seinät, ovet, ikkunat ja huoneet muuttamatta projektia: huoneet ääriviivoineen ja pinta-aloineen, aukot leveyksineen sekä kummankin puolen huoneet (mm rakennuksen pohjapiirroksessa)
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Etsii, mitä työpajan tarran tai luettelon koodi tarkoittaa: reititetyt johdot numeron, liitäntäpisteen, laitteen tai johdinkoneiden luetteloiden tunnisteen mukaan ja kaapin kohteet laitetunnuksen tai osanumeron mukaan
 Finds what joins potentials in the wiring (the check reports \"Short circuit between potentials\"): the wires, symbols and jumpers without which the potentials are apart. With together false each of them joins the potentials alone; with together true there are several ways and all of them have to go	Etsii johdotuksessa potentiaalit yhdistävät osat (tarkistus ilmoittaa \"Oikosulku potentiaalien välillä\"): johdot, symbolit ja sillat, joita ilman potentiaalit pysyvät erillään. Arvolla together false kukin niistä yhdistää potentiaalit yksinään; arvolla together true reittejä on useita ja kaikki on poistettava
 Fingerprint of the message as shown by check	Ilmoituksen sormenjälki sellaisena kuin check sen näyttää
 First address of the subnet, e.g. 192.168.0.0	Aliverkon ensimmäinen osoite, esim. 192.168.0.0
@@ -858,7 +859,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
 Gap between docked texts in mm	Väli telakoitujen tekstien välillä millimetreinä
-Gap between the devices on the rail in mm	Laitteiden väli kiskolla millimetreinä
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Väli millimetreinä kiskon laitteiden tai yhteen siirrettyjen kohteiden välillä tai ennen kourua tai reunaa, johon kohde sovitetaan
 General always comes last: {}	General on aina viimeisenä: {}
 Generate a default mounting plate when no explicit plate is placed	Luo oletusarvoinen asennuslevy, kun erillistä levyä ei ole sijoitettu
 Generates a report as table	Luo raportin taulukkona
@@ -889,6 +890,7 @@ Give the design specification either as JSON or as a sheet	Anna suunnittelumää
 Give the kind of the planning object or its segment definition	Anna suunnitteluobjektin laji tai sen segmenttimääritys
 Give the latitude and the longitude together	Anna leveysaste ja pituusaste yhdessä
 Give the latitude and the longitude: the reference point of the plot has none	Anna leveysaste ja pituusaste: tontin vertailupisteellä ei ole niitä
+Give the length	Anna pituus
 Give the month and the day together	Anna kuukausi ja päivä yhdessä
 Give the name and the text of the file, or remove	Anna tiedoston nimi ja teksti tai poista
 Give the object class (kind) to search	Anna haettava kohdeluokka (kind)
@@ -1252,6 +1254,7 @@ Length in m	Pituus metreinä
 Length in metres	Pituus metreinä
 Length in metres (default from the node positions)	Pituus metreinä (oletus solmujen sijainneista)
 Length in mm	Pituus millimetreinä
+Length in mm (action length)	Pituus millimetreinä (toiminto length)
 Length in mm (default along the way)	Pituus millimetreinä (oletus reittiä pitkin)
 Length in mm on the page	Pituus sivulla millimetreinä
 Length in mm one pattern is drawn at; 0: the sum of the pattern	Pituus millimetreinä, jolla yksi kuvio piirretään; 0: kuvion summa
@@ -3036,6 +3039,7 @@ The routing rule names {} twice	Reitityssääntö nimeää kohteen {} kahdesti
 The row runs down the page instead of to the right	Rivi kulkee sivua alaspäin oikealle kulkemisen sijaan
 The rows are numbered rungs of a ladder diagram, one ladder per column (NFPA 79): cross references and device numbers name the rung	Rivit ovat tikapuukaavion numeroituja askelmia, yksi tikapuukaavio saraketta kohden (NFPA 79): ristiviittaukset ja laitenumerot ilmoittavat askelman
 The rung numbers start with the page name (page 20: 2001)	Askelmanumerot alkavat sivun nimellä (sivu 20: 2001)
+The scanned or typed code	Skannattu tai kirjoitettu koodi
 The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); convert is an expression of the format language over value, the text of the column, e.g. upper(trim(value))	Kaavio JSON-muodossa: name, system, key ja id (kukin column ja convert), fields (kukin field description tai part, column ja convert), missing (leave, mark tai delete); convert on muotokielen lauseke arvosta value, sarakkeen tekstistä, esim. upper(trim(value))
 The scheme names columns the report does not have: {}	Malli nimeää sarakkeita, joita raportissa ei ole: {}
 The script {} has no steps	Skriptissä {} ei ole vaiheita
@@ -3133,7 +3137,7 @@ Top edge on the face in mm	Yläreuna pinnalla millimetreinä
 Top edge on the mounting plate in mm	Yläreuna asennuslevyllä millimetreinä
 Top left corner of the picture in the floor plan of the building, x in mm	Kuvan vasen yläkulma rakennuksen pohjapiirroksessa, x millimetreinä
 Top left corner of the picture in the floor plan of the building, z in mm	Kuvan vasen yläkulma rakennuksen pohjapiirroksessa, z millimetreinä
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Koteloiden kokonaispaino kg: omat osat (runko, seinät, sokkeli) ja niihin asennetut laitteet, kiskot, johtokanavat, kiskostot ja tarvikkeet; osat ilman painoa ja elementit ilman osaa lasketaan 0 kg:ksi ja luetellaan
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Koteloiden kokonaispaino kg: omat osat (runko, seinät, sokkeli), niihin asennetut laitteet, kiskot, johtokanavat, kiskostot ja tarvikkeet, niiden kuparikiskot ja niissä olevat kaapelit; complete on false, kun summasta puuttuu jotakin: osat ilman painoa, elementit ilman osaa, kaapelit ilman painoa tai reittiä ja yksittäiset johtimet, kaikki lueteltu tai laskettu
 Town of the site	Kohteen paikkakunta
 Traces local drawn routes between exact connection points, including interruption points	Jäljittää paikalliset piirretyt reitit tarkkojen liitäntäpisteiden välillä mukaan lukien keskeytyspisteet
 Trades separated by commas (electrical, fluid, process, installation, mechanical); empty: every trade	Suunnittelualat pilkuilla erotettuina (electrical, fluid, process, installation, mechanical); tyhjä: kaikki alat
@@ -3474,7 +3478,7 @@ keepout (default), power, control, signal or fluid	keepout (oletus), power, cont
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal tai other
 left or right: the side the stair turns to on the way up	left tai right: puoli, johon portaat kääntyvät ylös noustessa
 left, center, right, top, middle or bottom	left, center, right, top, middle tai bottom
-left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail tai pattern
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (vierekkäin tätä päätä kohti), fit (kiskot, johtokourut ja kokoojakiskot molemmista päistä lähimpään kouruun tai reunaan), fit_left, fit_right, fit_top, fit_bottom (vain tästä päästä), length (yksi pituus kaikille; fit ja length palauttavat kentän refused, ennalleen jätettyjen tunnisteet), rotate, rail tai pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above tai below symbolin omassa suunnassa, tai auto
 left, right, above or below on the page, or auto (default)	left, right, above tai below sivulla, tai auto (oletus)
 limit must be at least 1 and offset at least 0	limit on oltava vähintään 1 ja offset vähintään 0

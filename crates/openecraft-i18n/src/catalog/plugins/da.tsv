@@ -67,7 +67,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Tilføjer, erstatter eller fjerner en profil: en connector med de kolonnenavne, det andet system bruger
 After it instead of before	Efter i stedet for før
 Air-termination rod: its name	Fangstang: dens navn
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Justerer elementer, fordeler dem jævnt, stiller enheder op på en skinne eller kopierer elementer i et mønster
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Justerer elementer, fordeler dem jævnt, skubber dem sammen, tilpasser skinner og kabelkanaler mellem kanaler, stiller enheder op på en skinne eller kopierer elementer i et mønster
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Justerer symboler, tekster og grafik efter en fælles kant eller midte; tilsluttede ledningsender følger med
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alle punkter på dens midterlinje i bygningens plantegning (x, z i mm), fra start til udgang
 Allow renaming onto an identifier in use: both become one	Tillad omdøbning til en betegnelse i brug: begge bliver én
@@ -431,6 +431,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Finder tekst i hele projektet: sider, enhedsmærkninger, funktionstekster, frie tekster, ledningsnumre, klemmer, kabler, artikler, beskrivelser og værdierne af definerede egenskaber
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Finder det mindste regelmæssige felt af armaturer af en artikel på et rums loft, der når den krævede belysningsstyrke, ved at beregne felter af rækker og kolonner: antallet af armaturer, kolonnerne, rækkerne og deres afstand (mm), placeringerne i rummets plantegning (x, z i mm) og det, rummet får med dem: den vedligeholdte belysningsstyrke i middel og i det mørkeste punkt (lx), jævnheden, om belysningsstyrke og jævnhed nås, den andel af lysstrømmen, der rammer arbejdsplanet, og effekten (W, W/m²). Armaturer på væggene bliver og tæller med. Ændrer intet
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Finder den mindste standardstørrelse i et kapslingssystem, der kan rumme layoutet, og anvender den
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Finder, hvad en kode på en etiket eller liste i værkstedet står for: trukne ledninger efter nummer, tilslutningspunkt, apparat eller ID fra listerne til ledningsmaskiner, og tavlens elementer efter apparatbetegnelse eller artikelnummer
 Fingerprint of the message as shown by check	Meddelelsens fingeraftryk som vist af check
 First address of the subnet, e.g. 192.168.0.0	Første adresse i undernettet, f.eks. 192.168.0.0
 First byte of the inputs (and outputs)	Første byte for indgangene (og udgangene)
@@ -477,7 +478,7 @@ Further device tags of the loop, separated by commas or blanks	Yderligere enheds
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1
 Fuse overview	Sikringsoversigt
 Gap between devices side by side	Afstand mellem enheder side om side
-Gap between the devices on the rail in mm	Mellemrum mellem enhederne på skinnen i mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Mellemrum i mm mellem enhederne på skinnen eller de sammenskubbede elementer, eller før kanalen eller kanten, som et element tilpasses til
 General always comes last: {}	General kommer altid sidst: {}
 Generates a report as table	Genererer en rapport som tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererer et enstregsdiagram over diagrammets effektenheder, der endnu ikke har et, på en ny oversigtsside efter en side
@@ -493,6 +494,7 @@ Give only one of {}	Angiv kun én af {}
 Give the corners of the outline or a drawing, not both	Angiv omridsets hjørner eller en tegning, ikke begge
 Give the latitude and the longitude together	Angiv breddegrad og længdegrad sammen
 Give the latitude and the longitude: the reference point of the plot has none	Angiv breddegrad og længdegrad: grundens referencepunkt har ingen
+Give the length	Angiv længden
 Give the month and the day together	Angiv måned og dag sammen
 Give the name and the text of the file, or remove	Angiv filens navn og tekst, eller remove
 Give the segments or the scheme of a plugin, not both	Angiv segmenterne eller skemaet fra et plugin, ikke begge
@@ -682,6 +684,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	Længde, fra h
 Length from which an edge of a cutout gets two holding tabs, mm	Længde, fra hvilken en kant på en udskæring får to holdetapper, mm
 Length in metres	Længde i meter
 Length in metres (default from the node positions)	Længde i meter (standard ud fra knudernes positioner)
+Length in mm (action length)	Længde i mm (handlingen length)
 Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende i meter
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
@@ -1616,6 +1619,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	Rapporten {} har ingen kolonne med enhedsmærkninger
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
 The rung numbers start with the page name (page 20: 2001)	Trinnumrene begynder med sidenavnet (side 20: 2001)
+The scanned or typed code	Den scannede eller skrevne kode
 The scheme names columns the report does not have: {}	Skemaet nævner kolonner, som rapporten ikke har: {}
 The second program instead, which cuts only the holding tabs that the first one leaves	I stedet det andet program, som kun skærer de holdetapper, det første efterlader
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenterne i rækkefølge: objekter med en nøgle key (et segment points sammenlignes med elementets tilslutningspunkter), et vist navn name (standard: det medleverede segments med nøglen) og trinnet step for nye numre (standard 1)
@@ -1669,7 +1673,7 @@ Top edge in mm from the top of the title block area	Øverste kant i mm fra tegni
 Top edge in the coordinates of the face it is parallel to, mm	Øverste kant i koordinaterne for den flade, det er parallelt med, mm
 Top edge on the face in mm	Øverste kant på fladen i mm
 Top edge on the mounting plate in mm	Øverste kant på monteringspladen i mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Kapslingernes samlede vægt i kg: deres egne dele (korpus, vægge, sokkel) og de apparater, skinner, kabelkanaler, samleskinner og tilbehør, der er monteret i dem; dele uden vægt og elementer uden del tælles som 0 kg og vises
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Kapslingernes samlede vægt i kg: deres egne dele (korpus, vægge, sokkel), de apparater, skinner, kabelkanaler, samleskinner og tilbehør, der er monteret i dem, deres kobberskinner og kablerne i dem; complete er false, når noget i dem mangler i summen: dele uden vægt, elementer uden del, kabler uden vægt eller uden rute og enkelte ledninger, alle vist eller talt
 Translated line	Oversat linje
 Turn about the origin in degrees, counter-clockwise	Drejning om oprindelsen i grader, mod uret
 Turn about the vertical in degrees, clockwise on the plan	Drejning om lodret i grader, med uret på planen
@@ -1851,6 +1855,7 @@ json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx 
 keepout (default), power, control, signal or fluid	keepout (standard), power, control, signal eller fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal eller other
 left, center, right, top, middle or bottom	left, center, right, top, middle eller bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side om side mod denne ende), fit (skinner, kabelkanaler og samleskinner til den nærmeste kanal eller kanten i begge ender), fit_left, fit_right, fit_top, fit_bottom (kun i denne ende), length (én længde til dem alle; fit og length svarer med refused, id'erne på dem, der ikke er ændret), rotate, rail eller pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolets egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på siden, eller auto (standard)
 limit must be at least 1 and offset at least 0	limit skal være mindst 1 og offset mindst 0

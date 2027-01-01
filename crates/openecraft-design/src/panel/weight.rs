@@ -8,15 +8,20 @@
 //! (`quantity_unit` "m") or else by pieces of the part's width (its length), fractions
 //! included. Every item counts, also those left out of the bill of materials: they weigh
 //! all the same. A part without a weight (0) or not found counts as 0 and is listed, so
-//! is an item without a part and an enclosure whose body has no part. Not counted:
-//! fastening hardware, rail standoffs, busbar holders and the wires and cables inside;
+//! is an item without a part and an enclosure whose body has no part. The bars made for the
+//! enclosure count as copper with their volume ([`copper::volume`]), the cables with their
+//! length in it, and its single wires are counted as missing (`routing3d::weight::add`).
+//! Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes;
 //! a device placed in several enclosures counts in full in each.
 
-use super::{components, item_name, part_by_number, Enclosure, ItemKind, PanelItem, Role};
+use super::{components, copper, item_name, part_by_number, Enclosure, ItemKind, PanelItem, Role};
 use crate::model::Project;
 use crate::parts::Part;
 use crate::strips;
 use std::collections::BTreeSet;
+
+/// Density of copper, kg/mm³ (8.93 g/cm³).
+const COPPER: f32 = 8.93e-6;
 
 /// The weight of an enclosure, kg.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -25,15 +30,28 @@ pub struct Weight {
     pub own: f32,
     /// The parts mounted in it.
     pub mounted: f32,
+    /// The copper bars made for it.
+    pub bars: f32,
+    /// The cables in it, each with its length there.
+    pub cables: f32,
     /// Part numbers without a weight, each once.
     pub without_weight: Vec<String>,
     /// Devices and items without a part, each once (device tag or what the item is).
     pub without_part: Vec<String>,
+    /// Cables in it that are not in the figure: of unknown weight or not routed.
+    pub cables_missing: Vec<String>,
+    /// Single wires in it, of unknown weight and so not in the figure: how many, and their routed length there in metres.
+    pub wires: (usize, f32),
 }
 
 impl Weight {
     pub fn total(&self) -> f32 {
-        self.own + self.mounted
+        self.own + self.mounted + self.bars + self.cables
+    }
+
+    /// Nothing known to be in it is missing in [`Weight::total`].
+    pub fn complete(&self) -> bool {
+        self.without_weight.is_empty() && self.without_part.is_empty() && self.cables_missing.is_empty() && self.wires.0 == 0
     }
 }
 
@@ -53,7 +71,7 @@ pub fn pieces(part: Option<&Part>, it: &PanelItem) -> f32 {
     }
 }
 
-/// The weight of the enclosure `e` of `prj`.
+/// The weight of the enclosure `e` of `prj` without the wires and cables in it.
 pub fn enclosure_weight(prj: &Project, e: &Enclosure) -> Weight {
     let mut w = Weight::default();
     let add = |w: &mut Weight, own: bool, number: &str, qty: f32| {
@@ -103,6 +121,15 @@ pub fn enclosure_weight(prj: &Project, e: &Enclosure) -> Weight {
             ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar => item(&mut w, pieces(part_by_number(prj, &it.part).as_deref(), it)),
             ItemKind::Accessory | ItemKind::MountingPlate => item(&mut w, 1.0),
             ItemKind::Cutout => {}
+        }
+    }
+    let made = &prj.layout.manufacturing;
+    for b in made.bars.iter().filter(|b| b.enclosure == e.name) {
+        let kg = copper::volume(b, &made.bar_rules) * COPPER * b.count.max(1) as f32;
+        if kg > 0.0 && kg.is_finite() {
+            w.bars += kg;
+        } else {
+            once(&mut w.without_weight, &b.name);
         }
     }
     w

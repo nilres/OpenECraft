@@ -1584,6 +1584,10 @@ PLC variables for Schneider Control Expert (XSY)	Schneider Control Expert için 
 PLM	PLM
 PLM engineering BOM (JSON)	PLM mühendislik malzeme listesi (JSON)
 PV strings	PV dizileri
+Pack downwards	Aşağı doğru yanaştır
+Pack to the left	Sola yanaştır
+Pack to the right	Sağa yanaştır
+Pack upwards	Yukarı doğru yanaştır
 Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)

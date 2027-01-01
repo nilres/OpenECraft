@@ -251,6 +251,27 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   bottom beside it.
 - Jump between a device in the schematic and its place in the panel layout.
 
+## Arrange, pack and fit in
+
+The properties of several selected items align them, space them evenly and **pack** them side by
+side to the left, the right, the top or the bottom, with a gap. The first item of a row stays, the
+others go towards it. Each row is packed for itself, and so are the items of each rail and each
+door leaf. Devices go along with their rail. What is not selected, a cable duct for example, stays
+and is not run over. When an item would leave its rail or the plate or run into something,
+nothing moves and the status line says so.
+
+*Fit in* lengthens or shortens the selected rails, cable ducts and busbars at both ends to the
+nearest cable duct, else to the edge of the plate, the face or the door leaf, with a gap. An end
+that gets longer also stops before a device or another rail in its way. Ducts are fitted before
+rails. What is mounted on a rail stays where it is. *Length* gives all of them one length; their left
+or upper end stays. A rail stays as it is where there is no room, where a duct lies across its
+middle, or where a device on it would be left beyond its end; the status line counts these.
+Constraints hold nothing back: the check reports those that no longer hold.
+
+The command is `arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
+For `fit` and `length` its answer names the items left as they are in `refused`.
+
 ## Dimensions and units
 
 *Layout space › Dimension* draws dimensions on the face shown in the front view, on the
@@ -573,9 +594,26 @@ accessories and mounting plates count their part; rails, ducts and busbars their
 length (by the metre for a part sold by the metre, otherwise in pieces of the part's
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
-enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+enclosure changes. A device placed in several enclosures counts in full in each.
+
+The *copper bars* made for the enclosure count as copper (8.93 g/cm³) with their developed
+length, their section and their number, without the holes. A *cable* counts with its
+routed length in the enclosure, the reserve at its ends included; one that runs through
+several enclosures of a line-up, or into a room, counts in each with its length there. It weighs
+what its property *Cable weight* (kg/km) says, otherwise what its part does where that is
+sold by the metre. The cores are in the weight of the cable and not counted again.
+
+Nothing is estimated. While something in the enclosure is missing in the figure it reads
+*incomplete*, and the lines below it say what: parts without a weight, items without a
+part, cables without a weight or a route by their designation, and the number and routed
+length of the single wires, whose weight the project does not know yet. So does the
+figure while the cables are still being routed. Never counted, and not named there, are
+fastening hardware, rail standoffs, busbar holders, hoses and tubes: add them before you
+use the figure for lifting or for the load on a floor.
+
+The command `enclosure_weight` gives the same figure with its shares; `complete` is false
+when something is missing. For a room it gives what is mounted and laid in it and names
+the cabinets standing there, which have a weight of their own.
 
 ## Line-ups
 
