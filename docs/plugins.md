@@ -1021,7 +1021,9 @@ over are in none). `list_cable_cores` and `list_connections` give it as `pair`, 
 `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
-core whose designation the part lacks takes a free one. `generate_lines` makes a cable with the
+core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
+of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fitting` those no core fits.
+`generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from

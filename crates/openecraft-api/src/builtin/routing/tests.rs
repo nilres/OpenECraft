@@ -248,6 +248,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
     c.step("delete_cable", json!({ "cable": "-W5" }));
+    c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
+    c.step("reassign_cores", json!({ "cable": "-W1" }));
     c.prj = coils_out_of_order().0;
     c.step("wiring_rules", json!({ "rules": [{ "shape": "star", "first": "-K2" }] }));
     c.step("order_wiring", json!({}));

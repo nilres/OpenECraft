@@ -130,6 +130,13 @@ cores, without the protective conductor. Entering the cores as `2x2x0.5` does it
 (`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
 navigator, and the check `cable_cores` reports a pair with a single core.
 
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.
