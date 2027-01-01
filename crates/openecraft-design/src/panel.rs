@@ -54,6 +54,7 @@ pub mod rack;
 pub mod route_rules;
 pub mod crossings;
 pub mod separation;
+pub mod shorten;
 pub mod roofs;
 pub mod solar;
 pub mod rooms;

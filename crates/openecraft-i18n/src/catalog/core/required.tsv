@@ -4227,6 +4227,7 @@ break off at {}	ausbrechen bei {}	à casser en {}	romper en {}
 brown	braun	marron	marrón
 by table 101	nach Tabelle 101	selon le tableau 101	según la tabla 101
 cable duct at {} mm ({})	Kabelkanal bei {} mm ({})	goulotte à {} mm ({})	canaleta en {} mm ({})
+cables or harnesses run on it	Kabel oder Kabelbäume liegen darauf	des câbles ou des faisceaux y passent	hay cables o mazos en ella
 changed	geändert	modifié	cambiado
 chapter 9, table {}	Kapitel 9, Tabelle {}	chapitre 9, table {}	capítulo 9, tabla {}
 checkpoint	Zwischenstand	point de contrôle	punto de control
@@ -4292,8 +4293,11 @@ is none of	ist keines von	n'est aucun de	no es ninguno de
 is not	ist nicht	n'est pas	no es
 is not empty	ist nicht leer	n'est pas vide	no está vacío
 is one of	ist eines von	est l'un de	es uno de
+it has a wiring order	es hat eine Verdrahtungsreihenfolge	il a un ordre de câblage	tiene un orden de cableado
 its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²	die Größe ist nicht lesbar: allein und mit Einheit schreiben, wie 14 AWG, 250 kcmil oder 2.5 mm²	sa taille est illisible : l'écrire seule et avec son unité, comme 14 AWG, 250 kcmil ou 2.5 mm²	su tamaño no se puede leer: escríbalo solo y con su unidad, como 14 AWG, 250 kcmil o 2.5 mm²
+its targets are drawn	seine Ziele sind gezeichnet	ses cibles sont dessinées	sus destinos están dibujados
 ivory	elfenbein	ivoire	marfil
+jumpers join its terminals	Brücken verbinden seine Klemmen	des ponts joignent ses bornes	unos puentes unen sus bornes
 leakage	Leck	fuite	fuga
 light blue	hellblau	bleu clair	azul claro
 limited by the terminals to the {} °C column	durch die Anschlussklemmen auf die Spalte {} °C begrenzt	limité par les bornes à la colonne {} °C	limitado por los bornes a la columna de {} °C
@@ -4309,6 +4313,7 @@ no wall penetration leads from room to room	kein Wanddurchbruch führt von Raum 
 no way through the enclosure	kein Weg durch den Schrank	aucun chemin à travers l'armoire	ningún camino a través del armario
 no way through the installation zones	kein Weg durch die Installationszonen	aucun chemin par les zones d'installation	ningún camino por las zonas de instalación
 normal	normal	normale	normal
+not all its devices are placed where wires reach them	nicht alle seine Betriebsmittel sind platziert, wo Leitungen sie erreichen	tous ses appareils ne sont pas placés là où des fils les atteignent	no todos sus aparatos están colocados donde llegan los cables
 not in the panel layout	nicht im Schaltschrankaufbau	pas dans l'implantation	no está en el montaje del armario
 not in the same line-up or room	nicht in derselben Anreihung oder demselben Raum	pas dans la même juxtaposition ni la même salle	no está en la misma alineación ni en la misma sala
 not reached	nicht erreicht	non atteint	no alcanzado
@@ -4385,6 +4390,7 @@ the variant {} of the file cannot be read: {}	die Variante {} der Datei kann nic
 there is no section [{}]	es gibt keinen Abschnitt [{}]	il n'y a pas de section [{}]	no hay ninguna sección [{}]
 this version cannot read the object	diese Version kann das Objekt nicht lesen	cette version ne peut pas lire l'objet	esta versión no puede leer el objeto
 through cable passages into the neighbouring enclosure	durch Kabeldurchführungen in den Nachbarschrank	par des passages de câbles vers l'armoire voisine	a través de pasos de cables al armario vecino
+too many connection points	zu viele Anschlüsse	trop de points de raccordement	demasiados puntos de conexión
 turquoise	türkis	turquoise	turquesa
 unknown row {}	unbekannte Zeile {}	ligne inconnue {}	fila desconocida {}
 unlimited	unbegrenzt	illimité	ilimitado

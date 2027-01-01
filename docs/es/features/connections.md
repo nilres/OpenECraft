@@ -54,6 +54,9 @@ conexiones, las listas de cableado y la disposición del armario; *Como está di
 o en una página que usa sus destinos de hilo dibujados se cablea como está dibujada. Los puntos de conexión que
 llegan más tarde siguen al final. Se queda con sus aparatos cuando se renombran, mueven o copian; la comprobación de los puntos de definición
 contradictorios notifica el que nombra un punto de conexión que ya no está en la red. Comando: `set_wiring_order`.
+*El más corto en la disposición del armario* pone los puntos de conexión en la cadena con los cables más cortos entre los aparatos tal como están colocados,
+llevados por las canaletas. `order_wiring` lo hace para cada red (`dry_run`: solo lista lo que ahorraría); una red con un orden de cableado se deja
+como está salvo que se nombre uno de sus hilos, y una con destinos dibujados, puentes, cables o aparatos sin colocar siempre.
 
 ## Clases de conexión
 

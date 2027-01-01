@@ -1239,6 +1239,23 @@ pub fn wiring_order(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<s
             });
         }
         let reset = own && ui.button(tr("As drawn")).on_hover_text(tr("The net is wired as the drawing and its connection symbols say again")).clicked();
+        let said = egui::Id::unique("shortest_wiring");
+        if ui.button(tr("Shortest in the panel layout")).on_hover_text(tr("One after the other, with the shortest wires between the devices as they are placed")).clicked() {
+            let found = openecraft_core::panel::shorten::shorter(prj, &an.open, &an.connections, Some(&[wire]));
+            let text = match (found.shorter.first(), found.left.first()) {
+                (Some(s), _) => {
+                    let keys: Vec<String> = s.points.iter().map(|p| format!("{}:{}", prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                    out = Some(serde_json::json!({ "wire": wire, "points": keys, "star": false }));
+                    tr_fmt!("{} mm less wire", (s.before - s.after).round())
+                }
+                (None, Some((_, why))) => tr_fmt!("Not ordered: {}", tr(why)),
+                (None, None) => tr("There is no order with shorter wires").to_string(),
+            };
+            ui.data_mut(|d| d.insert_temp(said, (wire, text)));
+        }
+        if let Some((_, text)) = ui.data(|d| d.get_temp::<(u64, String)>(said)).filter(|t| t.0 == wire) {
+            ui.weak(text);
+        }
         if !own {
             ui.weak(tr("As drawn; a change is kept at a connection definition point on the net."));
         }

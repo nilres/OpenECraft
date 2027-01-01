@@ -38,6 +38,15 @@ impl Plugin for Routing {
 /// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
+        name: "order_wiring",
+        help: tr_const!("Sets the wiring order of nets to the chain with the shortest wires in the panel layout; nets with a wiring order only where wires names them, those with drawn targets, jumpers, cables or devices not placed never"),
+        params: &[
+            optional("wires", Kind::Ids, tr_const!("Ids of wires, one of each net (default: every net)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the shorter orders, change nothing")),
+        ],
+        run: order_wiring,
+    },
+    CtxSpec {
         name: "list_cable_parts",
         help: tr_const!("Lists cable parts available from the project and the built-in catalog"),
         params: &[],
@@ -2113,7 +2122,40 @@ fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| Ok(json!({ "cables": make_lines(prj, &groups) })))
 }
 
+fn order_wiring(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::netlist::{connections, pin_designation, Netlist};
+    let prj = ctx.project();
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let wires = a.value("wires").map(|_| a.ids("wires"));
+    if let Some(lost) = wires.iter().flatten().find(|w| open.net_of_wire(**w).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", lost)));
+    }
+    let mut found = panel::shorten::shorter(prj, &open, &connections(prj, &nl, &open), wires.as_deref());
+    let locked = |s: &panel::shorten::Shorter| open.net_of_wire(s.wire.1).is_some_and(|n| n.wires.iter().any(|w| prj.pages[w.0].locked));
+    let (shut, free): (Vec<_>, Vec<_>) = found.shorter.into_iter().partition(locked);
+    found.shorter = free;
+    found.left.extend(shut.into_iter().map(|s| (s.net, tr_const!("on a released page"))));
+    let nets: Vec<Value> = found.shorter.iter().map(|s| json!({
+        "net": s.net, "wire": s.wire.1, "points": s.points.iter().map(|p| pin_designation(prj, *p)).collect::<Vec<_>>(),
+        "before_mm": s.before.round(), "after_mm": s.after.round(),
+    })).collect();
+    let saved: f32 = found.shorter.iter().map(|s| s.before - s.after).sum();
+    let left: Vec<Value> = found.left.iter().map(|(net, why)| json!({ "net": net, "reason": tr(why) })).collect();
+    let answer = json!({ "nets": nets, "saved_mm": saved.round(), "left": left });
+    if !a.flag("dry_run") && !found.shorter.is_empty() {
+        ctx.edit(|prj| {
+            for s in &found.shorter {
+                let order = s.points.iter().map(|p| openecraft_core::model::connection::PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                openecraft_core::conndef::set_order(prj, &open, s.wire.0, s.wire.1, order, false)?;
+            }
+            Ok(())
+        })?;
+    }
+    Ok(answer)
+}
+
 #[cfg(test)]
 mod hand_laid;
+
 #[cfg(test)]
 mod tests;

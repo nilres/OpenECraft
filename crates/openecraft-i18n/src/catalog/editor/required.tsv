@@ -3007,6 +3007,7 @@ Not met before.	Bisher nicht bekannt.	Jamais rencontré auparavant.	No conocido 
 Not on a page	Nicht auf einer Seite	Pas sur une page	No está en una página
 Not on a page: shows it in its pane	Nicht auf einer Seite: zeigt es in seinem Bereich	Pas sur une page : l'affiche dans son volet	No está en una página: lo muestra en su panel
 Not on a wire	Nicht auf einer Verbindung	Pas sur un fil	No está sobre un cable
+Not ordered: {}	Nicht geordnet: {}	Non ordonné : {}	Sin ordenar: {}
 Not paired, the matching key is not unique ({})	Nicht zugeordnet, der Zuordnungsschlüssel ist nicht eindeutig ({})	Non associés, la clé d'association n'est pas unique ({})	No emparejados, la clave de emparejamiento no es única ({})
 Not placed: {}	Nicht platziert: {}	Non placé : {}	No colocado: {}
 Not replaced: {}	Nicht ersetzt: {}	Non remplacé : {}	No reemplazado: {}
@@ -3090,6 +3091,7 @@ On the centre line, straight from the luminaires that shine in emergency operati
 On the roof, joined to the air-termination conductors; move it to its place	Auf dem Dach, mit den Fangleitungen verbunden; an ihren Platz verschieben	Sur le toit, reliée aux conducteurs de capture ; la déplacer à sa place	En el tejado, unida a los conductores captadores; muévala a su lugar
 One KBL file (VDA 4964) per harness	Eine KBL-Datei (VDA 4964) je Kabelbaum	Un fichier KBL (VDA 4964) par faisceau	Un archivo KBL (VDA 4964) por mazo de cables
 One after the other	Einer nach dem anderen	L'un après l'autre	Uno tras otro
+One after the other, with the shortest wires between the devices as they are placed	Einer nach dem anderen, mit den kürzesten Leitungen zwischen den Betriebsmitteln, wie sie platziert sind	L'un après l'autre, avec les fils les plus courts entre les appareils tels qu'ils sont placés	Uno tras otro, con los cables más cortos entre los aparatos tal como están colocados
 One category a line, shown first in this order	Eine Kategorie pro Zeile, in dieser Reihenfolge zuerst gezeigt	Une catégorie par ligne, affichées en premier dans cet ordre	Una categoría por línea, mostradas primero en este orden
 One connection point in common	Ein gemeinsamer Anschluss	Un point de raccordement en commun	Un punto de conexión en común
 One counter for different identifying letters (-K1, -KT2, -KA3)	Ein Zähler für verschiedene Kennbuchstaben (-K1, -KT2, -KA3)	Un seul compteur pour différentes lettres d'identification (-K1, -KT2, -KA3)	Un solo contador para letras identificativas distintas (-K1, -KT2, -KA3)
@@ -4269,6 +4271,7 @@ Short circuit, selectivity, loads, EMC, functional safety and verification again
 Short-circuit currents	Kurzschlussströme	Courants de court-circuit	Corrientes de cortocircuito
 Short-circuit power of the network	Kurzschlussleistung des Netzes	Puissance de court-circuit du réseau	Potencia de cortocircuito de la red
 Shorten ferrule to {} mm	Aderendhülse auf {} mm kürzen	Raccourcir l'embout à {} mm	Acortar la puntera a {} mm
+Shortest in the panel layout	Kürzeste im Schaltschrankaufbau	Le plus court dans l'implantation	El más corto en la disposición del armario
 Shortest profile	Kürzestes Profil	Profilé le plus court	Perfil más corto
 Show	Anzeigen	Afficher	Mostrar
 Show a branch first	Zeigen Sie zuerst einen Zweig an	Affichez d'abord une branche	Muestre primero una rama
@@ -5280,6 +5283,7 @@ There are several projects in it. Open one:	Darin sind mehrere Projekte. Öffnen
 There are several segments {}: rename one of them	Es gibt mehrere Segmente {}: benennen Sie eines davon um	Il y a plusieurs segments {} : renommez l'un d'eux	Hay varios segmentos {}: cambie el nombre de uno de ellos
 There is already a working section named {}	Es gibt bereits einen Arbeitsabschnitt namens {}	Il existe déjà une section de travail nommée {}	Ya hay una sección de trabajo llamada {}
 There is no commit before this one	Vor diesem Commit gibt es keinen	Il n'y a pas de commit avant celui-ci	No hay ningún commit antes de este
+There is no order with shorter wires	Es gibt keine Reihenfolge mit kürzeren Leitungen	Il n'y a pas d'ordre avec des fils plus courts	No hay ningún orden con cables más cortos
 There is no project folder and no split project in it. The folder stays as it is	Darin ist kein Projektordner und kein aufgeteiltes Projekt. Der Ordner bleibt, wie er ist	Il ne contient ni dossier de projet ni projet divisé. Le dossier reste tel quel	No contiene ninguna carpeta de proyecto ni proyecto dividido. La carpeta se queda como está
 There is nothing to apply	Es gibt nichts zu übernehmen	Il n'y a rien à appliquer	No hay nada que aplicar
 There is nothing to import	Es gibt nichts zu importieren	Il n'y a rien à importer	No hay nada que importar
@@ -6143,6 +6147,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} meter places	{} Zählerplätze	{} emplacements de compteur	{} puestos de contador
 {} meter places, {} cabinets	{} Zählerplätze, {} Schränke	{} emplacements de compteur, {} armoires	{} puestos de contador, {} armarios
 {} mm (cut {} mm)	{} mm (abgelängt {} mm)	{} mm (coupe {} mm)	{} mm (corte {} mm)
+{} mm less wire	{} mm weniger Leitung	{} mm de fil en moins	{} mm menos de cable
 {} mm on the plate + {} mm reserve; the rest is the way from the connection points to the plate.	{} mm auf der Platte + {} mm Reserve; der Rest ist der Weg von den Anschlüssen zur Platte.	{} mm sur la plaque + {} mm de réserve ; le reste est le chemin des points de connexion à la plaque.	{} mm en la placa + {} mm de reserva; el resto es el recorrido desde los puntos de conexión hasta la placa.
 {} mm per pixel	{} mm pro Pixel	{} mm par pixel	{} mm por píxel
 {} mm, looks out {} mm	{} mm, schaut {} mm heraus	{} mm, dépasse de {} mm	{} mm, sobresale {} mm
