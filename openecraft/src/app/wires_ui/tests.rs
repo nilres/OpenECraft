@@ -58,3 +58,17 @@ fn the_same_settings_again_are_no_edit_and_a_change_back_leaves_no_step() {
     session.commit(true);
     assert_eq!(session.history.rev, rev);
 }
+
+/// F09.1: the colour cable cores are drawn in is one step.
+#[test]
+fn the_colour_of_cable_cores_is_one_step() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let (rev, before) = (session.history.rev, project(&session));
+    let mut s = session.prj.wire_settings.clone();
+    s.core_colors = CoreColors::Potential;
+    open_wire_settings(&mut session, s.clone()).unwrap();
+    session.commit(true);
+    assert_eq!((session.history.rev, &session.prj.wire_settings), (rev + 1, &s));
+    session.undo();
+    assert_eq!(project(&session), before);
+}

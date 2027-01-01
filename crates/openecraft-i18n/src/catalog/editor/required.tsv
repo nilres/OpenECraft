@@ -654,7 +654,9 @@ Bus topology	Bustopologie	Topologie de bus	Topología de bus
 Busbar systems in the duct and rail totals	Sammelschienensysteme in den Summen der Kanäle und Schienen	Systèmes de barres dans les totaux des goulottes et rails	Sistemas de pletinas en los totales de canaletas y carriles
 By macro	Nach Makro	Par macro	Por macro
 By page	Nach Seite	Par page	Por página
+By cable: the colour of the core	Nach Kabel: die Farbe der Ader	Par câble : la couleur du conducteur	Por cable: el color del conductor
 By placement: the end placed first	Nach Platzierung: das zuerst platzierte Ende	Par placement : l'extrémité placée en premier	Por colocación: el extremo colocado primero
+By potential: as wires of no cable	Nach Potential: wie Drähte ohne Kabel	Par potentiel : comme les fils sans câble	Por potencial: como los hilos sin cable
 By tag order: the end whose device tag comes first	Nach BMK-Reihenfolge: das Ende, dessen BMK zuerst kommt	Par ordre des repères : l'extrémité dont le repère vient en premier	Por orden de identificación: el extremo cuya identificación va primero
 By the size (NFPA 70, 110.14(C))	Nach der Leitergröße (NFPA 70, 110.14(C))	Selon la section (NFPA 70, 110.14(C))	Según el tamaño (NFPA 70, 110.14(C))
 By the standard of the project	Nach der Norm des Projekts	Selon la norme du projet	Según la norma del proyecto
@@ -988,6 +990,7 @@ Colour / cross-section	Farbe / Querschnitt	Couleur / section	Color / sección
 Colour codes	Farbcodes	Codes de couleur	Códigos de color
 Colour codes of the project	Farbcodes des Projekts	Codes de couleur du projet	Códigos de color del proyecto
 Colour index	Farbindex	Indice de couleur	Índice de color
+Colour of the cores of cables	Farbe der Adern von Kabeln	Couleur des conducteurs des câbles	Color de los conductores de los cables
 Colour of the items without their own	Farbe der Objekte ohne eigene Farbe	Couleur des éléments sans couleur propre	Color de los elementos sin color propio
 Colour the cable ducts by their fill level	Kabelkanäle nach Füllgrad einfärben	Colorer les goulottes selon leur taux de remplissage	Colorear las canaletas según su grado de llenado
 Colour, cross-section and wire type that wires take by class, without joining their nets	Farbe, Querschnitt und Leitertyp, die Verbindungen nach Klasse übernehmen, ohne ihre Netze zu verbinden	Couleur, section et type de conducteur que les fils prennent selon leur classe, sans relier leurs réseaux	Color, sección y tipo de conductor que los cables toman según su clase, sin unir sus redes
@@ -3188,6 +3191,7 @@ Only a project saved in a project folder on this computer can be reorganised	Nur
 Only below these identifiers: devices, terminals and cables by their tag, the rest by its page	Nur unter diesen Kennzeichen: Betriebsmittel, Klemmen und Kabel nach ihrem Kennzeichen, der Rest nach seiner Seite	Seulement sous ces identificateurs : appareils, bornes et câbles selon leur repère, le reste selon sa page	Solo por debajo de estos identificadores: dispositivos, bornes y cables según su identificador, el resto según su página
 Only devices on the current page	Nur Betriebsmittel auf der aktuellen Seite	Seulement les appareils de la page courante	Solo los dispositivos de la página actual
 Only frames no page uses can be deleted	Nur Rahmen, die keine Seite verwendet, sind löschbar	Seuls les cadres qu'aucune page n'utilise peuvent être supprimés	Solo se pueden eliminar marcos que ninguna página usa
+Only how the lines are drawn while View › Wire colours is on. A colour set on the wire itself wins, and reports keep the colour of the core.	Nur wie die Linien gezeichnet werden, solange Ansicht › Aderfarben an ist. Eine am Draht selbst gesetzte Farbe gewinnt, und Auswertungen behalten die Farbe der Ader.	Seulement le dessin des lignes tant que Affichage › Couleurs des fils est actif. Une couleur définie sur le fil lui-même l'emporte, et les rapports gardent la couleur du conducteur.	Solo cómo se dibujan las líneas mientras Ver › Colores de los hilos esté activo. Un color puesto en el propio hilo prevalece, y los informes mantienen el color del conductor.
 Only in the project	Nur im Projekt	Seulement dans le projet	Solo en el proyecto
 Only messages of the current page	Nur Meldungen der aktuellen Seite	Seulement les messages de la page courante	Solo los mensajes de la página actual
 Only of the same function category	Nur der gleichen Funktionskategorie	Seulement de la même catégorie de fonction	Solo de la misma categoría de función

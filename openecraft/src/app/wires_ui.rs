@@ -1,6 +1,6 @@
 use openecraft_i18n::tr;
 use super::App;
-use openecraft_core::model::{JumpStyle, JumpWire, SourceBy, TeeStyle};
+use openecraft_core::model::{CoreColors, JumpStyle, JumpWire, SourceBy, TeeStyle};
 pub(crate) use openecraft_panes::app::wires_ui::*;
 
 impl App {
@@ -38,6 +38,13 @@ impl App {
                 ui.radio_value(&mut s.source_by, *v, source_by_title(*v));
             }
             ui.weak(tr("A connection point set as source or target wins; Exchange source and target on a wire turns one connection round."));
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Colour of the cores of cables"));
+            for v in CoreColors::ALL {
+                ui.radio_value(&mut s.core_colors, *v, core_colors_title(*v));
+            }
+            ui.weak(tr("Only how the lines are drawn while View › Wire colours is on. A colour set on the wire itself wins, and reports keep the colour of the core."));
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Moving"));
