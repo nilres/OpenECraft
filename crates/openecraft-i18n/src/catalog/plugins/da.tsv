@@ -643,7 +643,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Dets farve (AutoCAD-farveindeks, 1 til 255)
 Its name	Dets navn
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Sammenlæg med enheden med den nye betegnelse, hvis den findes: funktioner, varer og data går til den (standard fra)
-Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Samler klemmer i en klemrække til etageklemmer i klemrækkens rækkefølge: alle til én eller i grupper med det angivne antal etager (otte klemmer tre ad gangen giver to blokke og to enkelte); betegnelser og broer bevares
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Samler klemmer i en klemrække til etageklemmer i klemrækkens rækkefølge: alle til én eller i grupper med det angivne antal etager (ti klemmer fire ad gangen giver to blokke og to enkelte); betegnelser og broer bevares
 Jumper number	Bronummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bevar forbindelserne (standard): tilsluttede ledninger strækkes, flyttede ledninger bliver på de tilslutningspunkter og ledninger, hvor de ender; false kobler dem fra
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
