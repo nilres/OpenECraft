@@ -1318,8 +1318,3 @@ yes	ja	oui	sí
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
 {}: {} is too large	{}: {} ist zu groß	{} : {} est trop grand	{}: {} es demasiado grande
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio
-New dimensions	Neue Bemaßungen	Nouvelles cotations	Cotas nuevas
-Line ends of new dimensions	Linienenden neuer Bemaßungen	Extrémités de ligne des nouvelles cotations	Extremos de línea de las cotas nuevas
-Decimal places of new dimensions	Nachkommastellen neuer Bemaßungen	Décimales des nouvelles cotations	Decimales de las cotas nuevas
-Distance between the lines of a baseline dimension	Abstand zwischen den Linien einer Bemaßung ab Grundlinie	Distance entre les lignes d'une cotation à ligne de base	Distancia entre las líneas de una acotación con línea base
-For dimensions drawn from now on; those on the pages stay as they are. Decimal places: Automatic takes two in inches and none in millimetres.	Für Bemaßungen, die ab jetzt gezeichnet werden; die auf den Seiten bleiben, wie sie sind. Nachkommastellen: Automatisch nimmt zwei in Zoll und keine in Millimetern.	Pour les cotations dessinées à partir de maintenant ; celles des pages restent telles quelles. Décimales : Automatique en prend deux en pouces et aucune en millimètres.	Para las cotas dibujadas a partir de ahora; las de las páginas quedan como están. Decimales: Automático toma dos en pulgadas y ninguno en milímetros.

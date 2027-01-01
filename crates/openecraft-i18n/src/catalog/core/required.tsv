@@ -801,6 +801,7 @@ Daylight {} lx, {} lx at the darkest point	Tageslicht {} lx, {} lx am dunkelsten
 Daylight: no window to the sky	Tageslicht: kein Fenster zum Himmel	Lumière du jour : aucune fenêtre vers le ciel	Luz diurna: ninguna ventana hacia el cielo
 Daylight: the room has no window to the sky, asked for {}	Tageslicht: der Raum hat kein Fenster zum Himmel, gefordert {}	Lumière du jour : la salle n'a aucune fenêtre vers le ciel, demandé {}	Luz diurna: la sala no tiene ninguna ventana hacia el cielo, requerido {}
 Decide on revision {} as {} {}	Über Revision {} entscheiden als {} {}	Décider de la révision {} en tant que {} {}	Decidir sobre la revisión {} como {} {}
+Decimal places of new dimensions	Nachkommastellen neuer Bemaßungen	Décimales des nouvelles cotations	Decimales de las cotas nuevas
 Default folder of libraries	Standardordner der Bibliotheken	Dossier par défaut des bibliothèques	Carpeta predeterminada de las bibliotecas
 Default folder of projects	Standardordner der Projekte	Dossier par défaut des projets	Carpeta predeterminada de los proyectos
 Default folder of templates	Standardordner der Vorlagen	Dossier par défaut des modèles	Carpeta predeterminada de las plantillas
@@ -895,6 +896,7 @@ Disconnector 4-pole, lockable	Trennschalter 4-polig, abschließbar	Sectionneur 4
 Dishwasher	Geschirrspüler	Lave-vaisselle	Lavavajillas
 Displacement	Verdrängungsvolumen	Cylindrée	Cilindrada
 Distance at which the pointer snaps to a key point	Abstand, ab dem der Zeiger auf einen Fangpunkt springt	Distance à laquelle le pointeur s'accroche à un point clé	Distancia a la que el puntero se ajusta a un punto clave
+Distance between the lines of a baseline dimension	Abstand zwischen den Linien einer Bemaßung ab Grundlinie	Distance entre les lignes d'une cotation à ligne de base	Distancia entre las líneas de una acotación con línea base
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
@@ -1582,6 +1584,7 @@ Lighting report: a sheet per room with the map of its illuminance (SVG)	Beleucht
 Lighting {}	Beleuchtung {}	Éclairage {}	Iluminación {}
 Limit switch NC (NFPA)	Endschalter Öffner (NFPA)	Fin de course NF (NFPA)	Final de carrera NC (NFPA)
 Limit switch NO (NFPA)	Endschalter Schließer (NFPA)	Fin de course NO (NFPA)	Final de carrera NA (NFPA)
+Line ends of new dimensions	Linienenden neuer Bemaßungen	Extrémités de ligne des nouvelles cotations	Extremos de línea de las cotas nuevas
 Line left open at {} after its device moved	Linie offen bei {}, nachdem ihr Gerät verschoben wurde	Ligne laissée ouverte en {} après le déplacement de son appareil	Línea abierta en {} tras mover su aparato
 Line reactor	Netzdrossel	Inductance de ligne	Reactancia de red
 Linear motor 3-phase	Linearmotor 3-phasig	Moteur linéaire triphasé	Motor lineal trifásico
