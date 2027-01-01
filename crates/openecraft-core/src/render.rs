@@ -3624,10 +3624,18 @@ fn draw_enclosure_tagged(
                     let r = it.w / 2.0 * k * std::f32::consts::FRAC_1_SQRT_2;
                     d.line(c + p(-r, -r), c + p(r, r), 0.12, line_ink, false);
                     d.line(c + p(-r, r), c + p(r, -r), 0.12, line_ink, false);
-                } else {
+                } else if it.cutout.is_upright() {
                     d.rect(a, b, 0.3, ink, false);
                     d.line(a, b, 0.12, line_ink, false);
                     d.line(p(a.x, b.y), p(b.x, a.y), 0.12, line_ink, false);
+                } else {
+                    let pts: Vec<P> = crate::production::item_opening(it).outline().into_iter().map(|q| tf(q.x, q.y)).collect();
+                    d.poly(&pts, true, 0.3, ink, false);
+                    // Two lines through the middle, from corner to corner.
+                    let half = pts.len() / 2;
+                    for i in [0, half / 2] {
+                        d.line(pts[i], pts[i + half], 0.12, line_ink, false);
+                    }
                 }
             }
             ItemKind::MountingPlate => {
