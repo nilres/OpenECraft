@@ -146,6 +146,7 @@ Accepted messages ({})	Elfogadott üzenetek ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	A már nem található elfogadott üzenetek eltűnnek; a többi üzenet változatlan marad
 Across flats	Laptávolság
 Active	Aktív
+Active: a filter that is not active stays in the form and keeps every row	Aktív: a nem aktív szűrő az űrlapban marad, és minden sort megtart
 Actuators on the door	Kezelőelemek az ajtón
 Add I/O point texts	I/O pont szövegeinek hozzáadása
 Add a command	Parancs hozzáadása
@@ -1527,6 +1528,7 @@ Keep the luminaires on the ceiling	Mennyezeten lévő lámpatestek megtartása
 Keep the values	Az értékek megtartása
 Keep this route when recalculating, as long as it is still possible	Újraszámításkor e nyomvonal megtartása, amíg lehetséges
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Helyben tartja az oldalt: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
+Keeps the rows that do not match the filter	Azokat a sorokat tartja meg, amelyek nem felelnek meg a szűrőnek
 Kept changes	Megőrzött módosítások
 Kept in the settings file of the user and used by every project.	A felhasználó beállításfájljában tárolva, minden projekt használja.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	A felhasználó beállításfájljában tárolva. Egy projekt saját visszavonási lépésszámot adhat meg; a név és a legutóbbi projektek ennek a számítógépnek a beállításai.
@@ -1826,6 +1828,7 @@ Names as its author	Szerzőjeként megadva
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nevek: letter (azonosító betűk), n (számláló), page, column és row (ahová az eszköz kerül), & jellel összefűzve; pad_digits(page, 2) a 9. oldalt 09-ként írja. n nélkül egy második eszköz ugyanazon a helyen .2-t kap.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nevek: letter (azonosító betűk), n (számláló), page, column és row (a fő funkció helye), & jellel összefűzve
 Navigators	Navigátorok
+Negated	Negált
 Nested in {}	Beágyazva ebbe: {}
 Neutral exchange file…	Semleges cserefájl…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Soha nincs beleszámolva: rögzítőanyag, síntávtartók, gyűjtősíntartók, tömlők és csövek
@@ -2891,7 +2894,6 @@ Shafts	Aknák
 Share of the capacity kept free for later additions	A kapacitás későbbi bővítésre szabadon hagyott része
 Share of the working plane that has it	A munkasík azon hányada, amely eléri
 Shared project {} – revision {}, user {}	{} megosztott projekt – {}. revízió, felhasználó: {}
-Shield	Árnyékolás
 Shield pigtail	Árnyékolás-pigtail
 Shielded	Árnyékolt
 Shielded analogue cables	Árnyékolt analóg kábelek

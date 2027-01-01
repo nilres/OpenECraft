@@ -357,12 +357,14 @@ Conduit	電線管
 Connected	接続済み
 Connection definition point on page {} is not on a wire	ページ {} の接続定義ポイントが電線上にありません
 Connection list	接続リスト
+Connection path	接続経路
 Connection point descriptions	接続ポイントの説明
 Connection point {} is in more than one pair the current passes through	接続ポイント {} は電流が通過する複数のペアにあります
 Connection point {} is not on the {} mm grid.	接続ポイント {} が {} mm グリッド上にありません。
 Connection point {} lies on another one.	接続ポイント {} が別の接続ポイントと重なっています。
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	ページ {} の接続シンボルがその接続をループ状に配線しています：接続のシンボルが機器に必要な数より多い電線を与えています
 Connection symbols	接続シンボル
+Connection tracking	接続追跡
 Connection type	接続タイプ
 Connection {}	接続 {}
 Connection {} has contradicting connection definition points	接続 {} に矛盾する接続定義ポイントがあります
@@ -1330,6 +1332,7 @@ No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
 No pin {} on plug {}	プラグ {1} にピン {0} がありません
 No plugs	プラグがありません
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	ファイルのどのプロパティもプロジェクトのプロパティと名前が一致しません。同じ名前のプロパティを定義するか、map で割り当ててください
 No reference drawing {} on the page	ページに参照図面 {} はありません
 No report block at or below {}	{} 以下にレポートブロックがありません
 No revision style with the ID {}	ID が {} のリビジョンスタイルはありません
@@ -1720,6 +1723,7 @@ Project property of the property database (by key)	プロパティデータベ�
 Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
 Proof test interval	プルーフテスト間隔
+Properties of an IFC file (.ifc)	IFC ファイルのプロパティ (.ifc)
 Prospective short-circuit current	推定短絡電流
 Protection against electric shock: the measures and their components	感電保護：保護方式とその構成要素
 Protection class	保護クラス
@@ -1990,6 +1994,7 @@ Semiconductor contactor 3-pole	半導体接触器 3 極
 Sending stopped and the master library was changed: {} cannot be written ({})	送信が停止し、マスターライブラリが変更されました。{} に書き込めません ({})
 Sensing distance	検出距離
 Sensing principle	検出方式
+Sensor	センサー
 Sensor and measurement	センサーと計測
 Sensor, measuring transducer	センサー、変換器
 Sensors	センサー
@@ -2115,6 +2120,7 @@ Station {} is not connected to bus {}	ステーション {} がバス {} に接�
 Station {}: bus system {} does not exist	ステーション {}: バスシステム {} が存在しません
 Steam	蒸気
 Steel, hot-dip galvanised	溶融亜鉛めっき鋼
+Step no.	手順番号
 Stock	在庫
 Stock length (mm)	定尺長 (mm)
 Stop category	停止カテゴリ
@@ -2376,6 +2382,7 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
+The project has no device of this tag	プロジェクトにこの記号の機器はありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください
@@ -2385,6 +2392,7 @@ The project name must not contain these characters: {}	プロジェクト名に�
 The project name must not end in a dot or a space	プロジェクト名の末尾をピリオドまたはスペースにすることはできません
 The project name must not start with a dot	プロジェクト名をピリオドで始めることはできません
 The property needs a name	プロパティには名前が必要です
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	機器の記号を含むファイルのプロパティ。Set.Name の形式（既定: OpenECraft のエクスポートのもの、なければ要素の記号または名前）
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
 The record of the key {} has the ID {}	キー {} のレコードの ID は {} です
@@ -2647,6 +2655,7 @@ Wetted material	接液部材質
 What dirt leaves of the daylight on the glass is above 0 and at most 1	ガラスの汚れが残す昼光は0より大きく1以下です
 What the floor plan sheets draw beside their rooms, such as legends and notes	平面図シートが部屋の横に描いているもの (凡例や注記など)
 Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	ファイルのどのプロパティをプロジェクトのどのプロパティに入れるか: Set.Name=プロパティのキー、セミコロン区切り（既定: プロジェクトで定義された同じ名前のプロパティ）
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	他のシートでどの参照が電線を続けるか: {} 組の参照を順番に接続しました
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最終リビジョンの承認者（レビュー）。{rev.2.approved_by}: その前
 Whole drawing	図面全体
@@ -2800,6 +2809,7 @@ suction	吸込
 supply	供給
 terminals {} – {}	端子 {} – {}
 the definition of the library symbol has other connection points	ライブラリシンボルの定義の接続点が異なります
+the file does not state its unit, or one that is not read	ファイルに単位がないか、読み取れない単位です
 the library symbol is not in the file	ライブラリシンボルがファイルにありません
 the line has a control character	行に制御文字が含まれています
 the macro names no library symbol for it	マクロにライブラリシンボルの指定がありません
@@ -2840,6 +2850,7 @@ yellow	黄
 {} does not take these values	{} はこれらの値を受け付けません
 {} does not take {} and {}	{} は {} と {} を受け付けません
 {} duplicate ids renumbered	重複した ID {} 件を再番号付けしました
+{} elements have such properties and neither an ID nor a tag of a device	{} 個の要素にこのようなプロパティがありますが、機器の ID も記号もありません
 {} exists already: nothing was written over	{} は既に存在します: 何も上書きしていません
 {} expected at the end of the program	プログラムの末尾に {} が必要です
 {} expected instead of {}	{1} ではなく {0} が必要です
@@ -2853,6 +2864,7 @@ yellow	黄
 {} from the right	{} (右から)
 {} frozen routes changed their length	{} 件の固定されたルートの長さが変わりました
 {} further placements repaired	{} 件の追加の配置を修復しました
+{} further values could not be taken	ほかに {} 個の値を取り込めませんでした
 {} has an unknown placeholder. Known are: {}	{} に不明なプレースホルダーがあります。使えるもの: {}
 {} has neither a light distribution nor a luminous flux	{} には配光も光束もありません
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
@@ -2886,6 +2898,7 @@ yellow	黄
 {} is joined with {}: the supply is grounded	{} は {} と接続されています: 電源は接地されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
 {} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
+{} is no assignment of the form Set.Name=property	{} は Set.Name=プロパティ の形式の割り当てではありません
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no luminaire for the ceiling	{} は天井用の照明器具ではありません
 {} is no structure: enter it as =A1+CAB1	{} は構造ではありません。=A1+CAB1 のように入力してください
@@ -2932,6 +2945,7 @@ yellow	黄
 {} placed properties converted to property keys	配置されたプロパティ {} 件をプロパティキーに変換しました
 {} planned devices are not in the schematic yet	{} 個の計画済みデバイスがまだ回路図にありません
 {} poles	{} 極
+{} properties are lists, tables or other kinds that are not read	{} 個のプロパティはリスト、表、または読み取らない種類です
 {} regions were left out: a region cannot belong to a model option	{} 個の領域を除外しました: 領域はモデル オプションに属することができません
 {} report references converted to report names	レポート参照 {} 件をレポート名に変換しました
 {} revision lines of library items could not be written to the history of the project folder and were given up	ライブラリ項目のリビジョン行 {} 件をプロジェクトフォルダーの履歴に書き込めなかったため、破棄しました
