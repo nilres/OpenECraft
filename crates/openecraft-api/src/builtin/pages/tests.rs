@@ -543,3 +543,23 @@ fn move_pages_takes_pages_by_name_and_id_with_their_devices_in_one_step() {
     prj.pages[b].locked = true;
     refused(&p, &prj, "move_pages", args);
 }
+
+#[test]
+fn a_page_named_twice_is_copied_once() {
+    // Issue #2810: two copies with the same devices.
+    let (p, prj) = setup();
+    let page = prj.pages.iter().find(|pg| pg.kind == PageKind::Schematic).unwrap();
+    let name = structure::page_full_name(page);
+    let after = step(&p, &prj, "duplicate_pages", json!({ "pages": format!("{name}, {name}") }), true, &[]);
+    assert_eq!(after.pages.len(), prj.pages.len() + 1);
+}
+
+#[test]
+fn a_page_number_that_is_too_large_is_not_called_negative() {
+    let (p, prj) = setup();
+    let refused = |args: Value| p.run(p.command("renumber_pages").unwrap(), &mut prj.clone(), args.as_object().unwrap()).unwrap_err();
+    for (args, why) in [(json!({ "start": 99_999_999_999i64 }), "start must be between"), (json!({ "step": 99_999_999_999i64 }), "step must be between"), (json!({ "start": -1 }), "negative"), (json!({ "step": 0 }), "at least 1")] {
+        let err = refused(args);
+        assert!(err.contains(why), "{err}");
+    }
+}

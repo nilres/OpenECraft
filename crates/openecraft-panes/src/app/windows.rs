@@ -884,23 +884,16 @@ pub struct ReportsOut {
     pub blocks: bool,
     /// The report a page is added for.
     pub add_page: Option<ReportId>,
-    /// File name and content.
-    pub csv: Option<(String, String)>,
-    pub xlsx: Option<(String, Vec<u8>)>,
-    /// The file that waits for the table of its report: the report, the working section and whether it is an Excel file
-    /// ([`export_report`]).
-    pub later: Option<(ReportId, String, bool)>,
-    /// Why a file could not be made.
-    pub failure: Option<String>,
+    /// The file to make from the table of a report ([`report_file`]): the report, the working section and whether it is an
+    /// Excel file.
+    pub export: Option<(ReportId, String, bool)>,
 }
 
 /// The table of a report for a file, limited to the working section named `section` (empty: the entire project).
-pub fn report_to_export(session: &mut Session, plugins: &openecraft_api::Plugins, kind: ReportId, section: &str) -> Result<Option<std::sync::Arc<openecraft_core::table::Table>>, String> {
-    session.analysis_now(plugins);
-    let (prj, an) = (&session.prj, &session.analysis);
+pub fn report_to_export(prj: &Project, an: &openecraft_core::analysis::Analysis, kind: ReportId, section: &str) -> Result<Option<std::sync::Arc<openecraft_core::table::Table>>, String> {
     // A section deleted meanwhile is shown as the entire project.
     let Ok(section) = openecraft_core::working_sections::find(prj, section) else { return Ok(an.report(prj, kind)) };
-    openecraft_core::working_sections::limited_report(prj, an, &plugins.reports_of(prj), kind, section).map(|t| Some(std::sync::Arc::new(t)))
+    openecraft_core::working_sections::limited_report(prj, an, an.reports(), kind, section).map(|t| Some(std::sync::Arc::new(t)))
 }
 
 /// The reports whose tables a file of `kind` limited to `section` is made from ([`report_to_export`] limits a table itself).
@@ -908,28 +901,10 @@ pub fn tables_to_export(kind: ReportId, section: &str) -> Vec<ReportId> {
     if section.is_empty() { vec![kind] } else { Vec::new() }
 }
 
-/// Makes the file of report `kind`, limited to `section`, once its table is there; until then the window waits
-/// ([`ReportsOut::later`]).
-pub fn export_report(session: &mut Session, plugins: &openecraft_api::Plugins, kind: ReportId, section: &str, excel: bool, out: &mut ReportsOut) {
-    if !session.reports_ready(&tables_to_export(kind, section)) {
-        out.later = Some((kind, section.to_string(), excel));
-        return;
-    }
-    let table = match report_to_export(session, plugins, kind, section) {
-        Ok(Some(t)) => t,
-        Ok(None) => return,
-        Err(e) => {
-            out.failure = Some(e);
-            return;
-        }
-    };
-    let title = report_title(session, plugins, kind);
-    let name = title.replace(' ', "_").to_lowercase();
-    if excel {
-        out.xlsx = Some((format!("{name}.xlsx"), openecraft_core::xlsx::write(&[(title, table.sheet_rows())])));
-    } else {
-        out.csv = Some((format!("{name}.csv"), table.to_csv_bom()));
-    }
+/// The file of report `kind` with the heading `title`, limited to `section`; it takes the title in the name.
+pub fn report_file(prj: &Project, an: &openecraft_core::analysis::Analysis, kind: ReportId, section: &str, title: String, excel: bool) -> Result<Vec<u8>, String> {
+    let table = report_to_export(prj, an, kind, section)?.ok_or_else(|| tr_fmt!("Unknown report: {}", kind.as_str()))?;
+    Ok(if excel { openecraft_core::xlsx::write(&[(title, table.sheet_rows())]) } else { table.to_csv_bom().into_bytes() })
 }
 
 /// The Reports pane: the reports of the registry on the left, the table on the right. `section`: the working section
@@ -1036,10 +1011,10 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
         });
     });
     if let Some(kind) = export_xlsx {
-        export_report(session, plugins, kind, section, true, &mut out);
+        out.export = Some((kind, section.clone(), true));
     }
     if let Some(kind) = export {
-        export_report(session, plugins, kind, section, false, &mut out);
+        out.export = Some((kind, section.clone(), false));
     }
     out
 }

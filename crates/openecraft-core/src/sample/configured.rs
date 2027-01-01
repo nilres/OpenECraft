@@ -76,7 +76,7 @@ fn library() -> MacroLibrary {
         ],
         ..Default::default()
     };
-    let mut lib = MacroLibrary { macros: vec![station] };
+    let mut lib = MacroLibrary { macros: vec![station], ..Default::default() };
     lib.upsert_variant(drawn("Supply", "Infeed and 24 V supply", supply, &[("-F1", &["GEN.MCB-1P-C6"]), ("-T1", &["GEN.PS-24DC-5A"])]), "");
     lib.upsert_variant(
         drawn(

@@ -97,6 +97,8 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-api/src/builtin/management.rs",
     "crates/openecraft-api/src/builtin/numbering.rs",
     "crates/openecraft-api/src/builtin/wiring.rs",
+    // The order of the tree is written to General's scheme.
+    "crates/openecraft-core/src/item_numbers.rs",
     "crates/openecraft-core/src/storage/library.rs",
     "crates/openecraft-core/src/storage/merge.rs",
     "crates/openecraft-core/src/unused_items.rs",
@@ -546,7 +548,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 2 symbols
     // the shipped symbols are read as the symbol files of a project (`symlib::to_def`, roadmap 3.32)
     ("symbols", &["geom", "symlib"]),
-    ("symlib", &["geom", "model", "symbols", "text"]),
+    // item_number, item_schemes: a pinned symbol is found by its item number (roadmap 3.7).
+    ("symlib", &["geom", "item_number", "item_schemes", "model", "symbols", "text"]),
     // 3 the project file format (data only)
     ("model", &["finite", "geom", "graphics", "item_number", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "table", "units", "uuid"]),
     // 4 evaluation of the model
@@ -591,6 +594,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // geom: the place a position is shown from (`position_from`, #1813)
     ("properties", &["block_format", "format_lang", "frame", "functions", "geom", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "text_height", "units"]),
     ("settings", &["history", "model", "properties", "representation", "text_height"]),
+    // the texts of placed properties a released page shows
+    ("release_guard", &["model", "props"]),
     ("text_sizes", &["forms", "model", "options", "settings", "symbols", "text_height"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     // the variants of a part chosen by a rule read at the device (roadmap 4.4)
@@ -695,7 +700,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
     ("cover", &["frame", "geom", "model", "ops", "page_templates", "properties", "symbols", "text"]),
     ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "sections", "strips", "symbols", "table"]),
-    ("item_numbers", &["forms", "frame", "functions", "issue", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
+    ("item_numbers", &["forms", "frame", "functions", "issue", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "sort_key", "symbols"]),
     ("testkit", &["analysis", "geom", "issue", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
     ("analysis", &["changes", "ext", "field", "frame", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
@@ -2114,6 +2119,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/functions.rs", "the symbols of a removed function definition"),
         ("crates/openecraft-model/src/graphics.rs", "layers and line types follow a rename"),
         ("crates/openecraft-model/src/id_use.rs", "ids in use, counted per page"),
+        ("crates/openecraft-model/src/release_guard.rs", "a release covers what is switched off"),
         ("crates/openecraft-model/src/identity.rs", "ids in use"),
         ("crates/openecraft-model/src/maintenance.rs", "what only switched-off content uses is in use"),
         ("crates/openecraft-model/src/model.rs", "the field of a page"),

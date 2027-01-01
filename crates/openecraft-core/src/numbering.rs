@@ -287,11 +287,13 @@ impl Default for PageNumbering {
 }
 
 /// New page names: (page index, new name) of the pages that change. Released pages
-/// keep their name.
+/// keep their name, and their sub-pages stay below it.
 pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
     let step = u64::from(opts.step.max(1));
     let renumbered = if opts.sections { sections::renumbered(prj) } else { Default::default() };
     let mut n: Option<u64> = None;
+    // The page the sub-pages that follow belong to, by its new name; a released one keeps its own.
+    let mut parent = String::new();
     let mut structure_before: Option<String> = None;
     let mut section_before: Option<u64> = None;
     let mut out = Vec::new();
@@ -312,12 +314,17 @@ pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
         };
         let suffix = sections::local_name(prj, i).split_once('.').map(|(_, x)| x).filter(|x| !x.is_empty());
         let name = match (opts.subpages, suffix, n) {
-            (true, Some(sfx), Some(cur)) => format!("{prefix}{cur}.{sfx}"),
+            (true, Some(sfx), Some(_)) => format!("{parent}.{sfx}"),
             _ => {
                 let next = n.map_or(opts.start.into(), |c| c + step);
                 n = Some(next);
+                parent = match (pg.locked, suffix) {
+                    (false, _) => format!("{prefix}{next}"),
+                    (true, Some(sfx)) if opts.subpages => pg.name.strip_suffix(&format!(".{sfx}")).unwrap_or(&pg.name).to_string(),
+                    (true, _) => pg.name.clone(),
+                };
                 match (opts.subpages, suffix) {
-                    (true, Some(sfx)) => format!("{prefix}{next}.{sfx}"),
+                    (true, Some(sfx)) => format!("{parent}.{sfx}"),
                     _ => format!("{prefix}{next}"),
                 }
             }
