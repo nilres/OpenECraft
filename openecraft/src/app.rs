@@ -52,6 +52,7 @@ mod find_ui;
 mod help_pane;
 mod insert_center_ui;
 mod layout_panes;
+mod layout_views;
 mod navigator;
 mod maintenance_ui;
 mod collected_files_ui;
@@ -251,6 +252,8 @@ pub struct App {
     layouts: Vec<crate::workspaces::Layout>,
     /// Name of the workspace being saved (the window is open while it is set).
     layout_name: Option<String>,
+    /// The name typed for the view of the 3D view to save.
+    view_name: String,
     /// Description typed for the workspace being saved.
     layout_description: String,
     /// View › Workspaces › Manage workspaces, while open.
@@ -382,6 +385,8 @@ pub struct App {
     message: Option<(Message, f64)>,
     /// The messages of this session (status bar › messages).
     messages: Vec<Message>,
+    /// The same with their times, for the *Session log* pane.
+    session_log: openecraft_panes::app::session_log_ui::SessionLog,
     title: String,
     /// Language the texts kept between frames were made in.
     shown_lang: openecraft_i18n::Lang,
@@ -799,6 +804,7 @@ impl App {
             show_shortcuts: false,
             layouts,
             layout_name: None,
+            view_name: String::new(),
             layout_description: String::new(),
             manage_layouts: None,
             discard: Default::default(),
@@ -877,6 +883,7 @@ impl App {
             section_props: None,
             message: None,
             messages: Vec::new(),
+            session_log: Default::default(),
             title: String::new(),
             shown_lang: openecraft_i18n::lang(),
             remote,
@@ -1475,6 +1482,7 @@ impl App {
     /// [`App::post`] at the time `time` of the input (0 before the first frame).
     fn post_at(&mut self, time: f64, msg: Message) {
         self.failures += u64::from(msg.level == crate::style::Level::Error);
+        self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
         self.messages.push(msg.clone());
         if self.messages.len() > 50 {
             self.messages.remove(0);
@@ -2111,7 +2119,11 @@ impl App {
                 self.show_pane(self.page_pane_id());
             }
             // The callers have no frame context: the refusal goes to the message log.
-            Err(text) => self.messages.push(Message { text, detail: String::new(), level: crate::style::Level::Error }),
+            Err(text) => {
+                let msg = Message { text, detail: String::new(), level: crate::style::Level::Error };
+                self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
+                self.messages.push(msg);
+            }
         }
     }
 
@@ -2398,6 +2410,7 @@ impl App {
             (&mut self.standards_ui.open, Pane::Tool(T::Standards)),
             (&mut self.schemes_ui.open, Pane::Tool(T::Schemes)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
+            (&mut self.session_log.open, Pane::Tool(T::SessionLog)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),

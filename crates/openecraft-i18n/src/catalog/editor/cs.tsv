@@ -808,6 +808,7 @@ Delete the group	Odstranit skupinu
 Delete the layer; its items move to the default layer	Odstranit vrstvu; její objekty se přesunou do výchozí vrstvy
 Delete the property and all its values	Odstranit vlastnost se všemi hodnotami
 Delete the symbol {}?	Smazat symbol {}?
+Delete this view	Odstranit tento pohled
 Delete this workspace	Odstranit tento pracovní prostor
 Delete variant	Odstranit variantu
 Delete zone	Smazat zónu
@@ -1809,6 +1810,7 @@ New enclosure	Nová skříň
 New enclosure in this room…	Nová skříň v této místnosti…
 New enclosure like this one	Nová skříň jako tato
 New enclosure…	Nová skříň…
+New errors: open the session log	Nové chyby: otevřít protokol relace
 New graphics page	Nová stránka grafiky
 New harness	Nový kabelový svazek
 New items go onto this layer	Nové objekty se umístí do této vrstvy
@@ -1926,6 +1928,7 @@ No report pages to output	Žádné stránky výkazů k vydání
 No revision yet. Changes are tracked from the first revision on.	Zatím žádná revize. Změny se sledují od první revize.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Žádné místnosti: nakreslete místnosti v montážním prostoru a umístěte svítidla na jejich stropy
 No routed wires: place the devices in the panel layout.	Žádné vedené vodiče: umístěte přístroje v rozvržení rozváděče.
+No saved views yet.	Zatím žádné uložené pohledy.
 No saved workspaces yet.	Zatím žádné uložené pracovní prostory.
 No segments yet: add one, or import a CSV / Excel file.	Zatím žádné segmenty: přidejte segment nebo importujte soubor CSV / Excel.
 No segments yet: draw them in the plant layout.	Zatím žádné úseky: nakreslete je v dispozici zařízení.
@@ -2697,6 +2700,7 @@ Save the box content as the macro in the library	Uložit obsah rámečku jako ma
 Save to project server	Uložit na server projektů
 Save to project server: {}	Uložit na server projektů: {}
 Save to project server: {} – the connection is lost, saving tries again	Uložit na server projektů: {} – spojení je ztraceno, ukládání to zkusí znovu
+Save view	Uložit pohled
 Save workspace	Uložit pracovní prostor
 Save workspace…	Uložit pracovní prostor…
 Saved in the browser	Uloženo v prohlížeči
@@ -2704,6 +2708,7 @@ Saved in {}, where the command line finds it too	Uloženo do {}, kde ji najde i 
 Saved the properties of {} (revision {})	Vlastnosti {} uloženy (revize {})
 Saved to	Uloženo do
 Saved to the project server (revision {})	Uloženo na projektový server (revize {})
+Saved views	Uložené pohledy
 Saved workspaces	Uložené pracovní prostory
 Saved {}, but the changes of another program could not be read: {}	Uloženo {}, ale změny jiného programu se nepodařilo načíst: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Uloženo {}. Jiný program mezitím změnil soubory projektu ({}): projekt byl znovu načten s jejich změnami
@@ -2805,6 +2810,7 @@ Server project properties	Vlastnosti projektu na serveru
 Server type	Typ serveru
 Servers	Servery
 Service space in front	Servisní prostor vpředu
+Session log	Protokol relace
 Set base point	Nastavit základní bod
 Set by hand	Nastavit ručně
 Set length	Zadaná délka
@@ -3495,6 +3501,7 @@ UGR at most {}	UGR nanejvýš {}
 UGR {}, at most {}	UGR {}, nanejvýš {}
 UI scale	Měřítko rozhraní
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; poprvé v {}
 Understood	Rozumím
 Undo brings it back.	Zpět jej obnoví.
 Undo list	Seznam zpět
@@ -3590,6 +3597,7 @@ Wall {}: moved by {}	Stěna {}: posunuta o {}
 Wall-mounted part	Díl na stěnu
 Walls	Stěny
 Walls and ceiling	Stěny a strop
+Warnings and errors	Varování a chyby
 Weather	Počasí
 Weather file …	Soubor počasí …
 Web at cutouts	Můstek u výřezů
@@ -3604,6 +3612,7 @@ What it may do	Co smí dělat
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	K čemu slouží jeho přístroje (IEC 81346-2): dává jim písmena schématu projektu a umožňuje kontrole porovnat jejich označení
 What should be checked or changed?	Co se má zkontrolovat nebo změnit?
 What the copy holds	Co kopie obsahuje
+What the program told since it was started: messages, warnings and errors with their time	Co program ohlásil od spuštění: zprávy, varování a chyby s časem
 What waited for the files of the project was not done: another project or branch is shown there now	To, co čekalo na soubory projektu, nebylo provedeno: nyní je tam zobrazen jiný projekt nebo jiná větev
 What waited for the files of the project was not done: the window closes	To, co čekalo na soubory projektu, nebylo provedeno: okno se zavírá
 What's new in OpenECraft {}	Novinky v OpenECraft {}

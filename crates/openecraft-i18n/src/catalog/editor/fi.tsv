@@ -1241,6 +1241,7 @@ Delete the released revision {}? The pages it kept are lost; the project goes ba
 Delete the symbol {}?	Poistetaanko symboli {}?
 Delete the workspace {}?	Poistetaanko työtila {}?
 Delete the {} checked parts?	Poistetaanko {} valittua osaa?
+Delete this view	Poista tämä näkymä
 Delete this workspace	Poista tämä työtila
 Delete variant	Poista muunnelma
 Delete zone	Poista vyöhyke
@@ -2634,6 +2635,7 @@ New enclosure	Uusi kotelo
 New enclosure in this room…	Uusi kotelo tähän tilaan…
 New enclosure like this one	Uusi kotelo tämän kaltainen
 New enclosure…	Uusi kotelo…
+New errors: open the session log	Uusia virheitä: avaa istuntoloki
 New folder	Uusi kansio
 New folder in it…	Uusi kansio tähän…
 New folder in {}	Uusi kansio kohteessa {}
@@ -2814,6 +2816,7 @@ No rooms in the plant yet	Laitoksessa ei ole vielä tiloja
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Ei tiloja: piirrä tilat asettelutilassa ja aseta valaisimet niiden katoille
 No routed wires: place the devices in the panel layout.	Ei reititettyjä johtoja: sijoita laitteet kaappiasennukseen.
 No saved sign-in is available. Sign in with your password.	Tallennettua kirjautumista ei ole. Kirjaudu salasanalla.
+No saved views yet.	Ei vielä tallennettuja näkymiä.
 No saved workspaces yet.	Ei vielä tallennettuja työtiloja.
 No segments yet: add one, or import a CSV / Excel file.	Ei vielä segmenttejä: lisää segmentti tai tuo CSV- / Excel-tiedosto.
 No segments yet: draw them in the plant layout.	Ei vielä osuuksia: piirrä ne laitoksen sijoituskuvaan.
@@ -3909,6 +3912,7 @@ Save to project server: {} – sign in again first	Tallennus projektipalvelimell
 Save to project server: {} – the connection is lost, saving tries again	Tallenna projektipalvelimelle: {} – yhteys on katkennut, tallennus yrittää uudelleen
 Save to project server: {} – the project is being opened again first	Tallennus projektipalvelimelle: {} – projekti avataan ensin uudelleen
 Save under another name…	Tallenna toisella nimellä…
+Save view	Tallenna näkymä
 Save workspace	Tallenna työtila
 Save workspace…	Tallenna työtila…
 Save {} before closing its window.	Tallenna {} ennen ikkunan sulkemista.
@@ -3917,6 +3921,7 @@ Saved in {}, where the command line finds it too	Tallennettu kohteeseen {}, jost
 Saved the properties of {} (revision {})	Projektin {} ominaisuudet tallennettu (revisio {})
 Saved to	Tallennettu kohteeseen
 Saved to the project server (revision {})	Tallennettu projektipalvelimelle (revisio {})
+Saved views	Tallennetut näkymät
 Saved workspaces	Tallennetut työtilat
 Saved {}, but the changes of another program could not be read: {}	{} tallennettu, mutta toisen ohjelman muutoksia ei voitu lukea: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} tallennettu. Toinen ohjelma on sillä välin muuttanut projektin tiedostoja ({}): projekti luettiin uudelleen niiden muutoksineen
@@ -4045,6 +4050,7 @@ Server type	Palvelimen tyyppi
 Servers	Palvelimet
 Service fuse	Liittymäsulake
 Service space in front	Huoltotila edessä
+Session log	Istuntoloki
 Set base point	Aseta peruspiste
 Set by hand	Aseta käsin
 Set for the project	Asetettu projektille
@@ -5181,6 +5187,7 @@ UGR {}, at most {}	UGR {}, enintään {}
 UI scale	Käyttöliittymän koko
 US: inches, NFPA symbols and ladder rungs	US: tuumat, NFPA-symbolit ja tikapuun askelmat
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; ensin {}
 Unchanged	Muuttumaton
 Uncheck all	Poista kaikki valinnat
 Under all other wires and cables, on the floor of the duct	Kaikkien muiden johtojen ja kaapelien alle, johtokourun pohjalle
@@ -5315,6 +5322,7 @@ Walls	Seinät
 Walls and ceiling	Seinät ja katto
 Walls inside the room: click their ends in the floor plan, every click starts the next one; both sides carry rails, ducts, devices, doors and windows	Tilan sisäseinät: napsauta niiden päätepisteet pohjapiirroksessa, jokainen napsautus aloittaa seuraavan; molemmille puolille voidaan sijoittaa kiskoja, kanavia, laitteita, ovia ja ikkunoita
 Walls, ceilings and doors seen from the outside in the 3D view of the panel layout	Ulkopuolelta näkyvät seinät, katot ja ovet keskusasettelun 3D-näkymässä
+Warnings and errors	Varoitukset ja virheet
 Weather	Sää
 Weather file …	Säätiedosto …
 Web at cutouts	Kannas aukkojen kohdalla
@@ -5331,6 +5339,7 @@ What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What stays as it is	Mikä jää ennalleen
 What the copy holds	Mitä kopio sisältää
 What the merge would find cannot be told. Nothing was changed yet	Ei voida sanoa, mitä yhdistäminen löytäisi. Mitään ei ole vielä muutettu
+What the program told since it was started: messages, warnings and errors with their time	Mitä ohjelma on ilmoittanut käynnistyksestä lähtien: viestit, varoitukset ja virheet aikoineen
 What waited for the files of the project was not done: another project or branch is shown there now	Projektin tiedostoja odottanutta toimintoa ei tehty: siinä näytetään nyt toista projektia tai haaraa
 What waited for the files of the project was not done: the window closes	Projektin tiedostoja odottanutta toimintoa ei tehty: ikkuna suljetaan
 What was changed, and why	Mitä muutettiin ja miksi

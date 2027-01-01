@@ -448,7 +448,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "remove_shield",
         help: tr_const!("Removes a shield of a cable"),
-        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), param("shield", Kind::Num, tr_const!("Id of the shield"))],
+        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), param("shield", Kind::Int, tr_const!("Id of the shield"))],
         run: remove_shield,
     },
     CtxSpec {
@@ -457,7 +457,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("id", Kind::Int, tr_const!("Symbol id")),
             param("cable", Kind::Str, tr_const!("Cable tag")),
-            optional("shield", Kind::Num, tr_const!("Id of the shield (without it the overall shield, else the only one)")),
+            optional("shield", Kind::Int, tr_const!("Id of the shield (without it the overall shield, else the only one)")),
         ],
         run: set_shield_point,
     },
@@ -1960,7 +1960,7 @@ fn set_shield_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if !tag.is_empty() {
             cable_index(prj, tag)?;
         }
-        let shield = shield_point::choose(prj, symbol, tag, a.value("shield").and_then(Value::as_u64))?;
+        let shield = shield_point::choose(prj, symbol, tag, a.int("shield").map(|id| id as u64))?;
         Ok(json!({ "id": symbol, "cable": tag, "shield": shield }))
     })
 }
@@ -1969,7 +1969,7 @@ fn remove_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("cable");
         let index = cable_index(prj, tag)?;
-        let id = a.value("shield").and_then(Value::as_u64).unwrap_or_default();
+        let id = a.int("shield").unwrap_or_default() as u64;
         let shields = &mut prj.cables[index].shields;
         let at = shields.iter().position(|s| s.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No shield {} on cable {}", id, tag)))?;
         shields.remove(at);

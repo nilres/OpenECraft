@@ -1553,6 +1553,9 @@ fn a_shield_point_is_placed_and_bound() {
     let bound = run(&mut s, "set_shield_point", json!({ "id": bare["id"], "cable": "-W1", "shield": shield })).unwrap();
     assert_eq!(bound["shield"].as_u64(), Some(shield));
     assert!(run(&mut s, "set_shield_point", json!({ "id": bare["id"], "cable": "-W1", "shield": 1 })).is_err());
+    // The command line gives every number with a fraction part.
+    assert!(run(&mut s, "set_shield_point", json!({ "id": bare["id"], "cable": "-W1", "shield": 1.0 })).is_err());
+    assert!(run(&mut s, "remove_shield", json!({ "cable": "-W1", "shield": 1.0 })).unwrap_err().contains("No shield 1 on"));
     assert_eq!(cables(&s), was, "the cable and its cores are untouched");
     // A shield given a name renames its connection points.
     run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": false })).unwrap();

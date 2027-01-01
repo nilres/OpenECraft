@@ -108,6 +108,7 @@ Align right	右对齐
 Align top	顶端对齐
 All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
+American wire gauge	美国线规 (AWG)
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
 Ampere	安
@@ -882,9 +883,12 @@ Hose {} – {} without length	软管 {} – {} 没有长度
 Hose {} – {}: length {} m shorter than the routed {} m	软管 {} – {}：长度 {} m 短于布线长度 {} m
 Hose {}: different media on its wires ({})	软管 {}：其导线上的介质不同（{}）
 Hose {}: different nominal sizes on its wires ({})	软管 {}：其导线上的公称尺寸不同（{}）
+Hose {}: fitting {} ({}) does not fit its size {}	软管 {}：接头 {}（{}）与其尺寸 {} 不匹配
+Hose {}: fitting {} ({}) does not fit port {} ({})	软管 {}：接头 {}（{}）与端口 {}（{}）不匹配
 Hose {}: length {} m shorter than its 3D route of {} m	软管 {}：长度 {} m 短于其 3D 布线的 {} m
 Hose {}: pressure line {} connected to return / exhaust {}	软管 {}：压力管路 {} 连接到了回流 / 排气 {}
 Hose {}: rated for {} bar, operating pressure {} bar	软管 {}：额定压力 {} bar，工作压力 {} bar
+Hose {}: size {} does not fit port {} ({})	软管 {}：尺寸 {} 与端口 {}（{}）不匹配
 Hoses	软管
 Hour	小时
 Hour meter	运行小时计
@@ -934,7 +938,6 @@ Inductive sensor, 2-wire	电感式传感器，2 线制
 Inductive sensor, 3-wire	电感式传感器，3 线制
 Inductor	电感器
 Inductor, choke	电感器、电抗器
-Info	信息
 Initial value	初始值
 Inner wall	内墙
 Inner wall {}, side {}	内墙 {}，{} 面
@@ -3013,7 +3016,10 @@ yellow	黄色
 {}: there is no letter-code class {}	{}：不存在字母代码类别 {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}：这是主功能仅有的一个放置；请使用 set_main_function 转移主功能，或使用 delete_device 删除设备
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：已按 {} A 校验电压降，这是根据 {} 及其前级保护电器的额定电流得出的最大电流
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}：从电源到 {1} 的电压降未校验：按最大电流为 {2} %，超过 {3} %
 {}: voltage drop {} V ({} %) above {} %	{}：电压降 {} V（{} %）超过 {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}：从电源到 {3} 的电压降 {1} V（{2} %）超过 NFPA 70 建议的总值 {4} %（建议，非要求）：本电缆 {5} %，{7} 中 {6} %
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}：从电源到 {3} 的电压降 {1} V（{2} %）超过 {4} %：本电缆 {5} %，{7} 中 {6} %
 {}: wire colour {} differs from the potential definition ({})	{}：导线颜色 {} 与电位定义不同（{}）
 {}: wire without core designation	{}：导线没有芯线标识
 {}: {} ({})	{}：{}（{}）
@@ -3037,6 +3043,7 @@ yellow	黄色
 {}: {} is not a number	{}：{} 不是数字
 {}: {} is not made for wall mounting, mount it on a rail	{}：{} 不适合墙面安装，请安装在导轨上
 {}: {} is not one of its choices	{}：{} 不是其选项值之一
+{}: {} is too large (at most {})	{}：{} 过大（最大 {}）
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}：{} 离地 {} … {} mm，允许 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}：{2} 上的 {1} kg 超过其承载能力 {3} kg
 {}: {} lies in a restricted placing area of the {}	{0}：{1} 位于 {2} 上的禁止放置区域内

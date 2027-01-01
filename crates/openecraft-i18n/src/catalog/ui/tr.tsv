@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Bir parça sunucusuna bağlanın ve arayın.
 Connected: {} {} – {} parts, revision {}, {}	Bağlandı: {} {} – {} parça, revizyon {}, {}
 Connection designations	Bağlantı tanımları
+Connection sizes	Bağlantı boyutları
 Copy report	Raporu kopyala
 Copy screenshot	Ekran görüntüsünü kopyala
 Copy symbols into the part	Sembolleri parçaya kopyala

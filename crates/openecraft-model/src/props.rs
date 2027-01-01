@@ -79,7 +79,10 @@ pub fn format_value(d: &properties::PropDef, raw: &str, f: &PropValueFormat) -> 
     match d.parse_value(raw) {
         properties::PropValue::Quantity { si, group } if d.ty == properties::DataType::Quantity => {
             let unit = group.unit(&f.unit).or_else(|| group.unit(&d.unit)).unwrap_or(group.base());
-            with_unit(unit.from_si(si), unit.display)
+            let x = unit.from_si(si);
+            // The gauge 0 is a conductor of 1/0 AWG.
+            let zero = if unit.symbol == "AWG" { si == 0.0 } else { x == 0.0 };
+            if f.blank_zero && zero { String::new() } else { unit.written(&number(x)) }
         }
         properties::PropValue::Int(n) if d.ty == properties::DataType::Integer => with_unit(n as f64, &d.unit),
         properties::PropValue::Real(x) if d.ty == properties::DataType::Real => with_unit(x, &d.unit),

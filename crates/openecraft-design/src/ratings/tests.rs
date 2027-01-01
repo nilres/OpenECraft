@@ -169,12 +169,13 @@ fn every_form_of_a_current_meets_every_value_set_by_hand() {
     let kinds = [("fixed", "Characteristic: C"), ("adjustable", "Characteristic: LSI"), ("unknown", "")];
     const RANGE: [[Row; 5]; 3] = [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Told(25.0), Quiet(40.0), Told(63.0), Told(63.0)], [Quiet(63.0), Told(25.0), Quiet(40.0), Told(63.0), Told(63.0)]];
     const UNREAD: [[Row; 5]; 3] = [[Open, Told(10.0), Told(40.0), Told(100.0), Open]; 3];
-    let rows: [(&str, [[Row; 5]; 3]); 17] = [
+    let rows: [(&str, [[Row; 5]; 3]); 18] = [
         ("63 A", [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Open, Open, Told(63.0), Told(63.0)], [Quiet(63.0), Told(63.0), Told(63.0), Told(100.0), Told(63.0)]]),
         ("3 x 63 A", [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Open, Open, Told(63.0), Told(63.0)], [Quiet(63.0), Told(63.0), Told(63.0), Told(100.0), Told(63.0)]]),
         ("63 A (IEC 60947-2)", [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Open, Open, Told(63.0), Told(63.0)], [Quiet(63.0), Told(63.0), Told(63.0), Told(100.0), Told(63.0)]]),
         // With a fixed characteristic the range is that of a family of parts.
         ("25 - 63 A", RANGE),
+        ("630 mA", [[Quiet(0.63), Told(0.63), Told(0.63), Told(0.63), Told(0.63)], [Quiet(0.63), Told(0.63), Told(0.63), Told(0.63), Told(0.63)], [Quiet(0.63), Told(10.0), Told(40.0), Told(100.0), Told(0.63)]]),
         ("0.63 A", [[Quiet(0.63), Told(0.63), Told(0.63), Told(0.63), Told(0.63)], [Quiet(0.63), Told(0.63), Told(0.63), Told(0.63), Told(0.63)], [Quiet(0.63), Told(10.0), Told(40.0), Told(100.0), Told(0.63)]]),
         ("25...63 A", RANGE),
         ("25..63 A", RANGE),
@@ -182,7 +183,7 @@ fn every_form_of_a_current_meets_every_value_set_by_hand() {
         ("25 to 63 A", RANGE),
         ("25 A - 63 A", RANGE),
         // Not to be read: the value set by hand is all there is, and that is told.
-        ("630 mA", UNREAD),
+        ("630", UNREAD),
         ("63", UNREAD),
         ("C63", UNREAD),
         ("63 AT", UNREAD),

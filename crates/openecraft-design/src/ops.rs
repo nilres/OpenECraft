@@ -514,8 +514,12 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
             crate::graphics::map_shape(s, &f);
         }
         for d in page.graphics_mut().dimensions_mut().iter_mut().filter(|d| sel.contains(&d.id)) {
+            let leg = f(d.a + d.leg);
             d.a = f(d.a);
             d.b = f(d.b);
+            if d.kind == DimKind::Angle {
+                d.leg = leg - d.a;
+            }
         }
         for i in page.graphics_mut().images_mut().iter_mut().filter(|i| sel.contains(&i.id)) {
             let (a, b) = (f(i.a), f(i.b));

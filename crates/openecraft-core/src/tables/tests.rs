@@ -1065,3 +1065,23 @@ fn the_parts_table_has_the_language_and_the_currency_of_the_project() {
     assert_eq!((cells(&prj)[1].as_str(), cells(&prj)[5].as_str()), ("Leistungsschütz", "6.5"));
     assert_eq!((prj.parts[0].description.as_str(), prj.parts[0].price), ("Contactor", 5.0));
 }
+
+#[test]
+fn a_cross_section_entered_in_awg_shows_in_mm2_and_back() {
+    // Roadmap F09.15.
+    use crate::properties::{self, DataType, Group, Object, ObjectClass, PropDef};
+    let mut prj = demo_project();
+    let def = PropDef { key: "user.area".into(), name: "Area".into(), class: ObjectClass::Device, group: Group::User, ty: DataType::Quantity, unit_group: "area".into(), unit: "AWG".into(), ..Default::default() };
+    properties::define(&mut prj, def).unwrap();
+    let (nl, open) = nets(&prj);
+    let n = TableKind::Devices.columns().len();
+    let view = |unit: &str| -> ViewUnits { [("user.area".to_string(), unit.to_string())].into() };
+    for (entered, metric) in [("14 AWG", "2.080908 mm²"), ("2/0 AWG", "67.430882 mm²")] {
+        properties::set(&mut prj, &Object::Device("-K1".into()), "user.area", entered).unwrap();
+        let cell = |units: &ViewUnits| rows_in(&prj, &nl, &open, TableKind::Devices, units).into_iter().find(|r| r.key == "-K1").unwrap().cells[n].clone();
+        assert_eq!((cell(&ViewUnits::new()), cell(&view("mm2"))), (entered.to_string(), metric.to_string()));
+        // The text of the metric view typed again leaves the gauge.
+        set_cell(&mut prj, &open, TableKind::Devices, "-K1", n, metric, &view("mm2")).unwrap();
+        assert_eq!(rows_in(&prj, &nl, &open, TableKind::Devices, &view("AWG")).into_iter().find(|r| r.key == "-K1").unwrap().cells[n], entered);
+    }
+}
