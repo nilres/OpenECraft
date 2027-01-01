@@ -720,7 +720,6 @@ Fan 3-phase	Ventilator trifazat
 Fan 3-phase, 6 terminals	Ventilator trifazat, 6 borne
 Feeder 1	Fider 1
 Feeder 2	Fider 2
-Ferrule	Manșon de capăt
 Ferrule from	Manșon de capăt de la
 Ferrule to	Manșon de capăt la
 Ferrule {} mm² {}	Manșon {} mm² {}
@@ -1168,7 +1167,6 @@ Main contacts 3-pole NC	Contacte principale tripolare NÎ
 Main contacts 3-pole, automatic tripping	Contacte principale tripolare, declanșare automată
 Main contacts 4-pole	Contacte principale tetrapolare
 Main distribution board	Tablou principal de distribuție
-Main function	Funcție principală
 Main function with contact image	Funcție principală cu imaginea contactelor
 Main functions	Funcții principale
 Main switch	Întrerupător principal
@@ -1188,7 +1186,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	F�
 Maker's enclosure models	Modelele de carcase ale producătorului
 Manage project access	Gestionare acces la proiect
 Manifold	Bloc distribuitor
-Manual	Manual
 Manual switch NC	Comutator manual NÎ
 Manual switch NC, latching	Comutator manual NÎ, cu reținere
 Manual switch NO	Comutator manual ND

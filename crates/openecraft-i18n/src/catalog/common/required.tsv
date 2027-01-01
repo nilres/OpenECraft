@@ -63,6 +63,7 @@ Author	Autor	Auteur	Autor
 Automatic	Automatisch	Automatique	Automático
 Automation	Automatisierung	Automatisation	Automatización
 Aux	Hilfs	Aux	Aux
+Auxiliary function	Hilfsfunktion	Fonction auxiliaire	Función auxiliar
 Average	Mittel	Moyenne	Media
 Average illuminance	Mittlere Beleuchtungsstärke	Éclairement moyen	Iluminancia media
 Barrier	Abdeckung	Barrière	Barrera
@@ -193,6 +194,7 @@ Count once for the whole device or terminal strip	Einmal für das gesamte Gerät
 Counterpart	Gegenstecker	Contre-connecteur	Conector complementario
 Cover sheet	Deckblatt	Page de garde	Portada
 Created by	Erstellt von	Créé par	Creado por
+Cross reference	Querverweis	Renvoi	Referencia cruzada
 Cross reference text	Querverweistext	Texte du renvoi	Texto de la referencia cruzada
 Cross references	Querverweise	Renvois	Referencias cruzadas
 Cross-section	Querschnitt	Section	Sección
@@ -310,6 +312,7 @@ Fan	Lüfter	Ventilateur	Ventilador
 Fastening	Befestigung	Fixation	Fijación
 Favorites	Favoriten	Favoris	Favoritos
 Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered	Durchgangsklemmen: Die Leitungen auf beiden Seiten einer Klemme erhalten beim Nummerieren der Verbindungen dieselbe Leitungsnummer	Bornes de passage : les fils des deux côtés d'une borne reçoivent le même numéro de fil lors de la numérotation des liaisons	Bornes de paso: los hilos a ambos lados de un borne reciben el mismo número de hilo al numerar las conexiones
+Ferrule	Aderendhülse	Embout	Punta
 Field	Feld	Champ	Campo
 Field cables	Feldkabel	Câbles de terrain	Cables de campo
 Field wiring	Feldverdrahtung	Câblage de terrain	Cableado de campo
@@ -510,7 +513,9 @@ Main	Haupt	Principal	Principal
 Main earthing busbar (device) it is connected to; empty: none	Haupterdungsschiene (Gerät), an die er angeschlossen ist; leer: keine	Borne principale de terre (appareil) à laquelle elle est raccordée ; vide : aucune	Barra principal de tierra (equipo) a la que está conectado; vacío: ninguna
 Main earthing terminal	Haupterdungsschiene	Borne principale de terre	Borne principal de tierra
 Main equipotential bonding (Ω)	Schutzpotentialausgleich (Ω)	Liaison équipotentielle principale (Ω)	Conexión equipotencial principal (Ω)
+Main function	Hauptfunktion	Fonction principale	Función principal
 Maintenance factor	Wartungsfaktor	Facteur de maintenance	Factor de mantenimiento
+Manual	Handbuch	Manuel	Manual
 Manufacturer	Hersteller	Fabricant	Fabricante
 Manufacturers	Hersteller	Fabricants	Fabricantes
 Manufacturing	Fertigung	Fabrication	Fabricación
@@ -830,6 +835,7 @@ Property	Eigenschaft	Propriété	Propiedad
 Propose to delete it	Zum Löschen vorschlagen	Proposer de le supprimer	Proponer su eliminación
 Prospective fault current at the origin (kA)	Kurzschlussstrom am Speisepunkt (kA)	Courant de défaut présumé à l'origine (kA)	Corriente de defecto presunta en el origen (kA)
 Protection	Schutz	Protection	Protección
+Protective conductor	Schutzleiter	Conducteur de protection	Conductor de protección
 Protective conductor (Ω)	Schutzleiter (Ω)	Conducteur de protection (Ω)	Conductor de protección (Ω)
 Protective device	Schutzorgan	Appareil de protection	Dispositivo de protección
 Protective measure	Schutzmaßnahme	Mesure de protection	Medida de protección

@@ -266,6 +266,7 @@ Face	Felület
 Failed	Sikertelen
 Fastening	Rögzítés
 Favorites	Kedvencek
+Ferrule	Érvéghüvely
 Field	Mező
 Field cables	Terepi kábelek
 Field wiring	Terepi huzalozás
@@ -436,7 +437,9 @@ Main	Fő
 Main earthing busbar (device) it is connected to; empty: none	Fő földelősín (eszköz), amelyhez csatlakozik; üres: nincs
 Main earthing terminal	Fő földelősín
 Main equipotential bonding (Ω)	Fő egyenpotenciálú összekötés (Ω)
+Main function	Főfunkció
 Maintenance factor	Karbantartási tényező
+Manual	Kézikönyv
 Manufacturer	Gyártó
 Manufacturers	Gyártók
 Manufacturing	Gyártás

@@ -724,7 +724,6 @@ Fan 3-phase	Fan 3 fazlı
 Fan 3-phase, 6 terminals	Fan 3 fazlı, 6 bağlantı ucu
 Feeder 1	Fider 1
 Feeder 2	Fider 2
-Ferrule	Kablo yüksüğü
 Ferrule from	Başlangıçta yüksük
 Ferrule to	Bitişte yüksük
 Ferrule {} mm² {}	Yüksük {} mm² {}
@@ -1172,7 +1171,6 @@ Main contacts 3-pole NC	Ana kontaklar 3 kutuplu NK
 Main contacts 3-pole, automatic tripping	Ana kontaklar 3 kutuplu, otomatik açmalı
 Main contacts 4-pole	Ana kontaklar 4 kutuplu
 Main distribution board	Ana dağıtım panosu
-Main function	Ana fonksiyon
 Main function with contact image	Kontak görüntülü ana fonksiyon
 Main functions	Ana fonksiyonlar
 Main switch	Ana şalter
@@ -1192,7 +1190,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	{}
 Maker's enclosure models	Üreticinin pano modelleri
 Manage project access	Proje erişimini yönet
 Manifold	Manifold
-Manual	Kılavuz
 Manual switch NC	El şalteri NK
 Manual switch NC, latching	El şalteri NK, kalıcı
 Manual switch NO	El şalteri NA

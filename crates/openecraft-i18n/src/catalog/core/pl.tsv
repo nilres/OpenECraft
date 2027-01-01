@@ -728,7 +728,6 @@ Fan 3-phase	Wentylator 3-fazowy
 Fan 3-phase, 6 terminals	Wentylator 3-fazowy, 6 zacisków
 Feeder 1	Odpływ 1
 Feeder 2	Odpływ 2
-Ferrule	Tulejka kablowa
 Ferrule from	Tulejka kablowa od
 Ferrule to	Tulejka kablowa do
 Ferrule {} mm² {}	Tulejka {} mm² {}
@@ -1179,7 +1178,6 @@ Main contacts 3-pole NC	Styki główne 3-biegunowe, rozwierne
 Main contacts 3-pole, automatic tripping	Styki główne 3-biegunowe, wyzwalanie samoczynne
 Main contacts 4-pole	Styki główne 4-biegunowe
 Main distribution board	Rozdzielnica główna
-Main function	Funkcja główna
 Main function with contact image	Funkcja główna z obrazem styków
 Main functions	Funkcje główne
 Main switch	Wyłącznik główny
@@ -1199,7 +1197,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Zm
 Maker's enclosure models	Modele obudów producenta
 Manage project access	Zarządzanie dostępem do projektów
 Manifold	Blok rozdzielczy
-Manual	Instrukcja
 Manual switch NC	Łącznik ręczny, rozwierny
 Manual switch NC, latching	Łącznik ręczny, rozwierny, z zatrzaskiem
 Manual switch NO	Łącznik ręczny, zwierny

@@ -721,7 +721,6 @@ Fan 3-phase	Ventilator 3-faset
 Fan 3-phase, 6 terminals	Ventilator 3-faset, 6 tilslutninger
 Feeder 1	Afgang 1
 Feeder 2	Afgang 2
-Ferrule	Terminalrør
 Ferrule from	Terminalrør fra
 Ferrule to	Terminalrør til
 Ferrule {} mm² {}	Terminalrør {} mm² {}
@@ -1170,7 +1169,6 @@ Main contacts 3-pole NC	Hovedkontakter 3-polet, bryde
 Main contacts 3-pole, automatic tripping	Hovedkontakter 3-polet, automatisk udløsning
 Main contacts 4-pole	Hovedkontakter 4-polet
 Main distribution board	Hovedtavle
-Main function	Hovedfunktion
 Main function with contact image	Hovedfunktion med kontaktbillede
 Main functions	Hovedfunktioner
 Main switch	Hovedafbryder
@@ -1190,7 +1188,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	G�
 Maker's enclosure models	Producentens kapslingsmodeller
 Manage project access	Administrer projektadgang
 Manifold	Fordelerblok
-Manual	Manual
 Manual switch NC	Manuel afbryder, bryde
 Manual switch NC, latching	Manuel afbryder, bryde, låsende
 Manual switch NO	Manuel afbryder, slutte

@@ -719,7 +719,6 @@ Fan 3-phase	Ventilátor, háromfázisú
 Fan 3-phase, 6 terminals	Ventilátor, háromfázisú, 6 csatlakozós
 Feeder 1	1. leágazás
 Feeder 2	2. leágazás
-Ferrule	Érvéghüvely
 Ferrule from	Érvéghüvely kezdet
 Ferrule to	Érvéghüvely vég
 Ferrule {} mm² {}	Érvéghüvely {} mm² {}
@@ -1167,7 +1166,6 @@ Main contacts 3-pole NC	Főérintkezők, 3 pólusú, nyitó
 Main contacts 3-pole, automatic tripping	Főérintkezők, 3 pólusú, automatikus kioldással
 Main contacts 4-pole	Főérintkezők, 4 pólusú
 Main distribution board	Főelosztó
-Main function	Főfunkció
 Main function with contact image	Főfunkció érintkezőtükörrel
 Main functions	Főfunkciók
 Main switch	Főkapcsoló
@@ -1187,7 +1185,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	A(
 Maker's enclosure models	A gyártó szekrénymodelljei
 Manage project access	Projekthozzáférés kezelése
 Manifold	Elosztóblokk
-Manual	Kézikönyv
 Manual switch NC	Kézi kapcsoló, nyitóérintkező
 Manual switch NC, latching	Kézi kapcsoló, nyitóérintkező, reteszelő
 Manual switch NO	Kézi kapcsoló, záróérintkező

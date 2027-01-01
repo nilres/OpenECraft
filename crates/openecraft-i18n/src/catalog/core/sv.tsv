@@ -721,7 +721,6 @@ Fan 3-phase	Fläkt 3-fas
 Fan 3-phase, 6 terminals	Fläkt 3-fas, 6 anslutningar
 Feeder 1	Avgång 1
 Feeder 2	Avgång 2
-Ferrule	Ändhylsa
 Ferrule from	Ändhylsa från
 Ferrule to	Ändhylsa till
 Ferrule {} mm² {}	Ändhylsa {} mm² {}
@@ -1170,7 +1169,6 @@ Main contacts 3-pole NC	Huvudkontakter 3-poliga, brytande
 Main contacts 3-pole, automatic tripping	Huvudkontakter 3-poliga, automatisk utlösning
 Main contacts 4-pole	Huvudkontakter 4-poliga
 Main distribution board	Huvudcentral
-Main function	Huvudfunktion
 Main function with contact image	Huvudfunktion med kontaktbild
 Main functions	Huvudfunktioner
 Main switch	Huvudbrytare
@@ -1190,7 +1188,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	G�
 Maker's enclosure models	Tillverkarens kapslingsmodeller
 Manage project access	Hantera projektåtkomst
 Manifold	Fördelarblock
-Manual	Handbok
 Manual switch NC	Manuell brytare, brytande
 Manual switch NC, latching	Manuell brytare, brytande, låsande
 Manual switch NO	Manuell brytare, slutande

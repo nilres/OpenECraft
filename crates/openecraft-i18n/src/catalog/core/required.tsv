@@ -331,7 +331,6 @@ Autotransformer 1-phase, adjustable	Spartransformator 1-phasig, einstellbar	Auto
 Autotransformer 3-phase	Spartransformator 3-phasig	Autotransformateur triphasé	Autotransformador trifásico
 Autotransformer 3-phase, star connection	Spartransformator 3-phasig, Sternschaltung	Autotransformateur triphasé, couplage étoile	Autotransformador trifásico, conexión en estrella
 Aux. functions	Hilfsfunktionen	Fonctions auxiliaires	Func. auxiliares
-Auxiliary function	Hilfsfunktion	Fonction auxiliaire	Función auxiliar
 Auxiliary function: NC contact	Hilfsfunktion: Öffner	Fonction auxiliaire : contact NF	Función auxiliar: contacto NC
 Auxiliary function: NC contact, off-delay	Hilfsfunktion: Öffner, ausschaltverzögert	Fonction auxiliaire : contact NF, temporisé à la retombée	Función auxiliar: contacto NC, temporizado a la desconexión
 Auxiliary function: NC contact, on-delay	Hilfsfunktion: Öffner, einschaltverzögert	Fonction auxiliaire : contact NF, temporisé à l'appel	Función auxiliar: contacto NC, temporizado a la conexión
@@ -737,7 +736,6 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación
-Cross reference	Querverweis	Renvoi	Referencia cruzada
 Cross reference display	Querverweisanzeige	Affichage des renvois	Visualización de referencias cruzadas
 Cross-section and cut length	Querschnitt und Zuschnittlänge	Section et longueur de coupe	Sección y longitud de corte
 Cross-section of the motor circuit	Querschnitt des Motorstromkreises	Section du circuit moteur	Sección del circuito del motor
@@ -1064,7 +1062,6 @@ Fan\n5.5 kW	Lüfter\n5,5 kW	Ventilateur\n5,5 kW	Ventilador\n5,5 kW
 Faulty part properties	Fehlerhafte Artikeleigenschaften	Propriétés d'article erronées	Propiedades de artículo erróneas
 Feeder 1	Abgang 1	Départ 1	Salida 1
 Feeder 2	Abgang 2	Départ 2	Salida 2
-Ferrule	Aderendhülse	Embout	Punta
 Ferrule from	Aderendhülse von	Embout début	Puntera origen
 Ferrule sizes	Aderendhülsengrößen	Tailles d'embouts	Tamaños de punteras
 Ferrule to	Aderendhülse nach	Embout fin	Puntera destino
@@ -1664,7 +1661,6 @@ Main contacts 3-pole NC	Hauptkontakte 3-polig Öffner	Contacts principaux 3 pôl
 Main contacts 3-pole, automatic tripping	Hauptkontakte 3-polig, selbsttätige Auslösung	Contacts principaux 3 pôles, à déclenchement automatique	Contactos principales 3 polos, con disparo automático
 Main contacts 4-pole	Hauptkontakte 4-polig	Contacts principaux 4 pôles	Contactos principales 4 polos
 Main distribution board	Hauptverteilung	Tableau de distribution principal	Cuadro de distribución principal
-Main function	Hauptfunktion	Fonction principale	Función principal
 Main function with contact image	Hauptfunktion mit Kontaktbild	Fonction principale avec image des contacts	Función principal con imagen de contactos
 Main functions	Hauptfunktionen	Fonctions principales	Funciones principales
 Main supply	Hauptstromversorgung	Alimentation principale	Alimentación principal
@@ -1688,7 +1684,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Di
 Maker's enclosure models	Gehäusemodelle des Herstellers	Modèles d'armoires des fabricants	Modelos de envolventes de fabricante
 Manage project access	Projektzugriff verwalten	Gérer l'accès au projet	Gestionar el acceso al proyecto
 Manifold	Verteilerblock	Bloc de distribution	Bloque distribuidor
-Manual	Handbuch	Manuel	Manual
 Manual switch NC	Handschalter Öffner	Commutateur manuel NF	Interruptor manual NC
 Manual switch NC, latching	Handschalter Öffner, rastend	Commutateur manuel NF, à accrochage	Interruptor manual NC, con enclavamiento
 Manual switch NO	Handschalter Schließer	Commutateur manuel NO	Interruptor manual NA
@@ -5157,67 +5152,3 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-slave contact; child symbol; secondary element	Nebenfunktion; Slave-Kontakt; Nebenelement	contact esclave; symbole enfant; élément secondaire	contacto esclavo; símbolo hijo; elemento secundario
-A further symbol of a device, such as a contact of a contactor. It has the device tag of its main function and a cross reference to it.	Ein weiteres Symbol eines Betriebsmittels, etwa ein Kontakt eines Schützes. Es trägt das Betriebsmittelkennzeichen seiner Hauptfunktion und einen Querverweis auf sie.	Un autre symbole d'un appareil, par exemple un contact d'un contacteur. Il porte le repère d'appareil de sa fonction principale et un renvoi vers elle.	Otro símbolo de un dispositivo, por ejemplo un contacto de un contactor. Lleva la designación de dispositivo de su función principal y una referencia cruzada a ella.
-parts list; BOM; material list	Teileliste; BOM; Materialliste	liste de pièces; BOM; liste de matériel	lista de piezas; BOM; lista de material
-The report that sums the parts of a project: one row per part with its quantity.	Die Auswertung, die die Artikel eines Projekts zusammenzählt: eine Zeile je Artikel mit seiner Menge.	Le rapport qui additionne les articles d'un projet : une ligne par article avec sa quantité.	El informe que suma los artículos de un proyecto: una fila por artículo con su cantidad.
-automatic cut-out; MCB; breaker	Leitungsschutzschalter; LS-Schalter; Automat	coupe-circuit automatique; disjoncteur modulaire; MCB	magnetotérmico; cortacircuito automático; MCB
-A switch that disconnects its circuit by itself at an overload or a short circuit.	Ein Schalter, der seinen Stromkreis bei Überlast oder Kurzschluss von selbst trennt.	Un interrupteur qui coupe de lui-même son circuit en cas de surcharge ou de court-circuit.	Un interruptor que desconecta por sí mismo su circuito en caso de sobrecarga o cortocircuito.
-contact mirror; contact map; contact table	Schützspiegel; Kontaktübersicht; Kontakttabelle	miroir de contacts; tableau de contacts; table des contacts	espejo de contactos; tabla de contactos; mapa de contactos
-The list of the contacts of a device at its main function, each with the place it is drawn at.	Die Liste der Kontakte eines Betriebsmittels an seiner Hauptfunktion, jeder mit der Stelle, an der er gezeichnet ist.	La liste des contacts d'un appareil à sa fonction principale, chacun avec l'endroit où il est dessiné.	La lista de los contactos de un dispositivo en su función principal, cada uno con el lugar donde está dibujado.
-location reference; page reference	Seitenverweis; Strompfadverweis	référence de page; référence de folio	referencia de página; referencia de hoja
-The place of a related symbol, by its page, column and row. A double-click jumps there.	Die Stelle eines zugehörigen Symbols, mit Seite, Spalte und Zeile. Ein Doppelklick springt dorthin.	L'endroit d'un symbole associé, par sa page, sa colonne et sa ligne. Un double-clic y mène.	El lugar de un símbolo relacionado, por su página, columna y fila. Un doble clic lleva allí.
-item designation; equipment identifier; component name	BMK; Gerätekennzeichen; Referenzkennzeichen	repère de matériel; désignation de composant; repérage	identificador de equipo; nombre de componente; designación de elemento
-The name of a device in the project, such as -K1. All symbols with the same device tag are one device.	Der Name eines Betriebsmittels im Projekt, etwa -K1. Alle Symbole mit demselben Betriebsmittelkennzeichen sind ein Betriebsmittel.	Le nom d'un appareil dans le projet, par exemple -K1. Tous les symboles avec le même repère d'appareil sont un seul appareil.	El nombre de un dispositivo en el proyecto, por ejemplo -K1. Todos los símbolos con la misma designación de dispositivo son un solo dispositivo.
-wire end sleeve; bootlace; crimp sleeve	Endhülse; Crimphülse; Kabelendhülse	embout de câblage; manchon à sertir; douille	puntera; terminal tubular; casquillo
-A metal sleeve pressed onto the stripped end of a stranded wire.	Eine Metallhülse, die auf das abisolierte Ende einer Litze gepresst wird.	Un manchon métallique serti sur l'extrémité dénudée d'un fil souple.	Un casquillo metálico prensado en el extremo pelado de un hilo flexible.
-designation text; purpose text	Bezeichnungstext; Zwecktext	texte de désignation; libellé de fonction	texto de designación; rótulo de función
-What a device does in the plant, such as Main pump on. Reports and labels show it.	Was ein Betriebsmittel in der Anlage tut, etwa Hauptpumpe ein. Auswertungen und Schilder zeigen es.	Ce que fait un appareil dans l'installation, par exemple Pompe principale en marche. Les rapports et les étiquettes l'affichent.	Lo que hace un dispositivo en la instalación, por ejemplo Bomba principal en marcha. Los informes y las etiquetas lo muestran.
-off-page connector; signal arrow; wire jump	Abbruchstelle; Signalpfeil; Potenzialsprung	connecteur hors page; flèche de signal; saut de fil	conector de página; flecha de señal; salto de hilo
-The end of a wire that goes on at another interruption point of the same name, on the same page or another one.	Das Ende eines Drahts, der an einem anderen Unterbrechungspunkt desselben Namens weitergeht, auf derselben oder einer anderen Seite.	L'extrémité d'un fil qui continue à un autre point d'interruption du même nom, sur la même page ou une autre.	El extremo de un hilo que continúa en otro punto de interrupción del mismo nombre, en la misma página o en otra.
-link bar; shorting link; cross-connector	Steckbrücke; Querverbinder; Laschenverbinder	barrette de liaison; cavalier; peigne de pontage	peine de puenteado; barra de enlace; conector transversal
-A connection between neighbouring terminals of a strip, plugged, screwed or wired.	Eine Verbindung zwischen benachbarten Klemmen einer Leiste, gesteckt, geschraubt oder verdrahtet.	Une liaison entre des bornes voisines d'un bornier, enfichée, vissée ou câblée.	Una conexión entre bornes vecinos de una regleta, enchufada, atornillada o cableada.
-typical circuit; circuit template; drawing block	Typical; Schaltungsvorlage; Teilschaltung	circuit type; modèle de circuit; bloc de dessin	circuito típico; plantilla de circuito; bloque de dibujo
-A part of a page, a page or a panel layout kept for reuse and inserted as often as it is needed.	Ein Teil einer Seite, eine Seite oder ein Schaltschrankaufbau, der zur Wiederverwendung aufbewahrt und beliebig oft eingefügt wird.	Une partie de page, une page ou une implantation d'armoire conservée pour être réutilisée et insérée aussi souvent que nécessaire.	Una parte de una página, una página o una disposición de armario guardada para reutilizarla e insertarla tantas veces como haga falta.
-master symbol; parent symbol; primary element	Mastersymbol; Hauptelement; Elternsymbol	symbole maître; symbole parent; élément principal	símbolo maestro; símbolo padre; elemento principal
-The symbol that stands for the whole device, such as the coil of a contactor. The parts of the device are kept there.	Das Symbol, das für das ganze Betriebsmittel steht, etwa die Spule eines Schützes. Dort sind die Artikel des Betriebsmittels hinterlegt.	Le symbole qui représente tout l'appareil, par exemple la bobine d'un contacteur. Les articles de l'appareil y sont enregistrés.	El símbolo que representa todo el dispositivo, por ejemplo la bobina de un contactor. Allí se guardan los artículos del dispositivo.
-back panel; sub-panel; back plate	Rückwand; Einbauplatte; Montageblech	platine; fond d'armoire; tôle de montage	panel trasero; placa posterior; chapa de montaje
-The plate in an enclosure that carries rails, ducts and devices.	Die Platte in einem Gehäuse, die Tragschienen, Kanäle und Betriebsmittel trägt.	La plaque d'un coffret qui porte les rails, les goulottes et les appareils.	La placa de un armario que lleva los carriles, las canaletas y los dispositivos.
-DIN rail; top-hat rail; hat rail	Hutschiene; DIN-Schiene; Normschiene	rail DIN; profilé chapeau; rail oméga	carril DIN; riel omega; perfil de sombrero
-The metal profile devices and terminals snap onto, mostly 35 mm wide after IEC 60715.	Das Metallprofil, auf das Betriebsmittel und Klemmen aufgerastet werden, meist 35 mm breit nach IEC 60715.	Le profilé métallique sur lequel s'encliquettent les appareils et les bornes, le plus souvent de 35 mm de large selon IEC 60715.	El perfil metálico en el que se encajan los dispositivos y los bornes, casi siempre de 35 mm de ancho según IEC 60715.
-column text; current path text	Spaltentext; Strompfadtext	texte de colonne; texte de folio	texto de columna; texto de circuito
-A text of a page that gives its function text to the functions in its column that have none of their own.	Ein Text einer Seite, der den Funktionen seiner Spalte ohne eigenen Funktionstext den ihren gibt.	Un texte d'une page qui donne leur texte de fonction aux fonctions de sa colonne qui n'en ont pas.	Un texto de una página que da su texto de función a las funciones de su columna que no tienen uno propio.
-drawing frame; drawing border; sheet format	Zeichnungsrahmen; Blattrahmen; Blattformat	cadre de dessin; bordure de folio; format de feuille	marco de dibujo; borde de hoja; formato de hoja
-The border of a page with its columns and rows, which the cross references count, and the title block.	Der Rand einer Seite mit ihren Spalten und Zeilen, nach denen die Querverweise zählen, und dem Schriftfeld.	La bordure d'une page avec ses colonnes et ses lignes, que comptent les renvois, et le cartouche.	El borde de una página con sus columnas y filas, que cuentan las referencias cruzadas, y el cajetín.
-net; power rail; voltage level	Netz; Stromschiene; Spannungsebene	réseau; ligne d'alimentation; niveau de tension	red; línea de alimentación; nivel de tensión
-All wires that are connected with each other without a device in between, under one name such as L1 or 24V.	Alle Drähte, die ohne ein Betriebsmittel dazwischen miteinander verbunden sind, unter einem Namen wie L1 oder 24V.	Tous les fils reliés entre eux sans appareil intermédiaire, sous un même nom tel que L1 ou 24V.	Todos los hilos conectados entre sí sin un dispositivo intermedio, bajo un mismo nombre como L1 o 24V.
-earth wire; ground wire; equipment grounding conductor	Erdungsleiter; Schutzleitung; PE-Leiter	fil de terre; conducteur de terre; conducteur PE	hilo de tierra; conductor de tierra; conductor PE
-The conductor that connects touchable metal parts with earth so that a fault is switched off. It is green and yellow in IEC countries.	Der Leiter, der berührbare Metallteile mit Erde verbindet, damit ein Fehler abgeschaltet wird. In IEC-Ländern ist er grün-gelb.	Le conducteur qui relie les parties métalliques accessibles à la terre pour qu'un défaut soit coupé. Il est vert et jaune dans les pays IEC.	El conductor que une las partes metálicas accesibles con tierra para que se desconecte un fallo. Es verde y amarillo en los países IEC.
-terminal block row; terminal rail; terminal row	Klemmenreihe; Klemmenblock; Reihenklemmen	rangée de bornes; bloc de bornes; barrette de bornes	fila de bornes; bloque de bornes; bornero
-The terminals with the same device tag, in the order they are mounted in.	Die Klemmen mit demselben Betriebsmittelkennzeichen, in der Reihenfolge, in der sie montiert sind.	Les bornes avec le même repère d'appareil, dans l'ordre où elles sont montées.	Los bornes con la misma designación de dispositivo, en el orden en que están montados.
-drawing header; title panel; legend block	Zeichnungskopf; Plankopf; Titelfeld	en-tête de dessin; bloc titre; zone de titre	rótulo; cuadro de título; encabezado de plano
-The fields of the plot frame that name the project, the page, its revision and who drew and checked it.	Die Felder des Plotrahmens, die das Projekt, die Seite, ihre Revision und wer sie gezeichnet und geprüft hat, nennen.	Les champs du cadre qui nomment le projet, la page, sa révision et qui l'a dessinée et vérifiée.	Los campos del marco que nombran el proyecto, la página, su revisión y quién la dibujó y comprobó.
-How-to guides	Anleitungen	Guides pratiques	Guías prácticas
-Functions of the program	Funktionen des Programms	Fonctions du programme	Funciones del programa
-Commands and plugins	Befehle und Plugins	Commandes et plugins	Comandos y plugins
-Servers and administration	Server und Verwaltung	Serveurs et administration	Servidores y administración
-Glossary	Glossar	Glossaire	Glosario
-Search the manual	Handbuch durchsuchen	Rechercher dans le manuel	Buscar en el manual
-No page has all these words.	Keine Seite enthält alle diese Wörter.	Aucune page ne contient tous ces mots.	Ninguna página contiene todas estas palabras.
-{} pages found	{} Seiten gefunden	{} pages trouvées	{} páginas encontradas
-Here called: {}	Hier genannt: {}	Appelé ici : {}	Aquí se llama: {}
-Copy the address	Adresse kopieren	Copier l'adresse	Copiar la dirección
-Open on the website	Auf der Website öffnen	Ouvrir sur le site web	Abrir en el sitio web
-The manual is shown in English.	Das Handbuch wird auf Englisch angezeigt.	Le manuel est affiché en anglais.	El manual se muestra en inglés.
-Terms on this page	Begriffe auf dieser Seite	Termes de cette page	Términos de esta página
-Also called: {}	Auch genannt: {}	Aussi appelé : {}	También llamado: {}
-Find in the manual	Im Handbuch suchen	Chercher dans le manuel	Buscar en el manual
-Manual and support	Handbuch und Support	Manuel et assistance	Manual y soporte
-Manual on the website	Handbuch auf der Website	Manuel sur le site web	Manual en el sitio web
-Report a bug or ask for support	Fehler melden oder Support anfragen	Signaler un bug ou demander de l'aide	Informar de un error o pedir soporte
-Ask other users on Discord	Andere Anwender auf Discord fragen	Demander aux autres utilisateurs sur Discord	Preguntar a otros usuarios en Discord
-System information	Systeminformationen	Informations système	Información del sistema
-Copy the system information	Systeminformationen kopieren	Copier les informations système	Copiar la información del sistema
-No plugins besides those of the program.	Keine Plugins außer denen des Programms.	Aucun plugin en dehors de ceux du programme.	Ningún plugin aparte de los del programa.
-Plugins of the program ({})	Plugins des Programms ({})	Plugins du programme ({})	Plugins del programa ({})
-Build	Build	Compilation	Compilación

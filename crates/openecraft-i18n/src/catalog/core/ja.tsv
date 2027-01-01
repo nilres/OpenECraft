@@ -688,7 +688,6 @@ Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
 Feeder 1	フィーダー 1
 Feeder 2	フィーダー 2
-Ferrule	フェルール
 Ferrule from	接続元側のフェルール
 Ferrule to	接続先側のフェルール
 Ferrule {} mm² {}	フェルール {} mm² {}
@@ -1116,7 +1115,6 @@ Main contacts 3-pole NC	主接点 3 極 b接点
 Main contacts 3-pole, automatic tripping	主接点 3 極 (自動引き外し)
 Main contacts 4-pole	主接点 4 極
 Main distribution board	主分電盤
-Main function	主機能
 Main function with contact image	接点イメージ付きの主機能
 Main functions	主機能
 Main switch	主開閉器
@@ -1135,7 +1133,6 @@ Make the drawing on page {} a further placement of the function on page {}	ペ�
 Make the drawing on page {} a pair cross-reference of the function on page {}	ページ {} の図をページ {} の機能のペア相互参照にする
 Manage project access	プロジェクトへのアクセスの管理
 Manifold	マニホールド
-Manual	マニュアル
 Manual switch NC	手動スイッチ b接点
 Manual switch NC, latching	手動スイッチ b接点 (保持形)
 Manual switch NO	手動スイッチ a接点

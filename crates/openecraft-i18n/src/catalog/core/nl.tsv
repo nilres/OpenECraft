@@ -721,7 +721,6 @@ Fan 3-phase	Ventilator 3-fasig
 Fan 3-phase, 6 terminals	Ventilator 3-fasig, 6 aansluitingen
 Feeder 1	Uitgaand veld 1
 Feeder 2	Uitgaand veld 2
-Ferrule	Adereindhuls
 Ferrule from	Adereindhuls van
 Ferrule to	Adereindhuls naar
 Ferrule {} mm² {}	Adereindhuls {} mm² {}
@@ -1170,7 +1169,6 @@ Main contacts 3-pole NC	Hoofdcontacten 3-polig verbreekcontact
 Main contacts 3-pole, automatic tripping	Hoofdcontacten 3-polig, automatische uitschakeling
 Main contacts 4-pole	Hoofdcontacten 4-polig
 Main distribution board	Hoofdverdeelinrichting
-Main function	Hoofdfunctie
 Main function with contact image	Hoofdfunctie met contactbeeld
 Main functions	Hoofdfuncties
 Main switch	Hoofdschakelaar
@@ -1190,7 +1188,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Ma
 Maker's enclosure models	Behuizingsmodellen van de fabrikant
 Manage project access	Projecttoegang beheren
 Manifold	Verdeelblok
-Manual	Handleiding
 Manual switch NC	Handschakelaar verbreekcontact
 Manual switch NC, latching	Handschakelaar verbreekcontact, vergrendelend
 Manual switch NO	Handschakelaar maakcontact

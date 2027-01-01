@@ -263,6 +263,7 @@ Face	Vlak
 Failed	Mislukt
 Fastening	Bevestiging
 Favorites	Favorieten
+Ferrule	Adereindhuls
 Field	Veld
 Field cables	Veldkabels
 Field wiring	Veldbedrading
@@ -433,7 +434,9 @@ Main	Hoofd
 Main earthing busbar (device) it is connected to; empty: none	Hoofdaardrail (apparaat) waarop hij is aangesloten; leeg: geen
 Main earthing terminal	Hoofdaardrail
 Main equipotential bonding (Ω)	Hoofdpotentiaalvereffening (Ω)
+Main function	Hoofdfunctie
 Maintenance factor	Onderhoudsfactor
+Manual	Handleiding
 Manufacturer	Fabrikant
 Manufacturers	Fabrikanten
 Manufacturing	Productie

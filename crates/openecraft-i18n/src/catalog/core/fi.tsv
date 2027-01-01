@@ -331,7 +331,6 @@ Autotransformer 1-phase, adjustable	Säästömuuntaja, 1-vaiheinen, säädettäv
 Autotransformer 3-phase	Säästömuuntaja, 3-vaiheinen
 Autotransformer 3-phase, star connection	Säästömuuntaja, 3-vaiheinen, tähtikytkentä
 Aux. functions	Aputoiminnot
-Auxiliary function	Aputoiminto
 Auxiliary function: NC contact	Aputoiminto: avautuva kosketin
 Auxiliary function: NC contact, off-delay	Aputoiminto: avautuva kosketin, poiskytkentähidastettu
 Auxiliary function: NC contact, on-delay	Aputoiminto: avautuva kosketin, päällekytkentähidastettu
@@ -737,7 +736,6 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
-Cross reference	Ristiviittaus
 Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
 Cross-section of the motor circuit	Moottoripiirin poikkipinta-ala
@@ -1064,7 +1062,6 @@ Fan\n5.5 kW	Puhallin\n5,5 kW
 Faulty part properties	Virheelliset osan ominaisuudet
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2
-Ferrule	Pääteholkki
 Ferrule from	Pääteholkki alkaen
 Ferrule sizes	Pääteholkkien koot
 Ferrule to	Pääteholkki päättyen
@@ -1664,7 +1661,6 @@ Main contacts 3-pole NC	Pääkoskettimet, 3-napainen, avautuva
 Main contacts 3-pole, automatic tripping	Pääkoskettimet, 3-napainen, automaattinen laukaisu
 Main contacts 4-pole	Pääkoskettimet 4-napaiset
 Main distribution board	Pääkeskus
-Main function	Päätoiminto
 Main function with contact image	Päätoiminto kosketinkuvalla
 Main functions	Päätoiminnot
 Main supply	Pääsyöttö
@@ -1688,7 +1684,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Te
 Maker's enclosure models	Valmistajan kotelomallit
 Manage project access	Hallitse projektin käyttöoikeuksia
 Manifold	Jakotukki
-Manual	Käsikirja
 Manual switch NC	Käsikytkin, avautuva
 Manual switch NC, latching	Käsikytkin, avautuva, lukittuva
 Manual switch NO	Käsikytkin, sulkeutuva

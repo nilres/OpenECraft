@@ -685,7 +685,6 @@ Fan 3-phase	3상 팬
 Fan 3-phase, 6 terminals	3상 팬, 단자 6개
 Feeder 1	피더 1
 Feeder 2	피더 2
-Ferrule	페룰
 Ferrule from	시작 쪽 페룰
 Ferrule to	끝 쪽 페룰
 Ferrule {} mm² {}	페룰 {} mm² {}
@@ -1102,7 +1101,6 @@ Main contacts 3-pole NC	주접점 3극 b접점
 Main contacts 3-pole, automatic tripping	주접점 3극, 자동 트립
 Main contacts 4-pole	주접점 4극
 Main distribution board	주 분전반
-Main function	주 기능
 Main function with contact image	접점 이미지가 있는 주 기능
 Main functions	주 기능
 Main switch	주 스위치
@@ -1121,7 +1119,6 @@ Make the drawing on page {} a further placement of the function on page {}	페�
 Make the drawing on page {} a pair cross-reference of the function on page {}	페이지 {}의 도면을 페이지 {} 기능의 쌍 상호 참조로 만들기
 Manage project access	프로젝트 액세스 관리
 Manifold	매니폴드
-Manual	매뉴얼
 Manual switch NC	수동 스위치 b접점
 Manual switch NC, latching	수동 스위치 b접점, 래칭
 Manual switch NO	수동 스위치 a접점

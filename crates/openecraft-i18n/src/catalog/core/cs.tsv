@@ -721,7 +721,6 @@ Fan 3-phase	Ventilátor 3fázový
 Fan 3-phase, 6 terminals	Ventilátor 3fázový, 6 svorek
 Feeder 1	Vývod 1
 Feeder 2	Vývod 2
-Ferrule	Dutinka
 Ferrule from	Dutinka od
 Ferrule to	Dutinka do
 Ferrule {} mm² {}	Dutinka {} mm² {}
@@ -1169,7 +1168,6 @@ Main contacts 3-pole NC	Hlavní kontakty 3pólové, rozpínací
 Main contacts 3-pole, automatic tripping	Hlavní kontakty 3pólové, samočinné vybavení
 Main contacts 4-pole	Hlavní kontakty 4pólové
 Main distribution board	Hlavní rozváděč
-Main function	Hlavní funkce
 Main function with contact image	Hlavní funkce se zrcadlem kontaktů
 Main functions	Hlavní funkce přístrojů
 Main switch	Hlavní vypínač
@@ -1189,7 +1187,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Ud
 Maker's enclosure models	Modely skříní výrobce
 Manage project access	Spravovat přístup k projektu
 Manifold	Rozvodový blok
-Manual	Příručka
 Manual switch NC	Ruční spínač, rozpínací
 Manual switch NC, latching	Ruční spínač, rozpínací, s aretací
 Manual switch NO	Ruční spínač, spínací

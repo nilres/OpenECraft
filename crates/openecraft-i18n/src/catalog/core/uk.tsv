@@ -719,7 +719,6 @@ Fan 3-phase	Вентилятор трифазний
 Fan 3-phase, 6 terminals	Вентилятор трифазний, 6 виводів
 Feeder 1	Фідер 1
 Feeder 2	Фідер 2
-Ferrule	Наконечник
 Ferrule from	Наконечник від
 Ferrule to	Наконечник до
 Ferrule {} mm² {}	Наконечник-гільза {} мм² {}
@@ -1167,7 +1166,6 @@ Main contacts 3-pole NC	Головні контакти, 3-полюсні, ро�
 Main contacts 3-pole, automatic tripping	Головні контакти, 3-полюсні, з автоматичним розчепленням
 Main contacts 4-pole	Головні контакти, 4-полюсні
 Main distribution board	Головний розподільний щит
-Main function	Головна функція
 Main function with contact image	Головна функція із зображенням контактів
 Main functions	Головні функції
 Main switch	Головний вимикач
@@ -1187,7 +1185,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	З
 Maker's enclosure models	Моделі корпусів виробника
 Manage project access	Керувати доступом до проєкту
 Manifold	Розподільна плита
-Manual	Посібник
 Manual switch NC	Ручний вимикач, розмикальний
 Manual switch NC, latching	Ручний вимикач, розмикальний, з фіксацією
 Manual switch NO	Ручний вимикач, замикальний

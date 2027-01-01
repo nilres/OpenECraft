@@ -683,7 +683,6 @@ Fan 3-phase	三相风扇
 Fan 3-phase, 6 terminals	三相风扇，6 个接线端
 Feeder 1	馈线 1
 Feeder 2	馈线 2
-Ferrule	冷压端子
 Ferrule from	起点端冷压端子
 Ferrule to	终点端冷压端子
 Ferrule {} mm² {}	管型端子 {} mm² {}
@@ -1099,7 +1098,6 @@ Main contacts 3-pole NC	主触点，3 极，常闭
 Main contacts 3-pole, automatic tripping	主触点，3 极，自动脱扣
 Main contacts 4-pole	主触点 4 极
 Main distribution board	总配电箱
-Main function	主功能
 Main function with contact image	带触点映像的主功能
 Main functions	主功能
 Main switch	主开关
@@ -1118,7 +1116,6 @@ Make the drawing on page {} a further placement of the function on page {}	将�
 Make the drawing on page {} a pair cross-reference of the function on page {}	将页面 {} 上的图形设为页面 {} 上功能的成对交叉引用
 Manage project access	管理项目访问权限
 Manifold	汇流板
-Manual	手册
 Manual switch NC	手动开关，常闭
 Manual switch NC, latching	手动开关，常闭，自锁
 Manual switch NO	手动开关，常开
