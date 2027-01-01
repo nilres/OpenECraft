@@ -56,14 +56,18 @@ fn nothing_of_the_scene_is_left_beyond_the_plane_and_cut_items_are_open() {
     let shown = ui.shown_3d(&prj, 0);
     let whole = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
     ui.toggle_section(&prj);
-    let s = ui.section.unwrap();
-    assert_eq!(s.axis, Axis3::X);
+    assert_eq!(ui.section.unwrap().axis, Axis3::X);
+    // Through the middle of the wires: that of the cabinet may lie beside them.
+    let (lo, hi) = whole.picks.iter().flat_map(|(a, b, _)| [a[0], b[0]]).fold((f32::MAX, f32::MIN), |(lo, hi), x| (lo.min(x), hi.max(x)));
+    let s = at(Axis3::X, (lo + hi) / 2.0, false);
+    ui.section = Some(s);
     let cut = ui.scene_3d(&ctx, &prj, &an, 0, &shown);
     assert_ne!(whole.id, cut.id, "built again");
     let kept = |q: &V3| depth(&s, *q) > -0.01;
     assert!(!cut.faces.is_empty() && cut.faces.iter().all(|f| f.pts[..f.n as usize].iter().all(kept)));
     assert!(!cut.wires.is_empty() && cut.wires.iter().all(|w| kept(&w.line.a) && kept(&w.line.b)));
-    assert!(cut.picks.len() < whole.picks.len() && cut.picks.iter().all(|(a, b, _)| kept(a) && kept(b)));
+    assert!(cut.picks.len() < whole.picks.len(), "{} of {} at {s:?}", cut.picks.len(), whole.picks.len());
+    assert!(cut.picks.iter().all(|(a, b, _)| kept(a) && kept(b)));
     assert!(cut.round_tubes.iter().all(|t| t.path.iter().all(kept)));
     assert!(cut.labels.iter().all(|l| kept(&l.at)));
     assert!(cut.faces.iter().any(|f| f.color == CUT), "the inside is seen");
