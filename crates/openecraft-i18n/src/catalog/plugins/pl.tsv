@@ -592,9 +592,8 @@ Ids of the kept content (default: all of it)	Identyfikatory zachowanej zawartoś
 Ids of the pages to move, instead of or beside their names	Identyfikatory stron do przeniesienia, zamiast nazw lub obok nich
 Ids of the symbols of the pins to move (see get_plug)	Id symboli pinów do przesunięcia (zob. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id symboli pinów do ponumerowania (zob. get_plug); bez nich wszystkie
-Ids of the terminals to join (see get_strip); a block joins with all its levels	Id zacisków do połączenia (zob. get_strip); blok łączy się ze wszystkimi swoimi piętrami
-Ids of the terminals to move (see get_strip)	Id zacisków do przesunięcia (zob. get_strip)
 Ids of the terminals (see get_strip)	Identyfikatory zacisków (zob. get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id zacisków do połączenia (zob. get_strip); blok łączy się ze wszystkimi swoimi piętrami
 Ids of the terminals to move (see get_strip)	Id zacisków do przesunięcia (zob. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id zacisków do ponumerowania (zob. get_strip); bez nich wszystkie
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Natężenie oświetlenia na płaszczyźnie roboczej, które pole ma osiągnąć, w lx; bez: to, czego wymaga pomieszczenie

@@ -591,9 +591,8 @@ Ids of the kept content (default: all of it)	Id:n för det bevarade innehållet 
 Ids of the pages to move, instead of or beside their names	ID för sidorna som ska flyttas, i stället för eller utöver namnen
 Ids of the symbols of the pins to move (see get_plug)	Id för symbolerna för stiften som ska flyttas (se get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id för symbolerna för de stift som ska numreras (se get_plug); utan dem alla
-Ids of the terminals to join (see get_strip); a block joins with all its levels	Id för plintarna som ska förenas (se get_strip); ett block förenas med alla sina våningar
-Ids of the terminals to move (see get_strip)	Id för plintarna som ska flyttas (se get_strip)
 Ids of the terminals (see get_strip)	Plintarnas id:n (se get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id för plintarna som ska förenas (se get_strip); ett block förenas med alla sina våningar
 Ids of the terminals to move (see get_strip)	Id för plintarna som ska flyttas (se get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id för de plintar som ska numreras (se get_strip); utan dem alla
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrka på arbetsplanet som fältet ska nå, i lx; utan: vad rummet kräver

@@ -591,9 +591,8 @@ Ids of the kept content (default: all of it)	Id'er for det bevarede indhold (sta
 Ids of the pages to move, instead of or beside their names	ID'er for siderne, der skal flyttes, i stedet for eller ud over navnene
 Ids of the symbols of the pins to move (see get_plug)	Id'er for symbolerne for de ben, der skal flyttes (se get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id'er for symbolerne for de ben, der skal nummereres (se get_plug); uden dem alle
-Ids of the terminals to join (see get_strip); a block joins with all its levels	Id'er for de klemmer, der skal samles (se get_strip); en blok samles med alle sine etager
-Ids of the terminals to move (see get_strip)	Id'er for de klemmer, der skal flyttes (se get_strip)
 Ids of the terminals (see get_strip)	Klemmernes id'er (se get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id'er for de klemmer, der skal samles (se get_strip); en blok samles med alle sine etager
 Ids of the terminals to move (see get_strip)	Id'er for de klemmer, der skal flyttes (se get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id'er for de klemmer, der skal nummereres (se get_strip); uden dem alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrke på arbejdsplanet, som feltet skal nå, i lx; uden: det, rummet kræver
