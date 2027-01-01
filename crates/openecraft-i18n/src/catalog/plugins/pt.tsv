@@ -440,6 +440,7 @@ First byte of the inputs (and outputs)	Primeiro byte das entradas (e saídas)
 First byte of the outputs if it differs; -1 removes it	Primeiro byte das saídas, se for diferente; -1 o remove
 First counter value (default 1)	Primeiro valor do contador (padrão 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dar primeiro aos dispositivos cujas letras não se ajustam aos códigos de letras do projeto o código da sua classe (-K3 para -QA3, com todas as suas funções)
+First number (default 1)	Primeiro número (padrão 1)
 First page number (default 1)	Primeiro número de página (padrão 1)
 First row with the column names	Primeira linha com os nomes das colunas
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monta as tampas plásticas de todos os campos da grade de campos de um gabinete, ou de todos os gabinetes, ou retira todas

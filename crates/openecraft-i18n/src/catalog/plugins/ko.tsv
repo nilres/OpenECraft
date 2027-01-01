@@ -435,6 +435,7 @@ First byte of the inputs (and outputs)	입력(및 출력)의 첫 번째 바이�
 First byte of the outputs if it differs; -1 removes it	출력의 첫 번째 바이트(다른 경우). -1이면 제거
 First counter value (default 1)	첫 카운터 값(기본값 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	먼저 문자가 프로젝트의 문자 코드에 맞지 않는 장치에 해당 클래스의 코드를 부여합니다(-K3에서 -QA3로, 모든 기능과 함께)
+First number (default 1)	첫 번째 번호(기본값 1)
 First page number (default 1)	첫 페이지 번호(기본값 1)
 First row with the column names	열 이름이 있는 첫 행
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	외함 또는 모든 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버를 장착하거나 모두 분리합니다
