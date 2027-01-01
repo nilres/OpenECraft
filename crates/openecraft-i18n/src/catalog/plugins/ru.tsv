@@ -116,6 +116,7 @@ Bend radius of tubes as a multiple of the diameter	Радиус изгиба т�
 Bend radius of wires as a multiple of the diameter	Радиус изгиба проводов в диаметрах
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Гибы между участками: угол, e – на ребро, r<радиус>, например 90; -90 e; 45 r10
 Between page and column (default .)	Между листом и столбцом (по умолчанию .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Привязывает символ экрана кабеля к экрану кабеля: его соединения являются соединениями экрана
 Black on white, as printed in black and white	Чёрное на белом, как при чёрно-белой печати
 Bonding point	Точка подключения уравнивания потенциалов
 Border around the text	Граница вокруг текста
@@ -545,6 +546,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Идентификатор элемента компоновки (из mounting_list)
 Id of the path or reservation	ID пути или резервирования
 Id of the region	Id области
+Id of the shield (without it the overall shield, else the only one)	ID экрана (без него общий экран, иначе единственный)
 Id of the symbol, wire or cable definition line the text belongs to	Id символа, провода или линии определения кабеля, к которой относится текст
 Id of the text	Идентификатор текста
 Id of the wire	ID провода

@@ -20,7 +20,9 @@ Parameter eines Importers (`Registry::importer_with`) sind das, was der Benutzer
 kann: Der Editor fragt vor dem Import nach ihnen, die Kommandozeile nimmt sie als
 `--options`. Ein Importer kann außerdem sagen, was über eine Datei zu wissen ist, bevor
 sie importiert wird (`Registry::notes`): Der Editor zeigt diese Sätze über den
-Parametern, die Kommandozeile mit `import_project --inspect`. Das eingebaute Plugin
+Parametern, die Kommandozeile mit `import_project --inspect`. Ein Importer, der einen optionalen Parameter
+`manufacturers` vom Typ `object` angibt, bekommt darin die geänderten Hersteller der verwendeten
+Artikeldatenbank (`{ "ACME": "Acme Controls", "GE": null }`); niemand wird danach gefragt. Das eingebaute Plugin
 `project_imports` liest die Projekte von Elektroplanung (`.epr`), die Projektexporte von EPLAN (`.epj`) und
 Visio-Zeichnungen (`.vsdx`, `.vdx`); bei
 `.epr` nennt es auch die Blätter, die nicht auf ihre Seite passen.
@@ -1048,7 +1050,7 @@ eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er 
 `external` oder `none` für ein Kabel ohne Schirm) und `remove_shield` bearbeiten die Schirme, und
 `list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden. Der Schirm über alle Adern
 oder einer mit dem Umfang `none` sagt, ob das Kabel geschirmt ist und wo sein Schirm aufgelegt
-ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `shielded` und
+ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `set_shield_point` (`id`, `cable`, optional `shield`) bindet ein platziertes Symbol `cable_shield` an einen Schirm, dessen Anschluss es dann zeichnet. `shielded` und
 `shield_ends` einer älteren Datei werden zu diesem Schirm. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`
 meldet eine Ader, deren Verbindung nicht gezeichnet ist, eine Verbindung, die zwei Adern führen,
 und Daten oder einen Gruppenschirm an einer Ader, die das Kabel nicht hat. Leiter behalten

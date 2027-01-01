@@ -116,6 +116,7 @@ Bend radius of tubes as a multiple of the diameter	Raggio di curvatura dei tubi 
 Bend radius of wires as a multiple of the diameter	Raggio di curvatura dei conduttori come multiplo del diametro
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Piegature tra i tratti: angolo, e per piegatura di taglio, r<raggio>, ad es. 90; -90 e; 45 r10
 Between page and column (default .)	Tra pagina e colonna (predefinito .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Lega un simbolo schermo del cavo a uno schermo di un cavo: i suoi collegamenti sono quelli dello schermo
 Black on white, as printed in black and white	Nero su bianco, come stampato in bianco e nero
 Bonding point	Punto di collegamento equipotenziale
 Border around the text	Bordo attorno al testo
@@ -546,6 +547,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	ID dell'elemento del layout (da mounting_list)
 Id of the path or reservation	ID del percorso o dello spazio riservato
 Id of the region	Id della regione
+Id of the shield (without it the overall shield, else the only one)	ID dello schermo (senza di esso lo schermo generale, altrimenti l'unico)
 Id of the symbol, wire or cable definition line the text belongs to	ID del simbolo, del conduttore o della linea di definizione cavo a cui appartiene il testo
 Id of the text	ID del testo
 Id of the wire	ID del conduttore

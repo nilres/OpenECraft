@@ -3146,6 +3146,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Webbläsaren har ingen inställningsfil: miljön behåller programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
 The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
+The cable whose shield this symbol connects	Kabeln vars skärm denna symbol ansluter
 The change request is gone	Ändringsbegäran finns inte längre
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check failed: {}	Kontrollen misslyckades: {}
@@ -3377,7 +3378,6 @@ The share of the light the glass lets through (light transmittance)	Den andel av
 The share of the light the slats reflect	Den andel av ljuset som lamellerna reflekterar
 The share of the opening its frame and bars take	Den andel av öppningen som dess karm och spröjs tar
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Den andel av arbetsplanet där enbart dagsljuset räcker under minst hälften av användningstimmarna
-The short and long names of the manufacturers and suppliers	Tillverkarnas och leverantörernas korta och långa namn
 The side of {} is open	Sidan av {} är öppen
 The standard {} has a macro of this name: that one is inserted.	Standarden {} har ett makro med detta namn: det är det som infogas.
 The standard {} has a template of this name: choose another name	Standarden {} har en mall med detta namn: välj ett annat namn

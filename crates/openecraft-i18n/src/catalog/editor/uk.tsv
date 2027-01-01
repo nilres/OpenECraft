@@ -3145,6 +3145,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Браузер не зберігає файл налаштувань: середовище зберігає типові значення програми.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не зберігає файл налаштувань: ім’я та нещодавні проєкти зберігають значення програми за замовчуванням; кількість кроків скасування береться з проєкту або зі значення програми за замовчуванням.
 The browser's file system cannot be used	Файлову систему браузера не можна використати
+The cable whose shield this symbol connects	Кабель, екран якого під'єднує цей символ
 The change request is gone	Запиту на зміни більше немає
 The changes are written in English.	Зміни описано англійською мовою.
 The check failed: {}	Перевірка не вдалася: {}
@@ -3376,7 +3377,6 @@ The share of the light the glass lets through (light transmittance)	Частка
 The share of the light the slats reflect	Частка світла, яку відбивають ламелі
 The share of the opening its frame and bars take	Частка отвору, яку займають його рама та перехрестя
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Частка робочої площини, на якій одного денного світла вистачає щонайменше в половині годин використання
-The short and long names of the manufacturers and suppliers	Короткі та повні назви виробників і постачальників
 The side of {} is open	Сторона {} відкрита
 The standard {} has a macro of this name: that one is inserted.	У стандарті {} є макрос із такою назвою: вставляється він.
 The standard {} has a template of this name: choose another name	У стандарті {} є шаблон із цією назвою: виберіть іншу назву

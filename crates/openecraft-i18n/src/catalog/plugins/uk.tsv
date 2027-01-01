@@ -116,6 +116,7 @@ Bend radius of tubes as a multiple of the diameter	Радіус згину шл�
 Bend radius of wires as a multiple of the diameter	Радіус згину проводів як кратне діаметра
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Згини між ділянками: кут, e – на ребро, r<радіус>, напр. 90; -90 e; 45 r10
 Between page and column (default .)	Між сторінкою і стовпцем (за замовчуванням .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Прив'язує символ екрана кабелю до екрана кабелю: його з'єднання є з'єднаннями екрана
 Black on white, as printed in black and white	Чорне на білому, як у чорно-білому друку
 Bonding point	Точка підключення вирівнювання потенціалів
 Border around the text	Обрамлення навколо тексту
@@ -545,6 +546,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Ідентифікатор елемента компонування (з mounting_list)
 Id of the path or reservation	Ідентифікатор траси або резервування
 Id of the region	Id області
+Id of the shield (without it the overall shield, else the only one)	ID екрана (без нього загальний екран, інакше єдиний)
 Id of the symbol, wire or cable definition line the text belongs to	Id символу, проводу або лінії визначення кабелю, до якої належить текст
 Id of the text	Ідентифікатор тексту
 Id of the wire	ID проводу

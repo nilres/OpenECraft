@@ -116,6 +116,7 @@ Bend radius of tubes as a multiple of the diameter	A csövek hajlítási sugara 
 Bend radius of wires as a multiple of the diameter	A vezetékek hajlítási sugara az átmérő többszöröseként
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Hajlítások a szakaszok között: szög, e = élre hajlítás, r<sugár>, pl. 90; -90 e; 45 r10
 Between page and column (default .)	Az oldal és az oszlop között (alapértelmezés: .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Kábelárnyékolás szimbólumot köt egy kábel árnyékolásához: a kapcsolatai az árnyékoláséi
 Black on white, as printed in black and white	Fekete a fehéren, mint fekete-fehér nyomtatásban
 Bonding point	Potenciálkiegyenlítési pont
 Border around the text	Szegély a szöveg körül
@@ -545,6 +546,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Az elrendezési elem azonosítója (a mounting_list alapján)
 Id of the path or reservation	Az út vagy foglalás azonosítója
 Id of the region	A tartomány azonosítója
+Id of the shield (without it the overall shield, else the only one)	Az árnyékolás azonosítója (nélküle a teljes árnyékolás, különben az egyetlen)
 Id of the symbol, wire or cable definition line the text belongs to	Annak a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak az azonosítója, amelyhez a szöveg tartozik
 Id of the text	A szöveg azonosítója
 Id of the wire	A vezeték azonosítója

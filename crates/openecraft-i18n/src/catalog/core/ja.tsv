@@ -231,6 +231,8 @@ Cable gland	ケーブルグランド
 Cable ladder	ケーブルラダー
 Cable marker	ケーブルマーカー
 Cable route	ケーブルルート
+Cable shield	ケーブルシールド
+Cable shield on page {}: no cable is chosen	ページ {} のケーブルシールド: ケーブルが選択されていません
 Cable sizing	ケーブルサイジング
 Cable sizing (voltage drop)	ケーブルサイズ選定 (電圧降下)
 Cable ties	結束バンド
@@ -245,6 +247,8 @@ Cable {} already exists	ケーブル {} は既に存在します
 Cable {} carries analogue signals of {} and must be shielded	ケーブル {} は {} のアナログ信号を伝送するため、シールド付きである必要があります
 Cable {} carries power and signal conductors together	ケーブル {} に動力導体と信号導体が混在しています
 Cable {} defined {} times	ケーブル {} が {} 回定義されています
+Cable {} has no shield: add one first	ケーブル {} にシールドがありません: 先に追加してください
+Cable {} has several shields: give the id of one	ケーブル {} には複数のシールドがあります: 1 つの ID を指定してください
 Cable {} is a {} cable on a {} connection	ケーブル {} は {} ケーブルですが、{} 接続に使用されています
 Cable {} is used for {} bus connections	ケーブル {} が {} 件のバス接続に使用されています
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	ケーブル {} には曲げ半径 {} mm が必要ですが、ケーブルキャリア {} は {} mm です
@@ -1876,6 +1880,7 @@ Routing list (3D)	配線リスト (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	配線ルール {}: 適用対象のいずれも次の位置のヒンジを通りません: {}。ステップ {} は省略されます
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	配線ルール {}: ステップ {} の配線ダクト、配線経路または扉の渡り部がなくなったため、このステップは省略されます
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	配線ルール {}: 電線 {} は次の位置のヒンジを通りません: {}。ステップ {} は省略されます
+Row without a key not taken: {}	キーのない行は取り込まれません: {}
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}
@@ -2158,6 +2163,7 @@ Switchgear assembly {}	盤 {}
 Switching frequency	開閉頻度
 Switching output	スイッチング出力
 Symbol {} belongs to no device: it is no placement of a function	シンボル {} はどのデバイスにも属していません: 機能の配置ではありません
+Symbol {} is no cable shield	シンボル {} はケーブルシールドではありません
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	シンボル {}（規格 {}）の機能は、置き換える付属シンボルと異なります。配置ページのネットが変わる可能性があります
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	シンボル {}（規格 {}）の接続点は、置き換える付属シンボルと異なります。電線が届かなくなっている可能性があります
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	シンボル {}（規格 {}）の接続点のつなぎ方は、置き換える付属シンボルと異なります。配置ページのネットが変わる可能性があります
@@ -2311,6 +2317,7 @@ The pages were changed after the submission; submit the revision again	提出後
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
+The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	図面のシールドの接続端がケーブルの設定と異なります。接続リストは図面に従います。対処: シールドを接続する各端にケーブルシールドのシンボルを配置するか、ケーブルのシールドの端の設定を変更してください。
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
@@ -2352,6 +2359,7 @@ The separator of join stays its first argument	join の区切り文字は最初�
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
 The subproject needs a name	サブプロジェクトには名前が必要です
+The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	このシンボルはケーブルのシールドを接続しますが、ケーブルが選択されていないか、シールドが削除されています。対処: シンボルのプロパティでケーブルとシールドを選択するか、シンボルを削除してください。
 The symbol has no connection points.	シンボルに接続ポイントがありません。
 The symbol has no name.	シンボルに名前がありません。
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	シンボル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2893,6 +2901,7 @@ yellow	黄
 {}: PV arrays {} and {} lie over each other	{}：PVアレイ {} と {} が重なっています
 {}: \"{}\" is not one of {}	{}: 「{}」は {} のいずれでもありません
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
+{}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 段付きの端子番号は set_terminal、端子の表、またはエディターのプロパティで設定します
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}：{} mm² の電線は太すぎます（接続ポイントは最大 {} mm²）
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}：{} mm² の電線は細すぎます（接続ポイントは最小 {} mm²）
@@ -2982,6 +2991,7 @@ yellow	黄
 {}: room {} stands outside the plot boundary	{}：部屋 {} が敷地境界の外にあります
 {}: routing path {} is full ({} % of its usable cross-section)	{}: 配線経路 {} が満杯です (有効断面積の {} %)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {2} での二重地絡電流 {1} A では {3} s 以内に遮断されません ({4} A 必要)
+{}: shield {} is drawn at {} points, but its ends are set to: {}	{}: シールド {} は {} 点で描かれていますが、両端の設定は次のとおりです: {}
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: 単線シンボル「{}」が回路図 (「{}」) と一致しません
 {}: slot {} of rack {} is used by {} and {}	{0}: ラック {2} のスロット {1} が {3} と {4} で使用されています
 {}: solenoid coil not linked to a valve	{}: ソレノイドコイルがバルブにリンクされていません
@@ -3035,6 +3045,7 @@ yellow	黄
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 機器に設定された定格電流 \"{}\" は 0 より大きい数値ではありません。計算では部品の値を使用します
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 機器に設定された定格電力 \"{}\" は 0 より大きい数値ではありません。計算では部品の値を使用します
 {}: the representation type {} is not active in this project	{}: 表現タイプ {} はこのプロジェクトで有効になっていません
+{}: the shield of this symbol is no longer there	{}: このシンボルのシールドはもう存在しません
 {}: the station has no port {}	{}: ステーションにポート {} がありません
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：PVアレイ {} のストリングは {} 枚のモジュールを接続していますが、アレイには {} 枚です
 {}: the symbol is the function of further placements	{}: このシンボルは追加の配置の機能です

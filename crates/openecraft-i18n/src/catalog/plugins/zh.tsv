@@ -112,6 +112,7 @@ Bend radius of tubes as a multiple of the diameter	管子弯曲半径，为直�
 Bend radius of wires as a multiple of the diameter	导线弯曲半径，为直径的倍数
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	段之间的折弯：角度，e 表示立弯，r<半径>，例如 90; -90 e; 45 r10
 Between page and column (default .)	页与列之间（默认 .）
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	将电缆屏蔽符号关联到电缆的屏蔽: 其连接即为屏蔽的连接
 Black on white, as printed in black and white	白底黑色，如黑白打印
 Bonding point	联结点
 Border around the text	文本周围的边框
@@ -540,6 +541,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
 Id of the region	区域的 id
+Id of the shield (without it the overall shield, else the only one)	屏蔽的 ID (未指定时为总屏蔽, 否则为仅有的屏蔽)
 Id of the symbol, wire or cable definition line the text belongs to	文本所属的符号、导线或电缆定义线的 ID
 Id of the text	文本的 ID
 Id of the wire	导线 ID

@@ -334,6 +334,7 @@ Vault user name (signs in)	Имя пользователя Vault (выполня
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Что содержит копия: full (по умолчанию), without_reports, header (только данные заголовка) или interactive (данные заголовка и интерактивные листы)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecproj (папка проекта в собственной папке), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
 Who creates the project (Created by)	Кто создаёт проект (Создал)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	С --parts_database импорт проектов и символов EPLAN использует производителей из этой папки изделий или базы изделий JSON
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Вычисляет значения шаблона проекта для заданных параметров (номинальный ток, диапазоны уставок, изделия), не создавая проект
 Workspace file (JSON, exported by the editor)	Файл рабочих пространств (JSON, экспортированный редактором)
 Workspace file to take the workspaces of	Файл рабочих пространств, из которого берутся рабочие пространства

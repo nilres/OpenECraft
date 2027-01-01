@@ -3045,6 +3045,7 @@ The band of 500 mm around the task area, as far as it lies in the room	작업 �
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	브라우저가 프로젝트를 더 이상 저장할 수 없으며 다시 시도하지 않습니다. 변경 내용은 이 페이지의 메모리에만 있습니다. 페이지를 열어 두고 저장을 사용하십시오. 프로젝트가 파일로 다운로드됩니다.
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
+The cable whose shield this symbol connects	이 심볼이 실드를 연결하는 케이블
 The change request is gone	변경 요청이 더 이상 없습니다
 The changes are written in English.	변경 내용은 영어로 작성되어 있습니다.
 The check failed: {}	검사에 실패했습니다: {}
@@ -3265,7 +3266,6 @@ The share of the light the glass lets through (light transmittance)	유리가 �
 The share of the light the slats reflect	슬랫이 반사하는 빛의 비율
 The share of the opening its frame and bars take	프레임과 창살이 차지하는 개구부의 비율
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	사용 시간의 절반 이상에서 주광만으로 충분한 작업면의 비율
-The short and long names of the manufacturers and suppliers	제조업체와 공급업체의 약칭과 정식 명칭
 The side of {} is open	{}의 측면이 개방되어 있습니다
 The standard {} has a macro of this name: that one is inserted.	표준 {}에 이 이름의 매크로가 있습니다. 그 매크로가 삽입됩니다.
 The standard {} has a template of this name: choose another name	표준 {}에 이 이름의 템플릿이 있습니다. 다른 이름을 선택하십시오

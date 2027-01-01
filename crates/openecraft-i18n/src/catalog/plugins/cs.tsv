@@ -116,6 +116,7 @@ Bend radius of tubes as a multiple of the diameter	Poloměr ohybu trubek jako n�
 Bend radius of wires as a multiple of the diameter	Poloměr ohybu vodičů jako násobek průměru
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Ohyby mezi úseky: úhel, e pro ohyb na výšku, r<poloměr>, např. 90; -90 e; 45 r10
 Between page and column (default .)	Mezi stránkou a sloupcem (výchozí .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Přiřadí symbol stínění kabelu ke stínění kabelu: jeho spojení jsou spojení stínění
 Black on white, as printed in black and white	Černá na bílé, jako při černobílém tisku
 Bonding point	Bod pospojování
 Border around the text	Ohraničení kolem textu
@@ -546,6 +547,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
 Id of the region	Id oblasti
+Id of the shield (without it the overall shield, else the only one)	ID stínění (bez něj celkové stínění, jinak jediné)
 Id of the symbol, wire or cable definition line the text belongs to	Id symbolu, vodiče nebo čáry definice kabelu, ke které text patří
 Id of the text	ID textu
 Id of the wire	ID vodiče

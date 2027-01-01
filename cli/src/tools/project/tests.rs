@@ -1099,3 +1099,31 @@ fn a_whole_eplan_symbol_library_is_imported_into_the_open_project() {
     assert_eq!((&done["merger"], &done["added"], &done["applied"]), (&json!("eplan_symbols"), &json!(2), &json!(true)));
     assert_eq!(s.project().unwrap().symbols.len(), 2);
 }
+
+#[test]
+fn an_eplan_project_gets_the_manufacturers_of_the_parts_database() {
+    let dir = temp_dir("project-import-makers");
+    let file = dir.join("plant.epj");
+    std::fs::write(
+        &file,
+        r#"<?xml version="1.0" encoding="utf-8" ?>
+<EplanPxfRoot Name="Plant" Type="Project">
+ <O117 A1="117/1"><P11 P22001="ACME.K1" P22007="ACME"/></O117>
+ <O4 A1="4/1" A47="1" A1101="1 1:1"><P11/></O4>
+</EplanPxfRoot>"#,
+    )
+    .unwrap();
+    let database = dir.join("parts.json");
+    std::fs::write(&database, r#"{ "parts": [], "manufacturers": { "ACME": "Acme Controls" } }"#).unwrap();
+    let mut s = session();
+    let imported = |s: &mut Session| {
+        run(s, "import_project", json!({ "path": file.to_str().unwrap(), "discard": true })).unwrap();
+        s.project().unwrap().parts.iter().find(|p| p.number == "ACME.K1").unwrap().manufacturer.clone()
+    };
+    assert_eq!(imported(&mut s), "ACME");
+    s.parts_database = Some(database);
+    assert_eq!(imported(&mut s), "Acme Controls");
+    // The list is no parameter of the user.
+    let seen = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap(), "inspect": true })).unwrap();
+    assert_eq!(seen["parameters"], json!([]));
+}

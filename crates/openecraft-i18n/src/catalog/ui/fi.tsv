@@ -25,7 +25,7 @@ Add language	Lisää kieli
 Add marked parts to the parts database ({})	Lisää merkityt osat osatietokantaan ({})
 Add restricted area	Lisää kielletty alue
 Add to the parts database	Lisää osatietokantaan
-Added or changed by you	Itse lisätty tai muutettu
+Added or changed	Lisätty tai muutettu
 Adds the macros of the file to the macro library	Lisää tiedoston makrot makrokirjastoon
 After a successful connection test, save the token securely for OpenECraft and MCP under this user of the computer.	Tallenna tunniste onnistuneen yhteystestin jälkeen turvallisesti OpenECraftille ja MCP:lle tämän tietokoneen käyttäjän tietoihin.
 All parts are up to date	Kaikki osat ovat ajan tasalla
@@ -188,8 +188,10 @@ Save the file	Tallenna tiedosto
 Saved Data Portal token removed	Tallennettu Data Portal -tunniste poistettu
 Saved part {}	Osa {} tallennettu
 Saved the library {}	Kirjasto {} tallennettu
+Saved the manufacturers	Valmistajat tallennettu
 Saves the sign-in securely for this user of the computer; OpenECraft, the command line and MCP use it. Signing out removes it.	Tallentaa kirjautumisen turvallisesti tälle tietokoneen käyttäjälle; OpenECraft, komentorivi ja MCP käyttävät sitä. Uloskirjautuminen poistaa sen.
 Saving favorites…	Tallennetaan suosikkeja…
+Saving the manufacturers…	Tallennetaan valmistajia…
 Saving {}…	Tallennetaan {}…
 Scale to the width of the part	Skaalaa artikkelin leveyteen
 Scale ×	Mittakaava ×

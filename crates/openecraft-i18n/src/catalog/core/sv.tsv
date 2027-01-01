@@ -252,6 +252,8 @@ Cable gland	Kabelförskruvning
 Cable ladder	Kabelstege
 Cable marker	Kabelmärkning
 Cable route	Kabelväg
+Cable shield	Kabelskärm
+Cable shield on page {}: no cable is chosen	Kabelskärm på sidan {}: ingen kabel är vald
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spänningsfall)
 Cable ties	Buntband
@@ -267,6 +269,8 @@ Cable {} already exists	Kabeln {} finns redan
 Cable {} carries analogue signals of {} and must be shielded	Kabel {} överför analoga signaler från {} och måste vara skärmad
 Cable {} carries power and signal conductors together	Kabel {} har kraft- och signalledare tillsammans
 Cable {} defined {} times	Kabel {} definierad {} gånger
+Cable {} has no shield: add one first	Kabel {} har ingen skärm: lägg till en först
+Cable {} has several shields: give the id of one	Kabel {} har flera skärmar: ange ID för en av dem
 Cable {} is a {} cable on a {} connection	Kabel {} är en {}-kabel på en {}-anslutning
 Cable {} is used for {} bus connections	Kabel {} används för {} bussanslutningar
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} behöver en böjradie på {} mm, släpkedja {} har {} mm
@@ -1949,6 +1953,7 @@ Routing list (3D)	Dragningslista (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Dragningsregel {}: inget som den gäller för går över gångjärnet vid: {}. Steg {} hoppas över
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Dragningsregel {}: kabelkanalen, dragningsvägen eller dörrövergången i steg {} finns inte längre, steget hoppas över
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Dragningsregel {}: ledaren {} går inte över gångjärnet vid: {}. Steg {} hoppas över
+Row without a key not taken: {}	Rad utan nyckel togs inte med: {}
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}
@@ -2235,6 +2240,7 @@ Switchgear assembly {}	Kopplingsutrustning {}
 Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hör inte till någon apparat: den är ingen placering av en funktion
+Symbol {} is no cable shield	Symbol {} är ingen kabelskärm
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolen {} i standarden {} har en annan funktion än den medföljande som den ersätter: näten på dess sidor kan vara andra
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Symbolen {} i standarden {} har andra anslutningspunkter än den medföljande som den ersätter: ledningar når den kanske inte längre
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Symbolen {} i standarden {} förbinder sina anslutningspunkter på ett annat sätt än den medföljande som den ersätter: näten på dess sidor kan vara andra
@@ -2410,6 +2416,7 @@ The pages were changed after the submission; submit the revision again	Sidorna �
 The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat ritar skärmen vid andra ändar än kabeln anger; förbindningslistan följer schemat. Åtgärd: placera en kabelskärmsymbol vid varje ände där skärmen är ansluten, eller ändra ändarna för kabelns skärm.
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
@@ -2455,6 +2462,7 @@ The separator of join stays its first argument	Avgränsaren för join förblir d
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
 The subproject needs a name	Delprojektet behöver ett namn
+The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbolen ansluter en kabels skärm, men ingen kabel är vald eller skärmen har tagits bort. Åtgärd: välj kabeln och dess skärm i symbolens egenskaper, eller ta bort symbolen.
 The symbol has no connection points.	Symbolen har inga anslutningspunkter.
 The symbol has no inputs	Symbolen har inga ingångar
 The symbol has no name.	Symbolen har inget namn.
@@ -3017,6 +3025,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcellsfälten {} och {} ligger över varandra
 {}: \"{}\" is not one of {}	{}: \"{}\" är inte ett av {}
 {}: a TT system needs a residual current device	{}: ett TT-system kräver en jordfelsbrytare
+{}: a shield is drawn, but the cable is set to have none	{}: en skärm är ritad, men kabeln är inställd utan skärm
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: ett plintnummer med våning sätts med set_terminal, plinttabellen eller redigerarens egenskaper
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: en ledning på {} mm² är grövre än anslutningspunkten tar (högst {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: en ledning på {} mm² är klenare än anslutningspunkten tar (minst {} mm²)
@@ -3107,6 +3116,7 @@ yellow	gul
 {}: room {} stands outside the plot boundary	{}: rum {} står utanför tomtgränsen
 {}: routing path {} is full ({} % of its usable cross-section)	{}: dragningsväg {} är full ({} % av dess användbara tvärsnitt)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dubbelfelsströmmen {} A vid {} kopplar inte bort inom {} s (behöver {} A)
+{}: shield {} is drawn at {} points, but its ends are set to: {}	{}: skärm {} är ritad vid {} punkter, men dess ändar är inställda på: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortslutningsström {} kA vid samlingsskensystemet {} över dess märkkorttidsström {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: enlinjesymbolen '{}' matchar inte kretsschemat ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: kortplats {} i rack {} används av {} och {}
@@ -3164,6 +3174,7 @@ yellow	gul
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkströmmen \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkeffekten \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns
 {}: the representation type {} is not active in this project	{}: representationstypen {} är inte aktiv i det här projektet
+{}: the shield of this symbol is no longer there	{}: skärmen för denna symbol finns inte längre
 {}: the station has no port {}	{}: stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strängarna i solcellsfält {} kopplar {} moduler, fältet har {}
 {}: the symbol is the function of further placements	{}: symbolen är funktionen för ytterligare placeringar
