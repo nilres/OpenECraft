@@ -423,6 +423,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	プロジェクト全体でテキストを検索します: ページ、デバイスタグ、機能テキスト、フリーテキスト、電線番号、端子、ケーブル、部品、説明、定義済みプロパティの値
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	行と列のフィールドを計算して、求められた照度に達する、部屋の天井上の部品の最小の規則的な照明器具フィールドを求めます: 照明器具の数、列、行とその間隔(mm)、部屋の平面図での位置(x、z、mm)、そしてそれによる部屋の値: 維持照度の平均と最も暗い点(lx)、均斉度、照度と均斉度に達するか、作業面に届く光束の割合、電力(W、W/m²)。壁の照明器具はそのまま残り、含まれます。何も変更しません
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	レイアウトが収まるエンクロージャーシステムの最小標準サイズを検索して適用します
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	作業場のラベルやリストのコードが示すものを検索します: 電線は番号、接続点、デバイス、電線加工機用リストの ID で、盤のアイテムはデバイスタグまたは部品番号で検索します
 Fingerprint of the message as shown by check	check で表示されるメッセージのフィンガープリント
 First address of the subnet, e.g. 192.168.0.0	サブネットの先頭アドレス (例: 192.168.0.0)
 First byte of the inputs (and outputs)	入力 (および出力) の先頭バイト
@@ -1580,6 +1581,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	レポート {} にはデバイスタグの列がありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The rung numbers start with the page name (page 20: 2001)	ラング番号はページ名で始まります (ページ 20: 2001)
+The scanned or typed code	入力されたコード
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窓のガラスに汚れが残す昼光の割合、0より大きく1まで(初期値 0.9)

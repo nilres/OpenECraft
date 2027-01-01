@@ -1981,6 +1981,7 @@ Not working	Не працює
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	До папки проєкту нічого не можна записати: зміни є лише в пам'яті цієї програми. Не закривайте її та звільніть місце на диску, дозвольте запис у папку або відновіть з'єднання з нею: програма сама повторює спроби. Або збережіть проєкт в іншому місці командою «Зберегти як»; якщо для цього не вдається прочитати креслення, не закривайте програму, доки папка знову не стане доступною.
 Nothing exchanged yet.	Обміну ще не було.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Поки що нічого не змінилося. Приведіть пристрій у дію або клацніть з Alt по проводу чи символу на сторінці, щоб відстежувати його напругу або струм.
+Nothing has the code {}	Код {} нічому не відповідає
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Ніщо в проєкті не посилається на ці елементи, але вони використовуються вручну або замінюють вбудований елемент.
 Nothing is measured here	Тут нічого не вимірюється
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Нічого не позначається й не береться автоматично, доки історію проєкту не вдасться знову прочитати повністю: {}
@@ -2727,6 +2728,7 @@ Saving to the project server…	Збереження на сервері про�
 Scale 1 :	Масштаб 1 :
 Scale and round to 0.1 mm	Масштабувати й округлити до 0,1 мм
 Scale to keep the printed height	Масштабувати, зберігши висоту під час друку
+Scan or type a code	Відскануйте або введіть код
 Schematic crosshair	Перехрестя курсора схеми
 Scheme	Схема
 Scheme name	Назва схеми
@@ -2797,6 +2799,8 @@ Selection ({})	Виділення ({})
 Selection: {}	Вибір: {}
 Selective up to (kA)	Селективний до (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Селективність і резервний захист пар пристроїв, перевірені виробником, за номером виробу. Вони замінюють оцінку за час-струмовими характеристиками.
+Selects the item with this device tag or part number	Вибирає елемент із цим позначенням пристрою або артикулом
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Вибирає провід із цим номером, точкою підключення чи пристроєм або з цим ID зі списків для верстатів обробки проводів
 Semicircle	Півколо
 Semicolon	Крапка з комою
 Send	Надіслати
@@ -4140,6 +4144,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} на схід, {} на північ, {}° від півночі
 {}: {} holes, {} cutouts	{}: отворів – {}, вирізів – {}
 {}: {} is on	{}: увімкнено {}
+{}: {} of {}, Enter for the next one	{}: {} з {}, Enter — наступний
 {}: {} slots, ports {}	{}: слотів – {}, порти {}
 {}: {} terminals renumbered	{}: перенумеровано клем: {}
 {}: {} wires, {} m wire in total	{}: проводів – {}, усього {} м проводу
