@@ -1665,6 +1665,19 @@ impl PropertiesState<'_> {
                 super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
             });
             ui.end_row();
+            ui.label("");
+            let hint = tr("The point gives the wire number only: its other values are taken off it, the wires keep theirs");
+            if ui.checkbox(&mut cd.number_only, tr("Only the wire number")).on_hover_text(hint).changed() {
+                if cd.number_only {
+                    cd.keep_number_only();
+                } else {
+                    conndef::adopt_core(&self.session.prj, &self.session.analysis.open, pi, &mut cd);
+                }
+            }
+            ui.end_row();
+            if cd.number_only {
+                return;
+            }
             ui.label(tr("Cable"));
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
             egui::ComboBox::from_id_salt("cdcable").selected_text(shown).show_ui(ui, |ui| {

@@ -4366,6 +4366,93 @@ fn the_wiring_order_goes_with_a_copy_of_its_devices() {
     assert!(orders[1].iter().all(|id| !orders[0].contains(id) && prj.pages[0].symbols.iter().any(|s| s.id == *id)), "{orders:?}");
 }
 
+/// A value typed for a connection of a cable in the list leaves its cable core where it is, also when the definition points
+/// are applied again.
+#[test]
+fn a_value_typed_for_a_connection_keeps_its_cable_core() {
+    let mut s = new_session();
+    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
+    }
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "cable": "-W1", "core": "1" })).unwrap();
+    run(&mut s, "update_connections", json!({ "wires": [wire], "color": "RD" })).unwrap();
+    let shown = |prj: &Project| {
+        let an = openecraft_analysis::checked_analysis(prj);
+        let c = &an.connections[0];
+        [&c.color, &c.cable, &c.core].map(|v| v.to_string())
+    };
+    let mut prj = s.project().unwrap().clone();
+    assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
+    openecraft_core::conndef::apply_all(&mut prj);
+    assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
+}
+
+/// F06.5: a definition point for the number only gives its connection nothing else and refuses other values; those of
+/// the connection, its cable core too, stay as they are, and a list writes them to another point.
+#[test]
+fn a_definition_point_for_the_number_only_takes_no_other_value() {
+    let mut s = new_session();
+    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
+    }
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "color": "BU", "cable": "-W1", "core": "1" })).unwrap();
+    let place = |s: &mut Session, args: Value| {
+        let mut a = json!({ "page": "1", "line": wire, "t": 0.25 });
+        a.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "place_definition_point", a)
+    };
+    let refused = "A connection definition point for the wire number only takes no other values";
+    assert_eq!(place(&mut s, json!({ "number_only": true, "color": "RD" })).unwrap_err(), refused);
+    assert!(s.project().unwrap().pages[0].conn_defs.iter().all(|c| c.hidden));
+    let id = place(&mut s, json!({ "number_only": true, "number": "7" })).unwrap()["id"].as_u64().unwrap();
+    let point = |s: &Session, id: u64| s.project().unwrap().pages[0].conn_defs.iter().find(|c| c.id == id).unwrap().clone();
+    let p = point(&s, id);
+    assert_eq!((p.number.as_str(), p.number_only, p.color.as_str(), p.cable.as_str(), p.core.as_str()), ("7", true, "", "", ""));
+    let shown = |s: &mut Session| {
+        let r = run(s, "list_connections", json!({})).unwrap();
+        ["number", "color", "cable", "core"].map(|k| r[0][k].clone())
+    };
+    assert_eq!(shown(&mut s), ["7", "BU", "-W1", "1"].map(|v| json!(v)));
+
+    // Refused as a whole; the number is taken.
+    let update = |s: &mut Session, args: Value| {
+        let mut a = json!({ "page": "1", "ids": [id] });
+        a.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "update_definition_points", a)
+    };
+    for other in [json!({ "number": "9", "color": "RD" }), json!({ "length": 2 }), json!({ "part": "P-1" }), json!({ "description": "x" })] {
+        assert_eq!(update(&mut s, other).unwrap_err(), refused);
+        assert_eq!(point(&s, id), p);
+    }
+    update(&mut s, json!({ "number": "8" })).unwrap();
+    assert_eq!(shown(&mut s), ["8", "BU", "-W1", "1"].map(|v| json!(v)));
+
+    // The list gives the connection a colour at a point of its own.
+    run(&mut s, "update_connections", json!({ "wires": [wire], "color": "RD" })).unwrap();
+    assert_eq!(shown(&mut s), ["8", "RD", "-W1", "1"].map(|v| json!(v)));
+    assert_eq!(point(&s, id).color, "");
+    let other = s.project().unwrap().pages[0].conn_defs.iter().find(|c| c.color == "RD").unwrap().id;
+
+    // Merged with a point that says more, it says more too.
+    run(&mut s, "merge_definition_points", json!({ "wires": [wire] })).unwrap();
+    let left: Vec<_> = s.project().unwrap().pages[0].conn_defs.iter().filter(|c| !c.hidden).cloned().collect();
+    assert_eq!(left.iter().map(|c| (c.number.as_str(), c.color.as_str(), c.number_only)).collect::<Vec<_>>(), [("8", "RD", false)], "{other}");
+
+    // Switched on later, the values go off the point and the connection keeps them; switched off, it takes values again.
+    let id = left[0].id;
+    let set = |s: &mut Session, args: Value| {
+        let mut a = json!({ "page": "1", "ids": [id] });
+        a.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "update_definition_points", a).unwrap();
+    };
+    set(&mut s, json!({ "number_only": true }));
+    assert_eq!((point(&s, id).color.as_str(), shown(&mut s)), ("", ["8", "RD", "-W1", "1"].map(|v| json!(v))));
+    set(&mut s, json!({ "number_only": false, "color": "GN" }));
+    assert_eq!((point(&s, id).color.as_str(), shown(&mut s)), ("GN", ["8", "GN", "-W1", "1"].map(|v| json!(v))));
+}
+
 /// F06.13: the points of a connection are joined in the one that counts first, which takes what only the others say; the
 /// connection keeps its values, and a point with a cable core of its own wire stays.
 #[test]

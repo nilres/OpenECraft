@@ -4647,6 +4647,9 @@ pub struct ConnDef {
     /// With `order`: the software worked it out ([`wiring_rules`]) and may do so again; one set by hand it leaves alone.
     #[serde(skip_serializing_if = "is_zero")]
     pub worked_out: bool,
+    /// It gives the number of its connection only and holds no other value ([`ConnDef::keep_number_only`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub number_only: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,
@@ -4994,6 +4997,17 @@ impl ConnDef {
     pub fn set_cable(&mut self, tag: impl Into<String>) {
         self.cable = tag.into();
         self.cable_ref = Default::default();
+    }
+
+    /// Makes it a point for the number only: every other value of its connection goes (a wiring order stays: it is of the net).
+    pub fn keep_number_only(&mut self) {
+        let c = std::mem::take(self);
+        *self = ConnDef {
+            id: c.id, pos: c.pos, line: c.line, t: c.t, targets: c.targets, from: c.from, to: c.to,
+            order: c.order, star: c.star, worked_out: c.worked_out,
+            number: c.number, fixed: c.fixed, hidden: c.hidden, number_only: true,
+            ..Default::default()
+        };
     }
 
     /// Binds the point to the wire of `wires` under its place: its own line while it lies

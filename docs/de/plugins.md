@@ -1046,6 +1046,8 @@ keine andere Verbindung.
 `place_definition_points` (`page`, eine Linie aus zwei `points`, nicht am Raster gefangen) setzt einen Punkt auf jeden Leiter,
 den die Linie kreuzt, und antwortet mit `ids`, `points` (`id`, `line`, `x`, `y`) und `wires_changed`; ein Punkt,
 der dort schon liegt, wird wieder verwendet. `update_definition_points` (`page`, `ids`) ändert nur die angegebenen Werte.
+Mit `number_only` gibt ein Punkt nur die Nummer seiner Verbindung an (`ConnDef.number_only`): Die Befehle, die ihn setzen oder ändern, nehmen ihm
+seine anderen Werte und lehnen neue ab; die Leiter behalten ihre.
 Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
 (`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert

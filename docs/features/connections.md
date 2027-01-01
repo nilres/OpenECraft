@@ -45,6 +45,10 @@ conductor takes no default colour. A project from before keeps showing what it d
 switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
 `through_potentials`, and `dry_run` only counts.
 
+**Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
+the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
+colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
+
 **Wiring order**: in the properties of a wire or of a connection definition point on a net of three or more connection points, *Wiring order* lists
 them in the order they are wired. The arrows move one, *One after the other* wires each to the next, *All from the first* wires every other to the first.
 The order is kept at a connection definition point on the net and counts in the connection list, the wire lists and the
