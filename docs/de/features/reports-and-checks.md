@@ -42,6 +42,13 @@ Stück, das länger als eine Stange ist, nimmt ganze Stangen. Mit der Aufbaurege
 sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 `cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
 
+**Verbindungsverfolgung**: *Verbindungsverfolgung* (`connection_tracking`) listet die Verbindungen in der Reihenfolge,
+in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gekoppelte Stecker, Pole und Kontakte
+(offen oder geschlossen): Weg, Schritt, beide Anschlusspunkte, Potential, Drahtnummer, Kabel, Ader und Seite. Jede
+Verbindung liegt auf genau einem Weg. Wo ein Weg sich verzweigt, geht der erste Zweig weiter, jeder weitere ist ein
+eigener Weg; eine Schleife endet, wo sie sich schließt. Ein Filter des Berichtsformulars auf *Verbindungsweg* oder *Potential* zeigt
+einen davon.
+
 **Kupferschienen**: Die Auswertung *Kupferschienen* (`copper_bars`) listet die gebogenen
 und gebohrten Kupferschienen des Aufbaus (`add_copper_bar`) mit Profil, Anzahl,
 gestreckter Länge, der Zahl der Biegungen, Bohrungen und Langlöcher und ihren Problemen.

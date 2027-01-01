@@ -645,6 +645,7 @@ Configuration {}: there is no component {} any more, but it is pinned	Konfigurat
 Connected	Belegt	Raccordées	Conectadas
 Connection definition point on page {} is not on a wire	Verbindungsdefinitionspunkt auf Seite {} liegt nicht auf einer Verbindung	Le point de définition de liaison en page {} n'est pas sur un fil	El punto de definición de conexión en la página {} no está sobre un cable
 Connection list	Verbindungsliste	Liste des liaisons	Lista de conexiones
+Connection path	Verbindungsweg	Chemin de connexion	Camino de conexión
 Connection plan	Verbindungsplan	Plan de connexion	Plan de conexiones
 Connection point descriptions	Anschlussbeschreibungen	Descriptions des points de connexion	Descripciones de los puntos de conexión
 Connection point {} ({}) lost its line in a move	Anschlusspunkt {} ({}) hat beim Verschieben seine Linie verloren	Le point de connexion {} ({}) a perdu sa ligne lors d'un déplacement	El punto de conexión {} ({}) perdió su línea en un movimiento
@@ -658,6 +659,7 @@ Connection point {} lies on another one.	Anschlusspunkt {} liegt auf einem ander
 Connection scope	Verbindungsbereich	Portée de connexion	Ámbito de conexión
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Verbindungssymbol auf Seite {} verdrahtet seine Verbindung in einer Schleife: die Symbole der Verbindung geben ihr mehr Drähte, als ihre Geräte brauchen	Le symbole de liaison en page {} câble sa liaison en boucle : les symboles de la liaison lui donnent plus de fils que ses appareils n'en ont besoin	El símbolo de conexión en la página {} cablea su conexión en bucle: los símbolos de la conexión le dan más hilos de los que necesitan sus dispositivos
 Connection symbols	Verbindungssymbole	Symboles de liaison	Símbolos de conexión
+Connection tracking	Verbindungsverfolgung	Suivi des connexions	Seguimiento de conexiones
 Connection type	Anschlussart	Type de raccordement	Tipo de conexión
 Connection {}	Verbindung {}	Liaison {}	Conexión {}
 Connection {} has contradicting connection definition points	Verbindung {} hat widersprüchliche Verbindungsdefinitionspunkte	La liaison {} a des points de définition contradictoires	La conexión {} tiene puntos de definición contradictorios
@@ -3073,6 +3075,7 @@ Station {}: its bus system was deleted	Station {}: ihr Bussystem wurde gelöscht
 Station {}: its configuration project was deleted	Station {}: ihr Konfigurationsprojekt wurde gelöscht	Station {} : son projet de configuration a été supprimé	Estación {}: su proyecto de configuración se eliminó
 Steam	Dampf	Vapeur	Vapor
 Steel, hot-dip galvanised	Stahl, feuerverzinkt	Acier galvanisé à chaud	Acero galvanizado en caliente
+Step no.	Schritt Nr.	N° d'étape	N.º de paso
 Steps left out as another program changed the project meanwhile: {}. {}	Ausgelassene Schritte, da ein anderes Programm das Projekt inzwischen geändert hat: {}. {}	Étapes omises, car un autre programme a modifié le projet entre-temps : {}. {}	Pasos omitidos porque otro programa cambió el proyecto entretanto: {}. {}
 Stock	Bestand	Stock	Existencias
 Stock length (mm)	Lagerlänge (mm)	Longueur de stock (mm)	Longitud de stock (mm)

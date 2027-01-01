@@ -591,6 +591,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // what the planning tree and the compressing of a project share (roadmap 3.23)
     ("planning", &["model", "structure"]),
     ("potentials", &["functions", "model", "netlist", "units", "wirenum"]),
+    ("tracking", &["functions", "model", "netlist", "parts", "potentials", "symbols"]),
     ("functions", &["model", "parts", "properties", "props", "symbols", "symlib"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     // text: device.shown_function_text is the function text a page shows (3.20, E6).

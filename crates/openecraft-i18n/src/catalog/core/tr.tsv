@@ -383,12 +383,14 @@ Conduit	Tesisat borusu
 Connected	Bağlı
 Connection definition point on page {} is not on a wire	{} sayfasındaki bağlantı tanım noktası bir tel üzerinde değil
 Connection list	Bağlantı listesi
+Connection path	Bağlantı yolu
 Connection point descriptions	Bağlantı noktası açıklamaları
 Connection point {} is in more than one pair the current passes through	{} bağlantı noktası, akımın geçtiği birden fazla çiftte yer alıyor
 Connection point {} is not on the {} mm grid.	Bağlantı noktası {}, {} mm ızgarasında değil.
 Connection point {} lies on another one.	Bağlantı noktası {} başka bir noktanın üzerinde.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Sayfa {} üzerindeki bağlantı sembolü bağlantısını döngü halinde bağlıyor: bağlantının sembolleri ona cihazlarının gerektirdiğinden fazla tel veriyor
 Connection symbols	Bağlantı sembolleri
+Connection tracking	Bağlantı izleme
 Connection type	Bağlantı tipi
 Connection {}	Bağlantı {}
 Connection {} has contradicting connection definition points	{} bağlantısında çelişen bağlantı tanım noktaları var
@@ -2181,6 +2183,7 @@ Station {} is not connected to bus {}	İstasyon {}, {} bus'ına bağlı değil
 Station {}: bus system {} does not exist	İstasyon {}: {} bus sistemi mevcut değil
 Steam	Buhar
 Steel, hot-dip galvanised	Sıcak daldırma galvanizli çelik
+Step no.	Adım no.
 Stock	Stok
 Stock length (mm)	Stok uzunluğu (mm)
 Stop category	Durdurma kategorisi

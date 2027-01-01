@@ -383,12 +383,14 @@ Conduit	Elektroinstalační trubka
 Connected	Obsazeno
 Connection definition point on page {} is not on a wire	Bod definice spojení na stránce {} neleží na vodiči
 Connection list	Seznam spojení
+Connection path	Cesta spojení
 Connection point descriptions	Popisy přípojných bodů
 Connection point {} is in more than one pair the current passes through	Přípojný bod {} je ve více než jednom páru, kterým prochází proud
 Connection point {} is not on the {} mm grid.	Přípojný bod {} neleží na rastru {} mm.
 Connection point {} lies on another one.	Přípojný bod {} leží na jiném.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol spojení na straně {} zapojuje své spojení ve smyčce: symboly spojení mu dávají více vodičů, než jeho přístroje potřebují
 Connection symbols	Symboly spojení
+Connection tracking	Sledování spojení
 Connection type	Typ připojení
 Connection {}	Spojení {}
 Connection {} has contradicting connection definition points	Spojení {} má protichůdné body definice spojení
@@ -2176,6 +2178,7 @@ Station {} is not connected to bus {}	Stanice {} není připojena ke sběrnici {
 Station {}: bus system {} does not exist	Stanice {}: sběrnicový systém {} neexistuje
 Steam	Pára
 Steel, hot-dip galvanised	Ocel žárově zinkovaná
+Step no.	Č. kroku
 Stock	Zásoba
 Stock length (mm)	Skladová délka (mm)
 Stop category	Kategorie zastavení

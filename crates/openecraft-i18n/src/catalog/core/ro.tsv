@@ -382,12 +382,14 @@ Conduit	Tub de protecție
 Connected	Ocupat
 Connection definition point on page {} is not on a wire	Punctul de definire a conexiunii de pe pagina {} nu se află pe un conductor
 Connection list	Listă de conexiuni
+Connection path	Traseul conexiunii
 Connection point descriptions	Descrieri ale punctelor de conexiune
 Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
 Connection point {} is not on the {} mm grid.	Punctul de conexiune {} nu se află pe grila de {} mm.
 Connection point {} lies on another one.	Punctul de conexiune {} se suprapune peste altul.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Simbolul de conexiune de pe pagina {} cablează conexiunea sa în buclă: simbolurile conexiunii îi dau mai multe fire decât au nevoie aparatele sale
 Connection symbols	Simboluri de conexiune
+Connection tracking	Urmărirea conexiunilor
 Connection type	Tip de conexiune
 Connection {}	Conexiunea {}
 Connection {} has contradicting connection definition points	Conexiunea {} are puncte de definire a conexiunii contradictorii
@@ -2175,6 +2177,7 @@ Station {} is not connected to bus {}	Stația {} nu este conectată la magistral
 Station {}: bus system {} does not exist	Stația {}: sistemul de magistrală {} nu există
 Steam	Abur
 Steel, hot-dip galvanised	Oțel zincat la cald
+Step no.	Nr. pas
 Stock	Stoc
 Stock length (mm)	Lungime de stoc (mm)
 Stop category	Categorie de oprire

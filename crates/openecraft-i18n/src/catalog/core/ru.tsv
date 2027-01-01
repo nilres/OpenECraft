@@ -381,12 +381,14 @@ Conduit	Электромонтажная труба
 Connected	Подключено
 Connection definition point on page {} is not on a wire	Точка определения соединения на листе {} не лежит на проводе
 Connection list	Список соединений
+Connection path	Путь соединения
 Connection point descriptions	Описания точек подключения
 Connection point {} is in more than one pair the current passes through	Точка подключения {} входит более чем в одну пару, через которую проходит ток
 Connection point {} is not on the {} mm grid.	Точка подключения {} не лежит на сетке {} мм.
 Connection point {} lies on another one.	Точка подключения {} лежит на другой.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ соединения на странице {} соединяет своё соединение в петлю: символы соединения дают ему больше проводов, чем нужно его устройствам
 Connection symbols	Символы соединений
+Connection tracking	Прослеживание соединений
 Connection type	Тип подключения
 Connection {}	Соединение {}
 Connection {} has contradicting connection definition points	У соединения {} противоречивые точки определения соединения
@@ -2174,6 +2176,7 @@ Station {} is not connected to bus {}	Станция {} не подключен�
 Station {}: bus system {} does not exist	Станция {}: шинная система {} не существует
 Steam	Пар
 Steel, hot-dip galvanised	Сталь горячеоцинкованная
+Step no.	№ шага
 Stock	Складской запас
 Stock length (mm)	Складская длина (мм)
 Stop category	Категория останова

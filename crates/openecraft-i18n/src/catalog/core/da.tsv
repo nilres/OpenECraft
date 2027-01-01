@@ -383,12 +383,14 @@ Conduit	Installationsrør
 Connected	Tilsluttet
 Connection definition point on page {} is not on a wire	Forbindelsesdefinitionspunktet på side {} ligger ikke på en ledning
 Connection list	Forbindelsesliste
+Connection path	Forbindelsesvej
 Connection point descriptions	Beskrivelser af tilslutningspunkter
 Connection point {} is in more than one pair the current passes through	Tilslutningspunktet {} indgår i mere end ét par, som strømmen løber igennem
 Connection point {} is not on the {} mm grid.	Tilslutningspunkt {} ligger ikke på {} mm-gitteret.
 Connection point {} lies on another one.	Tilslutningspunkt {} ligger oven på et andet.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Forbindelsessymbolet på side {} forbinder sin forbindelse i en løkke: forbindelsens symboler giver den flere ledere, end dens enheder behøver
 Connection symbols	Forbindelsessymboler
+Connection tracking	Sporing af forbindelser
 Connection type	Tilslutningstype
 Connection {}	Forbindelse {}
 Connection {} has contradicting connection definition points	Forbindelsen {} har modstridende forbindelsesdefinitionspunkter
@@ -2177,6 +2179,7 @@ Station {} is not connected to bus {}	Stationen {} er ikke forbundet med bussen 
 Station {}: bus system {} does not exist	Station {}: Bussystemet {} findes ikke
 Steam	Damp
 Steel, hot-dip galvanised	Varmforzinket stål
+Step no.	Trin nr.
 Stock	Lager
 Stock length (mm)	Lagerlængde (mm)
 Stop category	Stopkategori

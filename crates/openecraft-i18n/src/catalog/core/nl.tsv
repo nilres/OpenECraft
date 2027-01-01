@@ -383,12 +383,14 @@ Conduit	Installatiebuis
 Connected	Aangesloten
 Connection definition point on page {} is not on a wire	Verbindingsdefinitiepunt op pagina {} ligt niet op een draad
 Connection list	Verbindingslijst
+Connection path	Verbindingsweg
 Connection point descriptions	Beschrijvingen van aansluitpunten
 Connection point {} is in more than one pair the current passes through	Aansluitpunt {} staat in meer dan één paar waar de stroom doorheen gaat
 Connection point {} is not on the {} mm grid.	Aansluitpunt {} ligt niet op het raster van {} mm.
 Connection point {} lies on another one.	Aansluitpunt {} ligt op een ander aansluitpunt.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Het verbindingssymbool op pagina {} bedraadt zijn verbinding in een lus: de symbolen van de verbinding geven haar meer draden dan haar apparaten nodig hebben
 Connection symbols	Verbindingssymbolen
+Connection tracking	Verbindingen volgen
 Connection type	Aansluittype
 Connection {}	Verbinding {}
 Connection {} has contradicting connection definition points	Verbinding {} heeft tegenstrijdige verbindingsdefinitiepunten
@@ -2179,6 +2181,7 @@ Station {} is not connected to bus {}	Station {} is niet verbonden met bus {}
 Station {}: bus system {} does not exist	Station {}: bussysteem {} bestaat niet
 Steam	Stoom
 Steel, hot-dip galvanised	Staal, thermisch verzinkt
+Step no.	Stapnr.
 Stock	Voorraad
 Stock length (mm)	Voorraadlengte (mm)
 Stop category	Stopcategorie

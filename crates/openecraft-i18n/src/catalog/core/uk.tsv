@@ -381,12 +381,14 @@ Conduit	Монтажна труба
 Connected	Зайнято
 Connection definition point on page {} is not on a wire	Точка визначення з’єднання на сторінці {} не лежить на проводі
 Connection list	Перелік з’єднань
+Connection path	Шлях з'єднання
 Connection point descriptions	Описи точок підключення
 Connection point {} is in more than one pair the current passes through	Точка підключення {} входить більш ніж в одну пару, через яку проходить струм
 Connection point {} is not on the {} mm grid.	Точка підключення {} не лежить на сітці {} мм.
 Connection point {} lies on another one.	Точка підключення {} лежить на іншій.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ з'єднання на сторінці {} з'єднує своє з'єднання в петлю: символи з'єднання дають йому більше проводів, ніж потрібно його пристроям
 Connection symbols	Символи з'єднань
+Connection tracking	Простеження з'єднань
 Connection type	Тип підключення
 Connection {}	З’єднання {}
 Connection {} has contradicting connection definition points	З’єднання {} має суперечливі точки визначення з’єднання
@@ -2173,6 +2175,7 @@ Station {} is not connected to bus {}	Станцію {} не підключен�
 Station {}: bus system {} does not exist	Станція {}: шинна система {} не існує
 Steam	Пара
 Steel, hot-dip galvanised	Сталь гарячеоцинкована
+Step no.	№ кроку
 Stock	Запас
 Stock length (mm)	Складська довжина (мм)
 Stop category	Категорія зупинки

@@ -383,12 +383,14 @@ Conduit	Tubo protettivo
 Connected	Collegato
 Connection definition point on page {} is not on a wire	Il punto di definizione collegamento a pagina {} non si trova su un conduttore
 Connection list	Lista collegamenti
+Connection path	Percorso di collegamento
 Connection point descriptions	Descrizioni dei punti di connessione
 Connection point {} is in more than one pair the current passes through	Il punto di connessione {} compare in più di una coppia attraversata dalla corrente
 Connection point {} is not on the {} mm grid.	Il punto di connessione {} non è sulla griglia da {} mm.
 Connection point {} lies on another one.	Il punto di connessione {} si trova su un altro.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Il simbolo di collegamento a pagina {} cabla il suo collegamento ad anello: i simboli del collegamento gli danno più fili di quanti ne servano ai suoi dispositivi
 Connection symbols	Simboli di collegamento
+Connection tracking	Tracciamento dei collegamenti
 Connection type	Tipo di connessione
 Connection {}	Collegamento {}
 Connection {} has contradicting connection definition points	Il collegamento {} ha punti di definizione collegamento in contraddizione
@@ -2178,6 +2180,7 @@ Station {} is not connected to bus {}	La stazione {} non è collegata al bus {}
 Station {}: bus system {} does not exist	Stazione {}: il sistema bus {} non esiste
 Steam	Vapore
 Steel, hot-dip galvanised	Acciaio zincato a caldo
+Step no.	N. passo
 Stock	Giacenza
 Stock length (mm)	Lunghezza di magazzino (mm)
 Stop category	Categoria di arresto

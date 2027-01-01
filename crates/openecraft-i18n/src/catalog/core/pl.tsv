@@ -386,12 +386,14 @@ Conduit	Rura instalacyjna
 Connected	Zajęte
 Connection definition point on page {} is not on a wire	Punkt definicji połączenia na stronie {} nie leży na przewodzie
 Connection list	Lista połączeń
+Connection path	Droga połączenia
 Connection point descriptions	Opisy punktów połączeń
 Connection point {} is in more than one pair the current passes through	Punkt połączenia {} występuje w więcej niż jednej parze, przez którą przepływa prąd
 Connection point {} is not on the {} mm grid.	Punkt połączenia {} nie leży na siatce {} mm.
 Connection point {} lies on another one.	Punkt połączenia {} leży na innym.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol połączenia na stronie {} łączy swoje połączenie w pętlę: symbole połączenia dają mu więcej przewodów, niż potrzebują jego urządzenia
 Connection symbols	Symbole połączeń
+Connection tracking	Śledzenie połączeń
 Connection type	Rodzaj przyłącza
 Connection {}	Połączenie {}
 Connection {} has contradicting connection definition points	Połączenie {} ma sprzeczne punkty definicji połączenia
@@ -2191,6 +2193,7 @@ Station {} is not connected to bus {}	Stacja {} nie jest połączona z magistral
 Station {}: bus system {} does not exist	Stacja {}: system magistrali {} nie istnieje
 Steam	Para
 Steel, hot-dip galvanised	Stal ocynkowana ogniowo
+Step no.	Nr kroku
 Stock	Stan magazynowy
 Stock length (mm)	Długość handlowa (mm)
 Stop category	Kategoria zatrzymania

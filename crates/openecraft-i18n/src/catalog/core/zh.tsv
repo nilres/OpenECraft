@@ -353,12 +353,14 @@ Conduit	导管
 Connected	已连接
 Connection definition point on page {} is not on a wire	页 {} 上的连接定义点不在导线上
 Connection list	连接列表
+Connection path	连接路径
 Connection point descriptions	连接点描述
 Connection point {} is in more than one pair the current passes through	连接点 {} 出现在多个电流通过的连接点对中
 Connection point {} is not on the {} mm grid.	连接点 {} 不在 {} mm 栅格上。
 Connection point {} lies on another one.	连接点 {} 与另一个连接点重叠。
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	第 {} 页上的连接符号将其连接接成了环路：连接的符号给出的导线多于其设备所需
 Connection symbols	连接符号
+Connection tracking	连接跟踪
 Connection type	连接类型
 Connection {}	连接 {}
 Connection {} has contradicting connection definition points	连接 {} 有相互矛盾的连接定义点
@@ -2075,6 +2077,7 @@ Station {} is not connected to bus {}	站 {} 未连接到总线 {}
 Station {}: bus system {} does not exist	站 {}：总线系统 {} 不存在
 Steam	蒸汽
 Steel, hot-dip galvanised	热镀锌钢
+Step no.	步骤号
 Stock	库存
 Stock length (mm)	库存长度 (mm)
 Stop category	停止类别

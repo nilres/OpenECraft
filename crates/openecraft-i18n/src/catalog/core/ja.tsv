@@ -356,12 +356,14 @@ Conduit	電線管
 Connected	接続済み
 Connection definition point on page {} is not on a wire	ページ {} の接続定義ポイントが電線上にありません
 Connection list	接続リスト
+Connection path	接続経路
 Connection point descriptions	接続ポイントの説明
 Connection point {} is in more than one pair the current passes through	接続ポイント {} は電流が通過する複数のペアにあります
 Connection point {} is not on the {} mm grid.	接続ポイント {} が {} mm グリッド上にありません。
 Connection point {} lies on another one.	接続ポイント {} が別の接続ポイントと重なっています。
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	ページ {} の接続シンボルがその接続をループ状に配線しています：接続のシンボルが機器に必要な数より多い電線を与えています
 Connection symbols	接続シンボル
+Connection tracking	接続追跡
 Connection type	接続タイプ
 Connection {}	接続 {}
 Connection {} has contradicting connection definition points	接続 {} に矛盾する接続定義ポイントがあります
@@ -2101,6 +2103,7 @@ Station {} is not connected to bus {}	ステーション {} がバス {} に接�
 Station {}: bus system {} does not exist	ステーション {}: バスシステム {} が存在しません
 Steam	蒸気
 Steel, hot-dip galvanised	溶融亜鉛めっき鋼
+Step no.	手順番号
 Stock	在庫
 Stock length (mm)	定尺長 (mm)
 Stop category	停止カテゴリ
