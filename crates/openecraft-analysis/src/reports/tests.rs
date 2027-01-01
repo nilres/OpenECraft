@@ -409,7 +409,10 @@ fn the_cutout_legend_lists_every_cutout_with_its_shape_place_and_size() {
     // A square with half its side as the radius is a circle, whatever its turn.
     let mut full = item(5, 400.0, 30.0, 30.0);
     (full.cutout.radius, full.cutout.angle) = (15.0, 30.0);
-    e.items.extend([turned, round, slot, octagon, full]);
+    let mut free = item(6, 450.0, 40.0, 20.0);
+    free.cutout.shape = CutoutShape::Free;
+    free.outline = vec![[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]];
+    e.items.extend([turned, round, slot, octagon, full, free]);
     let an = crate::builtin_analysis(&prj);
     let t = table(&prj, &an, ReportKind::CutoutLegend);
     let openings: usize = prj.layout.enclosures.iter().flat_map(|e| openecraft_core::production::sheets(e).into_iter().map(|s| openecraft_core::production::sheet_openings(e, &prj.parts, s).len())).sum();
@@ -421,6 +424,7 @@ fn the_cutout_legend_lists_every_cutout_with_its_shape_place_and_size() {
     assert_eq!(row("220")[3..10], ["Slotted hole", "220", &y(10.0), "40", "10", "5", ""]);
     assert_eq!(row("320")[3..10], ["Octagon", "320", &y(40.0), "40", "40", "", ""]);
     assert_eq!(row("415")[3..10], ["Round", "415", &y(30.0), "30", "30", "", ""]);
+    assert_eq!(row("470")[3..10], ["Free outline", "470", &y(20.0), "40", "20", "", ""]);
     // The letters are those of the drilling pattern.
     let pattern = table(&prj, &an, ReportKind::DrillingPattern);
     for r in &t.rows {

@@ -283,6 +283,7 @@ An interruption point goes on at another point of the same name, and there is no
 An object of the PLC hardware refers to another one that was deleted or renamed. Fix: choose an existing one in the PLC hardware, or create the missing one again.	PLC-laitteiston objekti viittaa toiseen objektiin, joka on poistettu tai nimetty uudelleen. Korjaus: valitse olemassa oleva PLC-laitteistosta tai luo puuttuva uudelleen.
 An observer has to stand in the floor plan of {}	Tarkkailijan on seisottava tilan {} pohjapiirroksessa
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
+An outline has 3 to {} corners, not {}	Ääriviivassa on 3–{} kulmaa, ei {}
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
 Analysis	Analyysi
@@ -1152,6 +1153,7 @@ Foundation earth electrode	Perustusmaadoitus
 Frame size	Runkokoko
 Free	Vapaa
 Free air (mm)	Vapaa reititys (mm)
+Free outline	Vapaa ääriviiva
 Free run	Vapaa asennus
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-kaappiasennus (makro, .FCStd)
 Freestanding on posts	Maa-asennus paaluilla
@@ -3367,6 +3369,7 @@ The drawing has more than {} MB	Piirustus on suurempi kuin {} Mt
 The drawing has more than {} objects	Piirustuksessa on yli {} objektia
 The drawing has more than {} points	Piirustuksessa on yli {} pistettä
 The drawing has no block named {}	Piirustuksessa ei ole lohkoa nimeltä {}
+The drawing has no closed outline	Piirustuksessa ei ole suljettua ääriviivaa
 The drawing has nothing in the area of the title block	Piirustuksessa ei ole mitään nimiön alueella
 The drawing of page {} cannot be read: {}	Sivun {} piirustusta ei voi lukea: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} lehden piirros on suurempi kuin sivun piirustusalue: sovitusvalinta pienentää sen
@@ -3546,6 +3549,7 @@ The operation journal stopped: its lines are not written	Toimintoloki pysähtyi:
 The option needs a name	Vaihtoehto tarvitsee nimen
 The other side has another {}, a file the settings of this repository include: it can name programs for git to run. Read it, and bring it here with git in a terminal	Toisella puolella on toinen versio tiedostosta {}, jonka tämän tietovaraston asetukset sisällyttävät: se voi nimetä gitin suoritettavaksi ohjelmia. Lue se ja tuo se tänne gitillä päätteessä
 The outer walls of a room are 0 to 2000 mm thick	Tilan ulkoseinät ovat 0–2000 mm paksut
+The outline encloses no area	Ääriviiva ei rajaa mitään pinta-alaa
 The outline of region {} on page {} crosses itself	Alueen {} ääriviiva sivulla {} leikkaa itsensä
 The outline of the device box crosses itself	Laitelaatikon ääriviiva leikkaa itseään
 The outline of the region crosses itself	Alueen ääriviiva leikkaa itseään
@@ -3701,6 +3705,7 @@ The settings hide or lower {} findings of the safety check {}	Asetukset piilotta
 The sheath of the shielded cable {} is stripped by {} mm at {}: connect its shield with a clamp where the sheath ends	Suojatun kaapelin {} vaippa on kuorittu {} mm matkalta kohteessa {}: kytke sen suojavaippa puristimella vaipan päättymiskohtaan
 The sheath of {} ends {} mm before {}: its cores need {} mm to bend to their connection points	Kohteen {} vaippa päättyy {} mm ennen kohdetta {}: sen johtimet tarvitsevat {} mm taipumiseen liitäntäpisteisiinsä
 The sheath of {} would end outside of {}: set the place where it ends inside of it	Kohteen {} vaippa päättyisi kohteen {} ulkopuolelle: aseta sen päättymiskohta sisäpuolelle
+The sides of the outline cross or touch each other	Ääriviivan sivut risteävät tai koskettavat toisiaan
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulaatio pysähtyi ajassa {} s askeleeseen {}: piirillä ja PLC-ohjelmalla on liikaa laskettavaa. Odota lyhyempi aika tai anna PLC:lle pidempi kierto
 The single-line diagram and the schematic do not show the same: a device or a connection is only in one of them, or the symbols or function texts of a device differ. Fix: add what is missing in the other diagram, or correct the symbol or text in one of them.	Yksiviivakaavio ja kytkentäkaavio eivät näytä samaa: laite tai kytkentä on vain toisessa niistä, tai laitteen symbolit tai toimintotekstit eroavat. Korjaus: lisää puuttuva toiseen kaavioon tai korjaa symboli tai teksti jommassakummassa.
 The slanted walls of {} rooms: they got corners at right angles	{} tilan vinot seinät: ne saivat suorakulmaiset nurkat
@@ -5135,6 +5140,7 @@ yellow	keltainen
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg kohteessa {} ylittää sen kantavuuden {} kg
 {}: {} leads into no room	{}: {} ei johda mihinkään tilaan
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} jättää enintään {} mm ääriviivasta kulmaan tai ahtaaseen kohtaan, viimeisteltävä käsin
 {}: {} let {} A flow in, above the rated current of the assembly {} A	{}: {} päästää sisään {} A, mikä ylittää kojeiston mitoitusvirran {} A
 {}: {} lets through {} A²s at {} kA, the assembly withstands {} A²s (Icw {} kA for {} s)	{}: {} päästää läpi {} A²s virralla {} kA, kojeisto kestää {} A²s (Icw {} kA ajalla {} s)
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} päästää läpi {} A²s virralla {} kA, kiskojärjestelmä {} kestää {} A²s

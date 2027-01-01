@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Și 
 Altitude of the site in m	Altitudinea amplasamentului în m
 Ambient temperature of the conductors in °C	Temperatura ambiantă a conductoarelor în °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Un obiect fără o valoare proprie preia valoarea celei mai interioare regiuni care îl conține și are una
+An outline is the shape and the size of the cutout	Un contur este forma și dimensiunea decupajului
 An outline needs {} points at least	Un contur necesită cel puțin {} puncte
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancorare de-a lungul axei: free, start:<mm>, center:<mm>, end:<mm> sau stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Unghi în grade, în sens antiorar
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Denumirea firului îna
 Corner points in metres	Puncte de colț în metri
 Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
 Corner radius of a rectangular cutout in mm	Raza de colț a unui decupaj dreptunghiular în mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Colțurile unui decupaj liber în mm față de un punct oarecare, x spre dreapta și y în jos, de ex. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Colțurile conturului în mm, cel puțin 3, de ex. 0,0 100,0 100,80
 Correction of the time estimate	Corecția estimării de timp
 Cost of free air against ducts and routing paths	Costul pozării libere față de canale și căi de pozare
@@ -483,6 +485,7 @@ Give a macro or the name of one the project has	Indicați un macro sau numele un
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either view or definition	Indicați fie view, fie definition
 Give only one of {}	Indicați doar unul dintre {}
+Give the corners of the outline or a drawing, not both	Indicați colțurile conturului sau un desen, nu ambele
 Give the latitude and the longitude together	Indicați latitudinea și longitudinea împreună
 Give the latitude and the longitude: the reference point of the plot has none	Indicați latitudinea și longitudinea: punctul de referință al terenului nu are
 Give the month and the day together	Indicați luna și ziua împreună
@@ -1363,7 +1366,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stabilește dacă un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete (activat implicit)
 Settings levels	Niveluri de setări
 Settings of the project resolved through the program default, company, workstation, user and project levels	Setările proiectului, stabilite prin nivelurile implicit al programului, companie, stație de lucru, utilizator și proiect
-Shape of a cutout: rect, round, slot, hexagon or octagon	Forma unui decupaj: rect, round, slot, hexagon sau octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Forma unui decupaj: rect, round, slot, hexagon sau octagon (una liberă prin outline sau dxf)
 Share of the capacity kept free in percent	Cota din capacitate păstrată liberă, în procente
 Share of the opening that frame and bars take, 0 to less than 1	Ponderea golului pe care o ocupă rama și traversele, de la 0 la mai puțin de 1
 Share of the wire's length from its start, 0 to 1	Fracțiunea din lungimea conductorului de la început, de la 0 la 1
@@ -1512,6 +1515,7 @@ Text height in mm (default 3.5)	Înălțimea textului în mm (implicit 3.5)
 Text in id, name or order number	Text în ID, nume sau număr de comandă
 Text in the key or name	Text în cheie sau nume
 Text in the line or a translation	Text în rând sau într-o traducere
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Textul unui desen DXF al cărui cel mai mare contur închis este decupajul (linii, arce, polilinii și cercuri, în unitatea desenului)
 Text of the file	Textul fișierului
 Text to find; empty: fill	Text de căutat; gol: completare
 Text when everything is released, e.g. AS BUILT	Text când totul este eliberat, de ex. CONFORM EXECUȚIEI
@@ -1797,6 +1801,7 @@ X of the point in mm from the left of the enclosure	X al punctului în mm de la 
 X position in mm	Poziția X în mm
 Y of the point in mm from the top of the enclosure	Y al punctului în mm de la partea de sus a carcasei
 Y position in mm (downwards)	Poziția Y în mm (în jos)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}” nu este un colț: două numere cu virgulă, de ex. 60,40
 along needs the side auto	along necesită partea auto
 any, wires, cables or tubes	any, wires, cables sau tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) sau document (&)

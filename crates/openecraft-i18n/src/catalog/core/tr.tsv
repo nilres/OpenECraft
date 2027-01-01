@@ -134,6 +134,7 @@ An escape route has at least two points	Bir kaçış yolunun en az iki noktası 
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Bir kaçış yolu {} ila {} mm genişliğindedir; daha geniş olan bir panik önleme alanı veya birkaç yoldur
 An observer has to stand in the floor plan of {}	Bir gözlemci {} kat planı içinde durmalıdır
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
+An outline has 3 to {} corners, not {}	Bir dış hattın 3 ile {} arasında köşesi olur, {} değil
 Analog input module	Analog giriş modülü
 Analog output module	Analog çıkış modülü
 Analysis	Analiz
@@ -794,6 +795,7 @@ Foundation earth electrode	Temel topraklaması
 Frame size	Yapı boyutu
 Free	Serbest
 Free air (mm)	Serbest hava (mm)
+Free outline	Serbest dış hat
 Free run	Serbest döşeme
 FreeCAD panel layout (macro, .FCStd)	FreeCAD pano yerleşimi (makro, .FCStd)
 Freestanding on posts	Direkler üzerinde arazi tipi
@@ -2344,6 +2346,7 @@ The drawing has more than one symbol (block OEC_SYMBOL)	Çizimde birden fazla se
 The drawing has more than {} MB	Çizim {} MB'den büyük
 The drawing has more than {} objects	Çizimde {} nesneden fazlası var
 The drawing has more than {} points	Çizimde {} noktadan fazlası var
+The drawing has no closed outline	Çizimde kapalı dış hat yok
 The drawing of page {} cannot be read: {}	{} sayfasının çizimi okunamıyor: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} sayfanın çizimi sayfanın çizim alanından büyük: sığdırma seçeneği onu küçültür
 The drawing refers to the block {}, which it does not define	Çizim, tanımlamadığı {} bloğuna başvuruyor
@@ -2418,6 +2421,7 @@ The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıy
 The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
 The option needs a name	Seçenek için bir ad gerekli
 The outer walls of a room are 0 to 2000 mm thick	Bir odanın dış duvarları 0 ila 2000 mm kalınlığındadır
+The outline encloses no area	Dış hat hiçbir alanı çevrelemiyor
 The outline of region {} on page {} crosses itself	{} bölgesinin (sayfa {}) dış hattı kendini kesiyor
 The outline of the region crosses itself	Bölgenin dış hattı kendini kesiyor
 The outline of the region encloses no area	Bölgenin dış hattı hiçbir alanı çevrelemiyor
@@ -2475,6 +2479,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pano dizilimi ve pompalarıyla oda: panoların tavanlarındaki kablo rakorlarından beslenen pompa motorları, zeminde duran bir pompa ve tank, duvarda küresel vanalar ve bir manometre, ve duvardaki boru güzergâhı boyunca 3D olarak döşenen su devresinin DN25 boruları.
 The scale must be greater than 0	Ölçek 0’dan büyük olmalıdır
 The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
+The sides of the outline cross or touch each other	Dış hattın kenarları kesişiyor veya birbirine değiyor
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simülasyon {} s anında {} adımında durdu: devrenin ve PLC programının hesaplayacağı çok fazla şey var. Daha kısa bekleyin veya PLC'ye daha uzun bir çevrim verin
 The slanted walls of {} rooms: they got corners at right angles	{} odanın eğik duvarları: dik açılı köşeler aldılar
 The subproject needs a name	Alt proje için bir ad gerekli
@@ -3252,6 +3257,7 @@ yellow	sarı
 {}: {} is too large (at most {})	{}: {} çok büyük (en fazla {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} zeminden {} … {} mm yukarıda, izin verilen {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} üzerindeki {1} kg, {3} kg taşıma yükünü aşıyor
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {}, bir köşede veya dar bir yerde dış hattın {} mm kadarını bırakır, elle bitirilmeli
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} cihazı {} A²s enerjiyi {} kA'de geçiriyor, {} bara sistemi {} A²s dayanıyor
 {}: {} lies in a restricted placing area of the {}	{0}: {1}, {2} üzerinde yerleştirme yasak alanında
 {}: {} lx, {}	{}: {} lx, {}

@@ -470,6 +470,13 @@ Größe als *Schlüsselweite*. Die Seite des Montageaufbaus, das Bohrbild, die N
 Programme zeigen die Form; die 3D-Ansicht zeigt nur Breite und Höhe. Die Befehle sind
 `place_cutout` (nach der Mitte) und `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
 
+*Aus einer Zeichnung…* nimmt die größte geschlossene Kontur einer DXF- oder DWG-Zeichnung als
+Form: eine geschlossene Polylinie, einen Kreis oder Linien und Bögen, die sich treffen. Die
+Befehle nehmen sie als `dxf` oder die Ecken als `outline` (`0,0; 60,0; 60,40; 20,40`, y nach
+unten). Die Kontur wird mit dem dicksten Werkzeug gefräst, das ganz an ihr entlangkommt. Wo
+jedes Werkzeug in einer spitzen Ecke oder engen Stelle etwas stehen lässt, sagt der Plan, wie
+viel; ein Ausschnitt, um den kein Werkzeug herumkommt, bleibt Handarbeit.
+
 Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gefräst, mit dem
 dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
 Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius

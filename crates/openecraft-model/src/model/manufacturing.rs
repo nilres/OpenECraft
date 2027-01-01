@@ -299,13 +299,15 @@ pub enum ToolKind {
     PunchRect,
 }
 
-/// A move of a tool along a contour, counter-clockwise seen from the front.
+/// A move of a tool along a contour, which it follows counter-clockwise seen from the front.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ContourMove {
     /// Where it ends (face coordinates).
     pub to: P,
     /// The centre of an arc; none: straight.
     pub centre: Option<P>,
+    /// The arc runs clockwise: round a corner that points into the opening.
+    pub clockwise: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]

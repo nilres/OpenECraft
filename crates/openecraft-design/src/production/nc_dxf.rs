@@ -225,7 +225,7 @@ pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
         if o.round {
             let layer = if drilled(true, o.w) { name(&s.holes, o.w, "") } else { cutout.clone() };
             circle(&mut out, &layer, o.center, o.w / 2.0);
-        } else if o.angle == 0.0 && o.radius == 0.0 && !o.shape.is_regular() {
+        } else if o.angle == 0.0 && o.radius == 0.0 && o.is_rect() {
             let half = p(o.w / 2.0, o.h / 2.0);
             polygon(&mut out, &cutout, &rect(R::from_points(o.center - half, o.center + half)));
         } else if o.radius > 0.0 {

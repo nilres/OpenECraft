@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Та
 Altitude of the site in m	Висота місця встановлення в м
 Ambient temperature of the conductors in °C	Температура навколишнього середовища провідників у °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Об'єкт без власного значення отримує значення найвнутрішнішої області, що його містить і має значення
+An outline is the shape and the size of the cutout	Контур — це форма та розмір вирізу
 An outline needs {} points at least	Контуру потрібно щонайменше {} точок
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Прив’язка вздовж осі: free, start:<mm>, center:<mm>, end:<mm> або stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Кут у градусах, проти годинникової стрілки
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Позначення �
 Corner points in metres	Кутові точки в метрах
 Corner points on the mounting plate in mm	Кутові точки на монтажній панелі в мм
 Corner radius of a rectangular cutout in mm	Радіус кута прямокутного вирізу в мм
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Кути вільного вирізу в мм від будь-якої точки, x праворуч і y вниз, напр. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Кути контуру в мм, щонайменше 3, наприклад 0,0 100,0 100,80
 Correction of the time estimate	Корекція оцінки часу
 Cost of free air against ducts and routing paths	Вартість вільного прокладання порівняно з каналами та трасами прокладання
@@ -483,6 +485,7 @@ Give a macro or the name of one the project has	Укажіть макрос аб
 Give either a page or a building and a level	Вкажіть або сторінку, або будівлю та поверх
 Give either view or definition	Вкажіть або view, або definition
 Give only one of {}	Вкажіть лише одне з {}
+Give the corners of the outline or a drawing, not both	Вкажіть кути контуру або креслення, але не обидва
 Give the latitude and the longitude together	Вкажіть широту та довготу разом
 Give the latitude and the longitude: the reference point of the plot has none	Вкажіть широту та довготу: опорна точка ділянки їх не має
 Give the month and the day together	Вкажіть місяць і день разом
@@ -1363,7 +1366,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Задає, чи отримує кабель, що виходить із шафи й не знаходить вільного вводу, ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні (типово увімкнено)
 Settings levels	Рівні налаштувань
 Settings of the project resolved through the program default, company, workstation, user and project levels	Налаштування проєкту, що визначаються рівнями: типове значення програми, компанія, робоче місце, користувач і проєкт
-Shape of a cutout: rect, round, slot, hexagon or octagon	Форма вирізу: rect, round, slot, hexagon або octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Форма вирізу: rect, round, slot, hexagon або octagon (вільна через outline або dxf)
 Share of the capacity kept free in percent	Частка місткості, що залишається вільною, у відсотках
 Share of the opening that frame and bars take, 0 to less than 1	Частка отвору, яку займають рама та перехрестя, від 0 до менше 1
 Share of the wire's length from its start, 0 to 1	Частка довжини проводу від початку, від 0 до 1
@@ -1512,6 +1515,7 @@ Text height in mm (default 3.5)	Висота тексту в мм (за замо
 Text in id, name or order number	Текст в ідентифікаторі, назві або номері для замовлення
 Text in the key or name	Текст у ключі або назві
 Text in the line or a translation	Текст у рядку або перекладі
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Текст креслення DXF, найбільший замкнений контур якого є вирізом (лінії, дуги, полілінії та кола, в одиницях креслення)
 Text of the file	Текст файлу
 Text to find; empty: fill	Текст для пошуку; порожньо: заповнити
 Text when everything is released, e.g. AS BUILT	Текст, коли все випущено, наприклад ВИКОНАВЧИЙ
@@ -1797,6 +1801,7 @@ X of the point in mm from the left of the enclosure	X точки в мм від 
 X position in mm	Положення X у мм
 Y of the point in mm from the top of the enclosure	Y точки в мм від верхнього краю корпусу
 Y position in mm (downwards)	Положення Y у мм (донизу)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	«{}» не кут: два числа через кому, напр. 60,40
 along needs the side auto	along потребує сторони auto
 any, wires, cables or tubes	any, wires, cables або tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) або document (&)
