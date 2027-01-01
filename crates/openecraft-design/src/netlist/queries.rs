@@ -407,8 +407,24 @@ fn place_host(db: &Db, (): ()) -> Result<PlaceHost, Error> {
 fn page_places(db: &Db, key: u64) -> Result<Vec<Place>, Error> {
     let (page, host) = (page(db, key)?, db.get(&PLACE_HOST, ())?);
     let prj = &host.prj;
+    // A piece stands where its terminal does, which can be on any page.
+    let mut terminals: HashMap<u64, SymbolInst> = HashMap::new();
+    let pieces: HashSet<u64> = page.symbols.iter().filter(|s| s.is_piece()).map(|s| s.function).collect();
+    if !pieces.is_empty() {
+        for &(key, _) in db.input::<(), Pages>("pages", &())?.iter() {
+            for s in crate::netlist::queries::page(db, key)?.symbols.iter().filter(|s| pieces.contains(&s.id)) {
+                terminals.entry(s.id).or_insert_with(|| s.clone());
+            }
+        }
+    }
     let tagged = |s: &SymbolInst| !s.is_placement() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag());
-    Ok(page.symbols.iter().map(|s| if tagged(s) { place_of(prj, &host.pos, host.items.locate(prj, s)) } else { (usize::MAX, None) }).collect())
+    let at = |s: &SymbolInst| place_of(prj, &host.pos, host.items.locate(prj, s));
+    let place = |s: &SymbolInst| match terminals.get(&s.function).filter(|f| s.is_piece() && !f.is_placement() && f.tag == s.tag) {
+        Some(terminal) => at(terminal),
+        None if s.is_piece() || tagged(s) => at(s),
+        None => (usize::MAX, None),
+    };
+    Ok(page.symbols.iter().map(place).collect())
 }
 
 /// The indexes of the pages a net runs over, each as often as it has something there.
@@ -534,7 +550,7 @@ fn page_nets(db: &Db, owner: u64) -> Result<Nets, Error> {
     let mut bridged: HashMap<usize, usize> = HashMap::new();
     for (at, &ni) in owned.iter().enumerate() {
         let net = &open.nets[ni];
-        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)));
+        let far = net.pins.iter().chain(&net.view_pins).any(|p| on_block(symbol(p)) || symbol(p).is_piece());
         let repeated = net.wires.iter().any(|(_, id)| open.wire_net.get(id) != Some(&ni)) || net.pins.iter().any(|p| open.pin_net.get(&(symbol(p).id, p.pin)) != Some(&ni));
         if far || repeated || net.wires.iter().any(|(pi, _)| pages[pi].values.cable_per_connection()) {
             return Ok(Nets { whole: true, ..Nets::default() });

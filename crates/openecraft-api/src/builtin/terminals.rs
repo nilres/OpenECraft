@@ -168,12 +168,18 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let strip = &strip_tag(prj, a);
     existing(prj, strip)?;
     let an = Analysis::build(prj);
+    // Where else a distributed terminal is drawn (F08.9).
+    let drawn = prj.pieces();
+    let pieces = |r: &strips::Row| -> Vec<Value> {
+        let places = r.terminal.as_ref().and_then(|t| drawn.get(&t.id)).into_iter().flatten();
+        places.map(|&(page, sym)| json!({ "id": prj.pages[page].symbols[sym].id, "page": prj.pages[page].name })).collect()
+    };
     let terminals: Vec<Value> = strips::rows(prj, strip, &an.netlist, &an.open)
         .into_iter()
         .map(|r| {
             json!({
                 "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "external": r.external,
-                "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text
+                "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text, "pieces": pieces(&r)
             })
         })
         .collect();

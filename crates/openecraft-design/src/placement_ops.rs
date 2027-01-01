@@ -59,14 +59,18 @@ fn pages_of(prj: &Project, function: u64) -> Vec<usize> {
 
 /// Draws the function of the symbol `id` once more, as `sym` at `pos` of page `page`. A function drawn only in
 /// single-line gets the multi-line symbol it lacks this way: the new symbol is the function then, the old one its placement.
+/// A terminal drawn once more in multi-line is a piece of it ([`SymbolInst::is_piece`]), wired where it stands.
 pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8, mirror: bool) -> Result<Placed, String> {
     let (_, s, _) = drawn(prj, id)?;
     let tag = s.tag.clone();
     let function = prj.function_id(id)?;
     let def = prj.symbol(sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", sym))?;
+    let (at, f, old) = drawn(prj, function)?;
+    if f.func(&old) == Func::Terminal && def.func == Func::Terminal && prj.analysed(&prj.pages[page]) {
+        return place_piece(prj, function, page, &def, pos, rot, mirror);
+    }
     let ty = representation::check_place(prj, function, page, sym, 0)?;
     released(prj, [page])?;
-    let (at, f, old) = drawn(prj, function)?;
     // The evaluation knows the function by its multi-line symbol.
     let placement = can_be_placement(prj, page, sym);
     let takes_over = f.func(&old) == Func::Overview && can_be_placement(prj, at, &f.sym) && !placement && def.func.has_tag() && ty.main_allowed && prj.analysed(&prj.pages[page]);
@@ -111,6 +115,26 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     }
     let wires_cut = routing::insert_into_wires(prj, page, &BTreeSet::from([new_id]));
     Ok(Placed { id: new_id, moved_from: takes_over.then_some(function), wires_cut })
+}
+
+/// Draws a further piece of the terminal `function` as the symbol `def`, which has as many connection points as the terminal's.
+fn place_piece(prj: &mut Project, function: u64, page: usize, def: &SymbolDef, pos: P, rot: u8, mirror: bool) -> Result<Placed, String> {
+    released(prj, [page])?;
+    let (at, f, old) = drawn(prj, function)?;
+    if !prj.analysed(&prj.pages[at]) {
+        return Err(tr_fmt!("{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page", f.tag, prj.pages[at].name));
+    }
+    if def.pins.len() != old.pins.len() {
+        return Err(tr_fmt!("{}: symbol {} has not as many connection points as the terminal", f.tag, def.key));
+    }
+    let mut new = SymbolInst { sym: def.key.to_string(), pos, rot, mirror, pins: f.pins.clone(), function, piece: true, ..SymbolInst::default() };
+    new.set_tag(f.tag.clone());
+    new.id = prj.new_id();
+    properties::apply_default_scheme(prj, &mut new);
+    let id = new.id;
+    prj.pages[page].symbols.push(new);
+    let wires_cut = routing::insert_into_wires(prj, page, &BTreeSet::from([id]));
+    Ok(Placed { id, moved_from: None, wires_cut })
 }
 
 /// Places the function of the symbol `id`, the main one of its device, in the enclosure `enclosure` of the panel layout, the

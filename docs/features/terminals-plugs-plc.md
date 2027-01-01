@@ -109,6 +109,8 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Terminals drawn in pieces** (right-click menu of a terminal, *Place in another representation*, then a click on a schematic page; `place_function`): the new symbol is a piece of the same terminal. It is wired where it stands and is joined to the potential of the terminal, so a potential is at hand on every page without interruption points. The strip, the reports and the bill of materials have one terminal, with the devices connected at all its pieces; the designation is that of the terminal, and each piece can show other connection point designations. The cross references lead from the terminal to its pieces and back. When the terminal is deleted, a piece takes its place. `get_strip` lists the `pieces` of each terminal.
+
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the
 connections are numbered, the wires on both sides of a terminal get one number, that of the

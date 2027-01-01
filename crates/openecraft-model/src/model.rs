@@ -211,6 +211,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// when nothing was moved, which 0.1.8 would drop on a save.
 /// A project can have workflow bundles and the comparison and import scheme it uses ([`workflow_bundle::SchemeBundles`],
 /// roadmap 2.53), left out where there are none, which 0.1.8 would drop on a save.
+/// A terminal can be drawn in pieces ([`SymbolInst::piece`], roadmap F08.9), whose wires the builds before would take
+/// for open.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -2551,6 +2553,10 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A further placement of a terminal that shows some of its connection points at another place, wired there
+    /// (roadmap F08.9, [`SymbolInst::is_piece`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub piece: bool,
     /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2834,6 +2840,7 @@ impl Default for SymbolInst {
             level: None,
             sort_key: String::new(),
             block: 0,
+            piece: false,
             template: 0,
             shield: 0,
             props: Vec::new(),
@@ -5598,6 +5605,8 @@ impl Project {
     /// designation alone for one on the block of a terminal with another designation
     /// (`1`, `1+`, `1-`), which it names alone.
     pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let s = if s.is_piece() { self.function_of(s) } else { s };
         let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
         terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }

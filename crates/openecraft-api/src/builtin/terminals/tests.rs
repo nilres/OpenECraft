@@ -518,3 +518,20 @@ fn a_part_that_is_no_terminal_is_refused_for_a_terminal() {
     }
     assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
 }
+
+/// Roadmap F08.9: a terminal drawn once more on a schematic page is a piece of it; the strip has one terminal.
+#[test]
+fn a_terminal_drawn_once_more_is_a_piece_of_it() {
+    use crate::builtin::step_testing::step;
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
+    let list = strips::terminals(&prj, "-X1");
+    let page = &prj.pages[list[0].page];
+    let args = json!({ "id": list[0].id, "page": page.name, "symbol": page.symbols[list[0].sym].sym, "x": 20, "y": 20 });
+    let after = step(&p, &prj, "place_function", args, true, &[page.id]);
+    assert_eq!(strips::terminals(&after, "-X1").len(), list.len());
+    let mut s = demo_session();
+    *s.project_mut().unwrap() = after;
+    let out = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap();
+    let count = |i: usize| out["terminals"][i]["pieces"].as_array().unwrap().len();
+    assert_eq!((count(0), count(1)), (1, 0));
+}

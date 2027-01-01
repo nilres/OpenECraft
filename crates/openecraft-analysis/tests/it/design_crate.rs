@@ -53,4 +53,5 @@ pub(crate) mod routing3d_room;
 pub(crate) mod shortcircuit;
 pub(crate) mod sizing;
 pub(crate) mod strips;
+mod terminal_pieces;
 pub(crate) mod wirenum;

@@ -119,6 +119,8 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+**Bornes dessinées en parties** (menu contextuel d'une borne, *Placer dans une autre représentation*, puis un clic sur une page de schéma ; `place_function`) : le nouveau symbole est une partie de la même borne. Il est câblé là où il se trouve et relié au potentiel de la borne ; un potentiel est ainsi disponible sur chaque page sans points d'interruption. Le bornier, les rapports et la nomenclature ont une seule borne, avec les appareils raccordés à toutes ses parties ; la désignation est celle de la borne, et chaque partie peut montrer d'autres repères de raccordement. Les références croisées mènent de la borne à ses parties et inversement. Si la borne est supprimée, une partie prend sa place. `get_strip` donne les parties (`pieces`) de chaque borne.
+
 **Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
 les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la
 numérotation des liaisons, les fils des deux côtés d'une borne reçoivent un seul numéro,

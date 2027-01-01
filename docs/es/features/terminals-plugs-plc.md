@@ -118,6 +118,8 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Bornes dibujados en partes** (menú contextual de un borne, *Colocar en otra representación*, luego un clic en una página de esquema; `place_function`): el nuevo símbolo es una parte del mismo borne. Se cablea donde está y queda unido al potencial del borne; así un potencial está disponible en cada página sin puntos de interrupción. La regleta, los informes y la lista de materiales tienen un solo borne, con los equipos conectados en todas sus partes; la designación es la del borne, y cada parte puede mostrar otras designaciones de conexión. Las referencias cruzadas llevan del borne a sus partes y de vuelta. Si se borra el borne, una parte ocupa su lugar. `get_strip` nombra las partes (`pieces`) de cada borne.
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de

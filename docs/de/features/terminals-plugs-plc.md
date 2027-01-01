@@ -120,6 +120,8 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
+**Verteilt gezeichnete Klemmen** (Kontextmenü einer Klemme, *In anderer Darstellungsart platzieren*, dann ein Klick auf eine Schaltplanseite; `place_function`): Das neue Symbol ist ein Teil derselben Klemme. Es wird dort verdrahtet, wo es steht, und ist mit dem Potential der Klemme verbunden; so steht ein Potential auf jeder Seite ohne Unterbrechungspunkte bereit. Leiste, Auswertungen und Stückliste haben eine Klemme mit den Betriebsmitteln an allen ihren Teilen; die Bezeichnung ist die der Klemme, und jeder Teil kann andere Anschlussbezeichnungen zeigen. Die Querverweise führen von der Klemme zu ihren Teilen und zurück. Wird die Klemme gelöscht, tritt ein Teil an ihre Stelle. `get_strip` nennt die Teile (`pieces`) jeder Klemme.
+
 **Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
 die Klemmen der Leiste sind Durchgangsklemmen für die Leitungsnummern. Beim Nummerieren der
 Verbindungen erhalten die Leitungen auf beiden Seiten einer Klemme eine Nummer, die der
