@@ -116,7 +116,7 @@ impl Document {
 /// A chapter of a document; the first page of each holds what stands before its first chapter.
 pub struct Page {
     /// Index in [`DOCUMENTS`].
-    pub document: usize,
+    pub doc: usize,
     /// The first page of its document, which has the name of the document.
     pub first: bool,
     pub title: String,
@@ -140,8 +140,8 @@ fn anchor(heading: &str) -> String {
     heading.trim().to_lowercase().chars().filter(|c| c.is_alphanumeric() || matches!(c, ' ' | '-' | '_')).map(|c| if c == ' ' { '-' } else { c }).collect()
 }
 
-fn split(document: usize, text: &'static str) -> Vec<Page> {
-    let page = |title: String, anchor: String, first: bool| Page { document, first, headings: title.to_lowercase(), title, lines: Vec::new(), anchor, text: String::new() };
+fn split(doc: usize, text: &'static str) -> Vec<Page> {
+    let page = |title: String, anchor: String, first: bool| Page { doc, first, headings: title.to_lowercase(), title, lines: Vec::new(), anchor, text: String::new() };
     let mut out = vec![page(String::new(), String::new(), true)];
     let mut anchors: HashMap<String, usize> = HashMap::new();
     let mut code = false;
@@ -179,12 +179,12 @@ fn split(document: usize, text: &'static str) -> Vec<Page> {
 
 impl Page {
     pub fn kind(&self) -> Kind {
-        DOCUMENTS[self.document].kind
+        DOCUMENTS[self.doc].kind
     }
 
     /// The name of its document.
     pub fn document_title(&self) -> &'static str {
-        pages().iter().find(|p| p.document == self.document).map_or("", |p| &p.title)
+        pages().iter().find(|p| p.doc == self.doc).map_or("", |p| &p.title)
     }
 
     /// Its address on the website, in the language it is shown in.
@@ -192,7 +192,7 @@ impl Page {
         let lang = language();
         let file = if lang == Lang::En { String::new() } else { openecraft_i18n::page::file_name(lang) };
         let anchor = if self.first { String::new() } else { format!("#{}", self.anchor) };
-        format!("{SITE}docs/{}/{file}{anchor}", DOCUMENTS[self.document].folder())
+        format!("{SITE}docs/{}/{file}{anchor}", DOCUMENTS[self.doc].folder())
     }
 
     /// The terms of the glossary the page uses.

@@ -82,7 +82,7 @@ impl HelpUi {
 /// The chapters of the tutorial, the first document of the manual; the first is its introduction.
 pub fn chapters() -> &'static [manual::Page] {
     let pages = manual::pages();
-    &pages[..pages.iter().position(|p| p.document != 0).unwrap_or(pages.len())]
+    &pages[..pages.iter().position(|p| p.doc != 0).unwrap_or(pages.len())]
 }
 
 /// The tutorial chapter of a pane (by the number in its heading).
@@ -394,7 +394,7 @@ fn manual_tree(st: &mut HelpUi, ui: &mut egui::Ui) {
     let pages = manual::pages();
     let mut open = None;
     for (d, document) in manual::DOCUMENTS.iter().enumerate().skip(1).filter(|(_, d)| st.kind.is_none_or(|k| k == d.kind)) {
-        let own: Vec<usize> = (0..pages.len()).filter(|&i| pages[i].document == d).collect();
+        let own: Vec<usize> = (0..pages.len()).filter(|&i| pages[i].doc == d).collect();
         let Some(&first) = own.first() else { continue };
         egui::CollapsingHeader::new(&pages[first].title).id_salt(("help_document", document.file)).show(ui, |ui| {
             for &i in &own {

@@ -15,7 +15,7 @@ fn the_manual_has_the_documents_of_the_website_in_their_order() {
 
 #[test]
 fn every_page_has_a_title_and_a_page_has_the_same_index_in_every_language() {
-    let shape = || pages().iter().map(|p| (p.document, p.first)).collect::<Vec<_>>();
+    let shape = || pages().iter().map(|p| (p.doc, p.first)).collect::<Vec<_>>();
     let english = with_lang(Lang::En, shape);
     assert!(english.len() > DOCUMENTS.len() * 3);
     for lang in Lang::REQUIRED {
@@ -40,8 +40,11 @@ fn a_heading_in_a_code_block_is_no_page_and_a_second_one_gets_a_number() {
 fn a_page_is_found_by_an_outdated_term() {
     with_lang(Lang::En, || {
         let hits = search("off-page connector", None);
-        assert!(!hits.is_empty() && hits.iter().all(|h| h.term.is_some_and(|t| t.name == "Interruption point")));
-        assert!(hits[0].excerpt.to_lowercase().contains("interruption point"), "{}", hits[0].excerpt);
+        // Only the page on the Help pane has the words themselves, as its example.
+        let (direct, other): (Vec<&Hit>, Vec<&Hit>) = hits.iter().partition(|h| h.term.is_none());
+        assert!(direct.iter().all(|h| DOCUMENTS[pages()[h.page].doc].file == "docs/user-interface.md"));
+        assert!(!other.is_empty() && other.iter().all(|h| h.term.is_some_and(|t| t.name == "Interruption point")));
+        assert!(other[0].excerpt.to_lowercase().contains("interruption point"), "{}", other[0].excerpt);
         // The pages with the words themselves come first.
         let hits = search("jumper", None);
         let other = hits.iter().position(|h| h.term.is_some()).unwrap_or(hits.len());
