@@ -2573,8 +2573,8 @@ Remove the folder from the database	Вилучити папку з бази да
 Remove the language (its translations stay in the dictionary)	Вилучити мову (її переклади залишаються в словнику)
 Remove the macro box (its items stay)	Вилучити рамку макросу (її елементи залишаються)
 Remove the mounting plane with everything mounted on it	Вилучити монтажну площину з усім, що на ній змонтовано
-Remove the tool	Вилучити інструмент
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Вилучити вимкнену опцію {}? Об’єктів: {}, з них сторінок: {}.
+Remove the tool	Вилучити інструмент
 Remove the value	Вилучити значення
 Remove the {} messages no longer reported	Вилучити повідомлення, про які більше не повідомляється ({})
 Remove unused	Вилучити невикористані

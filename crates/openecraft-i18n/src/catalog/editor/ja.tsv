@@ -2497,8 +2497,8 @@ Remove the folder from the database	フォルダーをデータベースから�
 Remove the language (its translations stay in the dictionary)	言語を削除 (その翻訳は辞書に残ります)
 Remove the macro box (its items stay)	マクロボックスを削除 (アイテムは残ります)
 Remove the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除
-Remove the tool	工具を削除
 Remove the switched-off option {}? It has {} objects, {} of them pages.	無効なオプション {} を削除しますか? オブジェクト {} 個 (うちページ {} 個) が含まれています。
+Remove the tool	工具を削除
 Remove the value	値を削除
 Remove the {} messages no longer reported	報告されなくなった {} 件のメッセージを削除
 Remove unused	未使用のものを削除

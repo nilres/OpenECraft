@@ -2574,8 +2574,8 @@ Remove the folder from the database	Ta bort mappen från databasen
 Remove the language (its translations stay in the dictionary)	Ta bort språket (dess översättningar finns kvar i ordlistan)
 Remove the macro box (its items stay)	Ta bort makrorutan (dess objekt behålls)
 Remove the mounting plane with everything mounted on it	Ta bort monteringsplanet med allt som är monterat på det
-Remove the tool	Ta bort verktyget
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Ta bort det avstängda alternativet {}? Det har {} objekt, varav {} sidor.
+Remove the tool	Ta bort verktyget
 Remove the value	Ta bort värdet
 Remove the {} messages no longer reported	Ta bort de {} meddelanden som inte längre rapporteras
 Remove unused	Ta bort oanvända

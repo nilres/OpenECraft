@@ -2494,8 +2494,8 @@ Remove the folder from the database	데이터베이스에서 폴더 제거
 Remove the language (its translations stay in the dictionary)	언어 제거(번역은 사전에 남음)
 Remove the macro box (its items stay)	매크로 박스 제거(항목은 유지됨)
 Remove the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거
-Remove the tool	공구 제거
 Remove the switched-off option {}? It has {} objects, {} of them pages.	비활성 옵션 {}을(를) 제거할까요? 개체 {}개가 있으며 그중 페이지는 {}개입니다.
+Remove the tool	공구 제거
 Remove the value	값 제거
 Remove the {} messages no longer reported	더 이상 보고되지 않는 메시지 {}개 제거
 Remove unused	사용하지 않는 항목 제거

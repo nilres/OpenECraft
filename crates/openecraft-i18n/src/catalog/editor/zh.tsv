@@ -2492,8 +2492,8 @@ Remove the folder from the database	从数据库中删除该文件夹
 Remove the language (its translations stay in the dictionary)	移除该语言（其翻译保留在词典中）
 Remove the macro box (its items stay)	删除宏边框（其元素保留）
 Remove the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
-Remove the tool	移除刀具
 Remove the switched-off option {}? It has {} objects, {} of them pages.	移除未激活的选项 {}？它有 {} 个对象，其中 {} 个是页。
+Remove the tool	移除刀具
 Remove the value	删除值
 Remove the {} messages no longer reported	删除 {} 条不再报告的消息
 Remove unused	移除未使用的

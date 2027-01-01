@@ -2578,8 +2578,8 @@ Remove the folder from the database	A mappa eltávolítása az adatbázisból
 Remove the language (its translations stay in the dictionary)	A nyelv eltávolítása (a fordításai a szótárban maradnak)
 Remove the macro box (its items stay)	A makródoboz eltávolítása (az elemei megmaradnak)
 Remove the mounting plane with everything mounted on it	A szerelősík eltávolítása mindennel, ami rá van szerelve
-Remove the tool	Szerszám eltávolítása
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Eltávolítja a kikapcsolt {} opciót? {} objektuma van, ebből {} oldal.
+Remove the tool	Szerszám eltávolítása
 Remove the value	Érték eltávolítása
 Remove the {} messages no longer reported	A {} már nem jelentett üzenet eltávolítása
 Remove unused	Nem használtak eltávolítása

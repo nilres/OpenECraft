@@ -2574,8 +2574,8 @@ Remove the folder from the database	Odebrat složku z databáze
 Remove the language (its translations stay in the dictionary)	Odebrat jazyk (jeho překlady zůstanou ve slovníku)
 Remove the macro box (its items stay)	Odebrat rámeček makra (jeho prvky zůstanou)
 Remove the mounting plane with everything mounted on it	Odebrat montážní rovinu se vším, co je na ní namontováno
-Remove the tool	Odebrat nástroj
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Odebrat vypnutou volbu {}? Počet objektů: {}, z toho stránek: {}.
+Remove the tool	Odebrat nástroj
 Remove the value	Odebrat hodnotu
 Remove the {} messages no longer reported	Odebrat {} hlášení, která se již nehlásí
 Remove unused	Odebrat nepoužívané

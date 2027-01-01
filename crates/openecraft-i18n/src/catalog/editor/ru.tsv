@@ -2573,8 +2573,8 @@ Remove the folder from the database	Удалить папку из базы да
 Remove the language (its translations stay in the dictionary)	Удалить язык (его переводы остаются в словаре)
 Remove the macro box (its items stay)	Удалить рамку макроса (её элементы остаются)
 Remove the mounting plane with everything mounted on it	Удалить монтажную плоскость со всем, что на ней смонтировано
-Remove the tool	Удалить инструмент
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Удалить отключённую опцию {}? Объектов: {}, из них листов: {}.
+Remove the tool	Удалить инструмент
 Remove the value	Удалить значение
 Remove the {} messages no longer reported	Удалить сообщения, которые больше не выдаются ({})
 Remove unused	Удалить неиспользуемые

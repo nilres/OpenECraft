@@ -2575,8 +2575,8 @@ Remove the folder from the database	Usuń folder z bazy danych
 Remove the language (its translations stay in the dictionary)	Usuń język (jego tłumaczenia pozostają w słowniku)
 Remove the macro box (its items stay)	Usuń ramkę makra (jej elementy pozostają)
 Remove the mounting plane with everything mounted on it	Usuń płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
-Remove the tool	Usuń narzędzie
 Remove the switched-off option {}? It has {} objects, {} of them pages.	Usunąć wyłączoną opcję {}? Obiekty: {}, w tym strony: {}.
+Remove the tool	Usuń narzędzie
 Remove the value	Usuń wartość
 Remove the {} messages no longer reported	Usuń komunikaty, które nie są już zgłaszane ({})
 Remove unused	Usuń nieużywane
