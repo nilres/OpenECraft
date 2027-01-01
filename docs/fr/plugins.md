@@ -614,7 +614,12 @@ autre nom et `"file": false` pour un texte qui en porte seulement le nom. Un hô
 antérieur ignore `file`.
 
 Un nombre hors de la plage d'un flottant de 32 bits (environ ±3.4e38) est refusé, à toute profondeur
-d'un paramètre : la plupart des champs d'un projet ne pourraient pas le contenir.
+d'un paramètre : la plupart des champs d'un projet ne pourraient pas le contenir. De même, à toute
+profondeur aussi, un nombre absurde sous un nom qui dit ce qu'il mesure : plus de 1 000 000 pour
+`count`, `columns` et `rows`, plus de 1 000 000 000 pour `start` et `step`, au-delà de ±10 000 000
+pour les tailles et les distances (`width`, `length`, `distance`, …) et au-delà de ±10 000 000 000
+pour les positions (`x`, `y`, `z`, `points`, …). Un paramètre numérique qui déclare un `maximum`
+n'a que celui-là.
 
 Un modèle d'appareil de `device_models` est fait de données : les `symbols` (clés) qu'il
 représente, le `kind` de la fonction comme dans les articles (`Coil`, `Signal`, `No`, …),
@@ -1213,7 +1218,7 @@ l'élément placé, et les listent dans `macro_items` ; un appareil placé de no
 sur la même face avec ce qui est monté dessus.
 
 `list_part_functions` donne les fonctions d'un article du projet : `function` (son numéro), `kind`, `pins`,
-`description`, `symbol` et `default`. `set_part_function` définit le `symbol` avec lequel la `function` est placée (la
+`description`, `symbol`, `default` et `sizes` (des orifices d'un article fluidique ; `set_part_function` les définit aussi). `set_part_function` définit le `symbol` avec lequel la `function` est placée (la
 clé d'un symbole intégré, d'un symbole du projet ou d'une variante de symbole de l'article, avec autant de points de
 connexion ; vide pour le symbole intégré de son type) et avec `default` la fonction que `place_part` place ; la réponse
 est la liste. `open_templates` montre le `symbol` d'un modèle qui en nomme un, et `place_open_template` le place.

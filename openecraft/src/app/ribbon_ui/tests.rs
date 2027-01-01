@@ -72,3 +72,70 @@ fn ribbon_buttons_that_do_not_fit_fold_into_a_menu() {
     }
     assert_eq!(buttons(&ribbon_texts(&mut app, &ctx, 4000.0)), 36, "they come back with the room");
 }
+
+/// A frame of the ribbon with `events` as the window draws it, and its texts with their places.
+fn ribbon_frame(app: &mut App, ctx: &egui::Context, width: f32, events: Vec<egui::Event>) -> Vec<(String, egui::Pos2)> {
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, 900.0))), events, ..Default::default() };
+    let out = ctx.run_ui(input, |ui| {
+        app.key_tips(ui.ctx());
+        egui::Panel::top("ribbon_test").show(ui, |ui| app.ribbon_bar(ui));
+    });
+    let text = |s: &egui::epaint::ClippedShape| if let egui::Shape::Text(t) = &s.shape { Some((t.galley.text().to_string(), t.visual_bounding_rect().center())) } else { None };
+    let texts = out.shapes.iter().filter_map(text).collect();
+    out.drop_without_applying_deltas();
+    texts
+}
+
+/// Clicks `text`, the last one drawn: the press and the release in frames of their own.
+#[track_caller]
+fn click(app: &mut App, ctx: &egui::Context, width: f32, text: &str) {
+    for _ in 0..3 {
+        ribbon_frame(app, ctx, width, Vec::new());
+    }
+    let texts = ribbon_frame(app, ctx, width, Vec::new());
+    let pos = texts.iter().rev().find(|(t, _)| t == text).unwrap_or_else(|| panic!("{text} is not drawn: {texts:?}")).1;
+    press(app, ctx, width, pos);
+}
+
+fn press(app: &mut App, ctx: &egui::Context, width: f32, pos: egui::Pos2) {
+    let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    for events in [vec![egui::Event::PointerMoved(pos)], vec![button(true)], vec![button(false)], Vec::new(), Vec::new()] {
+        ribbon_frame(app, ctx, width, events);
+    }
+}
+
+#[test]
+fn the_commands_of_a_minimized_ribbon_can_be_clicked() {
+    // Issue #2783: the press hid the ribbon before the release reached the button.
+    let (mut app, ctx) = app(Vec::new());
+    app.ribbon.tab = TabId::Insert;
+    app.shell.ribbon_minimized = true;
+    click(&mut app, &ctx, 3000.0, tr("Home"));
+    assert_eq!(app.ribbon.tips, Some(Tips::Commands(TabId::Home)));
+    click(&mut app, &ctx, 3000.0, tr("Find a command…"));
+    assert!(app.search.is_open(), "the command ran");
+    assert_eq!(app.ribbon.tips, None, "the ribbon goes after the command");
+    // A press beside it hides it.
+    click(&mut app, &ctx, 3000.0, tr("Home"));
+    press(&mut app, &ctx, 3000.0, egui::pos2(1500.0, 700.0));
+    assert_eq!(app.ribbon.tips, None);
+}
+
+#[test]
+fn the_menus_of_a_minimized_ribbon_open_and_stay() {
+    let (mut app, ctx) = app(Vec::new());
+    app.workspace = Workspace::Panel;
+    app.ribbon.tab = TabId::Home;
+    app.shell.ribbon_minimized = true;
+    let width = 900.0;
+    click(&mut app, &ctx, width, tr(ribbon::tab(TabId::LayoutSpace).title));
+    click(&mut app, &ctx, width, tr("View"));
+    assert!(egui::Popup::is_any_open(&ctx), "the folded group shows its menu");
+    assert_eq!(app.ribbon.tips, Some(Tips::Commands(TabId::LayoutSpace)));
+    // A command of the menu runs, and the ribbon goes with the menu.
+    let on = app.cmd_checked(Cmd::Layout3d);
+    click(&mut app, &ctx, width, tr(commands::def(Cmd::Layout3d).title));
+    assert_ne!(app.cmd_checked(Cmd::Layout3d), on, "the command ran");
+    ribbon_frame(&mut app, &ctx, width, Vec::new());
+    assert!(!egui::Popup::is_any_open(&ctx) && app.ribbon.tips.is_none());
+}

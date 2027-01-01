@@ -613,7 +613,12 @@ er sich nach dem Namen des Parameters (`path`, `output`, `folder`, `target`, `ba
 und `"file": false` für einen Text, der nur so heißt. Ein Host davor ignoriert `file`.
 
 Eine Zahl außerhalb des Bereichs einer 32-Bit-Gleitkommazahl (etwa ±3.4e38) wird in jeder Tiefe
-eines Parameters abgelehnt: Die meisten Felder eines Projekts könnten sie nicht aufnehmen.
+eines Parameters abgelehnt: Die meisten Felder eines Projekts könnten sie nicht aufnehmen. Ebenso,
+auch in jeder Tiefe, eine unsinnig große Zahl unter einem Namen, der sagt, was sie misst: über
+1.000.000 bei `count`, `columns` und `rows`, über 1.000.000.000 bei `start` und `step`, jenseits von
+±10.000.000 bei Größen und Abständen (`width`, `length`, `distance`, …) und jenseits von
+±10.000.000.000 bei Positionen (`x`, `y`, `z`, `points`, …). Für einen Zahlenparameter, der ein
+`maximum` angibt, gilt nur dieses.
 
 Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
 die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),
@@ -1210,7 +1215,7 @@ platzierten Element, und geben sie als `macro_items` aus; ein erneut platziertes
 verschoben, auf derselben Fläche mit dem, was darauf montiert ist.
 
 `list_part_functions` gibt die Funktionen eines Artikels des Projekts aus: `function` (ihre Nummer), `kind`, `pins`,
-`description`, `symbol` und `default`. `set_part_function` setzt das `symbol`, mit dem die `function` platziert wird
+`description`, `symbol`, `default` und `sizes` (der Anschlüsse eines Fluidartikels; auch sie setzt `set_part_function`). `set_part_function` setzt das `symbol`, mit dem die `function` platziert wird
 (der Schlüssel eines eingebauten Symbols, eines des Projekts oder einer Symbolvariante des Artikels, mit so vielen
 Anschlüssen; leer für das eingebaute ihrer Art), und mit `default` die Funktion, die `place_part` platziert; die Antwort
 ist die Liste. `open_templates` zeigt das `symbol` einer Vorlage, die eines nennt, und `place_open_template` platziert es.

@@ -884,9 +884,12 @@ Hose {} – {} without length	ホース {} – {} に長さがありません
 Hose {} – {}: length {} m shorter than the routed {} m	ホース {} – {}: 長さ {} m が配線ルートの {} m より短くなっています
 Hose {}: different media on its wires ({})	ホース {}: 電線ごとに媒体が異なります ({})
 Hose {}: different nominal sizes on its wires ({})	ホース {}: 電線ごとに呼び径が異なります ({})
+Hose {}: fitting {} ({}) does not fit its size {}	ホース {}: 継手 {} ({}) はホースのサイズ {} に合いません
+Hose {}: fitting {} ({}) does not fit port {} ({})	ホース {}: 継手 {} ({}) はポート {} ({}) に合いません
 Hose {}: length {} m shorter than its 3D route of {} m	ホース {}: 長さ {} m が 3D ルートの {} m より短くなっています
 Hose {}: pressure line {} connected to return / exhaust {}	ホース {}: 圧力ライン {} が戻り / 排気 {} に接続されています
 Hose {}: rated for {} bar, operating pressure {} bar	ホース {}: 定格 {} bar ですが、使用圧力は {} bar です
+Hose {}: size {} does not fit port {} ({})	ホース {}: サイズ {} はポート {} ({}) に合いません
 Hoses	ホース
 Hour	時間
 Hour meter	稼働時間計
@@ -3034,7 +3037,10 @@ yellow	黄
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 主機能の配置はこれだけです。set_main_function で主機能を別の機能に移すか、delete_device でデバイスを削除してください
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：電圧降下を {} A で確認しました。これは {} と上流の保護機器の定格電流による最大電流です
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 電源から {1} までの電圧降下は確認されていません: 最大電流では {2} % で、{3} % を超えています
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}: 電源から {3} までの電圧降下 {1} V ({2} %) が NFPA 70 の合計の推奨値 {4} % を超えています (推奨であり要求ではありません): このケーブルで {5} %、{7} で {6} %
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}: 電源から {3} までの電圧降下 {1} V ({2} %) が {4} % を超えています: このケーブルで {5} %、{7} で {6} %
 {}: wire colour {} differs from the potential definition ({})	{}: 電線色 {} が電位定義 ({}) と異なります
 {}: wire without core designation	{}: 心線名称のない電線
 {}: {} ({})	{}: {} ({})
@@ -3059,6 +3065,7 @@ yellow	黄
 {}: {} is not a number	{}: {} は数値ではありません
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} は壁取付用ではありません。レールに取り付けてください
 {}: {} is not one of its choices	{}: {} は選択肢にありません
+{}: {} is too large (at most {})	{}: {} は大きすぎます (最大 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} は床面から {} … {} mm です (許容 {} … {} mm)
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} 上の {1} kg は耐荷重 {3} kg を超えています
 {}: {} lies in a restricted placing area of the {}	{0}: {1} は {2} 上の配置禁止領域にあります

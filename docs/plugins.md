@@ -607,7 +607,11 @@ parameter (`path`, `output`, `folder`, `target`, `base`, `template`, …), so de
 only called like one. A host before it ignores `file`.
 
 A number beyond the range of a 32-bit float (about ±3.4e38) is refused, at any depth of a
-parameter: most fields of a project could not hold it.
+parameter: most fields of a project could not hold it. So is an absurd number under a name that
+tells what it measures, at any depth too: over 1,000,000 for `count`, `columns` and `rows`, over
+1,000,000,000 for `start` and `step`, beyond ±10,000,000 for sizes and distances (`width`,
+`length`, `distance`, …) and beyond ±10,000,000,000 for places (`x`, `y`, `z`, `points`, …). A
+number parameter that declares a `maximum` has only that one.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,
@@ -1151,7 +1155,7 @@ macro, in one group with the item placed, and list them in `macro_items`; a devi
 moves, on the same face with what is mounted on it.
 
 `list_part_functions` gives the functions of a part of the project: `function` (its number), `kind`, `pins`,
-`description`, `symbol` and `default`. `set_part_function` sets the `symbol` the `function` is placed with (the key of a
+`description`, `symbol`, `default` and `sizes` (of the ports of a fluid part; `set_part_function` sets them too). `set_part_function` sets the `symbol` the `function` is placed with (the key of a
 built-in symbol, of one of the project or of a symbol variant of the part, with as many connection points; empty for
 the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
 `open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.

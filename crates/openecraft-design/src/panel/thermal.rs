@@ -17,8 +17,10 @@ use crate::geom::{p, P, R};
 use crate::model::Project;
 use crate::parts::Part;
 
-/// Cell size of the heat map, mm.
+/// Cell size of the heat map, mm (coarser on a plate of more than [`MAX_CELLS`]).
 pub const CELL: f32 = 10.0;
+/// The most cells of a heat map: 400 m² of plate at the size of [`CELL`].
+const MAX_CELLS: f32 = 4e6;
 /// Heat transfer coefficient of the device surfaces (natural convection), W/(m²·K).
 const SURFACE_H: f32 = 7.0;
 /// Share of the surface temperature rise the air next to a device takes.
@@ -172,11 +174,17 @@ pub fn heat_map(prj: &Project, e: &Enclosure) -> HeatMap {
             Some(Source { id: i.id, loss, rect, rise: plume_rise(i, loss) * forced, ceiling: ceiling(e, &rect) })
         })
         .collect();
-    let (cols, rows) = ((pw / CELL).ceil().max(1.0) as usize, (ph / CELL).ceil().max(1.0) as usize);
+    let count = |cell: f32| [pw, ph].map(|side| (side / cell).ceil().max(1.0));
+    let mut cell = CELL;
+    // The number of cells of a stored size may be infinite.
+    while count(cell).iter().product::<f32>() > MAX_CELLS {
+        cell *= 1.25;
+    }
+    let [cols, rows] = count(cell).map(|n| n as usize);
     let mut map = HeatMap {
         cols,
         rows,
-        cell: CELL,
+        cell,
         temps: Vec::with_capacity(cols * rows),
         min: f32::INFINITY,
         max: f32::NEG_INFINITY,
@@ -190,7 +198,7 @@ pub fn heat_map(prj: &Project, e: &Enclosure) -> HeatMap {
     };
     for r in 0..rows {
         for col in 0..cols {
-            let q = p((col as f32 + 0.5) * CELL, (r as f32 + 0.5) * CELL);
+            let q = p((col as f32 + 0.5) * cell, (r as f32 + 0.5) * cell);
             let t = map.air(q, 0);
             if t > map.max {
                 map.max = t;

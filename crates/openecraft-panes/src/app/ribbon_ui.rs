@@ -19,11 +19,15 @@ pub struct RibbonUi {
     pub tips: Option<Tips>,
     pub alt_down: bool,
     pub alt_used: bool,
+    /// Where the minimized ribbon was drawn for a click on a tab, in the last frame.
+    pub peek: Option<egui::Rect>,
+    /// A command ran: the ribbon shown for it goes once its menus are closed.
+    pub ran: bool,
 }
 
 impl Default for RibbonUi {
     fn default() -> Self {
-        RibbonUi { tab: TabId::Home, custom: Default::default(), tips: None, alt_down: false, alt_used: false }
+        RibbonUi { tab: TabId::Home, custom: Default::default(), tips: None, alt_down: false, alt_used: false, peek: None, ran: false }
     }
 }
 

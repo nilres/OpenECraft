@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Připojte se k serveru artiklů a vyhledávejte.
 Connected: {} {} – {} parts, revision {}, {}	Připojeno: {} {} – artikly: {}, revize {}, {}
 Connection designations	Označení přípojů
+Connection sizes	Velikosti připojení
 Copy report	Kopírovat hlášení
 Copy screenshot	Kopírovat snímek obrazovky
 Copy symbols into the part	Kopírovat symboly do artiklu

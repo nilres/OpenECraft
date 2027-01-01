@@ -527,6 +527,9 @@ pub struct DeviceSize {
     pub from_part: bool,
 }
 
+/// The most copies of a model side by side in one item, 50 m of 5 mm terminals: one stretched model stands for more.
+const MAX_TILES: f32 = 10_000.0;
+
 /// Number of copies of a model of width `model_w` side by side in an item of width
 /// `item_w` (terminal strips show one model per terminal).
 pub fn tiles(item_w: f32, model_w: f32) -> usize {
@@ -534,7 +537,7 @@ pub fn tiles(item_w: f32, model_w: f32) -> usize {
         return 1;
     }
     let n = (item_w / model_w).round();
-    if n >= 2.0 && (n * model_w - item_w).abs() < 0.5 {
+    if (2.0..=MAX_TILES).contains(&n) && (n * model_w - item_w).abs() < 0.5 {
         n as usize
     } else {
         1
