@@ -39,6 +39,7 @@ const MARGIN: Param = optional("margin", Kind::Num, tr_const!("Margin around the
 const ZOOM: Param = optional("zoom", Kind::Str, tr_const!("What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200"));
 const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)"), &crate::pdf::Bookmarks::NAMES);
 const BOOKMARK_TEXT: Param = optional("bookmark_text", Kind::Str, tr_const!("Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)"));
+const DEVICES: Param = optional("device_pages", Kind::Bool, tr_const!("A page for every device on the exported pages, after them: its properties, its parts and a link to every place it is drawn at"));
 const SKIP_MISSING: Param = optional("skip_missing", Kind::Bool, tr_const!("Also when linked files are not collected in the project: they are left out (default: the export is refused)"));
 const READ_ONLY: Param = optional("read_only", Kind::Bool, tr_const!("The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)"));
 const PASSWORD: Param = optional("password", Kind::Str, tr_const!("Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)"));
@@ -72,7 +73,7 @@ fn finished(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Ex
 
 /// The PDF document of the arguments `a`, with links to the collected files `documents` beside it.
 fn pdf_document(prj: &Project, an: &Analysis, a: &Args, documents: &[(String, String)]) -> Result<String, String> {
-    let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), documents };
+    let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), devices: a.flag("device_pages"), documents };
     let (pages, languages) = (selected_pages(prj, a)?, languages(prj, a)?);
     if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
         return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
@@ -87,7 +88,7 @@ fn pdf_document(prj: &Project, an: &Analysis, a: &Args, documents: &[(String, St
             marked(prj, &translated, a, |prj, an| Ok(crate::pdf::part(prj, an, &pages, options, language_name(lang))))
         })
     }).collect();
-    Ok(crate::pdf::document_of_parts(prj, &pages, parts?, options))
+    Ok(crate::pdf::document_of_parts(prj, parts?, options))
 }
 
 /// A wire machine list with the names and markings in the characters of the argument `charset`
@@ -249,14 +250,14 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
     .own_languages()
     .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, ..Default::default() };
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| finished(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
     })
-    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
+    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
         let documents = page_files::documents(prj);
         let missing = collected_files::missing(prj);
         if !missing.is_empty() && !a.flag("skip_missing") {

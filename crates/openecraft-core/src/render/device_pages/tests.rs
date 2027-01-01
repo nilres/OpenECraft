@@ -1,0 +1,87 @@
+use super::*;
+use crate::sample::demo_project;
+
+#[derive(Default)]
+struct Rec {
+    texts: Vec<(P, String)>,
+    links: Vec<(P, usize, P)>,
+}
+
+impl Draw for Rec {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, pos: P, text: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {
+        self.texts.push((pos, text.to_string()));
+    }
+    fn link_at(&mut self, min: P, _: P, page: usize, at: P) {
+        self.links.push((min, page, at));
+    }
+}
+
+fn drawn(prj: &Project, page: &DevicePage) -> Rec {
+    let mut d = Rec::default();
+    draw(&mut d, prj, page);
+    d
+}
+
+fn all(prj: &Project) -> Vec<usize> {
+    (0..prj.pages.len()).collect()
+}
+
+#[test]
+fn a_page_lists_the_data_the_parts_and_every_placement_of_a_device() {
+    let mut prj = demo_project();
+    prj.devices.get_mut("-K1").unwrap().description = "Main contactor".into();
+    let an = Analysis::build(&prj);
+    let pages = pages(&prj, &an, &all(&prj));
+    let tags: Vec<&str> = pages.iter().filter(|p| p.nth == 0).map(|p| p.tag.as_str()).collect();
+    assert_eq!(tags, an.index.sorted_tags().into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>());
+    let k1 = drawn(&prj, pages.iter().find(|p| p.tag == "-K1").unwrap());
+    let has = |text: &str| k1.texts.iter().any(|(_, t)| t.contains(text));
+    let part = &prj.devices.get("-K1").unwrap().parts[0].number;
+    assert!(has("-K1") && has("Main contactor") && has(part) && has("Placements"));
+    assert!(!has("Total price") && !has("Supplier") && !has("Number of parts"));
+    // What the device has from its part stands with the part alone.
+    assert_eq!(k1.texts.iter().filter(|(_, t)| t == "Width").count(), prj.devices.get("-K1").unwrap().parts.len());
+    // The terminals of a strip are told apart.
+    let x1 = drawn(&prj, pages.iter().find(|p| p.tag == "-X1").unwrap());
+    for terminal in ["1", "2", "3", "PE"] {
+        assert!(x1.texts.iter().any(|(_, t)| t.split("   ").nth(1) == Some(terminal)), "{terminal}: {:?}", x1.texts);
+    }
+    let e = &an.index.devices["-K1"];
+    let locs: Vec<(usize, P)> = places(e).iter().flat_map(|(_, l)| l.iter()).map(|l| (l.page, l.pos)).collect();
+    assert!(locs.len() > 1);
+    assert_eq!(k1.links.iter().map(|(_, page, at)| (*page, *at)).collect::<Vec<_>>(), locs, "a link to every placement");
+}
+
+#[test]
+fn only_devices_of_the_chosen_pages_have_one_and_link_only_to_them() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let home = an.index.devices["-K1"].mains[0].page;
+    let some = pages(&prj, &an, &[home]);
+    assert!(some.iter().any(|p| p.tag == "-K1") && some.len() < pages(&prj, &an, &all(&prj)).len());
+    assert!(some.iter().flat_map(|p| drawn(&prj, p).links).all(|(_, page, _)| page == home));
+    let links = links(&prj, &an, &some);
+    let links = &links[&home];
+    let k1 = some.iter().position(|p| p.tag == "-K1").unwrap();
+    let main = an.index.devices["-K1"].mains[0].pos;
+    assert!(links.iter().any(|(r, k)| *k == k1 && r.min.x <= main.x && main.x <= r.max.x && r.min.y <= main.y && main.y <= r.max.y));
+    assert!(pages(&prj, &an, &[]).is_empty());
+}
+
+#[test]
+fn a_long_list_goes_on_on_a_further_page() {
+    let mut prj = demo_project();
+    prj.devices.get_mut("-K1").unwrap().description = vec!["A line of the description"; 150].join("\n");
+    let an = Analysis::build(&prj);
+    let of: Vec<DevicePage> = pages(&prj, &an, &all(&prj)).into_iter().filter(|p| p.tag == "-K1").collect();
+    assert!(of.len() >= 3 && of.iter().enumerate().all(|(i, p)| p.nth == i));
+    assert_eq!((of[0].title(), of[1].title()), ("-K1".to_string(), "-K1 (2)".to_string()));
+    let texts: Vec<(P, String)> = of.iter().flat_map(|p| drawn(&prj, p).texts).collect();
+    assert_eq!(texts.iter().filter(|(_, t)| t == "A line of the description").count(), 150);
+    assert!(texts.iter().all(|(at, _)| at.y < SHEET.1 - MARGIN), "nothing below the margin");
+    // A heading is not the last line of a page.
+    assert!(of.iter().all(|p| !matches!(p.lines.last(), Some(Line::Heading(_)))));
+}

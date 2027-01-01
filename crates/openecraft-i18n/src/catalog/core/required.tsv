@@ -109,6 +109,7 @@ A mounting layout page shows an enclosure that was deleted or renamed, or a devi
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
 A numbering scheme of the revision index needs exactly one counter	Ein Nummernschema des Revisionsindex braucht genau einen Zähler	Un schéma de numérotation de l'indice de révision a besoin d'exactement un compteur	Un esquema de numeración del índice de revisión necesita exactamente un contador
+A page for every device on the exported pages, after them: its properties, its parts and a link to every place it is drawn at	Eine Seite für jedes Betriebsmittel der exportierten Seiten, hinter ihnen: seine Eigenschaften, seine Artikel und ein Link zu jeder Stelle, an der es gezeichnet ist	Une page pour chaque appareil des pages exportées, à leur suite : ses propriétés, ses articles et un lien vers chaque endroit où il est dessiné	Una página por cada dispositivo de las páginas exportadas, tras ellas: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado
 A page named {} already exists	Eine Seite mit dem Namen {} existiert bereits	Une page nommée {} existe déjà	Ya existe una página llamada {}
 A page named {} already exists: {}	Eine Seite mit dem Namen {} existiert bereits: {}	Une page nommée {} existe déjà : {}	Ya existe una página llamada {}: {}
 A page needs a name	Eine Seite braucht einen Namen	Une page doit avoir un nom	Una página necesita un nombre
@@ -2427,6 +2428,7 @@ Pipe connection (in / out)	Rohranschluss (Zu- / Ablauf)	Raccordement de tuyauter
 Pipe runs go on the walls, the ceiling or the floor inside the room	Rohrtrassen liegen an Wänden, Decke oder Boden im Raum	Les chemins de tuyauterie se posent sur les murs, le plafond ou le sol à l'intérieur de la pièce	Los recorridos de tubería van en las paredes, el techo o el suelo dentro de la sala
 Piston diameter	Kolbendurchmesser	Diamètre du piston	Diámetro del pistón
 Piston rod diameter	Kolbenstangendurchmesser	Diamètre de la tige de piston	Diámetro del vástago
+Placements	Platzierungen	Emplacements	Ubicaciones
 Planned	Geplant	Planifiée	Planificado
 Planning container	Planungscontainer	Conteneur de planification	Contenedor de planificación
 Plant	Anlage	Installation	Instalación
@@ -3234,6 +3236,7 @@ Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à q
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
 Terminal {}	Klemme {}	Borne {}	Borne {}
 Terminal, square (CH)	Klemme, quadratisch (CH)	Borne, carrée (CH)	Borne, cuadrado (CH)
+Terminals and connection points	Klemmen und Anschlusspunkte	Bornes et points de connexion	Bornes y puntos de conexión
 Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
 Termination (to)	Abschluss (nach)	Terminaison (à)	Terminación (hasta)
 Tessellation quality of imported 3D models	Tessellierungsqualität importierter 3D-Modelle	Qualité de tessellation des modèles 3D importés	Calidad de teselado de los modelos 3D importados

@@ -76,6 +76,7 @@ pub mod ref_drawing;
 pub mod installation_plan;
 pub mod lighting_plan;
 pub mod lighting_report;
+pub mod device_pages;
 pub use cable_labels::{cable_wires, core_labels, core_labels_with_index, core_text_bounds, page_cores, shown_core, preview_core_labels, align_core_labels, CoreLabel};
 mod wire_labels;
 pub use wire_labels::{all_wire_labels, placed_wire_labels, PlacedWireLabel};
