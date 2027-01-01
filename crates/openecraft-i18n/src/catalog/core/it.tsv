@@ -456,6 +456,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Copertina, indice, pagine di schema con funzione e luogo, elenco dispositivi, distinta base, schemi di morsettiere e cavi
 Create projects	Crea progetti
 Creation date	Data di creazione
+Cross fitting	Raccordo a croce
 Cross reference display	Visualizzazione dei riferimenti incrociati
 Cross-section of the motor circuit	Sezione del circuito motore
 Cross-section {} carries {} A, less than the {} A of {}	La sezione {} porta {} A, meno dei {} A di {}
@@ -634,6 +635,7 @@ Edit project data	Modifica dati del progetto
 Edit the library	Modifica libreria
 Efficiency	Rendimento
 Efficiency class	Classe di efficienza
+Elbow fitting	Raccordo a gomito
 Electrical data	Dati elettrici
 Electrical device	Dispositivo elettrico
 Electrical endurance (operating cycles)	Durata elettrica (cicli di manovra)
@@ -2170,6 +2172,7 @@ Stop category	Categoria di arresto
 Storage temperature range	Campo di temperatura di immagazzinamento
 Storeroom	Magazzino
 Straight	Dritta
+Straight fitting	Raccordo diritto
 Straight through from {} to {}, across from {} to {} and from {} to {}	Dritto da {} a {}, trasversalmente da {} a {} e da {} a {}
 Strain relief	Fermacavo
 Stretched	Esteso
@@ -2248,6 +2251,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboli come linee e testi singoli invece di blocchi con le sigle dei dispositivi e i punti di connessione come attributi
 Symbols {} and {} have the same item number {}	I simboli {} e {} hanno lo stesso numero di elemento {}
 Syntax error in the formula at {}	Errore di sintassi nella formula in corrispondenza di {}
+T fitting	Raccordo a T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Il pezzo a T a pagina {} non corrisponde ai suoi conduttori: serve un conduttore nella sua direzione, due trasversali e nessun punto di collegamento lì
 Tabloid landscape	Tabloid orizzontale
 Tachometer	Tachimetro
@@ -3253,7 +3257,3 @@ yellow	giallo
 {}{} has to be reworked: {}	{}{} deve essere rilavorato: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
-T fitting	Raccordo a T
-Cross fitting	Raccordo a croce
-Straight fitting	Raccordo diritto
-Elbow fitting	Raccordo a gomito

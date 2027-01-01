@@ -426,6 +426,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	封面、目录、带功能和位置的原理图页、设备列表、物料清单、端子图和电缆图
 Create projects	创建项目
 Creation date	创建日期
+Cross fitting	十字接头
 Cross reference display	交叉引用显示
 Cross-section of the motor circuit	电机电路的截面积
 Cross-section {} carries {} A, less than the {} A of {}	截面积 {0} 的载流量为 {1} A，小于 {3} 的 {2} A
@@ -598,6 +599,7 @@ Edit project data	编辑项目数据
 Edit the library	编辑库
 Efficiency	效率
 Efficiency class	能效等级
+Elbow fitting	弯接头
 Electrical data	电气数据
 Electrical device	电气设备
 Electrical endurance (operating cycles)	电气寿命（操作循环次数）
@@ -2067,6 +2069,7 @@ Stop category	停止类别
 Storage temperature range	存储温度范围
 Storeroom	储藏室
 Straight	直跑
+Straight fitting	直接头
 Straight through from {} to {}, across from {} to {} and from {} to {}	直通：从{}到{}；横向：从{}到{}以及从{}到{}
 Strain relief	拉力释放
 Stretched	拉伸
@@ -2143,6 +2146,7 @@ Symbol {} of the standard {} has other connection points than the shipped one it
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	符号 {}（标准 {}）连接其连接点的方式与它所替换的自带符号不同：其所在页面的网络可能不同
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	符号作为单独的线条和文字，而不是以设备标识和连接点为属性的块
 Syntax error in the formula at {}	公式在 {} 处有语法错误
+T fitting	T 型接头
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	第 {} 页上的T型节点与其连接线不匹配：需要一条沿其方向的连接线、两条横向连接线，且该处不能有连接点
 Tabloid landscape	Tabloid 横向
 Tachometer	转速表
@@ -3086,7 +3090,3 @@ yellow	黄色
 {}{} has to be reworked: {}	{}{} 需要返工：{}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
-T fitting	T 型接头
-Cross fitting	十字接头
-Straight fitting	直接头
-Elbow fitting	弯接头

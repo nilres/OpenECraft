@@ -454,6 +454,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульний аркуш, зміст, сторінки схем із функцією та місцем, перелік пристроїв, специфікація, схеми клем і кабелів
 Create projects	Створювати проєкти
 Creation date	Дата створення
+Cross fitting	Хрестовина
 Cross reference display	Відображення перехресних посилань
 Cross-section of the motor circuit	Переріз кола двигуна
 Cross-section {} carries {} A, less than the {} A of {}	Переріз {} витримує {} A, менше ніж {} A для {}
@@ -632,6 +633,7 @@ Edit project data	Редагувати дані проєкту
 Edit the library	Редагувати бібліотеку
 Efficiency	ККД
 Efficiency class	Клас енергоефективності
+Elbow fitting	Кутовий фітинг
 Electrical data	Електричні дані
 Electrical device	Електричний пристрій
 Electrical endurance (operating cycles)	Електрична зносостійкість (цикли комутації)
@@ -2165,6 +2167,7 @@ Stop category	Категорія зупинки
 Storage temperature range	Діапазон температури зберігання
 Storeroom	Склад
 Straight	Прямі
+Straight fitting	Прямий фітинг
 Straight through from {} to {}, across from {} to {} and from {} to {}	Прямо від {} до {}, упоперек від {} до {} і від {} до {}
 Strain relief	Розвантаження від натягу
 Stretched	Розтягнуто
@@ -2243,6 +2246,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символи як окремі лінії й тексти замість блоків із позначеннями пристроїв і точками підключення як атрибутами
 Symbols {} and {} have the same item number {}	Символи {} і {} мають однаковий номер елемента {}
 Syntax error in the formula at {}	Синтаксична помилка у формулі в місці {}
+T fitting	Трійник
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-подібний вузол на сторінці {} не відповідає своїм проводам: потрібен один провід у його напрямку, два впоперек і жодної точки підключення там
 Tabloid landscape	Tabloid альбомна
 Tachometer	Тахометр
@@ -3242,7 +3246,3 @@ yellow	жовтий
 {}{} has to be reworked: {}	{}{} потрібно доопрацювати: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
-T fitting	Трійник
-Cross fitting	Хрестовина
-Straight fitting	Прямий фітинг
-Elbow fitting	Кутовий фітинг

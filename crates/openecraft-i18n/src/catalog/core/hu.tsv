@@ -454,6 +454,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Fedlap, tartalomjegyzék, kapcsolásirajz-oldalak funkcióval és szerelési hellyel, készüléklista, anyagjegyzék, sorkapocs- és kábeltervek
 Create projects	Projektek létrehozása
 Creation date	Létrehozás dátuma
+Cross fitting	Kereszt csatlakozó
 Cross reference display	Kereszthivatkozások megjelenítése
 Cross-section of the motor circuit	A motoráramkör keresztmetszete
 Cross-section {} carries {} A, less than the {} A of {}	A(z) {} keresztmetszet {} A-t visel el, kevesebbet, mint a(z) {} A ({})
@@ -632,6 +633,7 @@ Edit project data	Projektadatok szerkesztése
 Edit the library	Könyvtár szerkesztése
 Efficiency	Hatásfok
 Efficiency class	Hatásfokosztály
+Elbow fitting	Könyök csatlakozó
 Electrical data	Villamos adatok
 Electrical device	Villamos készülék
 Electrical endurance (operating cycles)	Villamos élettartam (kapcsolási ciklusok)
@@ -2165,6 +2167,7 @@ Stop category	Leállítási kategória
 Storage temperature range	Tárolási hőmérséklet-tartomány
 Storeroom	Raktár
 Straight	Egyenes
+Straight fitting	Egyenes csatlakozó
 Straight through from {} to {}, across from {} to {} and from {} to {}	Egyenesen {} – {}, keresztben {} – {} és {} – {}
 Strain relief	Húzásmentesítő
 Stretched	Nyújtott
@@ -2243,6 +2246,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Szimbólumok különálló vonalakként és szövegekként blokkok helyett, amelyekben az eszközjelölések és a csatlakozási pontok attribútumok
 Symbols {} and {} have the same item number {}	A(z) {} és {} szimbólumnak azonos a tételszáma: {}
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
+T fitting	T csatlakozó
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
 Tabloid landscape	Tabloid fekvő
 Tachometer	Fordulatszámmérő
@@ -3242,7 +3246,3 @@ yellow	sárga
 {}{} has to be reworked: {}	{}{} utómunkát igényel: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
-T fitting	T csatlakozó
-Cross fitting	Kereszt csatlakozó
-Straight fitting	Egyenes csatlakozó
-Elbow fitting	Könyök csatlakozó

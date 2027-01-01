@@ -456,6 +456,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Forside, indholdsfortegnelse, diagramsider med funktion og placering, enhedsliste, stykliste, klemme- og kabeldiagrammer
 Create projects	Opret projekter
 Creation date	Oprettelsesdato
+Cross fitting	Krydsfitting
 Cross reference display	Visning af krydsreferencer
 Cross-section of the motor circuit	Motorkredsens tværsnit
 Cross-section {} carries {} A, less than the {} A of {}	Tværsnittet {} kan bære {} A, mindre end de {} A for {}
@@ -634,6 +635,7 @@ Edit project data	Redigér projektdata
 Edit the library	Redigér biblioteket
 Efficiency	Virkningsgrad
 Efficiency class	Effektivitetsklasse
+Elbow fitting	Vinkelfitting
 Electrical data	Elektriske data
 Electrical device	Elektrisk enhed
 Electrical endurance (operating cycles)	Elektrisk levetid (koblingscyklusser)
@@ -2169,6 +2171,7 @@ Stop category	Stopkategori
 Storage temperature range	Opbevaringstemperaturområde
 Storeroom	Lagerrum
 Straight	Lige
+Straight fitting	Lige fitting
 Straight through from {} to {}, across from {} to {} and from {} to {}	Ligeud fra {} til {}, på tværs fra {} til {} og fra {} til {}
 Strain relief	Trækaflastning
 Stretched	Strakt
@@ -2247,6 +2250,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enkelte linjer og tekster i stedet for blokke med enhedsbetegnelser og tilslutningspunkter som attributter
 Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme elementnummer {}
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
+T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
 Tabloid landscape	Tabloid liggende
 Tachometer	Omdrejningstæller
@@ -3248,7 +3252,3 @@ yellow	gul
 {}{} has to be reworked: {}	{}{} skal efterbearbejdes: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
-T fitting	T-fitting
-Cross fitting	Krydsfitting
-Straight fitting	Lige fitting
-Elbow fitting	Vinkelfitting

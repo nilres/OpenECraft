@@ -430,6 +430,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	표지, 목차, 기능 및 위치가 있는 회로도 페이지, 장치 목록, 부품 목록, 단자 및 케이블 다이어그램
 Create projects	프로젝트 만들기
 Creation date	작성 날짜
+Cross fitting	십자 피팅
 Cross reference display	상호 참조 표시
 Cross-section of the motor circuit	모터 회로의 단면적
 Cross-section {} carries {} A, less than the {} A of {}	단면적 {0}의 허용 전류 {1} A가 {3}의 {2} A보다 작습니다
@@ -600,6 +601,7 @@ Edit project data	프로젝트 데이터 편집
 Edit the library	라이브러리 편집
 Efficiency	효율
 Efficiency class	효율 등급
+Elbow fitting	엘보 피팅
 Electrical data	전기 데이터
 Electrical device	전기 장치
 Electrical endurance (operating cycles)	전기적 수명(개폐 횟수)
@@ -2074,6 +2076,7 @@ Stop category	정지 범주
 Storage temperature range	보관 온도 범위
 Storeroom	창고
 Straight	직선
+Straight fitting	직선 피팅
 Straight through from {} to {}, across from {} to {} and from {} to {}	직진: {}에서 {}로. 가로: {}에서 {}로, {}에서 {}로
 Strain relief	장력 완화
 Stretched	늘이기
@@ -2150,6 +2153,7 @@ Symbol {} of the standard {} has other connection points than the shipped one it
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	심벌 {}(표준 {})이(가) 연결점을 연결하는 방식이 대체하는 기본 제공 심벌과 다릅니다. 배치된 페이지의 네트가 달라질 수 있습니다
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	기호를 장치 태그와 연결점을 속성으로 가진 블록 대신 개별 선과 텍스트로 내보내기
 Syntax error in the formula at {}	수식의 {}에 구문 오류가 있습니다
+T fitting	T 피팅
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	페이지 {}의 T분기점이 연결선과 맞지 않습니다: 그 방향으로 하나, 가로로 둘의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Tabloid landscape	Tabloid 가로
 Tachometer	회전계
@@ -3097,7 +3101,3 @@ yellow	노랑
 {}{} has to be reworked: {}	{}{}을(를) 재작업해야 합니다: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
-T fitting	T 피팅
-Cross fitting	십자 피팅
-Straight fitting	직선 피팅
-Elbow fitting	엘보 피팅

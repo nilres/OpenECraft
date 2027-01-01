@@ -737,6 +737,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
+Cross fitting	Ristiliitin
 Cross reference	Ristiviittaus
 Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
@@ -965,6 +966,7 @@ Edit the library	Muokkaa kirjastoa
 Edits of {} are in its journal only: open it, which writes them into the files, and commit them	Kohteen {} muokkaukset ovat vain sen lokissa: avaa se, mikä kirjoittaa ne tiedostoihin, ja committaa ne
 Efficiency	Hyötysuhde
 Efficiency class	Hyötysuhdeluokka
+Elbow fitting	Kulmaliitin
 Electrical data	Sähköiset tiedot
 Electrical device	Sähkölaite
 Electrical endurance (operating cycles)	Sähköinen kestoikä (kytkentäjaksot)
@@ -3053,6 +3055,7 @@ Stop category	Pysäytysluokka
 Storage temperature range	Varastointilämpötila-alue
 Storeroom	Varasto
 Straight	Suorat
+Straight fitting	Suora liitin
 Straight through from {} to {}, across from {} to {} and from {} to {}	Suoraan {} – {}, poikittain {} – {} ja {} – {}
 Strain relief	Vedonpoisto
 Stretched	Venytetty
@@ -3140,6 +3143,7 @@ Symbols of part functions	Osien toimintojen symbolit
 Symbols {} and {} have the same item number {}	Symboleilla {} ja {} on sama nimikenumero {}
 Syntax error in the formula at {}	Syntaksivirhe kaavassa kohdassa {}
 System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)	Järjestelmä, jonka ID:t tiedostoon kirjoitetaan, esim. erp (oletus: openecraft, tämän projektin ID:t, jotta tiedosto voidaan tuoda uudelleen muualla muokkaamisen jälkeen)
+T fitting	T-liitin
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sivun {} T-haara ei sovi johtimiinsa: se tarvitsee yhden johtimen suunnassaan, kaksi poikittain eikä liitäntäpistettä siinä
 TIFF picture (one page)	TIFF-kuva (yksi sivu)
 TN system	TN-järjestelmä
@@ -5163,7 +5167,3 @@ yellow	keltainen
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
-T fitting	T-liitin
-Cross fitting	Ristiliitin
-Straight fitting	Suora liitin
-Elbow fitting	Kulmaliitin

@@ -456,6 +456,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Folha de rosto, sumário, páginas de esquema elétrico com função e localização, lista de dispositivos, lista de materiais, diagramas de bornes e de cabos
 Create projects	Criar projetos
 Creation date	Data de criação
+Cross fitting	Engate em cruz
 Cross reference display	Exibição de referências cruzadas
 Cross-section of the motor circuit	Seção transversal do circuito do motor
 Cross-section {} carries {} A, less than the {} A of {}	A seção transversal {} conduz {} A, menos que os {} A de {}
@@ -634,6 +635,7 @@ Edit project data	Editar dados do projeto
 Edit the library	Editar biblioteca
 Efficiency	Rendimento
 Efficiency class	Classe de eficiência
+Elbow fitting	Engate em cotovelo
 Electrical data	Dados elétricos
 Electrical device	Dispositivo elétrico
 Electrical endurance (operating cycles)	Vida útil elétrica (ciclos de manobra)
@@ -2170,6 +2172,7 @@ Stop category	Categoria de parada
 Storage temperature range	Faixa de temperatura de armazenamento
 Storeroom	Depósito
 Straight	Reta
+Straight fitting	Engate reto
 Straight through from {} to {}, across from {} to {} and from {} to {}	Em linha reta de {} a {}, transversalmente de {} a {} e de {} a {}
 Strain relief	Alívio de tração
 Stretched	Esticado
@@ -2248,6 +2251,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Símbolos como linhas e textos soltos em vez de blocos com as identificações dos dispositivos e os pontos de conexão como atributos
 Symbols {} and {} have the same item number {}	Os símbolos {} e {} têm o mesmo número de item {}
 Syntax error in the formula at {}	Erro de sintaxe na fórmula em {}
+T fitting	Engate em T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A peça em T na página {} não corresponde aos seus fios: precisa de um fio na sua direção, dois transversais e nenhum ponto de conexão ali
 Tabloid landscape	Tabloid paisagem
 Tachometer	Tacômetro
@@ -3253,7 +3257,3 @@ yellow	amarelo
 {}{} has to be reworked: {}	{}{} precisa ser retrabalhado: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
-T fitting	Engate em T
-Cross fitting	Engate em cruz
-Straight fitting	Engate reto
-Elbow fitting	Engate em cotovelo

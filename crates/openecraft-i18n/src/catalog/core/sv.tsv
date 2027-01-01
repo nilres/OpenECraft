@@ -456,6 +456,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Försättsblad, innehållsförteckning, schemasidor med funktion och placering, apparatlista, stycklista, plint- och kabelscheman
 Create projects	Skapa projekt
 Creation date	Skapandedatum
+Cross fitting	Korskoppling
 Cross reference display	Visning av korsreferenser
 Cross-section of the motor circuit	Motorkretsens tvärsnitt
 Cross-section {} carries {} A, less than the {} A of {}	Tvärsnitt {} klarar {} A, mindre än {} A för {}
@@ -634,6 +635,7 @@ Edit project data	Redigera projektdata
 Edit the library	Redigera biblioteket
 Efficiency	Verkningsgrad
 Efficiency class	Verkningsgradsklass
+Elbow fitting	Vinkelkoppling
 Electrical data	Elektriska data
 Electrical device	Elektrisk apparat
 Electrical endurance (operating cycles)	Elektrisk livslängd (kopplingscykler)
@@ -2169,6 +2171,7 @@ Stop category	Stoppkategori
 Storage temperature range	Lagringstemperaturområde
 Storeroom	Förråd
 Straight	Rak
+Straight fitting	Rak koppling
 Straight through from {} to {}, across from {} to {} and from {} to {}	Rakt fram från {} till {}, tvärs över från {} till {} och från {} till {}
 Strain relief	Dragavlastning
 Stretched	Utsträckt
@@ -2247,6 +2250,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enskilda linjer och texter i stället för block med apparatbeteckningar och anslutningspunkter som attribut
 Symbols {} and {} have the same item number {}	Symbolerna {} och {} har samma objektnummer {}
 Syntax error in the formula at {}	Syntaxfel i formeln vid {}
+T fitting	T-koppling
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
 Tabloid landscape	Tabloid liggande
 Tachometer	Varvtalsmätare
@@ -3249,7 +3253,3 @@ yellow	gul
 {}{} has to be reworked: {}	{}{} måste omarbetas: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
-T fitting	T-koppling
-Cross fitting	Korskoppling
-Straight fitting	Rak koppling
-Elbow fitting	Vinkelkoppling
