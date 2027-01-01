@@ -6,6 +6,7 @@
 //! `Power factor`, `Efficiency`, `Coil power`, `Current consumption`; the rated current and power set for a device
 //! come before those of its part ([`crate::ratings`]).
 
+pub use crate::electrical::{diversity, rated_diversity};
 use crate::electrical::{circuits, mains, value_with_unit};
 use crate::model::*;
 use crate::netlist::Netlist;
@@ -85,27 +86,6 @@ pub struct LoadCalc {
     pub phases: BTreeMap<String, f32>,
     /// Unbalance of the phase currents: largest deviation from the mean, %.
     pub unbalance: f32,
-}
-
-/// Rated diversity factor of IEC 61439-1, table 101, by the number of circuits.
-pub fn rated_diversity(circuits: usize) -> f32 {
-    match circuits {
-        0 | 1 => 1.0,
-        2 | 3 => 0.9,
-        4 | 5 => 0.8,
-        6..=9 => 0.7,
-        _ => 0.6,
-    }
-}
-
-/// The diversity factor of `circuits` circuits: the one of the project, otherwise the
-/// rated one ([`rated_diversity`]).
-pub fn diversity(el: &crate::electrical::Electrical, circuits: usize) -> f32 {
-    if el.diversity > 0.0 {
-        el.diversity.min(1.0)
-    } else {
-        rated_diversity(circuits)
-    }
 }
 
 /// A number of the tech data (percent values as fraction).

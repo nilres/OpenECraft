@@ -3178,7 +3178,10 @@ yellow	sarı
 {}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: bu, ana fonksiyonun tek yerleştirmesi; rolü set_main_function ile taşıyın veya cihazı delete_device ile silin
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: gerilim düşümü {} A ile kontrol edildi; bu, {} ve öndeki koruma cihazının anma akımlarına göre en yüksek akımdır
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: beslemeden {1} yüküne kadar gerilim düşümü doğrulanmadı: yükler en yüksek akımlarını çektiğinde %{2}, %{3} sınırının üzerinde
 {}: voltage drop {} V ({} %) above {} %	{}: gerilim düşümü {} V (%{}), %{} sınırının üzerinde
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}: beslemeden {3} yüküne kadar gerilim düşümü {1} V (%{2}), NFPA 70'in toplam için önerdiği %{4} değerinin üzerinde (öneri, zorunluluk değil): bu kabloda %{5}, {7} içinde %{6}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}: beslemeden {3} yüküne kadar gerilim düşümü {1} V (%{2}), %{4} sınırının üzerinde: bu kabloda %{5}, {7} içinde %{6}
 {}: wire colour {} differs from the potential definition ({})	{}: {} tel rengi potansiyel tanımından farklı ({})
 {}: wire without core designation	{}: damar tanımı olmayan tel
 {}: {} ({})	{}: {} ({})
@@ -3204,6 +3207,7 @@ yellow	sarı
 {}: {} is not a number	{}: {} bir sayı değil
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} duvara montaj için uygun değil, bir raya monte edin
 {}: {} is not one of its choices	{}: {} seçeneklerinden biri değil
+{}: {} is too large (at most {})	{}: {} çok büyük (en fazla {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} zeminden {} … {} mm yukarıda, izin verilen {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} üzerindeki {1} kg, {3} kg taşıma yükünü aşıyor
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} cihazı {} A²s enerjiyi {} kA'de geçiriyor, {} bara sistemi {} A²s dayanıyor

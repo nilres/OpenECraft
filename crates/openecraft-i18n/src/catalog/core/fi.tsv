@@ -5039,11 +5039,14 @@ yellow	keltainen
 {}: unknown, said by {}	{}: tuntematon, ilmoittaja {}
 {}: value {} of an input of its symbol: {}	{}: sen symbolin syötteen arvo {}: {}
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: jännitehäviö tarkistettu virralla {} A, joka on suurin virta kohteiden {} ja edeltävän suojalaitteen nimellisvirtojen mukaan
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: jännitehäviötä syötöstä kohteeseen {} ei todennettu: {} %, jos kuormat ottavat suurimman virtansa, yli {} %
 {}: voltage drop not verified, length missing	{}: jännitehäviötä ei ole todennettu, pituus puuttuu
 {}: voltage drop not verified, voltage of the load {} missing	{}: jännitehäviötä ei ole todennettu, kuorman {} jännite puuttuu
 {}: voltage drop not verified, {} may be fed over it, the current is not known	{}: jännitehäviötä ei ole todennettu, kohdetta {} saatetaan syöttää sen kautta, virtaa ei tiedetä
 {}: voltage drop {} V ({} %) above the {} % NFPA 70 recommends (a recommendation, not a requirement)	{}: jännitehäviö {} V ({} %) ylittää NFPA 70:n suositteleman {} % (suositus, ei vaatimus)
 {}: voltage drop {} V ({} %) above {} %	{}: jännitteenalenema {} V ({} %) yli {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: jännitehäviö {} V ({} %) syötöstä kohteeseen {}, yli NFPA 70:n yhteensä suositteleman {} % (suositus, ei vaatimus): {} % tässä kaapelissa, {} % kaapeleissa {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: jännitehäviö {} V ({} %) syötöstä kohteeseen {}, yli {} %: {} % tässä kaapelissa, {} % kaapeleissa {}
 {}: wire colour {} differs from the potential definition ({})	{}: johtoväri {} poikkeaa potentiaalin määrityksestä ({})
 {}: wire without core designation	{}: johto ilman johdinmerkintää
 {}: {} ({})	{}: {} ({})
@@ -5090,6 +5093,7 @@ yellow	keltainen
 {}: {} is on the roof of the room, but another room is above it	{}: {} on tilan katolla, mutta sen yläpuolella on toinen tila
 {}: {} is outside the rack units	{}: {} on räkkikorkeusyksiköiden ulkopuolella
 {}: {} is rated {} A, the rated conditional short-circuit current of the assembly holds for protective devices up to {} A	{}: kohteen {} mitoitusvirta on {} A, kojeiston ehdollinen mitoitusoikosulkuvirta pätee suojalaitteille enintään {} A
+{}: {} is too large (at most {})	{}: {} on liian suuri (enintään {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg kohteessa {} ylittää sen kantavuuden {} kg
 {}: {} leads into no room	{}: {} ei johda mihinkään tilaan

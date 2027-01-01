@@ -3158,7 +3158,10 @@ yellow	жёлтый
 {}: there is no letter-code class {}	{}: класса буквенного кода {} нет
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: это единственное размещение главной функции; передайте роль с помощью set_main_function или удалите устройство с помощью delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: падение напряжения проверено при {} A, наибольшем токе по номинальным токам {} и вышестоящего защитного аппарата
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: падение напряжения от ввода питания до {} не проверено: {} %, если нагрузки потребляют наибольший ток, выше {} %
 {}: voltage drop {} V ({} %) above {} %	{}: падение напряжения {} V ({} %) выше {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: падение напряжения {} V ({} %) от ввода питания до {}, выше {} %, рекомендуемых NFPA 70 в сумме (рекомендация, не требование): {} % в этом кабеле, {} % в {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: падение напряжения {} V ({} %) от ввода питания до {}, выше {} %: {} % в этом кабеле, {} % в {}
 {}: wire colour {} differs from the potential definition ({})	{}: цвет провода {} отличается от определения потенциала ({})
 {}: wire without core designation	{}: провод без обозначения жилы
 {}: {} ({})	{}: {} ({})
@@ -3184,6 +3187,7 @@ yellow	жёлтый
 {}: {} is not a number	{}: {} не является числом
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} не предназначен для настенного монтажа, установите его на рейку
 {}: {} is not one of its choices	{}: {} не входит в его варианты выбора
+{}: {} is too large (at most {})	{}: {} слишком велико (не более {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} находится на высоте {} … {} мм над полом, допустимо {} … {} мм
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg на {} превышают допустимую нагрузку {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} пропускает {} A²s при {} kA, система сборных шин {} выдерживает {} A²s

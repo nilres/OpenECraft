@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 
-use crate::finite::{first_brought, first_not_finite};
+use crate::finite::{first_beyond, first_brought};
 use crate::model::shared_list::same;
 use crate::model::{Page, PageList, Project};
 
@@ -67,8 +67,8 @@ impl<'a> Ctx<'a> {
 
     /// Applies `op` and records it.
     pub fn apply(&mut self, op: TypedOp) -> Result<(), String> {
-        if let Some(odd) = not_finite([&op]) {
-            return Err(not_finite_message(&self.prj.pages, &odd));
+        if let Some(odd) = refused([&op]) {
+            return Err(refused_message(&self.prj.pages, &odd));
         }
         op.apply(self.prj).map_err(|e| e.to_string())?;
         self.ops.push(Op::Typed(op));
@@ -146,8 +146,8 @@ impl<'a> Ctx<'a> {
         // A walk of `f` may have copied pages it left as they were: they are the shared ones again.
         stats::read(after.pages.share_same(&self.prj.pages, |_| true));
         let typed = diff(self.prj, &after);
-        if let Some(odd) = not_finite(&typed).filter(|odd| odd.page == PROJECT) {
-            return Err(not_finite_message(&after.pages, &odd));
+        if let Some(odd) = not_finite(&typed).filter(|odd| odd.page == PROJECT).or_else(|| beyond_limits(&typed)) {
+            return Err(refused_message(&after.pages, &odd));
         }
         if typed.iter().any(TypedOp::is_whole_objects) {
             return Err(refusal(&self.prj.pages, &after.pages));
@@ -191,9 +191,9 @@ impl<'a> Ctx<'a> {
                 #[cfg(debug_assertions)]
                 debug_assert!(same_pages(&self.prj.pages, &rest.pages), "a step beside the pages changed pages");
                 let typed: Vec<TypedOp> = super::tables::table_ops(&rest, self.prj).into_iter().chain(beside_ops(changed_beside_objects(&rest, self.prj))).collect();
-                if let Some(odd) = not_finite(&typed) {
+                if let Some(odd) = refused(&typed) {
                     self.put_fields(*rest);
-                    return Err(not_finite_message(&self.prj.pages, &odd));
+                    return Err(refused_message(&self.prj.pages, &odd));
                 }
                 self.ops.extend(typed.into_iter().map(Op::Typed));
                 Ok(result)
@@ -224,6 +224,11 @@ impl<'a> Ctx<'a> {
                     restore(self);
                     return Err(refused);
                 };
+                if let Some(odd) = beyond_limits(&ops) {
+                    let why = refused_message(&self.prj.pages, &odd);
+                    restore(self);
+                    return Err(why);
+                }
                 #[cfg(debug_assertions)]
                 debug_assert!(
                     self.prj.pages.len() == full.pages.len()
@@ -315,46 +320,77 @@ fn same_page(a: &Page, b: &Page) -> bool {
     }
 }
 
-/// Where a step would bring a number that is not finite: an object of a page (or a page, `object` is [`PROJECT`]), or the
+/// Where a step would bring a number no project takes, one that is not finite or beyond its limit: an object of a page (or a page, `object` is [`PROJECT`]), or the
 /// field `path` beside the pages (`page` and `object` are [`PROJECT`]).
 pub(super) struct Odd {
     page: u64,
     object: u64,
     path: String,
+    /// The number and its limit, of one beyond it.
+    beyond: Option<(f64, f64)>,
 }
 
 /// The first place where `ops` would bring a number that is not finite, which no file can hold. What held such a number
 /// before may keep it, so that the rest of it can be changed. The cost follows what the ops write, not the project.
 pub(super) fn not_finite<'a>(ops: impl IntoIterator<Item = &'a TypedOp>) -> Option<Odd> {
-    let on = |page: u64, object: u64, path: Option<String>| path.map(|path| if page == PROJECT { Odd { page: object, object: PROJECT, path } } else { Odd { page, object, path } });
-    let beside = |path: Option<String>| path.map(|path| Odd { page: PROJECT, object: PROJECT, path });
-    let row = |name: &str, path: Option<String>| beside(path.map(|path| format!("{name}: {path}")));
+    odd_in(ops, false)
+}
+
+/// [`not_finite`] for a number beyond its limit ([`crate::limits`]).
+pub(super) fn beyond_limits<'a>(ops: impl IntoIterator<Item = &'a TypedOp>) -> Option<Odd> {
+    odd_in(ops, true)
+}
+
+/// Why `ops` are no step: a number that is not finite or beyond its limit.
+pub(super) fn refused<'a>(ops: impl IntoIterator<Item = &'a TypedOp> + Clone) -> Option<Odd> {
+    not_finite(ops.clone()).or_else(|| beyond_limits(ops))
+}
+
+type Found = (String, Option<(f64, f64)>);
+
+/// The first odd number `after` has and `before` had not.
+fn brought<T: serde::Serialize + ?Sized>(before: Option<&T>, after: &T, limits: bool) -> Option<Found> {
+    if limits { first_beyond(before, after).map(|b| (b.path, Some((b.value, b.most)))) } else { first_brought(before, after).map(|path| (path, None)) }
+}
+
+fn odd_in<'a>(ops: impl IntoIterator<Item = &'a TypedOp>, limits: bool) -> Option<Odd> {
+    let on = |page: u64, object: u64, found: Option<Found>| found.map(|(path, beyond)| if page == PROJECT { Odd { page: object, object: PROJECT, path, beyond } } else { Odd { page, object, path, beyond } });
+    let beside = |found: Option<Found>| found.map(|(path, beyond)| Odd { page: PROJECT, object: PROJECT, path, beyond });
+    let row = |name: &str, found: Option<Found>| beside(found.map(|(path, beyond)| (format!("{name}: {path}"), beyond)));
     // The content of a file is no number: a writer it is handed to is not asked.
     crate::model::document::with_writer(Box::new(|_| Some(String::new())), || {
         ops.into_iter().find_map(|op| match op {
-            TypedOp::Create { at, object } => on(at.parent, object.id(), first_not_finite(object)),
-            TypedOp::Update { object, page, before, after } => on(*page, *object, first_brought(Some(before), after)),
-            TypedOp::SetProp { object, page, before, after, .. } => on(*page, *object, first_brought(Some(before), after)),
-            TypedOp::Device { tag, before, after: Some(after), .. } => row(tag, first_brought(before.as_ref(), after)),
-            TypedOp::PartRow { before, after: Some(after), .. } => row(&after.number, first_brought(before.as_ref(), after)),
-            TypedOp::Record { before, after: Some(after), .. } => beside(first_brought(before.as_ref(), after)),
+            TypedOp::Create { at, object } => on(at.parent, object.id(), brought(None, object, limits)),
+            TypedOp::Update { object, page, before, after } => on(*page, *object, brought(Some(before), after, limits)),
+            TypedOp::SetProp { object, page, before, after, .. } => on(*page, *object, brought(Some(before), after, limits)),
+            TypedOp::Device { tag, before, after: Some(after), .. } => row(tag, brought(before.as_ref(), after, limits)),
+            TypedOp::PartRow { before, after: Some(after), .. } => row(&after.number, brought(before.as_ref(), after, limits)),
+            TypedOp::Record { before, after: Some(after), .. } => beside(brought(before.as_ref(), after, limits)),
             TypedOp::SetField { before, after } => match (&**before, &**after) {
-                (FieldValue::pages(before), FieldValue::pages(after)) => odd_on_pages(before.iter(), after.iter()),
-                (before, after) => beside(first_brought(Some(before), after)),
+                (FieldValue::pages(before), FieldValue::pages(after)) => odd_on_pages(before.iter(), after.iter(), limits),
+                (before, after) => beside(brought(Some(before), after, limits)),
             },
             _ => None,
         })
     })
 }
 
-/// Why the step `ops` over `prj` would be refused at its commit for a number that is not finite: for ops that join an open
+/// Why the step `ops` over `prj` would be refused at its commit for a number no project takes: for ops that join an open
 /// step, which would be taken back with them.
 pub fn brings_not_finite(prj: &Project, ops: &[TypedOp]) -> Option<String> {
-    not_finite(ops).map(|odd| not_finite_message(prj.pages.iter(), &odd))
+    refused(ops).map(|odd| refused_message(prj.pages.iter(), &odd))
 }
 
-/// Why a step that brings a number that is not finite ([`not_finite`]) is refused; `pages` hold the page.
-pub(super) fn not_finite_message<'a>(pages: impl IntoIterator<Item = &'a Page>, odd: &Odd) -> String {
+/// Why a step that brings the number `odd` ([`refused`]) is refused; `pages` hold the page.
+pub(super) fn refused_message<'a>(pages: impl IntoIterator<Item = &'a Page>, odd: &Odd) -> String {
+    if let Some((value, most)) = odd.beyond {
+        let pg = pages.into_iter().find(|pg| pg.id == odd.page);
+        let tag = pg.and_then(|pg| pg.symbols.iter().find(|s| s.id == odd.object)).map(|s| s.tag.clone()).filter(|t| !t.is_empty());
+        let place: Vec<String> = [pg.map(Page::full_name), tag, Some(odd.path.clone())].into_iter().flatten().collect();
+        // Short where the digits say nothing: 1e30.
+        let value = if value.abs() < 1e15 { value.to_string() } else { format!("{:e}", value as f32) };
+        return crate::limits::message(&place.join(", "), value, most);
+    }
     if odd.page == PROJECT {
         // A revision copies the pages: what is to be corrected stands on the page itself.
         let copied = odd.path.starts_with("revisions[").then(|| odd.path.split_once("].pages[")).flatten().and_then(|(_, rest)| rest.split_once(']'));
@@ -375,21 +411,21 @@ pub(super) fn not_finite_message<'a>(pages: impl IntoIterator<Item = &'a Page>, 
     openecraft_i18n::tr_fmt!("The change gives object {} on page {} a value that is not a finite number", object, name)
 }
 
-/// The first number that is not finite on the pages `after` and not on the pages `before`, with its object where the ids
+/// The first number that is not finite (with `limits`: beyond its limit) on the pages `after` and not on the pages `before`, with its object where the ids
 /// tell it. Only pages that are not the same shared ones are read.
-fn odd_on_pages<'a>(before: impl Iterator<Item = &'a Page>, after: impl Iterator<Item = &'a Page>) -> Option<Odd> {
+fn odd_on_pages<'a>(before: impl Iterator<Item = &'a Page>, after: impl Iterator<Item = &'a Page>, limits: bool) -> Option<Odd> {
     let was: HashMap<u64, &Page> = before.map(|pg| (pg.id, pg)).collect();
     after.filter(|pg| !was.get(&pg.id).is_some_and(|was| std::ptr::eq(*was, *pg))).find_map(|now| {
-        let path = first_brought(was.get(&now.id).copied(), now)?;
+        let (path, beyond) = brought(was.get(&now.id).copied(), now, limits)?;
         let ops = was.get(&now.id).and_then(|pg| Some([page_ops(pg, now)?, page_props(pg, now)].concat()));
-        ops.and_then(|ops| not_finite(&ops)).or(Some(Odd { page: now.id, object: PROJECT, path }))
+        ops.and_then(|ops| odd_in(&ops, limits)).or(Some(Odd { page: now.id, object: PROJECT, path, beyond }))
     })
 }
 
 /// Why no typed ops turn the pages `before` into `after`: a number that is not finite, else ids that repeat.
 fn refusal(before: &PageList, after: &PageList) -> String {
-    let odd = odd_on_pages(before.iter(), after.iter());
-    odd.map_or_else(|| openecraft_i18n::tr("The change gives objects ids that repeat").to_string(), |odd| not_finite_message(after, &odd))
+    let odd = odd_on_pages(before.iter(), after.iter(), false);
+    odd.map_or_else(|| openecraft_i18n::tr("The change gives objects ids that repeat").to_string(), |odd| refused_message(after, &odd))
 }
 
 fn same_pages(a: &PageList, b: &PageList) -> bool {

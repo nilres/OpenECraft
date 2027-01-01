@@ -142,3 +142,13 @@ fn fuse_times_stay_within_their_curves() {
     assert_eq!(mcb("C", 16.0).shortest_time(), None);
     assert!(!mcb("C", 16.0).beyond_curve(10000.0));
 }
+
+#[test]
+fn a_setting_range_may_be_in_ma_or_ka() {
+    assert_eq!(setting_range("400 - 800 mA"), Some((0.4, 0.8)));
+    assert_eq!(setting_range("400 mA...800 mA"), Some((0.4, 0.8)));
+    assert_eq!(setting_range("0.8 to 1.6 kA"), Some((800.0, 1600.0)));
+    // The second one is another value.
+    assert_eq!(setting_range("63 A - 10 kA"), None);
+    assert_eq!(setting_range("25 A - 30 mA"), None);
+}

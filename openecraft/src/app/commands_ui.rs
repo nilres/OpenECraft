@@ -587,6 +587,7 @@ impl App {
         if !self.cmd_enabled(cmd) {
             return;
         }
+        self.ribbon.ran = true;
         // The mark goes on the window whose ribbon or keys ran it, also while it is drawn.
         if cmd == Cmd::MainWorkingWindow {
             let id = self.window_in_use();

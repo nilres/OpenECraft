@@ -59,6 +59,18 @@ Results that rest on the example values of an invented part (`GEN.…`) name the
 A current of the part is read as `63 A`, `3 x 63 A` or a range such as `10 - 16 A`, `10...16 A`
 or `10 to 16 A`; another text is reported.
 
+**The voltage drop counts from the supply to the load**: the drops of cables in series are
+added, over terminals, contacts and protective devices, and compared with the limit. One
+message for each load, at its last cable, names the whole drop, the part of this cable and
+the cables in front of it; the report shows the sum as *From the supply (%)*. Of several
+ways to a load (star-delta, two supplies) the one with the highest drop counts. Behind a
+power supply, a transformer and a converter the sum starts anew. Loads behind protective
+devices count on the cables in front of these with the diversity factor of the load
+calculation, at most with what the device in front of the cable lets through, and on three
+phases as spread evenly; each at least with its own current. Where only the most that loads
+can draw is too much, the cable is *Not verified*. A cable without a length or a
+cross-section, or whose feed side is not known, is not in the sum.
+
 **The loads behind a cable are added**, per conductor and taken as running together, over
 terminals, further cables, contacts and contactors; an information names them, and no
 diversity factor is applied. A motor reached twice (reversing, star-delta) counts once.
@@ -111,7 +123,7 @@ standards; no person has checked them against the standards.
   marked in amperes only.
 - Fuses state their class in
   the tech data `Fuse class` (`J time-delay`, `J fast`); without the speed the lower limit counts.
-- A voltage drop above 3 % is a warning: the NEC recommends it, it does not require it.
+- A voltage drop above 3 % in a cable, or above 5 % from the supply to a load, is a warning: the NEC recommends it, it does not require it.
 - Not covered yet, and *not verified*: conductors of drives (430.122), the protection of
   transformers (450.5), and where they decide taps, DC motors and wye-delta conductors.
 - Every wire is judged by what lies beyond it: a trunk by all loads, a branch by its own.

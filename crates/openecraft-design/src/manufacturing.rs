@@ -35,6 +35,21 @@ pub fn file_stem(s: &str) -> String {
     v.trim_matches('_').to_string()
 }
 
+/// File name part of the programs and jobs of an enclosure: its [`file_stem`], unless that is empty or another
+/// enclosure with programs has the same but for upper and lower case. Then each of them gets a checksum of its name
+/// and id, whatever their order.
+pub fn program_stem(prj: &Project, enc: usize) -> String {
+    let all = &prj.layout.enclosures;
+    let e = &all[enc];
+    let stem = file_stem(&e.name);
+    let taken = || (0..all.len()).any(|i| i != enc && file_stem(&all[i].name).eq_ignore_ascii_case(&stem) && handoff::is_machined(prj, i));
+    if !stem.is_empty() && !taken() {
+        return stem;
+    }
+    let own = checksum(&format!("{} {}", e.name, e.id));
+    format!("{}-{}", if stem.is_empty() { "enclosure" } else { &stem }, &own[..8])
+}
+
 /// Checksum of a program (FNV-1a, 64 bit, hex): programs changed since their hand-off.
 pub fn checksum(text: &str) -> String {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
