@@ -1293,7 +1293,10 @@ fn apply_symbol_params(s: &mut SymbolInst, a: &Args) -> Result<(), String> {
         s.mirror = m;
     }
     if let Some(pins) = a.str("pins") {
+        // Names for the first points only leave those of the others; an empty list gives back those of the symbol.
+        let kept = if pins.trim().is_empty() { Vec::new() } else { std::mem::take(&mut s.pins) };
         s.pins = pin_list(pins);
+        s.pins.extend(kept.into_iter().skip(s.pins.len()));
     }
     Ok(())
 }

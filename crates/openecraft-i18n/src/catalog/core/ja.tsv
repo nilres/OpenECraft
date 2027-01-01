@@ -2096,6 +2096,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	構造識別子 {} が構造管理で定義されていません
 Structure identifier {} must not contain blanks or the signs = + - & # / :	構造識別子 {} に空白や記号 = + - & # / : を含めることはできません
 Structure identifier {} must not contain the reserved character {}	構造識別子 {} に予約文字 {} を含めることはできません
+Structure identifier {} must not have an empty level	構造識別子 {} に空のレベルを含めることはできません
 Structure identifiers	構造識別子
 Structure overview	構造概要
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン

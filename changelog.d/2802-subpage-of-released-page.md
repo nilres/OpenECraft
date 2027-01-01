@@ -1,0 +1,1 @@
+- **Sub-pages of released pages:** renumbering pages leaves the sub-pages of a released page below it (`2.a`) instead of giving them the number the released page would have got (#2802).

@@ -1,0 +1,1 @@
+- **Structure identifiers with empty levels:** `=.`, `+CAB.` and `A..B` are refused with a message; ones a project already has can still be renamed (#2803).
