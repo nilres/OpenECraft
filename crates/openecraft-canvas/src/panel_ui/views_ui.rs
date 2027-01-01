@@ -22,7 +22,7 @@ impl PanelUi {
         let e = prj.layout.enclosures.get(self.enclosure).filter(|_| self.view == View::ThreeD && !self.site)?;
         let cam = self.cam?;
         let shown: Vec<&str> = settings().filter(|(_, cmd)| self.view_setting(*cmd) == Some(true)).map(|(key, _)| key).collect();
-        Some(json!({
+        let mut args = json!({
             "view": name.trim(),
             "enclosure": e.name,
             "yaw": cam.yaw.to_degrees().rem_euclid(360.0),
@@ -32,7 +32,11 @@ impl PanelUi {
             "y": cam.target[1],
             "z": cam.target[2],
             "shown": shown,
-        }))
+        });
+        if let Some(s) = self.section {
+            (args["section_axis"], args["section_at"], args["section_flip"]) = (s.axis.key().into(), s.at.into(), s.flip.into());
+        }
+        Some(args)
     }
 
     /// Shows the saved view `id`: its enclosure in 3D, looked at as saved, with what it shows. False when there is no
@@ -49,6 +53,7 @@ impl PanelUi {
                 self.toggle_view_setting(cmd);
             }
         }
+        (self.section, self.section_at) = (v.section, None);
         let fitted = default_cam(prj, &self.shown_3d(prj, ei));
         self.cam = Some(orbit(v, fitted));
         self.cam_goal = None;

@@ -6227,3 +6227,13 @@ Deletes a saved view of the 3D view	Löscht eine gespeicherte Ansicht der 3D-Ans
 Name of the saved view	Name der gespeicherten Ansicht	Nom de la vue enregistrée	Nombre de la vista guardada
 Point looked at, in mm in the 3D view: x to the right, y up, z to the front	Betrachteter Punkt in mm in der 3D-Ansicht: x nach rechts, y nach oben, z nach vorn	Point regardé, en mm dans la vue 3D : x vers la droite, y vers le haut, z vers l'avant	Punto mirado, en mm en la vista 3D: x a la derecha, y hacia arriba, z hacia delante
 Home of the view cube goes to this view while its enclosure is shown	Start am Ansichtswürfel führt zu dieser Ansicht, solange ihr Gehäuse gezeigt wird	Accueil du cube de vue mène à cette vue tant que son armoire est affichée	Inicio del cubo de vistas lleva a esta vista mientras se muestra su armario
+Section in 3D	Schnitt in 3D	Coupe en 3D	Corte en 3D
+Cut the 3D view open at a plane: what lies beyond it is left out	Die 3D-Ansicht an einer Ebene aufschneiden: Was dahinter liegt, wird weggelassen	Ouvrir la vue 3D selon un plan : ce qui se trouve au-delà est omis	Abrir la vista 3D por un plano: se omite lo que queda más allá
+Cut from the front to the rear	Schnitt von vorn nach hinten	Coupe de l'avant vers l'arrière	Corte de delante hacia atrás
+Cut level	Waagerechter Schnitt	Coupe horizontale	Corte horizontal
+Cut along the front	Schnitt längs der Front	Coupe parallèle à la face avant	Corte paralelo al frente
+End the section	Schnitt beenden	Terminer la coupe	Terminar el corte
+A section needs section_at	Ein Schnitt braucht section_at	Une coupe a besoin de section_at	Un corte necesita section_at
+The axis (x, y or z) of the plane the view is cut open at; without it there is no section	Die Achse (x, y oder z) der Ebene, an der die Ansicht aufgeschnitten ist; ohne sie gibt es keinen Schnitt	L'axe (x, y ou z) du plan selon lequel la vue est ouverte ; sans lui, pas de coupe	El eje (x, y o z) del plano por el que se abre la vista; sin él no hay corte
+Where the section plane cuts its axis in mm (what lies beyond is left out)	Wo die Schnittebene ihre Achse schneidet, in mm (was dahinter liegt, wird weggelassen)	Où le plan de coupe coupe son axe en mm (ce qui se trouve au-delà est omis)	Dónde corta el plano su eje en mm (se omite lo que queda más allá)
+Leave out what lies before the section plane instead	Stattdessen weglassen, was vor der Schnittebene liegt	Omettre plutôt ce qui se trouve avant le plan de coupe	Omitir en cambio lo que queda antes del plano de corte

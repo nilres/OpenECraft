@@ -322,6 +322,11 @@ ihr Gehäuse, Richtung und Ort, von denen aus geschaut wird, und was unter *Anze
 eingeschaltet ist; ein Klick auf ihren Namen stellt all das wieder her. Mit dem Stern führt
 *Start* am Ansichtswürfel zu dieser Ansicht, solange ihr Gehäuse gezeigt wird.
 
+*Anzeigen › Schnitt in 3D* schneidet die 3D-Ansicht an einer Ebene auf: Wählen Sie unten in
+der Ansicht ihre Achse, ziehen Sie den Schieber, und nehmen Sie *Andere Seite* für den Rest.
+Was geschnitten ist, zeigt sein Inneres in Rot. Angeklickt wird nur, was übrig ist. Eine
+gespeicherte Ansicht behält den Schnitt.
+
 Befehle: `save_layout_view`, `set_layout_view`, `delete_layout_view` und
 `list_layout_views`.
 

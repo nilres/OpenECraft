@@ -313,6 +313,10 @@ y el lugar desde donde se mira y lo que *Mostrar* tiene activado; un clic en su 
 restablece todo. Con la estrella, *Inicio* del cubo de vistas lleva a esta vista mientras se
 muestra su armario.
 
+*Mostrar › Corte en 3D* abre la vista 3D por un plano: elija su eje en la parte inferior de la
+vista, arrastre el control deslizante y tome *Otro lado* para ver el resto. Lo cortado muestra
+su interior en rojo. Solo se hace clic en lo que queda. Una vista guardada conserva el corte.
+
 Comandos: `save_layout_view`, `set_layout_view`, `delete_layout_view` y
 `list_layout_views`.
 

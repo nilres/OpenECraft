@@ -4,7 +4,7 @@ use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::Args;
 use crate::Ctx;
 use openecraft_core::model::panel::LayoutView;
-use openecraft_core::model::Project;
+use openecraft_core::model::{Axis3, Project, SectionPlane};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 
@@ -20,6 +20,7 @@ fn view_json(prj: &Project, v: &LayoutView) -> Value {
         "y": v.target[1],
         "z": v.target[2],
         "shown": v.shown,
+        "section": v.section.map(|p| json!({ "axis": p.axis.key(), "at": p.at, "flip": p.flip })),
         "home": v.home,
     })
 }
@@ -37,6 +38,19 @@ fn shown_arg(a: &Args) -> Result<Vec<String>, String> {
         return Err(tr_fmt!("Unknown view setting: {} ({})", bad.as_str().map_or_else(|| bad.to_string(), String::from), LayoutView::SETTINGS.join(", ")));
     }
     Ok(LayoutView::SETTINGS.iter().filter(|k| given.iter().any(|g| g.as_str() == Some(**k))).map(|k| k.to_string()).collect())
+}
+
+/// The section the arguments give.
+fn section_arg(a: &Args) -> Result<Option<SectionPlane>, String> {
+    let Some(key) = a.str("section_axis") else {
+        if a.value("section_at").is_some() || a.value("section_flip").is_some() {
+            return Err(tr("Set section_axis first").into());
+        }
+        return Ok(None);
+    };
+    let axis = Axis3::ALL.into_iter().find(|x| x.key() == key).ok_or_else(|| tr_fmt!("Unknown axis: {} (x, y or z)", key))?;
+    let at = num_in(a, "section_at", -NO_MAX, NO_MAX)?.ok_or_else(|| tr("A section needs section_at").to_string())?;
+    Ok(Some(SectionPlane { axis, at, flip: a.flag("section_flip") }))
 }
 
 /// Makes the view at `i` the one Home goes to for its enclosure, or no longer.
@@ -69,6 +83,7 @@ pub(super) fn save(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             distance: num_in(a, "distance", 0.0, NO_MAX)?.unwrap_or_default(),
             target: [place("x")?, place("y")?, place("z")?],
             shown: shown_arg(a)?,
+            section: section_arg(a)?,
             home: false,
         };
         let (i, was_home) = match prj.layout.views.iter().position(|v| v.name == name) {

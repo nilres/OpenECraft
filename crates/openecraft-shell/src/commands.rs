@@ -405,6 +405,7 @@ pub enum Cmd {
     LayoutCoversOff,
     LayoutFit,
     LayoutViews,
+    LayoutSection,
     LayoutNcData,
     LayoutReports,
     LayoutMountingPage,
@@ -1386,6 +1387,7 @@ pub static ALL: &[Def] = &[
         .toggle()
         .tip(tr_const!("Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all")),
     d(C::LayoutFit, "layout_fit", tr_const!("Fit"), I::Fit),
+    d(C::LayoutSection, "layout_section", tr_const!("Section in 3D"), I::Cut).toggle().tip(tr_const!("Cut the 3D view open at a plane: what lies beyond it is left out")),
     d(C::LayoutViews, "layout_views", tr_const!("Saved views"), I::Eye).menu().tip(tr_const!("Views of the 3D view kept in the project: the direction, the place and what is shown")),
     d(C::LayoutNcData, "layout_nc_data", tr_const!("NC data"), I::Drill).menu().tip(tr_const!("Drilling pattern of the face shown as DXF, DWG or CSV")),
     d(C::LayoutReports, "layout_reports", tr_const!("Panel wiring report"), I::Report),
@@ -1550,6 +1552,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutCoversOff
             | C::LayoutFit
             | C::LayoutViews
+            | C::LayoutSection
     )
 }
 

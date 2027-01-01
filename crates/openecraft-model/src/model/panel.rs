@@ -121,6 +121,9 @@ pub struct LayoutView {
     pub target: [f32; 3],
     /// What is shown: the keys of [`LayoutView::SETTINGS`] that are on.
     pub shown: Vec<String>,
+    /// The plane it is cut open at, in the coordinates of the 3D view.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub section: Option<super::SectionPlane>,
     /// Home of the view cube goes to it while its enclosure is shown. One per enclosure.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub home: bool,

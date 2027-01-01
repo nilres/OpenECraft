@@ -11,7 +11,7 @@ fn keep(ui: &PanelUi, prj: &mut Project, id: u64, name: &str) {
     let n = |k: &str| a[k].as_f64().unwrap() as f32;
     let enclosure = prj.layout.enclosures.iter().find(|e| e.name == a["enclosure"]).unwrap().id;
     let shown = a["shown"].as_array().unwrap().iter().map(|k| k.as_str().unwrap().to_string()).collect();
-    prj.layout.views.push(LayoutView { id, name: name.into(), enclosure, yaw: n("yaw"), pitch: n("pitch"), distance: n("distance"), target: [n("x"), n("y"), n("z")], shown, home: false });
+    prj.layout.views.push(LayoutView { id, name: name.into(), enclosure, yaw: n("yaw"), pitch: n("pitch"), distance: n("distance"), target: [n("x"), n("y"), n("z")], shown, home: false, section: a["section_axis"].as_str().map(|_| ui.section.unwrap()) });
 }
 
 #[test]
@@ -36,6 +36,8 @@ fn a_saved_view_restores_the_camera_and_what_is_shown_after_a_reload() {
     for cmd in [Cmd::LayoutWires, Cmd::LayoutHeat, Cmd::LayoutDoorOpen] {
         ui.toggle_view_setting(cmd);
     }
+    let cut = openecraft_core::model::SectionPlane { axis: openecraft_core::model::Axis3::Z, at: 120.0, flip: true };
+    ui.section = Some(cut);
     let shown: Vec<_> = settings().map(|(_, c)| ui.view_setting(c)).collect();
     keep(&ui, &mut prj, 9001, "A");
     let prj = openecraft_core::archive::unpack(&openecraft_core::archive::pack(&prj)).unwrap();
@@ -45,6 +47,7 @@ fn a_saved_view_restores_the_camera_and_what_is_shown_after_a_reload() {
     assert!(ui.show_layout_view(&prj, 9001));
     assert!(ui.enclosure == cabinet && ui.view == View::ThreeD && !ui.in_room);
     assert_eq!(settings().map(|(_, c)| ui.view_setting(c)).collect::<Vec<_>>(), shown);
+    assert_eq!(ui.section, Some(cut));
     let turned = Orbit { yaw: cam.yaw + std::f32::consts::TAU, ..cam };
     assert!(close(ui.cam.unwrap(), turned), "{:?}", ui.cam);
     // Its enclosure goes, and the view with it.

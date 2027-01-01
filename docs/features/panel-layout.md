@@ -279,6 +279,10 @@ and click *Save view*. A view holds its enclosure, the direction and place it is
 from and what *Show* has switched on; a click on its name brings all of that back. With
 the star, *Home* of the view cube goes to this view while its enclosure is shown.
 
+*Show › Section in 3D* cuts the 3D view open at a plane: choose its axis at the bottom of the
+view, drag the slider, and take the *Other side* to see the rest. What is cut shows its inside
+in red. Only what is left is clicked. A saved view keeps the section.
+
 Commands: `save_layout_view`, `set_layout_view`, `delete_layout_view` and
 `list_layout_views`.
 

@@ -52,6 +52,7 @@ mod planes_ui;
 mod routing_ui;
 mod rules_ui;
 mod scene3d;
+mod section3d;
 pub mod site_plan;
 mod site_tools;
 mod terminations;
@@ -724,6 +725,10 @@ pub struct PanelUi {
     pub show_heat: bool,
     /// The 3D view shows the enclosures bayed to the current one as well.
     pub show_lineup: bool,
+    /// The plane the 3D view is cut open at, in its coordinates.
+    pub section: Option<openecraft_core::model::SectionPlane>,
+    /// Where the plane is while it is dragged.
+    section_at: Option<f32>,
     /// The 3D view shows all enclosures at their places in the room.
     pub show_site: bool,
     /// The site (the root of the navigator) is shown instead of an enclosure: the site
@@ -1052,6 +1057,8 @@ impl Default for PanelUi {
             kept: Default::default(),
             show_heat: false,
             show_lineup: true,
+            section: None,
+            section_at: None,
             show_site: false,
             site: false,
             site_plan: site_plan::SitePlan::default(),
@@ -1733,6 +1740,7 @@ impl PanelUi {
             self.enclosure = ei;
             self.fit_pending = true;
             self.cam = None;
+            self.section = None;
             self.dimension_ends.clear();
         }
     }
@@ -3669,17 +3677,17 @@ impl PanelUi {
 
     pub fn toggle_lineup(&mut self) {
         self.show_lineup = !self.show_lineup;
-        self.cam = None;
+        (self.cam, self.section) = (None, None);
     }
 
     pub fn toggle_site(&mut self) {
         self.show_site = !self.show_site;
-        self.cam = None;
+        (self.cam, self.section) = (None, None);
     }
 
     pub fn toggle_building(&mut self) {
         self.show_building = !self.show_building;
-        self.cam = None;
+        (self.cam, self.section) = (None, None);
     }
 
     pub fn fit(&mut self) {

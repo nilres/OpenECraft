@@ -317,6 +317,10 @@ la direction et l'endroit d'où l'on regarde et ce que *Afficher* a activé ; un
 nom rétablit le tout. Avec l'étoile, *Accueil* du cube de vue mène à cette vue tant que son
 armoire est affichée.
 
+*Afficher › Coupe en 3D* ouvre la vue 3D selon un plan : choisissez son axe en bas de la vue,
+faites glisser le curseur, et prenez *Autre côté* pour voir le reste. Ce qui est coupé montre
+son intérieur en rouge. Seul ce qui reste se clique. Une vue enregistrée conserve la coupe.
+
 Commandes : `save_layout_view`, `set_layout_view`, `delete_layout_view` et
 `list_layout_views`.
 

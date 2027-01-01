@@ -900,7 +900,8 @@ fn saved_views_are_replaced_by_name_and_one_of_an_enclosure_is_home() {
     run(&mut s, "set_layout_view", json!({ "view": "Rear", "home": true })).unwrap();
     assert_eq!(homes(&mut s), ["Rear", "Other"], "one per enclosure");
     // Saved again: the same view, still home, with what is given now.
-    let again = run(&mut s, "save_layout_view", json!({ "view": "Rear", "enclosure": "+C1", "yaw": 170 })).unwrap();
+    let again = run(&mut s, "save_layout_view", json!({ "view": "Rear", "enclosure": "+C1", "yaw": 170, "section_axis": "z", "section_at": 80 })).unwrap();
+    assert_eq!(again["section"], json!({ "axis": "z", "at": 80.0, "flip": false }));
     assert_eq!((&again["yaw"], &again["home"]), (&json!(170.0), &json!(true)));
     assert_eq!(s.prj.layout.views.len(), 3);
     for (command, args) in [
@@ -908,6 +909,9 @@ fn saved_views_are_replaced_by_name_and_one_of_an_enclosure_is_home() {
         ("save_layout_view", json!({ "view": "X", "enclosure": "+C9" })),
         ("save_layout_view", json!({ "view": "X", "enclosure": "+C1", "pitch": 90 })),
         ("save_layout_view", json!({ "view": "X", "enclosure": "+C1", "shown": ["wires"] })),
+        ("save_layout_view", json!({ "view": "X", "enclosure": "+C1", "section_at": 5 })),
+        ("save_layout_view", json!({ "view": "X", "enclosure": "+C1", "section_axis": "q", "section_at": 5 })),
+        ("save_layout_view", json!({ "view": "X", "enclosure": "+C1", "section_axis": "x" })),
         ("set_layout_view", json!({ "view": "Rear", "new_name": "Door" })),
         ("set_layout_view", json!({ "view": "X", "home": true })),
         ("delete_layout_view", json!({ "view": "X" })),
