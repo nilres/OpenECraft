@@ -58,3 +58,13 @@ fn the_plc_card_overview_has_every_card_with_its_use_and_addresses() {
     prj.plc.stations[0].scheme = Scheme::Rockwell;
     assert_eq!(of(&report(&prj, ReportKind::PlcCardOverview), "Input bytes"), "");
 }
+
+/// The points of all cards are counted in one pass over the pages, with the result of counting them card by card.
+#[test]
+fn the_modules_of_all_cards_are_those_of_each_card() {
+    for prj in std::iter::once(demo_project()).chain(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)())) {
+        let cards = plc::cards(&prj);
+        let each: Vec<_> = cards.iter().map(|c| plc_hw::card_module(&prj, c)).collect();
+        assert_eq!(plc_hw::card_modules(&prj, &cards), each);
+    }
+}

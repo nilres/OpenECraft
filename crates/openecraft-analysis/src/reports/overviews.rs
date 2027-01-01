@@ -79,7 +79,7 @@ pub(super) fn plc_card_overview(prj: &Project, idx: &Index) -> Table {
         (tr_const!("Output bytes"), 0.8),
         (tr_const!("Page"), 1.0),
     ]);
-    let mut rows: Vec<(String, plc_hw::Module)> = plc::cards(prj).iter().map(|card| (plc_hw::station_of(prj, card).map(|s| s.name.clone()).unwrap_or_default(), plc_hw::card_module(prj, card))).collect();
+    let mut rows: Vec<(String, plc_hw::Module)> = plc_hw::card_modules(prj, &plc::cards(prj)).into_iter().map(|m| (plc_hw::station_of(prj, &m.card).map(|s| s.name.clone()).unwrap_or_default(), m)).collect();
     // Cards of no station last.
     rows.sort_by(|(a, m), (b, n)| a.is_empty().cmp(&b.is_empty()).then_with(|| natural_cmp(a, b)).then_with(|| (m.rack, m.slot).cmp(&(n.rack, n.slot))).then_with(|| natural_cmp(&m.card, &n.card)));
     for (station, m) in rows {
