@@ -417,6 +417,7 @@ Cores and cross-section	심선 및 단면적
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	페이지 {}의 모서리가 연결선과 맞지 않습니다: 두 방향에 각각 하나의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
+Corner radius (mm)	모서리 반경(mm)
 Corridor	복도
 Counter contact NC	카운터 접점 b접점
 Counter contact NC, cam operated	카운터 접점 b접점, 캠 작동
@@ -455,6 +456,7 @@ Customer phone	고객 전화
 Customs tariff number	관세 번호
 Cut length (m)	절단 길이(m)
 Cut length (mm)	절단 길이(mm)
+Cutout legend	컷아웃 목록
 Cylinder	실린더
 Cylinder, double-acting	실린더, 복동식
 Cylinder, single-acting	실린더, 단동식
@@ -858,6 +860,7 @@ Heating (W)	히터(W)
 Heating element	발열체
 Heating element three-phase	3상 발열체
 Heating, ventilation and air conditioning	난방, 환기 및 공조
+Height (mm)	높이(mm)
 Height of the room	방의 높이
 Hexagon	6각형
 Hide the axis triad of the 3D view	3D 보기의 좌표축 숨기기
@@ -2459,6 +2462,7 @@ Tubes	튜브
 Tubing	튜브
 Tubing / piping list	튜브 / 배관 목록
 Tubing {}	튜브 {}
+Turn (°)	회전(°)
 Turned once (quarter landing)	한 번 꺾임 (모서리 참)
 Turned twice (two quarter landings)	두 번 꺾임 (모서리 참 두 개)
 Twin ferrule	이중 페룰

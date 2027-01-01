@@ -442,6 +442,7 @@ Cores and cross-section	Fire și secțiune
 Cores used	Fire utilizate
 Cores × cross-section	Conductoare × secțiune
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Colțul de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în fiecare dintre cele două direcții și niciun punct de conexiune acolo
+Corner radius (mm)	Rază de colț (mm)
 Corridor	Coridor
 Counter contact NC	Contact de contor NÎ
 Counter contact NC, cam operated	Contact de contor NÎ, acționat cu camă
@@ -483,6 +484,7 @@ Customer phone	Telefonul clientului
 Customs tariff number	Cod tarifar vamal
 Cut length (m)	Lungime de tăiere (m)
 Cut length (mm)	Lungime de tăiere (mm)
+Cutout legend	Legenda decupajelor
 Cylinder	Cilindru
 Cylinder, double-acting	Cilindru cu dublu efect
 Cylinder, single-acting	Cilindru cu simplu efect
@@ -899,6 +901,7 @@ Heating (W)	Încălzire (W)
 Heating element	Element de încălzire
 Heating element three-phase	Element de încălzire trifazat
 Heating, ventilation and air conditioning	Încălzire, ventilație și climatizare
+Height (mm)	Înălțime (mm)
 Height of the room	Înălțimea încăperii
 Hertz	Hertz
 Hexagon	Hexagon
@@ -2583,6 +2586,7 @@ Tubes	Tuburi
 Tubing	Tuburi
 Tubing / piping list	Listă de tuburi / conducte
 Tubing {}	Tubul {}
+Turn (°)	Rotire (°)
 Turned once (quarter landing)	Cu o întoarcere (podest de colț)
 Turned twice (two quarter landings)	Cu două întoarceri (două podeste de colț)
 Twin ferrule	Manșon dublu

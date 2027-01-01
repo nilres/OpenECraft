@@ -441,6 +441,7 @@ Cores and cross-section	Жилы и сечение
 Cores used	Занято жил
 Cores × cross-section	Жилы × сечение
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Угол на странице {} не соответствует своим проводам: нужен один провод в каждом из его двух направлений и никакой точки подключения там
+Corner radius (mm)	Радиус угла (мм)
 Corridor	Коридор
 Counter contact NC	Контакт счётчика, размыкающий
 Counter contact NC, cam operated	Контакт счётчика, размыкающий, с кулачковым приводом
@@ -482,6 +483,7 @@ Customer phone	Телефон заказчика
 Customs tariff number	Код ТН ВЭД
 Cut length (m)	Длина отрезка (м)
 Cut length (mm)	Длина отрезка (мм)
+Cutout legend	Экспликация вырезов
 Cylinder	Цилиндр
 Cylinder, double-acting	Цилиндр двустороннего действия
 Cylinder, single-acting	Цилиндр одностороннего действия
@@ -898,6 +900,7 @@ Heating (W)	Обогрев (W)
 Heating element	Нагревательный элемент
 Heating element three-phase	Нагревательный элемент трёхфазный
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
+Height (mm)	Высота (мм)
 Height of the room	Высота помещения
 Hertz	Герц
 Hexagon	Шестиугольник
@@ -2582,6 +2585,7 @@ Tubes	Трубки
 Tubing	Трубы
 Tubing / piping list	Список труб / трубок
 Tubing {}	Труба {}
+Turn (°)	Поворот (°)
 Turned once (quarter landing)	С одним поворотом (угловая площадка)
 Turned twice (two quarter landings)	С двумя поворотами (две угловые площадки)
 Twin ferrule	Двойной наконечник-гильза

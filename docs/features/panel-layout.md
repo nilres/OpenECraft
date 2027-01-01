@@ -387,7 +387,10 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the
+bottom left corner of the face, its width and height before it is turned, its corner radius,
+its turn and the item it is for.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned

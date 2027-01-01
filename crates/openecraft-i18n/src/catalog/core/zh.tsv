@@ -413,6 +413,7 @@ Cores and cross-section	芯线和截面积
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点
+Corner radius (mm)	圆角半径 (mm)
 Corridor	走廊
 Counter contact NC	计数器触点，常闭
 Counter contact NC, cam operated	计数器触点，常闭，凸轮操作
@@ -453,6 +454,7 @@ Customer phone	客户电话
 Customs tariff number	海关税则号
 Cut length (m)	下料长度 (m)
 Cut length (mm)	下料长度 (mm)
+Cutout legend	开孔图例
 Cylinder	气缸
 Cylinder, double-acting	气缸，双作用
 Cylinder, single-acting	气缸，单作用
@@ -855,6 +857,7 @@ Heating (W)	加热 (W)
 Heating element	加热元件
 Heating element three-phase	三相加热元件
 Heating, ventilation and air conditioning	供暖、通风与空调
+Height (mm)	高度 (mm)
 Height of the room	房间高度
 Hexagon	6边形
 Hide the axis triad of the 3D view	隐藏 3D 视图的坐标轴
@@ -2450,6 +2453,7 @@ Tubes	管子
 Tubing	管材
 Tubing / piping list	管材 / 管道列表
 Tubing {}	管材 {}
+Turn (°)	旋转 (°)
 Turned once (quarter landing)	单转（转角平台）
 Turned twice (two quarter landings)	双转（两个转角平台）
 Twin ferrule	双线管型端子

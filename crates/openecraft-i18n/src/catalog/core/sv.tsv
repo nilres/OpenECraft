@@ -443,6 +443,7 @@ Cores and cross-section	Ledare och area
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hörnet på sida {} passar inte sina ledare: det behöver en ledare i var och en av sina två riktningar och ingen anslutningspunkt där
+Corner radius (mm)	Hörnradie (mm)
 Corridor	Korridor
 Counter contact NC	Räknarkontakt, brytande
 Counter contact NC, cam operated	Räknarkontakt, brytande, kammanövrerad
@@ -484,6 +485,7 @@ Customer phone	Kundens telefon
 Customs tariff number	Tulltaxenummer
 Cut length (m)	Kaplängd (m)
 Cut length (mm)	Kaplängd (mm)
+Cutout legend	Urtagsförteckning
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dubbelverkande
 Cylinder, single-acting	Cylinder, enkelverkande
@@ -900,6 +902,7 @@ Heating (W)	Värme (W)
 Heating element	Värmeelement
 Heating element three-phase	Värmeelement trefas
 Heating, ventilation and air conditioning	Värme, ventilation och luftkonditionering
+Height (mm)	Höjd (mm)
 Height of the room	Rummets höjd
 Hertz	Hertz
 Hexagon	Sexkant
@@ -2585,6 +2588,7 @@ Tubes	Slangar
 Tubing	Rör
 Tubing / piping list	Rör- / slanglista
 Tubing {}	Rör {}
+Turn (°)	Vridning (°)
 Turned once (quarter landing)	Svängd en gång (kvartsvilplan)
 Turned twice (two quarter landings)	Svängd två gånger (två kvartsvilplan)
 Twin ferrule	Dubbel ändhylsa
