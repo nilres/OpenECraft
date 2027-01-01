@@ -781,7 +781,6 @@ Flow switch NO (NFPA)	Průtokový spínač, spínací (NFPA)
 Fluid	Tekutiny
 Fluid component	Tekutinová komponenta
 Fluid port connected to an electrical connection point: {}	Přípoj tekutiny spojen s elektrickým přípojným bodem: {}
-Fluid power	Tekutinová technika
 Fluid power (ISO 1219)	Tekutinové mechanismy (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Tekutinové mechanismy a elektro v jednom projektu: pneumatické schéma s jednotkou úpravy vzduchu, ventilovým terminálem, ventily 5/2, škrticími ventily a válci; cívky a polohové spínače jsou propojeny s ventily a válci.
 Fluid power and process	Tekutinová a procesní technika
@@ -1171,6 +1170,8 @@ Machine frame	Rám stroje
 Machine number	Číslo stroje
 Macro {} comes from standard {}, further down the list than {}	Makro {} pochází z normy {}, níže v seznamu než {}
 Macro {} has no variant {}	Makro {} nemá variantu {}
+Macro {} has version {} and version {} (page {})	Makro {} má verzi {} a verzi {} (stránka {})
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro se od umístění tohoto rámečku změnilo. Nejprve aktualizujte rámeček
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Nejprve rámeček aktualizujte
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Aktualizace rámečku místo něj nakreslí makro normy {}
 Macros {} and {} have the same item number {}	Makra {} a {} mají stejné číslo položky {}
@@ -1370,6 +1371,7 @@ No enclosure in the panel layout yet.	V panelovém uspořádání zatím není �
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Na plochách, kterými může kabel vystupovat, není volné místo pro vývodku: uvolněte místo nebo přidejte přírubu kabelových vstupů
 No furniture and no task area {}	Žádný nábytek ani oblast zrakového úkolu {}
 No identifying letter for the device tag.	Žádné kódové písmeno pro označení přístroje.
+No item with id {} on page {}	Na stránce {1} není žádný prvek s id {0}
 No known column in the header row	V záhlaví není žádný známý sloupec
 No level {}	Žádné podlaží {}
 No light	Žádné světlo
@@ -1441,6 +1443,7 @@ Nothing required	Nic nepožadováno
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nic nebylo odesláno: jiný program mezitím změnil {} v hlavní knihovně. Zkuste to znovu
 Nothing was sent: {} cannot be written ({})	Nic nebylo odesláno: nelze zapsat {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nic nebylo odesláno: {} právě odesílá položky do této hlavní knihovny ({}). Zkuste to za chvíli znovu
+Nothing would be left in the macro box of {}: remove the box instead	V rámečku makra {} by nic nezůstalo: místo toho rámeček odeberte
 Number of NC contacts	Počet rozpínacích kontaktů
 Number of NO contacts	Počet spínacích kontaktů
 Number of auxiliary functions	Počet pomocných funkcí
@@ -1495,6 +1498,7 @@ Operator desk	Ovládací pult
 Operator panel	Ovládací panel
 Option content {} is kept without a page: its page {} no longer exists	Obsah varianty {} je zachován bez stránky: jeho stránka {} již neexistuje
 Option content {} is kept without a page: the project holds another state of it	Obsah varianty {} je zachován bez stránky: projekt obsahuje jeho jiný stav
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Skupina voleb {}: {} jsou aktivní současně, ale aktivní může být jen jedna volba skupiny. Zapněte jednu z nich znovu, aby se ostatní vypnuly
 Option {} is inactive: its content is hidden	Volba {} je neaktivní: její obsah je skrytý
 Option {}: {}	Volba {}: {}
 Option {}: {} assigned objects no longer exist	Volba {}: {} přiřazených objektů již neexistuje
@@ -2242,6 +2246,7 @@ Surge protective device	Přepěťová ochrana
 Surge suppressor	Omezovač přepětí
 Surroundings (lx)	Okolí (lx)
 Swing frame {}	Výklopný rám {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Nejprve vypněte volbu {}: spolu s volbou se odstraní jen obsah vypnuté volby
 Switch, 1-pole (installation)	Vypínač, jednopólový (instalace)
 Switch-disconnector (single-line)	Odpínač (jednopólový)
 Switch-disconnector 1-pole	Odpínač 1pólový
@@ -2343,6 +2348,7 @@ The comment does not end	Komentář není ukončen
 The comparison scheme {} has more than one rule for the kind {}	Schéma porovnání {} má více než jedno pravidlo pro druh {}
 The comparison scheme {} has no usable matching key for the kind {}	Schéma porovnání {} nemá použitelný klíč přiřazení pro druh {}
 The computer ID does not belong to project {}	ID počítače nepatří k projektu {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Podmínky voleb {} a {} jsou obě splněny, ale aktivní může být jen jedna volba skupiny {}
 The configuration is not a JSON object	Konfigurace není objekt JSON
 The connection point at {} has no name.	Přípojný bod na {} nemá název.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
@@ -2459,6 +2465,7 @@ The program name is longer than {} characters	Název programu je delší než {}
 The program name {} is taken, reserved or too long: the program is called {}	Název programu {} je obsazený, vyhrazený nebo příliš dlouhý: program se jmenuje {}
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project cannot send its library items to its own folder	Projekt nemůže odeslat své položky knihovny do vlastní složky
+The project does not have the macro {}: its macro library is needed to change the values	Projekt nemá makro {}: ke změně hodnot je potřeba jeho knihovna maker
 The project does not open: {}	Projekt nelze otevřít: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
