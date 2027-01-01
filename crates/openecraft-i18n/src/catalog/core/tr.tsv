@@ -1490,6 +1490,7 @@ Operator desk	Operatör masası
 Operator panel	Operatör paneli
 Option content {} is kept without a page: its page {} no longer exists	Seçenek içeriği {} sayfasız saklanıyor: sayfası {} artık yok
 Option content {} is kept without a page: the project holds another state of it	Seçenek içeriği {} sayfasız saklanıyor: projede bunun başka bir durumu var
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Seçenek grubu {}: {} aynı anda etkin, ancak bir grubun yalnızca bir seçeneği etkin olabilir. Diğerlerini kapatmak için birini yeniden açın
 Option {} is inactive: its content is hidden	{} seçeneği etkin değil: içeriği gizli
 Option {}: {}	{} seçeneği: {}
 Option {}: {} assigned objects no longer exist	{} seçeneği: atanmış {} nesne artık mevcut değil
@@ -2232,6 +2233,7 @@ Surge protective device	Aşırı gerilim koruma cihazı
 Surge suppressor	Aşırı gerilim sınırlayıcı
 Surroundings (lx)	Çevre (lx)
 Swing frame {}	Döner çerçeve {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Önce {} seçeneğini kapatın: yalnızca kapalı bir seçeneğin içeriği onunla birlikte silinir
 Switch, 1-pole (installation)	Anahtar, tek kutuplu (tesisat)
 Switch-disconnector (single-line)	Yük ayırıcı (tek hatlı)
 Switch-disconnector 1-pole	Yük ayırıcı 1 kutuplu
@@ -2334,6 +2336,7 @@ The comment does not end	Açıklama sonlanmıyor
 The comparison scheme {} has more than one rule for the kind {}	{} karşılaştırma şemasında şu tür için birden fazla kural var: {}
 The comparison scheme {} has no usable matching key for the kind {}	{} karşılaştırma şemasında şu tür için kullanılabilir eşleştirme anahtarı yok: {}
 The computer ID does not belong to project {}	Bilgisayar kimliği {} projesine ait değil
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	{} ve {} seçeneklerinin koşullarının ikisi de sağlanıyor, ancak {} grubunun yalnızca bir seçeneği etkin olabilir
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The connection point at {} has no name.	{} konumundaki bağlantı noktasının adı yok.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.

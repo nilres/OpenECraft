@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{} har ingen {}; den tar {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid eller custom
 Accepts a message as checked, so that it is no longer counted until it changes	Godkänner ett meddelande som kontrollerat, så att det inte längre räknas förrän det ändras
 Accessory part number, e.g. GEN.GLAND-M25	Tillbehörets artikelnummer, t.ex. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktiverar (visar) eller inaktiverar (döljer) innehållet i ett projektalternativ
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	Aktiverar (visar) eller inaktiverar (döljer) innehållet i ett projektalternativ; att aktivera ett i en grupp inaktiverar de andra i gruppen
 Additional power loss in W	Ytterligare effektförlust i W
 Address scheme: siemens, iec or rockwell	Adresschema: siemens, iec eller rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Lägger till ett solcellsfält på ett tak: modulrader på skenor och takkrokar parallellt med ett takfall, eller på ett platt tak lutade eller öst-väst på ballasterade monteringsfötter; utan x och z mitt på det främre eller högra takfallet. Utan byggnad och tak ett markmonterat fält på tomten: rader av lutade bord på nedslagna stolpar, utan x och z framför det som står i anläggningen. Modulerna och monteringsmaterialet hamnar i stycklistan
@@ -42,7 +42,7 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Lägger till en nod i kabelvägsnätet (förgrening, genomföring, där en kapsling eller apparat nås)
 Adds a page	Lägger till en sida
 Adds a planned device to a segment or changes it	Lägger till en planerad apparat i ett segment eller ändrar den
-Adds a project option or changes its description and condition	Lägger till ett projektalternativ eller ändrar dess beskrivning och villkor
+Adds a project option or changes its description, condition and group; what is not given stays	Lägger till ett projektalternativ eller ändrar dess beskrivning, villkor och grupp; det som inte anges finns kvar
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Lägger till en dragningsväg (kabelstege, slangstyrning) över monteringsplåten som dragningar föredrar
 Adds a segment below another one (or at the top)	Lägger till ett segment under ett annat (eller överst)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Lägger till ett avsnitt i kabelvägsnätet mellan två noder: kabelränna, kabelstege, kabelkanal, installationsrör, släpkedja, markförlagd eller fri förläggning
@@ -507,6 +507,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	Största avstånd mellan ledarhållarna, mm (standard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Största avstånd mellan takkrokarna längs en skena (markmonterat: mellan stolparna längs ett bord) i mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sidans rutnätsstorlek i mm, en av redigerarens rutnätsstorlekar (Visa › Rutnätsstorlek), som redigeraren och kommandona fäster mot på sidan (endast kretsschema-, översikts- och grafiksidor); 0: ingen egen, användarens rutnätsstorlek gäller i redigeraren och 4 mm i kommandona
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Grupp av alternativ där bara ett kan vara aktivt, t.ex. Voltage (tomt: ingen); är ett annat i gruppen aktivt stängs alternativet av
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupperar objekt till en byggrupp som markeras och flyttas tillsammans; utan namn lämnar objekten sina byggrupper
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Elementets greppunkt: start (vänster eller övre kant), center (standard) eller end på en apparats skenfäste; top_left, top, top_right, left, middle, right, bottom_left, bottom eller bottom_right på baksidan; hole1, hole2 … för borrhålen i dess artikel
@@ -1254,7 +1255,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Tar bort en parameter eller formel i mallen
 Removes a planned device from a segment	Tar bort en planerad apparat från ett segment
 Removes a project function definition; its symbols go back to their built-in one	Tar bort en funktionsdefinition i projektet; dess symboler får tillbaka sin inbyggda definition
-Removes a project option; its content stays in the project	Tar bort ett projektalternativ; dess innehåll stannar i projektet
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	Tar bort ett projektalternativ; dess innehåll stannar i projektet eller tas bort med ett avstängt alternativ (content)
 Removes a reference drawing from its page or level	Tar bort en referensritning från dess sida eller våning
 Removes a report block; the pages it generated stay	Tar bort ett rapportblock; de sidor det genererade finns kvar
 Removes a routing path or reservation	Tar bort en dragningsväg eller reservation
@@ -1865,6 +1866,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt eller it
 too long	för lång
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standard), ladder, trunking, conduit, drag_chain, buried eller free
+true: delete the pages and objects of the option too; it has to be switched off	true: ta även bort alternativets sidor och objekt; det måste vara avstängt
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: vrid båda texterna längs ledaren för en lodrät punkt (kräver sidan auto, tar bort handplacerade texter); false: vågrätt igen
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit eller other
 wired, problem or open	wired, problem eller open

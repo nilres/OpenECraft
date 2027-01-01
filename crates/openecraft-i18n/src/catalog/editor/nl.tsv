@@ -790,6 +790,7 @@ Delete enclosure	Behuizing verwijderen
 Delete enclosure {} with everything placed in it?	Behuizing {} verwijderen met alles wat erin geplaatst is?
 Delete group	Groep verwijderen
 Delete harness (its wires are removed from it)	Kabelboom verwijderen (de draden worden eruit verwijderd)
+Delete its content too	Inhoud ook verwijderen
 Delete link	Verbinding verwijderen
 Delete loop	Lus verwijderen
 Delete macro	Macro verwijderen
@@ -819,6 +820,7 @@ Deleted by {} on {}	Verwijderd door {} op {}
 Deleted completely: {} items of the layout, {} functions on the pages	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's; {} functies blijven op pagina's die niet bewerkt kunnen worden
 Deleted on {}	Verwijderd op {}
+Deletes the pages and objects of the option from the project	Verwijdert de pagina's en objecten van de optie uit het project
 Deletes the report blocks at and below this level with the pages they generated	Verwijdert de rapportblokken op en onder dit niveau met de pagina's die ze hebben gegenereerd
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Verwijdert de geselecteerde apparaten uit het hele project: hun functies op alle pagina's, hun plaatsen in de kastindeling en de 3D-weergave, hun apparaatgegevens; een geselecteerde klem wordt alleen verwijderd
 Deletes this copy of your changes for good	Verwijdert deze kopie van je wijzigingen definitief
@@ -1493,6 +1495,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Aft
 K, Q, MM …	K, Q, MM …
 Keep	Behouden
 Keep connections	Verbindingen behouden
+Keep its content	Inhoud behouden
 Keep on this page	Op deze pagina bewaren
 Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vorige pagina houden
 Keep the degree of protection	Beschermingsgraad behouden
@@ -2034,6 +2037,7 @@ Only in the project	Alleen in het project
 Only messages of the current page	Alleen meldingen van de huidige pagina
 Only of the same function category	Alleen van dezelfde functiecategorie
 Only on pages of these types (none ticked: on all)	Alleen op pagina's van deze typen (geen aangevinkt: op alle)
+Only one option of a group is active	Slechts één optie van een groep is actief
 Only parts whose function template provides the device's main function	Alleen artikelen waarvan de functiesjabloon de hoofdfunctie van het apparaat biedt
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
 Only tags with a question mark (pasted to number later)	Alleen aanduidingen met een vraagteken (geplakt om later te nummeren)
@@ -2408,6 +2412,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Zet elk apparaat van de simulatie terug in rust en de tijd ervan op nul
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Plaatst de DXF- / DWG-tekening van een ander vakgebied onder de pagina, gekoppeld aan het bestand en geplaatst op de oorsprong op de schaal van de pagina; de elementen ervan kunnen niet worden bewerkt
 Puts the page back into the main window	Zet de pagina terug in het hoofdvenster
+Puts the pages and objects of the option back into the project	Zet de pagina's en objecten van de optie terug in het project
 Puts the project into the folder it was opened from	Plaatst het project in de map waaruit het is geopend
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Zet het kleinste regelmatige veld van dit armatuur dat de vereiste verlichtingssterkte haalt op het plafond van de ruimte
 Quick fix: one undo step	Snelle correctie: één ongedaan-maakstap
@@ -2494,6 +2499,7 @@ Remove the folder from the database	De map uit de database verwijderen
 Remove the language (its translations stay in the dictionary)	De taal verwijderen (de vertalingen blijven in het woordenboek)
 Remove the macro box (its items stay)	Het macrokader verwijderen (de elementen ervan blijven)
 Remove the mounting plane with everything mounted on it	Het montagevlak verwijderen met alles wat erop gemonteerd is
+Remove the switched-off option {}? It has {} objects, {} of them pages.	De uitgeschakelde optie {} verwijderen? Ze heeft {} objecten, waarvan {} pagina's.
 Remove the value	Waarde verwijderen
 Remove the {} messages no longer reported	De {} niet meer gemelde meldingen verwijderen
 Remove unused	Ongebruikte verwijderen
@@ -3054,6 +3060,7 @@ Switched-off option	Uitgeschakelde optie
 Switched-off options	Uitgeschakelde opties
 Switches	Schakelaars
 Switches the options with a condition by the configurator options	Schakelt de opties met een voorwaarde volgens de configuratoropties
+Switches the other options of its group off	Schakelt de andere opties van zijn groep uit
 Switches to this workspace with its panes at their default places	Schakelt naar deze werkruimte met de deelvensters op hun standaardplaats
 Switches, push buttons and room thermostats	Schakelaars, drukknoppen en ruimtethermostaten
 Symbol editor	Symbooleditor

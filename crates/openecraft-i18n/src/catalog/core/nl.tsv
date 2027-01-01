@@ -1490,6 +1490,7 @@ Operator desk	Bedieningspaneel
 Operator panel	Bedieningspaneel
 Option content {} is kept without a page: its page {} no longer exists	Optie-inhoud {} blijft zonder pagina bewaard: de pagina {} bestaat niet meer
 Option content {} is kept without a page: the project holds another state of it	Optie-inhoud {} blijft zonder pagina bewaard: het project bevat een andere toestand ervan
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Optiegroep {}: {} zijn tegelijk actief, maar slechts één optie van een groep mag dat zijn. Schakel er een opnieuw in om de andere uit te schakelen
 Option {} is inactive: its content is hidden	Optie {} is inactief: de inhoud ervan is verborgen
 Option {}: {}	Optie {}: {}
 Option {}: {} assigned objects no longer exist	Optie {}: {} toegewezen objecten bestaan niet meer
@@ -2230,6 +2231,7 @@ Surge protective device	Overspanningsbeveiliging
 Surge suppressor	Overspanningsbegrenzer
 Surroundings (lx)	Omgeving (lx)
 Swing frame {}	Zwenkframe {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Schakel eerst de optie {} uit: alleen de inhoud van een uitgeschakelde optie wordt samen ermee verwijderd
 Switch, 1-pole (installation)	Schakelaar, enkelpolig (installatie)
 Switch-disconnector (single-line)	Lastscheider (eenlijnig)
 Switch-disconnector 1-pole	Lastscheider 1-polig
@@ -2333,6 +2335,7 @@ The comment does not end	Het commentaar wordt niet afgesloten
 The comparison scheme {} has more than one rule for the kind {}	Het vergelijkingsschema {} heeft meer dan één regel voor de soort {}
 The comparison scheme {} has no usable matching key for the kind {}	Het vergelijkingsschema {} heeft geen bruikbare koppelsleutel voor de soort {}
 The computer ID does not belong to project {}	De computer-ID hoort niet bij project {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Aan de voorwaarden van de opties {} en {} is allebei voldaan, maar slechts één optie van de groep {} kan actief zijn
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.

@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{} nie ma {}; przyjmuje {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid lub custom
 Accepts a message as checked, so that it is no longer counted until it changes	Akceptuje komunikat jako sprawdzony, dzięki czemu nie jest on liczony, dopóki się nie zmieni
 Accessory part number, e.g. GEN.GLAND-M25	Numer artykułu akcesorium, np. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktywuje (pokazuje) lub dezaktywuje (ukrywa) zawartość opcji projektu
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	Aktywuje (pokazuje) lub dezaktywuje (ukrywa) zawartość opcji projektu; aktywowanie jednej opcji grupy dezaktywuje pozostałe
 Additional power loss in W	Dodatkowe straty mocy w W
 Address scheme: siemens, iec or rockwell	Schemat adresowania: siemens, iec lub rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Dodaje pole PV do dachu: rzędy modułów na szynach i hakach dachowych równolegle do połaci albo na dachu płaskim pochylone lub wschód-zachód na balastowanych podstawach montażowych; bez x i z na środku przedniej lub prawej połaci. Bez budynku i dachu naziemne pole na działce: rzędy pochylonych stołów na wbijanych słupach, bez x i z przed tym, co stoi w instalacji. Moduły i materiał montażowy trafiają do zestawienia materiałów
@@ -42,7 +42,7 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Dodaje węzeł sieci tras (rozgałęzienie, przepust, miejsce dojścia do obudowy lub urządzenia)
 Adds a page	Dodaje stronę
 Adds a planned device to a segment or changes it	Dodaje zaplanowane urządzenie do segmentu lub je zmienia
-Adds a project option or changes its description and condition	Dodaje opcję projektu lub zmienia jej opis i warunek
+Adds a project option or changes its description, condition and group; what is not given stays	Dodaje opcję projektu lub zmienia jej opis, warunek i grupę; to, czego nie podano, pozostaje
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Dodaje nad płytą montażową ścieżkę prowadzenia (koryto kablowe, prowadnica węży), którą preferują trasy
 Adds a segment below another one (or at the top)	Dodaje segment pod innym segmentem (lub na najwyższym poziomie)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Dodaje odcinek sieci tras między dwoma węzłami: korytko kablowe, drabinka, kanał kablowy, rura, prowadnik kablowy, w ziemi lub ułożenie swobodne
@@ -507,6 +507,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	Największy odstęp uchwytów przewodu, mm (domyślnie 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Największy odstęp haków dachowych wzdłuż szyny (pole naziemne: słupów wzdłuż stołu) w mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Rozmiar siatki strony w mm, jeden z rozmiarów siatki edytora (Widok › Rozmiar siatki), do którego edytor i polecenia przyciągają na tej stronie (tylko strony schematu, przeglądowe i graficzne); 0: brak własnego, w edytorze obowiązuje rozmiar siatki użytkownika, w poleceniach 4 mm
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Grupa opcji, z których aktywna może być tylko jedna, np. Voltage (puste: brak); gdy inna z nich jest aktywna, opcja zostaje wyłączona
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupuje elementy w zespół, który jest zaznaczany i przesuwany razem; bez nazwy elementy opuszczają swoje zespoły
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Punkt chwytu elementu: start (lewa lub górna krawędź), center (domyślnie) lub end zaczepu szynowego urządzenia; top_left, top, top_right, left, middle, right, bottom_left, bottom lub bottom_right jego tylnej strony; hole1, hole2 … dla otworów jego artykułu
@@ -1255,7 +1256,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Usuwa parametr lub formułę szablonu
 Removes a planned device from a segment	Usuwa zaplanowane urządzenie z segmentu
 Removes a project function definition; its symbols go back to their built-in one	Usuwa definicję funkcji projektu; jej symbole otrzymują z powrotem definicję wbudowaną
-Removes a project option; its content stays in the project	Usuwa opcję projektu; jej zawartość pozostaje w projekcie
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	Usuwa opcję projektu; jej zawartość pozostaje w projekcie albo jest usuwana z wyłączoną opcją (content)
 Removes a reference drawing from its page or level	Usuwa rysunek referencyjny z jego strony lub poziomu
 Removes a report block; the pages it generated stay	Usuwa blok raportu; wygenerowane przez niego strony pozostają
 Removes a routing path or reservation	Usuwa ścieżkę prowadzenia lub rezerwację
@@ -1868,6 +1869,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt lub it
 too long	za długa
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (domyślnie), ladder, trunking, conduit, drag_chain, buried lub free
+true: delete the pages and objects of the option too; it has to be switched off	true: usuń też strony i obiekty opcji; musi być wyłączona
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: obróć oba teksty wzdłuż przewodu punktu pionowego (wymaga strony auto, usuwa teksty ustawione ręcznie); false: znów poziomo
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit lub other
 wired, problem or open	wired, problem lub open

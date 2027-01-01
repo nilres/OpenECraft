@@ -791,6 +791,7 @@ Delete enclosure	Szekrény törlése
 Delete enclosure {} with everything placed in it?	Törli a(z) {} szekrényt mindennel, ami benne van?
 Delete group	Csoport törlése
 Delete harness (its wires are removed from it)	Kábelköteg törlése (a vezetékei lekerülnek róla)
+Delete its content too	A tartalmát is törli
 Delete link	Kapcsolat törlése
 Delete loop	Kör törlése
 Delete macro	Makró törlése
@@ -820,6 +821,7 @@ Deleted by {} on {}	Törölte: {}, {}
 Deleted completely: {} items of the layout, {} functions on the pages	Teljesen törölve: az elrendezés {} eleme, az oldalak {} funkciója
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Teljesen törölve: az elrendezés {} eleme, az oldalak {} funkciója; {} funkció marad a nem szerkeszthető oldalakon
 Deleted on {}	Törölve: {}
+Deletes the pages and objects of the option from the project	Törli az opció oldalait és objektumait a projektből
 Deletes the report blocks at and below this level with the pages they generated	Törli a kimutatásblokkokat ezen a szinten és alatta az általuk létrehozott oldalakkal együtt
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Törli a kijelölt eszközöket az egész projektből: funkcióikat minden oldalon, helyüket a szekrényelrendezésben és a 3D nézetben, eszközadataikat; egy kijelölt sorkapocs egyedül törlődik
 Deletes this copy of your changes for good	Véglegesen törli a módosításai e másolatát
@@ -1495,6 +1497,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kö
 K, Q, MM …	K, Q, MM …
 Keep	Megtartás
 Keep connections	Kapcsolatok megtartása
+Keep its content	A tartalmát megtartja
 Keep on this page	Megtartás ezen az oldalon
 Keep sub-pages (3.a, 3.1) with the page before	Az aloldalak (3.a, 3.1) az előző oldalnál maradnak
 Keep the degree of protection	A védettségi fokozat megtartása
@@ -2038,6 +2041,7 @@ Only in the project	Csak a projektben
 Only messages of the current page	Csak az aktuális oldal üzenetei
 Only of the same function category	Csak ugyanabból a funkciókategóriából
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
+Only one option of a group is active	Egy csoportból csak egy opció aktív
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
 Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
@@ -2412,6 +2416,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	A szimuláció minden készülékét nyugalmi állapotba, az idejét pedig nullára állítja vissza
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Egy más szakág DXF- / DWG-rajzát az oldal alá helyezi, a fájljához kapcsolva és az eredeténél fogva, az oldal léptékében elhelyezve; az elemei nem szerkeszthetők
 Puts the page back into the main window	Visszateszi az oldalt a főablakba
+Puts the pages and objects of the option back into the project	Visszateszi az opció oldalait és objektumait a projektbe
 Puts the project into the folder it was opened from	A projektet abba a mappába helyezi, amelyből megnyitották
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ennek a lámpatestnek a legkisebb szabályos mezőjét, amely eléri az előírt megvilágítást, a helyiség mennyezetére teszi
 Quick fix: one undo step	Gyorsjavítás: egy visszavonási lépés
@@ -2498,6 +2503,7 @@ Remove the folder from the database	A mappa eltávolítása az adatbázisból
 Remove the language (its translations stay in the dictionary)	A nyelv eltávolítása (a fordításai a szótárban maradnak)
 Remove the macro box (its items stay)	A makródoboz eltávolítása (az elemei megmaradnak)
 Remove the mounting plane with everything mounted on it	A szerelősík eltávolítása mindennel, ami rá van szerelve
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Eltávolítja a kikapcsolt {} opciót? {} objektuma van, ebből {} oldal.
 Remove the value	Érték eltávolítása
 Remove the {} messages no longer reported	A {} már nem jelentett üzenet eltávolítása
 Remove unused	Nem használtak eltávolítása
@@ -3058,6 +3064,7 @@ Switched-off option	Kikapcsolt opció
 Switched-off options	Kikapcsolt opciók
 Switches	Kapcsolók
 Switches the options with a condition by the configurator options	A feltétellel rendelkező opciókat a konfigurátoropciók szerint kapcsolja
+Switches the other options of its group off	Kikapcsolja a csoportja többi opcióját
 Switches to this workspace with its panes at their default places	Átvált erre a munkaterületre, a panelek az alapértelmezett helyükön
 Switches, push buttons and room thermostats	Kapcsolók, nyomógombok és szobatermosztátok
 Symbol editor	Szimbólumszerkesztő

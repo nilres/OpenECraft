@@ -790,6 +790,7 @@ Delete enclosure	Odstranit skříň
 Delete enclosure {} with everything placed in it?	Odstranit skříň {} se vším, co je v ní umístěno?
 Delete group	Odstranit skupinu
 Delete harness (its wires are removed from it)	Odstranit svazek (jeho vodiče z něj budou odebrány)
+Delete its content too	Odstranit i její obsah
 Delete link	Odstranit propojení
 Delete loop	Odstranit smyčku
 Delete macro	Odstranit makro
@@ -819,6 +820,7 @@ Deleted by {} on {}	Smazal(a) {} {}
 Deleted completely: {} items of the layout, {} functions on the pages	Úplně odstraněno: {} prvků rozvržení, {} funkcí na stránkách
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Úplně odstraněno: {} prvků rozvržení, {} funkcí na stránkách; {} funkcí zůstává na stránkách, které nelze upravovat
 Deleted on {}	Smazáno {}
+Deletes the pages and objects of the option from the project	Odstraní stránky a objekty volby z projektu
 Deletes the report blocks at and below this level with the pages they generated	Odstraní bloky výkazů na této úrovni a pod ní se stránkami, které vygenerovaly
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Odstraní vybraná zařízení z celého projektu: jejich funkce na všech stránkách, jejich místa v rozvržení rozvaděče a ve 3D zobrazení, jejich data zařízení; vybraná svorka se odstraní sama
 Deletes this copy of your changes for good	Trvale odstraní tuto kopii vašich změn
@@ -1493,6 +1495,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Odb
 K, Q, MM …	K, Q, MM …
 Keep	Ponechat
 Keep connections	Zachovat propojení
+Keep its content	Ponechat její obsah
 Keep on this page	Ponechat na této stránce
 Keep sub-pages (3.a, 3.1) with the page before	Ponechat podstránky (3.a, 3.1) u předchozí stránky
 Keep the degree of protection	Zachovat stupeň krytí
@@ -2034,6 +2037,7 @@ Only in the project	Jen v projektu
 Only messages of the current page	Pouze hlášení aktuální stránky
 Only of the same function category	Pouze ze stejné kategorie funkcí
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
+Only one option of a group is active	Aktivní je jen jedna volba skupiny
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
 Only tags with a question mark (pasted to number later)	Pouze označení s otazníkem (vložená k pozdějšímu očíslování)
@@ -2408,6 +2412,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Vrátí každý přístroj simulace do klidu a její čas na nulu
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Umístí výkres DXF / DWG jiné profese pod stránku, propojený se svým souborem a umístěný podle svého původu v měřítku stránky; jeho prvky nelze upravovat
 Puts the page back into the main window	Vrátí stránku zpět do hlavního okna
+Puts the pages and objects of the option back into the project	Vrátí stránky a objekty volby do projektu
 Puts the project into the folder it was opened from	Uloží projekt do složky, ze které byl otevřen
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Umístí na strop místnosti nejmenší pravidelné pole tohoto svítidla, které dosáhne požadované osvětlenosti
 Quick fix: one undo step	Rychlá oprava: jeden krok zpět
@@ -2494,6 +2499,7 @@ Remove the folder from the database	Odebrat složku z databáze
 Remove the language (its translations stay in the dictionary)	Odebrat jazyk (jeho překlady zůstanou ve slovníku)
 Remove the macro box (its items stay)	Odebrat rámeček makra (jeho prvky zůstanou)
 Remove the mounting plane with everything mounted on it	Odebrat montážní rovinu se vším, co je na ní namontováno
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Odebrat vypnutou volbu {}? Počet objektů: {}, z toho stránek: {}.
 Remove the value	Odebrat hodnotu
 Remove the {} messages no longer reported	Odebrat {} hlášení, která se již nehlásí
 Remove unused	Odebrat nepoužívané
@@ -3054,6 +3060,7 @@ Switched-off option	Vypnutá volba
 Switched-off options	Vypnuté volby
 Switches	Spínače
 Switches the options with a condition by the configurator options	Přepne volby s podmínkou podle voleb konfigurátoru
+Switches the other options of its group off	Vypne ostatní volby své skupiny
 Switches to this workspace with its panes at their default places	Přepne do tohoto pracovního prostoru s panely na jejich výchozích místech
 Switches, push buttons and room thermostats	Spínače, tlačítka a prostorové termostaty
 Symbol editor	Editor symbolů

@@ -815,6 +815,7 @@ Delete enclosure	Panoyu sil
 Delete enclosure {} with everything placed in it?	{} panosu içine yerleştirilen her şeyle birlikte silinsin mi?
 Delete group	Grubu sil
 Delete harness (its wires are removed from it)	Kablo demetini sil (telleri demetten çıkarılır)
+Delete its content too	İçeriğini de sil
 Delete link	Bağlantıyı sil
 Delete loop	Döngüyü sil
 Delete macro	Makroyu sil
@@ -845,6 +846,7 @@ Deleted by {} on {}	Silen: {}, {}
 Deleted completely: {} items of the layout, {} functions on the pages	Tamamen silindi: yerleşimin {} öğesi, sayfalardaki {} fonksiyon
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Tamamen silindi: yerleşimin {} öğesi, sayfalardaki {} fonksiyon; {} fonksiyon düzenlenemeyen sayfalarda kalır
 Deleted on {}	Silinme zamanı: {}
+Deletes the pages and objects of the option from the project	Seçeneğin sayfalarını ve nesnelerini projeden siler
 Deletes the report blocks at and below this level with the pages they generated	Bu seviyedeki ve altındaki rapor bloklarını oluşturdukları sayfalarla birlikte siler
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Seçili cihazları tüm projeden siler: tüm sayfalardaki fonksiyonlarını, pano yerleşimindeki ve 3D görünümdeki yerlerini, cihaz verilerini; seçili bir klemens tek başına silinir
 Deletes this copy of your changes for good	Değişikliklerinizin bu kopyasını kalıcı olarak siler
@@ -1546,6 +1548,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Bua
 K, Q, MM …	K, Q, MM …
 Keep	Koru
 Keep connections	Bağlantıları koru
+Keep its content	İçeriğini koru
 Keep on this page	Bu sayfada tut
 Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki sayfayla birlikte tut
 Keep the degree of protection	Koruma derecesini koru
@@ -2100,6 +2103,7 @@ Only in the project	Yalnızca projede
 Only messages of the current page	Yalnızca geçerli sayfanın mesajları
 Only of the same function category	Yalnızca aynı işlev kategorisinden
 Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfalarda (hiçbiri işaretli değil: tümünde)
+Only one option of a group is active	Bir grubun yalnızca bir seçeneği etkindir
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
@@ -2482,6 +2486,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Simülasyonun tüm cihazlarını durağan duruma, zamanını da sıfıra döndürür
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Başka bir disiplinin DXF / DWG çizimini sayfanın altına koyar, dosyasına bağlı ve kökenine göre sayfanın ölçeğinde yerleştirilmiş; öğeleri düzenlenemez
 Puts the page back into the main window	Sayfayı ana pencereye geri koyar
+Puts the pages and objects of the option back into the project	Seçeneğin sayfalarını ve nesnelerini projeye geri koyar
 Puts the project into the folder it was opened from	Projeyi açıldığı klasöre koyar
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Bu armatürün gerekli aydınlık şiddetine ulaşan en küçük düzenli alanını odanın tavanına yerleştirir
 Quick fix: one undo step	Hızlı düzeltme: bir geri alma adımı
@@ -2570,6 +2575,7 @@ Remove the folder from the database	Klasörü veritabanından kaldır
 Remove the language (its translations stay in the dictionary)	Dili kaldır (çevirileri sözlükte kalır)
 Remove the macro box (its items stay)	Makro kutusunu kaldır (öğeleri kalır)
 Remove the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldır
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Kapalı {} seçeneği kaldırılsın mı? {} nesnesi var, bunların {} tanesi sayfa.
 Remove the value	Değeri kaldır
 Remove the {} messages no longer reported	Artık bildirilmeyen {} mesajı kaldır
 Remove unused	Kullanılmayanları kaldır
@@ -3140,6 +3146,7 @@ Switched-off option	Kapalı seçenek
 Switched-off options	Kapalı seçenekler
 Switches	Anahtarlar
 Switches the options with a condition by the configurator options	Koşullu seçenekleri yapılandırıcı seçeneklerine göre değiştirir
+Switches the other options of its group off	Grubundaki diğer seçenekleri kapatır
 Switches to this workspace with its panes at their default places	Bu çalışma alanına geçer ve bölmeleri varsayılan yerlerine koyar
 Switches, push buttons and room thermostats	Anahtarlar, butonlar ve oda termostatları
 Symbol editor	Sembol düzenleyici

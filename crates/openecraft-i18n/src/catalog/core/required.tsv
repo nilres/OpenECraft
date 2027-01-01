@@ -739,7 +739,6 @@ Cover sheet, table of contents, schematic pages with function and location, devi
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación
 Cross fitting	Kreuzverschraubung	Raccord en croix	Racor en cruz
-Cross reference	Querverweis	Renvoi	Referencia cruzada
 Cross reference display	Querverweisanzeige	Affichage des renvois	Visualización de referencias cruzadas
 Cross-section and cut length	Querschnitt und Zuschnittlänge	Section et longueur de coupe	Sección y longitud de corte
 Cross-section of the motor circuit	Querschnitt des Motorstromkreises	Section du circuit moteur	Sección del circuito del motor
@@ -2120,6 +2119,7 @@ Operator desk	Bedienpult	Pupitre de commande	Pupitre de mando
 Operator panel	Bedienpult	Pupitre de commande	Panel de mando
 Option content {} is kept without a page: its page {} no longer exists	Optionsinhalt {} bleibt ohne Seite erhalten: seine Seite {} existiert nicht mehr	Le contenu d'option {} est conservé sans page : sa page {} n'existe plus	El contenido de opción {} se conserva sin página: su página {} ya no existe
 Option content {} is kept without a page: the project holds another state of it	Optionsinhalt {} bleibt ohne Seite erhalten: das Projekt enthält einen anderen Stand davon	Le contenu d'option {} est conservé sans page : le projet en contient un autre état	El contenido de opción {} se conserva sin página: el proyecto contiene otro estado de él
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Optionsgruppe {}: {} sind zugleich aktiv, aber nur eine Option einer Gruppe kann es sein. Schalten Sie eine davon erneut ein, um die anderen auszuschalten	Groupe d'options {} : {} sont actives ensemble, mais une seule option d'un groupe peut l'être. Réactivez l'une d'elles pour désactiver les autres	Grupo de opciones {}: {} están activas a la vez, pero solo puede estarlo una opción de un grupo. Vuelva a activar una de ellas para desactivar las demás
 Option {} is inactive: its content is hidden	Option {} ist inaktiv: Ihr Inhalt ist ausgeblendet	L'option {} est inactive : son contenu est masqué	La opción {} está inactiva: su contenido está oculto
 Option {} is there twice	Option {} gibt es zweimal	L'option {} existe deux fois	La opción {} está dos veces
 Option {}: a parameter takes no braces and no blanks around a value	Option {}: Ein Parameter nimmt keine geschweiften Klammern und keine Leerzeichen um einen Wert an	Option {} : un paramètre n'accepte ni accolades ni espaces autour d'une valeur	Opción {}: un parámetro no admite llaves ni espacios alrededor de un valor
@@ -3129,6 +3129,7 @@ Surge suppressor	Überspannungsbegrenzer	Limiteur de surtension	Supresor de sobr
 Surroundings (lx)	Umgebung (lx)	Environs (lx)	Entorno (lx)
 Swing frame {}	Schwenkrahmen {}	Cadre pivotant {}	Bastidor pivotante {}
 Switch	Schalter	Interrupteur	Interruptor
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Die Option {} zuerst ausschalten: Nur der Inhalt einer ausgeschalteten Option wird mit ihr gelöscht	Désactivez d'abord l'option {} : seul le contenu d'une option désactivée est supprimé avec elle	Desactive primero la opción {}: solo el contenido de una opción desactivada se elimina con ella
 Switch, 1-pole (installation)	Ausschalter, einpolig (Installation)	Interrupteur unipolaire (installation)	Interruptor unipolar (instalación)
 Switch-disconnector (single-line)	Lasttrennschalter (einpolig)	Interrupteur-sectionneur (unifilaire)	Interruptor-seccionador (unifilar)
 Switch-disconnector 1-pole	Lasttrennschalter 1-polig	Interrupteur-sectionneur 1 pôle	Interruptor-seccionador 1 polo
@@ -3339,6 +3340,7 @@ The comparison scheme {} has no usable matching key for the kind {}	Das Vergleic
 The component of the page fails	Die Komponente der Seite ist fehlerhaft	Le composant de la page est en erreur	El componente de la página tiene un error
 The component {} is not pinned	Die Komponente {} ist nicht festgelegt	Le composant {} n'est pas fixé	El componente {} no está fijado
 The computer ID does not belong to project {}	Die Computer-ID gehört nicht zum Projekt {}	L'identifiant d'ordinateur n'appartient pas au projet {}	El ID del equipo no pertenece al proyecto {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Die Bedingungen der Optionen {} und {} sind beide erfüllt, aber nur eine Option der Gruppe {} kann aktiv sein	Les conditions des options {} et {} sont toutes deux remplies, mais une seule option du groupe {} peut être active	Se cumplen las condiciones de las opciones {} y {}, pero solo una opción del grupo {} puede estar activa
 The configuration is not a JSON object	Die Konfiguration ist kein JSON-Objekt	La configuration n'est pas un objet JSON	La configuración no es un objeto JSON
 The configuration needs a name	Die Konfiguration braucht einen Namen	La configuration a besoin d'un nom	La configuración necesita un nombre
 The configuration {} has generated pages ({}): choose whether to keep or delete them	Die Konfiguration {} hat erzeugte Seiten ({}): Wählen Sie, ob sie bleiben oder gelöscht werden	La configuration {} a des pages générées ({}) : choisissez de les garder ou de les supprimer	La configuración {} tiene páginas generadas ({}): elija si se conservan o se eliminan

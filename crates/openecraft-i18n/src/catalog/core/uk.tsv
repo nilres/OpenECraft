@@ -1485,6 +1485,7 @@ Operator desk	Пульт оператора
 Operator panel	Пульт оператора
 Option content {} is kept without a page: its page {} no longer exists	Вміст опції {} збережено без сторінки: його сторінка {} більше не існує
 Option content {} is kept without a page: the project holds another state of it	Вміст опції {} збережено без сторінки: у проєкті є інший його стан
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Група опцій {}: {} активні одночасно, але в групі може бути активна лише одна опція. Увімкніть одну з них ще раз, щоб вимкнути решту
 Option {} is inactive: its content is hidden	Опція {} неактивна: її вміст приховано
 Option {}: {}	Опція {}: {}
 Option {}: {} assigned objects no longer exist	Опція {}: призначених об’єктів, яких більше не існує: {}
@@ -2224,6 +2225,7 @@ Surge protective device	Пристрій захисту від перенапр�
 Surge suppressor	Обмежувач перенапруги
 Surroundings (lx)	Навколишня зона (lx)
 Swing frame {}	Поворотна рама {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Спочатку вимкніть опцію {}: разом з опцією видаляється лише вміст вимкненої опції
 Switch, 1-pole (installation)	Вимикач, однополюсний (електроустановка)
 Switch-disconnector (single-line)	Вимикач-роз’єднувач (однолінійне зображення)
 Switch-disconnector 1-pole	Вимикач-роз’єднувач, 1-полюсний
@@ -2324,6 +2326,7 @@ The comment does not end	Коментар не закрито
 The comparison scheme {} has more than one rule for the kind {}	Схема порівняння {} має більше одного правила для виду {}
 The comparison scheme {} has no usable matching key for the kind {}	Схема порівняння {} не має придатного ключа зіставлення для виду {}
 The computer ID does not belong to project {}	ID комп'ютера не належить до проєкту {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Умови опцій {} і {} виконано одночасно, але в групі {} може бути активна лише одна опція
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
 The connection point at {} has no name.	Точка підключення в {} не має назви.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.

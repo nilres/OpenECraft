@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{} не имеет {}; принимает {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid или custom
 Accepts a message as checked, so that it is no longer counted until it changes	Принимает сообщение как проверенное, чтобы оно больше не учитывалось, пока не изменится
 Accessory part number, e.g. GEN.GLAND-M25	Номер изделия принадлежности, например GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Активирует (показывает) или деактивирует (скрывает) содержимое опции проекта
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	Активирует (показывает) или деактивирует (скрывает) содержимое опции проекта; активация одной опции группы деактивирует остальные опции группы
 Additional power loss in W	Дополнительные потери мощности в W
 Address scheme: siemens, iec or rockwell	Схема адресации: siemens, iec или rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Добавляет фотоэлектрическое поле на крышу: ряды модулей на рейках и кровельных крюках параллельно скату или на плоской крыше с наклоном или по схеме восток-запад на балластных монтажных основаниях; без x и z посередине переднего или правого ската. Без здания и крыши — наземное поле на участке: ряды наклонных столов на забивных стойках, без x и z перед тем, что стоит в установке. Модули и монтажный материал попадают в спецификацию
@@ -42,7 +42,7 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Добавляет узел сети трасс (ответвление, проход, точка подхода к корпусу или устройству)
 Adds a page	Добавляет лист
 Adds a planned device to a segment or changes it	Добавляет запланированное устройство в сегмент или изменяет его
-Adds a project option or changes its description and condition	Добавляет опцию проекта или изменяет её описание и условие
+Adds a project option or changes its description, condition and group; what is not given stays	Добавляет опцию проекта или изменяет её описание, условие и группу; то, что не указано, остаётся
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Добавляет над монтажной панелью путь прокладки (кабельный лоток, направляющая трубок), который трассы предпочитают
 Adds a segment below another one (or at the top)	Добавляет сегмент под другим (или на верхнем уровне)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Добавляет участок сети трасс между двумя узлами: кабельный лоток, лестница, короб, труба, кабельная цепь, в земле или свободная прокладка
@@ -506,6 +506,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	Наибольшее расстояние между держателями проводника, мм (по умолчанию 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Шаг сетки листа в мм, один из шагов сетки редактора (Вид › Шаг сетки), к которому редактор и команды привязывают на нём (только листы схем, обзорные и графические листы); 0: собственного нет, в редакторе действует шаг сетки пользователя, в командах 4 мм
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Группа опций, из которых может быть активна только одна, например Voltage (пусто: нет); если активна другая опция группы, эта отключается
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Точка захвата элемента: start (левый или верхний край), center (по умолчанию) или end реечного крепления устройства; top_left, top, top_right, left, middle, right, bottom_left, bottom или bottom_right его задней стороны; hole1, hole2 … для отверстий его изделия
@@ -1253,7 +1254,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Удаляет параметр или формулу шаблона
 Removes a planned device from a segment	Удаляет запланированное устройство из сегмента
 Removes a project function definition; its symbols go back to their built-in one	Удаляет определение функции проекта; его символы снова получают встроенное определение
-Removes a project option; its content stays in the project	Удаляет опцию проекта; её содержимое остаётся в проекте
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	Удаляет опцию проекта; её содержимое остаётся в проекте или удаляется вместе с отключённой опцией (content)
 Removes a reference drawing from its page or level	Удаляет опорный чертёж с его страницы или уровня
 Removes a report block; the pages it generated stay	Удаляет блок отчёта; созданные им листы остаются
 Removes a routing path or reservation	Удаляет путь прокладки или резервирование
@@ -1864,6 +1865,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt или it
 too long	слишком длинная
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (по умолчанию), ladder, trunking, conduit, drag_chain, buried или free
+true: delete the pages and objects of the option too; it has to be switched off	true: удалить также листы и объекты опции; она должна быть отключена
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: повернуть оба текста вдоль проводника вертикальной точки (нужна сторона auto, убирает тексты, размещённые вручную); false: снова горизонтально
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit или other
 wired, problem or open	wired, problem или open

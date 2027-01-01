@@ -1486,6 +1486,7 @@ Operator desk	Pupitru de comandă
 Operator panel	Panou de operare
 Option content {} is kept without a page: its page {} no longer exists	Conținutul de opțiune {} este păstrat fără pagină: pagina sa {} nu mai există
 Option content {} is kept without a page: the project holds another state of it	Conținutul de opțiune {} este păstrat fără pagină: proiectul conține o altă stare a lui
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Grupul de opțiuni {}: {} sunt active împreună, dar numai o opțiune a unui grup poate fi activă. Activați din nou una dintre ele pentru a le dezactiva pe celelalte
 Option {} is inactive: its content is hidden	Opțiunea {} este inactivă: conținutul său este ascuns
 Option {}: {}	Opțiunea {}: {}
 Option {}: {} assigned objects no longer exist	Opțiunea {}: {} obiecte atribuite nu mai există
@@ -2226,6 +2227,7 @@ Surge protective device	Dispozitiv de protecție la supratensiune
 Surge suppressor	Limitator de supratensiune
 Surroundings (lx)	Zonă înconjurătoare (lx)
 Swing frame {}	Cadru rabatabil {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Dezactivați mai întâi opțiunea {}: numai conținutul unei opțiuni dezactivate este șters împreună cu ea
 Switch, 1-pole (installation)	Întrerupător, monopolar (instalații)
 Switch-disconnector (single-line)	Separator de sarcină (monofilar)
 Switch-disconnector 1-pole	Separator de sarcină monopolar
@@ -2326,6 +2328,7 @@ The comment does not end	Comentariul nu se încheie
 The comparison scheme {} has more than one rule for the kind {}	Schema de comparare {} are mai mult de o regulă pentru tipul {}
 The comparison scheme {} has no usable matching key for the kind {}	Schema de comparare {} nu are nicio cheie de potrivire utilizabilă pentru tipul {}
 The computer ID does not belong to project {}	ID-ul calculatorului nu aparține proiectului {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Condițiile opțiunilor {} și {} sunt ambele îndeplinite, dar numai o opțiune a grupului {} poate fi activă
 The configuration is not a JSON object	Configurația nu este un obiect JSON
 The connection point at {} has no name.	Punctul de conexiune de la {} nu are nume.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.

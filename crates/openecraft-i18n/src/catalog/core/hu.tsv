@@ -1485,6 +1485,7 @@ Operator desk	Kezelőpult
 Operator panel	Kezelőpanel
 Option content {} is kept without a page: its page {} no longer exists	A(z) {} opciótartalom oldal nélkül marad meg: a(z) {} oldala már nem létezik
 Option content {} is kept without a page: the project holds another state of it	A(z) {} opciótartalom oldal nélkül marad meg: a projekt egy másik állapotát tartalmazza
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	{} opciócsoport: {} egyszerre aktív, de egy csoportból csak egy opció lehet az. Kapcsolja be újra az egyiket, hogy a többi kikapcsoljon
 Option {} is inactive: its content is hidden	A(z) {} opció inaktív: a tartalma rejtve van
 Option {}: {}	{} opció: {}
 Option {}: {} assigned objects no longer exist	{} opció: {} hozzárendelt objektum már nem létezik
@@ -2224,6 +2225,7 @@ Surge protective device	Túlfeszültség-védelmi eszköz
 Surge suppressor	Túlfeszültség-korlátozó
 Surroundings (lx)	Környezet (lx)
 Swing frame {}	Lengőkeret {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Előbb kapcsolja ki a(z) {} opciót: csak egy kikapcsolt opció tartalma törlődik vele együtt
 Switch, 1-pole (installation)	Kapcsoló, egypólusú (installációs)
 Switch-disconnector (single-line)	Terheléskapcsoló (egyvonalas)
 Switch-disconnector 1-pole	Terheléskapcsoló, 1 pólusú
@@ -2324,6 +2326,7 @@ The comment does not end	A megjegyzés nincs lezárva
 The comparison scheme {} has more than one rule for the kind {}	A(z) {} összehasonlítási sémának egynél több szabálya van ehhez a fajtához: {}
 The comparison scheme {} has no usable matching key for the kind {}	A(z) {} összehasonlítási sémának nincs használható párosítási kulcsa ehhez a fajtához: {}
 The computer ID does not belong to project {}	A számítógép azonosítója nem tartozik a(z) {} projekthez
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	A(z) {} és a(z) {} opció feltétele is teljesül, de a(z) {} csoportból csak egy opció lehet aktív
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
