@@ -916,6 +916,26 @@ fn place_in_another_representation_draws_a_terminal_in_pieces() {
     assert!(placed.is_piece() && placed.function == t.id, "{:?}", errors(&app));
 }
 
+/// Roadmap F08.9: the tool stays for the next piece until all connection points of the part are drawn.
+#[test]
+fn the_tool_stays_while_a_terminal_has_points_to_draw() {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let mut prj = openecraft_core::sample::demo_project();
+    let t = openecraft_core::strips::terminals(&prj, "-X1").remove(0);
+    prj.parts.push(Part { number: "ACME.POT".into(), functions: vec![FunctionTemplate::new(FnKind::Terminal, "a b c d e")], ..Default::default() });
+    openecraft_core::strips::areas::set_part(&mut prj, "-X1", t.id, "ACME.POT").unwrap();
+    prj.pages[t.page].symbols[t.sym].pins = vec!["a".into(), "b".into()];
+    let symbol = prj.pages[t.page].symbols[t.sym].sym.clone();
+    let (mut app, ctx) = app_with(prj);
+    let place = |app: &mut App, x: f32| {
+        app.set_tool(Tool::Select);
+        app.place_function(&ctx, crate::editor::PlaceFunction { function: t.id, page: t.page, symbol: symbol.clone(), at: openecraft_core::geom::p(x, 20.0), rot: 0, mirror: false });
+        (matches!(app.editor.tool, Tool::Place(_)), app.editor.place_function)
+    };
+    assert_eq!(place(&mut app, 20.0), (true, Some(t.id)), "e is left");
+    assert_eq!(place(&mut app, 40.0), (false, None), "all are drawn");
+}
+
 #[test]
 fn place_in_another_representation_places_where_the_pointer_snapped() {
     use openecraft_core::model::{Page, PageKind, SymbolInst};
