@@ -319,7 +319,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                         }
                                         let label = ui.colored_label(color, state_name(*st));
                                         // What the box was placed from, looked up only while the text is shown.
-                                        let had = Some(b).filter(|_| *st == macro_boxes::State::Outdated && label.hovered());
+                                        let had = (*st == macro_boxes::State::Outdated && label.hovered()).then_some(b);
                                         let had = had.and_then(|b| macro_boxes::origin(&session.prj, b)).zip(macros::find(&session.prj, lib, name)).filter(|(had, m)| had != m);
                                         if let Some((had, m)) = had {
                                             label.on_hover_ui(|ui| {
