@@ -631,7 +631,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "plugs", "production", "routing3d", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
-    ("fluid", &["issue", "model", "netlist", "panel", "symbols", "wirenum"]),
+    // the sizes of the ports and fittings from the parts of the devices (roadmap F17.11)
+    ("fluid", &["issue", "model", "netlist", "panel", "parts", "symbols", "wirenum"]),
     ("interruption", &["geom", "model", "properties", "references", "symbols"]),
     ("references", &["frame", "functions", "index", "model", "netlist", "properties", "representation", "structure", "symbols"]),
     ("electrofluid", &["fluid", "index", "issue", "model", "references", "structure", "symbols"]),
