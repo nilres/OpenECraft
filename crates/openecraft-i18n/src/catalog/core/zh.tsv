@@ -1691,6 +1691,8 @@ Project property of the property database (by key)	属性数据库中的项目�
 Project revision	项目修订
 Project symbols	项目符号
 Proof test interval	检验测试间隔
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	设备在其页面上的属性，按顺序排列，以 ; 分隔，按名称或属性键，每项可在 = 后给出自己的名称，例如 device.description=用途（默认：在设备上设置的属性）
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	设备页上每个部件的属性（同 device_properties），例如 part.manufacturer; part.price（默认：技术数据，不含价格和供应商）
 Prospective short-circuit current	预期短路电流
 Protection against electric shock: the measures and their components	电击防护：措施及其组成部分
 Protection class	保护类别
@@ -1926,6 +1928,7 @@ Screen fabric, 5 % open	织物遮阳帘，5 % 开孔
 Second	秒
 Second end only	仅第二端
 Secondary voltage	二次电压
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	按顺序排列的设备页的部分，以逗号分隔：properties, parts, placements（默认：全部）
 Segment definitions	段定义
 Segregation: {} run together with power conductors over {} mm	隔离：{} 与动力导体并行敷设超过 {} mm
 Selective up to (A)	选择性上限 (A)
@@ -2244,6 +2247,7 @@ The corner radius is at most half the short side: {} mm	圆角半径最大为短
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
+The device pages have the property {} twice	设备页中属性 {} 出现两次
 The drawing has more than {} points	图纸超过 {} 个点
 The drawing has no closed outline	图纸中没有封闭的轮廓
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 页的图大于页的绘图区域：适合选项可将其缩小
@@ -2539,6 +2543,7 @@ Unknown order of the bookmarks: {}	未知的书签排列：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
+Unknown section of the device pages: {}, use properties, parts or placements	设备页的未知部分：{}，请使用 properties、parts 或 placements
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”
 Unknown tool {}	未知刀具 {}

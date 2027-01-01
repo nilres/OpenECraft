@@ -1784,6 +1784,8 @@ Project property of the property database (by key)	Projekt tulajdonsága a tulaj
 Project revision	Projektrevízió
 Project symbols	Projektszimbólumok
 Proof test interval	Ellenőrző vizsgálat időköze
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egy eszköz tulajdonságai az oldalán sorrendben, ; jellel elválasztva, név vagy tulajdonságkulcs szerint, mindegyik saját névvel az = után, pl. device.description=Cél (alapértelmezés: az eszköznél megadottak)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Minden cikk tulajdonságai egy eszköz oldalán (mint a device_properties), pl. part.manufacturer; part.price (alapértelmezés: a műszaki adatok, árak és szállítók nélkül)
 Prospective short-circuit current	Várható zárlati áram
 Protection against electric shock: the measures and their components	Áramütés elleni védelem: az intézkedések és elemeik
 Protection class	Érintésvédelmi osztály
@@ -2022,6 +2024,7 @@ Screen fabric, 5 % open	Screen szövet, 5 % nyitott
 Second	Másodperc
 Second end only	Csak a második vég
 Secondary voltage	Szekunder feszültség
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Az eszközök oldalainak szakaszai sorrendben, vesszővel elválasztva: properties, parts, placements (alapértelmezés: mind)
 Segment definitions	Szegmensdefiníciók
 Segregation: {} run together with power conductors over {} mm	Elkülönítés: {} {} mm hosszon erősáramú vezetőkkel együtt halad
 Selective up to (A)	Szelektív eddig (A)
@@ -2353,6 +2356,7 @@ The corner radius is at most half the short side: {} mm	A sarokrádiusz legfelje
 The corners of the plot boundary must be numbers	A telekhatár sarkainak számoknak kell lenniük
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	A telek nappali fénye egy időpontra van állítva, és a vonatkoztatási pontjának nincs szélessége és hosszúsága: a nap nem helyezhető el
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	A bemutató projekt: PLC be- és kimenetek, a szekrény elrendezése sínekkel, kábelcsatornákkal és ajtókészülékekkel, ajtókábelköteg és motorkábel.
+The device pages have the property {} twice	Az eszközök oldalain a(z) {} tulajdonság kétszer szerepel
 The drawing has more than one symbol (block OEC_SYMBOL)	A rajzban egynél több szimbólum van (OEC_SYMBOL blokk)
 The drawing has more than {} MB	A rajz nagyobb, mint {} MB
 The drawing has more than {} objects	A rajzban több mint {} objektum van
@@ -2671,6 +2675,7 @@ Unknown order of the bookmarks: {}	A könyvjelzők ismeretlen elrendezése: {}
 Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
 Unknown placeholder {} in the text of the bookmarks	Ismeretlen helyőrző a könyvjelzők szövegében: {}
 Unknown revision	Ismeretlen revízió
+Unknown section of the device pages: {}, use properties, parts or placements	Az eszközök oldalainak ismeretlen szakasza: {}, használható: properties, parts vagy placements
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
 Unknown tool {}	Ismeretlen szerszám: {}

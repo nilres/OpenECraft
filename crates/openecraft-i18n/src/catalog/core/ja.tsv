@@ -1716,6 +1716,8 @@ Project property of the property database (by key)	プロパティデータベ�
 Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
 Proof test interval	プルーフテスト間隔
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	機器のページに示すプロパティ。順序どおりに ; で区切り、名前またはプロパティキーで指定、= の後に独自の名前、例: device.description=用途（既定: 機器に設定されたもの）
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	機器のページに示す各部品のプロパティ（device_properties と同様）、例: part.manufacturer; part.price（既定: 技術データ、価格と仕入先は除く）
 Prospective short-circuit current	推定短絡電流
 Protection against electric shock: the measures and their components	感電保護：保護方式とその構成要素
 Protection class	保護クラス
@@ -1951,6 +1953,7 @@ Screen fabric, 5 % open	スクリーン生地、開口率 5 %
 Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	機器のページの項目を順序どおりにコンマで区切って指定：properties, parts, placements（既定: すべて）
 Segment definitions	セグメント定義
 Segregation: {} run together with power conductors over {} mm	離隔: {} が動力導体と {} mm にわたって並走しています
 Selective up to (A)	選択遮断の上限 (A)
@@ -2270,6 +2273,7 @@ The corner radius is at most half the short side: {} mm	角の半径は短い辺
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
+The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
 The drawing has more than {} points	図面の点が {} 個を超えています
 The drawing has no closed outline	図面に閉じた輪郭がありません
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
@@ -2567,6 +2571,7 @@ Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
+Unknown section of the device pages: {}, use properties, parts or placements	機器のページの不明な項目: {}、properties、parts、placements のいずれかを使用してください
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'
 Unknown tool {}	不明な工具 {}

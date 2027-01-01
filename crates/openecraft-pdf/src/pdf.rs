@@ -155,8 +155,8 @@ pub struct Options<'a> {
     pub bookmarks: Bookmarks,
     /// The text of the bookmark of a page, with the placeholders of title blocks; empty: its full name and description.
     pub bookmark_text: &'a str,
-    /// A page per device after the pages of the project ([`device_pages`]) for those whose tag matches (empty: all); none: no such pages.
-    pub devices: Option<&'a str>,
+    /// A page per device after the pages of the project ([`device_pages`]) for those and with the data chosen; none: no such pages.
+    pub devices: Option<&'a device_pages::Choice>,
     /// Every symbol leads to the other places of its device too ([`device_pages::links`]).
     pub jump_chain: bool,
     /// The collected files that lie beside the document: name and path from it, `/` between folders. A link to another
@@ -1151,7 +1151,7 @@ pub fn part(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title
 fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title: String, opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> Part {
     let Options { pdfa, layers, output, bookmarks, .. } = options;
     let idx = &an.index;
-    let devices = options.devices.map(|filter| device_pages::pages(prj, an, sel, filter)).unwrap_or_default();
+    let devices = options.devices.map(|choice| device_pages::pages(prj, an, sel, choice)).unwrap_or_default();
     let areas = device_pages::links(prj, an, sel, &devices, options.jump_chain);
     let mut pages: Vec<PdfDraw> = sel
         .iter()

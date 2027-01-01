@@ -1789,6 +1789,8 @@ Project property of the property database (by key)	Projektegenskap i egenskapsda
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Intervall för återkommande provning
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egenskaper för en apparat på dess sida i ordning, åtskilda med ;, efter namn eller egenskapsnyckel, var och en med eget namn efter =, t.ex. device.description=Syfte (standard: de som är angivna för apparaten)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaper för varje artikel på en apparats sida (som device_properties), t.ex. part.manufacturer; part.price (standard: tekniska data, utan priser och leverantörer)
 Prospective short-circuit current	Förväntad kortslutningsström
 Protection against electric shock: the measures and their components	Skydd mot elchock: åtgärderna och deras delar
 Protection class	Skyddsklass
@@ -2027,6 +2029,7 @@ Screen fabric, 5 % open	Screentyg, 5 % öppet
 Second	Sekund
 Second end only	Endast andra änden
 Secondary voltage	Sekundärspänning
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Avsnitt på apparaternas sidor i ordning, åtskilda med kommatecken: properties, parts, placements (standard: alla)
 Segment definitions	Segmentdefinitioner
 Segregation: {} run together with power conductors over {} mm	Separation: {} löper tillsammans med kraftledare över {} mm
 Selective up to (A)	Selektiv upp till (A)
@@ -2358,6 +2361,7 @@ The corner radius is at most half the short side: {} mm	Hörnradien är högst h
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
+The device pages have the property {} twice	Apparaternas sidor har egenskapen {} två gånger
 The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en symbol (block OEC_SYMBOL)
 The drawing has more than {} MB	Ritningen är större än {} MB
 The drawing has more than {} objects	Ritningen har fler än {} objekt
@@ -2676,6 +2680,7 @@ Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown placeholder {} in the text of the bookmarks	Okänd platshållare {} i bokmärkenas text
 Unknown revision	Okänd revision
+Unknown section of the device pages: {}, use properties, parts or placements	Okänt avsnitt på apparaternas sidor: {}, använd properties, parts eller placements
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown symbol '{}'	Okänd symbol '{}'
 Unknown tool {}	Okänt verktyg {}

@@ -1700,6 +1700,8 @@ Project property of the property database (by key)	속성 데이터베이스의 
 Project revision	프로젝트 개정
 Project symbols	프로젝트 심볼
 Proof test interval	보증 시험 주기
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	기기 페이지에 표시할 속성, 순서대로 ;로 구분, 이름 또는 속성 키로 지정, 각 속성은 = 뒤에 자체 이름, 예: device.description=용도 (기본값: 기기에 설정된 속성)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	기기 페이지에 표시할 각 부품의 속성 (device_properties와 같음), 예: part.manufacturer; part.price (기본값: 기술 데이터, 가격과 공급업체 제외)
 Prospective short-circuit current	추정 단락 전류
 Protection against electric shock: the measures and their components	감전 보호: 조치와 그 구성 요소
 Protection class	보호 클래스
@@ -1935,6 +1937,7 @@ Screen fabric, 5 % open	스크린 직물, 5 % 개방
 Second	초
 Second end only	두 번째 끝만
 Secondary voltage	2차 전압
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	순서대로 나열한 기기 페이지의 부분, 쉼표로 구분: properties, parts, placements (기본값: 모두)
 Segment definitions	세그먼트 정의
 Segregation: {} run together with power conductors over {} mm	분리: {0}이(가) {1} mm 구간에서 전력 도체와 함께 지나감
 Selective up to (A)	선택 차단 한계(A)
@@ -2251,6 +2254,7 @@ The corner radius is at most half the short side: {} mm	모서리 반경은 짧�
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
+The device pages have the property {} twice	기기 페이지에 속성 {}이(가) 두 번 있습니다
 The drawing has more than {} points	도면의 점이 {}개를 넘습니다
 The drawing has no closed outline	도면에 닫힌 외곽선이 없습니다
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	시트 {}개의 도면이 페이지의 도면 영역보다 큽니다: 맞춤 옵션이 도면을 축소합니다
@@ -2548,6 +2552,7 @@ Unknown order of the bookmarks: {}	알 수 없는 책갈피 배열: {}
 Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown placeholder {} in the text of the bookmarks	책갈피 텍스트에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
+Unknown section of the device pages: {}, use properties, parts or placements	기기 페이지의 알 수 없는 부분: {}, properties, parts 또는 placements를 사용하세요
 Unknown settings level: {}	알 수 없는 설정 수준: {}
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
 Unknown tool {}	알 수 없는 공구 {}

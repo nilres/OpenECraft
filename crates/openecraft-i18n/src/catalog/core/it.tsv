@@ -1790,6 +1790,8 @@ Project property of the property database (by key)	Proprietà di progetto del da
 Project revision	Revisione progetto
 Project symbols	Simboli del progetto
 Proof test interval	Intervallo di prova
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Proprietà di un dispositivo sulla sua pagina nel loro ordine, separate da ;, per nome o chiave della proprietà, ognuna con un proprio nome dopo =, ad es. device.description=Uso (predefinito: quelle impostate sul dispositivo)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Proprietà di ogni articolo sulla pagina di un dispositivo (come device_properties), ad es. part.manufacturer; part.price (predefinito: i dati tecnici, senza prezzi e fornitori)
 Prospective short-circuit current	Corrente di cortocircuito presunta
 Protection against electric shock: the measures and their components	Protezione contro i contatti elettrici: le misure e i loro componenti
 Protection class	Classe di protezione
@@ -2028,6 +2030,7 @@ Screen fabric, 5 % open	Tessuto screen, apertura 5 %
 Second	Secondo
 Second end only	Solo seconda estremità
 Secondary voltage	Tensione secondaria
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sezioni delle pagine dei dispositivi nel loro ordine, separate da virgole: properties, parts, placements (predefinito: tutte)
 Segment definitions	Definizioni di segmento
 Segregation: {} run together with power conductors over {} mm	Separazione: {} corrono insieme a conduttori di potenza per {} mm
 Selective up to (A)	Selettivo fino a (A)
@@ -2362,6 +2365,7 @@ The corner radius is at most half the short side: {} mm	Il raggio dell'angolo è
 The corners of the plot boundary must be numbers	I vertici del confine del lotto devono essere numeri
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	La luce diurna del lotto è impostata su un momento e il suo punto di riferimento non ha latitudine e longitudine: il sole non può essere collocato
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
+The device pages have the property {} twice	Le pagine dei dispositivi hanno due volte la proprietà {}
 The drawing has more than one symbol (block OEC_SYMBOL)	Il disegno ha più di un simbolo (blocco OEC_SYMBOL)
 The drawing has more than {} MB	Il disegno supera {} MB
 The drawing has more than {} objects	Il disegno ha più di {} oggetti
@@ -2680,6 +2684,7 @@ Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
+Unknown section of the device pages: {}, use properties, parts or placements	Sezione sconosciuta delle pagine dei dispositivi: {}, usare properties, parts o placements
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
 Unknown tool {}	Utensile sconosciuto {}

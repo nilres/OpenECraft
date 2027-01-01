@@ -1790,6 +1790,8 @@ Project property of the property database (by key)	Propriedade de projeto do ban
 Project revision	Revisão do projeto
 Project symbols	Símbolos do projeto
 Proof test interval	Intervalo de teste de prova
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Propriedades de um dispositivo na sua página pela sua ordem, separadas por ;, por nome ou chave da propriedade, cada uma com nome próprio depois de =, p. ex. device.description=Uso (predefinição: as definidas no dispositivo)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Propriedades de cada artigo na página de um dispositivo (como device_properties), p. ex. part.manufacturer; part.price (predefinição: os dados técnicos, sem preços nem fornecedores)
 Prospective short-circuit current	Corrente de curto-circuito presumida
 Protection against electric shock: the measures and their components	Proteção contra choque elétrico: as medidas e seus componentes
 Protection class	Classe de proteção
@@ -2028,6 +2030,7 @@ Screen fabric, 5 % open	Tecido screen, 5 % aberto
 Second	Segundo
 Second end only	Somente a segunda extremidade
 Secondary voltage	Tensão secundária
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Secções das páginas dos dispositivos pela sua ordem, separadas por vírgulas: properties, parts, placements (predefinição: todas)
 Segment definitions	Definições de segmento
 Segregation: {} run together with power conductors over {} mm	Segregação: {} passam junto com condutores de potência ao longo de {} mm
 Selective up to (A)	Seletivo até (A)
@@ -2362,6 +2365,7 @@ The corner radius is at most half the short side: {} mm	O raio do canto é no m�
 The corners of the plot boundary must be numbers	Os vértices do limite do terreno devem ser números
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	A luz do dia do terreno está definida para um momento, e seu ponto de referência não tem latitude nem longitude: o sol não pode ser posicionado
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	O projeto de demonstração: entradas e saídas do CLP, layout do painel com trilhos, canaletas e dispositivos de porta, chicote da porta e cabo do motor.
+The device pages have the property {} twice	As páginas dos dispositivos têm a propriedade {} duas vezes
 The drawing has more than one symbol (block OEC_SYMBOL)	O desenho tem mais de um símbolo (bloco OEC_SYMBOL)
 The drawing has more than {} MB	O desenho tem mais de {} MB
 The drawing has more than {} objects	O desenho tem mais de {} objetos
@@ -2680,6 +2684,7 @@ Unknown order of the bookmarks: {}	Ordem dos marcadores desconhecida: {}
 Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
 Unknown placeholder {} in the text of the bookmarks	Marcador {} desconhecido no texto dos marcadores do PDF
 Unknown revision	Revisão desconhecida
+Unknown section of the device pages: {}, use properties, parts or placements	Secção desconhecida das páginas dos dispositivos: {}, use properties, parts ou placements
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'
 Unknown tool {}	Ferramenta desconhecida {}
