@@ -8632,6 +8632,48 @@
           "description": "Function text",
           "title": "cable.function_text"
         },
+        "0.562": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Report scheme",
+          "title": "device.report_scheme"
+        },
+        "0.563": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Report scheme",
+          "title": "cable.report_scheme"
+        },
         "0.76": {
           "anyOf": [
             {
