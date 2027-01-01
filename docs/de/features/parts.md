@@ -172,7 +172,8 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   seinen eigenen. Preise werden nie umgerechnet: Ein Artikel ohne Preis in der gewählten Währung
   zeigt `?`, ebenso die Summen, zu denen er gehört. CSV-Spalte `Prices` (ein JSON-Objekt nach
   Währung). Auf der Kommandozeile / MCP setzt `set_part_data` die Texte, die Preise und die
-  Variantenregel eines Projektartikels.
+  Variantenregel eines Projektartikels, `paste_part_data` überträgt gewählte Bereiche eines Artikels auf
+  viele andere, und `compare_parts` stellt Artikel nebeneinander.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab

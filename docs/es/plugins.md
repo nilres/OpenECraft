@@ -1207,6 +1207,12 @@ a seguir las reglas para un `tag` o todos los dispositivos y lista `changed` (`t
 código de idioma) y `prices` (por moneda, cada uno `price` y `price_unit`) junto a `description`, `note` y `price`;
 el ajuste `project.part_currency` elige la moneda que muestran los informes y las exportaciones.
 
+`paste_part_data` pasa `areas` de los datos del artículo `from` a varios `parts` del proyecto en un solo paso:
+`texts`, `classification`, `purchasing`, `technical`, `documents`, `mounting`, `functions`, `macros`, `accessories`,
+`components`, `graphics` y `lifecycle`. Un área se toma completa; los números y el fabricante se conservan. La
+respuesta da `changed` (`part`, `areas`). `compare_parts` da de 2 a 10 `parts` valor por valor como `rows` (`field`,
+`area`, `key` de un valor técnico, `values` en el orden de los artículos, `differs`), con `differences` solo los que difieren.
+
 `set_part_macro` da a un artículo del proyecto las macros de su fabricante (`native_macro` de los datos del
 artículo): `macro` es una macro de ventana en JSON, `panel_macro` el nombre de una macro 3D del proyecto con un
 elemento del artículo; sin ninguna de las dos, el artículo no tiene. `place_part` sin `variant` ni `tag` dibuja
