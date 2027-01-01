@@ -107,7 +107,6 @@ A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, 
 A mounting layout page shows an enclosure that was deleted or renamed, or a device of the schematic is not placed in the panel layout yet. Fix: give the page an existing enclosure or delete it; place the device in the panel layout if it belongs there.	Eine Montageseite zeigt ein Gehäuse, das gelöscht oder umbenannt wurde, oder ein Betriebsmittel des Schaltplans ist noch nicht im Schaltschrankaufbau platziert. Behebung: Der Seite ein vorhandenes Gehäuse geben oder sie löschen; das Betriebsmittel im Aufbau platzieren, wenn es dorthin gehört.	Une page d'implantation montre une armoire supprimée ou renommée, ou un appareil du schéma n'est pas encore placé dans l'implantation. Correction : attribuer à la page une armoire existante ou la supprimer ; placer l'appareil dans l'implantation s'il y a sa place.	Una página de montaje muestra un armario borrado o renombrado, o un aparato del esquema aún no está colocado en el armario. Corrección: asignar a la página un armario existente o borrarla; colocar el aparato en el armario si va allí.
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
-A new row needs a value in the column {}	Eine neue Zeile braucht einen Wert in der Spalte {}	Une nouvelle ligne a besoin d'une valeur dans la colonne {}	Una fila nueva necesita un valor en la columna {}
 A number for every level	Eine Nummer für jede Etage	Un numéro pour chaque étage	Un número para cada nivel
 A numbering scheme of the revision index needs exactly one counter	Ein Nummernschema des Revisionsindex braucht genau einen Zähler	Un schéma de numérotation de l'indice de révision a besoin d'exactement un compteur	Un esquema de numeración del índice de revisión necesita exactamente un contador
 A page named {} already exists	Eine Seite mit dem Namen {} existiert bereits	Une page nommée {} existe déjà	Ya existe una página llamada {}
@@ -450,7 +449,6 @@ Buzzer BZ (JIS)	Summer BZ (JIS)	Ronfleur BZ (JIS)	Zumbador BZ (JIS)
 By cross-section (thickest first)	Nach Querschnitt (dickste zuerst)	Par section (la plus forte d'abord)	Por sección (la mayor primero)
 By designation	Nach Bezeichnung	Par désignation	Por designación
 By device	Nach Betriebsmittel	Par appareil	Por equipo
-By device tag	Nach Betriebsmittelkennzeichen	Par repère d'appareil	Por identificador de aparato
 By external cables	Nach externen Kabeln	Par câbles externes	Por cables externos
 By jumpers	Nach Brücken	Par ponts	Por puentes
 By number	Nach Nummer	Par numéro	Por número
