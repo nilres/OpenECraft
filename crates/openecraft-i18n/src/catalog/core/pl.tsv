@@ -2340,8 +2340,8 @@ Terminal strip {}	Listwa zaciskowa {}
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Terminal {}	Zacisk {}
 Terminal {} is drawn with {} connection points, its template has {}	Zacisk {} narysowano z {} punktami połączeń, jego szablon funkcji ma ich {}
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Zacisk {} listwy {} ma artykuł {} swojego obszaru: zmień artykuł obszaru przy jego zacisku głównym
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Zacisk {} jest otwarty: jego strony to osobne sieci; zabezpieczenia, dobór kabli, obciążenia i zwarcia są obliczane przy zamkniętym zacisku
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Zacisk {} listwy {} ma artykuł {} swojego obszaru: zmień artykuł obszaru przy jego zacisku głównym
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)

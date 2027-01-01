@@ -2325,8 +2325,8 @@ Terminal strip {}	Svorkovnice {}
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Terminal {}	Svorka {}
 Terminal {} is drawn with {} connection points, its template has {}	Svorka {} je nakreslena s {} přípojnými body, její šablona funkce jich má {}
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Svorka {} svorkovnice {} má artikl {} své oblasti: změňte artikl oblasti u její hlavní svorky
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Svorka {} je otevřená: její strany jsou samostatné sítě; jištění, dimenzování kabelů, zatížení a zkrat se počítají se sepnutou svorkou
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Svorka {} svorkovnice {} má artikl {} své oblasti: změňte artikl oblasti u její hlavní svorky
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)

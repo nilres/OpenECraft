@@ -2222,8 +2222,8 @@ Terminal strip {}	端子排 {}
 Terminal strips and PLC addresses	端子排和 PLC 地址
 Terminal {}	端子 {}
 Terminal {} is drawn with {} connection points, its template has {}	端子 {} 绘制了 {} 个连接点，其功能模板有 {} 个
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子排 {1} 的端子 {0} 使用其区域的部件 {2}：请在其主端子处更改该区域的部件
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	端子 {} 已断开：其两侧是独立的网络；保护、电缆选型、负载和短路按端子闭合计算
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子排 {1} 的端子 {0} 使用其区域的部件 {2}：请在其主端子处更改该区域的部件
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）

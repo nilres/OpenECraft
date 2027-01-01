@@ -2322,8 +2322,8 @@ Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
 Terminal {} is drawn with {} connection points, its template has {}	Клему {} намальовано з кількістю точок підключення {}, а в її шаблоні функцій їх {}
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клема {} клемника {} має виріб {} своєї області: змініть виріб області біля її головної клеми
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Клема {} розімкнена: її боки — окремі кола; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клема {} клемника {} має виріб {} своєї області: змініть виріб області біля її головної клеми
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)

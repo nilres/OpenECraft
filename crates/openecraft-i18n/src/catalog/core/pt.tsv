@@ -2327,8 +2327,8 @@ Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
 Terminal {} is drawn with {} connection points, its template has {}	O borne {} está desenhado com {} pontos de conexão, o seu modelo tem {}
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	O borne {} está aberto: seus lados são redes separadas; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)

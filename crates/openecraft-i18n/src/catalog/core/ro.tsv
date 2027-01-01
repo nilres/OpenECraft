@@ -2324,8 +2324,8 @@ Terminal strip {}	Șir de borne {}
 Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
 Terminal {}	Bornă {}
 Terminal {} is drawn with {} connection points, its template has {}	Borna {} este desenată cu {} puncte de conexiune, șablonul său de funcție are {}
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Borna {} a șirului {} are articolul {} al zonei sale: schimbați articolul zonei la borna ei principală
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Borna {} este deschisă: laturile ei sunt rețele separate; protecția, dimensionarea cablurilor, sarcinile și scurtcircuitul se calculează cu borna închisă
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Borna {} a șirului {} are articolul {} al zonei sale: schimbați articolul zonei la borna ei principală
 Terminal, square (CH)	Bornă, pătrată (CH)
 Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)

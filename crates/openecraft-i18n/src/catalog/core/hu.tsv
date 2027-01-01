@@ -2322,8 +2322,8 @@ Terminal strip {}	{}. sorkapocsléc
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Terminal {}	{}. sorkapocs
 Terminal {} is drawn with {} connection points, its template has {}	A(z) {} sorkapocs {} csatlakozási ponttal van megrajzolva, a funkciósablonjában {} van
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	A(z) {1} sorkapocsléc {0} sorkapcsa a tartománya {2} cikkét kapja: a tartomány cikkét a fő sorkapcsánál módosítsa
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	A(z) {} sorkapocs nyitott: a két oldala külön hálózat; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	A(z) {1} sorkapocsléc {0} sorkapcsa a tartománya {2} cikkét kapja: a tartomány cikkét a fő sorkapcsánál módosítsa
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)

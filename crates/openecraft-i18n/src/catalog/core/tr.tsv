@@ -2330,8 +2330,8 @@ Terminal strip {}	Klemens şeridi {}
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Terminal {}	Klemens {}
 Terminal {} is drawn with {} connection points, its template has {}	{} klemensi {} bağlantı noktasıyla çizilmiş, fonksiyon şablonunda {} tane var
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	{1} klemens dizisinin {0} klemensi, alanının {2} parçasına sahip: alanın parçasını ana klemensinde değiştirin
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	{} klemensi açık: iki tarafı ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	{1} klemens dizisinin {0} klemensi, alanının {2} parçasına sahip: alanın parçasını ana klemensinde değiştirin
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)

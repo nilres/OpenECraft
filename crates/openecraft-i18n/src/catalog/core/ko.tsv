@@ -2229,8 +2229,8 @@ Terminal strip {}	단자대 {}
 Terminal strips and PLC addresses	단자대 및 PLC 주소
 Terminal {}	단자 {}
 Terminal {} is drawn with {} connection points, its template has {}	단자 {}은(는) 연결 지점 {}개로 그려져 있지만 기능 템플릿에는 {}개가 있습니다
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	단자대 {1}의 단자 {0}에는 해당 영역의 부품 {2}이(가) 있습니다: 영역의 부품은 주 단자에서 변경하십시오
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	단자 {}이(가) 열려 있습니다. 양쪽은 별도의 네트입니다. 보호, 케이블 사이징, 부하, 단락은 단자를 닫은 상태로 계산합니다
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	단자대 {1}의 단자 {0}에는 해당 영역의 부품 {2}이(가) 있습니다: 영역의 부품은 주 단자에서 변경하십시오
 Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
 Termination (to)	마감(끝)

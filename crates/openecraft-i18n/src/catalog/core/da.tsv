@@ -2326,8 +2326,8 @@ Terminal strip {}	Klemrække {}
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
 Terminal {} is drawn with {} connection points, its template has {}	Klemme {} er tegnet med {} tilslutningspunkter, dens funktionsskabelon har {}
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} på klemrækken {} har artiklen {} fra sit område: skift områdets artikel ved dets hovedklemme
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} er åben: dens sider er adskilte net; beskyttelse, kabeldimensionering, belastninger og kortslutning beregnes med den sluttet
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} på klemrækken {} har artiklen {} fra sit område: skift områdets artikel ved dets hovedklemme
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
