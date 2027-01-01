@@ -1175,6 +1175,13 @@ impl<'a> DeviceItems<'a> {
     pub fn locate(&self,prj:&'a Project,s:&crate::model::SymbolInst)->Option<(usize,&'a PanelItem)> {
         locate_symbol_by(prj,s,&|tag| self.0.get(tag).cloned().unwrap_or_default())
     }
+
+    /// The enclosures the device `tag` has items in, else the one [`locate`] finds it in; an enclosure may come twice.
+    pub fn enclosures(&self,prj:&'a Project,tag:&str)->Vec<usize> {
+        let own:Vec<usize>=self.0.get(tag).into_iter().flatten().map(|(ei,_)|*ei).collect();
+        if !own.is_empty() {return own;}
+        locate_by(prj,tag,&|t|self.0.get(t).and_then(|v|v.first().copied())).map(|(ei,_)|ei).into_iter().collect()
+    }
 }
 
 /// [`DeviceItems`] that borrow nothing, to be kept beside the project they are of.
@@ -2370,6 +2377,8 @@ pub struct OpenWire {
     pub potential: String,
     /// Wire number of the connection.
     pub number: String,
+    /// Cable the wire is a core of; empty for a single wire.
+    pub cable: String,
     pub reason: &'static str,
 }
 
@@ -2466,7 +2475,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
             _ => {}
         }
         let (Some((ea, ia)), Some((eb, ib))) = (items.locate(prj, sa), items.locate(prj, sb)) else {
-            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason: NOT_PLACED });
+            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason: NOT_PLACED });
             open_at.push(n);
             continue;
         };
@@ -2558,7 +2567,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
                         (r, plate + la + lb, (ra, rb), legs)
                     }
                     Err(reason) => {
-                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
+                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason });
                         open_at.push(n);
                         continue;
                     }

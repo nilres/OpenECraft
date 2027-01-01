@@ -3,7 +3,7 @@
 
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{self, AnchorExt};
 use openecraft_core::production::{CutoutShape, SheetExt};
 use openecraft_core::panel::OpeningExt;
 use openecraft_core::panel::macros::PanelMacroExt;
@@ -851,6 +851,9 @@ pub struct PanelUi {
     save_updates: bool,
     /// Gap between devices lined up on a rail.
     rail_gap: f32,
+    /// Gaps of packing and fitting in, mm.
+    pack_gap: f32,
+    fit_gap: f32,
     /// Parts chosen for new rails, ducts and busbars (kind, on the door).
     profile_parts: HashMap<(ItemKind, bool), String>,
     /// Diameter of new cable passages.
@@ -1125,6 +1128,8 @@ impl Default for PanelUi {
             save_macro: None,
             save_updates: true,
             rail_gap: 0.0,
+            pack_gap: 0.0,
+            fit_gap: 0.0,
             profile_parts: HashMap::new(),
             passage_diameter: panel::PASSAGE_DIAMETER,
             path_points: Vec::new(),
@@ -2616,9 +2621,9 @@ impl PanelUi {
             return;
         }
         // Enclosure properties
-        let weight = match an.weights.get(ei).filter(|_| an.weights.len() == prj.layout.enclosures.len()) {
-            Some(w) => w.clone(),
-            None => panel::enclosure_weight(prj, &prj.layout.enclosures[ei]),
+        let (weight, cables_later) = match an.weights.get(ei).filter(|_| an.weights.len() == prj.layout.enclosures.len()) {
+            Some(w) => (w.clone(), an.routes_pending),
+            None => (panel::enclosure_weight(prj, &prj.layout.enclosures[ei]), true),
         };
         let e = &mut prj.layout.enclosures[ei];
         let size_before = (e.width, e.height, e.depth);
@@ -2733,8 +2738,7 @@ impl PanelUi {
             ui.label(prj.layout.units.size(&[pw, ph]));
             ui.end_row();
             ui.label(tr("Total weight"));
-            let (own, mounted) = (format!("{:.1}", weight.own), format!("{:.1}", weight.mounted));
-            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg", own, mounted));
+            weight_label(ui, &weight, cables_later);
             ui.end_row();
         });
         if !weight.without_weight.is_empty() {
@@ -2742,6 +2746,15 @@ impl PanelUi {
         }
         if !weight.without_part.is_empty() {
             ui.weak(tr_fmt!("Counted as 0 kg, no part: {}", weight.without_part.join(", ")));
+        }
+        if !weight.cables_missing.is_empty() {
+            ui.weak(tr_fmt!("Not counted, cables without a weight or a route: {}", weight.cables_missing.join(", ")));
+        }
+        if weight.wires.0 > 0 {
+            ui.weak(tr_fmt!("Not counted, single wires: {} ({} m routed)", weight.wires.0, format!("{:.1}", weight.wires.1)));
+        }
+        if cables_later {
+            ui.weak(tr("The cables are still being routed: their weight may change"));
         }
         if (e.width, e.height, e.depth) != size_before {
             panel::sync_part(e);
@@ -3314,6 +3327,16 @@ impl PanelUi {
                     panel::distribute(e, sel, false);
                 }
             });
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tr("Pack"));
+                for (end, icon) in placement::End::ALL.into_iter().zip([Icon::ChevronLeft, Icon::ChevronRight, Icon::ChevronUp, Icon::ChevronDown]) {
+                    if icons::button(ui, icon, end.pack_title()).clicked() && !placement::pack(e, sel, end, self.pack_gap) {
+                        self.status = tr("There is no room for the items side by side").to_string();
+                    }
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.pack_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+            });
             let rail = e.items.iter().find(|i| sel.contains(&i.id) && i.kind == ItemKind::Rail).map(|i| i.id);
             if let Some(rail) = rail {
                 ui.horizontal(|ui| {
@@ -3325,6 +3348,29 @@ impl PanelUi {
                     }
                 });
             }
+        }
+        let lengths: Vec<f32> = e.items.iter().filter(|i| sel.contains(&i.id) && i.kind.is_profile()).map(|i| i.length()).collect();
+        if !lengths.is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                let mut refused = Vec::new();
+                if ui.button(tr("Fit in")).on_hover_text(tr("Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends")).clicked() {
+                    refused = placement::fit(e, sel, &placement::End::ALL, self.fit_gap);
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.fit_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+                if lengths.len() > 1 {
+                    // The longest until it is changed.
+                    let mut length = lengths.iter().copied().fold(0.0, f32::max);
+                    ui.label(tr("Length"));
+                    let field = egui::DragValue::new(&mut length).speed(5.0).range(10.0..=100_000.0).clamp_existing_to_range(false).suffix(" mm");
+                    if ui.add(field.update_while_editing(false)).on_hover_text(tr("One length for the rails, ducts and busbars selected")).changed() {
+                        refused = placement::set_lengths(e, sel, length);
+                    }
+                }
+                if !refused.is_empty() {
+                    self.status = tr_fmt!("Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end", refused.len());
+                }
+            });
         }
         // Patterns and macros of doors and windows of a room make no sense.
         let openings = e.is_room() && e.items.iter().filter(|i| sel.contains(&i.id)).all(|i| i.kind == ItemKind::Cutout);
@@ -5652,6 +5698,16 @@ fn fill_color(percent: f32, limit: f32) -> Color32 {
     } else {
         crate::style::ok()
     }
+}
+
+/// The total weight of an enclosure, incomplete when something in it is missing in the figure or its cables are still
+/// being routed (`cables_later`), with what it is made of.
+fn weight_label(ui: &mut egui::Ui, w: &panel::Weight, cables_later: bool) {
+    let total = format!("{:.1}", w.total());
+    let text = if w.complete() && !cables_later { format!("{total} kg") } else { tr_fmt!("{} kg, incomplete", total) };
+    let [own, mounted, bars, cables] = [w.own, w.mounted, w.bars, w.cables].map(|kg| format!("{kg:.1}"));
+    let made_of = tr_fmt!("Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg", own, mounted, bars, cables);
+    ui.label(text).on_hover_text(format!("{made_of}\n{}", tr("Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes")));
 }
 
 fn end_kind(kind: panel::EndKind) -> &'static str {

@@ -378,6 +378,7 @@ Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
 Label	Rótulo
+Labeling scheme	Esquema de etiquetagem
 Language	Idioma
 Languages	Idiomas
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Maior índice de ofuscamento (UGR) permitido, 10 a 40; 0: o do uso
@@ -792,6 +793,7 @@ Restore	Restaurar
 Result	Resultado
 Reviewer	Revisor
 Revision	Revisão
+Revision style	Estilo de revisão
 Revision {}	Revisão {}
 Rework	Retrabalho
 Right	Direita
@@ -967,6 +969,7 @@ The sign-in was cancelled	O login foi cancelado
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
+There is no room for the items side by side	Não há espaço para os itens lado a lado
 Thermal	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula
@@ -1064,6 +1067,7 @@ Wired	Fiado
 Wires	Fios
 Wiring	Fiação
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ali se faz um trabalho que é perigoso no escuro: a área mantém um décimo de sua iluminância, pelo menos 15 lx, em operação de emergência
+Workflow bundles	Conjuntos de esquemas
 Working plane	Plano de trabalho
 X position in mm (not for a whole page)	Posição X em mm (não para uma página inteira)
 Y position in mm, downwards (not for a whole page)	Posição Y em mm, para baixo (não para uma página inteira)

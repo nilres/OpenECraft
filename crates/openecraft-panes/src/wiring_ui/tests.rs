@@ -199,3 +199,52 @@ fn a_chip_that_does_not_fit_the_row_begins_the_next() {
         assert!(width < 2000.0 || height < 2.0 * row, "one row: {height}");
     }
 }
+
+#[test]
+fn a_code_selects_its_wire_and_the_next_one_when_it_comes_again() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let hits = |code: &str| {
+        let wires = workshop_code::wires(&prj, &an, code).into_iter().map(|i| an.wiring[i].key());
+        wires.collect::<std::collections::BTreeSet<_>>()
+    };
+    let devices = an.wiring.iter().filter_map(|w| w.from.rsplit_once(':')).map(|(device, _)| device.to_string());
+    let device = devices.max_by_key(|d| hits(d).len()).unwrap();
+    let all = hits(&device);
+    assert!(all.len() > 1);
+    // The first of them is wired: it comes last.
+    let (mut st, mut panel) = (WiringUi::default(), PanelUi::default());
+    let steps = st.steps(&prj, &an);
+    let first = an.wiring[steps.iter().find(|s| all.contains(&an.wiring[s.wire].key())).unwrap().wire].clone();
+    wiring::set_mark(&mut prj, &first, Some(Mark::Done), "");
+    let mut seen = Vec::new();
+    for _ in 0..all.len() {
+        st.find(&prj, &an, &mut panel, &device);
+        st.sync(&prj, &an, &mut panel);
+        seen.push(st.current.clone().unwrap());
+    }
+    assert_eq!(seen.iter().cloned().collect::<std::collections::BTreeSet<_>>(), all);
+    assert_eq!(seen.last(), Some(&first.key()));
+    // A wire that is done is found too; the list keeps its filter.
+    st.find(&prj, &an, &mut panel, &first.from);
+    assert_eq!(st.filter, Filter::Todo);
+    let current = st.current.clone();
+    st.find(&prj, &an, &mut panel, "no such code");
+    assert_eq!(st.current, current, "nothing has the code: the current wire stays");
+}
+
+#[test]
+fn a_code_goes_to_another_enclosure_only_if_the_one_shown_has_no_wire_of_it() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut an = Analysis::build(&prj);
+    let wire = |enclosure, to: &str| RoutedWire { enclosure, legs: Vec::new(), from: "-K1:A1".into(), to: to.into(), ..an.wiring[0].clone() };
+    an.wiring = vec![wire(0, "-X1:1"), wire(1, "-X1:2"), wire(1, "-X1:3")];
+    let (mut st, mut panel) = (WiringUi { enclosure: Some(1), ..Default::default() }, PanelUi::default());
+    let mut find = |code: &str| {
+        st.find(&prj, &an, &mut panel, code);
+        (st.current.clone().unwrap().1, st.enclosure)
+    };
+    assert_eq!(find("-K1"), ("-X1:2".to_string(), Some(1)));
+    assert_eq!(find("-K1"), ("-X1:3".to_string(), Some(1)));
+    assert_eq!(find("-K1"), ("-X1:1".to_string(), None));
+}

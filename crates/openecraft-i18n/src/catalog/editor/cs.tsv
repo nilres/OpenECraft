@@ -15,6 +15,7 @@
 (set, type to replace)	(nastaven, pište pro nahrazení)
 (standard columns)	(standardní sloupce)
 (top level)	(nejvyšší úroveň)
+(unchanged)	(beze změny)
 (whole project)	(celý projekt)
 (your grid size)	(vaše velikost mřížky)
 * (all)	* (vše)
@@ -1046,7 +1047,7 @@ Emergency unit	Nouzový modul
 Enclosure system	Systém skříní
 Enclosure {} added	Skříň {} přidána
 Enclosure {} added in room {}	Skříň {} přidána do místnosti {}
-Enclosure {} kg, mounted parts {} kg	Skříň {} kg, namontované díly {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Skříň {} kg, namontované díly {} kg, měděné přípojnice {} kg, kabely {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Skříně (+CAB1), přístroje (-M1) a umístění strojů (+M1) v uzlech
 Enclosures and rooms	Rozvaděčové skříně a místnosti
 Enclosures, devices to place and placed devices	Skříně, přístroje k umístění a umístěné přístroje
@@ -1161,6 +1162,7 @@ First row	První řádek
 First rung	První příčka
 First value	První hodnota
 Fit all plastic covers	Nasadit všechny plastové kryty
+Fit in	Vsadit mezi
 Fit into the drawing area	Přizpůsobit kreslicí ploše
 Fit level	Přizpůsobit podlaží
 Fit page	Přizpůsobit stránku
@@ -1528,7 +1530,6 @@ KiCad netlist	Seznam sítí KiCad
 LM Studio (on this computer)	LM Studio (na tomto počítači)
 Label (grey)	Popisek (šedý)
 Label field	Pole popisku
-Labeling scheme	Schéma popisování
 Ladder rungs	Příčky žebříčku
 Landscape	Na šířku
 Large dot	Velká tečka
@@ -1558,6 +1559,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
 Left / top edge	Levý / horní okraj
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ponecháno beze změny ({}): není místo, vede přes ně kabelový kanál nebo by něco na nich namontovaného bylo za koncem
 Left button	Levé tlačítko
 Left edges	Levé hrany
 Left leaf	Levé křídlo
@@ -1571,6 +1573,7 @@ Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
 Length {}	Délka {}
 Length {} mm	Délka {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Prodlouží nebo zkrátí vybrané lišty, kanály a přípojnice na obou koncích k nejbližšímu kabelovému kanálu nebo k okraji
 Let AI agents use the open project	Nechat agenty AI používat otevřený projekt
 Let go	Uvolnit
 Lets 10 ms of the simulation pass while it is paused	Nechá uplynout 10 ms simulace, když je pozastavena
@@ -1802,6 +1805,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigátory
 Nested in {}	Vnořeno do {}
 Neutral exchange file…	Neutrální výměnný soubor…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nikdy se nepočítá: spojovací materiál, distanční podložky lišt, držáky přípojnic, hadice a trubky
 New barrier	Nový kryt
 New block	Nový blok
 New building	Nová budova
@@ -1967,6 +1971,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nezměněno: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nezměněno: {}. Vaše verze zůstává v podokně Projektový server.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Zatím nepřipojeno: žádný přístroj, žádný kabel. Zvolte ochranný přístroj jeho obvodu.
+Not counted, cables without a weight or a route: {}	Nezapočítáno, kabely bez hmotnosti nebo bez trasy: {}
+Not counted, single wires: {} ({} m routed)	Nezapočítáno, jednotlivé vodiče: {} ({} m položeno)
 Not declared	Neuvedeno
 Not every setting of the settings files of this computer could be read	Ne všechna nastavení ze souborů nastavení tohoto počítače bylo možné načíst
 Not found: {}	Nenalezeno: {}
@@ -1989,6 +1995,7 @@ Not working	Nepracuje
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Do složky projektu nelze nic zapsat: změny jsou jen v paměti tohoto programu. Nechte jej otevřený a uvolněte místo na jednotce, povolte zápis do složky nebo obnovte připojení k ní: program to zkouší znovu sám. Nebo uložte projekt na jiné místo pomocí Uložit jako; pokud k tomu nelze načíst některý výkres, nechte program otevřený, dokud nebude složka opět dostupná.
 Nothing exchanged yet.	Zatím nebylo nic vyměněno.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Zatím se nic nezměnilo. Ovládejte přístroj nebo klikněte s klávesou Alt na vodič či symbol na stránce a sledujte jeho napětí nebo proud.
+Nothing has the code {}	Kód {} nic nemá
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nic v projektu na tyto položky neodkazuje, ale používají se ručně nebo nahrazují vestavěnou položku.
 Nothing is measured here	Zde se nic neměří
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nic se nezaškrtne ani automaticky nepřevezme, dokud nepůjde historii projektu znovu přečíst celou: {}
@@ -2030,6 +2037,7 @@ One category a line, shown first in this order	Jedna kategorie na řádek, zobra
 One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden čítač pro různá identifikační písmena (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden formát na řádek: objekty shodné ve všech sdílejí řádek
 One leaf	Jedno křídlo
+One length for the rails, ducts and busbars selected	Jedna délka pro vybrané lišty, kanály a přípojnice
 One level down	O úroveň níž
 One level up	O úroveň výš
 One row per label	Jeden řádek na štítek
@@ -2168,6 +2176,7 @@ PV array {} lies outside the protection of the air-termination system	FV pole {}
 PV array {} of building {}: {} modules	FV pole {} budovy {}: {} modulů
 PV array {} of building {}: {} modules, {} kWp	FV pole {} budovy {}: {} modulů, {} kWp
 PV arrays	FV pole
+Pack	Srazit k sobě
 Page back to main window	Stránka zpět do hlavního okna
 Page beside the 3D view	Stránka vedle 3D pohledu
 Page conditions	Podmínky stránek
@@ -2601,7 +2610,6 @@ Review	Komentáře
 Review ({})	Komentáře ({})
 Revision marks	Značky revizí
 Revision overview	Přehled revizí
-Revision style	Styl revize
 Revision {} approved by {}	Revizi {} schválil {}
 Revision {} created	Revize {} vytvořena
 Revision {} rejected by {}	Revizi {} zamítl {}
@@ -2735,6 +2743,7 @@ Saving to the project server…	Ukládání na projektový server…
 Scale 1 :	Měřítko 1 :
 Scale and round to 0.1 mm	Změnit měřítko a zaokrouhlit na 0,1 mm
 Scale to keep the printed height	Změnit měřítko a zachovat tištěnou výšku
+Scan or type a code	Naskenujte nebo zadejte kód
 Schematic crosshair	Křížový kurzor schématu
 Scheme	Schéma
 Scheme name	Název schématu
@@ -2805,6 +2814,8 @@ Selection ({})	Výběr ({})
 Selection: {}	Výběr: {}
 Selective up to (kA)	Selektivní do (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivita a záložní ochrana dvojic přístrojů podle zkoušek výrobce, podle čísla artiklu. Nahrazují odhad z ampérsekundových charakteristik.
+Selects the item with this device tag or part number	Vybere prvek s tímto označením přístroje nebo číslem artiklu
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Vybere vodič s tímto číslem, připojovacím bodem nebo přístrojem nebo s tímto ID ze seznamů pro stroje na vodiče
 Semicircle	Půlkruh
 Semicolon	Středník
 Send	Odeslat
@@ -3157,6 +3168,7 @@ The browser keeps no settings file: the environment keeps the program default.	P
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
 The browser's file system cannot be used	Souborový systém prohlížeče nelze použít
 The cable whose shield this symbol connects	Kabel, jehož stínění tento symbol připojuje
+The cables are still being routed: their weight may change	Kabely se ještě trasují: jejich hmotnost se může změnit
 The change request is gone	Požadavek na změnu už neexistuje
 The changes are written in English.	Změny jsou popsány anglicky.
 The check failed: {}	Kontrola se nezdařila: {}
@@ -3344,6 +3356,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace
 The project server {} could not open {}.	Server projektů {} nemohl otevřít {}.
+The project uses the schemes of {}	Projekt používá schémata z {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projekt by se uložil jako {}. Tam už projekt je a byl by nahrazen.
 The project's list; a change here gives the kind a list of its own.	Seznam projektu; změna zde dá druhu vlastní seznam.
 The project's own page templates as a file	Vlastní šablony stránek projektu jako soubor
@@ -3550,6 +3563,7 @@ Use as my default	Použít jako mé výchozí
 Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
+Use schemes	Použít schémata
 Use the project's list	Použít seznam projektu
 Use the title bar of the system	Použít záhlaví systému
 Used by {} pages	Používá stránek: {}
@@ -3877,6 +3891,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pevná stránka z jiného projektu)
 {} (in development)	{} (ve vývoji)
 {} (locked by {})	{} (uzamkl {})
+{} (missing)	{} (chybí)
 {} (no such device)	{} (zařízení neexistuje)
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
 {} (own list)	{} (vlastní seznam)
@@ -4009,6 +4024,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Odstraněno položek: {}
 {} items selected	Vybráno prvků: {}
 {} items, {} %	Prvky: {}, {} %
+{} kg, incomplete	{} kg, neúplné
 {} library items removed	Odebrané položky knihovny: {}
 {} library items sent	Odeslané položky knihovny: {}
 {} links created, {} function texts copied	Vytvořeno propojení: {}, zkopírováno textů funkcí: {}
@@ -4154,6 +4170,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} na východ, {} na sever, {}° od severu
 {}: {} holes, {} cutouts	{}: otvory: {}, výřezy: {}
 {}: {} is on	{}: zapnuto {}
+{}: {} of {}, Enter for the next one	{}: {} z {}, Enter pro další
 {}: {} slots, ports {}	{}: slotů: {}, porty {}
 {}: {} terminals renumbered	{}: přečíslováno svorek: {}
 {}: {} wires, {} m wire in total	{}: vodiče: {}, celkem {} m vodiče

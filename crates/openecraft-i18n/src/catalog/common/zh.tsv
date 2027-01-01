@@ -370,6 +370,7 @@ Key	键
 Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
 Kind	类型
 Label	标签
+Labeling scheme	标记方案
 Language	语言
 Languages	语言
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	允许的最大眩光评级 (UGR)，10 到 40；0：采用用途的值
@@ -781,6 +782,7 @@ Restore	恢复
 Result	结果
 Reviewer	审阅者
 Revision	修订
+Revision style	修订样式
 Revision {}	修订 {}
 Rework	返工
 Right	右
@@ -951,6 +953,7 @@ The sign-in was cancelled	登录已取消
 The symbol is placed in the project	该符号已在项目中使用
 The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
+There is no room for the items side by side	没有足够空间并排放置这些元素
 Thermal	热
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
@@ -1048,6 +1051,7 @@ Wired	已接线
 Wires	导线
 Wiring	接线
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	在那里进行在黑暗中危险的工作：应急运行时该区域保持其照度的十分之一，至少 15 lx
+Workflow bundles	方案组合
 Working plane	工作面
 X position in mm (not for a whole page)	X 位置 (mm)（不用于整页）
 Y position in mm, downwards (not for a whole page)	Y 位置 (mm)，向下（不用于整页）

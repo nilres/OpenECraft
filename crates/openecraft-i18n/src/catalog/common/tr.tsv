@@ -379,6 +379,7 @@ Key	Anahtar
 Key of the setting, e.g. project.warn_moved or warn_moved	Ayarın anahtarı, ör. project.warn_moved veya warn_moved
 Kind	Tür
 Label	Yazı
+Labeling scheme	Etiketleme şeması
 Language	Dil
 Languages	Diller
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	İzin verilen en büyük kamaşma değerlendirmesi (UGR), 10 ila 40; 0: kullanımınki
@@ -793,6 +794,7 @@ Restore	Geri yükle
 Result	Sonuç
 Reviewer	İncelemeci
 Revision	Revizyon
+Revision style	Revizyon stili
 Revision {}	Revizyon {}
 Rework	Yeniden işleme
 Right	Sağ
@@ -971,6 +973,7 @@ The symbol is placed in the project	Sembol projede kullanılıyor
 The template has no parameter {}	Şablonda {} parametresi yok
 The width and height of what the view shows dimensioned	Görünüşte gösterilen kısmın genişliği ve yüksekliği ölçülendirilir
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
+There is no room for the items side by side	Öğeler için yan yana yer yok
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Bu sayfa çerez kullanmaz, izleme yapmaz ve başka sunuculardan hiçbir şey yüklemez.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Bir akışkan parçasının bağlantı ağızlarının dişleri veya dış çapları, örn. G1/4 veya 8 mm: tüm bağlantı noktaları için bir tane ya da sıralarına göre her biri için bir tane, noktalı virgülle ayrılmış
@@ -1068,6 +1071,7 @@ Wired	Kablolandı
 Wires	Teller
 Wiring	Kablolama
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Orada karanlıkta tehlikeli olan bir iş yapılır: alan acil durum işletiminde aydınlık şiddetinin onda birini, en az 15 lx'i korur
+Workflow bundles	Şema paketleri
 Working plane	Çalışma düzlemi
 X position in mm (not for a whole page)	mm cinsinden X konumu (sayfanın tamamı için değil)
 Y position in mm, downwards (not for a whole page)	mm cinsinden Y konumu, aşağı doğru (sayfanın tamamı için değil)
