@@ -123,9 +123,10 @@ fn clicking_a_segment_shows_its_wires() {
 /// The texts of the properties of the segment selected.
 fn texts(ui: &mut PanelUi, prj: &Project, an: &Analysis) -> Vec<String> {
     let ctx = egui::Context::default();
-    let output = ctx.run_ui(egui::RawInput::default(), |u| {
+    let mut output = ctx.run_ui(egui::RawInput::default(), |u| {
         assert!(ui.segment_properties(u, prj, an));
     });
+    output.textures_delta.clear();
     output.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect()
 }
 
