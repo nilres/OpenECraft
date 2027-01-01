@@ -989,3 +989,23 @@ fn bookmarks_are_grouped_by_page_type() {
     assert!(types.iter().all(|t| pdf.contains(&format!("/Title ({t}) /Parent 4 0 R"))), "{types:?}");
     assert!(pdf.contains(&format!("/Count {} >>", types.len() + prj.pages.len())), "every page has its bookmark");
 }
+
+#[test]
+fn a_pattern_gives_the_texts_of_the_bookmarks() {
+    let mut prj = demo_project();
+    prj.info.properties.insert("lot".into(), "7".into());
+    for page in &mut prj.pages {
+        page.description.clear();
+    }
+    prj.pages[0].description = "Feed\nand drive".into();
+    let titles = |text| {
+        let pdf = export(&prj, Options { bookmark_text: text, ..Default::default() });
+        [0, 1].map(|i| page_title(&prj, i, text)).map(|t| (pdf.contains(&format!("/Title {}", text_string(&t))), t))
+    };
+    assert_eq!(titles("Lot {prop:lot}: {sheet}"), [(true, "Lot 7: 1".into()), (true, "Lot 7: 2".into())]);
+    // In one line; without a value the page has the bookmark it has without a pattern.
+    assert_eq!(titles("{page.description}"), [(true, "Feed and drive".into()), (true, openecraft_core::structure::page_full_name(&prj.pages[1]))]);
+    // The groups by page type keep their names.
+    let pdf = export(&prj, Options { bookmark_text: "{sheet}", bookmarks: Bookmarks::PageType, ..Default::default() });
+    assert!(pdf.contains(&format!("/Title {} /Parent 4 0 R", text_string(&prj.page_type(&prj.pages[0]).title()))));
+}
