@@ -2319,7 +2319,6 @@ Paper size	Papierformat	Format de papier	Tamaño de papel
 Parallel to the roof on roof hooks	Parallel zum Dach auf Dachhaken	Parallèle au toit sur crochets de toit	Paralelo a la cubierta sobre ganchos de tejado
 Parameter {} must be between {} and {} (got {})	Parameter {} muss zwischen {} und {} liegen (erhalten: {})	Le paramètre {} doit être entre {} et {} (reçu : {})	El parámetro {} debe estar entre {} y {} (recibido: {})
 Parameter {} must be one of {} (got {})	Parameter {} muss einer von {} sein (erhalten: {})	Le paramètre {} doit être l'un de {} (reçu : {})	El parámetro {} debe ser uno de {} (recibido: {})
-Parameter {} must be {} (got {})	Parameter {} muss {} sein (erhalten: {})	Le paramètre {} doit être {} (reçu : {})	El parámetro {} debe ser {} (recibido: {})
 Parking garage	Parkhaus, Tiefgarage	Parking couvert	Aparcamiento cubierto
 Part accessories	Artikelzubehör	Accessoires d'articles	Accesorios de artículos
 Part description	Artikelbeschreibung	Description de l'article	Descripción del artículo

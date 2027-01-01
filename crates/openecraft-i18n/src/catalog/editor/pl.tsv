@@ -195,6 +195,7 @@ Adds the identifiers used on pages and in device tags	Dodaje identyfikatory uży
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Dodaje do segmentu planowane urządzenia makra; oznaczenie, które segment już ma, jest pomijane
 Adds the project files and archives of a folder and its subfolders	Dodaje pliki projektów i archiwa z folderu i jego podfolderów
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Dodaje obszary robocze z pliku wyeksportowanego na tym lub innym komputerze; zajęta nazwa otrzymuje numer
+Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Dodaje do zaznaczenia wszystko tego samego typu na stronie: te same symbole, przewody, teksty, kształty …
 Adds up the prices per currency in the total row below the last row of the report	Sumuje ceny według waluty w wierszu sumy pod ostatnim wierszem raportu
 Adds user defined properties, function definitions and schemes of a property library file	Dodaje właściwości zdefiniowane przez użytkownika, definicje funkcji i schematy z pliku biblioteki właściwości
 Affected pages ({})	Strony, których dotyczy ({})
@@ -2397,6 +2398,8 @@ Projects from a first circuit to a whole plant, each showing more of the feature
 Projects in the browser	Projekty w przeglądarce
 Projects on the project server {}	Projekty na serwerze projektów {}
 Projects on the server	Projekty na serwerze
+Properties of {} devices	Właściwości urządzeń: {}
+Properties of {} functions	Właściwości funkcji: {}
 Properties…	Właściwości…
 Property database	Baza danych właściwości
 Property definitions	Definicje właściwości
@@ -2801,6 +2804,7 @@ Select device	Wybierz urządzenie
 Select none	Nie zaznaczaj niczego
 Select objects on the page first	Najpierw zaznacz obiekty na stronie
 Select on this page	Zaznacz na tej stronie
+Select same type	Zaznacz ten sam typ
 Select the devices to number on the page.	Wybierz na stronie urządzenia do ponumerowania.
 Select wire	Wybierz przewód
 Select wires on this page	Zaznacz przewody na tej stronie
@@ -3372,6 +3376,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Podwójne zwarcie jest sprawdzane przy napięciu przewód–ziemia
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Wybrane urządzenie jest wyróżnione na wszystkich stronach: cewka ze wszystkimi stykami, pozostałe funkcje urządzenia
 The selected devices side by side on the selected rail, from its left end	Zaznaczone urządzenia obok siebie na zaznaczonej szynie, od jej lewego końca
+The selected objects have no such property in common.	Zaznaczone obiekty nie mają takiej wspólnej właściwości.
 The selected symbol as DXF drawing	Wybrany symbol jako rysunek DXF
 The selected title block as DWG drawing	Wybrana tabliczka rysunkowa jako rysunek DWG
 The selected title block as DXF drawing	Wybrana tabliczka rysunkowa jako rysunek DXF

@@ -195,6 +195,7 @@ Adds the identifiers used on pages and in device tags	Lägger till de beteckning
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lägger till makrots planerade enheter i segmentet; en beteckning som segmentet redan har utelämnas
 Adds the project files and archives of a folder and its subfolders	Lägger till projektfilerna och arkiven i en mapp och dess undermappar
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Lägger till arbetsytorna i en fil som exporterats på den här eller en annan dator; ett upptaget namn får ett nummer
+Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Lägger till allt av samma typ på sidan i markeringen: samma symboler, ledare, texter, former …
 Adds up the prices per currency in the total row below the last row of the report	Summerar priserna per valuta i summaraden under rapportens sista rad
 Adds user defined properties, function definitions and schemes of a property library file	Lägger till användardefinierade egenskaper, funktionsdefinitioner och scheman från en egenskapsbiblioteksfil
 Affected pages ({})	Berörda sidor ({})
@@ -2396,6 +2397,8 @@ Projects from a first circuit to a whole plant, each showing more of the feature
 Projects in the browser	Projekt i webbläsaren
 Projects on the project server {}	Projekt på projektservern {}
 Projects on the server	Projekt på servern
+Properties of {} devices	Egenskaper för {} apparater
+Properties of {} functions	Egenskaper för {} funktioner
 Properties…	Egenskaper…
 Property database	Egenskapsdatabas
 Property definitions	Egenskapsdefinitioner
@@ -2800,6 +2803,7 @@ Select device	Välj apparat
 Select none	Markera ingen
 Select objects on the page first	Markera först objekt på sidan
 Select on this page	Markera på den här sidan
+Select same type	Markera samma typ
 Select the devices to number on the page.	Välj de apparater på sidan som ska numreras.
 Select wire	Välj ledare
 Select wires on this page	Markera ledningar på den här sidan
@@ -3371,6 +3375,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valda apparaten markeras på alla sidor: en spole med alla dess kontakter, apparatens övriga funktioner
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände
+The selected objects have no such property in common.	De markerade objekten har ingen sådan egenskap gemensamt.
 The selected symbol as DXF drawing	Den valda symbolen som DXF-ritning
 The selected title block as DWG drawing	Det valda ritningshuvudet som DWG-ritning
 The selected title block as DXF drawing	Det valda ritningshuvudet som DXF-ritning

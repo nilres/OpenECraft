@@ -2310,7 +2310,6 @@ Paper size	Paperikoko
 Parallel to the roof on roof hooks	Katon suuntaisesti kattokoukuilla
 Parameter {} must be between {} and {} (got {})	Parametrin {} on oltava välillä {}–{} (saatiin {})
 Parameter {} must be one of {} (got {})	Parametrin {} on oltava jokin arvoista {} (saatiin {})
-Parameter {} must be {} (got {})	Parametrin {} on oltava {} (saatiin {})
 Parking garage	Pysäköintihalli
 Part accessories	Osien lisävarusteet
 Part description	Osan kuvaus

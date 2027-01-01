@@ -2589,6 +2589,7 @@ Settings levels	Asetustasot
 Settings of the project resolved through the program default, company, workstation, user and project levels	Projektin asetukset, jotka määräytyvät tasoista ohjelman oletus, yritys, työasema, käyttäjä ja projekti
 Several configurations are named {}: give the id	Useilla kokoonpanoilla on nimi {}: anna tunniste
 Several groups on one page (per_group false): a group starts on a page only where at least this many of its rows, or all of them, fit; 0: the rows run on whatever their group	Useita ryhmiä samalla sivulla (per_group false): ryhmä alkaa sivulla vain, jos vähintään näin monta sen riviä tai kaikki niistä mahtuvat; 0: rivit jatkuvat ryhmästä riippumatta
+Several objects instead of object, each written as object: all of them get the values or none	Useita objekteja objectin sijaan, kukin kirjoitettuna kuten object: kaikki saavat arvot tai ei mikään
 Several wires have the number {}: {}	Useilla johdoilla on numero {}: {}
 Shaft: its name	Kuilu: sen nimi
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Aukon muoto: rect, round, slot, hexagon tai octagon (vapaa: outline tai dxf)

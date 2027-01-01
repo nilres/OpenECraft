@@ -1724,6 +1724,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.properties_ui.shared = Default::default();
         self.close_format(self.current);
         self.views_reset();
         self.find_ui.clear_results();
@@ -1761,6 +1762,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.properties_ui.shared = Default::default();
         self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.

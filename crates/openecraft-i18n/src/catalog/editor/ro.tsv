@@ -195,6 +195,7 @@ Adds the identifiers used on pages and in device tags	Adaugă identificatorii ut
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Adaugă dispozitivele planificate ale macroului în segment; o etichetă pe care segmentul o are deja este omisă
 Adds the project files and archives of a folder and its subfolders	Adaugă fișierele de proiect și arhivele unui folder și ale subfolderelor sale
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Adaugă spațiile de lucru dintr-un fișier exportat pe acest calculator sau pe altul; un nume folosit primește un număr
+Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Adaugă la selecție tot ce este de același tip pe pagină: aceleași simboluri, fire, texte, forme …
 Adds up the prices per currency in the total row below the last row of the report	Adună prețurile pe monedă în rândul de total de sub ultimul rând al raportului
 Adds user defined properties, function definitions and schemes of a property library file	Adaugă proprietăți definite de utilizator, definiții de funcție și scheme dintr-un fișier de bibliotecă de proprietăți
 Affected pages ({})	Pagini afectate ({})
@@ -2396,6 +2397,8 @@ Projects from a first circuit to a whole plant, each showing more of the feature
 Projects in the browser	Proiecte în browser
 Projects on the project server {}	Proiecte pe serverul de proiecte {}
 Projects on the server	Proiecte pe server
+Properties of {} devices	Proprietățile a {} dispozitive
+Properties of {} functions	Proprietățile a {} funcții
 Properties…	Proprietăți…
 Property database	Bază de date de proprietăți
 Property definitions	Definiții de proprietăți
@@ -2800,6 +2803,7 @@ Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
 Select on this page	Selectare pe această pagină
+Select same type	Selectează același tip
 Select the devices to number on the page.	Selectați pe pagină dispozitivele de numerotat.
 Select wire	Selectează firul
 Select wires on this page	Selectare conductoare pe această pagină
@@ -3370,6 +3374,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng
+The selected objects have no such property in common.	Obiectele selectate nu au în comun nicio astfel de proprietate.
 The selected symbol as DXF drawing	Simbolul selectat ca desen DXF
 The selected title block as DWG drawing	Indicatorul selectat ca desen DWG
 The selected title block as DXF drawing	Indicatorul selectat ca desen DXF

@@ -1380,6 +1380,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Задаёт, получает ли кабель, выходящий из шкафа и не находящий свободного ввода, ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене (по умолчанию включено)
 Settings levels	Уровни настроек
 Settings of the project resolved through the program default, company, workstation, user and project levels	Настройки проекта, определяемые уровнями: значение программы по умолчанию, компания, рабочее место, пользователь и проект
+Several objects instead of object, each written as object: all of them get the values or none	Несколько объектов вместо object, каждый записан как object: значения получают все или ни один
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Форма выреза: rect, round, slot, hexagon или octagon (свободная через outline или dxf)
 Share of the capacity kept free in percent	Доля ёмкости, оставляемая свободной, в процентах
 Share of the opening that frame and bars take, 0 to less than 1	Доля проёма, которую занимают рама и переплёты, от 0 до менее 1

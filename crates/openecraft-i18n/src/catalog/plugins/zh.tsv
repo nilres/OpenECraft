@@ -1361,6 +1361,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	设置离开机柜且找不到空闲密封接头的电缆是否获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部（默认开启）
 Settings levels	设置级别
 Settings of the project resolved through the program default, company, workstation, user and project levels	通过程序默认值、公司、工作站、用户和项目级别确定的项目设置
+Several objects instead of object, each written as object: all of them get the values or none	用多个对象代替 object，每个的写法与 object 相同：全部设置这些值，或全部不设置
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	开孔的形状：rect、round、slot、hexagon 或 octagon（自由形状用 outline 或 dxf）
 Share of the capacity kept free in percent	保留的容量比例（百分比）
 Share of the opening that frame and bars take, 0 to less than 1	框架和格栅占开口的比例，0 到小于 1

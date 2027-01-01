@@ -755,6 +755,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Seiten: Namen und Bere
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Paare von Anschlusspunkten, durch die der Strom fließt, z. B. 1:2 3:4 5:6 N:N' (ein direkter Energiezähler); leer: keine	Paires de points de connexion que le courant traverse, p. ex. 1:2 3:4 5:6 N:N' (un compteur d'énergie direct) ; vide : aucune	Pares de puntos de conexión por los que pasa la corriente, p. ej. 1:2 3:4 5:6 N:N' (un contador de energía directo); vacío: ninguno
 Panel layout	Schaltschrankaufbau	Implantation d'armoire	Diseño del armario
 Parameter {} has the wrong type	Parameter {} hat den falschen Typ	Le paramètre {} a un type incorrect	El parámetro {} tiene un tipo incorrecto
+Parameter {} must be {} (got {})	Parameter {} muss {} sein (erhalten: {})	Le paramètre {} doit être {} (reçu : {})	El parámetro {} debe ser {} (recibido: {})
 Parameters	Parameter	Paramètres	Parámetros
 Part	Artikel	Article	Artículo
 Part data	Artikeldaten	Données de l'article	Datos del artículo

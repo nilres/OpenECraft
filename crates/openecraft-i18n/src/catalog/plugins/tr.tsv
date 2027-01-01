@@ -1450,6 +1450,7 @@ Sets what the views of a mounting layout page and their dimensions take without 
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Bir panodan çıkan ve boş rakor bulamayan kablonun kendi boyutunda bir rakor alıp almayacağını ayarlar: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana (varsayılan olarak açık)
 Settings levels	Ayar düzeyleri
 Settings of the project resolved through the program default, company, workstation, user and project levels	Program varsayılanı, şirket, iş istasyonu, kullanıcı ve proje düzeyleri üzerinden belirlenen proje ayarları
+Several objects instead of object, each written as object: all of them get the values or none	object yerine birden çok nesne, her biri object gibi yazılır: değerleri hepsi alır veya hiçbiri almaz
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Kesimin şekli: rect, round, slot, hexagon veya octagon (serbest olan outline veya dxf ile)
 Share of the capacity kept free in percent	Yüzde olarak boş tutulan kapasite oranı
 Share of the opening that frame and bars take, 0 to less than 1	Çerçevenin ve kayıtların açıklıktan aldığı pay, 0 ila 1'den az

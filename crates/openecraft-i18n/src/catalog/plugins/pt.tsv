@@ -1381,6 +1381,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Define se um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede (ligado por padrão)
 Settings levels	Níveis de configuração
 Settings of the project resolved through the program default, company, workstation, user and project levels	Configurações do projeto resolvidas pelos níveis padrão do programa, empresa, estação de trabalho, usuário e projeto
+Several objects instead of object, each written as object: all of them get the values or none	Vários objetos em vez de object, cada um escrito como object: todos recebem os valores ou nenhum
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Forma de um recorte: rect, round, slot, hexagon ou octagon (uma livre com outline ou dxf)
 Share of the capacity kept free in percent	Parcela da capacidade mantida livre em porcentagem
 Share of the opening that frame and bars take, 0 to less than 1	Parcela da abertura que caixilho e barras ocupam, 0 a menos de 1

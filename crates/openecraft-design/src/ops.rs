@@ -490,6 +490,34 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .collect()
 }
 
+/// The items `sel` of the page `page` with every other item of it of their types: the same symbol (a copy of it in the
+/// project is the same one), the same form of a shape, the same kind of connection symbol, else the same kind of item.
+/// An item on a hidden or locked layer is not added.
+pub fn same_type(prj: &Project, page: usize, sel: &BTreeSet<u64>) -> BTreeSet<u64> {
+    let Some(page) = prj.pages.get(page).filter(|_| !sel.is_empty()) else { return sel.clone() };
+    let g = page.graphics();
+    let free = |layer: &str| crate::graphics::shown(prj, layer, false) && !crate::graphics::locked(prj, layer);
+    let plain = |kind: &'static str, id: u64| (id, (kind, String::new()), true);
+    let form = |s: &Shape| format!("{:?} {} {}", s.kind, s.pie, s.spline);
+    let items: Vec<(u64, (&str, String), bool)> = page
+        .symbols
+        .iter()
+        .map(|s| (s.id, ("symbol", prj.origin_symbol(&s.sym).to_string()), true))
+        .chain(page.wires.iter().map(|w| plain("wire", w.id)))
+        .chain(page.texts.iter().map(|t| (t.id, ("text", String::new()), free(&t.layer))))
+        .chain(g.shapes().iter().map(|s| (s.id, ("shape", form(s)), free(&s.layer))))
+        .chain(g.dimensions().iter().map(|d| (d.id, ("dimension", String::new()), free(&d.layer))))
+        .chain(g.images().iter().map(|i| (i.id, ("image", String::new()), free(&i.layer))))
+        .chain(page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()).map(|c| plain("connection_definition", c.id)))
+        .chain(page.cable_defs.iter().map(|c| plain("cable_definition", c.id)))
+        .chain(page.junctions.iter().map(|j| (j.id, ("junction", format!("{:?}", j.kind)), true)))
+        .chain(page.structure_boxes.iter().map(|b| plain("structure_box", b.id)))
+        .chain(page.regions.iter().map(|r| plain("region", r.id)))
+        .collect();
+    let types: BTreeSet<&(&str, String)> = items.iter().filter(|(id, ..)| sel.contains(id)).map(|(_, kind, _)| kind).collect();
+    items.iter().filter(|(_, kind, free)| *free && types.contains(kind)).map(|(id, ..)| *id).chain(sel.iter().copied()).collect()
+}
+
 /// Whether the selection holds a drawn item (shape, dimension, image), so that edits of
 /// symbols, wires and texts alone never take the drawn fields for writing. Decided by the
 /// ids of the drawn items alone: an id a drawn item shares with an engineering item (before

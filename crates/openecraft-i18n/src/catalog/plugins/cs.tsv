@@ -1381,6 +1381,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Nastaví, zda kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně (výchozí zapnuto)
 Settings levels	Úrovně nastavení
 Settings of the project resolved through the program default, company, workstation, user and project levels	Nastavení projektu určená úrovněmi výchozí hodnota programu, firma, pracovní stanice, uživatel a projekt
+Several objects instead of object, each written as object: all of them get the values or none	Více objektů místo object, každý zapsaný jako object: hodnoty dostanou všechny, nebo žádný
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Tvar výřezu: rect, round, slot, hexagon nebo octagon (volný pomocí outline nebo dxf)
 Share of the capacity kept free in percent	Podíl kapacity ponechaný volný v procentech
 Share of the opening that frame and bars take, 0 to less than 1	Podíl otvoru, který zabírají rám a příčky, 0 až méně než 1

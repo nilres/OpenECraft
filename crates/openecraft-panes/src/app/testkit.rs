@@ -38,6 +38,7 @@ impl PropertiesKit {
             editor: &mut self.editor,
             tab: &mut self.tab,
             grids: &mut self.grids,
+            project: 0,
             tab_step: None,
             limits: Default::default(),
             outside: None,

@@ -1361,6 +1361,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	盤から出て空いているグランドが見つからないケーブルが、そのサイズのグランドを得るかどうかを設定します：室内の機器には天井面、フィールドまたは壁掛けの盤には底面（既定でオン）
 Settings levels	設定レベル
 Settings of the project resolved through the program default, company, workstation, user and project levels	プログラムの既定値、会社、ワークステーション、ユーザー、プロジェクトの各レベルで決まるプロジェクトの設定
+Several objects instead of object, each written as object: all of them get the values or none	object の代わりに複数のオブジェクト。それぞれ object と同じ形式で指定します。すべてに値を設定するか、どれにも設定しません
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	切り欠きの形状: rect、round、slot、hexagon、octagon (自由な形状は outline または dxf)
 Share of the capacity kept free in percent	空けておく容量の割合 (%)
 Share of the opening that frame and bars take, 0 to less than 1	枠と桟が占める開口部の割合、0以上1未満

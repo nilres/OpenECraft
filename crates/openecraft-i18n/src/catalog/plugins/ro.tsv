@@ -1380,6 +1380,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stabilește dacă un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete (activat implicit)
 Settings levels	Niveluri de setări
 Settings of the project resolved through the program default, company, workstation, user and project levels	Setările proiectului, stabilite prin nivelurile implicit al programului, companie, stație de lucru, utilizator și proiect
+Several objects instead of object, each written as object: all of them get the values or none	Mai multe obiecte în loc de object, fiecare scris ca object: toate primesc valorile sau niciunul
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Forma unui decupaj: rect, round, slot, hexagon sau octagon (una liberă prin outline sau dxf)
 Share of the capacity kept free in percent	Cota din capacitate păstrată liberă, în procente
 Share of the opening that frame and bars take, 0 to less than 1	Ponderea golului pe care o ocupă rama și traversele, de la 0 la mai puțin de 1

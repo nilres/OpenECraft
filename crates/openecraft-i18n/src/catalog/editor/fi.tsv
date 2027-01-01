@@ -306,6 +306,7 @@ Adds the pins of the function definitions of the housing that the plug lacks	Lis
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lisää makron suunnitellut laitteet segmenttiin; tunnus, joka segmentillä jo on, jätetään pois
 Adds the project files and archives of a folder and its subfolders	Lisää kansion ja sen alikansioiden projektitiedostot ja arkistot
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Lisää tällä tai toisella tietokoneella viedyn tiedoston työtilat; käytössä oleva nimi saa numeron
+Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Lisää valintaan kaiken samantyyppisen sivulta: samat symbolit, johtimet, tekstit, muodot …
 Adds up the prices per currency in the total row below the last row of the report	Laskee hinnat yhteen valuutoittain summariville raportin viimeisen rivin alle
 Adds user defined properties, function definitions and schemes of a property library file	Lisää ominaisuuskirjastotiedoston käyttäjän määrittämät ominaisuudet, toimintomäärittelyt ja skeemat
 Affected pages ({})	Kohdesivut ({})
@@ -3463,6 +3464,8 @@ Projects on the project server {}	Projektipalvelimen {} projektit
 Projects on the server	Palvelimen projektit
 Projects you open or save appear here.	Avaamasi tai tallentamasi projektit näkyvät tässä.
 Properties defined with inherit_from_region (command define_property) take their values here.	Ominaisuudet, jotka on määritetty valinnalla inherit_from_region (komento define_property), saavat arvonsa täältä.
+Properties of {} devices	{} laitteen ominaisuudet
+Properties of {} functions	{} toiminnon ominaisuudet
 Properties pane	Ominaisuudet-ruutu
 Properties…	Ominaisuudet…
 Property arrangements nothing uses ({})	Käyttämättömät ominaisuusasettelut ({})
@@ -4030,6 +4033,7 @@ Select none	Poista valinnat
 Select objects on the page first	Valitse ensin kohteita sivulta
 Select on this page	Valitse tällä sivulla
 Select one object on the page	Valitse yksi objekti sivulta
+Select same type	Valitse sama tyyppi
 Select the devices to number on the page.	Valitse sivulta numeroitavat laitteet.
 Select the next one to follow	Valitse seuraava seurattava
 Select the one to follow	Valitse seurattava
@@ -4985,6 +4989,7 @@ The selected device is highlighted on every page: a coil with all its contacts, 
 The selected devices side by side on the selected rail, from its left end	Valitut laitteet vierekkäin valitulla kiskolla sen vasemmasta päästä alkaen
 The selected elements have different values; a click gives all of them the value of the first	Valituilla elementeillä on eri arvot; napsautus antaa niille kaikille ensimmäisen arvon
 The selected objects have no property in common; choose one kind in the list above.	Valituilla kohteilla ei ole yhteistä ominaisuutta; valitse yksi tyyppi yllä olevasta luettelosta.
+The selected objects have no such property in common.	Valituilla objekteilla ei ole yhteistä tällaista ominaisuutta.
 The selected symbol as DXF drawing	Valittu symboli DXF-piirustuksena
 The selected symbol as SVG drawing	Valittu symboli SVG-piirustuksena
 The selected symbols are drawn with {} now, a symbol of the project	Valitut symbolit piirretään nyt projektin symbolilla {}

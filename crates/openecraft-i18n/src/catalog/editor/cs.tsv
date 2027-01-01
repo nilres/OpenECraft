@@ -195,6 +195,7 @@ Adds the identifiers used on pages and in device tags	Přidá identifikátory po
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Přidá do segmentu plánovaná zařízení makra; označení, které segment už má, se vynechá
 Adds the project files and archives of a folder and its subfolders	Přidá projektové soubory a archivy složky a jejích podsložek
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Přidá pracovní prostory ze souboru exportovaného na tomto nebo jiném počítači; použitý název dostane číslo
+Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Přidá do výběru vše stejného typu na stránce: stejné symboly, vodiče, texty, tvary …
 Adds up the prices per currency in the total row below the last row of the report	Sečte ceny podle měny v řádku součtu pod posledním řádkem sestavy
 Adds user defined properties, function definitions and schemes of a property library file	Přidá uživatelské vlastnosti, definice funkcí a schémata ze souboru knihovny vlastností
 Affected pages ({})	Dotčené stránky ({})
@@ -2396,6 +2397,8 @@ Projects from a first circuit to a whole plant, each showing more of the feature
 Projects in the browser	Projekty v prohlížeči
 Projects on the project server {}	Projekty na serveru projektů {}
 Projects on the server	Projekty na serveru
+Properties of {} devices	Vlastnosti přístrojů: {}
+Properties of {} functions	Vlastnosti funkcí: {}
 Properties…	Vlastnosti…
 Property database	Databáze vlastností
 Property definitions	Definice vlastností
@@ -2800,6 +2803,7 @@ Select device	Vybrat přístroj
 Select none	Nevybrat nic
 Select objects on the page first	Nejprve vyberte objekty na stránce
 Select on this page	Vybrat na této stránce
+Select same type	Vybrat stejný typ
 Select the devices to number on the page.	Vyberte na stránce přístroje k očíslování.
 Select wire	Vybrat vodič
 Select wires on this page	Vybrat vodiče na této stránce
@@ -3371,6 +3375,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce
+The selected objects have no such property in common.	Vybrané objekty nemají žádnou takovou vlastnost společnou.
 The selected symbol as DXF drawing	Vybraný symbol jako výkres DXF
 The selected title block as DWG drawing	Vybrané razítko jako výkres DWG
 The selected title block as DXF drawing	Vybrané razítko jako výkres DXF

@@ -1361,6 +1361,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	외함을 나가면서 빈 글랜드를 찾지 못한 케이블이 크기에 맞는 글랜드를 받을지 설정합니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면(기본값: 켜짐)
 Settings levels	설정 수준
 Settings of the project resolved through the program default, company, workstation, user and project levels	프로그램 기본값, 회사, 워크스테이션, 사용자, 프로젝트 수준을 거쳐 정해지는 프로젝트 설정
+Several objects instead of object, each written as object: all of them get the values or none	object 대신 여러 개체, 각각 object와 같은 형식: 모두에 값을 설정하거나 아무것도 설정하지 않습니다
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	컷아웃의 모양: rect, round, slot, hexagon 또는 octagon (자유 모양은 outline 또는 dxf)
 Share of the capacity kept free in percent	비워 두는 용량 비율(%)
 Share of the opening that frame and bars take, 0 to less than 1	프레임과 창살이 차지하는 개구부의 비율, 0 이상 1 미만

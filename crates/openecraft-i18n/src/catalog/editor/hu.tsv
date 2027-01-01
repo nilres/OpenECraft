@@ -196,6 +196,7 @@ Adds the identifiers used on pages and in device tags	Hozzáadja az oldalakon é
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Hozzáadja a makró tervezett eszközeit a szegmenshez; a szegmensben már meglévő jelölés kimarad
 Adds the project files and archives of a folder and its subfolders	Hozzáadja egy mappa és almappái projektfájljait és archívumait
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Hozzáadja egy ezen vagy másik számítógépen exportált fájl munkaterületeit; a foglalt név számot kap
+Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Hozzáadja a kijelöléshez az oldal minden azonos típusú elemét: azonos szimbólumok, vezetékek, szövegek, alakzatok …
 Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
 Affected pages ({})	Érintett oldalak ({})
@@ -2400,6 +2401,8 @@ Projects from a first circuit to a whole plant, each showing more of the feature
 Projects in the browser	Projektek a böngészőben
 Projects on the project server {}	Projektek a(z) {} projektkiszolgálón
 Projects on the server	Projektek a kiszolgálón
+Properties of {} devices	{} készülék tulajdonságai
+Properties of {} functions	{} funkció tulajdonságai
 Properties…	Tulajdonságok…
 Property database	Tulajdonság-adatbázis
 Property definitions	Tulajdonságdefiníciók
@@ -2804,6 +2807,7 @@ Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
+Select same type	Azonos típus kijelölése
 Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
 Select wires on this page	Vezetékek kijelölése ezen az oldalon
@@ -3375,6 +3379,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	A második hibát a fázis–föld feszültséggel ellenőrzi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	A kijelölt készülék minden oldalon ki van emelve: a tekercs az összes érintkezőjével, a készülék többi funkciója
 The selected devices side by side on the selected rail, from its left end	A kijelölt készülékek egymás mellett a kijelölt sínen, annak bal végétől
+The selected objects have no such property in common.	A kijelölt objektumoknak nincs ilyen közös tulajdonságuk.
 The selected symbol as DXF drawing	A kijelölt szimbólum DXF-rajzként
 The selected title block as DWG drawing	A kijelölt szövegmező DWG-rajzként
 The selected title block as DXF drawing	A kijelölt szövegmező DXF-rajzként
