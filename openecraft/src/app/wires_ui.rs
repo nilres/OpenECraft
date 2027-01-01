@@ -1,6 +1,6 @@
 use openecraft_i18n::tr;
 use super::App;
-use openecraft_core::model::{JumpStyle, JumpWire, SourceBy, TeeStyle};
+use openecraft_core::model::{CableLengthUnit, JumpStyle, JumpWire, SourceBy, TeeStyle};
 pub(crate) use openecraft_panes::app::wires_ui::*;
 
 impl App {
@@ -38,6 +38,15 @@ impl App {
                 ui.radio_value(&mut s.source_by, *v, source_by_title(*v));
             }
             ui.weak(tr("A connection point set as source or target wins; Exchange source and target on a wire turns one connection round."));
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Unit of cable lengths"));
+            ui.horizontal_wrapped(|ui| {
+                for v in CableLengthUnit::ALL {
+                    ui.radio_value(&mut s.cable_length_unit, *v, cable_length_unit_title(*v));
+                }
+            });
+            ui.weak(tr("In the window Cables and in the reports of cables. The bill of materials keeps the unit of its parts."));
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Moving"));

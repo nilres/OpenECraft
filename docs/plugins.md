@@ -1018,6 +1018,7 @@ next free tag and one core per connection for each pair of devices whose connect
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
+`cable_length_unit` (`unit`: `m` or `ft`) shows and sets the unit the window *Cables* and the reports of cables show lengths in; commands take and give metres.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
 connection, as a cable refuses a hose; a hose carried by a core takes the line's tag as its number (`-H1`, with

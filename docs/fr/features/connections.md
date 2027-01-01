@@ -74,6 +74,12 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+*Unité des longueurs de câbles* dans *Liaisons › Croisements de fils…* (`cable_length_unit --unit ft`) donne les
+longueurs de la fenêtre *Câbles*, de la vue d'ensemble des câbles, du plan de raccordement des câbles, des totaux
+de câbles et du dimensionnement des câbles en pieds au lieu de mètres. Les câbles gardent leurs longueurs,
+enregistrées en mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La
+nomenclature, les tableaux, vos propres définitions de rapport et les commandes restent en mètres.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

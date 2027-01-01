@@ -70,6 +70,11 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+*Unit of cable lengths* in *Connections › Wire crossings…* (`cable_length_unit --unit ft`) gives the lengths in the
+window *Cables*, the cable overview, the cable connection diagram, the cable totals and the cable sizing in feet
+instead of metres. The cables keep their lengths, stored in metres; a report form finds the length column in either
+unit. The bill of materials, the tables, a report definition of your own and the commands stay in metres.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

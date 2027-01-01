@@ -247,6 +247,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
     c.step("delete_cable", json!({ "cable": "-W5" }));
+    c.step("cable_length_unit", json!({ "unit": "ft" }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1561,4 +1562,16 @@ fn a_shield_point_is_placed_and_bound() {
     run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": false })).unwrap();
     run(&mut s, "add_shield", json!({ "cable": "-W1", "name": "Braid" })).unwrap();
     assert!(s.project().unwrap().pages[1].symbols.iter().filter(|s| s.is_shield_point()).all(|s| s.pins == ["Braid"]));
+}
+
+/// F09.10: the unit is one of how lengths are shown: the cables keep their metres.
+#[test]
+fn the_unit_of_cable_lengths_changes_no_cable() {
+    let mut s = demo();
+    assert_eq!(run(&mut s, "cable_length_unit", json!({})).unwrap()["unit"], "m");
+    let cables = s.project().unwrap().cables.clone();
+    assert_eq!(run(&mut s, "cable_length_unit", json!({ "unit": "ft" })).unwrap()["unit"], "ft");
+    assert_eq!(run(&mut s, "cable_length_unit", json!({})).unwrap()["unit"], "ft");
+    assert!(run(&mut s, "cable_length_unit", json!({ "unit": "yd" })).unwrap_err().contains("yd"));
+    assert_eq!(s.project().unwrap().cables, cables);
 }

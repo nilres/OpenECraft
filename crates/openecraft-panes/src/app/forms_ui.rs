@@ -300,7 +300,7 @@ pub fn drag(ui: &mut egui::Ui, v: &mut f32, dv: impl FnOnce(egui::DragValue<'_>)
 
 /// Title of a column stored in a form (its key, or the name of an older file).
 pub fn title_of<'a>(column: &'a str, headers: &[&str], titles: &[&'a str]) -> &'a str {
-    headers.iter().position(|h| *h == column).map(|i| titles[i]).unwrap_or(column)
+    headers.iter().position(|h| *h == column || openecraft_core::table::other_unit(h) == Some(column)).map(|i| titles[i]).unwrap_or(column)
 }
 
 /// Shown columns in their order, then the hidden ones; with their widths. `headers`

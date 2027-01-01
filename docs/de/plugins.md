@@ -1066,6 +1066,7 @@ eine freie. `generate_lines` erzeugt für jedes Gerätepaar, dessen Verbindungen
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
+`cable_length_unit` (`unit`: `m` oder `ft`) zeigt und setzt die Einheit, in der das Fenster *Kabel* und die Kabelauswertungen Längen zeigen; die Befehle nehmen und liefern Meter.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,
 und lehnen eine elektrische Verbindung ab, wie ein Kabel einen Schlauch ablehnt; ein Schlauch auf einer Ader

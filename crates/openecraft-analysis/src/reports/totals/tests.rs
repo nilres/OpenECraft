@@ -1,5 +1,5 @@
 use super::*;
-use openecraft_core::model::Cable;
+use openecraft_core::model::{Cable, CableLengthUnit};
 use openecraft_core::panel::{Enclosure, PanelItem};
 use openecraft_core::parts::Part;
 
@@ -33,6 +33,17 @@ fn cable_lengths_are_summed_per_part_and_type() {
     prj.cables[3].length = 1.0;
     assert_eq!(cable_totals(&prj).rows.last().unwrap()[4], "27.5");
     assert!(cable_totals(&Project::default()).rows.is_empty());
+}
+
+/// F09.10: the totals in feet; what has no length stays open.
+#[test]
+fn the_totals_are_given_in_the_unit_of_the_project() {
+    let mut prj = Project::default();
+    prj.wire_settings.cable_length_unit = CableLengthUnit::Foot;
+    prj.cables = [30.48, 60.96, 0.0].iter().enumerate().map(|(i, l)| cable(i as u64 + 1, "CAB", "", "1 2", "1.5", *l)).collect();
+    let t = cable_totals(&prj);
+    assert_eq!(t.header_texts()[4], "Total length (ft)");
+    assert_eq!((t.rows[0][4].as_str(), t.rows[1][4].as_str()), ("300.0 + ?", "300.0 + ?"));
 }
 
 fn profile(id: u64, kind: ItemKind, part: &str, length: f32) -> PanelItem {

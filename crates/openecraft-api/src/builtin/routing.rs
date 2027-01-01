@@ -12,7 +12,7 @@ use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
-use openecraft_core::model::{Cable, Project};
+use openecraft_core::model::{Cable, CableLengthUnit, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
 use openecraft_core::production::cross_section_mm2;
@@ -497,6 +497,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("dry_run", Kind::Bool, tr_const!("Only list the cables it would make, change nothing")),
         ],
         run: generate_lines,
+    },
+    CtxSpec {
+        name: "cable_length_unit",
+        help: tr_const!("Shows the unit the lengths of cables are entered and reported in, or sets it. The lengths stay stored in metres, and the commands take and give metres"),
+        params: &[optional("unit", Kind::Str, tr_const!("m (metres) or ft (feet)"))],
+        run: cable_length_unit,
     },
     CtxSpec {
         name: "move_cable_core",
@@ -2082,6 +2088,21 @@ fn make_lines(prj: &mut Project, groups: &BTreeMap<(String, String), Vec<(Connec
         made.push(json!({ "cable": tag, "from": from, "to": to, "connections": conns.iter().map(|(k, _)| k.to_string()).collect::<Vec<_>>() }));
     }
     made
+}
+
+fn cable_length_unit(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let now = ctx.project().wire_settings.cable_length_unit;
+    let unit = match a.str("unit") {
+        Some(k) => CableLengthUnit::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown unit of cable lengths: {} (m or ft)", k)))?,
+        None => now,
+    };
+    if unit != now {
+        ctx.edit(|prj| {
+            prj.wire_settings.cable_length_unit = unit;
+            Ok(())
+        })?;
+    }
+    Ok(json!({ "unit": unit.key() }))
 }
 
 fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

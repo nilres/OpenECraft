@@ -1592,6 +1592,7 @@ Left door leaf (front view)	Linker Türflügel (Frontansicht)	Vantail gauche de 
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Weggelassen, da es Verknüpfungen zu einem Ordner, ins Leere oder zu einer Datei sind, die nicht zum Projekt gehört: {}	Laissés de côté, car ce sont des liens vers un dossier, vers rien ou vers un fichier qui n'appartient pas au projet : {}	Omitidos por ser enlaces a una carpeta, a nada o a un archivo que no es del proyecto: {}
 Left side panel	Linke Seitenwand	Paroi latérale gauche	Panel lateral izquierdo
 Legend plate text	Schildtext	Texte de l'étiquette	Texto de la placa
+Length (ft)	Länge (ft)	Longueur (ft)	Longitud (ft)
 Length (m)	Länge (m)	Longueur (m)	Longitud (m)
 Length (mm)	Länge (mm)	Longueur (mm)	Longitud (mm)
 Length known (not calculated)	Länge bekannt (nicht berechnet)	Longueur connue (non calculée)	Longitud conocida (no calculada)
@@ -3966,6 +3967,7 @@ Tonne	Tonne	Tonne	Tonelada
 Too warm: {}	Zu warm: {}	Trop chaud : {}	Demasiado caliente: {}
 Tool number {} is used twice	Werkzeugnummer {} ist doppelt vergeben	Le numéro d'outil {} est utilisé deux fois	El número de herramienta {} se usa dos veces
 Tool {} has no usable size	Werkzeug {} hat keine brauchbare Größe	L'outil {} n'a pas de dimension utilisable	La herramienta {} no tiene un tamaño utilizable
+Total length (ft)	Gesamtlänge (ft)	Longueur totale (ft)	Longitud total (ft)
 Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
 Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total of {} devices	Summe von {} Geräten	Total de {} appareils	Total de {} dispositivos

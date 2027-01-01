@@ -2,6 +2,7 @@
 //! ducts and mounting rails (and, if the panel rules say so, the busbar systems) per
 //! part.
 
+use super::in_unit;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::panel::{self, ItemKind};
 use openecraft_core::table::Table;
@@ -20,12 +21,13 @@ fn uncertain(sum: f32, unknown: bool) -> String {
 /// The cables summed per part, those without a part per type, cores and cross-section;
 /// a total row below.
 pub(super) fn cable_totals(prj: &Project) -> Table {
+    let unit = prj.wire_settings.cable_length_unit;
     let mut t = Table::with_widths(&[
         (tr_const!("Part number"), 1.4),
         (tr_const!("Type"), 1.8),
         (tr_const!("Cores × cross-section"), 1.2),
         (tr_const!("Cables"), 0.6),
-        (tr_const!("Total length (m)"), 0.9),
+        (in_unit(unit, "Total length (m)"), 0.9),
     ]);
     // (part, type, cores × cross-section, cables, length, without length)
     let mut groups: Vec<(String, String, String, usize, f32, bool)> = Vec::new();
@@ -59,12 +61,12 @@ pub(super) fn cable_totals(prj: &Project) -> Table {
     }
     groups.sort_by(|a, b| a.0.is_empty().cmp(&b.0.is_empty()).then_with(|| natural_cmp(&a.0, &b.0)).then_with(|| natural_cmp(&a.1, &b.1)).then_with(|| natural_cmp(&a.2, &b.2)));
     for (part, ty, size, n, length, unknown) in &groups {
-        t.push(vec![part.clone(), ty.clone(), size.clone(), n.to_string(), uncertain(*length, *unknown)], None);
+        t.push(vec![part.clone(), ty.clone(), size.clone(), n.to_string(), uncertain(unit.from_metres(*length), *unknown)], None);
     }
     if !groups.is_empty() {
         let n: usize = groups.iter().map(|g| g.3).sum();
         let length: f32 = groups.iter().map(|g| g.4).sum();
-        t.push(vec![String::new(), String::new(), tr("Total").into(), n.to_string(), uncertain(length, groups.iter().any(|g| g.5))], None);
+        t.push(vec![String::new(), String::new(), tr("Total").into(), n.to_string(), uncertain(unit.from_metres(length), groups.iter().any(|g| g.5))], None);
     }
     t
 }
