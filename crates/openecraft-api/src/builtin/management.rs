@@ -25,6 +25,7 @@ impl Plugin for Management {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         add_ctx_commands(reg, CTX_COMMANDS)?;
+        add_ctx_commands(reg, super::workflow_bundles::CTX_COMMANDS)?;
         add_ctx_commands(reg, super::collected_files::CTX_COMMANDS)
     }
 }
@@ -75,7 +76,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("other", Kind::Object, tr_const!("The project compared with, as the JSON of a project file")),
             optional("revision", Kind::Str, tr_const!("Name of a revision or checkpoint of the project to compare with instead")),
             optional("baseline", Kind::Str, tr_const!("Former name of the parameter revision")),
-            optional("scheme", Kind::Str, tr_const!("Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)")),
+            optional("scheme", Kind::Str, tr_const!("Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme; empty: by id). Left out, another project is compared by the scheme of the workflow bundle the project uses")),
         ],
         run: |c, a| compare_projects(c.project(), a),
     },
@@ -170,7 +171,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("reference", Kind::Object, tr_const!("The reference project, as the JSON of a project file")),
             optional("revision", Kind::Str, tr_const!("Name of a revision or checkpoint of the project to use as the reference instead")),
             optional("baseline", Kind::Str, tr_const!("Former name of the parameter revision")),
-            optional("scheme", Kind::Str, tr_const!("Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)")),
+            optional("scheme", Kind::Str, tr_const!("Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme; empty: by id). Left out, another project is compared by the scheme of the workflow bundle the project uses")),
         ],
         run: |c, a| verify_incoming(c.project(), a),
     },
@@ -358,9 +359,11 @@ fn list_json(prj: &Project, other: &Project, changes: &[ObjectChange], common_id
     json!({ "added": count(ChangeKind::Added), "removed": count(ChangeKind::Removed), "changed": count(ChangeKind::Changed), "moved": count(ChangeKind::Moved), "changes": list })
 }
 
-/// The changes from `other` to `prj` by the comparison scheme the arguments name; `None` without one.
+/// The changes from `other` to `prj` by the comparison scheme the arguments name, for another project else by the one
+/// `prj` uses ([`matching::in_use`]); `None` without one.
 fn by_scheme(prj: &Project, other: &Project, a: &Args) -> Result<Option<Matched>, String> {
-    let Some(name) = a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) else { return Ok(None) };
+    let named = a.str("scheme").map(|s| s.trim().to_string()).or_else(|| matching::in_use(prj, other));
+    let Some(name) = named.as_deref().filter(|s| !s.is_empty()) else { return Ok(None) };
     let scheme = matching::scheme(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No comparison scheme {}", name)))?;
     matched(other, prj, &scheme).map(Some)
 }

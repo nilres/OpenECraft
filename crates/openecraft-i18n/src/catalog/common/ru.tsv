@@ -377,6 +377,7 @@ Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
 Label	Надпись
+Labeling scheme	Схема маркировки
 Language	Язык
 Languages	Языки
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
@@ -788,6 +789,7 @@ Restore	Восстановить
 Result	Результат
 Reviewer	Рецензент
 Revision	Ревизия
+Revision style	Стиль ревизии
 Revision {}	Ревизия {}
 Rework	Доработка
 Right	Справа
@@ -1057,6 +1059,7 @@ Wired	Смонтирован
 Wires	Провода
 Wiring	Монтаж проводов
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там выполняется работа, опасная в темноте: зона сохраняет в аварийном режиме десятую часть своей освещённости, не менее 15 lx
+Workflow bundles	Наборы схем
 Working plane	Рабочая плоскость
 X position in mm (not for a whole page)	Положение по X в мм (не для всего листа)
 Y position in mm, downwards (not for a whole page)	Положение по Y в мм, вниз (не для всего листа)
