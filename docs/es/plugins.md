@@ -1070,7 +1070,7 @@ creó la anterior (`generated` en `list_cables`) y conserva su identificación, 
 toca. Los cables que se muestran en páginas liberadas se quedan (`released`), y las conexiones que terminan en una de
 ellas solo se cuentan (`connections_on_released_pages`).
 `number_cables` da a los cables nuevas identificaciones en el orden del dibujo, por estructura y letras
-identificativas (`start`, `step`, `keep_existing`: solo las que tienen un signo de interrogación, `keep_letters`,
+identificativas (`start`, `step`, `keep_existing`: solo las que tienen un signo de interrogación, `keep_letters`: activado salvo `false`,
 `manual_first`, `by_ends`, `cables`, `dry_run`); los cables de páginas liberadas conservan la suya (`released`). La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o

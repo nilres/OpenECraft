@@ -1073,7 +1073,7 @@ entfernt es, und `keep_generated_cables` macht es zu einem manuellen Kabel, das 
 Kabel auf freigegebenen Seiten bleiben (`released`), und Verbindungen, die auf einer enden, werden nur gezählt
 (`connections_on_released_pages`).
 `number_cables` gibt den Kabeln neue BMK in der Reihenfolge der Zeichnung, je Struktur und Kennbuchstaben
-(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`, `manual_first`, `by_ends`, `cables`,
+(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`: an, außer `false`, `manual_first`, `by_ends`, `cables`,
 `dry_run`); Kabel freigegebener Seiten behalten ihres (`released`). Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
