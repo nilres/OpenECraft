@@ -55,4 +55,5 @@ pub mod shield_symbol;
 pub mod strips;
 pub mod structure_boxes;
 pub mod symbol_inputs;
+pub mod tracking;
 pub mod wirenum;

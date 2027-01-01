@@ -31,7 +31,6 @@ Accessories	Tarvikkeet
 Accessories several parts share: the parts refer to the list, it is edited once	Useiden osien jakamat lisävarusteet: osat viittaavat luetteloon, jota muokataan kerran
 Accessory	Tarvike
 Actuated	Aktivoitu
-Actuator	Toimilaite
 Add	Lisää
 Add a PDF of all pages	Lisää kaikista sivuista PDF
 Add an item	Lisää kohta
@@ -979,7 +978,6 @@ Select	Valitse
 Select a part in the tree or create a new one.	Valitse osa puusta tai luo uusi.
 Select a placed symbol	Valitse sijoitettu symboli
 Selection list	Valintaluettelo
-Sensor	Anturi
 Sensors, switches, pushbuttons	Anturit, kytkimet, painikkeet
 Separator text	Erotinteksti
 Series	Sarja
@@ -988,6 +986,7 @@ Service space	Huoltotila
 Settings	Asetukset
 Shape	Muoto
 Sheets	Arkit
+Shield	Suojavaippa
 Short-circuit current	Oikosulkuvirta
 Short-circuit voltage	Oikosulkujännite
 Show accepted messages again when their text changes	Näytä hyväksytyt viestit uudelleen, kun niiden teksti muuttuu
