@@ -337,6 +337,7 @@ Vault user name (signs in)	Vault kullanıcı adı (oturum açar)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Kopyanın içeriği: full (varsayılan), without_reports, header (yalnızca başlık verileri) veya interactive (başlık verileri ve etkileşimli sayfalar)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ne yazılacağı: oec (proje dosyası), oecproj (kendi klasöründe proje klasörü), oecp (kendi klasöründe bölünmüş proje) veya oecz (arşiv); varsayılan: çıktının uzantısına göre
 Who creates the project (Created by)	Projeyi kimin oluşturduğu (Oluşturan)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	--parts_database ile projelerin ve EPLAN sembollerinin içe aktarımı bu parça klasörünün veya JSON parça veritabanının üreticilerini kullanır
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Bir proje başlatmadan, verilen parametreler için bir proje şablonunun değerlerini (anma akımı, ayar aralıkları, parçalar) hesaplar
 Workspace file (JSON, exported by the editor)	Çalışma alanı dosyası (JSON, düzenleyici tarafından dışa aktarılan)
 Workspace file to take the workspaces of	Çalışma alanları alınacak çalışma alanı dosyası

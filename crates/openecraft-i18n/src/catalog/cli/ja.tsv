@@ -321,6 +321,7 @@ Vault user name (signs in)	Vault のユーザー名 (サインイン)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	コピーの内容: full (既定)、without_reports、header (ヘッダーデータのみ)、interactive (ヘッダーデータとインタラクティブページ)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	書き込む形式: oec（プロジェクトファイル）、oecproj（専用フォルダー内のプロジェクトフォルダー）、oecp（専用フォルダー内の分割プロジェクト）、oecz（アーカイブ）。既定: 出力の拡張子による
 Who creates the project (Created by)	プロジェクトの作成者 (作成者)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	--parts_database を指定すると、プロジェクトと EPLAN シンボルのインポートは、この部品フォルダーまたは JSON 部品データベースのメーカーを使用します
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	プロジェクトを開始せずに、指定したパラメーターでのプロジェクトテンプレートの値 (定格電流、設定範囲、部品) を計算します
 Workspace file (JSON, exported by the editor)	ワークスペースのファイル (JSON、エディターでエクスポート)
 Workspace file to take the workspaces of	ワークスペースを取り込むワークスペースのファイル

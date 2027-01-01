@@ -249,6 +249,8 @@ Cable gland	Кабельний ввід
 Cable ladder	Кабельна драбина
 Cable marker	Маркер кабелю
 Cable route	Траса кабелю
+Cable shield	Екран кабелю
+Cable shield on page {}: no cable is chosen	Екран кабелю на сторінці {}: кабель не вибрано
 Cable sizing	Вибір перерізу кабелів
 Cable sizing (voltage drop)	Розрахунок перерізу кабелів (спад напруги)
 Cable ties	Кабельні стяжки
@@ -264,6 +266,8 @@ Cable {} already exists	Кабель {} уже існує
 Cable {} carries analogue signals of {} and must be shielded	Кабель {} передає аналогові сигнали {} і має бути екранованим
 Cable {} carries power and signal conductors together	Кабель {} містить силові та сигнальні провідники разом
 Cable {} defined {} times	Кабель {} визначено {} раз(и)
+Cable {} has no shield: add one first	Кабель {} не має екрана: спочатку додайте його
+Cable {} has several shields: give the id of one	Кабель {} має кілька екранів: вкажіть ID одного з них
 Cable {} is a {} cable on a {} connection	Кабель {} – це кабель {} на з’єднанні {}
 Cable {} is used for {} bus connections	Кабель {} використано для {} шинних з’єднань
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Кабель {} потребує радіуса згину {} мм, кабельний ланцюг {} має {} мм
@@ -1941,6 +1945,7 @@ Routing list (3D)	Перелік прокладання (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Правило прокладання {}: ніщо з того, до чого воно застосовується, не проходить через петлю, де розташовано: {}. Крок {} пропускається
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Правило прокладання {}: кабельного каналу, траси прокладання або дверного переходу кроку {} більше немає, крок пропускається
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Правило прокладання {}: провід {} не проходить через петлю, де розташовано: {}. Крок {} пропускається
+Row without a key not taken: {}	Рядок без ключа не прийнято: {}
 Row {} not found	Рядок {} не знайдено
 Row {}: no job	Рядок {}: немає завдання
 Row {}: unknown status {}	Рядок {}: невідомий стан {}
@@ -2226,6 +2231,7 @@ Switchgear assembly {}	НКП {}
 Switching frequency	Частота комутацій
 Switching output	Комутаційний вихід
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не належить жодному пристрою: він не є розміщенням функції
+Symbol {} is no cable shield	Символ {} не є екраном кабелю
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Символ {} стандарту {} має іншу функцію, ніж постачений, який він замінює: кола його сторінок можуть відрізнятися
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Символ {} стандарту {} має інші точки підключення, ніж постачений, який він замінює: дроти можуть більше не доходити до нього
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Символ {} стандарту {} з'єднує свої точки підключення інакше, ніж постачений, який він замінює: кола його сторінок можуть відрізнятися
@@ -2400,6 +2406,7 @@ The pages were changed after the submission; submit the revision again	Стор�
 The pairs the current passes through name connection point {}, which the definition does not have	Пари, через які проходить струм, називають точку підключення {}, якої немає у визначенні
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
+The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схемі екран показано на інших кінцях, ніж указано для кабелю; список з'єднань відповідає схемі. Рішення: розмістіть символ екрана кабелю на кожному кінці, де екран під'єднано, або змініть кінці екрана кабелю.
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
@@ -2445,6 +2452,7 @@ The separator of join stays its first argument	Роздільник join зал�
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
+The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Символ під'єднує екран кабелю, але кабель не вибрано або екран видалено. Рішення: виберіть кабель і його екран у властивостях символу або видаліть символ.
 The symbol has no connection points.	Символ не має точок підключення.
 The symbol has no inputs	Символ не має входів
 The symbol has no name.	Символ не має назви.
@@ -3003,6 +3011,7 @@ yellow	жовтий
 {}: PV arrays {} and {} lie over each other	{}: фотоелектричні поля {} і {} перекриваються
 {}: \"{}\" is not one of {}	{}: «{}» не входить до {}
 {}: a TT system needs a residual current device	{}: система TT потребує пристрою захисного вимкнення
+{}: a shield is drawn, but the cable is set to have none	{}: екран намальовано, але для кабелю задано відсутність екрана
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: номер клеми з ярусом задається через set_terminal, таблицю клем або властивості редактора
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: провід {} мм² товщий, ніж приймає точка підключення (не більше {} мм²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: провід {} мм² тонший, ніж приймає точка підключення (не менше {} мм²)
@@ -3093,6 +3102,7 @@ yellow	жовтий
 {}: room {} stands outside the plot boundary	{}: приміщення {} розташоване за межею ділянки
 {}: routing path {} is full ({} % of its usable cross-section)	{}: трасу прокладання {} заповнено ({} % її корисного перерізу)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: струм подвійного замикання {} A на {} не відключає протягом {} с (потрібно {} A)
+{}: shield {} is drawn at {} points, but its ends are set to: {}	{}: екран {} намальовано в {} точках, але для його кінців задано: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: струм короткого замикання {} kA на системі збірних шин {} вище її номінального короткочасно витримуваного струму {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: однолінійний символ '{}' не відповідає схемі ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: слот {} монтажного каркаса {} зайнятий {} і {}
@@ -3150,6 +3160,7 @@ yellow	жовтий
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: номінальний струм \"{}\", заданий для пристрою, не є числом більшим за 0, розрахунки беруть струм його виробу
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: номінальна потужність \"{}\", задана для пристрою, не є числом більшим за 0, розрахунки беруть потужність його виробу
 {}: the representation type {} is not active in this project	{}: тип подання {} не активний у цьому проєкті
+{}: the shield of this symbol is no longer there	{}: екрана цього символу більше немає
 {}: the station has no port {}	{}: станція не має порту {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: ланцюжки фотоелектричного поля {} з'єднують {} модулів, у полі {}
 {}: the symbol is the function of further placements	{}: символ є функцією додаткових розміщень

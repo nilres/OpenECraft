@@ -20,7 +20,9 @@ Los parámetros de un importador (`Registry::importer_with`) son lo que el usuar
 elegir: el editor los pide antes de la importación, la línea de comandos los toma como
 `--options`. Un importador puede decir además lo que hay que saber de un archivo antes
 de importarlo (`Registry::notes`): el editor muestra estas frases sobre los parámetros,
-la línea de comandos con `import_project --inspect`. El plugin integrado
+la línea de comandos con `import_project --inspect`. Un importador que declara un parámetro opcional `manufacturers` de
+tipo `object` recibe en él los fabricantes modificados de la base de datos de artículos en uso
+(`{ "ACME": "Acme Controls", "GE": null }`); a nadie se le pregunta por él. El plugin integrado
 `project_imports` lee los proyectos de Elektroplanung (`.epr`), las exportaciones de proyecto de EPLAN
 (`.epj`) y los dibujos de Visio (`.vsdx`, `.vdx`); con `.epr` nombra también las hojas que no caben en su página.
 
@@ -1046,7 +1048,7 @@ conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que 
 `list_cable_cores` lista conductores y pantallas con sus ID y extremos. La pantalla sobre todos
 los conductores, o una de extensión `none`, indica si el cable está apantallado y dónde se
 conecta su pantalla (`set_cable_shield` la escribe); sin ella lo indican el tipo y el bus del
-cable. `add_shield` con lo contrario de esa pantalla la cambia en lugar de añadir otra. `shielded` y `shield_ends` de un archivo anterior pasan a ser esa pantalla. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
+cable. `add_shield` con lo contrario de esa pantalla la cambia en lugar de añadir otra. `set_shield_point` (`id`, `cable`, `shield` opcional) vincula un símbolo `cable_shield` colocado a una pantalla, cuya conexión dibuja entonces. `shielded` y `shield_ends` de un archivo anterior pasan a ser esa pantalla. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
 informa de un conductor cuya conexión no está dibujada, una conexión que llevan dos
 conductores, y datos o una pantalla de grupo en un conductor que el cable no tiene. Los hilos
 conservan `cable` y `core` hasta que se lean los conductores en su lugar.
