@@ -209,7 +209,11 @@ impl App {
                 if icons::button(ui, Icon::Help, tr("Help")).clicked() {
                     self.run(&ui.ctx().clone(), Cmd::Help);
                 }
-                if !self.ribbon_window {
+                // Only beside the tabs: on a narrow window they would lie over the last ones and take their clicks.
+                // The commands stay in View › Panes.
+                let gap = ui.spacing().item_spacing.x;
+                let needed = 3.0 * (ui.spacing().interact_size.y + gap) + 6.0 + 2.0 * gap;
+                if !self.ribbon_window && ui.available_width() >= needed {
                     ui.separator();
                     for (cmd, on_icon, off_icon) in [
                         (Cmd::ToggleRightPanel, Icon::PanelRight, Icon::PanelRightOff),

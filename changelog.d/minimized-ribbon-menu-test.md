@@ -1,0 +1,1 @@
+- **Tabs of a narrow window:** the buttons of the left, bottom and right panel in the ribbon no longer lie over the last tabs of a narrow window, where they took the clicks on them. They are left out there; the commands stay in View › Panes and on their keys.
