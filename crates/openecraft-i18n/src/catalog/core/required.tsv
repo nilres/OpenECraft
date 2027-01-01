@@ -107,6 +107,8 @@ A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, 
 A mounting layout page shows an enclosure that was deleted or renamed, or a device of the schematic is not placed in the panel layout yet. Fix: give the page an existing enclosure or delete it; place the device in the panel layout if it belongs there.	Eine Montageseite zeigt ein Gehäuse, das gelöscht oder umbenannt wurde, oder ein Betriebsmittel des Schaltplans ist noch nicht im Schaltschrankaufbau platziert. Behebung: Der Seite ein vorhandenes Gehäuse geben oder sie löschen; das Betriebsmittel im Aufbau platzieren, wenn es dorthin gehört.	Une page d'implantation montre une armoire supprimée ou renommée, ou un appareil du schéma n'est pas encore placé dans l'implantation. Correction : attribuer à la page une armoire existante ou la supprimer ; placer l'appareil dans l'implantation s'il y a sa place.	Una página de montaje muestra un armario borrado o renombrado, o un aparato del esquema aún no está colocado en el armario. Corrección: asignar a la página un armario existente o borrarla; colocar el aparato en el armario si va allí.
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
+A new row needs a value in the column {}	Eine neue Zeile braucht einen Wert in der Spalte {}	Une nouvelle ligne a besoin d'une valeur dans la colonne {}	Una fila nueva necesita un valor en la columna {}
+A number for every level	Eine Nummer für jede Etage	Un numéro pour chaque étage	Un número para cada nivel
 A numbering scheme of the revision index needs exactly one counter	Ein Nummernschema des Revisionsindex braucht genau einen Zähler	Un schéma de numérotation de l'indice de révision a besoin d'exactement un compteur	Un esquema de numeración del índice de revisión necesita exactamente un contador
 A page named {} already exists	Eine Seite mit dem Namen {} existiert bereits	Une page nommée {} existe déjà	Ya existe una página llamada {}
 A page named {} already exists: {}	Eine Seite mit dem Namen {} existiert bereits: {}	Une page nommée {} existe déjà : {}	Ya existe una página llamada {}: {}
@@ -446,6 +448,8 @@ Buzzer	Summer	Ronfleur	Zumbador
 Buzzer BZ (JIS)	Summer BZ (JIS)	Ronfleur BZ (JIS)	Zumbador BZ (JIS)
 By cross-section (thickest first)	Nach Querschnitt (dickste zuerst)	Par section (la plus forte d'abord)	Por sección (la mayor primero)
 By device	Nach Betriebsmittel	Par appareil	Por equipo
+By device tag	Nach Betriebsmittelkennzeichen	Par repère d'appareil	Por identificador de aparato
+By external cables	Nach externen Kabeln	Par câbles externes	Por cables externos
 By position (top left first)	Nach Position (oben links zuerst)	Par position (en haut à gauche d'abord)	Por posición (arriba a la izquierda primero)
 By wire number	Nach Drahtnummer	Par numéro de fil	Por número de cable
 B{}: {}° down, R {} mm, at {} mm	B{}: {}° nach unten, R {} mm, bei {} mm	B{} : {}° vers le bas, R {} mm, à {} mm	B{}: {}° hacia abajo, R {} mm, a {} mm
@@ -1406,6 +1410,7 @@ In engineering	In Bearbeitung	En cours d'étude	En ingeniería
 In production	In Fertigung	En production	En producción
 In the ceiling, along the walls	In der Decke, entlang der Wände	Dans le plafond, le long des murs	En el techo, a lo largo de las paredes
 In the floor, along the walls	Im Fußboden, entlang der Wände	Dans le sol, le long des murs	En el suelo, a lo largo de las paredes
+In the order shown	In der angezeigten Reihenfolge	Dans l’ordre affiché	En el orden mostrado
 In the same column	In derselben Spalte	Dans la même colonne	En la misma columna
 In the same column and row	In derselben Spalte und Zeile	Dans la même colonne et la même ligne	En la misma columna y fila
 InA (A)	InA (A)	InA (A)	InA (A)
@@ -1528,6 +1533,7 @@ KNX line {}: the devices draw {} mA, the power supplies give {} mA	KNX-Linie {}:
 KNX line {}: {} devices, a line segment takes {}: add a line repeater	KNX-Linie {}: {} Geräte, ein Liniensegment nimmt {} auf: einen Linienverstärker ergänzen	Ligne KNX {} : {} appareils, un segment de ligne en accepte {} : ajoutez un répéteur de ligne	Línea KNX {}: {} dispositivos, un segmento de línea admite {}: añada un repetidor de línea
 Keep a backup of a project file when it is saved	Beim Speichern eine Sicherung der Projektdatei behalten	Conserver une sauvegarde du fichier de projet à l'enregistrement	Conservar una copia de seguridad del archivo de proyecto al guardarlo
 Keep free	Freihalten	Garder libre	Mantener libre
+Keep the letters, renew the number	Buchstaben behalten, Nummer erneuern	Garder les lettres, renouveler le numéro	Conservar las letras, renovar el número
 Kelvin	Kelvin	Kelvin	Kelvin
 Key switch NC	Schlüsselschalter Öffner	Commutateur à clé NF	Interruptor de llave NC
 Key switch NC, latching	Schlüsselschalter Öffner, rastend	Commutateur à clé NF, à accrochage	Interruptor de llave NC, con enclavamiento
@@ -1571,6 +1577,9 @@ Lead time (days)	Lieferzeit (Tage)	Délai de livraison (jours)	Plazo de entrega 
 Leakage current	Ableitstrom	Courant de fuite	Corriente de fuga
 Leakage line	Leckölleitung	Conduite de fuite	Línea de fugas
 Least height of the texts on the pages	Kleinste Höhe der Texte auf den Seiten	Hauteur la plus petite des textes sur les pages	Altura más pequeña de los textos en las páginas
+Leave out	Auslassen	Omettre	Omitir
+Leave these designations	Diese Bezeichnungen belassen	Laisser ces désignations	Dejar estas designaciones
+Leave, but count	Belassen, aber mitzählen	Laisser, mais compter	Dejar, pero contar
 Left door leaf	Linker Türflügel	Vantail gauche de la porte	Hoja izquierda de la puerta
 Left door leaf (front view)	Linker Türflügel (Frontansicht)	Vantail gauche de la porte (vue de face)	Hoja izquierda de la puerta (vista frontal)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Weggelassen, da es Verknüpfungen zu einem Ordner, ins Leere oder zu einer Datei sind, die nicht zum Projekt gehört: {}	Laissés de côté, car ce sont des liens vers un dossier, vers rien ou vers un fichier qui n'appartient pas au projet : {}	Omitidos por ser enlaces a una carpeta, a nada o a un archivo que no es del proyecto: {}
@@ -1584,6 +1593,7 @@ Letter codes of the project	Kennbuchstaben des Projekts	Codes lettres du projet	
 Letter landscape	Letter quer	Letter paysage	Letter horizontal
 Letters (A, B, C)	Buchstaben (A, B, C)	Lettres (A, B, C)	Letras (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Buchstaben vor IEC 81346: -K1 Relais und Schütz, -H1 Meldeleuchte, -V1 Diode, -Y1 Magnetventil	Lettres d'avant l'IEC 81346 : -K1 relais et contacteur, -H1 témoin d'avertissement, -V1 diode, -Y1 électrovanne	Letras anteriores a la IEC 81346: -K1 relé y contactor, -H1 luz de aviso, -V1 diodo, -Y1 electroválvula
+Level by level	Etage für Etage	Étage par étage	Nivel por nivel
 Level not found - choose another one in the page properties	Ebene nicht gefunden – in den Seiteneigenschaften eine andere wählen	Niveau introuvable - choisissez-en un autre dans les propriétés de la page	Nivel no encontrado: elija otro en las propiedades de la página
 Level sensor	Füllstandssensor	Capteur de niveau	Sensor de nivel
 Level switch	Füllstandsschalter	Détecteur de niveau	Interruptor de nivel
@@ -2050,6 +2060,7 @@ Nothing was pulled, but not every file could be put back: {}	Es wurde nichts üb
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nichts wurde gesendet: Ein anderes Programm hat {} in der Stammbibliothek inzwischen geändert. Versuchen Sie es erneut	Rien n'a été envoyé : un autre programme a modifié {} dans la bibliothèque maître entre-temps. Réessayez	No se envió nada: otro programa cambió {} en la biblioteca maestra mientras tanto. Inténtelo de nuevo
 Nothing was sent: {} cannot be written ({})	Nichts wurde gesendet: {} kann nicht geschrieben werden ({})	Rien n'a été envoyé : impossible d'écrire {} ({})	No se envió nada: no se puede escribir {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nichts wurde gesendet: {} sendet gerade Bibliothekselemente an diese Stammbibliothek ({}). Versuchen Sie es gleich noch einmal	Rien n'a été envoyé : {} envoie en ce moment des éléments à cette bibliothèque maître ({}). Réessayez dans un instant	No se envió nada: {} está enviando elementos a esta biblioteca maestra ahora mismo ({}). Inténtelo de nuevo en un momento
+Number like the others	Wie die anderen nummerieren	Numéroter comme les autres	Numerar como los demás
 Number of NC contacts	Anzahl Öffner	Nombre de contacts à ouverture	Número de contactos NC
 Number of NO contacts	Anzahl Schließer	Nombre de contacts à fermeture	Número de contactos NA
 Number of auxiliary functions	Anzahl der Hilfsfunktionen	Nombre de fonctions auxiliaires	Número de funciones auxiliares
@@ -2087,7 +2098,9 @@ Oil resistant	Ölbeständig	Résistant à l'huile	Resistente al aceite
 On another computer, not looked at	Auf einem anderen Computer, nicht angesehen	Sur un autre ordinateur, non consulté	En otro ordenador, no consultado
 On the household meter	Am Haushaltszähler	Sur le compteur du logement	En el contador de la vivienda
 One core cannot be two connections at once: the cable would be wired wrong. Fix: give one of the connections a free core, or choose a cable with more cores.	Eine Ader kann nicht zwei Verbindungen zugleich sein: Das Kabel würde falsch angeschlossen. Behebung: Einer der Verbindungen eine freie Ader geben oder ein Kabel mit mehr Adern wählen.	Un conducteur ne peut pas être deux liaisons à la fois : le câble serait mal raccordé. Correction : donner un conducteur libre à l'une des liaisons ou choisir un câble avec plus de conducteurs.	Un conductor no puede ser dos conexiones a la vez: el cable se conectaría mal. Corrección: dar a una de las conexiones un conductor libre o elegir un cable con más conductores.
+One number per block	Eine Nummer je Block	Un numéro par bloc	Un número por bloque
 One number per connection (shared by its wires)	Eine Nummer je Verbindung (für alle ihre Leitungen)	Un numéro par liaison (commun à ses fils)	Un número por conexión (común a sus hilos)
+One number per designation	Eine Nummer je Bezeichnung	Un numéro par désignation	Un número por designación
 One number per wire (between two connection points)	Eine Nummer je Leitung (zwischen zwei Anschlüssen)	Un numéro par fil (entre deux points de raccordement)	Un número por hilo (entre dos puntos de conexión)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Eine Schaltplanseite mit den Potentialen +24V / 0V, Tastern, einem Wahlschalter, Leuchten und einer Sicherung; Artikel und Stückliste.	Une page de schéma avec les potentiels +24V / 0V, des boutons-poussoirs, un commutateur, des voyants et un fusible ; articles et nomenclature.	Una página de esquema con los potenciales +24V / 0V, pulsadores, un selector, pilotos y un fusible; artículos y lista de materiales.
 One schematic page, the potentials of IEC 60204-1	Eine Schaltplanseite, die Potenziale nach IEC 60204-1	Une page de schéma, les potentiels de l'IEC 60204-1	Una página de esquema, los potenciales de IEC 60204-1
@@ -2252,6 +2265,7 @@ Pack to the left	Nach links zusammenschieben	Serrer vers la gauche	Juntar a la i
 Pack to the right	Nach rechts zusammenschieben	Serrer vers la droite	Juntar a la derecha
 Pack upwards	Nach oben zusammenschieben	Serrer vers le haut	Juntar hacia arriba
 Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / columna (3.4.1)
+Page by page	Seite für Seite	Page par page	Página por página
 Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
 Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
 Page name	Seitenname	Nom de la page	Nombre de la página
@@ -2687,6 +2701,7 @@ Remove the property values at levels no longer allowed	Eigenschaftswerte auf nic
 Remove the wiring marks of wires that no longer exist	Verdrahtungsmarkierungen von Drähten entfernen, die es nicht mehr gibt	Supprimer les marques de câblage des fils qui n'existent plus	Quitar las marcas de cableado de cables que ya no existen
 Removed	Entfernt	Supprimé	Eliminado
 Reopen the last project at start	Beim Start das letzte Projekt wieder öffnen	Rouvrir le dernier projet au démarrage	Volver a abrir el último proyecto al iniciar
+Replace by the number	Durch die Nummer ersetzen	Remplacer par le numéro	Sustituir por el número
 Replace needs the text to find	Ersetzen braucht den zu suchenden Text	Remplacer nécessite le texte à rechercher	Reemplazar necesita el texto a buscar
 Replaced	Ersetzt	Remplacé	Sustituido
 Replacement part number	Ersatzartikelnummer	Référence de remplacement	Número de artículo de sustitución
@@ -3628,6 +3643,7 @@ The plot style table comes from the standard {}: to change the project's own, re
 The potential goes on through the poles of a device by the pairs of its function definition, and none of them fits the connection points of the symbol. The wires after the device fall back to the values of the project. Fix: correct the pairs or the connection point designations.	Das Potential setzt sich über die Pole eines Betriebsmittels nach den Paaren seiner Funktionsdefinition fort, und keines passt zu den Anschlüssen des Symbols. Die Verbindungen hinter dem Betriebsmittel fallen auf die Werte des Projekts zurück. Behebung: Die Paare oder die Anschlussbezeichnungen berichtigen.	Le potentiel continue à travers les pôles d'un appareil selon les paires de sa définition de fonction, et aucune ne convient aux points de connexion du symbole. Les fils après l'appareil reprennent les valeurs du projet. Correction : corriger les paires ou les désignations des points de connexion.	El potencial continúa por los polos de un equipo según los pares de su definición de función, y ninguno encaja con los puntos de conexión del símbolo. Los cables después del equipo vuelven a los valores del proyecto. Corrección: corregir los pares o las designaciones de los puntos de conexión.
 The potentials {} and {} are joined: check that this is intended	Die Potenziale {} und {} sind verbunden: Prüfen Sie, ob das beabsichtigt ist	Les potentiels {} et {} sont reliés : vérifiez que c'est voulu	Los potenciales {} y {} están unidos: compruebe que es intencionado
 The power loss of the devices heats the enclosure above the highest temperature set for it. Fix: add the ventilation or cooling the message names, choose a larger enclosure, or correct the power loss of the parts and the ambient temperature.	Die Verlustleistung der Betriebsmittel erwärmt das Gehäuse über die dafür eingestellte Höchsttemperatur. Behebung: Die in der Meldung genannte Lüftung oder Kühlung vorsehen, ein größeres Gehäuse wählen oder die Verlustleistung der Artikel und die Umgebungstemperatur berichtigen.	Les pertes des appareils chauffent l'armoire au-delà de la température maximale fixée. Correction : prévoir la ventilation ou le refroidissement indiqué dans le message, choisir une armoire plus grande ou corriger les pertes des articles et la température ambiante.	Las pérdidas de los aparatos calientan el armario por encima de la temperatura máxima fijada. Corrección: añadir la ventilación o refrigeración que indica el mensaje, elegir un armario mayor o corregir las pérdidas de los artículos y la temperatura ambiente.
+The prefix and the suffix cannot contain @, ? or a comma	Präfix und Suffix dürfen kein @, ? und Komma enthalten	Le préfixe et le suffixe ne peuvent contenir ni @, ni ?, ni virgule	El prefijo y el sufijo no pueden contener @, ? ni coma
 The prefix of {} must be 1 to 4 characters long	Das Präfix von {} muss 1 bis 4 Zeichen lang sein	Le préfixe de {} doit comporter de 1 à 4 caractères	El prefijo de {} debe tener de 1 a 4 caracteres
 The profile {} has no id or no country	Das Profil {} hat keine ID oder kein Land	Le profil {} n'a pas d'identifiant ou pas de pays	El perfil {} no tiene id o no tiene país
 The program cannot write to the project folder on the share: it may follow the project but not change it	Das Programm kann nicht in den Projektordner auf der Freigabe schreiben: Es darf dem Projekt folgen, es aber nicht ändern	Le programme ne peut pas écrire dans le dossier du projet sur le partage : il peut suivre le projet mais pas le modifier	El programa no puede escribir en la carpeta del proyecto en el recurso compartido: puede seguir el proyecto pero no cambiarlo
@@ -3753,6 +3769,7 @@ The specification has no loads	Die Spezifikation hat keine Verbraucher	La spéci
 The standard {} has a drawing of {} already	Die Norm {} hat bereits eine Zeichnung von {}	La norme {} a déjà un dessin de {}	La norma {} ya tiene un dibujo de {}
 The start button holds the contactor, the stop button lets it go	Der Starttaster hält das Schütz, der Stopptaster lässt es abfallen	Le bouton marche maintient le contacteur, le bouton arrêt le relâche	El pulsador de marcha mantiene el contactor y el de paro lo suelta
 The start button starts the motor in star, the timer switches it to delta, the stop button ends the run	Der Starttaster startet den Motor im Stern, das Zeitrelais schaltet auf Dreieck um, der Stopptaster beendet den Lauf	Le bouton marche démarre le moteur en étoile, le relais temporisé le passe en triangle, le bouton arrêt met fin à la marche	El pulsador de marcha arranca el motor en estrella, el temporizador lo pasa a triángulo y el pulsador de paro termina la marcha
+The start is 0 to {}, the step 1 to {}	Der Startwert ist 0 bis {}, die Schrittweite 1 bis {}	La valeur de départ va de 0 à {}, le pas de 1 à {}	El valor inicial va de 0 a {}, el paso de 1 a {}
 The step must be 1 or more	Der Schritt muss 1 oder mehr sein	Le pas doit être d'au moins 1	El paso debe ser 1 o más
 The strip has a terminal part that none of its terminals is assigned to, so it is not ordered. Fix: assign the part to the terminals it is meant for, or remove it from the strip.	Die Leiste hat einen Klemmenartikel, dem keine ihrer Klemmen zugeordnet ist, sodass er nicht bestellt wird. Behebung: Den Artikel den Klemmen zuordnen, für die er gedacht ist, oder ihn von der Leiste entfernen.	Le bornier a un article de borne auquel aucune de ses bornes n'est affectée ; il n'est donc pas commandé. Correction : affecter l'article aux bornes auxquelles il est destiné ou le retirer du bornier.	La regleta tiene un artículo de borne al que no está asignado ninguno de sus bornes, por lo que no se pide. Corrección: asignar el artículo a los bornes a los que está destinado o quitarlo de la regleta.
 The subproject needs a name	Das Teilprojekt braucht einen Namen	Le sous-projet doit avoir un nom	El subproyecto necesita un nombre

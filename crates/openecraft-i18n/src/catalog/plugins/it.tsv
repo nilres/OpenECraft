@@ -313,6 +313,7 @@ Deletes a work area	Elimina un'area di lavoro
 Deletes symbols, wires, texts and shapes	Elimina simboli, conduttori, testi e forme
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Elimina i blocchi di report di un livello di struttura e dei livelli inferiori con le pagine che hanno generato; le pagine fisse di un altro progetto restano
 Depth in mm	Profondità in mm
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Designazioni con lettere: skip (restano; predefinito), keep (viene sostituito solo il loro primo numero; quelle consecutive con lo stesso numero mantengono un solo numero) o replace (il numero ne prende il posto)
 Device boxes	Box dispositivi
 Device description id (empty: from the parts)	ID della descrizione dispositivo (vuoto: dagli articoli)
 Device description id of the head (list_device_descriptions)	ID della descrizione dispositivo della testa (list_device_descriptions)
@@ -344,6 +345,7 @@ Dimension id	Id della quota
 Direction of the stem: left, right, up or down (default: from the wires there)	Direzione del gambo: left, right, up o down (predefinito: dai conduttori presenti)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direzione dello sguardo in gradi, in senso orario sulla pianta: 0 guarda lungo x
 Distance between power and signal or fluid in mm	Distanza tra potenza e segnale o fluido in mm
+Distance between two numbers (default 1)	Distanza tra due numeri (predefinito 1)
 Distance between two rungs in mm (1 to 500, default 20)	Distanza tra due pioli in mm (da 1 a 500, predefinito 20)
 Distance from devices, rails and busbars in mm	Distanza da dispositivi, guide e sbarre in mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Distanza tra le file su un tetto piano o a terra in mm (0: senza ombre in inverno)
@@ -575,6 +577,8 @@ Ids of page items	ID degli elementi di pagina
 Ids of symbols and connection symbols (default: all symbols of the page)	Id di simboli e simboli di collegamento (predefinito: tutti i simboli della pagina)
 Ids of the kept content (default: all of it)	Id del contenuto conservato (predefinito: tutto)
 Ids of the pages to move, instead of or beside their names	ID delle pagine da spostare, al posto dei nomi o in aggiunta
+Ids of the symbols of the pins to number (see get_plug); without them all	Id dei simboli dei pin da numerare (vedi get_plug); senza di essi, tutti
+Ids of the terminals to number (see get_strip); without them all	Id dei morsetti da numerare (vedi get_strip); senza di essi, tutti
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Illuminamento sul piano di lavoro che il campo deve raggiungere, in lx; senza: quanto richiede il locale
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Illuminamento esterno raggiunto da metà delle ore diurne di un anno, in lx; 0: non noto
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Illuminamento con cielo aperto e coperto in lx, superiore a 0 (predefinito 10000)
@@ -687,6 +691,7 @@ Length in mm (action length)	Lunghezza in mm (azione length)
 Length inside an enclosure per end in metres	Lunghezza all'interno di un armadio per estremità in metri
 Length of a shield pigtail in mm	Lunghezza di un pigtail dello schermo in mm
 Letter-code class (list_letter_codes), e.g. relay	Classe del codice letterale (list_letter_codes), ad es. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Livelli di un blocco: designation (i livelli con una designazione comune continuano ad averne una; predefinito), block (un numero per il blocco, quindi 3, 4+, 5- con letters=keep diventano 1, 1+, 1-) o each (un numero per ogni livello)
 Library id or customer rule set name to no longer verify against	ID della libreria o nome del set di regole del cliente rispetto a cui non verificare più
 Library id or customer rule set name to verify against	ID della libreria o nome del set di regole del cliente rispetto a cui verificare
 Library the symbols are listed under (default: KiCad)	Libreria sotto cui sono elencati i simboli (predefinita: KiCad)
@@ -1000,9 +1005,12 @@ Number of the control point along the route, from 1 (all if missing)	Numero del 
 Number of the point after which a new point at x, z is added	Numero del punto dopo il quale viene aggiunto un nuovo punto in x, z
 Number of the point that goes to x, z (1: the start)	Numero del punto che va in x, z (1: la partenza)
 Number of the point that is taken out	Numero del punto che viene rimosso
+Number only designations with a ?, the place of a number not given yet	Numera solo le designazioni con un ?, il posto di un numero non ancora assegnato
 Numbering schemes of the library items and the shipped items in number order	Schemi di numerazione degli elementi di libreria e gli elementi forniti in ordine di numero
 Numbers the pages with a start value and step; released pages keep their name	Numera le pagine con un valore iniziale e un passo; le pagine rilasciate mantengono il loro nome
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Numera i pin di un connettore secondo una regola, come fa number_terminals per una morsettiera; i pin di una controparte accoppiata che si innestano con essi ricevono le stesse designazioni
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numera i morsetti di una morsettiera da 1 a n nell'ordine della morsettiera; le designazioni non numeriche come PE restano invariate
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Numera i morsetti di una morsettiera secondo una regola: valore iniziale, passo, prefisso e suffisso, la sequenza e cosa accade a lettere, ai livelli di un blocco e ai morsetti N e PE; ponticelli, blocchi e l’ordine restano
 Numbers the wires by the numbering scheme of the project	Numera i conduttori secondo lo schema di numerazione del progetto
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=valore, OPTION!=valore, OPTION=a|b uniti con & (vuoto: sempre)
 Object {} has no text field {}	L'oggetto {} non ha il campo di testo {}
@@ -1345,6 +1353,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Invia elementi di libreria del progetto con le loro revisioni a una libreria principale (un'altra cartella di progetto o di libreria), cosa che l'annullamento non ritira: elenca ciò che verrebbe inviato, a meno che dry_run sia false. Vengono inviati gli elementi più recenti nel progetto, uno nuovo solo se nominato o con new. Un elemento più recente nella libreria principale, modificato su entrambi i lati o rimosso su un lato non viene mai scritto ed è elencato con il suo caso ed entrambe le date (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): sincronizzare prima (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Porta simboli, testi, immagini e forme dietro agli altri dello stesso tipo
 Separator: semicolon, comma or tab	Separatore: semicolon, comma o tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Sequenza dei numeri: order (quella del connettore; predefinito), page (pagina per pagina, da sinistra a destra) o cable (secondo i cavi e le loro anime)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Sequenza dei numeri: order (quella della morsettiera; predefinito), page (pagina per pagina, da sinistra a destra), level (prima il livello più basso di tutti i blocchi) o cable (secondo i cavi esterni e le loro anime)
 Sequences of commands kept in the project, each a command of its own	Sequenze di comandi conservate nel progetto, ognuna un comando a sé
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Imposta un'impostazione per il progetto; il livello progetto prevale su utente, postazione di lavoro e azienda (tranne le impostazioni di questo computer come project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Imposta come vengono mostrati i riferimenti incrociati (solo le impostazioni indicate) e mostra le impostazioni
@@ -1453,6 +1463,7 @@ Smallest inner radius as a multiple of the thickness	Raggio interno minimo come 
 Smallest room kept, m² (default 1; kept with the floor plan)	Locale più piccolo mantenuto, m² (predefinito 1; salvato con la pianta)
 Smallest web at cutouts	Nervatura minima alle forature
 Smallest web between holes	Nervatura minima tra i fori
+Sort by the new designations; without it everything keeps its place	Ordina secondo le nuove designazioni; senza, tutto mantiene il suo posto
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Ordina le pagine per designazione all'interno delle sezioni: per i livelli dell'albero delle pagine (senza di essi per tutti gli aspetti), per i codici di un aspetto di pagina nell'ordine della loro definizione, poi per numero di pagina
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Fonte di una connessione: placement (l'estremità posizionata per prima) o tag_order (l'estremità la cui sigla viene prima)
 Spare terminals at the end of the strip	Morsetti di riserva alla fine della morsettiera
@@ -1501,6 +1512,7 @@ Tag new devices by the format (default off: letter & n)	Siglare i nuovi disposit
 Tag of the terminal strip, e.g. -X1	Sigla della morsettiera, ad es. -X1
 Tags of the devices that move it back	Sigle dei dispositivi che lo muovono all'indietro
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Sigle dei dispositivi che lo muovono in avanti finché sono attivati o funzionano, separate da spazi; un motore che ruota in marcia indietro lo muove all'indietro
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Assegna i numeri liberi a partire dal valore iniziale (predefinito); false: prosegue dopo il numero più alto di ciò che non viene numerato
 Take the blind away	Rimuovi la schermatura solare
 Take the cut lengths over as cable lengths	Applica le lunghezze di taglio come lunghezze dei cavi
 Take the light distribution away	Rimuovi la distribuzione luminosa
@@ -1525,6 +1537,10 @@ Terminal designation to put it before; without it: at the end	Designazione del m
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Designazione del morsetto, o la chiave di un morsetto su un livello impostato sul simbolo (3@2)
 Terminal designations in strip order, separated by commas	Designazioni dei morsetti nell'ordine della morsettiera, separate da virgole
 Terminal order, levels, jumpers, spare terminals and accessories	Ordine dei morsetti, livelli, ponticelli, morsetti di riserva e accessori
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Morsetti o pin di un conduttore di neutro: number (predefinito), count (restano e per ciascuno viene saltato un numero) o skip (restano e non occupano numeri)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Morsetti o pin di un conduttore di protezione: number (predefinito), count o skip, come per n
+Text after the number	Testo dopo il numero
+Text before the number	Testo prima del numero
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Campo di testo come lo indica list_text_fields: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable o cable_definition
 Text height in mm (0: fitted to the page)	Altezza del testo in mm (0: adattata alla pagina)
 Text height in mm (default 3.5)	Altezza del testo in mm (predefinito 3.5)

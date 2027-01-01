@@ -579,6 +579,7 @@ Number of cables	Antal kabler
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledere (0: så mange som klassen kræver for væggene)
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
+Numbers the slots of the cards of a rack in the order of its table	Nummererer pladserne for kortene i et rack i den rækkefølge, de står i dets tabel
 OK	OK
 Object	Objekt
 Off	Fra

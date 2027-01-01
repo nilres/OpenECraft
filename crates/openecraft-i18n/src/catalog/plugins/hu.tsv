@@ -312,6 +312,7 @@ Deletes a work area	Töröl egy munkaterületet
 Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegeket és alakzatokat töröl
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Törli a kimutatásblokkokat egy struktúraszinten és alatta az általuk létrehozott oldalakkal együtt; a másik projektből származó rögzített oldalak megmaradnak
 Depth in mm	Mélység mm-ben
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betűs megnevezések: skip (megmaradnak; alapértelmezett), keep (csak az első számuk cserélődik; az egymás után azonos számúak közös számot tartanak meg) vagy replace (a szám lép a helyükre)
 Device boxes	Eszközdobozok
 Device description id (empty: from the parts)	Eszközleírás-azonosító (üres: az alkatrészekből)
 Device description id of the head (list_device_descriptions)	A fejegység eszközleírás-azonosítója (list_device_descriptions)
@@ -343,6 +344,7 @@ Dimension id	A méretezés azonosítója
 Direction of the stem: left, right, up or down (default: from the wires there)	A szár iránya: left, right, up vagy down (alapértelmezés: az ottani vezetékek szerint)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Látásirány fokban, az alaprajzon az óramutató járásával megegyezően: a 0 az x mentén néz
 Distance between power and signal or fluid in mm	Távolság az erősáram és a jel vagy fluid között mm-ben
+Distance between two numbers (default 1)	Két szám közötti távolság (alapértelmezett: 1)
 Distance between two rungs in mm (1 to 500, default 20)	Két létrafok távolsága mm-ben (1–500, alapértelmezés: 20)
 Distance from devices, rails and busbars in mm	Távolság a készülékektől, sínektől és gyűjtősínektől mm-ben
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Sortávolság lapostetőn vagy szabadföldi mezőnél mm-ben (0: télen árnyékmentes)
@@ -574,6 +576,8 @@ Ids of page items	Oldalelemek azonosítói
 Ids of symbols and connection symbols (default: all symbols of the page)	Szimbólumok és kapcsolati szimbólumok azonosítói (alapértelmezés: a lap minden szimbóluma)
 Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói (alapértelmezés: az összes)
 Ids of the pages to move, instead of or beside their names	Az áthelyezendő oldalak azonosítói, a nevek helyett vagy mellett
+Ids of the symbols of the pins to number (see get_plug); without them all	A számozandó érintkezőtűk szimbólumainak azonosítói (lásd get_plug); nélkülük mind
+Ids of the terminals to number (see get_strip); without them all	A számozandó sorkapcsok azonosítói (lásd get_strip); nélkülük mind
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér, lx-ben; 0: nem ismert
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Megvilágítás nyílt, borult ég alatt lx-ben, 0 fölött (alapérték 10000)
@@ -686,6 +690,7 @@ Length in mm (action length)	Hossz mm-ben (length művelet)
 Length inside an enclosure per end in metres	Hossz a szekrényen belül végenként, méterben
 Length of a shield pigtail in mm	Az árnyékolás-pigtail hossza mm-ben
 Letter-code class (list_letter_codes), e.g. relay	Betűkód-osztály (list_letter_codes), pl. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Egy blokk szintjei: designation (a közös megnevezésű szintek továbbra is közöset használnak; alapértelmezett), block (egy szám a blokknak, így a 3, 4+, 5- letters=keep mellett 1, 1+, 1- lesz) vagy each (minden szinthez egy szám)
 Library id or customer rule set name to no longer verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján már nem kell ellenőrizni
 Library id or customer rule set name to verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján ellenőrizni kell
 Library the symbols are listed under (default: KiCad)	A könyvtár, amely alatt a szimbólumok megjelennek (alapértelmezett: KiCad)
@@ -999,9 +1004,12 @@ Number of the control point along the route, from 1 (all if missing)	A támpont 
 Number of the point after which a new point at x, z is added	Annak a pontnak a száma, amely után új pont adódik hozzá az x, z helyen
 Number of the point that goes to x, z (1: the start)	Annak a pontnak a száma, amely az x, z helyre kerül (1: a kezdet)
 Number of the point that is taken out	Az eltávolítandó pont száma
+Number only designations with a ?, the place of a number not given yet	Csak a ? jelet, egy még ki nem adott szám helyét tartalmazó megnevezések számozása
 Numbering schemes of the library items and the shipped items in number order	A könyvtárelemek számozási sémái és a szállított elemek számsorrendben
 Numbers the pages with a start value and step; released pages keep their name	Számozza az oldalakat kezdőértékkel és lépésközzel; a kiadott oldalak megtartják a nevüket
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Szabály szerint számozza egy csatlakozódugó érintkezőtűit, ahogy a number_terminals egy sorkapocslécét; a csatolt ellendarab hozzájuk illeszkedő érintkezőtűi ugyanazt a megnevezést kapják
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Lécsorrendben 1 … n számozza egy léc sorkapcsait; a nem numerikus megnevezések, például PE, megmaradnak
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Szabály szerint számozza egy sorkapocsléc sorkapcsait: kezdőérték, lépésköz, előtag és utótag, a sorrend, valamint a betűk, egy blokk szintjei és az N és PE sorkapcsok kezelése; az áthidalások, a blokkok és a léc sorrendje megmarad
 Numbers the wires by the numbering scheme of the project	A projekt számozási sémája szerint számozza a vezetékeket
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=érték, OPTION!=érték, OPTION=a|b, & jellel összekapcsolva (üres: mindig)
 Object {} has no text field {}	A(z) {} objektumnak nincs {} szövegmezője
@@ -1344,6 +1352,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	A projekt könyvtárelemeit revízióikkal együtt egy törzskönyvtárba (másik projektmappába vagy könyvtármappába) küldi, amit a visszavonás nem von vissza: felsorolja, mi kerülne elküldésre, hacsak a dry_run nem false. A projektben újabb elemeket küldi el, az újat csak megnevezve vagy a new megadásával. A törzskönyvtárban újabb, mindkét oldalon módosított vagy az egyik oldalon eltávolított elemet soha nem írja, hanem az esetével és mindkét dátummal felsorolja (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): előbb szinkronizáljon (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	A szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú mögé küldi
 Separator: semicolon, comma or tab	Elválasztó: semicolon, comma vagy tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	A számok sorrendje: order (a dugóé; alapértelmezett), page (oldalanként, balról jobbra) vagy cable (a kábelek és ereik szerint)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	A számok sorrendje: order (a lécé; alapértelmezett), page (oldalanként, balról jobbra), level (először minden blokk legalsó szintje) vagy cable (a külső kábelek és ereik szerint)
 Sequences of commands kept in the project, each a command of its own	A projektben tárolt parancssorozatok, mindegyik önálló parancs
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Beállítást ad meg a projekthez; a projekt szintje erősebb a felhasználó, a munkaállomás és a vállalat szintjénél (kivéve a számítógép beállításait, például a project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Beállítja a kereszthivatkozások megjelenítését (csak a megadott beállításokat), és megjeleníti a beállításokat
@@ -1452,6 +1462,7 @@ Smallest inner radius as a multiple of the thickness	Legkisebb belső sugár a v
 Smallest room kept, m² (default 1; kept with the floor plan)	Legkisebb megtartott helyiség, m² (alapértelmezett 1; az alaprajzzal együtt tárolódik)
 Smallest web at cutouts	Legkisebb anyaghíd a kivágásoknál
 Smallest web between holes	Legkisebb anyaghíd a furatok között
+Sort by the new designations; without it everything keeps its place	Rendezés az új megnevezések szerint; enélkül minden a helyén marad
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Rendezi az oldalakat a szakaszokon belül a jelölésük szerint: az oldalfa szintjei szerint (ezek nélkül minden aspektus szerint), egy oldalaspektus kódjainak definiálási sorrendje szerint, majd oldalszám szerint
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Egy kapcsolat forrása: placement (az elsőként elhelyezett vég) vagy tag_order (az a vég, amelynek eszközjelölése előbb következik)
 Spare terminals at the end of the strip	Tartalék sorkapcsok a léc végén
@@ -1500,6 +1511,7 @@ Tag new devices by the format (default off: letter & n)	Új eszközök jelölés
 Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
 Tags of the devices that move it back	Az azt visszafelé mozgató készülékek azonosítói
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Azoknak a készülékeknek az azonosítói, amelyek előre mozgatják, amíg be vannak kapcsolva vagy üzemelnek, szóközzel elválasztva; a hátrafelé forgó motor visszafelé mozgatja
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Szabad számok kiosztása a kezdőértéktől (alapértelmezett); false: folytatás a nem számozottak legnagyobb száma után
 Take the blind away	Az árnyékoló eltávolítása
 Take the cut lengths over as cable lengths	Vágási hosszak átvétele kábelhosszként
 Take the light distribution away	A fényeloszlás eltávolítása
@@ -1524,6 +1536,10 @@ Terminal designation to put it before; without it: at the end	Annak a sorkapocsn
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Sorkapocs megnevezése, vagy a szimbólumon megadott szinten lévő sorkapocs kulcsa (3@2)
 Terminal designations in strip order, separated by commas	Sorkapocs-megnevezések lécsorrendben, vesszővel elválasztva
 Terminal order, levels, jumpers, spare terminals and accessories	Sorkapocssorrend, szintek, áthidalások, tartalék sorkapcsok és tartozékok
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Nullavezető sorkapcsai vagy érintkezőtűi: number (alapértelmezett), count (megmaradnak, és mindegyikért kimarad egy szám) vagy skip (megmaradnak, és nem foglalnak számot)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Védővezető sorkapcsai vagy érintkezőtűi: number (alapértelmezett), count vagy skip, mint az n esetén
+Text after the number	A szám utáni szöveg
+Text before the number	A szám előtti szöveg
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Szövegmező, ahogyan a list_text_fields megnevezi: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition
 Text height in mm (0: fitted to the page)	Szövegmagasság mm-ben (0: az oldalhoz igazítva)
 Text height in mm (default 3.5)	Szövegmagasság mm-ben (alapértelmezés: 3.5)

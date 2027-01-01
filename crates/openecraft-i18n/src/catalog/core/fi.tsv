@@ -107,6 +107,7 @@ A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, 
 A mounting layout page shows an enclosure that was deleted or renamed, or a device of the schematic is not placed in the panel layout yet. Fix: give the page an existing enclosure or delete it; place the device in the panel layout if it belongs there.	Asennuskuvasivu näyttää kotelon, joka on poistettu tai nimetty uudelleen, tai kytkentäkaavion laitetta ei ole vielä sijoitettu kaappiasennukseen. Korjaus: anna sivulle olemassa oleva kotelo tai poista se; sijoita laite kaappiasennukseen, jos se kuuluu sinne.
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
+A number for every level	Numero jokaiselle kerrokselle
 A numbering scheme of the revision index needs exactly one counter	Revisioindeksin numerointikaavassa on oltava täsmälleen yksi laskuri
 A page named {} already exists	Sivu nimeltä {} on jo olemassa
 A page named {} already exists: {}	Sivu nimeltä {} on jo olemassa: {}
@@ -446,6 +447,7 @@ Buzzer	Summeri
 Buzzer BZ (JIS)	Summeri BZ (JIS)
 By cross-section (thickest first)	Poikkipinta-alan mukaan (paksuin ensin)
 By device	Laitteen mukaan
+By external cables	Ulkoisten kaapelien mukaan
 By position (top left first)	Paikan mukaan (vasen ylä ensin)
 By wire number	Johtonumeron mukaan
 B{}: {}° down, R {} mm, at {} mm	B{}: {}° alas, R {} mm, kohdassa {} mm
@@ -1404,6 +1406,7 @@ In engineering	Suunnittelussa
 In production	Tuotannossa
 In the ceiling, along the walls	Katossa, seinien vierellä
 In the floor, along the walls	Lattiassa, seinien vierellä
+In the order shown	Näytetyssä järjestyksessä
 InA (A)	InA (A)
 Inches, decimal	Tuumat, desimaalit
 Inches, fractions	Tuumat, murtoluvut
@@ -1524,6 +1527,7 @@ KNX line {}: the devices draw {} mA, the power supplies give {} mA	KNX-linja {}:
 KNX line {}: {} devices, a line segment takes {}: add a line repeater	KNX-linja {}: {} laitetta, linjasegmenttiin mahtuu {}: lisää linjavahvistin
 Keep a backup of a project file when it is saved	Säilytä projektitiedoston varmuuskopio tallennettaessa
 Keep free	Pidä vapaana
+Keep the letters, renew the number	Säilytä kirjaimet, uusi numero
 Kelvin	Kelvin
 Key switch NC	Avainkytkin, avautuva
 Key switch NC, latching	Avainkytkin, avautuva, lukittuva
@@ -1567,6 +1571,9 @@ Lead time (days)	Toimitusaika (päivää)
 Leakage current	Vuotovirta
 Leakage line	Vuotolinja
 Least height of the texts on the pages	Sivujen tekstien pienin korkeus
+Leave out	Jätä pois
+Leave these designations	Jätä nämä nimitykset
+Leave, but count	Jätä, mutta laske mukaan
 Left door leaf	Vasen ovilehti
 Left door leaf (front view)	Vasen ovilehti (etunäkymä)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Jätetty pois, koska ne ovat linkkejä kansioon, tyhjään tai tiedostoon, joka ei kuulu projektiin: {}
@@ -1580,6 +1587,7 @@ Letter codes of the project	Projektin kirjaintunnukset
 Letter landscape	Letter vaaka
 Letters (A, B, C)	Kirjaimet (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Kirjaimet ennen IEC 81346:ta: -K1 rele ja kontaktori, -H1 merkkivalo, -V1 diodi, -Y1 magneettiventtiili
+Level by level	Kerros kerrokselta
 Level not found - choose another one in the page properties	Kerrosta ei löydy - valitse toinen sivun ominaisuuksista
 Level sensor	Pinnankorkeusanturi
 Level switch	Pintakytkin
@@ -2041,6 +2049,7 @@ Nothing was pulled, but not every file could be put back: {}	Mitään ei noudett
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Mitään ei lähetetty: toinen ohjelma muutti sillä välin tiedostoa {} pääkirjastossa. Yritä uudelleen
 Nothing was sent: {} cannot be written ({})	Mitään ei lähetetty: {} ei ole kirjoitettavissa ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Mitään ei lähetetty: {} lähettää juuri nyt kirjastokohteita tähän pääkirjastoon ({}). Yritä hetken kuluttua uudelleen
+Number like the others	Numeroi kuten muut
 Number of NC contacts	Avautuvien koskettimien määrä
 Number of NO contacts	Sulkeutuvien koskettimien määrä
 Number of auxiliary functions	Aputoimintojen määrä
@@ -2078,7 +2087,9 @@ Oil resistant	Öljynkestävä
 On another computer, not looked at	Toisella tietokoneella, ei tarkastettu
 On the household meter	Kotitalousmittarilla
 One core cannot be two connections at once: the cable would be wired wrong. Fix: give one of the connections a free core, or choose a cable with more cores.	Yksi johdin ei voi olla kaksi kytkentää samanaikaisesti: kaapeli kytkettäisiin väärin. Korjaus: anna toiselle kytkennälle vapaa johdin tai valitse kaapeli, jossa on enemmän johtimia.
+One number per block	Yksi numero lohkoa kohti
 One number per connection (shared by its wires)	Yksi numero yhteyttä kohden (yhteinen sen johdoille)
+One number per designation	Yksi numero nimitystä kohti
 One number per wire (between two connection points)	Yksi numero johtoa kohden (kahden liitäntäpisteen välillä)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Yksi kaaviosivu, jossa potentiaalit +24V / 0V, painikkeet, valintakytkin, merkkivalot ja sulake; nimikkeet ja osaluettelo.
 One schematic page, the potentials of IEC 60204-1	Yksi piirikaaviosivu, IEC 60204-1:n mukaiset potentiaalit
@@ -2243,6 +2254,7 @@ Pack to the left	Siirrä yhteen vasemmalle
 Pack to the right	Siirrä yhteen oikealle
 Pack upwards	Siirrä yhteen ylös
 Page / column (3.4.1)	Sivu / sarake (3.4.1)
+Page by page	Sivu sivulta
 Page designation	Sivun tunnus
 Page designation (=A1+CAB1&EFS)	Sivun tunnus (=A1+CAB1&EFS)
 Page name	Sivun nimi
@@ -2672,6 +2684,7 @@ Remove the mounting marks of items that no longer exist	Poista asennusmerkinnät
 Remove the property values at levels no longer allowed	Poista ominaisuusarvot tasoilta, jotka eivät enää ole sallittuja
 Remove the wiring marks of wires that no longer exist	Poista johdotusmerkinnät johdoilta, joita ei enää ole
 Reopen the last project at start	Avaa viimeisin projekti uudelleen käynnistettäessä
+Replace by the number	Korvaa numerolla
 Replace needs the text to find	Korvaaminen tarvitsee etsittävän tekstin
 Replacement part number	Korvaavan osan numero
 Replacement table {} comes from standard {}, further down the list than {}	Korvaustaulukko {} tulee standardista {}, listassa alempana kuin {}
@@ -3607,6 +3620,7 @@ The plot style table comes from the standard {}: to change the project's own, re
 The potential goes on through the poles of a device by the pairs of its function definition, and none of them fits the connection points of the symbol. The wires after the device fall back to the values of the project. Fix: correct the pairs or the connection point designations.	Potentiaali jatkuu laitteen napojen läpi sen toimintomäärityksen parien mukaan, eikä mikään niistä vastaa symbolin liitäntäpisteitä. Laitteen jälkeiset johdot palaavat projektin oletusarvoihin. Korjaus: korjaa parit tai liitäntäpisteiden merkinnät.
 The potentials {} and {} are joined: check that this is intended	Potentiaalit {} ja {} on yhdistetty: tarkista, että tämä on tarkoituksellista
 The power loss of the devices heats the enclosure above the highest temperature set for it. Fix: add the ventilation or cooling the message names, choose a larger enclosure, or correct the power loss of the parts and the ambient temperature.	Laitteiden tehohäviö lämmittää kotelon yli sille asetetun enimmäislämpötilan. Korjaus: lisää ilmoituksessa mainittu ilmanvaihto tai jäähdytys, valitse suurempi kotelo tai korjaa osien tehohäviöt ja ympäristön lämpötila.
+The prefix and the suffix cannot contain @, ? or a comma	Etuliite ja jälkiliite eivät saa sisältää merkkejä @, ? eivätkä pilkkua
 The prefix of {} must be 1 to 4 characters long	Kohteen {} etuliitteen on oltava 1–4 merkkiä pitkä
 The profile {} has no id or no country	Profiililla {} ei ole ID:tä tai maata
 The program cannot write to the project folder on the share: it may follow the project but not change it	Ohjelma ei voi kirjoittaa jaon projektikansioon: se voi seurata projektia, muttei muuttaa sitä
@@ -3730,6 +3744,7 @@ The specification has no loads	Määrittelyssä ei ole kuormia
 The standard {} has a drawing of {} already	Standardilla {} on jo kohteen {} piirros
 The start button holds the contactor, the stop button lets it go	Käynnistyspainike pitää kontaktorin vetäneenä, pysäytyspainike päästää sen
 The start button starts the motor in star, the timer switches it to delta, the stop button ends the run	Käynnistyspainike käynnistää moottorin tähtikytkennässä, aikarele vaihtaa sen kolmiokytkentään, pysäytyspainike lopettaa ajon
+The start is 0 to {}, the step 1 to {}	Aloitusarvo on 0–{}, askel 1–{}
 The step must be 1 or more	Askeleen on oltava vähintään 1
 The strip has a terminal part that none of its terminals is assigned to, so it is not ordered. Fix: assign the part to the terminals it is meant for, or remove it from the strip.	Rimalla on riviliitinosa, jota ei ole määritetty yhdellekään sen riviliittimistä, joten sitä ei tilata. Korjaus: määritä osa riviliittimille, joille se on tarkoitettu, tai poista se rimalta.
 The subproject needs a name	Aliprojekti tarvitsee nimen

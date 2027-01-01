@@ -308,6 +308,7 @@ Deletes a work area	作業領域を削除します
 Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、図形を削除します
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	構造レベルとその下位のレポートブロックを、生成したページと共に削除します。他のプロジェクトから出力された固定ページは残ります
 Depth in mm	奥行き (mm)
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	文字を含む名称: skip (そのまま。既定)、keep (最初の番号のみ置き換える。同じ番号が連続するものは 1 つの番号を共有)、replace (番号に置き換える)
 Device boxes	機器ボックス
 Device description id (empty: from the parts)	デバイス記述 ID (空: 部品から)
 Device description id of the head (list_device_descriptions)	ヘッドのデバイス記述 ID (list_device_descriptions)
@@ -339,6 +340,7 @@ Dimension id	寸法の ID
 Direction of the stem: left, right, up or down (default: from the wires there)	軸の方向：left、right、up または down（既定：その位置の接続線から）
 Direction of view in degrees, clockwise on the plan: 0 looks along x	視線の向き(度)、平面図で時計回り: 0はx方向を向く
 Distance between power and signal or fluid in mm	動力と信号または流体の間の距離 (mm)
+Distance between two numbers (default 1)	2 つの番号の間隔 (既定 1)
 Distance between two rungs in mm (1 to 500, default 20)	2 つのラングの間隔 (mm、1 ～ 500、既定値 20)
 Distance from devices, rails and busbars in mm	デバイス、レール、ブスバーからの距離 (mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	陸屋根または野立てでの列間隔 (mm) (0：冬に影がかからない間隔)
@@ -569,6 +571,8 @@ Ids of page items	ページアイテムの ID
 Ids of symbols and connection symbols (default: all symbols of the page)	シンボルおよび接続シンボルの id（既定：ページのすべてのシンボル）
 Ids of the kept content (default: all of it)	保持されている内容の id (既定: すべて)
 Ids of the pages to move, instead of or beside their names	移動するページの ID（名前の代わり、または名前に加えて）
+Ids of the symbols of the pins to number (see get_plug); without them all	番号を付けるピンのシンボル ID (get_plug を参照)。指定しない場合はすべて
+Ids of the terminals to number (see get_strip); without them all	番号を付ける端子の ID (get_strip を参照)。指定しない場合はすべて
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	フィールドが達するべき作業面の照度(lx)。省略時: 部屋が求める値
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	1年の昼光時間の半分が達する屋外照度(lx)。0: 不明
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	開けた曇天下の照度(lx)、0より大きい値(初期値 10000)
@@ -676,6 +680,7 @@ Length in mm (action length)	長さ (mm)（アクション length）
 Length inside an enclosure per end in metres	端ごとのエンクロージャー内の長さ (m)
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	ブロックの段: designation (名称を共有する段は引き続き共有する。既定)、block (ブロックに 1 つの番号。letters=keep では 3, 4+, 5- が 1, 1+, 1- になります)、each (段ごとに 1 つの番号)
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
 Light transmittance of the glass, above 0 up to 1	ガラスの光透過率、0より大きく1まで
@@ -984,9 +989,12 @@ Number of the control point along the route, from 1 (all if missing)	ルート�
 Number of the point after which a new point at x, z is added	新しい点を x、z に追加する、その前にある点の番号
 Number of the point that goes to x, z (1: the start)	x、z に移動する点の番号(1: 始点)
 Number of the point that is taken out	削除する点の番号
+Number only designations with a ?, the place of a number not given yet	? (まだ付けていない番号の位置) を含む名称のみに番号を付けます
 Numbering schemes of the library items and the shipped items in number order	ライブラリ項目の番号体系と、番号順の同梱項目
 Numbers the pages with a start value and step; released pages keep their name	開始値と増分でページに番号を付けます。リリース済みのページは名前を維持します
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	number_terminals が端子台に対して行うように、ルールに従ってプラグのピンに番号を付けます。結合した相手側コネクタの対応するピンも同じ名称になります
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	端子台の端子に端子台の順序で 1 … n の番号を付けます。PE などの数字以外の名称はそのまま残ります
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	ルールに従って端子台の端子に番号を付けます: 開始値、増分、プレフィックスとサフィックス、順序、および文字、ブロックの段、N 端子と PE 端子の処理方法。ジャンパー、ブロック、並び順は変わりません
 Numbers the wires by the numbering scheme of the project	プロジェクトの番号付けスキームで電線に番号を付けます
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=値、OPTION!=値、OPTION=a|b を & で連結 (空: 常に)
 Object {} has no text field {}	オブジェクト {} にテキストフィールド {} はありません
@@ -1325,6 +1333,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	プロジェクトのライブラリ項目をリビジョンとともにマスターライブラリ (別のプロジェクトフォルダまたはライブラリフォルダ) に送信します。元に戻すでは取り消せません。dry_run が false でない限り、送信される内容を一覧表示します。プロジェクトの方が新しい項目が送信され、新しい項目は名前を指定したときか new を付けたときだけ送信されます。マスターの方が新しい項目、両側で変更された項目、片側で削除された項目は書き込まれず、状態と両方の日付とともに一覧表示されます (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project)。先に同期してください (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	シンボル、テキスト、画像、図形を同じ種類の他のものより背面に移動します
 Separator: semicolon, comma or tab	区切り文字: semicolon、comma または tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	番号の順序: order (プラグの順。既定)、page (ページごとに左から右)、cable (ケーブルとその心線順)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	番号の順序: order (端子台の順。既定)、page (ページごとに左から右)、level (すべてのブロックの最下段を先に)、cable (外部ケーブルとその心線順)
 Sequences of commands kept in the project, each a command of its own	プロジェクトに保存されたコマンドの列。それぞれが1つのコマンドになります
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	プロジェクトの設定を指定します。プロジェクトのレベルはユーザー、ワークステーション、会社より優先されます（project.reopen_last_project などこのコンピューターの設定を除く）
 Sets how cross references are shown (only the given settings) and shows the settings	相互参照の表示方法を設定 (指定した設定のみ) し、設定を表示します
@@ -1433,6 +1443,7 @@ Smallest inner radius as a multiple of the thickness	板厚に対する最小内
 Smallest room kept, m² (default 1; kept with the floor plan)	残す最小の部屋、m²（既定 1。平面図と一緒に保存）
 Smallest web at cutouts	切り欠きの最小残し幅
 Smallest web between holes	穴間の最小残し幅
+Sort by the new designations; without it everything keeps its place	新しい名称で並べ替えます。指定しない場合はすべて元の位置のままです
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	セクション内でページを識別子順に並べ替えます: ページツリーのレベル順 (レベルがなければすべてのアスペクト順)、ページアスペクトのコードの定義順、次にページ番号順
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	接続のソース：placement（先に配置された端）または tag_order（機器タグが先に来る端）
 Spare terminals at the end of the strip	端子台の末尾の予備端子
@@ -1481,6 +1492,7 @@ Tag new devices by the format (default off: letter & n)	新しいデバイスに
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of the devices that move it back	戻すデバイスのタグ
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	開始値から空き番号を使用します (既定)。false: 番号を付けないものの最大番号の次から続けます
 Take the blind away	ブラインドを取り除く
 Take the cut lengths over as cable lengths	切断長をケーブル長として反映
 Take the light distribution away	配光を取り除く
@@ -1505,6 +1517,10 @@ Terminal designation to put it before; without it: at the end	その前に置く
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	端子の名称、または記号に段がある端子のキー (3@2)
 Terminal designations in strip order, separated by commas	端子台の順序の端子の名称 (カンマ区切り)
 Terminal order, levels, jumpers, spare terminals and accessories	端子の順序、段、ジャンパー、予備端子、付属品
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	中性線の端子またはピン: number (既定)、count (そのままにし、1 つにつき番号を 1 つ空ける)、skip (そのままにし、番号を使わない)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	保護導体の端子またはピン: number (既定)、count、skip。n と同じです
+Text after the number	番号の後のテキスト
+Text before the number	番号の前のテキスト
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	list_text_fields が示すテキストフィールド名: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable または cable_definition
 Text height in mm (0: fitted to the page)	文字の高さ（mm）（0: ページに合わせる）
 Text height in mm (default 3.5)	テキストの高さ (mm、既定値 3.5)

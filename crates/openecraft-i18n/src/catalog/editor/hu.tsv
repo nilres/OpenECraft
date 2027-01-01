@@ -61,6 +61,7 @@
 3D view in new window	3D nézet új ablakban
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = még nincs a kapcsolási rajzon
+A ? is the place of a number not given yet	A ? egy még ki nem adott szám helyét jelöli
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	DXF- vagy DWG-rajz grafikaként a megnyitott oldalon, a választott méretarányban
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Más szakág DXF- vagy DWG-fájlja a rajz alatt: a fájljához kapcsolva, beágyazott másolatként tárolva, az eredeténél fogva elhelyezve
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	A WASM-bővítmény a fájlokhoz és a hálózathoz való hozzáférés nélkül fut. Egy ZIP-fájlból töltődik be, amelyben a plugin.json és a modulja van, és a következő munkamenetekre is megmarad.
@@ -230,6 +231,7 @@ All own title blocks as library file	Az összes saját szövegmező könyvtárf�
 All pages	Összes oldal
 All pages in the simulated state (PDF)	Összes oldal szimulált állapotban (PDF)
 All report pages	Összes kimutatásoldal
+All rows are numbered; mark rows to number only these.	Minden sor számozásra kerül; jelöljön ki sorokat, ha csak azokat szeretné számozni.
 All the way down	Teljesen lent
 All user symbols as library file	Az összes felhasználói szimbólum könyvtárfájlként
 All wires of this potential are highlighted.	A potenciál összes vezetéke ki van emelve.
@@ -305,6 +307,7 @@ Assembly {}	{} szerelvény
 Assembly: {}	Szerelvény: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Összeköttetések hozzárendelése: jelölje ki a kapcsolási rajzon a két készülék közötti vezetékeket › Hozzárendelés kábelköteghez.
 Assign crossed wires	Keresztezett vezetékek hozzárendelése
+Assign numbers	Számok kiosztása
 Assign page	Oldal hozzárendelése
 Assign selection	Kijelölés hozzárendelése
 Assign to cable	Hozzárendelés kábelhez
@@ -836,6 +839,7 @@ Descriptions	Leírások
 Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
+Designations with letters	Betűs megnevezések
 Destination: each end shows the connection point at the other end	Cél: mindkét vég a másik végen lévő csatlakozási pontot mutatja
 Device box with corners	Eszközdoboz sarkokkal
 Device description (GSDML, ESI)	Eszközleírás (GSDML, ESI)
@@ -1135,6 +1139,7 @@ File {}	{} fájl
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Más rendszerek fájljai (CSV, JSON, KiCad, FreeCAD)
 Fill	Kitöltés
 Fill and stroke	Kitöltés és körvonal
+Fill gaps	Hézagok kitöltése
 Fill:	Kitöltés:
 Filled	Kitöltött
 Filled arrow	Kitöltött nyíl
@@ -1584,6 +1589,7 @@ Level on top	Szint felül
 Level {} added to building {}; new rooms go onto it	A(z) {0} szint hozzáadva a(z) {1} épülethez; az új helyiségek erre kerülnek
 Level {} of building {}	{1} épület {0} szintje
 Levels	Szintek
+Levels of a block	Egy blokk szintjei
 Library	Könyvtár
 Library files changed by another program were applied ({}): {}	Egy másik program által módosított könyvtárfájlok alkalmazva ({}): {}
 Light grey	Világosszürke
@@ -1677,6 +1683,8 @@ Mark as not mountable; describe the problem in the note	Megjelölés nem szerelh
 Mark as not wirable; describe the problem in the note	Megjelölés nem beköthetőként; írja le a problémát a megjegyzésben
 Mark as open	Megjelölés nyitottként
 Mark as wired	Megjelölés bekötöttként
+Mark the row; with Shift all rows from the one marked last	Sor kijelölése; Shift billentyűvel az utoljára kijelölttől minden sor
+Marked rows: {}	Kijelölt sorok: {}
 Marker material	Jelölőanyag
 Marking…	Jelölés…
 Marks of items that no longer exist	Már nem létező elemek jelölései
@@ -1800,6 +1808,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nevek: letter (azonosító betűk), n (számláló), page, column és row (a fő funkció helye), & jellel összefűzve
 Navigators	Navigátorok
 Nested in {}	Beágyazva ebbe: {}
+Neutral conductor (N)	Nullavezető (N)
 Neutral exchange file…	Semleges cserefájl…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Soha nincs beleszámolva: rögzítőanyag, síntávtartók, gyűjtősíntartók, tömlők és csövek
 New barrier	Új védőburkolat
@@ -1895,6 +1904,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Még nincsen
 No change requests yet.	Még nincsenek módosítási kérelmek.
 No changes since revision {}.	Nincs változás a(z) {} revízió óta.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
+No designation changes.	Egy megnevezés sem változik.
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Még egyik készüléknek sincsenek szerelési adatai: rendeljen a készülékekhez méretekkel rendelkező alkatrészeket (Tulajdonságok › Alkatrészek).
 No differences to {}.	Nincs különbség ehhez képest: {}.
@@ -2001,13 +2011,16 @@ Nothing to send: the target has every library item of the project as it is.	Ninc
 Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
 Nothing to show: the other sections are hidden.	Nincs mit megjeleníteni: a többi szakasz rejtett.
+Number by rule…	Számozás szabály szerint…
 Number contacts automatically (13/14, 21/22 …)	Érintkezők automatikus számozása (13/14, 21/22 …)
 Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number of points	Pontok száma
 Number of recently used entries	Legutóbb használt bejegyzések száma
 Number of rungs	Létrafokok száma
+Number pins	Érintkezőtűk számozása
 Number prefix	Számelőtag
+Number terminals	Sorkapcsok számozása
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
 Numbering	Számozás
@@ -2040,6 +2053,7 @@ One level up	Egy szinttel feljebb
 One row per label	Címkénként egy sor
 Only a join has separators	Csak a join tartalmaz elválasztót
 Only a project folder (.oecproj) has a project ID	Csak projektmappának (.oecproj) van projektazonosítója
+Only designations with ?	Csak a ? jelet tartalmazó megnevezések
 Only devices on the current page	Csak az aktuális oldalon lévő készülékek
 Only frames no page uses can be deleted	Csak az egyetlen oldal által sem használt keretek törölhetők
 Only in the project	Csak a projektben
@@ -2137,6 +2151,7 @@ Origin y	Eredet y
 Origin z	Eredet z
 Other service (OpenAI compatible)	Más szolgáltatás (OpenAI-kompatibilis)
 Other values ({})	Egyéb értékek ({})
+Otherwise everything keeps its place	Egyébként minden a helyén marad
 Otherwise from the plant layout, or next to the other line-ups	Különben a létesítmény-elrendezésből, vagy a többi szekrénysor mellett
 Out since {} (pages locked)	Kiemelve {} óta (oldalak zárolva)
 Outer diameter (e.g. 8 mm) or DN	Külső átmérő (pl. 8 mm) vagy DN
@@ -2407,6 +2422,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Tulajdonságcsoportok
 Property placement	Tulajdonságok elhelyezése
 Property removed with {} values	Tulajdonság eltávolítva {} értékkel
+Protective conductor (PE)	Védővezető (PE)
 Publish	Közzététel
 Put a room here	Helyiség ide
 Put in	Beillesztés
@@ -2821,6 +2837,7 @@ Send backward	Hátrébb küldés
 Send back…	Visszaküldés…
 Send to back	Háttérbe küldés
 Separator	Leválasztó
+Sequence	Sorrend
 Server URL	Szerver URL-címe
 Server address and sign-in	Kiszolgáló címe és bejelentkezés
 Server project properties	A szerverprojekt tulajdonságai
@@ -2970,6 +2987,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Rendezés
 Sort by designation	Rendezés megnevezés szerint
 Sort by number	Rendezés szám szerint
+Sort by the new designations	Rendezés az új megnevezések szerint
 Sort order	Rendezés
 Sort pages by designation	Oldalak rendezése jelölés szerint
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Rendezi az oldalakat a szakaszaikon belül a jelölésük szerint: az oldalfa szintjei és a dokumentumfajták sorrendje (struktúrakezelés)
@@ -3006,6 +3024,8 @@ Start byte	Kezdőbájt
 Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsolatok megtartása fordítva
 Start of the arc	Az ív kezdete
 Start point	Kezdőpont
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Kezdőérték, lépésköz, előtag, sorrend, valamint a betűk, az N és a PE kezelése; a csatolt ellendarab érintkezőtűi követik
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Kezdőérték, lépésköz, előtag, sorrend, valamint a betűk, a szintek, az N és a PE kezelése
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
 Stations and racks	Állomások és modultartók
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
@@ -3047,6 +3067,7 @@ Subproject {} inserted: {} pages replaced by {}	A(z) {} alprojekt beillesztve: {
 Subprojects	Alprojektek
 Subsystem {}	{} alrendszer
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Például =A1+CAB1 vagy =A*, az alsóbb szintekkel együtt. Az alkatrészeknek, fordításoknak, tulajdonság-elrendezéseknek és oldalkódoknak nincs helyük a struktúrában, ezért megmaradnak.
+Suffix	Utótag
 Suggested texts	Javasolt szövegek
 Sum of the prices	Árak összege
 Sums the column in a row below the last row of the report	Összegzi az oszlopot a jelentés utolsó sora alatti sorban
@@ -3091,6 +3112,7 @@ Table import failed: {}	Sikertelen táblázatimportálás: {}
 Tablet mode	Táblagép mód
 Tag field	Azonosítómező
 Tag placed by hand	Kézzel elhelyezett azonosító
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Szabad számok kiosztása a kezdőértéktől; egyébként folytatás a nem számozottak legnagyobb száma után
 Take multi-line from the open page	Többvonalas átvétele a megnyitott oldalról
 Take off all plastic covers	Az összes műanyag burkolat levétele
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Minden szekrény mezőrasztere összes mezőjének műanyag burkolatát leveszi: láthatóvá válnak a keretek, a sínek és a mögöttük lévő huzalozás; újra, hogy mindet visszategye
@@ -3757,6 +3779,7 @@ all, or e.g. K, Q	mind, vagy pl. K, Q
 along z	z mentén
 always	mindig
 always last	mindig az utolsó
+and {} more	és még {}
 any	bármennyi
 both ends	mindkét vég
 built-in	beépített

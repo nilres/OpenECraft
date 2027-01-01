@@ -571,6 +571,7 @@ Number of cables	ケーブル数
 Number of down conductors (0: as many as the class needs for the walls)	引下げ導線の数 (0: クラスが壁に必要とする数)
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbering schemes of the revision index	リビジョン番号の番号体系
+Numbers the slots of the cards of a rack in the order of its table	ラックの表の順に、カードのスロットに番号を付けます
 OK	OK
 Object	オブジェクト
 Off	オフ

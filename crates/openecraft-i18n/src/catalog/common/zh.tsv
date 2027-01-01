@@ -570,6 +570,7 @@ Number of cables	电缆数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
+Numbers the slots of the cards of a rack in the order of its table	按机架表格中的顺序为其卡件的插槽编号
 OK	OK
 Object	对象
 Off	关

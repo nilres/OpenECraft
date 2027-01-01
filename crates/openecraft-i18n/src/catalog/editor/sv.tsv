@@ -61,6 +61,7 @@
 3D view in new window	3D-vy i nytt fönster
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = inte i schemat ännu
+A ? is the place of a number not given yet	Ett ? håller platsen för ett nummer som ännu inte är tilldelat
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-ritning som grafik på den öppna sidan, i vald skala
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG från en annan disciplin under ritningen: länkad till sin fil, sparad som en inbäddad kopia, placerad efter sitt ursprung
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Ett WASM-plugin körs utan åtkomst till filer och nätverket. Det läses in från en ZIP-fil med sin plugin.json och sin modul och behålls till nästa sessioner.
@@ -229,6 +230,7 @@ All own title blocks as library file	Alla egna ritningshuvuden som biblioteksfil
 All pages	Alla sidor
 All pages in the simulated state (PDF)	Alla sidor i simulerat tillstånd (PDF)
 All report pages	Alla rapportsidor
+All rows are numbered; mark rows to number only these.	Alla rader numreras; markera rader för att numrera bara dem.
 All the way down	Helt nere
 All user symbols as library file	Alla användarsymboler som biblioteksfil
 All wires of this potential are highlighted.	Alla ledningar med den här potentialen är markerade.
@@ -304,6 +306,7 @@ Assembly {}	Byggrupp {}
 Assembly: {}	Byggrupp: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Tilldela förbindelser: välj ledningarna mellan två apparater i schemat › Tilldela kabelstam.
 Assign crossed wires	Tilldela korsade ledningar
+Assign numbers	Tilldela nummer
 Assign page	Tilldela sida
 Assign selection	Tilldela markering
 Assign to cable	Tilldela kabel
@@ -835,6 +838,7 @@ Descriptions	Beskrivningar
 Deselect	Avmarkera
 Designation side	Beteckningens sida
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
+Designations with letters	Beteckningar med bokstäver
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
 Device box with corners	Apparatbox med hörn
 Device description (GSDML, ESI)	Enhetsbeskrivning (GSDML, ESI)
@@ -1133,6 +1137,7 @@ File {}	Fil {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer från andra system (CSV, JSON, KiCad, FreeCAD)
 Fill	Fyll
 Fill and stroke	Fyllning och linje
+Fill gaps	Fyll luckor
 Fill:	Fyllning:
 Filled	Fylld
 Filled arrow	Fylld pil
@@ -1582,6 +1587,7 @@ Level on top	Våning överst
 Level {} added to building {}; new rooms go onto it	Våning {} tillagd i byggnad {}; nya rum hamnar på den
 Level {} of building {}	Plan {} i byggnad {}
 Levels	Våningar
+Levels of a block	Våningar i ett block
 Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler som ändrats av ett annat program har tillämpats ({}): {}
 Light grey	Ljusgrå
@@ -1675,6 +1681,8 @@ Mark as not mountable; describe the problem in the note	Markera som inte monterb
 Mark as not wirable; describe the problem in the note	Markera som ej inkopplingsbar; beskriv problemet i anteckningen
 Mark as open	Markera som öppen
 Mark as wired	Markera som inkopplad
+Mark the row; with Shift all rows from the one marked last	Markera raden; med Skift alla rader från den senast markerade
+Marked rows: {}	Markerade rader: {}
 Marker material	Märkmaterial
 Marking…	Märkning…
 Marks of items that no longer exist	Markeringar för objekt som inte längre finns
@@ -1798,6 +1806,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där huvudfunktionen står), sammanfogade med &
 Navigators	Navigatorer
 Nested in {}	Kapslad i {}
+Neutral conductor (N)	Neutralledare (N)
 Neutral exchange file…	Neutral utbytesfil…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Räknas aldrig: fästmaterial, distanser för skenor, samlingsskenhållare, slangar och rör
 New barrier	Nytt skydd
@@ -1892,6 +1901,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Inga kablar 
 No change requests yet.	Inga ändringsbegäranden ännu.
 No changes since revision {}.	Inga ändringar sedan revision {}.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
+No designation changes.	Inga beteckningar ändras.
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen apparat har monteringsdata ännu: tilldela apparaterna artiklar med mått (Egenskaper › Artiklar).
 No differences to {}.	Inga skillnader mot {}.
@@ -1997,13 +2007,16 @@ Nothing to send: the target has every library item of the project as it is.	Inge
 Nothing to show	Inget att visa
 Nothing to show.	Inget att visa.
 Nothing to show: the other sections are hidden.	Inget att visa: de andra avsnitten är dolda.
+Number by rule…	Numrera enligt regel…
 Number contacts automatically (13/14, 21/22 …)	Numrera kontakter automatiskt (13/14, 21/22 …)
 Number cores	Numrera ledare
 Number devices	Numrera apparater
 Number of points	Antal punkter
 Number of recently used entries	Antal senast använda poster
 Number of rungs	Antal stegpinnar
+Number pins	Numrera stift
 Number prefix	Nummerprefix
+Number terminals	Numrera plintar
 Number wires	Numrera ledningar
 Number within the section if the target is in the same section	Nummer inom avsnittet om målet ligger i samma avsnitt
 Numbering	Numrering
@@ -2036,6 +2049,7 @@ One level up	En nivå upp
 One row per label	En rad per etikett
 Only a join has separators	Bara en join har avgränsare
 Only a project folder (.oecproj) has a project ID	Bara en projektmapp (.oecproj) har ett projekt-ID
+Only designations with ?	Endast beteckningar med ?
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
 Only in the project	Endast i projektet
@@ -2133,6 +2147,7 @@ Origin y	Ursprung y
 Origin z	Ursprung z
 Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
+Otherwise everything keeps its place	Annars behåller allt sin plats
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
 Out since {} (pages locked)	Utlyft sedan {} (sidorna är låsta)
 Outer diameter (e.g. 8 mm) or DN	Ytterdiameter (t.ex. 8 mm) eller DN
@@ -2403,6 +2418,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Egenskapsgrupper
 Property placement	Egenskapsplacering
 Property removed with {} values	Egenskapen med {} värden borttagen
+Protective conductor (PE)	Skyddsledare (PE)
 Publish	Publicera
 Put a room here	Placera ett rum här
 Put in	Infoga
@@ -2817,6 +2833,7 @@ Send backward	Flytta bakåt
 Send back…	Skicka tillbaka…
 Send to back	Flytta längst bak
 Separator	Avskiljare
+Sequence	Ordningsföljd
 Server URL	Server-URL
 Server address and sign-in	Serveradress och inloggning
 Server project properties	Egenskaper för serverprojektet
@@ -2966,6 +2983,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Sortering
 Sort by designation	Sortera efter beteckning
 Sort by number	Sortera efter nummer
+Sort by the new designations	Sortera efter de nya beteckningarna
 Sort order	Sorteringsordning
 Sort pages by designation	Sortera sidor efter beteckning
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
@@ -3002,6 +3020,8 @@ Start byte	Startbyte
 Start of a move: Keep connections the other way round	Början av en flytt: Behåll anslutningar omvänt
 Start of the arc	Bågens början
 Start point	Startpunkt
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Startvärde, steg, prefix, ordningsföljd och vad som händer med bokstäver, N och PE; stiften i en kopplad motpart följer med
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Startvärde, steg, prefix, ordningsföljd och vad som händer med bokstäver, våningar, N och PE
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Startar simuleringen av projektet i vila, en gång till avslutar den; medan simuleringen pågår kan sidorna inte redigeras
 Stations and racks	Stationer och rack
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stationer för CPU:er och busskopplare, bussystem, kortplatser, startadresser, punktadresser, IP-adresser och en linjetopologi
@@ -3043,6 +3063,7 @@ Subproject {} inserted: {} pages replaced by {}	Delprojekt {} infogat: {} sidor 
 Subprojects	Delprojekt
 Subsystem {}	Delsystem {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Till exempel =A1+CAB1 eller =A*, med nivåerna under. Artiklar, översättningar, egenskapsuppställningar och sidkoder har ingen plats i strukturen och blir då kvar.
+Suffix	Suffix
 Suggested texts	Föreslagna texter
 Sum of the prices	Summa av priserna
 Sums the column in a row below the last row of the report	Summerar kolumnen i en rad under rapportens sista rad
@@ -3087,6 +3108,7 @@ Table import failed: {}	Tabellimporten misslyckades: {}
 Tablet mode	Surfplatteläge
 Tag field	Beteckningsfält
 Tag placed by hand	Beteckning placerad manuellt
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Använd lediga nummer från startvärdet och uppåt; annars fortsätt efter det högsta numret bland det som inte numreras
 Take multi-line from the open page	Ta flerpolig från den öppna sidan
 Take off all plastic covers	Ta av alla plastkåpor
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Ta av plastkåporna på alla fält i fältrastren i varje kapsling: ramarna, skenorna och ledningsdragningen bakom dem syns; igen för att sätta på alla
@@ -3753,6 +3775,7 @@ all, or e.g. K, Q	alla, eller t.ex. K, Q
 along z	längs z
 always	alltid
 always last	alltid sist
+and {} more	och {} till
 any	valfritt
 both ends	båda ändarna
 built-in	inbyggd

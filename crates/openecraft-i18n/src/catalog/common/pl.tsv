@@ -583,6 +583,7 @@ Number of cables	Liczba kabli
 Number of down conductors (0: as many as the class needs for the walls)	Liczba przewodów odprowadzających (0: tyle, ile klasa wymaga dla ścian)
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbering schemes of the revision index	Schematy numeracji indeksu rewizji
+Numbers the slots of the cards of a rack in the order of its table	Numeruje gniazda kart kasety w kolejności jej tabeli
 OK	OK
 Object	Obiekt
 Off	Wył.

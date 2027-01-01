@@ -61,6 +61,7 @@
 3D view in new window	3D-visning i nyt vindue
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = endnu ikke i diagrammet
+A ? is the place of a number not given yet	Et ? holder pladsen for et nummer, der endnu ikke er tildelt
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-tegning som grafik på den åbne side, i den valgte skala
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG fra et andet fag under tegningen: knyttet til sin fil, gemt som en indlejret kopi, placeret efter sin oprindelse
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Et WASM-plugin kører uden adgang til filer og netværk. Det indlæses fra en ZIP-fil med dets plugin.json og dets modul og beholdes til de næste sessioner.
@@ -229,6 +230,7 @@ All own title blocks as library file	Alle egne tegningshoveder som biblioteksfil
 All pages	Alle sider
 All pages in the simulated state (PDF)	Alle sider i simuleret tilstand (PDF)
 All report pages	Alle rapportsider
+All rows are numbered; mark rows to number only these.	Alle rækker nummereres; markér rækker for kun at nummerere dem.
 All the way down	Helt nede
 All user symbols as library file	Alle brugersymboler som biblioteksfil
 All wires of this potential are highlighted.	Alle ledninger med dette potentiale er fremhævet.
@@ -304,6 +306,7 @@ Assembly {}	Samling {}
 Assembly: {}	Samling: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Tildel forbindelser: Vælg ledningerne mellem to enheder i diagrammet › Tildel til ledningsnet.
 Assign crossed wires	Tildel krydsede ledninger
+Assign numbers	Tildel numre
 Assign page	Tildel side
 Assign selection	Tildel markering
 Assign to cable	Tildel til kabel
@@ -835,6 +838,7 @@ Descriptions	Beskrivelser
 Deselect	Fravælg
 Designation side	Betegnelsens side
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
+Designations with letters	Betegnelser med bogstaver
 Destination: each end shows the connection point at the other end	Destination: Hver ende viser tilslutningspunktet i den anden ende
 Device box with corners	Enhedsboks med hjørner
 Device description (GSDML, ESI)	Enhedsbeskrivelse (GSDML, ESI)
@@ -1133,6 +1137,7 @@ File {}	Fil {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer fra andre systemer (CSV, JSON, KiCad, FreeCAD)
 Fill	Udfyld
 Fill and stroke	Udfyldning og streg
+Fill gaps	Udfyld huller
 Fill:	Udfyldning:
 Filled	Udfyldt
 Filled arrow	Udfyldt pil
@@ -1582,6 +1587,7 @@ Level on top	Etage øverst
 Level {} added to building {}; new rooms go onto it	Etage {} tilføjet til bygning {}; nye rum kommer på den
 Level {} of building {}	Etage {} i bygning {}
 Levels	Etager
+Levels of a block	Etager i en blok
 Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler ændret af et andet program blev anvendt ({}): {}
 Light grey	Lysegrå
@@ -1675,6 +1681,8 @@ Mark as not mountable; describe the problem in the note	Markér som ikke monterb
 Mark as not wirable; describe the problem in the note	Markér som ikke mulig at trække; beskriv problemet i bemærkningen
 Mark as open	Markér som åben
 Mark as wired	Markér som trukket
+Mark the row; with Shift all rows from the one marked last	Markér rækken; med Skift alle rækker fra den sidst markerede
+Marked rows: {}	Markerede rækker: {}
 Marker material	Mærkatmateriale
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
@@ -1798,6 +1806,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor hovedfunktionen står), forbundet med &
 Navigators	Navigatorer
 Nested in {}	Indlejret i {}
+Neutral conductor (N)	Nulleder (N)
 Neutral exchange file…	Neutral udvekslingsfil…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Tælles aldrig med: fastgørelsesmateriale, afstandsstykker til skinner, samleskinneholdere, slanger og rør
 New barrier	Ny afskærmning
@@ -1892,6 +1901,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Endnu ingen 
 No change requests yet.	Endnu ingen ændringsanmodninger.
 No changes since revision {}.	Ingen ændringer siden revision {}.
 No data of other systems imported yet.	Der er endnu ikke importeret data fra andre systemer.
+No designation changes.	Ingen betegnelser ændres.
 No device has its main function in the box.	Ingen enhed har sin hovedfunktion i boksen.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen enhed har monteringsdata endnu: tildel enhederne artikler med mål (Egenskaber › Artikler).
 No differences to {}.	Ingen forskelle i forhold til {}.
@@ -1997,13 +2007,16 @@ Nothing to send: the target has every library item of the project as it is.	Inte
 Nothing to show	Intet at vise
 Nothing to show.	Intet at vise.
 Nothing to show: the other sections are hidden.	Intet at vise: de andre afsnit er skjult.
+Number by rule…	Nummerér efter regel…
 Number contacts automatically (13/14, 21/22 …)	Nummerér kontakter automatisk (13/14, 21/22 …)
 Number cores	Nummerér ledere
 Number devices	Nummerér enheder
 Number of points	Antal punkter
 Number of recently used entries	Antal senest brugte poster
 Number of rungs	Antal trin
+Number pins	Nummerér ben
 Number prefix	Nummerpræfiks
+Number terminals	Nummerér klemmer
 Number wires	Nummerér ledninger
 Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
 Numbering	Nummerering
@@ -2036,6 +2049,7 @@ One level up	Ét niveau op
 One row per label	Én række pr. mærkat
 Only a join has separators	Kun en join har skilletegn
 Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID
+Only designations with ?	Kun betegnelser med ?
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
 Only in the project	Kun i projektet
@@ -2133,6 +2147,7 @@ Origin y	Oprindelse y
 Origin z	Oprindelse z
 Other service (OpenAI compatible)	Anden tjeneste (OpenAI-kompatibel)
 Other values ({})	Andre værdier ({})
+Otherwise everything keeps its place	Ellers beholder alt sin plads
 Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlægslayoutet eller ved siden af de andre sammenbygninger
 Out since {} (pages locked)	Udtaget siden {} (sider låst)
 Outer diameter (e.g. 8 mm) or DN	Udvendig diameter (f.eks. 8 mm) eller DN
@@ -2403,6 +2418,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Egenskabsgrupper
 Property placement	Placering af egenskaber
 Property removed with {} values	Egenskab fjernet med {} værdier
+Protective conductor (PE)	Beskyttelsesleder (PE)
 Publish	Udgiv
 Put a room here	Placer et rum her
 Put in	Indsæt
@@ -2817,6 +2833,7 @@ Send backward	Flyt bagud
 Send back…	Send tilbage…
 Send to back	Placer bagerst
 Separator	Separator
+Sequence	Rækkefølge
 Server URL	Server-URL
 Server address and sign-in	Serveradresse og login
 Server project properties	Egenskaber for serverprojektet
@@ -2966,6 +2983,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Sortering
 Sort by designation	Sortér efter betegnelse
 Sort by number	Sortér efter nummer
+Sort by the new designations	Sortér efter de nye betegnelser
 Sort order	Sorteringsrækkefølge
 Sort pages by designation	Sortér sider efter betegnelse
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterer siderne inden for deres afsnit efter betegnelse: sidetræets niveauer og dokumenttypernes rækkefølge (strukturstyring)
@@ -3002,6 +3020,8 @@ Start byte	Startbyte
 Start of a move: Keep connections the other way round	Start af en flytning: Bevar forbindelser omvendt
 Start of the arc	Buens start
 Start point	Startpunkt
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Startværdi, trin, præfiks, rækkefølge og hvad der sker med bogstaver, N og PE; benene i et koblet modstykke følger med
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Startværdi, trin, præfiks, rækkefølge og hvad der sker med bogstaver, etager, N og PE
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Starter simuleringen af projektet i hvile, en gang til afslutter den; mens den kører, kan siderne ikke redigeres
 Stations and racks	Stationer og racks
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stationer for CPU'er og buskoblere, bussystemer, slots, startadresser, punktadresser, IP-adresser og en linjetopologi
@@ -3043,6 +3063,7 @@ Subproject {} inserted: {} pages replaced by {}	Delprojekt {} indsat: {} sider e
 Subprojects	Delprojekter
 Subsystem {}	Delsystem {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	For eksempel =A1+CAB1 eller =A*, med niveauerne under. Dele, oversættelser, egenskabsopstillinger og sidekoder har ingen plads i strukturen og bliver så stående.
+Suffix	Suffiks
 Suggested texts	Foreslåede tekster
 Sum of the prices	Sum af priserne
 Sums the column in a row below the last row of the report	Summerer kolonnen i en række under rapportens sidste række
@@ -3087,6 +3108,7 @@ Table import failed: {}	Tabelimporten mislykkedes: {}
 Tablet mode	Tablettilstand
 Tag field	Mærkningsfelt
 Tag placed by hand	Mærkning placeret manuelt
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Brug ledige numre fra startværdien og opefter; ellers fortsæt efter det højeste nummer blandt det, der ikke nummereres
 Take multi-line from the open page	Tag flerpolet fra den åbne side
 Take off all plastic covers	Tag alle plastafdækninger af
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Tag plastafdækningerne af alle felter i feltrastrene i hvert kabinet: rammerne, skinnerne og ledningsføringen bag dem ses; igen for at sætte dem alle på
@@ -3753,6 +3775,7 @@ all, or e.g. K, Q	alle, eller f.eks. K, Q
 along z	langs z
 always	altid
 always last	altid sidst
+and {} more	og {} mere
 any	vilkårligt
 both ends	begge ender
 built-in	indbygget

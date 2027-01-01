@@ -77,7 +77,7 @@ carril de montaje ya están unidos; una línea entre dos de ellos figura por eso
 de conexiones como ese puente y no se cablea, corta ni marca, y una cadena de dispositivos
 no recibe un segundo cable hacia ellos; un conductor de cable sigue siendo un conductor. Un cable entre dos bornas de una misma regleta (un puente de cable, o una línea sin puente) se cablea: figura con su longitud en la lista de control del cableado, como unión dentro de la regleta que no se tiende por los canales. Comandos:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `number_terminals`, `renumber_strip`, `renumber_jumpers`.
 
 **Artículo de un borne**: un borne puede tener un artículo propio en lugar del de la regleta. En la pestaña *Artículos* de un borne, *Se aplica a* indica si un artículo elegido es para este borne, los bornes seleccionados o la regleta completa, y *Volver al artículo de la regleta* quita al borne su artículo propio; varios bornes seleccionados muestran la misma ficha. Los demás bornes conservan su artículo; solo los bornes sin ningún artículo toman el primero que recibe la regleta, lo que indica un mensaje. Un artículo que no es un borne, como un soporte final, una tapa final o un puente, se rechaza. Comando: `set_terminal_part`, con `terminals`, `ids` o `whole_strip`, y `part` (sin él: de nuevo el artículo de la regleta).
 
@@ -118,6 +118,8 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Numeración según una regla** (ventana de regletas y ventana de conectores, *Numerar según una regla…*; `number_terminals`, `number_plug_pins`): valor inicial, paso, prefijo y sufijo, el orden (en el orden mostrado, página por página, nivel por nivel, por cables externos y sus hilos) y qué ocurre con las designaciones con letras: se conservan, mantienen sus letras con un número nuevo o ceden su lugar al número. Un número por bloque convierte los niveles `3`, `4+`, `5-` en `1`, `1+`, `1-`. Los bornes N y PE pueden conservarse, con o sin un número omitido para ellos. Se pueden numerar solo las filas marcadas, o solo las designaciones con un `?` en lugar de un número; los números de todas las demás se omiten. La ventana muestra cada cambio antes de hacerlo. Los puentes y los bloques se quedan en sus bornes, todo conserva su lugar salvo que se elija ordenar, y los pines de un conector complementario acoplado los siguen, de modo que siguen encajando.
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de
@@ -146,7 +148,7 @@ conexiones distintas (números de hilo, cables). Un conector puede acoplarse a u
 `get_plug` nombra el complementario): sus pines de la misma designación se acoplan igual, y la comprobación notifica un
 complementario que no es un conector, ya no existe o no está acoplado de vuelta. Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
-pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
+pines en el orden del conector (`move_plug_pin`, `number_plug_pins`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan
 como reserva). La comprobación notifica los pines colocados dos veces y más pines de los
 que tienen los artículos del conector; la exportación KBL nombra el artículo de carcasa

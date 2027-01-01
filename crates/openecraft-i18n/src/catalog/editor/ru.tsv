@@ -61,6 +61,7 @@
 3D view in new window	3D-вид в новом окне
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = пока нет на схеме
+A ? is the place of a number not given yet	Знак ? стоит на месте ещё не присвоенного номера
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Чертёж DXF или DWG как графика на открытой странице, в выбранном масштабе
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF или DWG другой специальности под чертежом: связан со своим файлом, хранится как встроенная копия, размещается по своему началу координат
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Плагин WASM работает без доступа к файлам и сети. Он загружается из ZIP-файла со своим plugin.json и модулем и сохраняется для следующих сеансов.
@@ -229,6 +230,7 @@ All own title blocks as library file	Все собственные основн�
 All pages	Все листы
 All pages in the simulated state (PDF)	Все листы с состоянием симуляции (PDF)
 All report pages	Все листы отчётов
+All rows are numbered; mark rows to number only these.	Нумеруются все строки; отметьте строки, чтобы нумеровать только их.
 All the way down	Полностью вниз
 All user symbols as library file	Все пользовательские символы как файл библиотеки
 All wires of this potential are highlighted.	Все провода этого потенциала выделены.
@@ -304,6 +306,7 @@ Assembly {}	Сборка {}
 Assembly: {}	Сборка: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Назначение соединений: выберите на схеме провода между двумя устройствами › Назначить жгуту.
 Assign crossed wires	Назначить пересекаемые провода
+Assign numbers	Присвоить номера
 Assign page	Назначить лист
 Assign selection	Назначить выделенное
 Assign to cable	Назначить кабелю
@@ -834,6 +837,7 @@ Descriptions	Описания
 Deselect	Снять выбор
 Designation side	Сторона обозначения
 Designations separated by blanks; empty: those of the symbol	Обозначения через пробел; пусто: обозначения символа
+Designations with letters	Обозначения с буквами
 Destination: each end shows the connection point at the other end	Адресная: каждый конец показывает точку подключения на другом конце
 Device box with corners	Блок устройства с углами
 Device description (GSDML, ESI)	Описание устройства (GSDML, ESI)
@@ -1132,6 +1136,7 @@ File {}	Файл {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файлы других систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заполнить
 Fill and stroke	Заливка и обводка
+Fill gaps	Заполнять пропуски
 Fill:	Заливка:
 Filled	С заливкой
 Filled arrow	Залитая стрелка
@@ -1581,6 +1586,7 @@ Level on top	Уровень сверху
 Level {} added to building {}; new rooms go onto it	Этаж {} добавлен в здание {}; новые помещения размещаются на нём
 Level {} of building {}	Этаж {} здания {}
 Levels	Уровни
+Levels of a block	Ярусы блока
 Library	Библиотека
 Library files changed by another program were applied ({}): {}	Применены файлы библиотеки, изменённые другой программой ({}): {}
 Light grey	Светло-серый
@@ -1674,6 +1680,8 @@ Mark as not mountable; describe the problem in the note	Отметить как 
 Mark as not wirable; describe the problem in the note	Отметить как невозможный для монтажа; опишите проблему в примечании
 Mark as open	Отметить как открытый
 Mark as wired	Отметить как смонтированный
+Mark the row; with Shift all rows from the one marked last	Отметить строку; с Shift — все строки начиная с отмеченной последней
+Marked rows: {}	Отмеченные строки: {}
 Marker material	Материал маркировки
 Marking…	Маркировка…
 Marks of items that no longer exist	Отметки элементов, которых больше нет
@@ -1797,6 +1805,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Navigators	Навигаторы
 Nested in {}	Вложено в {}
+Neutral conductor (N)	Нейтральный проводник (N)
 Neutral exchange file…	Нейтральный файл обмена…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Никогда не учитываются: крепёж, проставки реек, держатели сборных шин, шланги и трубки
 New barrier	Новое ограждение
@@ -1891,6 +1900,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Кабеле
 No change requests yet.	Запросов на изменение пока нет.
 No changes since revision {}.	Нет изменений с ревизии {}.
 No data of other systems imported yet.	Данные других систем ещё не импортированы.
+No designation changes.	Ни одно обозначение не меняется.
 No device has its main function in the box.	Ни у одного устройства главная функция не находится в рамке.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ни у одного устройства пока нет монтажных данных: назначьте устройствам изделия с размерами (Свойства › Изделия).
 No differences to {}.	Нет различий с {}.
@@ -1996,13 +2006,16 @@ Nothing to send: the target has every library item of the project as it is.	Не
 Nothing to show	Нет данных для отображения
 Nothing to show.	Нечего показать.
 Nothing to show: the other sections are hidden.	Нечего показать: остальные разделы скрыты.
+Number by rule…	Нумеровать по правилу…
 Number contacts automatically (13/14, 21/22 …)	Нумеровать контакты автоматически (13/14, 21/22 …)
 Number cores	Нумеровать жилы
 Number devices	Пронумеровать устройства
 Number of points	Количество точек
 Number of recently used entries	Число недавно использованных записей
 Number of rungs	Число ступеней
+Number pins	Нумеровать контакты
 Number prefix	Префикс номера
+Number terminals	Нумеровать клеммы
 Number wires	Нумеровать провода
 Number within the section if the target is in the same section	Номер в разделе, если цель в том же разделе
 Numbering	Нумерация
@@ -2035,6 +2048,7 @@ One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
 Only a join has separators	Разделители есть только у join
 Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)
+Only designations with ?	Только обозначения с ?
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
 Only in the project	Только в проекте
@@ -2132,6 +2146,7 @@ Origin y	Начало координат y
 Origin z	Начало координат z
 Other service (OpenAI compatible)	Другая служба (совместимая с OpenAI)
 Other values ({})	Другие значения ({})
+Otherwise everything keeps its place	Иначе всё остаётся на своих местах
 Otherwise from the plant layout, or next to the other line-ups	Иначе по плану установки или рядом с другими рядами корпусов
 Out since {} (pages locked)	Вынесен с {} (листы заблокированы)
 Outer diameter (e.g. 8 mm) or DN	Наружный диаметр (например, 8 мм) или DN
@@ -2402,6 +2417,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Группы свойств
 Property placement	Размещение свойств
 Property removed with {} values	Свойство удалено, значений: {}
+Protective conductor (PE)	Защитный проводник (PE)
 Publish	Опубликовать
 Put a room here	Поставить сюда помещение
 Put in	Вставить
@@ -2816,6 +2832,7 @@ Send backward	Переместить назад
 Send back…	Отправить обратно…
 Send to back	На задний план
 Separator	Сепаратор
+Sequence	Порядок
 Server URL	URL сервера
 Server address and sign-in	Адрес сервера и вход
 Server project properties	Свойства проекта сервера
@@ -2965,6 +2982,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Сортировка
 Sort by designation	Сортировать по обозначению
 Sort by number	Сортировать по номеру
+Sort by the new designations	Сортировать по новым обозначениям
 Sort order	Порядок сортировки
 Sort pages by designation	Сортировать листы по обозначению
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортирует листы внутри их разделов по обозначению: уровни дерева листов и порядок видов документов (управление структурой)
@@ -3001,6 +3019,8 @@ Start byte	Начальный байт
 Start of a move: Keep connections the other way round	Начало перемещения: «Сохранять соединения» наоборот
 Start of the arc	Начало дуги
 Start point	Начальная точка
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Начальное значение, шаг, префикс, порядок и что происходит с буквами, N и PE; контакты соединённой ответной части следуют за ними
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Начальное значение, шаг, префикс, порядок и что происходит с буквами, ярусами, N и PE
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Запускает симуляцию проекта из состояния покоя, повторный вызов завершает её; пока она идёт, листы нельзя редактировать
 Stations and racks	Станции и стойки
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Станции для CPU и шинных соединителей, шинные системы, слоты, начальные адреса, адреса точек, IP-адреса и линейная топология
@@ -3042,6 +3062,7 @@ Subproject {} inserted: {} pages replaced by {}	Подпроект {0} вста�
 Subprojects	Подпроекты
 Subsystem {}	Подсистема {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Например, =A1+CAB1 или =A*, вместе с нижними уровнями. Изделия, переводы, наборы свойств и коды страниц не имеют места в структуре и поэтому остаются.
+Suffix	Суффикс
 Suggested texts	Предлагаемые тексты
 Sum of the prices	Сумма цен
 Sums the column in a row below the last row of the report	Суммирует столбец в строке под последней строкой отчёта
@@ -3086,6 +3107,7 @@ Table import failed: {}	Ошибка импорта таблицы: {}
 Tablet mode	Режим планшета
 Tag field	Поле обозначения
 Tag placed by hand	Обозначение размещено вручную
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Брать свободные номера начиная с начального значения; иначе продолжать после наибольшего номера того, что не нумеруется
 Take multi-line from the open page	Взять многолинейную с открытой страницы
 Take off all plastic covers	Снять все пластиковые крышки
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Снять пластиковые крышки всех полей сеток полей каждого шкафа: видны рамы, рейки и проводка за ними; повторно, чтобы установить все
@@ -3752,6 +3774,7 @@ all, or e.g. K, Q	все или, например, K, Q
 along z	вдоль z
 always	всегда
 always last	всегда последний
+and {} more	и ещё {}
 any	любое
 both ends	оба конца
 built-in	встроенное

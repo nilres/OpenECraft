@@ -587,6 +587,7 @@ Depth of the slots in the walls for flush-mounted lines in mm	Uppoasennettavien 
 Description of the check scheme	Tarkistuskaavion kuvaus
 Description; empty removes that of the language	Kuvaus; tyhjä poistaa kyseisen kielen kuvauksen
 Design specification: name, description, company, date and loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (motors, up to 15)}]	Suunnittelumäärittely: name, description, company, date ja loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (moottorit, enintään 15)}]
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Kirjaimia sisältävät nimitykset: skip (ne säilyvät; oletus), keep (vain niiden ensimmäinen numero korvataan; peräkkäiset, joilla on sama numero, saavat yhteisen) tai replace (numero tulee niiden tilalle)
 Detaches the pages of a frozen report block: they become pages of their own that keep their content, and the block has none until it is unfrozen and generated	Irrottaa jäädytetyn raporttilohkon sivut: niistä tulee itsenäisiä sivuja, jotka säilyttävät sisältönsä, eikä lohkolla ole sivuja ennen kuin sen jäädytys poistetaan ja se luodaan
 Determine the symbolic address by sensor / actuator search (false: without search)	Määritä symbolinen osoite anturi-/toimilaitehaulla (false: ilman hakua)
 Device boxes	Laitelaatikot
@@ -647,6 +648,7 @@ Direction of the stem: left, right, up or down (default: from the wires there)	R
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Katselusuunta asteina, myötäpäivään pohjapiirroksessa: 0 katsoo x:n suuntaan
 Direction the connection leads away: up, right, down or left (default: away from the edge of the box it is on)	Suunta, johon liitäntä lähtee: up, right, down tai left (oletus: poispäin laatikon reunasta, jolla se on)
 Distance between power and signal or fluid in mm	Tehon ja signaalin tai fluidin välinen etäisyys millimetreinä
+Distance between two numbers (default 1)	Kahden numeron väli (oletus 1)
 Distance between two rungs in mm (1 to 500, default 20)	Kahden askelman väli millimetreinä (1–500, oletus 20)
 Distance from devices, rails and busbars in mm	Etäisyys laitteista, kiskoista ja kokoojakiskoista millimetreinä
 Distance from rail top to device rear in mm	Etäisyys asennuskiskon yläreunasta laitteen takaosaan millimetreinä
@@ -1047,8 +1049,10 @@ Ids of the cable ducts and routing paths to run through, or segments of a harnes
 Ids of the cable ducts, routing paths and door crossings to avoid, or segments of a harness (-WH1:S1), comma separated	Vältettävien johtokourujen, reitityspolkujen ja oviläpivientien tai johtosarjan segmenttien (-WH1:S1) tunnisteet pilkulla erotettuina
 Ids of the kept content (default: all of it)	Säilytetyn sisällön id:t (oletus: kaikki)
 Ids of the pages to move, instead of or beside their names	Siirrettävien sivujen tunnisteet nimien sijaan tai lisäksi
+Ids of the symbols of the pins to number (see get_plug); without them all	Numeroitavien nastojen symbolien id:t (katso get_plug); ilman niitä kaikki
 Ids of the symbols that take its settings	Niiden symbolien tunnukset (ID), jotka ottavat sen asetukset
 Ids of the terminal symbols (see get_strip), in place of or beside their designations	Riviliitinsymbolien tunnukset (katso get_strip) niiden merkintöjen sijaan tai ohella
+Ids of the terminals to number (see get_strip); without them all	Numeroitavien riviliittimien id:t (katso get_strip); ilman niitä kaikki
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Työtason valaistusvoimakkuus, jonka kentän on saavutettava, lx:nä; ilman: tilan vaatima
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Ulkoinen valaistusvoimakkuus, jonka vuoden päivänvalotuntien puolikas saavuttaa, lx:nä; 0: ei tiedossa
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Avoimen, pilvisen taivaan alla oleva valaistusvoimakkuus lx:nä, yli 0 (oletus 10000)
@@ -1277,6 +1281,7 @@ Level of all its messages: error, warning, info, off, or default for their own	K
 Level of an installation plan page: its name or number (1 = the lowest)	Asennussuunnitelmasivun kerros: sen nimi tai numero (1 = alin)
 Level of detail, 0 for the roughest	Yksityiskohtaisuustaso, 0 on karkein
 Levels at which a value may be set, separated by commas: project, function, object (default: all; library: none)	Tasot, joilla arvo voidaan asettaa, pilkuin erotettuina: project, function, object (oletus: kaikki; library: ei mikään)
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Lohkon kerrokset: designation (yhteisen nimityksen jakavat kerrokset säilyttävät yhteisen; oletus), block (yksi numero lohkolle, joten 3, 4+, 5- asetuksella letters=keep ovat 1, 1+, 1-) tai each (numero jokaiselle kerrokselle)
 Library id or customer rule set name to no longer verify against	Kirjaston tunniste tai asiakkaan sääntökokoelman nimi, jota vasten ei enää validoida
 Library id or customer rule set name to verify against	Kirjaston tunniste tai asiakkaan sääntökokoelman nimi, jota vasten validoidaan
 Library the symbol is listed under (default: User)	Kirjasto, jossa symboli luetellaan (oletus: User)
@@ -1868,11 +1873,14 @@ Number of the segment as get_shape_segments lists it, from 1	Osuuden numero kome
 Number of the suggestion	Ehdotuksen numero
 Number of the template as open_templates lists it (default: the first open one)	Mallin numero komennon open_templates mukaisesti (oletus: ensimmäinen avoin)
 Number of the view: 1 is the first one, with the section, the explosion and the hand dimensions; none: a new view	Näkymän numero: 1 on ensimmäinen näkymä leikkauksineen, räjäytyskuvineen ja käsin lisättyine mitoituksineen; none: uusi näkymä
+Number only designations with a ?, the place of a number not given yet	Numeroi vain nimitykset, joissa on ?, vielä antamattoman numeron paikka
 Number within the parent (default: the next free one)	Numero yläosion sisällä (oletus: seuraava vapaa)
 Numbering schemes of the library items and the shipped items in number order	Kirjaston nimikkeiden numerointikaaviot ja toimitetut nimikkeet numerojärjestyksessä
 Numbers the individual addresses of the KNX devices of a line in schematic order: the devices without an address, with all also those of the line; power supplies get the line	Numeroi linjan KNX-laitteiden yksilölliset osoitteet piirikaaviojärjestyksessä: osoitteettomat laitteet, ja parametrilla all myös kaikki linjan laitteet; teholähteet saavat linjan
 Numbers the pages with a start value and step; released pages keep their name	Numeroi sivut alkuarvolla ja askeleella; vapautetut sivut säilyttävät nimensä
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Numeroi pistoliittimen nastat säännön mukaan, kuten number_terminals tekee riviliitinrimalle; kytketyn vastakappaleen nastat, jotka liittyvät niihin, saavat samat nimitykset
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numeroi riman riviliittimet 1 … n riman järjestyksessä; muut kuin numeeriset nimitykset, kuten PE, säilyvät
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Numeroi riviliitinriman liittimet säännön mukaan: aloitusarvo, askel, etu- ja jälkiliite, järjestys sekä kirjainten, lohkon kerrosten ja N- ja PE-liittimien käsittely; sillat, lohkot ja riman järjestys säilyvät
 Numbers the wires by the numbering scheme of the project	Numeroi johdot projektin numerointimallin mukaan
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=arvo, OPTION!=arvo, OPTION=a|b yhdistettynä merkillä & (tyhjä: aina)
 Object class of the property the format is for, which decides what its names can mean (default: device)	Ominaisuuden kohdeluokka, jolle muotoilu on tarkoitettu; tämä määrää, mitä sen nimet voivat tarkoittaa (oletus: device)
@@ -2516,6 +2524,8 @@ Sends symbols, texts, pictures and shapes to the back of the others of their kin
 Sends the lines of the project texts without a translation into a language to a translator of a plugin and fills its answers, marked as machine-made	Lähettää kielelle kääntämättömät projektitekstien rivit laajennuksen kääntäjälle ja täyttää sen vastaukset konekäännöksiksi merkittyinä
 Separator of the levels, 1 or 2 signs; empty: the default (.)	Tasojen erotin, 1 tai 2 merkkiä; tyhjä: oletus (.)
 Separator: semicolon, comma or tab	Erotin: semicolon, comma tai tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Numeroiden järjestys: order (pistoliittimen; oletus), page (sivu sivulta, vasemmalta oikealle) tai cable (kaapelien ja niiden johdinten mukaan)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Numeroiden järjestys: order (riman; oletus), page (sivu sivulta, vasemmalta oikealle), level (ensin kaikkien lohkojen alin kerros) tai cable (ulkoisten kaapelien ja niiden johdinten mukaan)
 Sequences of commands kept in the project, each a command of its own	Projektiin tallennetut komentosarjat, jokainen oma komentonsa
 Set section_axis first	Aseta ensin section_axis
 Sets PLC card hardware; preserves channel addresses unless address parameters or readdress are supplied	Asettaa PLC-kortin laitteiston; säilyttää kanavaosoitteet, ellei osoiteparametreja tai readdress-valintaa anneta
@@ -2686,6 +2696,7 @@ Smallest web at cutouts	Pienin kannas aukkojen kohdalla
 Smallest web between holes	Pienin kannas reikien välissä
 Smallest web from a hole to the edges and between holes as a multiple of the thickness (at least 1 mm)	Pienin kannas reiästä reunoihin ja reikien välillä paksuuden monikertana (vähintään 1 mm)
 Socket outlets, switches, lights and heating elements in the rooms and in the schematic, the final circuits of the schematic with their cable lengths and voltage drops	Pistorasiat, kytkimet, valaisimet ja lämmityselementit huoneissa ja piirikaaviossa sekä piirikaavion ryhmäjohdot kaapelipituuksineen ja jännitehäviöineen
+Sort by the new designations; without it everything keeps its place	Lajittele uusien nimitysten mukaan; ilman tätä kaikki pysyy paikallaan
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Lajittelee sivut tunnuksensa mukaan osioiden sisällä: sivupuun tasojen mukaan (ilman niitä kaikkien aspektien mukaan), sivuaspektin koodien määrittelyjärjestyksen mukaan, sitten sivunumeron mukaan
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Liitännän lähde: placement (ensin sijoitettu pää) tai tag_order (pää, jonka laitetunnus tulee ensin)
 Spacing of the row in mm, in steps of 4 mm; without it the width of the symbol in steps of 8 mm	Rivin väli mm:nä 4 mm:n askelin; ilman sitä symbolin leveys 8 mm:n askelin
@@ -2775,6 +2786,7 @@ Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhj
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Niiden laitteiden tunnukset, jotka liikuttavat sitä eteenpäin ollessaan päällä tai toiminnassa, välilyönneillä erotettuina; taaksepäin pyörivä moottori liikuttaa sitä takaisin
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Käytä vapaat numerot aloitusarvosta alkaen (oletus); false: jatka numeroimatta jäävien suurimman numeron jälkeen
 Take the blind away	Poista kaihdin
 Take the cut lengths over as cable lengths	Ota katkaisupituudet käyttöön kaapelien pituuksina
 Take the light distribution away	Poista valonjako
@@ -2815,6 +2827,10 @@ Terminal designations in strip order, separated by commas	Riviliittimien nimityk
 Terminal designations separated by commas, or the keys of terminals on a level set on their symbols (3@2)	Riviliitinmerkinnät pilkuilla erotettuina tai niiden symboleihin asetetulla tasolla olevien riviliittimien avaimet (3@2)
 Terminal diagram: only the devices wired directly to each terminal, with cable and core (the default); false: every device of its potential	Riviliitinkaavio: vain suoraan kuhunkin riviliittimeen johdotetut laitteet kaapeleineen ja johtimineen (oletus); false: kaikki sen potentiaalin laitteet
 Terminal order, levels, jumpers, spare terminals and accessories	Riviliittimien järjestys, kerrokset, sillat, varariviliittimet ja tarvikkeet
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Nollajohtimen riviliittimet tai nastat: number (oletus), count (ne säilyvät, ja kutakin kohti jätetään yksi numero väliin) tai skip (ne säilyvät eivätkä vie numeroa)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Suojajohtimen riviliittimet tai nastat: number (oletus), count tai skip, kuten n
+Text after the number	Teksti numeron jälkeen
+Text before the number	Teksti ennen numeroa
 Text box size: project (with the margin of the project) or fitted	Tekstilaatikon koko: project (projektin reunuksella) tai fitted
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Tekstikenttä komennon list_text_fields nimeämänä: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable tai cable_definition
 Text field as list_text_fields names it; without it the places of the tag, label and cross reference of the symbol	Tekstikenttä sellaisena kuin list_text_fields sen nimeää; ilman sitä symbolin tunnuksen, nimikkeen ja ristiviittauksen paikat

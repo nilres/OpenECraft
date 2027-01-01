@@ -579,6 +579,7 @@ Number of cables	Кількість кабелів
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
+Numbers the slots of the cards of a rack in the order of its table	Нумерує слоти плат стійки в порядку її таблиці
 OK	OK
 Object	Об’єкт
 Off	Вимк.

@@ -61,6 +61,7 @@
 3D view in new window	3D-weergave in nieuw venster
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = nog niet in het schema
+A ? is the place of a number not given yet	Een ? staat op de plaats van een nog niet toegekend nummer
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Een DXF- of DWG-tekening als grafiek op de geopende pagina, op de gekozen schaal
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Een DXF of DWG van een ander vakgebied onder de tekening: gekoppeld aan het bestand, bewaard als ingesloten kopie, geplaatst op basis van de oorsprong
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Een WASM-plugin werkt zonder toegang tot bestanden en het netwerk. De plugin wordt geladen uit een ZIP-bestand met plugin.json en de module en blijft bewaard voor de volgende sessies.
@@ -229,6 +230,7 @@ All own title blocks as library file	Alle eigen titelblokken als bibliotheekbest
 All pages	Alle pagina's
 All pages in the simulated state (PDF)	Alle pagina's in de gesimuleerde toestand (PDF)
 All report pages	Alle rapportpagina's
+All rows are numbered; mark rows to number only these.	Alle rijen worden genummerd; markeer rijen om alleen deze te nummeren.
 All the way down	Helemaal omlaag
 All user symbols as library file	Alle gebruikerssymbolen als bibliotheekbestand
 All wires of this potential are highlighted.	Alle draden van deze potentiaal zijn gemarkeerd.
@@ -304,6 +306,7 @@ Assembly {}	Samenstel {}
 Assembly: {}	Samenstel: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Verbindingen toewijzen: selecteer in het schema de draden tussen twee apparaten › Aan kabelboom toewijzen.
 Assign crossed wires	Gekruiste draden toewijzen
+Assign numbers	Nummers toekennen
 Assign page	Pagina toewijzen
 Assign selection	Selectie toewijzen
 Assign to cable	Aan kabel toewijzen
@@ -835,6 +838,7 @@ Descriptions	Beschrijvingen
 Deselect	Selectie opheffen
 Designation side	Zijde van de benaming
 Designations separated by blanks; empty: those of the symbol	Aanduidingen gescheiden door spaties; leeg: die van het symbool
+Designations with letters	Benamingen met letters
 Destination: each end shows the connection point at the other end	Bestemming: elk uiteinde toont het aansluitpunt aan het andere uiteinde
 Device box with corners	Apparaatbox met hoeken
 Device description (GSDML, ESI)	Apparaatbeschrijving (GSDML, ESI)
@@ -1133,6 +1137,7 @@ File {}	Bestand {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
 Fill and stroke	Vulling en streek
+Fill gaps	Gaten opvullen
 Fill:	Vulling:
 Filled	Gevuld
 Filled arrow	Gevulde pijl
@@ -1582,6 +1587,7 @@ Level on top	Verdieping erbovenop
 Level {} added to building {}; new rooms go onto it	Verdieping {} toegevoegd aan gebouw {}; nieuwe ruimten komen erop
 Level {} of building {}	Verdieping {} van gebouw {}
 Levels	Verdiepingen
+Levels of a block	Etages van een blok
 Library	Bibliotheek
 Library files changed by another program were applied ({}): {}	Door een ander programma gewijzigde bibliotheekbestanden zijn toegepast ({}): {}
 Light grey	Lichtgrijs
@@ -1675,6 +1681,8 @@ Mark as not mountable; describe the problem in the note	Markeren als niet montee
 Mark as not wirable; describe the problem in the note	Markeren als niet bedraadbaar; beschrijf het probleem in de notitie
 Mark as open	Markeren als open
 Mark as wired	Markeren als bedraad
+Mark the row; with Shift all rows from the one marked last	De rij markeren; met Shift alle rijen vanaf de laatst gemarkeerde
+Marked rows: {}	Gemarkeerde rijen: {}
 Marker material	Markeringsmateriaal
 Marking…	Markering…
 Marks of items that no longer exist	Markeringen van elementen die niet meer bestaan
@@ -1798,6 +1806,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (kenletters), n (teller), page, column en row (waar de hoofdfunctie staat), verbonden met &
 Navigators	Navigators
 Nested in {}	Genest in {}
+Neutral conductor (N)	Neutrale geleider (N)
 Neutral exchange file…	Neutraal uitwisselingsbestand…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nooit meegeteld: bevestigingsmateriaal, afstandhouders van rails, stroomrailhouders, slangen en buizen
 New barrier	Nieuwe afscherming
@@ -1892,6 +1901,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Nog geen kab
 No change requests yet.	Nog geen wijzigingsverzoeken.
 No changes since revision {}.	Geen wijzigingen sinds revisie {}.
 No data of other systems imported yet.	Nog geen gegevens van andere systemen geïmporteerd.
+No designation changes.	Geen benaming verandert.
 No device has its main function in the box.	Geen apparaat heeft zijn hoofdfunctie in het kader.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nog geen apparaat heeft montagegegevens: wijs de apparaten artikelen met afmetingen toe (Eigenschappen › Artikelen).
 No differences to {}.	Geen verschillen met {}.
@@ -1997,13 +2007,16 @@ Nothing to send: the target has every library item of the project as it is.	Niet
 Nothing to show	Niets weer te geven
 Nothing to show.	Niets om weer te geven.
 Nothing to show: the other sections are hidden.	Niets om te tonen: de andere secties zijn verborgen.
+Number by rule…	Nummeren volgens regel…
 Number contacts automatically (13/14, 21/22 …)	Contacten automatisch nummeren (13/14, 21/22 …)
 Number cores	Aders nummeren
 Number devices	Apparaten nummeren
 Number of points	Aantal punten
 Number of recently used entries	Aantal recent gebruikte items
 Number of rungs	Aantal rungen
+Number pins	Pennen nummeren
 Number prefix	Nummervoorvoegsel
+Number terminals	Klemmen nummeren
 Number wires	Draden nummeren
 Number within the section if the target is in the same section	Nummer binnen de sectie als het doel in dezelfde sectie ligt
 Numbering	Nummering
@@ -2036,6 +2049,7 @@ One level up	Eén niveau omhoog
 One row per label	Eén rij per label
 Only a join has separators	Alleen een join heeft scheidingstekens
 Only a project folder (.oecproj) has a project ID	Alleen een projectmap (.oecproj) heeft een project-ID
+Only designations with ?	Alleen benamingen met ?
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
 Only in the project	Alleen in het project
@@ -2133,6 +2147,7 @@ Origin y	Oorsprong y
 Origin z	Oorsprong z
 Other service (OpenAI compatible)	Andere dienst (OpenAI-compatibel)
 Other values ({})	Overige waarden ({})
+Otherwise everything keeps its place	Anders behoudt alles zijn plaats
 Otherwise from the plant layout, or next to the other line-ups	Anders uit de installatielay-out, of naast de andere kastrijen
 Out since {} (pages locked)	Afgesplitst sinds {} (pagina's vergrendeld)
 Outer diameter (e.g. 8 mm) or DN	Buitendiameter (bijv. 8 mm) of DN
@@ -2403,6 +2418,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Eigenschapsgroepen
 Property placement	Plaatsing van eigenschappen
 Property removed with {} values	Eigenschap met {} waarden verwijderd
+Protective conductor (PE)	Beschermingsgeleider (PE)
 Publish	Publiceren
 Put a room here	Ruimte hier plaatsen
 Put in	Plaatsen
@@ -2817,6 +2833,7 @@ Send backward	Naar achteren
 Send back…	Terugzenden…
 Send to back	Naar achtergrond
 Separator	Afscheider
+Sequence	Volgorde
 Server URL	Server-URL
 Server address and sign-in	Serveradres en aanmelding
 Server project properties	Eigenschappen van het serverproject
@@ -2966,6 +2983,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Sortering
 Sort by designation	Sorteren op benaming
 Sort by number	Op nummer sorteren
+Sort by the new designations	Sorteren op de nieuwe benamingen
 Sort order	Sorteervolgorde
 Sort pages by designation	Pagina's sorteren op aanduiding
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorteert de pagina's binnen hun secties op hun aanduiding: de niveaus van de paginaboom en de volgorde van de documentsoorten (structuurbeheer)
@@ -3002,6 +3020,8 @@ Start byte	Startbyte
 Start of a move: Keep connections the other way round	Begin van een verplaatsing: Verbindingen behouden omgekeerd
 Start of the arc	Begin van de boog
 Start point	Beginpunt
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Startwaarde, stapgrootte, voorvoegsel, volgorde en wat er met letters, N en PE gebeurt; de pennen van een gekoppeld tegenstuk volgen
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Startwaarde, stapgrootte, voorvoegsel, volgorde en wat er met letters, etages, N en PE gebeurt
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Start de simulatie van het project in rust, nogmaals beëindigt deze; zolang de simulatie loopt, kunnen de pagina's niet worden bewerkt
 Stations and racks	Stations en racks
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stations voor CPU's en buskoppelaars, bussystemen, slots, startadressen, adressen van de punten, IP-adressen en een lijntopologie
@@ -3043,6 +3063,7 @@ Subproject {} inserted: {} pages replaced by {}	Deelproject {} ingevoegd: {} pag
 Subprojects	Deelprojecten
 Subsystem {}	Subsysteem {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Bijvoorbeeld =A1+CAB1 of =A*, met de niveaus eronder. Artikelen, vertalingen, eigenschapsindelingen en paginacodes hebben geen plaats in de structuur en blijven dan staan.
+Suffix	Achtervoegsel
 Suggested texts	Voorgestelde teksten
 Sum of the prices	Som van de prijzen
 Sums the column in a row below the last row of the report	Telt de kolom op in een rij onder de laatste rij van het rapport
@@ -3087,6 +3108,7 @@ Table import failed: {}	Tabel importeren mislukt: {}
 Tablet mode	Tabletmodus
 Tag field	Aanduidingsveld
 Tag placed by hand	Aanduiding handmatig geplaatst
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Vrije nummers vanaf de startwaarde gebruiken; anders doorgaan na het hoogste nummer van wat niet wordt genummerd
 Take multi-line from the open page	Meerpolig overnemen van de open pagina
 Take off all plastic covers	Alle kunststof afdekkingen afnemen
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	De kunststof afdekkingen van alle velden van de veldrasters van elke kast eraf halen: de frames, de rails en de bedrading erachter zijn te zien; opnieuw om ze allemaal terug te plaatsen
@@ -3753,6 +3775,7 @@ all, or e.g. K, Q	alle, of bijv. K, Q
 along z	langs z
 always	altijd
 always last	altijd als laatste
+and {} more	en nog {}
 any	willekeurig
 both ends	beide einden
 built-in	ingebouwd
