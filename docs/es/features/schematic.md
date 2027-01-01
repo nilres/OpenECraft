@@ -612,7 +612,7 @@ el anterior en una línea, o todos desde el primero, línea sobre línea, hasta 
 medido y sus *Extremos de línea* (flecha, trazo oblicuo, punto o ninguno). Línea de comandos / MCP: `list_dimensions`,
 `add_dimension` y `update_dimension`; `add_dimension` con más de dos puntos dibuja una cadena, `continued` en una línea
 o como `baseline` desde el primer punto. *Ajustes › Más ajustes del proyecto › Cotas nuevas* fija los extremos de línea, los decimales y
-la distancia entre las líneas de una acotación desde una referencia para las cotas dibujadas después
+la distancia entre las líneas de una acotación con línea base para las cotas dibujadas después
 (`set_setting`: `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`); como los demás
 ajustes, pueden venir de la empresa o del usuario.
 

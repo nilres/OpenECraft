@@ -619,7 +619,7 @@ mesuré depuis le précédent sur une ligne, ou tous depuis le premier, ligne au
 autour de la valeur mesurée et ses *Extrémités de ligne* (flèche, trait oblique, point ou aucune). Ligne de commande /
 MCP : `list_dimensions`, `add_dimension` et `update_dimension` ; `add_dimension` avec plus de deux points dessine une
 chaîne, `continued` sur une ligne ou en `baseline` depuis le premier point. *Paramètres › Autres paramètres du projet › Nouvelles cotations* fixe les extrémités de ligne, les
-décimales et la distance entre les lignes d'une cotation depuis une référence pour les cotations dessinées ensuite
+décimales et la distance entre les lignes d'une cotation à ligne de base pour les cotations dessinées ensuite
 (`set_setting` : `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`) ; comme les
 autres réglages, ils peuvent venir de l'entreprise ou de l'utilisateur.
 

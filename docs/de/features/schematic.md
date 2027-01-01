@@ -620,7 +620,7 @@ in einer Linie gemessen oder alle vom ersten aus, Linie über Linie, bis Esc. Di
 Bemaßung ein *Präfix* und ein *Suffix* um den gemessenen Wert und ihre *Linienenden* (Pfeil, Schrägstrich, Punkt oder
 keine). Befehlszeile / MCP: `list_dimensions`, `add_dimension` und `update_dimension`; `add_dimension` mit mehr als
 zwei Punkten zeichnet eine Kette, `continued` in einer Linie oder als `baseline` vom ersten Punkt aus. *Einstellungen › Weitere Projekteinstellungen › Neue Bemaßungen* legt die Linienenden, die
-Nachkommastellen und den Abstand der Linien einer Bezugsbemaßung für die ab dann gezeichneten Bemaßungen fest
+Nachkommastellen und den Abstand der Linien einer Bemaßung ab Grundlinie für die ab dann gezeichneten Bemaßungen fest
 (`set_setting`: `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`); wie andere
 Einstellungen können sie von der Firma oder vom Benutzer kommen.
 
