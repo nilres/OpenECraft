@@ -25,7 +25,7 @@ pub fn thread_pitch(thread: &str) -> f32 {
 
 /// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`.
 pub fn file_name(plan: &Plan, m: &Machine) -> String {
-    format!("{}_{}.{}", super::file_stem(&plan.enclosure), plan.sheet, m.dialect.extension())
+    format!("{}_{}.{}", plan.stem, plan.sheet, m.dialect.extension())
 }
 
 /// The program of a plan for its machine.
@@ -122,7 +122,9 @@ fn iso(plan: &Plan, m: &Machine) -> String {
 
 fn heidenhain(plan: &Plan, m: &Machine) -> String {
     let mut lines: Vec<String> = Vec::new();
-    let pgm = super::file_stem(&format!("{}_{}", plan.enclosure, plan.sheet)).to_uppercase();
+    // The name of the enclosure as it is where it is not changed: released programs are compared.
+    let of = if plan.stem == super::file_stem(&plan.enclosure) { &plan.enclosure } else { &plan.stem };
+    let pgm = super::file_stem(&format!("{of}_{}", plan.sheet)).to_uppercase();
     lines.push(format!("BEGIN PGM {pgm} MM"));
     lines.push(format!("BLK FORM 0.1 Z X+0 Y+0 Z-{}", num(plan.thickness)));
     lines.push(format!("BLK FORM 0.2 X+{} Y+{} Z+0", num(plan.width), num(plan.height)));
