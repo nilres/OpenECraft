@@ -501,7 +501,7 @@ async fn a_refused_lock_names_every_holder_with_the_profile_of_the_account() {
 
     // A save is told with its user: that is what a client names when it refuses an undo (`OthersSaves::who`).
     let mut project = opened[0].snapshot.project.clone();
-    project.pages[1].title = "Changed by Ben".into();
+    project.pages[1].description = "Changed by Ben".into();
     let save = SaveRequest { session: opened[0].session.clone(), project, base_revision: opened[0].snapshot.revision, ..Default::default() };
     let (s, text) = with(&app, "PUT", path, &tokens[1], &save).await;
     assert!(s.is_success(), "{text}");
