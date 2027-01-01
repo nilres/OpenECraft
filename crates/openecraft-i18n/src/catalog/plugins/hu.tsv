@@ -590,6 +590,7 @@ Ids of the symbols of the pins to number (see get_plug); without them all	A szá
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Az egyesítendő sorkapcsok azonosítói (lásd get_strip); egy blokk az összes szintjével együtt kerül be
 Ids of the terminals to move (see get_strip)	Az áthelyezendő sorkapcsok azonosítói (lásd get_strip)
 Ids of the terminals (see get_strip)	A kapcsok azonosítói (lásd: get_strip)
+Ids of the terminals to move (see get_strip)	Az áthelyezendő sorkapcsok azonosítói (lásd get_strip)
 Ids of the terminals to number (see get_strip); without them all	A számozandó sorkapcsok azonosítói (lásd get_strip); nélkülük mind
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér, lx-ben; 0: nem ismert
