@@ -96,7 +96,7 @@ fn the_numbers_begin_again_per_manufacturer_and_one_given_twice_there_is_told() 
     let (a, b) = (two.lines[0].part.clone(), two.lines[1].part.clone());
     prj.bill_numbers.numbers.insert(b.clone(), 1);
     assert!(matches!(&told(&prj)[..], [one] if one.contains(&a) && one.contains(&b)), "{:?}", told(&prj));
-    assert_eq!(same_number(&prj, &a), [b.clone()]);
+    assert_eq!(same_number(&prj, &a), [b.as_str()]);
     let line = lines(&prj).into_iter().find(|l| l.part == b).unwrap();
     assert_eq!(line.same_position, [a]);
 }
