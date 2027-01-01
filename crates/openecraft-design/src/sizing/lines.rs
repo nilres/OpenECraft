@@ -25,7 +25,7 @@ type Shares<'a> = BTreeMap<&'a str, (f32, f32)>;
 /// What a cable adds to the lines over it.
 pub(super) struct Leg<'a> {
     /// Its place in the list of the cables.
-    pub cable: usize,
+    pub place: usize,
     pub tag: &'a str,
     entered: HashSet<(PinRef, PinRef)>,
     crossed: HashSet<(PinRef, PinRef)>,
@@ -39,7 +39,7 @@ pub(super) struct Leg<'a> {
 impl<'a> Leg<'a> {
     /// The cable `tag` with the connections `on` and the loads `found` behind it, or those behind its protective devices
     /// too; `part`: the voltage drop (%) of a current of a load. None where it is not known which side feeds it.
-    pub fn of(prj: &Project, search: &Search<'a>, (cable, tag): (usize, &'a str), on: &[&'a Connection], found: &Found<'a>, part: &dyn Fn(&Draw<'a>, f32) -> f32) -> Option<Leg<'a>> {
+    pub fn of(prj: &Project, search: &Search<'a>, (place, tag): (usize, &'a str), on: &[&'a Connection], found: &Found<'a>, part: &dyn Fn(&Draw<'a>, f32) -> f32) -> Option<Leg<'a>> {
         let behind = found.open.iter().any(|o| o.0 == Open::Behind).then(|| search.behind_devices(tag, on));
         let (past, found) = (behind.is_some(), behind.as_ref().unwrap_or(found));
         // Behind protective devices on three phases the loads are taken to be spread over them.
@@ -51,7 +51,7 @@ impl<'a> Leg<'a> {
             let draws = found.draws.iter().filter(|d| bound || !d.bound).cloned().collect();
             shares(prj, &Found { draws, ahead: found.ahead.clone(), ..Default::default() }, past, evenly, part)
         };
-        Some(Leg { cable, tag, entered: found.entered.clone(), crossed: found.crossed.clone(), known: shares(false), most: shares(true), past })
+        Some(Leg { place, tag, entered: found.entered.clone(), crossed: found.crossed.clone(), known: shares(false), most: shares(true), past })
     }
 }
 
@@ -150,12 +150,12 @@ pub(super) fn tell(legs: Vec<Leg>, limit: f32, out: &mut [CableDrop]) {
     for (leg, line) in lines.highest(false) {
         let leg = &lines.legs[leg];
         if leg.past || !line.before.is_empty() {
-            out[leg.cable].line = Some(line);
+            out[leg.place].line = Some(line);
         }
     }
     // What the loads draw at most is enough to pass, not to fail.
     for (leg, line) in lines.highest(true) {
-        let d = &mut out[lines.legs[leg].cable];
+        let d = &mut out[lines.legs[leg].place];
         let told = d.unstated.is_some() || d.source.is_some() || d.line.as_ref().is_some_and(|l| l.percent > limit);
         if line.percent > limit && !line.before.is_empty() && !told {
             d.line_at_most = Some((line, limit));
