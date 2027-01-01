@@ -109,6 +109,8 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Findings of a strip**: the terminal strip window lists what the project check found about the terminals of the strip, jumpers and levels that do not fit among them; a click leads to the terminal. While the findings are of an earlier state the window says so, and *Check this strip* brings those of this strip up to date. On the command line and MCP: `check` with `device` and the tag of the strip.
+
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the
 connections are numbered, the wires on both sides of a terminal get one number, that of the
