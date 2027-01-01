@@ -2405,6 +2405,8 @@ The missing history of {} library items was added to the master library	Недо
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The node {} does not lie between two segments	Узел {} не лежит между двумя сегментами
+The node {} has connectors: its segments end there	У узла {} есть соединители: его сегменты там заканчиваются
 The number of the simulation step is too large: {}	Слишком большое число в шаге симуляции: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
@@ -2470,6 +2472,7 @@ The revision is not in review	Ревизия не находится на рец
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранного стиля ревизий больше нет ни в одном стандарте проекта, и он не действует: выберите другой или восстановите его файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
 The scale must be greater than 0	Масштаб должен быть больше 0
+The segment {} has no length to split there	У сегмента {} там нет длины для разделения
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The sides of the outline cross or touch each other	Стороны контура пересекаются или касаются друг друга
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляция остановилась на {} с в шаге {}: схеме и программе ПЛК нужно слишком много вычислений. Задайте меньшее ожидание или более длинный цикл ПЛК

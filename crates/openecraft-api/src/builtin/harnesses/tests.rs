@@ -496,3 +496,28 @@ fn a_harness_laid_out_in_its_cabinet_gives_the_routes_and_lengths_of_its_wires()
     }
     assert_eq!(lengths(&prj), drawn);
 }
+
+#[test]
+fn a_segment_is_split_and_joined_by_the_commands() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "store_harness_topology", json!({ "harness": "-WH1" }), true, &[]);
+    let stored = prj.harnesses[0].clone();
+    let name = stored.segments[0].name.clone();
+    let split = step(&p, &prj, "split_harness_segment", json!({ "harness": "-WH1", "segment": name, "location": 0.25 }), true, &[]);
+    let h = &split.harnesses[0];
+    assert_eq!((h.nodes.len(), h.segments.len()), (stored.nodes.len() + 1, stored.segments.len() + 1));
+    let node = h.nodes.last().unwrap().name.clone();
+    let joined = step(&p, &split, "join_harness_segments", json!({ "harness": "-WH1", "node": node }), true, &[]);
+    assert_eq!((&joined.harnesses[0].nodes, joined.harnesses[0].segments.len()), (&stored.nodes, stored.segments.len()));
+    // The wires take the same way over both parts.
+    let mut s = demo_session();
+    run(&mut s, "store_harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    let t = run(&mut s, "split_harness_segment", json!({ "harness": "-WH1", "segment": name })).unwrap();
+    let new = t["segment"].as_str().unwrap().to_string();
+    let through = |t: &Value, name: &str| t["routes"].as_array().unwrap().iter().filter(|r| r["segments"].as_array().is_some_and(|s| s.iter().any(|x| x == name))).count();
+    assert!(through(&t, &name) > 0);
+    assert_eq!(through(&t, &name), through(&t, &new));
+    assert!(run(&mut s, "split_harness_segment", json!({ "harness": "-WH1", "segment": "S99" })).unwrap_err().contains("No segment"));
+    assert!(run(&mut s, "split_harness_segment", json!({ "harness": "-WH1", "segment": name, "location": 2 })).is_err());
+}

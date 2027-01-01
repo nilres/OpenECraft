@@ -2412,6 +2412,8 @@ The missing history of {} library items was added to the master library	La crono
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
 The next free id is already in use	Il prossimo ID libero è già in uso
+The node {} does not lie between two segments	Il nodo {} non si trova tra due segmenti
+The node {} has connectors: its segments end there	Il nodo {} ha connettori: i suoi segmenti terminano lì
 The number of the simulation step is too large: {}	Il numero del passo di simulazione è troppo grande: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo schema di numerazione scelto per l'indice di revisione non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
@@ -2477,6 +2479,7 @@ The revision is not in review	La revisione non è in riesame
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo stile di revisione scelto non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Il locale dell'affiancamento con le sue pompe: motori delle pompe alimentati tramite pressacavi nei tetti degli armadi, una pompa e un serbatoio a pavimento, valvole a sfera e un manometro a parete e le tubazioni DN25 del circuito dell'acqua instradate in 3D lungo un percorso tubazioni a parete.
 The scale must be greater than 0	La scala deve essere maggiore di 0
+The segment {} has no length to split there	Il segmento {} non ha lunghezza da dividere in quel punto
 The separator of join stays its first argument	Il separatore di join resta il suo primo argomento
 The sides of the outline cross or touch each other	I lati del contorno si incrociano o si toccano
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	La simulazione si è fermata a {} s nel passo {}: il circuito e il programma del PLC hanno troppo da calcolare. Attendere meno tempo o dare al PLC un ciclo più lungo

@@ -2283,6 +2283,8 @@ The middle of the item would not be on its support	元件的中心将不在其�
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
 The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
 The next free id is already in use	下一个空闲 ID 已被占用
+The node {} does not lie between two segments	节点{}不在两个分段之间
+The node {} has connectors: its segments end there	节点{}有连接器：其分段在此结束
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
@@ -2344,6 +2346,7 @@ The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
+The segment {} has no length to split there	分段{}在该处没有可拆分的长度
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期

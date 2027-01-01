@@ -2424,6 +2424,8 @@ The missing history of {} library items was added to the master library	Brakują
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
+The node {} does not lie between two segments	Węzeł {} nie leży między dwoma odcinkami
+The node {} has connectors: its segments end there	Węzeł {} ma złącza: jego odcinki tam się kończą
 The number of the simulation step is too large: {}	Liczba w kroku symulacji jest za duża: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schematu numeracji wybranego dla indeksu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schemat numeracji rodzaju {} pochodzi z normy {}, niżej na liście niż {}
@@ -2489,6 +2491,7 @@ The revision is not in review	Rewizja nie jest w przeglądzie
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Wybranego stylu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
 The scale must be greater than 0	Skala musi być większa od 0
+The segment {} has no length to split there	Odcinek {} nie ma tam długości do podziału
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC

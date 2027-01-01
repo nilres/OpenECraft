@@ -31,6 +31,13 @@ Befestigungselementen darauf. Ein Klick auf ein Segment zeigt seine Länge, sein
 Durchmesser, was darauf sitzt und seine Leitungen; eine gewählte Leitung markiert die
 Segmente, durch die sie läuft. *Anzeigen › Kabelbäume ausblenden* lässt die Bündel weg.
 
+Das gewählte Segment zeigt Griffe: ein Knoten oder ein Punkt seiner Kurve wird gezogen,
+auch auf die Montagepunkte einer Platte oder eines Objekts; ein Knoten auf einem Gerät
+geht mit dem Gerät. Das Kontextmenü teilt das Segment am Zeiger, verbindet zwei an einem
+Knoten, zeichnet ein neues von einem Knoten aus, fügt eine Befestigung oder einen Schutz
+hinzu, schließt oder löscht das Segment und führt eine Leitung hindurch oder hält sie
+fern (eine Verlegungsregel).
+
 ## KBL
 
 VDA 4964, Schema KBL 2.4 SR-1, in den Tests gegen das Schema geprüft: ein Container je

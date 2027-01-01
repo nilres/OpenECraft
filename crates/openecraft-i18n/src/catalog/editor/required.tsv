@@ -245,7 +245,9 @@ Actuators on the door	Bedienteile in der Tür	Organes de commande sur la porte	A
 Add I/O point texts	Texte eines E/A-Punkts hinzufügen	Ajouter les textes d'un point d'E/S	Añadir los textos de un punto de E/S
 Add New	Neu hinzufügen	Ajouter	Añadir nuevo
 Add a command	Befehl hinzufügen	Ajouter une commande	Añadir un comando
+Add a fixing here	Befestigung hier hinzufügen	Ajouter une fixation ici	Añadir una fijación aquí
 Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
+Add a protection	Schutz hinzufügen	Ajouter une protection	Añadir una protección
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a standard	Norm hinzufügen	Ajouter une norme	Añadir una norma
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
@@ -1289,6 +1291,7 @@ Delete the line type; its shapes and layers keep the look older versions draw	Li
 Delete the plug from the whole project: its symbols on all pages, its places in the panel layout and its parts	Stecker aus dem ganzen Projekt löschen: seine Symbole auf allen Seiten, seine Plätze im Schaltschrankaufbau und seine Artikel	Supprimer le connecteur de tout le projet : ses symboles sur toutes les pages, ses emplacements dans l'implantation d'armoire et ses articles	Eliminar el conector de todo el proyecto: sus símbolos en todas las páginas, sus posiciones en el diseño del armario y sus artículos
 Delete the property and all its values	Eigenschaft mit allen Werten löschen	Supprimer la propriété et toutes ses valeurs	Eliminar la propiedad y todos sus valores
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Die freigegebene Revision {} löschen? Die Seiten, die sie aufbewahrt hat, gehen verloren; das Projekt geht auf die Revision davor zurück.	Supprimer la révision libérée {} ? Les pages qu'elle conservait sont perdues ; le projet revient à la révision précédente.	¿Eliminar la revisión liberada {}? Las páginas que guardaba se pierden; el proyecto vuelve a la revisión anterior.
+Delete the segment	Abschnitt löschen	Supprimer le tronçon	Eliminar el tramo
 Delete the symbol {}?	Das Symbol {} löschen?	Supprimer le symbole {} ?	¿Eliminar el símbolo {}?
 Delete the workspace {}?	Arbeitsbereich {} löschen?	Supprimer l'espace de travail {} ?	¿Eliminar el espacio de trabajo {}?
 Delete the {} checked parts?	Die {} angehakten Artikel löschen?	Supprimer les {} articles cochés ?	¿Eliminar los {} artículos marcados?
@@ -1807,6 +1810,7 @@ Fitting the terminal ({} mm)	Passend zur Klemme ({} mm)	Adapté à la borne ({} 
 Fix all {} of this kind	Alle {} dieser Art beheben	Corriger les {} de ce type	Corregir los {} de este tipo
 Fixed page output from another project	Feste Seite aus einem anderen Projekt	Page figée issue d'un autre projet	Página fija de otro proyecto
 Fixing	Befestigung	Fixation	Fijación
+Fixing {} added	Befestigung {} hinzugefügt	Fixation {} ajoutée	Fijación {} añadida
 Float	Abdocken	Détacher	Desacoplar
 Floor	Boden	Fond	Suelo
 Floor above ground	Boden über Gelände	Sol au-dessus du terrain	Suelo sobre el terreno
@@ -2276,6 +2280,7 @@ Its rule decides again	Ihre Regel entscheidet wieder	Sa règle décide de nouvea
 Its wires take their values from the potential or the project default again	Ihre Verbindungen übernehmen ihre Werte wieder vom Potenzial oder der Projektvorgabe	Ses fils reprennent leurs valeurs du potentiel ou de la valeur par défaut du projet	Sus cables vuelven a tomar sus valores del potencial o del valor por defecto del proyecto
 Join	Beitreten	Rejoindre	Unirse
 Join collinear wires	Fluchtende Verbindungen zusammenfassen	Fusionner les fils alignés	Unir cables alineados
+Join the segments here	Abschnitte hier verbinden	Joindre les tronçons ici	Unir los tramos aquí
 Joins	Verbindet	Relie	Une
 Joins wire pieces in a line where nothing else connects (current page)	Fasst Verbindungsstücke in einer Linie zusammen, an denen nichts anderes anschließt (aktuelle Seite)	Fusionne les segments de fil alignés où rien d'autre n'est connecté (page actuelle)	Une los tramos de cable alineados donde no se conecta nada más (página actual)
 Journal not written	Journal nicht geschrieben	Journal non écrit	Diario no escrito
@@ -2288,6 +2293,7 @@ KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections 
 KBL (XML)…	KBL (XML)…	KBL (XML)…	KBL (XML)…
 KBL usage	KBL-Verwendung	Usage KBL	Uso KBL
 Keep	Behalten	Conserver	Conservar
+Keep a wire out of it	Leitung fernhalten	Écarter un fil de ce tronçon	Mantener un hilo fuera de él
 Keep connections	Verbindungen halten	Conserver les connexions	Mantener conexiones
 Keep its pages	Ihre Seiten behalten	Garder ses pages	Conservar sus páginas
 Keep me signed in	Angemeldet bleiben	Rester connecté	Mantener la sesión iniciada
@@ -2369,6 +2375,7 @@ Layout checks	Aufbauprüfungen	Contrôles d'implantation	Comprobaciones de dispo
 Layout properties	Layout-Eigenschaften	Propriétés de l'implantation	Propiedades del montaje
 Layout space	Layoutbereich	Espace de montage	Espacio de montaje
 Layout spaces	Layoutbereiche	Espaces de montage	Espacios de montaje
+Lead a wire through it	Leitung hindurchführen	Faire passer un fil par ce tronçon	Pasar un hilo por él
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Die Verbindung durch einen Punkt hier führen: ziehen, um sie neu zu verlegen, mit ihrem Biegeradius und frei von allem	Faire passer le tracé par un point ici : faites-le glisser pour reposer le fil, le câble ou le tube, en gardant son rayon de courbure et libre de tout	Llevar el recorrido por un punto aquí: arrástrelo para volver a tender el hilo, cable o tubo, manteniendo su radio de curvatura y libre de todo
 Lead through	Führen durch	Faire passer par	Llevar por
 Leader line	Hinweislinie	Ligne de repère	Línea de referencia
@@ -2789,6 +2796,7 @@ New schematic page	Neue Schaltplanseite	Nouvelle page de schéma	Nueva página d
 New scheme	Neues Schema	Nouveau schéma	Nuevo esquema
 New scheme…	Neues Schema…	Nouveau schéma…	Nuevo esquema…
 New section	Neuer Abschnitt	Nouvelle section	Nueva sección
+New segment to	Neuer Abschnitt nach	Nouveau tronçon vers	Nuevo tramo hasta
 New shaft	Neuer Schacht	Nouvelle gaine	Nuevo patinillo
 New stair	Neue Treppe	Nouvel escalier	Nueva escalera
 New standard, e.g. acme	Neue Norm, z. B. acme	Nouvelle norme, p. ex. acme	Norma nueva, p. ej. acme
@@ -2954,6 +2962,7 @@ No value	Kein Wert	Aucune valeur	Sin valor
 No voltage: no source reaches this wire	Keine Spannung: Keine Quelle erreicht diesen Draht	Pas de tension : aucune source n'atteint ce fil	Sin tensión: ninguna fuente llega a este cable
 Nobody	Niemand	Personne	Nadie
 Node	Knoten	Nœud	Nodo
+Node {} and segment {} added	Knoten {} und Abschnitt {} hinzugefügt	Nœud {} et tronçon {} ajoutés	Nodo {} y tramo {} añadidos
 Nodes	Knoten	Nœuds	Nodos
 None – draw it with the redline / greenline tools of the toolbar.	Keine – mit den Redline- / Greenline-Werkzeugen der Werkzeugleiste zeichnen.	Aucune – à dessiner avec les outils redline / greenline de la barre d'outils.	Ninguna – dibújelas con las herramientas redline / greenline de la barra de herramientas.
 None – editing a page or the project data locks it.	Keine – das Bearbeiten einer Seite oder der Projektdaten sperrt sie.	Aucun – modifier une page ou les données du projet les verrouille.	Ninguno – editar una página o los datos del proyecto los bloquea.
@@ -3592,6 +3601,7 @@ Property values no definition explains ({})	Eigenschaftswerte, die keine Definit
 Property {} added	Eigenschaft {} hinzugefügt	Propriété {} ajoutée	Propiedad {} añadida
 Proposal	Vorschlag	Proposition	Propuesta
 Proposed	Vorgeschlagen	Proposé	Propuesto
+Protection {} added	Schutz {} hinzugefügt	Protection {} ajoutée	Protección {} añadida
 Protections and fixings ({})	Schutz und Befestigungen ({})	Protections et fixations ({})	Protecciones y fijaciones ({})
 Protective device up to	Schutzeinrichtung bis	Dispositif de protection jusqu'à	Dispositivo de protección hasta
 Publish	Veröffentlichen	Publier	Publicar
@@ -3968,6 +3978,7 @@ Routing network	Verlegenetz	Réseau de routage	Red de tendido
 Routing path	Verlegeweg	Chemin de routage	Ruta de tendido
 Routing path {} – double-click or Enter to finish	Verlegeweg {} – Doppelklick oder Enter zum Abschließen	Chemin de routage {} – double-clic ou Entrée pour terminer	Ruta de tendido {} – doble clic o Intro para terminar
 Routing paths	Verlegewege	Chemins de routage	Rutas de tendido
+Routing rule set for the wire {}	Verlegungsregel für die Leitung {} gesetzt	Règle de routage définie pour le fil {}	Regla de tendido definida para el hilo {}
 Routing rule {}: step {} is skipped	Verlegeregel {}: Schritt {} wird übersprungen	Règle de routage {} : l'étape {} est ignorée	Regla de tendido {}: el paso {} se omite
 Routing the cables and wires again… the routes shown are from before the last change	Kabel und Leitungen werden neu verlegt… die gezeigten Trassen sind von vor der letzten Änderung	Nouveau tracé des câbles et des fils… les tracés affichés datent d'avant la dernière modification	Volviendo a trazar los cables y conductores… las rutas mostradas son de antes del último cambio
 Row	Zeile	Ligne	Fila
@@ -4127,8 +4138,11 @@ Seen on the mating faces; the colours are those of the wires and cable cores at 
 Segment ids of a derived topology may change: store the topology before placing parts on single segments.	Segment-IDs einer abgeleiteten Topologie können sich ändern: Topologie speichern, bevor Teile auf einzelne Segmente gesetzt werden.	Les identifiants de segment d'une topologie déduite peuvent changer : enregistrer la topologie avant de placer des éléments sur des segments.	Los ID de segmento de una topología derivada pueden cambiar: guarde la topología antes de colocar piezas en segmentos concretos.
 Segment table	Segmenttabelle	Tableau des segments	Tabla de segmentos
 Segment {}	Segment {}	Segment {}	Segmento {}
+Segment {} added	Abschnitt {} hinzugefügt	Tronçon {} ajouté	Tramo {} añadido
+Segment {} deleted	Abschnitt {} gelöscht	Tronçon {} supprimé	Tramo {} eliminado
 Segment {} shares its id with another segment and cannot be changed here	Segment {} hat dieselbe ID wie ein anderes Segment und kann hier nicht geändert werden	Le segment {} a le même identifiant qu'un autre segment et ne peut pas être modifié ici	El segmento {} tiene el mismo identificador que otro segmento y no se puede cambiar aquí
 Segments	Abschnitte	Tronçons	Tramos
+Segments joined to {}	Abschnitte zu {} verbunden	Tronçons joints en {}	Tramos unidos en {}
 Segregation	Trennung	Séparation	Separación
 Segregation factor	Trennungsfaktor	Facteur de séparation	Factor de separación
 Select / move (Esc)	Auswählen / Verschieben (Esc)	Sélectionner / déplacer (Échap)	Seleccionar / mover (Esc)
@@ -4451,6 +4465,7 @@ Spline	Spline	Spline	Spline
 Split down	Unten teilen	Scinder en bas	Dividir hacia abajo
 Split project	Geteiltes Projekt	Projet fractionné	Proyecto dividido
 Split right	Rechts teilen	Scinder à droite	Dividir a la derecha
+Split the segment here	Abschnitt hier teilen	Diviser le tronçon ici	Dividir el tramo aquí
 Stacked	Untereinander	Superposées	Apiladas
 Stamp	Stempel	Tampon	Sello
 Standard form of the report	Standardformular der Auswertung	Formulaire standard du rapport	Formulario estándar del informe

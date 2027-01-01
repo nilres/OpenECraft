@@ -2406,6 +2406,8 @@ The missing history of {} library items was added to the master library	Istoricu
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
 The next free id is already in use	Următorul ID liber este deja utilizat
+The node {} does not lie between two segments	Nodul {} nu se află între două segmente
+The node {} has connectors: its segments end there	Nodul {} are conectori: segmentele lui se termină acolo
 The number of the simulation step is too large: {}	Numărul din pasul de simulare este prea mare: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de numerotare aleasă pentru indicele de revizie nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schema de numerotare a tipului {} provine din standardul {}, mai jos în listă decât {}
@@ -2471,6 +2473,7 @@ The revision is not in review	Revizia nu este în examinare
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Stilul de revizie ales nu mai există în niciun standard al proiectului și nu se aplică: alegeți altul sau restaurați fișierul lui
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Încăperea rândului de carcase cu pompele sale: motoare de pompă alimentate prin presetupe în acoperișurile dulapurilor, o pompă și un rezervor pe pardoseală, robinete cu bilă și un manometru pe perete și conductele DN25 ale circuitului de apă pozate 3D de-a lungul unui traseu de conducte pe perete.
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
+The segment {} has no length to split there	Segmentul {} nu are acolo lungime de împărțit
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
 The sides of the outline cross or touch each other	Laturile conturului se intersectează sau se ating
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simularea s-a oprit la {} s în pasul {}: circuitul și programul PLC au prea mult de calculat. Așteptați mai puțin sau dați PLC-ului un ciclu mai lung

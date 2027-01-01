@@ -28,6 +28,12 @@ their segments as thick as their bundle, with the protections and fixings on the
 click on a segment shows its length, its diameter, what is on it and its wires; a wire
 chosen marks the segments it runs through. *Show › Hide harnesses* leaves the bundles out.
 
+The segment chosen shows handles: a node or a point of its curve is dragged, also onto the
+mounting points of a plate or an item; a node on a device goes with the device. The
+context menu splits the segment at the pointer, joins two at a node, draws a new one
+from a node, adds a fixing or a protection, closes or deletes the segment and leads a wire
+through it or keeps it out (a routing rule).
+
 ## KBL
 
 VDA 4964, schema KBL 2.4 SR-1, checked against the schema in the tests: one container

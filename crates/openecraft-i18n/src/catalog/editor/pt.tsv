@@ -147,7 +147,9 @@ Active	Ativa
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
 Add a command	Adicionar um comando
+Add a fixing here	Adicionar uma fixação aqui
 Add a level	Adicionar nível
+Add a protection	Adicionar uma proteção
 Add a spare terminal	Adicionar um borne de reserva
 Add a standard	Adicionar uma norma
 Add a target language to translate the project texts.	Adicione um idioma de destino para traduzir os textos do projeto.
@@ -809,6 +811,7 @@ Delete template	Excluir modelo
 Delete the group	Excluir o grupo
 Delete the layer; its items move to the default layer	Excluir a camada; seus itens passam para a camada padrão
 Delete the property and all its values	Excluir a propriedade e todos os seus valores
+Delete the segment	Excluir o segmento
 Delete the symbol {}?	Excluir o símbolo {}?
 Delete this view	Excluir esta vista
 Delete this workspace	Excluir este espaço de trabalho
@@ -1162,6 +1165,7 @@ Fit page	Ajustar página
 Fits {}	Compatível com {}
 Fitted	Montada
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Ajustada ao retângulo mantendo a proporção (PNG, JPEG)
+Fixing {} added	Fixação {} adicionada
 Float	Desacoplar
 Floor	Piso
 Floor above ground	Piso acima do terreno
@@ -1486,6 +1490,7 @@ Its pages and subsections go to the section above	Suas páginas e subseções v�
 Its pages replace the pages taken out	Suas páginas substituem as páginas retiradas
 Its wires take their values from the potential or the project default again	Seus fios voltam a receber seus valores do potencial ou do padrão do projeto
 Join collinear wires	Unir fios colineares
+Join the segments here	Unir os segmentos aqui
 Joins	Liga
 Joins wire pieces in a line where nothing else connects (current page)	Une trechos de fio em linha onde nada mais se conecta (página atual)
 Jumper {}	Ponte {}
@@ -1493,6 +1498,7 @@ Jumps over the other:	Salta sobre o outro:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Caixas de derivação, caixas de ligação para aparelhos fixos e detectores de fumaça
 K, Q, MM …	K, Q, MM …
 Keep	Manter
+Keep a wire out of it	Manter um condutor fora dele
 Keep connections	Manter conexões
 Keep on this page	Manter nesta página
 Keep sub-pages (3.a, 3.1) with the page before	Manter subpáginas (3.a, 3.1) com a página anterior
@@ -1548,6 +1554,7 @@ Layout checks	Verificações de layout
 Layout properties	Propriedades do layout
 Layout space	Espaço de montagem
 Layout spaces	Espaços de montagem
+Lead a wire through it	Passar um condutor por ele
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Levar a rota por um ponto aqui: arraste-o para rotear o fio, cabo ou tubo novamente, mantendo o seu raio de curvatura e livre de tudo
 Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Omitir os feixes dos chicotes projetados na vista 3D: seus segmentos, proteções e fixações
 Leave out the ceilings of the rooms and the roofs in the 3D view	Omitir os tetos das salas e os telhados na vista 3D
@@ -1849,6 +1856,7 @@ New scenario	Novo cenário
 New schematic page	Nova página de esquema elétrico
 New scheme	Novo esquema
 New section	Nova seção
+New segment to	Novo segmento até
 New shaft	Novo shaft
 New stair	Nova escada
 New standard, e.g. acme	Nova norma, p. ex. acme
@@ -1949,6 +1957,7 @@ No terminal strips: place terminals in a schematic first.	Nenhuma régua de born
 No user symbols yet. Create one or copy a built-in symbol.	Ainda não há símbolos do usuário. Crie um ou copie um símbolo integrado.
 No voltage: no source reaches this wire	Sem tensão: nenhuma fonte chega a este fio
 Node	Nó
+Node {} and segment {} added	Nó {} e segmento {} adicionados
 None – draw it with the redline / greenline tools of the toolbar.	Nenhuma – desenhe-as com as ferramentas redline / greenline da barra de ferramentas.
 None – editing a page or the project data locks it.	Nenhum – editar uma página ou os dados do projeto os bloqueia.
 None: it stays dark	Nenhuma: permanece apagada
@@ -2396,6 +2405,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Grupos de propriedades
 Property placement	Posicionamento de propriedades
 Property removed with {} values	Propriedade removida com {} valores
+Protection {} added	Proteção {} adicionada
 Publish	Publicar
 Put a room here	Colocar uma sala aqui
 Put in	Inserir
@@ -2644,6 +2654,7 @@ Routing around symbols	Roteamento em torno dos símbolos
 Routing path	Caminho de roteamento
 Routing path {} – double-click or Enter to finish	Caminho de roteamento {} – clique duplo ou Enter para concluir
 Routing paths	Caminhos de roteamento
+Routing rule set for the wire {}	Regra de roteamento definida para o condutor {}
 Routing the cables and wires again… the routes shown are from before the last change	Roteando cabos e fios novamente… as rotas exibidas são de antes da última alteração
 Row	Linha
 Row distance	Distância entre fileiras
@@ -2766,8 +2777,11 @@ See-through PV modules	Módulos FV transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista das faces de acoplamento; as cores são as dos fios e condutores de cabo nos pinos.
 Segment table	Tabela de segmentos
 Segment {}	Segmento {}
+Segment {} added	Segmento {} adicionado
+Segment {} deleted	Segmento {} excluído
 Segment {} shares its id with another segment and cannot be changed here	O segmento {} tem o mesmo ID de outro segmento e não pode ser alterado aqui
 Segments	Trechos
+Segments joined to {}	Segmentos unidos em {}
 Segregation	Segregação
 Segregation factor	Fator de segregação
 Select / move (Esc)	Selecionar / mover (Esc)
@@ -2975,6 +2989,7 @@ Spline	Spline
 Split down	Dividir para baixo
 Split project	Projeto dividido
 Split right	Dividir à direita
+Split the segment here	Dividir o segmento aqui
 Stamp	Carimbo
 Standard form of the report	Formulário padrão do relatório
 Standard size	Tamanho padrão

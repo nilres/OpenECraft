@@ -42,6 +42,7 @@ mod grips_ui;
 mod follow_ui;
 mod hand_ui;
 mod harness3d;
+mod harness_edit3d;
 pub use harness3d::SegmentRef;
 mod text_mode;
 mod menu_write;
@@ -873,6 +874,8 @@ pub struct PanelUi {
     pub selected_segment: Option<SegmentRef>,
     /// A control point of the selected cable or tube being moved.
     control_drag: Option<routing_ui::ControlDrag>,
+    /// Editing the segment selected: its handles, the one dragged, where it was right-clicked.
+    segment_edit: harness_edit3d::SegmentEdit,
     /// Laying routes by hand: the control point selected, the route to follow.
     hand: hand_ui::Hand,
     /// The cable or tube right-clicked, for the entries of its control points in the
@@ -1142,6 +1145,7 @@ impl Default for PanelUi {
             selected_route: None,
             selected_segment: None,
             control_drag: None,
+            segment_edit: Default::default(),
             hand: Default::default(),
             route_menu: None,
             ferrule_clicked: None,

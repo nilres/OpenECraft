@@ -31,6 +31,13 @@ fixations. Un clic sur un segment montre sa longueur, son diamètre, ce qui s'y 
 ses fils ; un fil choisi marque les segments qu'il parcourt. *Afficher › Masquer les
 faisceaux* omet les torons.
 
+Le segment choisi montre des poignées : un nœud ou un point de sa courbe se déplace à la
+souris, aussi sur les points de montage d'une platine ou d'un élément ; un nœud sur un
+appareil suit l'appareil. Le menu contextuel divise le segment sous le pointeur, en joint
+deux à un nœud, en trace un nouveau depuis un nœud, ajoute une fixation ou une
+protection, ferme ou supprime le segment et y fait passer un fil ou l'en écarte (une
+règle de routage).
+
 ## KBL
 
 VDA 4964, schéma KBL 2.4 SR-1, vérifié par rapport au schéma dans les tests : un

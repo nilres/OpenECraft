@@ -31,6 +31,12 @@ segmento muestra su longitud, su diámetro, lo que lleva encima y sus hilos; un 
 elegido marca los segmentos por los que pasa. *Mostrar › Ocultar los mazos* omite los
 haces.
 
+El segmento elegido muestra tiradores: un nodo o un punto de su curva se arrastra, también
+a los puntos de montaje de una placa o de un elemento; un nodo sobre un dispositivo va con
+el dispositivo. El menú contextual divide el segmento en el puntero, une dos en un nodo,
+dibuja uno nuevo desde un nodo, añade una fijación o una protección, cierra o elimina el
+segmento y pasa un hilo por él o lo mantiene fuera (una regla de tendido).
+
 ## KBL
 
 VDA 4964, esquema KBL 2.4 SR-1, comprobado frente al esquema en las pruebas: un

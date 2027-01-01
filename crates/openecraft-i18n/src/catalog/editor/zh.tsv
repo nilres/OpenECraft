@@ -146,7 +146,9 @@ Active	激活
 Actuators on the door	柜门上的操作元件
 Add I/O point texts	添加 I/O 点文本
 Add a command	添加命令
+Add a fixing here	在此添加固定件
 Add a level	添加层级
+Add a protection	添加保护
 Add a spare terminal	添加备用端子
 Add a standard	添加标准
 Add a target language to translate the project texts.	添加目标语言以翻译项目文本。
@@ -784,6 +786,7 @@ Delete template	删除模板
 Delete the group	删除组
 Delete the layer; its items move to the default layer	删除图层；其元素将移到默认图层
 Delete the property and all its values	删除该属性及其所有值
+Delete the segment	删除分段
 Delete the symbol {}?	删除符号 {}?
 Delete this view	删除此视图
 Delete this workspace	删除此工作区
@@ -1128,6 +1131,7 @@ Fit page	适合页面
 Fits {}	适配 {}
 Fitted	已安装
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	按原比例缩放到矩形中（PNG、JPEG）
+Fixing {} added	已添加固定件{}
 Float	浮动
 Floor	柜底
 Floor plan with {} walls	有 {} 面墙的平面图
@@ -1445,12 +1449,14 @@ Its pages and subsections go to the section above	其页和子分节移到上级
 Its pages replace the pages taken out	其页替换已移出的页
 Its wires take their values from the potential or the project default again	其导线重新从电位或项目默认值中获取其值
 Join collinear wires	合并共线导线
+Join the segments here	在此连接分段
 Joins wire pieces in a line where nothing else connects (current page)	合并一条直线上没有其他连接的导线段（当前页）
 Jumper {}	跳线 {}
 Jumps over the other:	跳过另一条：
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	接线盒、固定设备接线盒和烟雾报警器
 K, Q, MM …	K、Q、MM …
 Keep	保留
+Keep a wire out of it	使导线避开此处
 Keep connections	保持连接
 Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
@@ -1503,6 +1509,7 @@ Layout checks	布局检查
 Layout properties	布局属性
 Layout space	布局空间
 Layout spaces	布局空间
+Lead a wire through it	将导线引过此处
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	使布线经过此处的一个点：拖动它以重新布线导线、电缆或管子，保持其弯曲半径并避开一切
 Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	在3D视图中不显示已设计的线束：其分段、保护和固定件
 Leave out the ceilings of the rooms and the roofs in the 3D view	在三维视图中省略房间顶棚和屋顶
@@ -1797,6 +1804,7 @@ New scenario	新建场景
 New schematic page	新建原理图页
 New scheme	新建方案
 New section	新建分节
+New segment to	新建分段至
 New stair	新建楼梯
 New standard, e.g. acme	新标准，例如 acme
 New sub-page	新建子页
@@ -1890,6 +1898,7 @@ No terminal strips: place terminals in a schematic first.	无端子排：请先�
 No user symbols yet. Create one or copy a built-in symbol.	尚无用户符号。创建一个符号或复制内置符号。
 No voltage: no source reaches this wire	无电压：没有电源到达此导线
 Node	节点
+Node {} and segment {} added	已添加节点{}和分段{}
 None – draw it with the redline / greenline tools of the toolbar.	无 – 使用工具栏中的红线 / 绿线工具绘制。
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 None: it stays dark	无：保持不亮
@@ -2320,6 +2329,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	属性组
 Property placement	属性放置
 Property removed with {} values	已删除属性及其 {} 个值
+Protection {} added	已添加保护{}
 Publish	发布
 Put into the schematic	加入原理图
 Put into the vault	放入 Vault
@@ -2557,6 +2567,7 @@ Routing around symbols	绕开符号布线
 Routing path	布线路径
 Routing path {} – double-click or Enter to finish	布线路径 {} – 双击或按 Enter 完成
 Routing paths	布线路径
+Routing rule set for the wire {}	已为导线{}设置布线规则
 Routing the cables and wires again… the routes shown are from before the last change	正在重新布置电缆和导线…显示的路径是上次更改之前的
 Row	行
 Row distance	行距
@@ -2675,8 +2686,11 @@ Sector	扇形
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}
+Segment {} added	已添加分段{}
+Segment {} deleted	已删除分段{}
 Segment {} shares its id with another segment and cannot be changed here	规划段 {} 与另一规划段的 ID 相同，无法在此更改
 Segments	布线段
+Segments joined to {}	分段已连接为{}
 Segregation	隔离
 Segregation factor	隔离系数
 Select / move (Esc)	选择 / 移动 (Esc)
@@ -2878,6 +2892,7 @@ Spline	样条曲线
 Split down	向下拆分
 Split project	拆分项目
 Split right	向右拆分
+Split the segment here	在此拆分分段
 Stamp	水印
 Standard form of the report	报表的标准表单
 Standard size	标准尺寸
