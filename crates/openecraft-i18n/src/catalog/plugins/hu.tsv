@@ -332,6 +332,7 @@ Diameter of a hole at both ends (0: none)	Furat átmérője mindkét végen (0: 
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Kerek kivágás átmérője, hatszög vagy nyolcszög laptávolsága, mm-ben
 Diameter of the conductors, mm (default 8)	A vezetők átmérője, mm (alapértelmezés 8)
 Diameter of the rod, mm (default 16)	A rúd átmérője, mm (alapértelmezés 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Más méretű fúróval vagy kerek lyukasztóval készülő átmérők, pl. 4.1 T4; 22 T116; üres: nincs
 Dimension id	A méretezés azonosítója
 Direction of the stem: left, right, up or down (default: from the wires there)	A szár iránya: left, right, up vagy down (alapértelmezés: az ottani vezetékek szerint)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Látásirány fokban, az alaprajzon az óramutató járásával megegyezően: a 0 az x mentén néz
@@ -520,6 +521,7 @@ Highest ambient temperature in °C	Legmagasabb környezeti hőmérséklet °C-ba
 Highest device above the floor (0: not checked)	A legmagasabb készülék a padló felett (0: nincs ellenőrzés)
 Highest inside temperature in °C	Legmagasabb belső hőmérséklet °C-ban
 Highest three-phase short-circuit current at the supply in kA	Legnagyobb háromfázisú zárlati áram a betáplálásnál kA-ben
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Furatok, amelyek méretéhez nincs szerszám: none (marás, nibbelés vagy kézi munka), smaller vagy bigger (a következő kisebb vagy nagyobb fúró vagy lyukasztó; menethez nem)
 Horizontal alignment: left, center or right	Vízszintes igazítás: left, center vagy right
 Horizontal pitch of the pattern in mm	A minta vízszintes osztása mm-ben
 Hose colour	Tömlőszín
@@ -634,6 +636,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
 Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
 Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
+Largest difference of the next tool from the hole, mm	A következő szerszám legnagyobb eltérése a furattól, mm
 Latitude in degrees, north positive; give it with the longitude	Szélesség fokban, észak pozitív; a hosszúsággal együtt adja meg
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	A fájl nélküli év szélessége fokban, észak pozitív; megadás nélkül: a teleké (a hosszúsággal)
 Layer name	Réteg neve
@@ -1694,6 +1697,7 @@ Unknown preset: {}	Ismeretlen előbeállítás: {}
 Unknown program format {}	Ismeretlen programformátum: {}
 Unknown prompt: {}	Ismeretlen prompt: {}
 Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
+Unknown rule {}: none, smaller or bigger	Ismeretlen szabály: {}; none, smaller vagy bigger
 Unknown segment kind: {}	Ismeretlen szakasztípus: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Ismeretlen alak: {}: rect, round, slot, hexagon vagy octagon

@@ -328,6 +328,7 @@ Diameter of a hole at both ends (0: none)	两端孔的直径（0：无）
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	圆形开孔的直径，6边形或8边形的对边宽度 (mm)
 Diameter of the conductors, mm (default 8)	导体直径，mm（默认 8）
 Diameter of the rod, mm (default 16)	接闪杆直径，mm（默认 16）
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	使用其他尺寸的钻头或圆形冲头加工的直径，例如 4.1 T4; 22 T116；空：无
 Dimension id	尺寸标注的 ID
 Direction of the stem: left, right, up or down (default: from the wires there)	主干方向：left、right、up 或 down（默认：按该处的连接线）
 Direction of view in degrees, clockwise on the plan: 0 looks along x	视线方向，单位为度，在平面图上顺时针：0 沿 x 方向看
@@ -515,6 +516,7 @@ Highest ambient temperature in °C	最高环境温度 (°C)
 Highest device above the floor (0: not checked)	设备最高离地高度（0：不检查）
 Highest inside temperature in °C	最高内部温度 (°C)
 Highest three-phase short-circuit current at the supply in kA	电源进线处的最大三相短路电流 (kA)
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	没有相应尺寸刀具的孔：none（铣削、步冲或手动加工）、smaller 或 bigger（下一个较小或较大的钻头或冲头；不用于螺纹）
 Horizontal alignment: left, center or right	水平对齐：left, center 或 right
 Horizontal pitch of the pattern in mm	阵列的水平间距 (mm)
 Hose colour	软管颜色
@@ -624,6 +626,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
 Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
 Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
+Largest difference of the next tool from the hole, mm	下一个刀具与孔之间的最大差值，mm
 Latitude in degrees, north positive; give it with the longitude	纬度，单位为度，北为正；与经度一起给出
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	无文件一年的纬度，单位为度，北为正；不给出时：场地的值（与经度一起）
 Layer name	图层名称
@@ -1669,6 +1672,7 @@ Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
 Unknown report scheme: {}	未知报表方案：{}
+Unknown rule {}: none, smaller or bigger	未知规则 {}：none、smaller 或 bigger
 Unknown segment kind: {}	未知布线段类型：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown shape {}: rect, round, slot, hexagon or octagon	未知形状 {}：rect、round、slot、hexagon 或 octagon

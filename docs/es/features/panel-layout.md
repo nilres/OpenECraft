@@ -461,6 +461,14 @@ herramienta más gruesa que entra en las esquinas; una punzonadora los mordisque
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
 gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
 
+Un taladro sin broca o punzón de su tamaño se fresa o se mordisquea, o se deja al trabajo
+manual. La estrategia puede tomar en su lugar la herramienta menor o mayor siguiente
+(`machining_strategy next_tool=bigger next_limit=0.3`), pero no para el taladro previo de una
+rosca ni para los recortes. Las excepciones de una máquina dicen qué broca o punzón redondo hace
+los taladros y recortes redondos de un diámetro
+(`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), también un taladro previo. El plan
+nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`).
+
 ## Cableado virtual y grados de llenado de las canaletas
 
 Cada conexión del esquema entre dispositivos colocados se tiende desde su punto de

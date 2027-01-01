@@ -2343,6 +2343,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	Çizim, tanımlamadığı {} bloğuna başvuruyor
 The embedded copy of the reference drawing is damaged	Referans çiziminin gömülü kopyası hasarlı
 The embedded document {} is damaged	Gömülü belge {} hasarlı
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} istisnası bir matkap, zımbalama makinesinde yuvarlak bir zımba gerektirir: T{} böyle bir takım değil
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Dışa aktarma profili {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Bir gözlemcinin gözleri tabandan en az 300 mm yukarıda ve tavanın {} mm altındadır
 The file holds no symbols: export the symbol library itself in EPLAN	Dosyada sembol yok: EPLAN'da sembol kütüphanesinin kendisini dışa aktarın
@@ -2737,6 +2738,7 @@ Wrong number of values for {}	{} için yanlış sayıda değer
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı
 Zener diode	Zener diyot
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" bir istisna değil: bir çap ve bir takım, ör. 4.1 T4
 above	üstte
 accepted	kabul edildi
 added	eklendi
@@ -3260,6 +3262,8 @@ yellow	sarı
 {}: {} values of undefined properties	{}: tanımlanmamış özelliklere ait {} değer
 {}: {} wires end there, the connection point takes {}	{}: orada {} tel bitiyor, bağlantı noktası {} alıyor
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} yerleştirildi, atanan parçalar {} sağlıyor
+{}: Ø{} with {}	{}: Ø{}, {} ile
 {}{} has to be reworked: {}	{}{} yeniden işlenmeli: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
+Ø{} has two exceptions	Ø{} için iki istisna var

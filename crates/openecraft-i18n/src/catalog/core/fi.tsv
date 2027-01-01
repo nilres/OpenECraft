@@ -3371,6 +3371,7 @@ The edit would change the released pages {}: start the next revision to change t
 The embedded copy of the reference drawing is damaged	Viitepiirustuksen upotettu kopio on vioittunut
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The emergency stop ends the run, and its release does not start the motor again	Hätäpysäytys lopettaa ajon, eikä sen vapauttaminen käynnistä moottoria uudelleen
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Poikkeus halkaisijalle Ø{} tarvitsee poran, lävistyskoneessa pyöreän lävistimen: T{} ei ole sellainen
 The export holds no schematic pages	Vienti ei sisällä piirikaaviosivuja
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Vientiprofiili {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Tarkkailijan silmät ovat vähintään 300 mm lattian yläpuolella ja katon alapuolella korkeudella {} mm
@@ -4122,6 +4123,7 @@ Wrong number of values for {}	Väärä määrä arvoja kohteelle {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Valmistusvuosi
 Zener diode	Zener-diodi
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	”{}” ei ole poikkeus: halkaisija ja työkalu, esim. 4.1 T4
 a part file with variants belongs in a parts folder, not in a project	osatiedosto, jossa on variantteja, kuuluu osakansioon, ei projektiin
 above	ylhäällä
 accepted	hyväksytty
@@ -5156,10 +5158,12 @@ yellow	keltainen
 {}: {}, entered by {}	{}: {}, syöttäjä {}
 {}: {}. Open the project once and save it	{}: {}. Avaa projekti kerran ja tallenna se
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} sijoitettu, määritetyt osat tarjoavat {}
+{}: Ø{} with {}	{}: Ø{} työkalulla {}
 {}; the new content is kept in {}	{}; uusi sisältö on tallessa tiedostossa {}
 {}{} has to be reworked: {}	{}{} on työstettävä uudelleen: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} poikkeaa paikastaan {} mm (toleranssi {} mm)
 ~ length assumed: no wire of the connector has a length	~ pituus oletettu: millään liittimen johtimella ei ole pituutta
+Ø{} has two exceptions	Halkaisijalla Ø{} on kaksi poikkeusta
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille

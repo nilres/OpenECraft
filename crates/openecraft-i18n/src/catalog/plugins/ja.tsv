@@ -328,6 +328,7 @@ Diameter of a hole at both ends (0: none)	両端の穴の直径 (0: なし)
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	円形の切り欠きの直径、6角形または8角形の二面幅 (mm)
 Diameter of the conductors, mm (default 8)	導体の直径、mm (既定 8)
 Diameter of the rod, mm (default 16)	突針の直径、mm (既定 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	別のサイズのドリルまたは丸パンチで加工する直径 (例: 4.1 T4; 22 T116)。空: なし
 Dimension id	寸法の ID
 Direction of the stem: left, right, up or down (default: from the wires there)	軸の方向：left、right、up または down（既定：その位置の接続線から）
 Direction of view in degrees, clockwise on the plan: 0 looks along x	視線の向き(度)、平面図で時計回り: 0はx方向を向く
@@ -515,6 +516,7 @@ Highest ambient temperature in °C	最高周囲温度 (°C)
 Highest device above the floor (0: not checked)	床面からの最高デバイス高さ (0: チェックしない)
 Highest inside temperature in °C	最高内部温度 (°C)
 Highest three-phase short-circuit current at the supply in kA	電源供給点での最大三相短絡電流 (kA)
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	同じサイズの工具がない穴: none (フライス加工、ニブリング、または手作業)、smaller または bigger (次に小さい、または大きいドリルかパンチ。ねじには使いません)
 Horizontal alignment: left, center or right	水平方向の配置: left、center または right
 Horizontal pitch of the pattern in mm	パターンの水平ピッチ (mm)
 Hose colour	ホースの色
@@ -624,6 +626,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	プロジェクトテキストの記述言語 (例: en)
 Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
 Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
+Largest difference of the next tool from the hole, mm	次の工具と穴の最大差 (mm)
 Latitude in degrees, north positive; give it with the longitude	緯度(度)、北が正。経度とともに指定
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	ファイルなしの年の緯度(度)、北が正。省略時: 敷地の値(経度とともに)
 Layer name	レイヤー名
@@ -1669,6 +1672,7 @@ Unknown preset: {}	不明なプリセット: {}
 Unknown program format {}	不明なプログラム形式 {}
 Unknown prompt: {}	不明なプロンプト: {}
 Unknown report scheme: {}	不明なレポートスキーム: {}
+Unknown rule {}: none, smaller or bigger	不明な規則 {}: none、smaller または bigger
 Unknown segment kind: {}	不明な区間の種類: {}
 Unknown separator: {}	不明な区切り文字: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	不明な形状 {}: rect、round、slot、hexagon、octagon

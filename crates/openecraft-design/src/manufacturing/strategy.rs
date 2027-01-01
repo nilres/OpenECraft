@@ -5,14 +5,14 @@
 
 use crate::production::SheetExt;
 use crate::panel::EnclosureExt;
-use super::machines::{Machine, MachineKind, Tool, ToolKind};
+use super::machines::{check_exceptions, Machine, MachineKind, Tool, ToolExt, ToolKind};
 use crate::geom::{p, P};
 use crate::model::Project;
 use crate::panel::{Face, Fastening, ItemKind, Sheet, PLATE_THICKNESS};
 use crate::production::{sheet_holes, sheet_openings, CutoutShape, Opening};
 use super::contour;
 use openecraft_i18n::tr_fmt;
-pub use crate::model::manufacturing::{Method, OpKind, Operation, Strategy};
+pub use crate::model::manufacturing::{Method, NextTool, OpKind, Operation, Strategy};
 
 /// Machining of one sheet (a face or a leaf of the door) on one machine.
 #[derive(Clone, Debug, PartialEq)]
@@ -38,6 +38,8 @@ pub struct Plan {
     /// Estimated machine time, s.
     pub time: f32,
     pub problems: Vec<String>,
+    /// The holes made with a tool of another size, by an exception or the rule of the next tool.
+    pub other_size: Vec<String>,
 }
 
 impl Plan {
@@ -92,6 +94,16 @@ struct Builder<'a> {
     s: &'a Strategy,
     ops: Vec<Operation>,
     problems: Vec<String>,
+    other_size: Vec<String>,
+}
+
+/// What a round opening is.
+#[derive(Clone, Copy, PartialEq)]
+enum Round<'a> {
+    Hole,
+    /// The hole of this thread.
+    Core(&'a str),
+    Cutout,
 }
 
 impl Builder<'_> {
@@ -108,10 +120,43 @@ impl Builder<'_> {
         (a * (1.0 - self.s.nibble_overlap.clamp(0.0, 0.9))).max(0.5)
     }
 
+    /// The drill or round punch of another size for a hole of diameter `d`: that of an exception, or the next one
+    /// by the strategy where the hole has none of its size.
+    fn other_tool(&self, d: f32, what: Round) -> Option<&Tool> {
+        let kind = self.m.kind.hole_tool()?;
+        let off = |size: f32| (size - d).abs();
+        let exception = self.m.exceptions.iter().filter(|x| off(x.diameter) < 0.05).min_by(|a, b| off(a.diameter).total_cmp(&off(b.diameter)));
+        if let Some(t) = exception.and_then(|x| self.m.tool_by_number(x.tool)).filter(|t| t.kind == kind) {
+            return Some(t);
+        }
+        let milled = kind == ToolKind::Drill && d > self.s.drill_max + 1e-4;
+        if what != Round::Hole || milled || self.m.tool(kind, d, self.s.tolerance).is_some() {
+            return None;
+        }
+        let next = |t: &&Tool| match self.s.next_tool {
+            NextTool::None => false,
+            NextTool::Smaller => t.diameter < d,
+            NextTool::Bigger => t.diameter > d,
+        };
+        self.m.tools.iter().filter(|t| t.kind == kind && off(t.diameter) <= self.s.next_limit + 1e-4).filter(next).min_by(|a, b| off(a.diameter).total_cmp(&off(b.diameter)))
+    }
+
     /// A round hole or opening of diameter `d`.
-    fn round(&mut self, item: u64, c: P, d: f32, name: &str, opening: bool) {
+    fn round(&mut self, item: u64, c: P, d: f32, name: &str, what: Round) {
         let tol = self.s.tolerance;
-        let contour = opening && self.s.cutouts == Method::Contour;
+        let contour = what == Round::Cutout && self.s.cutouts == Method::Contour;
+        if let Some(t) = self.other_tool(d, what).cloned() {
+            if (t.diameter - d).abs() > tol + 1e-4 {
+                let of = if let Round::Core(thread) = what { format!("{name} {thread}") } else { name.to_string() };
+                let text = tr_fmt!("{}: Ø{} with {}", of, super::num(d), t.name());
+                // Equal holes of an item are named once.
+                if !self.other_size.contains(&text) {
+                    self.other_size.push(text);
+                }
+            }
+            let kind = if t.kind == ToolKind::Drill { OpKind::Drill { diameter: t.diameter } } else { OpKind::Punch { turned: false } };
+            return self.push(item, Some(&t), c, kind);
+        }
         match self.m.kind {
             MachineKind::Punching => {
                 if let Some(t) = self.m.tool(ToolKind::PunchRound, d, tol).filter(|_| !contour).cloned() {
@@ -206,9 +251,12 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     let title = sheet.title(e);
     let t = thickness(e, face);
     let name = |id: u64| e.item(id).map(|i| if i.kind == ItemKind::Device { i.tag.clone() } else { i.kind.title().to_string() }).unwrap_or_default();
-    let mut b = Builder { m, s, ops: Vec::new(), problems: Vec::new() };
+    let mut b = Builder { m, s, ops: Vec::new(), problems: Vec::new(), other_size: Vec::new() };
     if m.kind == MachineKind::Busbar {
         b.problems.push(tr_fmt!("{} is a busbar machine and makes no sheets", m.name));
+    } else if let Err(e) = check_exceptions(m) {
+        // A merge or another program can leave an exception without its tool.
+        b.problems.push(e);
     }
     let fits = |a: f32, b: f32| (fw <= a + 0.01 && fh <= b + 0.01) || (fw <= b + 0.01 && fh <= a + 0.01);
     if !fits(m.area.0, m.area.1) {
@@ -225,7 +273,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
             b.push(h.item, None, h.pos, OpKind::Stud { thread: h.thread_size.clone() });
             continue;
         }
-        b.round(h.item, h.pos, h.diameter, &n, false);
+        b.round(h.item, h.pos, h.diameter, &n, if h.thread.is_empty() { Round::Hole } else { Round::Core(&h.thread) });
         if !h.thread.is_empty() {
             taps.push((h.item, h.pos, h.thread.clone(), n));
         }
@@ -250,15 +298,15 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
             continue;
         }
         if o.round {
-            b.round(o.item, o.center, o.w, &n, true);
+            b.round(o.item, o.center, o.w, &n, Round::Cutout);
         } else if o.angle != 0.0 || o.radius > 0.0 || o.shape.is_regular() {
             b.shaped(&o, &n);
         } else {
             b.rect(o.item, o.center, o.w, o.h, &n);
         }
     }
-    let Builder { ops, problems, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems };
+    let Builder { ops, problems, other_size, .. } = b;
+    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size };
     estimate(&mut out, m);
     out
 }

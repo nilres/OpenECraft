@@ -333,6 +333,7 @@ Diameter of a hole at both ends (0: none)	Diametro di un foro a entrambe le estr
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diametro di un'apertura rotonda, larghezza chiave di un esagono o ottagono, in mm
 Diameter of the conductors, mm (default 8)	Diametro dei conduttori, mm (predefinito 8)
 Diameter of the rod, mm (default 16)	Diametro dell'asta, mm (predefinito 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diametri eseguiti con una punta o un punzone tondo di un'altra misura, ad es. 4.1 T4; 22 T116; vuoto: nessuno
 Dimension id	Id della quota
 Direction of the stem: left, right, up or down (default: from the wires there)	Direzione del gambo: left, right, up o down (predefinito: dai conduttori presenti)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direzione dello sguardo in gradi, in senso orario sulla pianta: 0 guarda lungo x
@@ -521,6 +522,7 @@ Highest ambient temperature in °C	Temperatura ambiente massima in °C
 Highest device above the floor (0: not checked)	Dispositivo più alto dal pavimento (0: non verificato)
 Highest inside temperature in °C	Temperatura interna massima in °C
 Highest three-phase short-circuit current at the supply in kA	Corrente di cortocircuito trifase massima all'alimentazione in kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Fori senza un utensile della loro misura: none (fresati, roditi o lasciati al lavoro manuale), smaller o bigger (la punta o il punzone successivo più piccolo o più grande; non per le filettature)
 Horizontal alignment: left, center or right	Allineamento orizzontale: left, center o right
 Horizontal pitch of the pattern in mm	Passo orizzontale della matrice in mm
 Hose colour	Colore tubo flessibile
@@ -635,6 +637,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Lingua in cui sono scritti i testi del progetto, ad es. en
 Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
 Largest difference between hole and tool, mm	Differenza massima tra foro e utensile, mm
+Largest difference of the next tool from the hole, mm	Differenza massima dell'utensile successivo dal foro, mm
 Latitude in degrees, north positive; give it with the longitude	Latitudine in gradi, positiva a nord; da indicare con la longitudine
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitudine dell'anno senza file in gradi, positiva a nord; senza: quella del lotto (con la longitudine)
 Layer name	Nome del livello
@@ -1695,6 +1698,7 @@ Unknown preset: {}	Preimpostazione sconosciuta: {}
 Unknown program format {}	Formato di programma sconosciuto {}
 Unknown prompt: {}	Prompt sconosciuto: {}
 Unknown report scheme: {}	Schema di report sconosciuto: {}
+Unknown rule {}: none, smaller or bigger	Regola sconosciuta {}: none, smaller o bigger
 Unknown segment kind: {}	Tipo di tratto sconosciuto: {}
 Unknown separator: {}	Separatore sconosciuto: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Forma sconosciuta {}: rect, round, slot, hexagon o octagon

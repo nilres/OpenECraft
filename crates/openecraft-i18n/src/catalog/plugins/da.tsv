@@ -333,6 +333,7 @@ Diameter of a hole at both ends (0: none)	Diameter af et hul i begge ender (0: i
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diameter på en rund udskæring, nøglevidde på en sekskant eller ottekant, i mm
 Diameter of the conductors, mm (default 8)	Ledernes diameter, mm (standard 8)
 Diameter of the rod, mm (default 16)	Stangens diameter, mm (standard 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diametre, der laves med et bor eller rundt stempel af en anden størrelse, f.eks. 4.1 T4; 22 T116; tom: ingen
 Dimension id	Målsætningens id
 Direction of the stem: left, right, up or down (default: from the wires there)	Stammens retning: left, right, up eller down (standard: efter lederne der)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Synsretning i grader, med uret på planen: 0 ser langs x
@@ -521,6 +522,7 @@ Highest ambient temperature in °C	Højeste omgivelsestemperatur i °C
 Highest device above the floor (0: not checked)	Højeste enhed over gulvet (0: kontrolleres ikke)
 Highest inside temperature in °C	Højeste indvendige temperatur i °C
 Highest three-phase short-circuit current at the supply in kA	Højeste trefasede kortslutningsstrøm ved forsyningen i kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Huller uden værktøj i deres størrelse: none (fræses, nibles eller laves i hånden), smaller eller bigger (det næste mindre eller større bor eller stempel; ikke til gevind)
 Horizontal alignment: left, center or right	Vandret justering: left, center eller right
 Horizontal pitch of the pattern in mm	Mønstrets vandrette afstand i mm
 Hose colour	Slangefarve
@@ -635,6 +637,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Sprog, som projektteksterne er skrevet på, f.eks. en
 Larger round holes are milled, mm	Større runde huller fræses, mm
 Largest difference between hole and tool, mm	Største forskel mellem hul og værktøj, mm
+Largest difference of the next tool from the hole, mm	Største afvigelse mellem det næste værktøj og hullet, mm
 Latitude in degrees, north positive; give it with the longitude	Breddegrad i grader, nord positiv; angiv den sammen med længdegraden
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Breddegrad for året uden fil i grader, nord positiv; uden: grundens (med længdegraden)
 Layer name	Lagnavn
@@ -1695,6 +1698,7 @@ Unknown preset: {}	Ukendt forudindstilling: {}
 Unknown program format {}	Ukendt programformat {}
 Unknown prompt: {}	Ukendt prompt: {}
 Unknown report scheme: {}	Ukendt rapportskema: {}
+Unknown rule {}: none, smaller or bigger	Ukendt regel {}: none, smaller eller bigger
 Unknown segment kind: {}	Ukendt type afsnit: {}
 Unknown separator: {}	Ukendt separator: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Ukendt form {}: rect, round, slot, hexagon eller octagon

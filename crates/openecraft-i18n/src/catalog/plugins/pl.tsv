@@ -333,6 +333,7 @@ Diameter of a hole at both ends (0: none)	Średnica otworu na obu końcach (0: b
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Średnica okrągłego wycięcia, rozmiar klucza sześciokąta lub ośmiokąta, w mm
 Diameter of the conductors, mm (default 8)	Średnica przewodów, mm (domyślnie 8)
 Diameter of the rod, mm (default 16)	Średnica iglicy, mm (domyślnie 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Średnice wykonywane wiertłem lub okrągłym stemplem innej wielkości, np. 4.1 T4; 22 T116; puste: brak
 Dimension id	Id wymiaru
 Direction of the stem: left, right, up or down (default: from the wires there)	Kierunek trzonu: left, right, up lub down (domyślnie: według przewodów w tym miejscu)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Kierunek patrzenia w stopniach, na planie zgodnie z ruchem wskazówek zegara: 0 patrzy wzdłuż x
@@ -522,6 +523,7 @@ Highest ambient temperature in °C	Najwyższa temperatura otoczenia w °C
 Highest device above the floor (0: not checked)	Najwyższe urządzenie nad podłogą (0: nie sprawdzane)
 Highest inside temperature in °C	Najwyższa temperatura wewnętrzna w °C
 Highest three-phase short-circuit current at the supply in kA	Największy trójfazowy prąd zwarciowy na zasilaniu w kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Otwory bez narzędzia swojej wielkości: none (frezowane, nadkrawane lub wykonywane ręcznie), smaller lub bigger (następne mniejsze lub większe wiertło albo stempel; nie dla gwintów)
 Horizontal alignment: left, center or right	Wyrównanie poziome: left, center lub right
 Horizontal pitch of the pattern in mm	Rozstaw poziomy wzoru w mm
 Hose colour	Kolor węża
@@ -636,6 +638,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Język, w którym są pisane teksty projektu, np. en
 Larger round holes are milled, mm	Większe otwory okrągłe są frezowane, mm
 Largest difference between hole and tool, mm	Największa różnica między otworem a narzędziem, mm
+Largest difference of the next tool from the hole, mm	Największa różnica między następnym narzędziem a otworem, mm
 Latitude in degrees, north positive; give it with the longitude	Szerokość geograficzna w stopniach, północ dodatnia; podaj ją razem z długością geograficzną
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Szerokość geograficzna roku bez pliku w stopniach, północ dodatnia; bez: wartość działki (z długością geograficzną)
 Layer name	Nazwa warstwy
@@ -1698,6 +1701,7 @@ Unknown preset: {}	Nieznane ustawienie wstępne: {}
 Unknown program format {}	Nieznany format programu {}
 Unknown prompt: {}	Nieznany prompt: {}
 Unknown report scheme: {}	Nieznany wzorzec raportu: {}
+Unknown rule {}: none, smaller or bigger	Nieznana reguła {}: none, smaller lub bigger
 Unknown segment kind: {}	Nieznany rodzaj odcinka: {}
 Unknown separator: {}	Nieznany separator: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Nieznany kształt {}: rect, round, slot, hexagon lub octagon

@@ -332,6 +332,7 @@ Diameter of a hole at both ends (0: none)	Диаметр отверстия на
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Диаметр круглого выреза, размер под ключ шестиугольника или восьмиугольника, в мм
 Diameter of the conductors, mm (default 8)	Диаметр проводников, мм (по умолчанию 8)
 Diameter of the rod, mm (default 16)	Диаметр стержня, мм (по умолчанию 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Диаметры, выполняемые сверлом или круглым пуансоном другого размера, например 4.1 T4; 22 T116; пусто: нет
 Dimension id	Id размера
 Direction of the stem: left, right, up or down (default: from the wires there)	Направление ножки: left, right, up или down (по умолчанию: по проводам в этой точке)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Направление взгляда в градусах, по часовой стрелке на плане: 0 смотрит вдоль x
@@ -520,6 +521,7 @@ Highest ambient temperature in °C	Максимальная температур
 Highest device above the floor (0: not checked)	Самое высокое устройство над полом (0: не проверяется)
 Highest inside temperature in °C	Максимальная внутренняя температура в °C
 Highest three-phase short-circuit current at the supply in kA	Наибольший ток трёхфазного короткого замыкания на вводе питания в kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Отверстия без инструмента их размера: none (фрезеруются, высекаются или делаются вручную), smaller или bigger (ближайшее меньшее или большее сверло либо пуансон; не для резьбы)
 Horizontal alignment: left, center or right	Горизонтальное выравнивание: left, center или right
 Horizontal pitch of the pattern in mm	Шаг массива по горизонтали в мм
 Hose colour	Цвет шланга
@@ -634,6 +636,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Язык, на котором написаны тексты проекта, например en
 Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
 Largest difference between hole and tool, mm	Максимальная разница между отверстием и инструментом, мм
+Largest difference of the next tool from the hole, mm	Максимальная разница между ближайшим инструментом и отверстием, мм
 Latitude in degrees, north positive; give it with the longitude	Широта в градусах, север положителен; задайте её вместе с долготой
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Широта года без файла в градусах, север положителен; без указания: широта участка (вместе с долготой)
 Layer name	Имя слоя
@@ -1694,6 +1697,7 @@ Unknown preset: {}	Неизвестный шаблон: {}
 Unknown program format {}	Неизвестный формат программы {}
 Unknown prompt: {}	Неизвестный промпт: {}
 Unknown report scheme: {}	Неизвестная схема отчёта: {}
+Unknown rule {}: none, smaller or bigger	Неизвестное правило {}: none, smaller или bigger
 Unknown segment kind: {}	Неизвестный вид участка: {}
 Unknown separator: {}	Неизвестный разделитель: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Неизвестная форма {}: rect, round, slot, hexagon или octagon

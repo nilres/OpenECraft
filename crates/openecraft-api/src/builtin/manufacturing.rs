@@ -12,7 +12,7 @@ use crate::params::{optional, param, Args, Kind};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, strategy::NextTool, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production;
 use openecraft_core::panel::{self, Face};
@@ -84,6 +84,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
             optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch or csv")),
             optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
+            optional("exceptions", Kind::Str, tr_const!("Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none")),
             optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
             optional("area_y", Kind::Num, tr_const!("Working area in y, mm")),
             optional("max_thickness", Kind::Num, tr_const!("Thickest sheet or bar, mm")),
@@ -110,6 +111,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("tolerance", Kind::Num, tr_const!("Largest difference between hole and tool, mm")),
             optional("nibble_overlap", Kind::Num, tr_const!("Overlap of nibbling hits (0 … 0.9)")),
             optional("optimize", Kind::Bool, tr_const!("Shortest path between the hits of a tool")),
+            optional("next_tool", Kind::Str, tr_const!("Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)")),
+            optional("next_limit", Kind::Num, tr_const!("Largest difference of the next tool from the hole, mm")),
             optional("reset", Kind::Bool, tr_const!("Back to the default strategy first")),
         ],
         run: set_strategy,
@@ -298,6 +301,7 @@ fn machine_json(m: &Machine) -> Value {
         "area": [m.area.0, m.area.1],
         "max_thickness": m.max_thickness,
         "tools": machines::tools_text(&m.tools),
+        "exceptions": machines::exceptions_text(&m.exceptions),
         "rapid": m.rapid,
         "feed": m.feed,
         "hit_time": m.hit_time,
@@ -345,6 +349,10 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("tools") {
             m.tools = machines::parse_tools(v)?;
         }
+        if let Some(v) = a.str("exceptions") {
+            m.exceptions = machines::parse_exceptions(v)?;
+        }
+        machines::check_exceptions(&m)?;
         for (name, field) in [
             ("area_x", &mut m.area.0),
             ("area_y", &mut m.area.1),
@@ -381,6 +389,8 @@ fn strategy_json(prj: &Project) -> Value {
         "tolerance": s.tolerance,
         "nibble_overlap": s.nibble_overlap,
         "optimize": s.optimize,
+        "next_tool": s.next_tool.key(),
+        "next_limit": s.next_limit,
     })
 }
 
@@ -424,6 +434,12 @@ fn set_strategy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if a.value("optimize").is_some() {
             s.optimize = a.flag("optimize");
+        }
+        if let Some(v) = a.str("next_tool") {
+            s.next_tool = NextTool::from_key(v).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown rule {}: none, smaller or bigger", v)))?;
+        }
+        if let Some(v) = num_in(a, "next_limit", 0.0, 5.0)? {
+            s.next_limit = v;
         }
         if let Some(v) = num_in(a, "drill_max", 0.0, NO_MAX)? {
             s.drill_max = v;
@@ -473,6 +489,7 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
         "time_s": plan.time.round(),
         "time": strategy::duration(plan.time),
         "problems": plan.problems,
+        "other_size": plan.other_size,
     });
     if with_program {
         v["file"] = post::file_name(&plan, &m).into();

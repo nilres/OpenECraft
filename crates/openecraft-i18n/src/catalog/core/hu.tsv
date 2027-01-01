@@ -2333,6 +2333,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	A rajz a(z) {} blokkra hivatkozik, amelyet nem definiál
 The embedded copy of the reference drawing is damaged	A referenciarajz beágyazott másolata sérült
 The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	A(z) Ø{} kivételéhez fúró kell, lyukasztógépen kerek lyukasztó: a T{} nem az
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} exportálási profil a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	A megfigyelő szeme legalább 300 mm-rel van a padló felett és a mennyezet alatt {} mm-nél
 The file holds no symbols: export the symbol library itself in EPLAN	A fájl nem tartalmaz szimbólumot: magát a szimbólumkönyvtárat exportáld az EPLAN-ban
@@ -2723,6 +2724,7 @@ Wrong number of values for {}	Hibás az értékek száma ennél: {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Gyártási év
 Zener diode	Zener-dióda
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nem kivétel: egy átmérő és egy szerszám, pl. 4.1 T4
 above	fent
 accepted	elfogadva
 added	hozzáadva
@@ -3239,6 +3241,8 @@ yellow	sárga
 {}: {} values of undefined properties	{}: {} nem definiált tulajdonság értéke
 {}: {} wires end there, the connection point takes {}	{}: {} vezeték végződik ott, a csatlakozási pont {} vezetéket fogad be
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} elhelyezve, a hozzárendelt alkatrészek ennyit biztosítanak: {}
+{}: Ø{} with {}	{}: Ø{} ezzel: {}
 {}{} has to be reworked: {}	{}{} utómunkát igényel: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
+Ø{} has two exceptions	A(z) Ø{} átmérőnek két kivétele van
