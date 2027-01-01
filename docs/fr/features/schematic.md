@@ -582,6 +582,10 @@ l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eu
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
 MCP : `add_text`, `update_text`.
 
+*Renommer l'appareil…* vers un repère déjà pris propose de fusionner les deux appareils et liste ce qui ne va pas ensemble :
+les valeurs différentes, avec le choix de celle qui reste, deux articles principaux ou fonctions principales et les points
+de connexion communs aux deux. Ligne de commande / MCP : `list_merge_conflicts`, `rename_device` avec `merge` et `take`.
+
 ## Graphiques de schéma
 
 Lignes, rectangles, cercles, ellipses, arcs, secteurs (*Insertion › Graphiques › Secteur* :

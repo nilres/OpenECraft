@@ -2983,6 +2983,7 @@ yellow	sarı
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ve {} klemens dizisi, fiş veya PLC kartıdır ve birleştirilemez
 {} and {} are not selective	{} ve {} seçici değil
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} ve {} için muayene ve test raporunda sonuçlar var; önce birinin sonuçlarını silin
+{} and {} have no different values of {}	{} ve {} için farklı {} değeri yok
 {} and {} join more than one connection	{} ile {} birden fazla bağlantıyı birleştiriyor
 {} cannot be changed	{} değiştirilemez
 {} cannot be removed	{} kaldırılamaz

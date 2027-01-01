@@ -2971,6 +2971,7 @@ yellow	galben
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} și {} sunt ambele un șir de cleme, un conector sau o placă PLC și nu pot fi unite
 {} and {} are not selective	{} și {} nu sunt selective
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} și {} au ambele rezultate în raportul de verificare; ștergeți mai întâi rezultatele unuia dintre ele
+{} and {} have no different values of {}	{} și {} nu au valori diferite pentru {}
 {} and {} join more than one connection	{} și {} unesc mai mult de o conexiune
 {} cannot be changed	{} nu poate fi modificat
 {} cannot be removed	{} nu poate fi eliminat

@@ -669,6 +669,7 @@ Connection definition point	Точка определения соединени
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Точка определения соединения: задаёт номер, цвет, сечение и жилу кабеля соединения
 Connection point designations	Обозначения точек подключения
 Connection points 1 and 2 are connected inside	Точки подключения 1 и 2 соединены внутри
+Connection points both have: {}	Точки подключения, имеющиеся у обоих: {}
 Connection:	Соединение:
 Connections ({})	Соединения ({})
 Connections / harness	Соединения / жгут
@@ -1727,6 +1728,7 @@ Macros placed on the pages (not printed)	Макросы, размещённые 
 Macro…	Макрос…
 Main earthing busbar	Главная заземляющая шина
 Main part of the device	Основное изделие устройства
+Main part: {} stays, {} becomes a further part	Главное изделие: {} остаётся, {} становится дополнительным изделием
 Main working window	Главное рабочее окно
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Создавайте собственные отчёты из форматов: объекты, фильтр, группы, сортировки и столбцы, с предпросмотром
 Make the selected elements of this project equal to the compared ones	Сделать выбранные элементы этого проекта такими же, как сравниваемые
@@ -3320,6 +3322,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Дни слева направо, часы каждого снизу вверх, в цветах освещённости в среднем по рабочей плоскости; линии отмечают часы использования
 The definition was changed meanwhile: Save replaces that version	Определение тем временем изменилось: «Сохранить» заменит эту версию
 The description and the values of the existing device stay; only missing ones are filled in.	Описание и значения существующего устройства сохраняются; дополняются только недостающие.
+The device has {} main functions afterwards	После этого главных функций у устройства: {}
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Устройство или распределительная коробка цепи, от которой идёт кабель следующего устройства: там цепь разветвляется
 The devices do not fit onto the rail	Устройства не помещаются на рейку
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта
@@ -3717,6 +3720,7 @@ Value sets	Наборы значений
 Values	Значения
 Values (KEY=value; …)	Значения (KEY=значение; …)
 Values separated by commas	Значения через запятую
+Values that differ: choose the one that stays	Разные значения: выберите то, которое останется
 Values without a property definition (free project properties, removed definitions)	Значения без определения свойства (свободные свойства проекта, удалённые определения)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Пневмоострова, блоки подготовки воздуха и распределительные плиты: их устройства гидропневматики в порядке мест через пробел.
 Variable	Переменная

@@ -576,6 +576,10 @@ alineación y el factor de anchura de los textos. Los textos de un símbolo tamb
 un factor de anchura, que se ajusta en las propiedades del editor de símbolos. Línea de comandos /
 MCP: `add_text`, `update_text`.
 
+*Renombrar dispositivo…* hacia un identificador ya usado ofrece combinar los dos dispositivos y muestra lo que no encaja: los
+valores distintos, con la elección del que se mantiene, dos artículos principales o funciones principales y los puntos de
+conexión que ambos tienen. Línea de comandos / MCP: `list_merge_conflicts`, `rename_device` con `merge` y `take`.
+
 ## Gráficos del esquema
 
 Líneas, rectángulos, círculos, elipses, arcos, sectores (*Insertar › Gráficos › Sector*:

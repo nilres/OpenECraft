@@ -652,6 +652,7 @@ Connection definition point	연결 정의점
 Connection definition point: defines number, colour, cross-section and cable core of a connection	연결 정의점: 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다
 Connection point designations	연결 지점 명칭
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
+Connection points both have: {}	둘 다 가진 연결점: {}
 Connection:	연결:
 Connections ({})	연결({})
 Connections / harness	연결 / 하네스
@@ -1680,6 +1681,7 @@ Macros placed on the pages (not printed)	페이지에 배치된 매크로(인쇄
 Macro…	매크로…
 Main earthing busbar	주 접지 부스바
 Main part of the device	장치의 주 부품
+Main part: {} stays, {} becomes a further part	주 부품: {} 유지, {}은(는) 추가 부품이 됨
 Main working window	주 작업 창
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	형식에서 나만의 보고서 만들기: 객체, 필터, 그룹, 정렬, 열, 미리 보기 포함
 Make the selected elements of this project equal to the compared ones	이 프로젝트의 선택한 요소를 비교 대상과 같게 만듭니다
@@ -3220,6 +3222,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	왼쪽에서 오른쪽으로 날, 아래에서 위로 각 날의 시간을, 작업면 평균 조도의 색으로 표시합니다. 선은 사용 시간을 나타냅니다
 The definition was changed meanwhile: Save replaces that version	그동안 정의가 변경되었습니다. 저장하면 그 버전이 바뀝니다
 The description and the values of the existing device stay; only missing ones are filled in.	기존 장치의 설명과 값은 유지되고 없는 것만 채워집니다.
+The device has {} main functions afterwards	이후 장치의 주 기능은 {}개입니다
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	다음 장치의 케이블이 시작되는 회로의 장치 또는 정션 박스: 회로가 그곳에서 분기됩니다
 The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오
@@ -3603,6 +3606,7 @@ Value sets	값 세트
 Values	값
 Values (KEY=value; …)	값(KEY=값; …)
 Values separated by commas	쉼표로 구분된 값
+Values that differ: choose the one that stays	서로 다른 값: 유지할 값을 선택하세요
 Values without a property definition (free project properties, removed definitions)	속성 정의가 없는 값(자유 프로젝트 속성, 제거된 정의)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	밸브 터미널, 서비스 유닛 및 매니폴드: 해당 유체 장치를 자리 순서대로 공백으로 구분.
 Variable	변수

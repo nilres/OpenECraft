@@ -77,7 +77,7 @@ pub enum Step {
     /// The device renamed.
     RenameDevice(String, String),
     /// The device joined with the device of the second tag.
-    MergeDevice(String, String),
+    MergeDevice(String, String, Vec<String>),
     /// The value of a property (key, value; empty removes it) the region at page row and id gives, through `update_region`.
     RegionValue { page: usize, id: u64, key: String, value: String },
     /// The own value of a property of the symbol of that id (key, value; empty removes it).
@@ -396,8 +396,8 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new }))?;
             Ok(Done::Nothing)
         }
-        Step::MergeDevice(old, new) => {
-            run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new, "merge": true }))?;
+        Step::MergeDevice(old, new, take) => {
+            run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new, "merge": true, "take": take }))?;
             Ok(Done::Nothing)
         }
         Step::RegionValue { page, id, key, value } => region_value(session, plugins, page, id, key, value),

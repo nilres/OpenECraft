@@ -671,6 +671,7 @@ Connection definition point	Forbindelsesdefinitionspunkt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Forbindelsesdefinitionspunkt: definerer nummer, farve, tværsnit og kabelleder for en forbindelse
 Connection point designations	Tilslutningsbetegnelser
 Connection points 1 and 2 are connected inside	Tilslutningspunkt 1 og 2 er forbundet internt
+Connection points both have: {}	Tilslutningspunkter, som begge har: {}
 Connection:	Forbindelse:
 Connections ({})	Forbindelser ({})
 Connections / harness	Forbindelser / ledningsnet
@@ -1729,6 +1730,7 @@ Macros placed on the pages (not printed)	Makroer placeret på siderne (udskrives
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
 Main part of the device	Enhedens hovedartikel
+Main part: {} stays, {} becomes a further part	Hovedartikel: {} bliver, {} bliver en yderligere artikel
 Main working window	Hovedarbejdsvindue
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Opret egne rapporter ud fra formater: objekterne, filter, grupper, sorteringer og kolonner, med forhåndsvisning
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
@@ -3325,6 +3327,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagene fra venstre mod højre, hver dags timer nedefra og op, i farverne for middelbelysningsstyrken over arbejdsplanet; linjerne markerer brugstimerne
 The definition was changed meanwhile: Save replaces that version	Definitionen er ændret i mellemtiden: Gem erstatter den version
 The description and the values of the existing device stay; only missing ones are filled in.	Beskrivelsen og værdierne for den eksisterende enhed bevares; kun manglende udfyldes.
+The device has {} main functions afterwards	Enheden har derefter {} hovedfunktioner
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Enheden eller samledåsen i gruppen, som den næste enheds kabel kommer fra: gruppen forgrener sig der
 The devices do not fit onto the rail	Enhederne passer ikke på skinnen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens enheder med tilstand, spænding og strøm samt projektets scenarier
@@ -3722,6 +3725,7 @@ Value sets	Værdisæt
 Values	Værdier
 Values (KEY=value; …)	Værdier (KEY=værdi; …)
 Values separated by commas	Værdier adskilt af kommaer
+Values that differ: choose the one that stays	Forskellige værdier: vælg den, der skal blive
 Values without a property definition (free project properties, removed definitions)	Værdier uden egenskabsdefinition (frie projektegenskaber, fjernede definitioner)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventiløer, behandlingsenheder og fordelerblokke: deres fluidenheder i pladsrækkefølge, adskilt af mellemrum.
 Variable	Variabel

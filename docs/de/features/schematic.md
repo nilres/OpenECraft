@@ -583,6 +583,10 @@ Texte. Auch die Texte eines Symbols haben einen Breitenfaktor, einzustellen in d
 Eigenschaften des Symboleditors. Befehlszeile /
 MCP: `add_text`, `update_text`.
 
+*Betriebsmittel umbenennen…* auf ein vergebenes Kennzeichen bietet an, die beiden Betriebsmittel zusammenzuführen, und listet, was
+nicht zusammenpasst: verschiedene Werte, mit der Wahl dessen, der bleibt, zwei Hauptartikel oder Hauptfunktionen und
+Anschlusspunkte, die beide haben. Kommandozeile / MCP: `list_merge_conflicts`, `rename_device` mit `merge` und `take`.
+
 ## Schaltplangrafik
 
 Linien, Rechtecke, Kreise, Ellipsen, Bögen, Kreissektoren (*Einfügen › Grafik › Kreissektor*:

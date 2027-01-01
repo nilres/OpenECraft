@@ -671,6 +671,7 @@ Connection definition point	Punto di definizione collegamento
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punto di definizione collegamento: definisce numero, colore, sezione e anima del cavo di un collegamento
 Connection point designations	Designazioni dei punti di connessione
 Connection points 1 and 2 are connected inside	I punti di connessione 1 e 2 sono collegati internamente
+Connection points both have: {}	Punti di connessione presenti in entrambi: {}
 Connection:	Collegamento:
 Connections ({})	Collegamenti ({})
 Connections / harness	Collegamenti / cablaggio
@@ -1729,6 +1730,7 @@ Macros placed on the pages (not printed)	Macro posizionate sulle pagine (non sta
 Macro…	Macro…
 Main earthing busbar	Collettore principale di terra
 Main part of the device	Articolo principale del dispositivo
+Main part: {} stays, {} becomes a further part	Articolo principale: {} rimane, {} diventa un articolo aggiuntivo
 Main working window	Finestra di lavoro principale
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Crea report personalizzati da formati: oggetti, filtro, gruppi, ordinamenti e colonne, con anteprima
 Make the selected elements of this project equal to the compared ones	Rendi gli elementi selezionati di questo progetto uguali a quelli confrontati
@@ -3325,6 +3327,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	I giorni da sinistra a destra, le ore di ciascuno dal basso verso l'alto, nei colori dell'illuminamento medio sul piano di lavoro; le linee indicano le ore di utilizzo
 The definition was changed meanwhile: Save replaces that version	La definizione è cambiata nel frattempo: Salva sostituisce quella versione
 The description and the values of the existing device stay; only missing ones are filled in.	La descrizione e i valori del dispositivo esistente restano; vengono completati solo quelli mancanti.
+The device has {} main functions afterwards	Il dispositivo avrà poi {} funzioni principali
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	L'apparecchio o la scatola di derivazione del circuito da cui parte il cavo del prossimo apparecchio: lì il circuito si dirama
 The devices do not fit onto the rail	I dispositivi non entrano sulla guida
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	I dispositivi della simulazione con stato, tensione e corrente, e gli scenari del progetto
@@ -3722,6 +3725,7 @@ Value sets	Set di valori
 Values	Valori
 Values (KEY=value; …)	Valori (KEY=valore; …)
 Values separated by commas	Valori separati da virgole
+Values that differ: choose the one that stays	Valori diversi: scegliere quello che rimane
 Values without a property definition (free project properties, removed definitions)	Valori senza definizione di proprietà (proprietà di progetto libere, definizioni rimosse)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Isole di valvole, gruppi trattamento aria e collettori: i loro dispositivi fluidici nell'ordine dei posti, separati da spazi.
 Variable	Variabile

@@ -7,6 +7,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	常见
 A connection needs two different connection points	连接需要两个不同的连接点
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	约束说明柜体中两个元件的相对位置。元件可以移开：不会自动跟随。解决：把元件移回原位，修改约束的值，或删除约束。
 A copper bar needs at least one segment	铜排至少需要一个段
+A device cannot join itself	设备不能与自身合并
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
 A new page type needs the built-in type it is based on: {}	新的页类型需要它所基于的内置类型：{}
@@ -768,6 +769,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	列出宏更新方案：update_macro 和 update_macro_boxes 使用方案时选取哪些宏边框、其名称匹配多少个边框、项目中不存在的名称，以及方案来自的标准（general：项目自身的方案）
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	列出照明计算中房间可采用的用途，以及各自要求的照度 (lx)、均匀度和眩光评级限值 (UGR)
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	列出视图（导航器和对象列表，包括内置、插件和项目的视图）：用于 run_view 的名称、标题和输入
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	列出一个设备并入另一个设备时 (rename_device 带 merge) 不一致之处：属性的不同值、两个主部件或主功能、两者都有的连接点名称。不作任何更改
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	列出电路在仿真中驱动的对象：项目的运动和为流体原理图中的气缸生成的运动，以及驱动它们的设备和它们的位置开关
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	列出照明计算所知的房间信息：用途、要求照度 (lx)、均匀度、工作面、反射率，以及灯具在房间平面图中的位置（x、z，单位 mm）、距地面高度、光通量 (lm)、功率 (W) 和其配光的来源（file：文件，flux：仅知光通量，none：无）
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	列出设备出现的位置：页面上的符号和柜体布局中的项目，各附表示类型 (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1504,6 +1506,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	原�
 T-connections: dot, large_dot or none	T 形连接：dot、large_dot 或 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T型节点：主干方向；桥接：连接进入的一侧（left、right、up 或 down）
 Tag new devices by the format (default off: letter & n)	按格式为新设备编标识（默认关闭：letter & n）
+Tag of the device it joins	并入的目标设备的标识符
+Tag of the device that joins	要并入的设备的标识符
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
@@ -1824,6 +1828,7 @@ Wires crossing without connection: none, arc, bridge or gap	无连接交叉的�
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	对其保护设备而言过细的导线以及电缆的电压降 (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 为 0 时：连接通往的连接点，<符号 ID>:<引脚索引>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 为 0 时：连接起始的连接点，<符号 ID>:<引脚索引>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	与 merge 一起使用：这些属性的键 (list_merge_conflicts)，其值取自并入的设备，而不是现有设备
 With pages for every group: one page without rows while no group has any (default false)	每个组使用新页时：所有组都没有行时保留一个空页（默认 false）
 With the daylight factor of every point of the grid	含网格每个点的采光系数
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	在报表的标题、名称和搜索词（如 VDE 0100-600 等标准）中查找的词
@@ -1889,6 +1894,8 @@ scale, scale_round or keep	scale、scale_round 或 keep
 sequential, page_column, potential or format	sequential, page_column, potential 或 format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel、stainless_steel、aluminium 或 plastic
 source, target or none	source（来源）、target（目标）或 none（无）
+take is a list of property keys	take 是属性键的列表
+take needs merge	take 需要 merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link 或 quantity（默认 text）
 tn_s, tn_c, tn_c_s, tt or it	tn_s、tn_c、tn_c_s、tt 或 it
 too long	过长

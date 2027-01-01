@@ -670,6 +670,7 @@ Connection definition point	Bod definice spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
+Connection points both have: {}	Připojovací body, které mají oba: {}
 Connection:	Spojení:
 Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
@@ -1728,6 +1729,7 @@ Macros placed on the pages (not printed)	Makra umístěná na stránkách (netis
 Macro…	Makro…
 Main earthing busbar	Hlavní uzemňovací přípojnice
 Main part of the device	Hlavní artikl zařízení
+Main part: {} stays, {} becomes a further part	Hlavní artikl: {} zůstává, {} se stane dalším artiklem
 Main working window	Hlavní pracovní okno
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Vytvářejte vlastní výkazy z formátů: objekty, filtr, skupiny, řazení a sloupce, s náhledem
 Make the selected elements of this project equal to the compared ones	Sladit vybrané prvky tohoto projektu s porovnávanými
@@ -3321,6 +3323,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dny zleva doprava, hodiny každého zdola nahoru, v barvách průměrné osvětlenosti přes pracovní rovinu; čáry vyznačují hodiny využití
 The definition was changed meanwhile: Save replaces that version	Definice se mezitím změnila: Uložit nahradí tuto verzi
 The description and the values of the existing device stay; only missing ones are filled in.	Popis a hodnoty existujícího přístroje zůstanou; doplní se jen chybějící.
+The device has {} main functions afterwards	Přístroj bude mít poté hlavních funkcí: {}
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Přístroj nebo odbočná krabice obvodu, ze které vede kabel dalšího přístroje: tam se obvod větví
 The devices do not fit onto the rail	Přístroje se na lištu nevejdou
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Přístroje simulace s jejich stavem, napětím a proudem a scénáře projektu
@@ -3718,6 +3721,7 @@ Value sets	Sady hodnot
 Values	Hodnoty
 Values (KEY=value; …)	Hodnoty (KEY=hodnota; …)
 Values separated by commas	Hodnoty oddělené čárkami
+Values that differ: choose the one that stays	Rozdílné hodnoty: vyberte tu, která zůstane
 Values without a property definition (free project properties, removed definitions)	Hodnoty bez definice vlastnosti (volné vlastnosti projektu, odebrané definice)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventilové terminály, jednotky úpravy vzduchu a rozvodové bloky: jejich tekutinové přístroje v pořadí míst, oddělené mezerami.
 Variable	Proměnná

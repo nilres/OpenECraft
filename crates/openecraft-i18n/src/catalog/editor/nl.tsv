@@ -671,6 +671,7 @@ Connection definition point	Verbindingsdefinitiepunt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
+Connection points both have: {}	Aansluitpunten die beide hebben: {}
 Connection:	Verbinding:
 Connections ({})	Verbindingen ({})
 Connections / harness	Verbindingen / kabelboom
@@ -1729,6 +1730,7 @@ Macros placed on the pages (not printed)	Op de pagina's geplaatste macro's (niet
 Macro…	Macro…
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
+Main part: {} stays, {} becomes a further part	Hoofdartikel: {} blijft, {} wordt een verder artikel
 Main working window	Hoofdwerkvenster
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Maak eigen rapporten van indelingen: de objecten, filter, groepen, sorteringen en kolommen, met voorbeeld
 Make the selected elements of this project equal to the compared ones	De geselecteerde elementen van dit project gelijkmaken aan de vergeleken elementen
@@ -3325,6 +3327,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	De dagen van links naar rechts, de uren van elk van onder naar boven, in de kleuren van de verlichtingssterkte gemiddeld over het werkvlak; de lijnen markeren de gebruiksuren
 The definition was changed meanwhile: Save replaces that version	De definitie is intussen gewijzigd: Opslaan vervangt die versie
 The description and the values of the existing device stay; only missing ones are filled in.	De omschrijving en waarden van het bestaande apparaat blijven; alleen ontbrekende worden aangevuld.
+The device has {} main functions afterwards	Het apparaat heeft daarna {} hoofdfuncties
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Het apparaat of de aftakdoos van de groep waar de kabel van het volgende apparaat vandaan komt: daar vertakt de groep
 The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	De apparaten van de simulatie met hun toestand, spanning en stroom, en de scenario's van het project
@@ -3722,6 +3725,7 @@ Value sets	Waardensets
 Values	Waarden
 Values (KEY=value; …)	Waarden (KEY=waarde; …)
 Values separated by commas	Waarden, gescheiden door komma's
+Values that differ: choose the one that stays	Verschillende waarden: kies welke blijft
 Values without a property definition (free project properties, removed definitions)	Waarden zonder eigenschapsdefinitie (vrije projecteigenschappen, verwijderde definities)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventieleilanden, verzorgingseenheden en verdeelblokken: hun vloeistoftechnische apparaten in plaatsvolgorde, gescheiden door spaties.
 Variable	Variabele

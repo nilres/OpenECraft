@@ -516,6 +516,10 @@ rotated selection; DXF / DWG import keeps text rotation, alignment and width fac
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.
 
+*Rename device…* onto a tag that is taken offers to merge the two devices and lists what does not go together: values
+that differ, with a choice of the one that stays, two main parts or main functions and connection points both have.
+Command line / MCP: `list_merge_conflicts`, `rename_device` with `merge` and `take`.
+
 ## Schematic graphics
 
 Lines, rectangles, circles, ellipses, arcs, sectors (*Insert › Graphics › Sector*:

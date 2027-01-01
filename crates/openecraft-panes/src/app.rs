@@ -60,6 +60,7 @@ pub mod plc_pane;
 pub mod strips_pane;
 pub mod pane_views;
 pub mod unplaced_pane;
+pub mod device_merge_ui;
 pub mod devices_pane;
 pub mod numbering_ui;
 pub mod properties_panel;

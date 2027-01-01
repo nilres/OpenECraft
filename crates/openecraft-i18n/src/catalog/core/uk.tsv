@@ -2969,6 +2969,7 @@ yellow	жовтий
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} і {} — клемники, роз'єми або карти ПЛК, їх не можна об'єднати
 {} and {} are not selective	{} і {} не селективні
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них
+{} and {} have no different values of {}	{} і {} не мають різних значень: {}
 {} and {} join more than one connection	{} і {} з'єднують більше ніж одне з'єднання
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити

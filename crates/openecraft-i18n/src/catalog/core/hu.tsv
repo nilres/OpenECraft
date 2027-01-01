@@ -2969,6 +2969,7 @@ yellow	sárga
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
 {} and {} are not selective	{} és {} nem szelektív
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} és {} egyaránt rendelkezik eredményekkel az ellenőrzési és vizsgálati jegyzőkönyvben; először törölje az egyik eredményeit
+{} and {} have no different values of {}	{} és {} nem tér el ebben: {}
 {} and {} join more than one connection	{} és {} több kapcsolatot is összeköt
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el

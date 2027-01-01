@@ -2974,6 +2974,7 @@ yellow	gul
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene
+{} and {} have no different values of {}	{} og {} har ingen forskellige værdier af {}
 {} and {} join more than one connection	{} og {} forbinder mere end én forbindelse
 {} cannot be changed	{} kan ikke ændres
 {} cannot be removed	{} kan ikke fjernes

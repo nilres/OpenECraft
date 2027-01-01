@@ -2972,6 +2972,7 @@ yellow	žlutá
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} a {} jsou svorkovnice, konektor nebo karta PLC a nelze je sloučit
 {} and {} are not selective	{} a {} nejsou selektivní
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} a {} mají výsledky v revizní zprávě; nejprve vymažte výsledky jednoho z nich
+{} and {} have no different values of {}	{} a {} nemají rozdílné hodnoty vlastnosti {}
 {} and {} join more than one connection	{} a {} spojují více než jedno spojení
 {} cannot be changed	{} nelze změnit
 {} cannot be removed	{} nelze odebrat
