@@ -1110,6 +1110,8 @@ The `individual_panel_terminals` feature adds `PanelItem.terminal`: a nonempty d
 
 The `explicit_panel_geometry` feature retains `PanelItem.single_part`: the footprint represents only its own catalog part even with no terminal designation. Missing catalog dimensions can generate non-exact connection points using the instance footprint, without rewriting the catalog. Multiple physical views resolve by selected article only when unique. `Enclosure.no_implicit_plate` suppresses the default plate, while `mounting_origin: [x,y,z]` gives an explicit mounting-face datum in enclosure coordinates. Open assemblies default to the zero datum and full canvas extent; their routing spaces have no cabinet walls. The add/set enclosure commands expose `implicit_plate`, `mounting_origin` (object with x/y/z; empty resets) `mounting_size` (object with width/height for a plate that is not centred; empty resets) and `door_hinge` (`left` or `right`, the edge the door is hinged at seen from the front), and device placement/edit commands expose `single_part`. Explicit plates contribute their own part to the material list.
 
+`similar_enclosures` lists the ten cabinets of the project most similar to an `enclosure`, each with its `id`, its `percent`, the `pairs` of items that belong together and its number of `items`. `take_over_enclosure` gives a cabinet the mounting planes, the plate area and the settings of items of a `template` (the name or the `id` of a cabinet) that it lacks. It answers with the new `planes`, whether the `plate` was set, the `items_changed` and in `open` what is left to do by hand, each with a `reason` and the IDs of its `items`.
+
 The `mounting_planes` feature preserves `Enclosure.planes`, the mounting planes of a cabinet (`id`, `name`, `kind` `plate`, `partition` or `swing_frame`, the face `base` they are parallel to, `x`, `y`, `w`, `h`, `distance`, `thickness`, `part`, `standoff` (empty: the catalog stand-off as long as `distance`), `hinge`), and the face value `{"Plane":[id, side]}` of the items on side 0 or 1 of such a plane; their coordinates are measured on the sheet as that side is seen. Use `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` and `list_mounting_planes`, and the face keys `plane1a`, `plane1b`, … wherever a command takes a `face`; `mount_in_rack` takes `side` `rear` for the rear rails of a 19-inch rack. A host without the feature cannot read a project that uses mounting planes.
 
 The `internal_separation` feature adds the plane kind `barrier` (a cover of insulating material that divides the cabinet like a `partition`) and `Enclosure.separation`, the form of internal separation of a cabinet to IEC 61439-2 (`Form1`, `Form2a`, `Form2b`, `Form3a`, `Form3b`, `Form4a`, `Form4b`; absent: not declared). Use `set_enclosure` with `separation` (`2b`, empty to clear) and `list_compartments`; the check `separation` reports what the form does not allow. A host without the feature cannot read a project with barriers.
@@ -1351,12 +1353,24 @@ A further representation type of a macro with parameters takes their values in i
 placeholders and in the inputs of its symbols; its bindings reach only its own drawings.
 
 `set_macro_values` (`macro_box`: the id from `insert_macro` or `list_macro_boxes`, `values`:
-`{"outlets": 3, "usb": null}`) changes the values of a placed macro with parameters in place, in
-one step; null takes a value back, those not named stay. It returns the ids `added` and
+`{"outlets": 3, "usb": null}`) changes the values of a placed macro in place, in
+one step; null takes a value back, those not named stay. `preset` names a value set of the macro, over which `values` come
+first; one of both is needed. `macro` (the macro or a library, JSON) is needed for a macro without parameters, which the
+project does not keep. It returns the ids `added` and
 `removed`, `removed_devices`, `overwritten` (values set by hand that the macro wrote over, with
 `id` or `device`, `property` and the former `value`) and `left` (wires and graphics changed by
 hand that stay as they are; terminals, plug pins and PLC points that keep their number or
 address where the macro has another one now). `set_symbol_inputs` refuses an input that a macro gives.
+
+`set_macro_box_items` (`macro_box`, `add`, `release`: item ids of its page) takes items into a macro box, out of another one they are
+in (unless that one is around the box), or releases them, and returns the `ids` it has then and how many `changed`. `remove_macro_boxes` (`macro_box`, `name` or `all`)
+removes boxes and leaves their items; it returns the ids `removed` and how many stay on released pages or pages a working section keeps (`locked`).
+
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) changes the data a macro box holds; what is not
+given stays, a blank one is taken out. `define_macro_box`, `make_macro` and `define_macro` take the same, `list_macro_boxes` gives them. In the
+JSON of a macro they are in `data` (`version`, `source_project`, `reference`), left out when empty. A box is outdated when its macro has
+another `version`, if both have one. `update_macro` lists in `data_replaced` what had been entered at the boxes (`macro_box` with the values
+it had) and is that of the macro now.
 
 `define_macro` also takes `components`, the macros a macro contains, in an `items` array
 with `key`, `macro`, `count`, `enable`, `values` and `structure`; `macro` then has to be the
