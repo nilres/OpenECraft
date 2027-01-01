@@ -645,7 +645,6 @@ Cannot keep the backup {}: {}	Varmuuskopiota {} ei voida säilyttää: {}
 Cannot open {}: {}	Kohdetta {} ei voi avata: {}
 Cards without station: {}	Kortit ilman asemaa: {}
 Case	Tapaus
-Cavity plug	Sokeatulppa
 Ceiling lights, downlights and wall lights	Kattovalaisimet, upotettavat valaisimet ja seinävalaisimet
 Cell temperatures of the strings	Paneeliketjujen kennolämpötilat
 Centre	Keskikohta
@@ -1745,7 +1744,6 @@ Fitted to the text	Sovitettu tekstiin
 Fitting the terminal ({} mm)	Riviliittimeen sopiva ({} mm)
 Fix all {} of this kind	Korjaa kaikki {} tämän tyyppiset
 Fixed page output from another project	Kiinteä sivutuloste toisesta projektista
-Fixing	Kiinnitys
 Float	Irrota
 Floor	Pohja
 Floor above ground	Lattia maan yläpuolella
@@ -3991,7 +3989,6 @@ Scrolling pans in every direction; pinch or Ctrl + scroll to zoom.	Vieritys pano
 Scrolling up and down pans sideways	Vieritys ylös ja alas panoroi sivuttain
 Scrolling up and down zooms at the pointer, sideways (horizontal wheel, Shift + wheel) pans.	Vieritys ylös ja alas zoomaa osoittimen kohdalla, sivuttain (vaakarulla, Vaihto + rulla) panoroi.
 Scrolling zooms, also where it pans	Vieritys zoomaa myös siellä, missä se panoroi
-Seal	Johdintiiviste
 Search (* and ? as placeholders)…	Hae (* ja ? jokerimerkkeinä)…
 Search all folders…	Hae kaikista kansioista…
 Search below this folder	Hae tämän kansion alta

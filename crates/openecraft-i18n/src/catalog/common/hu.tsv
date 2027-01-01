@@ -330,6 +330,7 @@ Harness data	Kábelköteg-adatok
 Harness tag, e.g. -WH1	A kábelköteg azonosítója, pl. -WH1
 Harness {} has no wires	A(z) {} kábelkötegnek nincsenek vezetékei
 Harnesses	Kábelkötegek
+Harnesses in the bill of materials	Kábelkötegek az anyagjegyzékben
 Heating	Fűtés
 Height	Magasság
 Height above floor	Padló feletti magasság

@@ -823,6 +823,7 @@ Functional assignment (==)	Assegnazione funzionale (==)
 Functional bonding	Collegamento equipotenziale funzionale
 Furniture is at least 10 mm wide, deep and high	Un arredo è largo, profondo e alto almeno 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Un arredo si trova tra il pavimento e il soffitto a {} mm
+Further part	Altro articolo
 Further placement of	Ulteriore posizionamento di
 Further reference designations	Altre designazioni di riferimento
 Fuse (NFPA)	Fusibile (NFPA)
@@ -1065,6 +1066,9 @@ Item numbers of the project's symbols and function definitions	Numeri di element
 Items from standards further down the list	Elementi di norme più in basso nell'elenco
 Items that no longer fit on their face: {}	Elementi che non stanno più sulla loro faccia: {}
 Items without a counterpart in {}: {}	Elementi senza corrispondente in {}: {}
+Its material	Il loro materiale
+Its part and its material	Il loro articolo e il loro materiale
+Its part, without one its material	Il loro articolo, altrimenti il loro materiale
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Ponticelli
@@ -2774,6 +2778,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Il colore GNYE è ri
 Wire colours and cross-sections	Colori e sezioni dei conduttori
 Wire crossings and connections	Incroci e giunzioni dei fili
 Wire defaults	Valori predefiniti dei conduttori
+Wire end terminal	Terminale del conduttore
 Wire jumper	Ponticello a filo
 Wire list (panel routing)	Lista conduttori (instradamento nel quadro)
 Wire marker	Marcatore conduttore

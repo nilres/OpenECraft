@@ -2,10 +2,10 @@
 //! plugs, companies, symbols, forms, plot frames and options.
 
 use openecraft_core::bill::{self, Scope};
+use openecraft_core::harness::Wired;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{Connection, Netlist};
-use openecraft_core::panel::RoutedWire;
+use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
 use openecraft_core::production::Ends;
 use openecraft_core::table::Table;
@@ -20,12 +20,14 @@ struct Used {
     within: String,
     part: String,
     quantity: f32,
+    /// More than `quantity` is needed: a length is not known.
+    open: bool,
     target: Option<(usize, u64)>,
 }
 
 /// Every part of the bill of materials at the place it is used, each assembly followed by its
 /// components: the lines the bill of materials sums.
-fn used_parts(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Vec<Used> {
+fn used_parts(prj: &Project, idx: &Index, an: &dyn Wired, ends: &Ends) -> Vec<Used> {
     let target = |tag: &str| {
         let dev = idx.devices.get(tag)?;
         let loc = dev.mains.first().or(dev.others.first()).or(dev.auxs.first()).or(dev.overviews.first())?;
@@ -33,20 +35,20 @@ fn used_parts(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, co
     };
     let mut out: Vec<Used> = bill::bill_of_parts(prj, idx, Scope::Project)
         .into_iter()
-        .map(|r| Used { target: target(&r.tag), within: r.within.last().cloned().unwrap_or_default(), tag: r.tag, part: r.part, quantity: r.quantity })
+        .map(|r| Used { target: target(&r.tag), within: r.within.last().cloned().unwrap_or_default(), tag: r.tag, part: r.part, quantity: r.quantity, open: false })
         .collect();
-    for (part, quantity, used) in super::loose_material(prj, idx, wiring, ends, conns) {
+    for super::Loose { part, quantity, open, used } in super::loose_material(prj, idx, an, ends) {
         let tag = used.join(", ");
         let components = openecraft_core::parts::assembly_rows(prj, &part, quantity);
         let target = used.first().and_then(|t| target(t));
-        out.push(Used { tag: tag.clone(), within: String::new(), part, quantity, target });
-        out.extend(components.into_iter().map(|(path, part, quantity)| Used { tag: tag.clone(), within: path.last().cloned().unwrap_or_default(), part, quantity, target }));
+        out.push(Used { tag: tag.clone(), within: String::new(), part, quantity, open, target });
+        out.extend(components.into_iter().map(|(path, part, quantity)| Used { tag: tag.clone(), within: path.last().cloned().unwrap_or_default(), part, quantity, open, target }));
     }
     out
 }
 
 /// The parts list: a row per part of every device, nothing summed.
-pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Table {
+pub(super) fn parts_list(prj: &Project, idx: &Index, an: &dyn Wired, ends: &Ends) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Device tag"), 1.2),
         (tr_const!("Qty"), 0.5),
@@ -61,11 +63,12 @@ pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends
     ]);
     t.device_link_columns = vec![0];
     let missing = Part { description: tr("(part not in project – synchronize parts)").into(), ..Default::default() };
-    for u in used_parts(prj, idx, wiring, ends, conns) {
+    for u in used_parts(prj, idx, an, ends) {
         let found = openecraft_core::parts::find_part(prj, None, &u.part);
         let p = found.as_deref().unwrap_or(&missing);
-        // Metered cable without a length: its quantity is not known.
-        let qty = if u.quantity == 0.0 { "?".into() } else if u.quantity.fract() == 0.0 { format!("{:.0}", u.quantity) } else { format!("{:.2}", u.quantity) };
+        // Metered cable or a sleeve without a length: its quantity is not known.
+        let number = if u.quantity.fract() == 0.0 { format!("{:.0}", u.quantity) } else { format!("{:.2}", u.quantity) };
+        let qty = if u.quantity == 0.0 { "?".into() } else if u.open { format!("{number} + ?") } else { number };
         t.push(vec![u.tag, qty, p.quantity_unit.clone(), u.part, p.type_number.clone(), p.manufacturer.clone(), p.order_number.clone(), p.supplier.clone(), p.description.clone(), u.within], u.target);
     }
     t
@@ -73,14 +76,14 @@ pub(super) fn parts_list(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends
 
 /// The manufacturers, then the suppliers, of the parts used, each with its part numbers; the parts
 /// that name none come last with an empty name.
-pub(super) fn companies(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &Ends, conns: &[Connection]) -> Table {
+pub(super) fn companies(prj: &Project, idx: &Index, an: &dyn Wired, ends: &Ends) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Role"), 0.8),
         (tr_const!("Company"), 1.6),
         (tr_const!("Parts"), 0.5),
         (tr_const!("Part numbers"), 5.0),
     ]);
-    let used: BTreeSet<String> = used_parts(prj, idx, wiring, ends, conns).into_iter().map(|u| u.part).collect();
+    let used: BTreeSet<String> = used_parts(prj, idx, an, ends).into_iter().map(|u| u.part).collect();
     let used: Vec<_> = used.iter().map(|n| (n, openecraft_core::parts::find_part(prj, None, n))).collect();
     for (role, supplier) in [(tr("Manufacturer"), false), (tr("Supplier"), true)] {
         let of = |p: &Part| if supplier { p.supplier.trim().to_string() } else { p.manufacturer.trim().to_string() };

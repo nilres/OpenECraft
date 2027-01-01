@@ -17,10 +17,10 @@ fn the_parts_list_has_the_lines_the_bill_of_materials_sums() {
         let an = Analysis::build(&prj);
         let t = table(&prj, &an, ReportKind::DevicePartsList);
         let mut sums: BTreeMap<String, f32> = BTreeMap::new();
-        for u in used_parts(&prj, &an.index, &an.wiring, &an.ends, &an.connections).into_iter().filter(|u| u.within.is_empty()) {
+        for u in used_parts(&prj, &an.index, &an, &an.ends).into_iter().filter(|u| u.within.is_empty()) {
             *sums.entry(u.part).or_default() += u.quantity;
         }
-        let groups = bom_groups(&prj, &an.index, &an.wiring, &an.ends, &an.connections);
+        let groups = bom_groups(&prj, &an.index, &an, &an.ends);
         assert_eq!(sums.keys().collect::<Vec<_>>(), groups.keys().collect::<Vec<_>>());
         assert!(groups.iter().all(|(part, g)| (g.qty - sums[part]).abs() < 0.01));
         assert!(t.rows.len() >= groups.len() && t.targets.len() == t.rows.len());

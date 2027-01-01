@@ -823,6 +823,7 @@ Functional assignment (==)	Funkční přiřazení (==)
 Functional bonding	Funkční pospojování
 Furniture is at least 10 mm wide, deep and high	Nábytek je široký, hluboký a vysoký alespoň 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Nábytek stojí mezi podlahou a stropem ve výšce {} mm
+Further part	Další artikl
 Further placement of	Další umístění
 Further reference designations	Další referenční označení
 Fuse (NFPA)	Pojistka (NFPA)
@@ -1065,6 +1066,9 @@ Item numbers of the project's symbols and function definitions	Čísla položek 
 Items from standards further down the list	Položky z norem níže v seznamu
 Items that no longer fit on their face: {}	Prvky, které se už nevejdou na svou plochu: {}
 Items without a counterpart in {}: {}	Prvky bez protějšku v {}: {}
+Its material	Jejich materiál
+Its part and its material	Jejich artikl a jejich materiál
+Its part, without one its material	Jejich artikl, bez něj jejich materiál
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Propojky
@@ -2769,6 +2773,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Barva vodiče GNYE j
 Wire colours and cross-sections	Barvy a průřezy vodičů
 Wire crossings and connections	Křížení a spojení vodičů
 Wire defaults	Výchozí hodnoty vodičů
+Wire end terminal	Koncovka vodiče
 Wire jumper	Drátová propojka
 Wire list (panel routing)	Seznam vodičů (vedení v rozváděči)
 Wire marker	Štítek vodiče

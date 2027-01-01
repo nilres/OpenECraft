@@ -823,6 +823,7 @@ Functional assignment (==)	Funktionell tillordning (==)
 Functional bonding	Funktionspotentialutjämning
 Furniture is at least 10 mm wide, deep and high	Möbler är minst 10 mm breda, djupa och höga
 Furniture stands between the floor and the ceiling at {} mm	Möbler står mellan golvet och taket på {} mm
+Further part	Övrig artikel
 Further placement of	Ytterligare placering av
 Further reference designations	Ytterligare referensbeteckningar
 Fuse (NFPA)	Säkring (NFPA)
@@ -1065,6 +1066,9 @@ Item numbers of the project's symbols and function definitions	Objektnummer för
 Items from standards further down the list	Objekt från standarder längre ner i listan
 Items that no longer fit on their face: {}	Objekt som inte längre får plats på sin yta: {}
 Items without a counterpart in {}: {}	Objekt utan motsvarighet i {}: {}
+Its material	Deras material
+Its part and its material	Deras artikel och deras material
+Its part, without one its material	Deras artikel, utan artikel deras material
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Byglar
@@ -2770,6 +2774,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Ledarfärgen GNYE ä
 Wire colours and cross-sections	Ledarfärger och tvärsnitt
 Wire crossings and connections	Ledningskorsningar och -förbindelser
 Wire defaults	Standardvärden för ledningar
+Wire end terminal	Ledningsändkontakt
 Wire jumper	Trådbygel
 Wire list (panel routing)	Ledningslista (skåpdragning)
 Wire marker	Ledningsmärkning

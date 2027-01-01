@@ -1193,6 +1193,7 @@ Functions of a device	Funktionen eines Betriebsmittels	Fonctions d'un appareil	F
 Functions placed	Platzierte Funktionen	Fonctions placées	Funciones colocadas
 Furniture is at least 10 mm wide, deep and high	Möbel sind mindestens 10 mm breit, tief und hoch	Un meuble a au moins 10 mm de largeur, de profondeur et de hauteur	Un mueble tiene al menos 10 mm de ancho, de profundidad y de altura
 Furniture stands between the floor and the ceiling at {} mm	Möbel stehen zwischen dem Boden und der Decke in {} mm Höhe	Un meuble se trouve entre le sol et le plafond à {} mm	Un mueble está entre el suelo y el techo a {} mm
+Further part	Weiterer Artikel	Autre article	Otro artículo
 Further placement of	Weitere Platzierung von	Placement supplémentaire de	Colocación adicional de
 Further reference designations	Weitere Referenzkennzeichen	Autres désignations de référence	Otras designaciones de referencia
 Further values that do not fit the schema of the file: {}	Weitere Werte, die nicht zum Schema der Datei passen: {}	Autres valeurs qui ne correspondent pas au schéma du fichier : {}	Otros valores que no se ajustan al esquema del archivo: {}
@@ -1516,6 +1517,9 @@ Item {} is no symbol or text: decide for page {} as a whole	Element {} ist weder
 Items from standards further down the list	Elemente aus Normen weiter unten in der Liste	Éléments de normes plus bas dans la liste	Elementos de normas más abajo en la lista
 Items that no longer fit on their face: {}	Elemente, die nicht mehr auf ihre Fläche passen: {}	Éléments qui ne tiennent plus sur leur face : {}	Elementos que ya no caben en su cara: {}
 Items without a counterpart in {}: {}	Elemente ohne Gegenstück in {}: {}	Éléments sans équivalent dans {} : {}	Elementos sin equivalente en {}: {}
+Its material	Ihr Material	Son matériel	Su material
+Its part and its material	Ihr Artikel und ihr Material	Son article et son matériel	Su artículo y su material
+Its part, without one its material	Ihr Artikel, ohne einen ihr Material	Son article, sans article son matériel	Su artículo; sin él, su material
 JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japan)	JIS C 0401 (Japon)	JIS C 0401 (Japón)
 JPG picture (one page)	JPG-Bild (eine Seite)	Image JPG (une page)	Imagen JPG (una página)
@@ -4164,6 +4168,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Die Aderfarbe GNYE i
 Wire colours and cross-sections	Aderfarben und Querschnitte	Couleurs et sections des fils	Colores y secciones de los cables
 Wire crossings and connections	Leitungskreuzungen und -verbindungen	Croisements et jonctions des fils	Cruces y uniones de cables
 Wire defaults	Leitungsvorgaben	Valeurs par défaut des fils	Valores predeterminados de cables
+Wire end terminal	Aderendkontakt	Terminaison de fil	Terminal de hilo
 Wire ends open at {}	Offenes Verbindungsende bei {}	Extrémité de connexion ouverte en {}	Extremo de conexión abierto en {}
 Wire jumper	Drahtbrücke	Pont filaire	Puente de cable
 Wire list (panel routing)	Leitungsliste (Schaltschrank-Verlegung)	Liste des fils (cheminement en armoire)	Lista de hilos (tendido en armario)

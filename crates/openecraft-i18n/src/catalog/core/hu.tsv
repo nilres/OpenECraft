@@ -821,6 +821,7 @@ Functional assignment (==)	Funkcionális hozzárendelés (==)
 Functional bonding	Funkcionális potenciálkiegyenlítés
 Furniture is at least 10 mm wide, deep and high	A bútor legalább 10 mm széles, mély és magas
 Furniture stands between the floor and the ceiling at {} mm	A bútor a padló és a mennyezet között áll, {} mm magasságban
+Further part	További alkatrész
 Further placement of	További elhelyezése ennek
 Further reference designations	További referenciajelölések
 Fuse (NFPA)	Biztosító (NFPA)
@@ -1063,6 +1064,9 @@ Item numbers of the project's symbols and function definitions	A projekt szimbó
 Items from standards further down the list	A listában lejjebb álló szabványok elemei
 Items that no longer fit on their face: {}	Elemek, amelyek már nem férnek el a felületükön: {}
 Items without a counterpart in {}: {}	Elemek, amelyeknek nincs megfelelőjük itt: {}: {}
+Its material	Az anyaguk
+Its part and its material	Az alkatrészük és az anyaguk
+Its part, without one its material	Az alkatrészük, ennek híján az anyaguk
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
@@ -2766,6 +2770,7 @@ Wire colour GNYE is reserved for protective conductors ({})	A GNYE érszín a v�
 Wire colours and cross-sections	Érszínek és keresztmetszetek
 Wire crossings and connections	Vezetékkereszteződések és -csatlakozások
 Wire defaults	Vezeték-alapértékek
+Wire end terminal	Vezetékvég-csatlakozó
 Wire jumper	Huzaláthidaló
 Wire list (panel routing)	Vezetéklista (szekrényen belüli nyomvonal)
 Wire marker	Vezetékjelölő
