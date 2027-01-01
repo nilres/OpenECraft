@@ -460,6 +460,7 @@ Creation date	Data de criação
 Cross reference display	Exibição de referências cruzadas
 Cross-section of the motor circuit	Seção transversal do circuito do motor
 Cross-section {} carries {} A, less than the {} A of {}	A seção transversal {} conduz {} A, menos que os {} A de {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	A seção transversal {} conduz {} A, menos que os {} A de {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	O cruzamento na página {} não corresponde aos seus fios: precisa de um fio nas quatro direções e nenhum ponto de conexão ali
 Cubic metre per hour	Metro cúbico por hora
 Cubic metre per second	Metro cúbico por segundo
@@ -2826,6 +2827,7 @@ pigtail {} mm	rabicho {} mm
 pilot	pilotagem
 pink	rosa
 pressure	pressão
+rated current of the busbar {}	corrente nominal do barramento {}
 red	vermelho
 released	liberado
 rerouted (frozen route no longer possible)	roteado novamente (a rota congelada não é mais possível)
@@ -3023,6 +3025,7 @@ yellow	amarelo
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, rastreador MPP {}: as strings fornecem {} A, mais do que os {} A que ele usa (a potência é limitada)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, rastreador MPP {}: as strings atingem uma corrente de curto-circuito de {} A, mais do que os {} A que ele suporta
 {}, {} m apart	{}, a {} m de distância
+{}, {}, installation method {}, {} × {}	{}, {}, método de instalação {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd de {} anos está abaixo de 3 anos
 {}: PV array {} covers a roof window	{}: o sistema fotovoltaico {} cobre uma janela de telhado
 {}: PV array {} has {} modules, its device {} has {}	{}: o sistema fotovoltaico {} tem {} módulos, o seu dispositivo {} tem {}
@@ -3105,6 +3108,7 @@ yellow	amarelo
 {}: none for this cross-section	{}: nenhum para esta seção
 {}: not in the single-line diagram	{}: fora do diagrama unifilar
 {}: not placed in the panel layout	{}: não posicionado no layout do painel
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: não verificado, nos dados da peça do barramento {} a jusante falta a corrente nominal ou a dimensão das barras
 {}: only a single-line or overview symbol can be a further placement	{}: só um símbolo unifilar ou de visão geral pode ser um posicionamento adicional
 {}: only terminals on schematic pages have levels ({})	{}: só os bornes em páginas de esquema têm níveis ({})
 {}: open the project and save it before the folder is reorganised	{}: abra o projeto e guarde-o antes de reorganizar a pasta
@@ -3203,6 +3207,8 @@ yellow	amarelo
 {}: {} blocks the service space in front of {}	{}: {} bloqueia o espaço de serviço à frente de {}
 {}: {} cannot be made on {}	{}: {} não pode ser feito em {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} conduz {} A, a carga {} requer {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} conduz {} A, a carga {} de {} A requer {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} conduz {} A, as cargas {} de {} A no total requerem {} A ({})
 {}: {} changed after it was mounted	{}: {} foi alterado após a montagem
 {}: {} collides with {}	{}: {} colide com {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} descidas, a classe {} exige {} em volta do edifício

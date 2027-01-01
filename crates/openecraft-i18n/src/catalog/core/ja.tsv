@@ -433,6 +433,7 @@ Creation date	作成日
 Cross reference display	相互参照の表示
 Cross-section of the motor circuit	モーター回路の断面積
 Cross-section {} carries {} A, less than the {} A of {}	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています
+Cross-section {} carries {} A, less than the {} A of {} ({})	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています ({4})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	ページ {} の交差がその接続線と合いません：4方向すべてに接続線が必要で、その位置に接続点があってはなりません
 Cubic metre per hour	立方メートル/時
 Cubic metre per second	立方メートル/秒
@@ -2713,6 +2714,7 @@ pigtail {} mm	ピグテール {} mm
 pilot	パイロット
 pink	ピンク
 pressure	圧力
+rated current of the busbar {}	ブスバー {} の定格電流
 red	赤
 released	リリース済み
 rerouted (frozen route no longer possible)	再配線 (固定されたルートが使用できなくなりました)
@@ -2895,6 +2897,7 @@ yellow	黄
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}、MPPトラッカー {}：ストリングは {} A を供給し、使用できる {} A を超えています（出力が制限されます）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}、MPPトラッカー {}：ストリングの短絡電流は {} A に達し、許容値 {} A を超えています
 {}, {} m apart	{}、{} m 間隔
+{}, {}, installation method {}, {} × {}	{}、{}、敷設方法 {}、{} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} 年が 3 年を下回っています
 {}: PV array {} covers a roof window	{}：PVアレイ {} が天窓を覆っています
 {}: PV array {} has {} modules, its device {} has {}	{}：PVアレイ {} のモジュールは {} 枚、その機器 {} では {} 枚
@@ -2977,6 +2980,7 @@ yellow	黄
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません
 {}: not placed in the panel layout	{}: 盤レイアウトに配置されていません
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 未検証、後方のブスバー {} の部品データに定格電流またはバーの寸法がありません
 {}: only a single-line or overview symbol can be a further placement	{}: 追加の配置にできるのは単線シンボルまたは概要シンボルだけです
 {}: only terminals on schematic pages have levels ({})	{}: 段があるのは回路図ページの端子だけです（{}）
 {}: open the project and save it before the folder is reorganised	{}: フォルダーを再編成する前にプロジェクトを開いて保存してください
@@ -3070,6 +3074,8 @@ yellow	黄
 {}: {} blocks the service space in front of {}	{}: {} が {} の前面のサービススペースをふさいでいます
 {}: {} cannot be made on {}	{}: {} は {} では加工できません
 {}: {} carries {} A, the load {} needs {} A	{0}: {1} の許容電流は {2} A ですが、負荷 {3} には {4} A が必要です
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{0}: {1} の許容電流は {2} A ですが、{4} A の負荷 {3} には {5} A が必要です ({6})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{0}: {1} の許容電流は {2} A ですが、合計 {4} A の負荷 {3} には {5} A が必要です ({6})
 {}: {} changed after it was mounted	{}: {} は取付後に変更されました
 {}: {} collides with {}	{}: {} が {} と干渉しています
 {}: {} down conductors, class {} needs {} round the building	{}：引下げ導線 {} 本、クラス {} では建物の周囲に {} 本必要です

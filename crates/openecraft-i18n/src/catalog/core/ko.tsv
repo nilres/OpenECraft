@@ -434,6 +434,7 @@ Creation date	작성 날짜
 Cross reference display	상호 참조 표시
 Cross-section of the motor circuit	모터 회로의 단면적
 Cross-section {} carries {} A, less than the {} A of {}	단면적 {0}의 허용 전류 {1} A가 {3}의 {2} A보다 작습니다
+Cross-section {} carries {} A, less than the {} A of {} ({})	단면적 {0}의 허용 전류 {1} A가 {3}의 {2} A보다 작습니다 ({4})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	페이지 {}의 교차가 연결선과 맞지 않습니다: 네 방향 모두에 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Current capacity (A)	허용 전류(A)
 Current consumption	소비 전류
@@ -2694,6 +2695,7 @@ pigtail {} mm	피그테일 {} mm
 pilot	파일럿
 pink	분홍
 pressure	압력
+rated current of the busbar {}	부스바 {}의 정격 전류
 red	빨강
 released	릴리스됨
 rerouted (frozen route no longer possible)	경로 재지정됨(고정된 경로가 더 이상 불가능)
@@ -2876,6 +2878,7 @@ yellow	노랑
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP 트래커 {}: 스트링이 {} A를 공급하여 사용 가능한 {} A를 초과합니다 (출력 제한)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP 트래커 {}: 스트링 단락 전류가 {} A로 허용치 {} A를 초과합니다
 {}, {} m apart	{}, {} m 간격
+{}, {}, installation method {}, {} × {}	{}, {}, 포설 방법 {}, {} × {}
 {}: MTTFd {} years is below 3 years	{0}: MTTFd {1}년이 3년 미만입니다
 {}: PV array {} covers a roof window	{}: 태양광 어레이 {}이(가) 지붕창을 덮습니다
 {}: PV array {} has {} modules, its device {} has {}	{}: 태양광 어레이 {}의 모듈은 {}개, 그 장치 {}의 모듈은 {}개
@@ -2958,6 +2961,7 @@ yellow	노랑
 {}: none for this cross-section	{}: 이 단면적용 없음
 {}: not in the single-line diagram	{}: 단선도에 없습니다
 {}: not placed in the panel layout	{}: 패널 레이아웃에 배치되지 않음
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 검증되지 않음, 뒤쪽 부스바 {}의 부품 데이터에 정격 전류 또는 바 크기가 없습니다
 {}: only a single-line or overview symbol can be a further placement	{}: 단선 심볼 또는 개요 심볼만 추가 배치가 될 수 있습니다
 {}: only terminals on schematic pages have levels ({})	{}: 회로도 페이지의 단자만 단이 있습니다({})
 {}: open the project and save it before the folder is reorganised	{}: 폴더를 재구성하기 전에 프로젝트를 열고 저장하십시오
@@ -3051,6 +3055,8 @@ yellow	노랑
 {}: {} blocks the service space in front of {}	{}: {}이(가) {} 앞의 서비스 공간을 막고 있습니다
 {}: {} cannot be made on {}	{}: {}은(는) {}에서 가공할 수 없습니다
 {}: {} carries {} A, the load {} needs {} A	{0}: {1}의 허용 전류는 {2} A이며, 부하 {3}에는 {4} A가 필요합니다
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{0}: {1}의 허용 전류는 {2} A이며, {4} A 부하 {3}에는 {5} A가 필요합니다 ({6})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{0}: {1}의 허용 전류는 {2} A이며, 합계 {4} A인 부하 {3}에는 {5} A가 필요합니다 ({6})
 {}: {} changed after it was mounted	{}: 장착 후 {}이(가) 변경되었습니다
 {}: {} collides with {}	{0}: {1}이(가) {2}와(과) 충돌함
 {}: {} down conductors, class {} needs {} round the building	{}: 인하 도선 {}개, 등급 {}에는 건물 주위에 {}개가 필요합니다

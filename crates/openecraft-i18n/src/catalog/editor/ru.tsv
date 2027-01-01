@@ -730,7 +730,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Ток при максимальной мощности
 Current page only	Только текущая страница
 Current passes through	Ток проходит через
-Current-carrying capacity: {} × IEC 60204-1, table 6	Допустимый ток: {} × IEC 60204-1, таблица 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Допустимый ток: {} × IEC 60204-1, таблица 6; свыше 120 mm² IEC 60364-5-52, таблицы B.52.4 и B.52.5
 Current: {} A	Ток: {} A
 Customer rule sets	Наборы правил заказчика
 Customer, plant or standard	Заказчик, завод или стандарт

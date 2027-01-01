@@ -460,6 +460,7 @@ Creation date	Oprettelsesdato
 Cross reference display	Visning af krydsreferencer
 Cross-section of the motor circuit	Motorkredsens tværsnit
 Cross-section {} carries {} A, less than the {} A of {}	Tværsnittet {} kan bære {} A, mindre end de {} A for {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Tværsnittet {} kan bære {} A, mindre end de {} A for {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Krydsningen på side {} passer ikke til sine ledere: den kræver en leder i alle fire retninger og intet tilslutningspunkt der
 Cubic metre per hour	Kubikmeter pr. time
 Cubic metre per second	Kubikmeter pr. sekund
@@ -2821,6 +2822,7 @@ pigtail {} mm	pigtail {} mm
 pilot	styre
 pink	lyserød
 pressure	tryk
+rated current of the busbar {}	mærkestrøm for samleskinnen {}
 red	rød
 released	frigivet
 rerouted (frozen route no longer possible)	ført igen (fastlåst føring ikke længere mulig)
@@ -3018,6 +3020,7 @@ yellow	gul
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: strengene leverer {} A, mere end de {} A, den bruger (effekten begrænses)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: strengene når en kortslutningsstrøm på {} A, mere end de {} A, den tåler
 {}, {} m apart	{}, {} m mellem dem
+{}, {}, installation method {}, {} × {}	{}, {}, installationsmetode {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} år er under 3 år
 {}: PV array {} covers a roof window	{}: solcelleanlæg {} dækker et ovenlysvindue
 {}: PV array {} has {} modules, its device {} has {}	{}: solcelleanlæg {} har {} moduler, dets enhed {} har {}
@@ -3100,6 +3103,7 @@ yellow	gul
 {}: none for this cross-section	{}: ingen til dette tværsnit
 {}: not in the single-line diagram	{}: ikke i enstregsdiagrammet
 {}: not placed in the panel layout	{}: ikke placeret i tavlelayoutet
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: ikke eftervist, i komponentdataene for samleskinnen {} bagved mangler mærkestrømmen eller skinnestørrelsen
 {}: only a single-line or overview symbol can be a further placement	{}: kun et enstreget symbol eller et oversigtssymbol kan være en yderligere placering
 {}: only terminals on schematic pages have levels ({})	{}: kun klemmer på diagramsider har etager ({})
 {}: open the project and save it before the folder is reorganised	{}: åbn projektet, og gem det, før mappen reorganiseres
@@ -3198,6 +3202,8 @@ yellow	gul
 {}: {} blocks the service space in front of {}	{}: {} spærrer serviceområdet foran {}
 {}: {} cannot be made on {}	{}: {} kan ikke fremstilles på {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} kan bære {} A, belastningen {} kræver {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} kan bære {} A, belastningen {} på {} A kræver {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} kan bære {} A, belastningerne {} på i alt {} A kræver {} A ({})
 {}: {} changed after it was mounted	{}: {} er ændret, efter at det blev monteret
 {}: {} collides with {}	{}: {} kolliderer med {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} nedledere, klasse {} kræver {} rundt om bygningen

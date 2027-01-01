@@ -430,6 +430,7 @@ Creation date	创建日期
 Cross reference display	交叉引用显示
 Cross-section of the motor circuit	电机电路的截面积
 Cross-section {} carries {} A, less than the {} A of {}	截面积 {0} 的载流量为 {1} A，小于 {3} 的 {2} A
+Cross-section {} carries {} A, less than the {} A of {} ({})	截面积 {0} 的载流量为 {1} A，小于 {3} 的 {2} A（{4}）
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	第 {} 页上的交叉与其连接线不匹配：需要四个方向都有连接线，且该处不能有连接点
 Cubic metre per hour	立方米每小时
 Cubic metre per second	立方米每秒
@@ -2683,6 +2684,7 @@ pigtail {} mm	屏蔽辫线 {} mm
 pilot	先导
 pink	粉红色
 pressure	压力
+rated current of the busbar {}	母线 {} 的额定电流
 red	红色
 released	已发布
 rerouted (frozen route no longer possible)	已重新布线（冻结布线已不可行）
@@ -2865,6 +2867,7 @@ yellow	黄色
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}，MPP 跟踪器 {}：组串输出 {} A，超过其可用的 {} A（功率受限）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}，MPP 跟踪器 {}：组串短路电流达 {} A，超过其允许的 {} A
 {}, {} m apart	{}，间距 {} m
+{}, {}, installation method {}, {} × {}	{}，{}，敷设方式 {}，{} × {}
 {}: MTTFd {} years is below 3 years	{}：MTTFd {} 年低于 3 年
 {}: PV array {} covers a roof window	{}：光伏阵列 {} 遮挡了一扇屋顶窗
 {}: PV array {} has {} modules, its device {} has {}	{}：光伏阵列 {} 有 {} 块组件，其设备 {} 有 {} 块
@@ -2947,6 +2950,7 @@ yellow	黄色
 {}: none for this cross-section	{}：无此截面规格
 {}: not in the single-line diagram	{}：不在单线图中
 {}: not placed in the panel layout	{}：未在安装板布局中放置
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}：未验证，其后母线 {} 的部件数据缺少额定电流或母线尺寸
 {}: only a single-line or overview symbol can be a further placement	{}: 只有单线符号或概览符号可以作为附加放置
 {}: only terminals on schematic pages have levels ({})	{}：只有原理图页上的端子才有层（{}）
 {}: open the project and save it before the folder is reorganised	{}：重新组织文件夹之前，请打开项目并保存
@@ -3040,6 +3044,8 @@ yellow	黄色
 {}: {} blocks the service space in front of {}	{}：{} 阻挡了 {} 前方的维护空间
 {}: {} cannot be made on {}	{}：{} 无法在 {} 上加工
 {}: {} carries {} A, the load {} needs {} A	{}：{} 的载流量为 {} A，负载 {} 需要 {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}：{} 的载流量为 {} A，{} 负载（{} A）需要 {} A（{}）
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}：{} 的载流量为 {} A，{} 负载（合计 {} A）需要 {} A（{}）
 {}: {} changed after it was mounted	{}：{} 在安装后已更改
 {}: {} collides with {}	{}：{} 与 {} 碰撞
 {}: {} down conductors, class {} needs {} round the building	{}：{} 根引下线，类别 {} 需要在建筑物周围设置 {} 根

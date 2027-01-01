@@ -750,7 +750,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Maksimum güçteki akım
 Current page only	Yalnızca geçerli sayfa
 Current passes through	Akım geçişi
-Current-carrying capacity: {} × IEC 60204-1, table 6	Akım taşıma kapasitesi: {} × IEC 60204-1, tablo 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Akım taşıma kapasitesi: {} × IEC 60204-1, tablo 6; 120 mm² üzerinde IEC 60364-5-52, tablo B.52.4 ve B.52.5
 Current: {} A	Akım: {} A
 Customer rule sets	Müşteri kural setleri
 Customer, plant or standard	Müşteri, tesis veya standart

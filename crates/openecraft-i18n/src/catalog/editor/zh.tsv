@@ -709,7 +709,7 @@ Ctrl + click on the text opens it as well	按 Ctrl + 单击文本也可将其打
 Ctrl+A	Ctrl+A
 Current at maximum power	最大功率点电流
 Current passes through	电流通过
-Current-carrying capacity: {} × IEC 60204-1, table 6	载流量：{} × IEC 60204-1，表 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	载流量：{} × IEC 60204-1，表 6；120 mm² 以上为 IEC 60364-5-52，表 B.52.4 和 B.52.5
 Current: {} A	电流：{} A
 Customer rule sets	客户规则集
 Customer, plant or standard	客户、工厂或标准

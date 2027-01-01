@@ -460,6 +460,7 @@ Creation date	Skapandedatum
 Cross reference display	Visning av korsreferenser
 Cross-section of the motor circuit	Motorkretsens tvärsnitt
 Cross-section {} carries {} A, less than the {} A of {}	Tvärsnitt {} klarar {} A, mindre än {} A för {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Tvärsnitt {} klarar {} A, mindre än {} A för {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Korsningen på sida {} passar inte sina ledare: den behöver en ledare i alla fyra riktningar och ingen anslutningspunkt där
 Cubic metre per hour	Kubikmeter per timme
 Cubic metre per second	Kubikmeter per sekund
@@ -2822,6 +2823,7 @@ pigtail {} mm	pigtail {} mm
 pilot	styr
 pink	rosa
 pressure	tryck
+rated current of the busbar {}	märkström för samlingsskenan {}
 red	röd
 released	frisläppt
 rerouted (frozen route no longer possible)	omdragen (fryst dragning inte längre möjlig)
@@ -3019,6 +3021,7 @@ yellow	gul
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-spårare {}: strängarna levererar {} A, mer än de {} A den använder (effekten begränsas)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-spårare {}: strängarna når en kortslutningsström på {} A, mer än de {} A den tål
 {}, {} m apart	{}, {} m mellanrum
+{}, {}, installation method {}, {} × {}	{}, {}, förläggningssätt {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} år är under 3 år
 {}: PV array {} covers a roof window	{}: solcellsfält {} täcker ett takfönster
 {}: PV array {} has {} modules, its device {} has {}	{}: solcellsfält {} har {} moduler, dess enhet {} har {}
@@ -3101,6 +3104,7 @@ yellow	gul
 {}: none for this cross-section	{}: ingen för denna area
 {}: not in the single-line diagram	{}: inte i enlinjeschemat
 {}: not placed in the panel layout	{}: inte placerad i skåplayouten
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: inte verifierat, i artikeldata för samlingsskenan {} bakom saknas märkströmmen eller skenstorleken
 {}: only a single-line or overview symbol can be a further placement	{}: bara en enlinjesymbol eller översiktssymbol kan vara en ytterligare placering
 {}: only terminals on schematic pages have levels ({})	{}: bara plintar på schemasidor har våningar ({})
 {}: open the project and save it before the folder is reorganised	{}: öppna projektet och spara det innan mappen omorganiseras
@@ -3199,6 +3203,8 @@ yellow	gul
 {}: {} blocks the service space in front of {}	{}: {} blockerar serviceutrymmet framför {}
 {}: {} cannot be made on {}	{}: {} kan inte tillverkas på {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} klarar {} A, lasten {} behöver {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} klarar {} A, lasten {} på {} A behöver {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} klarar {} A, lasterna {} på tillsammans {} A behöver {} A ({})
 {}: {} changed after it was mounted	{}: {} har ändrats efter att det monterades
 {}: {} collides with {}	{}: {} kolliderar med {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} nedledare, klass {} kräver {} runt byggnaden

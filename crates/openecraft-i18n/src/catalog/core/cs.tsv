@@ -460,6 +460,7 @@ Creation date	Datum vytvoření
 Cross reference display	Zobrazení křížových odkazů
 Cross-section of the motor circuit	Průřez obvodu motoru
 Cross-section {} carries {} A, less than the {} A of {}	Průřez {} snese {} A, méně než {} A z {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Průřez {} snese {} A, méně než {} A z {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Křížení na straně {} neodpovídá svým vodičům: potřebuje vodič ve všech čtyřech směrech a žádný připojovací bod v místě
 Cubic metre per hour	Metr krychlový za hodinu
 Cubic metre per second	Metr krychlový za sekundu
@@ -2821,6 +2822,7 @@ pigtail {} mm	pigtail {} mm
 pilot	řídicí
 pink	růžová
 pressure	tlak
+rated current of the busbar {}	jmenovitý proud přípojnice {}
 red	červená
 released	uvolněno
 rerouted (frozen route no longer possible)	nově vedeno (zmrazená trasa již není možná)
@@ -3017,6 +3019,7 @@ yellow	žlutá
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP tracker {}: stringy dodávají {} A, více než {} A, které využije (výkon je omezen)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP tracker {}: stringy dosahují zkratového proudu {} A, více než {} A, které snese
 {}, {} m apart	{}, vzdálené {} m
+{}, {}, installation method {}, {} × {}	{}, {}, způsob uložení {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} let je pod 3 roky
 {}: PV array {} covers a roof window	{}: FV pole {} zakrývá střešní okno
 {}: PV array {} has {} modules, its device {} has {}	{}: FV pole {} má {} modulů, jeho zařízení {} má {}
@@ -3099,6 +3102,7 @@ yellow	žlutá
 {}: none for this cross-section	{}: žádný pro tento průřez
 {}: not in the single-line diagram	{}: není v jednopólovém schématu
 {}: not placed in the panel layout	{}: není umístěno v rozvržení rozváděče
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: neověřeno, v datech dílu přípojnice {} za ním chybí jmenovitý proud nebo rozměr přípojnic
 {}: only a single-line or overview symbol can be a further placement	{}: dalším umístěním může být jen jednopólový nebo přehledový symbol
 {}: only terminals on schematic pages have levels ({})	{}: patra mají jen svorky na stránkách schématu ({})
 {}: open the project and save it before the folder is reorganised	{}: před reorganizací složky projekt otevřete a uložte
@@ -3197,6 +3201,8 @@ yellow	žlutá
 {}: {} blocks the service space in front of {}	{}: {} blokuje servisní prostor před {}
 {}: {} cannot be made on {}	{}: {} nelze vyrobit na {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} snese {} A, spotřebič {} potřebuje {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} snese {} A, spotřebič {} s {} A potřebuje {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} snese {} A, spotřebiče {} s celkem {} A potřebují {} A ({})
 {}: {} changed after it was mounted	{}: {} se po montáži změnilo
 {}: {} collides with {}	{}: {} koliduje s {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} svodů, třída {} vyžaduje {} kolem budovy

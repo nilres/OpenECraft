@@ -731,7 +731,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Ström vid maximal effekt
 Current page only	Endast aktuell sida
 Current passes through	Ström går igenom
-Current-carrying capacity: {} × IEC 60204-1, table 6	Strömbelastningsförmåga: {} × IEC 60204-1, tabell 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Strömbelastningsförmåga: {} × IEC 60204-1, tabell 6; över 120 mm² IEC 60364-5-52, tabell B.52.4 och B.52.5
 Current: {} A	Ström: {} A
 Customer rule sets	Kundregelverk
 Customer, plant or standard	Kund, anläggning eller standard

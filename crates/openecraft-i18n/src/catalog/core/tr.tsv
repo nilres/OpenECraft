@@ -460,6 +460,7 @@ Creation date	Oluşturma tarihi
 Cross reference display	Çapraz referans gösterimi
 Cross-section of the motor circuit	Motor devresinin kesiti
 Cross-section {} carries {} A, less than the {} A of {}	{} kesiti {} A taşıyor, {} A gerektiren {} için yetersiz
+Cross-section {} carries {} A, less than the {} A of {} ({})	{} kesiti {} A taşıyor, {} A gerektiren {} için yetersiz ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sayfa {} üzerindeki kesişme tellerine uymuyor: dört yönde de tel gerekir ve orada bağlantı noktası olmamalı
 Cubic metre per hour	Saatte metreküp
 Cubic metre per second	Saniyede metreküp
@@ -2832,6 +2833,7 @@ pigtail {} mm	pigtail {} mm
 pilot	pilot
 pink	pembe
 pressure	basınç
+rated current of the busbar {}	{} barasının anma akımı
 red	kırmızı
 released	yayımlandı
 rerouted (frozen route no longer possible)	yeniden yönlendirildi (dondurulmuş güzergâh artık mümkün değil)
@@ -3030,6 +3032,7 @@ yellow	sarı
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP izleyici {}: diziler {} A veriyor, kullandığı {} A'dan fazla (güç sınırlanır)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP izleyici {}: diziler {} A kısa devre akımına ulaşıyor, kaldırabildiği {} A'dan fazla
 {}, {} m apart	{}, {} m aralıklı
+{}, {}, installation method {}, {} × {}	{}, {}, döşeme yöntemi {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} yıl, 3 yılın altında
 {}: PV array {} covers a roof window	{}: PV dizisi {} bir çatı penceresini örtüyor
 {}: PV array {} has {} modules, its device {} has {}	{}: PV dizisi {} {} modüle sahip, cihazı {} ise {}
@@ -3115,6 +3118,7 @@ yellow	sarı
 {}: none for this cross-section	{}: bu kesit için yok
 {}: not in the single-line diagram	{}: tek hat şemasında yok
 {}: not placed in the panel layout	{}: pano yerleşiminde yerleştirilmemiş
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: doğrulanmadı, arkasındaki {} barasının parça verilerinde anma akımı veya bara boyutu eksik
 {}: only a single-line or overview symbol can be a further placement	{}: yalnızca tek hat veya genel bakış sembolü ek yerleştirme olabilir
 {}: only terminals on schematic pages have levels ({})	{}: yalnızca şema sayfalarındaki klemenslerin katı olur ({})
 {}: open the project and save it before the folder is reorganised	{}: klasör yeniden düzenlenmeden önce projeyi açıp kaydedin
@@ -3213,6 +3217,8 @@ yellow	sarı
 {}: {} blocks the service space in front of {}	{0}: {1}, {2} önündeki servis alanını kapatıyor
 {}: {} cannot be made on {}	{0}: {1}, {2} üzerinde üretilemez
 {}: {} carries {} A, the load {} needs {} A	{}: {}, {} A taşıyor; {} yükü {} A gerektiriyor
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {}, {} A taşıyor; {} yükü ({} A) {} A gerektiriyor ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {}, {} A taşıyor; {} yükleri (toplam {} A) {} A gerektiriyor ({})
 {}: {} changed after it was mounted	{}: {} monte edildikten sonra değiştirildi
 {}: {} collides with {}	{}: {}, {} ile çakışıyor
 {}: {} down conductors, class {} needs {} round the building	{}: {} iniş iletkeni, {} sınıfı bina çevresinde {} gerektirir

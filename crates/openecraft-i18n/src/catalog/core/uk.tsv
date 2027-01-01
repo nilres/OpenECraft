@@ -458,6 +458,7 @@ Creation date	Дата створення
 Cross reference display	Відображення перехресних посилань
 Cross-section of the motor circuit	Переріз кола двигуна
 Cross-section {} carries {} A, less than the {} A of {}	Переріз {} витримує {} A, менше ніж {} A для {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Переріз {} витримує {} A, менше ніж {} A для {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Перехрестя на сторінці {} не відповідає своїм проводам: потрібен провід у всіх чотирьох напрямках і жодної точки підключення там
 Cubic metre per hour	Кубічний метр за годину
 Cubic metre per second	Кубічний метр за секунду
@@ -2818,6 +2819,7 @@ pigtail {} mm	косичка {} мм
 pilot	керування
 pink	рожевий
 pressure	тиск
+rated current of the busbar {}	номінальний струм збірної шини {}
 red	червоний
 released	затверджено
 rerouted (frozen route no longer possible)	прокладено заново (зафіксована траса більше неможлива)
@@ -3012,6 +3014,7 @@ yellow	жовтий
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-трекер {}: ланцюжки дають {} А, більше за {} А, які він використовує (потужність обмежується)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-трекер {}: ланцюжки досягають струму короткого замикання {} А, більше за допустимі {} А
 {}, {} m apart	{}, відстань {} m
+{}, {}, installation method {}, {} × {}	{}, {}, спосіб прокладання {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} років менше 3 років
 {}: PV array {} covers a roof window	{}: фотоелектричне поле {} закриває мансардне вікно
 {}: PV array {} has {} modules, its device {} has {}	{}: фотоелектричне поле {} має {} модулів, його пристрій {} — {}
@@ -3094,6 +3097,7 @@ yellow	жовтий
 {}: none for this cross-section	{}: немає для цього перерізу
 {}: not in the single-line diagram	{}: немає в однолінійній схемі
 {}: not placed in the panel layout	{}: не розміщено в компонуванні шафи
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: не перевірено, у даних виробу збірної шини {} за ним немає номінального струму або розміру шин
 {}: only a single-line or overview symbol can be a further placement	{}: додатковим розміщенням може бути лише однолінійний або оглядовий символ
 {}: only terminals on schematic pages have levels ({})	{}: яруси мають лише клеми на сторінках схеми ({})
 {}: open the project and save it before the folder is reorganised	{}: відкрийте проєкт і збережіть його перед реорганізацією папки
@@ -3192,6 +3196,8 @@ yellow	жовтий
 {}: {} blocks the service space in front of {}	{}: {} перекриває простір для обслуговування перед {}
 {}: {} cannot be made on {}	{}: {} неможливо виготовити на {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} витримує {} A, навантаження {} потребує {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} витримує {} A, навантаження {} на {} A потребує {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} витримує {} A, навантаження {} на {} A разом потребують {} A ({})
 {}: {} changed after it was mounted	{}: {} змінено після встановлення
 {}: {} collides with {}	{}: {} перетинається з {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} струмовідводів, класу {} потрібно {} навколо будівлі

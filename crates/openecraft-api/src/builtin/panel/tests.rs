@@ -959,6 +959,8 @@ fn cutouts_are_placed_by_their_middle_and_change_their_shape() {
         assert_eq!((num(&turned, "angle"), num(&turned, "w"), num(&turned, "h")), (angle, num(&side, "w"), num(&side, "h")));
     }
     // One size: of a width alone, and never of two that do not fit.
+    let wide = set(json!({ "width": 69.282 })).unwrap();
+    assert!((num(&wide, "w") - 69.282).abs() < 1e-2 && (num(&wide, "h") - 60.0).abs() < 1e-2);
     let round = set(json!({ "shape": "round", "width": 40 })).unwrap();
     assert_eq!((num(&round, "w"), num(&round, "h")), (40.0, 40.0));
     assert!(set(json!({ "width": 40, "height": 30 })).is_err());
