@@ -124,6 +124,14 @@ Block wird nach jeder Änderung nachgeführt, andere Berichtsblöcke mit *Folgt 
 ebenso. Seine Seiten bleiben, wo sie sind, wenn sie verschoben werden (z. B. die Seite
 eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Seite davor.
 
+**Blöcke, die für manche Projekte gelten**: Die *Bedingung* eines Auswertungsblocks ist ein
+Format des Projekts (`project.name = "Line 1"`, jede Eigenschaft des Projekts). Ein Block,
+dessen Bedingung nicht wahr ist, hat keine Seiten; so kann ein Vorlagenprojekt zwei
+Deckblätter oder Stücklisten enthalten, und jedes Projekt erzeugt die für seinen Kunden oder
+seine Norm. Eine Bedingung, die scheitert, hält das Erzeugen mit ihrem Grund an und lässt
+die Seiten, wie sie sind. `generate_report_blocks kind=terminal_diagram` erzeugt alle Blöcke
+einer Auswertung neu.
+
 **Berichtsblöcke nach Strukturebene**: Funktion (`=`) und Ort (`+`), die ein
 Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
 die Blöcke als Baum nach diesen Ebenen (zuerst die Funktionsebenen, `=A1` über `=A1.P2`,

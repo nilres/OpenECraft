@@ -1030,6 +1030,7 @@ Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási 
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
 Only the area around the items, in the middle	Csak az elemek körüli terület, középen
+Only the blocks of this report, e.g. terminal_diagram	Csak e kimutatás blokkjai, pl. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúrának és az alatta lévőknek a készülékei, pl. =A1, +L1 vagy =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Csak a későbbi számozásra beillesztett készülékek (-K1?); az összes többi megtartja az azonosítóját
 Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block

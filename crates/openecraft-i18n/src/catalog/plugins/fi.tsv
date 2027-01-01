@@ -1932,6 +1932,7 @@ Only schematic, overview and graphics pages keep a grid size	Vain piirikaavio-, 
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
 Only the area around the items, in the middle	Vain kohteita ympäröivä alue, keskellä
+Only the blocks of this report, e.g. terminal_diagram	Vain tämän raportin lohkot, esim. terminal_diagram
 Only the blocks that are out of date, without those that have a locked or protected page (named in the answer); as the last step of a batch it brings the reports up to date with it	Vain vanhentuneet lohkot ilman niitä, joilla on lukittu tai suojattu sivu (nimetään vastauksessa); eräajon viimeisenä vaiheena tämä päivittää raportit ajan tasalle
 Only the changes from this time on (UTC, e.g. 2026-12-03 or 2026-12-03T14:05)	Vain muutokset tästä ajankohdasta alkaen (UTC, esim. 2026-12-03 tai 2026-12-03T14:05)
 Only the changes made with this front end	Vain tällä käyttöliittymällä tehdyt muutokset

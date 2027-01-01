@@ -2341,6 +2341,7 @@ The comment does not end	Het commentaar wordt niet afgesloten
 The comparison scheme {} has more than one rule for the kind {}	Het vergelijkingsschema {} heeft meer dan één regel voor de soort {}
 The comparison scheme {} has no usable matching key for the kind {}	Het vergelijkingsschema {} heeft geen bruikbare koppelsleutel voor de soort {}
 The computer ID does not belong to project {}	De computer-ID hoort niet bij project {}
+The condition of the report block {} fails: {}	De voorwaarde van het rapportblok {} mislukt: {}
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.

@@ -2352,6 +2352,7 @@ The comment does not end	Komentarz nie jest zakończony
 The comparison scheme {} has more than one rule for the kind {}	Schemat porównania {} ma więcej niż jedną regułę dla rodzaju {}
 The comparison scheme {} has no usable matching key for the kind {}	Schemat porównania {} nie ma użytecznego klucza dopasowania dla rodzaju {}
 The computer ID does not belong to project {}	Identyfikator komputera nie należy do projektu {}
+The condition of the report block {} fails: {}	Warunek bloku raportu {} nie działa: {}
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.

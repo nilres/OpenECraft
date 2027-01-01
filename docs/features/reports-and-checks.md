@@ -128,6 +128,13 @@ last page. *Least rows of a group* (`group_rows=`) is for several groups on one 
 that would start at the bottom of a page with fewer rows starts on the next one; a group
 longer than a page goes on on the pages after it.
 
+**Blocks that apply to some projects**: the *Condition* of a report block is a format of the
+project (`project.name = "Line 1"`, any property of the project). A block whose condition is
+not true has no pages, so that a template project can hold two title sheets or parts lists
+and each project generates the one for its customer or standard; a condition that fails
+stops the generation with its reason and leaves the pages as they are.
+`generate_report_blocks kind=terminal_diagram` generates all blocks of one report again.
+
 **Out of date and frozen**: a report block keeps a hash of the report its pages were
 generated from. When the report has changed since, the block is shown as *Out of date* in
 the pane and `out_of_date` in `list_report_blocks` and `list_report_tree`, until it is

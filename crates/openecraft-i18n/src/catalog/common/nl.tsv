@@ -289,6 +289,7 @@ Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Format	Indeling
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formaat van het project dat zegt of het blok geldt, bijv. project.name = \"Line 1\"; een blok dat niet geldt heeft geen pagina's; leeg: het geldt
 Forms and frames	Formulieren en kaders
 Frame	Kader
 Frequency	Frequentie

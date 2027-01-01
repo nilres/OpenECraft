@@ -282,6 +282,7 @@ Fluid device	流体设备
 Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Format	格式
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	说明块是否适用的项目格式，例如 project.name = \"Line 1\"；不适用的块没有页面；空：适用
 Forms and frames	表单和图框
 Frame	外框
 Frequency	频率

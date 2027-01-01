@@ -2342,6 +2342,7 @@ The comment does not end	Açıklama sonlanmıyor
 The comparison scheme {} has more than one rule for the kind {}	{} karşılaştırma şemasında şu tür için birden fazla kural var: {}
 The comparison scheme {} has no usable matching key for the kind {}	{} karşılaştırma şemasında şu tür için kullanılabilir eşleştirme anahtarı yok: {}
 The computer ID does not belong to project {}	Bilgisayar kimliği {} projesine ait değil
+The condition of the report block {} fails: {}	{} rapor bloğunun koşulu başarısız: {}
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The connection point at {} has no name.	{} konumundaki bağlantı noktasının adı yok.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.

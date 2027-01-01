@@ -282,6 +282,7 @@ Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
 Format	형식
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	블록 적용 여부를 나타내는 프로젝트 형식, 예: project.name = \"Line 1\". 적용되지 않는 블록에는 페이지가 없습니다. 비어 있음: 적용
 Forms and frames	양식 및 프레임
 Frame	프레임
 Frequency	주파수

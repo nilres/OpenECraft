@@ -289,6 +289,7 @@ Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Format	Formát
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formát projektu, který říká, zda blok platí, např. project.name = \"Line 1\"; blok, který neplatí, nemá stránky; prázdné: platí
 Forms and frames	Formuláře a rámečky
 Frame	Rámeček
 Frequency	Kmitočet

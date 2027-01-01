@@ -292,6 +292,7 @@ Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Format	Formátum
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	A projekt formátuma, amely megmondja, érvényes-e a blokk, pl. project.name = \"Line 1\"; a nem érvényes blokknak nincsenek oldalai; üres: érvényes
 Forms and frames	Űrlapok és keretek
 Frame	Keret
 Frequency	Frekvencia

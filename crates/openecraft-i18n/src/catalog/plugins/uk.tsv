@@ -1030,6 +1030,7 @@ Only schematic, overview and graphics pages keep a grid size	Крок сітки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
 Only the area around the items, in the middle	Лише область навколо елементів, посередині
+Only the blocks of this report, e.g. terminal_diagram	Лише блоки цього звіту, наприклад terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Лише пристрої, вставлені для пізнішої нумерації (-K1?); усі інші зберігають свої позначення
 Only the items of this kind, e.g. part, symbol or title_block	Лише елементи цього виду, наприклад part, symbol або title_block

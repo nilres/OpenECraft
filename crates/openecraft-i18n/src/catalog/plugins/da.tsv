@@ -1031,6 +1031,7 @@ Only schematic, overview and graphics pages keep a grid size	Kun diagram-, overs
 Only shows the package, no job is recorded	Viser kun pakken, der registreres ingen ordre
 Only shows what would change	Viser kun, hvad der ville blive ændret
 Only the area around the items, in the middle	Kun området omkring elementerne, i midten
+Only the blocks of this report, e.g. terminal_diagram	Kun blokkene for denne rapport, f.eks. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Kun enhederne i denne struktur og det, der ligger under den, f.eks. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Kun enheder indsat til senere nummerering (-K1?); alle andre beholder deres betegnelser
 Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block

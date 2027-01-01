@@ -1031,6 +1031,7 @@ Only schematic, overview and graphics pages keep a grid size	Solo le pagine di s
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
 Only shows what would change	Mostra solo cosa cambierebbe
 Only the area around the items, in the middle	Solo l'area intorno agli elementi, al centro
+Only the blocks of this report, e.g. terminal_diagram	Solo i blocchi di questo report, ad es. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Solo i dispositivi di questa struttura e di ciò che sta sotto, ad es. =A1, +L1 o =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Solo i dispositivi incollati per essere numerati dopo (-K1?); tutti gli altri mantengono le loro sigle
 Only the items of this kind, e.g. part, symbol or title_block	Solo gli elementi di questo tipo, ad es. part, symbol o title_block

@@ -290,6 +290,7 @@ Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Bloğun geçerli olup olmadığını söyleyen proje formatı, örn. project.name = \"Line 1\"; geçerli olmayan bloğun sayfası yoktur; boş: geçerlidir
 Forms and frames	Formlar ve çerçeveler
 Frame	Çerçeve
 Frequency	Frekans

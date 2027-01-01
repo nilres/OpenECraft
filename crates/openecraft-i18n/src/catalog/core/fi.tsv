@@ -3328,6 +3328,7 @@ The comparison scheme {} has no usable matching key for the kind {}	Vertailukaav
 The component of the page fails	Sivun komponentti epäonnistuu
 The component {} is not pinned	Komponenttia {} ei ole kiinnitetty
 The computer ID does not belong to project {}	Tietokoneen tunnus ei kuulu projektiin {}
+The condition of the report block {} fails: {}	Raporttilohkon {} ehto epäonnistuu: {}
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
 The configuration needs a name	Kokoonpano tarvitsee nimen
 The configuration {} has generated pages ({}): choose whether to keep or delete them	Konfiguraatiolla {} on luotuja sivuja ({}): valitse, säilytetäänkö vai poistetaanko ne

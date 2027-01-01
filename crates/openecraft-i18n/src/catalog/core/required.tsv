@@ -3346,6 +3346,7 @@ The comparison scheme {} has no usable matching key for the kind {}	Das Vergleic
 The component of the page fails	Die Komponente der Seite ist fehlerhaft	Le composant de la page est en erreur	El componente de la página tiene un error
 The component {} is not pinned	Die Komponente {} ist nicht festgelegt	Le composant {} n'est pas fixé	El componente {} no está fijado
 The computer ID does not belong to project {}	Die Computer-ID gehört nicht zum Projekt {}	L'identifiant d'ordinateur n'appartient pas au projet {}	El ID del equipo no pertenece al proyecto {}
+The condition of the report block {} fails: {}	Die Bedingung des Auswertungsblocks {} scheitert: {}	La condition du bloc de rapport {} échoue : {}	La condición del bloque de informe {} falla: {}
 The configuration is not a JSON object	Die Konfiguration ist kein JSON-Objekt	La configuration n'est pas un objet JSON	La configuración no es un objeto JSON
 The configuration needs a name	Die Konfiguration braucht einen Namen	La configuration a besoin d'un nom	La configuración necesita un nombre
 The configuration {} has generated pages ({}): choose whether to keep or delete them	Die Konfiguration {} hat erzeugte Seiten ({}): Wählen Sie, ob sie bleiben oder gelöscht werden	La configuration {} a des pages générées ({}) : choisissez de les garder ou de les supprimer	La configuración {} tiene páginas generadas ({}): elija si se conservan o se eliminan
