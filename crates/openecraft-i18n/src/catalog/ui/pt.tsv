@@ -20,7 +20,7 @@ Add language	Adicionar idioma
 Add marked parts to the parts database ({})	Adicionar as peças marcadas ao banco de dados de peças ({})
 Add restricted area	Adicionar área restrita
 Add to the parts database	Adicionar ao banco de dados de peças
-Added or changed by you	Adicionado ou alterado por você
+Added or changed	Adicionado ou alterado
 Adds the macros of the file to the macro library	Adiciona as macros do arquivo à biblioteca de macros
 All parts are up to date	Todas as peças estão atualizadas
 Already in the parts database	Já está no banco de dados de peças
@@ -161,8 +161,10 @@ Save screenshot…	Salvar a captura de tela…
 Save the file	Salvar o arquivo
 Saved part {}	Peça {} salva
 Saved the library {}	Biblioteca {} salva
+Saved the manufacturers	Fabricantes salvos
 Saves the sign-in securely for this user of the computer; OpenECraft, the command line and MCP use it. Signing out removes it.	Salva o login com segurança para este usuário do computador; o OpenECraft, a linha de comando e o MCP o utilizam. Sair o remove.
 Saving favorites…	Salvando favoritos…
+Saving the manufacturers…	Salvando os fabricantes…
 Saving {}…	Salvando {}…
 Scale to the width of the part	Escalar para a largura do item
 Scale ×	Escala ×

@@ -808,6 +808,7 @@ Delete the group	Ștergerea grupului
 Delete the layer; its items move to the default layer	Ștergeți stratul; elementele sale se mută pe stratul implicit
 Delete the property and all its values	Ștergerea proprietății și a tuturor valorilor sale
 Delete the symbol {}?	Ștergeți simbolul {}?
+Delete this view	Ștergerea acestei vederi
 Delete this workspace	Ștergerea acestui spațiu de lucru
 Delete variant	Ștergere variantă
 Delete zone	Ștergeți zona
@@ -1927,6 +1928,7 @@ No report pages to output	Nu există pagini de raport de transmis
 No revision yet. Changes are tracked from the first revision on.	Încă nu există revizii. Modificările se urmăresc începând cu prima revizie.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Nicio încăpere: desenați încăperile în spațiul de amplasare și plasați corpuri de iluminat pe tavanele lor
 No routed wires: place the devices in the panel layout.	Nu există conductoare pozate: plasați dispozitivele în amplasarea în tablou.
+No saved views yet.	Încă nu există vederi salvate.
 No saved workspaces yet.	Încă nu există spații de lucru salvate.
 No segments yet: add one, or import a CSV / Excel file.	Încă nu există segmente: adăugați unul sau importați un fișier CSV / Excel.
 No segments yet: draw them in the plant layout.	Încă nu există segmente: desenați-le în planul de amplasare a instalației.
@@ -2698,6 +2700,7 @@ Save the box content as the macro in the library	Salvarea conținutului casetei 
 Save to project server	Salvare pe serverul de proiecte
 Save to project server: {}	Salvează pe serverul de proiecte: {}
 Save to project server: {} – the connection is lost, saving tries again	Salvează pe serverul de proiecte: {} – conexiunea s-a pierdut, salvarea încearcă din nou
+Save view	Salvare vedere
 Save workspace	Salvare spațiu de lucru
 Save workspace…	Salvare spațiu de lucru…
 Saved in the browser	Salvat în browser
@@ -2705,6 +2708,7 @@ Saved in {}, where the command line finds it too	Salvat în {}, unde îl găseș
 Saved the properties of {} (revision {})	Proprietățile {} au fost salvate (revizia {})
 Saved to	Salvat în
 Saved to the project server (revision {})	Salvat pe serverul de proiecte (revizia {})
+Saved views	Vederi salvate
 Saved workspaces	Spații de lucru salvate
 Saved {}, but the changes of another program could not be read: {}	{} salvat, dar modificările altui program nu au putut fi citite: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} salvat. Între timp, alt program a modificat fișiere ale proiectului ({}): proiectul a fost citit din nou cu modificările lor
@@ -3370,7 +3374,6 @@ The share of the light the glass lets through (light transmittance)	Ponderea lum
 The share of the light the slats reflect	Ponderea luminii pe care o reflectă lamelele
 The share of the opening its frame and bars take	Ponderea golului pe care o ocupă rama și traversele sale
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Ponderea planului util în care lumina naturală singură este suficientă în cel puțin jumătate din orele de utilizare
-The short and long names of the manufacturers and suppliers	Numele scurte și lungi ale producătorilor și furnizorilor
 The side of {} is open	Partea lui {} este deschisă
 The standard {} has a macro of this name: that one is inserted.	Standardul {} are un macro cu acest nume: acela este inserat.
 The standard {} has a template of this name: choose another name	Standardul {} are un șablon cu acest nume: alegeți alt nume
