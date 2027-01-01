@@ -496,3 +496,23 @@ fn a_harness_laid_out_in_its_cabinet_gives_the_routes_and_lengths_of_its_wires()
     }
     assert_eq!(lengths(&prj), drawn);
 }
+
+#[test]
+fn the_material_of_a_harness_is_listed_with_what_of_it_is_billed() {
+    let mut s = demo_session();
+    run(&mut s, "set_harness_fixing", json!({ "harness": "-WH1", "id": "F1", "part": "GEN.CLIP" })).unwrap();
+    let list = run(&mut s, "harness_material", json!({ "harness": "-WH1" })).unwrap();
+    let h = &list["harnesses"][0];
+    assert_eq!((&h["part_billed"], &h["material_billed"]), (&json!(false), &json!(true)));
+    let lines = h["material"].as_array().unwrap();
+    assert!(lines.iter().any(|l| l["kind"] == "terminal") && lines.iter().any(|l| l["kind"] == "fixing" && l["part"] == "GEN.CLIP" && l["quantity"] == 1.0), "{list}");
+    run(&mut s, "edit_harness", json!({ "harness": "-WH1", "part": "GEN.HARNESS" })).unwrap();
+    let billed = |s: &mut Session| {
+        let list = run(s, "harness_material", json!({})).unwrap();
+        (list["harnesses"][0]["part_billed"].clone(), list["harnesses"][0]["material_billed"].clone())
+    };
+    assert_eq!(billed(&mut s), (json!(true), json!(false)));
+    run(&mut s, "set_setting", json!({ "key": "project.harness_material", "value": "both" })).unwrap();
+    assert_eq!(billed(&mut s), (json!(true), json!(true)));
+    assert!(run(&mut s, "harness_material", json!({ "harness": "-WH9" })).unwrap_err().contains("No harness"));
+}
