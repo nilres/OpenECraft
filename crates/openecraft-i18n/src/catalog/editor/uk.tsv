@@ -15,6 +15,7 @@
 (set, type to replace)	(задано, введіть для заміни)
 (standard columns)	(стандартні стовпці)
 (top level)	(верхній рівень)
+(unchanged)	(без змін)
 (whole project)	(увесь проєкт)
 (your grid size)	(ваш крок сітки)
 * (all)	* (усі)
@@ -166,6 +167,7 @@ Add point	Додати точку
 Add profile for this connector	Додати профіль для цього конектора
 Add property	Додати властивість
 Add rule	Додати правило
+Add selection	Додати виділення
 Add sort key	Додати ключ сортування
 Add task area	Додати зону зорової задачі
 Add the facing cutout in {}	Додати протилежний виріз у {}
@@ -229,6 +231,7 @@ All own title blocks as library file	Усі власні основні напи
 All pages	Усі сторінки
 All pages in the simulated state (PDF)	Усі сторінки зі станом симуляції (PDF)
 All report pages	Усі сторінки звітів
+All states	Усі стани
 All the way down	Повністю опущено
 All user symbols as library file	Усі символи користувача як файл бібліотеки
 All wires of this potential are highlighted.	Усі проводи цього потенціалу виділено.
@@ -397,6 +400,8 @@ Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
+By macro	За макросами
+By page	За сторінками
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
 By tag order: the end whose device tag comes first	За порядком позначень: кінець, позначення пристрою якого йде першим
 Byte order mark	Мітка порядку байтів (BOM)
@@ -759,6 +764,7 @@ Dark grey	Темно-сірий
 Dark grid	Темна сітка
 Dash-dot	Штрихпунктирна
 Dashed	Штрихова
+Data entered by hand was replaced in {} macro boxes	Введені вручну дані замінено в рамках макросів: {}
 Data of the project: {}	Дані проєкту: {}
 Day	День
 Daylight	Денне світло
@@ -789,6 +795,7 @@ Delete enclosure	Видалити корпус
 Delete enclosure {} with everything placed in it?	Видалити корпус {} з усім, що в ньому розміщено?
 Delete group	Видалити групу
 Delete harness (its wires are removed from it)	Видалити джгут (його проводи буде вилучено з нього)
+Delete its content too	Видалити і її вміст
 Delete link	Видалити зв'язок
 Delete loop	Видалити контур
 Delete macro	Видалити макрос
@@ -818,6 +825,7 @@ Deleted by {} on {}	Видалив(-ла) {} {}
 Deleted completely: {} items of the layout, {} functions on the pages	Видалено повністю: {} елементів компонування, {} функцій на сторінках
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Видалено повністю: {} елементів компонування, {} функцій на сторінках; {} функцій залишаються на сторінках, які не можна редагувати
 Deleted on {}	Видалено {}
+Deletes the pages and objects of the option from the project	Видаляє сторінки та об’єкти опції з проєкту
 Deletes the report blocks at and below this level with the pages they generated	Видаляє блоки звітів на цьому рівні та нижче разом зі створеними ними сторінками
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Видаляє вибрані пристрої з усього проєкту: їхні функції на всіх сторінках, їхні місця в компонуванні шафи та в 3D-вигляді, їхні дані пристрою; вибрана клема видаляється окремо
 Deletes this copy of your changes for good	Остаточно видаляє цю копію ваших змін
@@ -1073,6 +1081,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Кожен провід між двома точками підключення отримує власний номер, наприклад для заздалегідь нарізаних проводів: з’єднання від A через B до C отримує два.
 Everything	Усе
+Everything solid	Усе непрозоре
 Example projects	Приклади проєктів
 Example: {}	Приклад: {}
 Exchange log	Журнал обміну
@@ -1326,6 +1335,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Найвища: найменша напруга
 Highlight device	Виділити пристрій
 Hinge	Петля
+Hold the view	Утримувати вигляд
 Holder distance	Крок тримачів
 Holders on the roof	Тримачі на даху
 Holders on the walls	Тримачі на стінах
@@ -1492,6 +1502,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	В�
 K, Q, MM …	K, Q, MM …
 Keep	Залишити
 Keep connections	Зберігати з'єднання
+Keep its content	Зберегти її вміст
 Keep on this page	Залишити на цій сторінці
 Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторінки (3.a, 3.1) з попередньою сторінкою
 Keep the degree of protection	Зберігати ступінь захисту
@@ -1522,7 +1533,6 @@ KiCad netlist	Список з’єднань KiCad
 LM Studio (on this computer)	LM Studio (на цьому комп'ютері)
 Label (grey)	Мітка (сіра)
 Label field	Поле мітки
-Labeling scheme	Схема маркування
 Ladder rungs	Щаблі драбинної схеми
 Landscape	Альбомна
 Large dot	Велика крапка
@@ -1649,6 +1659,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Макрос збережено в бібліотеці
 Macro {} inserted as page {}	Макрос {} вставлено як сторінку {}
 Macro {} saved	Макрос {} збережено
+Macro, page or state	Макрос, сторінка або стан
 Macros ({})	Макроси ({})
 Macros inserted from now on are recorded as macro boxes.	Макроси, вставлені відтепер, записуються як рамки макросів.
 Macros not read ({})	Непрочитані макроси ({})
@@ -1911,6 +1922,7 @@ No jump: plain crossing, connections have dots	Без перескоку: про
 No local recovery copy of these changes has been written yet	Локальну копію відновлення цих змін ще не записано
 No longer reported	Більше не повідомляється
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Невідомо жодного стельового світильника зі світлорозподілом або світловим потоком
+No macro box fits the filter.	Немає рамок макросів, що відповідають фільтру.
 No macros yet. Select items in a schematic and save them as a macro.	Макросів ще немає. Виберіть елементи на схемі та збережіть їх як макрос.
 No modules: plug in PLC cards of the schematic.	Немає модулів: встановіть плати ПЛК зі схеми.
 No numbers for	Без номерів для
@@ -2040,6 +2052,7 @@ Only in the project	Лише в проєкті
 Only messages of the current page	Лише повідомлення поточної сторінки
 Only of the same function category	Лише тієї самої категорії функцій
 Only on pages of these types (none ticked: on all)	Лише на сторінках цих типів (нічого не позначено: на всіх)
+Only one option of a group is active	У групі активна лише одна опція
 Only parts whose function template provides the device's main function	Лише вироби, шаблон функцій яких надає головну функцію пристрою
 Only rows that pass all filters are shown	Показано лише рядки, що відповідають усім фільтрам
 Only tags with a question mark (pasted to number later)	Лише позначення зі знаком питання (вставлені для пізнішої нумерації)
@@ -2414,6 +2427,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Повертає всі пристрої симуляції у стан спокою та обнулює її час
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Розміщує креслення DXF / DWG іншого фаху під сторінкою, пов’язане зі своїм файлом і розміщене за своєю початковою точкою в масштабі сторінки; його елементи не можна редагувати
 Puts the page back into the main window	Повертає сторінку в головне вікно
+Puts the pages and objects of the option back into the project	Повертає сторінки та об’єкти опції до проєкту
 Puts the project into the folder it was opened from	Поміщає проєкт у папку, з якої його відкрито
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ставить на стелю приміщення найменше регулярне поле цього світильника, яке досягає потрібної освітленості
 Quick fix: one undo step	Швидке виправлення: один крок скасування
@@ -2500,6 +2514,7 @@ Remove the folder from the database	Вилучити папку з бази да
 Remove the language (its translations stay in the dictionary)	Вилучити мову (її переклади залишаються в словнику)
 Remove the macro box (its items stay)	Вилучити рамку макросу (її елементи залишаються)
 Remove the mounting plane with everything mounted on it	Вилучити монтажну площину з усім, що на ній змонтовано
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Вилучити вимкнену опцію {}? Об’єктів: {}, з них сторінок: {}.
 Remove the value	Вилучити значення
 Remove the {} messages no longer reported	Вилучити повідомлення, про які більше не повідомляється ({})
 Remove unused	Вилучити невикористані
@@ -2600,7 +2615,6 @@ Review	Коментарі
 Review ({})	Коментарі ({})
 Revision marks	Позначки ревізій
 Revision overview	Огляд ревізій
-Revision style	Стиль ревізії
 Revision {} approved by {}	Ревізію {} погоджено користувачем {}
 Revision {} created	Ревізію {} створено
 Revision {} rejected by {}	Ревізію {} відхилено користувачем {}
@@ -2970,6 +2984,7 @@ Source and target	Джерело і ціль
 Source and target of connections	Джерело і ціль з'єднань
 Source language	Мова оригіналу
 Source or target	Джерело або ціль
+Source project	Вихідний проєкт
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
 Space kept free of routes, or for one class only: click two corners	Простір, вільний від трас або лише для одного класу: клацніть два кути
@@ -3063,6 +3078,7 @@ Switched-off option	Вимкнена опція
 Switched-off options	Вимкнені опції
 Switches	Вимикачі
 Switches the options with a condition by the configurator options	Перемикає опції з умовою відповідно до опцій конфігуратора
+Switches the other options of its group off	Вимикає інші опції своєї групи
 Switches to this workspace with its panes at their default places	Перемикає на цей робочий простір із панелями на їхніх типових місцях
 Switches, push buttons and room thermostats	Вимикачі, кнопки та кімнатні термостати
 Symbol editor	Редактор символів
@@ -3097,11 +3113,14 @@ Take over selected ({})	Перенести вибрані ({})
 Take over {} changes	Перенести зміни ({})
 Take page out of its option	Вилучити сторінку з її опції
 Take pre-planning from the selected segment	Взяти попереднє планування з вибраного сегмента
+Take selection out	Вилучити виділення
 Take selection out of its option	Вилучити вибране з його опції
 Take single-line from the open page	Взяти однолінійну з відкритої сторінки
 Take the acceptance back	Скасувати прийняття
 Take the panel layout from the open mounting layout	Взяти компонування шафи з відкритого монтажного плану
 Take the room out of the building; it stays where it stands	Вивести приміщення з будівлі; воно залишається на своєму місці
+Take the selection into the macro box; an update of the box replaces it	Включити виділення до рамки макросу; оновлення рамки замінить його
+Take the selection out of the macro box; its items stay on the page	Вилучити виділення з рамки макросу; його елементи залишаються на сторінці
 Taken into the drawing: drawn faded	Перенесено в креслення: відображається блідо
 Takes over the layers of a settings scheme, e.g. exported from another project	Переймає шари зі схеми параметрів, напр. експортованої з іншого проєкту
 Takes the comments as function texts (matched by address)	Бере коментарі як тексти функцій (зіставлення за адресою)
@@ -3343,6 +3362,7 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі
 The project server {} could not open {}.	Сервер проєктів {} не зміг відкрити {}.
+The project uses the schemes of {}	Проєкт використовує схеми з {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проєкт буде збережено як {}. Там уже є проєкт, його буде замінено.
 The project's list; a change here gives the kind a list of its own.	Список проєкту; зміна тут дає виду власний список.
 The project's own page templates as a file	Власні шаблони сторінок проєкту як файл
@@ -3359,6 +3379,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Протокол у вигляді таблиць і сторінок звітів
 The report block has changed	Блок звітів змінився
 The report definition comes from the standard {}: give it another name to store it as the project's own	Визначення звіту походить зі стандарту {}: дайте йому іншу назву, щоб зберегти його як власне визначення проєкту
+The rest hidden	Решта прихована
+The rest see-through	Решта прозора
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Стрічка з вкладкою Файл замінює меню; Ctrl+Shift+P знаходить будь-яку команду.
 The room has no window to the sky	Приміщення не має вікна, що виходить на небо
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Приміщення або світильник, вибрані у вигляді освітлення: призначення, потрібна освітленість, робоча площина та коефіцієнти відбиття приміщення; місце, підвіс, поворот і світло світильника
@@ -3415,6 +3437,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Ун�
 The update failed	Не вдалося виконати оновлення
 The values are texts in the source language: the dictionary translates them and the missing words list them	Значення — тексти мовою оригіналу: словник перекладає їх, а список відсутніх слів показує їх
 The vertical wire	Вертикальний провід
+The view keeps its angle, zoom and place while you go from one to the next	Вигляд зберігає кут, масштаб і місце під час переходу від одного до наступного
 The web version is updated on its server.	Вебверсія оновлюється на своєму сервері.
 The wire tool routes around symbols and other wires	Інструмент «Провід» прокладає проводи в обхід символів та інших проводів
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Проводи після його полюсів (1 до 2, 3 до 4, N до N') отримують потенціал перед ними, з його кольором і перерізом: провід після автоматичного вимикача залишається L1
@@ -3549,6 +3572,7 @@ Use as my default	Використати як моє типове значенн
 Use as project default	Використовувати як стандарт проєкту
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
+Use schemes	Використати схеми
 Use the project's list	Використати список проєкту
 Use the title bar of the system	Використовувати заголовок вікна системи
 Used by {} pages	Використовується на {} сторінках
@@ -3581,6 +3605,7 @@ Verify the project against it	Перевірити проєкт за ним
 Verify while reading	Перевіряти під час зчитування
 Version history	Історія версій
 Version {}	Версія {}
+Version, source and description of the macro	Версія, джерело та опис макросу
 Vertical	Вертикальний
 Vertical (mm, downwards)	По вертикалі (мм, донизу)
 Vertical centres	Вертикальні центри
@@ -3875,6 +3900,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фіксована сторінка з іншого проєкту)
 {} (in development)	{} (у розробці)
 {} (locked by {})	{} (заблоковано користувачем {})
+{} (missing)	{} (відсутня)
 {} (no such device)	{} (немає такого пристрою)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
 {} (own list)	{} (власний список)
@@ -3955,6 +3981,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	Розміщено пристроїв: {}, прокладено проводів: {} ({} м)
 {} devices renamed	Перейменовано пристроїв: {}
 {} differences to {}	Відмінностей від {}: {}
+{} do not fit	Не підходять: {}
 {} doors	Двері: {}
 {} down conductors with test joints, {} m of conductors	{} струмовідводів з контрольними з'єднаннями, {} м провідників
 {} entries in {}	Записів у {1}: {0}

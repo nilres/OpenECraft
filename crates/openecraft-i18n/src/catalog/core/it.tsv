@@ -781,7 +781,6 @@ Flow switch NO (NFPA)	Flussostato NA (NFPA)
 Fluid	Fluido
 Fluid component	Componente fluidico
 Fluid port connected to an electrical connection point: {}	Attacco fluidico collegato a un punto di connessione elettrico: {}
-Fluid power	Fluidica
 Fluid power (ISO 1219)	Oleodinamica e pneumatica (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidica ed elettrica in un unico progetto: schema pneumatico con gruppo trattamento aria, isola di valvole, valvole 5/2, regolatori di flusso e cilindri; bobine e finecorsa sono collegati alle valvole e ai cilindri.
 Fluid power and process	Fluidica e processo
@@ -1172,6 +1171,8 @@ Machine frame	Telaio della macchina
 Machine number	Numero macchina
 Macro {} comes from standard {}, further down the list than {}	La macro {} viene dalla norma {}, più in basso nell'elenco di {}
 Macro {} has no variant {}	La macro {} non ha la variante {}
+Macro {} has version {} and version {} (page {})	La macro {} ha la versione {} e la versione {} (pagina {})
+Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: la macro è cambiata da quando questo riquadro è stato posizionato. Aggiornare prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. Aggiorna prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
 Macros {} and {} have the same item number {}	Le macro {} e {} hanno lo stesso numero di elemento {}
@@ -1371,6 +1372,7 @@ No enclosure in the panel layout yet.	Nel layout del quadro non c'è ancora alcu
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nessun posto libero per un pressacavo sulle facce da cui il cavo può uscire: fare spazio o aggiungere una flangia di ingresso cavi
 No furniture and no task area {}	Nessun arredo e nessuna area del compito visivo {}
 No identifying letter for the device tag.	Nessuna lettera identificativa per la sigla dispositivo.
+No item with id {} on page {}	Nessun elemento con id {} nella pagina {}
 No known column in the header row	Nessuna colonna nota nella riga di intestazione
 No level {}	Nessun livello {}
 No light	Nessuna luce
@@ -1443,6 +1445,7 @@ Nothing required	Nulla di richiesto
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Non è stato inviato nulla: nel frattempo un altro programma ha modificato {} nella libreria principale. Riprovare
 Nothing was sent: {} cannot be written ({})	Non è stato inviato nulla: impossibile scrivere {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Non è stato inviato nulla: {} sta inviando elementi a questa libreria principale proprio ora ({}). Riprovare tra un momento
+Nothing would be left in the macro box of {}: remove the box instead	Nel riquadro macro di {} non resterebbe nulla: rimuovere invece il riquadro
 Number of NC contacts	Numero di contatti NC
 Number of NO contacts	Numero di contatti NA
 Number of auxiliary functions	Numero di funzioni ausiliarie
@@ -1497,6 +1500,7 @@ Operator desk	Pulpito di comando
 Operator panel	Pannello operatore
 Option content {} is kept without a page: its page {} no longer exists	Il contenuto dell'opzione {} è conservato senza pagina: la sua pagina {} non esiste più
 Option content {} is kept without a page: the project holds another state of it	Il contenuto dell'opzione {} è conservato senza pagina: il progetto ne contiene un altro stato
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Gruppo di opzioni {}: {} sono attive insieme, ma può esserlo solo un'opzione di un gruppo. Riattiva una di esse per disattivare le altre
 Option {} is inactive: its content is hidden	L'opzione {} non è attiva: il suo contenuto è nascosto
 Option {}: {}	Opzione {}: {}
 Option {}: {} assigned objects no longer exist	Opzione {}: {} oggetti assegnati non esistono più
@@ -2244,6 +2248,7 @@ Surge protective device	Limitatore di sovratensione
 Surge suppressor	Limitatore di sovratensione
 Surroundings (lx)	Area circostante (lx)
 Swing frame {}	Telaio girevole {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Disattiva prima l'opzione {}: solo il contenuto di un'opzione disattivata viene eliminato con essa
 Switch, 1-pole (installation)	Interruttore unipolare (installazione)
 Switch-disconnector (single-line)	Interruttore di manovra-sezionatore (unifilare)
 Switch-disconnector 1-pole	Interruttore di manovra-sezionatore unipolare
@@ -2348,6 +2353,7 @@ The comment does not end	Il commento non termina
 The comparison scheme {} has more than one rule for the kind {}	Lo schema di confronto {} ha più di una regola per il tipo {}
 The comparison scheme {} has no usable matching key for the kind {}	Lo schema di confronto {} non ha una chiave di abbinamento utilizzabile per il tipo {}
 The computer ID does not belong to project {}	L'ID del computer non appartiene al progetto {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Le condizioni delle opzioni {} e {} sono entrambe soddisfatte, ma può essere attiva solo un'opzione del gruppo {}
 The configuration is not a JSON object	La configurazione non è un oggetto JSON
 The connection point at {} has no name.	Il punto di connessione in {} non ha un nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Il nastro trasportatore dopo il primo rilascio: una revisione rilasciata e bloccata, le modifiche marcate da allora, commenti di verifica con annotazioni in rosso, una richiesta di modifica, la revisione B nel flusso di approvazione e una baseline da confrontare.
@@ -2464,6 +2470,7 @@ The program name is longer than {} characters	Il nome del programma supera i {} 
 The program name {} is taken, reserved or too long: the program is called {}	Il nome del programma {} è occupato, riservato o troppo lungo: il programma si chiama {}
 The project cannot be written as files: {}	Il progetto non può essere scritto come file: {}
 The project cannot send its library items to its own folder	Il progetto non può inviare i suoi elementi di libreria alla propria cartella
+The project does not have the macro {}: its macro library is needed to change the values	Il progetto non ha la macro {}: per modificare i valori serve la sua libreria di macro
 The project does not open: {}	Il progetto non si apre: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
