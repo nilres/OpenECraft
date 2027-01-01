@@ -2272,7 +2272,7 @@ pub fn released_cables(prj:&Project)->BTreeSet<String> {
     let mut out:BTreeSet<&str>=prj.cables.iter().filter(ends).map(|c|c.tag.as_str()).collect();
     for page in locked() {
         out.extend(page.wires.iter().map(|w|w.cable.as_str()).chain(page.cable_defs.iter().map(|d|d.cable.as_str())));
-        out.extend(page.conn_defs.iter().map(|d|d.cable.as_str()).chain(page.symbols.iter().map(|s|s.values.cable())));
+        out.extend(page.conn_defs.iter().map(|d|d.cable.as_str()).chain(page.symbols.iter().map(|s|prj.function_of(s).values.cable())));
     }
     out.remove("");
     out.into_iter().map(String::from).collect()
