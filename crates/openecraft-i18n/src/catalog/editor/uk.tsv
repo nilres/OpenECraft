@@ -807,6 +807,7 @@ Delete the group	Видалити групу
 Delete the layer; its items move to the default layer	Видалити шар; його об’єкти переміщуються на стандартний шар
 Delete the property and all its values	Видалити властивість з усіма значеннями
 Delete the symbol {}?	Видалити символ {}?
+Delete this view	Видалити цей вигляд
 Delete this workspace	Видалити цей робочий простір
 Delete variant	Видалити варіант
 Delete zone	Видалити зону
@@ -1926,6 +1927,7 @@ No report pages to output	Немає сторінок звітів для вив
 No revision yet. Changes are tracked from the first revision on.	Ревізій ще немає. Зміни відстежуються, починаючи з першої ревізії.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Немає приміщень: накресліть приміщення в просторі компонування та розмістіть світильники на їхніх стелях
 No routed wires: place the devices in the panel layout.	Немає прокладених проводів: розмістіть пристрої в компонуванні шафи.
+No saved views yet.	Збережених виглядів ще немає.
 No saved workspaces yet.	Збережених робочих просторів ще немає.
 No segments yet: add one, or import a CSV / Excel file.	Сегментів ще немає: додайте сегмент або імпортуйте файл CSV / Excel.
 No segments yet: draw them in the plant layout.	Ділянок ще немає: накресліть їх на плані установки.
@@ -2697,6 +2699,7 @@ Save the box content as the macro in the library	Зберегти вміст р�
 Save to project server	Зберегти на сервері проєктів
 Save to project server: {}	Зберегти на сервері проєктів: {}
 Save to project server: {} – the connection is lost, saving tries again	Зберегти на сервері проєктів: {} – з'єднання втрачено, збереження спробує знову
+Save view	Зберегти вигляд
 Save workspace	Зберегти робочий простір
 Save workspace…	Зберегти робочий простір…
 Saved in the browser	Збережено в браузері
@@ -2704,6 +2707,7 @@ Saved in {}, where the command line finds it too	Збережено в {}, де 
 Saved the properties of {} (revision {})	Властивості {} збережено (ревізія {})
 Saved to	Збережено в
 Saved to the project server (revision {})	Збережено на сервері проєктів (ревізія {})
+Saved views	Збережені вигляди
 Saved workspaces	Збережені робочі простори
 Saved {}, but the changes of another program could not be read: {}	Збережено: {}, але зміни іншої програми не вдалося прочитати: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Збережено: {}. Інша програма тим часом змінила файли проєкту ({}): проєкт прочитано знову з їхніми змінами
