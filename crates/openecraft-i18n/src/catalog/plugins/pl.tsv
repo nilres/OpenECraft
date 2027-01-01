@@ -1855,6 +1855,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Przy line 0: punkt przyłączeniowy, z którego wychodzi połączenie, <id symbolu>:<indeks pinu>
 With pages for every group: one page without rows while no group has any (default false)	Ze stronami dla każdej grupy: jedna strona bez wierszy, dopóki żadna grupa ich nie ma (domyślnie false)
 With the daylight factor of every point of the grid	Ze współczynnikiem światła dziennego każdego punktu siatki
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Słowa w kluczu lub nazwie, wszystkie; także z AND, OR i NOT między nimi oraz tekstami w cudzysłowie
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Słowa do wyszukania w tytułach, nazwach i hasłach (normach takich jak VDE 0100-600) raportów
 Working area in x, mm	Obszar roboczy w x, mm
 Working area in y, mm	Obszar roboczy w y, mm

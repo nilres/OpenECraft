@@ -1851,6 +1851,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Cu line 0: punctul de conexiune din care pornește conexiunea, <id simbol>:<index pin>
 With pages for every group: one page without rows while no group has any (default false)	Cu pagini pentru fiecare grupă: o pagină fără rânduri cât timp nicio grupă nu are (implicit false)
 With the daylight factor of every point of the grid	Cu factorul de lumină naturală al fiecărui punct al grilei
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Cuvinte din cheie sau nume, toate; și cu AND, OR și NOT între ele și texte între ghilimele
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Cuvinte de căutat în titlurile, numele și termenii de căutare (standarde precum VDE 0100-600) ale rapoartelor
 Working area in x, mm	Zonă de lucru pe x, mm
 Working area in y, mm	Zonă de lucru pe y, mm

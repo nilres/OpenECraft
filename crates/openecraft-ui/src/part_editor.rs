@@ -217,11 +217,11 @@ pub fn part_filter(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
     filter_count(ui, f, parts.iter().filter(|p| f.matches(p)).count(), parts.len());
 }
 
-/// [`part_filter`] whose shown parts are counted among `narrow(text)` of the filter text (the
+/// [`part_filter`] whose shown parts are counted among `narrow(text)` of a text of the filter (the
 /// parts of `parts` that may hold it, as a search index tells), which it returns for the tree.
 pub fn part_filter_narrowed<'a>(ui: &mut egui::Ui, id: &str, parts: &[&'a Part], f: &mut PartFilter, narrow: impl FnOnce(&str) -> Vec<&'a Part>) -> Vec<&'a Part> {
     filter_controls(ui, id, parts, f);
-    let candidates = narrow(&f.text);
+    let candidates = narrow(openecraft_parts::search::Query::parse(&f.text).common());
     filter_count(ui, f, candidates.iter().filter(|p| f.matches(p)).count(), parts.len());
     candidates
 }
@@ -237,7 +237,7 @@ fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
         if reset.clicked() {
             f.reset();
         }
-        ui.add(egui::TextEdit::singleline(&mut f.text).hint_text(tr("Filter (number, type, manufacturer, text …)")).desired_width(f32::INFINITY));
+        ui.add(egui::TextEdit::singleline(&mut f.text).hint_text(tr("Filter (number, type, manufacturer, text …)")).desired_width(f32::INFINITY)).on_hover_text(tr("All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders"));
     });
     egui::CollapsingHeader::new(tr("Filter criteria")).id_salt((id, "criteria")).show(ui, |ui| {
         egui::Grid::new((id, "filter")).num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {

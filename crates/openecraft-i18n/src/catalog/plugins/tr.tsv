@@ -1938,6 +1938,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 0 ile: bağlantının başladığı bağlantı noktası, <sembol kimliği>:<pin dizini>
 With pages for every group: one page without rows while no group has any (default false)	Her grup için sayfalarla: hiçbir grupta satır yokken satırsız bir sayfa (varsayılan false)
 With the daylight factor of every point of the grid	Izgaranın her noktasının gün ışığı faktörüyle
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Anahtardaki veya addaki sözcükler, tümü; aralarında AND, OR ve NOT ile ve tırnak içindeki metinlerle de
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Raporların başlık, ad ve arama terimlerinde (VDE 0100-600 gibi standartlar) aranacak kelimeler
 Working area in x, mm	x yönünde çalışma alanı, mm
 Working area in y, mm	y yönünde çalışma alanı, mm

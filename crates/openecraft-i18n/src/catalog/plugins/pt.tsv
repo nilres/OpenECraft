@@ -1852,6 +1852,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Com line 0: o ponto de conexão de onde a conexão parte, <id do símbolo>:<índice do pino>
 With pages for every group: one page without rows while no group has any (default false)	Com páginas para cada grupo: uma página sem linhas enquanto nenhum grupo tiver alguma (padrão false)
 With the daylight factor of every point of the grid	Com o fator de luz do dia de cada ponto da grade
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Palavras na chave ou no nome, todas; também com AND, OR e NOT entre elas e textos entre aspas
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Palavras a procurar nos títulos, nomes e termos de pesquisa (normas como VDE 0100-600) dos relatórios
 Working area in x, mm	Área de trabalho em x, mm
 Working area in y, mm	Área de trabalho em y, mm

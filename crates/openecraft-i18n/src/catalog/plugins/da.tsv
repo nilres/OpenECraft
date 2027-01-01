@@ -1852,6 +1852,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Med line 0: tilslutningspunktet, forbindelsen udgår fra, <symbol-id>:<benindeks>
 With pages for every group: one page without rows while no group has any (default false)	Med sider for hver gruppe: en side uden rækker, så længe ingen gruppe har nogen (standard false)
 With the daylight factor of every point of the grid	Med dagslysfaktoren for hvert punkt i gitteret
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Ord i nøglen eller navnet, alle; også med AND, OR og NOT imellem og tekster i anførselstegn
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord at søge efter i rapporternes titler, navne og søgeord (standarder som VDE 0100-600)
 Working area in x, mm	Arbejdsområde i x, mm
 Working area in y, mm	Arbejdsområde i y, mm

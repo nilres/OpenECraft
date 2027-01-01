@@ -615,7 +615,7 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
             ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 icons::show(ui, Icon::Find, 16.0);
                 let w = ui.available_width().max(60.0);
-                ui.add(egui::TextEdit::singleline(&mut st.center.query).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(w));
+                ui.add(egui::TextEdit::singleline(&mut st.center.query).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(w)).on_hover_text(tr("All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders"));
             });
         });
     });

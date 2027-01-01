@@ -1852,6 +1852,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Met line 0: het aansluitpunt waar de verbinding begint, <symbool-id>:<pinindex>
 With pages for every group: one page without rows while no group has any (default false)	Met pagina's voor elke groep: één pagina zonder rijen zolang geen groep er heeft (standaard false)
 With the daylight factor of every point of the grid	Met de daglichtfactor van elk punt van het raster
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Woorden in de sleutel of naam, allemaal; ook met AND, OR en NOT ertussen en teksten tussen aanhalingstekens
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Woorden om te zoeken in de titels, namen en zoektermen (normen zoals VDE 0100-600) van de rapporten
 Working area in x, mm	Werkbereik in x, mm
 Working area in y, mm	Werkbereik in y, mm

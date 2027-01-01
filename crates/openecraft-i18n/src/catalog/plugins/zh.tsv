@@ -1826,6 +1826,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 为 0 时：连接起始的连接点，<符号 ID>:<引脚索引>
 With pages for every group: one page without rows while no group has any (default false)	每个组使用新页时：所有组都没有行时保留一个空页（默认 false）
 With the daylight factor of every point of the grid	含网格每个点的采光系数
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	键或名称中的词，须全部找到；词之间也可用 AND、OR 和 NOT，文本可放在引号中
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	在报表的标题、名称和搜索词（如 VDE 0100-600 等标准）中查找的词
 Working area in x, mm	x 方向加工区域，mm
 Working area in y, mm	y 方向加工区域，mm

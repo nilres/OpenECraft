@@ -3427,6 +3427,7 @@ With property: operator and value in a unit of the property instead of the text,
 With the daylight factor of every point of the grid	Ruudukon jokaisen pisteen päivänvalokertoimen kanssa
 With the way of each corner by corner, as show_route gives it	Kunkin reitti kulma kulmalta siten kuin show_route sen antaa
 Without symbols: also read the project's definitions again, replacing them	Ilman symbols-parametria: lue myös projektin omat määritykset uudelleen ja korvaa ne
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Sanat avaimessa tai nimessä, kaikki; myös AND, OR ja NOT niiden välissä ja tekstit lainausmerkeissä
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Raporttien otsikoista, nimistä ja hakusanoista (standardeista kuten VDE 0100-600) haettavat sanat
 Work out the loop of the wires round the hinge of a door (otherwise it counts as 150 mm; wires led by hand always have it)	Laske johtojen lenkki oven saranan ympäri (muuten sen pituudeksi lasketaan 150 mm; käsin vedetyillä johdoilla se on aina)
 Working area in x, mm	Työalue x-suunnassa, mm

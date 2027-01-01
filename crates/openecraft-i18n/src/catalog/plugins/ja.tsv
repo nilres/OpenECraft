@@ -1826,6 +1826,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line が 0 のとき：接続の始点となる接続ポイント、<シンボル ID>:<ピン番号>
 With pages for every group: one page without rows while no group has any (default false)	グループごとのページの場合: どのグループにも行がない間、行のないページを 1 つ (既定値 false)
 With the daylight factor of every point of the grid	グリッドの各点の昼光率とともに
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	キーまたは名前に含まれる語 (すべて)。語の間の AND、OR、NOT と引用符で囲んだ文字列も使えます
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	レポートのタイトル、名前、検索語 (VDE 0100-600 などの規格) で検索する語
 Working area in x, mm	X 方向の加工範囲 (mm)
 Working area in y, mm	Y 方向の加工範囲 (mm)
