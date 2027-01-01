@@ -95,7 +95,7 @@ pub enum Section {
 }
 
 impl Section {
-    const ALL: [Section; 26] = [
+    const ALL: [Section; 27] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
