@@ -6,7 +6,7 @@
 use crate::archive::{self, Conversion, Manifest};
 use crate::fsys::{self, FileSystem, Fs, MemoryFs};
 use crate::project_copy::Scope;
-use crate::store::{layout, local, ProjectFolder};
+use crate::store::{layout, local, ProjectFolderStore};
 use openecraft_i18n::{io_error, tr, tr_fmt};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -133,7 +133,7 @@ pub fn restore_in(fs: &Fs, bytes: &[u8], dir: &Path, replace: bool) -> Result<Re
         return Err(tr_fmt!("The folder {} holds the project {}: it is only replaced when that is asked for", dir.display(), file_name(there)));
     }
     let kept = plan.there.is_some().then(|| set_aside(&**fs, dir)).transpose()?;
-    place(fs, bytes, dir).map_err(|e| match &kept {
+    ProjectFolderStore::unpack_in(fs, bytes, dir).map_err(|e| match &kept {
         None => e,
         Some(kept) => match fsys::remove_tree(&**fs, dir).and_then(|()| fs.rename(kept, dir)) {
             Ok(()) => e,
@@ -151,15 +151,6 @@ pub fn restore_in(fs: &Fs, bytes: &[u8], dir: &Path, replace: bool) -> Result<Re
     Ok(Restored { path, kept, messages })
 }
 
-/// Writes the project of an archive of any version into the new or empty folder `dir`.
-fn place(fs: &Fs, bytes: &[u8], dir: &Path) -> Result<(ProjectFolder, Conversion), String> {
-    if archive::manifest(bytes).is_ok_and(|m| m.version >= archive::FOLDER_ARCHIVE) {
-        return ProjectFolder::unpack_in(fs, bytes, dir);
-    }
-    let (prj, conv) = archive::read_project(bytes)?;
-    Ok((ProjectFolder::create_in(fs, dir, &prj)?, conv))
-}
-
 /// The files a restore writes, by their names below the folder.
 fn unpacked(bytes: &[u8]) -> Result<(BTreeMap<String, Vec<u8>>, Conversion), String> {
     if !archive::is_archive(bytes) {
@@ -168,7 +159,7 @@ fn unpacked(bytes: &[u8]) -> Result<(BTreeMap<String, Vec<u8>>, Conversion), Str
     let memory = Arc::new(MemoryFs::new());
     let fs: Fs = memory.clone();
     let dir = Path::new("/restored");
-    let (_, conv) = place(&fs, bytes, dir)?;
+    let conv = ProjectFolderStore::unpack_in(&fs, bytes, dir)?;
     let mut files = BTreeMap::new();
     for path in memory.files() {
         let Ok(rel) = path.strip_prefix(dir) else { continue };

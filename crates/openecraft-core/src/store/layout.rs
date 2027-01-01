@@ -3212,6 +3212,17 @@ impl ProjectFolderStore {
         Ok(ProjectFolderStore { folder: ProjectFolder::create_at_in(fs, manifest, prj)?, revision: 0, last: Saved::default(), kept: BTreeSet::new() })
     }
 
+    /// Writes the project of an archive of any version, with every file a folder archive holds, into the new or empty
+    /// folder `dir` of the file system `fs`.
+    pub(crate) fn unpack_in(fs: &Fs, bytes: &[u8], dir: &Path) -> Result<Conversion, String> {
+        if archive::manifest(bytes).is_ok_and(|m| m.version >= archive::FOLDER_ARCHIVE) {
+            return Ok(ProjectFolder::unpack_in(fs, bytes, dir)?.1);
+        }
+        let (prj, conv) = archive::read_project(bytes)?;
+        ProjectFolder::create_in(fs, dir, &prj)?;
+        Ok(conv)
+    }
+
     /// Saves `prj` as the project of `manifest`: a new folder is created, an existing one
     /// is saved over. Files another program changed are kept and counted in [`Saved::foreign`].
     /// An existing folder gives its library revisions to `writer` (`store::history`); a new

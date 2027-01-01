@@ -82,7 +82,8 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 175: `set_macro_number` writes a macro library file, like the other tools of that file (roadmap 3.7).
     // 176: `skill` writes the agent skill set into a folder (roadmap 3.21).
     // 177: `move_macro_tree_entry` writes a macro library file too (roadmap 3.7).
-    assert!(all().count() <= 177, "the project commands are plugin commands: {}", all().count());
+    // 178: `restore_archive` unpacks an archive into a folder on disk (roadmap F01.8).
+    assert!(all().count() <= 178, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
