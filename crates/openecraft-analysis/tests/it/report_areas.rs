@@ -88,7 +88,7 @@ fn symbol(prj: &mut Project, (page, id): (usize, u64)) -> &mut SymbolInst {
 type Edit = (&'static str, fn(&mut Project, (usize, u64)) -> bool);
 
 /// Edits after which the pages or the project outside them are read as another: every report is made again.
-const CONTENTS: [Edit; 16] = [
+const CONTENTS: [Edit; 17] = [
     ("a device is retagged", |prj, at| {
         symbol(prj, at).set_tag("-Z901");
         true
