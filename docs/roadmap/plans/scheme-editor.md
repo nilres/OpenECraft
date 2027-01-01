@@ -40,6 +40,7 @@ nowhere, so a bundle names none. The comparison and the import scheme had no pla
 keeps the one it uses, taken where a comparison with another project or an import of records names none. Beside the ID a
 bundle keeps the name of a scheme, for the message about a missing one and for a scheme a library sync matched by its
 name, which keeps the project's ID. `use_workflow_bundle` needs the right to release, as it may set the marking of revisions.
+Where a project lets programs only suggest check settings, a program suggests a bundle with `suggest_check_change`.
 
 Test plan:
 

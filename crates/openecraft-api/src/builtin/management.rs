@@ -388,6 +388,9 @@ fn set_comparison_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let at = prj.comparison_schemes.iter().position(|s| s.name == name);
     if a.flag("remove") {
         let i = at.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no comparison scheme {}", name)))?;
+        if prj.scheme_bundles.comparison == prj.library_id(comparison::KIND, name) {
+            prj.scheme_bundles.comparison.clear();
+        }
         prj.comparison_schemes.remove(i);
         prj.drop_general_pin(comparison::KIND, name);
     } else {

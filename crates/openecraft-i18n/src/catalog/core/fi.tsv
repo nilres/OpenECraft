@@ -620,6 +620,7 @@ Communication	Tiedonsiirto
 Communication and data	Tiedonsiirto ja data
 Communication module	Tiedonsiirtomoduuli
 Compact enclosure (wall-mounted)	Kompakti kotelo (seinäasennus)
+Comparison scheme {} comes from standard {}, further down the list than {}	Vertailumalli {} tulee standardista {}, listassa alempana kuin {}
 Completed	Valmistunut
 Component {}: {}	Komponentti {}: {}
 Components must be UL listed or recognized (UL 508A, 29)	Komponenttien on oltava UL-listattuja tai -tunnustettuja (UL 508A, 29)
@@ -1389,6 +1390,7 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Iskunkestävyys (IK)
+Import scheme {} comes from standard {}, further down the list than {}	Tuontimalli {} tulee standardista {}, listassa alempana kuin {}
 Imported A3 landscape, {} columns	Tuotu A3 vaaka, {} saraketta
 Imported A3 portrait, {} columns	Tuotu A3 pysty, {} saraketta
 Imported A4 landscape, {} columns	Tuotu A4 vaaka, {} saraketta

@@ -376,7 +376,11 @@ pub fn ask_for_used(prj: &Project, ours: &Side, theirs: &Side, plan: &mut SyncPl
 pub fn with_schemes(theirs: &Side, plan: &SyncPlan, chosen: impl Fn(&Row) -> bool) -> BTreeSet<String> {
     use crate::model::workflow_bundle::{WorkflowBundle, KIND};
     let mut out: BTreeSet<String> = plan.rows.iter().filter(|r| r.case.takeable() && chosen(r)).map(Row::name).collect();
-    for content in theirs.files.iter().filter(|(rel, c)| library::item_of_file(rel, c).is_some_and(|i| i.kind == KIND && plan.rows.iter().any(|r| r.kind == KIND && r.key == i.key && r.source_hash.is_some() && out.contains(&r.name())))).map(|(_, c)| c) {
+    let taken: BTreeSet<&str> = plan.rows.iter().filter(|r| r.kind == KIND && r.source_hash.is_some() && out.contains(&r.name())).map(|r| r.key.as_str()).collect();
+    if taken.is_empty() {
+        return out;
+    }
+    for (_, content) in theirs.files.iter().filter(|(rel, c)| library::item_of_file(rel, c).is_some_and(|i| i.kind == KIND && taken.contains(i.key.as_str()))) {
         let bundle = serde_json::from_slice::<Value>(content).ok().and_then(|mut v| serde_json::from_value::<WorkflowBundle>(v["item"].take()).ok()).unwrap_or_default();
         for r in plan.rows.iter().filter(|r| r.project_id.is_none() && r.source_hash.is_some() && r.held_by.is_none()) {
             if bundle.schemes.get(&r.kind).is_some_and(|s| Some(&s.id) == r.source_id.as_ref()) {
