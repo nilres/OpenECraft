@@ -704,8 +704,8 @@ Length inside an enclosure per end in metres	Hossz a szekrényen belül végenk�
 Length of a shield pigtail in mm	Az árnyékolás-pigtail hossza mm-ben
 Letter-code class (list_letter_codes), e.g. relay	Betűkód-osztály (list_letter_codes), pl. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Egy blokk szintjei: designation (a közös megnevezésű szintek továbbra is közöset használnak; alapértelmezett), block (egy szám a blokknak, így a 3, 4+, 5- letters=keep mellett 1, 1+, 1- lesz) vagy each (minden szinthez egy szám)
-Levels of each block; without it all terminals form one	Szintek blokkonként; enélkül az összes sorkapocs egy blokkot alkot
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Egy blokk szintjei: designation (a közös megnevezésű szintek továbbra is közöset használnak; alapértelmezett), block (egy szám a blokknak, így a 7, 8a, 9b letters=keep mellett 1, 1a, 1b lesz) vagy each (minden szinthez egy szám)
+Levels of each block; without it all terminals form one	Szintek blokkonként; enélkül az összes sorkapocs egy blokkot alkot
 Library id or customer rule set name to no longer verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján már nem kell ellenőrizni
 Library id or customer rule set name to verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján ellenőrizni kell
 Library the symbols are listed under (default: KiCad)	A könyvtár, amely alatt a szimbólumok megjelennek (alapértelmezett: KiCad)

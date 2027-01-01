@@ -706,8 +706,8 @@ Length inside an enclosure per end in metres	Długość wewnątrz obudowy na kon
 Length of a shield pigtail in mm	Długość pigtailu ekranu w mm
 Letter-code class (list_letter_codes), e.g. relay	Klasa kodu literowego (list_letter_codes), np. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Piętra bloku: designation (piętra o wspólnym oznaczeniu nadal mają wspólne; domyślnie), block (jeden numer dla bloku, więc 3, 4+, 5- z letters=keep stają się 1, 1+, 1-) lub each (numer dla każdego piętra)
-Levels of each block; without it all terminals form one	Piętra każdego bloku; bez podania wszystkie zaciski tworzą jeden
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Piętra bloku: designation (piętra o wspólnym oznaczeniu nadal mają wspólne; domyślnie), block (jeden numer dla bloku, więc 7, 8a, 9b z letters=keep stają się 1, 1a, 1b) lub each (numer dla każdego piętra)
+Levels of each block; without it all terminals form one	Piętra każdego bloku; bez podania wszystkie zaciski tworzą jeden
 Library id or customer rule set name to no longer verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego nie ma być już przeprowadzana weryfikacja
 Library id or customer rule set name to verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego ma być przeprowadzana weryfikacja
 Library the symbols are listed under (default: KiCad)	Biblioteka, pod którą wyświetlane są symbole (domyślnie: KiCad)
