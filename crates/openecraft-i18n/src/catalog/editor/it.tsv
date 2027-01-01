@@ -145,6 +145,7 @@ Accepted messages ({})	Messaggi accettati ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	I messaggi accettati che non vengono più trovati scompaiono; gli altri messaggi restano come sono
 Across flats	Larghezza chiave
 Active	Attiva
+Active: a filter that is not active stays in the form and keeps every row	Attivo: un filtro non attivo resta nel modulo e mantiene tutte le righe
 Actuators on the door	Attuatori sulla porta
 Add I/O point texts	Aggiungi i testi di un punto I/O
 Add a command	Aggiungi un comando
@@ -1520,6 +1521,7 @@ Keep the luminaires on the ceiling	Mantieni gli apparecchi di illuminazione a so
 Keep the values	Mantieni i valori
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
+Keeps the rows that do not match the filter	Mantiene le righe che non corrispondono al filtro
 Kept changes	Modifiche conservate
 Kept in the settings file of the user and used by every project.	Salvato nel file delle impostazioni dell'utente e usato da ogni progetto.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Salvate nel file delle impostazioni dell'utente. Un progetto può impostare un proprio numero di passi di annullamento; il nome e i progetti recenti sono impostazioni di questo computer.
@@ -1817,6 +1819,7 @@ Names as its author	Indica come autore
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomi: letter (lettere identificative), n (contatore), page, column e row (dove viene posizionato il dispositivo), uniti con &; pad_digits(page, 2) scrive la pagina 9 come 09. Senza n, un secondo dispositivo nello stesso punto riceve .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nomi: letter (lettere identificative), n (contatore), page, column e row (dove si trova la funzione principale), uniti con &
 Navigators	Navigatori
+Negated	Negato
 Nested in {}	Annidato in {}
 Neutral exchange file…	File di scambio neutro…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Mai contati: materiale di fissaggio, distanziali delle guide, supporti per sbarre, tubi flessibili e tubi
