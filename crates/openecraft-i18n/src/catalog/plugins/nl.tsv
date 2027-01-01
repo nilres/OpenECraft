@@ -440,6 +440,7 @@ First byte of the inputs (and outputs)	Eerste byte van de ingangen (en uitgangen
 First byte of the outputs if it differs; -1 removes it	Eerste byte van de uitgangen als die afwijkt; -1 verwijdert deze
 First counter value (default 1)	Eerste tellerwaarde (standaard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Geef eerst de apparaten waarvan de letters niet bij de lettercodes van het project passen de code van hun klasse (-K3 naar -QA3, met al hun functies)
+First number (default 1)	Eerste nummer (standaard 1)
 First page number (default 1)	Eerste paginanummer (standaard 1)
 First row with the column names	Eerste rij met de kolomnamen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Brengt de kunststof afdekkingen van alle velden van het veldraster van een behuizing, of van elke behuizing, aan of neemt ze allemaal af
@@ -585,6 +586,7 @@ Ids of the pages to move, instead of or beside their names	ID's van de te verpla
 Ids of the symbols of the pins to move (see get_plug)	Id's van de symbolen van de te verplaatsen pennen (zie get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id's van de symbolen van de te nummeren pennen (zie get_plug); zonder deze alle
 Ids of the terminals to move (see get_strip)	Id's van de te verplaatsen klemmen (zie get_strip)
+Ids of the terminals (see get_strip)	Id's van de klemmen (zie get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id's van de te nummeren klemmen (zie get_strip); zonder deze alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Verlichtingssterkte buiten die de helft van de daglichturen van een jaar haalt, in lx; 0: niet bekend
