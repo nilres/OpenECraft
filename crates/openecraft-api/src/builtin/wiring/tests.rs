@@ -503,3 +503,14 @@ fn a_code_finds_its_wires_and_items() {
     assert_eq!(run(&mut s, "find_by_code", json!({ "code": "-s1" })).unwrap()["items"][0]["state"], "mounted");
     assert_eq!(run(&mut s, "find_by_code", json!({ "code": "no such code" })).unwrap(), json!({ "wires": [], "items": [] }));
 }
+
+#[test]
+fn the_next_wire_number_is_given_and_not_set() {
+    let mut s = new_session();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "101" })).unwrap();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    assert_eq!(run(&mut s, "next_wire_number", json!({ "after": "101" })).unwrap()["number"], "102");
+    assert_eq!(run(&mut s, "next_wire_number", json!({})).unwrap()["number"], "1");
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+}

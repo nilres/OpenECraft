@@ -44,18 +44,25 @@ pub fn shipped() -> Vec<ViewDef> {
         }],
         ..Default::default()
     };
+    let connections = |name: &str, title: &'static str, by: &[&str]| ViewDef {
+        name: name.into(),
+        title: title.into(),
+        root: ReportRoot::WireUnit,
+        levels: by.iter().map(|f| ViewLevel { by: LevelKey::Format(f.to_string()) }).collect(),
+        inputs: vec![ViewInput { name: "text".into(), label: tr_const!("Filter connections…").into(), of: crate::WIRE_NAMES[..3].iter().map(|n| n.to_string()).collect() }],
+        ..Default::default()
+    };
     vec![
         devices("devices_by_structure", tr_const!("Devices by structure"), LevelKey::Structure),
         devices("devices_by_type", tr_const!("Devices by type"), LevelKey::Type),
         pages("pages", tr_const!("Pages by section"), LevelKey::Section),
         pages("pages_by_structure", tr_const!("Pages by structure"), LevelKey::PageTree),
-        ViewDef {
-            name: "connections".into(),
-            title: tr_const!("Connections").into(),
-            root: ReportRoot::WireUnit,
-            inputs: vec![ViewInput { name: "text".into(), label: tr_const!("Filter connections…").into(), of: crate::WIRE_NAMES.iter().map(|n| n.to_string()).collect() }],
-            ..Default::default()
-        },
+        connections("connections", tr_const!("Connections"), &[]),
+        connections("connections_by_device", tr_const!("Connections by source and target"), &["wire.source", "wire.target"]),
+        connections("connections_by_potential", tr_const!("Connections by potential"), &["wire.potential"]),
+        connections("connections_by_class", tr_const!("Connections by class"), &["wire.class"]),
+        connections("connections_by_cable", tr_const!("Connections by cable"), &["wire.cable"]),
+        connections("connections_by_page", tr_const!("Connections by page"), &["wire.page"]),
         ViewDef { name: "cables".into(), title: tr_const!("Cables").into(), root: ReportRoot::Cable, ..Default::default() },
         ViewDef {
             name: "messages".into(),

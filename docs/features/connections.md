@@ -319,6 +319,10 @@ The wire list takes the number of the wire between its two connection points, an
 number typed into a wire's properties or set by a connection definition point holds
 for that wire alone.
 
+The button behind the field *Wire number* gives the next free number: the last digits of the number counted on past every
+number in use, or for an empty field the first free one of the numbering (command `next_wire_number`). The *Connections* pane lists the
+connections by number; *Choose view* in its menu (`⋯`) groups them by source and target, potential, class, cable or page.
+
 ## Numbering
 
 **Numbering** (in the spirit of EPLAN's offline numbering): *Devices › Device

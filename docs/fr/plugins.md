@@ -259,8 +259,8 @@ qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin int�
 `project_views` apporte `devices_by_structure` et `devices_by_type`, pour les pages
 `pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), ainsi que `connections` et `cables`. La
 racine `wire_unit` liste les unités de numérotation des liaisons, issues de l'analyse ; une unité est
-l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points` et
-`wire.name`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
+l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points`,
+`wire.name`, `wire.source`, `wire.target` (les appareils de sa première liaison), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` et `wire.page`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
 leur contrôle, chacun l'objet `issue:<key>` de son constat ; noms `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) et `comments`
 (racine `comment` : les commentaires de la revue, `comment:<id>` ; noms `comment.number`, `comment.status`,

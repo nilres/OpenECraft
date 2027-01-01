@@ -378,6 +378,10 @@ Leitungsliste nimmt die Nummer der Leitung zwischen ihren beiden Anschlüssen, u
 Nummer, die in die Eigenschaften einer Leitung eingetragen oder von einem
 Verbindungsdefinitionspunkt gesetzt wird, gilt nur für diese Leitung.
 
+Die Schaltfläche hinter dem Feld *Leitungsnummer* gibt die nächste freie Nummer: die letzten Ziffern der Nummer über alle
+verwendeten Nummern weitergezählt, bei leerem Feld die erste freie der Nummerierung (Befehl `next_wire_number`). Der Bereich *Verbindungen* listet
+die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppiert sie nach Quelle und Ziel, Potenzial, Klasse, Kabel oder Seite.
+
 ## Nummerierung
 
 **Nummerierung** (im Sinne der Offline-Nummerierung von EPLAN): *Betriebsmittel ›

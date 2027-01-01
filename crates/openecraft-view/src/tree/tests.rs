@@ -567,3 +567,35 @@ fn a_cable_leads_to_its_first_core() {
     let an = openecraft_core::analysis::Analysis::build(&prj);
     assert_eq!(openecraft_core::render::cable_wires(&prj, &an.connections)[&tag][0], first);
 }
+
+/// F06.7: every connection stands under its source and target, its potential, class, cable and page.
+#[test]
+fn connections_are_grouped_by_what_they_are() {
+    let mut prj = sample::demo_project();
+    let (page, wire) = prj.pages.iter().enumerate().find_map(|(i, p)| p.wires.first().map(|w| (i, w.id))).unwrap();
+    prj.pages[page].wires.iter_mut().find(|w| w.id == wire).unwrap().class = "Safety".into();
+    let (an, idx) = (Analysis::build(&prj), Index::build(&prj));
+    let units = wire_units(&prj, &an);
+    for (name, of) in [
+        ("connections_by_device", (|u| &u.source) as fn(&WireUnit) -> &String),
+        ("connections_by_potential", |u| &u.potential),
+        ("connections_by_class", |u| &u.class),
+        ("connections_by_cable", |u| &u.cable),
+        ("connections_by_page", |u| &u.page),
+    ] {
+        let def = view(name);
+        let found = rows_in(&prj, &idx, Some(&an), &def).unwrap();
+        assert!(found.error.is_none(), "{name}: {:?}", found.error);
+        assert_eq!(found.rows.len(), units.len(), "{name}");
+        let root = tree(&prj, &def, &found, &ViewParams::default()).unwrap();
+        assert_eq!(root.count, units.len(), "{name}");
+        assert!(root.children.iter().any(|c| c.title != tr("(none)")), "{name} groups");
+        for (row, unit) in found.rows.iter().zip(&units) {
+            assert_eq!(&row.keys[0], std::slice::from_ref(of(unit)), "{name}");
+        }
+    }
+    // What a unit shows is what the connection list gives for the same wires.
+    let c = an.connections.iter().find(|c| !c.wires.is_empty() && !c.potential.is_empty()).unwrap();
+    let unit = units.iter().find(|u| u.wires.contains(&c.wires[0])).unwrap();
+    assert_eq!(unit.potential, c.potential);
+}

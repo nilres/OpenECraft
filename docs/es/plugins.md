@@ -256,8 +256,8 @@ conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugi
 `project_views` aporta `devices_by_structure` y `devices_by_type`, para las páginas
 `pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`), y `connections` y `cables`. La raíz
 `wire_unit` lista las unidades de numeración de las conexiones, a partir del análisis; una unidad es
-el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points` y
-`wire.name`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
+el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points`,
+`wire.name`, `wire.source`, `wire.target` (los dispositivos de su primera conexión), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` y `wire.page`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
 comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) y `comments`
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,

@@ -352,6 +352,10 @@ toma el número del hilo entre sus dos puntos de conexión, y un número escrito
 propiedades de un hilo o fijado por un punto de definición de conexión vale solo para
 ese hilo.
 
+El botón detrás del campo *Número de hilo* da el siguiente número libre: las últimas cifras del número contadas en adelante más allá de
+todos los números en uso, o con el campo vacío el primero libre de la numeración (comando `next_wire_number`). El panel *Conexiones* lista las
+conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen y destino, potencial, clase, cable o página.
+
 ## Numeración
 
 **Numeración** (en el espíritu de la numeración offline de EPLAN): *Dispositivos ›
