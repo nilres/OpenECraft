@@ -383,6 +383,7 @@ Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
 Label	Felirat
+Labeling scheme	Feliratozási séma
 Language	Nyelv
 Languages	Nyelvek
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
@@ -797,6 +798,7 @@ Restore	Visszaállítás
 Result	Eredmény
 Reviewer	Véleményező
 Revision	Revízió
+Revision style	Revízióstílus
 Revision {}	{}. revízió
 Rework	Utómunka
 Right	Jobb
@@ -1071,6 +1073,7 @@ Wired	Bekötve
 Wires	Vezetékek
 Wiring	Huzalozás
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ott sötétben veszélyes munkát végeznek: a terület biztonsági üzemben megtartja megvilágításának egytizedét, legalább 15 lx-et
+Workflow bundles	Sémacsomagok
 Working plane	Munkasík
 X position in mm (not for a whole page)	X pozíció mm-ben (teljes oldalnál nem)
 Y position in mm, downwards (not for a whole page)	Y pozíció mm-ben, lefelé (teljes oldalnál nem)
