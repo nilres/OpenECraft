@@ -685,7 +685,7 @@ Length in mm (action length)	長さ (mm)（アクション length）
 Length inside an enclosure per end in metres	端ごとのエンクロージャー内の長さ (m)
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
-Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	ブロックの段: designation (名称を共有する段は引き続き共有する。既定)、block (ブロックに 1 つの番号。letters=keep では 3, 4+, 5- が 1, 1+, 1- になります)、each (段ごとに 1 つの番号)
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	ブロックの段: designation (名称を共有する段は引き続き共有する。既定)、block (ブロックに 1 つの番号。letters=keep では 7, 8a, 9b が 1, 1a, 1b になります)、each (段ごとに 1 つの番号)
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
 Light transmittance of the glass, above 0 up to 1	ガラスの光透過率、0より大きく1まで
