@@ -2325,7 +2325,7 @@ async fn users_change_how_to_reach_them_and_administrators_see_their_projects() 
     let named = UserUpdate { role: Some(ProjectRole::Editor), projects: vec!["Plant*".into()], profile: Some(Profile { full_name: "Anna Berg".into(), phone: "1".into(), ..Default::default() }), ..Default::default() };
     assert!(with(&app, "PUT", "/api/v1/users/anna", TOKEN, &named).await.0.is_success());
     for name in ["Plant 1", "Secret"] {
-        let (s, text) = with(&app, "POST", "/api/v1/projects", TOKEN, &CreateRequest { name: name.into(), user: String::new(), project: two_pages() }).await;
+        let (s, text) = with(&app, "POST", "/api/v1/projects", TOKEN, &CreateRequest { name: name.into(), user: "office".into(), project: two_pages() }).await;
         assert_eq!(s, StatusCode::CREATED, "{text}");
     }
 
