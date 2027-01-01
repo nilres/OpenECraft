@@ -119,6 +119,7 @@ Align top	Zarovnat nahoru
 All aspects (with product)	Všechny aspekty (s produktem)
 All devices of page {} are in the schematic already	Všechny přístroje stránky {} už jsou ve schématu zapojení
 All symbols of the library instead of those the project uses	Všechny symboly knihovny místo těch, které projekt používá
+American wire gauge	Americký průměr vodičů (AWG)
 Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
 Ampere	Ampér
@@ -2483,6 +2484,7 @@ This computer keeps no record of its working copies	Tento počítač nevede záz
 This format needs a page	Tento formát vyžaduje stránku
 This is subproject {} of {}	Toto je podprojekt {} projektu {}
 This project is not a subproject	Tento projekt není podprojekt
+Thousand circular mils	Tisíc kruhových milů
 Through hole	Průchozí otvor
 Through hole with nut	Průchozí otvor s maticí
 Through-beam receiver, 3-wire	Přijímač jednocestné závory, 3vodičový
@@ -3216,5 +3218,3 @@ yellow	žlutá
 {}{} has to be reworked: {}	{}{} je nutné přepracovat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
-Thousand circular mils	Tisíc kruhových milů
-American wire gauge	Americký průměr vodičů (AWG)

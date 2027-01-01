@@ -119,6 +119,7 @@ Align top	Justera överkant
 All aspects (with product)	Alla aspekter (med produkt)
 All devices of page {} are in the schematic already	Alla apparater på sidan {} finns redan i kretsschemat
 All symbols of the library instead of those the project uses	Alla symboler i biblioteket i stället för dem som projektet använder
+American wire gauge	Amerikanskt trådmått (AWG)
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
@@ -2484,6 +2485,7 @@ This computer keeps no record of its working copies	Den här datorn för inget r
 This format needs a page	Det här formatet kräver en sida
 This is subproject {} of {}	Det här är delprojekt {} av {}
 This project is not a subproject	Det här projektet är inte ett delprojekt
+Thousand circular mils	Tusen circular mils
 Through hole	Genomgående hål
 Through hole with nut	Genomgående hål med mutter
 Through-beam receiver, 3-wire	Envägsfotocell, mottagare, 3-tråds
@@ -3218,5 +3220,3 @@ yellow	gul
 {}{} has to be reworked: {}	{}{} måste omarbetas: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
-Thousand circular mils	Tusen circular mils
-American wire gauge	Amerikanskt trådmått (AWG)

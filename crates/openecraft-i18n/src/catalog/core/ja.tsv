@@ -109,6 +109,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+American wire gauge	米国ワイヤゲージ (AWG)
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
@@ -2377,6 +2378,7 @@ Thermometer / pyrometer	温度計 / 高温計
 This format needs a page	この形式にはページが必要です
 This is subproject {} of {}	これは {1} のサブプロジェクト {0} です
 This project is not a subproject	このプロジェクトはサブプロジェクトではありません
+Thousand circular mils	千サーキュラーミル
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -3086,5 +3088,3 @@ yellow	黄
 {}{} has to be reworked: {}	{}{} は手直しが必要です: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
-Thousand circular mils	千サーキュラーミル
-American wire gauge	米国ワイヤゲージ (AWG)

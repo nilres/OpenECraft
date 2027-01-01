@@ -119,6 +119,7 @@ Align top	Alinhar acima
 All aspects (with product)	Todos os aspectos (com produto)
 All devices of page {} are in the schematic already	Todos os dispositivos da página {} já estão no esquema elétrico
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
+American wire gauge	Bitola americana de fios (AWG)
 Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
@@ -2488,6 +2489,7 @@ This computer keeps no record of its working copies	Este computador não guarda 
 This format needs a page	Este formato requer uma página
 This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
+Thousand circular mils	Mil circular mils
 Through hole	Furo passante
 Through hole with nut	Furo passante com porca
 Through-beam receiver, 3-wire	Receptor de barreira, 3 fios
@@ -3222,5 +3224,3 @@ yellow	amarelo
 {}{} has to be reworked: {}	{}{} precisa ser retrabalhado: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
-Thousand circular mils	Mil circular mils
-American wire gauge	Bitola americana de fios (AWG)

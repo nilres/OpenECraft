@@ -259,6 +259,7 @@ All aspects (with product)	Alle Aspekte (mit Produkt)	Tous les aspects (avec pro
 All devices of page {} are in the schematic already	Alle Geräte der Seite {} sind bereits im Stromlaufplan	Tous les appareils de la page {} sont déjà dans le schéma développé	Todos los equipos de la página {} ya están en el esquema desarrollado
 All harnesses as KBL files (ZIP)	Alle Kabelbäume als KBL-Dateien (ZIP)	Tous les faisceaux en fichiers KBL (ZIP)	Todos los mazos como archivos KBL (ZIP)
 All symbols of the library instead of those the project uses	Alle Symbole der Bibliothek statt der im Projekt verwendeten	Tous les symboles de la bibliothèque au lieu de ceux utilisés par le projet	Todos los símbolos de la biblioteca en lugar de los que usa el proyecto
+American wire gauge	Amerikanische Drahtstärke (AWG)	Calibre américain des fils (AWG)	Calibre de alambre estadounidense (AWG)
 Ammeter	Strommesser	Ampèremètre	Amperímetro
 Ammeter, reactive current	Strommesser, Blindstrom	Ampèremètre, courant réactif	Amperímetro, corriente reactiva
 Ampere	Ampere	Ampère	Amperio
@@ -3794,6 +3795,7 @@ This project is not a subproject	Dieses Projekt ist kein Teilprojekt	Ce projet n
 This project lets programs change no check settings: use suggest_check_change, a person confirms it in the check settings of the editor	In diesem Projekt dürfen Programme keine Prüfeinstellungen ändern: Verwenden Sie suggest_check_change, eine Person bestätigt es in den Prüfeinstellungen des Editors	Ce projet ne permet aux programmes de modifier aucun réglage de vérification : utilisez suggest_check_change, une personne confirme dans les réglages de vérification de l'éditeur	Este proyecto no permite a los programas cambiar ningún ajuste de comprobación: use suggest_check_change, una persona lo confirma en los ajustes de comprobación del editor
 This project lets programs only suggest changes of the safety checks and the rule sets, and lower performance levels of the safety functions: use suggest_check_change, a person confirms it in the check settings of the editor	In diesem Projekt dürfen Programme Änderungen der Sicherheitsprüfungen und Regelsätze sowie niedrigere Performance Level der Sicherheitsfunktionen nur vorschlagen: mit suggest_check_change, eine Person bestätigt es in den Prüfeinstellungen des Editors	Ce projet permet aux programmes seulement de proposer des modifications des vérifications de sécurité et des jeux de règles, et des niveaux de performance plus bas des fonctions de sécurité : utilisez suggest_check_change, une personne confirme dans les réglages de vérification de l'éditeur	Este proyecto solo permite a los programas proponer cambios de las comprobaciones de seguridad y los conjuntos de reglas, y niveles de prestaciones más bajos de las funciones de seguridad: use suggest_check_change, una persona lo confirma en los ajustes de comprobación del editor
 This report cannot be limited to the working section {}: its rows are not each about one object of the kind it selects	Dieser Bericht lässt sich nicht auf den Arbeitsabschnitt {} beschränken: seine Zeilen stehen nicht jeweils für ein Objekt der Art, die er auswählt	Ce rapport ne peut pas être limité à la section de travail {} : ses lignes ne portent pas chacune sur un seul objet du type qu'elle sélectionne	Este informe no se puede limitar a la sección de trabajo {}: sus filas no tratan cada una de un solo objeto del tipo que selecciona
+Thousand circular mils	Tausend Circular Mil	Mille circular mils	Mil circular mils
 Thread	Gewinde	Filetage	Rosca
 Through hole	Durchgangsbohrung	Trou de passage	Agujero pasante
 Through hole with nut	Durchgangsbohrung mit Mutter	Trou de passage avec écrou	Agujero pasante con tuerca
@@ -5137,5 +5139,3 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Thousand circular mils	Tausend Circular Mil	Mille circular mils	Mil circular mils
-American wire gauge	Amerikanische Drahtstärke (AWG)	Calibre américain des fils (AWG)	Calibre de alambre estadounidense (AWG)
