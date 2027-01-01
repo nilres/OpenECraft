@@ -37,14 +37,16 @@ pub struct Options {
     pub keep_points: bool,
     /// Terminals connected with one another stand side by side on the strip.
     pub unite: bool,
-    /// The PE terminals too.
+    /// With `unite` the PE terminals too.
     pub unite_pe: bool,
     pub rule: Numbering,
 }
 
+/// What a user has entered stays unless they ask otherwise: the designations, those of the connection points and the order
+/// of the strip.
 impl Default for Options {
     fn default() -> Options {
-        Options { parts: BTreeMap::new(), points: None, keep_designations: true, keep_points: true, unite: true, unite_pe: false, rule: Numbering::default() }
+        Options { parts: BTreeMap::new(), points: None, keep_designations: true, keep_points: true, unite: false, unite_pe: false, rule: Numbering::default() }
     }
 }
 

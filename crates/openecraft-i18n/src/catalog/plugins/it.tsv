@@ -82,7 +82,6 @@ Also remove entries the project no longer uses	Rimuovi anche le voci non più ut
 Also renumber terminal strips, plugs and PLC cards	Rinumera anche morsettiere, connettori e schede PLC
 Also renumber wires with a fixed number	Rinumera anche i conduttori con numero fisso
 Also send every item the master library does not have	Invia anche ogni elemento che la libreria principale non ha
-Also the PE terminals (default: they stay where they are)	Anche i morsetti PE (predefinito: restano dove sono)
 Also the items of layers that are not printed	Anche gli elementi dei livelli non stampati
 Also the terminal parts that do not fit, with the reason	Anche gli articoli morsetto non adatti, con il motivo
 Also what inactive project options switch off; these hits name their option	Anche ciò che le opzioni di progetto inattive disattivano; questi risultati indicano la loro opzione
@@ -593,10 +592,9 @@ Ids of the kept content (default: all of it)	Id del contenuto conservato (predef
 Ids of the pages to move, instead of or beside their names	ID delle pagine da spostare, al posto dei nomi o in aggiunta
 Ids of the symbols of the pins to move (see get_plug)	Id dei simboli dei pin da spostare (vedi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id dei simboli dei pin da numerare (vedi get_plug); senza di essi, tutti
+Ids of the terminals (see get_strip)	Id dei morsetti (vedi get_strip)
 Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID dei morsetti o delle parti da ottimizzare (vedi get_strip), anche di morsetti disegnati una sola volta; senza, tutti quelli della morsettiera disegnati in parti
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id dei morsetti da unire (vedi get_strip); un blocco viene unito con tutti i suoi livelli
-Ids of the terminals to move (see get_strip)	Id dei morsetti da spostare (vedi get_strip)
-Ids of the terminals (see get_strip)	Id dei morsetti (vedi get_strip)
 Ids of the terminals to move (see get_strip)	Id dei morsetti da spostare (vedi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id dei morsetti da numerare (vedi get_strip); senza di essi, tutti
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Illuminamento sul piano di lavoro che il campo deve raggiungere, in lx; senza: quanto richiede il locale
@@ -1267,7 +1265,7 @@ Puts a socket outlet, switch, light, heating element, junction box or device con
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Colloca un osservatore in un locale: una persona il cui abbagliamento dagli apparecchi di illuminazione viene valutato (UGR), in un punto, con l'altezza degli occhi e una direzione dello sguardo; un locale senza osservatori viene valutato in posti a sedere ipotizzati su una griglia, rivolti lungo entrambi gli assi del locale
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Mette su una pagina il contenuto delle opzioni di progetto conservato senza pagina (lo indica check_project_data), una pagina conservata dopo di essa; il contenuto di un'opzione inattiva vi resta disattivato
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Colloca sul soffitto di un locale il più piccolo campo regolare di apparecchi di illuminazione di un articolo che raggiunge l'illuminamento richiesto (vedere estimate_luminaires), al posto degli apparecchi di illuminazione che vi sono installati; fornisce il campo e gli elementi collocati
-Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	Mette affiancati sulla morsettiera i morsetti collegati tra loro (predefinito); non su una morsettiera le cui aree hanno articoli
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	Mette affiancati sulla morsettiera i morsetti collegati tra loro (predefinito: l'ordine resta); non su una morsettiera le cui aree hanno articoli
 Quantity (default 1)	Quantità (predefinito 1)
 Quantity per end (default 1)	Quantità per estremità (predefinito 1)
 R/X ratio of the supply impedance	Rapporto R/X dell'impedenza di rete
@@ -1881,6 +1879,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Con line 0: il punto di connessione a cui porta il collegamento, <id del simbolo>:<indice del pin>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Con line 0: il punto di connessione da cui parte il collegamento, <id del simbolo>:<indice del pin>
 With pages for every group: one page without rows while no group has any (default false)	Con pagine per ogni gruppo: una pagina senza righe finché nessun gruppo ne ha (predefinito false)
+With sort_connected also the PE terminals (default: they stay where they are)	Con sort_connected anche i morsetti PE (predefinito: restano dove sono)
 With the daylight factor of every point of the grid	Con il fattore di luce diurna di ogni punto della griglia
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Parole da cercare nei titoli, nomi e termini di ricerca (norme come VDE 0100-600) dei report
 Working area in x, mm	Area di lavoro in x, mm

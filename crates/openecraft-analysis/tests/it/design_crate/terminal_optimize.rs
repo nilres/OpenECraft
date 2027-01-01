@@ -85,28 +85,48 @@ fn texts(list: &[(&str, &[&str])]) -> Vec<(String, Vec<String>)> {
 }
 
 #[test]
-fn eight_connected_drawings_become_three_terminals_of_three_points() {
-    let (mut prj, _, coils) = drawn(8);
-    part(&mut prj, "ACME.3", "a b c");
-    let o = Options { parts: [(Class::Normal, "ACME.3".to_string())].into(), ..anew() };
+fn ten_connected_drawings_become_three_terminals_of_four_points() {
+    let (mut prj, _, coils) = drawn(10);
+    part(&mut prj, "ACME.4", "a b c d");
+    let o = Options { parts: [(Class::Normal, "ACME.4".to_string())].into(), ..anew() };
     assert!(one_net(&prj, &coils));
     let done = run(&mut prj, &[], &o).unwrap();
     assert_eq!((done.made.len(), done.new_jumpers, done.left.len()), (3, 2, 0));
-    let three = texts(&[("1", &["a", "b", "c"]), ("2", &["a", "b", "c"]), ("3", &["a", "b"])]);
+    let three = texts(&[("1", &["a", "b", "c", "d"]), ("2", &["a", "b", "c", "d"]), ("3", &["a", "b"])]);
     assert_eq!(shown(&prj), three);
     assert!(one_net(&prj, &coils), "the potential is whole");
     assert_eq!(strips::chains(&prj, "-X1")[0].ids, ids_of(&done));
     // Three terminals of the part in the bill of materials, no problem on the strip.
     let bill = strips::device_parts(&prj, "-X1", true, &|_| false);
-    assert!(bill.contains(&("ACME.3".into(), 3.0)), "{bill:?}");
+    assert!(bill.contains(&("ACME.4".into(), 3.0)), "{bill:?}");
     assert!(strips::distributed::findings(&prj, "-X1").is_empty());
     // A second time nothing is left to do.
     let before = serde_json::to_value(&prj.pages).unwrap();
     let again = run(&mut prj, &[], &o).unwrap();
     assert_eq!((ids_of(&again), again.new_jumpers), (ids_of(&done), 0));
     assert!(again.made.iter().all(|m| !m.changed) && !again.sorted, "{again:?}");
-    assert!(done.made.iter().all(|m| m.changed && m.was == ["1"] && m.part == "ACME.3"), "{done:?}");
+    assert!(done.made.iter().all(|m| m.changed && m.was == ["1"] && m.part == "ACME.4"), "{done:?}");
     assert_eq!(serde_json::to_value(&prj.pages).unwrap(), before);
+}
+
+/// The strip keeps its order unless the user asks for the connected terminals side by side.
+#[test]
+fn the_order_of_the_strip_stays_unless_asked() {
+    let mut prj = Project::new_default();
+    let ids = [("1", 20.0), ("2", 40.0), ("3", 60.0)].map(|(label, x)| add(&mut prj, "term", "-X1", label, x, 40.0));
+    for (i, id) in ids.iter().enumerate() {
+        load(&mut prj, *id, i + 1);
+    }
+    prj.sync_device_ids();
+    prj.strips.entry("-X1".into()).or_default().links = vec![JumperLink::new(ids[0], ids[2], Default::default())];
+    let order = |prj: &Project| strips::terminals(prj, "-X1").iter().map(|t| t.id).collect::<Vec<_>>();
+    for unite_pe in [false, true] {
+        let mut copy = prj.clone();
+        let done = run(&mut copy, &ids, &Options { points: Some(4), unite_pe, ..Options::default() }).unwrap();
+        assert_eq!((order(&copy), done.made.len(), done.sorted), (ids.to_vec(), 3, false));
+    }
+    let done = run(&mut prj, &ids, &Options { points: Some(4), unite: true, ..Options::default() }).unwrap();
+    assert_eq!((order(&prj), done.sorted), (vec![ids[0], ids[2], ids[1]], true));
 }
 
 #[test]
@@ -294,18 +314,18 @@ fn at_clamps(prj: &Project) -> (Vec<[(u64, usize); 2]>, Vec<String>) {
 #[test]
 fn the_wires_at_the_clamps_are_the_same_before_and_after() {
     for own in [false, true] {
-        let (mut prj, x1, coils) = drawn(8);
+        let (mut prj, x1, coils) = drawn(10);
         if own {
             let copy = openecraft_core::symlib::from_def(&prj.symbol("term").unwrap(), &prj.symbols);
             prj.pages[0].symbols.iter_mut().filter(|s| s.sym == "term").for_each(|s| s.sym.clone_from(&copy.key));
             prj.symbols.push(copy);
         }
-        part(&mut prj, "ACME.3", "a b c");
-        // Eight wires at drawings that name no point: all at one clamp.
+        part(&mut prj, "ACME.4", "a b c d");
+        // Ten wires at drawings that name no point: all at one clamp.
         let (wires, said) = at_clamps(&prj);
-        assert_eq!((wires.len(), said.len()), (8, 1), "{said:?}");
-        assert!(said[0].starts_with("-X1:1 (2): 8 wires at one clamp"), "{said:?}");
-        let o = Options { parts: [(Class::Normal, "ACME.3".to_string())].into(), ..anew() };
+        assert_eq!((wires.len(), said.len()), (10, 1), "{said:?}");
+        assert!(said[0].starts_with("-X1:1 (2): 10 wires at one clamp"), "{said:?}");
+        let o = Options { parts: [(Class::Normal, "ACME.4".to_string())].into(), ..anew() };
         run(&mut prj, &[], &o).unwrap();
         assert_eq!(at_clamps(&prj), (wires.clone(), Vec::new()), "a clamp for each");
         // A second wire at the point c, drawn once more at a piece of its own.
@@ -314,7 +334,7 @@ fn the_wires_at_the_clamps_are_the_same_before_and_after() {
         load(&mut prj, piece, 20);
         prj.sync_device_ids();
         let (now, said) = at_clamps(&prj);
-        assert_eq!((now.len(), said.len()), (9, 1), "{said:?}");
+        assert_eq!((now.len(), said.len()), (11, 1), "{said:?}");
         assert!(said[0].starts_with("-X1:1 (c): 2 wires at one clamp"), "{said:?}");
         assert!(one_net(&prj, &coils));
     }

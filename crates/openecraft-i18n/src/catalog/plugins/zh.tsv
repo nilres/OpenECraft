@@ -79,7 +79,6 @@ Also remove entries the project no longer uses	同时移除项目不再使用的
 Also renumber terminal strips, plugs and PLC cards	同时重新编号端子排、插头和 PLC 卡件
 Also renumber wires with a fixed number	同时为具有固定编号的导线重新编号
 Also send every item the master library does not have	同时发送主库中没有的所有条目
-Also the PE terminals (default: they stay where they are)	包括 PE 端子（默认：它们保持原位）
 Also the items of layers that are not printed	也包括不打印图层的对象
 Also the terminal parts that do not fit, with the reason	同时显示不适合的端子部件及原因
 Also what inactive project options switch off; these hits name their option	也包括未激活的项目选项所关闭的内容；这些结果会注明其选项
@@ -587,10 +586,9 @@ Ids of the kept content (default: all of it)	保留内容的 id（默认：全�
 Ids of the pages to move, instead of or beside their names	要移动的页面的 ID，代替名称或与名称并用
 Ids of the symbols of the pins to move (see get_plug)	要移动的插针的符号 ID（见 get_plug）
 Ids of the symbols of the pins to number (see get_plug); without them all	要编号的引脚的符号 ID（见 get_plug）；不指定则为全部
+Ids of the terminals (see get_strip)	端子的 ID（参见 get_strip）
 Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	要优化的端子或部分的 ID（见 get_strip），也可以是只绘制一次的端子；不指定则为端子排中所有分成多个部分绘制的端子
 Ids of the terminals to join (see get_strip); a block joins with all its levels	要合并的端子的 ID（见 get_strip）；端子块连同其所有层一起合并
-Ids of the terminals to move (see get_strip)	要移动的端子的 ID（见 get_strip）
-Ids of the terminals (see get_strip)	端子的 ID（参见 get_strip）
 Ids of the terminals to move (see get_strip)	要移动的端子的 ID（见 get_strip）
 Ids of the terminals to number (see get_strip); without them all	要编号的端子的 ID（见 get_strip）；不指定则为全部
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
@@ -1249,7 +1247,7 @@ Puts a socket outlet, switch, light, heating element, junction box or device con
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	在房间中放置观察者：在某处、具有眼睛高度和视线方向、其灯具眩光被评级 (UGR) 的人；没有观察者的房间按网格上的假定座位评级，座位沿房间两轴方向看
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	将不带页而保留的项目选项内容（由 check_project_data 指出）放到某一页上，保留的页放在其后；未激活选项的内容在那里仍保持关闭
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	在房间天花板上放置某部件达到所要求照度的最小规则灯具阵列（见 estimate_luminaires），取代原来悬挂在那里的灯具；给出该阵列和所放置的项目
-Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	将相互连接的端子在端子排上并排放置（默认）；不适用于其区域具有部件的端子排
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	将相互连接的端子在端子排上并排放置（默认：保持顺序）；不适用于其区域具有部件的端子排
 Quantity (default 1)	数量（默认 1）
 Quantity per end (default 1)	每端数量（默认 1）
 R/X ratio of the supply impedance	电源阻抗的 R/X 比
@@ -1855,6 +1853,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 为 0 时：连接通往的连接点，<符号 ID>:<引脚索引>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 为 0 时：连接起始的连接点，<符号 ID>:<引脚索引>
 With pages for every group: one page without rows while no group has any (default false)	每个组使用新页时：所有组都没有行时保留一个空页（默认 false）
+With sort_connected also the PE terminals (default: they stay where they are)	使用 sort_connected 时也包括 PE 端子（默认：它们保持原位）
 With the daylight factor of every point of the grid	含网格每个点的采光系数
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	在报表的标题、名称和搜索词（如 VDE 0100-600 等标准）中查找的词
 Working area in x, mm	x 方向加工区域，mm
