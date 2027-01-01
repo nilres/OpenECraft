@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Și 
 Altitude of the site in m	Altitudinea amplasamentului în m
 Ambient temperature of the conductors in °C	Temperatura ambiantă a conductoarelor în °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Un obiect fără o valoare proprie preia valoarea celei mai interioare regiuni care îl conține și are una
+An outline is the shape and the size of the cutout	Un contur este forma și dimensiunea decupajului
 An outline needs {} points at least	Un contur necesită cel puțin {} puncte
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancorare de-a lungul axei: free, start:<mm>, center:<mm>, end:<mm> sau stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Unghi în grade, în sens antiorar
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Denumirea firului îna
 Corner points in metres	Puncte de colț în metri
 Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
 Corner radius of a rectangular cutout in mm	Raza de colț a unui decupaj dreptunghiular în mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Colțurile unui decupaj liber în mm față de un punct oarecare, x spre dreapta și y în jos, de ex. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Colțurile conturului în mm, cel puțin 3, de ex. 0,0 100,0 100,80
 Correction of the time estimate	Corecția estimării de timp
 Cost of free air against ducts and routing paths	Costul pozării libere față de canale și căi de pozare
@@ -334,6 +336,7 @@ Diameter of a hole at both ends (0: none)	Diametrul unei găuri la ambele capete
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diametrul unui decupaj rotund, deschiderea cheii unui hexagon sau octogon, în mm
 Diameter of the conductors, mm (default 8)	Diametrul conductoarelor, mm (implicit 8)
 Diameter of the rod, mm (default 16)	Diametrul tijei, mm (implicit 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diametre executate cu un burghiu sau un poanson rotund de altă mărime, de ex. 4.1 T4; 22 T116; gol: niciunul
 Dimension id	Id-ul cotei
 Direction of the stem: left, right, up or down (default: from the wires there)	Direcția tijei: left, right, up sau down (implicit: după firele de acolo)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direcția privirii în grade, în sens orar pe plan: 0 privește de-a lungul lui x
@@ -483,6 +486,7 @@ Give a macro or the name of one the project has	Indicați un macro sau numele un
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either view or definition	Indicați fie view, fie definition
 Give only one of {}	Indicați doar unul dintre {}
+Give the corners of the outline or a drawing, not both	Indicați colțurile conturului sau un desen, nu ambele
 Give the latitude and the longitude together	Indicați latitudinea și longitudinea împreună
 Give the latitude and the longitude: the reference point of the plot has none	Indicați latitudinea și longitudinea: punctul de referință al terenului nu are
 Give the month and the day together	Indicați luna și ziua împreună
@@ -527,6 +531,7 @@ Highest ambient temperature in °C	Temperatura ambiantă maximă în °C
 Highest device above the floor (0: not checked)	Cel mai înalt dispozitiv deasupra podelei (0: neverificat)
 Highest inside temperature in °C	Temperatura interioară maximă în °C
 Highest three-phase short-circuit current at the supply in kA	Cel mai mare curent de scurtcircuit trifazat la alimentare în kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Găuri fără sculă de mărimea lor: none (frezate, nibelate sau executate manual), smaller sau bigger (următorul burghiu sau poanson mai mic ori mai mare; nu pentru filete)
 Horizontal alignment: left, center or right	Aliniere orizontală: left, center sau right
 Horizontal pitch of the pattern in mm	Pasul orizontal al modelului în mm
 Hose colour	Culoare furtun
@@ -642,6 +647,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Limba în care sunt scrise textele proiectului, de ex. en
 Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
 Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
+Largest difference of the next tool from the hole, mm	Cea mai mare diferență între scula următoare și gaură, mm
 Latitude in degrees, north positive; give it with the longitude	Latitudinea în grade, pozitivă spre nord; indicați-o împreună cu longitudinea
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitudinea anului fără fișier în grade, pozitivă spre nord; fără: cea a terenului (cu longitudinea)
 Layer name	Numele stratului
@@ -666,6 +672,9 @@ Left side bayed (no side panel)	Partea stângă alăturată (fără perete later
 Length added at each cable end in metres	Lungime adăugată la fiecare capăt de cablu în metri
 Length added to each cable end in mm	Lungimea adăugată la fiecare capăt de cablu în mm
 Length from the node to the device in metres	Lungimea de la nod la dispozitiv în metri
+Length from which an edge of a cutout gets one holding tab, mm	Lungimea de la care o margine a unui decupaj primește o punte de fixare, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Lungimea de la care o margine a unui decupaj primește trei punți de fixare, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Lungimea de la care o margine a unui decupaj primește două punți de fixare, mm
 Length in metres	Lungime în metri
 Length in metres (default from the node positions)	Lungime în metri (implicit din pozițiile nodurilor)
 Length inside an enclosure per end in metres	Lungime în interiorul unei carcase pe capăt în metri
@@ -1363,7 +1372,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stabilește dacă un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete (activat implicit)
 Settings levels	Niveluri de setări
 Settings of the project resolved through the program default, company, workstation, user and project levels	Setările proiectului, stabilite prin nivelurile implicit al programului, companie, stație de lucru, utilizator și proiect
-Shape of a cutout: rect, round, slot, hexagon or octagon	Forma unui decupaj: rect, round, slot, hexagon sau octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Forma unui decupaj: rect, round, slot, hexagon sau octagon (una liberă prin outline sau dxf)
 Share of the capacity kept free in percent	Cota din capacitate păstrată liberă, în procente
 Share of the opening that frame and bars take, 0 to less than 1	Ponderea golului pe care o ocupă rama și traversele, de la 0 la mai puțin de 1
 Share of the wire's length from its start, 0 to 1	Fracțiunea din lungimea conductorului de la început, de la 0 la 1
@@ -1512,6 +1521,7 @@ Text height in mm (default 3.5)	Înălțimea textului în mm (implicit 3.5)
 Text in id, name or order number	Text în ID, nume sau număr de comandă
 Text in the key or name	Text în cheie sau nume
 Text in the line or a translation	Text în rând sau într-o traducere
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Textul unui desen DXF al cărui cel mai mare contur închis este decupajul (linii, arce, polilinii și cercuri, în unitatea desenului)
 Text of the file	Textul fișierului
 Text to find; empty: fill	Text de căutat; gol: completare
 Text when everything is released, e.g. AS BUILT	Text când totul este eliberat, de ex. CONFORM EXECUȚIEI
@@ -1554,6 +1564,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Tipul elementului, de ex. part, symbol sau title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schema de marcare {} este selectată pentru exportul marcării: după această modificare niciun standard al proiectului nu ar mai avea-o
 The length must not be negative	Lungimea nu trebuie să fie negativă
+The lengths for one, two and three holding tabs must not fall	Lungimile pentru una, două și trei punți de fixare nu trebuie să scadă
 The library items of the project with their IDs and content hashes	Elementele de bibliotecă ale proiectului cu ID-urile și hash-urile de conținut
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
 The linked file, relative to the project folder or absolute	Fișierul legat, relativ la folderul proiectului sau absolut
@@ -1713,6 +1724,7 @@ Unknown preset: {}	Presetare necunoscută: {}
 Unknown program format {}	Format de program necunoscut {}
 Unknown prompt: {}	Prompt necunoscut: {}
 Unknown report scheme: {}	Schemă de raport necunoscută: {}
+Unknown rule {}: none, smaller or bigger	Regulă necunoscută {}: none, smaller sau bigger
 Unknown segment kind: {}	Tip de segment necunoscut: {}
 Unknown separator: {}	Separator necunoscut: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Formă necunoscută {}: rect, round, slot, hexagon sau octagon
@@ -1766,6 +1778,7 @@ Which line the position is on: top (first), middle or bottom (last)	Rândul pe c
 Who accepted it	Cine l-a acceptat
 Whole words only	Numai cuvinte întregi
 Width in mm	Lățime în mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Lățimea punților de fixare care țin piesa unui decupaj frezat în tablă, mm; 0: niciuna
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Lățimea literelor față de lățimea lor obișnuită, 0,1 … 10 (0,8: scris îngust; implicit 1)
 Width of the path in mm (default 50)	Lățimea căii în mm (implicit 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Lățimea căii în mm, de la 500 la 2000 (implicit 1000)
@@ -1797,6 +1810,7 @@ X of the point in mm from the left of the enclosure	X al punctului în mm de la 
 X position in mm	Poziția X în mm
 Y of the point in mm from the top of the enclosure	Y al punctului în mm de la partea de sus a carcasei
 Y position in mm (downwards)	Poziția Y în mm (în jos)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}” nu este un colț: două numere cu virgulă, de ex. 60,40
 along needs the side auto	along necesită partea auto
 any, wires, cables or tubes	any, wires, cables sau tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) sau document (&)

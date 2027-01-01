@@ -122,6 +122,7 @@ An escape route has at least two points	避難経路には2点以上が必要で
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	避難経路の幅は {} ～ {} mm です。これより広いものは開放領域または複数の経路です
 An observer has to stand in the floor plan of {}	観測者は {} の平面図内に立つ必要があります
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
+An outline has 3 to {} corners, not {}	輪郭の角は 3 から {} 個です。{} 個ではありません
 Analog input module	アナログ入力モジュール
 Analog output module	アナログ出力モジュール
 Analysis	分析
@@ -753,6 +754,7 @@ Foundation earth electrode	基礎接地極
 Frame size	フレームサイズ
 Free	自由
 Free air (mm)	空中 (mm)
+Free outline	自由な輪郭
 Free run	フリー敷設
 Freestanding on posts	杭の上の野立て
 Frequency meter	周波数計
@@ -2242,9 +2244,11 @@ The corners of the plot boundary must be numbers	敷地境界の頂点は数値�
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
 The drawing has more than {} points	図面の点が {} 個を超えています
+The drawing has no closed outline	図面に閉じた輪郭がありません
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
 The embedded copy of the reference drawing is damaged	参照図面の埋め込みコピーが破損しています
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} の例外にはドリル (パンチングマシンでは丸パンチ) が必要です。T{} は該当しません
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	エクスポートプロファイル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	観測者の目は床から300 mm以上、天井より下の {} mm にあります
 The file holds no symbols: export the symbol library itself in EPLAN	ファイルにシンボルがありません。EPLAN でシンボルライブラリ自体をエクスポートしてください
@@ -2306,6 +2310,7 @@ The operation journal cannot be written ({}): {}	操作ジャーナルを書き�
 The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
 The outer walls of a room are 0 to 2000 mm thick	部屋の外壁は0～2000 mmの厚さです
+The outline encloses no area	輪郭が面積を囲んでいません
 The outline of region {} on page {} crosses itself	ページ {1} の領域 {0} の輪郭が自己交差しています
 The outline of the region crosses itself	領域の輪郭が自己交差しています
 The outline of the region encloses no area	領域の輪郭が面積を囲んでいません
@@ -2359,6 +2364,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The scale must be greater than 0	尺度は 0 より大きくしてください
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
+The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
 The subproject needs a name	サブプロジェクトには名前が必要です
@@ -2624,6 +2630,7 @@ Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年
 Zener diode	ツェナーダイオード
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	「{}」は例外ではありません。直径と工具を指定してください (例: 4.1 T4)
 \"{}\" is not a file name	\"{}\" はファイル名ではありません
 above	上
 accepted	受理
@@ -2951,6 +2958,7 @@ yellow	黄
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {1} での故障電流 {2} A では {3} s 以内に遮断されません ({4} A が必要)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 機能定義 {} に接続ポイントに合うペアの指定がないため、電位はそこで止まります
 {}: function texts differ in the single-line diagram and the schematic	{}: 単線結線図と回路図で機能テキストが異なります
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: {} mm の保持タブではこの切り欠きの部品を保持できず、部品が外れます
 {}: hole of {} is too close to the cutout of {} on the {}	{0}: {3} 上で {1} の穴が {2} の切り欠きに近すぎます
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}: {2} 上の {1} の穴は切り欠き禁止領域にあります
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{0}: {3} 上の {2} の穴 Ø{1} は端から {4} mm です。{5} mm 以上必要です
@@ -3101,6 +3109,7 @@ yellow	黄
 {}: {} is too large (at most {})	{}: {} は大きすぎます (最大 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} は床面から {} … {} mm です (許容 {} … {} mm)
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} 上の {1} kg は耐荷重 {3} kg を超えています
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} では角または幅の小さい場所に輪郭が最大 {} mm 残ります。手作業で仕上げてください
 {}: {} lies in a restricted placing area of the {}	{0}: {1} は {2} 上の配置禁止領域にあります
 {}: {} lx, {}	{}: {} lx、{}
 {}: {} modules of PV array {} are not connected to a string	{0}：PVアレイ {2} の {1} 枚のモジュールはストリングに接続されていません
@@ -3125,6 +3134,8 @@ yellow	黄
 {}: {} values of undefined properties	{}: 未定義のプロパティの値 {} 件
 {}: {} wires end there, the connection point takes {}	{}：{} 本の電線がここで終わりますが、接続ポイントは {} 本までです
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} を配置、割り当てられた部品が提供: {}
+{}: Ø{} with {}	{}: Ø{} を {} で加工
 {}{} has to be reworked: {}	{}{} は手直しが必要です: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
+Ø{} has two exceptions	Ø{} の例外が 2 つあります

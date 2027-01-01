@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Tamb
 Altitude of the site in m	Altitude do local em m
 Ambient temperature of the conductors in °C	Temperatura ambiente dos condutores em °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Um objeto sem valor próprio recebe o valor da região mais interna que o contém e tem um
+An outline is the shape and the size of the cutout	Um contorno é a forma e o tamanho do recorte
 An outline needs {} points at least	Um contorno precisa de pelo menos {} pontos
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoragem ao longo do eixo: free, start:<mm>, center:<mm>, end:<mm> ou stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Ângulo em graus, sentido anti-horário
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Designação da veia a
 Corner points in metres	Pontos de canto em metros
 Corner points on the mounting plate in mm	Pontos de canto na placa de montagem em mm
 Corner radius of a rectangular cutout in mm	Raio do canto de um recorte retangular em mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Vértices de um recorte livre em mm a partir de um ponto qualquer, x para a direita e y para baixo, p. ex. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Cantos do contorno em mm, pelo menos 3, p. ex. 0,0 100,0 100,80
 Correction of the time estimate	Correção da estimativa de tempo
 Cost of free air against ducts and routing paths	Custo do ar livre em relação às canaletas e caminhos de roteamento
@@ -335,6 +337,7 @@ Diameter of a hole at both ends (0: none)	Diâmetro de um furo em ambas as extre
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diâmetro de um recorte redondo, medida entre faces de um hexágono ou octógono, em mm
 Diameter of the conductors, mm (default 8)	Diâmetro dos condutores, mm (padrão 8)
 Diameter of the rod, mm (default 16)	Diâmetro da haste, mm (padrão 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diâmetros feitos com uma broca ou um punção redondo de outro tamanho, por exemplo, 4.1 T4; 22 T116; vazio: nenhum
 Dimension id	Id da cota
 Direction of the stem: left, right, up or down (default: from the wires there)	Direção da haste: left, right, up ou down (padrão: conforme os fios no local)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direção do olhar em graus, no sentido horário na planta: 0 olha ao longo de x
@@ -484,6 +487,7 @@ Give a macro or the name of one the project has	Indique uma macro ou o nome de u
 Give either a page or a building and a level	Informe uma página ou um edifício e um nível
 Give either view or definition	Informe view ou definition, não ambos
 Give only one of {}	Informe somente um de {}
+Give the corners of the outline or a drawing, not both	Informe os vértices do contorno ou um desenho, não ambos
 Give the latitude and the longitude together	Informe a latitude e a longitude juntas
 Give the latitude and the longitude: the reference point of the plot has none	Informe a latitude e a longitude: o ponto de referência do terreno não tem nenhuma
 Give the month and the day together	Informe o mês e o dia juntos
@@ -528,6 +532,7 @@ Highest ambient temperature in °C	Temperatura ambiente máxima em °C
 Highest device above the floor (0: not checked)	Dispositivo mais alto acima do piso (0: não verificado)
 Highest inside temperature in °C	Temperatura interna máxima em °C
 Highest three-phase short-circuit current at the supply in kA	Maior corrente de curto-circuito trifásica na alimentação em kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Furos sem ferramenta do seu tamanho: none (fresados, roídos ou feitos manualmente), smaller ou bigger (a próxima broca ou o próximo punção menor ou maior; não para roscas)
 Horizontal alignment: left, center or right	Alinhamento horizontal: left, center ou right
 Horizontal pitch of the pattern in mm	Passo horizontal do padrão em mm
 Hose colour	Cor da mangueira
@@ -643,6 +648,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Idioma em que os textos do projeto são escritos, por exemplo, en
 Larger round holes are milled, mm	Furos redondos maiores são fresados, mm
 Largest difference between hole and tool, mm	Maior diferença entre furo e ferramenta, mm
+Largest difference of the next tool from the hole, mm	Maior diferença entre a próxima ferramenta e o furo, mm
 Latitude in degrees, north positive; give it with the longitude	Latitude em graus, norte positivo; informe-a com a longitude
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitude do ano sem arquivo em graus, norte positivo; sem: a do terreno (com a longitude)
 Layer name	Nome da camada
@@ -667,6 +673,9 @@ Left side bayed (no side panel)	Lado esquerdo acoplado (sem painel lateral)
 Length added at each cable end in metres	Comprimento adicionado em cada extremidade de cabo em metros
 Length added to each cable end in mm	Comprimento adicionado a cada extremidade de cabo em mm
 Length from the node to the device in metres	Comprimento do nó até o dispositivo em metros
+Length from which an edge of a cutout gets one holding tab, mm	Comprimento a partir do qual uma borda de um recorte recebe uma ponte de fixação, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Comprimento a partir do qual uma borda de um recorte recebe três pontes de fixação, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Comprimento a partir do qual uma borda de um recorte recebe duas pontes de fixação, mm
 Length in metres	Comprimento em metros
 Length in metres (default from the node positions)	Comprimento em metros (padrão a partir das posições dos nós)
 Length inside an enclosure per end in metres	Comprimento dentro de um gabinete por extremidade em metros
@@ -1364,7 +1373,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Define se um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede (ligado por padrão)
 Settings levels	Níveis de configuração
 Settings of the project resolved through the program default, company, workstation, user and project levels	Configurações do projeto resolvidas pelos níveis padrão do programa, empresa, estação de trabalho, usuário e projeto
-Shape of a cutout: rect, round, slot, hexagon or octagon	Forma de um recorte: rect, round, slot, hexagon ou octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Forma de um recorte: rect, round, slot, hexagon ou octagon (uma livre com outline ou dxf)
 Share of the capacity kept free in percent	Parcela da capacidade mantida livre em porcentagem
 Share of the opening that frame and bars take, 0 to less than 1	Parcela da abertura que caixilho e barras ocupam, 0 a menos de 1
 Share of the wire's length from its start, 0 to 1	Fração do comprimento do fio a partir do início, de 0 a 1
@@ -1513,6 +1522,7 @@ Text height in mm (default 3.5)	Altura do texto em mm (padrão 3.5)
 Text in id, name or order number	Texto no ID, nome ou número de pedido
 Text in the key or name	Texto na chave ou no nome
 Text in the line or a translation	Texto na linha ou em uma tradução
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Texto de um desenho DXF cujo maior contorno fechado é o recorte (linhas, arcos, polilinhas e círculos, na unidade do desenho)
 Text of the file	Texto do arquivo
 Text to find; empty: fill	Texto a localizar; vazio: preencher
 Text when everything is released, e.g. AS BUILT	Texto quando tudo está liberado, p. ex. CONFORME CONSTRUÍDO
@@ -1555,6 +1565,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	O tipo do item, p. ex. part, symbol ou title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	O esquema de etiquetagem {} está selecionado para a exportação da marcação: após esta alteração nenhuma norma do projeto o teria
 The length must not be negative	O comprimento não pode ser negativo
+The lengths for one, two and three holding tabs must not fall	Os comprimentos para uma, duas e três pontes de fixação não podem diminuir
 The library items of the project with their IDs and content hashes	Os itens de biblioteca do projeto com seus IDs e hashes de conteúdo
 The line of a crossing is vertical or horizontal, not {}	A linha de um cruzamento é vertical ou horizontal, não {}
 The linked file, relative to the project folder or absolute	O arquivo vinculado, relativo à pasta do projeto ou absoluto
@@ -1714,6 +1725,7 @@ Unknown preset: {}	Predefinição desconhecida: {}
 Unknown program format {}	Formato de programa desconhecido {}
 Unknown prompt: {}	Prompt desconhecido: {}
 Unknown report scheme: {}	Esquema de relatório desconhecido: {}
+Unknown rule {}: none, smaller or bigger	Regra desconhecida {}: none, smaller ou bigger
 Unknown segment kind: {}	Tipo de trecho desconhecido: {}
 Unknown separator: {}	Separador desconhecido: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Forma desconhecida {}: rect, round, slot, hexagon ou octagon
@@ -1767,6 +1779,7 @@ Which line the position is on: top (first), middle or bottom (last)	Em qual linh
 Who accepted it	Quem a aceitou
 Whole words only	Somente palavras inteiras
 Width in mm	Largura em mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Largura das pontes de fixação que seguram a peça de um recorte fresado na chapa, mm; 0: nenhuma
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Largura das letras em relação à sua largura habitual, 0,1 … 10 (0,8: letras estreitas; padrão 1)
 Width of the path in mm (default 50)	Largura do caminho em mm (padrão 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Largura da rota em mm, 500 a 2000 (padrão 1000)
@@ -1798,6 +1811,7 @@ X of the point in mm from the left of the enclosure	X do ponto em mm a partir da
 X position in mm	Posição X em mm
 Y of the point in mm from the top of the enclosure	Y do ponto em mm a partir do topo do gabinete
 Y position in mm (downwards)	Posição Y em mm (para baixo)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" não é um vértice: dois números com uma vírgula, p. ex. 60,40
 along needs the side auto	along exige o lado auto
 any, wires, cables or tubes	any, wires, cables ou tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) ou document (&)

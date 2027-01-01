@@ -3746,6 +3746,13 @@ pub struct CrossRefs {
     /// The same of the points on fluid lines (roadmap F17.10); empty: as the other points.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub fluid_interruption_text: String,
+    /// How many references of an interruption point stand side by side before the next row (F07.3); 0: all in one line,
+    /// 1: one below the other.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub interruption_columns: u32,
+    /// How many references of an interruption point are drawn (F07.3), the others as their number; 0: all.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub interruption_limit: u32,
     /// Coils draw no contact image.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hide_contact_image: bool,
@@ -3777,6 +3784,8 @@ impl Default for CrossRefs {
             interruptions: InterruptionMode::All,
             interruption_text: DEFAULT_INTERRUPTION_TEXT.into(),
             fluid_interruption_text: String::new(),
+            interruption_columns: 0,
+            interruption_limit: 0,
             hide_contact_image: false,
             contact_image_devices: false,
             contact_image_place: ContactImagePlace::Symbol,

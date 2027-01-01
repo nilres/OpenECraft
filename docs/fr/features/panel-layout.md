@@ -460,10 +460,28 @@ une ronde une *Rotation* autour de son milieu ; un hexagone et un octogone prenn
 montrent la forme ; la vue 3D ne montre que la largeur et la hauteur. Les commandes sont
 `place_cutout` (par son milieu) et `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
 
+*Depuis un dessin…* prend le plus grand contour fermé d'un dessin DXF ou DWG comme forme : une
+polyligne fermée, un cercle ou des lignes et des arcs qui se rejoignent. Les commandes le
+prennent par `dxf`, ou les sommets par `outline` (`0,0; 60,0; 60,40; 20,40`, y vers le bas). Le
+contour est fraisé avec l'outil le plus épais qui le suit en entier. Là où chaque outil laisse
+quelque chose dans un angle aigu ou un endroit étroit, le plan dit combien ; une découpe dont
+aucun outil ne fait le tour est laissée au travail manuel.
+
 Les découpes tournées et celles aux angles arrondis sont fraisées le long de leur contour,
 avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les grignote avec un
 poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais
 pour le rayon d'angle, le plan et le contrôle disent quel rayon les angles reçoivent.
+
+La chute d'une découpe fraisée se détache à la fin de la coupe et peut coincer l'outil. La stratégie
+peut la retenir dans la tôle par des attaches : indiquez leur largeur et les longueurs à partir
+desquelles un bord en reçoit une, deux ou trois (`machining_strategy tab_width=2 one_tab_from=100`).
+L'outil est relevé au-dessus de chaque attache, qui garde l'épaisseur de la tôle et s'enlève à la
+main. Un quart de cercle compte comme un bord. Si moins de trois attaches retenaient une chute,
+chacun de ces bords en reçoit une de plus, pour qu'elle ne bascule pas. Le plan compte les attaches
+(`tabs`) et nomme une découpe dont elles ne peuvent pas retenir la chute, parce qu'elle est trop
+étroite, tombe en morceaux ou n'aurait d'attaches que sur un bord : elle est coupée sans attaches.
+Les programmes des poinçonneuses n'en ont pas, et la liste CSV les compte seulement : une machine qui
+la lit doit laisser les attaches elle-même.
 
 Pour une machine qui lit un dessin, la commande `nc_dxf_settings` fixe la façon dont les
 données CN des tôles sont écrites en DXF et DWG (dans l'éditeur : *Plugins › Commandes de
@@ -478,6 +496,14 @@ le calque des filetages (`thread_circle`). `file_name` accepte `{project}`, `{en
 `nc_dxf`, `nc_dwg` et `nc_csv` (`enclosure`, `face`) et `nc_zip` (`files=dxf`, `dwg` ou
 `csv`), qui écrit chaque tôle avec un perçage ou une découpe dans un fichier ZIP. Les angles
 arrondis des découpes et les extrémités des trous oblongs sont des arcs en DXF et DWG.
+
+Un perçage sans foret ou poinçon de sa taille est fraisé ou grignoté, ou laissé au travail
+manuel. La stratégie peut prendre à la place l'outil plus petit ou plus grand suivant
+(`machining_strategy next_tool=bigger next_limit=0.3`), mais pas pour l'avant-trou d'un filetage
+ni pour les découpes. Les exceptions d'une machine disent quel foret ou poinçon rond fait les
+perçages et découpes ronds d'un diamètre
+(`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), un avant-trou aussi. Le plan nomme
+chaque perçage fait avec une autre taille (`other_size` de `machining_plan`).
 
 ## Câblage virtuel et taux de remplissage des goulottes
 
