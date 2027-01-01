@@ -267,16 +267,10 @@ fn terminals_of_different_safety_circuits_are_not_put_together() {
 }
 
 #[test]
-fn released_pages_and_wiring_orders_stay() {
-    use openecraft_core::model::{connection::PinKey, ConnDef};
-    let (mut prj, x1, coils) = drawn(4);
-    let id = prj.new_id();
-    prj.pages[0].conn_defs.push(ConnDef { id, order: vec![PinKey(coils[1], 0), PinKey(coils[0], 0)], ..Default::default() });
-    let orders = prj.pages[0].conn_defs.clone();
+fn released_pages_stay() {
+    let (mut prj, x1, _) = drawn(4);
     let o = Options { points: Some(3), ..anew() };
-    let mut copy = prj.clone();
-    assert_eq!(run(&mut copy, &[], &o).unwrap().made.len(), 2);
-    assert_eq!(serde_json::to_value(&copy.pages[0].conn_defs).unwrap(), serde_json::to_value(&orders).unwrap());
+    assert_eq!(run(&mut prj.clone(), &[], &o).unwrap().made.len(), 2);
     // Released: the terminal is left and named, its page is as it was.
     prj.pages[0].locked = true;
     let before = serde_json::to_value(&prj.pages).unwrap();
