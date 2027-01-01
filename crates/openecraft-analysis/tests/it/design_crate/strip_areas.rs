@@ -220,3 +220,21 @@ fn the_terminals_of_an_area_take_the_points_of_their_templates_and_no_other_does
     set_part(&mut prj, "-X1", ids[0], "LONG").unwrap();
     assert!(take_points(&mut prj, "-X1", ids[0]).unwrap().is_empty());
 }
+
+/// Roadmap F08.9: the points of the template go to the terminal and its pieces in turn.
+#[test]
+fn a_terminal_in_pieces_takes_the_points_piece_by_piece() {
+    use openecraft_core::strips::area_parts::{area_from, take_points, wanted};
+    let (mut prj, ids) = demo();
+    prj.parts.push(terminal_part("FOUR", &["1 2 3 4"]));
+    let t = terminals(&prj, "-X1")[2].clone();
+    let mut piece = prj.pages[t.page].symbols[t.sym].clone();
+    (piece.id, piece.function, piece.piece) = (9_000_001, t.id, true);
+    prj.pages[t.page].symbols.push(piece);
+    set_main(&mut prj, "-X1", &[ids[3]], true).unwrap();
+    set_part(&mut prj, "-X1", ids[2], "FOUR").unwrap();
+    assert!(wanted(&prj, &area_from(&prj, "-X1", ids[2]).unwrap()).fits(&terminal_part("SHORT", &["1 2"])).is_err());
+    assert_eq!(take_points(&mut prj, "-X1", ids[2]).unwrap().len(), 2);
+    let of = |id: u64| prj.pages[t.page].symbols.iter().find(|s| s.id == id).unwrap().pins.clone();
+    assert_eq!((of(t.id), of(9_000_001)), (vec!["1".to_string(), "2".into()], vec!["3".to_string(), "4".into()]));
+}

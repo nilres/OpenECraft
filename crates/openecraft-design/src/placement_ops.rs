@@ -117,7 +117,8 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     Ok(Placed { id: new_id, moved_from: takes_over.then_some(function), wires_cut })
 }
 
-/// Draws a further piece of the terminal `function` as the symbol `def`, which has as many connection points as the terminal's.
+/// Draws a further piece of the terminal `function` as the symbol `def`, which has as many connection points as the
+/// terminal's; it shows the next ones of the part that are free ([`crate::strips::distributed::free_points`]).
 fn place_piece(prj: &mut Project, function: u64, page: usize, def: &SymbolDef, pos: P, rot: u8, mirror: bool) -> Result<Placed, String> {
     released(prj, [page])?;
     let (at, f, old) = drawn(prj, function)?;
@@ -127,7 +128,8 @@ fn place_piece(prj: &mut Project, function: u64, page: usize, def: &SymbolDef, p
     if def.pins.len() != old.pins.len() {
         return Err(tr_fmt!("{}: symbol {} has not as many connection points as the terminal", f.tag, def.key));
     }
-    let mut new = SymbolInst { sym: def.key.to_string(), pos, rot, mirror, pins: f.pins.clone(), function, piece: true, ..SymbolInst::default() };
+    let pins = crate::strips::distributed::free_points(prj, function, def.pins.len());
+    let mut new = SymbolInst { sym: def.key.to_string(), pos, rot, mirror, pins, function, piece: true, ..SymbolInst::default() };
     new.set_tag(f.tag.clone());
     new.id = prj.new_id();
     properties::apply_default_scheme(prj, &mut new);
