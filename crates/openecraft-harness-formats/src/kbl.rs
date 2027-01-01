@@ -522,7 +522,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         x = x.k(wire_length("Nominal", cab_length));
         // Measured in the panel layout or along the bundle: as long as its longest core.
         let routed = ws.iter().filter(|w| w.cable == *tag && w.routed).map(|w| w.length).fold(0.0, f32::max);
-        x = x.ks((routed > 0.0).then(|| wire_length("Production", routed)).into_iter().collect()).k(t("Special_wire_id", *tag));
+        x = x.ks((routed > 0.0).then(|| wire_length("Production", routed))).k(t("Special_wire_id", *tag));
         for (i, w) in ws.iter().enumerate().filter(|(_, w)| w.cable == *tag) {
             let k = cores.iter().position(|c| *c == w.core).unwrap_or(0);
             x = x.k(cid("Core_occurrence", wire_occ_id(i)).k(t("Wire_number", if w.number.is_empty() { w.core.as_str() } else { w.number.as_str() })).k(t("Part", format!("{gid}_C{}", k + 1))).ks(lengths(i)));
