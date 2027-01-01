@@ -3,6 +3,14 @@ use super::*;
 use eframe::Storage as _;
 use openecraft_core::store::ProjectStore as _;
 
+/// The tests hold the editor on the stack of their thread (2 MB), in every helper they call: what is large and seldom
+/// there belongs in a `Box`.
+#[test]
+fn the_editor_fits_several_times_on_the_stack_of_a_test() {
+    let size = std::mem::size_of::<App>();
+    assert!(size < 160_000, "{size} bytes");
+}
+
 #[test]
 fn page_tabs_follow_the_order_of_the_pages() {
     let mut prj = Project {
