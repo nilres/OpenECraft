@@ -1323,7 +1323,7 @@ impl<'a> Search<'a> {
     /// The voltage of the first potential on the cable `tag` that states one.
     pub fn potential(&self, tag: &str) -> Option<f32> {
         let of = self.cables.get(tag)?;
-        *of.potential.get_or_init(|| of.conns.iter().find_map(|c| self.prj.potential(&c.net).and_then(|d| parse_voltage(&d.voltage))))
+        *of.potential.get_or_init(|| of.conns.iter().find_map(|c| self.prj.potential(&c.net).and_then(|d| crate::units::voltage_size(&d.voltage))))
     }
 
     /// The connections of the cable `tag`.
@@ -1356,7 +1356,7 @@ pub(super) fn beyond(prj: &Project, s: &SymbolInst, p: PinRef) -> Vec<PinRef> {
 /// The voltage of a contactor that cannot be that of its contacts: main contacts are not made for 24 V.
 fn of_coil_alone(p: &Part) -> bool {
     let main = |k: FnKind| matches!(k, FnKind::MainContact | FnKind::MainContacts3 | FnKind::MainContacts4);
-    p.functions.iter().any(|f| main(f.kind)) && parse_voltage(&p.voltage).is_some_and(|u| [12.0, 24.0, 48.0].contains(&u))
+    p.functions.iter().any(|f| main(f.kind)) && crate::units::voltage_size(&p.voltage).is_some_and(|u| [12.0, 24.0, 48.0].contains(&u))
 }
 
 /// The other connection points of the symbol of `p`.

@@ -428,12 +428,19 @@ pub fn check_rating(key: &str, value: &str) -> Result<(), String> {
     }
 }
 
-/// Second voltage of a text: the output of "230 V AC / 24 V DC".
+/// The size of the second voltage of a text: the output of "230 V AC / 24 V DC".
 pub fn output_voltage(text: &str) -> Option<f32> {
-    text.split_once('/').and_then(|(_, b)| parse_voltage(b.trim()))
+    text.split_once('/').and_then(|(_, b)| voltage_size(b.trim()))
 }
 
-/// First voltage value of a text ("400 V AC" → 400, "230 V AC / 24 V DC" → 230).
+/// The size of the first voltage of a text, for ratings and calculations the polarity
+/// does not matter to ("-48 V DC" → 48).
+pub fn voltage_size(text: &str) -> Option<f32> {
+    parse_voltage(text).map(f32::abs)
+}
+
+/// First voltage value of a text with its sign ("400 V AC" → 400, "230 V AC / 24 V DC" →
+/// 230, "-48 V DC" → -48).
 pub fn parse_voltage(text: &str) -> Option<f32> {
     let start = text.find(|c: char| c.is_ascii_digit())?;
     let num: String = text[start..].chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect();
@@ -441,7 +448,10 @@ pub fn parse_voltage(text: &str) -> Option<f32> {
     if !rest.starts_with('V') {
         return None;
     }
-    num.replace(',', ".").parse().ok()
+    // Not the hyphen of "DC-24 V" and "DC - 24 V", nor the tolerance "+/-15 V".
+    let before = &text[..start];
+    let minus = before.trim_end().strip_suffix(['-', '\u{2212}']).is_some_and(|b| b.trim().is_empty() || (before == before.trim_end() && b.ends_with([' ', '('])));
+    num.replace(',', ".").parse().ok().map(|v: f32| if minus { -v } else { v })
 }
 
 #[cfg(test)]

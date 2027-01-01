@@ -1,0 +1,1 @@
+- **The sign of a voltage is kept:** a direct potential of `-48 V DC` has its negative polarity in the simulation, and its wires joined to those of `+48 V` are a short circuit however the voltage is written (`DC -48 V`). Ratings, sizing and the limit of SELV and PELV go by the size of the voltage (#2797)

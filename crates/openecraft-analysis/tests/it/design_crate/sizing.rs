@@ -76,6 +76,14 @@ fn rated_currents_and_voltages_are_read_from_the_parts() {
     assert_eq!(parse_voltage("400 V AC"), Some(400.0));
     assert_eq!(parse_voltage("230 V AC / 24 V DC"), Some(230.0));
     assert_eq!(parse_voltage("0.75 kW"), None);
+    for text in ["-48 V DC", "- 48 V", "\u{2212}48 V DC", "DC -48 V", "(-48 V)"] {
+        assert_eq!(parse_voltage(text), Some(-48.0), "{text}");
+    }
+    // A hyphen or a tolerance is no sign.
+    for text in ["+48 V", "DC-48 V", "DC - 48 V", "\u{b1}48 V", "+/-48 V", "+/- 48 V"] {
+        assert_eq!(parse_voltage(text), Some(48.0), "{text}");
+    }
+    assert!(check_rating("part.voltage", "-48 V DC").is_ok());
 }
 
 #[test]
