@@ -4,7 +4,7 @@
 //! installation zones).
 
 use openecraft_core::panel::{self, Enclosure, EnclosureExt, Face};
-use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
+use crate::builtin::common::{editable, enclosure_index, num_in, NO_MAX, PAGE};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
@@ -16,7 +16,7 @@ use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
 use openecraft_core::production::cross_section_mm2;
-use openecraft_core::shield_point;
+use openecraft_core::{shield_point, shield_symbol};
 use openecraft_core::routing3d::{self, Class, DoorCrossing, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RouteRule, RouteStep, RoutingPath, RuleTarget, ShieldEnds, Take, ZoneKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -444,6 +444,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("name", Kind::Str, tr_const!("Name of the shield")),
         ],
         run: add_shield,
+    },
+    CtxSpec {
+        name: "show_shield",
+        help: tr_const!("Draws a shield at a cable definition line. With a name it is the shield of that name of the cable, on every page, over the cores the lines with this name cross"),
+        params: &[
+            PAGE,
+            param("id", Kind::Num, tr_const!("Id of the cable definition line")),
+            optional("name", Kind::Str, tr_const!("Name of the shield")),
+            optional("shown", Kind::Bool, tr_const!("Draw the shield (default) or take it off the line; the cable keeps it")),
+        ],
+        run: show_shield,
     },
     CtxSpec {
         name: "remove_shield",
@@ -1877,7 +1888,8 @@ fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
         let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
         json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores, "ends": s.ends.key() })
     }).collect();
-    Ok(json!({ "cable": c.tag, "media": c.media.key(), "cores": cores, "shields": shields }))
+    let lines: Vec<Value> = prj.pages.iter().flat_map(|p| p.cable_defs.iter().filter(|d| d.cable == c.tag).map(|d| json!({ "id": d.id, "page": p.name, "shield": d.shield, "shield_name": d.shield_name }))).collect();
+    Ok(json!({ "cable": c.tag, "media": c.media.key(), "cores": cores, "shields": shields, "lines": lines }))
 }
 
 fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1954,6 +1966,25 @@ fn add_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn show_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let page = editable(prj, a.req("page"))?;
+        let id = a.value("id").and_then(Value::as_u64).unwrap_or_default();
+        if !prj.pages[page].cable_defs.iter().any(|d| d.id == id) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable definition {}", id)));
+        }
+        if a.value("shown").and_then(Value::as_bool) == Some(false) {
+            shield_symbol::hide(prj, page, id);
+            return Ok(json!({ "id": id, "shown": false }));
+        }
+        let shield = shield_symbol::show(prj, &drawn(prj), page, id, a.str("name").unwrap_or_default())?;
+        let def = prj.pages[page].cable_defs.iter().find(|d| d.id == id).cloned().unwrap_or_default();
+        let row = shield.and_then(|s| prj.cable(&def.cable).and_then(|c| c.shields.iter().find(|r| r.id == s).map(|r| (c, r))));
+        let cores: Vec<&str> = row.iter().flat_map(|(c, r)| r.cores.iter().filter_map(|k| c.core_rows.iter().find(|x| x.id == *k))).map(|x| x.name.as_str()).collect();
+        Ok(json!({ "id": id, "shown": true, "cable": def.cable, "name": def.shield_name, "shield": shield, "extent": row.map(|(_, r)| r.extent.key()), "cores": cores }))
+    })
+}
+
 fn set_shield_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let (tag, symbol) = (a.req("cable"), a.int("id").unwrap_or_default() as u64);
@@ -1972,7 +2003,8 @@ fn remove_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let id = a.int("shield").unwrap_or_default() as u64;
         let shields = &mut prj.cables[index].shields;
         let at = shields.iter().position(|s| s.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No shield {} on cable {}", id, tag)))?;
-        shields.remove(at);
+        let name = shields.remove(at).name;
+        shield_symbol::forget(prj, tag, &name);
         Ok(json!({ "cable": tag, "removed": id }))
     })
 }

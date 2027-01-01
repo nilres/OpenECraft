@@ -175,7 +175,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, which it
-/// would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
+/// would drop on a save, as it would the names of drawn shields ([`CableDef::shield_name`]) and the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
@@ -4939,6 +4939,9 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// The shield of the cable the drawn one stands for, by its name ([`line::Shield::name`]); empty: none in particular.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub shield_name: String,
     /// How far the shield is from the middle of the line.
     #[serde(skip_serializing_if = "stored_default")]
     pub shield_offset: P,

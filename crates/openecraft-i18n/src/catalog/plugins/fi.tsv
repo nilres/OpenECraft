@@ -1656,7 +1656,6 @@ Name of the scheme	Mallin nimi
 Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the script	Skriptin nimi
 Name of the segment	Segmentin nimi
-Name of the shield	Suojan nimi
 Name of the symbol	Symbolin nimi
 Name of the table	Taulukon nimi
 Name of the table, e.g. wire_colours; replace(value, \"wire_colours\") reads it	Taulukon nimi, esim. wire_colours; replace(value, \"wire_colours\") lukee sen

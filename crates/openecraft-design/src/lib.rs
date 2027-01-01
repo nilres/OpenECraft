@@ -51,6 +51,7 @@ pub mod shortcircuit;
 pub mod shortest;
 pub mod shield_point;
 pub mod sizing;
+pub mod shield_symbol;
 pub mod strips;
 pub mod structure_boxes;
 pub mod symbol_inputs;

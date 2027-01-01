@@ -1045,7 +1045,8 @@ Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): 
 queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
 conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre,
 `external` o `none` para un cable sin pantalla) y `remove_shield` editan las pantallas, y
-`list_cable_cores` lista conductores y pantallas con sus ID y extremos. La pantalla sobre todos
+`list_cable_cores` lista conductores y pantallas con sus ID y extremos, y las líneas de definición del cable (`lines`). `show_shield` (`page`, `id` de una
+línea de definición, `name`) dibuja la pantalla de ese nombre en la línea, `shown` false la quita. La pantalla sobre todos
 los conductores, o una de extensión `none`, indica si el cable está apantallado y dónde se
 conecta su pantalla (`set_cable_shield` la escribe); sin ella lo indican el tipo y el bus del
 cable. `add_shield` con lo contrario de esa pantalla la cambia en lugar de añadir otra. `set_shield_point` (`id`, `cable`, `shield` opcional) vincula un símbolo `cable_shield` colocado a una pantalla, cuya conexión dibuja entonces. `shielded` y `shield_ends` de un archivo anterior pasan a ser esa pantalla. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`

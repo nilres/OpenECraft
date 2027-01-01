@@ -25,6 +25,28 @@ fn cable_label_hit_areas_follow_the_drawn_text_without_changing_its_layout() {
 }
 
 #[test]
+fn the_name_of_a_drawn_shield_stands_before_the_start_of_the_line() {
+    let mut prj = Project::default();
+    prj.cables.push(Cable { id: 10, tag: "-W1".into(), ..Default::default() });
+    for (a, b, at) in [(p(40., 60.), p(80., 60.), p(38.8, 60.)), (p(80., 60.), p(40., 60.), p(81.2, 60.)), (p(60., 40.), p(60., 80.), p(60., 38.)), (p(60., 80.), p(60., 40.), p(60., 82.))] {
+        let mut cd = CableDef { id: 20, a, b, cable: "-W1".into(), shield: true, shield_name: "S1".into(), ..Default::default() };
+        let texts = |cd: &CableDef| {
+            let mut draw = Rec::default();
+            draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+            draw.texts.iter().map(|t| (t.0, t.1.clone())).collect::<Vec<_>>()
+        };
+        let drawn = texts(&cd);
+        assert_eq!((drawn.len(), &drawn[1].1), (2, &"S1".to_string()));
+        assert!(drawn[1].0.dist(at) < 0.001, "{:?}", drawn[1].0);
+        let areas = cable_def_text_bounds(&prj, &prj.pages[0], &cd);
+        assert_eq!(areas.len(), 2);
+        assert!(!areas[1].crosses(a, b) && !areas[1].overlaps(&areas[0]));
+        cd.shield = false;
+        assert_eq!((texts(&cd).len(), cable_def_text_bounds(&prj, &prj.pages[0], &cd).len()), (1, 1), "no shield drawn, no name");
+    }
+}
+
+#[test]
 fn frame_artwork_uses_live_page_properties_without_page_objects() {
     use crate::symbols::{PropertyBlock,BlockAlign};
     let mut project=Project::default();

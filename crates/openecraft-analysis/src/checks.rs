@@ -1328,7 +1328,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, a group shield over a core the cable lacks, and what does not fit of the shield points.
+/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, and what
+/// does not fit of the shield points.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1356,6 +1357,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
             }
         }
     }
+    v.extend(openecraft_core::shield_symbol::problems(prj, connections));
     for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
         v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
     }
