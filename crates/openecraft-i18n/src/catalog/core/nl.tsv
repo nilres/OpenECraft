@@ -1951,6 +1951,7 @@ Routing list (3D)	Routeringslijst (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Routeringsregel {}: niets waarvoor hij geldt loopt over het scharnier bij: {}. Stap {} wordt overgeslagen
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Routeringsregel {}: de kabelgoot, het routeringspad of de deurovergang van stap {} bestaat niet meer, de stap wordt overgeslagen
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Routeringsregel {}: de draad {} loopt niet over het scharnier bij: {}. Stap {} wordt overgeslagen
+Row without a key not taken: {}	Rij zonder sleutel niet overgenomen: {}
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}

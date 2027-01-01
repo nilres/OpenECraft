@@ -1948,6 +1948,7 @@ Routing list (3D)	Seznam vedení (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Pravidlo vedení {}: nic, pro co platí, nevede přes závěs, u kterého je: {}. Krok {} se přeskočí
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Pravidlo vedení {}: kabelový kanál, trasa vedení nebo přechod dveří kroku {} už neexistuje, krok se přeskočí
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Pravidlo vedení {}: vodič {} nevede přes závěs, u kterého je: {}. Krok {} se přeskočí
+Row without a key not taken: {}	Řádek bez klíče nebyl převzat: {}
 Row {} not found	Řádek {} nenalezen
 Row {}: no job	Řádek {}: žádná zakázka
 Row {}: unknown status {}	Řádek {}: neznámý stav {}

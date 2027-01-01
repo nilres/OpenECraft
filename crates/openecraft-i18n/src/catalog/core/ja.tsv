@@ -1876,6 +1876,7 @@ Routing list (3D)	配線リスト (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	配線ルール {}: 適用対象のいずれも次の位置のヒンジを通りません: {}。ステップ {} は省略されます
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	配線ルール {}: ステップ {} の配線ダクト、配線経路または扉の渡り部がなくなったため、このステップは省略されます
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	配線ルール {}: 電線 {} は次の位置のヒンジを通りません: {}。ステップ {} は省略されます
+Row without a key not taken: {}	キーのない行は取り込まれません: {}
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}

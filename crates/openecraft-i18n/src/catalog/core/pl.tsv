@@ -1961,6 +1961,7 @@ Routing list (3D)	Lista prowadzenia (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Reguła prowadzenia {}: nic, czego dotyczy, nie przechodzi przez zawias, przy którym jest: {}. Krok {} zostaje pominięty
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Reguła prowadzenia {}: kanał kablowy, ścieżka prowadzenia lub przejście drzwiowe kroku {} już nie istnieje, krok zostaje pominięty
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Reguła prowadzenia {}: przewód {} nie przechodzi przez zawias, przy którym jest: {}. Krok {} zostaje pominięty
+Row without a key not taken: {}	Nie przejęto wiersza bez klucza: {}
 Row {} not found	Nie znaleziono wiersza {}
 Row {}: no job	Wiersz {}: brak zlecenia
 Row {}: unknown status {}	Wiersz {}: nieznany status {}

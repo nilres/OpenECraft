@@ -1945,6 +1945,7 @@ Routing list (3D)	Перелік прокладання (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Правило прокладання {}: ніщо з того, до чого воно застосовується, не проходить через петлю, де розташовано: {}. Крок {} пропускається
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Правило прокладання {}: кабельного каналу, траси прокладання або дверного переходу кроку {} більше немає, крок пропускається
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Правило прокладання {}: провід {} не проходить через петлю, де розташовано: {}. Крок {} пропускається
+Row without a key not taken: {}	Рядок без ключа не прийнято: {}
 Row {} not found	Рядок {} не знайдено
 Row {}: no job	Рядок {}: немає завдання
 Row {}: unknown status {}	Рядок {}: невідомий стан {}

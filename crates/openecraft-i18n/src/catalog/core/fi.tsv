@@ -2775,6 +2775,7 @@ Routing rule {}: the {} does not admit them, step {} is skipped for {}	Reitityss
 Routing rule {}: the {} is closed, step {} is skipped	Reitityssääntö {}: {} on suljettu, vaihe {} ohitetaan
 Routing rule {}: what has control points or follows another route is not led by it: {}	Reitityssääntö {}: se ei ohjaa kohteita, joilla on ohjauspisteitä tai jotka seuraavat toista reittiä: {}
 Routing rule {}: {} is no longer in the panel layout, its control points are kept	Reitityssääntö {}: {} ei ole enää kaappiasennuksessa, sen ohjauspisteet säilytetään
+Row without a key not taken: {}	Riviä ilman avainta ei otettu: {}
 Row {} not found	Riviä {} ei löytynyt
 Row {}: no job	Rivi {}: ei työtä
 Row {}: unknown status {}	Rivi {}: tuntematon tila {}

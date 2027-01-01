@@ -150,6 +150,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   caractères.
 - **Auteur et date d'un nouveau projet** : `new_project` prend maintenant aussi
   `--creator` et `--date` ; vides, ceux du modèle restent.
+- **Fabricants** : `--parts_database <dossier ou fichier>` nomme un dossier d'articles ou une
+  base d'articles JSON dont `import_project` et `import_eplan_symbols` utilisent la
+  [liste des fabricants](features/parts.md), par exemple `import_project --path plant.epj
+  --parts_database D:\parts`. Sans cette option, ils utilisent la liste du serveur d'articles
+  nommé avec `--server`, sinon les noms intégrés ; si ce serveur ne répond pas, ils utilisent
+  les noms intégrés et le disent dans `manufacturers_error`. `check_parts` utilise la liste du
+  dossier ou du fichier contrôlé, `import` et l'export vers EPLAN celle du serveur.
 - **Modèles de projet** : `list_project_templates` liste les modèles fournis et ceux du
   dossier des modèles (`--templates <dossier>`, `OPENECRAFT_TEMPLATES`, sinon
   `OpenECraft/data/templates` dans le dossier de données de l'utilisateur, que l'éditeur

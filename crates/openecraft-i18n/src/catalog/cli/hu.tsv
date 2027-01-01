@@ -335,6 +335,7 @@ Vault user name (signs in)	Vault-felhasználónév (bejelentkezik)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Mit tartalmaz a másolat: full (alapértelmezett), without_reports, header (csak fejlécadatok) vagy interactive (fejlécadatok és interaktív oldalak)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecproj (projektmappa saját mappában), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
 Who creates the project (Created by)	Ki hozza létre a projektet (Létrehozta)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	A --parts_database megadásakor a projektek és EPLAN-szimbólumok importálása ennek az alkatrészmappának vagy JSON-alkatrész-adatbázisnak a gyártóit használja
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Kiszámítja egy projektsablon értékeit a megadott paraméterekhez (névleges áram, beállítási tartományok, cikkek) projekt indítása nélkül
 Workspace file (JSON, exported by the editor)	Munkaterület-fájl (JSON, a szerkesztő exportálta)
 Workspace file to take the workspaces of	A munkaterület-fájl, amelynek munkaterületeit átveszi

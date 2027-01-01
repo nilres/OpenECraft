@@ -1953,6 +1953,7 @@ Routing list (3D)	Yönlendirme listesi (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Yönlendirme kuralı {}: uygulandığı hiçbir şey şuradaki menteşenin üzerinden geçmiyor: {}. Adım {} atlanıyor
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Yönlendirme kuralı {}: {}. adımın kablo kanalı, yönlendirme yolu veya kapı geçişi artık yok, adım atlanıyor
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Yönlendirme kuralı {}: {} teli şuradaki menteşenin üzerinden geçmiyor: {}. Adım {} atlanıyor
+Row without a key not taken: {}	Anahtarsız satır alınmadı: {}
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}

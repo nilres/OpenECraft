@@ -1950,6 +1950,7 @@ Routing list (3D)	Lista de roteamento (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Regra de roteamento {}: nada a que ela se aplica passa pela dobradiça de: {}. O passo {} é ignorado
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Regra de roteamento {}: a canaleta, o caminho de roteamento ou a passagem de porta do passo {} não existe mais, o passo é ignorado
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Regra de roteamento {}: o fio {} não passa pela dobradiça de: {}. O passo {} é ignorado
+Row without a key not taken: {}	Linha sem chave não aplicada: {}
 Row {} not found	Linha {} não encontrada
 Row {}: no job	Linha {}: nenhuma ordem
 Row {}: unknown status {}	Linha {}: status desconhecido {}

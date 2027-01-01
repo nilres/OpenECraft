@@ -1851,6 +1851,7 @@ Routing list (3D)	布线列表 (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	布线规则 {}：其适用的对象均不经过此处的铰链：{}。跳过步骤 {}
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	布线规则 {}：步骤 {} 的线槽、布线路径或柜门过线处已不存在，跳过该步骤
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	布线规则 {}：导线 {} 不经过此处的铰链：{}。跳过步骤 {}
+Row without a key not taken: {}	未导入没有键的行: {}
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}

@@ -334,6 +334,7 @@ Vault user name (signs in)	Vault-användarnamn (loggar in)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Vad kopian innehåller: full (standard), without_reports, header (endast huvuddata) eller interactive (huvuddata och interaktiva sidor)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecproj (projektmapp i en egen mapp), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
 Who creates the project (Created by)	Vem som skapar projektet (Skapad av)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	Med --parts_database använder importen av projekt och EPLAN-symboler tillverkarna i denna artikelmapp eller JSON-artikeldatabas
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beräknar värdena i en projektmall för de angivna parametrarna (märkström, inställningsområden, artiklar) utan att starta ett projekt
 Workspace file (JSON, exported by the editor)	Fil med arbetsytor (JSON, exporterad av redigeraren)
 Workspace file to take the workspaces of	Fil med arbetsytor vars arbetsytor tas över

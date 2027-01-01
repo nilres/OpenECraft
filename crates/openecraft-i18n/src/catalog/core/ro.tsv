@@ -1947,6 +1947,7 @@ Routing list (3D)	Listă de pozare (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Regula de pozare {}: nimic din ceea ce vizează nu trece peste balamaua de la: {}. Pasul {} este omis
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Regula de pozare {}: canalul de cablu, calea de pozare sau trecerea ușii de la pasul {} nu mai există, pasul este omis
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Regula de pozare {}: firul {} nu trece peste balamaua de la: {}. Pasul {} este omis
+Row without a key not taken: {}	Rândul fără cheie nu a fost preluat: {}
 Row {} not found	Rândul {} nu a fost găsit
 Row {}: no job	Rândul {}: nicio comandă de lucru
 Row {}: unknown status {}	Rândul {}: stare necunoscută {}

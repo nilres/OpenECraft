@@ -1950,6 +1950,7 @@ Routing list (3D)	Lista di instradamento (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Regola di instradamento {}: nulla di ciò a cui si applica passa sulla cerniera di: {}. Il passo {} viene saltato
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Regola di instradamento {}: la canalina, il percorso di instradamento o il passaggio porta del passo {} non esiste più, il passo viene saltato
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Regola di instradamento {}: il filo {} non passa sulla cerniera di: {}. Il passo {} viene saltato
+Row without a key not taken: {}	Riga senza chiave non acquisita: {}
 Row {} not found	Riga {} non trovata
 Row {}: no job	Riga {}: nessuna commessa
 Row {}: unknown status {}	Riga {}: stato sconosciuto {}

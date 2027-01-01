@@ -1860,6 +1860,7 @@ Routing list (3D)	배선 경로 목록(3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	배선 경로 규칙 {}: 적용 대상 중 다음 위치의 힌지를 지나는 것이 없습니다: {}. 단계 {}을(를) 건너뜁니다
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	배선 경로 규칙 {}: 단계 {}의 케이블 덕트, 배선 경로 또는 도어 통과부가 없어져 이 단계를 건너뜁니다
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	배선 경로 규칙 {}: 전선 {}은(는) 다음 위치의 힌지를 지나지 않습니다: {}. 단계 {}을(를) 건너뜁니다
+Row without a key not taken: {}	키가 없는 행은 가져오지 않음: {}
 Row {} not found	행 {}을(를) 찾을 수 없음
 Row {}: no job	{}행: 작업 없음
 Row {}: unknown status {}	{}행: 알 수 없는 상태 {}
