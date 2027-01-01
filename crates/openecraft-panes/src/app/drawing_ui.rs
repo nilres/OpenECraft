@@ -950,6 +950,29 @@ fn layer_commands(names: &[String], rename: Option<(String, String)>, remove: Op
     out
 }
 
+/// The pattern of the line type in row `i`, edited as text and taken while it reads as numbers.
+fn pattern_field(ui: &mut egui::Ui, i: usize, pattern: &mut Vec<f32>) {
+    let buffer = ui.make_persistent_id(("line_type_pattern", i));
+    let mut text = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| graphics::pattern_text(pattern));
+    let parsed = graphics::parse_pattern(&text);
+    let w = ui.available_width().max(40.0);
+    let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut text, w);
+    if parsed.is_none() {
+        edit = edit.text_color(ui.visuals().error_fg_color);
+    }
+    let r = ui.add(edit).on_hover_text(tr("One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot"));
+    if r.changed() {
+        if let Some(p) = graphics::parse_pattern(&text) {
+            *pattern = p;
+        }
+    }
+    if r.has_focus() {
+        ui.data_mut(|d| d.insert_temp(buffer, text));
+    } else {
+        ui.data_mut(|d| d.remove::<String>(buffer));
+    }
+}
+
 /// The line-type table of the project: the edit of its rows as a step, and the commands of
 /// its names and buttons (a new line type, one renamed, one removed).
 fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Option<Step>, Vec<(&'static str, serde_json::Value)>) {
@@ -1046,26 +1069,7 @@ fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Optio
             }
         });
         row.col(|ui| {
-            // The pattern is edited as text and taken while it reads as numbers.
-            let buffer = ui.make_persistent_id(("line_type_pattern", i));
-            let mut text = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| graphics::pattern_text(&t.pattern));
-            let parsed = graphics::parse_pattern(&text);
-            let w = ui.available_width().max(40.0);
-            let mut edit = openecraft_ui::ui_kit::text_field(ui, &mut text, w);
-            if parsed.is_none() {
-                edit = edit.text_color(ui.visuals().error_fg_color);
-            }
-            let r = ui.add(edit).on_hover_text(tr("One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot"));
-            if r.changed() {
-                if let Some(p) = graphics::parse_pattern(&text) {
-                    t.pattern = p;
-                }
-            }
-            if r.has_focus() {
-                ui.data_mut(|d| d.insert_temp(buffer, text));
-            } else {
-                ui.data_mut(|d| d.remove::<String>(buffer));
-            }
+            pattern_field(ui, i, &mut t.pattern);
         });
         row.col(|ui| {
             ui.push_id(i, |ui| {
