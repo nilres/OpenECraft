@@ -2506,8 +2506,8 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Skalan måste vara större än 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Avsnittet [mill_lift] måste lyfta verktyget på en rad före {x} och {y} och sänka det på en rad efter dem
 The section [{}] needs the placeholders {}	Avsnittet [{}] behöver platshållarna {}
-The segment {} has no length to split there	Segmentet {} har ingen längd att dela där
 The section needs a name	Avsnittet behöver ett namn
+The segment {} has no length to split there	Segmentet {} har ingen längd att dela där
 The separator of join stays its first argument	Avgränsaren för join förblir dess första argument
 The sides of the outline cross or touch each other	Konturens sidor korsar eller rör varandra
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel

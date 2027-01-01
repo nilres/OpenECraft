@@ -3755,8 +3755,8 @@ The scale must be greater than 0	Der Maßstab muss größer als 0 sein	L’éche
 The scale of the floor plan must be greater than 0	Der Maßstab des Grundrisses muss größer als 0 sein	L'échelle du plan doit être supérieure à 0	La escala del plano debe ser mayor que 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Der Abschnitt [mill_lift] muss das Werkzeug in einer Zeile vor {x} und {y} abheben und in einer Zeile danach absenken	La section [mill_lift] doit relever l'outil dans une ligne avant {x} et {y} et l'abaisser dans une ligne après	La sección [mill_lift] debe levantar la herramienta en una línea antes de {x} y {y} y bajarla en una línea después
 The section [{}] needs the placeholders {}	Der Abschnitt [{}] braucht die Platzhalter {}	La section [{}] a besoin des variables {}	La sección [{}] necesita los marcadores {}
-The segment {} has no length to split there	Der Abschnitt {} hat dort keine Länge zum Teilen	Le tronçon {} n'a pas de longueur à diviser à cet endroit	El tramo {} no tiene longitud que dividir ahí
 The section needs a name	Der Abschnitt braucht einen Namen	La section a besoin d'un nom	La sección necesita un nombre
+The segment {} has no length to split there	Der Abschnitt {} hat dort keine Länge zum Teilen	Le tronçon {} n'a pas de longueur à diviser à cet endroit	El tramo {} no tiene longitud que dividir ahí
 The separator of join stays its first argument	Das Trennzeichen von join bleibt sein erstes Argument	Le séparateur de join reste son premier argument	El separador de join sigue siendo su primer argumento
 The separator of {} must be 1 or 2 characters long	Das Trennzeichen von {} muss 1 oder 2 Zeichen lang sein	Le séparateur de {} doit comporter 1 ou 2 caractères	El separador de {} debe tener 1 o 2 caracteres
 The session was not renewed in time	Die Sitzung wurde nicht rechtzeitig erneuert	La session n'a pas été renouvelée à temps	La sesión no se renovó a tiempo

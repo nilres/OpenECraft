@@ -2403,8 +2403,8 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	尺度は 0 より大きくしてください
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	セクション [mill_lift] は {x} と {y} より前の行で工具を上げ、後の行で下げる必要があります
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
-The segment {} has no length to split there	セグメント{}にはそこで分割できる長さがありません
 The section needs a name	セクションには名前が必要です
+The segment {} has no length to split there	セグメント{}にはそこで分割できる長さがありません
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください

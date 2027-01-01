@@ -3729,8 +3729,8 @@ The scale must be greater than 0	Mittakaavan on oltava suurempi kuin 0
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Osion [mill_lift] on nostettava työkalu rivillä ennen paikkamerkkejä {x} ja {y} ja laskettava se rivillä niiden jälkeen
 The section [{}] needs the placeholders {}	Osio [{}] tarvitsee paikkamerkit {}
-The segment {} has no length to split there	Osuudella {} ei ole siinä jaettavaa pituutta
 The section needs a name	Osio tarvitsee nimen
+The segment {} has no length to split there	Osuudella {} ei ole siinä jaettavaa pituutta
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
 The session was not renewed in time	Istuntoa ei uusittu ajoissa
