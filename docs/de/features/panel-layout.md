@@ -460,6 +460,11 @@ Konfiguration für den Gehäusehersteller (`export_enclosure_configuration`) lis
 Flügel (`door_leaves`) und für alles auf der Tür seinen Flügel und seinen Platz darauf
 (`leaf`, `leaf_x`); der Import liest sie zurück.
 
+Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gefräst, mit dem
+dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
+Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius
+zu dick, sagen der Plan und die Prüfung, welchen Radius die Ecken erhalten.
+
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 
 Jede Schaltplanverbindung zwischen platzierten Betriebsmitteln wird von ihrem

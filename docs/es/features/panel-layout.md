@@ -449,6 +449,11 @@ envolvente (`export_enclosure_configuration`) lista las hojas (`door_leaves`) y,
 todo lo que está en la puerta, su hoja y su posición en ella (`leaf`, `leaf_x`); la
 importación las vuelve a leer.
 
+Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su contorno, con la
+herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
+redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
+gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
+
 ## Cableado virtual y grados de llenado de las canaletas
 
 Cada conexión del esquema entre dispositivos colocados se tiende desde su punto de

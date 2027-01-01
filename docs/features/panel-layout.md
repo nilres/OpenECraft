@@ -400,6 +400,11 @@ is left to the hand. The configuration for the enclosure maker
 on the door, its leaf and its place across it (`leaf`, `leaf_x`); the import reads them
 back.
 
+Turned cutouts and those with rounded corners are milled along their contour, with the
+thickest tool that gets into the corners; a punching machine nibbles them with a round
+punch, or takes the rectangular punch of the size. Where every tool is too thick for the
+corner radius, the plan and the check say which radius the corners get.
+
 ## Virtual wiring and duct fill levels
 
 Every schematic connection between placed devices is routed from its connection point
