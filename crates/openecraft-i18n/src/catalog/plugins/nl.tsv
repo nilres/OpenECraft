@@ -566,8 +566,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id van de kabel, voor kabels met dezelfde aanduiding (oude bestanden)
 Id of the door or window (as listed by list_rooms)	Id van de deur of het raam (zoals vermeld door list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID van het element waarop het wordt gemonteerd, 0 voor het vlak; standaard de rail, of bij een grijppunt van de achterkant waar het al op zit
-Id of the one to put them before, together; without it and without steps: at the end	Id van het element waarvoor ze samen worden geplaatst; zonder dit en zonder steps: aan het einde
 Id of the main terminal (see get_strip)	Id van de hoofdklem (zie get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id van het element waarvoor ze samen worden geplaatst; zonder dit en zonder steps: aan het einde
 Id of the panel item (from mounting_list)	ID van het element (uit mounting_list)
 Id of the path or reservation	Id van het pad of de reservering
 Id of the region	Id van het gebied

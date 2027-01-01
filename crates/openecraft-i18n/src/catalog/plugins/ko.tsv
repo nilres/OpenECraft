@@ -560,8 +560,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	같은 식별자를 쓰는 케이블을 위한 케이블 ID (이전 파일)
 Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_rooms에 나열된 대로)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	장착할 항목의 ID, 면은 0. 기본값은 레일이며 후면의 기준점은 이미 놓인 항목
-Id of the one to put them before, together; without it and without steps: at the end	함께 그 앞에 놓을 항목의 ID. 이 값과 steps가 모두 없으면 끝으로
 Id of the main terminal (see get_strip)	주 단자의 ID(get_strip 참조)
+Id of the one to put them before, together; without it and without steps: at the end	함께 그 앞에 놓을 항목의 ID. 이 값과 steps가 모두 없으면 끝으로
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
 Id of the region	영역의 id

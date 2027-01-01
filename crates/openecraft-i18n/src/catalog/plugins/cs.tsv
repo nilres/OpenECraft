@@ -566,8 +566,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id kabelu pro kabely se stejným označením (staré soubory)
 Id of the door or window (as listed by list_rooms)	Id dveří nebo okna (jak je uvádí list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID prvku, na který se montuje, 0 pro plochu; výchozí je lišta, u úchopového bodu zadní strany to, na čem prvek již je
-Id of the one to put them before, together; without it and without steps: at the end	Id prvku, před který je společně umístit; bez něj a bez steps: na konec
 Id of the main terminal (see get_strip)	Id hlavní svorky (viz get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id prvku, před který je společně umístit; bez něj a bez steps: na konec
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
 Id of the region	Id oblasti

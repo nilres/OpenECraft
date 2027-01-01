@@ -566,8 +566,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Kablets id, for kabler med samme mærkning (gamle filer)
 Id of the door or window (as listed by list_rooms)	Id for døren eller vinduet (som vist af list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Id for det element, det monteres på, 0 for fladen; som standard skinnen, eller for et grebspunkt på bagsiden det, det allerede sidder på
-Id of the one to put them before, together; without it and without steps: at the end	Id for den, de samlet skal sættes før; uden det og uden steps: til sidst
 Id of the main terminal (see get_strip)	Id for hovedklemmen (se get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id for den, de samlet skal sættes før; uden det og uden steps: til sidst
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
 Id of the path or reservation	Id for vejen eller reservationen
 Id of the region	Områdets id
