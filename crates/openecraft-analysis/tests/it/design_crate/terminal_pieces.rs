@@ -192,11 +192,13 @@ fn a_jumper_goes_on_at_a_piece() {
 /// The connection point of a piece in the panel layout is that of its terminal.
 #[test]
 fn a_piece_has_the_connection_points_of_its_terminal() {
-    use openecraft_core::panel::{point_of, PlacedPoint};
+    use openecraft_core::panel::{device_points, point_of, PlacedPoint};
     let (prj, x1, piece) = distributed();
-    let points = [PlacedPoint { pin: "2".into(), terminal: "1".into(), pos: [0.0; 3], exit: Default::default(), dir: [0.0, 1.0, 0.0], exact: true, depth: 9.0 }];
-    let at = |id: u64| point_of(&prj, &points, prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap(), 1).map(|p| p.depth);
-    assert_eq!([at(x1), at(piece)], [Some(9.0); 2]);
+    let demo = openecraft_core::sample::demo_project();
+    let any = demo.layout.enclosures.iter().flat_map(|e| &e.items).find_map(|i| device_points(&demo, i).pop()).unwrap();
+    let points = [PlacedPoint { pin: "2".into(), terminal: "1".into(), ..any }];
+    let at = |id: u64| point_of(&prj, &points, prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap(), 1);
+    assert_eq!([at(x1), at(piece)], [Some(&points[0]); 2]);
 }
 
 /// A clamp is one on however many pages wires are drawn to it: those at the terminal and at its piece count together, whether
