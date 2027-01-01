@@ -392,6 +392,16 @@ sin cantidad propia que editar; un cable por metros sin longitud cuenta como `?`
 de artículo que solo difieren en mayúsculas o espacios se nombran entre sí. Comando:
 `list_bill_of_materials`.
 
+*Números de posición* en ese panel da a cada artículo un número que se mantiene cuando se añaden
+o quitan artículos: con inicio, paso, orden y una cuenta que se reinicia por fabricante o grupo
+de productos. Mientras haya números, *Conservar los números asignados* está marcado y solo los
+artículos sin número reciben el siguiente; el número de un artículo que ya no se usa no se asigna
+otra vez. Un número suelto se escribe en su artículo, debajo de la tabla, y allí se indica si otro
+artículo ya lo tiene. El informe muestra los números como posición. Un artículo sin número no
+tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un número asignado a
+varios artículos. Comandos: `number_bill_of_materials`, `set_bill_position`,
+`remove_bill_positions`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y

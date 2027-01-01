@@ -340,6 +340,7 @@ Bayed	連結
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	隣のエンクロージャーと連結: 側板なし、代わりに連結キット
 Bayed to the right of	右側に連結する相手
 Becomes section {}	セクション {} になります
+Begin again	番号を最初に戻す
 Below the ceiling	天井の下
 Below the symbol	シンボルの下
 Bend radius	曲げ半径
@@ -1467,6 +1468,7 @@ Keep sub-pages (3.a, 3.1) with the page before	サブページ (3.a、3.1) を�
 Keep the degree of protection	保護等級を維持
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	キーをシステムの資格情報ストアに保存 (保存しない場合はエディターを閉じるまで有効)
 Keep the luminaires on the ceiling	照明器具を天井に残す
+Keep the numbers given	割り当て済みの番号を保持
 Keep the values	値を保持
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
@@ -1953,6 +1955,7 @@ Number of points	点の数
 Number of recently used entries	最近使用した項目の数
 Number of rungs	ラング数
 Number prefix	番号のプレフィックス
+Number the parts	部品に番号を付ける
 Number wires	電線に番号を付ける
 Numbering	番号付け
 Numbers removed from {} wires	{} 本の電線から番号を削除しました
@@ -2270,6 +2273,8 @@ Port B	ポート B
 Portrait	縦
 Position X {} mm, Y {} mm	位置 X {} mm、Y {} mm
 Position in the parts list	部品リスト内の位置
+Position number	位置番号
+Position numbers	位置番号
 Position of the cursor	カーソルの位置
 Position of the cursor from the base point	基点からのカーソル位置
 Position of the cursor from the base point, in steps of the grid ({} mm)	基点からのカーソル位置、グリッドの刻みで ({} mm)
@@ -2433,6 +2438,7 @@ Remove the folder from the database	フォルダーをデータベースから�
 Remove the language (its translations stay in the dictionary)	言語を削除 (その翻訳は辞書に残ります)
 Remove the macro box (its items stay)	マクロボックスを削除 (アイテムは残ります)
 Remove the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除
+Remove the numbers	番号を削除
 Remove the value	値を削除
 Remove the {} messages no longer reported	報告されなくなった {} 件のメッセージを削除
 Remove unused	未使用のものを削除
@@ -3269,6 +3275,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	レベルの部屋とその照明器具、および計算された照度のマップ。天井の照明器具はここで移動します
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	求められた照度と均斉度、および達成した値を持つ部屋。クリックすると部屋が表示されます
+The same position number: {}	同じ位置番号: {}
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します

@@ -2,14 +2,16 @@
 //! (`reports::bom_groups`), each with the part references of the devices behind it, grouped by the
 //! manufacturer, the product group or the structure.
 
-use crate::reports::{bom_groups_of, unknown_lengths};
+pub mod numbers;
+
+use crate::reports::{bom_groups, bom_groups_of, unknown_lengths};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::bill::{bill_of_parts, Scope};
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::parts::shown_part;
 use openecraft_core::structure::{self, Aspect, Dt};
 use openecraft_i18n::{tr, tr_const};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// What the lines are grouped by.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -67,6 +69,10 @@ pub struct Use {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Line {
     pub part: String,
+    /// Its position number (`Project::bill_numbers`), when one is given.
+    pub position: Option<u32>,
+    /// The other lines with the same position number, where it has to be a single one.
+    pub same_position: Vec<String>,
     pub type_number: String,
     pub description: String,
     pub manufacturer: String,
@@ -116,7 +122,13 @@ pub struct Group {
     pub lines: Vec<Line>,
 }
 
-/// The lines of the bill of materials in groups, both in natural order, the group without a title last.
+/// The parts of the bill of materials, each once. `an` is the analysis of `prj`.
+pub fn parts(prj: &Project, an: &Analysis) -> Vec<String> {
+    bom_groups(prj, &an.index, &an.wiring, &an.ends, &an.connections).into_keys().collect()
+}
+
+/// The lines of the bill of materials in groups: the groups in natural order, the one without a title last, their lines
+/// in the order of the report once position numbers are given, else in natural order.
 /// The quantities of a part over all groups are those of the report. `an` is the analysis of `prj`.
 pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
     let bill = bill_of_parts(prj, &an.index, Scope::Project);
@@ -133,6 +145,14 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
     for part in lines.keys() {
         spellings.entry(spelled(part)).or_default().push(part.clone());
     }
+    let mut same: HashMap<String, Vec<String>> = HashMap::new();
+    for (_, parts) in numbers::given_twice(prj, lines.keys()) {
+        for part in &parts {
+            same.insert((*part).clone(), parts.iter().filter(|p| *p != part).map(|p| (*p).clone()).collect());
+        }
+    }
+    let numbered = !prj.bill_numbers.is_empty();
+    let rank: HashMap<String, usize> = if numbered { numbers::positions(prj, lines.keys()).into_iter().enumerate().map(|(i, (_, part))| (part.clone(), i)).collect() } else { HashMap::new() };
     let mut out: BTreeMap<String, Vec<Line>> = BTreeMap::new();
     for (part, g) in lines {
         let data = shown_part(prj, &part);
@@ -151,6 +171,8 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
         line.others.sort_by(|a, b| natural_cmp(a, b));
         line.others.dedup();
         line.alike = spellings[&spelled(&part)].iter().filter(|p| **p != part).cloned().collect();
+        line.position = prj.bill_numbers.numbers.get(&part).copied();
+        line.same_position = same.remove(&part).unwrap_or_default();
         line.part = part;
         if !by.by_device() {
             let title = match by {
@@ -168,7 +190,7 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
     let mut out: Vec<Group> = out.into_iter().map(|(title, lines)| Group { title, lines }).collect();
     out.sort_by(|a, b| a.title.is_empty().cmp(&b.title.is_empty()).then_with(|| natural_cmp(&a.title, &b.title)));
     for g in &mut out {
-        g.lines.sort_by(|a, b| natural_cmp(&a.part, &b.part));
+        g.lines.sort_by(|a, b| rank.get(&a.part).cmp(&rank.get(&b.part)).then_with(|| natural_cmp(&a.part, &b.part)));
     }
     out
 }

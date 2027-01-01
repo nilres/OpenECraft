@@ -351,6 +351,7 @@ Distance of devices to the plate edge	设备与安装板边缘的距离
 Distance of the border from the paper edge in mm	边框到纸张边缘的距离 (mm)
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	线与第一点的距离（mm）：正值在水平标注上方、垂直标注右侧
 Distance of the points of the calculation in mm; 0: by the size of the room	计算点的间距，单位 mm；0：按房间大小
+Distance of two numbers (default 1)	两个编号的间隔(默认 1)
 Distribute vertically (default horizontally)	垂直分布（默认水平）
 Distributes symbols, texts and graphics evenly between the first and the last one	在第一个和最后一个之间均匀分布符号、文本和图形
 Diversity factor of the loads (0: IEC 61439-1, table 101)	负载的同时系数（0：IEC 61439-1，表 101）
@@ -432,6 +433,7 @@ First byte of the inputs (and outputs)	输入（及输出）的第一个字节
 First byte of the outputs if it differs; -1 removes it	输出的第一个字节（如有不同）；-1 将其移除
 First counter value (default 1)	计数器起始值（默认 1）
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先将字母与项目字母代码不符的设备改为其类别的代码（-K3 改为 -QA3，连同其所有功能）
+First number (default 1)	第一个编号(默认 1)
 First page number (default 1)	起始页号（默认 1）
 First row with the column names	包含列名的第一行
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	安装一个机柜或每个机柜的区域网格中所有面板的塑料盖板，或将其全部拆下
@@ -501,6 +503,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	为项目的部件指定其制造商的配光，来自 EULUMDAT (.ldt) 或 IES (.ies) 文件的文本，或将其移除；照明计算对使用该部件的每个灯具采用该配光
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	为墙上的窗或屋顶窗（或房间的每个窗）添加某一时刻日光用的遮阳帘，或更改其已有的遮阳帘：织物，含透光占比和开孔占比；或叶片，含其宽度、间距、倾角和反射率，以及降下的程度。新的遮阳帘一直降到底。窗上被遮阳帘覆盖的部分只按遮阳帘的方式让阳光和天空光通过，并将遮阳帘透过的其余光线散射入房间；计算采光系数时不含遮阳帘
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	为项目的符号或功能定义的条目编号指定项目的编号方案（一种库条目），代替随附的方案；使用 remove 时重新采用随附的方案。不更改任何编号：返回编号不符合方案的条目
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	为物料清单的部件分配位置编号，添加或删除部件时编号保持不变；报表将其显示为位置。不带 only_missing 时为每个部件重新编号
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	为场地指定一年的气象，用于房间全年日光（calculate_daylight_year）：气象文件 (EPW) 的文本，含一年 8760 小时中每小时的太阳和天空辐射；若没有当地文件，则用某一纬度和经度下由晴天、多云和阴天组成的一年，它不代表任何地点的气象。一年中日光小时的一半所达到的照度成为场地的照度 (set_daylight)。给出场地的日光，含该地一年的位置、日照小时数以及它照到地面平面上的光线
 Greatest distance of the conductor holders, mm (default 1000)	导体支架的最大间距，mm（默认 1000）
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
@@ -616,6 +619,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	跳线编号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
+Keep the numbers given and number only the parts without one	保留已分配的编号，仅为没有编号的部件编号
 Keep the position as given instead of rounding it to the grid of the page	保持给定的位置，不取整到页面的栅格
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
@@ -1252,6 +1256,7 @@ Removes a segment with everything below it	删除规划段及其下的所有内�
 Removes a station; its cards stay unassigned, its bus connections are removed	移除站；其卡件保持未分配，其总线连接将被移除
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	删除设备的一个符号。如果该符号保存着其功能的数据，则由一个附加放置接管这些数据；主功能仅有的一个放置不会被删除（delete_device 删除设备）。也可以从安装板布局中移除设备
 Removes a user property with all its values and placements	删除用户属性及其所有值和放置
+Removes all position numbers of the bill of materials; the report counts its lines again	删除物料清单的所有位置编号；报表重新对其行计数
 Removes the bus connection of a port	移除端口的总线连接
 Removes the bus system with its connections	移除总线系统及其连接
 Removes the definition of a structure identifier (pages and devices keep it)	移除结构标识符的定义（页和设备保留该标识符）
@@ -1332,6 +1337,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	设置交叉引用的显示方式（仅设置给定的项）并显示设置
 Sets how the terminals of a jumper are bridged	设置跳线的端子桥接方式
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	设置未选择端接方式的导线端如何处理：使用冷压端子或剥线，两根导线共用一个连接点时使用双线管型端子
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	设置或删除物料清单中部件的位置编号，并列出编号相同的部件。只要有一个部件有编号，报表就不为没有编号的部件显示位置
 Sets property values of an object; an empty value removes it	设置对象的属性值；值为空时删除该值
 Sets the aspects the pages use	设置页使用的方面
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	设定字母代码类别的新设备所得的代码（例如继电器 KF、接触器 QA）；方案成为项目自己的方案，以之前所选方案的代码为起点，项目模板会将其传递下去
@@ -1567,6 +1573,7 @@ The name of that file	该文件的名称
 The number of copies must be between 1 and 100	副本数必须介于 1 和 100 之间
 The number of cores must be from 1 to 60	芯数必须在 1 到 60 之间
 The number of the first rung of the ladder (default 1)	梯形图第一个梯级的编号（默认 1）
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	已分配的编号在别处重新开始: 请省略 restart，或为所有部件重新编号
 The ordered standards of the project that library items are looked up in, first match down to General	项目中查找库项的有序标准，从第一个匹配直到 General
 The pages to move (names separated by commas)	要移动的页面（名称以逗号分隔）
 The plinth height must not be negative	底座高度不能为负数
@@ -1576,6 +1583,7 @@ The plot has no year of weather (set_weather)	场地没有气象年 (set_weather
 The plugin program did not answer within {} s and was stopped	插件程序在 {} 秒内没有响应，已被停止
 The plugin program failed: {}	插件程序失败：{}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	其中心线的点在房间平面图中的位置（x、z，单位 mm），从起点到出口；不给出：从房间中央到其门
+The position number; left out it is removed	位置编号；省略时将其删除
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	程序格式的模板：先是设置，然后是包含行的段，例如 [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] 和 [footer]，占位符写在大括号中；留空：以 ISO 格式开始
@@ -1754,12 +1762,14 @@ What it is made of: fabric or slats	其材质：fabric 或 slats
 What it is: motor, valve, sensor, …	设备类型：电机、阀、传感器 …
 What the circuit is to do, e.g. a motor starter with overload relay	回路的功能，例如带过载继电器的电动机启动器
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	时钟比 UTC 提前的小时数；不给出：场地的值，否则为经度的值
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	事先按什么对部件排序: part_number(默认)、type_number、manufacturer 或 description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	这些时钟比 UTC 提前的小时数，含夏令时（-12 到 14）
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	触点映像的绘制位置：symbol（符号下方，默认）或 bottom（页面底部）
 Where its middle goes in the floor plan of the room, mm along x (with z)	其中心在房间平面图中的位置，沿 x 的 mm（与 z 一起）
 Where its middle goes in the floor plan of the room, mm along z (with x)	其中心在房间平面图中的位置，沿 z 的 mm（与 x 一起）
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	图纸原点所在的位置：x，单位 mm，页的（楼层下为建筑的）
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	图纸原点所在的位置：y，单位 mm，页的，向下（楼层下为建筑的 z）
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	编号在何处重新开始: never(默认)、manufacturer 或 product_group；使用 only_missing 时按原分配方式
 Where the observer is in the floor plan of the room, mm along x (with z)	观察者在房间平面图中的位置，沿 x 的 mm（与 z 一起）
 Where the observer is in the floor plan of the room, mm along z (with x)	观察者在房间平面图中的位置，沿 z 的 mm（与 x 一起）
 Where the point goes in the floor plan of the building, mm along x (with z)	点在建筑平面图中的位置，沿 x 的 mm（与 z 一起）

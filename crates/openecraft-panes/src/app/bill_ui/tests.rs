@@ -57,6 +57,20 @@ impl Kit {
         click(ctx, text, NONE, &mut |ui| bill_pane(session, plugins, st, 0, *view_only, &[], ui))
     }
 
+    /// Types `text` into the field at `at` and presses Enter; until then the history is at `rev`.
+    fn type_at(&mut self, at: egui::Pos2, text: &str, rev: u64) {
+        let button = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: NONE };
+        self.draw(vec![egui::Event::PointerMoved(at)]);
+        self.draw(vec![button(true)]);
+        self.draw(vec![button(false)]);
+        self.draw(Vec::new());
+        self.draw(vec![egui::Event::Text(text.into())]);
+        assert_eq!(self.session.history.rev, rev, "nothing is set while it is typed");
+        let key = |pressed| egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed, repeat: false, modifiers: NONE };
+        self.draw(vec![key(true)]);
+        self.draw(vec![key(false)]);
+    }
+
     fn count(&self, tag: &str) -> u32 {
         self.session.prj.devices[tag].parts[0].count
     }
@@ -132,17 +146,66 @@ fn a_quantity_typed_in_the_list_is_set_when_the_field_is_left() {
     let tag = texts.iter().find(|t| t.0 == "=A1+L1-Z1").expect("its devices are shown").1;
     let field = texts.iter().find(|t| t.0 == "2" && (t.1.center().y - tag.center().y).abs() < 6.0).expect("its quantity").1.center();
     let rev = kit.session.history.rev;
-    let button = |pressed| egui::Event::PointerButton { pos: field, button: egui::PointerButton::Primary, pressed, modifiers: NONE };
-    kit.draw(vec![egui::Event::PointerMoved(field)]);
-    kit.draw(vec![button(true)]);
-    kit.draw(vec![button(false)]);
-    kit.draw(Vec::new());
-    kit.draw(vec![egui::Event::Text("45".into())]);
-    assert_eq!(kit.session.history.rev, rev, "nothing is set while it is typed");
-    let key = |pressed| egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed, repeat: false, modifiers: NONE };
-    kit.draw(vec![key(true)]);
-    kit.draw(vec![key(false)]);
+    kit.type_at(field, "45", rev);
     assert_eq!((kit.count("=A1+L1-Z1"), kit.count("=A2+L2-Z1"), kit.session.history.rev), (45, 3, rev + 1), "one undo step");
+}
+
+/// The menu of the position numbers: one undo step each, and numbers that are there stay unless it is told otherwise.
+#[test]
+fn the_menu_numbers_the_parts_and_keeps_the_numbers_given() {
+    let mut kit = Kit::new();
+    kit.settle();
+    assert!(!kit.bill().numbered && !Col::of(GroupBy::None, false).contains(&Col::Position));
+    let (before, rev) = (Project::clone(&kit.session.prj), kit.session.history.rev);
+    kit.click("Position numbers");
+    kit.click("Number the parts");
+    assert_eq!(kit.session.history.rev, rev + 1);
+    kit.settle();
+    let numbers = kit.session.prj.bill_numbers.clone();
+    let shown: Vec<Option<u32>> = kit.bill().rows.iter().map(|r| r.line.position).collect();
+    assert_eq!(shown, (1..=shown.len() as u32).map(Some).collect::<Vec<_>>());
+
+    kit.click("Position numbers");
+    kit.click("Number the parts");
+    assert_eq!(kit.session.prj.bill_numbers, numbers, "no part was without one");
+    kit.settle();
+    kit.click("Position numbers");
+    kit.click("Remove the numbers");
+    assert!(kit.session.prj.bill_numbers.is_empty());
+    for _ in 0..2 {
+        kit.session.undo();
+    }
+    assert_eq!(Project::clone(&kit.session.prj), before);
+}
+
+#[test]
+fn a_position_number_is_typed_at_its_part_and_one_given_twice_is_told() {
+    let mut kit = Kit::new();
+    super::super::plugins_ui::run_named(&mut kit.session, &kit.plugins, "number_bill_of_materials", json!({})).unwrap();
+    kit.bill().filter = "spare lamp".into();
+    kit.settle();
+    kit.click("ZZ-1");
+    let (_, texts) = kit.draw(Vec::new());
+    let title = texts.iter().find(|t| t.0 == "Position number").expect("the field").1;
+    let given = kit.session.prj.bill_numbers.numbers["ZZ-1"];
+    let field = texts.iter().find(|t| t.0 == given.to_string() && (t.1.center().y - title.center().y).abs() < 6.0).expect("its number").1.center();
+    kit.type_at(field, "1", kit.session.history.rev);
+    assert_eq!(kit.session.prj.bill_numbers.numbers["ZZ-1"], 1);
+    kit.settle();
+    let other = line(kit.bill(), "ZZ-1").same_position.clone();
+    assert_eq!(other.len(), 1);
+    let (_, texts) = kit.draw(Vec::new());
+    assert!(texts.iter().any(|t| t.0.starts_with("The same position number") && t.0.contains(&other[0])), "{texts:?}");
+}
+
+#[test]
+fn a_viewer_does_not_open_the_menu_of_the_position_numbers() {
+    let mut kit = Kit::new();
+    kit.view_only = true;
+    kit.settle();
+    kit.click("Position numbers");
+    let (_, texts) = kit.draw(Vec::new());
+    assert!(texts.iter().all(|t| t.0 != "Number the parts"));
 }
 
 #[test]
@@ -182,7 +245,7 @@ fn a_column_sorts_within_the_groups() {
     kit.bill().by = GroupBy::Manufacturer;
     kit.settle();
     let bill = kit.bill();
-    let cols = Col::of(GroupBy::Manufacturer);
+    let cols = Col::of(GroupBy::Manufacturer, false);
     assert!(!cols.contains(&Col::Manufacturer), "the group is the manufacturer");
     let column = cols.iter().position(|c| *c == Col::Quantity).unwrap();
     bill.sort_rows(&cols, Some(Sort { column, descending: true }));

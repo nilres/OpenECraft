@@ -133,7 +133,7 @@ pub fn unlisted(a: &Project, b: &Project) -> Vec<&'static str> {
     let mut out = differing!(
         [
             sections, import_sources, foreign_keys, device_tags, numbering, revisions, template, wiring_marks, mounting_marks, preplanning, plot_table, review, inspection, electrical, grid, property_db,
-            accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, simulation, extra,
+            accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, simulation, bill_numbers, extra,
         ],
         left out: [
             // Compared by `changes`.

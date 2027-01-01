@@ -1635,6 +1635,7 @@ Part differs	Parça farklı
 Part note	Parça notu
 Part numbers	Parça numaraları
 Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
+Part {} has no position number in the bill of materials	{} parçasının malzeme listesinde pozisyon numarası yok
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
 Partial	Kısmi
 Partition {}	Bölme {}
@@ -1645,6 +1646,8 @@ Passing NO contact, both directions	Darbeli NA kontak, her iki yönde
 Passing NO contact, on actuation	Darbeli NA kontak, çalıştırmada
 Passing NO contact, on release	Darbeli NA kontak, bırakmada
 Passive components	Pasif bileşenler
+Per manufacturer	Üretici başına
+Per product group	Ürün grubu başına
 Performance level (PL)	Performans seviyesi (PL)
 Permitted (s)	İzin verilen (s)
 Phase (L)	Faz (L)
@@ -1699,8 +1702,9 @@ Pollution degree	Kirlilik derecesi
 Port size	Bağlantı boyutu
 Port {} has more than {} cables	Port {} üzerinde {} kablodan fazlası var
 Port {} is connected more than once	Port {} birden fazla kez bağlı
-Pos	Poz
 Position (mm)	Konum (mm)
+Position number {} of the bill of materials is given to several parts: {}	Malzeme listesinin {} pozisyon numarası birden çok parçaya verilmiş: {}
+Position numbers of the bill of materials	Malzeme listesinin pozisyon numaraları
 Position of the main function	Ana fonksiyonun konumu
 Position switch NC	Konum şalteri NK
 Position switch NC LS (JIS)	Konum şalteri NK LS (JIS)
@@ -2456,6 +2460,7 @@ The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The position numbers would go beyond {}: choose a smaller start or step	Pozisyon numaraları {} değerini aşardı: daha küçük bir başlangıç veya adım seçin
 The program name is longer than {} characters	Program adı {} karakterden uzun
 The program name {} is taken, reserved or too long: the program is called {}	{} program adı kullanılıyor, ayrılmış veya çok uzun: programın adı {}
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
@@ -2469,6 +2474,7 @@ The project has no report blocks	Projede rapor bloğu yok
 The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proje {} dosya biçiminde, OpenECraft'ın daha yeni bir sürümüyle yazılmış; bu sürüm ({}) {} dosya biçimine kadar olan dosya biçimlerini açar. Açmak için OpenECraft'ı güncelleyin.
 The project is in the older file format {}: upgrade it first	Proje eski dosya biçimi {} içinde: önce yükseltin
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Proje malzeme listesi için pozisyon numaraları tutuyor, ancak bir parçanın numarası yok ya da birden çok parçanın numarası aynı; bu yüzden parçaları pozisyonlarıyla anan bir liste belirsiz olur. Çözüm: Malzeme listesi bölmesinde numarasız parçaları numaralandırın veya oradaki numaralardan birini değiştirin.
 The project name must not contain these characters: {}	Proje adı şu karakterleri içeremez: {}
 The project name must not end in a dot or a space	Proje adı nokta veya boşlukla bitemez
 The project name must not start with a dot	Proje adı nokta ile başlayamaz

@@ -356,6 +356,7 @@ Distance of devices to the plate edge	Odstęp urządzeń od krawędzi płyty
 Distance of the border from the paper edge in mm	Odległość ramki od krawędzi papieru w mm
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Odległość linii od pierwszego punktu w mm: dodatnia nad wymiarem poziomym, na prawo od pionowego
 Distance of the points of the calculation in mm; 0: by the size of the room	Odstęp między punktami obliczeń w mm; 0: według rozmiaru pomieszczenia
+Distance of two numbers (default 1)	Odstęp dwóch numerów (domyślnie 1)
 Distribute vertically (default horizontally)	Rozmieść w pionie (domyślnie w poziomie)
 Distributes symbols, texts and graphics evenly between the first and the last one	Rozmieszcza symbole, teksty i grafikę równomiernie między pierwszym a ostatnim
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Współczynnik jednoczesności odbiorników (0: IEC 61439-1, tabela 101)
@@ -437,6 +438,7 @@ First byte of the inputs (and outputs)	Pierwszy bajt wejść (i wyjść)
 First byte of the outputs if it differs; -1 removes it	Pierwszy bajt wyjść, jeśli jest inny; -1 go usuwa
 First counter value (default 1)	Pierwsza wartość licznika (domyślnie 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Najpierw nadaj urządzeniom, których litery nie pasują do kodów literowych projektu, kod ich klasy (-K3 na -QA3, ze wszystkimi ich funkcjami)
+First number (default 1)	Pierwszy numer (domyślnie 1)
 First page number (default 1)	Pierwszy numer strony (domyślnie 1)
 First row with the column names	Pierwszy wiersz z nazwami kolumn
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Zakłada osłony z tworzywa wszystkich pól siatki pól obudowy lub każdej obudowy albo zdejmuje je wszystkie
@@ -507,6 +509,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Nadaje artykułowi projektu rozsył światła jego producenta z tekstu pliku EULUMDAT (.ldt) lub IES (.ies) albo go odbiera; obliczenia oświetlenia używają go dla każdej oprawy z tym artykułem
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Nadaje oknu w ścianie lub oknu dachowemu – albo każdemu oknu pomieszczenia – osłonę dla światła dziennego w danym momencie albo zmienia tę, którą ma: tkaninę z udziałem światła, który przepuszcza, i udziałem stanowiącym otwory, albo lamele z ich szerokością, odstępem, nachyleniem i współczynnikiem odbicia, oraz to, jak nisko jest opuszczona. Nowa osłona jest całkowicie opuszczona. Część okna, którą zakrywa osłona, przepuszcza słońce i niebo tylko tak, jak robi to osłona, i rozprasza do pomieszczenia resztę tego, co osłona przepuszcza; współczynnik światła dziennego jest obliczany bez osłon
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Nadaje numerom elementów symboli lub definicji funkcji projektu schemat numeracji projektu, element biblioteki, zamiast dostarczonego; z remove znów obowiązuje dostarczony. Nie zmienia żadnego numeru: odpowiedź podaje elementy, których numer nie pasuje do schematu
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Nadaje artykułom zestawienia materiałów numery pozycji, które pozostają, gdy artykuły są dodawane lub usuwane; raport pokazuje je jako pozycję. Bez only_missing każdy artykuł dostaje nowy numer
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Nadaje działce rok pogodowy dla światła dziennego pomieszczeń w ciągu roku (calculate_daylight_year): tekst pliku pogodowego (EPW) z promieniowaniem słońca i nieba w każdej z 8760 godzin roku albo, gdy nie ma pod ręką pliku dla danego miejsca, rok złożony z dni pogodnych, częściowo zachmurzonych i pochmurnych dla danej szerokości i długości geograficznej, który nie jest pogodą żadnego miejsca. Natężenie oświetlenia, które osiąga połowa godzin dziennych w roku, staje się wartością działki (set_daylight). Podaje światło dzienne działki z miejscem roku, jego godzinami nasłonecznienia i tym, co wysyła na płaszczyznę na gruncie
 Greatest distance of the conductor holders, mm (default 1000)	Największy odstęp uchwytów przewodu, mm (domyślnie 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Największy odstęp haków dachowych wzdłuż szyny (pole naziemne: słupów wzdłuż stołu) w mm
@@ -624,6 +627,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Numer mostka
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachowaj połączenia (domyślnie): dołączone przewody rozciągają się, przesuwane przewody pozostają na punktach połączenia i przewodach, na których się kończą; false je odłącza
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachowaj stopień ochrony: wymiennik ciepła lub chłodziarka zamiast wentylatorów z filtrem
+Keep the numbers given and number only the parts without one	Zachować nadane numery i ponumerować tylko artykuły bez numeru
 Keep the position as given instead of rounding it to the grid of the page	Zachowaj podaną pozycję zamiast zaokrąglać ją do siatki strony
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Zachowuje cały projekt jako punkt kontrolny: wyświetlany i porównywany z rewizjami, bez wydawania żadnej, blokowania stron ani zajmowania indeksu rewizji; z discard usuwa punkt kontrolny o tej nazwie. Wyświetla punkty kontrolne
 Key figures of the project and a list of its device tags	Wskaźniki projektu i lista jego oznaczeń urządzeń
@@ -1272,6 +1276,7 @@ Removes a segment with everything below it	Usuwa segment wraz z całą zawartoś
 Removes a station; its cards stay unassigned, its bus connections are removed	Usuwa stację; jej karty pozostają nieprzypisane, jej połączenia magistrali są usuwane
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Usuwa symbol urządzenia. Jeśli zawiera on dane swojej funkcji, przejmuje je kolejne umieszczenie; jedyne umieszczenie funkcji głównej nie jest usuwane (delete_device usuwa urządzenie). Usuwa też urządzenie z zabudowy szafy
 Removes a user property with all its values and placements	Usuwa właściwość użytkownika wraz ze wszystkimi wartościami i umieszczeniami
+Removes all position numbers of the bill of materials; the report counts its lines again	Usuwa wszystkie numery pozycji zestawienia materiałów; raport znów liczy swoje wiersze
 Removes the bus connection of a port	Usuwa połączenie magistrali portu
 Removes the bus system with its connections	Usuwa system magistrali wraz z jego połączeniami
 Removes the definition of a structure identifier (pages and devices keep it)	Usuwa definicję identyfikatora struktury (strony i urządzenia go zachowują)
@@ -1353,6 +1358,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	Ustawia sposób wyświetlania odsyłaczy (tylko podane ustawienia) i wyświetla ustawienia
 Sets how the terminals of a jumper are bridged	Ustawia sposób zmostkowania zacisków mostka
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Określa zakończenie końców przewodów bez wybranego zakończenia: z tulejkami lub gołe, oraz z tulejkami podwójnymi tam, gdzie dwa przewody dzielą punkt połączenia
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Ustawia lub usuwa numer pozycji artykułu w zestawieniu materiałów i wymienia artykuły z tym samym numerem. Gdy choć jeden artykuł ma numer, raport nie pokazuje pozycji artykułów bez numeru
 Sets property values of an object; an empty value removes it	Ustawia wartości właściwości obiektu; pusta wartość ją usuwa
 Sets the aspects the pages use	Ustawia aspekty używane przez strony
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Ustawia kod, który otrzymują nowe urządzenia klasy kodu literowego (np. przekaźnik KF, stycznik QA); system staje się własnym systemem projektu, zaczynając od kodów wybranego wcześniej, a szablon projektu przekazuje go dalej
@@ -1591,6 +1597,7 @@ The name of that file	Nazwa tego pliku
 The number of copies must be between 1 and 100	Liczba kopii musi wynosić od 1 do 100
 The number of cores must be from 1 to 60	Liczba żył musi wynosić od 1 do 60
 The number of the first rung of the ladder (default 1)	Numer pierwszego szczebla drabinki (domyślnie 1)
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	Nadane numery zaczynają się od nowa gdzie indziej: pomiń restart lub ponumeruj wszystkie artykuły od nowa
 The ordered standards of the project that library items are looked up in, first match down to General	Uporządkowane normy projektu, w których szuka się elementów biblioteki, od pierwszego trafienia aż do General
 The pages to move (names separated by commas)	Strony do przeniesienia (nazwy oddzielone przecinkami)
 The plinth height must not be negative	Wysokość cokołu nie może być ujemna
@@ -1601,6 +1608,7 @@ The plugin program did not answer within {} s and was stopped	Program wtyczki ni
 The plugin program failed: {}	Program wtyczki zakończył się błędem: {}
 The point is the active one of its safety channel pair	Punkt jest aktywnym punktem swojej pary kanałów bezpieczeństwa
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkty jej osi na rzucie pomieszczenia (x, z w mm), od początku do wyjścia; bez: od środka pomieszczenia do jego drzwi
+The position number; left out it is removed	Numer pozycji; pominięty zostaje usunięty
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potencjał przechodzi przez bieguny (1 do 2, 3 do 4, N do N'): przewody za nimi przejmują jego kolor i przekrój; bez podania tak, jak ma szablon funkcji
 The program as Structured Text	Program jako tekst strukturalny
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Szablon formatu programu: ustawienia, potem sekcje wierszy, takie jak [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] i [footer], z symbolami zastępczymi w nawiasach klamrowych; puste: format ISO na początek
@@ -1783,12 +1791,14 @@ What it is made of: fabric or slats	Z czego jest wykonana: fabric lub slats
 What it is: motor, valve, sensor, …	Czym jest: silnik, zawór, czujnik, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co ma robić obwód, np. rozrusznik silnika z przekaźnikiem przeciążeniowym
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	O ile godzin zegary wyprzedzają UTC; bez podania: wartość działki, w przeciwnym razie wartość długości geograficznej
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Według czego najpierw posortować artykuły: part_number (domyślnie), type_number, manufacturer lub description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	O ile godzin te zegary wyprzedzają UTC, wliczając czas letni (-12 do 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Gdzie rysowane są obrazy styków: symbol (pod symbolem, domyślnie) lub bottom (na dole strony)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Dokąd idzie jej środek na rzucie pomieszczenia, mm wzdłuż x (z z)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Dokąd idzie jej środek na rzucie pomieszczenia, mm wzdłuż z (z x)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Gdzie leży początek rysunku: x w mm strony (budynku pod poziomem)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Gdzie leży początek rysunku: y w mm strony, w dół (z budynku pod poziomem)
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Gdzie numery zaczynają się od nowa: never (domyślnie), manufacturer lub product_group; z only_missing tak, jak je nadano
 Where the observer is in the floor plan of the room, mm along x (with z)	Gdzie jest obserwator na rzucie pomieszczenia, mm wzdłuż x (z z)
 Where the observer is in the floor plan of the room, mm along z (with x)	Gdzie jest obserwator na rzucie pomieszczenia, mm wzdłuż z (z x)
 Where the point goes in the floor plan of the building, mm along x (with z)	Dokąd idzie punkt na rzucie budynku, mm wzdłuż x (z z)

@@ -1631,6 +1631,7 @@ Part note	Artikelbemærkning
 Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
+Part {} has no position number in the bill of materials	Artiklen {} har intet positionsnummer i styklisten
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
 Partition {}	Skillevæg {}
@@ -1641,6 +1642,8 @@ Passing NO contact, both directions	Impulssluttekontakt, begge retninger
 Passing NO contact, on actuation	Impulssluttekontakt, ved aktivering
 Passing NO contact, on release	Impulssluttekontakt, ved frigivelse
 Passive components	Passive komponenter
+Per manufacturer	Pr. producent
+Per product group	Pr. produktgruppe
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Tilladt (s)
 Phase (L)	Faseleder (L)
@@ -1695,8 +1698,9 @@ Pollution degree	Forureningsgrad
 Port size	Tilslutningsstørrelse
 Port {} has more than {} cables	Porten {} har mere end {} kabler
 Port {} is connected more than once	Porten {} er forbundet mere end én gang
-Pos	Pos
 Position (mm)	Position (mm)
+Position number {} of the bill of materials is given to several parts: {}	Positionsnummer {} i styklisten er tildelt flere artikler: {}
+Position numbers of the bill of materials	Positionsnumre i styklisten
 Position of the main function	Hovedfunktionens position
 Position switch NC	Positionsafbryder brydekontakt
 Position switch NC LS (JIS)	Positionsafbryder, bryde LS (JIS)
@@ -2449,6 +2453,7 @@ The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The position numbers would go beyond {}: choose a smaller start or step	Positionsnumrene ville overskride {}: vælg en mindre start eller et mindre trin
 The program name is longer than {} characters	Programnavnet er længere end {} tegn
 The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
@@ -2462,6 +2467,7 @@ The project has no report blocks	Projektet har ingen rapportblokke
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
 The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Projektet har positionsnumre til styklisten, men en artikel har intet, eller flere artikler har det samme, så en liste, der nævner artikler ved deres position, er tvetydig. Løsning: nummerer artiklerne uden nummer i ruden Stykliste, eller ret et af numrene dér.
 The project name must not contain these characters: {}	Projektnavnet må ikke indeholde disse tegn: {}
 The project name must not end in a dot or a space	Projektnavnet må ikke ende med et punktum eller et mellemrum
 The project name must not start with a dot	Projektnavnet må ikke begynde med et punktum

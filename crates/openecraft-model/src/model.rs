@@ -37,6 +37,7 @@ pub mod page_types;
 pub mod records;
 pub mod numbering_schemes;
 pub mod scripts;
+pub mod bill_numbers;
 pub mod graphics;
 pub mod potentials;
 pub mod checks;
@@ -208,6 +209,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// The parts can have position numbers of the bill of materials ([`Project::bill_numbers`], roadmap F13.13), left out
+/// where none are given, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -374,6 +377,9 @@ pub struct Project {
     /// can contain ([`config::ConfigInstance`]), with parameters or not.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub component_classes: Vec<openecraft_parts::Shared<macros::Macro>>,
+    /// The position numbers of the bill of materials (roadmap F13.13).
+    #[serde(skip_serializing_if = "bill_numbers::BillNumbers::is_empty")]
+    pub bill_numbers: bill_numbers::BillNumbers,
     /// The kinds of the records of plugins (roadmap 2.47), by their key `<plugin>.<name>`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub record_kinds: BTreeMap<String, records::RecordKind>,
@@ -496,7 +502,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -542,6 +548,7 @@ impl Project {
             comparison_schemes: comparison_schemes.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
+            bill_numbers: bill_numbers.clone(),
             record_kinds: record_kinds.clone(),
             records: records.clone(),
             layers: layers.clone(),
@@ -628,6 +635,7 @@ impl Default for Project {
             comparison_schemes: Vec::new(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
+            bill_numbers: Default::default(),
             record_kinds: Default::default(),
             records: Default::default(),
             layers: Vec::new(),

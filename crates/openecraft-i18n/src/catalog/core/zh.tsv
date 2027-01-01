@@ -1538,6 +1538,7 @@ Part differs	部件不同
 Part note	部件备注
 Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
+Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
 Partition {}	隔板 {}
@@ -1547,6 +1548,8 @@ Passing NO contact, both directions	瞬时常开触点，双向
 Passing NO contact, on actuation	瞬时常开触点，动作时
 Passing NO contact, on release	瞬时常开触点，释放时
 Passive components	无源元件
+Per manufacturer	按制造商
+Per product group	按产品组
 Performance level (PL)	性能等级 (PL)
 Permitted (s)	允许时间 (s)
 Phase (L)	相线 (L)
@@ -1601,8 +1604,9 @@ Pollution degree	污染等级
 Port size	接口尺寸
 Port {} has more than {} cables	端口 {} 有超过 {} 根电缆
 Port {} is connected more than once	端口 {} 被多次连接
-Pos	位
 Position (mm)	位置 (mm)
+Position number {} of the bill of materials is given to several parts: {}	物料清单的位置编号 {} 分配给了多个部件: {}
+Position numbers of the bill of materials	物料清单的位置编号
 Position of the main function	主功能的位置
 Position switch NC	位置开关 常闭触点
 Position switch NC LS (JIS)	位置开关，常闭 LS (JIS)
@@ -2324,6 +2328,7 @@ The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The position numbers would go beyond {}: choose a smaller start or step	位置编号将超过 {}: 请选择较小的开始值或步长
 The program name is longer than {} characters	程序名称超过 {} 个字符
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
 The project cannot send its library items to its own folder	项目不能将其库条目发送到自己的文件夹
@@ -2335,6 +2340,7 @@ The project has no report blocks	项目中没有报表块
 The project has several enclosures: name one	项目有多个机柜：请指定一个
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
 The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	项目为物料清单保存位置编号，但有部件没有编号，或多个部件的编号相同，因此按位置指明部件的清单不明确。解决: 在物料清单窗格中为没有编号的部件编号，或在那里更改其中一个编号。
 The project name must not contain these characters: {}	项目名称不得包含以下字符：{}
 The project name must not end in a dot or a space	项目名称不得以点或空格结尾
 The project name must not start with a dot	项目名称不得以点开头

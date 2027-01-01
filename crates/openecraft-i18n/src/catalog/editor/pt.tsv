@@ -349,6 +349,7 @@ Bayed	Acoplado
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Acoplado ao gabinete vizinho: sem painel lateral, um kit de acoplamento no lugar
 Bayed to the right of	Acoplado à direita de
 Becomes section {}	Torna-se a seção {}
+Begin again	Recomeçar
 Below the ceiling	Abaixo do teto
 Below the symbol	Abaixo do símbolo
 Bend radius	Raio de curvatura
@@ -1506,6 +1507,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Manter subpáginas (3.a, 3.1) com
 Keep the degree of protection	Manter o grau de proteção
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Manter a chave no armazenamento de credenciais do sistema; caso contrário, ela vale até o editor fechar
 Keep the luminaires on the ceiling	Manter as luminárias no teto
+Keep the numbers given	Manter os números atribuídos
 Keep the values	Manter os valores
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
@@ -2011,6 +2013,7 @@ Number of points	Número de pontos
 Number of recently used entries	Número de entradas usadas recentemente
 Number of rungs	Número de degraus
 Number prefix	Prefixo de número
+Number the parts	Numerar as peças
 Number wires	Numerar fios
 Number within the section if the target is in the same section	Número na seção se o destino estiver na mesma seção
 Numbering	Numeração
@@ -2339,6 +2342,8 @@ Port B	Porta B
 Portrait	Retrato
 Position X {} mm, Y {} mm	Posição X {} mm, Y {} mm
 Position in the parts list	Posição na lista de peças
+Position number	Número de posição
+Position numbers	Números de posição
 Position of the cursor	Posição do cursor
 Position of the cursor from the base point	Posição do cursor a partir do ponto base
 Position of the cursor from the base point, in steps of the grid ({} mm)	Posição do cursor a partir do ponto base, em passos da grade ({} mm)
@@ -2510,6 +2515,7 @@ Remove the folder from the database	Remover a pasta do banco de dados
 Remove the language (its translations stay in the dictionary)	Remover o idioma (suas traduções permanecem no dicionário)
 Remove the macro box (its items stay)	Remover a caixa de macro (seus itens permanecem)
 Remove the mounting plane with everything mounted on it	Remover o plano de montagem com tudo o que está montado nele
+Remove the numbers	Remover os números
 Remove the value	Remover o valor
 Remove the {} messages no longer reported	Remover as {} mensagens que não são mais relatadas
 Remove unused	Remover não usados
@@ -3377,6 +3383,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	As salas de um nível com suas luminárias e a iluminância calculada como um mapa; as luminárias no teto são movidas aqui
 The rooms of the level side by side; click the level again for all of the plant	As salas do pavimento lado a lado; clique de novo no pavimento para toda a instalação
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	As salas com a iluminância e a uniformidade exigidas e atingidas; um clique mostra a sala
+The same position number: {}	O mesmo número de posição: {}
 The second fault is checked at the line-to-earth voltage	A segunda falta é verificada com a tensão fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	O dispositivo selecionado é destacado em todas as páginas: uma bobina com todos os seus contatos, as demais funções do dispositivo
 The selected devices side by side on the selected rail, from its left end	Os dispositivos selecionados lado a lado no trilho selecionado, a partir de sua extremidade esquerda

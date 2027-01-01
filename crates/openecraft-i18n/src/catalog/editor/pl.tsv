@@ -349,6 +349,7 @@ Bayed	Szeregowana
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Szeregowana z sąsiednią obudową: bez ściany bocznej, zamiast niej łącznik szeregowania
 Bayed to the right of	Szeregowana z prawej strony
 Becomes section {}	Staje się sekcją {}
+Begin again	Zacznij od nowa
 Below the ceiling	Pod sufitem
 Below the symbol	Pod symbolem
 Bend radius	Promień gięcia
@@ -1507,6 +1508,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Zachowaj podstrony (3.a, 3.1) prz
 Keep the degree of protection	Zachowaj stopień ochrony
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Przechowuj klucz w magazynie poświadczeń systemu; w przeciwnym razie obowiązuje do zamknięcia edytora
 Keep the luminaires on the ceiling	Zachowaj oprawy na suficie
+Keep the numbers given	Zachowaj nadane numery
 Keep the values	Zachowaj wartości
 Keep this route when recalculating, as long as it is still possible	Zachowaj tę trasę przy ponownym obliczaniu, dopóki jest to możliwe
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pozostawia stronę na miejscu: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
@@ -2012,6 +2014,7 @@ Number of points	Liczba punktów
 Number of recently used entries	Liczba ostatnio używanych wpisów
 Number of rungs	Liczba szczebli
 Number prefix	Prefiks numeru
+Number the parts	Ponumeruj artykuły
 Number wires	Numeruj przewody
 Number within the section if the target is in the same section	Numer w sekcji, jeśli cel jest w tej samej sekcji
 Numbering	Numeracja
@@ -2340,6 +2343,8 @@ Port B	Port B
 Portrait	Pionowo
 Position X {} mm, Y {} mm	Pozycja X {} mm, Y {} mm
 Position in the parts list	Pozycja w wykazie części
+Position number	Numer pozycji
+Position numbers	Numery pozycji
 Position of the cursor	Położenie kursora
 Position of the cursor from the base point	Pozycja kursora od punktu bazowego
 Position of the cursor from the base point, in steps of the grid ({} mm)	Pozycja kursora od punktu bazowego, w krokach siatki ({} mm)
@@ -2511,6 +2516,7 @@ Remove the folder from the database	Usuń folder z bazy danych
 Remove the language (its translations stay in the dictionary)	Usuń język (jego tłumaczenia pozostają w słowniku)
 Remove the macro box (its items stay)	Usuń ramkę makra (jej elementy pozostają)
 Remove the mounting plane with everything mounted on it	Usuń płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
+Remove the numbers	Usuń numery
 Remove the value	Usuń wartość
 Remove the {} messages no longer reported	Usuń komunikaty, które nie są już zgłaszane ({})
 Remove unused	Usuń nieużywane
@@ -3378,6 +3384,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Pomieszczenia poziomu z ich oprawami i obliczonym natężeniem oświetlenia w postaci mapy; oprawy na suficie są tu przesuwane
 The rooms of the level side by side; click the level again for all of the plant	Pomieszczenia kondygnacji obok siebie; kliknij kondygnację ponownie, aby zobaczyć całą instalację
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Pomieszczenia z wymaganym i osiągniętym natężeniem oświetlenia i równomiernością; kliknięcie pokazuje pomieszczenie
+The same position number: {}	Ten sam numer pozycji: {}
 The second fault is checked at the line-to-earth voltage	Podwójne zwarcie jest sprawdzane przy napięciu przewód–ziemia
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Wybrane urządzenie jest wyróżnione na wszystkich stronach: cewka ze wszystkimi stykami, pozostałe funkcje urządzenia
 The selected devices side by side on the selected rail, from its left end	Zaznaczone urządzenia obok siebie na zaznaczonej szynie, od jej lewego końca

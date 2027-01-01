@@ -1,6 +1,5 @@
 use super::*;
 use crate::builtin_analysis;
-use crate::reports::bom_groups;
 use openecraft_core::cross_select;
 use openecraft_core::model::{Cable, DeviceData, ReportKind};
 use openecraft_core::parts::{Part, PartRef};

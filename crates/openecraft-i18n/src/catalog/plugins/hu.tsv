@@ -355,6 +355,7 @@ Distance of devices to the plate edge	A készülékek távolsága a lap szélét
 Distance of the border from the paper edge in mm	A keret távolsága a papír szélétől mm-ben
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	A vonal távolsága az első ponttól mm-ben: pozitív a vízszintes méretezés felett, a függőlegestől jobbra
 Distance of the points of the calculation in mm; 0: by the size of the room	A számítási pontok távolsága mm-ben; 0: a helyiség mérete szerint
+Distance of two numbers (default 1)	Két szám távolsága (alapértelmezett: 1)
 Distribute vertically (default horizontally)	Függőleges elosztás (alapértelmezés: vízszintes)
 Distributes symbols, texts and graphics evenly between the first and the last one	Egyenletesen osztja el a szimbólumokat, szövegeket és grafikákat az első és az utolsó között
 Diversity factor of the loads (0: IEC 61439-1, table 101)	A fogyasztók egyidejűségi tényezője (0: IEC 61439-1, 101. táblázat)
@@ -436,6 +437,7 @@ First byte of the inputs (and outputs)	A bemenetek (és kimenetek) első bájtja
 First byte of the outputs if it differs; -1 removes it	A kimenetek első bájtja, ha eltér; a -1 eltávolítja
 First counter value (default 1)	Első számlálóérték (alapértelmezés: 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Először adja meg azoknak az eszközöknek, amelyek betűi nem illenek a projekt betűkódjaihoz, az osztályuk kódját (-K3-ból -QA3, minden funkciójukkal)
+First number (default 1)	Első szám (alapértelmezett: 1)
 First page number (default 1)	Első oldalszám (alapértelmezés: 1)
 First row with the column names	Első sor az oszlopnevekkel
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Felhelyezi egy szekrény vagy minden szekrény mezőrácsa összes mezőjének műanyag burkolatát, vagy mindet leveszi
@@ -506,6 +508,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Egy alkatrésznek a projektben megadja a gyártója fényeloszlását egy EULUMDAT (.ldt) vagy IES (.ies) fájl szövegéből, vagy elveszi tőle; a világításszámítás ezt használja minden ilyen alkatrészű lámpatesthez
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Árnyékolót ad egy falban lévő ablaknak vagy egy tetőablaknak – vagy egy helyiség minden ablakának – a nappali fényhez egy időpontban, vagy megváltoztatja a meglévőt: szövetet a fény átengedett hányadával és a nyílások hányadával, vagy lamellákat a szélességükkel, távolságukkal, dőlésszögükkel és reflexiós tényezőjükkel, és hogy mennyire van leengedve. Az új árnyékoló teljesen lent van. Az ablaknak az a része, amelyet az árnyékolója fed, a napot és az eget csak úgy engedi át, ahogy az árnyékoló, és szétszórja a helyiségbe az árnyékoló által átengedett többit; a nappali fénytényező árnyékolók nélkül számítódik
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	A projekt szimbólumainak vagy funkciódefinícióinak elemszámaihoz a szállított helyett a projekt számozási sémáját, egy könyvtárelemet rendel; a remove megadásával ismét a szállított érvényes. Egyetlen számot sem módosít: a válasz megadja azokat az elemeket, amelyek száma nem illik a sémához
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Pozíciószámokat ad az anyagjegyzék alkatrészeinek, amelyek megmaradnak, ha alkatrészek kerülnek be vagy esnek ki; a jelentés pozícióként mutatja őket. only_missing nélkül minden alkatrész új számot kap
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Egy időjárási évet ad a teleknek a helyiségek egy évnyi nappali fényéhez (calculate_daylight_year): egy időjárási fájl (EPW) szövegét a nap és az ég sugárzásával az év 8760 órájának mindegyikében, vagy, ha nincs kéznél a helyre vonatkozó fájl, egy évet derült, részben felhős és borult napokból egy szélességen és hosszúságon, amely egyetlen hely időjárása sem. A megvilágítás, amelyet az év nappali óráinak fele elér, a telek értéke lesz (set_daylight). Megadja a telek nappali fényét az év helyével, napsütéses óráival és azzal, amit a talajon lévő síkra küld
 Greatest distance of the conductor holders, mm (default 1000)	A vezetőtartók legnagyobb távolsága, mm (alapértelmezés 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	A tetőkampók legnagyobb távolsága egy sín mentén (szabadföldi: az oszlopoké egy asztal mentén) mm-ben
@@ -622,6 +625,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Áthidalásszám
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
+Keep the numbers given and number only the parts without one	A kiadott számok megtartása, és csak a szám nélküli alkatrészek számozása
 Keep the position as given instead of rounding it to the grid of the page	A pozíció megtartása a megadott értéken az oldal rácsára kerekítés helyett
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	A teljes projektet ellenőrzőpontként őrzi meg: a revíziókkal együtt listázva és összehasonlítva, anélkül hogy kiadna egyet, oldalakat zárolna vagy revízióindexet foglalna; a discard az adott nevű ellenőrzőpontot eltávolítja. Listázza az ellenőrzőpontokat
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
@@ -1270,6 +1274,7 @@ Removes a segment with everything below it	Eltávolít egy szegmenst mindazzal e
 Removes a station; its cards stay unassigned, its bus connections are removed	Eltávolít egy állomást; a kártyái hozzárendelés nélkül maradnak, a buszkapcsolatai törlődnek
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Eltávolítja egy készülék szimbólumát. Ha az a funkciója adatait hordozza, egy további elhelyezés veszi át azokat; a főfunkció egyetlen elhelyezése nem távolítható el (a delete_device törli a készüléket). Készüléket a szekrényelrendezésből is eltávolít
 Removes a user property with all its values and placements	Eltávolít egy felhasználói tulajdonságot az összes értékével és elhelyezésével együtt
+Removes all position numbers of the bill of materials; the report counts its lines again	Eltávolítja az anyagjegyzék összes pozíciószámát; a jelentés újra a sorait számolja
 Removes the bus connection of a port	Eltávolítja egy port buszkapcsolatát
 Removes the bus system with its connections	Eltávolítja a buszrendszert a kapcsolataival együtt
 Removes the definition of a structure identifier (pages and devices keep it)	Eltávolítja egy struktúraazonosító definícióját (az oldalak és a készülékek megtartják)
@@ -1351,6 +1356,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	Beállítja a kereszthivatkozások megjelenítését (csak a megadott beállításokat), és megjeleníti a beállításokat
 Sets how the terminals of a jumper are bridged	Beállítja, hogyan legyenek áthidalva egy áthidalás sorkapcsai
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Beállítja a kiválasztott lezárás nélküli vezetékvégek kialakítását: érvéghüvellyel vagy csupaszon, és iker érvéghüvellyel, ahol két vezeték osztozik egy csatlakozási ponton
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Beállítja vagy eltávolítja egy alkatrész pozíciószámát az anyagjegyzékben, és megnevezi az azonos számú alkatrészeket. Amint egy alkatrésznek van száma, a jelentés a szám nélküliekhez nem mutat pozíciót
 Sets property values of an object; an empty value removes it	Beállítja egy objektum tulajdonságértékeit; az üres érték eltávolítja az értéket
 Sets the aspects the pages use	Beállítja az oldalak által használt aspektusokat
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Beállítja a kódot, amelyet egy betűkód-osztály új eszközei kapnak (pl. relé KF, kontaktor QA); a séma a projekt saját sémája lesz, a korábban választott kódjaiból kiindulva, és a projektsablon továbbadja
@@ -1589,6 +1595,7 @@ The name of that file	Ennek a fájlnak a neve
 The number of copies must be between 1 and 100	A másolatok száma 1 és 100 között legyen
 The number of cores must be from 1 to 60	Az erek száma 1 és 60 között legyen
 The number of the first rung of the ladder (default 1)	A létra első létrafokának száma (alapértelmezés: 1)
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	A kiadott számok máshol kezdődnek újra: hagyja el a restart paramétert, vagy számozza újra az összes alkatrészt
 The ordered standards of the project that library items are looked up in, first match down to General	A projekt rendezett szabványai, amelyekben a könyvtárelemeket keresik, az első találattól a General-ig
 The pages to move (names separated by commas)	Az áthelyezendő oldalak (nevek vesszővel elválasztva)
 The plinth height must not be negative	A lábazat magassága nem lehet negatív
@@ -1599,6 +1606,7 @@ The plugin program did not answer within {} s and was stopped	A bővítményprog
 The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
 The point is the active one of its safety channel pair	A pont a biztonsági csatornapárja aktív pontja
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Középvonalának pontjai a helyiség alaprajzán (x, z mm-ben), a kezdettől a kijáratig; megadás nélkül: a helyiség közepétől az ajtajáig
+The position number; left out it is removed	A pozíciószám; ha elmarad, a szám törlődik
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The program as Structured Text	A program strukturált szövegként
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	A programformátum sablonja: beállítások, majd sorokból álló szakaszok, például [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] és [footer], kapcsos zárójelbe tett helyőrzőkkel; üres: kezdésként az ISO formátum
@@ -1779,12 +1787,14 @@ What it is made of: fabric or slats	Miből készült: fabric vagy slats
 What it is: motor, valve, sensor, …	Mi ez: motor, szelep, érzékelő, …
 What the circuit is to do, e.g. a motor starter with overload relay	Mit kell tennie az áramkörnek, pl. motorindító túlterhelésrelével
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Mennyivel járnak az órák az UTC előtt órákban; megadás nélkül: a teleké, különben a hosszúságé
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Mi szerint rendezze előbb az alkatrészeket: part_number (alapértelmezett), type_number, manufacturer vagy description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Mennyivel járnak ezek az órák az UTC előtt órákban, a nyári időszámítást beleértve (-12–14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Hová kerülnek az érintkezőtükrök: symbol (a szimbólum alá, alapértelmezés) vagy bottom (az oldal aljára)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Hova kerül a közepe a helyiség alaprajzán, mm x mentén (z-vel)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Hova kerül a közepe a helyiség alaprajzán, mm z mentén (x-szel)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Hol van a rajz eredete: x az oldal mm-ében (az épületéében egy szint alatt)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Hol van a rajz eredete: y az oldal mm-ében, lefelé (az épület z értéke egy szint alatt)
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Hol kezdődnek újra a számok: never (alapértelmezett), manufacturer vagy product_group; only_missing esetén a kiadásuk szerint
 Where the observer is in the floor plan of the room, mm along x (with z)	Hol van a megfigyelő a helyiség alaprajzán, mm x mentén (z-vel)
 Where the observer is in the floor plan of the room, mm along z (with x)	Hol van a megfigyelő a helyiség alaprajzán, mm z mentén (x-szel)
 Where the point goes in the floor plan of the building, mm along x (with z)	Hova kerül a pont az épület alaprajzán, mm x mentén (z-vel)

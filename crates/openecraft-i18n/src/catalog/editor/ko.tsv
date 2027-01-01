@@ -340,6 +340,7 @@ Bayed	결합됨
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	인접 외함에 결합: 측면 패널 대신 결합 키트 사용
 Bayed to the right of	오른쪽에 결합 대상
 Becomes section {}	구역 {}이(가) 됩니다
+Begin again	번호 다시 시작
 Below the ceiling	천장 아래
 Below the symbol	심볼 아래
 Bend radius	굽힘 반경
@@ -1465,6 +1466,7 @@ Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이
 Keep the degree of protection	보호 등급 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
 Keep the luminaires on the ceiling	천장의 조명기구를 유지
+Keep the numbers given	지정된 번호 유지
 Keep the values	값 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
@@ -1951,6 +1953,7 @@ Number of points	포인트 수
 Number of recently used entries	최근 사용 항목 수
 Number of rungs	가로줄 수
 Number prefix	번호 접두사
+Number the parts	부품에 번호 지정
 Number wires	전선 번호 지정
 Numbering	번호 지정
 Numbers removed from {} wires	전선 {}개에서 번호 제거됨
@@ -2267,6 +2270,8 @@ Port B	포트 B
 Portrait	세로
 Position X {} mm, Y {} mm	위치 X {} mm, Y {} mm
 Position in the parts list	부품 목록 내 위치
+Position number	위치 번호
+Position numbers	위치 번호
 Position of the cursor	커서 위치
 Position of the cursor from the base point	기준점에서의 커서 위치
 Position of the cursor from the base point, in steps of the grid ({} mm)	기준점에서의 커서 위치, 그리드 단계로 ({} mm)
@@ -2430,6 +2435,7 @@ Remove the folder from the database	데이터베이스에서 폴더 제거
 Remove the language (its translations stay in the dictionary)	언어 제거(번역은 사전에 남음)
 Remove the macro box (its items stay)	매크로 박스 제거(항목은 유지됨)
 Remove the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거
+Remove the numbers	번호 제거
 Remove the value	값 제거
 Remove the {} messages no longer reported	더 이상 보고되지 않는 메시지 {}개 제거
 Remove unused	사용하지 않는 항목 제거
@@ -3266,6 +3272,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	레벨의 방과 조명기구, 계산된 조도를 지도로 표시합니다. 천장의 조명기구는 여기서 이동합니다
 The rooms of the level side by side; click the level again for all of the plant	층의 실을 나란히 표시. 층을 다시 클릭하면 설비 전체
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	요구된 조도와 균제도 및 도달한 값이 있는 방. 클릭하면 방이 표시됩니다
+The same position number: {}	같은 위치 번호: {}
 The second fault is checked at the line-to-earth voltage	이중 고장은 대지 전압으로 검사됩니다
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	선택한 장치를 모든 페이지에서 강조 표시합니다: 코일과 모든 접점, 장치의 다른 기능
 The selected devices side by side on the selected rail, from its left end	선택한 장치를 선택한 레일의 왼쪽 끝부터 나란히 배치

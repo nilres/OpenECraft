@@ -1632,6 +1632,7 @@ Part note	Observação da peça
 Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part {} contains itself: {}	A peça {} contém a si mesma: {}
+Part {} has no position number in the bill of materials	A peça {} não tem número de posição na lista de materiais
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
 Partial	Parcial
 Partition {}	Divisória {}
@@ -1642,6 +1643,8 @@ Passing NO contact, both directions	Contato de passagem NA, em ambos os sentidos
 Passing NO contact, on actuation	Contato de passagem NA, ao acionar
 Passing NO contact, on release	Contato de passagem NA, ao liberar
 Passive components	Componentes passivos
+Per manufacturer	Por fabricante
+Per product group	Por grupo de produtos
 Performance level (PL)	Nível de desempenho (PL)
 Permitted (s)	Permitido (s)
 Phase (L)	Fase (L)
@@ -1696,8 +1699,9 @@ Pollution degree	Grau de poluição
 Port size	Tamanho da conexão
 Port {} has more than {} cables	A porta {} tem mais de {} cabos
 Port {} is connected more than once	A porta {} está conectada mais de uma vez
-Pos	Pos.
 Position (mm)	Posição (mm)
+Position number {} of the bill of materials is given to several parts: {}	O número de posição {} da lista de materiais está atribuído a várias peças: {}
+Position numbers of the bill of materials	Números de posição da lista de materiais
 Position of the main function	Posição da função principal
 Position switch NC	Chave de posição NF
 Position switch NC LS (JIS)	Chave de posição NF LS (JIS)
@@ -2453,6 +2457,7 @@ The plot boundary encloses no area	O limite do terreno não delimita nenhuma ár
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The position numbers would go beyond {}: choose a smaller start or step	Os números de posição passariam de {}: escolha um início ou um passo menor
 The program name is longer than {} characters	O nome do programa tem mais de {} caracteres
 The program name {} is taken, reserved or too long: the program is called {}	O nome de programa {} está ocupado, reservado ou é longo demais: o programa chama-se {}
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
@@ -2466,6 +2471,7 @@ The project has no report blocks	O projeto não tem blocos de relatório
 The project has several enclosures: name one	O projeto tem vários gabinetes: indique um
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	O projeto está no formato de arquivo {}, gravado por uma versão mais recente do OpenECraft; esta versão ({}) abre formatos de arquivo até {}. Atualize o OpenECraft para abri-lo.
 The project is in the older file format {}: upgrade it first	O projeto está no formato de arquivo antigo {}: converta-o primeiro
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	O projeto mantém números de posição para a lista de materiais, mas uma peça não tem nenhum ou várias peças têm o mesmo, de modo que uma lista que nomeia as peças pela posição é ambígua. Correção: numere as peças sem número no painel Lista de materiais, ou altere lá um dos números.
 The project name must not contain these characters: {}	O nome do projeto não pode conter estes caracteres: {}
 The project name must not end in a dot or a space	O nome do projeto não pode terminar em ponto nem em espaço
 The project name must not start with a dot	O nome do projeto não pode começar com um ponto

@@ -382,6 +382,16 @@ genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die s
 Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
 `list_bill_of_materials`.
 
+*Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
+hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
+Hersteller oder Produktgruppe neu beginnt. Solange es Nummern gibt, ist *Vergebene Nummern
+behalten* angehakt, und nur die Artikel ohne Nummer bekommen die nächste; die Nummer eines nicht
+mehr verwendeten Artikels wird nicht noch einmal vergeben. Eine einzelne Nummer wird unter der
+Tabelle bei ihrem Artikel eingegeben; hat sie schon ein anderer Artikel, steht das dort. Der
+Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Position, und die
+Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
 ## Import und Export
 
 - **CSV** (durch `;` getrennt, Kopfzeilennamen) und **JSON**, Import und Export.

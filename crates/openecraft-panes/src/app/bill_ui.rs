@@ -1,10 +1,11 @@
 //! Bill of materials pane (F13.13): every part of the project with its quantity, grouped, with the devices
-//! that need it; quantities are changed and parts replaced from here.
+//! that need it; quantities and position numbers are changed and parts replaced from here.
 
 use super::remote_ui::kept;
 use crate::jobs::Job;
 use crate::session::Session;
 use egui::RichText;
+use openecraft_analysis::bill::numbers::{restart_key, restart_title, Numbering, SortBy, MAX_NUMBER, MAX_STEP, RESTARTS};
 use openecraft_analysis::bill::{amount, groups, GroupBy, Line, Use};
 use openecraft_api::Plugins;
 use openecraft_core::analysis::Analysis;
@@ -14,7 +15,7 @@ use openecraft_i18n::{lang, tr, tr_fmt, with_lang, Lang};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Sort, Table};
-use serde_json::json;
+use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -50,6 +51,11 @@ struct Bill {
     rows: Vec<Row>,
     /// What `rows` are grouped by, until those of `by` are made.
     grouped: GroupBy,
+    /// Whether a row has a position number.
+    numbered: bool,
+    /// How the menu *Position numbers* gives them, and whether it gives those anew that are there.
+    numbering: Numbering,
+    anew: bool,
     of: Option<Of>,
     job: Option<(Of, Job<Vec<Row>>)>,
     failed: Option<String>,
@@ -67,6 +73,7 @@ struct Row {
     /// The place of its group.
     at: usize,
     group: String,
+    position: String,
     quantity: String,
     devices: String,
     line: Line,
@@ -75,6 +82,7 @@ struct Row {
 #[derive(Clone, Copy, PartialEq)]
 enum Col {
     Group,
+    Position,
     Quantity,
     Unit,
     Part,
@@ -85,15 +93,17 @@ enum Col {
 }
 
 impl Col {
-    /// The columns while the lines are grouped by `by`.
-    fn of(by: GroupBy) -> Vec<Col> {
-        let all = [Col::Group, Col::Quantity, Col::Unit, Col::Part, Col::Type, Col::Manufacturer, Col::Description, Col::Devices];
-        all.into_iter().filter(|c| !(*c == Col::Group && by == GroupBy::None || *c == Col::Manufacturer && by == GroupBy::Manufacturer)).collect()
+    /// The columns while the lines are grouped by `by`; that of the positions once there are numbers.
+    fn of(by: GroupBy, numbered: bool) -> Vec<Col> {
+        let all = [Col::Group, Col::Position, Col::Quantity, Col::Unit, Col::Part, Col::Type, Col::Manufacturer, Col::Description, Col::Devices];
+        let left_out = |c: &Col| *c == Col::Group && by == GroupBy::None || *c == Col::Position && !numbered || *c == Col::Manufacturer && by == GroupBy::Manufacturer;
+        all.into_iter().filter(|c| !left_out(c)).collect()
     }
 
     fn column(self, by: GroupBy) -> Column {
         match self {
             Col::Group => Column::new("group", by.title()),
+            Col::Position => Column::new("position", tr("Pos")).min(40.0),
             Col::Quantity => Column::new("quantity", tr("Quantity")).min(60.0),
             Col::Unit => Column::new("unit", tr("Unit")).min(40.0),
             Col::Part => Column::new("part", tr("Part number")).min(110.0),
@@ -109,6 +119,7 @@ impl Row {
     fn text(&self, col: Col) -> &str {
         match col {
             Col::Group => &self.group,
+            Col::Position => &self.position,
             Col::Quantity => &self.quantity,
             Col::Unit => &self.line.unit,
             Col::Part => &self.line.part,
@@ -137,6 +148,7 @@ fn rows(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Row> {
         out.extend(g.lines.into_iter().map(|line| Row {
             at,
             group: group.clone(),
+            position: line.position.map(|n| n.to_string()).unwrap_or_default(),
             quantity: line.quantity_text(),
             devices: listed(line.uses.iter().map(|u| u.tag.as_str()).chain(line.others.iter().map(String::as_str))),
             line,
@@ -154,7 +166,10 @@ impl Bill {
         if let Some((of, made)) = done {
             (self.job, self.of) = (None, Some(of));
             match made {
-                Ok(rows) => (self.rows, self.grouped, self.failed) = (rows, of.2, None),
+                Ok(rows) => {
+                    self.numbered = rows.iter().any(|r| r.line.position.is_some());
+                    (self.rows, self.grouped, self.failed) = (rows, of.2, None);
+                }
                 Err(e) => self.failed = Some(e),
             }
         }
@@ -181,7 +196,7 @@ impl Bill {
         let rows = &self.rows;
         let mut order: Vec<usize> = (0..rows.len()).filter(|&i| rows[i].line.matches(&self.filter)).collect();
         if let Some((sort, col)) = sort.and_then(|s| Some((s, *cols.get(s.column)?))) {
-            // A stable sort: lines with the same value stay in the order of their part numbers.
+            // A stable sort: lines with the same value stay in the order of the bill.
             order.sort_by(|&a, &b| match col {
                 Col::Group if sort.descending => rows[b].at.cmp(&rows[a].at),
                 Col::Group => rows[a].at.cmp(&rows[b].at),
@@ -214,6 +229,8 @@ struct Can<'a> {
     /// Why no quantity may be changed, no part replaced.
     quantity: Option<String>,
     replace: Option<String>,
+    /// The same of the position numbers.
+    number: Option<String>,
     sections: &'a [Arc<ReadOnly>],
 }
 
@@ -224,7 +241,7 @@ impl<'a> Can<'a> {
             None => Some(tr("The plugin Devices is switched off").to_string()),
             Some(c) => plugins.missing_right(c).map(openecraft_core::collab::needs),
         };
-        Can { quantity: why("set_device_part_quantity"), replace: why("replace_device_part"), sections }
+        Can { quantity: why("set_device_part_quantity"), replace: why("replace_device_part"), number: why("set_bill_position"), sections }
     }
 
     fn device(&self, tag: &str) -> Option<&str> {
@@ -240,16 +257,27 @@ pub fn set_quantity(session: &mut Session, plugins: &Plugins, tag: &str, id: u64
     super::plugins_ui::run_named(session, plugins, "set_device_part_quantity", json!({ "tag": tag, "index": index, "count": count })).map(|_| ())
 }
 
+/// What a field of the devices below the table changed.
+enum Change {
+    /// Device, id of the part reference and its quantity.
+    Quantity(String, u64, u32),
+    /// Part and its position number.
+    Position(String, Option<u32>),
+}
+
 /// Draws the bill of the project in the window `project`. `sections`: the working sections that keep devices.
 pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, project: u32, view_only: bool, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> BillOut {
     let st = st.projects.entry(project).or_default();
     let mut out = BillOut::default();
     let current = st.refresh(ui.ctx(), session);
-    let cols = Col::of(st.grouped);
+    let cols = Col::of(st.grouped, st.numbered);
     let columns: Vec<Column> = cols.iter().map(|c| c.column(st.grouped)).collect();
-    let key = ("bill", GroupBy::ALL.iter().position(|b| *b == st.grouped));
+    let key = ("bill", GroupBy::ALL.iter().position(|b| *b == st.grouped), st.numbered);
     st.sort_rows(&cols, Table::new(ui, key, &columns).sort());
-    toolbar(ui, st, current);
+    let can = Can::new(plugins, view_only, sections);
+    if let Some((command, args)) = toolbar(ui, st, current, &can) {
+        out.error = super::plugins_ui::run_named(session, plugins, command, args).err();
+    }
     if let Some(e) = &st.failed {
         ui.colored_label(ui.visuals().error_fg_color, e);
     }
@@ -259,12 +287,11 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
         }
         return out;
     }
-    let can = Can::new(plugins, view_only, sections);
     let selected = st.selected();
     let mut done = None;
     if let Some(i) = selected {
-        let (row, dragged) = (&st.rows[i], &mut st.dragged);
-        egui::Panel::bottom("bill_devices").resizable(true).default_size(220.0).min_size(90.0).show(ui, |ui| done = details(ui, row, dragged, &can, &mut out));
+        let (row, numbered, dragged) = (&st.rows[i], st.numbered, &mut st.dragged);
+        egui::Panel::bottom("bill_devices").resizable(true).default_size(220.0).min_size(90.0).show(ui, |ui| done = details(ui, row, numbered, dragged, &can, &mut out));
     }
     // Let go where the field was not drawn: not taken over later.
     if ui.ctx().dragged_id().is_none() {
@@ -274,17 +301,23 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
     if let Some(i) = lines(ui, st, table, &cols, selected, &can, &mut out) {
         st.selected = Some((st.rows[i].group.clone(), st.rows[i].line.part.clone()));
     }
-    if let Some((tag, id, count)) = done {
-        match set_quantity(session, plugins, &tag, id, count) {
-            // The field shows it until the new rows are there.
-            Ok(()) => st.rows.iter_mut().flat_map(|r| &mut r.line.uses).filter(|u| u.id == id && u.tag == tag).for_each(|u| u.count = count),
-            Err(e) => out.error = Some(e),
-        }
-    }
+    // The field shows what was set until the new rows are there.
+    let set = match done {
+        Some(Change::Quantity(tag, id, count)) => set_quantity(session, plugins, &tag, id, count).map(|()| {
+            st.rows.iter_mut().flat_map(|r| &mut r.line.uses).filter(|u| u.id == id && u.tag == tag).for_each(|u| u.count = count);
+        }),
+        Some(Change::Position(part, number)) => super::plugins_ui::run_named(session, plugins, "set_bill_position", json!({ "part": part, "number": number })).map(|_| {
+            st.rows.iter_mut().filter(|r| r.line.part == part).for_each(|r| r.line.position = number);
+        }),
+        None => Ok(()),
+    };
+    out.error = set.err().or(out.error);
     out
 }
 
-fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool) {
+/// The grouping, the filter and the menu of the position numbers; the command it asks for with its arguments.
+fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>) -> Option<(&'static str, Value)> {
+    let mut asked = None;
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Group by"));
@@ -294,12 +327,61 @@ fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool) {
                 }
             });
             ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(160.0));
+            let button = egui::Button::new(tr("Position numbers"));
+            let r = ui.add_enabled(can.number.is_none() && !st.rows.is_empty(), button).on_disabled_hover_text(can.number.as_deref().unwrap_or(tr("Nothing to show.")));
+            egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| asked = numbering_menu(ui, st));
             ui.weak(tr_fmt!("{} of {} rows", st.order.len(), st.rows.len()));
             if !current {
                 ui.spinner();
             }
         });
     });
+    asked
+}
+
+/// The menu that gives the parts position numbers or takes them away.
+fn numbering_menu(ui: &mut egui::Ui, st: &mut Bill) -> Option<(&'static str, Value)> {
+    let mut asked = None;
+    if st.numbered {
+        let mut keep = !st.anew;
+        if ui.checkbox(&mut keep, tr("Keep the numbers given")).changed() {
+            st.anew = !keep;
+        }
+    }
+    let only_missing = st.numbered && !st.anew;
+    let how = &mut st.numbering;
+    egui::Grid::new("bill_numbering").num_columns(2).show(ui, |ui| {
+        ui.label(tr("Start"));
+        ui.add(egui::DragValue::new(&mut how.start).range(1..=MAX_NUMBER).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Step"));
+        ui.add(egui::DragValue::new(&mut how.step).range(1..=MAX_STEP).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Sort by"));
+        ui.vertical(|ui| SortBy::ALL.into_iter().for_each(|s| _ = ui.radio_value(&mut how.sort, s, s.title())));
+        ui.end_row();
+        // The numbers that stay begin again where they did.
+        if !only_missing {
+            ui.label(tr("Begin again"));
+            ui.vertical(|ui| RESTARTS.into_iter().for_each(|r| _ = ui.radio_value(&mut how.restart, r, restart_title(r))));
+            ui.end_row();
+        }
+    });
+    if ui.button(tr("Number the parts")).clicked() {
+        let mut args = json!({ "start": how.start, "step": how.step, "sort_by": how.sort.key(), "only_missing": only_missing });
+        if !only_missing {
+            args["restart"] = restart_key(how.restart).into();
+        }
+        asked = Some(("number_bill_of_materials", args));
+    }
+    if st.numbered && ui.button(tr("Remove the numbers")).clicked() {
+        asked = Some(("remove_bill_positions", json!({})));
+    }
+    if asked.is_some() {
+        st.anew = false;
+        ui.close();
+    }
+    asked
 }
 
 /// The table of the lines; the one that was clicked.
@@ -328,7 +410,7 @@ fn lines(ui: &mut egui::Ui, st: &Bill, mut table: Table<'_>, cols: &[Col], selec
                     }
                     return;
                 }
-                let shown = if r.line.alike.is_empty() { RichText::new(text) } else { RichText::new(text).color(ui.visuals().warn_fg_color) };
+                let shown = if r.line.alike.is_empty() && r.line.same_position.is_empty() { RichText::new(text) } else { RichText::new(text).color(ui.visuals().warn_fg_color) };
                 if part_cell(ui.selectable_label(selected == Some(i), shown), &r.line, can, out) {
                     clicked = Some(i);
                 }
@@ -348,6 +430,9 @@ fn part_cell(r: egui::Response, line: &Line, can: &Can<'_>, out: &mut BillOut) -
     if !line.alike.is_empty() {
         r = r.on_hover_text(tr_fmt!("Also written: {}", line.alike.join(", ")));
     }
+    if !line.same_position.is_empty() {
+        r = r.on_hover_text(tr_fmt!("The same position number: {}", line.same_position.join(", ")));
+    }
     // With several devices it would not be clear which one is meant.
     if let Some(first) = line.uses.first().filter(|f| line.uses.iter().all(|u| u.tag == f.tag)) {
         if r.chosen(tr("Show")) {
@@ -360,9 +445,10 @@ fn part_cell(r: egui::Response, line: &Line, can: &Can<'_>, out: &mut BillOut) -
     r.clicked()
 }
 
-/// The devices of a line and what else needs its part; the quantity that was changed.
-fn details(ui: &mut egui::Ui, row: &Row, dragged: &mut Option<(String, u64, u32)>, can: &Can<'_>, out: &mut BillOut) -> Option<(String, u64, u32)> {
+/// The devices of a line, what else needs its part and its position number; what was changed.
+fn details(ui: &mut egui::Ui, row: &Row, numbered: bool, dragged: &mut Option<(String, u64, u32)>, can: &Can<'_>, out: &mut BillOut) -> Option<Change> {
     let l = &row.line;
+    let mut done = None;
     let space = ui.available_height();
     egui::ScrollArea::vertical().id_salt("bill_about").max_height(space * 0.5).auto_shrink([false, true]).show(ui, |ui| {
         let about = [&l.part, &l.type_number, &l.manufacturer, &l.description].into_iter().filter(|t| !t.is_empty()).cloned().collect::<Vec<_>>().join(" · ");
@@ -374,6 +460,13 @@ fn details(ui: &mut egui::Ui, row: &Row, dragged: &mut Option<(String, u64, u32)
             let text = RichText::new(tr_fmt!("Also written: {}", l.alike.join(", "))).color(ui.visuals().warn_fg_color);
             ui.add(egui::Label::new(text).wrap());
         }
+        if numbered {
+            ui.horizontal(|ui| done = position(ui, l, can));
+        }
+        if !l.same_position.is_empty() {
+            let text = RichText::new(tr_fmt!("The same position number: {}", l.same_position.join(", "))).color(ui.visuals().warn_fg_color);
+            ui.add(egui::Label::new(text).wrap());
+        }
         if !l.others.is_empty() {
             ui.add(egui::Label::new(tr_fmt!("Also for: {}", listed(l.others.iter().map(String::as_str)))).wrap());
         }
@@ -383,7 +476,7 @@ fn details(ui: &mut egui::Ui, row: &Row, dragged: &mut Option<(String, u64, u32)
         }
     });
     if l.uses.is_empty() {
-        return None;
+        return done;
     }
     let columns = [
         Column::new("device", tr("Device")),
@@ -392,7 +485,6 @@ fn details(ui: &mut egui::Ui, row: &Row, dragged: &mut Option<(String, u64, u32)
         Column::new("replace", "").fixed(32.0),
     ];
     let table = Table::new(ui, "bill_uses", &columns);
-    let mut done = None;
     let mut order: Vec<usize> = (0..l.uses.len()).collect();
     match table.sort() {
         Some(s) if s.column == 0 => order.sort_by(|&a, &b| s.compare(&l.uses[a].tag, &l.uses[b].tag)),
@@ -411,7 +503,7 @@ fn details(ui: &mut egui::Ui, row: &Row, dragged: &mut Option<(String, u64, u32)
                 out.show = Some(u.tag.clone());
             }
         });
-        row.col(|ui| _ = ui.push_id((&u.tag, u.id), |ui| done = done.take().or(quantity(ui, u, dragged, can))));
+        row.col(|ui| _ = ui.push_id((&u.tag, u.id), |ui| done = done.take().or(quantity(ui, u, dragged, can).map(|(tag, id, count)| Change::Quantity(tag, id, count)))));
         row.col(|ui| {
             let r = ui.label(amount(u.quantity));
             if u.index > 0 && (u.quantity - u.count as f32).abs() > 1e-3 {
@@ -430,6 +522,24 @@ fn details(ui: &mut egui::Ui, row: &Row, dragged: &mut Option<(String, u64, u32)
         menu.end_at(row_ui, &[row.response().rect]);
     });
     done
+}
+
+/// The position number of a part to change, empty when it has none; what was set, once the field is left.
+fn position(ui: &mut egui::Ui, l: &Line, can: &Can<'_>) -> Option<Change> {
+    ui.label(tr("Position number"));
+    let given = l.position.unwrap_or_default();
+    let mut n = given;
+    let field = egui::DragValue::new(&mut n)
+        .range(0..=MAX_NUMBER)
+        .clamp_existing_to_range(false)
+        .update_while_editing(false)
+        // Typed only: one dragged past other numbers would take them on the way.
+        .speed(0.0)
+        .custom_formatter(|n, _| if n == 0.0 { "–".into() } else { format!("{n:.0}") })
+        .custom_parser(|text| if matches!(text.trim(), "" | "–" | "-") { Some(0.0) } else { text.trim().parse::<f64>().ok().filter(|n| *n >= 1.0) });
+    let why = can.number.as_deref().unwrap_or_default();
+    ui.push_id(&l.part, |ui| ui.add_enabled(why.is_empty(), field).on_disabled_hover_text(why));
+    (n != given).then(|| Change::Position(l.part.clone(), Some(n).filter(|n| *n > 0)))
 }
 
 /// The quantity of a part reference to change; what was set, once the field is left or let go.

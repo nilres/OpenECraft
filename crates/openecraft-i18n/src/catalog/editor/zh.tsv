@@ -338,6 +338,7 @@ Bayed	并柜
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	与相邻机柜并柜：无侧板，改用并柜连接件
 Bayed to the right of	并柜于其右侧
 Becomes section {}	成为分节 {}
+Begin again	重新开始
 Below the ceiling	天花板下方
 Below the symbol	符号下方
 Bend radius	弯曲半径
@@ -1464,6 +1465,7 @@ Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
+Keep the numbers given	保留已分配的编号
 Keep the values	保留数值
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
@@ -1949,6 +1951,7 @@ Number of points	点数
 Number of recently used entries	最近使用条目的数量
 Number of rungs	梯级数
 Number prefix	编号前缀
+Number the parts	为部件编号
 Number wires	为导线编号
 Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
@@ -2265,6 +2268,8 @@ Port B	端口 B
 Portrait	纵向
 Position X {} mm, Y {} mm	位置 X {} mm，Y {} mm
 Position in the parts list	在部件清单中的位置
+Position number	位置编号
+Position numbers	位置编号
 Position of the cursor	光标位置
 Position of the cursor from the base point	光标相对基点的位置
 Position of the cursor from the base point, in steps of the grid ({} mm)	光标相对基点的位置，以栅格步数计 ({} mm)
@@ -2428,6 +2433,7 @@ Remove the folder from the database	从数据库中删除该文件夹
 Remove the language (its translations stay in the dictionary)	移除该语言（其翻译保留在词典中）
 Remove the macro box (its items stay)	删除宏边框（其元素保留）
 Remove the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
+Remove the numbers	删除编号
 Remove the value	删除值
 Remove the {} messages no longer reported	删除 {} 条不再报告的消息
 Remove unused	移除未使用的
@@ -3263,6 +3269,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	楼层的房间及其灯具，以及作为分布图的计算照度；天花板上的灯具在此移动
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	达到和未达到所要求照度和均匀度的房间；点击会显示该房间
+The same position number: {}	相同的位置编号: {}
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置

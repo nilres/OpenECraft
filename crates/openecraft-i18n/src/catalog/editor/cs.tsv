@@ -349,6 +349,7 @@ Bayed	Spojeno do řady
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Spojeno do řady se sousední skříní: bez boční stěny, místo ní spojovací sada
 Bayed to the right of	Připojeno do řady vpravo od
 Becomes section {}	Stane se oddílem {}
+Begin again	Začít znovu
 Below the ceiling	Pod stropem
 Below the symbol	Pod symbolem
 Bend radius	Poloměr ohybu
@@ -1506,6 +1507,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Ponechat podstránky (3.a, 3.1) u
 Keep the degree of protection	Zachovat stupeň krytí
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Uchovat klíč ve správci pověření systému; jinak platí do zavření editoru
 Keep the luminaires on the ceiling	Ponechat svítidla na stropě
+Keep the numbers given	Zachovat přidělená čísla
 Keep the values	Ponechat hodnoty
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
@@ -2011,6 +2013,7 @@ Number of points	Počet bodů
 Number of recently used entries	Počet naposledy použitých položek
 Number of rungs	Počet příček
 Number prefix	Předpona čísla
+Number the parts	Očíslovat artikly
 Number wires	Očíslovat vodiče
 Number within the section if the target is in the same section	Číslo v oddílu, pokud je cíl ve stejném oddílu
 Numbering	Číslování
@@ -2339,6 +2342,8 @@ Port B	Port B
 Portrait	Na výšku
 Position X {} mm, Y {} mm	Poloha X {} mm, Y {} mm
 Position in the parts list	Pozice v seznamu dílů
+Position number	Číslo pozice
+Position numbers	Čísla pozic
 Position of the cursor	Poloha kurzoru
 Position of the cursor from the base point	Poloha kurzoru od základního bodu
 Position of the cursor from the base point, in steps of the grid ({} mm)	Poloha kurzoru od základního bodu, v krocích mřížky ({} mm)
@@ -2510,6 +2515,7 @@ Remove the folder from the database	Odebrat složku z databáze
 Remove the language (its translations stay in the dictionary)	Odebrat jazyk (jeho překlady zůstanou ve slovníku)
 Remove the macro box (its items stay)	Odebrat rámeček makra (jeho prvky zůstanou)
 Remove the mounting plane with everything mounted on it	Odebrat montážní rovinu se vším, co je na ní namontováno
+Remove the numbers	Odebrat čísla
 Remove the value	Odebrat hodnotu
 Remove the {} messages no longer reported	Odebrat {} hlášení, která se již nehlásí
 Remove unused	Odebrat nepoužívané
@@ -3377,6 +3383,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Místnosti podlaží s jejich svítidly a vypočtená osvětlenost jako mapa; svítidla na stropě se přesouvají zde
 The rooms of the level side by side; click the level again for all of the plant	Místnosti podlaží vedle sebe; dalším kliknutím na podlaží celé zařízení
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Místnosti s požadovanou a dosaženou osvětleností a rovnoměrností; kliknutí zobrazí místnost
+The same position number: {}	Stejné číslo pozice: {}
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce

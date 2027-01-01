@@ -351,6 +351,7 @@ Distance of devices to the plate edge	장치와 플레이트 가장자리 간 �
 Distance of the border from the paper edge in mm	용지 가장자리에서 테두리까지의 거리(mm)
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	첫 번째 점에서 선까지의 거리(mm): 양수이면 수평 치수의 위, 수직 치수의 오른쪽
 Distance of the points of the calculation in mm; 0: by the size of the room	계산 점의 간격(mm); 0: 방의 크기에 따름
+Distance of two numbers (default 1)	두 번호의 간격(기본값 1)
 Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
 Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0: IEC 61439-1, 표 101)
@@ -432,6 +433,7 @@ First byte of the inputs (and outputs)	입력(및 출력)의 첫 번째 바이�
 First byte of the outputs if it differs; -1 removes it	출력의 첫 번째 바이트(다른 경우). -1이면 제거
 First counter value (default 1)	첫 카운터 값(기본값 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	먼저 문자가 프로젝트의 문자 코드에 맞지 않는 장치에 해당 클래스의 코드를 부여합니다(-K3에서 -QA3로, 모든 기능과 함께)
+First number (default 1)	첫 번호(기본값 1)
 First page number (default 1)	첫 페이지 번호(기본값 1)
 First row with the column names	열 이름이 있는 첫 행
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	외함 또는 모든 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버를 장착하거나 모두 분리합니다
@@ -501,6 +503,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	프로젝트의 부품에 EULUMDAT(.ldt) 또는 IES(.ies) 파일 텍스트의 제조사 배광을 지정하거나 제거합니다. 조명 계산은 이 부품을 사용하는 모든 조명기구에 이를 사용합니다
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	벽 또는 지붕의 창문, 또는 방의 모든 창문에 특정 시점의 주광을 위한 블라인드를 지정하거나 기존 블라인드를 변경합니다: 빛의 투과 비율과 개구부 비율을 가진 직물, 또는 너비, 간격, 기울기, 반사율을 가진 슬랫, 그리고 내려간 정도. 새 블라인드는 끝까지 내려갑니다. 블라인드가 덮는 창문 부분은 블라인드를 통해서만 햇빛과 하늘빛을 통과시키며, 블라인드를 통과한 나머지는 방 안으로 산란시킵니다. 주광률은 블라인드 없이 계산됩니다
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	프로젝트의 심볼 또는 기능 정의의 항목 번호에 제공된 것 대신 프로젝트의 번호 체계(라이브러리 항목)를 지정합니다. remove를 사용하면 제공된 번호 체계가 다시 적용됩니다. 번호는 변경하지 않습니다: 번호가 체계에 맞지 않는 항목을 반환합니다
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	자재 명세서의 부품에 부품이 추가되거나 제거되어도 유지되는 위치 번호를 지정합니다. 보고서는 이를 위치로 표시합니다. only_missing이 없으면 모든 부품의 번호를 새로 지정합니다
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	방의 연간 주광을 위해 부지에 한 해의 기상을 지정합니다(calculate_daylight_year): 한 해 8760시간 각각의 태양과 하늘의 복사량을 담은 기상 파일(EPW)의 텍스트, 또는 그 장소의 파일이 없을 때 위도와 경도에서 맑은 날, 부분적으로 흐린 날, 흐린 날로 구성한 한 해이며 어느 장소의 실제 기상도 아닙니다. 한 해 주광 시간의 절반이 도달하는 조도가 부지의 조도(set_daylight)가 됩니다. 연중 위치, 일조 시간, 지상 평면이 받는 양을 포함한 부지의 주광을 제공합니다
 Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 최대 간격, mm (기본값 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	레일을 따라 지붕 후크의 최대 간격 (지상형: 가대를 따라 말뚝의 최대 간격) (mm)
@@ -616,6 +619,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	점퍼 번호
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	연결 유지(기본값): 연결된 전선은 늘어나고, 이동한 전선은 끝이 있는 연결 지점과 전선에 남습니다. false이면 연결을 해제합니다
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	보호 등급 유지: 필터 팬 대신 열교환기 또는 냉각 장치
+Keep the numbers given and number only the parts without one	지정된 번호를 유지하고 번호가 없는 부품에만 번호를 지정
 Keep the position as given instead of rounding it to the grid of the page	위치를 페이지의 그리드로 반올림하지 않고 지정한 대로 유지
 Key figures of the project and a list of its device tags	프로젝트의 주요 지표 및 장치 태그 목록
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	프로젝트의 주요 지표: 페이지, 심볼, 전선, 장치, 부품, 케이블 및 검사 결과
@@ -1252,6 +1256,7 @@ Removes a segment with everything below it	세그먼트와 그 아래의 모든 
 Removes a station; its cards stay unassigned, its bus connections are removed	스테이션을 제거합니다. 해당 카드는 지정되지 않은 상태로 남고 버스 연결은 제거됩니다
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	장치의 심볼을 제거합니다. 심볼이 기능의 데이터를 가지고 있으면 추가 배치가 데이터를 넘겨받습니다. 주 기능의 유일한 배치는 제거되지 않습니다(delete_device는 장치를 삭제합니다). 패널 레이아웃에서 장치를 제거할 수도 있습니다
 Removes a user property with all its values and placements	사용자 속성을 모든 값 및 배치와 함께 제거합니다
+Removes all position numbers of the bill of materials; the report counts its lines again	자재 명세서의 모든 위치 번호를 제거합니다. 보고서는 다시 줄을 셉니다
 Removes the bus connection of a port	포트의 버스 연결을 제거합니다
 Removes the bus system with its connections	버스 시스템을 해당 연결과 함께 제거합니다
 Removes the definition of a structure identifier (pages and devices keep it)	구조 식별자의 정의를 제거합니다(페이지와 장치는 식별자를 유지함)
@@ -1332,6 +1337,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	상호 참조 표시 방식을 설정하고(지정한 설정만) 설정을 표시합니다
 Sets how the terminals of a jumper are bridged	점퍼의 단자를 연결하는 방식을 설정합니다
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	마감을 선택하지 않은 전선 끝의 처리를 설정합니다: 페룰 또는 피복만 벗김, 두 전선이 연결 지점을 공유하는 곳에는 이중 페룰
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	자재 명세서에서 부품의 위치 번호를 설정하거나 제거하고 같은 번호를 가진 부품을 알려 줍니다. 한 부품이라도 번호가 있으면 보고서는 번호가 없는 부품의 위치를 표시하지 않습니다
 Sets property values of an object; an empty value removes it	개체의 속성 값을 설정합니다. 값이 비어 있으면 제거됩니다
 Sets the aspects the pages use	페이지에 사용할 측면을 설정합니다
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	문자 코드 클래스의 새 장치가 받는 코드를 설정합니다(예: 릴레이 KF, 접촉기 QA). 스키마는 이전에 선택한 스키마의 코드에서 시작하는 프로젝트 고유의 스키마가 되며, 프로젝트 템플릿이 이를 전달합니다
@@ -1567,6 +1573,7 @@ The name of that file	해당 파일의 이름
 The number of copies must be between 1 and 100	복사본 수는 1에서 100 사이여야 합니다
 The number of cores must be from 1 to 60	심선 수는 1에서 60 사이여야 합니다
 The number of the first rung of the ladder (default 1)	래더의 첫 번째 가로줄 번호(기본값 1)
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	지정된 번호는 다른 단위에서 다시 시작합니다. restart를 생략하거나 모든 부품의 번호를 새로 지정하세요
 The ordered standards of the project that library items are looked up in, first match down to General	라이브러리 항목을 찾는 프로젝트의 순서 있는 표준. 첫 일치부터 General까지
 The pages to move (names separated by commas)	이동할 페이지(이름을 쉼표로 구분)
 The plinth height must not be negative	받침대 높이는 음수일 수 없습니다
@@ -1576,6 +1583,7 @@ The plot has no year of weather (set_weather)	부지에 연간 기상(set_weathe
 The plugin program did not answer within {} s and was stopped	플러그인 프로그램이 {}초 안에 응답하지 않아 중지되었습니다
 The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	방 평면도에서 중심선의 점(x, z, mm), 시작점부터 출구까지; 없으면: 방 중앙에서 도어까지
+The position number; left out it is removed	위치 번호. 생략하면 제거됩니다
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	전위가 극을 통과합니다(1에서 2, 3에서 4, N에서 N'): 그 뒤의 전선은 색상과 단면적을 이어받습니다. 지정하지 않으면 기능 템플릿을 따릅니다
 The program as Structured Text	구조화 텍스트로 작성한 프로그램
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	프로그램 형식의 템플릿: 설정 다음에 [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch], [footer]와 같은 행 구역이 오며 자리 표시자는 중괄호로 씁니다. 비우면 ISO 형식으로 시작합니다
@@ -1754,12 +1762,14 @@ What it is made of: fabric or slats	재질: fabric 또는 slats
 What it is: motor, valve, sensor, …	장치 종류: 모터, 밸브, 센서, …
 What the circuit is to do, e.g. a motor starter with overload relay	회로가 할 일, 예: 과부하 계전기가 있는 전동기 기동기
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	시계가 UTC보다 빠른 시간(h); 없으면: 부지의 값, 그것도 없으면 경도에 따름
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	먼저 부품을 정렬하는 기준: part_number(기본값), type_number, manufacturer 또는 description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	그 시계가 UTC보다 빠른 시간(h), 서머타임 포함 (-12~14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	접점 이미지를 그리는 위치: symbol(심볼 아래, 기본값) 또는 bottom(페이지 아래쪽)
 Where its middle goes in the floor plan of the room, mm along x (with z)	방 평면도에서 중심이 가는 곳, x를 따라 mm (z와 함께)
 Where its middle goes in the floor plan of the room, mm along z (with x)	방 평면도에서 중심이 가는 곳, z를 따라 mm (x와 함께)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	도면의 원점이 있는 위치: x, 페이지(층 아래에서는 건물)의 mm 단위
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	도면의 원점이 있는 위치: y, 페이지의 mm 단위, 아래쪽(층 아래에서는 건물의 z)
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	번호를 다시 시작하는 단위: never(기본값), manufacturer 또는 product_group. only_missing이면 지정된 대로
 Where the observer is in the floor plan of the room, mm along x (with z)	방 평면도에서 관찰자가 있는 곳, x를 따라 mm (z와 함께)
 Where the observer is in the floor plan of the room, mm along z (with x)	방 평면도에서 관찰자가 있는 곳, z를 따라 mm (x와 함께)
 Where the point goes in the floor plan of the building, mm along x (with z)	건물 평면도에서 점이 가는 곳, x를 따라 mm (z와 함께)

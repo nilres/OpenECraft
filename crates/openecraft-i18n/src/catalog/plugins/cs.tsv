@@ -356,6 +356,7 @@ Distance of devices to the plate edge	Vzdálenost přístrojů od okraje desky
 Distance of the border from the paper edge in mm	Vzdálenost rámečku od okraje papíru v mm
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Vzdálenost čáry od prvního bodu v mm: kladná nad vodorovnou, vpravo od svislé kóty
 Distance of the points of the calculation in mm; 0: by the size of the room	Vzdálenost bodů výpočtu v mm; 0: podle velikosti místnosti
+Distance of two numbers (default 1)	Rozestup dvou čísel (výchozí 1)
 Distribute vertically (default horizontally)	Rozmístit svisle (výchozí vodorovně)
 Distributes symbols, texts and graphics evenly between the first and the last one	Rovnoměrně rozmístí symboly, texty a grafiku mezi prvním a posledním
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Součinitel soudobosti spotřebičů (0: IEC 61439-1, tabulka 101)
@@ -437,6 +438,7 @@ First byte of the inputs (and outputs)	První bajt vstupů (a výstupů)
 First byte of the outputs if it differs; -1 removes it	První bajt výstupů, pokud se liší; -1 jej odebere
 First counter value (default 1)	První hodnota čítače (výchozí 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Nejprve dát přístrojům, jejichž písmena neodpovídají písmenným kódům projektu, kód jejich třídy (-K3 na -QA3, se všemi jejich funkcemi)
+First number (default 1)	První číslo (výchozí 1)
 First page number (default 1)	Číslo první stránky (výchozí 1)
 First row with the column names	První řádek s názvy sloupců
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Nasadí plastové kryty všech polí mřížky polí skříně nebo každé skříně, nebo je všechny sejme
@@ -507,6 +509,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Přiřadí artiklu projektu rozložení svítivosti jeho výrobce z textu souboru EULUMDAT (.ldt) nebo IES (.ies), nebo ho odebere; výpočet osvětlení ho použije pro každé svítidlo s tímto artiklem
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Přiřadí oknu ve stěně nebo střešnímu oknu – nebo každému oknu místnosti – stínění pro denní světlo v určitém okamžiku, nebo změní stávající: tkaninu s podílem světla, který propouští, a podílem otvorů, nebo lamely s jejich šířkou, vzdáleností, sklonem a činitelem odrazu a s údajem, jak daleko je spuštěno. Nové stínění je zcela dole. Část okna, kterou stínění zakrývá, propouští slunce a oblohu jen tak, jak je propouští stínění, a zbytek toho, co stínění propustí, rozptyluje do místnosti; činitel denní osvětlenosti se počítá bez stínění
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Dá číslům položek symbolů nebo definic funkcí projektu schéma číslování projektu, položku knihovny, místo dodaného; s remove platí opět dodané. Nemění žádné číslo: odpověď uvádí položky, jejichž číslo schématu neodpovídá
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Přidělí artiklům kusovníku čísla pozic, která zůstanou, když artikly přibudou nebo ubudou; výstup je ukazuje jako pozici. Bez only_missing se každý artikl očísluje znovu
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Přiřadí pozemku meteorologický rok pro denní světlo místností za rok (calculate_daylight_year): text souboru počasí (EPW) se zářením slunce a oblohy v každé z 8760 hodin roku, nebo, pokud není po ruce soubor daného místa, rok složený z jasných, polojasných a zatažených dnů pro určitou zeměpisnou šířku a délku, který není počasím žádného místa. Osvětlenost, kterou dosáhne polovina denních hodin roku, se stane osvětleností pozemku (set_daylight). Vrátí denní světlo pozemku s místem roku, jeho hodinami slunečního svitu a tím, co posílá na rovinu na zemi
 Greatest distance of the conductor holders, mm (default 1000)	Největší vzdálenost podpěr vedení, mm (výchozí 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
@@ -623,6 +626,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Číslo propojky
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
+Keep the numbers given and number only the parts without one	Zachovat přidělená čísla a očíslovat jen artikly bez čísla
 Keep the position as given instead of rounding it to the grid of the page	Ponechat polohu, jak je zadána, místo zaokrouhlení na mřížku stránky
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Uchová celý projekt jako kontrolní bod: uvedený a porovnávaný s revizemi, bez vydání některé z nich, zamčení stránek nebo obsazení indexu revize; s discard odstraní kontrolní bod tohoto názvu. Vypíše kontrolní body
 Key figures of the project and a list of its device tags	Klíčové ukazatele projektu a seznam jeho označení přístrojů
@@ -1271,6 +1275,7 @@ Removes a segment with everything below it	Odebere segment se vším, co je pod 
 Removes a station; its cards stay unassigned, its bus connections are removed	Odebere stanici; její karty zůstanou nepřiřazené, její sběrnicová spojení se odeberou
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Odstraní symbol přístroje. Pokud nese data své funkce, převezme je další umístění; jediné umístění hlavní funkce se neodstraní (delete_device odstraní přístroj). Odebere také přístroj z rozvržení rozváděče
 Removes a user property with all its values and placements	Odebere uživatelskou vlastnost se všemi hodnotami a umístěními
+Removes all position numbers of the bill of materials; the report counts its lines again	Odebere všechna čísla pozic kusovníku; výstup své řádky opět počítá
 Removes the bus connection of a port	Odebere sběrnicové spojení portu
 Removes the bus system with its connections	Odebere sběrnicový systém s jeho spojeními
 Removes the definition of a structure identifier (pages and devices keep it)	Odebere definici identifikátoru struktury (stránky a přístroje si jej ponechají)
@@ -1352,6 +1357,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	Nastaví, jak se zobrazují křížové odkazy (pouze zadaná nastavení), a zobrazí nastavení
 Sets how the terminals of a jumper are bridged	Nastaví, jak se propojí svorky propojky
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Nastaví zakončení konců vodičů bez zvoleného zakončení: s dutinkami nebo holé, a s dvojitými dutinkami tam, kde dva vodiče sdílejí přípojný bod
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Nastaví nebo odebere číslo pozice artiklu v kusovníku a uvede artikly se stejným číslem. Jakmile má jeden artikl číslo, výstup u artiklů bez čísla žádnou pozici neukazuje
 Sets property values of an object; an empty value removes it	Nastaví hodnoty vlastností objektu; prázdná hodnota ji odebere
 Sets the aspects the pages use	Nastaví aspekty, které stránky používají
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Nastaví kód, který dostanou nové přístroje třídy písmenného kódu (např. relé KF, stykač QA); systém se stane vlastním systémem projektu, počínaje kódy dříve zvoleného, a šablona projektu jej předává dál
@@ -1590,6 +1596,7 @@ The name of that file	Název tohoto souboru
 The number of copies must be between 1 and 100	Počet kopií musí být mezi 1 a 100
 The number of cores must be from 1 to 60	Počet žil musí být od 1 do 60
 The number of the first rung of the ladder (default 1)	Číslo první příčky žebříčku (výchozí 1)
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	Přidělená čísla začínají znovu jinde: vynechte restart, nebo očíslujte všechny artikly znovu
 The ordered standards of the project that library items are looked up in, first match down to General	Seřazené normy projektu, ve kterých se hledají položky knihovny, první shoda až po General
 The pages to move (names separated by commas)	Stránky k přesunutí (názvy oddělené čárkami)
 The plinth height must not be negative	Výška soklu nesmí být záporná
@@ -1600,6 +1607,7 @@ The plugin program did not answer within {} s and was stopped	Program pluginu ne
 The plugin program failed: {}	Program pluginu selhal: {}
 The point is the active one of its safety channel pair	Bod je aktivním bodem svého páru bezpečnostních kanálů
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Body její osy v půdorysu místnosti (x, z v mm), od začátku k východu; bez zadání: od středu místnosti k jejím dveřím
+The position number; left out it is removed	Číslo pozice; při vynechání se odebere
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Šablona formátu programu: nastavení, potom sekce řádků jako [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] a [footer] se zástupnými symboly ve složených závorkách; prázdné: formát ISO pro začátek
@@ -1780,12 +1788,14 @@ What it is made of: fabric or slats	Z čeho je: fabric nebo slats
 What it is: motor, valve, sensor, …	Co to je: motor, ventil, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co má obvod dělat, např. spouštěč motoru s nadproudovým relé
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	O kolik hodin hodiny předcházejí UTC; bez zadání: hodnota pozemku, jinak hodnota podle zeměpisné délky
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Podle čeho se artikly předem seřadí: part_number (výchozí), type_number, manufacturer nebo description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	O kolik hodin tyto hodiny předcházejí UTC, včetně letního času (-12 až 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Kde se kreslí zrcadla kontaktů: symbol (pod symbolem, výchozí) nebo bottom (dole na stránce)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Kam se přesune její střed v půdorysu místnosti, mm podél x (se z)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Kam se přesune její střed v půdorysu místnosti, mm podél z (se x)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Kde leží původ výkresu: x v mm stránky (budovy pod hladinou)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Kde leží původ výkresu: y v mm stránky, dolů (z budovy pod hladinou)
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Kde čísla začínají znovu: never (výchozí), manufacturer nebo product_group; s only_missing tak, jak byla přidělena
 Where the observer is in the floor plan of the room, mm along x (with z)	Kde je pozorovatel v půdorysu místnosti, mm podél x (se z)
 Where the observer is in the floor plan of the room, mm along z (with x)	Kde je pozorovatel v půdorysu místnosti, mm podél z (se x)
 Where the point goes in the floor plan of the building, mm along x (with z)	Kam se bod přesune v půdorysu budovy, mm podél x (se z)

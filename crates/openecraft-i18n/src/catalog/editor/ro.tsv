@@ -349,6 +349,7 @@ Bayed	Alăturat
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Alăturat carcasei vecine: fără perete lateral, în schimb un set de alăturare
 Bayed to the right of	Alăturat în dreapta lui
 Becomes section {}	Devine secțiunea {}
+Begin again	Reîncepe
 Below the ceiling	Sub tavan
 Below the symbol	Sub simbol
 Bend radius	Rază de curbură
@@ -1506,6 +1507,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Păstrarea subpaginilor (3.a, 3.1
 Keep the degree of protection	Menținerea gradului de protecție
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Păstrează cheia în depozitul de acreditări al sistemului; altfel rămâne valabilă până la închiderea editorului
 Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
+Keep the numbers given	Păstrează numerele atribuite
 Keep the values	Păstrează valorile
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
@@ -2011,6 +2013,7 @@ Number of points	Numărul de puncte
 Number of recently used entries	Numărul intrărilor folosite recent
 Number of rungs	Număr de trepte
 Number prefix	Prefix număr
+Number the parts	Numerotează articolele
 Number wires	Numerotare conductoare
 Number within the section if the target is in the same section	Număr în secțiune dacă ținta este în aceeași secțiune
 Numbering	Numerotare
@@ -2339,6 +2342,8 @@ Port B	Port B
 Portrait	Portret
 Position X {} mm, Y {} mm	Poziție X {} mm, Y {} mm
 Position in the parts list	Poziția în lista de piese
+Position number	Număr de poziție
+Position numbers	Numere de poziție
 Position of the cursor	Poziția cursorului
 Position of the cursor from the base point	Poziția cursorului față de punctul de bază
 Position of the cursor from the base point, in steps of the grid ({} mm)	Poziția cursorului față de punctul de bază, în pași de grilă ({} mm)
@@ -2510,6 +2515,7 @@ Remove the folder from the database	Eliminarea folderului din baza de date
 Remove the language (its translations stay in the dictionary)	Eliminare limbă (traducerile ei rămân în dicționar)
 Remove the macro box (its items stay)	Eliminarea casetei macro (elementele sale rămân)
 Remove the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
+Remove the numbers	Elimină numerele
 Remove the value	Eliminarea valorii
 Remove the {} messages no longer reported	Eliminare {} mesaje care nu mai sunt raportate
 Remove unused	Eliminare neutilizați
@@ -3376,6 +3382,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Încăperile unui nivel cu corpurile lor de iluminat și iluminarea calculată sub formă de hartă; corpurile de iluminat de pe tavan se mută aici
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Încăperile cu iluminarea și uniformitatea cerute și atinse; un clic afișează încăperea
+The same position number: {}	Același număr de poziție: {}
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng

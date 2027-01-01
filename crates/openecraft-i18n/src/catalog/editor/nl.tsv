@@ -349,6 +349,7 @@ Bayed	Gekoppeld
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Gekoppeld aan de naastgelegen behuizing: geen zijwand, in plaats daarvan een koppelset
 Bayed to the right of	Rechts gekoppeld aan
 Becomes section {}	Wordt sectie {}
+Begin again	Opnieuw beginnen
 Below the ceiling	Onder het plafond
 Below the symbol	Onder het symbool
 Bend radius	Buigradius
@@ -1506,6 +1507,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vor
 Keep the degree of protection	Beschermingsgraad behouden
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Sleutel bewaren in de referentieopslag van het systeem; anders geldt hij tot de editor sluit
 Keep the luminaires on the ceiling	De armaturen op het plafond houden
+Keep the numbers given	Toegekende nummers behouden
 Keep the values	De waarden behouden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
@@ -2011,6 +2013,7 @@ Number of points	Aantal punten
 Number of recently used entries	Aantal recent gebruikte items
 Number of rungs	Aantal rungen
 Number prefix	Nummervoorvoegsel
+Number the parts	Artikelen nummeren
 Number wires	Draden nummeren
 Number within the section if the target is in the same section	Nummer binnen de sectie als het doel in dezelfde sectie ligt
 Numbering	Nummering
@@ -2339,6 +2342,8 @@ Port B	Poort B
 Portrait	Staand
 Position X {} mm, Y {} mm	Positie X {} mm, Y {} mm
 Position in the parts list	Positie in de onderdelenlijst
+Position number	Positienummer
+Position numbers	Positienummers
 Position of the cursor	Positie van de cursor
 Position of the cursor from the base point	Positie van de cursor vanaf het basispunt
 Position of the cursor from the base point, in steps of the grid ({} mm)	Positie van de cursor vanaf het basispunt, in rasterstappen ({} mm)
@@ -2510,6 +2515,7 @@ Remove the folder from the database	De map uit de database verwijderen
 Remove the language (its translations stay in the dictionary)	De taal verwijderen (de vertalingen blijven in het woordenboek)
 Remove the macro box (its items stay)	Het macrokader verwijderen (de elementen ervan blijven)
 Remove the mounting plane with everything mounted on it	Het montagevlak verwijderen met alles wat erop gemonteerd is
+Remove the numbers	Nummers verwijderen
 Remove the value	Waarde verwijderen
 Remove the {} messages no longer reported	De {} niet meer gemelde meldingen verwijderen
 Remove unused	Ongebruikte verwijderen
@@ -3377,6 +3383,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	De ruimtes van een niveau met hun armaturen en de berekende verlichtingssterkte als kaart; armaturen op het plafond worden hier verplaatst
 The rooms of the level side by side; click the level again for all of the plant	De ruimtes van de verdieping naast elkaar; klik opnieuw op de verdieping voor de hele installatie
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	De ruimtes met de gevraagde en gehaalde verlichtingssterkte en gelijkmatigheid; een klik toont de ruimte
+The same position number: {}	Hetzelfde positienummer: {}
 The second fault is checked at the line-to-earth voltage	De dubbele fout wordt gecontroleerd met de spanning fase–aarde
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Het geselecteerde apparaat wordt op alle pagina's gemarkeerd: een spoel met al zijn contacten, de andere functies van het apparaat
 The selected devices side by side on the selected rail, from its left end	De geselecteerde apparaten naast elkaar op de geselecteerde rail, vanaf het linkeruiteinde

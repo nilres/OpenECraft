@@ -532,6 +532,7 @@ Bayed to the right of	Rivitetty oikealle kohteesta
 Becomes section {}	Muuttuu osioksi {}
 Before	Ennen
 Before: {}	Ennen: {}
+Begin again	Aloita alusta
 Belongs to device	Kuuluu laitteelle
 Below / right of the definition line	Määrityslinjan alapuolella / oikealla
 Below the ceiling	Katon alla
@@ -2216,6 +2217,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Pidä alasivut (3.a, 3.1) edellis
 Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
+Keep the numbers given	Säilytä annetut numerot
 Keep the project's	Säilytä projektin
 Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
@@ -2929,6 +2931,7 @@ Number of points	Pisteiden määrä
 Number of recently used entries	Viimeksi käytettyjen kohteiden määrä
 Number of rungs	Askelmien määrä
 Number prefix	Numeron etuliite
+Number the parts	Numeroi osat
 Number the rows as rungs	Numeroi rivit askelmina
 Number the slots	Numeroi paikat
 Number wires	Numeroi johdot
@@ -3374,6 +3377,8 @@ Port function	Liitännän toiminto
 Portrait	Pystysuunta
 Position X {} mm, Y {} mm	Sijainti X {} mm, Y {} mm
 Position in the parts list	Sijainti osaluettelossa
+Position number	Positionumero
+Position numbers	Positionumerot
 Position of the cursor	Kohdistimen sijainti
 Position of the cursor from the base point	Kohdistimen sijainti peruspisteestä
 Position of the cursor from the base point, in steps of the grid ({} mm)	Kohdistimen sijainti peruspisteestä ruudukon askelina ({} mm)
@@ -3651,6 +3656,7 @@ Remove the language (its translations stay in the dictionary)	Poista kieli (sen 
 Remove the language and all its translations	Poista kieli ja kaikki sen käännökset
 Remove the macro box (its items stay)	Poista makrolaatikko (sen kohteet säilyvät)
 Remove the mounting plane with everything mounted on it	Poista asennustaso ja kaikki siihen asennettu
+Remove the numbers	Poista numerot
 Remove the pin from the definition	Poista nasta määrityksestä
 Remove the value	Poista arvo
 Remove the {} messages no longer reported	Poista {} ilmoitusta, joita ei enää ilmoiteta
@@ -4983,6 +4989,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Tilat vaadittuine ja saavutettuine valaistusvoimakkuuksineen ja tasaisuuksineen; napsautus näyttää tilan
 The route selected follows the course of another one: set the start and end point of following on that one	Valittu reitti seuraa toisen reitin kulkua: aseta seuraamisen alku- ja loppupiste kyseiselle reitille
 The rules of the grid operators, the operators suggested for a postcode and the part data of the manufacturers are collected with care, but they can be incomplete, out of date or wrong. You are responsible for their correctness and for the planning: check them against the current documents of your grid operator and of the manufacturers before you order or build.	Verkkoyhtiöiden säännöt, postinumeron perusteella ehdotetut verkkoyhtiöt ja valmistajien osatiedot on koottu huolellisesti, mutta ne voivat olla puutteellisia, vanhentuneita tai virheellisiä. Olet itse vastuussa niiden oikeellisuudesta ja suunnittelusta: tarkista ne verkkoyhtiösi ja valmistajien ajantasaisista asiakirjoista ennen tilaamista tai rakentamista.
+The same position number: {}	Sama positionumero: {}
 The saved sign-in belongs to a different account. Sign in again.	Tallennettu kirjautuminen kuuluu toiselle tilille. Kirjaudu uudelleen.
 The saved sign-in could not be checked. Check the connection or sign in with your password.	Tallennettua kirjautumista ei voitu tarkistaa. Tarkista yhteys tai kirjaudu salasanalla.
 The saved sign-in has expired or was revoked. Sign in again.	Tallennettu kirjautuminen on vanhentunut tai peruttu. Kirjaudu uudelleen.

@@ -356,6 +356,7 @@ Distance of devices to the plate edge	Enhedernes afstand til pladekanten
 Distance of the border from the paper edge in mm	Rammens afstand fra papirkanten i mm
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Linjens afstand fra det første punkt i mm: positiv over en vandret, til højre for en lodret målsætning
 Distance of the points of the calculation in mm; 0: by the size of the room	Afstand mellem beregningspunkterne i mm; 0: efter rummets størrelse
+Distance of two numbers (default 1)	Afstand mellem to numre (standard 1)
 Distribute vertically (default horizontally)	Fordel lodret (standard vandret)
 Distributes symbols, texts and graphics evenly between the first and the last one	Fordeler symboler, tekster og grafik jævnt mellem det første og det sidste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Belastningernes samtidighedsfaktor (0: IEC 61439-1, tabel 101)
@@ -437,6 +438,7 @@ First byte of the inputs (and outputs)	Første byte for indgangene (og udgangene
 First byte of the outputs if it differs; -1 removes it	Første byte for udgangene, hvis den afviger; -1 fjerner den
 First counter value (default 1)	Første tællerværdi (standard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Giv først de komponenter, hvis bogstaver ikke passer til projektets bogstavkoder, deres klasses kode (-K3 til -QA3, med alle deres funktioner)
+First number (default 1)	Første nummer (standard 1)
 First page number (default 1)	Første sidenummer (standard 1)
 First row with the column names	Første række med kolonnenavnene
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterer plastafdækningerne på alle felter i feltrasteret i en kapsling eller i hver kapsling, eller tager dem alle af
@@ -507,6 +509,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Giver en artikel i projektet producentens lysfordeling fra teksten i en EULUMDAT-fil (.ldt) eller IES-fil (.ies), eller fjerner den; belysningsberegningen bruger den for hver armatur med denne artikel
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Giver et vindue i en væg eller et ovenlysvindue – eller hvert vindue i et rum – en solafskærmning til dagslyset på et tidspunkt, eller ændrer den, det har: et stof med den andel af lyset, det lader passere, og den andel, der er åbninger, eller lameller med deres bredde, afstand, hældning og reflektans, og hvor langt den er sænket. En ny solafskærmning er helt nede. Den del af et vindue, som dets solafskærmning dækker, lader kun sol og himmel slippe igennem, som solafskærmningen gør, og spreder resten af det, solafskærmningen lader passere, ind i rummet; dagslysfaktoren beregnes uden solafskærmning
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Giver elementnumrene på projektets symboler eller funktionsdefinitioner et nummereringsskema i projektet, et bibliotekselement, i stedet for det medleverede; med remove gælder det medleverede igen. Ændrer intet nummer: svaret angiver de elementer, hvis nummer ikke passer til skemaet
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Giver styklistens artikler positionsnumre, der bliver, når artikler tilføjes eller fjernes; rapporten viser dem som position. Uden only_missing nummereres hver artikel på ny
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Giver grunden et vejrår til rummenes dagslys over et år (calculate_daylight_year): teksten i en vejrfil (EPW) med solens og himlens stråling i hver af årets 8760 timer, eller, hvor der ikke er en fil for stedet ved hånden, et år sammensat af klare, delvist skyede og overskyede dage ved en breddegrad og en længdegrad, som ikke er noget steds vejr. Den belysningsstyrke, som halvdelen af årets dagslystimer når, bliver grundens (set_daylight). Giver grundens dagslys med årets sted, dets solskinstimer og det, det sender til en flade på jorden
 Greatest distance of the conductor holders, mm (default 1000)	Største afstand mellem lederholderne, mm (standard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Største afstand mellem tagkrogene langs en skinne (jordmonteret: mellem stolperne langs et bord) i mm
@@ -623,6 +626,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Bronummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bevar forbindelserne (standard): tilsluttede ledninger strækkes, flyttede ledninger bliver på de tilslutningspunkter og ledninger, hvor de ender; false kobler dem fra
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
+Keep the numbers given and number only the parts without one	Behold de tildelte numre, og nummerer kun artiklerne uden nummer
 Keep the position as given instead of rounding it to the grid of the page	Behold positionen som angivet i stedet for at afrunde den til sidens gitter
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Gemmer hele projektet som et kontrolpunkt: vist og sammenlignet med revisionerne, uden at frigive en, låse sider eller optage et revisionsindeks; med discard fjernes kontrolpunktet med det navn. Viser kontrolpunkterne
 Key figures of the project and a list of its device tags	Projektets nøgletal og en liste over dets enhedsmærkninger
@@ -1271,6 +1275,7 @@ Removes a segment with everything below it	Fjerner et segment med alt under det
 Removes a station; its cards stay unassigned, its bus connections are removed	Fjerner en station; dens kort forbliver utildelte, dens busforbindelser fjernes
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Fjerner et symbol for en enhed. Hvis det indeholder sin funktions data, overtager en yderligere placering dem; den eneste placering af en hovedfunktion fjernes ikke (delete_device sletter enheden). Den fjerner også en enhed fra tavlelayoutet
 Removes a user property with all its values and placements	Fjerner en brugeregenskab med alle dens værdier og placeringer
+Removes all position numbers of the bill of materials; the report counts its lines again	Fjerner alle positionsnumre i styklisten; rapporten tæller igen sine linjer
 Removes the bus connection of a port	Fjerner busforbindelsen for en port
 Removes the bus system with its connections	Fjerner bussystemet med dets forbindelser
 Removes the definition of a structure identifier (pages and devices keep it)	Fjerner definitionen af en strukturbetegnelse (sider og enheder beholder den)
@@ -1352,6 +1357,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	Angiver, hvordan krydsreferencer vises (kun de angivne indstillinger), og viser indstillingerne
 Sets how the terminals of a jumper are bridged	Angiver, hvordan klemmerne i en bro brokobles
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Angiver hvordan ledningsender uden valgt afslutning afsluttes: med terminalrør eller afisolerede, og med dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Sætter eller fjerner positionsnummeret for en artikel i styklisten og nævner de artikler, der har det samme. Så snart én artikel har et nummer, viser rapporten ingen position for artiklerne uden
 Sets property values of an object; an empty value removes it	Angiver egenskabsværdier for et objekt; en tom værdi fjerner den
 Sets the aspects the pages use	Angiver de aspekter, som siderne bruger
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Angiver den kode, nye komponenter i en bogstavkodeklasse får (f.eks. relæ KF, kontaktor QA); skemaet bliver projektets eget, med udgangspunkt i koderne fra det tidligere valgte, og en projektskabelon giver det videre
@@ -1590,6 +1596,7 @@ The name of that file	Navnet på denne fil
 The number of copies must be between 1 and 100	Antallet af kopier skal ligge mellem 1 og 100
 The number of cores must be from 1 to 60	Antallet af ledere skal være fra 1 til 60
 The number of the first rung of the ladder (default 1)	Nummeret på stigens første trin (standard 1)
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	De tildelte numre begynder forfra et andet sted: udelad restart, eller nummerer alle artikler på ny
 The ordered standards of the project that library items are looked up in, first match down to General	Projektets ordnede standarder, som bibliotekselementer søges i, første match ned til General
 The pages to move (names separated by commas)	Siderne, der skal flyttes (navne adskilt af kommaer)
 The plinth height must not be negative	Sokkelhøjden må ikke være negativ
@@ -1600,6 +1607,7 @@ The plugin program did not answer within {} s and was stopped	Plugin-programmet 
 The plugin program failed: {}	Plugin-programmet mislykkedes: {}
 The point is the active one of its safety channel pair	Punktet er det aktive i sit sikkerhedskanalpar
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterne på dens midterlinje i rummets plantegning (x, z i mm), fra start til udgang; uden: fra rummets midte til dets dør
+The position number; left out it is removed	Positionsnummeret; udelades det, fjernes det
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Skabelonen for programformatet: indstillinger, derefter sektioner med linjer som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] og [footer] med pladsholdere i krøllede parenteser; tom: ISO-formatet at starte med
@@ -1780,12 +1788,14 @@ What it is made of: fabric or slats	Hvad den er lavet af: fabric eller slats
 What it is: motor, valve, sensor, …	Hvad det er: motor, ventil, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Hvad kredsen skal gøre, f.eks. en motorstarter med overbelastningsrelæ
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Hvor mange timer urene er foran UTC; uden: grundens, ellers længdegradens
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Hvad artiklerne sorteres efter først: part_number (standard), type_number, manufacturer eller description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Hvor mange timer disse ure er foran UTC, sommertid medregnet (-12 til 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Hvor kontaktspejle tegnes: symbol (under symbolet, standard) eller bottom (nederst på siden)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Hvor dens midte placeres i rummets plantegning, mm langs x (med z)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Hvor dens midte placeres i rummets plantegning, mm langs z (med x)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Hvor tegningens oprindelse ligger: x i mm af siden (af bygningen under en etage)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Hvor tegningens oprindelse ligger: y i mm af siden, nedad (z af bygningen under en etage)
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Hvor numrene begynder forfra: never (standard), manufacturer eller product_group; med only_missing som de blev tildelt
 Where the observer is in the floor plan of the room, mm along x (with z)	Hvor observatøren er i rummets plantegning, mm langs x (med z)
 Where the observer is in the floor plan of the room, mm along z (with x)	Hvor observatøren er i rummets plantegning, mm langs z (med x)
 Where the point goes in the floor plan of the building, mm along x (with z)	Hvor punktet placeres i bygningens plantegning, mm langs x (med z)

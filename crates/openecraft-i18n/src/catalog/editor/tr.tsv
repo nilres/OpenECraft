@@ -361,6 +361,7 @@ Bayed	Yan yana bağlı
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Komşu panoya yan yana bağlı: yan panel yok, bunun yerine bir yan yana bağlama kiti
 Bayed to the right of	Şunun sağına yan yana bağlı
 Becomes section {}	{} bölümü olur
+Begin again	Yeniden başla
 Below the ceiling	Tavanın altında
 Below the symbol	Sembolün altında
 Bend radius	Bükülme yarıçapı
@@ -1559,6 +1560,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki
 Keep the degree of protection	Koruma derecesini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
 Keep the luminaires on the ceiling	Armatürleri tavanda tut
+Keep the numbers given	Verilen numaraları koru
 Keep the values	Değerleri koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
@@ -2076,6 +2078,7 @@ Number of points	Nokta sayısı
 Number of recently used entries	Son kullanılan girdi sayısı
 Number of rungs	Basamak sayısı
 Number prefix	Numara öneki
+Number the parts	Parçaları numaralandır
 Number wires	Telleri numaralandır
 Number within the section if the target is in the same section	Hedef aynı bölümdeyse bölüm içindeki numara
 Numbering	Numaralandırma
@@ -2410,6 +2413,8 @@ Port B	Port B
 Portrait	Dikey
 Position X {} mm, Y {} mm	Konum X {} mm, Y {} mm
 Position in the parts list	Parça listesindeki konum
+Position number	Pozisyon numarası
+Position numbers	Pozisyon numaraları
 Position of the cursor	İmlecin konumu
 Position of the cursor from the base point	İmlecin temel noktaya göre konumu
 Position of the cursor from the base point, in steps of the grid ({} mm)	İmlecin temel noktaya göre konumu, ızgara adımlarıyla ({} mm)
@@ -2586,6 +2591,7 @@ Remove the folder from the database	Klasörü veritabanından kaldır
 Remove the language (its translations stay in the dictionary)	Dili kaldır (çevirileri sözlükte kalır)
 Remove the macro box (its items stay)	Makro kutusunu kaldır (öğeleri kalır)
 Remove the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldır
+Remove the numbers	Numaraları kaldır
 Remove the value	Değeri kaldır
 Remove the {} messages no longer reported	Artık bildirilmeyen {} mesajı kaldır
 Remove unused	Kullanılmayanları kaldır
@@ -3485,6 +3491,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Bir seviyenin odaları, armatürleri ve hesaplanan aydınlık şiddeti harita olarak; tavandaki armatürler burada taşınır
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	İstenen ve ulaşılan aydınlık şiddeti ve düzgünlükle odalar; bir tıklama odayı gösterir
+The same position number: {}	Aynı pozisyon numarası: {}
 The second fault is checked at the line-to-earth voltage	İkinci arıza faz-toprak geriliminde kontrol edilir
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Seçili cihaz tüm sayfalarda vurgulanır: tüm kontaklarıyla bir bobin, cihazın diğer işlevleri
 The selected devices side by side on the selected rail, from its left end	Seçili cihazlar seçili ray üzerinde, sol ucundan başlayarak yan yana

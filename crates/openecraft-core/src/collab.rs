@@ -1217,6 +1217,7 @@ fn data_clone(prj: &Project) -> Project {
 
 /// Sets the project-wide data of `out` to that of `src` (all but pages, review and
 /// `next_id`).
+#[allow(clippy::too_many_lines)] // two lines for every field of the project
 fn with_data(out: &mut Project, src: &Project) {
     let Project {
         info,
@@ -1260,6 +1261,7 @@ fn with_data(out: &mut Project, src: &Project) {
         comparison_schemes,
         collected_files,
         component_classes,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1340,6 +1342,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.comparison_schemes = comparison_schemes.clone();
     out.collected_files = collected_files.clone();
     out.component_classes = component_classes.clone();
+    out.bill_numbers = bill_numbers.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
     out.layers = layers.clone();
@@ -1418,6 +1421,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         comparison_schemes,
         collected_files,
         component_classes,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1497,6 +1501,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *comparison_schemes == b.comparison_schemes
         && *collected_files == b.collected_files
         && *component_classes == b.component_classes
+        && *bill_numbers == b.bill_numbers
         && *record_kinds == b.record_kinds
         && *records == b.records
         && *layers == b.layers

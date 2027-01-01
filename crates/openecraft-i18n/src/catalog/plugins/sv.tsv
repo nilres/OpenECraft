@@ -356,6 +356,7 @@ Distance of devices to the plate edge	Apparaternas avstånd till plåtkanten
 Distance of the border from the paper edge in mm	Ramens avstånd från papperskanten i mm
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Linjens avstånd från första punkten i mm: positivt ovanför en horisontell, till höger om en vertikal måttsättning
 Distance of the points of the calculation in mm; 0: by the size of the room	Avstånd mellan beräkningspunkterna i mm; 0: efter rummets storlek
+Distance of two numbers (default 1)	Avstånd mellan två nummer (standard 1)
 Distribute vertically (default horizontally)	Fördela lodrätt (standard vågrätt)
 Distributes symbols, texts and graphics evenly between the first and the last one	Fördelar symboler, texter och grafik jämnt mellan det första och det sista
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Lasternas sammanlagringsfaktor (0: IEC 61439-1, tabell 101)
@@ -437,6 +438,7 @@ First byte of the inputs (and outputs)	Första byte för ingångarna (och utgån
 First byte of the outputs if it differs; -1 removes it	Första byte för utgångarna om den avviker; -1 tar bort den
 First counter value (default 1)	Första räknarvärde (standard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Ge först komponenterna vars bokstäver inte passar projektets bokstavskoder koden för deras klass (-K3 till -QA3, med alla deras funktioner)
+First number (default 1)	Första numret (standard 1)
 First page number (default 1)	Första sidnummer (standard 1)
 First row with the column names	Första raden med kolumnnamnen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterar plastkåporna på alla fält i fältrastret i en kapsling, eller i varje kapsling, eller tar av dem alla
@@ -507,6 +509,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Ger en artikel i projektet tillverkarens ljusfördelning från texten i en EULUMDAT-fil (.ldt) eller IES-fil (.ies), eller tar bort den; belysningsberäkningen använder den för varje armatur med denna artikel
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Ger ett fönster i en vägg eller ett takfönster – eller varje fönster i ett rum – ett solskydd för dagsljuset vid en tidpunkt, eller ändrar det som finns: ett tyg med den andel av ljuset som det släpper igenom och den andel som är öppningar, eller lameller med bredd, avstånd, lutning och reflektans, och hur långt det är neddraget. Ett nytt solskydd är helt nere. Den del av ett fönster som solskyddet täcker släpper igenom solen och himlen bara så som solskyddet gör och sprider resten av det solskyddet släpper igenom i rummet; dagsljusfaktorn beräknas utan solskydd
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Ger objektnumren för projektets symboler eller funktionsdefinitioner ett numreringsschema i projektet, ett biblioteksobjekt, i stället för det medföljande; med remove gäller det medföljande igen. Ändrar inget nummer: svaret anger objekten vars nummer inte passar schemat
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Ger stycklistans artiklar positionsnummer som står kvar när artiklar läggs till eller tas bort; rapporten visar dem som position. Utan only_missing numreras varje artikel på nytt
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Ger tomten ett väderår för rummens dagsljus över ett år (calculate_daylight_year): texten i en väderfil (EPW) med solens och himlens strålning under var och en av årets 8760 timmar, eller, där ingen fil för platsen finns till hands, ett år sammansatt av klara, delvis molniga och mulna dagar vid en latitud och en longitud, vilket inte är någon plats väder. Den belysningsstyrka som hälften av årets dagsljustimmar når blir tomtens (set_daylight). Ger tomtens dagsljus med årets plats, dess soltimmar och vad det skickar mot ett plan på marken
 Greatest distance of the conductor holders, mm (default 1000)	Största avstånd mellan ledarhållarna, mm (standard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Största avstånd mellan takkrokarna längs en skena (markmonterat: mellan stolparna längs ett bord) i mm
@@ -623,6 +626,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Bygelnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Behåll anslutningarna (standard): anslutna ledningar sträcks, flyttade ledningar stannar kvar på anslutningspunkterna och ledningarna där de slutar; false kopplar loss dem
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Behåll kapslingsklassen: värmeväxlare eller kylaggregat i stället för filterfläktar
+Keep the numbers given and number only the parts without one	Behåll tilldelade nummer och numrera bara artiklarna utan nummer
 Keep the position as given instead of rounding it to the grid of the page	Behåll positionen som den är angiven i stället för att avrunda den till sidans rutnät
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Sparar hela projektet som en kontrollpunkt: listad och jämförd med revisionerna, utan att släppa någon, låsa sidor eller ta ett revisionsindex; med discard tas kontrollpunkten med det namnet bort. Listar kontrollpunkterna
 Key figures of the project and a list of its device tags	Projektets nyckeltal och en lista över dess apparatbeteckningar
@@ -1271,6 +1275,7 @@ Removes a segment with everything below it	Tar bort ett segment med allt under d
 Removes a station; its cards stay unassigned, its bus connections are removed	Tar bort en station; dess kort förblir otilldelade, dess bussanslutningar tas bort
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Tar bort en symbol för en apparat. Om den innehåller sin funktions data tar en ytterligare placering över dem; den enda placeringen av en huvudfunktion tas inte bort (delete_device tar bort apparaten). Tar även bort en apparat från skåplayouten
 Removes a user property with all its values and placements	Tar bort en användaregenskap med alla dess värden och placeringar
+Removes all position numbers of the bill of materials; the report counts its lines again	Tar bort alla positionsnummer i stycklistan; rapporten räknar sina rader igen
 Removes the bus connection of a port	Tar bort bussanslutningen för en port
 Removes the bus system with its connections	Tar bort bussystemet med dess anslutningar
 Removes the definition of a structure identifier (pages and devices keep it)	Tar bort definitionen av en strukturbeteckning (sidor och apparater behåller den)
@@ -1352,6 +1357,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	Anger hur korsreferenser visas (endast de angivna inställningarna) och visar inställningarna
 Sets how the terminals of a jumper are bridged	Anger hur plintarna i en bygel byglas
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Anger hur ledningsändar utan vald avslutning avslutas: med ändhylsor eller avskalade, och med dubbla ändhylsor där två ledare delar en anslutningspunkt
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Anger eller tar bort positionsnumret för en artikel i stycklistan och nämner de artiklar som har samma. Så snart en artikel har ett nummer visar rapporten ingen position för artiklar utan
 Sets property values of an object; an empty value removes it	Anger egenskapsvärden för ett objekt; ett tomt värde tar bort det
 Sets the aspects the pages use	Anger de aspekter som sidorna använder
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Anger koden som nya komponenter i en bokstavskodsklass får (t.ex. relä KF, kontaktor QA); schemat blir projektets eget, med koderna från det tidigare valda som utgångspunkt, och en projektmall för det vidare
@@ -1590,6 +1596,7 @@ The name of that file	Namnet på den filen
 The number of copies must be between 1 and 100	Antalet kopior måste ligga mellan 1 och 100
 The number of cores must be from 1 to 60	Antalet ledare måste vara från 1 till 60
 The number of the first rung of the ladder (default 1)	Numret på stegens första stegpinne (standard 1)
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	De tilldelade numren börjar om på annat ställe: utelämna restart, eller numrera alla artiklar på nytt
 The ordered standards of the project that library items are looked up in, first match down to General	Projektets ordnade standarder som biblioteksobjekt söks i, första träffen ner till General
 The pages to move (names separated by commas)	Sidorna som ska flyttas (namn åtskilda med kommatecken)
 The plinth height must not be negative	Sockelhöjden får inte vara negativ
@@ -1600,6 +1607,7 @@ The plugin program did not answer within {} s and was stopped	Plugin-programmet 
 The plugin program failed: {}	Plugin-programmet misslyckades: {}
 The point is the active one of its safety channel pair	Punkten är den aktiva i sitt säkerhetskanalpar
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterna på dess mittlinje i rummets planritning (x, z i mm), från start till utgång; utan: från rummets mitt till dess dörr
+The position number; left out it is removed	Positionsnumret; utelämnas det tas det bort
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialen fortsätter genom polerna (1 till 2, 3 till 4, N till N'): ledningarna efter dem får dess färg och tvärsnitt; utan angivelse som funktionsmallen har det
 The program as Structured Text	Programmet som strukturerad text
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Mallen för programformatet: inställningar, sedan avsnitt med rader som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] och [footer] med platshållare inom klammerparenteser; tomt: ISO-formatet att börja med
@@ -1780,12 +1788,14 @@ What it is made of: fabric or slats	Vad det är gjort av: fabric eller slats
 What it is: motor, valve, sensor, …	Vad det är: motor, ventil, givare, …
 What the circuit is to do, e.g. a motor starter with overload relay	Vad kretsen ska göra, t.ex. en motorstartare med överlastrelä
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Hur många timmar klockorna går före UTC; utan: tomtens, annars longitudens
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Vad artiklarna sorteras efter först: part_number (standard), type_number, manufacturer eller description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Hur många timmar dessa klockor går före UTC, sommartid inräknad (-12 till 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Var kontaktavbildningar ritas: symbol (under symbolen, standard) eller bottom (längst ned på sidan)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Var dess mitt hamnar i rummets planritning, mm längs x (med z)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Var dess mitt hamnar i rummets planritning, mm längs z (med x)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Var ritningens ursprung ligger: x i mm av sidan (av byggnaden under en våning)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Var ritningens ursprung ligger: y i mm av sidan, nedåt (z av byggnaden under en våning)
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Var numren börjar om: never (standard), manufacturer eller product_group; med only_missing som de tilldelades
 Where the observer is in the floor plan of the room, mm along x (with z)	Var observatören befinner sig i rummets planritning, mm längs x (med z)
 Where the observer is in the floor plan of the room, mm along z (with x)	Var observatören befinner sig i rummets planritning, mm längs z (med x)
 Where the point goes in the floor plan of the building, mm along x (with z)	Var punkten hamnar i byggnadens planritning, mm längs x (med z)

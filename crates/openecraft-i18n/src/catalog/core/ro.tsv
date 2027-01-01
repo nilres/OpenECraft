@@ -1629,6 +1629,7 @@ Part note	Notă articol
 Part numbers	Numere de articol
 Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
+Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
 Partial	Parțial
 Partition {}	Perete despărțitor {}
@@ -1639,6 +1640,8 @@ Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
 Passing NO contact, on actuation	Contact ND de trecere, la acționare
 Passing NO contact, on release	Contact ND de trecere, la revenire
 Passive components	Componente pasive
+Per manufacturer	Pe producător
+Per product group	Pe grupă de produse
 Performance level (PL)	Nivel de performanță (PL)
 Permitted (s)	Permis (s)
 Phase (L)	Fază (L)
@@ -1693,8 +1696,9 @@ Pollution degree	Grad de poluare
 Port size	Dimensiune racord
 Port {} has more than {} cables	Portul {} are mai mult de {} cabluri
 Port {} is connected more than once	Portul {} este conectat de mai multe ori
-Pos	Poz.
 Position (mm)	Poziție (mm)
+Position number {} of the bill of materials is given to several parts: {}	Numărul de poziție {} din lista de materiale este atribuit mai multor articole: {}
+Position numbers of the bill of materials	Numerele de poziție ale listei de materiale
 Position of the main function	Poziția funcției principale
 Position switch NC	Limitator de cursă NÎ
 Position switch NC LS (JIS)	Limitator de cursă NÎ LS (JIS)
@@ -2447,6 +2451,7 @@ The plot boundary encloses no area	Limita terenului nu înconjoară nicio supraf
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Chenarul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabelul stilurilor de plotare provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The position numbers would go beyond {}: choose a smaller start or step	Numerele de poziție ar depăși {}: alegeți un start sau un pas mai mic
 The program name is longer than {} characters	Numele programului are peste {} caractere
 The program name {} is taken, reserved or too long: the program is called {}	Numele de program {} este ocupat, rezervat sau prea lung: programul se numește {}
 The project cannot be written as files: {}	Proiectul nu poate fi scris ca fișiere: {}
@@ -2460,6 +2465,7 @@ The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
 The project is in the older file format {}: upgrade it first	Proiectul are formatul de fișier mai vechi {}: convertiți-l mai întâi
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Proiectul ține numere de poziție pentru lista de materiale, dar un articol nu are niciunul sau mai multe articole îl au pe același, astfel că o listă care numește articolele după poziție este ambiguă. Remediu: numerotați articolele fără număr în panoul Listă de materiale sau schimbați acolo unul dintre numere.
 The project name must not contain these characters: {}	Numele proiectului nu trebuie să conțină aceste caractere: {}
 The project name must not end in a dot or a space	Numele proiectului nu trebuie să se termine cu punct sau spațiu
 The project name must not start with a dot	Numele proiectului nu trebuie să înceapă cu punct

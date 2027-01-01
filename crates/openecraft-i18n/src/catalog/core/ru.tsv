@@ -1628,6 +1628,7 @@ Part differs	Изделие отличается
 Part note	Примечание к изделию
 Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
+Part {} has no position number in the bill of materials	У изделия {} нет номера позиции в спецификации
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
 Partial	Частично
 Partition {}	Перегородка {}
@@ -1638,6 +1639,8 @@ Passing NO contact, both directions	Кратковременно замыкаю�
 Passing NO contact, on actuation	Кратковременно замыкающий контакт, при срабатывании
 Passing NO contact, on release	Кратковременно замыкающий контакт, при возврате
 Passive components	Пассивные компоненты
+Per manufacturer	По производителям
+Per product group	По группам продуктов
 Performance level (PL)	Уровень эффективности защиты (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазный проводник (L)
@@ -1692,8 +1695,9 @@ Pollution degree	Степень загрязнения
 Port size	Размер присоединения
 Port {} has more than {} cables	У порта {} больше {} кабелей
 Port {} is connected more than once	Порт {} подключён более одного раза
-Pos	Поз.
 Position (mm)	Положение (мм)
+Position number {} of the bill of materials is given to several parts: {}	Номер позиции {} спецификации присвоен нескольким изделиям: {}
+Position numbers of the bill of materials	Номера позиций спецификации
 Position of the main function	Положение главной функции
 Position switch NC	Путевой выключатель, размыкающий
 Position switch NC LS (JIS)	Позиционный выключатель, размыкающий контакт LS (JIS)
@@ -2446,6 +2450,7 @@ The plot boundary encloses no area	Граница участка не охват
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка листа {} взята из стандарта {}: чтобы изменить рамку проекта, удалите её из стандарта или уберите стандарт из списка
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблица стилей печати взята из стандарта {}: чтобы изменить таблицу проекта, удалите её из стандарта или уберите стандарт из списка
+The position numbers would go beyond {}: choose a smaller start or step	Номера позиций превысили бы {}: выберите меньшее начало или меньший шаг
 The program name is longer than {} characters	Имя программы длиннее {} символов
 The program name {} is taken, reserved or too long: the program is called {}	Имя программы {} занято, зарезервировано или слишком длинное: программа называется {}
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
@@ -2459,6 +2464,7 @@ The project has no report blocks	В проекте нет блоков отчё�
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	В проекте есть номера позиций спецификации, но у какого-то изделия его нет или у нескольких изделий он одинаков, поэтому список, называющий изделия по позиции, неоднозначен. Исправление: пронумеруйте изделия без номера на панели «Спецификация» или измените там один из номеров.
 The project name must not contain these characters: {}	Имя проекта не должно содержать эти символы: {}
 The project name must not end in a dot or a space	Имя проекта не должно заканчиваться точкой или пробелом
 The project name must not start with a dot	Имя проекта не должно начинаться с точки

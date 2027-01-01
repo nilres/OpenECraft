@@ -1458,3 +1458,42 @@ fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
     assert_eq!(found["quantity"].as_f64().unwrap(), line["quantity"].as_f64().unwrap() + 2.0);
     assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).is_err());
 }
+
+#[test]
+fn the_parts_get_position_numbers_that_can_be_set_and_removed() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let numbered = step(&p, &prj, "number_bill_of_materials", json!({ "start": 100, "step": 5, "sort_by": "description" }), true, &[]);
+    let numbers: BTreeSet<u32> = numbered.bill_numbers.numbers.values().copied().collect();
+    assert_eq!(numbers.iter().copied().collect::<Vec<_>>(), (0..numbers.len() as u32).map(|i| 100 + 5 * i).collect::<Vec<_>>());
+    let part = numbered.bill_numbers.numbers.keys().next().unwrap().clone();
+    let set = step(&p, &numbered, "set_bill_position", json!({ "part": part, "number": 7 }), true, &[]);
+    assert_eq!(set.bill_numbers.numbers[&part], 7);
+    let without = step(&p, &set, "set_bill_position", json!({ "part": part }), true, &[]);
+    assert!(!without.bill_numbers.numbers.contains_key(&part));
+    assert!(step(&p, &set, "remove_bill_positions", json!({}), true, &[]).bill_numbers.is_empty());
+
+    let mut s = demo_session();
+    run(&mut s, "number_bill_of_materials", json!({ "restart": "manufacturer" })).unwrap();
+    let listed = run(&mut s, "list_bill_of_materials", json!({ "group_by": "manufacturer" })).unwrap();
+    assert!(listed.as_array().unwrap().iter().all(|g| g["parts"][0]["position"] == 1));
+    assert_eq!(run(&mut s, "number_bill_of_materials", json!({ "only_missing": true })).unwrap()["changed"], 0);
+    assert!(run(&mut s, "number_bill_of_materials", json!({ "only_missing": true, "restart": "never" })).is_err());
+    assert!(run(&mut s, "number_bill_of_materials", json!({ "start": 0 })).is_err());
+    assert!(run(&mut s, "set_bill_position", json!({ "part": "NOPE.1", "number": 3 })).unwrap_err().contains("NOPE.1"));
+}
+
+#[test]
+fn a_position_number_that_another_part_has_is_answered_with_that_part() {
+    let mut s = demo_session();
+    let numbers = run(&mut s, "number_bill_of_materials", json!({})).unwrap()["numbers"].as_object().unwrap().clone();
+    let parts: Vec<&String> = numbers.keys().take(2).collect();
+    let set = run(&mut s, "set_bill_position", json!({ "part": parts[0], "number": numbers[parts[1]] })).unwrap();
+    assert_eq!(set["same_position"], json!([parts[1]]));
+    // Material of the wiring is known by the bill, without data of the project.
+    let unnamed = numbers.keys().find(|n| !s.project().unwrap().parts.iter().any(|p| p.number == **n)).cloned();
+    run(&mut s, "remove_bill_positions", json!({})).unwrap();
+    if let Some(part) = unnamed {
+        run(&mut s, "set_bill_position", json!({ "part": part, "number": 3 })).unwrap();
+    }
+}

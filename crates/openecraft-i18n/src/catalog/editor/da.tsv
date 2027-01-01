@@ -349,6 +349,7 @@ Bayed	Sammenbygget
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Sammenbygget med nabokapslingen: ingen sideplade, i stedet et sammenbygningssæt
 Bayed to the right of	Sammenbygget til højre for
 Becomes section {}	Bliver afsnit {}
+Begin again	Begynd forfra
 Below the ceiling	Under loftet
 Below the symbol	Under symbolet
 Bend radius	Bøjningsradius
@@ -1506,6 +1507,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen
 Keep the degree of protection	Bevar kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
 Keep the luminaires on the ceiling	Behold armaturerne på loftet
+Keep the numbers given	Behold de tildelte numre
 Keep the values	Behold værdierne
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
@@ -2011,6 +2013,7 @@ Number of points	Antal punkter
 Number of recently used entries	Antal senest brugte poster
 Number of rungs	Antal trin
 Number prefix	Nummerpræfiks
+Number the parts	Nummerer artiklerne
 Number wires	Nummerér ledninger
 Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
 Numbering	Nummerering
@@ -2339,6 +2342,8 @@ Port B	Port B
 Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
 Position in the parts list	Position i styklisten
+Position number	Positionsnummer
+Position numbers	Positionsnumre
 Position of the cursor	Markørens position
 Position of the cursor from the base point	Markørens position fra basispunktet
 Position of the cursor from the base point, in steps of the grid ({} mm)	Markørens position fra basispunktet, i gittertrin ({} mm)
@@ -2510,6 +2515,7 @@ Remove the folder from the database	Fjern mappen fra databasen
 Remove the language (its translations stay in the dictionary)	Fjern sproget (dets oversættelser bliver i ordbogen)
 Remove the macro box (its items stay)	Fjern makroboksen (dens elementer bevares)
 Remove the mounting plane with everything mounted on it	Fjern monteringsplanet med alt, hvad der er monteret på det
+Remove the numbers	Fjern numrene
 Remove the value	Fjern værdien
 Remove the {} messages no longer reported	Fjern de {} meddelelser, der ikke længere rapporteres
 Remove unused	Fjern ubrugte
@@ -3377,6 +3383,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Et niveaus rum med deres armaturer og den beregnede belysningsstyrke som kort; armaturer på loftet flyttes her
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Rummene med krævet og opnået belysningsstyrke og jævnhed; et klik viser rummet
+The same position number: {}	Samme positionsnummer: {}
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valgte enhed fremhæves på alle sider: en spole med alle dens kontakter, enhedens øvrige funktioner
 The selected devices side by side on the selected rail, from its left end	De markerede enheder side om side på den markerede skinne, fra dens venstre ende
