@@ -2464,6 +2464,7 @@ Segment name or id	Osuuden nimi tai ID
 Segment path, e.g. Plant/Area 1	Segmentin polku, esim. Plant/Area 1
 Segment path: the parent of a segment (empty: top level), the segment of any other object	Segmenttipolku: segmentin ylätaso (tyhjä: ylin taso), minkä tahansa muun objektin segmentti
 Segments not to use, comma separated	Käyttämättä jätettävät osuudet pilkuilla erotettuina
+Segments of the number	Numeron segmentit
 Segments of the scheme: {}	Kaavion segmentit: {}
 Selective up to this short-circuit current in kA (0: not given)	Selektiivinen tähän oikosulkuvirtaan asti kA (0: ei annettu)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Laiteparien selektiivisyys ja varasuojaus valmistajien taulukoista osanumeron mukaan; lisää, korvaa tai poistaa merkinnän

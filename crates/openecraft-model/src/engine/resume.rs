@@ -30,7 +30,7 @@ pub struct Who {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Past {
     /// A change of a client.
-    Do(Txn, Who),
+    Do(Box<Txn>, Who),
     /// An undo of a client, with the ops that took its step back: one step, or steps joined into
     /// one (`History::join_last`), taken back together. Not always the newest: the programs of one
     /// client that share a host each take back their own.
@@ -56,7 +56,7 @@ impl Engine {
                     self.writers.record_by(&txn, Some(who));
                     undone.remove(&txn.client);
                     let stack = done.entry(txn.client).or_default();
-                    stack.push(txn);
+                    stack.push(*txn);
                     cap(stack, self.limit);
                 }
                 Past::Undo(by, ops) => {

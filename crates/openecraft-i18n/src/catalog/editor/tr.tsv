@@ -617,7 +617,6 @@ Colour, cross-section and wire type that wires take by class, without joining th
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Telin kendine ait olmadığı yerde renk, kesit ve tel tipi (Bağlantılar › Bağlantı sınıfları)
 Colours	Renkler
 Colours of the colour index only	Yalnızca renk indeksinin renkleri
-Column	Sütun
 Column / row strips	Sütun / satır şeritleri
 Column labels	Sütun yazıları
 Column numbering	Sütun numaralandırması
@@ -1069,7 +1068,6 @@ Electrical calculations	Elektrik hesaplamaları
 Electrical devices	Elektrik cihazları
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Bir akışkan cihazını tahrik eden veya izleyen elektrik cihazları (solenoid bobinleri, konum ve basınç şalterleri); her iki şema birbirine çapraz referans gösterir.
 Electro-fluid	Elektro-akışkan
-Elements	Öğeler
 Ellipse	Elips
 Embed as document page	Belge sayfası olarak göm
 Embeds a file (PDF, Word, Excel, image …) as a page	Bir dosyayı (PDF, Word, Excel, görüntü …) sayfa olarak gömer
@@ -1164,13 +1162,11 @@ Fastening hardware in the bill of materials	Malzeme listesinde sabitleme elemanl
 Fault	Arıza
 Favorite	Favori
 Favorites (JSON)	Favoriler (JSON)
-Field	Alan
 Field (name, description, company, creator, date, revision) or project property	Alan (name, description, company, creator, date, revision) veya proje özelliği
 Field length	Alan uzunluğu
 Field of luminaires	Armatür alanı
 Field widths and rows of meter and distribution cabinets	Sayaç ve dağıtım panolarının alan genişlikleri ve sıraları
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Alan; parçaların teknik verileri için tech:<ad>, proje özellikleri için prop:<ad>
-Fields	Alanlar
 Fields / rows	Alanlar / sıralar
 File format version {}. Files of older versions are converted when they are opened.	Dosya formatı sürümü {}. Eski sürümlerin dosyaları açılırken dönüştürülür.
 File name	Dosya adı
@@ -2270,7 +2266,6 @@ Panes	Paneller
 Paper	Kâğıt
 Parallel to	Şuna paralel
 Parameter	Parametre
-Parameters	Parametreler
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Şablondan bir proje başlatılırken parametreler sorulur; formüller başka değerleri hesaplar. Her ikisi de projenin metinlerindeki {NAME} yer tutucularını doldurur. Koşulu olan bir sayfa (REPORTS=yes), koşul sağlanmadığında dışarıda bırakılır.
 Parent section	Üst bölüm
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Malzeme listesi için mesafe parçalarının parça numarası; boş: uzaklık kadar uzun katalog mesafe parçası
@@ -2883,7 +2878,6 @@ Send backward	Bir arkaya gönder
 Send back…	Geri gönder…
 Send to back	Arkaya gönder
 Separator	Ayırıcı
-Separator text	Ayırıcı metin
 Server URL	Sunucu URL'si
 Server address and sign-in	Sunucu adresi ve oturum açma
 Server project properties	Sunucu projesinin özellikleri
@@ -3038,6 +3032,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Bir yerde duran ve tek yöne bakan biri: armatürlerin kamaşması artık varsayılan oturma yerlerinde değil, orada değerlendirilir
 Sort	Sıralama
 Sort by designation	Tanıma göre sırala
+Sort by number	Numaraya göre sırala
 Sort order	Sıralama
 Sort pages by designation	Sayfaları tanıma göre sırala
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sayfaları bölümleri içinde tanımlarına göre sıralar: sayfa ağacının seviyeleri ve belge türlerinin sırası (yapı yönetimi)
@@ -3079,7 +3074,6 @@ Stations and racks	İstasyonlar ve raflar
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU'lar ve bus kuplörleri için istasyonlar, bus sistemleri, slotlar, başlangıç adresleri, nokta adresleri, IP adresleri ve hat topolojisi
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Bir PLC aracından istasyonlar, modüller, adresler, alt ağlar ve değişken açıklamaları
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	İstasyonlar, raflar, modüller, bus sistemleri, PLC araçlarıyla AutomationML alışverişi
-Step	Adım
 Still reported	Hâlâ bildiriliyor
 Stock length	Stok uzunluğu
 Stop placing for this device	Bu cihaz için yerleştirmeyi bitir

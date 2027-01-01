@@ -602,7 +602,6 @@ Colour the cable ducts by their fill level	Colorare canale de cablu după gradul
 Colour, cross-section and wire type that wires take by class, without joining their nets	Culoarea, secțiunea și tipul de conductor pe care conductoarele le preiau după clasă, fără a le uni rețelele
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Culoarea, secțiunea și tipul de conductor acolo unde conductorul nu are (Conexiuni › Clase de conexiune)
 Colours	Culori
-Column	Coloană
 Column / row strips	Benzi de coloane / rânduri
 Column labels	Etichete de coloane
 Column numbering	Numerotarea coloanelor
@@ -1029,7 +1028,6 @@ Electrical calculations	Calcule electrice
 Electrical devices	Dispozitive electrice
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Dispozitive electrice care acționează sau monitorizează un dispozitiv de fluid (bobine de electrovalvă, limitatoare de cursă și presostate); ambele scheme afișează referințe încrucișate între ele.
 Electro-fluid	Electro-fluid
-Elements	Elemente
 Ellipse	Elipsă
 Embed as document page	Încorporare ca pagină de document
 Embeds a file (PDF, Word, Excel, image …) as a page	Încorporează un fișier (PDF, Word, Excel, imagine …) ca pagină
@@ -1119,13 +1117,11 @@ Fastening hardware in the bill of materials	Elemente de fixare în lista de mate
 Fault	Defect
 Favorite	Favorit
 Favorites (JSON)	Favorite (JSON)
-Field	Câmp
 Field (name, description, company, creator, date, revision) or project property	Câmp (name, description, company, creator, date, revision) sau proprietate de proiect
 Field length	Lungime câmp
 Field of luminaires	Câmp de corpuri de iluminat
 Field widths and rows of meter and distribution cabinets	Lățimile câmpurilor și rândurile dulapurilor de contoare și de distribuție
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Câmp; tech:<name> pentru datele tehnice ale articolelor, prop:<name> pentru proprietățile proiectului
-Fields	Câmpuri
 Fields / rows	Câmpuri / rânduri
 File format version {}. Files of older versions are converted when they are opened.	Versiunea formatului de fișier {}. Fișierele versiunilor mai vechi sunt convertite la deschidere.
 File name	Nume fișier
@@ -2200,7 +2196,6 @@ Panes	Panouri
 Paper	Hârtie
 Parallel to	Paralel cu
 Parameter	Parametru
-Parameters	Parametri
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrii sunt ceruți la pornirea unui proiect din șablon; formulele calculează alte valori. Ambele completează {NAME} în textele proiectului. O pagină cu o condiție (REPORTS=yes) este omisă când aceasta nu este îndeplinită.
 Parent section	Secțiune părinte
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Numărul de articol al distanțierelor pentru lista de materiale; gol: distanțierul din catalog cu lungimea distanței
@@ -2804,7 +2799,6 @@ Send backward	Trimite mai în spate
 Send back…	Trimite înapoi…
 Send to back	Trimite în spate
 Separator	Separator
-Separator text	Text separator
 Server URL	URL server
 Server address and sign-in	Adresa serverului și autentificare
 Server project properties	Proprietățile proiectului de pe server
@@ -2952,6 +2946,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	O persoană la un loc, care privește într-o direcție: orbirea provocată de corpurile de iluminat este evaluată acolo și nu mai este evaluată la locuri presupuse
 Sort	Sortare
 Sort by designation	Sortare după denumire
+Sort by number	Sortare după număr
 Sort order	Ordine de sortare
 Sort pages by designation	Sortează paginile după denumire
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortează paginile în cadrul secțiunilor lor după denumire: nivelurile arborelui paginilor și ordinea tipurilor de document (gestionarea structurii)
@@ -2993,7 +2988,6 @@ Stations and racks	Stații și rack-uri
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stații pentru CPU-uri și cuploare de magistrală, sisteme de magistrală, sloturi, adrese de start, adrese de puncte, adrese IP și o topologie liniară
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stații, module, adrese, subrețele și comentarii ale variabilelor dintr-un instrument PLC
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stații, rack-uri, module, sisteme de magistrală, schimb AutomationML cu instrumente PLC
-Step	Pas
 Still reported	Încă raportat
 Stock length	Lungime de stoc
 Stop placing for this device	Oprire plasare pentru acest dispozitiv
