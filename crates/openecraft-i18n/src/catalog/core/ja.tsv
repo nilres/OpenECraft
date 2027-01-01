@@ -2251,6 +2251,7 @@ The drawing has no closed outline	図面に閉じた輪郭がありません
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
 The embedded copy of the reference drawing is damaged	参照図面の埋め込みコピーが破損しています
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} の例外にはドリル (パンチングマシンでは丸パンチ) が必要です。T{} は該当しません
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	エクスポートプロファイル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	観測者の目は床から300 mm以上、天井より下の {} mm にあります
 The file holds no symbols: export the symbol library itself in EPLAN	ファイルにシンボルがありません。EPLAN でシンボルライブラリ自体をエクスポートしてください
@@ -2632,6 +2633,7 @@ Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年
 Zener diode	ツェナーダイオード
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	「{}」は例外ではありません。直径と工具を指定してください (例: 4.1 T4)
 \"{}\" is not a file name	\"{}\" はファイル名ではありません
 above	上
 accepted	受理
@@ -3134,6 +3136,8 @@ yellow	黄
 {}: {} values of undefined properties	{}: 未定義のプロパティの値 {} 件
 {}: {} wires end there, the connection point takes {}	{}：{} 本の電線がここで終わりますが、接続ポイントは {} 本までです
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} を配置、割り当てられた部品が提供: {}
+{}: Ø{} with {}	{}: Ø{} を {} で加工
 {}{} has to be reworked: {}	{}{} は手直しが必要です: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
+Ø{} has two exceptions	Ø{} の例外が 2 つあります

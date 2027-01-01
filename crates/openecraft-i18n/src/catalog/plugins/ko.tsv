@@ -332,6 +332,7 @@ Diameter of a hole at both ends (0: none)	양쪽 끝 구멍의 직경(0: 없음)
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	원형 컷아웃의 직경, 6각형 또는 8각형의 맞변 거리(mm)
 Diameter of the conductors, mm (default 8)	도체 직경, mm (기본값 8)
 Diameter of the rod, mm (default 16)	피뢰침 직경, mm (기본값 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	다른 크기의 드릴 또는 원형 펀치로 가공하는 직경(예: 4.1 T4; 22 T116). 비어 있음: 없음
 Dimension id	치수 ID
 Direction of the stem: left, right, up or down (default: from the wires there)	줄기의 방향: left, right, up 또는 down (기본: 해당 지점의 연결선에 따라)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	시선 방향(도), 평면도에서 시계 방향: 0은 x축 방향을 봅니다
@@ -525,6 +526,7 @@ Highest ambient temperature in °C	최고 주위 온도(°C)
 Highest device above the floor (0: not checked)	바닥으로부터 가장 높은 장치 높이(0: 검사 안 함)
 Highest inside temperature in °C	최고 내부 온도(°C)
 Highest three-phase short-circuit current at the supply in kA	전원 공급부의 최대 3상 단락 전류(kA)
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	같은 크기의 공구가 없는 구멍: none(밀링, 니블링 또는 수동 작업), smaller 또는 bigger(다음으로 작거나 큰 드릴 또는 펀치, 나사에는 사용 안 함)
 Horizontal alignment: left, center or right	가로 맞춤: left, center 또는 right
 Horizontal pitch of the pattern in mm	패턴의 가로 간격(mm)
 Hose colour	호스 색상
@@ -635,6 +637,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	프로젝트 텍스트가 작성된 언어(예: en)
 Larger round holes are milled, mm	이보다 큰 원형 구멍은 밀링 가공(mm)
 Largest difference between hole and tool, mm	구멍과 공구 간 최대 차이(mm)
+Largest difference of the next tool from the hole, mm	다음 공구와 구멍 간 최대 차이(mm)
 Latitude in degrees, north positive; give it with the longitude	위도(도), 북쪽이 양수. 경도와 함께 지정하세요
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	파일 없는 한 해의 위도(도), 북쪽이 양수; 없으면: 부지의 값 (경도와 함께)
 Layer name	레이어 이름
@@ -1692,6 +1695,7 @@ Unknown preset: {}	알 수 없는 사전 설정: {}
 Unknown program format {}	알 수 없는 프로그램 형식 {}
 Unknown prompt: {}	알 수 없는 지시문: {}
 Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
+Unknown rule {}: none, smaller or bigger	알 수 없는 규칙 {}: none, smaller 또는 bigger
 Unknown segment kind: {}	알 수 없는 구간 종류: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	알 수 없는 모양 {}: rect, round, slot, hexagon 또는 octagon

@@ -2342,6 +2342,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	Výkres odkazuje na blok {}, který nedefinuje
 The embedded copy of the reference drawing is damaged	Vložená kopie referenčního výkresu je poškozena
 The embedded document {} is damaged	Vložený dokument {} je poškozen
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Výjimka pro Ø{} potřebuje vrták, na děrovacím lisu kruhový razník: T{} jím není
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profil exportu {} pochází z normy {}: chcete-li změnit profil projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Oči pozorovatele jsou alespoň 300 mm nad podlahou a pod stropem ve výšce {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Soubor neobsahuje žádné symboly: exportujte v EPLANu samotnou knihovnu symbolů
@@ -2739,6 +2740,7 @@ Wrong number of values for {}	Nesprávný počet hodnot pro {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok výroby
 Zener diode	Zenerova dioda
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}“ není výjimka: průměr a nástroj, např. 4.1 T4
 \"{}\" is not a file name	„{}“ není název souboru
 above	nahoře
 accepted	přijatý
@@ -3264,6 +3266,8 @@ yellow	žlutá
 {}: {} values of undefined properties	{}: {} hodnot nedefinovaných vlastností
 {}: {} wires end there, the connection point takes {}	{}: končí tam {} vodičů, přípojný bod pojme {}
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} umístěno, přiřazené artikly poskytují {}
+{}: Ø{} with {}	{}: Ø{} nástrojem {}
 {}{} has to be reworked: {}	{}{} je nutné přepracovat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
+Ø{} has two exceptions	Ø{} má dvě výjimky

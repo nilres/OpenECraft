@@ -359,6 +359,7 @@ Diameter of a hole at both ends (0: none)	Her iki uçtaki deliğin çapı (0: yo
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Yuvarlak kesimin çapı, altıgen veya sekizgenin anahtar ağzı, mm cinsinden
 Diameter of the conductors, mm (default 8)	İletkenlerin çapı, mm (varsayılan 8)
 Diameter of the rod, mm (default 16)	Çubuğun çapı, mm (varsayılan 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Başka boyuttaki bir matkap veya yuvarlak zımba ile yapılan çaplar, ör. 4.1 T4; 22 T116; boş: yok
 Dimension id	Ölçünün kimliği
 Direction of the stem: left, right, up or down (default: from the wires there)	Gövdenin yönü: left, right, up veya down (varsayılan: oradaki tellere göre)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Derece cinsinden bakış yönü, planda saat yönünde: 0, x boyunca bakar
@@ -557,6 +558,7 @@ Highest ambient temperature in °C	°C cinsinden en yüksek ortam sıcaklığı
 Highest device above the floor (0: not checked)	Zeminden en yüksek cihaz (0: kontrol edilmez)
 Highest inside temperature in °C	°C cinsinden en yüksek iç sıcaklık
 Highest three-phase short-circuit current at the supply in kA	kA cinsinden beslemedeki en yüksek üç fazlı kısa devre akımı
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Kendi boyutunda takımı olmayan delikler: none (frezelenir, nibbling ile veya elle yapılır), smaller veya bigger (bir sonraki küçük veya büyük matkap ya da zımba; dişler için değil)
 Horizontal alignment: left, center or right	Yatay hizalama: left, center veya right
 Horizontal pitch of the pattern in mm	mm cinsinden desenin yatay aralığı
 Hose colour	Hortum rengi
@@ -672,6 +674,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Proje metinlerinin yazıldığı dil, ör. en
 Larger round holes are milled, mm	Daha büyük yuvarlak delikler frezelenir, mm
 Largest difference between hole and tool, mm	Delik ile takım arasındaki en büyük fark, mm
+Largest difference of the next tool from the hole, mm	Sonraki takım ile delik arasındaki en büyük fark, mm
 Latitude in degrees, north positive; give it with the longitude	Derece cinsinden enlem, kuzey pozitif; boylamla birlikte verin
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Dosyasız yılın derece cinsinden enlemi, kuzey pozitif; verilmezse: arsanınki (boylamla birlikte)
 Layer name	Katman adı
@@ -1800,6 +1803,7 @@ Unknown preset: {}	Bilinmeyen ön ayar: {}
 Unknown program format {}	Bilinmeyen program formatı {}
 Unknown prompt: {}	Bilinmeyen istem: {}
 Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
+Unknown rule {}: none, smaller or bigger	Bilinmeyen kural {}: none, smaller veya bigger
 Unknown segment kind: {}	Bilinmeyen segment türü: {}
 Unknown separator: {}	Bilinmeyen ayırıcı: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Bilinmeyen şekil {}: rect, round, slot, hexagon veya octagon

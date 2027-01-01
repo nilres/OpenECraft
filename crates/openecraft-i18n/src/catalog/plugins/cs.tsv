@@ -337,6 +337,7 @@ Diameter of a hole at both ends (0: none)	Průměr otvoru na obou koncích (0: �
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Průměr kruhového výřezu, rozměr klíče šestiúhelníku nebo osmiúhelníku, v mm
 Diameter of the conductors, mm (default 8)	Průměr vodičů, mm (výchozí 8)
 Diameter of the rod, mm (default 16)	Průměr tyče, mm (výchozí 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Průměry, které vyrábí vrták nebo kruhový razník jiné velikosti, např. 4.1 T4; 22 T116; prázdné: žádné
 Dimension id	Id kóty
 Direction of the stem: left, right, up or down (default: from the wires there)	Směr stopky: left, right, up nebo down (výchozí: podle vodičů v místě)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Směr pohledu ve stupních, ve směru hodinových ručiček v plánu: 0 se dívá podél x
@@ -531,6 +532,7 @@ Highest ambient temperature in °C	Nejvyšší okolní teplota v °C
 Highest device above the floor (0: not checked)	Nejvyšší přístroj nad podlahou (0: nekontroluje se)
 Highest inside temperature in °C	Nejvyšší vnitřní teplota v °C
 Highest three-phase short-circuit current at the supply in kA	Nejvyšší třífázový zkratový proud na přívodu v kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Otvory bez nástroje své velikosti: none (frézují se, prostřihují nebo zůstanou na ruční práci), smaller nebo bigger (nejbližší menší nebo větší vrták či razník; ne pro závity)
 Horizontal alignment: left, center or right	Vodorovné zarovnání: left, center nebo right
 Horizontal pitch of the pattern in mm	Vodorovná rozteč vzoru v mm
 Hose colour	Barva hadice
@@ -646,6 +648,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Jazyk, ve kterém jsou texty projektu napsány, např. en
 Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
 Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
+Largest difference of the next tool from the hole, mm	Největší rozdíl nejbližšího nástroje od otvoru, mm
 Latitude in degrees, north positive; give it with the longitude	Zeměpisná šířka ve stupních, sever kladně; zadejte ji spolu se zeměpisnou délkou
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Zeměpisná šířka roku bez souboru ve stupních, sever kladně; bez zadání: hodnota pozemku (se zeměpisnou délkou)
 Layer name	Název vrstvy
@@ -1718,6 +1721,7 @@ Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
 Unknown report scheme: {}	Neznámé schéma výkazu: {}
+Unknown rule {}: none, smaller or bigger	Neznámé pravidlo {}: none, smaller nebo bigger
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Neznámý tvar {}: rect, round, slot, hexagon nebo octagon

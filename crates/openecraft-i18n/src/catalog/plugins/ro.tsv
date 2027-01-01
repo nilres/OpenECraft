@@ -336,6 +336,7 @@ Diameter of a hole at both ends (0: none)	Diametrul unei găuri la ambele capete
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diametrul unui decupaj rotund, deschiderea cheii unui hexagon sau octogon, în mm
 Diameter of the conductors, mm (default 8)	Diametrul conductoarelor, mm (implicit 8)
 Diameter of the rod, mm (default 16)	Diametrul tijei, mm (implicit 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diametre executate cu un burghiu sau un poanson rotund de altă mărime, de ex. 4.1 T4; 22 T116; gol: niciunul
 Dimension id	Id-ul cotei
 Direction of the stem: left, right, up or down (default: from the wires there)	Direcția tijei: left, right, up sau down (implicit: după firele de acolo)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direcția privirii în grade, în sens orar pe plan: 0 privește de-a lungul lui x
@@ -530,6 +531,7 @@ Highest ambient temperature in °C	Temperatura ambiantă maximă în °C
 Highest device above the floor (0: not checked)	Cel mai înalt dispozitiv deasupra podelei (0: neverificat)
 Highest inside temperature in °C	Temperatura interioară maximă în °C
 Highest three-phase short-circuit current at the supply in kA	Cel mai mare curent de scurtcircuit trifazat la alimentare în kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Găuri fără sculă de mărimea lor: none (frezate, nibelate sau executate manual), smaller sau bigger (următorul burghiu sau poanson mai mic ori mai mare; nu pentru filete)
 Horizontal alignment: left, center or right	Aliniere orizontală: left, center sau right
 Horizontal pitch of the pattern in mm	Pasul orizontal al modelului în mm
 Hose colour	Culoare furtun
@@ -645,6 +647,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Limba în care sunt scrise textele proiectului, de ex. en
 Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
 Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
+Largest difference of the next tool from the hole, mm	Cea mai mare diferență între scula următoare și gaură, mm
 Latitude in degrees, north positive; give it with the longitude	Latitudinea în grade, pozitivă spre nord; indicați-o împreună cu longitudinea
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitudinea anului fără fișier în grade, pozitivă spre nord; fără: cea a terenului (cu longitudinea)
 Layer name	Numele stratului
@@ -1717,6 +1720,7 @@ Unknown preset: {}	Presetare necunoscută: {}
 Unknown program format {}	Format de program necunoscut {}
 Unknown prompt: {}	Prompt necunoscut: {}
 Unknown report scheme: {}	Schemă de raport necunoscută: {}
+Unknown rule {}: none, smaller or bigger	Regulă necunoscută {}: none, smaller sau bigger
 Unknown segment kind: {}	Tip de segment necunoscut: {}
 Unknown separator: {}	Separator necunoscut: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Formă necunoscută {}: rect, round, slot, hexagon sau octagon

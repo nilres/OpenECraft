@@ -2348,6 +2348,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	De tekening verwijst naar het blok {}, dat zij niet definieert
 The embedded copy of the reference drawing is damaged	De ingesloten kopie van de referentietekening is beschadigd
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	De uitzondering voor Ø{} heeft een boor nodig, op een ponsmachine een ronde stempel: T{} is dat niet
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het exportprofiel {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	De ogen van een waarnemer zijn minstens 300 mm boven de vloer en onder het plafond op {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Het bestand bevat geen symbolen: exporteer in EPLAN de symboolbibliotheek zelf
@@ -2745,6 +2746,7 @@ Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar
 Zener diode	Zenerdiode
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" is geen uitzondering: een diameter en een gereedschap, bijv. 4.1 T4
 \"{}\" is not a file name	\"{}\" is geen bestandsnaam
 above	boven
 accepted	geaccepteerd
@@ -3271,6 +3273,8 @@ yellow	geel
 {}: {} values of undefined properties	{}: {} waarden van niet-gedefinieerde eigenschappen
 {}: {} wires end there, the connection point takes {}	{}: daar eindigen {} draden, het aansluitpunt neemt er {} op
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} geplaatst, toegewezen artikelen bieden {}
+{}: Ø{} with {}	{}: Ø{} met {}
 {}{} has to be reworked: {}	{}{} moet worden nabewerkt: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
+Ø{} has two exceptions	Ø{} heeft twee uitzonderingen
