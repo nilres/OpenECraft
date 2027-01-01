@@ -441,6 +441,7 @@ First byte of the inputs (and outputs)	Första byte för ingångarna (och utgån
 First byte of the outputs if it differs; -1 removes it	Första byte för utgångarna om den avviker; -1 tar bort den
 First counter value (default 1)	Första räknarvärde (standard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Ge först komponenterna vars bokstäver inte passar projektets bokstavskoder koden för deras klass (-K3 till -QA3, med alla deras funktioner)
+First number (default 1)	Första numret (standard 1)
 First page number (default 1)	Första sidnummer (standard 1)
 First row with the column names	Första raden med kolumnnamnen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterar plastkåporna på alla fält i fältrastret i en kapsling, eller i varje kapsling, eller tar av dem alla
@@ -589,6 +590,7 @@ Ids of the symbols of the pins to move (see get_plug)	Id för symbolerna för st
 Ids of the symbols of the pins to number (see get_plug); without them all	Id för symbolerna för de stift som ska numreras (se get_plug); utan dem alla
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id för plintarna som ska förenas (se get_strip); ett block förenas med alla sina våningar
 Ids of the terminals to move (see get_strip)	Id för plintarna som ska flyttas (se get_strip)
+Ids of the terminals (see get_strip)	Plintarnas id:n (se get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id för de plintar som ska numreras (se get_strip); utan dem alla
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrka på arbetsplanet som fältet ska nå, i lx; utan: vad rummet kräver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrka utomhus som hälften av årets dagsljustimmar når, i lx; 0: okänd

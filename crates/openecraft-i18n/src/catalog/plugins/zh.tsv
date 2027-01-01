@@ -436,6 +436,7 @@ First byte of the inputs (and outputs)	输入（及输出）的第一个字节
 First byte of the outputs if it differs; -1 removes it	输出的第一个字节（如有不同）；-1 将其移除
 First counter value (default 1)	计数器起始值（默认 1）
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先将字母与项目字母代码不符的设备改为其类别的代码（-K3 改为 -QA3，连同其所有功能）
+First number (default 1)	起始编号（默认 1）
 First page number (default 1)	起始页号（默认 1）
 First row with the column names	包含列名的第一行
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	安装一个机柜或每个机柜的区域网格中所有面板的塑料盖板，或将其全部拆下
@@ -583,6 +584,7 @@ Ids of the symbols of the pins to move (see get_plug)	要移动的插针的符�
 Ids of the symbols of the pins to number (see get_plug); without them all	要编号的引脚的符号 ID（见 get_plug）；不指定则为全部
 Ids of the terminals to join (see get_strip); a block joins with all its levels	要合并的端子的 ID（见 get_strip）；端子块连同其所有层一起合并
 Ids of the terminals to move (see get_strip)	要移动的端子的 ID（见 get_strip）
+Ids of the terminals (see get_strip)	端子的 ID（参见 get_strip）
 Ids of the terminals to number (see get_strip); without them all	要编号的端子的 ID（见 get_strip）；不指定则为全部
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知
