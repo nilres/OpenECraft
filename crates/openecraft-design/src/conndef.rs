@@ -812,8 +812,14 @@ pub struct Existing {
 /// The connections whose data the connection of the wire `line` can take, those that fit it best first and else in their
 /// order; cable cores are left out, their data is that of the cable.
 pub fn existing(prj: &Project, connections: &[Connection], line: u64) -> Vec<Existing> {
-    let ends = |c: &Connection| [c.a, c.b].map(|p| crate::netlist::pin_designation(prj, p));
-    let is_own = |c: &Connection| c.wires.iter().any(|w| w.1 == line);
+    let keys = crate::model::terminal_blocks::Keys::new(prj);
+    let ends = |c: &Connection| [c.a, c.b].map(|p| crate::netlist::pin_designation_by(prj, &keys, p));
+    // The connections of a net share the list of its wires, which is long on one that runs through the project: each list once.
+    let mut lists: HashMap<*const (usize, u64), bool> = HashMap::new();
+    for c in connections {
+        lists.entry(c.wires.as_ptr()).or_insert_with(|| c.wires.iter().any(|w| w.1 == line));
+    }
+    let is_own = |c: &Connection| lists[&c.wires.as_ptr()];
     let own: Vec<[String; 2]> = connections.iter().filter(|c| is_own(c)).map(ends).collect();
     let plans: HashMap<ConnectionKey, u64> = prj.pages.iter().flat_map(|p| &p.conn_defs).filter_map(|c| c.planned().map(|(a, b)| (ConnectionKey::new(a.into(), b.into()), c.id))).collect();
     let mut out: Vec<Existing> = connections.iter().filter(|c| c.joint.is_empty() && c.cable.is_empty() && !is_own(c)).filter_map(|c| {
