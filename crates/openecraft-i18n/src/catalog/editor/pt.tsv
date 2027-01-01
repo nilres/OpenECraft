@@ -1019,6 +1019,7 @@ Eaves	Beiral
 Edge length of the routing grid: smaller is finer and slower	Comprimento da aresta da grade de roteamento: menor é mais fino e mais lento
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Borda em que a porta é articulada, vista de frente: a vista 3D abre a porta ali e os fios da porta passam por ela
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Borda em que o quadro basculante tem as dobradiças, visto de frente: ali seus fios passam para o armário
+Edit harness	Editar chicote
 Edit in table	Editar em tabela
 Edit in table…	Editar em tabela…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modo de edição: arraste os edifícios para os seus lugares na planta de situação e gire-os; um clique num ambiente não o abre mais
@@ -1162,6 +1163,7 @@ Fit page	Ajustar página
 Fits {}	Compatível com {}
 Fitted	Montada
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Ajustada ao retângulo mantendo a proporção (PNG, JPEG)
+Fixings	Fixações
 Float	Desacoplar
 Floor	Piso
 Floor above ground	Piso acima do terreno
@@ -1292,6 +1294,7 @@ Half down	Meio abaixada
 Handle	Ponto de fixação
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
+Harness navigator	Navegador de chicotes
 Harness {} cannot be told from another one by its tag: rename it	O chicote {} não se distingue de outro pela sua etiqueta: renomeie-o
 Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em volta da etiqueta: remova-os
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
@@ -2394,6 +2397,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Grupos de propriedades
 Property placement	Posicionamento de propriedades
 Property removed with {} values	Propriedade removida com {} valores
+Protections	Proteções
 Publish	Publicar
 Put a room here	Colocar uma sala aqui
 Put in	Inserir

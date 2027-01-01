@@ -1018,6 +1018,7 @@ Eaves	Карниз
 Edge length of the routing grid: smaller is finer and slower	Довжина ребра сітки прокладання: менше – точніше й повільніше
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Край, на якому навішені двері, вигляд спереду: 3D-вигляд відчиняє двері там, і проводи дверей проходять через нього
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Край, на якому навішено поворотну раму, вигляд спереду: там її проводи переходять до шафи
+Edit harness	Змінити джгут
 Edit in table	Редагувати в таблиці
 Edit in table…	Редагувати в таблиці…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим редагування: перетягуйте будівлі на їхні місця на ситуаційному плані й повертайте їх; клацання по приміщенню більше не відкриває його
@@ -1161,6 +1162,7 @@ Fit page	Умістити сторінку
 Fits {}	Підходить до {}
 Fitted	Встановлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписується в прямокутник зі збереженням пропорцій (PNG, JPEG)
+Fixings	Кріплення
 Float	Відкріпити
 Floor	Днище
 Floor above ground	Підлога над землею
@@ -1291,6 +1293,7 @@ Half down	Наполовину опущено
 Handle	Точка захоплення
 Handle: {} · {}: next handle	Точка захоплення: {} · {}: наступна точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
+Harness navigator	Навігатор джгутів
 Harness {} cannot be told from another one by its tag: rename it	Джгут {} не можна відрізнити від іншого за позначенням: перейменуйте його
 Harness {} has blanks around its tag: remove them	Навколо позначення джгута {} є пробіли: видаліть їх
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
@@ -2393,6 +2396,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Групи властивостей
 Property placement	Розміщення властивостей
 Property removed with {} values	Властивість вилучено разом зі значеннями: {}
+Protections	Захист
 Publish	Опублікувати
 Put a room here	Поставити сюди приміщення
 Put in	Вставити

@@ -196,6 +196,7 @@ pub struct App {
     plc_pane: openecraft_panes::app::plc_pane::PlcPane,
     /// The Strips / plugs pane (roadmap 2.41 PR 6).
     strips_pane: openecraft_panes::app::strips_pane::StripsPane,
+    harnesses_pane: openecraft_panes::app::harnesses_pane::HarnessesPane,
     /// The Unplaced pane (roadmap 2.41 PR 7), whose rows the insert center lists too.
     unplaced_pane: openecraft_panes::app::unplaced_pane::UnplacedPane,
     report_filter: String,
@@ -768,6 +769,7 @@ impl App {
             cables_pane: Default::default(),
             plc_pane: Default::default(),
             strips_pane: Default::default(),
+            harnesses_pane: Default::default(),
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
@@ -1431,6 +1433,7 @@ impl App {
         self.cables_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.plc_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.strips_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.harnesses_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.unplaced_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views, &self.parts_db);
         self.check_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.review_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);

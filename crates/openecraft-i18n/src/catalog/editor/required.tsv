@@ -1597,6 +1597,7 @@ Edge length of the routing grid: smaller is finer and slower	Kantenlänge des Ve
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kante, an der die Tür angeschlagen ist, von vorn gesehen: die 3D-Ansicht öffnet die Tür dort, und die Türleitungen laufen darüber	Bord où la porte est montée sur charnières, vu de face : la vue 3D ouvre la porte de ce côté et les fils de la porte passent par là	Borde en el que la puerta tiene las bisagras, visto de frente: la vista 3D abre la puerta por ahí y los cables de la puerta pasan por él
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Kante, an der der Schwenkrahmen angeschlagen ist, von vorn gesehen: Dort gehen seine Drähte in den Schaltschrank über	Bord où le cadre pivotant est monté sur charnières, vu de face : ses fils passent vers l'armoire à cet endroit	Borde en el que el bastidor pivotante tiene las bisagras, visto de frente: allí pasan sus hilos al armario
 Edit date, author and description	Datum, Autor und Beschreibung bearbeiten	Modifier la date, l'auteur et la description	Editar fecha, autor y descripción
+Edit harness	Kabelbaum bearbeiten	Modifier le faisceau	Editar mazo
 Edit in table	In Tabelle bearbeiten	Modifier dans un tableau	Editar en tabla
 Edit in table…	In Tabelle bearbeiten…	Modifier dans un tableau…	Editar en tabla…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bearbeitungsmodus: Gebäude im Lageplan an ihren Platz ziehen und drehen; ein Klick auf einen Raum öffnet ihn dann nicht mehr	Mode édition : faire glisser les bâtiments à leur place dans le plan de situation et les tourner ; un clic sur une pièce ne l'ouvre plus	Modo de edición: arrastre los edificios a su sitio en el plano de situación y gírelos; un clic en un local ya no lo abre
@@ -1807,6 +1808,7 @@ Fitting the terminal ({} mm)	Passend zur Klemme ({} mm)	Adapté à la borne ({} 
 Fix all {} of this kind	Alle {} dieser Art beheben	Corriger les {} de ce type	Corregir los {} de este tipo
 Fixed page output from another project	Feste Seite aus einem anderen Projekt	Page figée issue d'un autre projet	Página fija de otro proyecto
 Fixing	Befestigung	Fixation	Fijación
+Fixings	Befestigungen	Fixations	Fijaciones
 Float	Abdocken	Détacher	Desacoplar
 Floor	Boden	Fond	Suelo
 Floor above ground	Boden über Gelände	Sol au-dessus du terrain	Suelo sobre el terreno
@@ -2015,6 +2017,7 @@ Handle	Anfasspunkt	Point d'accroche	Punto de agarre
 Handle: {} · {}: next handle	Anfasspunkt: {} · {}: nächster Anfasspunkt	Point d'accroche : {} · {} : point suivant	Punto de agarre: {} · {}: siguiente punto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration und SPS-Variablen für TIA Portal und andere SPS-Werkzeuge	Configuration matérielle et variables automate pour TIA Portal et d'autres outils automate	Configuración de hardware y variables PLC para TIA Portal y otras herramientas PLC
 Harness interface (JSON)…	Kabelbaum-Schnittstelle (JSON)…	Interface faisceau (JSON)…	Interfaz del mazo (JSON)…
+Harness navigator	Kabelbaum-Navigator	Navigateur de faisceaux	Navegador de mazos
 Harness {} cannot be told from another one by its tag: rename it	Kabelbaum {} lässt sich an seinem Kennzeichen nicht von einem anderen unterscheiden: benennen Sie ihn um	Le faisceau {} ne se distingue pas d'un autre par son repère : renommez-le	El mazo {} no se distingue de otro por su designación: cámbiele el nombre
 Harness {} has blanks around its tag: remove them	Der Kabelbaum {} hat Leerzeichen um sein Kennzeichen: entfernen Sie sie	Le faisceau {} a des espaces autour de son repère : supprimez-les	El mazo {} tiene espacios alrededor de su designación: quítelos
 Hash	Hash	Hash	Hash
@@ -3590,6 +3593,7 @@ Property values no definition explains ({})	Eigenschaftswerte, die keine Definit
 Property {} added	Eigenschaft {} hinzugefügt	Propriété {} ajoutée	Propiedad {} añadida
 Proposal	Vorschlag	Proposition	Propuesta
 Proposed	Vorgeschlagen	Proposé	Propuesto
+Protections	Schutzelemente	Protections	Protecciones
 Protections and fixings ({})	Schutz und Befestigungen ({})	Protections et fixations ({})	Protecciones y fijaciones ({})
 Protective device up to	Schutzeinrichtung bis	Dispositif de protection jusqu'à	Dispositivo de protección hasta
 Publish	Veröffentlichen	Publier	Publicar
@@ -4859,6 +4863,7 @@ The glare rating of the luminaires at the seat where they glare most	Die Blendun
 The graphic shows every column; choose the table to hide columns	Die Grafik zeigt alle Spalten; zum Ausblenden die Tabelle wählen	Le graphique montre toutes les colonnes ; choisir le tableau pour en masquer	El gráfico muestra todas las columnas; elegir la tabla para ocultarlas
 The grid operator decides the network system and the service fuse: ask for them.	Netzform und Hausanschlusssicherung legt der Netzbetreiber fest: dort erfragen.	Le gestionnaire de réseau fixe le schéma de liaison à la terre et le fusible de branchement : renseignez-vous auprès de lui.	La distribuidora decide el esquema de conexión a tierra y el fusible de acometida: consúltelos con ella.
 The grips are those of a selected item in the flat views and the control points of the 3D view; a key point is a point the object snap pulls the pointer onto. The colours paint the page editor, the panel layout and the 3D view; a new object is the preview of what is placed.	Griffe sind die eines ausgewählten Elements in den flachen Ansichten und die Stützpunkte der 3D-Ansicht; ein Fangpunkt ist ein Punkt, auf den der Objektfang den Zeiger zieht. Die Farben gelten im Seiteneditor, im Aufbau und in der 3D-Ansicht; ein neues Objekt ist die Vorschau dessen, was platziert wird.	Les poignées sont celles d'un élément sélectionné dans les vues planes et les points de contrôle de la vue 3D ; un point clé est un point sur lequel l'accrochage aux objets attire le pointeur. Les couleurs s'appliquent à l'éditeur de pages, à l'implantation et à la vue 3D ; un nouvel objet est l'aperçu de ce qui est placé.	Los tiradores son los de un elemento seleccionado en las vistas planas y los puntos de control de la vista 3D; un punto clave es un punto al que el ajuste a objetos lleva el puntero. Los colores se aplican al editor de páginas, a la disposición del armario y a la vista 3D; un objeto nuevo es la vista previa de lo que se coloca.
+The harnesses with their connectors, wires, protections, fixings and parts; a click selects them on the page and in the panel layout	Die Kabelbäume mit ihren Steckern, Leitungen, Schutzelementen, Befestigungen und Artikeln; ein Klick wählt sie auf der Seite und im Schaltschrankaufbau aus	Les faisceaux avec leurs connecteurs, fils, protections, fixations et articles ; un clic les sélectionne sur la page et dans l'implantation de l'armoire	Los mazos con sus conectores, hilos, protecciones, fijaciones y artículos; un clic los selecciona en la página y en la disposición del armario
 The history before {} was cleaned up	Der Verlauf vor {} wurde bereinigt	L'historique antérieur au {} a été nettoyé	El historial anterior a {} se ha depurado
 The history could not be read: {}	Der Verlauf konnte nicht gelesen werden: {}	L'historique n'a pas pu être lu : {}	No se pudo leer el historial: {}
 The history has no change of it	Der Verlauf enthält keine Änderung daran	L'historique n'en contient aucune modification	El historial no contiene ningún cambio

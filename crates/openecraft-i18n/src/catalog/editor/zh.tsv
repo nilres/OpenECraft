@@ -991,6 +991,7 @@ Eaves	檐口
 Edge length of the routing grid: smaller is finer and slower	布线栅格的边长：越小越精细，但越慢
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	从正面看柜门铰链所在的边：3D 视图从此边打开柜门，柜门导线经过此边
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	旋转框架的铰链所在边缘，从正面看：其导线在此处通向机柜
+Edit harness	编辑线束
 Edit in table	在表格中编辑
 Edit in table…	在表格中编辑…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	编辑模式：在总平面图中将建筑物拖到其位置并旋转；单击房间不再打开它
@@ -1128,6 +1129,7 @@ Fit page	适合页面
 Fits {}	适配 {}
 Fitted	已安装
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	按原比例缩放到矩形中（PNG、JPEG）
+Fixings	固定件
 Float	浮动
 Floor	柜底
 Floor plan with {} walls	有 {} 面墙的平面图
@@ -1256,6 +1258,7 @@ Half down	降一半
 Handle	固定点
 Handle: {} · {}: next handle	固定点：{} · {}：下一个固定点
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
+Harness navigator	线束导航器
 Harness {} cannot be told from another one by its tag: rename it	线束 {} 无法通过标记与另一个线束区分：请重命名
 Harness {} has blanks around its tag: remove them	线束 {} 的标记前后有空格：请删除
 Head (CPU / coupler)	头模块（CPU / 耦合器）
@@ -2318,6 +2321,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	属性组
 Property placement	属性放置
 Property removed with {} values	已删除属性及其 {} 个值
+Protections	保护
 Publish	发布
 Put into the schematic	加入原理图
 Put into the vault	放入 Vault

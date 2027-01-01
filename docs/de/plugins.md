@@ -273,7 +273,8 @@ die ohne Symbol, nach Station und Baugruppenträger, und eine Zeile für eine Ka
 `plug.potential`, `plug.core`, `plug.function_text`, `plug.location`, `plug.counterpart`, `plug.placed`) ist die Liste dieses Bereichs und gibt dem Steckerfenster seine Spalten, wobei Formeln wie ein `filter` diese Namen eines Objekts lesen können (`plug.side = "female" and plug.placed`), und `unplaced` (Wurzel
 `unplaced`: freie Kanäle, Funktionen der Artikel und definierte Potenziale ohne Symbol; `unplaced.kind`,
 `unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) die des Bereichs Nicht platziert und des
-Einfügezentrums; jede ihrer Zeilen ist das Objekt
+Einfügezentrums; `harness_items` (Wurzel `harness_item`: jeder Kabelbaum mit seinen Steckern, Leitungen, Schutzelementen, Befestigungen und Artikeln; `harness.tag`, `harness.kind`, `harness.name`, `harness.text`, `harness.part`, `harness.location`, `harness.number`, `harness.color`,
+`harness.cross_section`, `harness.length`, `harness.count`) ist die des Kabelbaum-Navigators, ihre Zeilen sind die Objekte `place:harness_<kind>:<tag>:<designation>`; jede ihrer Zeilen ist das Objekt
 `place:<kind>:<tag>:<designation>`, vor und nach dem Platzieren dasselbe. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht; das Umbenennen einer Eigenschaft schreibt ihre Formate um, die sie lesen. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts

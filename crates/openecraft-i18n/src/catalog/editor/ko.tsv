@@ -991,6 +991,7 @@ Eaves	처마
 Edge length of the routing grid: smaller is finer and slower	배선 경로 그리드의 모서리 길이: 작을수록 정밀하지만 느려짐
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	정면에서 본 도어 힌지 쪽 가장자리: 3D 보기는 그곳에서 도어를 열고 도어 배선은 그곳을 지나갑니다
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	회전 프레임의 힌지가 있는 가장자리, 정면에서 볼 때: 전선이 거기에서 외함으로 넘어갑니다
+Edit harness	하네스 편집
 Edit in table	표에서 편집
 Edit in table…	표에서 편집…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	편집 모드: 배치도에서 건물을 제자리로 드래그하고 회전합니다. 방을 클릭해도 더 이상 열리지 않습니다
@@ -1129,6 +1130,7 @@ Fit page	페이지 맞춤
 Fits {}	{}에 호환
 Fitted	장착됨
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	가로세로 비율을 유지하며 사각형에 맞춤(PNG, JPEG)
+Fixings	고정구
 Float	분리
 Floor	바닥
 Floor plan with {} walls	벽 {}개의 평면도
@@ -1257,6 +1259,7 @@ Half down	절반 내림
 Handle	기준점
 Handle: {} · {}: next handle	기준점: {} · {}: 다음 기준점
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal 및 기타 PLC 도구용 하드웨어 구성 및 PLC 태그
+Harness navigator	하네스 탐색기
 Harness {} cannot be told from another one by its tag: rename it	하네스 {}은(는) 태그로 다른 하네스와 구별할 수 없습니다. 이름을 바꾸세요
 Harness {} has blanks around its tag: remove them	하네스 {}의 태그 앞뒤에 공백이 있습니다. 공백을 제거하세요
 Head (CPU / coupler)	헤드(CPU / 커플러)
@@ -2320,6 +2323,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	속성 그룹
 Property placement	속성 배치
 Property removed with {} values	값 {}개와 함께 속성을 제거했습니다
+Protections	보호
 Publish	게시
 Put into the schematic	회로도에 넣기
 Put into the vault	Vault에 넣기

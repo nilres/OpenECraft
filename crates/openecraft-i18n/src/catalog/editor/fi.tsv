@@ -1530,6 +1530,7 @@ Edge length of the routing grid: smaller is finer and slower	Reititysruudukon si
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Reuna, johon ovi on saranoitu, edestä katsottuna: 3D-näkymä avaa oven siitä ja oven johdot kulkevat sen yli
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Reuna, jossa kääntökehyksen saranat ovat, edestä katsottuna: siinä sen johtimet siirtyvät kaappiin
 Edit date, author and description	Muokkaa päivämäärää, tekijää ja kuvausta
+Edit harness	Muokkaa johtosarjaa
 Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
@@ -1734,6 +1735,7 @@ Fitting the terminal ({} mm)	Riviliittimeen sopiva ({} mm)
 Fix all {} of this kind	Korjaa kaikki {} tämän tyyppiset
 Fixed page output from another project	Kiinteä sivutuloste toisesta projektista
 Fixing	Kiinnitys
+Fixings	Kiinnitykset
 Float	Irrota
 Floor	Pohja
 Floor above ground	Lattia maan yläpuolella
@@ -1933,6 +1935,7 @@ Handle	Tartuntapiste
 Handle: {} · {}: next handle	Tartuntapiste: {} · {}: seuraava piste
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
 Harness interface (JSON)…	Johtosarjaliittymä (JSON)…
+Harness navigator	Johtosarjaselain
 Harness {} cannot be told from another one by its tag: rename it	Johtosarjaa {} ei voi erottaa toisesta tunnuksen perusteella: nimeä se uudelleen
 Harness {} has blanks around its tag: remove them	Johtosarjan {} tunnuksen ympärillä on välilyöntejä: poista ne
 Hash	Tiiviste
@@ -3471,6 +3474,7 @@ Property values no definition explains ({})	Ominaisuusarvot ilman määritystä 
 Property {} added	Ominaisuus {} lisätty
 Proposal	Ehdotus
 Proposed	Ehdotettu
+Protections	Suojaukset
 Protections and fixings ({})	Suojaukset ja kiinnitykset ({})
 Protective device up to	Suojalaite enintään
 Publish	Julkaise

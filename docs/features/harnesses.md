@@ -13,6 +13,11 @@ assignments follow renamed devices, missing connections are reported by the chec
 harness's field length) and end treatment, the harness window shows the connectors with
 their pin assignment and the bundle diameter.
 
+The *Harness navigator* (*Connections › Harness navigator*) lists the harnesses with their connectors, wires,
+protections, fixings and parts. A click on a row selects it on its page and in the panel layout; the wire or the
+connector selected on the page is marked in the list. *Edit harness* in the context menu of a harness opens its
+window. The rows are those of the view `harness_items`, which can be copied into the project and changed.
+
 ## 3D harness geometry
 
 Nodes and segments with centre curves derived from the 3D routes of the panel layout

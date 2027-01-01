@@ -1059,6 +1059,7 @@ Eaves	Saçak
 Edge length of the routing grid: smaller is finer and slower	Yönlendirme ızgarasının kenar uzunluğu: küçük değer daha hassas ve daha yavaştır
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kapının menteşeli olduğu kenar, önden bakıldığında: 3B görünüm kapıyı orada açar ve kapı kabloları oradan geçer
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Döner çerçevenin menteşelendiği kenar, önden bakışta: telleri orada panoya geçer
+Edit harness	Kablo demetini düzenle
 Edit in table	Tabloda düzenle
 Edit in table…	Tabloda düzenle…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Düzenleme modu: binaları vaziyet planında yerlerine sürükleyin ve döndürün; bir odaya tıklamak artık onu açmaz
@@ -1207,6 +1208,7 @@ Fit page	Sayfaya sığdır
 Fits {}	{} ile uyumlu
 Fitted	Takılı
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	En boy oranı korunarak dikdörtgene sığdırılır (PNG, JPEG)
+Fixings	Sabitlemeler
 Float	Ayır
 Floor	Taban
 Floor above ground	Zeminden yükseklik
@@ -1342,6 +1344,7 @@ Half down	Yarı aşağıda
 Handle	Tutma noktası
 Handle: {} · {}: next handle	Tutma noktası: {} · {}: sonraki nokta
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
+Harness navigator	Kablo demeti gezgini
 Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {} etiketiyle başka bir demetten ayırt edilemiyor: yeniden adlandırın
 Harness {} has blanks around its tag: remove them	Kablo demeti {} etiketinin çevresinde boşluk var: bunları kaldırın
 Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
@@ -2468,6 +2471,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Özellik grupları
 Property placement	Özellik yerleşimi
 Property removed with {} values	Özellik {} değeriyle birlikte kaldırıldı
+Protections	Korumalar
 Publish	Yayımla
 Put a room here	Buraya oda koy
 Put in	Ekle

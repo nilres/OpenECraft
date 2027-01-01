@@ -254,6 +254,7 @@ pub enum Cmd {
     UnplacedPane,
     PlcPane,
     StripsPane,
+    HarnessesPane,
     InsertCenter,
     PropertiesPane,
     ReportsPane,
@@ -1072,6 +1073,7 @@ pub static ALL: &[Def] = &[
     d(C::UnplacedPane, "unplaced_pane", tr_const!("Unplaced"), I::Unplaced).nav(LeftTab::Unplaced).tip(tr_const!("Functions of the project data not placed yet")),
     d(C::PlcPane, "plc_pane", tr_const!("PLC"), I::Plc).nav(LeftTab::Plc),
     d(C::StripsPane, "strips_pane", tr_const!("Strips / plugs"), I::Terminal).nav(LeftTab::Strips),
+    d(C::HarnessesPane, "harnesses_pane", tr_const!("Harness navigator"), I::Harness).nav(LeftTab::Harnesses).tip(tr_const!("The harnesses with their connectors, wires, protections, fixings and parts; a click selects them on the page and in the panel layout")),
     d(C::InsertCenter, "insert_center", tr_const!("Insert center"), I::InsertCenter)
         .pane(Pane::Library)
         .keys("Insert")

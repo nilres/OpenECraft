@@ -1019,6 +1019,7 @@ Eaves	Takfot
 Edge length of the routing grid: smaller is finer and slower	Kantlängd för dragningsrutnätet: mindre är finare och långsammare
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kanten där dörren är hängd, sett framifrån: 3D-vyn öppnar dörren där och dörrens ledningar går över den
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Kant där svängramen är gångjärnsupphängd, sett framifrån: där går dess ledare över till skåpet
+Edit harness	Redigera kabelstam
 Edit in table	Redigera i tabell
 Edit in table…	Redigera i tabell…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringsläge: dra byggnaderna till sina platser i situationsplanen och vrid dem; ett klick på ett rum öppnar det inte längre
@@ -1162,6 +1163,7 @@ Fit page	Anpassa sida
 Fits {}	Passar till {}
 Fitted	Monterad
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Anpassas till rektangeln med bibehållet bildförhållande (PNG, JPEG)
+Fixings	Fästen
 Float	Lossa
 Floor	Golv
 Floor above ground	Golv över mark
@@ -1292,6 +1294,7 @@ Half down	Halvt nere
 Handle	Greppunkt
 Handle: {} · {}: next handle	Greppunkt: {} · {}: nästa greppunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
+Harness navigator	Kabelstamsnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelstammen {} går inte att skilja från en annan på sin beteckning: byt namn på den
 Harness {} has blanks around its tag: remove them	Kabelstammen {} har blanksteg runt sin beteckning: ta bort dem
 Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
@@ -2394,6 +2397,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Egenskapsgrupper
 Property placement	Egenskapsplacering
 Property removed with {} values	Egenskapen med {} värden borttagen
+Protections	Skydd
 Publish	Publicera
 Put a room here	Placera ett rum här
 Put in	Infoga

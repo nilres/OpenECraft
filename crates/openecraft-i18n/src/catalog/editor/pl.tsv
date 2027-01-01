@@ -1019,6 +1019,7 @@ Eaves	Okap
 Edge length of the routing grid: smaller is finer and slower	Długość krawędzi siatki prowadzenia: mniejsza oznacza dokładniej i wolniej
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Krawędź, na której zawieszone są drzwi, widziana z przodu: widok 3D otwiera tam drzwi, a przewody drzwi biegną przez nią
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Krawędź, przy której rama uchylna ma zawiasy, widziana z przodu: tam jej przewody przechodzą do szafy
+Edit harness	Edytuj wiązkę
 Edit in table	Edytuj w tabeli
 Edit in table…	Edytuj w tabeli…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Tryb edycji: przeciągnij budynki na ich miejsca na planie sytuacyjnym i obróć je; kliknięcie pomieszczenia już go nie otwiera
@@ -1162,6 +1163,7 @@ Fit page	Dopasuj stronę
 Fits {}	Pasuje do {}
 Fitted	Założona
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Dopasowany do prostokąta z zachowaniem proporcji (PNG, JPEG)
+Fixings	Mocowania
 Float	Odepnij
 Floor	Podłoga
 Floor above ground	Podłoga nad terenem
@@ -1292,6 +1294,7 @@ Half down	Do połowy opuszczona
 Handle	Punkt chwytu
 Handle: {} · {}: next handle	Punkt chwytu: {} · {}: następny punkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfiguracja sprzętowa i zmienne PLC dla TIA Portal i innych narzędzi PLC
+Harness navigator	Nawigator wiązek
 Harness {} cannot be told from another one by its tag: rename it	Wiązki {} nie można odróżnić od innej po oznaczeniu: zmień jej nazwę
 Harness {} has blanks around its tag: remove them	Wiązka {} ma spacje wokół oznaczenia: usuń je
 Head (CPU / coupler)	Głowica (CPU / sprzęgło)
@@ -2395,6 +2398,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Grupy właściwości
 Property placement	Umieszczanie właściwości
 Property removed with {} values	Usunięto właściwość z {} wartościami
+Protections	Osłony
 Publish	Opublikuj
 Put a room here	Umieść tu pomieszczenie
 Put in	Wstaw

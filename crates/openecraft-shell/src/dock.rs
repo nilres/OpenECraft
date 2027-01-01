@@ -31,10 +31,12 @@ pub enum LeftTab {
     Plc,
     /// Terminal strips and plugs with their terminals and pins.
     Strips,
+    /// The wire harnesses with their connectors, wires, protections, fixings and parts.
+    Harnesses,
 }
 
 impl LeftTab {
-    pub const ALL: [LeftTab; 10] = [
+    pub const ALL: [LeftTab; 11] = [
         LeftTab::Pages,
         LeftTab::Devices,
         LeftTab::Connections,
@@ -45,6 +47,7 @@ impl LeftTab {
         LeftTab::Unplaced,
         LeftTab::Plc,
         LeftTab::Strips,
+        LeftTab::Harnesses,
     ];
 
     /// Name in saved workspaces.
@@ -60,6 +63,7 @@ impl LeftTab {
             LeftTab::Unplaced => "unplaced",
             LeftTab::Plc => "plc",
             LeftTab::Strips => "strips",
+            LeftTab::Harnesses => "harnesses",
         }
     }
 

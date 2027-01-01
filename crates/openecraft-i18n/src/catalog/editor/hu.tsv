@@ -1021,6 +1021,7 @@ Eaves	Eresz
 Edge length of the routing grid: smaller is finer and slower	A nyomvonalrács élhossza: a kisebb finomabb és lassabb
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Az él, amelyen az ajtó zsanérjai vannak, elölről nézve: a 3D nézet ott nyitja az ajtót, és az ajtó vezetékei azon futnak át
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Az él, amelyen a lengőkeret zsanérozva van, elölről nézve: vezetékei ott lépnek át a szekrénybe
+Edit harness	Kábelköteg szerkesztése
 Edit in table	Szerkesztés táblázatban
 Edit in table…	Szerkesztés táblázatban…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Szerkesztő mód: húzza az épületeket a helyükre a helyszínrajzon, és forgassa el őket; egy helyiségre kattintás már nem nyitja meg
@@ -1164,6 +1165,7 @@ Fit page	Oldal méretre igazítása
 Fits {}	Illeszkedik ehhez: {}
 Fitted	Felszerelve
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	A téglalapba illesztve, a méretarány megtartásával (PNG, JPEG)
+Fixings	Rögzítések
 Float	Leválasztás
 Floor	Fenéklemez
 Floor above ground	Padló a terep felett
@@ -1294,6 +1296,7 @@ Half down	Félig lent
 Handle	Fogópont
 Handle: {} · {}: next handle	Fogópont: {} · {}: következő fogópont
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
+Harness navigator	Kábelköteg-navigátor
 Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelköteg a jelölése alapján nem különböztethető meg egy másiktól: nevezze át
 Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölése körül szóközök vannak: távolítsa el őket
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
@@ -2398,6 +2401,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Tulajdonságcsoportok
 Property placement	Tulajdonságok elhelyezése
 Property removed with {} values	Tulajdonság eltávolítva {} értékkel
+Protections	Védelmek
 Publish	Közzététel
 Put a room here	Helyiség ide
 Put in	Beillesztés

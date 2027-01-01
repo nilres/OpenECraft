@@ -75,6 +75,10 @@ impl App {
                 let out = self.plc_pane.ui(ui, &self.session, &sections);
                 self.places_action(out);
             }
+            LeftTab::Harnesses => {
+                let out = self.harnesses_pane.ui(ui, &self.session, &self.editor.selection);
+                self.harnesses_asked(out);
+            }
             LeftTab::Strips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let out = self.strips_pane.ui(ui, &self.session, can_add, &sections);

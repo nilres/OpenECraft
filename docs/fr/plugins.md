@@ -274,7 +274,8 @@ sans symbole, par station et châssis, et une ligne pour une carte sans canaux ;
 `plug.potential`, `plug.core`, `plug.function_text`, `plug.location`, `plug.counterpart`, `plug.placed`) est la liste de ce volet et donne ses colonnes à la fenêtre des connecteurs, des formules comme un `filter` pouvant lire ces noms d'un objet (`plug.side = "female" and plug.placed`), et `unplaced` (racine
 `unplaced` : canaux libres, fonctions des articles et potentiels définis sans symbole ; `unplaced.kind`,
 `unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) celle du volet Non placés et du centre
-d'insertion ; chacune de leurs lignes est
+d'insertion ; `harness_items` (racine `harness_item` : chaque faisceau avec ses connecteurs, fils, protections, fixations et articles ; `harness.tag`, `harness.kind`, `harness.name`, `harness.text`, `harness.part`, `harness.location`, `harness.number`, `harness.color`,
+`harness.cross_section`, `harness.length`, `harness.count`) est celle du navigateur de faisceaux, ses lignes sont les objets `place:harness_<kind>:<tag>:<designation>` ; chacune de leurs lignes est
 l'objet `place:<kind>:<tag>:<designation>`, le même avant et après son placement. Un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
 supprime ; renommer une propriété réécrit leurs formats qui la lisent. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet

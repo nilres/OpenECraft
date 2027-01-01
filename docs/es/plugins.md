@@ -270,7 +270,8 @@ también los que no tienen símbolo, por estación y bastidor, y una fila para u
 `plug.placed`) son las de los paneles PLC y Regletas / conectores, `plug_sides` (raíz `plug_side`: una fila por cada lado de un pin; `plug.tag`, `plug.pin`, `plug.side`, `plug.housing`, `plug.contacts`, `plug.connected`,
 `plug.potential`, `plug.core`, `plug.function_text`, `plug.location`, `plug.counterpart`, `plug.placed`) es la lista de ese panel y da sus columnas a la ventana de conectores, y fórmulas como un `filter` pueden leer estos nombres de un objeto (`plug.side = "female" and plug.placed`), y `unplaced` (raíz `unplaced`:
 canales libres, funciones de los artículos y potenciales definidos sin símbolo; `unplaced.kind`, `unplaced.device`,
-`unplaced.title`, `unplaced.label`, `unplaced.symbol`) la del panel No colocados y del centro de inserción; cada una de sus filas es el objeto
+`unplaced.title`, `unplaced.label`, `unplaced.symbol`) la del panel No colocados y del centro de inserción; `harness_items` (raíz `harness_item`: cada mazo con sus conectores, hilos, protecciones, fijaciones y artículos; `harness.tag`, `harness.kind`, `harness.name`, `harness.text`, `harness.part`, `harness.location`, `harness.number`, `harness.color`,
+`harness.cross_section`, `harness.length`, `harness.count`) es la del navegador de mazos, sus filas son los objetos `place:harness_<kind>:<tag>:<designation>`; cada una de sus filas es el objeto
 `place:<kind>:<tag>:<designation>`, el mismo antes y después de colocarlo. Un proyecto guarda vistas
 propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina;
 renombrar una propiedad reescribe sus formatos que la leen.
