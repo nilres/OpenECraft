@@ -109,6 +109,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+American wire gauge	米国ワイヤゲージ (AWG)
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
@@ -883,9 +884,12 @@ Hose {} – {} without length	ホース {} – {} に長さがありません
 Hose {} – {}: length {} m shorter than the routed {} m	ホース {} – {}: 長さ {} m が配線ルートの {} m より短くなっています
 Hose {}: different media on its wires ({})	ホース {}: 電線ごとに媒体が異なります ({})
 Hose {}: different nominal sizes on its wires ({})	ホース {}: 電線ごとに呼び径が異なります ({})
+Hose {}: fitting {} ({}) does not fit its size {}	ホース {}: 継手 {} ({}) はホースのサイズ {} に合いません
+Hose {}: fitting {} ({}) does not fit port {} ({})	ホース {}: 継手 {} ({}) はポート {} ({}) に合いません
 Hose {}: length {} m shorter than its 3D route of {} m	ホース {}: 長さ {} m が 3D ルートの {} m より短くなっています
 Hose {}: pressure line {} connected to return / exhaust {}	ホース {}: 圧力ライン {} が戻り / 排気 {} に接続されています
 Hose {}: rated for {} bar, operating pressure {} bar	ホース {}: 定格 {} bar ですが、使用圧力は {} bar です
+Hose {}: size {} does not fit port {} ({})	ホース {}: サイズ {} はポート {} ({}) に合いません
 Hoses	ホース
 Hour	時間
 Hour meter	稼働時間計
@@ -935,7 +939,6 @@ Inductive sensor, 2-wire	誘導形センサー (2 線式)
 Inductive sensor, 3-wire	誘導形センサー (3 線式)
 Inductor	インダクター
 Inductor, choke	インダクター、チョーク
-Info	情報
 Initial value	初期値
 Inner wall	内壁
 Inner wall {}, side {}	内壁 {}、{} 側
@@ -2377,6 +2380,7 @@ Thermometer / pyrometer	温度計 / 高温計
 This format needs a page	この形式にはページが必要です
 This is subproject {} of {}	これは {1} のサブプロジェクト {0} です
 This project is not a subproject	このプロジェクトはサブプロジェクトではありません
+Thousand circular mils	1000サーキュラーミル
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -3060,6 +3064,7 @@ yellow	黄
 {}: {} is not a number	{}: {} は数値ではありません
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} は壁取付用ではありません。レールに取り付けてください
 {}: {} is not one of its choices	{}: {} は選択肢にありません
+{}: {} is too large (at most {})	{}: {} は大きすぎます (最大 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} は床面から {} … {} mm です (許容 {} … {} mm)
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} 上の {1} kg は耐荷重 {3} kg を超えています
 {}: {} lies in a restricted placing area of the {}	{0}: {1} は {2} 上の配置禁止領域にあります

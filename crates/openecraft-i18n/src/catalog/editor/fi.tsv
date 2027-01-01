@@ -2635,6 +2635,7 @@ New enclosure	Uusi kotelo
 New enclosure in this room…	Uusi kotelo tähän tilaan…
 New enclosure like this one	Uusi kotelo tämän kaltainen
 New enclosure…	Uusi kotelo…
+New errors: open the session log	Uusia virheitä: avaa istuntoloki
 New folder	Uusi kansio
 New folder in it…	Uusi kansio tähän…
 New folder in {}	Uusi kansio kohteessa {}
@@ -4049,6 +4050,7 @@ Server type	Palvelimen tyyppi
 Servers	Palvelimet
 Service fuse	Liittymäsulake
 Service space in front	Huoltotila edessä
+Session log	Istuntoloki
 Set base point	Aseta peruspiste
 Set by hand	Aseta käsin
 Set for the project	Asetettu projektille
@@ -5184,6 +5186,7 @@ UGR {}, at most {}	UGR {}, enintään {}
 UI scale	Käyttöliittymän koko
 US: inches, NFPA symbols and ladder rungs	US: tuumat, NFPA-symbolit ja tikapuun askelmat
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; ensin {}
 Unchanged	Muuttumaton
 Uncheck all	Poista kaikki valinnat
 Under all other wires and cables, on the floor of the duct	Kaikkien muiden johtojen ja kaapelien alle, johtokourun pohjalle
@@ -5318,6 +5321,7 @@ Walls	Seinät
 Walls and ceiling	Seinät ja katto
 Walls inside the room: click their ends in the floor plan, every click starts the next one; both sides carry rails, ducts, devices, doors and windows	Tilan sisäseinät: napsauta niiden päätepisteet pohjapiirroksessa, jokainen napsautus aloittaa seuraavan; molemmille puolille voidaan sijoittaa kiskoja, kanavia, laitteita, ovia ja ikkunoita
 Walls, ceilings and doors seen from the outside in the 3D view of the panel layout	Ulkopuolelta näkyvät seinät, katot ja ovet keskusasettelun 3D-näkymässä
+Warnings and errors	Varoitukset ja virheet
 Weather	Sää
 Weather file …	Säätiedosto …
 Web at cutouts	Kannas aukkojen kohdalla
@@ -5334,6 +5338,7 @@ What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What stays as it is	Mikä jää ennalleen
 What the copy holds	Mitä kopio sisältää
 What the merge would find cannot be told. Nothing was changed yet	Ei voida sanoa, mitä yhdistäminen löytäisi. Mitään ei ole vielä muutettu
+What the program told since it was started: messages, warnings and errors with their time	Mitä ohjelma on ilmoittanut käynnistyksestä lähtien: viestit, varoitukset ja virheet aikoineen
 What waited for the files of the project was not done: another project or branch is shown there now	Projektin tiedostoja odottanutta toimintoa ei tehty: siinä näytetään nyt toista projektia tai haaraa
 What waited for the files of the project was not done: the window closes	Projektin tiedostoja odottanutta toimintoa ei tehty: ikkuna suljetaan
 What was changed, and why	Mitä muutettiin ja miksi

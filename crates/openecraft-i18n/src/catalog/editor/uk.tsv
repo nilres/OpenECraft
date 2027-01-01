@@ -1809,6 +1809,7 @@ New enclosure	Новий корпус
 New enclosure in this room…	Новий корпус у цьому приміщенні…
 New enclosure like this one	Нова шафа, як ця
 New enclosure…	Новий корпус…
+New errors: open the session log	Нові помилки: відкрити журнал сеансу
 New graphics page	Нова сторінка графіки
 New harness	Новий джгут
 New items go onto this layer	Нові об’єкти розміщуються на цьому шарі
@@ -2808,6 +2809,7 @@ Server project properties	Властивості проєкту сервера
 Server type	Тип сервера
 Servers	Сервери
 Service space in front	Простір для обслуговування спереду
+Session log	Журнал сеансу
 Set base point	Задати базову точку
 Set by hand	Задати вручну
 Set length	Задана довжина
@@ -3497,6 +3499,7 @@ UGR at most {}	UGR не більше {}
 UGR {}, at most {}	UGR {}, не більше {}
 UI scale	Масштаб інтерфейсу
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; уперше о {}
 Understood	Зрозуміло
 Undo brings it back.	Скасування поверне його.
 Undo list	Список скасування
@@ -3592,6 +3595,7 @@ Wall {}: moved by {}	Стіна {}: зсунута на {}
 Wall-mounted part	Настінний виріб
 Walls	Стінки
 Walls and ceiling	Стіни та стеля
+Warnings and errors	Попередження та помилки
 Weather	Погода
 Weather file …	Файл погоди …
 Web at cutouts	Перемичка біля вирізів
@@ -3606,6 +3610,7 @@ What it may do	Що йому дозволено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
 What the copy holds	Що містить копія
+What the program told since it was started: messages, warnings and errors with their time	Що програма повідомила від запуску: повідомлення, попередження та помилки з їхнім часом
 What waited for the files of the project was not done: another project or branch is shown there now	Те, що очікувало на файли проєкту, не виконано: там тепер показано інший проєкт або іншу гілку
 What waited for the files of the project was not done: the window closes	Те, що очікувало на файли проєкту, не виконано: вікно закривається
 What's new in OpenECraft {}	Що нового в OpenECraft {}

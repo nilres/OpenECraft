@@ -607,7 +607,11 @@ parameter (`path`, `output`, `folder`, `target`, `base`, `template`, …), so de
 only called like one. A host before it ignores `file`.
 
 A number beyond the range of a 32-bit float (about ±3.4e38) is refused, at any depth of a
-parameter: most fields of a project could not hold it.
+parameter: most fields of a project could not hold it. So is an absurd number under a name that
+tells what it measures, at any depth too: over 1,000,000 for `count`, `columns` and `rows`, over
+1,000,000,000 for `start` and `step`, beyond ±10,000,000 for sizes and distances (`width`,
+`length`, `distance`, …) and beyond ±10,000,000,000 for places (`x`, `y`, `z`, `points`, …). A
+number parameter that declares a `maximum` has only that one.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,
@@ -643,7 +647,7 @@ The numbering schemes of the revision index are `revision_marking.index_schemes`
 
 The look of the revision markers is `revision_marking.marker` (#1362): `hidden` (true: no triangle with the revision index, also where the revision style puts one), `color` (`[r, g, b]`, absent: the colour of the style's mark) and `size` (the height in mm; 0 or absent: 3.8). `set_revision_marking` sets them with `marker` (bool), `marker_color` (`#rrggbb`, empty clears) and `marker_size` (1.5 to 20, 0 the default) and reports them as `marker` (`shown`, `color`, `size`). `edit_revision` (`revision`, `date`, `author`, `description`) corrects a revision or checkpoint in any state; `delete_revision` (`revision`) deletes one in any state: a released one takes back `info.revision` to the last released one left and `revision_marking.since` when it named it. A cover page with the page property `page.cover_layout` = `own` draws no built-in title, description and box: `edit_cover_layout` (`page`) puts them on the page as texts and a rectangle and sets the property, `copy_page_template` (`name`, `new_name`) copies any page template, a built-in one too, into the project (a cover sheet with the built-in layout gets the same items). The additions are backwards compatible; `API_VERSION` is unchanged.
 
-Property values are SI (#1211): the built-in numbers with a unit (`device.rated_power` in kW, lengths in mm, times in ms, temperatures in °C …) are quantities, kept in `property_rows` in the SI unit of their group and no longer in the `values` of their object. `get_properties` gives `value` in SI (`"5500"` for 5.5 kW) and `unit`, that SI unit (`"W"`; `null` for a property that is no quantity); `display` stays in the unit of the property (`"5.5 kW"`). `set_properties`, `set_project_defaults` and the `values` of a region take a number in SI or a number with a unit (`"5.5 kW"`). Every other stored built-in value is a row of `property_rows` too (#1211, step a2) and no longer an entry of `values`: numbers and yes / no values typed, other values and a text that does not read as its type (`"007"`) as text. Only the values the model reads without the project stay in `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` stays 2.
+Property values are SI (#1211): the built-in numbers with a unit (`device.rated_power` in kW, lengths in mm, times in ms, temperatures in °C …) are quantities, kept in `property_rows` in the SI unit of their group and no longer in the `values` of their object. `get_properties` gives `value` in SI (`"5500"` for 5.5 kW) and `unit`, that SI unit (`"W"`; `null` for a property that is no quantity); `display` stays in the unit of the property (`"5.5 kW"`). `set_properties`, `set_project_defaults` and the `values` of a region take a number in SI or a number with a unit (`"5.5 kW"`). An area also takes and shows wire sizes: `"14 AWG"`, `"2/0 AWG"`, `"250 kcmil"`. Every other stored built-in value is a row of `property_rows` too (#1211, step a2) and no longer an entry of `values`: numbers and yes / no values typed, other values and a text that does not read as its type (`"007"`) as text. Only the values the model reads without the project stay in `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` stays 2.
 
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
@@ -1153,7 +1157,7 @@ macro, in one group with the item placed, and list them in `macro_items`; a devi
 moves, on the same face with what is mounted on it.
 
 `list_part_functions` gives the functions of a part of the project: `function` (its number), `kind`, `pins`,
-`description`, `symbol` and `default`. `set_part_function` sets the `symbol` the `function` is placed with (the key of a
+`description`, `symbol`, `default` and `sizes` (of the ports of a fluid part; `set_part_function` sets them too). `set_part_function` sets the `symbol` the `function` is placed with (the key of a
 built-in symbol, of one of the project or of a symbol variant of the part, with as many connection points; empty for
 the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
 `open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.

@@ -1812,6 +1812,7 @@ New enclosure	Új szekrény
 New enclosure in this room…	Új szekrény ebben a helyiségben…
 New enclosure like this one	Új szekrény, mint ez
 New enclosure…	Új szekrény…
+New errors: open the session log	Új hibák: munkamenetnapló megnyitása
 New graphics page	Új grafikus oldal
 New harness	Új kábelköteg
 New items go onto this layer	Az új elemek erre a rétegre kerülnek
@@ -2813,6 +2814,7 @@ Server project properties	A szerverprojekt tulajdonságai
 Server type	Szervertípus
 Servers	Kiszolgálók
 Service space in front	Szervizterület elöl
+Session log	Munkamenetnapló
 Set base point	Bázispont beállítása
 Set by hand	Kézi beállítás
 Set length	Megadott hossz
@@ -3502,6 +3504,7 @@ UGR at most {}	UGR legfeljebb {}
 UGR {}, at most {}	UGR {}, legfeljebb {}
 UI scale	A felület mérete
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; először: {}
 Understood	Értem
 Undo brings it back.	A visszavonás visszahozza.
 Undo list	Visszavonási lista
@@ -3597,6 +3600,7 @@ Wall {}: moved by {}	{}. fal: {} eltolva
 Wall-mounted part	Falra szerelhető cikk
 Walls	Falak
 Walls and ceiling	Falak és mennyezet
+Warnings and errors	Figyelmeztetések és hibák
 Weather	Időjárás
 Weather file …	Időjárási fájl …
 Web at cutouts	Anyaghíd a kivágásoknál
@@ -3611,6 +3615,7 @@ What it may do	Mit tehet
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mire szolgálnak a készülékei (IEC 81346-2): megadja nekik a projekt sémájának betűit, és az ellenőrzés összevetheti az azonosítóikat
 What should be checked or changed?	Mit kell ellenőrizni vagy módosítani?
 What the copy holds	Mit tartalmaz a másolat
+What the program told since it was started: messages, warnings and errors with their time	Amit a program az indítása óta jelzett: üzenetek, figyelmeztetések és hibák az idejükkel
 What waited for the files of the project was not done: another project or branch is shown there now	Ami a projekt fájljaira várt, nem történt meg: ott most másik projekt vagy másik ág látható
 What waited for the files of the project was not done: the window closes	Ami a projekt fájljaira várt, nem történt meg: az ablak bezárul
 What's new in OpenECraft {}	Az OpenECraft {} újdonságai

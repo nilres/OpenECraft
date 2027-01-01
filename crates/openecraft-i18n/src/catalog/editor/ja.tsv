@@ -1761,6 +1761,7 @@ New enclosure	新しいエンクロージャー
 New enclosure in this room…	この部屋に新しいエンクロージャー…
 New enclosure like this one	これと同じ新しい筐体
 New enclosure…	新しいエンクロージャー…
+New errors: open the session log	新しいエラー: セッションログを開く
 New graphics page	新しい図形ページ
 New harness	新しいハーネス
 New items go onto this layer	新しいアイテムはこのレイヤーに配置されます
@@ -2722,6 +2723,7 @@ Server project properties	サーバープロジェクトのプロパティ
 Server type	サーバーの種類
 Servers	サーバー
 Service space in front	前面のサービススペース
+Session log	セッションログ
 Set base point	基点を設定
 Set by hand	手動で設定
 Set length	指定した長さ
@@ -3389,6 +3391,7 @@ UGR at most {}	UGR 最大 {}
 UGR {}, at most {}	UGR {}、最大 {}
 UI scale	UI の拡大率
 UTC {} h	UTC {} 時間
+UTC; first at {}	UTC、最初は {}
 Understood	了解
 Undo brings it back.	元に戻すで復元できます。
 Undo list	元に戻す一覧
@@ -3482,6 +3485,7 @@ Wall {}: moved by {}	壁 {}: {} 移動
 Wall-mounted part	壁取付部品
 Walls	壁面
 Walls and ceiling	壁と天井
+Warnings and errors	警告とエラー
 Weather	気象
 Weather file …	気象ファイル…
 Web at cutouts	切り欠きの残し幅
@@ -3496,6 +3500,7 @@ What it may do	許可される操作
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
 What the copy holds	コピーの内容
+What the program told since it was started: messages, warnings and errors with their time	起動以降にプログラムが通知した内容: メッセージ、警告、エラーとその時刻
 What waited for the files of the project was not done: another project or branch is shown there now	プロジェクトのファイルを待っていた操作は実行されませんでした: 現在は別のプロジェクトまたはブランチが表示されています
 What waited for the files of the project was not done: the window closes	プロジェクトのファイルを待っていた操作は実行されませんでした: ウィンドウを閉じます
 What's new in OpenECraft {}	OpenECraft {} の新機能

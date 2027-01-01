@@ -203,7 +203,7 @@ fn manufacturing_numbers_that_are_no_finite_number_are_refused() {
     let mut prj = demo_project();
     let id = run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100" })).unwrap()["id"].clone();
     let before = prj.clone();
-    for (bad, message) in [(json!({ "id": id, "x": 1e39, "y": 1 }), "x: 1e+39 is too large"), (json!({ "id": id, "x": 1, "y": -1e39 }), "y: -1e+39 is too large")] {
+    for (bad, message) in [(json!({ "id": id, "x": 1e39, "y": 1 }), "x: 1e+39 is too large (at most 10000000000)"), (json!({ "id": id, "x": 1, "y": -1e39 }), "y: -1e+39 is too large (at most 10000000000)")] {
         assert_eq!(run(&p, &mut prj, "place_copper_bar", bad).unwrap_err(), message);
     }
     for bad in ["D4.2 T1; Dinf T2", "DNaN T1"] {

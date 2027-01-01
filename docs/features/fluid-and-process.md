@@ -19,6 +19,9 @@ and length, listed in the *hose list*.
   a cabinet as in a room, and the length of that route counts when none is set;
   without a 3D route, their way through the ducts of the mounting plate counts. The *tubing / piping list* sums pieces, cut lengths, bends and fittings
   per type, size and part.
+- *Connection sizes*: a function of a part states the threads or outside diameters of its
+  ports (`G1/4`, `8 mm`), one for all or one for each; a fitting states the size it is
+  screwed in with, then the one that takes the hose.
 - *Fluid device groups*: valve terminals, service units, manifolds and power units
   with their devices in slot order and the number of places.
 - *Electro-fluid*: fluid devices are linked with the electrical devices that actuate
@@ -27,7 +30,7 @@ and length, listed in the *hose list*.
   the coil of the same number (`-QM3` → `-MB3`) and copies function texts.
 - Checks: pressure lines on a return / exhaust, different media or sizes on one hose
   or one device, hoses rated below the operating pressure or shorter than their
-  route, solenoid valves without coil, coils without valve, wrong or missing links,
+  route, fittings that do not fit their port or hose, solenoid valves without coil, coils without valve, wrong or missing links,
   full or duplicated groups; open exhausts of pneumatic devices vent to the
   atmosphere instead of being open connection points.
 - Reports: *fluid netlist*, *hose configuration*, *tubing / piping list*, *fluid
