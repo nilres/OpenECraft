@@ -402,7 +402,8 @@ fn the_socket_outlet_with_its_parameters_is_made_in_the_pane() {
     p.click_at("outlets", 0, 120.0);
     p.type_over("3");
     p.click("Value set");
-    p.retype("Set 1", "Triple with USB");
+    // The values to insert with are those of the new set, so the menu below shows its name too.
+    p.name("Set 1", "Triple with USB");
 
     let made: serde_json::Value = serde_json::to_value(&p.app.macro_lib.macros[0]).unwrap();
     assert_eq!(made["parameters"], serde_json::json!([
