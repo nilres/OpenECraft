@@ -61,7 +61,8 @@ fn the_search_opens_a_page_and_a_term_opens_in_its_window() {
     use super::test_steps::click;
     let ctx = egui::Context::default();
     let editor = Editor::default();
-    let mut st = HelpUi { query: "off-page connector".into(), ..Default::default() };
+    let mut st = HelpUi::default();
+    st.query = "off-page connector".into();
     let hit = openecraft_panes::manual::search(&st.query, None)[0].page;
     let title = openecraft_panes::manual::pages()[hit].title.clone();
     click(&ctx, &title, |ui| help_pane(&editor, &mut st, ui));
