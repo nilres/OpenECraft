@@ -587,7 +587,6 @@ Colour the cable ducts by their fill level	配線ダクトを充填率で色分�
 Colour, cross-section and wire type that wires take by class, without joining their nets	ネットを接続せずに、電線がクラスごとに引き継ぐ色、断面積、電線タイプ
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	電線に設定がない場合の色、断面積、電線タイプ (接続 › 接続クラス一覧)
 Colours	色
-Column	列
 Column / row strips	列 / 行の区域帯
 Column labels	列ラベル
 Column numbering	列の番号付け
@@ -1003,7 +1002,6 @@ Electrical calculations	電気計算
 Electrical devices	電気デバイス
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	流体デバイスを操作または監視する電気デバイス (ソレノイドコイル、位置スイッチ、圧力スイッチ)。両方の回路図に相互参照が表示されます。
 Electro-fluid	電気-流体
-Elements	要素
 Ellipse	楕円
 Embed as document page	ドキュメントページとして埋め込む
 Embeds a file (PDF, Word, Excel, image …) as a page	ファイル (PDF、Word、Excel、画像 …) をページとして埋め込みます
@@ -1089,13 +1087,11 @@ Fastening hardware in the bill of materials	部品表に固定用部品を含め
 Fault	故障
 Favorite	お気に入り
 Favorites (JSON)	お気に入り (JSON)
-Field	フィールド
 Field (name, description, company, creator, date, revision) or project property	フィールド (name、description、company、creator、date、revision) またはプロジェクトプロパティ
 Field length	フィールド長
 Field of luminaires	照明器具のフィールド
 Field widths and rows of meter and distribution cabinets	メーター盤と分電盤の列幅と段数
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	フィールド。部品の技術データは tech:<name>、プロジェクトプロパティは prop:<name>
-Fields	列
 Fields / rows	列 / 段
 File format version {}. Files of older versions are converted when they are opened.	ファイル形式のバージョン {}。旧バージョンのファイルは開くときに変換されます。
 File name	ファイル名
@@ -2137,7 +2133,6 @@ Panes	ペイン
 Paper	用紙
 Parallel to	平行にする面
 Parameter	パラメーター
-Parameters	パラメーター
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	パラメーターはテンプレートからプロジェクトを開始するときに入力を求められ、数式はさらに値を計算します。どちらもプロジェクトのテキスト内の {NAME} を置き換えます。条件 (REPORTS=yes) のあるページは、条件が成り立たないときに除外されます。
 Parent section	親セクション
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	部品表用のスペーサーの部品番号。空の場合: 距離と同じ長さのカタログのスペーサー
@@ -2717,7 +2712,6 @@ Send backward	背面へ移動
 Send back…	送り返す…
 Send to back	最背面へ移動
 Separator	分離器
-Separator text	区切りテキスト
 Server URL	サーバー URL
 Server address and sign-in	サーバーのアドレスとサインイン
 Server project properties	サーバープロジェクトのプロパティ
@@ -2861,6 +2855,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	ある場所で一方向を見る人: 照明器具のグレアは、想定した席ではなくそこで評価されます
 Sort	並べ替え
 Sort by designation	名称で並べ替え
+Sort by number	番号順に並べる
 Sort order	並べ替え順
 Sort pages by designation	ページを識別子順に並べ替え
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	セクション内でページを識別子順に並べ替えます: ページツリーのレベルと文書種別の順序 (構造管理)
@@ -2899,7 +2894,6 @@ Stations and racks	ステーションとラック
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU とバスカプラーのステーション、バスシステム、スロット、開始アドレス、ポイントアドレス、IP アドレス、ライントポロジー
 Stations, modules, addresses, subnets and tag comments from a PLC tool	PLC ツールからのステーション、モジュール、アドレス、サブネット、タグコメント
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	ステーション、ラック、モジュール、バスシステム、PLC ツールとの AutomationML 交換
-Step	増分
 Still reported	引き続き報告されています
 Stock length	定尺長
 Stop placing for this device	このデバイスの配置を終了

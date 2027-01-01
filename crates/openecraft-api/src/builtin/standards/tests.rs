@@ -698,6 +698,21 @@ fn a_symbol_of_a_standard_is_drawn_on_every_page_and_its_wires_stay() {
     assert_eq!(placing(&s), pages);
 }
 
+/// A symbol of a standard found by the item number of a shipped one (roadmap 3.7) is no shipped symbol: it is copied under its own key.
+#[test]
+fn a_symbol_found_by_its_item_number_is_copied_to_another_standard() {
+    let mut s = demo_session();
+    let own = own_symbol(&mut s, "coil");
+    let number = openecraft_core::item_schemes::symbol_number("coil").unwrap().to_string();
+    s.project_mut().unwrap().symbols.iter_mut().filter(|u| u.key == own).for_each(|u| u.number.clone_from(&number));
+    run(&mut s, "set_standards", json!({ "order": "acme, works" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "symbol", "key": own, "standard": "acme" })).unwrap();
+    assert_eq!(s.project().unwrap().symbol_standard("coil").unwrap().standard, "acme");
+    let done = run(&mut s, "copy_library_item", json!({ "kind": "symbol", "key": "coil", "standard": "works" })).unwrap();
+    assert_eq!(done["key"], json!(own));
+    assert!(s.project().unwrap().standards.libraries["works"].symbol.iter().any(|u| u.key == own));
+}
+
 #[test]
 fn a_symbol_only_a_standard_has_is_not_lost_while_pages_place_it() {
     let mut s = demo_session();

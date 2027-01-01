@@ -2037,7 +2037,7 @@ fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Resu
             variant = chosen;
         }
     }
-    let m = MacroLibrary { macros: vec![whole] }.pick(None, &variant)?;
+    let m = MacroLibrary { macros: vec![whole], ..Default::default() }.pick(None, &variant)?;
     let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
     let page = match (a.str("page").filter(|s| !s.trim().is_empty()), a.str("segment").filter(|s| !s.trim().is_empty())) {
         (Some(_), Some(_)) | (None, None) => return Err(tr("Give either a page or a segment").into()),
