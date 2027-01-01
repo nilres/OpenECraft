@@ -43,6 +43,7 @@ A name expected at the end of the program	プログラムの末尾に名前が�
 A name expected instead of {}	{} ではなく名前が必要です
 A page named {} already exists	{} という名前のページは既に存在します
 A page needs a name	ページには名前が必要です
+A page of the PDF file has no size or is too large	PDF ファイルのページにサイズがないか、大きすぎます
 A pair the current passes through joins connection point {} to itself	電流が通過するペアが接続ポイント {} を同じ接続ポイントにつないでいます
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	規格に基づく検証ではなく計画の補助です。昼光なしで、照明器具の配光と、その表面や家具が反射する光から求めた部屋の維持照度
@@ -333,7 +334,6 @@ Communication	通信
 Communication and data	通信とデータ
 Communication module	通信モジュール
 Compact enclosure (wall-mounted)	コンパクトエンクロージャー (壁掛け型)
-Comparison schemes	比較スキーム
 Completed	完了済み
 Components must be UL listed or recognized (UL 508A, 29)	部品は UL リステッドまたはレコグナイズドである必要があります (UL 508A、29)
 Compressed air	圧縮空気
@@ -668,7 +668,6 @@ Every page but the report pages; the report blocks stay to generate them again	�
 Excel workbook	Excel ブック
 Exhaust {} open to the atmosphere (no silencer)	排気 {} が大気に開放されています (サイレンサーなし)
 Explosion protection marking	防爆表示
-Export profiles	エクスポートプロファイル
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	部品表を品目マスターデータとともにエクスポートし、ERP 番号、価格、在庫、リードタイムをインポートします
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	プリント基板設計用にデバイスとポイントツーポイント接続をエクスポートし、コンポーネントの部品割り当てと説明をインポートします
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	設計部品表 (取付場所、デバイス、部品) をエクスポートし、アイテム ID、リビジョン、ライフサイクル状態をインポートします
@@ -915,7 +914,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	耐衝撃性 (IK)
-Import schemes	インポートスキーム
 Imported A3 landscape, {} columns	インポートした A3 横、{} 列
 Imported A3 portrait, {} columns	インポートした A3 縦、{} 列
 Imported A4 landscape, {} columns	インポートした A4 横、{} 列
@@ -1373,7 +1371,6 @@ Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Number of undo steps	元に戻す手順の数
 Numbering schemes of the library items	ライブラリ項目の番号体系
-Numbering schemes of the revision index	リビジョン番号の番号体系
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
@@ -2099,6 +2096,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	構造識別子 {} が構造管理で定義されていません
 Structure identifier {} must not contain blanks or the signs = + - & # / :	構造識別子 {} に空白や記号 = + - & # / : を含めることはできません
 Structure identifier {} must not contain the reserved character {}	構造識別子 {} に予約文字 {} を含めることはできません
+Structure identifier {} must not have an empty level	構造識別子 {} に空のレベルを含めることはできません
 Structure identifiers	構造識別子
 Structure overview	構造概要
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン
@@ -2341,7 +2339,6 @@ The revision is not in review	このリビジョンはレビュー中ではあ�
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	選択されたリビジョンスタイルはプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The scale must be greater than 0	尺度は 0 より大きくしてください
-The scheme needs a name	スキームには名前が必要です
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました

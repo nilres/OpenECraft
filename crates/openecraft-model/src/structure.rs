@@ -275,7 +275,7 @@ pub fn reserved_in(s: &str) -> Option<char> {
 /// A structure identifier of `aspect` as entered (`CAB1`, `+CAB1`), without its
 /// prefix. Blanks, reserved characters, a leading `~` (the mark of a key by id,
 /// `device_ref::ID_MARK`) and the signs that separate the aspects of a tag are refused
-/// instead of dropped; a product may have levels (`U1-A2`).
+/// instead of dropped, and so is an empty level (`A1..B2`, `A1.`); a product may have levels (`U1-A2`).
 pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     identifier(aspect, s, true)
 }
@@ -291,7 +291,7 @@ pub fn check_identifier_in(n: &notation::Notation, aspect: Aspect, s: &str) -> R
 }
 
 /// An identifier of `aspect` that exists already (to rename, move or remove it): the rules of
-/// [`check_identifier`] without the reserved characters, which stored ones may hold (an import).
+/// [`check_identifier`] without the reserved characters and empty levels, which stored ones may hold (an import).
 pub fn existing_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     identifier(aspect, s, false)
 }
@@ -306,6 +306,10 @@ fn identifier(aspect: Aspect, s: &str, reserved: bool) -> Result<String, String>
     let bad = |c: char| c.is_whitespace() || c.is_control() || SIGNS.contains(&c) || (c == '-' && aspect != Aspect::Product);
     if id.chars().any(bad) {
         return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - & # / :", s.trim()));
+    }
+    // Stored ones (`reserved` is off) may have such a level, so that they can be renamed.
+    if reserved && !id.is_empty() && id.split('.').any(str::is_empty) {
+        return Err(tr_fmt!("Structure identifier {} must not have an empty level", s.trim()));
     }
     Ok(id.to_string())
 }

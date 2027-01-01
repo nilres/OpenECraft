@@ -1,0 +1,1 @@
+- **Floor plans from damaged files:** a PDF page, an image in it or a picture with an absurd size is refused with a message instead of asking for gigabytes of memory and ending the program; the other pages of the PDF file are still read (#2788)

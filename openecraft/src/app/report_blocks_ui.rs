@@ -1,4 +1,5 @@
 use openecraft_i18n::tr_fmt;
+use super::files::Done;
 use super::App;
 use crate::io;
 use openecraft_core::report_blocks::{self};
@@ -100,13 +101,11 @@ impl App {
         let reports = self.reports_on(&pages);
         let ids: Vec<u64> = pages.iter().filter_map(|&i| self.session.prj.pages.get(i)).map(|p| p.id).collect();
         self.when_analysed(ctx, "", reports, move |app, ctx| {
-            app.session.analysis_now(&app.plugins);
             let pages: Vec<usize> = ids.iter().filter_map(|id| app.session.prj.pages.iter().position(|p| p.id == *id)).collect();
-            let done = report_blocks::output_to_file(&app.session.prj, &app.session.analysis, &pages, &loaded.text())
-                .and_then(|(json, n)| app.io.save_to(&loaded.name, &json).map(|_| n))
-                .map(|n| tr_fmt!("{} report pages output to {}", n, io::short_name(&loaded.name)))
-                .map_err(|e| tr_fmt!("Output failed: {}", e));
-            app.notify_result(ctx, done);
+            app.job_of_analysis(ctx, tr_fmt!("Exporting {}", io::short_name(&loaded.name)), move |prj, an| {
+                let out = report_blocks::output_to_file(prj, an, &pages, &loaded.text());
+                Done::ReportsOutput { name: loaded.name, out }
+            });
         });
     }
 }

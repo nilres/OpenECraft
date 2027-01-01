@@ -31,6 +31,7 @@ pub mod points;
 pub mod properties;
 pub mod property_gallery;
 pub mod props;
+pub mod release_guard;
 pub mod representation;
 pub mod schema;
 pub mod sections;

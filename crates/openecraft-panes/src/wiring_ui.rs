@@ -213,18 +213,19 @@ pub(crate) fn hero_card<R>(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui) -
         .inner
 }
 
-/// Compact metric chip for workshop step details (replaces vertical separators in wrapped rows).
+/// Compact metric chip for workshop step details (replaces vertical separators in wrapped rows). One that does not fit
+/// the rest of the row begins the next; a text wider than a whole row is broken.
 pub(crate) fn metric_chip(ui: &mut egui::Ui, text: &str, strong: bool) {
     let s = crate::style::tones(ui.visuals());
-    egui::Frame::new()
-        .fill(s.header)
-        .stroke(Stroke::new(1.0, s.card_border))
-        .corner_radius(egui::CornerRadius::same(6))
-        .inner_margin(egui::Margin::symmetric(8, 3))
-        .show(ui, |ui| {
-            let rt = if strong { RichText::new(text).strong() } else { RichText::new(text) };
-            ui.label(rt);
-        });
+    let rt = if strong { RichText::new(text).strong() } else { RichText::new(text) };
+    let margin = vec2(8.0, 3.0);
+    let row = (ui.max_rect().width() - 2.0 * margin.x).max(1.0);
+    // A frame does not wrap with the row: it would be squeezed into what is left of it.
+    let galley = egui::WidgetText::from(rt).into_galley(ui, Some(egui::TextWrapMode::Wrap), row, egui::TextStyle::Body);
+    let (rect, _) = ui.allocate_exact_size(galley.size() + 2.0 * margin, egui::Sense::hover());
+    ui.painter().rect(rect, 6.0, s.header, Stroke::new(1.0, s.card_border), egui::StrokeKind::Inside);
+    // `put` would move the cursor back to the end of the text: the next chip would touch this one.
+    ui.place(rect.shrink2(margin), egui::Label::new(galley));
 }
 
 fn badge_of(s: Status) -> StepBadge {

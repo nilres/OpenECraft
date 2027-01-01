@@ -296,6 +296,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_macro_number --macros macros.json --name Motor --number 1.10.20`
   gibt einem Makro stattdessen eine eigene Nummer, sofern kein anderes Makro der Datei sie
   hat; eine leere `--number` nimmt sie zurück.
+  `move_macro_tree_entry --macros macros.json --entry Motors.Motor --before Motors.Fan`
+  verschiebt ein Makro oder eine Kategorie unter den Einträgen seiner Kategorie im Makrobaum (`--after`,
+  `--reset`: wieder nach Namen); die Reihenfolge steht in der Datei, und keine Nummer ändert sich.
   Die Nummern der mitgelieferten Elemente werden abgeleitet. Ein Symbol oder
   eine Funktionsdefinition des Projekts hat eine eigene Nummer:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` vergibt sie
@@ -309,6 +312,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   legt es fest und nennt die Elemente, deren Nummer nicht mehr passt (`misfits`),
   `--remove` kehrt zum mitgelieferten zurück.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` setzt ein mitgeliefertes Symbol oder eine Gruppe im Symbolbaum
+  des Einfügezentrums an eine andere Stelle ihrer Gruppe (`--after`; `--reset` sortiert die Gruppe wieder nach Nummer);
+  keine Nummer ändert sich.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   Schriftfelder, Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale
   Ersetzungstabellen, Beschriftungsschemata, Importschemata, Exportprofile und Nummerierungsschemata werden über ihren Schlüssel
@@ -712,7 +718,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
   öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. Wurde der Editor beendet,
   bevor er sein Journal in die Dateien schrieb (ein Absturz, ein Stromausfall), spielt der
-  Lauf zuerst ab, was das Journal enthält. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
+  Lauf zuerst ab, was das Journal enthält. Die Befehle, die einen anderen Projektordner lesen (`convert_project`, `copy_project`,
+  `insert_subproject`, `copy_pages_from_project`, `new_project --template`), übernehmen diese Änderungen
+  auch und lassen jenen Ordner, wie er ist; `warning` nennt, wie viele sie übernahmen, und was fehlt: ein
+  Teil des Journals, der sich nicht lesen lässt, Änderungen, die nicht mehr passen, oder die eines Programms, das
+  noch läuft. `convert_project` an Ort und Stelle schreibt sie in die Dateien; es wird abgelehnt, solange ein Teil
+  des Journals nicht gelesen werden kann. Haben sich die Dateien inzwischen geändert (ein git pull) und halten
   einen anderen Wert einer Eigenschaft, die auch das Journal geändert hat, behält das Projekt
   den Wert der Dateien: `open_project` zählt diese Konflikte in `replay_conflicts`, das
   Werkzeug `replay_conflicts` listet sie je Objekt und Eigenschaft mit beiden Werten, und

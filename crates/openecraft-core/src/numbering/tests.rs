@@ -133,6 +133,26 @@ fn pages_are_renumbered_with_subpages_and_structures() {
 }
 
 #[test]
+fn sub_pages_stay_below_a_released_page() {
+    // Issue #2802: page 2 is released and keeps its name, so 2.a must not become 51.a.
+    let named = |names: &[&str], locked: usize, start: u32| {
+        let mut prj = Project { pages: Vec::new().into(), ..Default::default() };
+        for name in names {
+            let id = prj.new_id();
+            prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+        }
+        prj.pages[locked].locked = true;
+        renumber_pages(&mut prj, &PageNumbering { start, ..Default::default() });
+        prj.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(named(&["1", "2", "2.a", "2.b", "3", "3.a"], 1, 50), ["50", "2", "2.a", "2.b", "52", "52.a"]);
+    // A released sub-page keeps its name; the others follow their page.
+    assert_eq!(named(&["1", "1.a", "1.b"], 1, 50), ["50", "1.a", "50.b"]);
+    // The run starts at a released sub-page.
+    assert_eq!(named(&["7.a", "7.b", "8"], 0, 50), ["7.a", "7.b", "51"]);
+}
+
+#[test]
 fn pages_are_numbered_per_section_after_the_section_number() {
     let mut prj = Project::default();
     let a = sections::add(&mut prj, 0, "");

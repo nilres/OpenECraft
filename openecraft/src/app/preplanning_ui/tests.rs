@@ -26,7 +26,7 @@ fn setup() -> (Session, u64, MacroLibrary) {
     m.kind = MacroKind::Page;
     let plant = pp::add_segment(&mut prj, 0, "Plant");
     pp::segment_mut(&mut prj, plant).unwrap().devices.push(PlannedDevice { tag: "-M50".into(), macro_name: "Motor DOL".into(), ..Default::default() });
-    (Session::new(prj, None), plant, MacroLibrary { macros: vec![m] })
+    (Session::new(prj, None), plant, MacroLibrary { macros: vec![m], ..Default::default() })
 }
 
 /// Runs `action`, checks that it wrote one undo step that takes the project back exactly, and redoes it.
