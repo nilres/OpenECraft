@@ -1048,6 +1048,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
 Everything	すべて
+Everything solid	すべて不透明
 Example projects	サンプルプロジェクト
 Example: {}	例: {}
 Exchange log	交換ログ
@@ -1297,6 +1298,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	最高：最低電圧
 Highlight device	デバイスを強調表示
 Hinge	ヒンジ
+Hold the view	ビューを保持
 Holder distance	支持金具の間隔
 Holders on the roof	屋根の支持金具
 Holders on the walls	壁の支持金具
@@ -3261,6 +3263,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	表とレポートページとしてのレポート
 The report block has changed	レポートブロックが変更されました
 The report definition comes from the standard {}: give it another name to store it as the project's own	レポート定義は規格 {} からのものです。プロジェクト自身のものとして保存するには、別の名前を付けてください
+The rest hidden	その他を非表示
+The rest see-through	その他を透過表示
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	ファイルタブ付きのリボンがメニューに代わります。Ctrl+Shift+P で任意のコマンドを検索できます。
 The room has no window to the sky	部屋に空に面する窓がありません
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	照明ビューで選んだ部屋または照明器具: 部屋の用途、必要照度、作業面、反射率、照明器具の位置、吊り下げ、回転、光
@@ -3316,6 +3320,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	観�
 The update failed	更新に失敗しました
 The values are texts in the source language: the dictionary translates them and the missing words list them	値はソース言語のテキストです：辞書が翻訳し、不足語リストに表示されます
 The vertical wire	垂直の配線
+The view keeps its angle, zoom and place while you go from one to the next	次の項目に移っても、ビューの角度、ズーム、位置を保持します
 The web version is updated on its server.	Web 版はそのサーバー上で更新されます。
 The wire tool routes around symbols and other wires	電線ツールはシンボルや他の電線を回避してルートを決めます
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	極の後の電線（1 から 2、3 から 4、N から N'）は、その前の電位を色と断面積とともに引き継ぎます：遮断器の後の電線は L1 のままです

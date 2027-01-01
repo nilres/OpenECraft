@@ -742,7 +742,6 @@ Flow switch NO (NFPA)	유량 스위치 a접점(NFPA)
 Fluid	유체
 Fluid component	유체 구성 요소
 Fluid port connected to an electrical connection point: {}	유체 포트가 전기 연결 지점에 연결됨: {}
-Fluid power	유체 동력
 Fluid power (ISO 1219)	유체 동력(ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	유체 동력과 전기를 하나의 프로젝트에서: 서비스 유닛, 밸브 터미널, 5/2 밸브, 유량 제어 밸브 및 실린더가 있는 공압 회로; 솔레노이드 코일과 위치 스위치는 밸브 및 실린더와 연결됩니다.
 Fluid power and process	유체 동력 및 프로세스

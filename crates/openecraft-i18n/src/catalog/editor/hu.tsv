@@ -1079,6 +1079,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Everything	Minden
+Everything solid	Minden átlátszatlan
 Example projects	Mintaprojektek
 Example: {}	Példa: {}
 Exchange log	Csereprotokoll
@@ -1332,6 +1333,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
 Highlight device	Készülék kiemelése
 Hinge	Zsanér
+Hold the view	Nézet megtartása
 Holder distance	Tartótávolság
 Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
@@ -3373,6 +3375,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	A jegyzőkönyv táblázatként és kimutatásoldalakként
 The report block has changed	A kimutatásblokk megváltozott
 The report definition comes from the standard {}: give it another name to store it as the project's own	A kimutatásdefiníció a(z) {} szabványból származik: adjon neki másik nevet, hogy a projekt sajátjaként tárolja
+The rest hidden	A többi rejtve
+The rest see-through	A többi átlátszó
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A Fájl lappal rendelkező menüszalag felváltja a menüket; a Ctrl+Shift+P bármely parancsot megtalál.
 The room has no window to the sky	A helyiségnek nincs égre néző ablaka
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	A világítási nézetben kiválasztott helyiség vagy lámpatest: egy helyiség használata, előírt megvilágítása, munkasíkja és reflexiós tényezői; egy lámpatest helye, felfüggesztése, elforgatása és fénye
@@ -3429,6 +3433,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	A meg
 The update failed	A frissítés nem sikerült
 The values are texts in the source language: the dictionary translates them and the missing words list them	Az értékek forrásnyelvű szövegek: a szótár lefordítja őket, a hiányzó szavak listája megjeleníti őket
 The vertical wire	A függőleges vezeték
+The view keeps its angle, zoom and place while you go from one to the next	A nézet megtartja a szögét, a nagyítását és a helyét, miközben egyikről a következőre lép
 The web version is updated on its server.	A webes verzió a saját szerverén frissül.
 The wire tool routes around symbols and other wires	A vezetékeszköz kikerüli a szimbólumokat és más vezetékeket
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	A pólusai utáni vezetékek (1-ből 2, 3-ból 4, N-ből N') az előttük lévő potenciált kapják a színével és keresztmetszetével: a kismegszakító utáni vezeték továbbra is L1

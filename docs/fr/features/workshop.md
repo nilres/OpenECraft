@@ -34,6 +34,17 @@ Un fil ou un élément cliqué dans la vue 2D ou 3D est rendu visible dans sa li
 contrôle ; Paramètres › Apparence › *Faire défiler jusqu'au fil ou composant sélectionné*
 désactive ce comportement.
 
+## La vue 3D des assistants
+
+La vue se tourne vers chaque fil ou élément qui devient l'actuel. *Garder la vue* conserve plutôt son
+angle, son zoom et sa place ; seulement pour une autre armoire, ou quand rien de l'armoire n'est
+visible, elle montre toute l'armoire du même côté. *Ajuster* montre toute l'armoire du côté habituel.
+L'équipement est opaque, transparent ou masqué : l'élément actuel, ou les appareils aux deux extrémités
+du fil actuel, restent toujours opaques, et tant que rien n'est l'actuel, tout est opaque. Un clic
+choisit l'équipement transparent, pas l'équipement masqué ; dans l'assistant de câblage aussi un fil
+derrière l'équipement transparent. Le fil actuel est dessiné dans la couleur de la sélection sur tout
+son chemin, quelle que soit sa propre couleur. Ces réglages ne font pas partie du projet.
+
 ## Trouver par un code scanné
 
 Les deux assistants ont un champ pour un **code scanné ou saisi**. Cliquez-y une fois. Un lecteur de codes-barres

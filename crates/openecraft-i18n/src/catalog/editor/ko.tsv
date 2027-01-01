@@ -1046,6 +1046,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	두 연결 지점 사이의 각 전선은 고유 번호를 받습니다. 예: 미리 절단한 전선의 경우 A에서 B를 거쳐 C로 이어진 연결은 두 개를 받습니다.
 Everything	모두
+Everything solid	모두 불투명
 Example projects	예제 프로젝트
 Example: {}	예: {}
 Exchange log	교환 로그
@@ -1295,6 +1296,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	최고: 최저 전압
 Highlight device	장치 강조 표시
 Hinge	힌지
+Hold the view	보기 유지
 Holder distance	지지대 간격
 Holders on the roof	지붕 위 지지대
 Holders on the walls	벽의 지지대
@@ -3258,6 +3260,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	표와 보고서 페이지로 보는 보고서
 The report block has changed	보고서 블록이 변경되었습니다
 The report definition comes from the standard {}: give it another name to store it as the project's own	보고서 정의는 표준 {}에서 왔습니다. 프로젝트 자체의 것으로 저장하려면 다른 이름을 지정하십시오
+The rest hidden	나머지 숨김
+The rest see-through	나머지 투명
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	파일 탭이 있는 리본이 메뉴를 대신합니다. Ctrl+Shift+P로 모든 명령을 찾을 수 있습니다.
 The room has no window to the sky	방에 하늘로 난 창문이 없습니다
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	조명 보기에서 선택한 방 또는 조명기구: 방의 용도, 필요 조도, 작업면, 반사율; 조명기구의 위치, 매달림, 회전, 빛
@@ -3313,6 +3317,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	관�
 The update failed	업데이트에 실패했습니다
 The values are texts in the source language: the dictionary translates them and the missing words list them	값은 원본 언어의 텍스트입니다: 사전이 번역하고 누락 단어 목록에 표시됩니다
 The vertical wire	세로 전선
+The view keeps its angle, zoom and place while you go from one to the next	다음 항목으로 이동해도 보기의 각도, 확대/축소, 위치를 유지합니다
 The web version is updated on its server.	웹 버전은 해당 서버에서 업데이트됩니다.
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	극 뒤의 전선(1에서 2, 3에서 4, N에서 N')은 앞의 전위를 색상 및 단면적과 함께 이어받습니다: 차단기 뒤의 전선은 여전히 L1입니다
 The wires get the free cores of the cable in order (left to right)	전선은 케이블의 빈 심선을 순서대로(왼쪽에서 오른쪽) 받습니다

@@ -778,7 +778,6 @@ Flow switch NO (NFPA)	Strømningsafbryder, slutte (NFPA)
 Fluid	Fluid
 Fluid component	Fluidkomponent
 Fluid port connected to an electrical connection point: {}	Fluidport forbundet med et elektrisk tilslutningspunkt: {}
-Fluid power	Fluidteknik
 Fluid power (ISO 1219)	Fluidteknik (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidteknik og el i ét projekt: pneumatikdiagram med luftbehandlingsenhed, ventilø, 5/2-ventiler, drøvlekontraventiler og cylindre; magnetspoler og positionsafbrydere er knyttet til ventilerne og cylindrene.
 Fluid power and process	Fluidteknik og procesteknik

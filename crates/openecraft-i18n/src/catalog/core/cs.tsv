@@ -778,7 +778,6 @@ Flow switch NO (NFPA)	Průtokový spínač, spínací (NFPA)
 Fluid	Tekutiny
 Fluid component	Tekutinová komponenta
 Fluid port connected to an electrical connection point: {}	Přípoj tekutiny spojen s elektrickým přípojným bodem: {}
-Fluid power	Tekutinová technika
 Fluid power (ISO 1219)	Tekutinové mechanismy (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Tekutinové mechanismy a elektro v jednom projektu: pneumatické schéma s jednotkou úpravy vzduchu, ventilovým terminálem, ventily 5/2, škrticími ventily a válci; cívky a polohové spínače jsou propojeny s ventily a válci.
 Fluid power and process	Tekutinová a procesní technika
