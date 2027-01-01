@@ -1317,6 +1317,7 @@ Heights above floor (IEC 60204-1)	Padló feletti magasságok (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Kattintás, mozgatás vagy görgetés közben nyomva tartva. macOS-en a Ctrl a Cmd.
 Help	Súgó
 Hide PV modules	PV modulok elrejtése
+Hide harnesses	Kábelkötegek elrejtése
 Hide pane to edge	Panel elrejtése a szélre
 Hide the Discord button (shown again in Settings › Appearance)	Discord gomb elrejtése (újra megjelenítés: Beállítások › Megjelenés)
 Hide the details, the buttons and the note	A részletek, a gombok és a megjegyzés elrejtése
@@ -1550,6 +1551,7 @@ Layout properties	Elrendezés tulajdonságai
 Layout space	Szerelési tér
 Layout spaces	Szerelési terek
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	A nyomvonal átvezetése egy itteni ponton: húzza el a vezeték, kábel vagy cső újrafektetéséhez a hajlítási sugarával és mindentől távol
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	A tervezett kábelkötegek elhagyása a 3D nézetben: szakaszaik, védelmeik és rögzítéseik
 Leave out the ceilings of the rooms and the roofs in the 3D view	A helyiségek mennyezetének és a tetőknek az elhagyása a 3D nézetben
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	A 3D nézetben elhagyja az összes kábelcsatorna fedelét: a bennük lévő vezetékek láthatók
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés

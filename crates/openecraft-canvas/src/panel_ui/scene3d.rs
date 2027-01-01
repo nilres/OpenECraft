@@ -630,6 +630,7 @@ fn way_of(target: &RouteRef) -> Option<WayOf> {
     match target {
         RouteRef::Wire(wi) => Some(WayOf::Wire(*wi)),
         RouteRef::Item(key) => Some(WayOf::Route(key.clone())),
+        RouteRef::Segment(of) => Some(WayOf::Segment(of.clone())),
         RouteRef::None => None,
     }
 }
@@ -916,6 +917,8 @@ pub(super) struct SceneWay {
 pub(super) enum WayOf {
     Wire(usize),
     Route(String),
+    /// A segment of a harness.
+    Segment(super::SegmentRef),
     /// An earth electrode or the lightning protection: the building and what it belongs to.
     Earthing(usize, lightning::Owner),
 }
@@ -952,6 +955,7 @@ pub(super) struct Highlight {
     pub wire: Option<usize>,
     pub ends: Option<(u64, u64)>,
     pub route: Option<String>,
+    pub segment: Option<super::SegmentRef>,
     pub earthing: Option<(usize, lightning::Owner)>,
     /// The other wires, cables and tubes that follow with the one selected ([`super::Tool::FollowRoute`]).
     pub also: Vec<WayOf>,
@@ -968,6 +972,7 @@ impl Highlight {
         let selected = match of {
             WayOf::Wire(wi) => self.wire == Some(*wi),
             WayOf::Route(key) => self.route.as_ref() == Some(key),
+            WayOf::Segment(of) => self.segment.as_ref() == Some(of),
             WayOf::Earthing(b, owner) => self.earthing == Some((*b, *owner)),
         };
         match selected || self.also.contains(of) {
@@ -1356,7 +1361,7 @@ impl Scene3d {
     /// the highlight without their stripes, their ends in their own colours.
     pub(super) fn top_lines(&self, h: &Highlight) -> Vec<SceneLine> {
         let mut out = Vec::new();
-        if h.wire.is_none() && h.route.is_none() {
+        if h.wire.is_none() && h.route.is_none() && h.segment.is_none() {
             return out;
         }
         for (i, way) in self.ways.iter().enumerate().filter(|(_, w)| w.top.is_some() && h.state(&w.of) == State::Selected) {
@@ -1375,13 +1380,13 @@ impl Scene3d {
     }
 
     /// A new way of `of` looking `looks`, drawn on top as `top` while selected: its index.
-    fn add_way(&mut self, of: WayOf, looks: Looks, top: Option<Top>) -> u32 {
+    pub(super) fn add_way(&mut self, of: WayOf, looks: Looks, top: Option<Top>) -> u32 {
         self.ways.push(SceneWay { of, looks, top });
         self.ways.len() as u32 - 1
     }
 
     /// A new tint of the way `way`.
-    fn way_tint(&mut self, way: u32, piece: Piece) -> u32 {
+    pub(super) fn way_tint(&mut self, way: u32, piece: Piece) -> u32 {
         self.tints.push(Tint::Way(way, piece));
         self.tints.len() as u32 - 1
     }
@@ -2014,16 +2019,16 @@ impl PanelUi {
     /// What the 3D view of `shown` highlights without a new scene: the wire selected (where
     /// it is in an enclosure shown) and its ends, the cable or tube and the earthing line
     /// selected.
-    pub(super) fn highlight_3d(&self, an: &Analysis, shown: &[(usize, SitePose)]) -> Highlight {
+    pub(super) fn highlight_3d(&self, prj: &Project, an: &Analysis, shown: &[(usize, SitePose)]) -> Highlight {
         let wire = self.wire_index(an).filter(|&i| shown.iter().any(|(k, _)| an.wiring[i].in_enclosure(*k)));
-        Highlight { wire, ends: wire.map(|i| an.wiring[i].items), route: self.selected_route.clone(), earthing: self.selected_earthing, also: self.other_followers(an) }
+        Highlight { wire, ends: wire.map(|i| an.wiring[i].items), route: self.selected_route.clone(), segment: self.selected_segment.clone(), earthing: self.selected_earthing, also: self.other_followers(an).into_iter().chain(wire.map_or_else(Vec::new, |wi| self.segments_of_wire(prj, an, wi))).collect() }
     }
 
     /// The wire selected in `shown` when it is drawn only while it is selected: a link of
     /// one device, a core of a routed cable, or any while the wires are hidden (and it is
     /// not mounted). The scene of it is a new one.
     fn wire_drawn_selected(&self, prj: &Project, an: &Analysis, shown: &[(usize, SitePose)]) -> Option<usize> {
-        let wi = self.highlight_3d(an, shown).wire?;
+        let wi = self.highlight_3d(prj, an, shown).wire?;
         let w = &an.wiring[wi];
         let shown = self.show_wires || self.done_wires.contains(&w.key());
         let in_cable = !w.cable.is_empty() && an.routing.item(&w.cable).is_some_and(|c| c.routed());
@@ -2045,7 +2050,7 @@ impl PanelUi {
     /// selected (not the drives), the PV array and the roof selected, and the wires, cables
     /// and tubes as `h` highlights them.
     pub(super) fn tints_3d(&self, scene: &Scene3d, ei: usize, h: &Highlight) -> Vec<Option<Color32>> {
-        if self.selection.is_empty() && self.linked.is_empty() && self.selected_array.is_none() && self.selected_roof.is_none() && h.wire.is_none() && h.route.is_none() {
+        if self.selection.is_empty() && self.linked.is_empty() && self.selected_array.is_none() && self.selected_roof.is_none() && h.wire.is_none() && h.route.is_none() && h.segment.is_none() {
             return Vec::new();
         }
         let selected = crate::env::selection(Color32::from_rgb(255, 150, 40));
@@ -2091,6 +2096,7 @@ impl PanelUi {
         // selected are not part of the scene (`tints_3d`, [`Highlight`]), but a wire, cable
         // or tube drawn only while it is selected.
         (self.wire_drawn_selected(prj, an, shown), self.route_drawn_selected()).hash(&mut h);
+        self.hide_harnesses.hash(&mut h);
         (self.show_wires, self.show_network, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits(), self.frame_angle.to_bits()).hash(&mut h);
         (self.whole_site(), self.level_3d(), self.show_building, self.show_zones, self.open_walls).hash(&mut h);
         // The PV array and the roof selected only colour their tints too.
@@ -3095,6 +3101,7 @@ impl PanelUi {
                 s.picks.extend(points.windows(2).map(|seg| (seg[0], seg[1], t.target.clone())));
             }
         }
+        self.harness_scene(prj, an, shown, &pos, ei, &mut s, &mut equipment_wires);
         let in_view = |q: V3| keys.iter().any(|&k| q[0] >= pos[k][0] && q[0] <= pos[k][0] + prj.layout.enclosures[k].width);
         if self.show_wires {
             s.branches = an.routing.branches.iter().filter(|b| in_view(b.at)).map(|b| to_view(None, b.at)).collect();
@@ -3112,7 +3119,7 @@ impl PanelUi {
                     b.items.iter().any(|&i| match t {
                         RouteRef::Wire(wi) => an.routing.items[i].wire == Some(*wi),
                         RouteRef::Item(key) => an.routing.items[i].wire.is_none() && an.routing.items[i].key == *key,
-                        RouteRef::None => false,
+                        RouteRef::Segment(_) | RouteRef::None => false,
                     })
                 };
                 let tubes: Vec<(&[V3], f32)> = s.tube_paths.iter().filter(|(_, _, t)| of_bundle(t)).map(|(p, r, _)| (p.as_slice(), *r)).collect();

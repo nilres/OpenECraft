@@ -23,6 +23,11 @@ tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, gromme
 brackets at locations; the check reports broken topologies and too small bend radii;
 export of the bundle in 3D (glTF, JT, SolidCraft).
 
+The 3D view of the panel layout shows the bundles of the harnesses with a stored topology:
+their segments as thick as their bundle, with the protections and fixings on them. A
+click on a segment shows its length, its diameter, what is on it and its wires; a wire
+chosen marks the segments it runs through. *Show › Hide harnesses* leaves the bundles out.
+
 ## KBL
 
 VDA 4964, schema KBL 2.4 SR-1, checked against the schema in the tests: one container

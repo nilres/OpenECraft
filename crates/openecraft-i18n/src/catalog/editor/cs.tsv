@@ -1315,6 +1315,7 @@ Heights above floor (IEC 60204-1)	Výšky nad podlahou (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Drží se při klepnutí, přesouvání nebo posouvání. Ctrl je v macOS Cmd.
 Help	Nápověda
 Hide PV modules	Skrýt FV moduly
+Hide harnesses	Skrýt kabelové svazky
 Hide pane to edge	Skrýt panel k okraji
 Hide the Discord button (shown again in Settings › Appearance)	Skrýt tlačítko Discordu (znovu zobrazíte v Nastavení › Vzhled)
 Hide the details, the buttons and the note	Skrýt podrobnosti, tlačítka a poznámku
@@ -1548,6 +1549,7 @@ Layout properties	Vlastnosti rozvržení
 Layout space	Montážní prostor
 Layout spaces	Montážní prostory
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Vést trasu bodem zde: přetáhněte jej a vodič, kabel nebo trubka se povede znovu, s poloměrem ohybu a mimo vše ostatní
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Vynechat ve 3D zobrazení navržené kabelové svazky: jejich úseky, ochrany a upevnění
 Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy místností a střechy ve 3D zobrazení
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž

@@ -2049,6 +2049,7 @@ Hide	Ausblenden	Masquer	Ocultar
 Hide PV modules	PV-Module ausblenden	Masquer les modules photovoltaïques	Ocultar los módulos fotovoltaicos
 Hide all duct covers	Alle Deckel ausblenden	Masquer tous les couvercles de goulotte	Ocultar todas las tapas de canaleta
 Hide ceiling	Decke ausblenden	Masquer le plafond	Ocultar el techo
+Hide harnesses	Kabelbäume ausblenden	Masquer les faisceaux	Ocultar los mazos
 Hide pane to edge	Fenster an den Rand ausblenden	Masquer le panneau sur le bord	Ocultar panel en el borde
 Hide the Discord button (shown again in Settings › Appearance)	Discord-Schaltfläche ausblenden (wieder einblenden unter Einstellungen › Erscheinungsbild)	Masquer le bouton Discord (réaffiché dans Paramètres › Apparence)	Ocultar el botón de Discord (se vuelve a mostrar en Ajustes › Apariencia)
 Hide the details, the buttons and the note	Die Einzelheiten, die Schaltflächen und die Notiz ausblenden	Masquer les détails, les boutons et la note	Ocultar los detalles, los botones y la nota
@@ -2374,6 +2375,7 @@ Leader line	Hinweislinie	Ligne de repère	Línea de referencia
 Least rows of a group	Mindestzeilen einer Gruppe	Lignes minimales d'un groupe	Filas mínimas de un grupo
 Leave empty to join column and row without a separator (/3.4B)	Leer lassen, um Spalte und Zeile ohne Trennzeichen zu verbinden (/3.4B)	Laisser vide pour joindre colonne et ligne sans séparateur (/3.4B)	Dejar vacío para unir columna y fila sin separador (/3.4B)
 Leave it	Stehen lassen	Le laisser	Dejarlo
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Die Bündel der konstruierten Kabelbäume in der 3D-Ansicht weglassen: ihre Abschnitte, Schutzhüllen und Befestigungen	Omettre les torons des faisceaux conçus dans la vue 3D : leurs tronçons, protections et fixations	Omitir los haces de los mazos diseñados en la vista 3D: sus tramos, protecciones y fijaciones
 Leave out the ceilings of the rooms and the roofs in the 3D view	Die Decken der Räume und die Dächer in der 3D-Ansicht weglassen	Masquer les plafonds des salles et les toits dans la vue 3D	Omitir los techos de las salas y las cubiertas en la vista 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In der 3D-Ansicht die Deckel aller Kabelkanäle weglassen: die Verbindungen darin werden sichtbar	Dans la vue 3D, omettre les couvercles de toutes les goulottes : les fils qu'elles contiennent sont visibles	En la vista 3D, omitir las tapas de todas las canaletas: se ven los cables que contienen
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Module der PV-Anlagen in der 3D-Ansicht weglassen: Schienen, Dachhaken, Montagegestelle, Erdung und Verkabelung werden sichtbar	Masquer les modules des champs PV dans la vue 3D : les rails, crochets de toit, supports, la mise à la terre et le câblage deviennent visibles	Omitir los módulos de los campos fotovoltaicos en la vista 3D: se ven los perfiles, ganchos de tejado, soportes, la puesta a tierra y el cableado

@@ -1546,13 +1546,14 @@ pub(super) fn clipping_in_3d_of(prj: &Project, an: &Analysis, only: Option<usize
         let label = |t: &routing_ui::RouteRef| match t {
             routing_ui::RouteRef::Wire(wi) => format!("wire {} - {}", an.wiring[*wi].from, an.wiring[*wi].to),
             routing_ui::RouteRef::Item(key) => key.clone(),
+            routing_ui::RouteRef::Segment((tag, name)) => format!("{tag}:{name}"),
             routing_ui::RouteRef::None => "?".into(),
         };
         let ends_of = |t: &routing_ui::RouteRef| -> Vec<u64> {
             match t {
                 routing_ui::RouteRef::Wire(wi) => vec![an.wiring[*wi].items.0, an.wiring[*wi].items.1],
                 routing_ui::RouteRef::Item(key) => an.routing.item(key).map(|i| i.ends.iter().filter_map(|e| e.item).collect()).unwrap_or_default(),
-                routing_ui::RouteRef::None => Vec::new(),
+                routing_ui::RouteRef::Segment(_) | routing_ui::RouteRef::None => Vec::new(),
             }
         };
         // The tubes: way, radius, name, the items at the ends.
@@ -1896,7 +1897,7 @@ fn tight_in_3d(prj: &Project) -> (usize, Vec<String>) {
                     Some(it) if (2.0 * half - it.diameter).abs() < 0.01 => (it.radii.iter().copied().fold(0.0, f32::max), key.clone()),
                     _ => continue,
                 },
-                routing_ui::RouteRef::None => continue,
+                routing_ui::RouteRef::Segment(_) | routing_ui::RouteRef::None => continue,
             };
             all += 1;
             if let Some((at, r)) = bundles::tight_bends(points, radius).first() {
@@ -2309,7 +2310,7 @@ fn bent_terminations(prj: &Project) -> (usize, Vec<(f32, String)>) {
                     let name = match target {
                         routing_ui::RouteRef::Wire(wi) => format!("{} - {}", an.wiring[*wi].from, an.wiring[*wi].to),
                         routing_ui::RouteRef::Item(key) => key.clone(),
-                        routing_ui::RouteRef::None => String::new(),
+                        routing_ui::RouteRef::Segment(_) | routing_ui::RouteRef::None => String::new(),
                     };
                     bent.push((worst, format!("{name} end {k}: {worst:.2} mm off within {length} mm")));
                 }

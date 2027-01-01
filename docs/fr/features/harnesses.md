@@ -25,6 +25,12 @@ gaines et gaines thermorétractables sur (des parties de) segments, clips, colli
 passe-fils et supports à des emplacements ; le contrôle signale les topologies
 rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT, SolidCraft).
 
+La vue 3D de l'implantation d'armoire montre les torons des faisceaux dont la topologie est
+enregistrée : leurs segments à l'épaisseur de leur toron, avec leurs protections et
+fixations. Un clic sur un segment montre sa longueur, son diamètre, ce qui s'y trouve et
+ses fils ; un fil choisi marque les segments qu'il parcourt. *Afficher › Masquer les
+faisceaux* omet les torons.
+
 ## KBL
 
 VDA 4964, schéma KBL 2.4 SR-1, vérifié par rapport au schéma dans les tests : un

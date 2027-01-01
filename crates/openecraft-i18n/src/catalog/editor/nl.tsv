@@ -1315,6 +1315,7 @@ Heights above floor (IEC 60204-1)	Hoogten boven vloer (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ingedrukt bij klikken, verplaatsen of scrollen. Ctrl is Cmd op macOS.
 Help	Help
 Hide PV modules	PV-modules verbergen
+Hide harnesses	Kabelbomen verbergen
 Hide pane to edge	Paneel naar rand verbergen
 Hide the Discord button (shown again in Settings › Appearance)	Discord-knop verbergen (weer tonen via Instellingen › Weergave)
 Hide the details, the buttons and the note	De details, de knoppen en de notitie verbergen
@@ -1548,6 +1549,7 @@ Layout properties	Lay-outeigenschappen
 Layout space	Montageruimte
 Layout spaces	Montageruimten
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	De route hier door een punt leiden: sleep het om de draad, kabel of buis opnieuw te routeren, met zijn buigradius en vrij van alles
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	De bundels van de ontworpen kabelbomen weglaten in de 3D-weergave: hun segmenten, beschermingen en bevestigingen
 Leave out the ceilings of the rooms and the roofs in the 3D view	De plafonds van de ruimtes en de daken weglaten in de 3D-weergave
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In de 3D-weergave de deksels van alle kabelgoten weglaten: de draden erin zijn zichtbaar
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar

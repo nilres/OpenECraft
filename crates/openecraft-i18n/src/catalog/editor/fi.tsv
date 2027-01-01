@@ -1966,6 +1966,7 @@ Hide	Piilota
 Hide PV modules	Piilota aurinkopaneelit
 Hide all duct covers	Piilota kaikki johtokourujen kannet
 Hide ceiling	Piilota katto
+Hide harnesses	Piilota johtosarjat
 Hide pane to edge	Piilota ruutu reunaan
 Hide the Discord button (shown again in Settings › Appearance)	Piilota Discord-painike (näytetään uudelleen kohdassa Asetukset › Ulkoasu)
 Hide the details, the buttons and the note	Piilota tiedot, painikkeet ja huomautus
@@ -2285,6 +2286,7 @@ Leader line	Viiteviiva
 Least rows of a group	Ryhmän vähimmäisrivimäärä
 Leave empty to join column and row without a separator (/3.4B)	Jätä tyhjäksi yhdistääksesi sarakkeen ja rivin ilman erotinta (/3.4B)
 Leave it	Jätä ennalleen
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Jätä suunniteltujen johtosarjojen niput pois 3D-näkymästä: niiden osuudet, suojaukset ja kiinnitykset
 Leave out the ceilings of the rooms and the roofs in the 3D view	Jätä tilojen katot ja yläpohjat pois 3D-näkymästä
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Jätä kaikkien johtokanavien kannet pois 3D-näkymästä: niissä olevat johtimet näkyvät
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät

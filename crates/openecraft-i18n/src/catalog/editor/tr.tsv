@@ -1365,6 +1365,7 @@ Heights above floor (IEC 60204-1)	Zeminden yükseklikler (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tıklarken, taşırken veya kaydırırken basılı tutulur. macOS'ta Ctrl, Cmd'dir.
 Help	Yardım
 Hide PV modules	PV modüllerini gizle
+Hide harnesses	Kablo demetlerini gizle
 Hide pane to edge	Paneli kenara gizle
 Hide the Discord button (shown again in Settings › Appearance)	Discord düğmesini gizle (Ayarlar › Görünüş altında yeniden gösterilir)
 Hide the details, the buttons and the note	Ayrıntıları, düğmeleri ve notu gizle
@@ -1602,6 +1603,7 @@ Layout space	Montaj alanı
 Layout spaces	Montaj alanları
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Güzergâhı buradaki bir noktadan geçir: teli, kabloyu veya tüpü bükme yarıçapını koruyarak ve her şeyden uzak yeniden döşemek için sürükleyin
 Leave empty to join column and row without a separator (/3.4B)	Sütun ve satırı ayırıcısız birleştirmek için boş bırakın (/3.4B)
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Tasarlanan kablo demetlerini 3B görünümde gösterme: bölümleri, korumaları ve sabitlemeleri
 Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde odaların tavanlarını ve çatıları gösterme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür

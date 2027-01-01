@@ -304,7 +304,7 @@ impl PanelUi {
         let hover = resp.hover_pos().filter(|_| placing.is_some());
         // The tool that places a mounting plane needs the face under the pointer too.
         let planning = matches!(self.tool, Tool::Plane(_));
-        let highlight = self.highlight_3d(an, &shown);
+        let highlight = self.highlight_3d(prj, an, &shown);
         let tints = self.tints_3d(&scene, ei, &highlight);
         let prims = if self.gpu_3d && !self.gpu.failed() {
             painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background, tints: tints.clone(), highlight: highlight.clone() }));
@@ -605,6 +605,7 @@ impl PanelUi {
                             let mine = match target {
                                 RouteRef::Wire(wi) => wire == Some(*wi),
                                 RouteRef::Item(key) => route == Some(key.as_str()),
+                                RouteRef::Segment(of) => ui.selected_segment.as_ref() == Some(of),
                                 RouteRef::None => false,
                             };
                             let (Some(pa), Some(pb)) = (project_view(*a).filter(|_| mine), project_view(*b)) else { return false };
@@ -872,6 +873,7 @@ impl PanelUi {
         let hit = hit.map(|(item, _)| item);
         let mut candidates: Vec<(usize, f32)> = Vec::new();
         let mut near_route: Option<(&str, f32)> = None;
+        let mut near_segment: Option<(&super::SegmentRef, f32)> = None;
         for (a, b, target) in scene.picks_near(camera, rect, ptr, WIRE_REACH).into_iter().map(|i| &scene.picks[i]) {
             let (Some(pa), Some(pb)) = (project_view(*a), project_view(*b)) else { continue };
             let d = openecraft_core::geom::dist_to_segment(p(ptr.x, ptr.y), p(pa.0.x, pa.0.y), p(pb.0.x, pb.0.y));
@@ -889,10 +891,17 @@ impl PanelUi {
                     None => candidates.push((*wi, d)),
                 },
                 RouteRef::Item(key) if near_route.is_none_or(|(_, n)| d < n) => near_route = Some((key, d)),
+                RouteRef::Segment(of) if near_segment.is_none_or(|(_, n)| d < n) => near_segment = Some((of, d)),
                 _ => {}
             }
         }
         candidates.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)));
+        // A bundle is round its wires: it is picked first, the wires in it with the next click.
+        let nearest = candidates.first().map(|c| c.1).into_iter().chain(near_route.map(|r| r.1)).fold(f32::INFINITY, f32::min);
+        if let Some((of, _)) = near_segment.filter(|(of, d)| *d <= nearest + 1.0 && self.selected_segment.as_ref() != Some(*of)) {
+            self.select_segment(of.clone());
+            return true;
+        }
         let candidates: Vec<usize> = candidates.into_iter().map(|c| c.0).collect();
         // Earth electrodes, conductors and rods of the lightning protection near the
         // pointer and not behind what was clicked.

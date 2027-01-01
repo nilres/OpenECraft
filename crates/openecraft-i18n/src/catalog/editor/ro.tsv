@@ -1315,6 +1315,7 @@ Heights above floor (IEC 60204-1)	Înălțimi deasupra podelei (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ținută apăsat la clic, mutare sau derulare. Ctrl este Cmd pe macOS.
 Help	Ajutor
 Hide PV modules	Ascunde modulele PV
+Hide harnesses	Ascunde cablajele
 Hide pane to edge	Ascunde panoul la margine
 Hide the Discord button (shown again in Settings › Appearance)	Ascunde butonul Discord (reafișat în Setări › Aspect)
 Hide the details, the buttons and the note	Ascunde detaliile, butoanele și nota
@@ -1548,6 +1549,7 @@ Layout properties	Proprietățile amplasării
 Layout space	Spațiu de montaj
 Layout spaces	Spații de montaj
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Conduceți traseul printr-un punct de aici: trageți-l pentru a poza din nou conductorul, cablul sau tubul, păstrând raza de curbură și liber de orice
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Omite mănunchiurile cablajelor proiectate în vederea 3D: segmentele, protecțiile și fixările lor
 Leave out the ceilings of the rooms and the roofs in the 3D view	Omiteți tavanele încăperilor și acoperișurile în vederea 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	În vizualizarea 3D omite capacele tuturor canalelor de cabluri: firele din ele se văd
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omite modulele câmpurilor PV în vizualizarea 3D: se văd șinele, cârligele de acoperiș, suporturile, împământarea și cablarea

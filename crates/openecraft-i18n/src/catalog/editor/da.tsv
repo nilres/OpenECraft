@@ -1315,6 +1315,7 @@ Heights above floor (IEC 60204-1)	Højder over gulv (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Holdes nede ved klik, flytning eller rulning. Ctrl er Cmd på macOS.
 Help	Hjælp
 Hide PV modules	Skjul solcellemoduler
+Hide harnesses	Skjul ledningsnet
 Hide pane to edge	Skjul panel ved kanten
 Hide the Discord button (shown again in Settings › Appearance)	Skjul Discord-knappen (vises igen under Indstillinger › Udseende)
 Hide the details, the buttons and the note	Skjul detaljerne, knapperne og noten
@@ -1548,6 +1549,7 @@ Layout properties	Layoutegenskaber
 Layout space	Monteringsrum
 Layout spaces	Monteringsrum
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Før føringen gennem et punkt her: træk det for at føre ledningen, kablet eller røret igen med dets bøjningsradius og fri af alt
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Udelad bundterne i de konstruerede ledningsnet i 3D-visningen: deres segmenter, beskyttelser og fastgørelser
 Leave out the ceilings of the rooms and the roofs in the 3D view	Udelad rummenes lofter og tagene i 3D-visningen
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Udelad lågene på alle kabelkanaler i 3D-visningen: lederne i dem bliver synlige
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Udelad modulerne i solcelleanlæggene i 3D-visningen: skinner, tagkroge, stativer, jording og kabler ses

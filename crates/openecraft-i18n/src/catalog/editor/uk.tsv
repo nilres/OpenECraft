@@ -1314,6 +1314,7 @@ Heights above floor (IEC 60204-1)	Висоти над підлогою (IEC 6020
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Утримується під час клацання, переміщення чи прокручування. Ctrl у macOS — Cmd.
 Help	Довідка
 Hide PV modules	Сховати модулі ФЕ
+Hide harnesses	Сховати джгути
 Hide pane to edge	Сховати панель до краю
 Hide the Discord button (shown again in Settings › Appearance)	Сховати кнопку Discord (повернути: Параметри › Вигляд інтерфейсу)
 Hide the details, the buttons and the note	Сховати подробиці, кнопки та нотатку
@@ -1547,6 +1548,7 @@ Layout properties	Властивості компонування
 Layout space	Монтажний простір
 Layout spaces	Монтажні простори
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Провести трасу через точку тут: перетягніть її, щоб заново прокласти провід, кабель або трубку зі збереженням радіуса згину й осторонь від усього
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Не показувати у 3D-вигляді спроєктовані джгути: їхні сегменти, захист і кріплення
 Leave out the ceilings of the rooms and the roofs in the 3D view	Не показувати стелі приміщень і дахи у 3D-виді
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	У 3D-вигляді не показувати кришки всіх кабельних каналів: дроти в них стає видно
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показувати модулі фотоелектричних полів у 3D-виді: видно рейки, покрівельні гаки, опори, заземлення й кабелі

@@ -33,6 +33,8 @@ pub(super) fn class_color(c: Class) -> Color32 {
 pub(super) enum RouteRef {
     Item(String),
     Wire(usize),
+    /// A segment of a harness.
+    Segment(super::SegmentRef),
     None,
 }
 
@@ -990,6 +992,7 @@ impl PanelUi {
         }
         self.status = an.routing.item(key).map(length_text).unwrap_or_default();
         self.selected_route = Some(key.to_string());
+        self.selected_segment = None;
         self.selected_wire = None;
         self.selection.clear();
     }
@@ -1181,6 +1184,8 @@ impl PanelUi {
                 let turned = doors.iter().any(Option::is_some);
                 let open: Vec<Vec<[f32; 3]>> = by_hand.get(&it.key).map(|h| routing3d::manual::open_ways(it, h)).unwrap_or_default().iter().map(|w| w.iter().map(|q| to_view(leg, *q)).collect()).collect();
                 let by_hand = by_hand.contains_key(&it.key);
+                // In the bundle of a harness it runs where that is drawn.
+                let in_bundle = !self.hide_harnesses && it.wire.is_some_and(|wi| an.wiring[wi].bundled.is_some());
                 let (rest, below) = if turned && !by_hand { ([0.0; 3], f32::INFINITY) } else { (rest, below) };
                 let tied = !turned && tied_on(prj, it, leg, diameter);
                 // The way out of the ends of the route (not where the cores part there).
@@ -1282,7 +1287,7 @@ impl PanelUi {
                         index
                     }
                     _ => {
-                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand, open: open.clone(), tied, layer: routing3d::manual::layer(&prj.layout, &it.key), leave, into, ends: ends.clone(), turns });
+                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand || in_bundle, open: open.clone(), tied, layer: routing3d::manual::layer(&prj.layout, &it.key), leave, into, ends: ends.clone(), turns });
                         out.len() - 1
                     }
                 };
@@ -1328,6 +1333,7 @@ impl PanelUi {
             if let Some(key) = pick {
                 self.hand.marker = None;
                 self.selected_route = key;
+                self.selected_segment = None;
                 self.selected_wire = None;
             }
             ui.separator();

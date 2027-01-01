@@ -1282,6 +1282,7 @@ Heights above floor (IEC 60204-1)	床面からの高さ (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	クリック、移動、スクロールの間押したままにします。macOS では Ctrl は Cmd です。
 Help	ヘルプ
 Hide PV modules	PVモジュールを非表示
+Hide harnesses	ハーネスを非表示
 Hide pane to edge	ペインを端に隠す
 Hide the Discord button (shown again in Settings › Appearance)	Discord ボタンを隠す (設定 › 外観 で再表示)
 Hide the details, the buttons and the note	詳細、ボタン、メモを隠す
@@ -1506,6 +1507,7 @@ Layout properties	レイアウトのプロパティ
 Layout space	レイアウト空間
 Layout spaces	レイアウト空間
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	ここの点を経由してルートを通します: ドラッグすると、曲げ半径を保ち、何にも触れずに電線、ケーブル、チューブを再配線します
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	設計したハーネスの束を3Dビューに表示しない：セグメント、保護、固定具
 Leave out the ceilings of the rooms and the roofs in the 3D view	3D ビューで部屋の天井と屋根を省略
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D ビューですべての配線ダクトのふたを省略します：中の電線が見えます
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D ビューで PVアレイのモジュールを非表示にします。レール、屋根フック、架台、接地、配線が見えます

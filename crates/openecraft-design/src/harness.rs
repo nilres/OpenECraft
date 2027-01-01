@@ -15,6 +15,7 @@ pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, H
 pub mod queries;
 pub mod routes;
 pub mod rules;
+pub mod shapes;
 pub mod space;
 pub mod topology;
 

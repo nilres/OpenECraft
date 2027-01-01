@@ -1279,6 +1279,7 @@ Heights above floor (IEC 60204-1)	离地高度 (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	在单击、移动或滚动时按住。在 macOS 上 Ctrl 为 Cmd。
 Help	帮助
 Hide PV modules	隐藏光伏组件
+Hide harnesses	隐藏线束
 Hide pane to edge	将窗格隐藏到边缘
 Hide the Discord button (shown again in Settings › Appearance)	隐藏 Discord 按钮 (可在 设置 › 外观 中重新显示)
 Hide the details, the buttons and the note	隐藏详细信息、按钮和备注
@@ -1503,6 +1504,7 @@ Layout properties	布局属性
 Layout space	布局空间
 Layout spaces	布局空间
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	使布线经过此处的一个点：拖动它以重新布线导线、电缆或管子，保持其弯曲半径并避开一切
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	在3D视图中不显示已设计的线束：其分段、保护和固定件
 Leave out the ceilings of the rooms and the roofs in the 3D view	在三维视图中省略房间顶棚和屋顶
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	在 3D 视图中省略所有线槽的盖板：可以看到其中的导线
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆

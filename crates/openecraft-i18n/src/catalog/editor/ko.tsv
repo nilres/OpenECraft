@@ -1280,6 +1280,7 @@ Heights above floor (IEC 60204-1)	바닥으로부터의 높이(IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	클릭, 이동 또는 스크롤하는 동안 누릅니다. macOS에서 Ctrl은 Cmd입니다.
 Help	도움말
 Hide PV modules	태양광 모듈 숨기기
+Hide harnesses	하네스 숨기기
 Hide pane to edge	창을 가장자리에 숨기기
 Hide the Discord button (shown again in Settings › Appearance)	Discord 버튼 숨기기 (설정 › 모양에서 다시 표시)
 Hide the details, the buttons and the note	세부 정보, 버튼 및 메모 숨기기
@@ -1504,6 +1505,7 @@ Layout properties	레이아웃 속성
 Layout space	레이아웃 공간
 Layout spaces	레이아웃 공간
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	여기의 점을 지나도록 경로를 지정: 끌어서 굽힘 반경을 유지하고 모든 것을 피해 전선, 케이블 또는 튜브를 다시 배선하십시오
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	3D 보기에서 설계된 하네스의 묶음을 표시하지 않음: 세그먼트, 보호 및 고정
 Leave out the ceilings of the rooms and the roofs in the 3D view	3D 보기에서 방의 천장과 지붕 생략
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D 보기에서 모든 케이블 덕트의 덮개를 생략합니다: 안의 전선이 보입니다
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다

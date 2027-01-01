@@ -25,6 +25,12 @@ Schrumpfschlauch auf (Teilen von) Segmenten, Clips, Kabelbinder, Tüllen und Hal
 Positionen; die Prüfung meldet unterbrochene Topologien und zu kleine Biegeradien;
 Export des Bündels in 3D (glTF, JT, SolidCraft).
 
+Die 3D-Ansicht des Schaltschrankaufbaus zeigt die Bündel der Kabelbäume mit gespeicherter
+Topologie: ihre Segmente so dick wie ihr Bündel, mit den Schutz- und
+Befestigungselementen darauf. Ein Klick auf ein Segment zeigt seine Länge, seinen
+Durchmesser, was darauf sitzt und seine Leitungen; eine gewählte Leitung markiert die
+Segmente, durch die sie läuft. *Anzeigen › Kabelbäume ausblenden* lässt die Bündel weg.
+
 ## KBL
 
 VDA 4964, Schema KBL 2.4 SR-1, in den Tests gegen das Schema geprüft: ein Container je

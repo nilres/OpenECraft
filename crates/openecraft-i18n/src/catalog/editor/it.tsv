@@ -1315,6 +1315,7 @@ Heights above floor (IEC 60204-1)	Altezze dal pavimento (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tenuto premuto mentre si fa clic, si sposta o si scorre. Ctrl è Cmd su macOS.
 Help	Guida
 Hide PV modules	Nascondi moduli FV
+Hide harnesses	Nascondi cablaggi
 Hide pane to edge	Nascondi riquadro sul bordo
 Hide the Discord button (shown again in Settings › Appearance)	Nascondi il pulsante Discord (di nuovo visibile in Impostazioni › Aspetto)
 Hide the details, the buttons and the note	Nascondi i dettagli, i pulsanti e la nota
@@ -1548,6 +1549,7 @@ Layout properties	Proprietà del layout
 Layout space	Spazio di montaggio
 Layout spaces	Spazi di montaggio
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Far passare il percorso per un punto qui: trascinarlo per reinstradare il conduttore, il cavo o il tubo, mantenendo il raggio di curvatura e libero da tutto
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Omettere i fasci dei cablaggi progettati nella vista 3D: i loro segmenti, protezioni e fissaggi
 Leave out the ceilings of the rooms and the roofs in the 3D view	Ometti i soffitti dei locali e i tetti nella vista 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Nella vista 3D omette i coperchi di tutte le canaline: i fili al loro interno sono visibili
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omettere i moduli dei campi FV nella vista 3D: si vedono binari, ganci da tetto, supporti, messa a terra e cablaggio
