@@ -4,6 +4,7 @@
 2D front view from the EPLAN macro: {} elements	2D-Frontansicht aus dem EPLAN-Makro: {} Elemente	Vue de face 2D issue de la macro EPLAN : {} éléments	Vista frontal 2D de la macro EPLAN: {} elementos
 2D front view: {} elements	2D-Frontansicht: {} Elemente	Vue de face 2D : {} éléments	Vista frontal 2D: {} elementos
 3D model: {} triangles, {} × {} × {} mm	3D-Modell: {} Dreiecke, {} × {} × {} mm	Modèle 3D : {} triangles, {} × {} × {} mm	Modelo 3D: {} triángulos, {} × {} × {} mm
+A CSV file with a header and a user per line; only the name is needed. Several projects or groups are separated by |. An empty cell keeps what the account has, and an account that exists keeps its password. With the ID of a directory in the column provider the user signs in there.	Eine CSV-Datei mit einer Kopfzeile und einem Benutzer je Zeile; nur der Name ist nötig. Mehrere Projekte oder Gruppen werden durch | getrennt. Eine leere Zelle behält, was das Konto hat, und ein vorhandenes Konto behält sein Passwort. Mit der ID eines Verzeichnisdienstes in der Spalte provider meldet sich der Benutzer dort an.	Un fichier CSV avec un en-tête et un utilisateur par ligne ; seul le nom est nécessaire. Plusieurs projets ou groupes sont séparés par |. Une cellule vide garde ce qu'a le compte, et un compte existant garde son mot de passe. Avec l'ID d'un annuaire dans la colonne provider, l'utilisateur s'y connecte.	Un archivo CSV con un encabezado y un usuario por línea; solo se necesita el nombre. Varios proyectos o grupos se separan con |. Una celda vacía conserva lo que tiene la cuenta, y una cuenta existente conserva su contraseña. Con el ID de un directorio en la columna provider, el usuario inicia sesión allí.
 A catalog id must not be empty or contain blanks	Eine Katalogkennung darf nicht leer sein oder Leerzeichen enthalten	Un identifiant de catalogue ne doit pas être vide ni contenir d'espaces	Un identificador de catálogo no puede estar vacío ni contener espacios
 A confirmed save is not in the files yet, the server keeps trying: {}	Eine bestätigte Speicherung steht noch nicht in den Dateien, der Server versucht es weiter: {}	Un enregistrement confirmé n'est pas encore dans les fichiers, le serveur continue d'essayer : {}	Un guardado confirmado aún no está en los archivos, el servidor sigue intentándolo: {}
 A directory id must not be empty or contain blanks or ':'	Eine Verzeichnisdienst-ID darf nicht leer sein und keine Leerzeichen oder ':' enthalten	Un identifiant d'annuaire ne doit pas être vide ni contenir d'espaces ou ':'	Un id de directorio no puede estar vacío ni contener espacios o ':'
@@ -258,6 +259,8 @@ Images (PNG, JPEG, GIF, WebP, SVG)	Bilder (PNG, JPEG, GIF, WebP, SVG)	Images (PN
 Import / export	Import / Export	Import / export	Importar / exportar
 Import ZIP…	ZIP importieren…	Importer un ZIP…	Importar ZIP…
 Import parts	Artikel importieren	Importer des articles	Importar artículos
+Import users	Benutzer importieren	Importer des utilisateurs	Importar usuarios
+Import users…	Benutzer importieren…	Importer des utilisateurs…	Importar usuarios…
 Imported {} parts (revision {})	{} Artikel importiert (Revision {})	{} articles importés (révision {})	{} artículos importados (revisión {})
 Importing	Wird importiert	Importation	Importando
 Imports the parts of a parts folder (ZIP) into the catalog; parts that fail the quality check are listed	Importiert die Artikel eines Artikelordners (ZIP) in den Katalog; Artikel, die die Qualitätsprüfung nicht bestehen, werden aufgelistet	Importe les articles d'un dossier d'articles (ZIP) dans le catalogue ; les articles qui échouent au contrôle qualité sont listés	Importa los artículos de una carpeta de artículos (ZIP) al catálogo; se listan los artículos que no superan el control de calidad
@@ -343,6 +346,7 @@ Not a workspace file: {}	Keine Arbeitsbereichsdatei: {}	Pas un fichier d'espaces
 Not mounted	Nicht montiert	Non monté	No montado
 Not saved	Nicht gespeichert	Non enregistré	No guardado
 Notes on saves	Hinweise zu Speicherungen	Remarques sur les enregistrements	Notas sobre los guardados
+Nothing is imported while a row is refused	Solange eine Zeile abgelehnt ist, wird nichts importiert	Rien n'est importé tant qu'une ligne est refusée	No se importa nada mientras se rechace una fila
 Nothing to save	Nichts zu speichern	Rien à enregistrer	Nada que guardar
 Nut	Mutter	Écrou	Tuerca
 On the front	Vorne	Sur la face avant	En el frente
@@ -446,6 +450,7 @@ Reading Vault items ({} of {})…	Vault-Elemente werden gelesen ({} von {})…	L
 Rear / side panel	Rück- / Seitenwand	Plaque arrière / paroi latérale	Pared posterior / lateral
 Reducer	Reduzierung	Réduction	Reducción
 Reducing plates	Reduzierplatten	Plaques de réduction	Placas de reducción
+Refused	Abgelehnt	Refusé	Rechazado
 Register	Registrieren	S'inscrire	Registrarse
 Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Registrierte Benutzer werden Leser: Sie speichern Favoriten und lesen die Artikel auch dann, wenn das Lesen eine Anmeldung braucht. Weitere Rechte geben Sie ihnen unter Benutzer.	Les utilisateurs inscrits deviennent lecteurs : ils gardent des favoris et lisent les articles même si la lecture demande une connexion. Donnez-leur d'autres droits dans Utilisateurs.	Los usuarios registrados pasan a ser lectores: guardan favoritos y leen los artículos aunque la lectura requiera iniciar sesión. Deles más derechos en Usuarios.
 Registration	Registrierung	Inscription	Registro
@@ -752,6 +757,7 @@ you	Sie	vous	usted
 {} parts, {} catalogs, {}	{} Artikel, {} Kataloge, {}	{} articles, {} catalogues, {}	{} artículos, {} catálogos, {}
 {} steps failed: {}	{} Schritte fehlgeschlagen: {}	{} étapes en échec : {}	{} pasos fallidos: {}
 {} symbols missing in the master data	{} Symbole fehlen in den Stammdaten	{} symboles manquent dans les données de base	faltan {} símbolos en los datos maestros
+{} users imported	{} Benutzer importiert	{} utilisateurs importés	{} usuarios importados
 {} – save to upload it	{} – zum Hochladen speichern	{} – enregistrer pour l'envoyer	{} – guardar para subirlo
 {}: a logo has at most 512 kB	{}: ein Logo hat höchstens 512 kB	{} : un logo fait au plus 512 Ko	{}: un logotipo tiene como máximo 512 kB
 {}: the catalog is no longer open	{}: der Katalog ist nicht mehr geöffnet	{} : le catalogue n'est plus ouvert	{}: el catálogo ya no está abierto
