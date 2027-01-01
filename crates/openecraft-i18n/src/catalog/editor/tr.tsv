@@ -143,6 +143,7 @@ Above the project name	Proje adının üstünde
 Accept as checked	Kontrol edildi olarak kabul et
 Accepted messages ({})	Kabul edilen mesajlar ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Artık bulunmayan kabul edilmiş mesajlar kaybolur; diğer mesajlar olduğu gibi kalır
+Across flats	Anahtar ağzı
 Active	Etkin
 Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
@@ -717,6 +718,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi 
 Correct the tags in red to number the devices.	Cihazları numaralandırmak için kırmızı etiketleri düzeltin.
 Counted as 0 kg, no part: {}	0 kg sayıldı, parçası yok: {}
 Counted as 0 kg, no weight: {}	0 kg sayıldı, ağırlığı yok: {}
+Counter-clockwise, about the middle of the cutout	Saat yönünün tersine, kesimin ortası etrafında
 Counter-clockwise, e.g. 90 for texts running upwards	Saat yönünün tersine, ör. yukarı doğru giden metinler için 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	Kapak sayfası, genel bakış, grafik, rapor, montaj yerleşimi veya bir sayfa şablonu
 Covers	Kapsar
@@ -748,7 +750,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Maksimum güçteki akım
 Current page only	Yalnızca geçerli sayfa
 Current passes through	Akım geçişi
-Current-carrying capacity: {} × IEC 60204-1, table 6	Akım taşıma kapasitesi: {} × IEC 60204-1, tablo 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Akım taşıma kapasitesi: {} × IEC 60204-1, tablo 6; 120 mm² üzerinde IEC 60364-5-52, tablo B.52.4 ve B.52.5
 Current: {} A	Akım: {} A
 Customer rule sets	Müşteri kural setleri
 Customer, plant or standard	Müşteri, tesis veya standart
@@ -2350,7 +2352,7 @@ Placeholders	Yer tutucular
 Placeholders are filled, e.g. a link with {project} and {page}	Yer tutucular doldurulur, ör. {project} ve {page} içeren bir bağlantı
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Etiketlerdeki, metinlerdeki ve fonksiyon metinlerindeki {MOTOR} gibi yer tutucular ekleme sırasında doldurulur.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Yer tutucular: {n} sayaç (metnin geri kalanının her değeri için ayrı sayılır), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} olmadan aynı metne sahip bağlantılar aynı numarayı paylaşır.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Yer tutucular: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Yer tutucular: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Yerleştirme şemaları
 Placements: {} of {} checked	Yerleşimler: {} / {} işaretli
 Places	Yerler
@@ -3594,6 +3596,7 @@ Trust and start	Güven ve başlat
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Yalnızca kimin yaptığını biliyorsanız güvenin. Ardından sonraki oturumlar için saklanır; başka bir sürümünde yeniden sorulur.
 Trust this plugin?	Bu eklentiye güvenilsin mi?
 Try again	Yeniden dene
+Turn	Dönüş
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Dikey eksen etrafında dönüş, yukarıdan bakıldığında saat yönünün tersine (90 °: ön yüzler sağa bakar)
 Turn along a vertical conductor	Dikey iletken boyunca döndür
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Pencerede siyah bir kenar varsa ve tıklamalar fare işaretçisinin yanına düşüyorsa açın: bazı grafik sürücüleri sistemin başlık çubuğu olmayan bir pencereyi kaydırılmış çizer

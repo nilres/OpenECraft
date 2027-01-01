@@ -13,6 +13,7 @@
 3D routing	3D-Verlegung	Routage 3D	Enrutado 3D
 3D view	3D-Ansicht	Vue 3D	Vista 3D
 A connection class needs a name	Eine Verbindungsklasse braucht einen Namen	Une classe de liaison doit avoir un nom	Una clase de conexión necesita un nombre
+A cutout needs a width and a height	Ein Ausschnitt braucht eine Breite und eine Höhe	Une découpe a besoin d'une largeur et d'une hauteur	Un recorte necesita un ancho y una altura
 A device box that extends or shows a device needs the tag of that device	Eine Gerätebox, die ein Betriebsmittel erweitert oder zeigt, braucht dessen Kennzeichen	Une boîte d'appareil qui étend ou montre un appareil a besoin du repère de cet appareil	Una caja de dispositivo que amplía o muestra un dispositivo necesita la etiqueta de ese dispositivo
 A format that gives true for the objects of the working section, e.g. page.location = \"+CAB1\"; empty: all of them	Ein Format, das für die Objekte des Arbeitsabschnitts wahr ergibt, z. B. page.location = \"+CAB1\"; leer: alle	Un format qui donne vrai pour les objets de la section de travail, p. ex. page.location = \"+CAB1\" ; vide : tous	Un formato que da verdadero para los objetos de la sección de trabajo, p. ej. page.location = \"+CAB1\"; vacío: todos
 A further stretch beside another route needs the place where it goes over to it (from)	Ein weiterer Abschnitt neben einer anderen Verlegung braucht die Stelle, an der er zu ihr übergeht (from)	Un tronçon supplémentaire le long d'un autre parcours a besoin de l'endroit où il le rejoint (from)	Un tramo más junto a otro recorrido necesita el lugar donde pasa a él (from)
@@ -188,6 +189,7 @@ Copper bars	Kupferschienen	Barres de cuivre	Pletinas de cobre
 Core	Ader	Âme	Núcleo
 Cores	Adern	Âmes	Núcleos
 Corner	Ecke	Coin	Esquina
+Corner radius	Eckenradius	Rayon d'angle	Radio de esquina
 Cost of running closer than the segregation distance	Kosten für einen Verlauf näher als der Trennabstand	Coût d'un passage plus proche que la distance de séparation	Coste de pasar más cerca que la distancia de separación
 Count	Anzahl	Nombre	Cantidad
 Count once for the whole device or terminal strip	Einmal für das gesamte Gerät oder die Klemmenleiste zählen	Compter une seule fois pour tout l’appareil ou bornier	Contar una vez para todo el dispositivo o regleta de bornes

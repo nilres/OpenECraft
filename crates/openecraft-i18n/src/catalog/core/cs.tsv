@@ -59,6 +59,7 @@ A region has at most {} corners	Oblast má nejvýše {} rohů
 A region needs at least 3 corners	Oblast potřebuje alespoň 3 rohy
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
+A round cutout has no turn and no corner radius	Kruhový výřez nemá otočení ani poloměr rohu
 A save of the project was stopped: open the project once, which finishes it	Ukládání projektu bylo přerušeno: otevřete projekt jednou, tím se dokončí
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ukládání tohoto projektu bylo přerušeno před dokončením. Otevřete projekt jednou v desktopovém programu, který ukládání dokončí, a pak jej otevřete znovu zde.
 A section number consists of letters and digits and does not start with 0	Číslo oddílu se skládá z písmen a číslic a nezačíná číslicí 0
@@ -458,6 +459,7 @@ Creation date	Datum vytvoření
 Cross reference display	Zobrazení křížových odkazů
 Cross-section of the motor circuit	Průřez obvodu motoru
 Cross-section {} carries {} A, less than the {} A of {}	Průřez {} snese {} A, méně než {} A z {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Průřez {} snese {} A, méně než {} A z {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Křížení na straně {} neodpovídá svým vodičům: potřebuje vodič ve všech čtyřech směrech a žádný připojovací bod v místě
 Cubic metre per hour	Metr krychlový za hodinu
 Cubic metre per second	Metr krychlový za sekundu
@@ -898,6 +900,7 @@ Heating element three-phase	Topné těleso třífázové
 Heating, ventilation and air conditioning	Vytápění, větrání a klimatizace
 Height of the room	Výška místnosti
 Hertz	Hertz
+Hexagon	Šestiúhelník
 Hide the axis triad of the 3D view	Skrýt osový kříž 3D zobrazení
 High-risk task area	Pracoviště se zvýšeným rizikem
 Higher-level product (-)	Nadřazený produkt (-)
@@ -1446,6 +1449,7 @@ Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
 Observer {}	Pozorovatel {}
+Octagon	Osmiúhelník
 Office	Kancelář
 Ohm	Ohm
 Ohmmeter	Ohmmetr
@@ -1459,6 +1463,7 @@ One-way flow control valve	Jednosměrný škrticí ventil
 Only a luminaire on the ceiling hangs below it	Pouze svítidlo na stropě může viset pod ním
 Only a luminaire on the ceiling is moved on the floor plan	Pouze svítidlo na stropě se přesouvá v půdorysu
 Only a place on the line of the rail takes an offset	Odsazení má pouze místo na přímce lišty
+Only a rectangular cutout has a corner radius	Poloměr rohu má jen obdélníkový výřez
 Only another enclosure can be bayed there	Připojit se tam dá jen jiná skříň
 Only devices are mounted on a rail	Na lištu se montují pouze přístroje
 Only revisions that are not released can be submitted	Předložit lze jen revize, které nejsou uvolněny
@@ -2105,6 +2110,7 @@ Slats are tilted by -90 to 90 degrees	Lamely jsou nakloněny o -90 až 90 stupň
 Slats reflect 0 to less than 1 of the light	Lamely odrážejí 0 až méně než 1 světla
 Sliding to the left	Posuvné doleva
 Sliding to the right	Posuvné doprava
+Slotted hole	Podélný otvor
 Smallest (lx)	Nejmenší (lx)
 Smoke alarm	Hlásič kouře
 Smoke detector	Hlásič kouře
@@ -2317,6 +2323,7 @@ The connection point at {} has no name.	Přípojný bod na {} nemá název.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
 The coordinates of the reference point must be numbers	Souřadnice referenčního bodu musí být čísla
 The coordinates of the reference point {} are not valid	Souřadnice referenčního bodu {} nejsou platné
+The corner radius is at most half the short side: {} mm	Poloměr rohu je nejvýše polovina kratší strany: {} mm
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
@@ -2463,6 +2470,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu
+The turn or the corner radius is not a number	Otočení nebo poloměr rohu není číslo
 The view {} has no input named {}	Pohled {} nemá vstup s názvem {}
 The wall zone and the distance of the points cannot be negative	Okrajová zóna a vzdálenost bodů nemohou být záporné
 The weather file has {} of the 8760 hours of a year	Soubor počasí má {} z 8760 hodin roku
@@ -2809,6 +2817,7 @@ pigtail {} mm	pigtail {} mm
 pilot	řídicí
 pink	růžová
 pressure	tlak
+rated current of the busbar {}	jmenovitý proud přípojnice {}
 red	červená
 released	uvolněno
 rerouted (frozen route no longer possible)	nově vedeno (zmrazená trasa již není možná)
@@ -3005,6 +3014,7 @@ yellow	žlutá
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP tracker {}: stringy dodávají {} A, více než {} A, které využije (výkon je omezen)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP tracker {}: stringy dosahují zkratového proudu {} A, více než {} A, které snese
 {}, {} m apart	{}, vzdálené {} m
+{}, {}, installation method {}, {} × {}	{}, {}, způsob uložení {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} let je pod 3 roky
 {}: PV array {} covers a roof window	{}: FV pole {} zakrývá střešní okno
 {}: PV array {} has {} modules, its device {} has {}	{}: FV pole {} má {} modulů, jeho zařízení {} má {}
@@ -3087,6 +3097,7 @@ yellow	žlutá
 {}: none for this cross-section	{}: žádný pro tento průřez
 {}: not in the single-line diagram	{}: není v jednopólovém schématu
 {}: not placed in the panel layout	{}: není umístěno v rozvržení rozváděče
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: neověřeno, v datech dílu přípojnice {} za ním chybí jmenovitý proud nebo rozměr přípojnic
 {}: only a single-line or overview symbol can be a further placement	{}: dalším umístěním může být jen jednopólový nebo přehledový symbol
 {}: only terminals on schematic pages have levels ({})	{}: patra mají jen svorky na stránkách schématu ({})
 {}: open the project and save it before the folder is reorganised	{}: před reorganizací složky projekt otevřete a uložte
@@ -3185,6 +3196,8 @@ yellow	žlutá
 {}: {} blocks the service space in front of {}	{}: {} blokuje servisní prostor před {}
 {}: {} cannot be made on {}	{}: {} nelze vyrobit na {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} snese {} A, spotřebič {} potřebuje {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} snese {} A, spotřebič {} s {} A potřebuje {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} snese {} A, spotřebiče {} s celkem {} A potřebují {} A ({})
 {}: {} changed after it was mounted	{}: {} se po montáži změnilo
 {}: {} collides with {}	{}: {} koliduje s {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} svodů, třída {} vyžaduje {} kolem budovy
