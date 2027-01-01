@@ -274,6 +274,14 @@ and the 3D view stay in mm, which is also what is stored.
 Commands: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
 `list_panel_dimensions` and `set_layout_units`.
 
+*Layout space › View › Saved views* keeps views of the 3D view in the project: type a name
+and click *Save view*. A view holds its enclosure, the direction and place it is looked
+from and what *Show* has switched on; a click on its name brings all of that back. With
+the star, *Home* of the view cube goes to this view while its enclosure is shown.
+
+Commands: `save_layout_view`, `set_layout_view`, `delete_layout_view` and
+`list_layout_views`.
+
 ## Collision and boundary checks
 
 Overlaps, outside the plate, too deep for the enclosure including a door clearance,

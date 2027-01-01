@@ -98,6 +98,61 @@ pub struct Layout {
     /// The units of the sizes and dimensions shown.
     #[serde(skip_serializing_if = "LayoutUnits::is_millimetres")]
     pub units: LayoutUnits,
+    /// Saved views of the 3D view.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub views: Vec<LayoutView>,
+}
+
+/// A saved view of the 3D view: where it is looked from and what is shown, to come back to.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LayoutView {
+    pub id: u64,
+    pub name: String,
+    /// Id of the enclosure or room shown.
+    pub enclosure: u64,
+    /// The direction looked from in degrees: around the vertical axis from the front, and up.
+    pub yaw: f32,
+    pub pitch: f32,
+    /// Distance of the eye from `target`, mm; 0: everything shown fits, `target` is not used.
+    #[serde(skip_serializing_if = "is_zero_mm")]
+    pub distance: f32,
+    /// The point looked at, in the coordinates of the 3D view.
+    pub target: [f32; 3],
+    /// What is shown: the keys of [`LayoutView::SETTINGS`] that are on.
+    pub shown: Vec<String>,
+    /// Home of the view cube goes to it while its enclosure is shown. One per enclosure.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub home: bool,
+}
+
+fn is_zero_mm(v: &f32) -> bool {
+    *v == 0.0
+}
+
+impl LayoutView {
+    /// The view settings a view keeps, named as the commands of the editor that switch them.
+    pub const SETTINGS: [&'static str; 17] = [
+        "layout_wires",
+        "layout_duct_fill",
+        "layout_network",
+        "layout_heat_map",
+        "layout_lineup",
+        "layout_door_open",
+        "layout_frames_open",
+        "layout_all_enclosures",
+        "layout_building",
+        "layout_zones",
+        "layout_paper_plan",
+        "layout_open_walls",
+        "layout_hide_front_walls",
+        "layout_hide_ceiling",
+        "layout_hide_pv_modules",
+        "layout_see_through_pv",
+        "layout_open_ducts",
+    ];
+    /// The largest pitch in degrees: the 3D view never looks straight down or up.
+    pub const MAX_PITCH: f32 = 86.0;
 }
 
 /// The units the panel layout shows its sizes and dimensions in; everything is stored in mm
@@ -1960,6 +2015,7 @@ impl Default for Layout {
             daylight: Default::default(),
             weather: None,
             units: Default::default(),
+            views: Vec::new(),
             installation_pages: Vec::new(),
         }
     }
@@ -2798,11 +2854,12 @@ impl Layout {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, route_rules, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather, units } = self;
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, connection_sources, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, route_rules, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather, units, views } = self;
         enclosures.len() == other.enclosures.len()
             && enclosures.as_arcs().iter().zip(other.enclosures.as_arcs()).all(|(a, b)| std::sync::Arc::ptr_eq(a, b) || one(&**a, &**b))
             && one(wire_reserve, &other.wire_reserve)
             && *units == other.units
+            && list(views, &other.views, one)
             && *ferrules == other.ferrules
             && *twin_ferrules == other.twin_ferrules
             && *ferrule_code == other.ferrule_code

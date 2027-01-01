@@ -307,6 +307,15 @@ introducir tamaños y la vista 3D siguen en mm, la unidad en que se guarda.
 Comandos: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
 `list_panel_dimensions` y `set_layout_units`.
 
+*Espacio de montaje › Ver › Vistas guardadas* conserva vistas de la vista 3D en el proyecto:
+escriba un nombre y haga clic en *Guardar vista*. Una vista contiene su armario, la dirección
+y el lugar desde donde se mira y lo que *Mostrar* tiene activado; un clic en su nombre lo
+restablece todo. Con la estrella, *Inicio* del cubo de vistas lleva a esta vista mientras se
+muestra su armario.
+
+Comandos: `save_layout_view`, `set_layout_view`, `delete_layout_view` y
+`list_layout_views`.
+
 ## Comprobaciones de colisión y de límites
 
 Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida una

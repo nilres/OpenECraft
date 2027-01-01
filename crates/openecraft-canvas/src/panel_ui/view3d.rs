@@ -368,7 +368,11 @@ impl PanelUi {
         if self.prefs_3d.view_bar {
             self.view_bar(ui, rect);
         }
-        let mut view = self.view_cube(ui, rect, resp.id, cam, fitted);
+        let home = self.home_view(prj, ei, fitted).unwrap_or_else(|| {
+            let (yaw, pitch) = nav3d::ISO;
+            Orbit { yaw, pitch, ..fitted }
+        });
+        let mut view = self.view_cube(ui, rect, resp.id, cam, fitted, home);
         if crate::env::axis_triad() {
             view_cube::axes(&painter, rect.left_bottom() + vec2(34.0, -58.0), cam.yaw, cam.pitch, 20.0);
         }
@@ -823,9 +827,9 @@ impl PanelUi {
     }
 
     /// The view cube in the top right corner of `rect`: looking from a side, an edge or a
-    /// corner, quarter turns, the starting view and fitting (turns start from where a
+    /// corner, quarter turns, the view `home` and fitting (turns start from where a
     /// glide is heading); gives the view to glide to. A drag on it orbits at once.
-    fn view_cube(&mut self, ui: &mut egui::Ui, rect: Rect, id: egui::Id, cam: Orbit, fitted: Orbit) -> Option<Orbit> {
+    fn view_cube(&mut self, ui: &mut egui::Ui, rect: Rect, id: egui::Id, cam: Orbit, fitted: Orbit, home: Orbit) -> Option<Orbit> {
         let cube = ViewCube::full();
         let centre = rect.right_top() + vec2(-cube.size().x / 2.0 - 6.0, cube.size().y / 2.0 + 6.0);
         let aim = self.cam_goal.map_or(cam, |(g, _)| g);
@@ -843,10 +847,7 @@ impl PanelUi {
                 ui.ctx().request_repaint();
                 None
             }
-            Action::Home => {
-                let (yaw, pitch) = nav3d::ISO;
-                Some(Orbit { yaw, pitch, ..fitted })
-            }
+            Action::Home => Some(home),
             Action::Fit => Some(Orbit { yaw: aim.yaw, pitch: aim.pitch, ..fitted }),
         }
     }

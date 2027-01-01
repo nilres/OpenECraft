@@ -19,6 +19,7 @@ use serde_json::{json, Value};
 
 mod constraints;
 mod dimensions;
+mod views;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
 const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
@@ -556,9 +557,49 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         ],
         run: insert_panel_macro,
     },
+    CtxSpec {
+        name: "list_layout_views",
+        help: tr_const!("Lists the saved views of the 3D view of the panel layout"),
+        params: &[],
+        run: |c, _| views::list(c.project()),
+    },
+    CtxSpec {
+        name: "save_layout_view",
+        help: tr_const!("Saves a view of the 3D view under a name: the direction and place it is looked from and what is shown; a view of that name is replaced"),
+        params: &[
+            param("view", Kind::Str, VIEW),
+            param("enclosure", Kind::Str, ENCLOSURE),
+            optional("yaw", Kind::Num, tr_const!("Direction looked from around the vertical axis in degrees: 0 the front, 90 the right side, 30 by default")),
+            optional("pitch", Kind::Num, tr_const!("Direction looked from upwards in degrees: 0 level, 86 from above, 20 by default")),
+            optional("distance", Kind::Num, tr_const!("Distance of the eye from the point looked at in mm; 0 (default) fits everything shown")),
+            optional("x", Kind::Num, VIEW_TARGET),
+            optional("y", Kind::Num, VIEW_TARGET),
+            optional("z", Kind::Num, VIEW_TARGET),
+            optional("shown", Kind::List, tr_const!("What is shown: the names of the view settings that are on, as list_layout_views gives them")),
+            optional("home", Kind::Bool, VIEW_HOME),
+        ],
+        run: views::save,
+    },
+    CtxSpec {
+        name: "set_layout_view",
+        help: tr_const!("Renames a saved view of the 3D view or makes it the one Home goes to"),
+        params: &[param("view", Kind::Str, VIEW), optional("new_name", Kind::Str, tr_const!("New name")), optional("home", Kind::Bool, VIEW_HOME)],
+        run: views::set,
+    },
+    CtxSpec {
+        name: "delete_layout_view",
+        help: tr_const!("Deletes a saved view of the 3D view"),
+        params: &[param("view", Kind::Str, VIEW)],
+        run: views::delete,
+    },
 ];
 
-pub(super) const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
+const VIEW: &str = tr_const!("Name of the saved view");
+const VIEW_TARGET: &str = tr_const!("Point looked at, in mm in the 3D view: x to the right, y up, z to the front");
+const VIEW_HOME: &str = tr_const!("Home of the view cube goes to this view while its enclosure is shown");
+
+pub(super) const ENCLOSURE: &str = tr_const!("Enclosure
+ (location, e.g. +CAB1)");
 
 const IDS: &str = tr_const!("Item ids");
 

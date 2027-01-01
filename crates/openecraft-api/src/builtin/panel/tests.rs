@@ -524,6 +524,10 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("edit_panel_dimension", json!({ "enclosure": "+CAB1", "id": dimension, "offset": 5 }));
     c.step("set_layout_units", json!({ "units": "in" }));
     c.step("delete_panel_dimension", json!({ "enclosure": "+CAB1", "id": dimension }));
+    // Saved views.
+    c.step("save_layout_view", json!({ "view": "Front", "enclosure": "+CAB1", "yaw": 0, "pitch": 0 }));
+    c.step("set_layout_view", json!({ "view": "Front", "new_name": "From the front", "home": true }));
+    c.step("delete_layout_view", json!({ "view": "From the front" }));
     // Macros and groups.
     c.step("insert_panel_macro", json!({ "enclosure": "+CAB1", "macro": "Cable entry 5 x M25", "x": 100, "y": 60 }));
     let ids: Vec<u64> = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.iter().rev().take(5).map(|i| i.id).collect();
@@ -556,6 +560,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
         ("list_constraints", json!({ "enclosure": "+CAB1" })),
         ("list_panel_dimensions", json!({ "enclosure": "+CAB1" })),
+        ("list_layout_views", json!({})),
     ];
     c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
@@ -874,4 +879,41 @@ fn a_renamed_enclosure_takes_what_names_it_along() {
     let prj = s.project().unwrap();
     assert_eq!((prj.layout.manufacturing.bars[0].enclosure.as_str(), prj.layout.manufacturing.jobs[0].enclosure.as_str()), ("+CAB7", "+CAB7"));
     assert_eq!(prj.pages[0].plan.rooms, ["+CAB8", "+CAB7"]);
+}
+
+#[test]
+fn saved_views_are_replaced_by_name_and_one_of_an_enclosure_is_home() {
+    let mut prj = Project::default();
+    for (id, name) in [(900, "+C1"), (901, "+C2")] {
+        prj.layout.enclosures.push(Enclosure { id, name: name.into(), ..Default::default() });
+    }
+    let mut s = with_project(prj);
+    let first = run(&mut s, "save_layout_view", json!({ "view": " Door ", "enclosure": "+C1", "yaw": 45, "distance": 900, "x": 10, "home": true, "shown": ["layout_door_open", "layout_wires"] })).unwrap();
+    assert_eq!((&first["name"], &first["home"], &first["x"]), (&json!("Door"), &json!(true), &json!(10.0)));
+    assert_eq!(first["shown"], json!(["layout_wires", "layout_door_open"]), "in the order of the settings");
+    run(&mut s, "save_layout_view", json!({ "view": "Rear", "enclosure": "+C1", "yaw": 180 })).unwrap();
+    run(&mut s, "save_layout_view", json!({ "view": "Other", "enclosure": "+C2", "home": true })).unwrap();
+    let homes = |s: &mut Session| -> Vec<String> {
+        let all = run(s, "list_layout_views", json!({})).unwrap();
+        all["views"].as_array().unwrap().iter().filter(|v| v["home"] == true).map(|v| v["name"].as_str().unwrap().to_string()).collect()
+    };
+    run(&mut s, "set_layout_view", json!({ "view": "Rear", "home": true })).unwrap();
+    assert_eq!(homes(&mut s), ["Rear", "Other"], "one per enclosure");
+    // Saved again: the same view, still home, with what is given now.
+    let again = run(&mut s, "save_layout_view", json!({ "view": "Rear", "enclosure": "+C1", "yaw": 170 })).unwrap();
+    assert_eq!((&again["yaw"], &again["home"]), (&json!(170.0), &json!(true)));
+    assert_eq!(s.prj.layout.views.len(), 3);
+    for (command, args) in [
+        ("save_layout_view", json!({ "view": " ", "enclosure": "+C1" })),
+        ("save_layout_view", json!({ "view": "X", "enclosure": "+C9" })),
+        ("save_layout_view", json!({ "view": "X", "enclosure": "+C1", "pitch": 90 })),
+        ("save_layout_view", json!({ "view": "X", "enclosure": "+C1", "shown": ["wires"] })),
+        ("set_layout_view", json!({ "view": "Rear", "new_name": "Door" })),
+        ("set_layout_view", json!({ "view": "X", "home": true })),
+        ("delete_layout_view", json!({ "view": "X" })),
+    ] {
+        assert!(run(&mut s, command, args.clone()).is_err(), "{command} {args}");
+    }
+    run(&mut s, "delete_layout_view", json!({ "view": "Rear" })).unwrap();
+    assert_eq!(homes(&mut s), ["Other"]);
 }

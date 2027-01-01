@@ -55,6 +55,7 @@ mod scene3d;
 pub mod site_plan;
 mod site_tools;
 mod terminations;
+mod views_ui;
 pub use menu_write::MenuWrite;
 pub use new_enclosure::PartDrop;
 pub use site_tools::SiteTool;
@@ -3708,7 +3709,8 @@ impl PanelUi {
             }
         }
         panel::unbay(prj, i);
-        prj.layout.enclosures.remove(i);
+        let gone = prj.layout.enclosures.remove(i).id;
+        prj.layout.views.retain(|v| v.enclosure != gone);
         self.selection.clear();
     }
 

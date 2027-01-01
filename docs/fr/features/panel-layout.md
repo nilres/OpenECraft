@@ -311,6 +311,15 @@ Les champs de saisie des tailles et la vue 3D restent en mm, l'unité enregistr�
 Commandes : `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
 `list_panel_dimensions` et `set_layout_units`.
 
+*Espace de montage › Affichage › Vues enregistrées* conserve des vues de la vue 3D dans le
+projet : saisissez un nom et cliquez sur *Enregistrer la vue*. Une vue contient son armoire,
+la direction et l'endroit d'où l'on regarde et ce que *Afficher* a activé ; un clic sur son
+nom rétablit le tout. Avec l'étoile, *Accueil* du cube de vue mène à cette vue tant que son
+armoire est affichée.
+
+Commandes : `save_layout_view`, `set_layout_view`, `delete_layout_view` et
+`list_layout_views`.
+
 ## Contrôles de collision et de limites
 
 Chevauchements, hors de la plaque, trop profond pour l'armoire compte tenu d'un
