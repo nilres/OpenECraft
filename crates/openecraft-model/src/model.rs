@@ -3199,6 +3199,22 @@ impl Wire {
         self.drawn_points().windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
     }
 
+    /// Where the line `a`–`b` crosses the drawn wire first: the parameter on the line and the one on
+    /// the wire, both 0 to 1.
+    pub fn crossed_by(&self, a: P, b: P) -> Option<(f32, f32)> {
+        use crate::geom::segment_crossing;
+        if self.bend.is_none() {
+            return Some((segment_crossing(a, b, self.a, self.b)?, segment_crossing(self.a, self.b, a, b)?));
+        }
+        let points = self.drawn_points();
+        let segments = (points.len() - 1) as f32;
+        points.windows(2).enumerate().filter_map(|(i, s)| {
+            let on_line = segment_crossing(a, b, s[0], s[1])?;
+            let on_piece = segment_crossing(s[0], s[1], a, b)?;
+            Some((on_line, (i as f32 + on_piece) / segments))
+        }).min_by(|left, right| left.0.total_cmp(&right.0))
+    }
+
     /// The share of its drawn length from its end `a` at the place nearest to `q`, 0 to 1.
     pub fn share_at(&self, q: P) -> f32 {
         if self.bend.is_none() {

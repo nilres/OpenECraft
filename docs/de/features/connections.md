@@ -281,6 +281,12 @@ Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
 (`orphan_definition_point`) meldet Punkte neben
 Leitungen.
 
+Mit dem Werkzeug *Verbindungsdefinitionspunkt* über mehrere Leitungen ziehen setzt einen Punkt
+auf jede davon. Die Punkte sind danach ausgewählt: Farbe, Querschnitt und Verbindungsklasse,
+die in den Eigenschaften eingegeben werden, gelten für alle, und *Ausrichten* und *Verteilen* schieben die
+Punkte auf ihren Leitungen. Die Befehle `place_definition_points` (eine Linie aus zwei
+`points`) und `update_definition_points` (`ids` und die Werte) tun dasselbe.
+
 Ein Definitionspunkt legt auch den **Leitertyp**, den **Artikel** (die Artikelnummer der Leitung) und die **Länge** in
 Metern seiner Verbindung fest. Der Leitertyp geht wie die Farbe auf die Leitungen; Artikel und Länge werden vom
 Punkt gelesen. Die Länge gilt für eine Verbindung: Auf Leitungen, die sich mehrere Verbindungen teilen, wird sie nicht
@@ -445,7 +451,7 @@ gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *P
 behält sie als unplatzierte mit ihren Werten (`unplace_connection`); eine Kabelader und eine Verbindung von mehr als zwei
 Anschlüssen werden abgelehnt.
 *Auf eine Leitung platzieren* im Menü einer Verbindung, oder unter den Werten der gewählten, bringt ihre Daten auf eine andere Leitung der
-Zeichnung: auf die Leitung klicken, bei mehreren gewählten Verbindungen auf eine nach der anderen. Ein
+Zeichnung: auf die Leitung klicken, oder über mehrere ziehen, um die gewählten Verbindungen der Reihe nach zu platzieren. Ein
 Verbindungsdefinitionspunkt dort gibt der Verbindung der Leitung, was an der platzierten gesetzt ist. Eine unplatzierte Verbindung ist damit
 gezeichnet und nicht mehr unter den unplatzierten; eine gezeichnete behält Nummer und Länge für sich (`place_connection`).
 Umgekehrt listet *Daten einer vorhandenen Verbindung* in den Eigenschaften einer Leitung oder eines Verbindungsdefinitionspunkts die Verbindungen, deren

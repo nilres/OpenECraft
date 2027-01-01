@@ -127,9 +127,6 @@ fn give(prj: &mut Project, open: &Netlist, page: usize, id: u64, cores: &mut Vec
     }
 }
 
-/// A point closer to a place than this is the one there (mm).
-const SAME_PLACE: f32 = 0.5;
-
 /// The longest length a connection can be given, in metres.
 pub const MAX_LENGTH: f32 = 100_000.0;
 
@@ -233,6 +230,60 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
         crate::line::assign(prj, &cores);
     }
     drawn(prj) != before
+}
+
+/// Where the line `a`–`b` crosses the wires of the page (wire id, place on it), in order from
+/// `a`: one place for each connection where several of its wires meet on the line.
+pub fn crossings(page: &Page, open: &Netlist, a: P, b: P) -> Vec<(u64, P)> {
+    let mut found: Vec<(f32, u64, P)> = page.wires.iter()
+        .filter(|w| !w.a.same(w.b))
+        .filter_map(|w| w.crossed_by(a, b).map(|(t, _)| (t, w.id, w.at_share(w.share_at(a + (b - a) * t)))))
+        .collect();
+    found.sort_by(|x, y| x.0.total_cmp(&y.0));
+    let net = |id: u64| open.net_of_wire(id).map(std::ptr::from_ref);
+    let mut out: Vec<(u64, P)> = Vec::new();
+    for (_, id, pos) in found {
+        if !out.iter().any(|o| o.1.same(pos) && net(o.0) == net(id)) {
+            out.push((id, pos));
+        }
+    }
+    out
+}
+
+/// Places a point with the values of `change` on every wire the line `a`–`b` crosses
+/// ([`crossings`]), each else as [`adopt_on`] makes it; a wire with a point placed by hand
+/// there keeps it, and it takes the values. Returns the points, in order from `a`, and the
+/// number of wires changed.
+pub fn place_across(prj: &mut Project, open: &Netlist, page: usize, a: P, b: P, change: &Change) -> (Vec<u64>, usize) {
+    let mut ids = Vec::new();
+    for (line, pos) in crossings(&prj.pages[page], open, a, b) {
+        let there = prj.pages[page].conn_defs.iter().find(|c| !c.hidden && c.line == line && c.pos.dist(pos) < SAME_PLACE).map(|c| c.id);
+        ids.push(there.unwrap_or_else(|| {
+            let id = prj.new_id();
+            let cd = ConnDef { id, ..adopt_on(prj, open, page, line, pos) };
+            prj.pages[page].conn_defs.push(cd);
+            id
+        }));
+    }
+    let wires = change_points(prj, open, page, &ids, change);
+    (ids, wires)
+}
+
+/// How near to each other two points on one wire stand at the same place, in millimetres.
+const SAME_PLACE: f32 = 0.5;
+
+/// Gives the points `ids` of the page the values of `change`, and their connections what the
+/// points say then ([`apply`]). Returns the number of wires changed.
+pub fn change_points(prj: &mut Project, open: &Netlist, page: usize, ids: &[u64], change: &Change) -> usize {
+    let before = prj.clone();
+    for cd in prj.pages[page].conn_defs.iter_mut().filter(|c| ids.contains(&c.id)) {
+        change.put(cd);
+    }
+    let mut cores = Vec::new();
+    for &id in ids {
+        give(prj, open, page, id, &mut cores);
+    }
+    with_cores(prj, &before, &cores)
 }
 
 fn count_changed(before: &Project, after: &Project) -> usize {

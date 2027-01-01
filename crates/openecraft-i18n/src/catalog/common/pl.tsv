@@ -943,6 +943,7 @@ The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia
 The glare rating UGR {} is above its limit of {}	Wskaźnik olśnienia UGR {} przekracza swoją wartość graniczną {}
 The identifier must not be empty	Identyfikator nie może być pusty
+The line crosses no wire	Linia nie przecina żadnego przewodu
 The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rzędów
 The macro needs a name	Makro wymaga nazwy
 The month is 1 to 12 and the day one of that month	Miesiąc to 1 do 12, a dzień jest jednym z dni tego miesiąca

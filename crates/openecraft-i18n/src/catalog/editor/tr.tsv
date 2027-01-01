@@ -539,6 +539,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Fonksiyonu bir kez daha çizmek için bir sayfaya tıklayın, örn. tek hatlı veya genel bakış sayfası · {} döndür · {} yansıt · Esc veya sağ tık iptal eder
 Click on a roof of building {}	{} binasının bir çatısına tıklayın
 Click on a wall	Bir duvara tıklayın
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Bir tele tıklayın veya birkaç telin üzerinden sürükleyin: her nokta kendi bağlantısının numarasını, rengini, kesitini ve kablo damarını belirler · Bitirmek için Esc veya sağ tıklama
 Click on a wire to place the connection definition point	Bağlantı tanım noktasını yerleştirmek için bir tele tıklayın
 Click on the 4 mm grid	4 mm ızgarada tıklayın
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Montaj plakasına, bir duvara, üste veya panonun tabanına tıklayın

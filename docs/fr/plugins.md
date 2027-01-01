@@ -1045,6 +1045,9 @@ de raccordement a disparu est signalé par `orphan_definition_point`. Planifier 
 modifie son point ; un point planifié dont la liaison est dessinée est signalé par
 `conflicting_definition_points`. La numérotation automatique ne donne pas son numéro à
 une autre liaison.
+`place_definition_points` (`page`, une ligne de deux `points`, non accrochée à la grille) place un point sur chaque fil
+que la ligne croise et répond `ids`, `points` (`id`, `line`, `x`, `y`) et `wires_changed` ; un point
+déjà présent est réutilisé. `update_definition_points` (`page`, `ids`) ne modifie que les valeurs données.
 Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route 2.29) :
 `assign_core` (`cable`, `core`, `connection` comme la `key` de `list_connections` ; sans elle,
 le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`

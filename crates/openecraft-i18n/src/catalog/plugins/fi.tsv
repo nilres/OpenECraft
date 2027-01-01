@@ -337,6 +337,7 @@ Changes the size or the place of a room; the cabinets in it move with it. Width 
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Muuttaa kotelon järjestelmää, kokoa ja komponentteja (sokkeli, rivitetyt sivut, läpivientilevy); ankkuroidut kohteet seuraavat
 Changes the tag, description, part number or field length of a harness	Muuttaa johdinsarjan tunnusta, kuvausta, osanumeroa tai kenttäpituutta
 Changes the value, the axis or the use of a constraint	Muuttaa rajoitteen arvoa, akselia tai käyttöä
+Changes the values given of connection definition points; their connections take them	Muuttaa yhteyden määrityspisteiden annetut arvot; niiden yhteydet saavat ne
 Changes type, cores, cross-section, length, description or medium of a cable; wires keep their place when the cores are renamed	Muuttaa kaapelin tyyppiä, johtimia, poikkipinta-alaa, pituutta, kuvausta tai väliainetta; johtimet säilyttävät paikkansa, kun johtimia nimetään uudelleen
 Changes values of a placed macro with parameters in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Muuttaa sijoitetun parametroidun makron arvoja paikallaan: sen symbolit säilyttävät laitetunnuksensa ja johtonsa. Luettelee lisätyt, poistetut ja käsin tehdyt muutokset, jotka korvattiin. Hylätään, jos makron ulkopuolinen johto menettäisi liitäntäpisteensä
 Changes values, structure identifiers and the section of a configuration; those not named stay	Muuttaa konfiguraation arvoja, rakennetunnuksia ja osiota; mainitsemattomat pysyvät ennallaan
@@ -1045,6 +1046,7 @@ Ids of pages, symbols and texts, or entries of conflicts as generate_configurati
 Ids of symbols and connection symbols (default: all symbols of the page)	Symbolien ja liitossymbolien tunnukset (oletus: sivun kaikki symbolit)
 Ids of the cable ducts and routing paths to run through, or segments of a harness (-WH1:S1), in order, and of the door crossings to take, comma separated	Läpikuljettavien johtokourujen ja reitityspolkujen tai johtosarjan segmenttien (-WH1:S1) tunnisteet järjestyksessä sekä käytettävien oviläpivientien tunnisteet pilkulla erotettuina
 Ids of the cable ducts, routing paths and door crossings to avoid, or segments of a harness (-WH1:S1), comma separated	Vältettävien johtokourujen, reitityspolkujen ja oviläpivientien tai johtosarjan segmenttien (-WH1:S1) tunnisteet pilkulla erotettuina
+Ids of the connection definition points	Yhteyden määrityspisteiden tunnukset
 Ids of the kept content (default: all of it)	Säilytetyn sisällön id:t (oletus: kaikki)
 Ids of the pages to move, instead of or beside their names	Siirrettävien sivujen tunnisteet nimien sijaan tai lisäksi
 Ids of the symbols that take its settings	Niiden symbolien tunnukset (ID), jotka ottavat sen asetukset
@@ -1728,6 +1730,7 @@ No comparison scheme {}	Ei vertailukaaviota {}
 No configuration project {}	Ei konfigurointiprojektia {}
 No configuration {}	Ei kokoonpanoa {}
 No connection class {}	Ei yhteysluokkaa {}
+No connection definition point {}	Ei yhteyden määrityspistettä {}
 No connection given	Kytkentää ei ole annettu
 No connection point {} on this page	Tällä sivulla ei ole liitäntäpistettä {}
 No connection symbol with id {}	Ei liitossymbolia tunnuksella {}
@@ -2132,6 +2135,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Paikkamerkkien arvot
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Sijoittaa sillan kohtaan, jossa neljä johdinta kohtaa: liitos tulee yhdeltä sivulta ja jatkuu kolmelle muulle, ensin vastakkaiselle, sitten vasemmalle / ylemmälle, sitten oikealle / alemmalle
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Sijoittaa yhteyden määrityspisteen johdolle sen tunnuksen ja alusta mitatun pituusosuuden mukaan; yhteys saa sen numeron, värin, poikkipinta-alan ja yhteysluokan
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Sijoittaa yhteyden määrityspisteen johdolle; yhteys saa sen numeron, värin, poikkipinta-alan ja yhteysluokan
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Sijoittaa yhteyden määrityspisteen jokaiselle johtimelle, jonka viiva leikkaa, järjestyksessä viivan alusta; niiden yhteydet saavat annetun värin, poikkipinta-alan ja yhteysluokan
 Places a copper bar in its enclosure: the start of the bar on a face or at a connection point of a device, the direction of its first segment and of its width	Sijoittaa kuparikiskon koteloonsa: kiskon alkupiste pinnalle tai laitteen liitäntäpisteeseen, ensimmäisen osuuden suunta sekä leveyden suunta
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Sijoittaa kulman: siinä kaksi johdinta kohtaa suorassa kulmassa, ja sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Places a device or an individual terminal with explicit physical dimensions	Sijoittaa laitteen tai yksittäisen riviliittimen eksplisiittisin fyysisin mitoin
@@ -2931,6 +2935,7 @@ The length must not be negative	Pituus ei saa olla negatiivinen
 The lengths for one, two and three holding tabs must not fall	Yhden, kahden ja kolmen pitokannaksen pituudet eivät saa pienentyä
 The library items of the project with their IDs and content hashes	Projektin kirjaston kohteet tunnisteineen ja sisällön tiivisteineen
 The lighting calculation of a room cannot run as meant: the use or the required illuminance is missing or unknown, a luminaire has no light data, or furniture, a task area, an observer or a luminaire lies outside the room. Fix: enter the use of the room, give the luminaire a light distribution or a luminous flux, or move the object into the room.	Huoneen valaistuslaskentaa ei voida suorittaa tarkoitetulla tavalla: käyttötarkoitus tai vaadittu valaistusvoimakkuus puuttuu tai on tuntematon, valaisimelta puuttuvat valotiedot tai kaluste, tehtäväalue, tarkkailija tai valaisin on huoneen ulkopuolella. Korjaus: syötä huoneen käyttötarkoitus, anna valaisimelle valonjako tai valovirta tai siirrä objekti huoneen sisälle.
+The line needs a start and an end point	Viiva tarvitsee alku- ja loppupisteen
 The line of a crossing is vertical or horizontal, not {}	Risteyksen linja on vertical tai horizontal, ei {}
 The linked file, relative to the project folder or absolute	Linkitetty tiedosto, suhteessa projektikansioon tai absoluuttinen
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Tilan katon valaisimet pysyvät ja palavat kentän kanssa; ilman: kenttä ottaa niiden paikan

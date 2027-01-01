@@ -269,6 +269,12 @@ comprobación notifica las líneas de cables desconocidos; la
 comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
 puntos situados junto a los hilos.
 
+Arrastrar la herramienta *Punto de definición de conexión* a través de varios hilos coloca un
+punto en cada uno. Los puntos quedan seleccionados: el color, la sección y la clase de conexión
+escritos en las propiedades van a todos, y *Alinear* y *Distribuir* deslizan los puntos
+por sus hilos. Los comandos `place_definition_points` (una línea de dos `points`) y
+`update_definition_points` (`ids` y los valores) hacen lo mismo.
+
 Un punto de definición fija también el **tipo de conductor**, el **artículo** (la referencia del hilo) y la **longitud**
 en metros de su conexión. El tipo de conductor pasa a los hilos como el color; el artículo y la longitud se leen del
 punto. La longitud vale para una sola conexión: en hilos que comparten varias conexiones no se usa, y las listas
@@ -418,7 +424,7 @@ puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar coloc
 la conserva sin colocar con sus valores (`unplace_connection`); un conductor de cable y una conexión de más de dos
 puntos de conexión se rechazan.
 *Colocar en un hilo* en el menú de una conexión, o debajo de los valores de las elegidas, lleva sus datos a otro hilo del dibujo: haga clic en el
-hilo, y con varias conexiones elegidas en uno tras otro. Un punto de definición de conexión da allí a la conexión del hilo lo que
+hilo, o arrastre sobre varios para colocar las conexiones elegidas en orden. Un punto de definición de conexión da allí a la conexión del hilo lo que
 está fijado en la colocada. Una conexión sin colocar queda entonces dibujada y ya no está entre las sin colocar; una dibujada conserva su número y su
 longitud (`place_connection`).
 Al revés, *Datos de una conexión existente* en las propiedades de un hilo o de un punto de definición de conexión lista las conexiones cuyos datos se
