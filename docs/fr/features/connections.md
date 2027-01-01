@@ -37,7 +37,9 @@ dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour 
 de commande DC ; ils sont acceptés partout où une couleur de fil l'est (fils, potentiels,
 valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, les
 repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
-par des fils ou des potentiels ne peut pas être supprimé.
+par des fils ou des potentiels ne peut pas être supprimé. Les formats de rapport lisent le nom de la couleur sous
+`connection.color_name` (`list_connections` le donne aussi) : ceux de l'IEC 60757 sont traduits par le programme, ceux du projet par son
+dictionnaire.
 
 ## Classes de liaison
 

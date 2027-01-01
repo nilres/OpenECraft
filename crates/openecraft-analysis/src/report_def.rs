@@ -720,6 +720,7 @@ impl DerivedRows {
                     text_value(&crate::reports::pin_place(prj, c.b)),
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
+                    text_value(&openecraft_core::potentials::Palette::of(prj).name(&c.color)),
                 ]);
                 (values, crate::reports::connection_target(prj, c))
             })

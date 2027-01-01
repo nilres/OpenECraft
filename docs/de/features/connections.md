@@ -38,7 +38,8 @@ der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, 
 gelten überall, wo eine Aderfarbe angegeben wird (Verbindungen, Potenziale, Vorgabe, zwei
 Farben wie `WH/LBU`), und Verbindungslisten, Verbindungsbeschriftungen und Markierung
 zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenziale
-verwenden, kann nicht gelöscht werden.
+verwenden, kann nicht gelöscht werden. Auswertungsformate lesen den Namen der Farbe als `connection.color_name`
+(`list_connections` gibt ihn auch aus): die der IEC 60757 übersetzt das Programm, die des Projekts sein Wörterbuch.
 
 ## Verbindungsklassen
 
