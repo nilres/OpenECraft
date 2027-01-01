@@ -1406,6 +1406,9 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     for (name, n) in names.iter().filter(|(_, n)| **n > 1) {
         v.push(openecraft_core::issue!(Severity::Error, None, "Potential {} defined {} times", name, n));
     }
+    for d in prj.potentials.iter().filter(|d| !d.signal_of.is_empty() && prj.potential_of(d).is_none()) {
+        v.push(openecraft_core::issue!(Severity::Warning, None, "{} is a signal of {}, which is no defined potential", d.name, d.signal_of));
+    }
     for d in &prj.potentials {
         for c in d.counters.iter().filter(|c| prj.potential(c).is_none()) {
             v.push(openecraft_core::issue!(Severity::Warning, None, "{} names the counter potential {}, which is no defined potential", d.name, c));

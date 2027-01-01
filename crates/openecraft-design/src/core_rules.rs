@@ -106,6 +106,7 @@ fn asks(prj: &Project, c: &Connection) -> Asks {
     let wires: Vec<&Wire> = c.wires.iter().filter_map(|&(pi, id)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id)).collect();
     let set = |of: fn(&Wire) -> &String| wires.iter().map(|w| of(w).as_str()).find(|t| !t.is_empty());
     let potential = [&c.potential, &c.net].into_iter().find_map(|n| prj.potential(n));
+    let potential = potential.as_deref();
     let label = |at: PinRef| prj.pages[at.page].symbols[at.sym].pins.get(at.pin).is_some_and(|l| is_shield(l));
     let kind = if protective(prj, c) {
         Kind::Protective

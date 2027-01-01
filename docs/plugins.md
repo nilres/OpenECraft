@@ -971,7 +971,7 @@ lose the class and take their values from the potential or the default again
 none; an unknown name is refused).
 
 The `physical_wire_routes` feature advertises contact-aware conductor tracing.
-`list_connections` includes `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` and `wires` (native page ID and wire ID).
+`list_connections` includes `route_traced`, `kind`, `administration`, `part`, `length`, `signal`, `color_name`, `description` and `wires` (native page ID and wire ID).
 Each connection also has a `key`, its two connection points sorted, written
 `<symbol id>:<pin>-<symbol id>:<pin>` (pin index from 0): exchanging the ends, a
 rename and a move keep it, reconnecting an end changes it. The points of a net of three or

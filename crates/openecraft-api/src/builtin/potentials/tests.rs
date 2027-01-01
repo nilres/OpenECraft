@@ -403,3 +403,18 @@ fn a_layer_is_given_to_the_connections_by_command() {
     run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "t": 0.2, "line_layer": "Power" })).unwrap();
     assert_eq!(given(&s), ["", "Power"]);
 }
+
+/// F06.12: a signal needs a potential that is none itself, and follows its renaming.
+#[test]
+fn a_potential_is_made_a_signal_of_another() {
+    let mut s = new_session();
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "1L1", "signal_of": "L1" })).unwrap()["signal_of"], "L1");
+    assert!(run(&mut s, "set_potential", json!({ "name": "2L1", "signal_of": "1L1" })).unwrap_err().contains("no signal itself"));
+    assert!(run(&mut s, "set_potential", json!({ "name": "L1", "signal_of": "L2" })).is_err(), "it has a signal");
+    assert!(run(&mut s, "set_potential", json!({ "name": "L2", "signal_of": "L2" })).is_err());
+    assert!(run(&mut s, "set_potential", json!({ "name": "3L1", "signal_of": "nope" })).is_err());
+    assert!(s.project().unwrap().potentials.iter().all(|d| d.name != "2L1" && d.name != "3L1"), "a refused one makes nothing");
+    run(&mut s, "set_potential", json!({ "name": "L1", "new_name": "L10" })).unwrap();
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "1L1" })).unwrap()["signal_of"], "L10");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "1L1", "signal_of": "" })).unwrap()["signal_of"], "");
+}

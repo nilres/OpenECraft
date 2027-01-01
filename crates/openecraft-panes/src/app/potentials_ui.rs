@@ -146,6 +146,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
     }
     let mut steps = Vec::new();
     let mut asked = Asked::default();
+    let mut renamed = None;
     let mut prj = Draft { potentials: session.prj.potentials.clone(), wire_colors: session.prj.wire_colors, wire_defaults: session.prj.wire_defaults.clone() };
     let mut renamed: Option<(String, String)> = None;
     let own = prj.wire_defaults.colors.clone();
@@ -187,6 +188,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                 }
                 let pot_cols = [
                     Column::new("name", tr("Potential")),
+                    Column::new("signal_of", tr("Signal of")),
                     Column::new("kind", tr("Type")),
                     Column::new("voltage", tr("Voltage")),
                     Column::new("frequency", tr("Frequency")),
@@ -208,34 +210,36 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     pot_table.fit_all_content(ui, |col| -> Vec<&str> {
                         match col {
                             0 => prj.potentials.iter().take(500).map(|d| d.name.as_str()).collect(),
-                            1 => prj.potentials.iter().take(500).map(|d| d.kind.title()).collect(),
-                            2 => prj.potentials.iter().take(500).map(|d| d.voltage.as_str()).collect(),
-                            3 => pot_rates.iter().take(500).map(|r| r.0.as_str()).collect(),
-                            4 => pot_rates.iter().take(500).map(|r| r.1.as_str()).collect(),
-                            5 => prj.potentials.iter().take(500).map(|d| d.color.as_str()).collect(),
-                            6 => prj.potentials.iter().take(500).map(|d| d.cross_section.as_str()).collect(),
-                            7 => prj.potentials.iter().take(500).map(|d| d.wire_type.as_str()).collect(),
-                            8 => prj.potentials.iter().take(500).map(|d| d.part.as_str()).collect(),
-                            9 => prj.potentials.iter().take(500).map(|d| d.layer.as_str()).collect(),
-                            10 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
-                            11 => pot_wires.iter().take(500).map(String::as_str).collect(),
+                            1 => prj.potentials.iter().take(500).map(|d| d.signal_of.as_str()).collect(),
+                            2 => prj.potentials.iter().take(500).map(|d| d.kind.title()).collect(),
+                            3 => prj.potentials.iter().take(500).map(|d| d.voltage.as_str()).collect(),
+                            4 => pot_rates.iter().take(500).map(|r| r.0.as_str()).collect(),
+                            5 => pot_rates.iter().take(500).map(|r| r.1.as_str()).collect(),
+                            6 => prj.potentials.iter().take(500).map(|d| d.color.as_str()).collect(),
+                            7 => prj.potentials.iter().take(500).map(|d| d.cross_section.as_str()).collect(),
+                            8 => prj.potentials.iter().take(500).map(|d| d.wire_type.as_str()).collect(),
+                            9 => prj.potentials.iter().take(500).map(|d| d.part.as_str()).collect(),
+                            10 => prj.potentials.iter().take(500).map(|d| d.layer.as_str()).collect(),
+                            11 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
+                            12 => pot_wires.iter().take(500).map(String::as_str).collect(),
                             _ => Vec::new(),
                         }
                     });
                 } else if let Some(col) = pot_table.auto_size_column() {
                     match col {
                         0 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.name.as_str())),
-                        1 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.kind.title())),
-                        2 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.voltage.as_str())),
-                        3 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.0.as_str())),
-                        4 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.1.as_str())),
-                        5 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.color.as_str())),
-                        6 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.cross_section.as_str())),
-                        7 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.wire_type.as_str())),
-                        8 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.part.as_str())),
-                        9 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.layer.as_str())),
-                        10 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
-                        11 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
+                        1 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.signal_of.as_str())),
+                        2 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.kind.title())),
+                        3 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.voltage.as_str())),
+                        4 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.0.as_str())),
+                        5 => pot_table.fit_content(ui, col, pot_rates.iter().map(|r| r.1.as_str())),
+                        6 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.color.as_str())),
+                        7 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.cross_section.as_str())),
+                        8 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.wire_type.as_str())),
+                        9 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.part.as_str())),
+                        10 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.layer.as_str())),
+                        11 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
+                        12 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
                         _ => {}
                     }
                 }
@@ -244,17 +248,18 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     pot_order.sort_by(|&a, &b| {
                         let cell = |i: usize| match sort.column {
                             0 => prj.potentials[i].name.as_str(),
-                            1 => prj.potentials[i].kind.title(),
-                            2 => prj.potentials[i].voltage.as_str(),
-                            3 => pot_rates[i].0.as_str(),
-                            4 => pot_rates[i].1.as_str(),
-                            5 => prj.potentials[i].color.as_str(),
-                            6 => prj.potentials[i].cross_section.as_str(),
-                            7 => prj.potentials[i].wire_type.as_str(),
-                            8 => prj.potentials[i].part.as_str(),
-                            9 => prj.potentials[i].layer.as_str(),
-                            10 => prj.potentials[i].description.as_str(),
-                            11 => pot_wires[i].as_str(),
+                            1 => prj.potentials[i].signal_of.as_str(),
+                            2 => prj.potentials[i].kind.title(),
+                            3 => prj.potentials[i].voltage.as_str(),
+                            4 => pot_rates[i].0.as_str(),
+                            5 => pot_rates[i].1.as_str(),
+                            6 => prj.potentials[i].color.as_str(),
+                            7 => prj.potentials[i].cross_section.as_str(),
+                            8 => prj.potentials[i].wire_type.as_str(),
+                            9 => prj.potentials[i].part.as_str(),
+                            10 => prj.potentials[i].layer.as_str(),
+                            11 => prj.potentials[i].description.as_str(),
+                            12 => pot_wires[i].as_str(),
                             _ => "",
                         };
                         sort.compare(cell(a), cell(b))
@@ -262,6 +267,8 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                 }
                 pot_table.hold_order(ui, &mut pot_order);
                 let all: Vec<String> = prj.potentials.iter().map(|d| d.name.clone()).collect();
+                let roots: Vec<String> = prj.potentials.iter().filter(|d| d.signal_of.is_empty()).map(|d| d.name.clone()).collect();
+                let holds: Vec<String> = prj.potentials.iter().map(|d| d.signal_of.clone()).filter(|n| !n.is_empty()).collect();
                 pot_table.show(ui, pot_order.len(), |_, _| {}, |row_ui, mut row| {
                     let i = pot_order[row.index()];
                     let d = &mut prj.potentials[i];
@@ -271,6 +278,20 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                             let w = ui.available_width().max(40.0);
                             let field = ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(w));
                             renamed = renamed.take().or_else(|| name_typed(ui, &field, &all, i, &d.name));
+                        });
+                    });
+                    row.col(|ui| {
+                        // A potential with signals is no signal itself.
+                        let w = ui.available_width().max(40.0);
+                        ui.add_enabled_ui(!holds.contains(&all[i]), |ui| {
+                            egui::ComboBox::from_id_salt(("potsignal", i)).width(w).selected_text(d.signal_of.as_str()).show_ui(ui, |ui| {
+                                ui.selectable_value(&mut d.signal_of, String::new(), tr("(none)"));
+                                for of in roots.iter().filter(|r| **r != all[i]) {
+                                    ui.selectable_value(&mut d.signal_of, of.clone(), of);
+                                }
+                            })
+                            .response
+                            .on_hover_text(tr("A signal takes the values it does not set from its potential; tracking the potential runs through its signals"));
                         });
                     });
                     row.col(|ui| {
@@ -456,7 +477,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
         });
     });
     if let Some((old, new)) = renamed {
-        potentials::rename_counters(&mut prj.potentials, &old, &new);
+        potentials::rename_references(&mut prj.potentials, &old, &new);
     }
     let writes = session.prj.writes();
     let mut error = open_potentials(session, prj).err();
