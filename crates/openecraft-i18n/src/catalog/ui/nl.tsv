@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Maak verbinding met een artikelserver en zoek.
 Connected: {} {} – {} parts, revision {}, {}	Verbonden: {} {} – {} artikelen, revisie {}, {}
 Connection designations	Aansluitbenamingen
+Connection sizes	Aansluitmaten
 Copy report	Rapport kopiëren
 Copy screenshot	Schermafbeelding kopiëren
 Copy symbols into the part	Symbolen naar het artikel kopiëren

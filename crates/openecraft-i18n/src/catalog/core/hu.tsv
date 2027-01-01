@@ -922,9 +922,12 @@ Hose {} – {} without length	{} – {} tömlő hossz nélkül
 Hose {} – {}: length {} m shorter than the routed {} m	{} – {} tömlő: a(z) {} m hossz rövidebb a fektetett {} m-nél
 Hose {}: different media on its wires ({})	{} tömlő: különböző közegek a vezetékein ({})
 Hose {}: different nominal sizes on its wires ({})	{} tömlő: különböző névleges méretek a vezetékein ({})
+Hose {}: fitting {} ({}) does not fit its size {}	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} méretéhez
+Hose {}: fitting {} ({}) does not fit port {} ({})	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} ({}) csatlakozóhoz
 Hose {}: length {} m shorter than its 3D route of {} m	{} tömlő: a(z) {} m hossz rövidebb a(z) {} m-es 3D nyomvonalánál
 Hose {}: pressure line {} connected to return / exhaust {}	{} tömlő: a(z) {} nyomóvezeték a(z) {} visszafolyóval / kipufogóval van összekötve
 Hose {}: rated for {} bar, operating pressure {} bar	{} tömlő: {} bar névleges nyomásra méretezve, üzemi nyomás {} bar
+Hose {}: size {} does not fit port {} ({})	{} tömlő: a(z) {} méret nem illik a(z) {} ({}) csatlakozóhoz
 Hoses	Tömlők
 Hour	Óra
 Hour meter	Üzemóra-számláló
@@ -3211,8 +3214,3 @@ yellow	sárga
 {}{} has to be reworked: {}	{}{} utómunkát igényel: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
-Connection sizes	Csatlakozási méretek
-Hose {}: fitting {} ({}) does not fit port {} ({})	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} ({}) csatlakozóhoz
-Hose {}: size {} does not fit port {} ({})	{} tömlő: a(z) {} méret nem illik a(z) {} ({}) csatlakozóhoz
-Hose {}: fitting {} ({}) does not fit its size {}	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} méretéhez
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Egy fluidtechnikai cikk csatlakozóinak menetei vagy külső átmérői, pl. G1/4 vagy 8 mm: egy az összes csatlakozási ponthoz, vagy mindegyikhez egy a sorrendjükben, pontosvesszővel elválasztva

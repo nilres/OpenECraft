@@ -934,9 +934,12 @@ Hose {} – {} without length	Wąż {} – {} bez długości
 Hose {} – {}: length {} m shorter than the routed {} m	Wąż {} – {}: długość {} m krótsza niż poprowadzone {} m
 Hose {}: different media on its wires ({})	Wąż {}: różne media na jego przewodach ({})
 Hose {}: different nominal sizes on its wires ({})	Wąż {}: różne średnice nominalne na jego przewodach ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Wąż {}: złączka {} ({}) nie pasuje do jego rozmiaru {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Wąż {}: złączka {} ({}) nie pasuje do przyłącza {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Wąż {}: długość {} m krótsza niż jego trasa 3D o długości {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Wąż {}: przewód ciśnieniowy {} połączony z powrotem / odpowietrzeniem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Wąż {}: przewidziany na {} bar, ciśnienie robocze {} bar
+Hose {}: size {} does not fit port {} ({})	Wąż {}: rozmiar {} nie pasuje do przyłącza {} ({})
 Hoses	Węże
 Hour	Godzina
 Hour meter	Licznik godzin pracy
@@ -3243,8 +3246,3 @@ yellow	żółty
 {}{} has to be reworked: {}	{}{} wymaga poprawki: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
-Connection sizes	Rozmiary przyłączy
-Hose {}: fitting {} ({}) does not fit port {} ({})	Wąż {}: złączka {} ({}) nie pasuje do przyłącza {} ({})
-Hose {}: size {} does not fit port {} ({})	Wąż {}: rozmiar {} nie pasuje do przyłącza {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Wąż {}: złączka {} ({}) nie pasuje do jego rozmiaru {}
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami

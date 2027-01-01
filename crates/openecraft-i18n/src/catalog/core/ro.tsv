@@ -923,9 +923,12 @@ Hose {} – {} without length	Furtunul {} – {} nu are lungime
 Hose {} – {}: length {} m shorter than the routed {} m	Furtunul {} – {}: lungimea de {} m este mai mică decât cei {} m pozați
 Hose {}: different media on its wires ({})	Furtunul {}: medii diferite pe conductoarele sale ({})
 Hose {}: different nominal sizes on its wires ({})	Furtunul {}: diametre nominale diferite pe conductoarele sale ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Furtunul {}: racordul {} ({}) nu se potrivește cu dimensiunea sa {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Furtunul {}: racordul {} ({}) nu se potrivește la portul {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Furtunul {}: lungimea de {} m este mai mică decât traseul său 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Furtunul {}: conducta de presiune {} este conectată la returul / evacuarea {}
 Hose {}: rated for {} bar, operating pressure {} bar	Furtunul {}: dimensionat pentru {} bar, presiune de lucru {} bar
+Hose {}: size {} does not fit port {} ({})	Furtunul {}: dimensiunea {} nu se potrivește la portul {} ({})
 Hoses	Furtunuri
 Hour	Oră
 Hour meter	Contor de ore de funcționare
@@ -3213,8 +3216,3 @@ yellow	galben
 {}{} has to be reworked: {}	{}{} trebuie remaniat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
-Connection sizes	Dimensiuni de racordare
-Hose {}: fitting {} ({}) does not fit port {} ({})	Furtunul {}: racordul {} ({}) nu se potrivește la portul {} ({})
-Hose {}: size {} does not fit port {} ({})	Furtunul {}: dimensiunea {} nu se potrivește la portul {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Furtunul {}: racordul {} ({}) nu se potrivește cu dimensiunea sa {}
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filete sau diametre exterioare ale porturilor unui articol de fluide, de ex. G1/4 sau 8 mm: unul pentru toate punctele de conexiune sau câte unul pentru fiecare în ordinea lor, separate prin punct și virgulă

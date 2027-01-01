@@ -924,9 +924,12 @@ Hose {} – {} without length	Slange {} – {} uden længde
 Hose {} – {}: length {} m shorter than the routed {} m	Slange {} – {}: Længden {} m er kortere end de førte {} m
 Hose {}: different media on its wires ({})	Slange {}: forskellige medier på dens ledninger ({})
 Hose {}: different nominal sizes on its wires ({})	Slange {}: forskellige nominelle størrelser på dens ledninger ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Slange {}: fitting {} ({}) passer ikke til dens størrelse {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Slange {}: fitting {} ({}) passer ikke til port {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Slange {}: Længden {} m er kortere end dens 3D-føring på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slange {}: Trykledningen {} er forbundet med retur / udluftning {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slange {}: dimensioneret til {} bar, driftstryk {} bar
+Hose {}: size {} does not fit port {} ({})	Slange {}: størrelse {} passer ikke til port {} ({})
 Hoses	Slanger
 Hour	Time
 Hour meter	Timetæller
@@ -3217,8 +3220,3 @@ yellow	gul
 {}{} has to be reworked: {}	{}{} skal efterbearbejdes: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
-Connection sizes	Tilslutningsstørrelser
-Hose {}: fitting {} ({}) does not fit port {} ({})	Slange {}: fitting {} ({}) passer ikke til port {} ({})
-Hose {}: size {} does not fit port {} ({})	Slange {}: størrelse {} passer ikke til port {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Slange {}: fitting {} ({}) passer ikke til dens størrelse {}
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gevind eller udvendige diametre for portene på en fluidkomponent, f.eks. G1/4 eller 8 mm: én for alle tilslutningspunkter eller én for hvert i deres rækkefølge, adskilt af semikolon

@@ -924,9 +924,12 @@ Hose {} – {} without length	Slang {} – {} zonder lengte
 Hose {} – {}: length {} m shorter than the routed {} m	Slang {} – {}: lengte {} m korter dan de gerouteerde {} m
 Hose {}: different media on its wires ({})	Slang {}: verschillende media op de draden ervan ({})
 Hose {}: different nominal sizes on its wires ({})	Slang {}: verschillende nominale diameters op de draden ervan ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Slang {}: fitting {} ({}) past niet bij de maat {} ervan
+Hose {}: fitting {} ({}) does not fit port {} ({})	Slang {}: fitting {} ({}) past niet op poort {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: lengte {} m korter dan de 3D-route van {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: drukleiding {} verbonden met retour / ontluchting {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: geschikt voor {} bar, werkdruk {} bar
+Hose {}: size {} does not fit port {} ({})	Slang {}: maat {} past niet op poort {} ({})
 Hoses	Slangen
 Hour	Uur
 Hour meter	Bedrijfsurenteller
@@ -3223,8 +3226,3 @@ yellow	geel
 {}{} has to be reworked: {}	{}{} moet worden nabewerkt: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
-Connection sizes	Aansluitmaten
-Hose {}: fitting {} ({}) does not fit port {} ({})	Slang {}: fitting {} ({}) past niet op poort {} ({})
-Hose {}: size {} does not fit port {} ({})	Slang {}: maat {} past niet op poort {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Slang {}: fitting {} ({}) past niet bij de maat {} ervan
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Schroefdraden of buitendiameters van de poorten van een fluïdumartikel, bijv. G1/4 of 8 mm: één voor alle aansluitpunten, of één voor elk in hun volgorde, gescheiden door puntkomma's

@@ -1343,9 +1343,12 @@ Hose {} – {} without length	Schlauch {} – {} ohne Länge	Flexible {} – {} 
 Hose {} – {}: length {} m shorter than the routed {} m	Schlauch {} – {}: Länge {} m kürzer als die verlegten {} m	Flexible {} – {} : longueur {} m inférieure aux {} m routés	Manguera {} – {}: longitud {} m menor que los {} m tendidos
 Hose {}: different media on its wires ({})	Schlauch {}: verschiedene Medien an seinen Verbindungen ({})	Flexible {} : fluides différents sur ses liaisons ({})	Manguera {}: medios diferentes en sus conexiones ({})
 Hose {}: different nominal sizes on its wires ({})	Schlauch {}: verschiedene Nennweiten an seinen Verbindungen ({})	Flexible {} : diamètres nominaux différents sur ses liaisons ({})	Manguera {}: tamaños nominales diferentes en sus conexiones ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Schlauch {}: Verschraubung {} ({}) passt nicht zu seiner Größe {}	Flexible {} : le raccord {} ({}) ne convient pas à sa taille {}	Manguera {}: el racor {} ({}) no corresponde a su tamaño {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Schlauch {}: Verschraubung {} ({}) passt nicht zum Anschluss {} ({})	Flexible {} : le raccord {} ({}) ne convient pas à l'orifice {} ({})	Manguera {}: el racor {} ({}) no encaja en la conexión {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Schlauch {}: Länge {} m kürzer als seine 3D-Verlegung von {} m	Tuyau {} : longueur {} m plus courte que son tracé 3D de {} m	Manguera {}: longitud {} m menor que su recorrido 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Schlauch {}: Druckleitung {} mit Rücklauf / Entlüftung {} verbunden	Flexible {} : conduite de pression {} reliée au retour / à l'échappement {}	Manguera {}: línea de presión {} conectada al retorno / escape {}
 Hose {}: rated for {} bar, operating pressure {} bar	Schlauch {}: ausgelegt für {} bar, Betriebsdruck {} bar	Flexible {} : prévu pour {} bar, pression de service {} bar	Manguera {}: apta para {} bar, presión de servicio {} bar
+Hose {}: size {} does not fit port {} ({})	Schlauch {}: Größe {} passt nicht zum Anschluss {} ({})	Flexible {} : la taille {} ne convient pas à l'orifice {} ({})	Manguera {}: el tamaño {} no encaja en la conexión {} ({})
 Hoses	Schläuche	Flexibles	Mangueras
 Hot water	Warmwasser	Eau chaude	Agua caliente
 Hour	Stunde	Heure	Hora
@@ -5137,8 +5140,3 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Connection sizes	Anschlussgrößen	Tailles des raccordements	Tamaños de conexión
-Hose {}: fitting {} ({}) does not fit port {} ({})	Schlauch {}: Verschraubung {} ({}) passt nicht zum Anschluss {} ({})	Flexible {} : le raccord {} ({}) ne convient pas à l'orifice {} ({})	Manguera {}: el racor {} ({}) no encaja en la conexión {} ({})
-Hose {}: size {} does not fit port {} ({})	Schlauch {}: Größe {} passt nicht zum Anschluss {} ({})	Flexible {} : la taille {} ne convient pas à l'orifice {} ({})	Manguera {}: el tamaño {} no encaja en la conexión {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Schlauch {}: Verschraubung {} ({}) passt nicht zu seiner Größe {}	Flexible {} : le raccord {} ({}) ne convient pas à sa taille {}	Manguera {}: el racor {} ({}) no corresponde a su tamaño {}
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gewinde oder Außendurchmesser der Anschlüsse eines Fluidartikels, z. B. G1/4 oder 8 mm: einer für alle Anschlusspunkte oder je einer in ihrer Reihenfolge, durch Semikolons getrennt	Filetages ou diamètres extérieurs des orifices d'un article fluidique, p. ex. G1/4 ou 8 mm : un pour tous les points de connexion, ou un pour chacun dans leur ordre, séparés par des points-virgules	Roscas o diámetros exteriores de las conexiones de un artículo de fluidos, p. ej. G1/4 u 8 mm: uno para todos los puntos de conexión, o uno para cada uno en su orden, separados por punto y coma

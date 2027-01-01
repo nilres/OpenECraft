@@ -881,9 +881,12 @@ Hose {} – {} without length	길이 없는 호스 {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	호스 {0} – {1}: 길이 {2} m가 배선 경로 {3} m보다 짧음
 Hose {}: different media on its wires ({})	호스 {}: 전선마다 매체가 다름({})
 Hose {}: different nominal sizes on its wires ({})	호스 {}: 전선마다 호칭경이 다름({})
+Hose {}: fitting {} ({}) does not fit its size {}	호스 {}: 피팅 {}({})이(가) 호스 크기 {}에 맞지 않습니다
+Hose {}: fitting {} ({}) does not fit port {} ({})	호스 {}: 피팅 {}({})이(가) 포트 {}({})에 맞지 않습니다
 Hose {}: length {} m shorter than its 3D route of {} m	호스 {0}: 길이 {1} m가 3D 경로 {2} m보다 짧음
 Hose {}: pressure line {} connected to return / exhaust {}	호스 {0}: 압력 라인 {1}이(가) 리턴 / 배기 {2}에 연결됨
 Hose {}: rated for {} bar, operating pressure {} bar	호스 {0}: 정격 {1} bar, 작동 압력 {2} bar
+Hose {}: size {} does not fit port {} ({})	호스 {}: 크기 {}이(가) 포트 {}({})에 맞지 않습니다
 Hoses	호스
 Hour	시간
 Hour meter	운전 시간계
@@ -3066,8 +3069,3 @@ yellow	노랑
 {}{} has to be reworked: {}	{}{}을(를) 재작업해야 합니다: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
-Connection sizes	연결 크기
-Hose {}: fitting {} ({}) does not fit port {} ({})	호스 {}: 피팅 {}({})이(가) 포트 {}({})에 맞지 않습니다
-Hose {}: size {} does not fit port {} ({})	호스 {}: 크기 {}이(가) 포트 {}({})에 맞지 않습니다
-Hose {}: fitting {} ({}) does not fit its size {}	호스 {}: 피팅 {}({})이(가) 호스 크기 {}에 맞지 않습니다
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	유체 부품 포트의 나사 또는 외경, 예: G1/4 또는 8 mm. 모든 연결점에 하나 또는 순서대로 각각 하나, 세미콜론으로 구분

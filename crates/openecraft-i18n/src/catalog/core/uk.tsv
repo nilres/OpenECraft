@@ -922,9 +922,12 @@ Hose {} – {} without length	Шланг {} – {} без довжини
 Hose {} – {}: length {} m shorter than the routed {} m	Шланг {} – {}: довжина {} м менша за прокладені {} м
 Hose {}: different media on its wires ({})	Шланг {}: різні середовища на його проводах ({})
 Hose {}: different nominal sizes on its wires ({})	Шланг {}: різні номінальні розміри на його проводах ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Шланг {}: фітинг {} ({}) не підходить до його розміру {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Шланг {}: фітинг {} ({}) не підходить до порту {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Шланг {}: довжина {} м менша за його 3D-трасу {} м
 Hose {}: pressure line {} connected to return / exhaust {}	Шланг {}: напірну лінію {} з’єднано зі зливом / випуском {}
 Hose {}: rated for {} bar, operating pressure {} bar	Шланг {}: розрахований на {} bar, робочий тиск {} bar
+Hose {}: size {} does not fit port {} ({})	Шланг {}: розмір {} не підходить до порту {} ({})
 Hoses	Шланги
 Hour	Година
 Hour meter	Лічильник мотогодин
@@ -3211,8 +3214,3 @@ yellow	жовтий
 {}{} has to be reworked: {}	{}{} потрібно доопрацювати: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
-Connection sizes	Розміри приєднань
-Hose {}: fitting {} ({}) does not fit port {} ({})	Шланг {}: фітинг {} ({}) не підходить до порту {} ({})
-Hose {}: size {} does not fit port {} ({})	Шланг {}: розмір {} не підходить до порту {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Шланг {}: фітинг {} ({}) не підходить до його розміру {}
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою

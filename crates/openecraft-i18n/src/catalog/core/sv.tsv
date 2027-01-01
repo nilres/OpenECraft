@@ -924,9 +924,12 @@ Hose {} – {} without length	Slang {} – {} utan längd
 Hose {} – {}: length {} m shorter than the routed {} m	Slang {} – {}: längden {} m är kortare än de dragna {} m
 Hose {}: different media on its wires ({})	Slang {}: olika medier på dess ledningar ({})
 Hose {}: different nominal sizes on its wires ({})	Slang {}: olika nominella storlekar på dess ledningar ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Slang {}: koppling {} ({}) passar inte till dess storlek {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Slang {}: koppling {} ({}) passar inte till port {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: längden {} m är kortare än dess 3D-dragning på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: tryckledning {} ansluten till retur / avluft {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: dimensionerad för {} bar, drifttryck {} bar
+Hose {}: size {} does not fit port {} ({})	Slang {}: storlek {} passar inte till port {} ({})
 Hoses	Slangar
 Hour	Timme
 Hour meter	Drifttidsmätare
@@ -3218,8 +3221,3 @@ yellow	gul
 {}{} has to be reworked: {}	{}{} måste omarbetas: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
-Connection sizes	Anslutningsstorlekar
-Hose {}: fitting {} ({}) does not fit port {} ({})	Slang {}: koppling {} ({}) passar inte till port {} ({})
-Hose {}: size {} does not fit port {} ({})	Slang {}: storlek {} passar inte till port {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Slang {}: koppling {} ({}) passar inte till dess storlek {}
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gängor eller ytterdiametrar för portarna på en fluidartikel, t.ex. G1/4 eller 8 mm: en för alla anslutningspunkter, eller en för var och en i deras ordning, åtskilda med semikolon

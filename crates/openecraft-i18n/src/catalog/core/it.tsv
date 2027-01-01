@@ -924,9 +924,12 @@ Hose {} – {} without length	Tubo flessibile {} – {} senza lunghezza
 Hose {} – {}: length {} m shorter than the routed {} m	Tubo flessibile {} – {}: lunghezza {} m inferiore ai {} m instradati
 Hose {}: different media on its wires ({})	Tubo flessibile {}: fluidi diversi sui suoi conduttori ({})
 Hose {}: different nominal sizes on its wires ({})	Tubo flessibile {}: diametri nominali diversi sui suoi conduttori ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Tubo flessibile {}: il raccordo {} ({}) non è adatto alla sua dimensione {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Tubo flessibile {}: il raccordo {} ({}) non è adatto all'attacco {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Tubo flessibile {}: lunghezza {} m inferiore al suo percorso 3D di {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Tubo flessibile {}: linea di pressione {} collegata a ritorno / scarico {}
 Hose {}: rated for {} bar, operating pressure {} bar	Tubo flessibile {}: dimensionato per {} bar, pressione di esercizio {} bar
+Hose {}: size {} does not fit port {} ({})	Tubo flessibile {}: la dimensione {} non è adatta all'attacco {} ({})
 Hoses	Tubi flessibili
 Hour	Ora
 Hour meter	Contaore
@@ -3222,8 +3225,3 @@ yellow	giallo
 {}{} has to be reworked: {}	{}{} deve essere rilavorato: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
-Connection sizes	Dimensioni degli attacchi
-Hose {}: fitting {} ({}) does not fit port {} ({})	Tubo flessibile {}: il raccordo {} ({}) non è adatto all'attacco {} ({})
-Hose {}: size {} does not fit port {} ({})	Tubo flessibile {}: la dimensione {} non è adatta all'attacco {} ({})
-Hose {}: fitting {} ({}) does not fit its size {}	Tubo flessibile {}: il raccordo {} ({}) non è adatto alla sua dimensione {}
-Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filettature o diametri esterni degli attacchi di un articolo per fluidi, ad es. G1/4 o 8 mm: uno per tutti i punti di connessione, oppure uno per ciascuno nel loro ordine, separati da punto e virgola
