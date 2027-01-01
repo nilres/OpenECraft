@@ -118,15 +118,18 @@ pub fn unordered(prj: &Project, open: &Netlist, conns: &[Connection]) -> Vec<Iss
     if prj.wire_settings.wiring_rules.is_empty() {
         return Vec::new();
     }
-    let mut on: HashMap<(usize, u64), (&str, bool)> = HashMap::new();
+    // By net, from the first wire of each connection: all its wires are on one net, and on one that runs through the project
+    // they are many.
+    let mut on: HashMap<usize, (&str, bool)> = HashMap::new();
     for c in conns {
+        let Some(net) = c.wires.first().and_then(|w| open.wire_net.get(&w.1)) else { continue };
         let own = c.joint.is_empty() && c.cable.is_empty() && c.harness.is_empty();
-        c.wires.iter().for_each(|w| on.entry(*w).or_insert((&c.potential, true)).1 &= own);
+        on.entry(*net).or_insert((&c.potential, true)).1 &= own;
     }
     let (items, index) = (super::DeviceItems::new(&prj.layout), crate::model::connection::Index::all(prj));
     open.nets.iter().filter(|n| !n.fluid).filter_map(|net| {
         let at = *net.wires.first()?;
-        let (potential, free) = *on.get(&at)?;
+        let (potential, free) = *on.get(open.wire_net.get(&at.1)?)?;
         let (i, rule) = order::rule_of(prj, net, potential).filter(|(_, r)| free && r.shape != Shape::Drawn)?;
         let points = order::joined(prj, net);
         if points.len() < 3 || order::point_of(prj, &index, net).is_some() || order::drawn(prj, open, net) {
