@@ -732,7 +732,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Áram maximális teljesítménynél
 Current page only	Csak az aktuális oldal
 Current passes through	Áthaladó áram
-Current-carrying capacity: {} × IEC 60204-1, table 6	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat; 120 mm² felett IEC 60364-5-52, B.52.4 és B.52.5 táblázat
 Current: {} A	Áram: {} A
 Customer rule sets	Ügyfél-szabálykészletek
 Customer, plant or standard	Ügyfél, üzem vagy szabvány

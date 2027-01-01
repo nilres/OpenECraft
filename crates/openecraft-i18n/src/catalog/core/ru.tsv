@@ -457,6 +457,7 @@ Creation date	Дата создания
 Cross reference display	Отображение перекрёстных ссылок
 Cross-section of the motor circuit	Сечение цепи двигателя
 Cross-section {} carries {} A, less than the {} A of {}	Сечение {} выдерживает {} A, меньше, чем {} A у {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Сечение {} выдерживает {} A, меньше, чем {} A у {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Пересечение на странице {} не соответствует своим проводам: нужен провод во всех четырёх направлениях и никакой точки подключения там
 Cubic metre per hour	Кубический метр в час
 Cubic metre per second	Кубический метр в секунду
@@ -2823,6 +2824,7 @@ pigtail {} mm	косичка {} мм
 pilot	управление
 pink	розовый
 pressure	давление
+rated current of the busbar {}	номинальный ток сборной шины {}
 red	красный
 released	выпущена
 rerouted (frozen route no longer possible)	проложено заново (зафиксированная трасса больше невозможна)
@@ -3018,6 +3020,7 @@ yellow	жёлтый
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-трекер {}: цепочки дают {} А, больше {} А, которые он использует (мощность ограничивается)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-трекер {}: цепочки достигают тока короткого замыкания {} А, больше допустимых {} А
 {}, {} m apart	{}, на расстоянии {} m
+{}, {}, installation method {}, {} × {}	{}, {}, способ прокладки {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} лет меньше 3 лет
 {}: PV array {} covers a roof window	{}: фотоэлектрическое поле {} закрывает мансардное окно
 {}: PV array {} has {} modules, its device {} has {}	{}: фотоэлектрическое поле {} имеет {} модулей, его устройство {} — {}
@@ -3102,6 +3105,7 @@ yellow	жёлтый
 {}: none for this cross-section	{}: нет для этого сечения
 {}: not in the single-line diagram	{}: нет на однолинейной схеме
 {}: not placed in the panel layout	{}: не размещено в компоновке шкафа
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: не проверено, в данных изделия сборной шины {} за ним нет номинального тока или размера шин
 {}: only a single-line or overview symbol can be a further placement	{}: дополнительным размещением может быть только однолинейный или обзорный символ
 {}: only terminals on schematic pages have levels ({})	{}: ярусы есть только у клемм на страницах схемы ({})
 {}: open the project and save it before the folder is reorganised	{}: откройте проект и сохраните его перед реорганизацией папки
@@ -3202,6 +3206,8 @@ yellow	жёлтый
 {}: {} blocks the service space in front of {}	{}: {} загораживает зону обслуживания перед {}
 {}: {} cannot be made on {}	{}: {} невозможно выполнить на {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} выдерживает {} A, нагрузке {} нужно {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} выдерживает {} A, нагрузке {} на {} A нужно {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} выдерживает {} A, нагрузкам {} на {} A вместе нужно {} A ({})
 {}: {} changed after it was mounted	{}: {} изменён после монтажа
 {}: {} collides with {}	{}: {} сталкивается с {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} токоотводов, классу {} нужно {} вокруг здания

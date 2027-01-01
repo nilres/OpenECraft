@@ -457,6 +457,7 @@ Creation date	Létrehozás dátuma
 Cross reference display	Kereszthivatkozások megjelenítése
 Cross-section of the motor circuit	A motoráramkör keresztmetszete
 Cross-section {} carries {} A, less than the {} A of {}	A(z) {} keresztmetszet {} A-t visel el, kevesebbet, mint a(z) {} A ({})
+Cross-section {} carries {} A, less than the {} A of {} ({})	A(z) {} keresztmetszet {} A-t visel el, kevesebbet, mint a(z) {} A ({}) ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	A(z) {}. lapon lévő kereszteződés nem illik a vezetékeihez: mind a négy irányban vezeték kell, és nem lehet ott csatlakozási pont
 Cubic metre per hour	Köbméter óránként
 Cubic metre per second	Köbméter másodpercenként
@@ -2822,6 +2823,7 @@ pigtail {} mm	pigtail {} mm
 pilot	vezérlő
 pink	rózsaszín
 pressure	nyomás
+rated current of the busbar {}	a gyűjtősín névleges árama: {}
 red	piros
 released	kiadva
 rerouted (frozen route no longer possible)	újrafektetve (a rögzített nyomvonal már nem lehetséges)
@@ -3017,6 +3019,7 @@ yellow	sárga
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, {}. MPP-követő: a stringek {} A-t adnak, többet az általa hasznosított {} A-nél (a teljesítmény korlátozódik)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, {}. MPP-követő: a stringek zárlati árama {} A, több az általa elviselt {} A-nél
 {}, {} m apart	{}, {} m távolságra
+{}, {}, installation method {}, {} × {}	{}, {}, fektetési mód: {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: az MTTFd {} év, ami kevesebb 3 évnél
 {}: PV array {} covers a roof window	{}: a(z) {} PV-mező eltakar egy tetőablakot
 {}: PV array {} has {} modules, its device {} has {}	{}: a(z) {} PV-mezőnek {} modulja van, a(z) {} eszközének {}
@@ -3101,6 +3104,7 @@ yellow	sárga
 {}: none for this cross-section	{}: ehhez a keresztmetszethez nincs
 {}: not in the single-line diagram	{}: nincs az egyvonalas rajzon
 {}: not placed in the panel layout	{}: nincs elhelyezve a szekrényelrendezésben
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: nincs igazolva, a mögötte lévő gyűjtősín ({}) alkatrészadataiból hiányzik a névleges áram vagy a sínméret
 {}: only a single-line or overview symbol can be a further placement	{}: csak egyvonalas vagy áttekintő szimbólum lehet további elhelyezés
 {}: only terminals on schematic pages have levels ({})	{}: csak a kapcsolási rajz oldalain lévő sorkapcsoknak van szintje ({})
 {}: open the project and save it before the folder is reorganised	{}: nyissa meg és mentse a projektet a mappa átszervezése előtt
@@ -3201,6 +3205,8 @@ yellow	sárga
 {}: {} blocks the service space in front of {}	{}: {} elzárja a szervizterületet a(z) {} előtt
 {}: {} cannot be made on {}	{}: {} nem készíthető el ezen: {}
 {}: {} carries {} A, the load {} needs {} A	{}: a(z) {} {} A-t visel el, a(z) {} fogyasztónak {} A szükséges
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: a(z) {} {} A-t visel el, a(z) {} fogyasztónak ({} A) {} A szükséges ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: a(z) {} {} A-t visel el, a(z) {} fogyasztóknak (együtt {} A) {} A szükséges ({})
 {}: {} changed after it was mounted	{}: {} módosult a felszerelése után
 {}: {} collides with {}	{}: {} ütközik ezzel: {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} levezető, a(z) {} osztály {} levezetőt követel az épület körül

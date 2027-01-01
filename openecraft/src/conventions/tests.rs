@@ -768,12 +768,14 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("rescue", &["archive", "engine", "error_kind", "fsys", "model", "projects", "signoff", "storage", "store"]),
     ("numbers", &["issue", "model"]),
     ("share", &["archive", "model", "parts"]),
-    ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
+    // project_wizard: the rated bars of the panel layout, which the sizing of the wires leaves alone (#2779)
+    ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "shortcircuit", "sizing", "structure"]),
     ("design_spec", &["geom", "model", "ops", "parts", "potentials", "project_templates", "sample", "structure", "symbols", "transfer", "xlsx"]),
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "simulation", "structure", "uuid"]),
     ("verify", &["analysis", "issue", "macro_class", "model", "objectid", "options", "placements", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "issue", "model", "objectid"]),
-    ("sample", &["checks", "config", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "line", "macro_class", "macros", "model", "netlist", "ops", "options", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
+    // sample: the rated bars of the panel layout, which the sizing of the wires leaves alone (#2779)
+    ("sample", &["checks", "config", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "line", "macro_class", "macros", "model", "netlist", "ops", "options", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "shortcircuit", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]

@@ -459,6 +459,7 @@ Creation date	Aanmaakdatum
 Cross reference display	Weergave van kruisverwijzingen
 Cross-section of the motor circuit	Doorsnede van de motorstroomkring
 Cross-section {} carries {} A, less than the {} A of {}	Doorsnede {} voert {} A, minder dan de {} A van {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Doorsnede {} voert {} A, minder dan de {} A van {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	De kruising op pagina {} past niet bij zijn draden: hij heeft een draad in alle vier richtingen en geen aansluitpunt daar nodig
 Cubic metre per hour	Kubieke meter per uur
 Cubic metre per second	Kubieke meter per seconde
@@ -2831,6 +2832,7 @@ pigtail {} mm	pigtail {} mm
 pilot	stuur
 pink	roze
 pressure	druk
+rated current of the busbar {}	nominale stroom van de stroomrail {}
 red	rood
 released	vrijgegeven
 rerouted (frozen route no longer possible)	opnieuw gerouteerd (bevroren route niet meer mogelijk)
@@ -3029,6 +3031,7 @@ yellow	geel
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: de strings leveren {} A, meer dan de {} A die hij gebruikt (het vermogen wordt begrensd)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: de strings bereiken een kortsluitstroom van {} A, meer dan de {} A die hij verdraagt
 {}, {} m apart	{}, {} m uit elkaar
+{}, {}, installation method {}, {} × {}	{}, {}, installatiemethode {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} jaar is minder dan 3 jaar
 {}: PV array {} covers a roof window	{}: PV-veld {} bedekt een dakraam
 {}: PV array {} has {} modules, its device {} has {}	{}: PV-veld {} heeft {} modules, zijn apparaat {} heeft er {}
@@ -3113,6 +3116,7 @@ yellow	geel
 {}: none for this cross-section	{}: geen voor deze doorsnede
 {}: not in the single-line diagram	{}: niet in het eenlijnschema
 {}: not placed in the panel layout	{}: niet in de kastlay-out geplaatst
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niet aangetoond, in de artikelgegevens van de stroomrail {} erachter ontbreekt de nominale stroom of de railafmeting
 {}: only a single-line or overview symbol can be a further placement	{}: alleen een eenlijnig symbool of een overzichtssymbool kan een extra plaatsing zijn
 {}: only terminals on schematic pages have levels ({})	{}: alleen klemmen op schemapagina's hebben etages ({})
 {}: open the project and save it before the folder is reorganised	{}: open het project en sla het op voordat de map wordt gereorganiseerd
@@ -3213,6 +3217,8 @@ yellow	geel
 {}: {} blocks the service space in front of {}	{}: {} blokkeert de serviceruimte voor {}
 {}: {} cannot be made on {}	{}: {} kan niet op {} worden gemaakt
 {}: {} carries {} A, the load {} needs {} A	{}: {} voert {} A, de belasting {} heeft {} A nodig
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} voert {} A, de belasting {} van {} A heeft {} A nodig ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} voert {} A, de belastingen {} van samen {} A hebben {} A nodig ({})
 {}: {} changed after it was mounted	{}: {} is gewijzigd nadat het is gemonteerd
 {}: {} collides with {}	{}: {} botst met {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} afleidingen, klasse {} heeft er {} nodig rond het gebouw

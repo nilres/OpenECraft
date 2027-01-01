@@ -458,6 +458,7 @@ Creation date	Data creării
 Cross reference display	Afișarea referințelor încrucișate
 Cross-section of the motor circuit	Secțiunea circuitului motorului
 Cross-section {} carries {} A, less than the {} A of {}	Secțiunea {} suportă {} A, mai puțin decât cei {} A ai lui {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Secțiunea {} suportă {} A, mai puțin decât cei {} A ai lui {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Încrucișarea de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în toate cele patru direcții și niciun punct de conexiune acolo
 Cubic metre per hour	Metru cub pe oră
 Cubic metre per second	Metru cub pe secundă
@@ -2824,6 +2825,7 @@ pigtail {} mm	pigtail {} mm
 pilot	pilotare
 pink	roz
 pressure	presiune
+rated current of the busbar {}	curentul nominal al barei colectoare {}
 red	roșu
 released	aprobat
 rerouted (frozen route no longer possible)	repozat (traseul fixat nu mai este posibil)
@@ -3019,6 +3021,7 @@ yellow	galben
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, urmăritor MPP {}: șirurile furnizează {} A, mai mult decât cei {} A pe care îi folosește (puterea este limitată)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, urmăritor MPP {}: șirurile ating un curent de scurtcircuit de {} A, mai mult decât cei {} A pe care îi suportă
 {}, {} m apart	{}, la {} m distanță
+{}, {}, installation method {}, {} × {}	{}, {}, mod de pozare {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd de {} ani este sub 3 ani
 {}: PV array {} covers a roof window	{}: câmpul fotovoltaic {} acoperă o fereastră de acoperiș
 {}: PV array {} has {} modules, its device {} has {}	{}: câmpul fotovoltaic {} are {} module, dispozitivul său {} are {}
@@ -3103,6 +3106,7 @@ yellow	galben
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară
 {}: not placed in the panel layout	{}: nu este plasat în amplasarea în tablou
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: neverificat, în datele piesei barei colectoare {} din aval lipsește curentul nominal sau dimensiunea barelor
 {}: only a single-line or overview symbol can be a further placement	{}: doar un simbol monofilar sau de prezentare generală poate fi o plasare suplimentară
 {}: only terminals on schematic pages have levels ({})	{}: doar bornele de pe paginile de schemă au niveluri ({})
 {}: open the project and save it before the folder is reorganised	{}: deschideți proiectul și salvați-l înainte de reorganizarea dosarului
@@ -3203,6 +3207,8 @@ yellow	galben
 {}: {} blocks the service space in front of {}	{}: {} blochează spațiul de service din fața {}
 {}: {} cannot be made on {}	{}: {} nu poate fi realizat pe {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} suportă {} A, consumatorul {} necesită {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} suportă {} A, consumatorul {} de {} A necesită {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} suportă {} A, consumatorii {} de {} A în total necesită {} A ({})
 {}: {} changed after it was mounted	{}: {} a fost modificat după montare
 {}: {} collides with {}	{}: {} intră în coliziune cu {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} conductoare de coborâre, clasa {} cere {} în jurul clădirii

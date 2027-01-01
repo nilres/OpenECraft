@@ -710,7 +710,7 @@ Ctrl + click on the text opens it as well	텍스트를 Ctrl + 클릭해도 열�
 Ctrl+A	Ctrl+A
 Current at maximum power	최대 전력 시 전류
 Current passes through	전류 통과
-Current-carrying capacity: {} × IEC 60204-1, table 6	허용 전류: {} × IEC 60204-1, 표 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	허용 전류: {} × IEC 60204-1, 표 6; 120 mm² 초과는 IEC 60364-5-52, 표 B.52.4 및 B.52.5
 Current: {} A	전류: {} A
 Customer rule sets	고객 규칙 세트
 Customer, plant or standard	고객, 공장 또는 표준

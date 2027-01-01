@@ -1135,7 +1135,7 @@ Ctrl+click: this one follows too · Backspace: back · Enter or Esc: finish	Ctrl
 Current at maximum power	Virta maksimiteholla
 Current page only	Vain nykyinen sivu
 Current passes through	Virta kulkee läpi
-Current-carrying capacity: {} × IEC 60204-1, table 6	Virrankestoisuus: {} × IEC 60204-1, taulukko 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Virrankestoisuus: {} × IEC 60204-1, taulukko 6; yli 120 mm²: IEC 60364-5-52, taulukot B.52.4 ja B.52.5
 Current-carrying capacity: {}. The values were read by software and not checked by a person against the standard.	Kuormitettavuus: {}. Arvot on luettu ohjelmallisesti eikä ihminen ole tarkistanut niitä standardia vasten.
 Current-carrying conductors together	Virtaa johtavat johtimet yhdessä
 Current: {} A	Virta: {} A

@@ -4259,6 +4259,7 @@ pink	vaaleanpunainen
 potential {}	potentiaali {}
 power and voltage of the part	osan teho ja jännite
 pressure	paine
+rated current of the busbar {}	kokoojakiskon {} mitoitusvirta
 rated current set for the device	laitteelle asetettu nimellisvirta
 red	punainen
 released	vapautettu
@@ -4696,6 +4697,7 @@ yellow	keltainen
 {}, {} m apart	{}, {} m välein
 {}, {} meter places	{}, {} mittaripaikkaa
 {}, {} × {}	{}, {} × {}
+{}, {}, installation method {}, {} × {}	{}, {}, asennustapa {}, {} × {}
 {}, {}: {} at {} °C, ambient {} °C × {}, {} conductors × {}	{}, {}: {} lämpötilassa {} °C, ympäristö {} °C × {}, {} johdinta × {}
 {}. A person makes this copy in the editor (File › Rescue copy)	{}. Henkilö tekee tämän kopion editorissa (Tiedosto › Pelastuskopio)
 {}. A save was stopped; its content is kept in {}: rename the copy to open it	{}. Tallennus keskeytyi; sen sisältö on tallessa tiedostossa {}: nimeä kopio uudelleen avataksesi sen
@@ -4892,6 +4894,7 @@ yellow	keltainen
 {}: not verified, the drawing does not tell whether it is ahead of the windings of {} or in them: its overload protection	{}: ei todennettu, piirustus ei kerro, onko se laitteen {} käämitysten edessä vai niissä: sen ylikuormitussuoja
 {}: not verified, the drawing does not tell which connections it has	{}: ei todennettu, piirustus ei kerro, mitkä yhteydet sillä on
 {}: not verified, the motor behind {} is not followed: its overload protection	{}: ei todennettu, kohteen {} takana olevaa moottoria ei seurata: sen ylikuormitussuoja
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: ei todennettu, takana olevan kokoojakiskon {} osatiedoista puuttuu mitoitusvirta tai kiskon koko
 {}: not verified, the primary and secondary protection of transformers is not checked yet (NFPA 70, 450.5)	{}: ei todennettu, muuntajien ensiö- ja toisiosuojausta ei vielä tarkisteta (NFPA 70, 450.5)
 {}: not verified, the rules for the DC motor {} are not checked	{}: ei todennettu, tasavirtamoottorin {} sääntöjä ei tarkisteta
 {}: not verified, the voltage of its circuit is not known and its part does not state one alone: calculated for {} V	{}: ei todennettu, virtapiirin jännitettä ei tunneta eikä osa ilmoita vain yhtä arvoa: laskettu jännitteelle {} V

@@ -465,6 +465,7 @@ Creation date	Data utworzenia
 Cross reference display	Wyświetlanie odsyłaczy
 Cross-section of the motor circuit	Przekrój obwodu silnika
 Cross-section {} carries {} A, less than the {} A of {}	Przekrój {} przenosi {} A, mniej niż {} A z {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Przekrój {} przenosi {} A, mniej niż {} A z {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Skrzyżowanie na stronie {} nie pasuje do swoich przewodów: potrzebuje przewodu we wszystkich czterech kierunkach i braku punktu przyłączenia w tym miejscu
 Cubic metre per hour	Metr sześcienny na godzinę
 Cubic metre per second	Metr sześcienny na sekundę
@@ -2843,6 +2844,7 @@ pigtail {} mm	pigtail {} mm
 pilot	sterowanie
 pink	różowy
 pressure	ciśnienie
+rated current of the busbar {}	prąd znamionowy szyny zbiorczej {}
 red	czerwony
 released	wydana
 rerouted (frozen route no longer possible)	poprowadzony ponownie (zamrożona trasa nie jest już możliwa)
@@ -3040,6 +3042,7 @@ yellow	żółty
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, tracker MPP {}: łańcuchy dają {} A, więcej niż {} A, które wykorzystuje (moc jest ograniczona)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, tracker MPP {}: łańcuchy osiągają prąd zwarcia {} A, więcej niż {} A, które przyjmuje
 {}, {} m apart	{}, w odstępie {} m
+{}, {}, installation method {}, {} × {}	{}, {}, sposób ułożenia {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} lat jest poniżej 3 lat
 {}: PV array {} covers a roof window	{}: instalacja PV {} zakrywa okno dachowe
 {}: PV array {} has {} modules, its device {} has {}	{}: instalacja PV {} ma {} modułów, jej urządzenie {} ma {}
@@ -3130,6 +3133,7 @@ yellow	żółty
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym
 {}: not placed in the panel layout	{}: nie umieszczono w zabudowie szafy
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niezweryfikowane, w danych części szyny zbiorczej {} za nim brakuje prądu znamionowego lub wymiaru szyn
 {}: only a single-line or overview symbol can be a further placement	{}: dodatkowym umieszczeniem może być tylko symbol jednokreskowy lub przeglądowy
 {}: only terminals on schematic pages have levels ({})	{}: piętra mają tylko zaciski na stronach schematu ({})
 {}: open the project and save it before the folder is reorganised	{}: otwórz projekt i zapisz go przed reorganizacją folderu
@@ -3232,6 +3236,8 @@ yellow	żółty
 {}: {} blocks the service space in front of {}	{}: {} blokuje przestrzeń serwisową przed {}
 {}: {} cannot be made on {}	{}: nie można wykonać {} na {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} przenosi {} A, odbiornik {} wymaga {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} przenosi {} A, odbiornik {} o prądzie {} A wymaga {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} przenosi {} A, odbiorniki {} o łącznym prądzie {} A wymagają {} A ({})
 {}: {} changed after it was mounted	{}: {} zmieniono po zamontowaniu
 {}: {} collides with {}	{}: {} koliduje z {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} przewodów odprowadzających, klasa {} wymaga {} wokół budynku

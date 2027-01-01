@@ -1155,7 +1155,7 @@ Ctrl+click: this one follows too · Backspace: back · Enter or Esc: finish	Strg
 Current at maximum power	Strom bei maximaler Leistung	Courant à puissance maximale	Corriente a potencia máxima
 Current page only	Nur aktuelle Seite	Page actuelle seulement	Solo la página actual
 Current passes through	Strom fließt durch	Courant traversant	Corriente pasante
-Current-carrying capacity: {} × IEC 60204-1, table 6	Strombelastbarkeit: {} × IEC 60204-1, Tabelle 6	Courant admissible : {} × IEC 60204-1, tableau 6	Intensidad admisible: {} × IEC 60204-1, tabla 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Strombelastbarkeit: {} × IEC 60204-1, Tabelle 6; über 120 mm² IEC 60364-5-52, Tabellen B.52.4 und B.52.5	Courant admissible : {} × IEC 60204-1, tableau 6 ; au-dessus de 120 mm² IEC 60364-5-52, tableaux B.52.4 et B.52.5	Intensidad admisible: {} × IEC 60204-1, tabla 6; por encima de 120 mm² IEC 60364-5-52, tablas B.52.4 y B.52.5
 Current-carrying capacity: {}. The values were read by software and not checked by a person against the standard.	Strombelastbarkeit: {}. Die Werte wurden von Software gelesen und von keinem Menschen mit der Norm verglichen.	Courant admissible : {}. Les valeurs ont été lues par un logiciel et aucune personne ne les a comparées à la norme.	Intensidad admisible: {}. Los valores fueron leídos por software y ninguna persona los ha comparado con la norma.
 Current-carrying conductors together	Stromführende Leiter zusammen	Conducteurs actifs groupés	Conductores activos agrupados
 Current: {} A	Strom: {} A	Courant : {} A	Corriente: {} A

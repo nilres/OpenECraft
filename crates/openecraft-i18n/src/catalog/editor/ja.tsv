@@ -712,7 +712,7 @@ Ctrl + click on the text opens it as well	テキストを Ctrl + クリックし
 Ctrl+A	Ctrl+A
 Current at maximum power	最大出力時の電流
 Current passes through	電流の通過
-Current-carrying capacity: {} × IEC 60204-1, table 6	許容電流: {} × IEC 60204-1、表 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	許容電流: {} × IEC 60204-1、表 6。120 mm² 超は IEC 60364-5-52、表 B.52.4 および B.52.5
 Current: {} A	電流: {} A
 Customer rule sets	顧客ルールセット
 Customer, plant or standard	顧客、工場、または規格

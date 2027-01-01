@@ -730,7 +730,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Струм за максимальної потужності
 Current page only	Лише поточна сторінка
 Current passes through	Струм проходить через
-Current-carrying capacity: {} × IEC 60204-1, table 6	Допустимий струм: {} × IEC 60204-1, таблиця 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Допустимий струм: {} × IEC 60204-1, таблиця 6; понад 120 mm² IEC 60364-5-52, таблиці B.52.4 і B.52.5
 Current: {} A	Струм: {} A
 Customer rule sets	Набори правил замовників
 Customer, plant or standard	Замовник, підприємство або стандарт
