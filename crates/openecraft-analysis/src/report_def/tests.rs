@@ -2578,3 +2578,26 @@ fn a_connection_gives_the_description_of_its_definition_point() {
     let def = ReportDef { columns: vec![col("Remark", "description", 1.0)], ..connection_list() };
     assert_eq!(run(&prj, &an, &def).unwrap().rows[i], ["Twist with W2"]);
 }
+
+/// F06.6, F06.13: a format reads how the two ends of a connection are made and its place in its net.
+#[test]
+fn a_connection_gives_its_wire_ends_and_its_place_in_the_net() {
+    let mut prj = demo_project();
+    (prj.layout.ferrules, prj.layout.twin_ferrules) = (true, false);
+    let an = Analysis::build(&prj);
+    let (i, c) = an.connections.iter().enumerate().find(|(_, c)| c.joint.is_empty() && c.cable.is_empty() && openecraft_core::production::cross_section_mm2(&c.cross_section) == Some(2.5)).unwrap();
+    let [from, to] = [c.a, c.b].map(|p| pin_designation(&prj, p));
+    prj.layout.terminations.push(openecraft_core::production::WireTermination { at: from.as_str().into(), to: to.as_str().into(), kind: openecraft_core::production::Termination::Ring, sleeve: 0.0, cut: 0.0 });
+    let an = Analysis::build(&prj);
+    let strip = an.ends.end(&prj, &from, &to, "2.5 mm²").unwrap().strip;
+    let strip = format!("{strip} mm");
+    let columns = ["from_termination", "from_termination_code", "to_termination_code", "from_strip", "net", "net_index", "from_end_part"];
+    let def = ReportDef { columns: columns.map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    assert_eq!(rows[i][..5], ["Ring terminal", "ring", "ferrule", strip.as_str(), an.connections[i].net.as_str()]);
+    let before = an.connections[..=i].iter().filter(|c| c.net == an.connections[i].net).count();
+    assert_eq!(rows[i][5], before.to_string());
+    assert!(!rows[i][6].is_empty());
+    // Read through the queries too, whose view of the project has the layout.
+    assert_eq!(run_alone(&prj, &def).unwrap().rows, run(&prj, &an, &def).unwrap().rows);
+}
