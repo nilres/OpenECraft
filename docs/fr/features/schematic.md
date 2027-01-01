@@ -797,6 +797,10 @@ casse et de mots entiers, saute aux résultats et remplace du texte dans les tex
 libres, les textes de fonction et les descriptions (les pages validées restent telles
 quelles). Commandes : `find`, `replace_text`.
 
+*Aller à* (*Accueil › Rechercher*, aussi d'un clic droit sur un appareil) liste tous les endroits
+de l'appareil sélectionné : ses fonctions sur les pages et ses éléments dans l'implantation
+d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`.
+
 ## Navigateurs
 
 Pages (au choix regroupées par structure avec les descriptions de la
