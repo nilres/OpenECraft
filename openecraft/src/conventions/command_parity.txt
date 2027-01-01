@@ -20,7 +20,7 @@ add_harness	command	create_harness
 add_installation_page	command	add_installation_plan_pages
 add_layer	gap	layers: only made on the way by commands that name a new one	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 add_markup	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
-add_new_page_column	command	set_report_form set_report_scheme
+add_new_page_column	gap	set_report_scheme changes named schemes, not the standard form of a report	crates/openecraft-panes/src/app/forms_ui.rs
 add_page_in_section	command	add_page
 add_placed_property	command	place_property
 add_placeholder	gap	set_title_block for title blocks; the drawn standard form of a report has no command	crates/openecraft-panes/src/app/form_layout_ui.rs crates/openecraft-panes/src/app/forms_ui.rs
@@ -149,7 +149,7 @@ remove_integration_profile	command	set_integration_profile
 remove_level	command	set_level
 remove_macro_box	gap	macro boxes	crates/openecraft-panes/src/app/engineering/steps.rs
 remove_message_level	command	set_message_level
-remove_new_page_column	command	set_report_form set_report_scheme
+remove_new_page_column	gap	set_report_scheme changes named schemes, not the standard form of a report	crates/openecraft-panes/src/app/forms_ui.rs
 remove_panel_macro	gap	macros of the panel layout	openecraft/src/app/commands_ui.rs
 remove_plot_boundary	command	set_plot
 remove_project_logo	command	set_project_info

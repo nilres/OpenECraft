@@ -161,8 +161,7 @@ goes; only its description is written again each time.
 
 **New page when a value changes**: every column chosen under *New page* starts a new page of the report wherever its value
 differs from that of the row above. Sort the rows by the column, so that each value has its
-pages in one place. In `set_report_scheme` and `set_report_form`:
-`new_page`.
+pages in one place. In `set_report_scheme`: `new_page`.
 
 Title blocks are lists of lines, rectangles, texts with placeholders
 (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`, `{rev.date}`,
