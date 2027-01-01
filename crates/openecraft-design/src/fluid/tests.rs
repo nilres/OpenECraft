@@ -342,7 +342,8 @@ fn a_tube_has_to_fit_a_push_in_port() {
     let mut prj = sized_pneumatics();
     prj.devices.get_mut("-MM1").unwrap().parts[0].number = "T.PUSH".into();
     let wrong = size_messages(&mut prj, "T.G14-8", "");
-    assert!(wrong.len() == 1 && wrong[0].contains("size 8 mm does not fit port -MM1:1 (10 mm)"), "{wrong:?}");
+    // Both tubes of the cylinder.
+    assert!(wrong.len() == 2 && (1..=2).all(|pin| wrong.iter().any(|m| m.contains(&format!("size 8 mm does not fit port -MM1:{pin} (10 mm)")))), "{wrong:?}");
     prj.fluid.size = "10".into();
     let wrong = size_messages(&mut prj, "T.G14-8", "");
     assert!(wrong.len() == 1 && wrong[0].contains("T.G14-8 (8 mm) does not fit its size 10"), "{wrong:?}");
