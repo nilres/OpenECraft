@@ -418,7 +418,7 @@ fn of_two_members_with_the_same_text_the_menu_removes_the_one_clicked() {
 fn a_row_of_the_navigator_is_selected_on_the_page_and_in_the_layout() {
     use openecraft_panes::app::harnesses_pane::{harness_items, HarnessKind};
     let (mut app, _ctx) = crate::app::tests::demo_app();
-    app.session.analysis_now(&plugins());
+    app.session.wait_opened(&app.plugins);
     let items = harness_items(&app.session.prj, &app.session.index, &app.session.analysis);
     let wire = items.iter().find(|h| h.kind == HarnessKind::Wire && !h.places.is_empty()).expect("a wire");
     app.harnesses_asked(HarnessesOut { select: Some(wire.places.clone()), edit: None });
