@@ -210,6 +210,10 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6) and have sections
+/// ([`options::ModelOption::sections`]), left out when it is of none and has none, which 0.1.8 would drop on a save.
+/// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
+/// macro ([`macro_box::MacroBox::data`], roadmap F12.4), left out where there are none, which 0.1.8 would drop on a save.
 /// The parts can have position numbers of the bill of materials ([`Project::bill_numbers`], roadmap F13.13), left out
 /// where none are given, which 0.1.8 would drop on a save.
 /// A project can have workflow bundles and the comparison and import scheme it uses ([`workflow_bundle::SchemeBundles`],
