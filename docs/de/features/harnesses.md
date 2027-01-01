@@ -25,6 +25,10 @@ Schrumpfschlauch auf (Teilen von) Segmenten, Clips, Kabelbinder, Tüllen und Hal
 Positionen; die Prüfung meldet unterbrochene Topologien und zu kleine Biegeradien;
 Export des Bündels in 3D (glTF, JT, SolidCraft).
 
+In einem Kabelbaum, der in einem Schrank liegt, läuft ein Kabel als Ganzes im Bündel: es
+zählt mit seinem Außendurchmesser, seine Adern haben eine Länge, und die Exporte nennen
+seinen Schirm.
+
 ## KBL
 
 VDA 4964, Schema KBL 2.4 SR-1, in den Tests gegen das Schema geprüft: ein Container je

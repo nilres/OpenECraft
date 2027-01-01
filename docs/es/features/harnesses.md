@@ -25,6 +25,10 @@ segmentos, clips, bridas, pasacables y soportes en posiciones concretas; la comp
 notifica las topologías rotas y los radios de curvatura demasiado pequeños; exportación
 del haz en 3D (glTF, JT, SolidCraft).
 
+En un mazo colocado en un armario, un cable va en el mazo como un todo: cuenta con su
+diámetro exterior, sus conductores tienen una sola longitud y las exportaciones indican su
+pantalla.
+
 ## KBL
 
 VDA 4964, esquema KBL 2.4 SR-1, comprobado frente al esquema en las pruebas: un

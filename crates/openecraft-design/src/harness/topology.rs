@@ -807,11 +807,11 @@ pub fn problems_in(prj: &Project, h: &Harness, ws: &[HarnessWire], t: &Topology)
                 v.extend(h.nodes.iter().filter(|n| n.item != 0 && space::item(&prj.layout, n.item).is_none()).map(|n| Problem::ItemGone(n.name.clone())));
                 let out = |d: &&&String| crate::panel::locate(prj, d).is_some_and(|(ei, _)| !space::reaches(&prj.layout, own, ei));
                 v.extend(devices.iter().filter(out).map(|d| Problem::OutOfReach(d.to_string())));
-                let cables: BTreeSet<&String> = ws.iter().map(|w| &w.cable).filter(|c| !c.is_empty()).collect();
+                let cables: BTreeSet<&String> = ws.iter().filter(|w| !w.bundled).map(|w| &w.cable).filter(|c| !c.is_empty()).collect();
                 v.extend(cables.into_iter().map(|c| Problem::CableApart(c.clone())));
                 let by_hand = |w: &&HarnessWire| {
                     let (a, b) = (super::joined(&w.from), super::joined(&w.to));
-                    let key = format!("{a}|{b}");
+                    let key = if w.cable.is_empty() { format!("{a}|{b}") } else { w.cable.clone() };
                     prj.layout.control(&key).is_some_and(|c| c.leads()) || prj.layout.frozen.iter().any(|f| f.key == *key)
                 };
                 v.extend(ws.iter().filter(|w| w.bundled).filter(by_hand).map(|w| Problem::ByHand(super::joined(&w.from), super::joined(&w.to))));

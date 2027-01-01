@@ -9,7 +9,7 @@ use crate::model::Project;
 use crate::panel::network::class_of_net;
 use crate::panel::route_rules::{names, object_name, some, Step};
 use openecraft_i18n::tr_fmt;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 /// The steps of the rules for one wire of a harness.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -68,7 +68,22 @@ pub fn steps(prj: &Project, h: &Harness, wires: &[HarnessWire]) -> Vec<WireSteps
         }
         out
     };
-    wires.iter().map(of).collect()
+    let mut steps: Vec<WireSteps> = wires.iter().map(of).collect();
+    // The cores of a cable keep together: the steps of its first core hold for all.
+    let mut first: HashMap<&str, usize> = HashMap::new();
+    for (i, w) in wires.iter().enumerate().filter(|(_, w)| !w.cable.is_empty()) {
+        let f = *first.entry(&w.cable).or_insert(i);
+        if f != i {
+            let same = if wires[f].from.0 == w.to.0 { turned(&steps[f]) } else { steps[f].clone() };
+            steps[i] = same;
+        }
+    }
+    steps
+}
+
+/// The steps for a wire that runs the other way round.
+fn turned(s: &WireSteps) -> WireSteps {
+    WireSteps { steps: s.steps.iter().rev().cloned().collect(), either_way: s.either_way }
 }
 
 /// The wires that run in a harness with a stored topology, by their ends, with the tag of the harness.

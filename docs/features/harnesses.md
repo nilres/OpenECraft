@@ -23,6 +23,9 @@ tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, gromme
 brackets at locations; the check reports broken topologies and too small bend radii;
 export of the bundle in 3D (glTF, JT, SolidCraft).
 
+In a harness laid out in an enclosure a cable runs in the bundle as a whole: it counts
+with its own outer diameter, its cores have one length, and the exports name its shield.
+
 ## KBL
 
 VDA 4964, schema KBL 2.4 SR-1, checked against the schema in the tests: one container

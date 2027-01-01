@@ -9,7 +9,9 @@ use crate::analysis::Analysis;
 use crate::export3d::{EnclosureScene, Solid};
 use crate::harness::topology::{self, Topology};
 use crate::harness::{self, Harness, HarnessWire, Wired};
-use crate::model::{natural_cmp, Project};
+use crate::model::line::{Shield, ShieldExtent};
+use crate::model::routing3d::ShieldEnds;
+use crate::model::{natural_cmp, Cable, Project};
 use openecraft_parts::vec3::{add, box_triangles, cross, dist, norm, sub, Tri, V3};
 use serde_json::{json, Value};
 
@@ -55,6 +57,25 @@ fn length_source(w: &HarnessWire, t: &Topology, i: usize) -> &'static str {
 pub fn cut_length(prj: &Project, length: f32) -> f32 {
     let step = prj.layout.routing.cut_wire;
     if step > 0.0 && length > 0.0 { (length / step).ceil() * step } else { length }
+}
+
+/// The designations of the cores a shield of the cable covers; none for one that is not part of it.
+pub(crate) fn shielded_cores(c: &Cable, s: &Shield) -> Vec<String> {
+    match s.extent {
+        ShieldExtent::All => c.core_list(),
+        ShieldExtent::Group => c.core_rows.iter().filter(|r| s.cores.contains(&r.id)).map(|r| r.name.clone()).collect(),
+        ShieldExtent::External | ShieldExtent::None => Vec::new(),
+    }
+}
+
+/// The ends a shield is connected at, by the ends of its cable.
+fn ends_key(ends: ShieldEnds) -> &'static str {
+    match ends {
+        ShieldEnds::Both => "both",
+        ShieldEnds::First => "first",
+        ShieldEnds::Second => "second",
+        ShieldEnds::None => "none",
+    }
 }
 
 /// The data of one harness.
@@ -115,6 +136,27 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
             })
         })
         .collect();
+    let mut tags: Vec<&str> = ws.iter().map(|w| w.cable.as_str()).filter(|c| !c.is_empty()).collect();
+    tags.sort_by(|a, b| natural_cmp(a, b));
+    tags.dedup();
+    let cables: Vec<Value> = tags
+        .iter()
+        .filter_map(|tag| prj.cable(tag))
+        .map(|c| {
+            let first = ws.iter().position(|w| w.cable == c.tag);
+            let segments: Vec<&str> = first.iter().flat_map(|i| t.routes[*i].iter().flatten()).map(|&s| t.segments[s].name.as_str()).collect();
+            json!({
+                "tag": c.tag,
+                "type": c.cable_type,
+                "part": c.part,
+                "outer_diameter_mm": r1(crate::routing3d::cable_diameter(c)),
+                "length_mm": r1(first.map_or(0.0, |i| ws[i].length)),
+                "cores": c.core_list(),
+                "shields": c.shields.iter().map(|s| json!({ "name": s.name, "extent": s.extent.key(), "cores": shielded_cores(c, s), "ends": ends_key(s.ends) })).collect::<Vec<_>>(),
+                "segments": segments,
+            })
+        })
+        .collect();
     let nodes: Vec<Value> = t.nodes.iter().map(|n| json!({ "id": n.name, "position": point(n.pos), "connectors": n.connectors, "bend_radius_mm": r1(n.bend_radius) })).collect();
     let segments: Vec<Value> = t
         .segments
@@ -141,6 +183,7 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
         "bundle_diameter_mm": r1(if ws.is_empty() { 0.0 } else { harness::bundle_diameter(&ws) }),
         "connectors": connectors,
         "wires": wires,
+        "cables": cables,
         "topology": { "source": t.source.key(), "length_mm": r1(t.length()), "nodes": nodes, "segments": segments },
         "protections": protections,
         "fixings": fixings,

@@ -25,6 +25,10 @@ gaines et gaines thermorétractables sur (des parties de) segments, clips, colli
 passe-fils et supports à des emplacements ; le contrôle signale les topologies
 rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT, SolidCraft).
 
+Dans un faisceau placé dans une armoire, un câble passe dans le faisceau comme un tout : il
+compte avec son diamètre extérieur, ses conducteurs ont une seule longueur et les exports
+indiquent son blindage.
+
 ## KBL
 
 VDA 4964, schéma KBL 2.4 SR-1, vérifié par rapport au schéma dans les tests : un

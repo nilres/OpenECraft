@@ -2510,7 +2510,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin, false);
         let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin, true);
         let link = sa.tag == sb.tag && ia.id == ib.id;
-        let bundled = bundles.get(&c.key).filter(|_| c.cable.is_empty() && !link).cloned();
+        let bundled = bundles.get(&c.key).filter(|_| !link).cloned();
         let e = &prj.layout.enclosures[ea];
         let carried = Carried::laid(prj, &c.cable, &c.net);
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
@@ -2655,7 +2655,7 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
             loads.add(r, *area);
         }
     }
-    for (w, area) in routed.iter().zip(&areas) {
+    for (w, area) in routed.iter().zip(&areas).filter(|(w, _)| w.cable.is_empty()) {
         loads.add_runs(w.bundled.iter().flat_map(|b| &b.runs).map(|(_, r)| r), *area);
     }
     order.retain(|&i| routed[i].bundled.is_none() && !routed[i].on_door() && routed[i].legs.is_empty() && (!routed[i].link || routed[i].route.via_ducts));
