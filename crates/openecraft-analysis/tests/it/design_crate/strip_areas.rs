@@ -121,7 +121,7 @@ fn a_strip_with_nothing_but_the_part_of_an_area_is_billed() {
     set_part(&mut prj, "-X1", ids[1], "GEN.TB-DISC-4").unwrap();
     prj.devices.get_mut("-X1").unwrap().parts.clear();
     let bill = |prj: &Project| {
-        let idx = openecraft_core::index::Index::build(prj, &openecraft_core::netlist::Netlist::build(prj, true));
+        let idx = openecraft_core::index::Index::build(prj);
         openecraft_core::bill::bill_of_parts(prj, &idx, openecraft_core::bill::Scope::Project).into_iter().filter(|r| r.tag == "-X1" && r.part == "GEN.TB-DISC-4").map(|r| r.quantity).sum::<f32>()
     };
     assert_eq!(bill(&prj), 1.0);
