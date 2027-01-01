@@ -1170,7 +1170,7 @@ Product (-) the region gives; empty = inherited	区域给出的产品 (-)；空 
 Product filter (-)	产品筛选 (-)
 Production status	生产状态
 Profile name, e.g. SAP	配置文件名称，例如 SAP
-Program format: iso, heidenhain, punch or csv	程序格式：iso, heidenhain, punch 或 csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	程序格式：iso, heidenhain, punch, csv 或 template（按机器的模板）
 Programs	程序
 Progress (%)	进度 (%)
 Project checks	项目检查
@@ -1567,6 +1567,7 @@ The plugin program failed: {}	插件程序失败：{}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	其中心线的点在房间平面图中的位置（x、z，单位 mm），从起点到出口；不给出：从房间中央到其门
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	程序格式的模板：先是设置，然后是包含行的段，例如 [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] 和 [footer]，占位符写在大括号中；留空：以 ISO 格式开始
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	要发送到的项目文件夹（或其清单）或库文件夹；默认：项目的主库 (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	项目没有检查方案 {}，也无法作为文件读取：{}
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码

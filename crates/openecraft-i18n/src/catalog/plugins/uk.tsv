@@ -1187,7 +1187,7 @@ Product (-) the region gives; empty = inherited	Виріб (-), який зад�
 Product filter (-)	Фільтр виробу (-)
 Production status	Стан виробництва
 Profile name, e.g. SAP	Назва профілю, напр. SAP
-Program format: iso, heidenhain, punch or csv	Формат програми: iso, heidenhain, punch або csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Формат програми: iso, heidenhain, punch, csv або template (як указує шаблон верстата)
 Programs	Програми
 Progress (%)	Хід виконання (%)
 Project checks	Перевірки проєкту
@@ -1590,6 +1590,7 @@ The point is the active one of its safety channel pair	Точка є актив�
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки його осьової лінії на плані приміщення (x, z у mm), від початку до виходу; без: від середини приміщення до його дверей
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The program as Structured Text	Програма у вигляді структурованого тексту
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Шаблон формату програми: налаштування, потім розділи з рядками, як-от [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] і [footer], з підстановками у фігурних дужках; порожньо: формат ISO для початку
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проєкту (або її маніфест) чи папка бібліотеки, до якої надіслати; типово: основна бібліотека проєкту (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	У проєкті немає схеми перевірки {}, і її не можна прочитати як файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
