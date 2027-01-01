@@ -1162,6 +1162,8 @@ La característica `individual_panel_terminals` añade `PanelItem.terminal`: una
 
 La característica `explicit_panel_geometry` conserva `PanelItem.single_part`: la huella representa solo su propio artículo de catálogo incluso sin designación de borne. Las dimensiones de catálogo que faltan pueden generar puntos de conexión no exactos usando la huella de la instancia, sin reescribir el catálogo. Varias vistas físicas se resuelven por el artículo seleccionado solo cuando es único. `Enclosure.no_implicit_plate` suprime la placa por defecto, mientras que `mounting_origin: [x,y,z]` da una referencia explícita de la cara de montaje en coordenadas de la envolvente. Los montajes abiertos toman por defecto la referencia cero y toda la extensión del lienzo; sus espacios de tendido no tienen paredes de armario. Los comandos de añadir y fijar envolventes exponen `implicit_plate`, `mounting_origin` (objeto con x/y/z; vacío lo restablece), `mounting_size` (objeto con width/height para una placa que no está centrada; vacío lo restablece) y `door_hinge` (`left` o `right`, el borde en el que está abisagrada la puerta vista desde el frente), y los comandos de colocación y edición de dispositivos exponen `single_part`. Las placas explícitas aportan su propio artículo a la lista de materiales.
 
+`similar_enclosures` enumera los diez armarios del proyecto más parecidos a un armario `enclosure`, cada uno con su `id`, su `percent`, los `pairs` de elementos que se corresponden y el número de sus `items`. `take_over_enclosure` da a un armario los planos de montaje, el área de la placa y los ajustes de elementos de una plantilla `template` (el nombre o el `id` de un armario) que le faltan. La respuesta da los `planes` nuevos, si se fijó la `plate`, los `items_changed` y en `open` lo que queda por hacer a mano, cada cosa con un motivo `reason` y los ID de sus `items`.
+
 La característica `mounting_planes` conserva `Enclosure.planes`, los planos de montaje de un armario (`id`, `name`, `kind` `plate`, `partition` o `swing_frame`, la cara `base` a la que son paralelos, `x`, `y`, `w`, `h`, `distance`, `thickness`, `part`, `standoff` (vacío: el separador del catálogo con la longitud de `distance`), `hinge`), y el valor de cara `{"Plane":[id, side]}` de los elementos del lado 0 o 1 de un plano así; sus coordenadas se miden sobre la chapa tal como se ve ese lado. Use `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` y `list_mounting_planes`, y las claves de cara `plane1a`, `plane1b`, … allí donde un comando admite una `face`; `mount_in_rack` admite `side` `rear` para los perfiles traseros de un rack de 19 pulgadas. Un host sin esta característica no puede leer un proyecto que use planos de montaje.
 
 La característica `internal_separation` añade el tipo de plano `barrier` (una cubierta de material aislante que divide el armario como una `partition`) y `Enclosure.separation`, la forma de separación interna de un armario según IEC 61439-2 (`Form1`, `Form2a`, `Form2b`, `Form3a`, `Form3b`, `Form4a`, `Form4b`; ausente: no declarada). Use `set_enclosure` con `separation` (`2b`, vacío para borrarla) y `list_compartments`; la comprobación `separation` informa de lo que la forma no admite. Un host sin la característica no puede leer un proyecto con barreras.
@@ -1437,13 +1439,26 @@ de posición y en las entradas de sus símbolos; sus enlaces solo llegan a sus p
 dibujos.
 
 `set_macro_values` (`macro_box`: el identificador de `insert_macro` o `list_macro_boxes`,
-`values`: `{"outlets": 3, "usb": null}`) cambia en su sitio los valores de una macro colocada con
-parámetros, en un paso; null retira un valor, los no nombrados se conservan. Devuelve los
+`values`: `{"outlets": 3, "usb": null}`) cambia en su sitio los valores de una macro colocada,
+en un paso; null retira un valor, los no nombrados se conservan. `preset` nombra un conjunto de valores de la macro, sobre el
+que `values` tiene prioridad; hace falta uno de los dos. `macro` (la macro o una biblioteca, JSON) hace falta para una macro
+sin parámetros, que el proyecto no conserva. Devuelve los
 identificadores `added` y `removed`, `removed_devices`, `overwritten` (valores puestos a mano que
 la macro sobrescribió, con `id` o `device`, `property` y el `value` anterior) y `left` (hilos y
 gráficos cambiados a mano que quedan como están; bornes, pines de conector y puntos de PLC que
 conservan su número o dirección donde la macro tiene ahora otro). `set_symbol_inputs` rechaza una entrada que da
 una macro.
+
+`set_macro_box_items` (`macro_box`, `add`, `release`: identificadores de elementos de su página) incluye elementos en una caja de
+macro, sacándolos de otra en la que estén (salvo que rodee a la caja), o los libera, y devuelve los `ids` que tiene entonces y cuántos cambiaron (`changed`).
+`remove_macro_boxes` (`macro_box`, `name` o `all`) elimina cajas y deja sus elementos; devuelve los identificadores `removed` y
+cuántas se conservan en páginas liberadas o retenidas por una sección de trabajo (`locked`).
+
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) cambia los datos de una caja de macro; lo que no se
+indica se conserva, un valor vacío se quita. `define_macro_box`, `make_macro` y `define_macro` toman los mismos, `list_macro_boxes` los
+da. En el JSON de una macro están en `data` (`version`, `source_project`, `reference`), omitidos si están vacíos. Una caja está anticuada
+cuando su macro tiene otra `version`, si ambas tienen una. `update_macro` indica en `data_replaced` lo que se había introducido en las cajas
+(`macro_box` con los valores que tenía) y ahora es lo de la macro.
 
 `define_macro` toma también `components`, las macros que contiene una macro, en una matriz
 `items` con `key`, `macro`, `count`, `enable`, `values` y `structure`; `macro` tiene que ser
