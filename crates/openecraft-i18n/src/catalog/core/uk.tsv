@@ -776,7 +776,6 @@ Flow switch NO (NFPA)	Реле потоку, замикальне (NFPA)
 Fluid	Гідропневматика
 Fluid component	Компонент гідро-/пневмотехніки
 Fluid port connected to an electrical connection point: {}	Порт гідро-/пневмотехніки підключено до електричної точки підключення: {}
-Fluid power	Гідропневматика
 Fluid power (ISO 1219)	Гідро- та пневмотехніка (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Гідропневматика та електрика в одному проєкті: пневмосхема з блоком підготовки повітря, пневмоострівцем, розподільниками 5/2, дроселями зі зворотним клапаном і циліндрами; котушки та кінцеві вимикачі пов'язані з розподільниками та циліндрами.
 Fluid power and process	Гідропневматика і технологія процесів
@@ -1165,6 +1164,8 @@ Machine frame	Рама машини
 Machine number	Номер машини
 Macro {} comes from standard {}, further down the list than {}	Макрос {} походить зі стандарту {}, нижче у списку, ніж {}
 Macro {} has no variant {}	Макрос {} не має варіанта {}
+Macro {} has version {} and version {} (page {})	Макрос {} має версію {} і версію {} (сторінка {})
+Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос змінився після розміщення цієї рамки. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
 Macros {} and {} have the same item number {}	Макроси {} і {} мають однаковий номер елемента {}
@@ -1363,6 +1364,7 @@ No enclosure in the panel layout yet.	У компонуванні шафи ще 
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Немає вільного місця для кабельного вводу на сторонах, через які може вийти кабель: звільніть місце або додайте фланець кабельного вводу
 No furniture and no task area {}	Немає ні меблів, ні зони зорової задачі {}
 No identifying letter for the device tag.	Немає літерного коду для позначення пристрою.
+No item with id {} on page {}	Немає елемента з id {} на сторінці {}
 No known column in the header row	У рядку заголовка немає відомих стовпців
 No level {}	Немає рівня {}
 No light	Немає світла
@@ -1434,6 +1436,7 @@ Nothing required	Нічого не потрібно
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Нічого не надіслано: інша програма тим часом змінила {} в основній бібліотеці. Спробуйте ще раз
 Nothing was sent: {} cannot be written ({})	Нічого не надіслано: не вдалося записати {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Нічого не надіслано: {} саме зараз надсилає елементи до цієї основної бібліотеки ({}). Спробуйте ще раз трохи згодом
+Nothing would be left in the macro box of {}: remove the box instead	У рамці макросу {} нічого не залишилося б: натомість видаліть рамку
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
 Number of auxiliary functions	Кількість допоміжних функцій
@@ -2452,6 +2455,7 @@ The program name is longer than {} characters	Назва програми дов
 The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project cannot send its library items to its own folder	Проєкт не може надіслати свої елементи бібліотеки до власної папки
+The project does not have the macro {}: its macro library is needed to change the values	Проєкт не має макросу {}: для зміни значень потрібна його бібліотека макросів
 The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}

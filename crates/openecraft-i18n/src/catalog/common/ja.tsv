@@ -282,6 +282,7 @@ Floor plan	平面図
 Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
+Fluid power	流体技術
 Format	書式
 Forms and frames	フォームと図枠
 Frame	枠
@@ -709,6 +710,7 @@ Project management	プロジェクト管理
 Project manager	プロジェクトマネージャー
 Project name	プロジェクト名
 Project properties	プロジェクトプロパティ
+Project the macro was made in	マクロを作成したプロジェクト
 Properties	プロパティ
 Property	プロパティ
 Prospective fault current at the origin (kA)	引込口の推定故障電流 (kA)
@@ -867,6 +869,7 @@ Smallest illuminance	最小照度
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
 Source	ソース
+Source of the macro, e.g. a drawing number	マクロのソース (例: 図面番号)
 Spare	予備
 Stairs	階段
 Stand-offs	スペーサー
@@ -1023,6 +1026,7 @@ Value	値
 Variant	バリアント
 Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
+Version of the macro, e.g. 1.2	マクロのバージョン (例: 1.2)
 View	表示
 Viewer	ビューアー
 Visual inspection	目視点検

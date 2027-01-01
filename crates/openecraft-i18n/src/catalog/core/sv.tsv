@@ -778,7 +778,6 @@ Flow switch NO (NFPA)	Flödesvakt, slutande (NFPA)
 Fluid	Fluid
 Fluid component	Fluidkomponent
 Fluid port connected to an electrical connection point: {}	Fluidport ansluten till en elektrisk anslutningspunkt: {}
-Fluid power	Fluidteknik
 Fluid power (ISO 1219)	Fluidteknik (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidteknik och elteknik i ett projekt: pneumatikschema med luftberedningsenhet, ventilterminal, 5/2-ventiler, strypbackventiler och cylindrar; magnetspolar och lägesbrytare är kopplade till ventilerna och cylindrarna.
 Fluid power and process	Fluidteknik och process
@@ -1168,6 +1167,8 @@ Machine frame	Maskinstativ
 Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makrot {} kommer från standarden {}, längre ner i listan än {}
 Macro {} has no variant {}	Makro {} har ingen variant {}
+Macro {} has version {} and version {} (page {})	Makrot {} har version {} och version {} (sida {})
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
 Macros {} and {} have the same item number {}	Makrona {} och {} har samma objektnummer {}
@@ -1366,6 +1367,7 @@ No enclosure in the panel layout yet.	Det finns ännu ingen kapsling i skåplayo
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plats för en kabelförskruvning på de sidor kabeln kan gå ut genom: gör plats eller lägg till en kabelinföringsfläns
 No furniture and no task area {}	Ingen möbel och inget synuppgiftsområde {}
 No identifying letter for the device tag.	Ingen kodbokstav för apparatbeteckningen.
+No item with id {} on page {}	Inget objekt med id {} på sidan {}
 No known column in the header row	Ingen känd kolumn i rubrikraden
 No level {}	Ingen nivå {}
 No light	Inget ljus
@@ -1437,6 +1439,7 @@ Nothing required	Inget krävs
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Inget skickades: ett annat program har under tiden ändrat {} i huvudbiblioteket. Försök igen
 Nothing was sent: {} cannot be written ({})	Inget skickades: det går inte att skriva {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Inget skickades: {} skickar biblioteksobjekt till detta huvudbibliotek just nu ({}). Försök igen om en stund
+Nothing would be left in the macro box of {}: remove the box instead	Inget skulle bli kvar i makrorutan för {}: ta bort rutan i stället
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
 Number of auxiliary functions	Antal hjälpfunktioner
@@ -2456,6 +2459,7 @@ The program name is longer than {} characters	Programnamnet är längre än {} t
 The program name {} is taken, reserved or too long: the program is called {}	Programnamnet {} är upptaget, reserverat eller för långt: programmet heter {}
 The project cannot be written as files: {}	Projektet kan inte skrivas som filer: {}
 The project cannot send its library items to its own folder	Projektet kan inte skicka sina biblioteksobjekt till sin egen mapp
+The project does not have the macro {}: its macro library is needed to change the values	Projektet har inte makrot {}: dess makrobibliotek behövs för att ändra värdena
 The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}

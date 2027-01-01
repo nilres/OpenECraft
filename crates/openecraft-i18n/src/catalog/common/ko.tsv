@@ -281,6 +281,7 @@ Floor plan	평면도
 Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
+Fluid power	유체 동력
 Format	형식
 Forms and frames	양식 및 프레임
 Frame	프레임
@@ -708,6 +709,7 @@ Project management	프로젝트 관리
 Project manager	프로젝트 관리자
 Project name	프로젝트 이름
 Project properties	프로젝트 속성
+Project the macro was made in	매크로를 만든 프로젝트
 Properties	속성
 Property	속성
 Prospective fault current at the origin (kA)	인입점의 예상 고장 전류 (kA)
@@ -866,6 +868,7 @@ Smallest illuminance	최소 조도
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
 Source	원본
+Source of the macro, e.g. a drawing number	매크로 원본(예: 도면 번호)
 Spare	예비
 Stairs	계단
 Stand-offs	스페이서
@@ -1022,6 +1025,7 @@ Value	값
 Variant	변형
 Variant of the macro (default: its first)	매크로의 변형(기본값: 첫 번째)
 Version	버전
+Version of the macro, e.g. 1.2	매크로 버전(예: 1.2)
 View	보기
 Viewer	뷰어
 Visual inspection	외관 검사

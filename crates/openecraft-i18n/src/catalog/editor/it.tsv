@@ -167,6 +167,7 @@ Add point	Aggiungi punto
 Add profile for this connector	Aggiungi profilo per questo connettore
 Add property	Aggiungi proprietà
 Add rule	Aggiungi regola
+Add selection	Aggiungi selezione
 Add sort key	Aggiungi criterio di ordinamento
 Add task area	Aggiungi area del compito visivo
 Add the facing cutout in {}	Aggiungi l'apertura affacciata in {}
@@ -230,6 +231,7 @@ All own title blocks as library file	Tutti i cartigli propri come file di librer
 All pages	Tutte le pagine
 All pages in the simulated state (PDF)	Tutte le pagine nello stato simulato (PDF)
 All report pages	Tutte le pagine di report
+All states	Tutti gli stati
 All the way down	Completamente abbassata
 All user symbols as library file	Tutti i simboli utente come file di libreria
 All wires of this potential are highlighted.	Tutti i conduttori di questo potenziale sono evidenziati.
@@ -399,6 +401,8 @@ Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
+By macro	Per macro
+By page	Per pagina
 By placement: the end placed first	Per posizionamento: l'estremità posizionata per prima
 By tag order: the end whose device tag comes first	Per ordine delle sigle: l'estremità la cui sigla viene prima
 Byte order mark	Byte order mark
@@ -762,6 +766,7 @@ Dark grey	Grigio scuro
 Dark grid	Griglia scura
 Dash-dot	Tratto-punto
 Dashed	Tratteggiato
+Data entered by hand was replaced in {} macro boxes	Dati inseriti a mano sostituiti in {} riquadri macro
 Data of the project: {}	Dati del progetto: {}
 Day	Giorno
 Daylight	Luce diurna
@@ -1079,6 +1084,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
 Everything	Tutto
+Everything solid	Tutto opaco
 Example projects	Progetti di esempio
 Example: {}	Esempio: {}
 Exchange log	Registro di scambio
@@ -1332,6 +1338,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Più alta: la tensione più bassa
 Highlight device	Evidenzia dispositivo
 Hinge	Cerniera
+Hold the view	Mantieni la vista
 Holder distance	Distanza dei supporti
 Holders on the roof	Supporti sul tetto
 Holders on the walls	Supporti sui muri
@@ -1656,6 +1663,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Macro salvata nella libreria
 Macro {} inserted as page {}	Macro {} inserita come pagina {}
 Macro {} saved	Macro {} salvata
+Macro, page or state	Macro, pagina o stato
 Macros ({})	Macro ({})
 Macros inserted from now on are recorded as macro boxes.	Le macro inserite d'ora in poi vengono registrate come riquadri macro.
 Macros not read ({})	Macro non lette ({})
@@ -1919,6 +1927,7 @@ No jump: plain crossing, connections have dots	Nessun salto: incrocio semplice, 
 No local recovery copy of these changes has been written yet	Non è ancora stata scritta alcuna copia di ripristino locale di queste modifiche
 No longer reported	Non più segnalato
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Non è noto alcun apparecchio di illuminazione per soffitto con una distribuzione luminosa o un flusso luminoso
+No macro box fits the filter.	Nessun riquadro macro corrisponde al filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ancora nessuna macro. Seleziona elementi in uno schema e salvali come macro.
 No modules: plug in PLC cards of the schematic.	Nessun modulo: inserisci le schede PLC dello schema.
 No numbers for	Nessun numero per
@@ -2984,6 +2993,7 @@ Source and target	Fonte e destinazione
 Source and target of connections	Fonte e destinazione delle connessioni
 Source language	Lingua di origine
 Source or target	Fonte o destinazione
+Source project	Progetto di origine
 Space	Barra spaziatrice
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spazio dietro la porta che i dispositivi devono lasciare libero (dispositivi montati sulla porta, maniglie)
 Space kept free of routes, or for one class only: click two corners	Spazio lasciato libero da percorsi o riservato a una sola classe: fai clic su due angoli
@@ -3114,11 +3124,14 @@ Take over selected ({})	Acquisisci selezionati ({})
 Take over {} changes	Applica {} modifiche
 Take page out of its option	Togli la pagina dalla sua opzione
 Take pre-planning from the selected segment	Prendi la pre-pianificazione dal segmento selezionato
+Take selection out	Togli selezione
 Take selection out of its option	Togli la selezione dalla sua opzione
 Take single-line from the open page	Prendi l'unifilare dalla pagina aperta
 Take the acceptance back	Annulla l'accettazione
 Take the panel layout from the open mounting layout	Prendi il layout del quadro dal layout di montaggio aperto
 Take the room out of the building; it stays where it stands	Togli il locale dall'edificio; resta dove si trova
+Take the selection into the macro box; an update of the box replaces it	Includere la selezione nel riquadro macro; un aggiornamento del riquadro la sostituisce
+Take the selection out of the macro box; its items stay on the page	Togliere la selezione dal riquadro macro; i suoi elementi restano nella pagina
 Taken into the drawing: drawn faded	Acquisito nel disegno: disegnato sbiadito
 Takes over the layers of a settings scheme, e.g. exported from another project	Riprende i livelli di uno schema delle impostazioni, ad es. esportato da un altro progetto
 Takes the comments as function texts (matched by address)	Usa i commenti come testi funzione (associati tramite l'indirizzo)
@@ -3377,6 +3390,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Il rapporto come tabelle e pagine di report
 The report block has changed	Il blocco di report è cambiato
 The report definition comes from the standard {}: give it another name to store it as the project's own	La definizione di report viene dalla norma {}: assegnale un altro nome per salvarla come propria del progetto
+The rest hidden	Il resto nascosto
+The rest see-through	Il resto trasparente
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	La barra multifunzione con la scheda File sostituisce i menu; Ctrl+Shift+P trova qualsiasi comando.
 The room has no window to the sky	Il locale non ha finestre verso il cielo
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Il locale o l'apparecchio di illuminazione scelto nella vista illuminazione: uso, illuminamento richiesto, piano di lavoro e fattori di riflessione di un locale; posizione, sospensione, rotazione e luce di un apparecchio di illuminazione
@@ -3433,6 +3448,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	L'ind
 The update failed	L'aggiornamento non è riuscito
 The values are texts in the source language: the dictionary translates them and the missing words list them	I valori sono testi nella lingua di origine: il dizionario li traduce e l'elenco delle parole mancanti li mostra
 The vertical wire	Il filo verticale
+The view keeps its angle, zoom and place while you go from one to the next	La vista mantiene angolo, zoom e posizione mentre si passa da uno al successivo
 The web version is updated on its server.	La versione web viene aggiornata sul suo server.
 The wire tool routes around symbols and other wires	Lo strumento conduttore instrada attorno ai simboli e agli altri conduttori
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	I conduttori dopo i suoi poli (da 1 a 2, da 3 a 4, da N a N') prendono il potenziale precedente, con il suo colore e la sua sezione: il conduttore dopo un interruttore automatico resta L1
@@ -3600,6 +3616,7 @@ Verify the project against it	Verifica il progetto rispetto a esso
 Verify while reading	Verifica durante la lettura
 Version history	Cronologia delle versioni
 Version {}	Versione {}
+Version, source and description of the macro	Versione, fonte e descrizione della macro
 Vertical	Verticale
 Vertical (mm, downwards)	Verticale (mm, verso il basso)
 Vertical centres	Centri verticali
@@ -3975,6 +3992,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} dispositivi posizionati, {} conduttori instradati ({} m)
 {} devices renamed	{} dispositivi rinominati
 {} differences to {}	{} differenze rispetto a {}
+{} do not fit	{} non adatti
 {} doors	{} porte
 {} down conductors with test joints, {} m of conductors	{} calate con giunti di misura, {} m di conduttori
 {} entries in {}	{} voci in {}

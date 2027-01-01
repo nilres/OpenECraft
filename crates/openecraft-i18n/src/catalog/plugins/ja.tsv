@@ -171,6 +171,8 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	取付面の名前、位置、サイズ、種類または部品を変更します。取り付けられているものは一緒に移動します
 Changes the properties of a wire	電線のプロパティを変更します
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	エンクロージャーのシステム、サイズ、構成部品 (台座、連結側、グランドプレート) を変更します。アンカー付きのアイテムは追従します
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	マクロボックスのバージョン、ソース、説明を変更します。指定しないものはそのまま残ります。ボックスから生成または保存したマクロに引き継がれます。ボックスを更新するとマクロのものに置き換えられ、置き換えた内容が示されます
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	配置済みマクロの値をその場で変更します。シンボルの機器タグと配線は保持されます。追加、削除、手動変更への上書きを一覧表示します。マクロ外の配線が接続点を失う場合は拒否されます
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	確認済みとして承認したメッセージのみをチェック: まだ見つかるものは残り、その他は解決済みとして一覧表示
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	この実行のみのチェックスキーム: プロジェクトのスキーム (名前または ID)、チェックスキームファイルまたはその JSON
 Check the entire project whatever the scope says	範囲に関係なくプロジェクト全体をチェック
@@ -308,6 +310,7 @@ Deletes a work area	作業領域を削除します
 Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、図形を削除します
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	構造レベルとその下位のレポートブロックを、生成したページと共に削除します。他のプロジェクトから出力された固定ページは残ります
 Depth in mm	奥行き (mm)
+Description of the macro	マクロの説明
 Device boxes	機器ボックス
 Device description id (empty: from the parts)	デバイス記述 ID (空: 部品から)
 Device description id of the head (list_device_descriptions)	ヘッドのデバイス記述 ID (list_device_descriptions)
@@ -403,6 +406,7 @@ End brackets and end plates from the tech data of the terminal parts	端子部�
 End holes from the bar end as a multiple of the width	バー端からの端部穴位置 (幅に対する倍率)
 End: device tag and connection point, e.g. -S1:14	終点: デバイスタグと接続ポイント (例: -S1:14)
 Escape route: its id as calculate_emergency_lighting shows it	避難経路: calculate_emergency_lighting が示す ID
+Every macro box of the project	プロジェクトのすべてのマクロボックス
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	接続のソースと接続先を1ステップで入れ替えます。各端の端末処理とその他のデータはその接続点に残ります
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	配置のシンボルを、接続ポイントの数が同じシンボルに交換します。データと電線は保持されます。update_symbol では数が異なるシンボルも使用できます
 Explain a page	ページを説明
@@ -481,9 +485,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	構造レベルとその下位のレポートブロックのページを再生成します。他のブロックと固定ページはそのまま残ります
 Generates the program of the busbar machine: cuts, punched holes and bends	ブスバー加工機のプログラム (切断、パンチ穴、曲げ) を生成します
 Give a device tag or a part number	機器記号または部品番号を指定してください
+Give a macro box, the name of a macro or all	マクロボックス、マクロの名前、またはすべてを指定してください
 Give a macro or the name of one the project has	マクロ、またはプロジェクトにあるマクロの名前を指定してください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
 Give either view or definition	view または definition のどちらか一方を指定してください
+Give items to add or to release	追加または解除するアイテムを指定してください
 Give only one of {}	{} のうち 1 つだけを指定してください
 Give the corners of the outline or a drawing, not both	輪郭の角または図面のどちらか一方を指定してください
 Give the latitude and the longitude together	緯度と経度を一緒に指定してください
@@ -493,6 +499,7 @@ Give the month and the day together	月と日を一緒に指定してくださ�
 Give the name and the text of the file, or remove	ファイルの名前とテキストを指定するか、削除してください
 Give the text of a weather file (epw), synthetic or remove	気象ファイル(epw)のテキストまたは synthetic を指定するか、削除してください
 Give the window (id) or the room	窓(ID)または部屋を指定してください
+Give values or a value set	値または値セットを指定してください
 Give x and y or a symbol	x と y、またはシンボルを指定してください
 Give x and z together	x と z を一緒に指定してください
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	x と z を、1点の番号とともに指定してください: 移動する点、または新しい点を追加する点の後ろ
@@ -605,6 +612,8 @@ Item id of the symbol (list_placements)	シンボルのアイテム ID (list_pla
 Item id of the symbol of the function or of one of its placements (list_placements)	機能のシンボル、またはその配置のいずれかのシンボルのアイテム ID (list_placements)
 Item id of the symbol or the panel item (list_placements)	シンボルまたは盤レイアウトのアイテム ID (list_placements)
 Item ids	アイテム ID
+Item ids to release from the box	ボックスから外すアイテムの id
+Item ids to take into the box	ボックスに入れるアイテムの id
 Item numbers	項目番号
 Item the first end follows, 0 for the face	最初の端が追従する要素、0 は面
 Item the second end follows, 0 for the face	2 番目の端が追従する要素、0 は面
@@ -1030,7 +1039,7 @@ Only the texts of this symbol, wire or cable definition line	このシンボル�
 Only these devices (tags separated by commas)	これらのデバイスのみ (タグをコンマで区切る)
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	これらの項目のみ。<kind>:<key> をコンマで区切ります (回答が一覧表示する名前)。uncertain と示された項目は、ここで指定した場合のみ送信されます。その状態がマスターライブラリの状態から作成されたことを履歴が示しておらず、送信するとすべてのユーザーの状態が上書きされるためです
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	これらの種類のみ (カンマ区切り): page、device、function_text、text、wire_number、terminal、cable、part、description、property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	これらの種類のみ (カンマ区切り): page、device、function_text、text、wire_number、terminal、cable、part、description、property
 Only these kinds, separated by commas: page, function_text, text, description	これらの種類のみ (カンマ区切り): page、function_text、text、description
 Only these objects (ids of page items)	これらのオブジェクトのみ (ページアイテムの ID)
 Only these pages (names separated by commas)	これらのページのみ (名前をカンマ区切りで指定)
@@ -1252,6 +1261,7 @@ Removes a segment with everything below it	セグメントをその下位のす�
 Removes a station; its cards stay unassigned, its bus connections are removed	ステーションを削除します。そのカードは未割り当てのまま残り、バス接続は削除されます
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	デバイスのシンボルを削除します。シンボルが機能のデータを保持している場合は、追加の配置がデータを引き継ぎます。主機能の配置が 1 つしかない場合、その配置は削除されません (デバイスの削除は delete_device)。盤レイアウトからデバイスを削除することもできます
 Removes a user property with all its values and placements	ユーザープロパティをそのすべての値と配置とともに削除します
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	マクロボックスを削除します。アイテムはページに残り、マクロに従わなくなります。ボックス、マクロの名前、またはすべてを指定します。生成されたページ、リリース済みのページ、ロックされたページのボックスは残ります
 Removes the bus connection of a port	ポートのバス接続を削除します
 Removes the bus system with its connections	バスシステムをその接続と共に削除します
 Removes the definition of a structure identifier (pages and devices keep it)	構造識別子の定義を削除します (ページとデバイスは識別子を保持します)
@@ -1495,6 +1505,7 @@ Takes a task area out of its room	作業領域を部屋から取り除きます
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	シンボル、電線またはケーブル定義線のテキストを自動の位置と設定に戻します。フィールドを指定しない場合は、シンボルのタグ、名前、相互参照、図形のテキストの位置のみを戻します
 Takes an escape route off its level	避難経路をレベルから取り除きます
 Takes an observer out of its room	観測者を部屋から取り除きます
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	ページのアイテムをマクロボックスに入れ、別のボックスにある場合はそれがこのボックスを含むときを除いてそこから外します。またはボックスから外します。ページ上では何も移動しません。ボックスを更新すると、その時点のアイテムが置き換えられます
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	エンクロージャーメーカーのコンフィギュレーターで構成したエンクロージャー (JSON) を取り込みます: システム、サイズ、コンポーネント、付属品、切り欠き
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	製造からのフィードバック (CSV または JSON) を取り込みます: ジョブ、プログラム、工程、アイテム、ステータス、偏差、時間、メッセージ
 Takes pages or page items out of their project option (hidden content is shown again)	ページまたはページアイテムをプロジェクトオプションから外します (非表示の内容が再表示されます)
@@ -1525,6 +1536,7 @@ Text while a revision is in review or was rejected	リビジョンがレビュ�
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	テキスト。{page} や {prop:Name} などのプレースホルダーは描画時に埋め込まれます
 The archive has no {}	アーカイブに {} がありません
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	コーナーの側は縦方向と横方向の各1つです（例：down left）。{} は無効です
+The boxes of the macro of this name	この名前のマクロのボックス
 The cable definition line crosses no wire	ケーブル定義線がどの電線とも交差していません
 The cable definition line has no length	ケーブル定義線に長さがありません
 The cable has an overall shield	ケーブルに一括シールドがある
@@ -1561,6 +1573,7 @@ The library items of the project with their IDs and content hashes	プロジェ�
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
 The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	部屋の天井の照明器具は残り、フィールドとともに点灯します。省略時: フィールドがそれらの代わりになります
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	マクロ、またはそれを含むマクロライブラリ（JSON）。プロジェクトが保持しない、パラメータのないマクロに必要です
 The message text, kept for the list of accepted messages	承認済みメッセージの一覧用に保持するメッセージテキスト
 The name must not be empty	名前は空にできません
 The name of a report definition must be snake_case: {}	レポート定義の名前は snake_case にしてください: {}
