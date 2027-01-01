@@ -2,7 +2,7 @@ use openecraft_core::manufacturing::post::*;
 // uses of the module
 use openecraft_core::manufacturing::num;
 use openecraft_core::manufacturing::strategy::{OpKind, Plan};
-use openecraft_core::manufacturing::machines::{builtin, Dialect};
+use openecraft_core::manufacturing::machines::{builtin, Dialect, Machine};
 use openecraft_core::manufacturing::strategy::{plan, Strategy};
 use openecraft_core::panel::Face;
 use openecraft_core::sample::demo_project;
@@ -144,4 +144,71 @@ fn the_list_counts_the_holding_tabs() {
     assert_eq!((ends(&with), ends(&without)), (vec!["Tabs".to_string(), "4".to_string()], vec!["Shape".to_string(), String::new()]));
     let cut = |text: &str| text.lines().map(|l| l.rsplit_once(';').unwrap().0.to_string()).collect::<Vec<_>>();
     assert_eq!(cut(&with), without.lines().collect::<Vec<_>>());
+}
+
+/// What a G-code program does: the holes with their tool, and the cuts as straight runs and arcs. Arcs that go on round
+/// the same centre are one.
+fn done(program: &str) -> Vec<String> {
+    let mut v: Vec<(String, f32)> = Vec::new();
+    let (mut tool, mut mode, mut cycle) = (String::new(), 0, 0);
+    let (mut x, mut y, mut z) = (0.0f32, 0.0f32, 50.0f32);
+    for line in program.lines().map(|l| l.split('(').next().unwrap().trim()) {
+        let word = |k: char| line.split(' ').find_map(|w| w.strip_prefix(k)).and_then(|w| w.parse::<f32>().ok());
+        if line.starts_with('T') {
+            tool = line.split(' ').next().unwrap().into();
+        }
+        match word('G').map(|g| g as i32) {
+            Some(g @ (81 | 84)) => cycle = g,
+            Some(80) => cycle = 0,
+            Some(g @ 0..=3) => mode = g,
+            _ => {}
+        }
+        let (nx, ny) = (word('X').unwrap_or(x), word('Y').unwrap_or(y));
+        if cycle > 0 {
+            if word('X').is_some() {
+                v.push((format!("{tool} G{cycle} {nx} {ny}"), 0.0));
+            }
+        } else {
+            z = word('Z').unwrap_or(z);
+            if z < 0.0 && mode == 1 && (nx, ny) != (x, y) {
+                v.push((format!("{tool} line {x} {y} {nx} {ny}"), 0.0));
+            } else if z < 0.0 && mode > 1 && word('I').is_some() {
+                let (cx, cy) = (x + word('I').unwrap(), y + word('J').unwrap());
+                let turn = ((ny - cy).atan2(nx - cx) - (y - cy).atan2(x - cx)).to_degrees() * if mode == 2 { -1.0 } else { 1.0 };
+                let turn = if turn < 0.01 { turn + 360.0 } else { turn };
+                let name = format!("{tool} G{mode} {cx:.1} {cy:.1}");
+                match v.last_mut().filter(|l| l.0 == name) {
+                    Some(l) => l.1 += turn,
+                    None => v.push((name, turn)),
+                }
+            }
+        }
+        (x, y) = (nx, ny);
+    }
+    v.into_iter().map(|(name, turn)| format!("{name} {turn:.0}")).collect()
+}
+
+/// The example is the ISO format: the same text where holes are drilled and tapped, the same holes and cuts where a
+/// cutout is milled.
+#[test]
+fn the_example_template_does_what_the_iso_format_does() {
+    use openecraft_core::manufacturing::template::EXAMPLE;
+    use openecraft_core::model::panel::{CutoutForm, CutoutShape};
+    use openecraft_core::panel::{ItemKind, PanelItem};
+    let mut prj = demo_project();
+    let next = prj.layout.enclosures[0].items.iter().map(|i| i.id).max().unwrap() + 1;
+    let cutout = |k: u64, x: f32, shape, angle, radius| PanelItem { id: next + k, kind: ItemKind::Cutout, face: Face::Left, x, y: 100.0 + 150.0 * k as f32, w: 110.0, h: 70.0, cutout: CutoutForm { shape, angle, radius }, ..Default::default() };
+    prj.layout.enclosures[0].items.extend([cutout(0, 40.0, CutoutShape::Rect, 0.0, 0.0), cutout(1, 40.0, CutoutShape::Rect, 20.0, 12.0), cutout(2, 40.0, CutoutShape::Slot, 0.0, 0.0)]);
+    let iso = builtin().remove(0);
+    let own = Machine { dialect: Dialect::Template, template: EXAMPLE.into(), ..iso.clone() };
+    for (face, tab_width) in [(Face::Plate, 0.0), (Face::Door, 0.0), (Face::Left, 0.0), (Face::Left, 3.0)] {
+        let s = Strategy { tab_width, ..Default::default() };
+        let of = |m: &Machine| program(&plan(&prj, 0, face, m, &s), m);
+        let (a, b) = (of(&iso), of(&own));
+        if face == Face::Plate {
+            assert_eq!(a, b);
+        }
+        assert!(done(&a).len() > 3, "{a}");
+        assert_eq!(done(&a), done(&b), "{face:?} {tab_width}");
+    }
 }

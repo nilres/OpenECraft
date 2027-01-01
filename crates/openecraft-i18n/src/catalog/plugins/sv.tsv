@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Lägger till, ersätter eller tar bort en profil: en anslutning med de kolumnnamn som det andra systemet använder
 After it instead of before	Efter i stället för före
 Air-termination rod: its name	Spetsledare: dess namn
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Justerar objekt, fördelar dem jämnt, radar upp apparater på en skena eller kopierar objekt i ett mönster
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Justerar objekt, fördelar dem jämnt, skjuter ihop dem, passar in skenor och kabelkanaler mellan kanaler, radar upp apparater på en skena eller kopierar objekt i ett mönster
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Justerar symboler, texter och grafik mot en gemensam kant eller mittlinje; anslutna ledningsändar följer med
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alla punkter på dess mittlinje i byggnadens planritning (x, z i mm), från start till utgång
 Allow renaming onto an identifier in use: both become one	Tillåt namnbyte till en beteckning som används: båda blir en
@@ -475,7 +475,7 @@ Further device tags of the loop, separated by commas or blanks	Ytterligare appar
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade (se list_exports), t.ex. harness=-WH1
 Fuse overview	Säkringsöversikt
 Gap between devices side by side	Avstånd mellan apparater sida vid sida
-Gap between the devices on the rail in mm	Mellanrum mellan apparaterna på skenan i mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Mellanrum i mm mellan apparaterna på skenan eller de hopskjutna objekten, eller före kanalen eller kanten som ett objekt passas in mot
 General always comes last: {}	General kommer alltid sist: {}
 Generates a report as table	Genererar en rapport som tabell
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida
@@ -491,6 +491,7 @@ Give only one of {}	Ange endast en av {}
 Give the corners of the outline or a drawing, not both	Ange konturens hörn eller en ritning, inte båda
 Give the latitude and the longitude together	Ange latitud och longitud tillsammans
 Give the latitude and the longitude: the reference point of the plot has none	Ange latitud och longitud: tomtens referenspunkt har ingen
+Give the length	Ange längden
 Give the month and the day together	Ange månad och dag tillsammans
 Give the name and the text of the file, or remove	Ange filens namn och text, eller remove
 Give the segments or the scheme of a plugin, not both	Ange segmenten eller schemat från ett plugin, inte båda
@@ -679,6 +680,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	Längd från v
 Length from which an edge of a cutout gets two holding tabs, mm	Längd från vilken en kant på ett urtag får två hållflikar, mm
 Length in metres	Längd i meter
 Length in metres (default from the node positions)	Längd i meter (standard från nodpositionerna)
+Length in mm (action length)	Längd i mm (åtgärd length)
 Length inside an enclosure per end in metres	Längd inne i en kapsling per ände i meter
 Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
@@ -1188,7 +1190,7 @@ Product (-) the region gives; empty = inherited	Produkt (-) som området ger; to
 Product filter (-)	Produktfilter (-)
 Production status	Produktionsstatus
 Profile name, e.g. SAP	Profilnamn, t.ex. SAP
-Program format: iso, heidenhain, punch or csv	Programformat: iso, heidenhain, punch eller csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programformat: iso, heidenhain, punch, csv eller template (som maskinens mall anger)
 Programs	Program
 Progress (%)	Förlopp (%)
 Project checks	Projektkontroller
@@ -1591,6 +1593,7 @@ The point is the active one of its safety channel pair	Punkten är den aktiva i 
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterna på dess mittlinje i rummets planritning (x, z i mm), från start till utgång; utan: från rummets mitt till dess dörr
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialen fortsätter genom polerna (1 till 2, 3 till 4, N till N'): ledningarna efter dem får dess färg och tvärsnitt; utan angivelse som funktionsmallen har det
 The program as Structured Text	Programmet som strukturerad text
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Mallen för programformatet: inställningar, sedan avsnitt med rader som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] och [footer] med platshållare inom klammerparenteser; tomt: ISO-formatet att börja med
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dess manifest) eller biblioteksmappen att skicka till; standard: projektets huvudbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har inget kontrollschema {}, och det kan inte läsas som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
@@ -1659,7 +1662,7 @@ Top edge in mm from the top of the title block area	Överkant i mm från namnrut
 Top edge in the coordinates of the face it is parallel to, mm	Överkant i koordinaterna för ytan det är parallellt med, mm
 Top edge on the face in mm	Överkant på ytan i mm
 Top edge on the mounting plate in mm	Överkant på monteringsplåten i mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Kapslingarnas totala vikt i kg: deras egna delar (stomme, väggar, sockel) och apparater, skenor, kabelkanaler, samlingsskenor och tillbehör monterade i dem; delar utan vikt och element utan del räknas som 0 kg och listas
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Kapslingarnas totala vikt i kg: deras egna delar (stomme, väggar, sockel), apparater, skenor, kabelkanaler, samlingsskenor och tillbehör monterade i dem, deras kopparskenor och kablarna i dem; complete är false när något saknas i summan: delar utan vikt, element utan del, kablar utan vikt eller utan väg och enskilda ledare, alla listade eller räknade
 Translated line	Översatt rad
 Turn about the origin in degrees, counter-clockwise	Vridning kring ursprunget i grader, moturs
 Turn about the vertical in degrees, clockwise on the plan	Vridning runt lodlinjen i grader, medurs i planen
@@ -1840,6 +1843,7 @@ json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx 
 keepout (default), power, control, signal or fluid	keepout (standard), power, control, signal eller fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal eller other
 left, center, right, top, middle or bottom	left, center, right, top, middle eller bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (sida vid sida mot den änden), fit (skenor, kabelkanaler och samlingsskenor till närmaste kanal eller kanten i båda ändar), fit_left, fit_right, fit_top, fit_bottom (bara i den änden), length (en längd för alla; fit och length svarar med refused, ID för dem som lämnats som de är), rotate, rail eller pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolens egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på sidan, eller auto (standard)
 limit must be at least 1 and offset at least 0	limit måste vara minst 1 och offset minst 0

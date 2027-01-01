@@ -1128,6 +1128,7 @@ The upstream branch {} is gone	Upstream-haara {} on kadonnut
 The values of the operation journal could not be taken: {}	Toimintolokin arvoja ei voitu ottaa käyttöön: {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 There is no conflict {}	Ristiriitaa {} ei ole
+There is no room for the items side by side	Kohteet eivät mahdu vierekkäin
 There is no variant {}	Muunnelmaa {} ei ole
 Thermal	Lämpö
 This cannot be undone.	Tätä ei voi kumota.
