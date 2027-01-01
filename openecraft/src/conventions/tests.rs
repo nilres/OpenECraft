@@ -2126,6 +2126,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/model.rs", "the field of a page"),
         ("crates/openecraft-model/src/model/config.rs", "the key of a rule is not given again while a switched-off page has it"),
         ("crates/openecraft-model/src/model/jumper_links.rs", "the upgrade of older files"),
+        ("crates/openecraft-model/src/model/line.rs", "a shield point that is switched off follows its shield into the copy of a cable"),
         ("crates/openecraft-model/src/model/macro_box.rs", "the box of a generated page is switched off with its items"),
         ("crates/openecraft-model/src/model/options.rs", "the lists themselves"),
         ("crates/openecraft-model/src/model/page_graphics.rs", "the drawings of all pages"),

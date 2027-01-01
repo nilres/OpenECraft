@@ -1091,7 +1091,7 @@ pub(crate) fn page_refs(
 /// belongs to the cable of its shield, whatever its tag says.
 pub(crate) fn bind_symbol(names: &crate::model::name_table::NameTable, cables: &Cables, s: &mut crate::model::SymbolInst) {
     if let Some((id, tag)) = Some(s.shield).filter(|id| *id != 0 && s.is_shield_point()).and_then(|id| cables.of_shield(id)) {
-        if s.cable_ref.0 != id || s.tag != tag || s.values.cable() != tag {
+        if s.cable_ref.0 != id || s.tag != tag || s.shield_cable() != tag {
             s.set_shield(tag, s.shield);
         }
     }

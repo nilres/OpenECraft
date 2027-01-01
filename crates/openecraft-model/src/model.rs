@@ -2629,6 +2629,11 @@ impl SymbolInst {
         self.library_key() == crate::symbols::CABLE_SHIELD
     }
 
+    /// The cable of a shield point: no function data, it stands at the point itself and has no further placements.
+    pub fn shield_cable(&self) -> &str {
+        self.values.cable()
+    }
+
     /// Makes a shield point show the shield `shield` of the cable `cable` (empty and 0: none).
     pub fn set_shield(&mut self, cable: &str, shield: u64) {
         self.set_tag(cable);

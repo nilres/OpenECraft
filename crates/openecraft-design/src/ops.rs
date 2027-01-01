@@ -1636,7 +1636,7 @@ pub struct Pasted {
 /// Binds the pasted shield point `s` to the shield of the pasted cable, which was `clip_tag` in the clip; to none when
 /// the clip does not bring the cable, as with a cable definition line.
 fn paste_shield(prj: &Project, clip: &Clip, clip_tag: &str, s: &mut SymbolInst) {
-    let cable = s.values.cable().to_string();
+    let cable = s.shield_cable().to_string();
     let copy = |from: &Cable| prj.cable(&cable).and_then(|to| from.shields_in(to).find(|(old, _)| *old == s.shield)).map(|(_, new)| new);
     let shield = clip.cables.iter().find(|c| c.tag == clip_tag).and_then(copy).unwrap_or(0);
     s.set_shield(&cable, shield);
