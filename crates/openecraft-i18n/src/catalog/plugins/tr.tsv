@@ -258,6 +258,7 @@ Counting step (default 1)	Sayma adımı (varsayılan 1)
 Covers fitted; false takes them off	Kapaklar takılı; false onları çıkarır
 Creates a bus cable for the connection (without cable tag)	Bağlantı için bir bus kablosu oluşturur (kablo etiketi olmadan)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Kablosu olmayan her bus bağlantısı için bus tipinde (tip, damarlar, kesit) bir kablo oluşturur
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Daha sonra yerleştirilmek üzere sembolsüz cihazlar oluşturur: bir etiketten sayılarak bir veya birkaç tane, her biri bir açıklama ve bir ana parça ile (zorunlu aksesuarları da gelir); bir etiket zaten varsa hiçbir şey oluşturulmaz
 Creates or changes a PCT loop of the pre-planning	Ön planlamanın bir PCT döngüsünü oluşturur veya değiştirir
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Bir PLC istasyonu (kontrolör, uzak I/O, sürücü, HMI) oluşturur veya değiştirir. Adres şemasının değiştirilmesi noktalarının adreslerini dönüştürür
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Bir bus sistemi (PROFINET, EtherCAT, …) oluşturur veya değiştirir
@@ -338,6 +339,7 @@ Deletes the items mounted on them too	Üzerlerine monte edilen öğeleri de sile
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Bir yapı seviyesindeki ve altındaki rapor bloklarını oluşturdukları sayfalarla birlikte siler; başka bir projeden gelen sabit sayfalar kalır
 Depth in mm	mm cinsinden derinlik
 Description below the view, with the fields of the title	Görünümün altındaki açıklama, başlığın alanlarıyla
+Description of each device	Her cihazın açıklaması
 Description of the macro	Makronun açıklaması
 Device boxes	Cihaz kutuları
 Device description id (empty: from the parts)	Cihaz tanımı kimliği (boş: parçalardan)
@@ -525,6 +527,7 @@ Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir 
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
 Give only one of {}	{} içinden yalnızca birini verin
+Give tag or structure, not both: a tag names its structure itself	tag veya structure verin, ikisini birden değil: bir etiket yapısını kendisi belirtir
 Give the corners of the outline or a drawing, not both	Dış hattın köşelerini veya bir çizim verin, ikisini birden değil
 Give the latitude and the longitude together	Enlemi ve boylamı birlikte verin
 Give the latitude and the longitude: the reference point of the plot has none	Enlemi ve boylamı verin: arsanın referans noktasında yok
@@ -1055,6 +1058,7 @@ Nothing to remove: {} {}	Kaldırılacak bir şey yok: {} {}
 Number of columns	Sütun sayısı
 Number of copies (default 1)	Kopya sayısı (varsayılan 1)
 Number of cores of the cable (default: 3, three-phase 5)	Kablonun damar sayısı (varsayılan: 3, üç fazlı 5)
+Number of devices (default 1)	Cihaz sayısı (varsayılan 1)
 Number of equal bars	Aynı baraların sayısı
 Number of indexed values (0 = a single value)	İndeksli değer sayısı (0 = tek bir değer)
 Number of objects of the group to skip (default 0)	Grubun atlanacak nesne sayısı (varsayılan 0)
@@ -1574,6 +1578,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Kalibre edilmiş faktörleri saklar
 Strip along the walls that is no part of the working plane, in mm (default 500)	Duvarlar boyunca çalışma düzleminin parçası olmayan şerit, mm cinsinden (varsayılan 500)
 Structure identifiers, aspects, work areas and letter codes	Yapı tanımlayıcıları, yönler, çalışma alanları ve harf kodları
+Structure of a tag given automatically, e.g. =A1+CAB1	Otomatik verilen bir etiketin yapısı, ör. =A1+CAB1
 Structure of the target page: different (default), always or never	Hedef sayfanın yapısı: different (varsayılan), always veya never
 Subprojects, model options and the project data check	Alt projeler, model seçenekleri ve proje verisi kontrolü
 Suggest parts	Parça öner
@@ -1594,6 +1599,7 @@ T-connections: dot, large_dot or none	T bağlantıları: dot, large_dot veya non
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T parçası: gövdenin yönü; köprü: bağlantının geldiği taraf (left, right, up veya down)
 Tag new devices by the format (default off: letter & n)	Yeni cihazları biçime göre etiketle (varsayılan kapalı: letter & n)
 Tag of the enclosure the view shows (default: that of the page); a page can show several	Görünüşün gösterdiği panonun etiketi (varsayılan: sayfanınki); bir sayfa birden çok pano gösterebilir
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	İlk cihazın etiketi; son numarası sayılarak devam eder (varsayılan: parçanın harfleriyle bir sonraki boş etiket)
 Tag of the terminal strip, e.g. -X1	Klemens şeridinin etiketi, ör. -X1
 Tags of the devices that move it back	Onu geri hareket ettiren cihazların etiketleri
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Açık oldukları veya çalıştıkları sürece onu ileri hareket ettiren cihazların etiketleri, boşlukla ayrılmış; geri yönde dönen bir motor onu geri hareket ettirir

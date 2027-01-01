@@ -520,6 +520,7 @@ Choose a fill first: a shape without a fill needs its outline	Vælg først en ud
 Choose a model of the service	Vælg en model fra tjenesten
 Choose a revision, a checkpoint or a project file to compare the project with.	Vælg en revision, et kontrolpunkt eller en projektfil, som projektet skal sammenlignes med.
 Choose a room first: floor-standing parts go on its floor.	Vælg først et rum: gulvstående artikler står på dets gulv.
+Choose a symbol in the Insert center: it gets the tag {}	Vælg et symbol i Indsætningscenter: det får mærkningen {}
 Choose another project	Vælg et andet projekt
 Choose file…	Vælg fil…
 Choose image…	Vælg billede…
@@ -547,6 +548,7 @@ Click centre, then a point on the circle	Klik på centrum og derefter på et pun
 Click in a room to place {}	Klik i et rum for at placere {}
 Click in the panel layout: a single item of an assembly	Klik i tavlelayoutet: et enkelt element i en samling
 Click into the page to place the image	Klik på siden for at placere billedet
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Klik på siden for at placere hovedfunktionen for dens artikel; uden artikel vælges et symbol i Indsætningscenter, som får denne mærkning
 Click into the page to place {}	Klik på siden for at placere {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klik på en flade i skabet: placer apparatet · A: næste grebspunkt · Esc: afslut · træk: kredsløb · hjul: zoom
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klik på en side for at tegne funktionen en gang til, f.eks. på en enstreget side eller en oversigtsside · {} rotér · {} spejl · Esc eller højreklik annullerer
@@ -749,6 +751,7 @@ Create draft	Opret kladde
 Create revision	Opret revision
 Created	Oprettet
 Created on the server	Oprettet på serveren
+Created without a symbol: {}	Oprettet uden symbol: {}
 Created {}	Oprettet {}
 Created {} as a copy of {} and opened it	{} oprettet som kopi af {} og åbnet
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Opretter et nyt projekt på serveren ud fra den gemte tilstand af dette projekt; du angiver først dets navn og egenskaber
@@ -821,6 +824,7 @@ Delete air-termination rod	Slet fangstang
 Delete cable (its wires are removed from it)	Slet kabel (dets ledninger fjernes fra det)
 Delete comment	Slet kommentar
 Delete completely	Slet helt
+Delete device	Slet enhed
 Delete earth electrode	Slet jordelektrode
 Delete enclosure	Slet kapsling
 Delete enclosure {} with everything placed in it?	Slet kapslingen {} med alt, der er placeret i den?
@@ -901,6 +905,7 @@ Devices of {}	Enheder for {}
 Devices placed on the page get its structure; their tags are shown without it.	Enheder, der placeres på siden, får dens struktur; deres mærkninger vises uden den.
 Devices to place	Enheder, der skal placeres
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Enheder, hvis hovedfunktion ligger i boksen, får de betegnelser, der angives her; tomme aspekter arves fra siden eller en omgivende boks.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Enheder uden symbol: med mærkning, artikel og beskrivelse, én eller en nummereret række, til senere placering fra ruden Enheder
 Devices, connections and terminals: filter, fill, find and replace, CSV	Enheder, forbindelser og klemmer: filtrer, udfyld, søg og erstat, CSV
 Dew point	Dugpunkt
 Diameter	Diameter
@@ -1884,7 +1889,9 @@ New chat	Ny chat
 New colour code	Ny farvekode
 New connection class	Ny forbindelsesklasse
 New cover sheet	Ny forside
+New device	Ny enhed
 New devices get the letters of the scheme; the check compares the tags with it	Nye enheder får skemaets bogstaver; kontrollen sammenligner mærkningerne med det
+New device…	Ny enhed…
 New document page…	Ny dokumentside…
 New empty	Ny, tom
 New enclosure	Ny kapsling
@@ -2377,6 +2384,7 @@ Place the built-in symbol	Placer det indbyggede symbol
 Place the georeferenced point everything is measured from	Placér det georefererede punkt, som alt måles fra
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placér anlæggets georefererede punkt i situationsplanen; dets koordinater indtastes i ruden Bygninger, hvert punkt måles derefter fra det
 Place the imported symbol	Placer det importerede symbol
+Place this device	Placer denne enhed
 Place with the mouse	Placér med musen
 Placed by hand	Placeret manuelt
 Placed by hand; choosing a side places them anew.	Placeret manuelt; valg af en side placerer dem igen.
@@ -2625,6 +2633,7 @@ Remove {} library items	Fjern {} bibliotekselementer
 Remove {} old marks	Fjern {} gamle markeringer
 Removed in the target	Fjernet i målet
 Removes the definitions no page or device uses	Fjerner de definitioner, som ingen side eller enhed bruger
+Removes the device with its data, its parts and its place in the panel layout	Fjerner enheden med dens data, dens artikler og dens plads i skabslayoutet
 Removes the list of this kind: its items are looked up in the project's list again	Fjerner listen for denne type: dens elementer søges igen i projektets liste
 Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
@@ -2919,6 +2928,7 @@ Select device	Vælg enhed
 Select none	Vælg ingen
 Select objects on the page first	Markér først objekter på siden
 Select on this page	Markér på denne side
+Select part…	Vælg artikel…
 Select same type	Markér samme type
 Select the devices to number on the page.	Vælg de enheder på siden, der skal nummereres.
 Select wire	Vælg leder
@@ -3413,6 +3423,7 @@ The names of the pages follow	Sidernes navne følger med
 The new features of every version of OpenECraft, one page per version	De nye funktioner i hver version af OpenECraft, én side pr. version
 The new symbol cuts {} wires	Det nye symbol afbryder {} ledninger
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Det næste klik eller indtastede punkt bliver basispunkt for denne side: statuslinjen viser koordinaterne i forhold til det, og indtastede x y regnes fra det; !x y angiver et punkt på siden
+The number at the end of the tag is counted on	Nummeret i slutningen af mærkningen tælles videre
 The object belongs to option {}, which is switched off.	Objektet hører til option {}, som er slukket.
 The object has changed in the meantime	Objektet er ændret i mellemtiden
 The open project already has your version	Det åbne projekt har allerede din version
@@ -3862,6 +3873,7 @@ With the current pages; the approvals so far become void	Med de aktuelle sider; 
 With the levels below	Med niveauerne under
 With values only	Kun med værdier
 Withdraw	Træk tilbage
+Without a part	Uden artikel
 Without a reference point the plant is measured from its origin, north towards the rear.	Uden referencepunkt måles anlægget fra sit origo, nord bagud.
 Without approvers a new revision is released directly.	Uden godkendere frigives en ny revision direkte.
 Without bus system	Uden bussystem
@@ -4018,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m øst, {} m nord for referencepunktet
 {}  (door)	{}  (dør)
 {}  (free)	{}  (ledig)
+{}  (no symbol)	{}  (intet symbol)
 {}  (used)	{}  (brugt)
 {}  ({} placed, {} free)	{}  ({} placeret, {} ledige)
 {}  building	{}  bygning

@@ -519,6 +519,7 @@ Choose a fill first: a shape without a fill needs its outline	Alegeți mai înt�
 Choose a model of the service	Alegeți un model al serviciului
 Choose a revision, a checkpoint or a project file to compare the project with.	Alegeți o revizie, un punct de control sau un fișier de proiect cu care să comparați proiectul.
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
+Choose a symbol in the Insert center: it gets the tag {}	Alegeți un simbol în Centrul de inserare: primește identificatorul {}
 Choose another project	Alege alt proiect
 Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
@@ -546,6 +547,7 @@ Click centre, then a point on the circle	Faceți clic pe centru, apoi pe un punc
 Click in a room to place {}	Faceți clic într-o încăpere pentru a plasa {}
 Click in the panel layout: a single item of an assembly	Clic în amplasarea în tablou: un singur element al unui ansamblu
 Click into the page to place the image	Faceți clic în pagină pentru a plasa imaginea
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Faceți clic în pagină pentru a plasa funcția principală a articolului său; fără articol, alegeți în Centrul de inserare un simbol, care primește acest identificator
 Click into the page to place {}	Faceți clic în pagină pentru a plasa {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Faceți clic pe o față a tabloului: plasează aparatul · A: următorul punct de prindere · Esc: oprire · glisare: orbitare · rotiță: zoom
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Faceți clic pe o pagină pentru a desena funcția încă o dată, de ex. pe o pagină monofilară sau de ansamblu · {} rotire · {} oglindire · Esc sau clic dreapta anulează
@@ -748,6 +750,7 @@ Create draft	Creare ciornă
 Create revision	Creare revizie
 Created	Creat
 Created on the server	Creat pe server
+Created without a symbol: {}	Create fără simbol: {}
 Created {}	Creat la {}
 Created {} as a copy of {} and opened it	{} a fost creat ca o copie a {} și deschis
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Creează pe server un proiect nou din starea salvată a acestuia; mai întâi îi stabiliți numele și proprietățile
@@ -820,6 +823,7 @@ Delete air-termination rod	Șterge tija de captare
 Delete cable (its wires are removed from it)	Ștergere cablu (conductoarele sale sunt eliminate din el)
 Delete comment	Ștergere comentariu
 Delete completely	Șterge complet
+Delete device	Șterge dispozitivul
 Delete earth electrode	Șterge priza de pământ
 Delete enclosure	Ștergere carcasă
 Delete enclosure {} with everything placed in it?	Ștergeți carcasa {} cu tot ce este plasat în ea?
@@ -900,6 +904,7 @@ Devices of {}	Dispozitivele {}
 Devices placed on the page get its structure; their tags are shown without it.	Dispozitivele plasate pe pagină preiau structura acesteia; identificatorii lor se afișează fără ea.
 Devices to place	Dispozitive de plasat
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Dispozitivele a căror funcție principală se află în casetă primesc identificatorii stabiliți aici; aspectele goale se moștenesc de la pagină sau de la o casetă care o cuprinde.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Dispozitive fără simbol: cu identificator, articol și descriere, unul sau o serie numerotată, de plasat ulterior din panoul Dispozitive
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispozitive, conexiuni și borne: filtrare, completare, căutare și înlocuire, CSV
 Dew point	Punct de rouă
 Diameter	Diametru
@@ -1883,7 +1888,9 @@ New chat	Discuție nouă
 New colour code	Cod de culoare nou
 New connection class	Clasă de conexiune nouă
 New cover sheet	Pagină de copertă nouă
+New device	Dispozitiv nou
 New devices get the letters of the scheme; the check compares the tags with it	Dispozitivele noi primesc literele schemei; verificarea compară identificatorii cu ea
+New device…	Dispozitiv nou…
 New document page…	Pagină de document nouă…
 New empty	Nou, gol
 New enclosure	Carcasă nouă
@@ -2376,6 +2383,7 @@ Place the built-in symbol	Plasează simbolul integrat
 Place the georeferenced point everything is measured from	Plasați punctul georeferențiat de la care se măsoară totul
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Plasați punctul georeferențiat al instalației în planul de situație; coordonatele lui se introduc în panoul Clădiri, fiecare punct se măsoară de la el
 Place the imported symbol	Plasează simbolul importat
+Place this device	Plasează acest dispozitiv
 Place with the mouse	Plasare cu mouse-ul
 Placed by hand	Plasat manual
 Placed by hand; choosing a side places them anew.	Plasate manual; alegerea unei laturi le plasează din nou.
@@ -2624,6 +2632,7 @@ Remove {} library items	Elimină {} elemente de bibliotecă
 Remove {} old marks	Eliminare {} marcaje vechi
 Removed in the target	Eliminat în destinație
 Removes the definitions no page or device uses	Elimină definițiile pe care nu le folosește nicio pagină și niciun dispozitiv
+Removes the device with its data, its parts and its place in the panel layout	Elimină dispozitivul cu datele sale, articolele sale și locul său în dispunerea dulapului
 Removes the list of this kind: its items are looked up in the project's list again	Elimină lista acestui tip: elementele lui sunt căutate din nou în lista proiectului
 Removes the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
@@ -2918,6 +2927,7 @@ Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
 Select on this page	Selectare pe această pagină
+Select part…	Selectează articolul…
 Select same type	Selectează același tip
 Select the devices to number on the page.	Selectați pe pagină dispozitivele de numerotat.
 Select wire	Selectează firul
@@ -3409,6 +3419,7 @@ The names of the pages follow	Numele paginilor se schimbă odată cu el
 The new features of every version of OpenECraft, one page per version	Funcțiile noi ale fiecărei versiuni OpenECraft, câte o pagină pe versiune
 The new symbol cuts {} wires	Noul simbol taie {} fire
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Următorul clic sau punct tastat devine punctul de bază al acestei pagini: bara de stare arată coordonatele față de el, iar x y tastate pornesc de la el; !x y tastează un punct al paginii
+The number at the end of the tag is counted on	Numărul de la sfârșitul identificatorului este continuat
 The object belongs to option {}, which is switched off.	Obiectul aparține opțiunii {}, care este dezactivată.
 The object has changed in the meantime	Obiectul s-a schimbat între timp
 The open project already has your version	Proiectul deschis are deja versiunea dvs.
@@ -3857,6 +3868,7 @@ With the current pages; the approvals so far become void	Cu paginile curente; av
 With the levels below	Cu nivelurile de dedesubt
 With values only	Numai cu valori
 Withdraw	Retragere
+Without a part	Fără articol
 Without a reference point the plant is measured from its origin, north towards the rear.	Fără punct de referință, instalația se măsoară din origine, nordul spre spate.
 Without approvers a new revision is released directly.	Fără avizatori, o revizie nouă este aprobată direct.
 Without bus system	Fără sistem de magistrală
@@ -4013,6 +4025,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m est, {} m nord de punctul de referință
 {}  (door)	{}  (ușă)
 {}  (free)	{}  (liber)
+{}  (no symbol)	{}  (fără simbol)
 {}  (used)	{}  (utilizat)
 {}  ({} placed, {} free)	{}  ({} plasate, {} libere)
 {}  building	{}  clădire

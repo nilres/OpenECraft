@@ -240,6 +240,7 @@ Counting step (default 1)	计数步长（默认 1）
 Covers fitted; false takes them off	盖板已安装；false 表示拆下
 Creates a bus cable for the connection (without cable tag)	为该连接创建总线电缆（无电缆标识符）
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	为每个没有电缆的总线连接创建总线类型的电缆（类型、芯线、截面积）
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	创建没有符号、以后再放置的设备：从一个标识符起一个或多个连续编号，每个都带描述和主部件（连同其必需附件）；如果某个标识符已存在，则不创建任何设备
 Creates or changes a PCT loop of the pre-planning	创建或更改预规划的 PCT 回路
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	创建或更改 PLC 站（控制器、分布式 I/O、驱动器、HMI）。更改地址方案会转换其点的地址
 Creates or changes a bus system (PROFINET, EtherCAT, …)	创建或更改总线系统（PROFINET、EtherCAT、…）
@@ -312,6 +313,7 @@ Deletes a work area	删除工作区
 Deletes symbols, wires, texts and shapes	删除符号、导线、文本和形状
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	删除某一结构层级及其下层的报表块及其生成的页面；从其他项目输出的固定页面保留
 Depth in mm	深度 (mm)
+Description of each device	每个设备的描述
 Description of the macro	宏的描述
 Device boxes	设备框
 Device description id (empty: from the parts)	设备描述 ID（空：取自部件）
@@ -495,6 +497,7 @@ Give either a page or a building and a level	请指定一个页，或一个建�
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
 Give only one of {}	仅提供 {} 中的一个
+Give tag or structure, not both: a tag names its structure itself	请提供 tag 或 structure，不能同时提供：标识符本身已包含其结构
 Give the corners of the outline or a drawing, not both	请给出轮廓的角或图纸，不要同时给出两者
 Give the latitude and the longitude together	请同时给出纬度和经度
 Give the latitude and the longitude: the reference point of the plot has none	请给出纬度和经度：场地的参考点没有纬度和经度
@@ -989,6 +992,7 @@ Nothing to remove: {} {}	没有可删除的内容：{} {}
 Number of columns	列数
 Number of copies (default 1)	副本数（默认 1）
 Number of cores of the cable (default: 3, three-phase 5)	电缆芯数（默认：3，三相 5）
+Number of devices (default 1)	设备数（默认 1）
 Number of equal bars	相同铜排的数量
 Number of indexed values (0 = a single value)	索引值数量（0 = 单个值）
 Number of objects of the group to skip (default 0)	要跳过的组中对象数量（默认 0）
@@ -1485,6 +1489,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	存储校准系数
 Strip along the walls that is no part of the working plane, in mm (default 500)	沿墙的、不属于工作面的带，单位 mm（默认 500）
 Structure identifiers, aspects, work areas and letter codes	结构标识符、方面、工作区和字母代码
+Structure of a tag given automatically, e.g. =A1+CAB1	自动分配的标识符的结构，例如 =A1+CAB1
 Structure of the target page: different (default), always or never	目标页的结构：different（默认）、always 或 never
 Subprojects, model options and the project data check	子项目、模型选项和项目数据检查
 Suggest parts	建议部件
@@ -1504,6 +1509,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	原�
 T-connections: dot, large_dot or none	T 形连接：dot、large_dot 或 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T型节点：主干方向；桥接：连接进入的一侧（left、right、up 或 down）
 Tag new devices by the format (default off: letter & n)	按格式为新设备编标识（默认关闭：letter & n）
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	第一个设备的标识符；其末尾编号将继续计数（默认：按部件字母的下一个空闲标识符）
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退

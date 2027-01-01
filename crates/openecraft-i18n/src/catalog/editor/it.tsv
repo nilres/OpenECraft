@@ -520,6 +520,7 @@ Choose a fill first: a shape without a fill needs its outline	Scegliere prima un
 Choose a model of the service	Scegli un modello del servizio
 Choose a revision, a checkpoint or a project file to compare the project with.	Scegli una revisione, un punto di controllo o un file di progetto con cui confrontare il progetto.
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
+Choose a symbol in the Insert center: it gets the tag {}	Scegliere un simbolo nel Centro di inserimento: riceve la sigla {}
 Choose another project	Scegli un altro progetto
 Choose file…	Scegli file…
 Choose image…	Scegli immagine…
@@ -547,6 +548,7 @@ Click centre, then a point on the circle	Fai clic sul centro, poi su un punto de
 Click in a room to place {}	Fare clic in un locale per posizionare {}
 Click in the panel layout: a single item of an assembly	Clic nel layout del quadro: un singolo elemento di un gruppo
 Click into the page to place the image	Fai clic nella pagina per posizionare l'immagine
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Fare clic nella pagina per posizionare la funzione principale del suo articolo; senza articolo, scegliere un simbolo nel Centro di inserimento, che riceve questa sigla
 Click into the page to place {}	Fai clic nella pagina per posizionare {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Fare clic su una faccia del quadro: posiziona il dispositivo · A: punto di presa successivo · Esc: termina · trascina: orbita · rotellina: zoom
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Fai clic su una pagina per disegnare ancora una volta la funzione, ad es. su una pagina unifilare o di panoramica · {} ruota · {} specchia · Esc o clic destro per annullare
@@ -749,6 +751,7 @@ Create draft	Crea bozza
 Create revision	Crea revisione
 Created	Creato
 Created on the server	Creato sul server
+Created without a symbol: {}	Creati senza simbolo: {}
 Created {}	Creato il {}
 Created {} as a copy of {} and opened it	{} creato come copia di {} e aperto
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Crea sul server un nuovo progetto dallo stato salvato di questo; prima ne imposti il nome e le proprietà
@@ -821,6 +824,7 @@ Delete air-termination rod	Elimina asta di captazione
 Delete cable (its wires are removed from it)	Elimina cavo (i suoi conduttori vengono rimossi)
 Delete comment	Elimina commento
 Delete completely	Elimina completamente
+Delete device	Elimina dispositivo
 Delete earth electrode	Elimina dispersore
 Delete enclosure	Elimina armadio
 Delete enclosure {} with everything placed in it?	Eliminare l'armadio {} con tutto ciò che vi è posizionato?
@@ -901,6 +905,7 @@ Devices of {}	Dispositivi di {}
 Devices placed on the page get its structure; their tags are shown without it.	I dispositivi posizionati sulla pagina ne ricevono la struttura; le loro sigle vengono mostrate senza di essa.
 Devices to place	Dispositivi da posizionare
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	I dispositivi la cui funzione principale si trova nel riquadro prendono gli identificatori impostati qui; gli aspetti vuoti vengono ereditati dalla pagina o da un riquadro circostante.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Dispositivi senza simbolo: con sigla, articolo e descrizione, uno solo o una serie numerata, da posizionare in seguito dal riquadro Dispositivi
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispositivi, collegamenti e morsetti: filtra, compila, trova e sostituisci, CSV
 Dew point	Punto di rugiada
 Diameter	Diametro
@@ -1884,7 +1889,9 @@ New chat	Nuova chat
 New colour code	Nuovo codice colore
 New connection class	Nuova classe di collegamento
 New cover sheet	Nuova copertina
+New device	Nuovo dispositivo
 New devices get the letters of the scheme; the check compares the tags with it	I nuovi dispositivi ricevono le lettere dello schema; la verifica confronta le sigle con esso
+New device…	Nuovo dispositivo…
 New document page…	Nuova pagina documento…
 New empty	Nuovo vuoto
 New enclosure	Nuovo armadio
@@ -2377,6 +2384,7 @@ Place the built-in symbol	Posiziona il simbolo integrato
 Place the georeferenced point everything is measured from	Posiziona il punto georeferenziato da cui si misura tutto
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Posiziona il punto georeferenziato dell'impianto nella planimetria; le sue coordinate vanno nel riquadro Edifici, ogni punto si misura da esso
 Place the imported symbol	Posiziona il simbolo importato
+Place this device	Posiziona questo dispositivo
 Place with the mouse	Posiziona con il mouse
 Placed by hand	Posizionato a mano
 Placed by hand; choosing a side places them anew.	Posizionati manualmente; scegliere un lato li posiziona di nuovo.
@@ -2625,6 +2633,7 @@ Remove {} library items	Rimuovi {} elementi di libreria
 Remove {} old marks	Rimuovi {} contrassegni obsoleti
 Removed in the target	Rimosso nella destinazione
 Removes the definitions no page or device uses	Rimuove le definizioni che nessuna pagina o dispositivo utilizza
+Removes the device with its data, its parts and its place in the panel layout	Rimuove il dispositivo con i suoi dati, i suoi articoli e la sua posizione nel layout del quadro
 Removes the list of this kind: its items are looked up in the project's list again	Rimuove l'elenco di questo tipo: i suoi elementi si cercano di nuovo nell'elenco del progetto
 Removes the mounting plane with everything mounted on it	Rimuove il piano di montaggio con tutto ciò che vi è montato
 Removes the option; its content stays in the project	Rimuove l'opzione; il suo contenuto resta nel progetto
@@ -2919,6 +2928,7 @@ Select device	Seleziona dispositivo
 Select none	Deseleziona tutto
 Select objects on the page first	Selezionare prima degli oggetti sulla pagina
 Select on this page	Seleziona in questa pagina
+Select part…	Seleziona articolo…
 Select same type	Seleziona lo stesso tipo
 Select the devices to number on the page.	Selezionare sulla pagina i dispositivi da numerare.
 Select wire	Seleziona filo
@@ -3413,6 +3423,7 @@ The names of the pages follow	I nomi delle pagine si adeguano
 The new features of every version of OpenECraft, one page per version	Le nuove funzioni di ogni versione di OpenECraft, una pagina per versione
 The new symbol cuts {} wires	Il nuovo simbolo taglia {} fili
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Il prossimo clic o punto digitato diventa il punto base di questa pagina: la barra di stato mostra le coordinate rispetto a esso e gli x y digitati partono da esso; !x y digita un punto della pagina
+The number at the end of the tag is counted on	Il numero alla fine della sigla viene incrementato
 The object belongs to option {}, which is switched off.	L'oggetto appartiene all'opzione {}, che è disattivata.
 The object has changed in the meantime	L'oggetto è stato modificato nel frattempo
 The open project already has your version	Il progetto aperto ha già la tua versione
@@ -3862,6 +3873,7 @@ With the current pages; the approvals so far become void	Con le pagine attuali; 
 With the levels below	Con i livelli sottostanti
 With values only	Solo con valori
 Withdraw	Ritira
+Without a part	Senza articolo
 Without a reference point the plant is measured from its origin, north towards the rear.	Senza punto di riferimento l'impianto si misura dalla sua origine, nord verso il retro.
 Without approvers a new revision is released directly.	Senza approvatori una nuova revisione viene rilasciata direttamente.
 Without bus system	Senza sistema bus
@@ -4018,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m a est, {} m a nord del punto di riferimento
 {}  (door)	{}  (porta)
 {}  (free)	{}  (libero)
+{}  (no symbol)	{}  (senza simbolo)
 {}  (used)	{}  (utilizzato)
 {}  ({} placed, {} free)	{}  ({} posizionati, {} liberi)
 {}  building	{}  edificio

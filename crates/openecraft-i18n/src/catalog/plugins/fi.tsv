@@ -476,6 +476,7 @@ Creates a configuration from a macro with components and values; the project kee
 Creates a planning object: a segment below a segment, or a function, loop, container or connection plan in a segment or in a container of it; from a segment definition with its default values and nested children	Luo suunnitteluobjektin: segmentin segmentin alle tai toiminnon, piirin, säilön tai kytkentäsuunnitelman segmenttiin tai sen säilöön; segmenttimäärityksestä oletusarvoineen ja sisäkkäisine aliobjekteineen
 Creates a record of a plugin or changes fields of one	Luo lisäosan tietueen tai muuttaa tietueen kenttiä
 Creates a working section, a part of the project as a saved filter, or changes the values given of the one of this name	Luo työosion, joka on osa projektista tallennettuna suodattimena, tai muuttaa tämännimisen työosion annettuja arvoja
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Luo laitteita ilman symbolia myöhemmin sijoitettavaksi: yhden tai useita tunnuksesta eteenpäin laskien, kullakin kuvaus ja pääosa (vaadittuine tarvikkeineen); mitään ei luoda, jos jokin tunnus on jo olemassa
 Creates or changes a PCT loop of the pre-planning	Luo tai muuttaa esisuunnittelun instrumentointipiirin
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Luo tai muuttaa PLC-aseman (ohjain, hajautettu I/O, käyttö, HMI). Osoitemallin muuttaminen muuntaa sen pisteiden osoitteet
 Creates or changes a bus port of a device that is no PLC station (drive, valve terminal, converter), so that it joins a bus system	Luo tai muuttaa muun kuin PLC-aseman (käyttö, venttiilisaareke, taajuusmuuttaja) väyläporttia, jotta se liittyy väyläjärjestelmään
@@ -587,6 +588,7 @@ Depth in mm (default 600)	Syvyys millimetreinä (oletus 600)
 Depth of the covered rectangle in mm	Peitetyn suorakulmion syvyys millimetreinä
 Depth of the lines in the floor below its surface in mm	Lattiassa kulkevien linjojen syvyys lattian pinnasta millimetreinä
 Depth of the slots in the walls for flush-mounted lines in mm	Uppoasennettavien linjojen seinäurien syvyys millimetreinä
+Description of each device	Kunkin laitteen kuvaus
 Description of the check scheme	Tarkistuskaavion kuvaus
 Description of the macro	Makron kuvaus
 Description; empty removes that of the language	Kuvaus; tyhjä poistaa kyseisen kielen kuvauksen
@@ -893,6 +895,7 @@ Give items to add or to release	Anna lisättävät tai vapautettavat kohteet
 Give letter and letter_format together	Anna letter ja letter_format yhdessä
 Give one of page, id, device and rule	Anna yksi seuraavista: page, id, device tai rule
 Give only one of {}	Anna vain yksi seuraavista: {}
+Give tag or structure, not both: a tag names its structure itself	Anna tag tai structure, ei molempia: tunnus kertoo itse rakenteensa
 Give the corners of the outline or a drawing, not both	Anna ääriviivan kulmat tai piirustus, ei molempia
 Give the design specification either as JSON or as a sheet	Anna suunnittelumäärittely joko JSON-muodossa tai taulukkona
 Give the kind of the planning object or its segment definition	Anna suunnitteluobjektin laji tai sen segmenttimääritys
@@ -1861,6 +1864,7 @@ Number of columns	Sarakkeiden määrä
 Number of copies (default 1)	Kopioiden määrä (oletus 1)
 Number of cores of the cable (default: 3, three-phase 5)	Kaapelin johdinten määrä (oletus: 3, kolmivaiheinen 5)
 Number of cores to leave free	Vapaaksi jätettävien johtimien määrä
+Number of devices (default 1)	Laitteiden määrä (oletus 1)
 Number of equal bars	Samanlaisten kiskojen määrä
 Number of indexed values (0 = a single value)	Indeksoitujen arvojen määrä (0 = yksi arvo)
 Number of indexes in the preview (default 5)	Indeksien määrä esikatselussa (oletus 5)
@@ -2757,6 +2761,7 @@ Strips the sheath of a cable at one end: the cable ends at the point given, from
 Structure identifiers and page codes nothing uses (default: true)	Rakennetunnukset ja sivukoodit, joita mikään ei käytä (oletus: true)
 Structure identifiers by aspect (assignment, function, installation, location, other, product); null takes one back	Rakennetunnisteet näkökulman mukaan (assignment, function, installation, location, other, product); null poistaa tunnisteen
 Structure identifiers, aspects, work areas and letter codes	Rakennetunnukset, aspektit, työalueet ja kirjaintunnukset
+Structure of a tag given automatically, e.g. =A1+CAB1	Automaattisesti annettavan tunnuksen rakenne, esim. =A1+CAB1
 Structure of the next free tag, e.g. =A1+CAB1	Seuraavan vapaan laitetunnuksen rakenne, esim. =A1+CAB1
 Structure of the target page: different (default), always or never	Kohdesivun rakenne: different (oletus), always tai never
 Structure the next free tag is given in, e.g. =A1+C1 (only without tag)	Rakenne, jossa seuraava vapaa tunnus annetaan, esim. =A1+C1 (vain ilman parametria tag)
@@ -2795,6 +2800,7 @@ TT system: earth resistance RA of the exposed parts in Ω (0: not given)	TT-jär
 Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet muodon mukaan (oletuksena pois: letter & n)
 Tag of the container in the segment the object goes into	Segmentissä olevan säilön tunnus, johon objekti sijoitetaan
 Tag of the counterpart plug, e.g. -X11	Vastaliittimen laitetunnus, esim. -X11
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Ensimmäisen laitteen tunnus; sen viimeistä numeroa jatketaan (oletus: seuraava vapaa tunnus osan kirjaimilla)
 Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhjä: segmentti)
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset

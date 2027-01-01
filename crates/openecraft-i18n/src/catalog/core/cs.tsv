@@ -1464,7 +1464,6 @@ Number of auxiliary functions	Počet pomocných funkcí
 Number of changeover contacts	Počet přepínacích kontaktů
 Number of columns of the plot frame	Počet sloupců rámečku
 Number of cores	Počet žil
-Number of devices	Počet přístrojů
 Number of functions	Počet funkcí
 Number of motor poles	Počet pólů motoru
 Number of pages	Počet stránek
@@ -2459,6 +2458,7 @@ The mounting plate of {} does not fit into {}	Montážní deska z {} se nevejde 
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
 The next free id is already in use	Další volné ID je již použito
+The number of devices must be between 1 and {}	Počet přístrojů musí být mezi 1 a {}
 The number of the simulation step is too large: {}	Číslo v kroku simulace je příliš velké: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schéma číslování zvolené pro index revize už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
@@ -3007,6 +3007,7 @@ yellow	žlutá
 {} has no door or window {}	{} nemá dveře ani okno {}
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}
+{} has no number at its end to count on	{} nemá na konci číslo, od kterého by šlo počítat
 {} has no part {}	{} nemá artikl {}
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} má projekt otevřený v OpenECraft {} (verze připojení {}), tento program je OpenECraft {} (verze připojení {}): všichni, kdo složku sdílejí, musí používat stejnou verzi

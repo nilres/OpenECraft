@@ -520,6 +520,7 @@ Choose a fill first: a shape without a fill needs its outline	Először válassz
 Choose a model of the service	Válassza ki a szolgáltatás egy modelljét
 Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a room first: floor-standing parts go on its floor.	Először válasszon helyiséget: a padlón álló alkatrészek a padlójára kerülnek.
+Choose a symbol in the Insert center: it gets the tag {}	Válasszon szimbólumot a Beszúrási központban: ezt az azonosítót kapja: {}
 Choose another project	Másik projekt választása
 Choose file…	Fájl kiválasztása…
 Choose image…	Kép kiválasztása…
@@ -547,6 +548,7 @@ Click centre, then a point on the circle	Kattintson a középpontra, majd a kör
 Click in a room to place {}	Kattintson egy helyiségbe {} elhelyezéséhez
 Click in the panel layout: a single item of an assembly	Kattintás a szekrényelrendezésben: egy szerelvény egyetlen eleme
 Click into the page to place the image	Kattintson az oldalra a kép elhelyezéséhez
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Kattintson az oldalra az alkatrésze főfunkciójának elhelyezéséhez; alkatrész nélkül válasszon a Beszúrási központban egy szimbólumot, amely ezt az azonosítót kapja
 Click into the page to place {}	Kattintson az oldalra a(z) {} elhelyezéséhez
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Kattintson a szekrény egy felületére: a készülék elhelyezése · A: következő fogópont · Esc: befejezés · húzás: körbeforgatás · görgő: nagyítás
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kattintson egy oldalra a funkció újbóli megrajzolásához, pl. egyvonalas vagy áttekintő oldalon · {} forgatás · {} tükrözés · Esc vagy jobb kattintás: mégse
@@ -749,6 +751,7 @@ Create draft	Piszkozat létrehozása
 Create revision	Revízió létrehozása
 Created	Létrehozva
 Created on the server	Létrehozva a szerveren
+Created without a symbol: {}	Szimbólum nélkül létrehozva: {}
 Created {}	Létrehozva: {}
 Created {} as a copy of {} and opened it	{} létrehozva {} másolataként, és megnyitva
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Új projektet hoz létre a szerveren ennek a projektnek a mentett állapotából; előbb megadja a nevét és a tulajdonságait
@@ -821,6 +824,7 @@ Delete air-termination rod	Felfogórúd törlése
 Delete cable (its wires are removed from it)	Kábel törlése (a vezetékei lekerülnek róla)
 Delete comment	Megjegyzés törlése
 Delete completely	Teljes törlés
+Delete device	Készülék törlése
 Delete earth electrode	Földelő törlése
 Delete enclosure	Szekrény törlése
 Delete enclosure {} with everything placed in it?	Törli a(z) {} szekrényt mindennel, ami benne van?
@@ -901,6 +905,7 @@ Devices of {}	{} eszközei
 Devices placed on the page get its structure; their tags are shown without it.	Az oldalon elhelyezett készülékek megkapják annak struktúráját; azonosítóik nélküle jelennek meg.
 Devices to place	Elhelyezendő készülékek
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Azok a készülékek, amelyek főfunkciója a keretben van, az itt megadott azonosítókat kapják; az üres aspektusok az oldaltól vagy egy befoglaló kerettől öröklődnek.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Szimbólum nélküli készülékek: azonosítóval, alkatrésszel és leírással, egy vagy egy számozott sor, későbbi elhelyezésre a Készülékek panelről
 Devices, connections and terminals: filter, fill, find and replace, CSV	Készülékek, összeköttetések és sorkapcsok: szűrés, kitöltés, keresés és csere, CSV
 Dew point	Harmatpont
 Diameter	Átmérő
@@ -1885,7 +1890,9 @@ New chat	Új csevegés
 New colour code	Új színkód
 New connection class	Új összeköttetési osztály
 New cover sheet	Új fedlap
+New device	Új készülék
 New devices get the letters of the scheme; the check compares the tags with it	Az új készülékek a séma betűit kapják; az ellenőrzés ezzel veti össze az azonosítókat
+New device…	Új készülék…
 New document page…	Új dokumentumoldal…
 New empty	Új, üres
 New enclosure	Új szekrény
@@ -2380,6 +2387,7 @@ Place the built-in symbol	Beépített szimbólum elhelyezése
 Place the georeferenced point everything is measured from	A georeferált pont elhelyezése, amelytől minden mérés indul
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	A létesítmény georeferált pontjának elhelyezése a helyszínrajzon; koordinátái az Épületek panelre kerülnek, minden pontot tőle mérnek
 Place the imported symbol	Importált szimbólum elhelyezése
+Place this device	Készülék elhelyezése
 Place with the mouse	Elhelyezés egérrel
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
@@ -2628,6 +2636,7 @@ Remove {} library items	{} könyvtári elem eltávolítása
 Remove {} old marks	{} régi jelölés eltávolítása
 Removed in the target	Eltávolítva a célban
 Removes the definitions no page or device uses	Eltávolítja azokat a definíciókat, amelyeket egyetlen oldal vagy készülék sem használ
+Removes the device with its data, its parts and its place in the panel layout	Eltávolítja a készüléket az adataival, az alkatrészeivel és a szekrényelrendezésbeli helyével együtt
 Removes the list of this kind: its items are looked up in the project's list again	Eltávolítja ennek a fajtának a listáját: elemeit újra a projekt listájában keresik
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
@@ -2922,6 +2931,7 @@ Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
+Select part…	Alkatrész kiválasztása…
 Select same type	Azonos típus kijelölése
 Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
@@ -3414,6 +3424,7 @@ The names of the pages follow	Az oldalak neve is változik
 The new features of every version of OpenECraft, one page per version	Az OpenECraft minden verziójának új funkciói, verziónként egy oldal
 The new symbol cuts {} wires	Az új szimbólum {} vezetéket vág el
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	A következő kattintás vagy beírt pont lesz ennek a lapnak a bázispontja: az állapotsor ehhez képest mutatja a koordinátákat, a beírt x y innen indul; !x y a lap egy pontját adja meg
+The number at the end of the tag is counted on	Az azonosító végén lévő szám folytatódik
 The object belongs to option {}, which is switched off.	Az objektum a(z) {} opcióhoz tartozik, amely ki van kapcsolva.
 The object has changed in the meantime	Az objektum közben megváltozott
 The open project already has your version	A megnyitott projekt már az Ön változatát tartalmazza
@@ -3862,6 +3873,7 @@ With the current pages; the approvals so far become void	Az aktuális oldalakkal
 With the levels below	Az alatta lévő szintekkel
 With values only	Csak értékkel rendelkezők
 Withdraw	Visszavonás
+Without a part	Alkatrész nélkül
 Without a reference point the plant is measured from its origin, north towards the rear.	Referenciapont nélkül a létesítményt az origójától mérik, észak hátrafelé.
 Without approvers a new revision is released directly.	Jóváhagyók nélkül az új revízió közvetlenül kiadásra kerül.
 Without bus system	Buszrendszer nélkül
@@ -4018,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m-re keletre, {} m-re északra a referenciaponttól
 {}  (door)	{}  (ajtó)
 {}  (free)	{}  (szabad)
+{}  (no symbol)	{}  (nincs szimbólum)
 {}  (used)	{}  (használatban)
 {}  ({} placed, {} free)	{}  ({} elhelyezve, {} szabad)
 {}  building	{}  épület

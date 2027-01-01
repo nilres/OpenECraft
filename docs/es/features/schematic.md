@@ -869,7 +869,7 @@ armario, en la vista 2D y en la 3D. Un clic lleva allí. Comando: `list_placemen
 
 Páginas (opcionalmente agrupadas por estructura con las descripciones de la
 gestión de identificadores de estructura), dispositivos (seleccionar en la página,
-colocar más funciones, renombrar), conexiones (filtrar, mostrar, seleccionar, añadir una
+colocar más funciones, renombrar, seleccionar un artículo), conexiones (filtrar, mostrar, seleccionar, añadir una
 definición de conexión), cables (conductores en su orden con sus hilos, *Subir* / *Bajar*, definiciones de cable,
 dibujar una definición de cable), capas y la comprobación.
 La pestaña *No colocados* lista lo que los datos del proyecto tienen y el esquema no:
@@ -880,6 +880,13 @@ definidos en el proyecto que ningún punto de conexión de potencial lleva todav
 arrastre uno a la página (o haga clic en él y después en la página) para colocarlo con
 identificador, dirección y designaciones. Comando:
 `list_unplaced`.
+
+La pestaña *Dispositivos* lista también los dispositivos sin símbolo, marcados con *(sin símbolo)*: los
+previstos de antemano y aquellos cuyos símbolos se eliminaron mientras sus datos quedaron.
+*Nuevo dispositivo…* (el botón de la pestaña y *Dispositivos › Dispositivos* de la cinta) los crea con identificador,
+artículo y descripción, uno o una serie cuyo último número se sigue contando (`-K08`, `-K09`, `-K10`). Su menú contextual
+coloca el dispositivo con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
+sus datos. Comandos: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
 páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación

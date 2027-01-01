@@ -781,7 +781,7 @@ view. A click goes there. Command: `list_placements`.
 ## Navigators
 
 Pages (optionally grouped by structure with the descriptions of the
-structure management), devices (select on page, place further functions, rename),
+structure management), devices (select on page, place further functions, rename, select a part),
 connections (filter, show, select, add a connection definition), cables (cores in
 their order with their wires, *Move up* / *Move down*, cable definitions, draw a cable definition), layers and the check.
 The *Unplaced* tab lists what the project data has but the schematic does not: the
@@ -791,6 +791,13 @@ channels of PLC cards with a device description that have no input / output symb
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
+
+The *Devices* tab lists the devices without a symbol too, marked *(no symbol)*: those planned
+ahead and those whose symbols were deleted while their data stayed. *New device…* (the button
+of the tab and *Devices › Devices* of the ribbon) creates them with tag, part and description, one or a
+row whose last number is counted on (`-K08`, `-K09`, `-K10`). Their context menu places
+the device with the symbol of its part, selects a part or deletes the device with its data.
+Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,

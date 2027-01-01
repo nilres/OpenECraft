@@ -706,6 +706,7 @@ Notes	Huomautukset
 Nothing changed since the last commit	Mitään ei ole muuttunut viimeisimmän commitin jälkeen
 Number	Numero
 Number of cables	Kaapelien määrä
+Number of devices	Laitteiden määrä
 Number of down conductors (0: as many as the class needs for the walls)	Alastulojohtimien määrä (0: niin monta kuin luokka seinille vaatii)
 Number of slots (0: no limit)	Paikkojen määrä (0: ei rajoitusta)
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla

@@ -519,6 +519,7 @@ Choose a fill first: a shape without a fill needs its outline	Nejprve zvolte vý
 Choose a model of the service	Vyberte model služby
 Choose a revision, a checkpoint or a project file to compare the project with.	Vyberte revizi, kontrolní bod nebo soubor projektu, se kterým se projekt porovná.
 Choose a room first: floor-standing parts go on its floor.	Nejprve zvolte místnost: artikly stojící na podlaze patří na její podlahu.
+Choose a symbol in the Insert center: it gets the tag {}	Vyberte symbol v Centru vkládání: dostane označení {}
 Choose another project	Vybrat jiný projekt
 Choose file…	Vybrat soubor…
 Choose image…	Vybrat obrázek…
@@ -546,6 +547,7 @@ Click centre, then a point on the circle	Klikněte na střed, pak na bod kružni
 Click in a room to place {}	Klikněte do místnosti pro umístění {}
 Click in the panel layout: a single item of an assembly	Klepnutí v rozvržení rozváděče: jediná položka sestavy
 Click into the page to place the image	Kliknutím do stránky umístíte obrázek
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Kliknutím do stránky umístíte hlavní funkci jeho artiklu; bez artiklu vyberte v Centru vkládání symbol, který dostane toto označení
 Click into the page to place {}	Kliknutím do stránky umístíte {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klikněte na plochu rozváděče: umístit přístroj · A: další úchopový bod · Esc: ukončit · tažení: otáčení · kolečko: zoom
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kliknutím na stránku nakreslíte funkci ještě jednou, např. na jednopólové nebo přehledové stránce · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko zruší
@@ -748,6 +750,7 @@ Create draft	Vytvořit koncept
 Create revision	Vytvořit revizi
 Created	Vytvořeno
 Created on the server	Vytvořeno na serveru
+Created without a symbol: {}	Vytvořeno bez symbolu: {}
 Created {}	Vytvořeno {}
 Created {} as a copy of {} and opened it	{} vytvořen jako kopie {} a otevřen
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Vytvoří na serveru nový projekt z uloženého stavu tohoto projektu; nejprve nastavíte jeho název a vlastnosti
@@ -820,6 +823,7 @@ Delete air-termination rod	Smazat jímací tyč
 Delete cable (its wires are removed from it)	Odstranit kabel (jeho vodiče z něj budou odebrány)
 Delete comment	Odstranit komentář
 Delete completely	Odstranit úplně
+Delete device	Odstranit přístroj
 Delete earth electrode	Smazat zemnič
 Delete enclosure	Odstranit skříň
 Delete enclosure {} with everything placed in it?	Odstranit skříň {} se vším, co je v ní umístěno?
@@ -900,6 +904,7 @@ Devices of {}	Zařízení {}
 Devices placed on the page get its structure; their tags are shown without it.	Přístroje umístěné na stránce převezmou její strukturu; jejich označení se zobrazují bez ní.
 Devices to place	Přístroje k umístění
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Přístroje, jejichž hlavní funkce leží v rámečku, dostanou zde nastavené identifikátory; prázdné aspekty se dědí ze stránky nebo z obklopujícího rámečku.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Přístroje bez symbolu: s označením, artiklem a popisem, jeden nebo číslovaná řada, k pozdějšímu umístění z panelu Přístroje
 Devices, connections and terminals: filter, fill, find and replace, CSV	Přístroje, spojení a svorky: filtrovat, vyplnit, najít a nahradit, CSV
 Dew point	Rosný bod
 Diameter	Průměr
@@ -1883,7 +1888,9 @@ New chat	Nový chat
 New colour code	Nový kód barvy
 New connection class	Nová třída spojení
 New cover sheet	Nový titulní list
+New device	Nový přístroj
 New devices get the letters of the scheme; the check compares the tags with it	Nové přístroje dostanou písmena systému; kontrola s ním porovnává označení
+New device…	Nový přístroj…
 New document page…	Nová stránka dokumentu…
 New empty	Nový, prázdný
 New enclosure	Nová skříň
@@ -2376,6 +2383,7 @@ Place the built-in symbol	Umístit vestavěný symbol
 Place the georeferenced point everything is measured from	Umístit georeferencovaný bod, od kterého se vše měří
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
 Place the imported symbol	Umístit importovaný symbol
+Place this device	Umístit tento přístroj
 Place with the mouse	Umístit myší
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
@@ -2624,6 +2632,7 @@ Remove {} library items	Odebrat položky knihovny: {}
 Remove {} old marks	Odebrat staré značky ({})
 Removed in the target	Odebráno v cíli
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
+Removes the device with its data, its parts and its place in the panel layout	Odstraní přístroj s jeho daty, artikly a místem v rozvržení rozvaděče
 Removes the list of this kind: its items are looked up in the project's list again	Odebere seznam tohoto druhu: jeho položky se znovu hledají v seznamu projektu
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
@@ -2918,6 +2927,7 @@ Select device	Vybrat přístroj
 Select none	Nevybrat nic
 Select objects on the page first	Nejprve vyberte objekty na stránce
 Select on this page	Vybrat na této stránce
+Select part…	Vybrat artikl…
 Select same type	Vybrat stejný typ
 Select the devices to number on the page.	Vyberte na stránce přístroje k očíslování.
 Select wire	Vybrat vodič
@@ -3409,6 +3419,7 @@ The names of the pages follow	Názvy stránek se změní s tím
 The new features of every version of OpenECraft, one page per version	Nové funkce každé verze OpenECraft, jedna stránka na verzi
 The new symbol cuts {} wires	Vodiče přerušené novým symbolem: {}
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Další kliknutí nebo zadaný bod se stane základním bodem této stránky: stavový řádek ukazuje souřadnice vůči němu a zadané x y začínají od něj; !x y zadá bod stránky
+The number at the end of the tag is counted on	Číslo na konci označení se počítá dál
 The object belongs to option {}, which is switched off.	Objekt patří k volbě {}, která je vypnutá.
 The object has changed in the meantime	Objekt se mezitím změnil
 The open project already has your version	Otevřený projekt již obsahuje vaši verzi
@@ -3858,6 +3869,7 @@ With the current pages; the approvals so far become void	S aktuálními stránka
 With the levels below	S úrovněmi pod ním
 With values only	Pouze s hodnotami
 Withdraw	Stáhnout zpět
+Without a part	Bez artiklu
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez referenčního bodu se zařízení měří od počátku, sever směrem dozadu.
 Without approvers a new revision is released directly.	Bez schvalovatelů se nová revize uvolní přímo.
 Without bus system	Bez sběrnicového systému
@@ -4014,6 +4026,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m východně, {} m severně od referenčního bodu
 {}  (door)	{}  (dveře)
 {}  (free)	{}  (volná)
+{}  (no symbol)	{}  (bez symbolu)
 {}  (used)	{}  (použito)
 {}  ({} placed, {} free)	{}  (umístěno {}, volných {})
 {}  building	{}  budova

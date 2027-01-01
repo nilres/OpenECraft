@@ -2071,7 +2071,6 @@ Number of auxiliary functions	Aputoimintojen määrä
 Number of changeover contacts	Vaihtokoskettimien määrä
 Number of columns of the plot frame	Piirustuskehyksen sarakkeiden määrä
 Number of cores	Johdinten määrä
-Number of devices	Laitteiden määrä
 Number of functions	Toimintojen määrä
 Number of motor poles	Moottorin napaluku
 Number of pages	Sivujen määrä
@@ -3584,6 +3583,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The new folder needs a name without / and \\	Uusi kansio tarvitsee nimen ilman merkkejä / ja \\
 The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
 The number of components is not a whole number: {}	Komponenttien määrä ei ole kokonaisluku: {}
+The number of devices must be between 1 and {}	Laitteiden määrän on oltava välillä 1–{}
 The number of the simulation step is too large: {}	Simulaation askeleen luku on liian suuri: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lajin {} numerointikaavio tulee standardista {}, listassa alempana kuin {}
@@ -4520,6 +4520,7 @@ yellow	keltainen
 {} has no input or output {}	Kohteessa {} ei ole tuloa eikä lähtöä {}
 {} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	Valmistajalla {} ei ole tähän suunnitelmaan sopivaa kentällistä mittarikeskusta: käytetään yleistä keskuskaappijärjestelmää
+{} has no number at its end to count on	Tunnuksen {} lopussa ei ole numeroa, josta jatkaa
 {} has no part {}	Kohteella {} ei ole osaa {}
 {} has no unit	Kohteella {} ei ole yksikköä
 {} has no value to freeze	Kohteella {} ei ole jäädytettävää arvoa

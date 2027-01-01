@@ -244,6 +244,7 @@ Counting step (default 1)	Räknarsteg (standard 1)
 Covers fitted; false takes them off	Kåpor monterade; false tar av dem
 Creates a bus cable for the connection (without cable tag)	Skapar en busskabel för anslutningen (utan kabelbeteckning)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Skapar en kabel av busstypen (typ, ledare, tvärsnitt) för varje bussanslutning utan kabel
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Skapar apparater utan symbol, att placera senare: en eller flera räknade från en beteckning, var och en med en beskrivning och en huvudartikel (med dess obligatoriska tillbehör); inget skapas om en beteckning redan finns
 Creates or changes a PCT loop of the pre-planning	Skapar eller ändrar en instrumentslinga i förprojekteringen
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Skapar eller ändrar en PLC-station (styrenhet, distribuerad I/O, drivenhet, HMI). Om adresschemat ändras konverteras adresserna för dess punkter
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Skapar eller ändrar ett bussystem (PROFINET, EtherCAT, …)
@@ -317,6 +318,7 @@ Deletes a work area	Tar bort ett arbetsområde
 Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter och former
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Tar bort rapportblocken på och under en strukturnivå med sidorna de genererade; fasta sidor från ett annat projekt finns kvar
 Depth in mm	Djup i mm
+Description of each device	Beskrivning av varje apparat
 Description of the macro	Makrots beskrivning
 Device boxes	Apparatboxar
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
@@ -500,6 +502,7 @@ Give either a page or a building and a level	Ange antingen en sida eller en bygg
 Give either view or definition	Ange antingen view eller definition
 Give items to add or to release	Ange objekt att lägga till eller släppa
 Give only one of {}	Ange endast en av {}
+Give tag or structure, not both: a tag names its structure itself	Ange tag eller structure, inte båda: en beteckning anger själv sin struktur
 Give the corners of the outline or a drawing, not both	Ange konturens hörn eller en ritning, inte båda
 Give the latitude and the longitude together	Ange latitud och longitud tillsammans
 Give the latitude and the longitude: the reference point of the plot has none	Ange latitud och longitud: tomtens referenspunkt har ingen
@@ -1005,6 +1008,7 @@ Nothing to remove: {} {}	Inget att ta bort: {} {}
 Number of columns	Antal kolumner
 Number of copies (default 1)	Antal kopior (standard 1)
 Number of cores of the cable (default: 3, three-phase 5)	Antal ledare i kabeln (standard: 3, trefas 5)
+Number of devices (default 1)	Antal apparater (standard 1)
 Number of equal bars	Antal likadana skenor
 Number of indexed values (0 = a single value)	Antal indexerade värden (0 = ett enda värde)
 Number of objects of the group to skip (default 0)	Antal objekt i gruppen att hoppa över (standard 0)
@@ -1505,6 +1509,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Sparar de kalibrerade faktorerna
 Strip along the walls that is no part of the working plane, in mm (default 500)	Remsa längs väggarna som inte ingår i arbetsplanet, i mm (standard 500)
 Structure identifiers, aspects, work areas and letter codes	Strukturbeteckningar, aspekter, arbetsområden och bokstavskoder
+Structure of a tag given automatically, e.g. =A1+CAB1	Struktur för en beteckning som ges automatiskt, t.ex. =A1+CAB1
 Structure of the target page: different (default), always or never	Målsidans struktur: different (standard), always eller never
 Subprojects, model options and the project data check	Delprojekt, modellalternativ och kontrollen av projektdata
 Suggest parts	Föreslå artiklar
@@ -1524,6 +1529,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-förbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stycke: stammens riktning; brygga: sidan förbindelsen kommer från (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enligt formatet (standard av: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Den första apparatens beteckning; dess sista nummer räknas vidare (standard: nästa lediga beteckning med artikelns bokstäver)
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
 Tags of the devices that move it back	Beteckningar för apparaterna som flyttar den tillbaka
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Beteckningar för apparaterna som flyttar den framåt så länge de är på eller i drift, åtskilda med blanksteg; en motor som roterar bakåt flyttar den tillbaka

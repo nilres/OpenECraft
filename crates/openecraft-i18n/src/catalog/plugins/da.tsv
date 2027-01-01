@@ -244,6 +244,7 @@ Counting step (default 1)	Tællertrin (standard 1)
 Covers fitted; false takes them off	Afdækninger monteret; false tager dem af
 Creates a bus cable for the connection (without cable tag)	Opretter et buskabel til forbindelsen (uden kabelmærkning)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Opretter et kabel af bustypen (type, ledere, tværsnit) til hver busforbindelse uden kabel
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Opretter enheder uden symbol til senere placering: én eller flere talt videre fra en mærkning, hver med en beskrivelse og en hovedartikel (med dens påkrævede tilbehør); intet oprettes, hvis en mærkning allerede findes
 Creates or changes a PCT loop of the pre-planning	Opretter eller ændrer en PCT-sløjfe i forplanlægningen
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Opretter eller ændrer en PLC-station (controller, decentral I/O, drev, HMI). Ændring af adresseskemaet konverterer adresserne på dens punkter
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Opretter eller ændrer et bussystem (PROFINET, EtherCAT, …)
@@ -317,6 +318,7 @@ Deletes a work area	Sletter et arbejdsområde
 Deletes symbols, wires, texts and shapes	Sletter symboler, ledninger, tekster og figurer
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Sletter rapportblokkene på og under et strukturniveau med de sider, de har genereret; faste sider fra et andet projekt bliver
 Depth in mm	Dybde i mm
+Description of each device	Beskrivelse af hver enhed
 Description of the macro	Makroens beskrivelse
 Device boxes	Enhedsbokse
 Device description id (empty: from the parts)	Id for enhedsbeskrivelse (tom: fra artiklerne)
@@ -500,6 +502,7 @@ Give either a page or a building and a level	Angiv enten en side eller en bygnin
 Give either view or definition	Angiv enten view eller definition
 Give items to add or to release	Angiv elementer, der skal tilføjes eller frigives
 Give only one of {}	Angiv kun én af {}
+Give tag or structure, not both: a tag names its structure itself	Angiv tag eller structure, ikke begge: en mærkning angiver selv sin struktur
 Give the corners of the outline or a drawing, not both	Angiv omridsets hjørner eller en tegning, ikke begge
 Give the latitude and the longitude together	Angiv breddegrad og længdegrad sammen
 Give the latitude and the longitude: the reference point of the plot has none	Angiv breddegrad og længdegrad: grundens referencepunkt har ingen
@@ -1005,6 +1008,7 @@ Nothing to remove: {} {}	Intet at fjerne: {} {}
 Number of columns	Antal kolonner
 Number of copies (default 1)	Antal kopier (standard 1)
 Number of cores of the cable (default: 3, three-phase 5)	Antal ledere i kablet (standard: 3, trefaset 5)
+Number of devices (default 1)	Antal enheder (standard 1)
 Number of equal bars	Antal ens skinner
 Number of indexed values (0 = a single value)	Antal indekserede værdier (0 = én enkelt værdi)
 Number of objects of the group to skip (default 0)	Antal objekter i gruppen, der springes over (standard 0)
@@ -1505,6 +1509,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Gemmer de kalibrerede faktorer
 Strip along the walls that is no part of the working plane, in mm (default 500)	Strimmel langs væggene, der ikke er en del af arbejdsplanet, i mm (standard 500)
 Structure identifiers, aspects, work areas and letter codes	Strukturbetegnelser, aspekter, arbejdsområder og bogstavkoder
+Structure of a tag given automatically, e.g. =A1+CAB1	Struktur for en mærkning, der gives automatisk, f.eks. =A1+CAB1
 Structure of the target page: different (default), always or never	Målsidens struktur: different (standard), always eller never
 Subprojects, model options and the project data check	Delprojekter, modeloptioner og kontrollen af projektdataene
 Suggest parts	Foreslå artikler
@@ -1524,6 +1529,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stykke: stammens retning; bro: siden forbindelsen kommer fra (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter formatet (standard fra: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Mærkning af den første enhed; dens sidste nummer tælles videre (standard: den næste ledige mærkning med artiklens bogstaver)
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage

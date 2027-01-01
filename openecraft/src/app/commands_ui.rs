@@ -116,6 +116,7 @@ impl App {
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
+            Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
@@ -839,6 +840,7 @@ impl App {
                 self.io.open(ctx, Purpose::Document);
             }
             Cmd::NewSection => self.new_section(ctx),
+            Cmd::NewDevice => self.open_new_device(),
             Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::DuplicatePage => self.duplicate_pages(ctx),

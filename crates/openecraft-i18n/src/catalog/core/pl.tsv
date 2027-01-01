@@ -1476,7 +1476,6 @@ Number of auxiliary functions	Liczba funkcji pomocniczych
 Number of changeover contacts	Liczba styków przełącznych
 Number of columns of the plot frame	Liczba kolumn ramki
 Number of cores	Liczba żył
-Number of devices	Liczba urządzeń
 Number of functions	Liczba funkcji
 Number of motor poles	Liczba biegunów silnika
 Number of pages	Liczba stron
@@ -2478,6 +2477,7 @@ The mounting plate of {} does not fit into {}	Płyta montażowa z {} nie mieści
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
+The number of devices must be between 1 and {}	Liczba urządzeń musi wynosić od 1 do {}
 The number of the simulation step is too large: {}	Liczba w kroku symulacji jest za duża: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schematu numeracji wybranego dla indeksu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schemat numeracji rodzaju {} pochodzi z normy {}, niżej na liście niż {}
@@ -3027,6 +3027,7 @@ yellow	żółty
 {} has no door or window {}	{} nie ma drzwi ani okna {}
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}
+{} has no number at its end to count on	{} nie ma na końcu numeru do dalszego liczenia
 {} has no part {}	{} nie ma artykułu {}
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ma projekt otwarty w OpenECraft {} (wersja połączenia {}), ten program to OpenECraft {} (wersja połączenia {}): wszyscy, którzy współdzielą folder, muszą używać tej samej wersji

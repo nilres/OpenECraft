@@ -244,6 +244,7 @@ Counting step (default 1)	Pas de numărare (implicit 1)
 Covers fitted; false takes them off	Capace montate; false le scoate
 Creates a bus cable for the connection (without cable tag)	Creează un cablu de magistrală pentru conexiune (fără identificator de cablu)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Creează un cablu de tipul magistralei (tip, fire, secțiune) pentru fiecare conexiune de magistrală fără cablu
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Creează dispozitive fără simbol, de plasat ulterior: unul sau mai multe numărate de la un identificator, fiecare cu o descriere și un articol principal (cu accesoriile sale obligatorii); nu se creează nimic dacă un identificator există deja
 Creates or changes a PCT loop of the pre-planning	Creează sau modifică o buclă AMC a preplanificării
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Creează sau modifică o stație PLC (controler, I/O descentralizate, acționare, HMI). Schimbarea schemei de adresare convertește adresele punctelor sale
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Creează sau modifică un sistem de magistrală (PROFINET, EtherCAT, …)
@@ -316,6 +317,7 @@ Deletes a work area	Șterge o zonă de lucru
 Deletes symbols, wires, texts and shapes	Șterge simboluri, conductoare, texte și forme
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Șterge blocurile de raport de pe un nivel de structură și de sub el, împreună cu paginile generate de ele; paginile fixe dintr-un alt proiect rămân
 Depth in mm	Adâncime în mm
+Description of each device	Descrierea fiecărui dispozitiv
 Description of the macro	Descrierea macro-ului
 Device boxes	Casete de dispozitiv
 Device description id (empty: from the parts)	ID descriere de dispozitiv (gol: din articole)
@@ -499,6 +501,7 @@ Give either a page or a building and a level	Indicați o pagină sau o clădire 
 Give either view or definition	Indicați fie view, fie definition
 Give items to add or to release	Indicați elemente de adăugat sau de eliberat
 Give only one of {}	Indicați doar unul dintre {}
+Give tag or structure, not both: a tag names its structure itself	Indicați tag sau structure, nu ambele: un identificator își indică singur structura
 Give the corners of the outline or a drawing, not both	Indicați colțurile conturului sau un desen, nu ambele
 Give the latitude and the longitude together	Indicați latitudinea și longitudinea împreună
 Give the latitude and the longitude: the reference point of the plot has none	Indicați latitudinea și longitudinea: punctul de referință al terenului nu are
@@ -1004,6 +1007,7 @@ Nothing to remove: {} {}	Nimic de eliminat: {} {}
 Number of columns	Număr de coloane
 Number of copies (default 1)	Număr de copii (implicit 1)
 Number of cores of the cable (default: 3, three-phase 5)	Numărul de fire al cablului (implicit: 3, trifazat 5)
+Number of devices (default 1)	Numărul de dispozitive (implicit 1)
 Number of equal bars	Număr de bare identice
 Number of indexed values (0 = a single value)	Număr de valori indexate (0 = o singură valoare)
 Number of objects of the group to skip (default 0)	Numărul de obiecte ale grupului de omis (implicit 0)
@@ -1504,6 +1508,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Salvează factorii calibrați
 Strip along the walls that is no part of the working plane, in mm (default 500)	Fâșie de-a lungul pereților care nu face parte din planul util, în mm (implicit 500)
 Structure identifiers, aspects, work areas and letter codes	Identificatori de structură, aspecte, zone de lucru și coduri de litere
+Structure of a tag given automatically, e.g. =A1+CAB1	Structura unui identificator atribuit automat, de ex. =A1+CAB1
 Structure of the target page: different (default), always or never	Structura paginii țintă: different (implicit), always sau never
 Subprojects, model options and the project data check	Subproiecte, opțiuni de model și verificarea datelor proiectului
 Suggest parts	Sugerează articole
@@ -1523,6 +1528,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag new devices by the format (default off: letter & n)	Marchează dispozitivele noi după format (implicit dezactivat: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificatorul primului dispozitiv; ultimul său număr este continuat (implicit: următorul identificator liber cu literele articolului)
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
 Tags of the devices that move it back	Identificatorii dispozitivelor care o mișcă înapoi
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificatorii dispozitivelor care o mișcă înainte cât timp sunt activate sau funcționează, separați prin spații; un motor care se rotește în sens invers o mișcă înapoi

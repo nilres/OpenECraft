@@ -1466,7 +1466,6 @@ Number of auxiliary functions	Antal hjälpfunktioner
 Number of changeover contacts	Antal växlande kontakter
 Number of columns of the plot frame	Antal kolumner i ritningsramen
 Number of cores	Antal ledare
-Number of devices	Antal apparater
 Number of functions	Antal funktioner
 Number of motor poles	Motorns poltal
 Number of pages	Antal sidor
@@ -2462,6 +2461,7 @@ The mounting plate of {} does not fit into {}	Monteringsplåten i {} får inte p
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
 The next free id is already in use	Nästa lediga ID används redan
+The number of devices must be between 1 and {}	Antalet apparater måste vara mellan 1 och {}
 The number of the simulation step is too large: {}	Talet i simuleringssteget är för stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
@@ -3010,6 +3010,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dörr eller fönster {}
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
+{} has no number at its end to count on	{} har inget nummer i slutet att räkna vidare på
 {} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har inget att tillverka
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet öppet med OpenECraft {} (anslutningsversion {}), det här programmet är OpenECraft {} (anslutningsversion {}): alla som delar mappen måste använda samma version

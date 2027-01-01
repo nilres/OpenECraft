@@ -1399,7 +1399,6 @@ Number of auxiliary functions	補助機能の数
 Number of changeover contacts	c接点の数
 Number of columns of the plot frame	図枠の列数
 Number of cores	心線数
-Number of devices	デバイス数
 Number of functions	機能数
 Number of motor poles	モーターの極数
 Number of pages	ページ数
@@ -2361,6 +2360,7 @@ The middle of the task area has to lie in the floor plan of {}	作業領域の�
 The missing history of {} library items was added to the master library	{} 個のライブラリ項目の不足している履歴をマスターライブラリに追加しました
 The mounting plate of {} does not fit into {}	{} の取付板は {} に入りません
 The next free id is already in use	次の空き ID はすでに使用されています
+The number of devices must be between 1 and {}	デバイス数は 1 から {} の間にしてください
 The number of the simulation step is too large: {}	シミュレーションのステップの数値が大きすぎます: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	リビジョン番号用に選択された番号体系はプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	種類 {} の番号体系は規格 {} からのもので、リストで {} より下にあります
@@ -2896,6 +2896,7 @@ yellow	黄
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません
+{} has no number at its end to count on	{} の末尾に連番にできる番号がありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} にはマージの競合の両方の版が含まれています。git で競合を解決してから、プロジェクトを開き直してください

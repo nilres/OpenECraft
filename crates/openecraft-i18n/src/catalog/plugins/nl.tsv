@@ -244,6 +244,7 @@ Counting step (default 1)	Telstap (standaard 1)
 Covers fitted; false takes them off	Afdekkingen aangebracht; false neemt ze af
 Creates a bus cable for the connection (without cable tag)	Maakt een buskabel voor de verbinding (zonder kabelaanduiding)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Maakt een kabel van het bustype (type, aders, doorsnede) voor elke busverbinding zonder kabel
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Maakt apparaten zonder symbool, om later te plaatsen: één of meer, doorgeteld vanaf een aanduiding, elk met een beschrijving en een hoofdartikel (met zijn verplichte toebehoren); als een aanduiding al bestaat, wordt niets aangemaakt
 Creates or changes a PCT loop of the pre-planning	Maakt of wijzigt een PCT-lus van de voorplanning
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Maakt of wijzigt een PLC-station (controller, decentrale I/O, aandrijving, HMI). Als het adresschema wordt gewijzigd, worden de adressen van de punten ervan omgezet
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Maakt of wijzigt een bussysteem (PROFINET, EtherCAT, …)
@@ -317,6 +318,7 @@ Deletes a work area	Verwijdert een werkgebied
 Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en vormen
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Verwijdert de rapportblokken op en onder een structuurniveau met de pagina's die ze hebben gegenereerd; vaste pagina's uit een ander project blijven
 Depth in mm	Diepte in mm
+Description of each device	Beschrijving van elk apparaat
 Description of the macro	Beschrijving van de macro
 Device boxes	Apparaatboxen
 Device description id (empty: from the parts)	Id van de apparaatbeschrijving (leeg: uit de artikelen)
@@ -500,6 +502,7 @@ Give either a page or a building and a level	Geef een pagina of een gebouw en ee
 Give either view or definition	Geef view of definition op, niet beide
 Give items to add or to release	Geef elementen op om toe te voegen of vrij te geven
 Give only one of {}	Geef slechts een van {} op
+Give tag or structure, not both: a tag names its structure itself	Geef tag of structure op, niet beide: een aanduiding noemt zelf haar structuur
 Give the corners of the outline or a drawing, not both	Geef de hoeken van de contour of een tekening op, niet beide
 Give the latitude and the longitude together	Geef de breedtegraad en de lengtegraad samen op
 Give the latitude and the longitude: the reference point of the plot has none	Geef de breedtegraad en de lengtegraad op: het referentiepunt van het perceel heeft er geen
@@ -1005,6 +1008,7 @@ Nothing to remove: {} {}	Niets te verwijderen: {} {}
 Number of columns	Aantal kolommen
 Number of copies (default 1)	Aantal kopieën (standaard 1)
 Number of cores of the cable (default: 3, three-phase 5)	Aantal aders van de kabel (standaard: 3, driefasig 5)
+Number of devices (default 1)	Aantal apparaten (standaard 1)
 Number of equal bars	Aantal gelijke rails
 Number of indexed values (0 = a single value)	Aantal geïndexeerde waarden (0 = één enkele waarde)
 Number of objects of the group to skip (default 0)	Aantal objecten van de groep om over te slaan (standaard 0)
@@ -1505,6 +1509,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Slaat de gekalibreerde factoren op
 Strip along the walls that is no part of the working plane, in mm (default 500)	Strook langs de wanden die geen deel van het werkvlak is, in mm (standaard 500)
 Structure identifiers, aspects, work areas and letter codes	Structuuraanduidingen, aspecten, werkgebieden en lettercodes
+Structure of a tag given automatically, e.g. =A1+CAB1	Structuur van een automatisch gegeven aanduiding, bijv. =A1+CAB1
 Structure of the target page: different (default), always or never	Structuur van de doelpagina: different (standaard), always of never
 Subprojects, model options and the project data check	Deelprojecten, modelopties en de controle van de projectgegevens
 Suggest parts	Artikelen voorstellen
@@ -1524,6 +1529,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-verbindingen: dot, large_dot of none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stuk: richting van de steel; brug: zijde waar de verbinding vandaan komt (left, right, up of down)
 Tag new devices by the format (default off: letter & n)	Nieuwe apparaten volgens het formaat aanduiden (standaard uit: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Aanduiding van het eerste apparaat; het laatste nummer wordt doorgeteld (standaard: de volgende vrije aanduiding met de letters van het artikel)
 Tag of the terminal strip, e.g. -X1	Aanduiding van de klemmenstrook, bijv. -X1
 Tags of the devices that move it back	Aanduidingen van de apparaten die het terug bewegen
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Aanduidingen van de apparaten die het vooruit bewegen zolang ze aan zijn of werken, gescheiden door spaties; een motor die linksom draait beweegt het terug

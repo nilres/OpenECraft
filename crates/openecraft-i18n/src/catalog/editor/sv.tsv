@@ -520,6 +520,7 @@ Choose a fill first: a shape without a fill needs its outline	Välj först en fy
 Choose a model of the service	Välj en modell från tjänsten
 Choose a revision, a checkpoint or a project file to compare the project with.	Välj en revision, en kontrollpunkt eller en projektfil att jämföra projektet med.
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
+Choose a symbol in the Insert center: it gets the tag {}	Välj en symbol i Infogningscenter: den får beteckningen {}
 Choose another project	Välj ett annat projekt
 Choose file…	Välj fil…
 Choose image…	Välj bild…
@@ -547,6 +548,7 @@ Click centre, then a point on the circle	Klicka på mittpunkten och sedan på en
 Click in a room to place {}	Klicka i ett rum för att placera {}
 Click in the panel layout: a single item of an assembly	Klick i skåplayouten: en enskild del av en sammansättning
 Click into the page to place the image	Klicka på sidan för att placera bilden
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Klicka på sidan för att placera huvudfunktionen för dess artikel; utan artikel väljer du en symbol i Infogningscenter, som får denna beteckning
 Click into the page to place {}	Klicka på sidan för att placera {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klicka på en yta i skåpet: placera apparaten · A: nästa greppunkt · Esc: avsluta · dra: rotera · hjul: zooma
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klicka på en sida för att rita funktionen en gång till, t.ex. på en enlinje- eller översiktssida · {} rotera · {} spegla · Esc eller högerklick avbryter
@@ -749,6 +751,7 @@ Create draft	Skapa utkast
 Create revision	Skapa revision
 Created	Skapad
 Created on the server	Skapat på servern
+Created without a symbol: {}	Skapade utan symbol: {}
 Created {}	Skapad {}
 Created {} as a copy of {} and opened it	{} skapades som kopia av {} och öppnades
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Skapar ett nytt projekt på servern från det sparade läget för det här projektet; du anger först dess namn och egenskaper
@@ -821,6 +824,7 @@ Delete air-termination rod	Ta bort spetsledare
 Delete cable (its wires are removed from it)	Ta bort kabel (dess ledningar tas bort från den)
 Delete comment	Ta bort kommentar
 Delete completely	Ta bort helt
+Delete device	Ta bort apparat
 Delete earth electrode	Ta bort jordtag
 Delete enclosure	Ta bort kapsling
 Delete enclosure {} with everything placed in it?	Ta bort kapslingen {} med allt som är placerat i den?
@@ -901,6 +905,7 @@ Devices of {}	Enheter för {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparater som placeras på sidan får dess struktur; deras beteckningar visas utan den.
 Devices to place	Apparater att placera
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparater vars huvudfunktion ligger i rutan får beteckningarna som anges här; tomma aspekter ärvs från sidan eller en omgivande ruta.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Apparater utan symbol: med beteckning, artikel och beskrivning, en eller en numrerad rad, att placera senare från panelen Apparater
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparater, förbindelser och plintar: filtrera, fyll, sök och ersätt, CSV
 Dew point	Daggpunkt
 Diameter	Diameter
@@ -1884,7 +1889,9 @@ New chat	Ny chatt
 New colour code	Ny färgkod
 New connection class	Ny förbindelseklass
 New cover sheet	Nytt försättsblad
+New device	Ny apparat
 New devices get the letters of the scheme; the check compares the tags with it	Nya apparater får schemats bokstäver; kontrollen jämför beteckningarna med det
+New device…	Ny apparat…
 New document page…	Ny dokumentsida…
 New empty	Ny, tom
 New enclosure	Ny kapsling
@@ -2377,6 +2384,7 @@ Place the built-in symbol	Placera den inbyggda symbolen
 Place the georeferenced point everything is measured from	Placera den georefererade punkten som allt mäts från
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placera anläggningens georefererade punkt i situationsplanen; dess koordinater anges i panelen Byggnader, varje punkt mäts sedan från den
 Place the imported symbol	Placera den importerade symbolen
+Place this device	Placera denna apparat
 Place with the mouse	Placera med musen
 Placed by hand	Placerad manuellt
 Placed by hand; choosing a side places them anew.	Placerade manuellt; att välja en sida placerar dem på nytt.
@@ -2625,6 +2633,7 @@ Remove {} library items	Ta bort {} biblioteksobjekt
 Remove {} old marks	Ta bort {} gamla markeringar
 Removed in the target	Borttaget i målet
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
+Removes the device with its data, its parts and its place in the panel layout	Tar bort apparaten med dess data, dess artiklar och dess plats i skåplayouten
 Removes the list of this kind: its items are looked up in the project's list again	Tar bort listan för detta slag: dess objekt söks i projektets lista igen
 Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
@@ -2919,6 +2928,7 @@ Select device	Välj apparat
 Select none	Markera ingen
 Select objects on the page first	Markera först objekt på sidan
 Select on this page	Markera på den här sidan
+Select part…	Välj artikel…
 Select same type	Markera samma typ
 Select the devices to number on the page.	Välj de apparater på sidan som ska numreras.
 Select wire	Välj ledare
@@ -3413,6 +3423,7 @@ The names of the pages follow	Sidornas namn följer med
 The new features of every version of OpenECraft, one page per version	De nya funktionerna i varje version av OpenECraft, en sida per version
 The new symbol cuts {} wires	Den nya symbolen bryter {} ledare
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Nästa klick eller inskrivna punkt blir baspunkt för denna sida: statusfältet visar koordinaterna i förhållande till den och inskrivna x y utgår från den; !x y anger en punkt på sidan
+The number at the end of the tag is counted on	Numret i slutet av beteckningen räknas vidare
 The object belongs to option {}, which is switched off.	Objektet hör till alternativet {}, som är avstängt.
 The object has changed in the meantime	Objektet har ändrats under tiden
 The open project already has your version	Det öppna projektet har redan din version
@@ -3862,6 +3873,7 @@ With the current pages; the approvals so far become void	Med de aktuella sidorna
 With the levels below	Med nivåerna under
 With values only	Endast med värden
 Withdraw	Dra tillbaka
+Without a part	Utan artikel
 Without a reference point the plant is measured from its origin, north towards the rear.	Utan referenspunkt mäts anläggningen från sitt origo, norr bakåt.
 Without approvers a new revision is released directly.	Utan godkännare frisläpps en ny revision direkt.
 Without bus system	Utan bussystem
@@ -4018,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m öster, {} m norr om referenspunkten
 {}  (door)	{}  (dörr)
 {}  (free)	{}  (ledig)
+{}  (no symbol)	{}  (ingen symbol)
 {}  (used)	{}  (används)
 {}  ({} placed, {} free)	{}  ({} placerade, {} lediga)
 {}  building	{}  byggnad

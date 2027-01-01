@@ -1377,7 +1377,6 @@ Number of auxiliary functions	辅助功能数
 Number of changeover contacts	转换触点数
 Number of columns of the plot frame	图框的列数
 Number of cores	芯线数
-Number of devices	设备数
 Number of functions	功能数
 Number of motor poles	电机极数
 Number of pages	页数
@@ -2335,6 +2334,7 @@ The middle of the task area has to lie in the floor plan of {}	任务区的中�
 The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
 The mounting plate of {} does not fit into {}	{} 的安装板放不进 {}
 The next free id is already in use	下一个空闲 ID 已被占用
+The number of devices must be between 1 and {}	设备数必须在 1 到 {} 之间
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
@@ -2866,6 +2866,7 @@ yellow	黄色
 {} has no door or window {}	{0} 没有门或窗 {1}
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
+{} has no number at its end to count on	{} 末尾没有可继续计数的编号
 {} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} 包含合并冲突的两个版本：请在 git 中解决冲突，然后重新打开项目

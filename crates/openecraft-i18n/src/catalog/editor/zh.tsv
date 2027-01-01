@@ -505,6 +505,7 @@ Choose a fill first: a shape without a fill needs its outline	请先选择填充
 Choose a model of the service	选择服务的模型
 Choose a revision, a checkpoint or a project file to compare the project with.	选择要与项目进行比较的修订、检查点或项目文件。
 Choose a room first: floor-standing parts go on its floor.	请先选择房间：落地式部件放在其地面上。
+Choose a symbol in the Insert center: it gets the tag {}	在插入中心选择一个符号：它将获得标识符 {}
 Choose another project	选择其他项目
 Choose file…	选择文件…
 Choose image…	选择图像…
@@ -531,6 +532,7 @@ Click centre, then a point on the circle	单击圆心，然后单击圆上的一
 Click in a room to place {}	点击房间以放置 {}
 Click in the panel layout: a single item of an assembly	在安装板布局中单击：组件中的单个项
 Click into the page to place the image	在页中单击以放置图像
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	在页面中单击以放置其部件的主功能；没有部件时，在插入中心选择一个符号，它将获得此标识符
 Click into the page to place {}	在页中单击以放置 {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	单击机柜的一个面：放置设备 · A：下一个固定点 · Esc：结束 · 拖动：环绕 · 滚轮：缩放
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	在页上单击以再次绘制该功能，例如在单线页或概览页上 · {} 旋转 · {} 镜像 · Esc 或右键单击取消
@@ -727,6 +729,7 @@ Create draft	创建草稿
 Create revision	创建修订
 Created	已创建
 Created on the server	在服务器上创建
+Created without a symbol: {}	已创建（无符号）：{}
 Created {}	创建于 {}
 Created {} as a copy of {} and opened it	已将 {} 创建为 {} 的副本并打开
 Creates a new project on the server from the saved state of this one; you set its name and properties first	根据此项目已保存的状态在服务器上创建新项目；您先设置其名称和属性
@@ -797,6 +800,7 @@ Delete air-termination rod	删除接闪杆
 Delete cable (its wires are removed from it)	删除电缆（其导线将从中移除）
 Delete comment	删除批注
 Delete completely	完全删除
+Delete device	删除设备
 Delete earth electrode	删除接地极
 Delete enclosure	删除机柜
 Delete enclosure {} with everything placed in it?	删除机柜 {} 及其中放置的所有内容？
@@ -873,6 +877,7 @@ Devices of a channel	通道的设备
 Devices placed on the page get its structure; their tags are shown without it.	放置在页上的设备将获得该页的结构；其标识符显示时不含该结构。
 Devices to place	待放置的设备
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	主功能位于框内的设备采用此处设置的标识符；空的结构部分继承自页或外围的框。
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	没有符号的设备：带标识符、部件和描述，一个或一组连续编号，以后从“设备”窗格放置
 Devices, connections and terminals: filter, fill, find and replace, CSV	设备、连接和端子：筛选、填充、查找和替换、CSV
 Dew point	露点
 Diameter	直径
@@ -1831,7 +1836,9 @@ New chat	新对话
 New colour code	新建颜色代码
 New connection class	新建连接类别
 New cover sheet	新建封面
+New device	新建设备
 New devices get the letters of the scheme; the check compares the tags with it	新设备采用方案的字母；检查将标识符与方案比较
+New device…	新建设备…
 New document page…	新建文档页…
 New empty	新建空白
 New enclosure	新建机柜
@@ -2305,6 +2312,7 @@ Place the built-in symbol	放置内置符号
 Place the georeferenced point everything is measured from	放置用于测量一切的地理参考点
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	在总平面图中放置设施的地理参考点；其坐标在建筑窗格中输入，所有点都从它测量
 Place the imported symbol	放置导入的符号
+Place this device	放置此设备
 Place with the mouse	用鼠标放置
 Placed by hand	手动放置
 Placed by hand; choosing a side places them anew.	已手动放置；选择一侧会重新放置它们。
@@ -2541,6 +2549,7 @@ Remove {} library items	删除 {} 个库项目
 Remove {} old marks	移除 {} 个旧标记
 Removed in the target	已在目标中删除
 Removes the definitions no page or device uses	移除没有页或设备使用的定义
+Removes the device with its data, its parts and its place in the panel layout	删除该设备及其数据、部件和在柜体布局中的位置
 Removes the list of this kind: its items are looked up in the project's list again	删除此类型的列表：其项重新在项目的列表中查找
 Removes the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
 Removes the option; its content stays in the project	删除该选项；其内容保留在项目中
@@ -2825,6 +2834,7 @@ Select device	选择设备
 Select none	全部不选
 Select objects on the page first	请先在页上选择对象
 Select on this page	在此页上选择
+Select part…	选择部件…
 Select same type	选择相同类型
 Select the devices to number on the page.	请在页上选择要编号的设备。
 Select wire	选择导线
@@ -3302,6 +3312,7 @@ The names of the pages follow	页的名称随之改变
 The new features of every version of OpenECraft, one page per version	OpenECraft 每个版本的新功能，每个版本一页
 The new symbol cuts {} wires	新符号切断 {} 条导线
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	下一次单击或输入的点成为本页的基点：状态栏显示相对于它的坐标，输入的 x y 从它开始；!x y 输入页面上的点
+The number at the end of the tag is counted on	标识符末尾的编号将继续计数
 The object belongs to option {}, which is switched off.	该对象属于未激活的选项 {}。
 The object has changed in the meantime	对象在此期间已更改
 The open project already has your version	打开的项目已包含你的版本
@@ -3739,6 +3750,7 @@ With the current pages; the approvals so far become void	使用当前页；之�
 With the levels below	包括下面的层级
 With values only	仅显示有值的
 Withdraw	撤回
+Without a part	无部件
 Without a reference point the plant is measured from its origin, north towards the rear.	没有参考点时，设施从其原点测量，北向后方。
 Without approvers a new revision is released directly.	没有审批人时，新修订将直接发布。
 Without bus system	无总线系统
@@ -3889,6 +3901,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   参考点以东 {} m、以北 {} m
 {}  (door)	{}  （柜门）
 {}  (free)	{}  （空闲）
+{}  (no symbol)	{}  (无符号)
 {}  (used)	{}  （已使用）
 {}  ({} placed, {} free)	{}  （已放置 {} 个，空闲 {} 个）
 {}  room {} × {} × {}	{}  房间 {} × {} × {}

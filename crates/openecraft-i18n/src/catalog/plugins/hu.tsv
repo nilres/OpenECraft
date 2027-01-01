@@ -244,6 +244,7 @@ Counting step (default 1)	Számlálási lépésköz (alapértelmezés: 1)
 Covers fitted; false takes them off	Burkolatok felhelyezve; a false leveszi őket
 Creates a bus cable for the connection (without cable tag)	Buszkábelt hoz létre a kapcsolathoz (kábelazonosító nélkül)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Minden kábel nélküli buszkapcsolathoz bustípusú kábelt (típus, erek, keresztmetszet) hoz létre
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Szimbólum nélküli készülékeket hoz létre későbbi elhelyezésre: egyet vagy többet egy azonosítótól továbbszámolva, mindegyiket leírással és fő alkatrésszel (a kötelező tartozékaival együtt); ha egy azonosító már létezik, semmi sem jön létre
 Creates or changes a PCT loop of the pre-planning	Létrehozza vagy módosítja az előtervezés egy PCT-körét
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	PLC-állomást (vezérlő, decentralizált periféria, hajtás, HMI) hoz létre vagy módosít. A címséma módosítása átalakítja a pontjai címeit
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Buszrendszert (PROFINET, EtherCAT, …) hoz létre vagy módosít
@@ -316,6 +317,7 @@ Deletes a work area	Töröl egy munkaterületet
 Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegeket és alakzatokat töröl
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Törli a kimutatásblokkokat egy struktúraszinten és alatta az általuk létrehozott oldalakkal együtt; a másik projektből származó rögzített oldalak megmaradnak
 Depth in mm	Mélység mm-ben
+Description of each device	Az egyes készülékek leírása
 Description of the macro	A makró leírása
 Device boxes	Eszközdobozok
 Device description id (empty: from the parts)	Eszközleírás-azonosító (üres: az alkatrészekből)
@@ -499,6 +501,7 @@ Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy ép�
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
 Give items to add or to release	Adja meg a felveendő vagy elengedendő elemeket
 Give only one of {}	Csak egyet adjon meg ezek közül: {}
+Give tag or structure, not both: a tag names its structure itself	Adja meg a tag vagy a structure értéket, ne mindkettőt: az azonosító maga megadja a struktúráját
 Give the corners of the outline or a drawing, not both	A körvonal sarkait vagy egy rajzot adjon meg, ne mindkettőt
 Give the latitude and the longitude together	Adja meg együtt a szélességet és a hosszúságot
 Give the latitude and the longitude: the reference point of the plot has none	Adja meg a szélességet és a hosszúságot: a telek vonatkoztatási pontjának nincs
@@ -1004,6 +1007,7 @@ Nothing to remove: {} {}	Nincs mit eltávolítani: {} {}
 Number of columns	Oszlopok száma
 Number of copies (default 1)	Másolatok száma (alapértelmezés: 1)
 Number of cores of the cable (default: 3, three-phase 5)	A kábel ereinek száma (alapértelmezett: 3, háromfázisú 5)
+Number of devices (default 1)	Készülékek száma (alapértelmezés: 1)
 Number of equal bars	Azonos sínek száma
 Number of indexed values (0 = a single value)	Indexelt értékek száma (0 = egyetlen érték)
 Number of objects of the group to skip (default 0)	A csoport kihagyandó objektumainak száma (alapértelmezés: 0)
@@ -1504,6 +1508,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Tárolja a kalibrált tényezőket
 Strip along the walls that is no part of the working plane, in mm (default 500)	A falak mentén futó sáv, amely nem része a munkasíknak, mm-ben (alapérték 500)
 Structure identifiers, aspects, work areas and letter codes	Struktúraazonosítók, aspektusok, munkaterületek és betűkódok
+Structure of a tag given automatically, e.g. =A1+CAB1	Az automatikusan adott azonosító struktúrája, pl. =A1+CAB1
 Structure of the target page: different (default), always or never	A céloldal struktúrája: different (alapértelmezett), always vagy never
 Subprojects, model options and the project data check	Alprojektek, modellopciók és a projektadatok ellenőrzése
 Suggest parts	Alkatrészek javaslása
@@ -1523,6 +1528,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Szimb
 T-connections: dot, large_dot or none	T-csatlakozások: dot, large_dot vagy none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-elem: a szár iránya; híd: az oldal, ahonnan a kapcsolat érkezik (left, right, up vagy down)
 Tag new devices by the format (default off: letter & n)	Új eszközök jelölése a formátum szerint (alapértelmezés ki: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Az első készülék azonosítója; az utolsó száma folytatódik (alapértelmezés: a következő szabad azonosító az alkatrész betűivel)
 Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
 Tags of the devices that move it back	Az azt visszafelé mozgató készülékek azonosítói
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Azoknak a készülékeknek az azonosítói, amelyek előre mozgatják, amíg be vannak kapcsolva vagy üzemelnek, szóközzel elválasztva; a hátrafelé forgó motor visszafelé mozgatja

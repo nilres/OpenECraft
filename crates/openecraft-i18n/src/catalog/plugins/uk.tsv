@@ -244,6 +244,7 @@ Counting step (default 1)	Крок лічби (за замовчуванням 1
 Covers fitted; false takes them off	Кришки встановлено; false знімає їх
 Creates a bus cable for the connection (without cable tag)	Створює шинний кабель для з’єднання (без позначення кабелю)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Створює кабель шинного типу (тип, жили, переріз) для кожного шинного з’єднання без кабелю
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Створює пристрої без символу для подальшого розміщення: один або кілька за лічбою від позначення, кожен з описом і головним виробом (разом з його обов'язковими аксесуарами); якщо позначення вже існує, нічого не створюється
 Creates or changes a PCT loop of the pre-planning	Створює або змінює контур КВПіА попереднього планування
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Створює або змінює станцію ПЛК (контролер, розподілений ввід/вивід, привод, HMI). Зміна схеми адресації перетворює адреси її точок
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Створює або змінює шинну систему (PROFINET, EtherCAT, …)
@@ -316,6 +317,7 @@ Deletes a work area	Видаляє робочу область
 Deletes symbols, wires, texts and shapes	Видаляє символи, проводи, тексти та фігури
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Видаляє блоки звітів на рівні структури та нижче разом зі створеними ними сторінками; фіксовані сторінки з іншого проєкту залишаються
 Depth in mm	Глибина в мм
+Description of each device	Опис кожного пристрою
 Description of the macro	Опис макросу
 Device boxes	Блоки пристроїв
 Device description id (empty: from the parts)	Ідентифікатор опису пристрою (порожньо: з виробів)
@@ -499,6 +501,7 @@ Give either a page or a building and a level	Вкажіть або сторін�
 Give either view or definition	Вкажіть або view, або definition
 Give items to add or to release	Укажіть елементи, які слід додати або звільнити
 Give only one of {}	Вкажіть лише одне з {}
+Give tag or structure, not both: a tag names its structure itself	Вкажіть tag або structure, але не обидва: позначення саме містить свою структуру
 Give the corners of the outline or a drawing, not both	Вкажіть кути контуру або креслення, але не обидва
 Give the latitude and the longitude together	Вкажіть широту та довготу разом
 Give the latitude and the longitude: the reference point of the plot has none	Вкажіть широту та довготу: опорна точка ділянки їх не має
@@ -1004,6 +1007,7 @@ Nothing to remove: {} {}	Нічого вилучати: {} {}
 Number of columns	Кількість стовпців
 Number of copies (default 1)	Кількість копій (за замовчуванням 1)
 Number of cores of the cable (default: 3, three-phase 5)	Кількість жил кабелю (за замовчуванням: 3, трифазний 5)
+Number of devices (default 1)	Кількість пристроїв (типово 1)
 Number of equal bars	Кількість однакових шин
 Number of indexed values (0 = a single value)	Кількість індексованих значень (0 = одне значення)
 Number of objects of the group to skip (default 0)	Кількість об'єктів групи, які пропускаються (типово 0)
@@ -1504,6 +1508,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Зберігає відкалібровані коефіцієнти
 Strip along the walls that is no part of the working plane, in mm (default 500)	Смуга вздовж стін, яка не є частиною робочої площини, у mm (типово 500)
 Structure identifiers, aspects, work areas and letter codes	Структурні позначення, аспекти, робочі області та літерні коди
+Structure of a tag given automatically, e.g. =A1+CAB1	Структура автоматично наданого позначення, напр. =A1+CAB1
 Structure of the target page: different (default), always or never	Структура цільової сторінки: different (за замовчуванням), always або never
 Subprojects, model options and the project data check	Підпроєкти, опції моделі та перевірка даних проєкту
 Suggest parts	Запропонувати вироби
@@ -1523,6 +1528,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Си�
 T-connections: dot, large_dot or none	T-з'єднання: dot, large_dot або none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-подібний вузол: напрямок ніжки; міст: бік, з якого надходить з'єднання (left, right, up або down)
 Tag new devices by the format (default off: letter & n)	Позначати нові пристрої за форматом (за замовчуванням вимкнено: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Позначення першого пристрою; його останній номер лічиться далі (типово: наступне вільне позначення з літерами виробу)
 Tag of the terminal strip, e.g. -X1	Позначення клемної колодки, напр. -X1
 Tags of the devices that move it back	Позначення пристроїв, які рухають його назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Позначення пристроїв, які рухають його вперед, поки вони ввімкнені або працюють, через пробіл; двигун, що обертається у зворотному напрямку, рухає його назад

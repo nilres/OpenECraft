@@ -520,6 +520,7 @@ Choose a fill first: a shape without a fill needs its outline	Kies eerst een vul
 Choose a model of the service	Kies een model van de dienst
 Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
+Choose a symbol in the Insert center: it gets the tag {}	Kies een symbool in het Invoegcentrum: het krijgt de aanduiding {}
 Choose another project	Ander project kiezen
 Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
@@ -547,6 +548,7 @@ Click centre, then a point on the circle	Klik op het middelpunt en daarna op een
 Click in a room to place {}	Klik in een ruimte om {} te plaatsen
 Click in the panel layout: a single item of an assembly	Klik in de kastlay-out: één onderdeel van een samenstelling
 Click into the page to place the image	Klik in de pagina om de afbeelding te plaatsen
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Klik in de pagina om de hoofdfunctie van zijn artikel te plaatsen; kies zonder artikel een symbool in het Invoegcentrum, dat deze aanduiding krijgt
 Click into the page to place {}	Klik in de pagina om {} te plaatsen
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klik op een vlak van de kast: het apparaat plaatsen · A: volgend grijppunt · Esc: stoppen · slepen: draaien · wiel: zoomen
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klik op een pagina om de functie nog een keer te tekenen, bijv. op een eenlijnige of overzichtspagina · {} draaien · {} spiegelen · Esc of rechtsklik om te annuleren
@@ -749,6 +751,7 @@ Create draft	Concept maken
 Create revision	Revisie maken
 Created	Gemaakt
 Created on the server	Aangemaakt op de server
+Created without a symbol: {}	Zonder symbool aangemaakt: {}
 Created {}	Gemaakt op {}
 Created {} as a copy of {} and opened it	{} aangemaakt als kopie van {} en geopend
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Maakt op de server een nieuw project van de opgeslagen toestand van dit project; je legt eerst de naam en de eigenschappen vast
@@ -821,6 +824,7 @@ Delete air-termination rod	Opvangstaaf verwijderen
 Delete cable (its wires are removed from it)	Kabel verwijderen (de draden worden eruit verwijderd)
 Delete comment	Opmerking verwijderen
 Delete completely	Volledig verwijderen
+Delete device	Apparaat verwijderen
 Delete earth electrode	Aardelektrode verwijderen
 Delete enclosure	Behuizing verwijderen
 Delete enclosure {} with everything placed in it?	Behuizing {} verwijderen met alles wat erin geplaatst is?
@@ -901,6 +905,7 @@ Devices of {}	Apparaten van {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparaten die op de pagina worden geplaatst, krijgen de structuur ervan; hun aanduidingen worden zonder die structuur getoond.
 Devices to place	Te plaatsen apparaten
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparaten waarvan de hoofdfunctie in het kader ligt, krijgen de hier ingestelde aanduidingen; lege aspecten worden geërfd van de pagina of een omsluitend kader.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Apparaten zonder symbool: met aanduiding, artikel en beschrijving, één of een genummerde reeks, om later vanuit het deelvenster Apparaten te plaatsen
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparaten, verbindingen en klemmen: filteren, vullen, zoeken en vervangen, CSV
 Dew point	Dauwpunt
 Diameter	Diameter
@@ -1884,7 +1889,9 @@ New chat	Nieuwe chat
 New colour code	Nieuwe kleurcode
 New connection class	Nieuwe verbindingsklasse
 New cover sheet	Nieuw voorblad
+New device	Nieuw apparaat
 New devices get the letters of the scheme; the check compares the tags with it	Nieuwe apparaten krijgen de letters van het schema; de controle vergelijkt de aanduidingen ermee
+New device…	Nieuw apparaat…
 New document page…	Nieuwe documentpagina…
 New empty	Nieuw, leeg
 New enclosure	Nieuwe behuizing
@@ -2377,6 +2384,7 @@ Place the built-in symbol	Ingebouwd symbool plaatsen
 Place the georeferenced point everything is measured from	Het gegeorefereerde punt plaatsen van waaruit alles wordt gemeten
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Het gegeorefereerde punt van de installatie in de situatietekening plaatsen; de coördinaten komen in het venster Gebouwen, elk punt wordt ervandaan gemeten
 Place the imported symbol	Geïmporteerd symbool plaatsen
+Place this device	Dit apparaat plaatsen
 Place with the mouse	Met de muis plaatsen
 Placed by hand	Handmatig geplaatst
 Placed by hand; choosing a side places them anew.	Handmatig geplaatst; een kant kiezen plaatst ze opnieuw.
@@ -2625,6 +2633,7 @@ Remove {} library items	{} bibliotheekitems verwijderen
 Remove {} old marks	{} oude markeringen verwijderen
 Removed in the target	Verwijderd in het doel
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
+Removes the device with its data, its parts and its place in the panel layout	Verwijdert het apparaat met zijn gegevens, zijn artikelen en zijn plaats in de kastindeling
 Removes the list of this kind: its items are looked up in the project's list again	Verwijdert de lijst van deze soort: de items worden weer in de lijst van het project gezocht
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
@@ -2919,6 +2928,7 @@ Select device	Apparaat selecteren
 Select none	Niets selecteren
 Select objects on the page first	Selecteer eerst objecten op de pagina
 Select on this page	Selecteren op deze pagina
+Select part…	Artikel kiezen…
 Select same type	Zelfde type selecteren
 Select the devices to number on the page.	Selecteer op de pagina de apparaten die genummerd moeten worden.
 Select wire	Draad selecteren
@@ -3413,6 +3423,7 @@ The names of the pages follow	De namen van de pagina's veranderen mee
 The new features of every version of OpenECraft, one page per version	De nieuwe functies van elke versie van OpenECraft, één pagina per versie
 The new symbol cuts {} wires	Het nieuwe symbool onderbreekt {} draden
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	De volgende klik of het getypte punt wordt het basispunt van deze pagina: de statusbalk toont de coördinaten ten opzichte daarvan en getypte x y beginnen daar; !x y typt een punt van de pagina
+The number at the end of the tag is counted on	Het nummer aan het einde van de aanduiding wordt doorgeteld
 The object belongs to option {}, which is switched off.	Het object hoort bij optie {}, die is uitgeschakeld.
 The object has changed in the meantime	Het object is intussen gewijzigd
 The open project already has your version	Het geopende project heeft je versie al
@@ -3862,6 +3873,7 @@ With the current pages; the approvals so far become void	Met de huidige pagina's
 With the levels below	Met de niveaus eronder
 With values only	Alleen met waarden
 Withdraw	Intrekken
+Without a part	Zonder artikel
 Without a reference point the plant is measured from its origin, north towards the rear.	Zonder referentiepunt wordt de installatie vanuit haar oorsprong gemeten, noorden naar achteren.
 Without approvers a new revision is released directly.	Zonder goedkeurders wordt een nieuwe revisie direct vrijgegeven.
 Without bus system	Zonder bussysteem
@@ -4018,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m ten oosten, {} m ten noorden van het referentiepunt
 {}  (door)	{}  (deur)
 {}  (free)	{}  (vrij)
+{}  (no symbol)	{}  (geen symbool)
 {}  (used)	{}  (gebruikt)
 {}  ({} placed, {} free)	{}  ({} geplaatst, {} vrij)
 {}  building	{}  gebouw

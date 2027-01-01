@@ -1462,7 +1462,6 @@ Number of auxiliary functions	Segédfunkciók száma
 Number of changeover contacts	Váltóérintkezők száma
 Number of columns of the plot frame	A rajzkeret oszlopainak száma
 Number of cores	Erek száma
-Number of devices	Készülékek száma
 Number of functions	Funkciók száma
 Number of motor poles	Motor pólusszáma
 Number of pages	Oldalak száma
@@ -2456,6 +2455,7 @@ The mounting plate of {} does not fit into {}	A(z) {} szerelőlapja nem fér el 
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
+The number of devices must be between 1 and {}	A készülékek számának 1 és {} között kell lennie
 The number of the simulation step is too large: {}	A szimulációs lépés száma túl nagy: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
@@ -3004,6 +3004,7 @@ yellow	sárga
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet
+{} has no number at its end to count on	{} végén nincs folytatható szám
 {} has no part {}	{} nem tartalmazza a(z) {} alkatrészt
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége

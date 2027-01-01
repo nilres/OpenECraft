@@ -244,6 +244,7 @@ Counting step (default 1)	Krok liczenia (domyślnie 1)
 Covers fitted; false takes them off	Osłony założone; false je zdejmuje
 Creates a bus cable for the connection (without cable tag)	Tworzy kabel magistrali dla połączenia (bez oznaczenia kabla)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Tworzy kabel typu magistrali (typ, żyły, przekrój) dla każdego połączenia magistrali bez kabla
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Tworzy urządzenia bez symbolu do późniejszego umieszczenia: jedno lub kilka liczonych od oznaczenia, każde z opisem i artykułem głównym (wraz z jego wymaganymi akcesoriami); jeśli oznaczenie już istnieje, nic nie jest tworzone
 Creates or changes a PCT loop of the pre-planning	Tworzy lub zmienia pętlę AKPiA planowania wstępnego
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Tworzy lub zmienia stację PLC (sterownik, rozproszone wejścia/wyjścia, napęd, HMI). Zmiana schematu adresowania przelicza adresy jej punktów
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Tworzy lub zmienia system magistrali (PROFINET, EtherCAT, …)
@@ -317,6 +318,7 @@ Deletes a work area	Usuwa obszar roboczy
 Deletes symbols, wires, texts and shapes	Usuwa symbole, przewody, teksty i kształty
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Usuwa bloki raportów na poziomie struktury i poniżej wraz ze stronami, które wygenerowały; stałe strony z innego projektu pozostają
 Depth in mm	Głębokość w mm
+Description of each device	Opis każdego urządzenia
 Description of the macro	Opis makra
 Device boxes	Skrzynki urządzeń
 Device description id (empty: from the parts)	Identyfikator opisu urządzenia (puste: z artykułów)
@@ -500,6 +502,7 @@ Give either a page or a building and a level	Podaj stronę albo budynek i poziom
 Give either view or definition	Podaj albo view, albo definition
 Give items to add or to release	Podaj elementy do dodania lub zwolnienia
 Give only one of {}	Podaj tylko jedno z {}
+Give tag or structure, not both: a tag names its structure itself	Podaj tag albo structure, nie oba: oznaczenie samo podaje swoją strukturę
 Give the corners of the outline or a drawing, not both	Podaj narożniki obrysu albo rysunek, nie oba
 Give the latitude and the longitude together	Podaj szerokość i długość geograficzną razem
 Give the latitude and the longitude: the reference point of the plot has none	Podaj szerokość i długość geograficzną: punkt odniesienia działki ich nie ma
@@ -1006,6 +1009,7 @@ Nothing to remove: {} {}	Nic do usunięcia: {} {}
 Number of columns	Liczba kolumn
 Number of copies (default 1)	Liczba kopii (domyślnie 1)
 Number of cores of the cable (default: 3, three-phase 5)	Liczba żył kabla (domyślnie: 3, trójfazowy 5)
+Number of devices (default 1)	Liczba urządzeń (domyślnie 1)
 Number of equal bars	Liczba jednakowych szyn
 Number of indexed values (0 = a single value)	Liczba wartości indeksowanych (0 = pojedyncza wartość)
 Number of objects of the group to skip (default 0)	Liczba pomijanych obiektów grupy (domyślnie 0)
@@ -1506,6 +1510,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Zapisuje skalibrowane współczynniki
 Strip along the walls that is no part of the working plane, in mm (default 500)	Pas wzdłuż ścian, który nie należy do płaszczyzny roboczej, w mm (domyślnie 500)
 Structure identifiers, aspects, work areas and letter codes	Identyfikatory struktury, aspekty, obszary robocze i kody literowe
+Structure of a tag given automatically, e.g. =A1+CAB1	Struktura oznaczenia nadawanego automatycznie, np. =A1+CAB1
 Structure of the target page: different (default), always or never	Struktura strony docelowej: different (domyślnie), always lub never
 Subprojects, model options and the project data check	Podprojekty, opcje modelu i kontrola danych projektu
 Suggest parts	Zaproponuj artykuły
@@ -1525,6 +1530,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	Połączenia T: dot, large_dot lub none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Trójnik: kierunek trzonu; mostek: strona, z której wchodzi połączenie (left, right, up lub down)
 Tag new devices by the format (default off: letter & n)	Oznaczaj nowe urządzenia według formatu (domyślnie wyłączone: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Oznaczenie pierwszego urządzenia; jego ostatni numer jest liczony dalej (domyślnie: następne wolne oznaczenie z literami artykułu)
 Tag of the terminal strip, e.g. -X1	Oznaczenie listwy zaciskowej, np. -X1
 Tags of the devices that move it back	Oznaczenia urządzeń, które poruszają go do tyłu
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Oznaczenia urządzeń, które poruszają go do przodu, dopóki są włączone lub pracują, rozdzielone spacjami; silnik obracający się w lewo porusza go do tyłu

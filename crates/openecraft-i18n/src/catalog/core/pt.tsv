@@ -1466,7 +1466,6 @@ Number of auxiliary functions	Número de funções auxiliares
 Number of changeover contacts	Número de contatos reversores
 Number of columns of the plot frame	Número de colunas da moldura
 Number of cores	Número de veias
-Number of devices	Número de dispositivos
 Number of functions	Número de funções
 Number of motor poles	Número de polos do motor
 Number of pages	Número de páginas
@@ -2464,6 +2463,7 @@ The mounting plate of {} does not fit into {}	A placa de montagem de {} não cab
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The number of devices must be between 1 and {}	O número de dispositivos deve estar entre 1 e {}
 The number of the simulation step is too large: {}	O número do passo da simulação é grande demais: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
@@ -3012,6 +3012,7 @@ yellow	amarelo
 {} has no door or window {}	{} não tem porta nem janela {}
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
+{} has no number at its end to count on	{} não termina com um número para continuar a contagem
 {} has no part {}	{} não tem a peça {}
 {} has nothing to manufacture	{} não tem nada a fabricar
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} está com o projeto aberto no OpenECraft {} (versão de conexão {}), este programa é o OpenECraft {} (versão de conexão {}): todos os que compartilham a pasta precisam usar a mesma versão

@@ -2086,7 +2086,6 @@ Number of auxiliary functions	Anzahl der Hilfsfunktionen	Nombre de fonctions aux
 Number of changeover contacts	Anzahl Wechsler	Nombre de contacts inverseurs	Número de contactos conmutados
 Number of columns of the plot frame	Anzahl der Spalten des Plotrahmens	Nombre de colonnes du cadre	Número de columnas del marco
 Number of cores	Anzahl Adern	Nombre de conducteurs	Número de conductores
-Number of devices	Anzahl Geräte	Nombre d'appareils	Número de equipos
 Number of functions	Anzahl Funktionen	Nombre de fonctions	Número de funciones
 Number of motor poles	Polzahl des Motors	Nombre de pôles du moteur	Número de polos del motor
 Number of pages	Seitenanzahl	Nombre de pages	Número de páginas
@@ -3616,6 +3615,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The new folder needs a name without / and \\	Der neue Ordner braucht einen Namen ohne / und \\	Le nouveau dossier a besoin d'un nom sans / ni \\	La carpeta nueva necesita un nombre sin / ni \\
 The next free id is already in use	Die nächste freie ID ist bereits vergeben	Le prochain ID libre est déjà utilisé	El siguiente ID libre ya está en uso
 The number of components is not a whole number: {}	Die Anzahl der Komponenten ist keine ganze Zahl: {}	Le nombre de composants n'est pas un nombre entier : {}	El número de componentes no es un número entero: {}
+The number of devices must be between 1 and {}	Die Anzahl der Betriebsmittel muss zwischen 1 und {} liegen	Le nombre d'appareils doit être compris entre 1 et {}	El número de dispositivos debe estar entre 1 y {}
 The number of the simulation step is too large: {}	Die Zahl des Simulationsschritts ist zu groß: {}	Le nombre de l'étape de simulation est trop grand : {}	El número del paso de simulación es demasiado grande: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Das für den Revisionsindex gewählte Nummernschema ist in keiner Norm des Projekts mehr und gilt nicht: ein anderes wählen oder seine Datei wiederherstellen	Le schéma de numérotation choisi pour l'indice de révision n'est plus dans aucune norme du projet et ne s'applique pas : en choisir un autre ou rétablir son fichier	El esquema de numeración elegido para el índice de revisión ya no está en ninguna norma del proyecto y no se aplica: elija otro o restaure su archivo
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Das Nummerierungsschema der Art {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le schéma de numérotation du type {} vient de la norme {}, plus bas dans la liste que {}	El esquema de numeración del tipo {} viene de la norma {}, más abajo en la lista que {}
@@ -4556,6 +4556,7 @@ yellow	gelb	jaune	amarillo
 {} has no input or output {}	{} hat keinen Ein- oder Ausgang {}	{} n'a pas d'entrée ou de sortie {}	{} no tiene ninguna entrada o salida {}
 {} has no input {}	{} hat keinen Eingang {}	{} n'a pas d'entrée {}	{} no tiene ninguna entrada {}
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	{} hat keinen Zählerschrank mit Feldern für diese Planung: das generische Schranksystem wird verwendet	{} n'a pas d'armoire de comptage avec panneaux pour ce projet : le système d'armoire générique est utilisé	{} no tiene armario de contadores con paneles para esta planificación: se usa el sistema de armario genérico
+{} has no number at its end to count on	{} hat am Ende keine Nummer zum Weiterzählen	{} ne se termine pas par un numéro à incrémenter	{} no termina en un número que se pueda seguir contando
 {} has no part {}	{} hat keinen Artikel {}	{} n'a pas d'article {}	{} no tiene el artículo {}
 {} has no unit	{} hat keine Einheit	{} n'a pas d'unité	{} no tiene unidad
 {} has no value to freeze	{} hat keinen Wert zum Einfrieren	{} n'a pas de valeur à figer	{} no tiene valor que congelar
