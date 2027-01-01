@@ -260,6 +260,7 @@ Face	面
 Failed	失敗
 Fastening	固定方法
 Favorites	お気に入り
+Ferrule	フェルール
 Field	フィールド
 Field cables	フィールドケーブル
 Field wiring	フィールド配線
@@ -429,7 +430,9 @@ Main	メイン
 Main earthing busbar (device) it is connected to; empty: none	接続先の主接地ブスバー (デバイス)。空欄: なし
 Main earthing terminal	主接地端子
 Main equipotential bonding (Ω)	主等電位ボンディング (Ω)
+Main function	主機能
 Maintenance factor	保守率
+Manual	マニュアル
 Manufacturer	メーカー
 Manufacturers	メーカー
 Manufacturing	製造
@@ -947,6 +950,7 @@ The sign-in was cancelled	サインインはキャンセルされました
 The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
+There is no room for the items side by side	アイテムを並べて配置する場所がありません
 Thermal	熱
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部品のポートのねじまたは外径、例: G1/4 または 8 mm。すべての接続点に 1 つ、または順番に 1 つずつセミコロンで区切って指定します

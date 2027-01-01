@@ -1637,6 +1637,13 @@ error. Las consultas de elementos devuelven `rotation` y `effective_rotation`.
 `arrange_panel_items(action: "rotate")` gira los elementos seleccionados 90 grados
 alrededor de sus centros e intercambia la anchura y la altura, como la acción Girar del
 editor.
+Las acciones `pack_left`, `pack_right`, `pack_top`, `pack_bottom` juntan
+elementos con una separación de `gap` mm, `fit` (o un extremo:
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) encaja carriles, canaletas y barras hasta
+la canaleta más cercana o el borde, y `length` les da la longitud `length`. Para `fit` y
+`length` la respuesta contiene `refused`, los identificadores de los elementos que quedan
+como están. Juntar sin sitio es un error y no cambia nada. Las adiciones son compatibles con
+versiones anteriores.
 
 Los parámetros booleanos opcionales ofrecen en el editor Usar el valor predeterminado del
 plugin, Activado y Desactivado. El primero omite el argumento, de modo que los plugins

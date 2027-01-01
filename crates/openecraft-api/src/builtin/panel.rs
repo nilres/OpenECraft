@@ -4,7 +4,7 @@
 
 use openecraft_core::panel::EnclosureExt;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{AnchorExt, End};
 use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
@@ -521,13 +521,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "arrange_panel_items",
-        help: tr_const!("Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern"),
+        help: tr_const!("Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern"),
         params: &[
             param("enclosure", Kind::Str, ENCLOSURE),
             param("ids", Kind::Ids, IDS),
-            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern")),
+            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern")),
             optional("rail", Kind::Int, tr_const!("Rail id (action rail)")),
-            optional("gap", Kind::Num, tr_const!("Gap between the devices on the rail in mm")),
+            optional("gap", Kind::Num, tr_const!("Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to")),
+            optional("length", Kind::Num, tr_const!("Length in mm (action length)")),
             optional("columns", Kind::Int, tr_const!("Columns of the pattern")),
             optional("rows", Kind::Int, tr_const!("Rows of the pattern")),
             optional("pitch_x", Kind::Num, tr_const!("Horizontal pitch of the pattern in mm")),
@@ -1729,11 +1730,27 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     let ids = a.ids("ids");
     let action = a.req("action").to_string();
     let mut created = Vec::new();
+    let mut refused = None;
+    let gap = || Ok::<_, String>(num_in(a, "gap", 0.0, 1000.0)?.unwrap_or(0.0));
     let e = &mut prj.layout.enclosures[ei];
     match action.as_str() {
         "rotate" => panel::rotate_items(e,&ids),
         "distribute_x" => panel::distribute(e, &ids, true),
         "distribute_y" => panel::distribute(e, &ids, false),
+        "pack_left" | "pack_right" | "pack_top" | "pack_bottom" => {
+            let gap = gap()?;
+            if !End::ALL.into_iter().filter(|end| action.ends_with(end.key())).all(|end| panel::placement::pack(e, &ids, end, gap)) {
+                return Err(tr("There is no room for the items side by side").into());
+            }
+        }
+        "fit" | "fit_left" | "fit_right" | "fit_top" | "fit_bottom" => {
+            let ends: Vec<End> = End::ALL.into_iter().filter(|end| action == "fit" || action.ends_with(end.key())).collect();
+            refused = Some(panel::placement::fit(e, &ids, &ends, gap()?));
+        }
+        "length" => {
+            let length = num_in(a, "length", 1.0, 100_000.0)?.ok_or_else(|| tr("Give the length").to_string())?;
+            refused = Some(panel::placement::set_lengths(e, &ids, length));
+        }
         "rail" => {
             let rail = a.int("rail").unwrap_or(0) as u64;
             if e.item(rail).is_none() {
@@ -1754,7 +1771,11 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     }
     let e = &prj.layout.enclosures[ei];
     let items: Vec<Value> = e.items.iter().filter(|i| ids.contains(&i.id) || created.contains(&i.id)).map(|i| item_json(prj, i)).collect();
-    Ok(json!({ "items": items, "created": created }))
+    let mut out = json!({ "items": items, "created": created });
+    if let Some(refused) = refused {
+        out["refused"] = json!(refused);
+    }
+    Ok(out)
 }
 
 fn copy_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

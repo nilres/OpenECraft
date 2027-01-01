@@ -1156,6 +1156,7 @@ First row	Primeira linha
 First rung	Primeiro degrau
 First value	Primeiro valor
 Fit all plastic covers	Montar todas as tampas plásticas
+Fit in	Encaixar entre
 Fit into the drawing area	Ajustar à área de desenho
 Fit level	Ajustar nível
 Fit page	Ajustar página
@@ -1553,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
 Leave repeated values of the first column blank	Deixar em branco os valores repetidos da primeira coluna
 Left / top edge	Borda esquerda / superior
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Mantidos como estão ({}): não há espaço, uma canaleta os cruza ou algo montado neles ficaria além da extremidade
 Left button	Botão esquerdo
 Left edges	Bordas esquerdas
 Left leaf	Folha esquerda
@@ -1566,6 +1568,7 @@ Length of the rod	Comprimento da haste
 Length of wires that are not routed in the panel layout	Comprimento dos fios que não estão roteados no layout do painel
 Length {}	Comprimento {}
 Length {} mm	Comprimento {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Alonga ou encurta os trilhos, canaletas e barramentos selecionados até a canaleta mais próxima ou a borda em ambas as extremidades
 Let AI agents use the open project	Permitir que agentes de IA usem o projeto aberto
 Let go	Liberar
 Lets 10 ms of the simulation pass while it is paused	Deixa passar 10 ms da simulação enquanto ela está em pausa
@@ -1985,6 +1988,7 @@ Not working	Sem funcionar
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Não é possível gravar nada na pasta do projeto: as alterações estão apenas na memória deste programa. Mantenha-o aberto e libere espaço na unidade, permita a gravação na pasta ou restabeleça a conexão com ela: o programa tenta novamente por conta própria. Ou salve o projeto em outro lugar com Salvar como; se um desenho não puder ser lido para isso, mantenha o programa aberto até a pasta voltar.
 Nothing exchanged yet.	Nada foi trocado ainda.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Nada mudou ainda. Acione um dispositivo ou use Alt+clique em um fio ou símbolo da página para acompanhar sua tensão ou corrente.
+Nothing has the code {}	Nada tem o código {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nada no projeto se refere a estes itens, mas eles são usados manualmente ou substituem um item integrado.
 Nothing is measured here	Nada é medido aqui
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nada é marcado nem tomado automaticamente até que o histórico do projeto possa ser lido de novo por completo: {}
@@ -2026,6 +2030,7 @@ One category a line, shown first in this order	Uma categoria por linha, mostrada
 One counter for different identifying letters (-K1, -KT2, -KA3)	Um só contador para letras de identificação diferentes (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Um formato por linha: objetos iguais em todos compartilham uma linha
 One leaf	Uma folha
+One length for the rails, ducts and busbars selected	Um só comprimento para os trilhos, canaletas e barramentos selecionados
 One level down	Um nível abaixo
 One level up	Um nível acima
 One row per label	Uma linha por etiqueta
@@ -2164,6 +2169,7 @@ PV array {} lies outside the protection of the air-termination system	O arranjo 
 PV array {} of building {}: {} modules	Arranjo FV {} do edifício {}: {} módulos
 PV array {} of building {}: {} modules, {} kWp	Arranjo FV {} do edifício {}: {} módulos, {} kWp
 PV arrays	Sistemas fotovoltaicos
+Pack	Juntar
 Page back to main window	Página de volta à janela principal
 Page beside the 3D view	Página ao lado da vista 3D
 Page conditions	Condições de página
@@ -2731,6 +2737,7 @@ Saving to the project server…	Salvando no servidor de projetos…
 Scale 1 :	Escala 1 :
 Scale and round to 0.1 mm	Escalar e arredondar para 0,1 mm
 Scale to keep the printed height	Escalar para manter a altura impressa
+Scan or type a code	Leia ou digite um código
 Schematic crosshair	Mira do esquema elétrico
 Scheme	Esquema
 Scheme name	Nome do esquema
@@ -2801,6 +2808,8 @@ Selection ({})	Seleção ({})
 Selection: {}	Seleção: {}
 Selective up to (kA)	Seletivo até (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Seletividade e proteção back-up de pares de dispositivos conforme testado pelo fabricante, por número de peça. Elas substituem a estimativa a partir das curvas tempo-corrente.
+Selects the item with this device tag or part number	Seleciona o item com esta identificação de dispositivo ou este número de peça
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Seleciona o fio com este número, ponto de conexão ou dispositivo, ou com este ID das listas para máquinas de fios
 Semicircle	Semicírculo
 Semicolon	Ponto e vírgula
 Send	Enviar
@@ -4146,6 +4155,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} a leste, {} a norte, {}° a partir do norte
 {}: {} holes, {} cutouts	{}: {} furos, {} recortes
 {}: {} is on	{}: {} está ativo
+{}: {} of {}, Enter for the next one	{}: {} de {}, Enter para o próximo
 {}: {} slots, ports {}	{}: {} slots, portas {}
 {}: {} terminals renumbered	{}: {} bornes renumerados
 {}: {} wires, {} m wire in total	{}: {} fios, {} m de fio no total

@@ -4370,3 +4370,36 @@ fn a_total_weight_that_misses_something_says_so() {
     let all = shown(&mut prj, &an);
     assert!(all.contains(&incomplete(&an.weights[0])) && all.iter().any(|t| t == later), "{all:?}");
 }
+
+#[test]
+fn rails_are_fitted_in_from_the_properties() {
+    let rail = |id, y| PanelItem { id, kind: ItemKind::Rail, x: 100.0, y, w: 200.0, h: 35.0, d: 7.5, ..Default::default() };
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, name: "+CAB1".into(), items: vec![rail(2, 100.0), rail(3, 300.0)], ..Default::default() });
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { selection: [2, 3].into_iter().collect(), ..Default::default() };
+    let ctx = egui::Context::default();
+    let mut frame = |prj: &mut Project, time: f64, events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 1000.0))), time: Some(time), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui_| ui.properties(ui_, prj, &an, &PartsDb::default()));
+        out.textures_delta.clear();
+        out.shapes
+    };
+    fn find(s: &egui::Shape, text: &str) -> Option<egui::Pos2> {
+        match s {
+            egui::Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.rect.center().to_vec2()),
+            egui::Shape::Vec(v) => v.iter().find_map(|s| find(s, text)),
+            _ => None,
+        }
+    }
+    let before = prj.clone();
+    let shapes = frame(&mut prj, 0.0, Vec::new());
+    assert_eq!(prj, before, "drawing changes nothing");
+    let at = shapes.iter().find_map(|c| find(&c.shape, tr("Fit in"))).expect("the button is shown");
+    let click = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    frame(&mut prj, 0.1, vec![egui::Event::PointerMoved(at), click(true)]);
+    frame(&mut prj, 0.2, vec![click(false)]);
+    let e = &prj.layout.enclosures[0];
+    let (w, _) = e.face_size(Face::Plate);
+    assert!(e.items.iter().all(|i| (i.x, i.w) == (0.0, w)), "{:?}", e.items);
+}

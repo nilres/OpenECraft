@@ -286,6 +286,29 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   au-dessus du dessous.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
+## Disposer, serrer et insérer
+
+Les propriétés de plusieurs éléments sélectionnés les alignent, les répartissent régulièrement et
+les **serrent** côte à côte vers la gauche, la droite, le haut ou le bas, avec un écart. Le premier
+élément d'une rangée reste en place, les autres s'en rapprochent. Chaque rangée est serrée pour
+elle-même, de même que les éléments de chaque rail et de chaque vantail de porte. Les appareils
+suivent leur rail. Ce qui n'est pas sélectionné, une goulotte par exemple, reste en place et n'est pas
+franchi. Si un élément devait quitter son rail ou la platine ou heurter quelque chose, rien ne
+bouge et la barre d'état l'indique.
+
+*Insérer entre* allonge ou raccourcit les rails, goulottes et jeux de barres sélectionnés, aux deux
+extrémités, jusqu'à la goulotte la plus proche, sinon jusqu'au bord de la platine, de la face ou du
+vantail, avec un écart. Une extrémité qui s'allonge s'arrête aussi devant un appareil ou un autre
+rail sur son chemin. Les goulottes sont ajustées avant les rails. Ce qui est monté sur un rail reste
+où il est. *Longueur* donne à tous une seule longueur ; leur extrémité gauche ou supérieure reste.
+Un rail reste tel quel s'il n'y a pas de place, si une goulotte passe en travers de son milieu ou si
+un appareil monté dessus se retrouvait au-delà de son extrémité ; la barre d'état les compte. Les
+contraintes ne retiennent rien : le contrôle signale celles qui ne sont plus respectées.
+
+La commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et
+`length`. Pour `fit` et `length`, sa réponse nomme les éléments laissés tels quels dans `refused`.
+
 ## Cotations et unités
 
 *Espace de montage › Cotation* dessine des cotations sur la face affichée dans la vue de face,
@@ -440,7 +463,10 @@ opération ; un trou d'un diamètre lisse (`Mounting holes: Ø6: …`) là où l
 reçoit des trous taraudés est un *Trou de passage*. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
 perçage*, `add_page kind=drilling enclosure=+CAB1`) dessine ses faces avec leurs trous
 et découpes à une même échelle, cotées depuis ce coin, avec à côté les types de trous et
-de découpes et leur nombre.
+de découpes et leur nombre. Le rapport *Légende des découpes* (`cutout_legend`) ne liste que
+les découpes, chacune avec sa lettre sur cette page, sa forme, son milieu depuis le coin
+inférieur gauche de la face, sa largeur et sa hauteur avant la rotation, son rayon d'angle, sa
+rotation et l'élément auquel elle sert.
 
 Une porte double (voir [Porte de l'armoire](#porte-de-larmoire)) est percée vantail par
 vantail : le rapport, la page et les *Données CN* prennent chaque vantail comme une tôle
@@ -472,6 +498,17 @@ avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les gr
 poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais
 pour le rayon d'angle, le plan et le contrôle disent quel rayon les angles reçoivent.
 
+La chute d'une découpe fraisée se détache à la fin de la coupe et peut coincer l'outil. La stratégie
+peut la retenir dans la tôle par des attaches : indiquez leur largeur et les longueurs à partir
+desquelles un bord en reçoit une, deux ou trois (`machining_strategy tab_width=2 one_tab_from=100`).
+L'outil est relevé au-dessus de chaque attache, qui garde l'épaisseur de la tôle et s'enlève à la
+main. Un quart de cercle compte comme un bord. Si moins de trois attaches retenaient une chute,
+chacun de ces bords en reçoit une de plus, pour qu'elle ne bascule pas. Le plan compte les attaches
+(`tabs`) et nomme une découpe dont elles ne peuvent pas retenir la chute, parce qu'elle est trop
+étroite, tombe en morceaux ou n'aurait d'attaches que sur un bord : elle est coupée sans attaches.
+Les programmes des poinçonneuses n'en ont pas, et la liste CSV les compte seulement : une machine qui
+la lit doit laisser les attaches elle-même.
+
 Pour une machine qui lit un dessin, la commande `nc_dxf_settings` fixe la façon dont les
 données CN des tôles sont écrites en DXF et DWG (dans l'éditeur : *Plugins › Commandes de
 plugin*) : le calque et la couleur du contour, des perçages, des filetages, des goujons soudés
@@ -492,7 +529,37 @@ manuel. La stratégie peut prendre à la place l'outil plus petit ou plus grand 
 ni pour les découpes. Les exceptions d'une machine disent quel foret ou poinçon rond fait les
 perçages et découpes ronds d'un diamètre
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), un avant-trou aussi. Le plan nomme
-chaque perçage fait avec une autre taille (`other_size` de `machining_plan`).
+chaque perçage fait avec une autre taille (`other_size` de `machining_plan`
+et de chaque programme du paquet de fabrication).
+
+Une machine dont la commande veut autre chose reçoit un format de programme à elle
+(`set_cnc_machine dialect=template template="…"`), qui commence par le format ISO comme exemple. Le modèle
+est un texte : des réglages, puis une section de lignes pour chaque étape. Les lignes avec `#` avant la
+première section sont des commentaires ; dans une section, chaque ligne est écrite dans le programme.
+
+| Réglages | |
+| --- | --- |
+| `extension` | extension des fichiers |
+| `decimals` | de 2 à 6, 3 par défaut |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` ou `no` : `10.000`, `10.`, `+10` pour les coordonnées |
+| `line_end` | `lf` ou `crlf` |
+| `line_numbers`, `line_prefix` | pas des numéros de ligne (0 : aucun) et le texte qui les précède |
+
+| Sections | Variables |
+| --- | --- |
+| toutes | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm sous la tôle) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | celles de `[tool]`, et `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | celles de `[drill]`, et `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | celles de `[drill]`, et le centre : `{i}`, `{j}` depuis le début de l'arc ou `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}` : le travail fait à la main |
+
+`[mill_lift]` mène l'outil au-dessus d'une attache ; sans elle, la coupe s'arrête et reprend derrière
+l'attache. Une variable en capitales écrit sa valeur en capitales, et `{{` est une accolade. Ce pour quoi
+un modèle n'a pas de section est laissé au travail manuel, et le plan le nomme. Un modèle avec un réglage,
+une section ou une variable inconnus, un déplacement sans sa position ou un arc sans son centre est
+refusé. Rien ne vérifie que la machine comprend les lignes : essayez d'abord un nouveau modèle sans pièce.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 

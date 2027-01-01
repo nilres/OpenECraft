@@ -203,6 +203,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
 /// 0.1.8 would drop on a save.
+/// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), left out
+/// where it has none, which 0.1.8 cannot read.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
@@ -811,6 +813,8 @@ pub enum ReportKind {
     PanelLegend,
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
+    /// Every cutout of the sheets with its shape, place and size.
+    CutoutLegend,
     Climate,
     /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
     /// 10.10.4: permissible power loss, IEC/TR 60890).
@@ -862,7 +866,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 57] = [
+    pub const ALL: [ReportKind; 58] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -890,6 +894,7 @@ impl ReportKind {
         ReportKind::CopperBars,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
+        ReportKind::CutoutLegend,
         ReportKind::Climate,
         ReportKind::TemperatureRise,
         ReportKind::Marking,
@@ -948,6 +953,7 @@ impl ReportKind {
             ReportKind::HarnessData => tr_const!("Harness data"),
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
+            ReportKind::CutoutLegend => tr_const!("Cutout legend"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
             ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
@@ -1016,6 +1022,7 @@ impl ReportKind {
             ReportKind::DuctFill => "duct_fill",
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
+            ReportKind::CutoutLegend => "cutout_legend",
             ReportKind::Climate => "climate",
             ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
@@ -2722,6 +2729,11 @@ impl SymbolInst {
             Some(scope) => format!("\0{}\0{}", scope, self.label),
             None => self.label.clone(),
         }
+    }
+
+    /// Whether an interruption point is the source of a star, by its own value of `function.star_source`.
+    pub fn is_star_source(&self) -> bool {
+        self.values.get("function.star_source").is_some_and(|v| v == "true")
     }
 }
 

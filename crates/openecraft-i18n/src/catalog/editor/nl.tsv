@@ -1156,6 +1156,7 @@ First row	Eerste rij
 First rung	Eerste rung
 First value	Eerste waarde
 Fit all plastic covers	Alle kunststof afdekkingen aanbrengen
+Fit in	Ertussen passen
 Fit into the drawing area	Passend maken in het tekengebied
 Fit level	Niveau passend maken
 Fit page	Pagina passend maken
@@ -1553,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
 Leave repeated values of the first column blank	Herhaalde waarden van de eerste kolom leeg laten
 Left / top edge	Linker- / bovenrand
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ongewijzigd gelaten ({}): geen ruimte, een kabelgoot eroverheen, of iets wat erop gemonteerd is zou voorbij het uiteinde liggen
 Left button	Linkerknop
 Left edges	Linkerranden
 Left leaf	Linkervleugel
@@ -1566,6 +1568,7 @@ Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
 Length {}	Lengte {}
 Length {} mm	Lengte {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Verlengt of verkort de geselecteerde rails, goten en stroomrails aan beide uiteinden tot de dichtstbijzijnde kabelgoot of de rand
 Let AI agents use the open project	AI-agents het geopende project laten gebruiken
 Let go	Vrijgeven
 Lets 10 ms of the simulation pass while it is paused	Laat 10 ms van de simulatie verstrijken terwijl deze gepauzeerd is
@@ -1985,6 +1988,7 @@ Not working	Niet in bedrijf
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Er kan niets in de projectmap worden geschreven: de wijzigingen staan alleen in het geheugen van dit programma. Houd het open en maak ruimte vrij op het station, sta schrijven in de map toe of herstel de verbinding ermee: het programma probeert het vanzelf opnieuw. Of sla het project op een andere plaats op met Opslaan als; kan een tekening daarvoor niet worden gelezen, houd het programma dan open tot de map er weer is.
 Nothing exchanged yet.	Nog niets uitgewisseld.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Er is nog niets veranderd. Bedien een apparaat, of Alt+klik op een draad of een symbool op de pagina om de spanning of stroom ervan te volgen.
+Nothing has the code {}	Niets heeft de code {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Niets in het project verwijst naar deze items, maar ze worden met de hand gebruikt of vervangen een ingebouwd item.
 Nothing is measured here	Hier wordt niets gemeten
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Er wordt niets aangevinkt of automatisch overgenomen totdat de geschiedenis van het project weer volledig leesbaar is: {}
@@ -2026,6 +2030,7 @@ One category a line, shown first in this order	Eén categorie per regel, eerst g
 One counter for different identifying letters (-K1, -KT2, -KA3)	Eén teller voor verschillende kenletters (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Eén indeling per regel: objecten die in alle gelijk zijn, delen een rij
 One leaf	Eén vleugel
+One length for the rails, ducts and busbars selected	Eén lengte voor de geselecteerde rails, goten en stroomrails
 One level down	Eén niveau omlaag
 One level up	Eén niveau omhoog
 One row per label	Eén rij per label
@@ -2164,6 +2169,7 @@ PV array {} lies outside the protection of the air-termination system	PV-veld {}
 PV array {} of building {}: {} modules	PV-veld {} van gebouw {}: {} modules
 PV array {} of building {}: {} modules, {} kWp	PV-veld {} van gebouw {}: {} modules, {} kWp
 PV arrays	PV-velden
+Pack	Aaneenschuiven
 Page back to main window	Pagina terug naar hoofdvenster
 Page beside the 3D view	Pagina naast de 3D-weergave
 Page conditions	Paginavoorwaarden
@@ -2731,6 +2737,7 @@ Saving to the project server…	Opslaan op de projectserver…
 Scale 1 :	Schaal 1 :
 Scale and round to 0.1 mm	Schalen en afronden op 0,1 mm
 Scale to keep the printed height	Schalen om de afgedrukte hoogte te behouden
+Scan or type a code	Scan of typ een code
 Schematic crosshair	Kruisdraad van het schema
 Scheme	Schema
 Scheme name	Naam van het schema
@@ -2801,6 +2808,8 @@ Selection ({})	Selectie ({})
 Selection: {}	Selectie: {}
 Selective up to (kA)	Selectief tot (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectiviteit en back-upbeveiliging van apparaatparen zoals getest door de fabrikant, op artikelnummer. Ze vervangen de schatting uit de tijd-stroomkarakteristieken.
+Selects the item with this device tag or part number	Selecteert het element met deze apparaatcodering of dit artikelnummer
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Selecteert de draad met dit nummer, dit aansluitpunt of apparaat, of deze ID van de lijsten voor draadmachines
 Semicircle	Halve cirkel
 Semicolon	Puntkomma
 Send	Verzenden
@@ -4146,6 +4155,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} oost, {} noord, {}° vanaf het noorden
 {}: {} holes, {} cutouts	{}: {} boringen, {} uitsparingen
 {}: {} is on	{}: {} is aan
+{}: {} of {}, Enter for the next one	{}: {} van {}, Enter voor de volgende
 {}: {} slots, ports {}	{}: {} slots, poorten {}
 {}: {} terminals renumbered	{}: {} klemmen opnieuw genummerd
 {}: {} wires, {} m wire in total	{}: {} draden, in totaal {} m draad

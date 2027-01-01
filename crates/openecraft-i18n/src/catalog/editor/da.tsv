@@ -1156,6 +1156,7 @@ First row	Første række
 First rung	Første trin
 First value	Første værdi
 Fit all plastic covers	Monter alle plastafdækninger
+Fit in	Tilpas imellem
 Fit into the drawing area	Tilpas til tegneområdet
 Fit level	Tilpas niveau
 Fit page	Tilpas side
@@ -1553,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Udelad modulerne i solcelleanlæggene i 3D-visningen: skinner, tagkroge, stativer, jording og kabler ses
 Leave repeated values of the first column blank	Lad gentagne værdier i den første kolonne være tomme
 Left / top edge	Venstre / øverste kant
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ikke ændret ({}): ingen plads, en kabelkanal på tværs, eller noget monteret på dem ville være uden for enden
 Left button	Venstre knap
 Left edges	Venstre kanter
 Left leaf	Venstre fløj
@@ -1566,6 +1568,7 @@ Length of the rod	Spydets længde
 Length of wires that are not routed in the panel layout	Længde af ledninger, der ikke er trukket i tavlelayoutet
 Length {}	Længde {}
 Length {} mm	Længde {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Forlænger eller forkorter de markerede skinner, kanaler og samleskinner til den nærmeste kabelkanal eller kanten i begge ender
 Let AI agents use the open project	Lad AI-agenter bruge det åbne projekt
 Let go	Frigiv
 Lets 10 ms of the simulation pass while it is paused	Lader 10 ms af simuleringen gå, mens den er sat på pause
@@ -1985,6 +1988,7 @@ Not working	Ikke i drift
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Der kan ikke skrives noget i projektmappen: ændringerne findes kun i dette programs hukommelse. Lad det være åbent, og frigør plads på drevet, tillad skrivning i mappen, eller genopret forbindelsen til den: programmet prøver igen af sig selv. Eller gem projektet et andet sted med Gem som; hvis en tegning ikke kan læses til det, så lad programmet være åbent, indtil mappen er tilbage.
 Nothing exchanged yet.	Der er endnu ikke udvekslet noget.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Intet har ændret sig endnu. Betjen en enhed, eller Alt+klik på en ledning eller et symbol på siden for at følge dens spænding eller strøm.
+Nothing has the code {}	Intet har koden {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Intet i projektet henviser til disse elementer, men de bruges manuelt eller erstatter et indbygget element.
 Nothing is measured here	Her måles intet
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Intet afkrydses eller tages automatisk, før projektets historik kan læses helt igen: {}
@@ -2026,6 +2030,7 @@ One category a line, shown first in this order	Én kategori pr. linje, vist før
 One counter for different identifying letters (-K1, -KT2, -KA3)	Én tæller for forskellige kendebogstaver (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ét format pr. linje: objekter, der er ens i alle, deler en række
 One leaf	Én fløj
+One length for the rails, ducts and busbars selected	Én længde til de markerede skinner, kanaler og samleskinner
 One level down	Ét niveau ned
 One level up	Ét niveau op
 One row per label	Én række pr. mærkat
@@ -2164,6 +2169,7 @@ PV array {} lies outside the protection of the air-termination system	Solcellefe
 PV array {} of building {}: {} modules	Solcellefelt {} i bygning {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellefelt {} i bygning {}: {} moduler, {} kWp
 PV arrays	Solcelleanlæg
+Pack	Skub sammen
 Page back to main window	Siden tilbage til hovedvinduet
 Page beside the 3D view	Siden ved siden af 3D-visningen
 Page conditions	Sidebetingelser
@@ -2731,6 +2737,7 @@ Saving to the project server…	Gemmer på projektserveren…
 Scale 1 :	Skala 1 :
 Scale and round to 0.1 mm	Skalér og afrund til 0,1 mm
 Scale to keep the printed height	Skalér for at beholde den udskrevne højde
+Scan or type a code	Scan eller skriv en kode
 Schematic crosshair	Trådkors i skemaet
 Scheme	Skema
 Scheme name	Skemanavn
@@ -2801,6 +2808,8 @@ Selection ({})	Markering ({})
 Selection: {}	Markering: {}
 Selective up to (kA)	Selektiv op til (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivitet og backupbeskyttelse af enhedspar som testet af producenten efter artikelnummer. De erstatter estimatet ud fra tid-strøm-karakteristikkerne.
+Selects the item with this device tag or part number	Vælger elementet med denne apparatbetegnelse eller dette artikelnummer
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Vælger ledningen med dette nummer, tilslutningspunkt eller apparat, eller dette ID fra listerne til ledningsmaskiner
 Semicircle	Halvcirkel
 Semicolon	Semikolon
 Send	Send
@@ -4146,6 +4155,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} mod øst, {} mod nord, {}° fra nord
 {}: {} holes, {} cutouts	{}: {} huller, {} udskæringer
 {}: {} is on	{}: {} er slået til
+{}: {} of {}, Enter for the next one	{}: {} af {}, Enter for den næste
 {}: {} slots, ports {}	{}: {} slots, porte {}
 {}: {} terminals renumbered	{}: {} klemmer omnummereret
 {}: {} wires, {} m wire in total	{}: {} ledninger, i alt {} m ledning

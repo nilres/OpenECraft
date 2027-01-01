@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Tilføjer, erstatter eller fjerner en profil: en connector med de kolonnenavne, det andet system bruger
 After it instead of before	Efter i stedet for før
 Air-termination rod: its name	Fangstang: dens navn
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Justerer elementer, fordeler dem jævnt, stiller enheder op på en skinne eller kopierer elementer i et mønster
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Justerer elementer, fordeler dem jævnt, skubber dem sammen, tilpasser skinner og kabelkanaler mellem kanaler, stiller enheder op på en skinne eller kopierer elementer i et mønster
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Justerer symboler, tekster og grafik efter en fælles kant eller midte; tilsluttede ledningsender følger med
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alle punkter på dens midterlinje i bygningens plantegning (x, z i mm), fra start til udgang
 Allow renaming onto an identifier in use: both become one	Tillad omdøbning til en betegnelse i brug: begge bliver én
@@ -428,6 +428,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Finder tekst i hele projektet: sider, enhedsmærkninger, funktionstekster, frie tekster, ledningsnumre, klemmer, kabler, artikler, beskrivelser og værdierne af definerede egenskaber
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Finder det mindste regelmæssige felt af armaturer af en artikel på et rums loft, der når den krævede belysningsstyrke, ved at beregne felter af rækker og kolonner: antallet af armaturer, kolonnerne, rækkerne og deres afstand (mm), placeringerne i rummets plantegning (x, z i mm) og det, rummet får med dem: den vedligeholdte belysningsstyrke i middel og i det mørkeste punkt (lx), jævnheden, om belysningsstyrke og jævnhed nås, den andel af lysstrømmen, der rammer arbejdsplanet, og effekten (W, W/m²). Armaturer på væggene bliver og tæller med. Ændrer intet
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Finder den mindste standardstørrelse i et kapslingssystem, der kan rumme layoutet, og anvender den
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Finder, hvad en kode på en etiket eller liste i værkstedet står for: trukne ledninger efter nummer, tilslutningspunkt, apparat eller ID fra listerne til ledningsmaskiner, og tavlens elementer efter apparatbetegnelse eller artikelnummer
 Fingerprint of the message as shown by check	Meddelelsens fingeraftryk som vist af check
 First address of the subnet, e.g. 192.168.0.0	Første adresse i undernettet, f.eks. 192.168.0.0
 First byte of the inputs (and outputs)	Første byte for indgangene (og udgangene)
@@ -474,7 +475,7 @@ Further device tags of the loop, separated by commas or blanks	Yderligere enheds
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1
 Fuse overview	Sikringsoversigt
 Gap between devices side by side	Afstand mellem enheder side om side
-Gap between the devices on the rail in mm	Mellemrum mellem enhederne på skinnen i mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Mellemrum i mm mellem enhederne på skinnen eller de sammenskubbede elementer, eller før kanalen eller kanten, som et element tilpasses til
 General always comes last: {}	General kommer altid sidst: {}
 Generates a report as table	Genererer en rapport som tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererer et enstregsdiagram over diagrammets effektenheder, der endnu ikke har et, på en ny oversigtsside efter en side
@@ -490,6 +491,7 @@ Give only one of {}	Angiv kun én af {}
 Give the corners of the outline or a drawing, not both	Angiv omridsets hjørner eller en tegning, ikke begge
 Give the latitude and the longitude together	Angiv breddegrad og længdegrad sammen
 Give the latitude and the longitude: the reference point of the plot has none	Angiv breddegrad og længdegrad: grundens referencepunkt har ingen
+Give the length	Angiv længden
 Give the month and the day together	Angiv måned og dag sammen
 Give the name and the text of the file, or remove	Angiv filens navn og tekst, eller remove
 Give the segments or the scheme of a plugin, not both	Angiv segmenterne eller skemaet fra et plugin, ikke begge
@@ -673,8 +675,12 @@ Left side bayed (no side panel)	Venstre side sammenbygget (ingen sideplade)
 Length added at each cable end in metres	Længdetillæg ved hver kabelende i meter
 Length added to each cable end in mm	Længde, der lægges til hver kabelende, i mm
 Length from the node to the device in metres	Længde fra knuden til enheden i meter
+Length from which an edge of a cutout gets one holding tab, mm	Længde, fra hvilken en kant på en udskæring får én holdetap, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Længde, fra hvilken en kant på en udskæring får tre holdetapper, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Længde, fra hvilken en kant på en udskæring får to holdetapper, mm
 Length in metres	Længde i meter
 Length in metres (default from the node positions)	Længde i meter (standard ud fra knudernes positioner)
+Length in mm (action length)	Længde i mm (handlingen length)
 Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende i meter
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
@@ -1184,7 +1190,7 @@ Product (-) the region gives; empty = inherited	Produkt (-), som området giver;
 Product filter (-)	Filter for produkt (-)
 Production status	Produktionsstatus
 Profile name, e.g. SAP	Profilnavn, f.eks. SAP
-Program format: iso, heidenhain, punch or csv	Programformat: iso, heidenhain, punch eller csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programformat: iso, heidenhain, punch, csv eller template (som maskinens skabelon angiver)
 Programs	Programmer
 Progress (%)	Fremskridt (%)
 Project checks	Projektkontroller
@@ -1562,6 +1568,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Elementets art, f.eks. part, symbol eller title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Mærkningsskemaet {} er valgt til eksporten af mærkaterne: efter denne ændring ville ingen standard i projektet have det
 The length must not be negative	Længden må ikke være negativ
+The lengths for one, two and three holding tabs must not fall	Længderne for en, to og tre holdetapper må ikke falde
 The library items of the project with their IDs and content hashes	Projektets bibliotekselementer med deres ID'er og indholdshashes
 The line of a crossing is vertical or horizontal, not {}	En krydsnings linje er vertical eller horizontal, ikke {}
 The linked file, relative to the project folder or absolute	Den tilknyttede fil, relativ til projektmappen eller absolut
@@ -1586,6 +1593,7 @@ The point is the active one of its safety channel pair	Punktet er det aktive i s
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterne på dens midterlinje i rummets plantegning (x, z i mm), fra start til udgang; uden: fra rummets midte til dets dør
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Skabelonen for programformatet: indstillinger, derefter sektioner med linjer som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] og [footer] med pladsholdere i krøllede parenteser; tom: ISO-formatet at starte med
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dens manifest) eller biblioteksmappen, der sendes til; standard: projektets hovedbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har intet kontrolskema {}, og det kan ikke læses som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
@@ -1602,6 +1610,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	Rapporten {} har ingen kolonne med enhedsmærkninger
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
 The rung numbers start with the page name (page 20: 2001)	Trinnumrene begynder med sidenavnet (side 20: 2001)
+The scanned or typed code	Den scannede eller skrevne kode
 The scheme names columns the report does not have: {}	Skemaet nævner kolonner, som rapporten ikke har: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenterne i rækkefølge: objekter med en nøgle key (et segment points sammenlignes med elementets tilslutningspunkter), et vist navn name (standard: det medleverede segments med nøglen) og trinnet step for nye numre (standard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel af dagslyset, som snavs efterlader på vinduernes glas, over 0 op til 1 (standard 0.9)
@@ -1775,6 +1784,7 @@ Which line the position is on: top (first), middle or bottom (last)	Hvilken linj
 Who accepted it	Hvem der har accepteret den
 Whole words only	Kun hele ord
 Width in mm	Bredde i mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Bredde af holdetapperne, der holder stykket i en fræset udskæring fast i pladen, mm; 0: ingen
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Bogstavernes bredde i forhold til deres sædvanlige bredde, 0,1 … 10 (0,8: smal skrift; standard 1)
 Width of the path in mm (default 50)	Vejens bredde i mm (standard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Vejens bredde i mm, 500 til 2000 (standard 1000)
@@ -1833,6 +1843,7 @@ json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx 
 keepout (default), power, control, signal or fluid	keepout (standard), power, control, signal eller fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal eller other
 left, center, right, top, middle or bottom	left, center, right, top, middle eller bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side om side mod denne ende), fit (skinner, kabelkanaler og samleskinner til den nærmeste kanal eller kanten i begge ender), fit_left, fit_right, fit_top, fit_bottom (kun i denne ende), length (én længde til dem alle; fit og length svarer med refused, id'erne på dem, der ikke er ændret), rotate, rail eller pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolets egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på siden, eller auto (standard)
 limit must be at least 1 and offset at least 0	limit skal være mindst 1 og offset mindst 0

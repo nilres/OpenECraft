@@ -46,6 +46,7 @@ A page needs a name	页面需要名称
 A page of the PDF file has no size or is too large	PDF 文件的一个页面没有大小或太大
 A pair the current passes through joins connection point {} to itself	电流通过的一对连接点把连接点 {} 与自身相连
 A pipe run turns at right angles	管道走线只能直角转弯
+A place, a size or the feed is no usable number	某个位置、尺寸或进给不是可用的数字
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	这是规划辅助，而非依据标准的验证：房间的维持照度，由其灯具的配光以及表面和家具反射的光计算得出，不含日光
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
@@ -59,6 +60,7 @@ A section number consists of letters and digits and does not start with 0	分节
 A section number must not be empty or contain a dot	分节号不能为空，也不能包含点
 A task area is at least 100 mm wide and deep	任务区的宽度和深度至少为 100 mm
 A task area lies between the floor and the ceiling at {} mm	任务区位于地面与天花板之间，高度为 {} mm
+A template writes programs of sheets, not of copper bars	模板为板材编写程序，不用于铜排
 A text of {} is closer than {} mm to a text of {}	{} 的文本与另一文本的距离小于 {} mm：{}
 A text of {} is {} mm high, less than the least height of {} mm	{} 的文本高度为 {} mm，小于高度下限 {} mm
 A text of {} is {} mm high, less than {} mm	{} 的文本高度为 {} mm，小于 {} mm
@@ -413,6 +415,7 @@ Cores and cross-section	芯线和截面积
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点
+Corner radius (mm)	圆角半径 (mm)
 Corridor	走廊
 Counter contact NC	计数器触点，常闭
 Counter contact NC, cam operated	计数器触点，常闭，凸轮操作
@@ -427,6 +430,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	封面、目录、带功能和位置的原理图页、设备列表、物料清单、端子图和电缆图
 Create projects	创建项目
 Creation date	创建日期
+Cross fitting	十字接头
 Cross reference display	交叉引用显示
 Cross-section of the motor circuit	电机电路的截面积
 Cross-section {} carries {} A, less than the {} A of {}	截面积 {0} 的载流量为 {1} A，小于 {3} 的 {2} A
@@ -453,6 +457,7 @@ Customer phone	客户电话
 Customs tariff number	海关税则号
 Cut length (m)	下料长度 (m)
 Cut length (mm)	下料长度 (mm)
+Cutout legend	开孔图例
 Cylinder	气缸
 Cylinder, double-acting	气缸，双作用
 Cylinder, single-acting	气缸，单作用
@@ -599,6 +604,7 @@ Edit project data	编辑项目数据
 Edit the library	编辑库
 Efficiency	效率
 Efficiency class	能效等级
+Elbow fitting	弯接头
 Electrical data	电气数据
 Electrical device	电气设备
 Electrical endurance (operating cycles)	电气寿命（操作循环次数）
@@ -685,7 +691,6 @@ Fan 3-phase	三相风扇
 Fan 3-phase, 6 terminals	三相风扇，6 个接线端
 Feeder 1	馈线 1
 Feeder 2	馈线 2
-Ferrule	冷压端子
 Ferrule from	起点端冷压端子
 Ferrule to	终点端冷压端子
 Ferrule {} mm² {}	管型端子 {} mm² {}
@@ -855,6 +860,7 @@ Heating (W)	加热 (W)
 Heating element	加热元件
 Heating element three-phase	三相加热元件
 Heating, ventilation and air conditioning	供暖、通风与空调
+Height (mm)	高度 (mm)
 Height of the room	房间高度
 Hexagon	6边形
 Hide the axis triad of the 3D view	隐藏 3D 视图的坐标轴
@@ -1104,7 +1110,6 @@ Main contacts 3-pole NC	主触点，3 极，常闭
 Main contacts 3-pole, automatic tripping	主触点，3 极，自动脱扣
 Main contacts 4-pole	主触点 4 极
 Main distribution board	总配电箱
-Main function	主功能
 Main function with contact image	带触点映像的主功能
 Main functions	主功能
 Main switch	主开关
@@ -1123,7 +1128,6 @@ Make the drawing on page {} a further placement of the function on page {}	将�
 Make the drawing on page {} a pair cross-reference of the function on page {}	将页面 {} 上的图形设为页面 {} 上功能的成对交叉引用
 Manage project access	管理项目访问权限
 Manifold	汇流板
-Manual	手册
 Manual switch NC	手动开关，常闭
 Manual switch NC, latching	手动开关，常闭，自锁
 Manual switch NO	手动开关，常开
@@ -1483,6 +1487,10 @@ PLC variables for Schneider Control Expert (XSY)	用于 Schneider Control Expert
 PLM	PLM
 PLM engineering BOM (JSON)	PLM 工程物料清单 (JSON)
 PV strings	光伏组串
+Pack downwards	向下靠紧
+Pack to the left	向左靠紧
+Pack to the right	向右靠紧
+Pack upwards	向上靠紧
 Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
@@ -2072,6 +2080,7 @@ Stop category	停止类别
 Storage temperature range	存储温度范围
 Storeroom	储藏室
 Straight	直跑
+Straight fitting	直接头
 Straight through from {} to {}, across from {} to {} and from {} to {}	直通：从{}到{}；横向：从{}到{}以及从{}到{}
 Strain relief	拉力释放
 Stretched	拉伸
@@ -2148,6 +2157,7 @@ Symbol {} of the standard {} has other connection points than the shipped one it
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	符号 {}（标准 {}）连接其连接点的方式与它所替换的自带符号不同：其所在页面的网络可能不同
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	符号作为单独的线条和文字，而不是以设备标识和连接点为属性的块
 Syntax error in the formula at {}	公式在 {} 处有语法错误
+T fitting	T 型接头
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	第 {} 页上的T型节点与其连接线不匹配：需要一条沿其方向的连接线、两条横向连接线，且该处不能有连接点
 Tabloid landscape	Tabloid 横向
 Tachometer	转速表
@@ -2166,6 +2176,7 @@ Temperature sensor	温度传感器
 Temperature switch	温度开关
 Temperature switch NC	温度开关 常闭触点
 Temperature switch NO (NFPA)	温度开关，常开 (NFPA)
+Template, line {}: {}	模板，第 {} 行：{}
 Terminal XT (GB)	端子 XT (GB)
 Terminal XT (GOST)	端子 XT (GOST)
 Terminal block TB (JIS)	端子排 TB (JIS)
@@ -2248,6 +2259,7 @@ The function shown by {} is in an inactive option or outside this subproject	{} 
 The function shown by {} is not in the project	{} 显示的功能不在项目中
 The glare from the windows at the seat with the most: DGP {}, {}	座位最多处的窗户眩光：DGP {}，{}
 The handle {} does not fit on the mounting point {}	固定点 {} 不适合安装点 {}
+The hole of the thread is not made on the machine	螺纹的孔不在机器上加工
 The illuminance outside is above 0	室外照度大于 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导入方案 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The inputs of a view need names of their own	视图的输入需要各自的名称
@@ -2340,6 +2352,8 @@ The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
+The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
@@ -2350,6 +2364,9 @@ The symbol has no connection points.	该符号没有连接点。
 The symbol has no name.	该符号没有名称。
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	符号 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	符号 {} 的连接点将与其替换的符号不同：缺少 {}；新增 {}。请为两者指定相同的名称和位置
+The template has no section	模板没有任何段
+The template is longer than {} characters	模板超过 {} 个字符
+The template of {} has no section [{}]	{} 的模板没有段 [{}]
 The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	标题栏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
@@ -2450,6 +2467,7 @@ Tubes	管子
 Tubing	管材
 Tubing / piping list	管材 / 管道列表
 Tubing {}	管材 {}
+Turn (°)	旋转 (°)
 Turned once (quarter landing)	单转（转角平台）
 Turned twice (two quarter landings)	双转（两个转角平台）
 Twin ferrule	双线管型端子
@@ -2604,7 +2622,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份
 Zener diode	齐纳二极管
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	“{}”不是例外：需要直径和刀具，例如 4.1 T4
+\"{}\" is no setting	\"{}\" 不是设置
+\"{}\" is no value of {}	\"{}\" 不是 {} 的值
 \"{}\" is not a file name	\"{}\" 不是文件名
+a brace has no counterpart	有一个大括号不成对
 above	上方
 accepted	已接受
 added	已添加
@@ -2711,7 +2732,11 @@ supply	供给
 terminals {} – {}	端子 {} – {}
 the definition of the library symbol has other connection points	库符号的定义具有不同的连接点
 the library symbol is not in the file	库符号不在文件中
+the line has a control character	该行包含控制字符
 the macro names no library symbol for it	宏没有为其指定库符号
+the section [{}] has no placeholder \"{}\"	段 [{}] 没有占位符 \"{}\"
+the section [{}] is there twice	段 [{}] 出现了两次
+there is no section [{}]	没有段 [{}]
 this version cannot read the object	此版本无法读取该对象
 through cable passages into the neighbouring enclosure	通过电缆过孔进入相邻机柜
 turquoise	青绿色
@@ -2873,6 +2898,7 @@ yellow	黄色
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} 通往柜门：无法经过其控制点。请删除它们。
 {} {}: bends closer than the bend radius ({} mm)	{} {}：弯曲小于弯曲半径（{} mm）
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}：其控制点没有留出以 {} mm 半径弯曲的空间。将不经过其控制点布线；请增大它们的间距。
+{} – nothing is made on it	{} – 该机器不加工任何内容
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}：在单线图中已连接，但在原理图中未连接
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}，MPP 跟踪器 {}：其组串电压不同（{} V 和 {} V）
@@ -2909,6 +2935,7 @@ yellow	黄色
 {}: category 4 needs a high DCavg and MTTFd	{}：类别 4 需要高 DCavg 和高 MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}：类别 {} 需要至少 60 % 的 DCavg
 {}: category {} needs measures against common cause failure	{}：类别 {} 需要防止共因失效的措施
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}：此名称中可能结束注释或行的字符在程序中写为 _
 {}: column {} holds a formula without a value: {}	{}：列 {} 包含没有值的公式：{}
 {}: compression method not supported	{}：不支持该压缩方法
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
@@ -2931,6 +2958,7 @@ yellow	黄色
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}：{2} 处的故障电流 {1} A 无法在 {3} s 内切断（需要 {4} A）
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 功能定义 {} 没有声明与连接点相符的连接点对，电位在此停止
 {}: function texts differ in the single-line diagram and the schematic	{}：单线图和原理图中的功能文本不同
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}：{} mm 的连接点无法固定此开孔的工件，工件会脱落
 {}: hole of {} is too close to the cutout of {} on the {}	{0}：{1} 的孔距离 {3} 上 {2} 的开孔太近
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}：{2} 上 {1} 的孔位于禁止开孔区域内
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{0}：{3} 上 {2} 的孔 Ø{1} 距边缘 {4} mm，至少需要 {5} mm
@@ -3073,6 +3101,7 @@ yellow	黄色
 {}: {} is closer to {} than its mounting clearance of {} mm	{}：{} 与 {} 的距离小于其安装间距 {} mm
 {}: {} is inside the EMC clearance of {} ({} mm)	{}：{} 位于 {} 的 EMC 间距内 ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}：{} 位于 {} 的通风间距内
+{}: {} is left to the hand: {}	{}：{} 留给手工处理：{}
 {}: {} is made for a mounting rail but sits directly on the plate	{}：{} 设计用于安装导轨，但直接安装在安装板上
 {}: {} is not a number	{}：{} 不是数字
 {}: {} is not made for wall mounting, mount it on a rail	{}：{} 不适合墙面安装，请安装在导轨上
