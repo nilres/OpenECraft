@@ -314,6 +314,7 @@ Harness data	하네스 데이터
 Harness tag, e.g. -WH1	하네스 태그(예: -WH1)
 Harness {} has no wires	하네스 {}에 전선이 없습니다
 Harnesses	하네스
+Harnesses in the bill of materials	자재 명세서의 하네스
 Heating	히터
 Height	높이
 Height above floor	바닥으로부터의 높이

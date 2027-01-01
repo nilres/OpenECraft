@@ -621,12 +621,12 @@ impl crate::harness::Wired for Reader<'_> {
     }
 
     fn harness_wires(&self, _: &Project, h: &Harness) -> Arc<Vec<HarnessWire>> {
-        let prj = self.project(&[Area::Pages, Area::Rest, Area::Connections, Area::Wiring]);
+        let prj = self.project(&[self.pages_area(), Area::Rest, Area::Connections, Area::Wiring]);
         self.analysis().harness_wires(prj, h)
     }
 
     fn harness_topology(&self, _: &Project, h: &Harness) -> Arc<Topology> {
-        let prj = self.project(&[Area::Pages, Area::Rest, Area::Connections, Area::Wiring]);
+        let prj = self.project(&[self.pages_area(), Area::Rest, Area::Connections, Area::Wiring]);
         if h.nodes.is_empty() {
             self.project(&[Area::Routing]);
         }

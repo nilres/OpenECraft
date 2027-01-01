@@ -228,3 +228,135 @@ fn an_edit_of_a_harness_computes_no_other_one_and_no_wiring() {
     assert_eq!((db.recomputed("harness_wires"), db.recomputed("wiring_of")), (ws + 2, wired));
     assert!(an.connections.iter().any(|c| c.key == key && c.harness == "-WH99"));
 }
+
+/// A harness of two free wires between `-A1` and the plug `-X1`, its bundle stored, with a sleeve sold by the metre.
+fn sleeved() -> Project {
+    use openecraft_core::parts::Part;
+    let mut prj = demo_project();
+    let parts = [("T.SLEEVE", "m"), ("T.CLIP", "pcs"), ("T.SEAL", "pcs"), ("T.HARNESS", "pcs"), ("T.BAG", "pcs"), ("T.RING", "pcs")];
+    prj.parts.extend(parts.map(|(number, unit)| Part { number: number.into(), quantity_unit: unit.into(), ..Default::default() }));
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let ws = wires(&prj, &an, "-WH1");
+    topology::store(&mut prj, &an, "-WH1").unwrap();
+    let h = &mut prj.harnesses[0];
+    h.protections.push(Protection { id: 9001, name: "P1".into(), part: "T.SLEEVE".into(), end: 1.0, ..Default::default() });
+    h.fixings.extend([9002, 9003].map(|id| Fixing { id, name: format!("F{id}"), part: "T.CLIP".into(), ..Default::default() }));
+    h.parts.push(ExtraPart { part: "T.BAG".into(), count: 3, ..Default::default() });
+    h.ends.push(End { device: ws[0].from.0.clone(), seal: "T.SEAL".into(), ..Default::default() });
+    prj
+}
+
+/// Quantity and users of a part in the bill of materials.
+fn billed(prj: &Project, part: &str) -> Option<(String, String)> {
+    let an = openecraft_analysis::checked_analysis(prj);
+    let t = an.report(prj, openecraft_core::model::ReportKind::BillOfMaterials).unwrap();
+    t.rows.iter().find(|r| r[3] == part).map(|r| (r[1].to_string(), r[7].to_string()))
+}
+
+fn bill(prj: &mut Project, choice: &str) {
+    openecraft_core::settings::set(prj, openecraft_core::settings::HARNESS_MATERIAL, choice).unwrap();
+}
+
+/// Roadmap 2.42 PR 7: a harness without a part of its own counts as its material, one with a part as that part, or as both.
+#[test]
+fn the_bill_of_materials_has_the_material_of_a_harness_or_its_part() {
+    let mut prj = sleeved();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let metres = topology::build(&prj, &an, &prj.harnesses[0], &wires(&prj, &an, "-WH1")).length() / 1000.0;
+    let sleeve = billed(&prj, "T.SLEEVE").unwrap();
+    let listed: f32 = sleeve.0.parse().unwrap();
+    assert!(metres > 0.1 && (0.0..=0.011).contains(&(listed - metres)), "{listed} m for {metres} m");
+    assert_eq!(sleeve.1, "-WH1");
+    assert_eq!(billed(&prj, "T.CLIP").unwrap().0, "2");
+    assert_eq!(billed(&prj, "T.BAG").unwrap().0, "3");
+    assert!(billed(&prj, "T.SEAL").is_some());
+    // The same harness with a part: only that.
+    prj.harnesses[0].part = "T.HARNESS".into();
+    assert_eq!(billed(&prj, "T.HARNESS"), Some(("1".into(), "-WH1".into())));
+    assert!(["T.SLEEVE", "T.CLIP", "T.BAG", "T.SEAL"].iter().all(|p| billed(&prj, p).is_none()));
+    bill(&mut prj, "both");
+    assert!(["T.HARNESS", "T.CLIP", "T.BAG", "T.SEAL"].iter().all(|p| billed(&prj, p).is_some()));
+    assert_eq!(billed(&prj, "T.SLEEVE").unwrap(), sleeve);
+    bill(&mut prj, "material");
+    assert!(billed(&prj, "T.HARNESS").is_none() && billed(&prj, "T.SLEEVE").is_some());
+}
+
+/// The ferrules of the harness wires are the harness's, the others the panel wiring's: each once, a twin ferrule too.
+#[test]
+fn a_ferrule_of_a_harness_wire_is_counted_once() {
+    use openecraft_core::production::{terminal_material, terminal_material_beside, Taken};
+    use std::collections::BTreeMap;
+    for twins in [false, true] {
+        let mut prj = demo_project();
+        prj.layout.ferrules = true;
+        prj.layout.twin_ferrules = twins;
+        let an = openecraft_analysis::checked_analysis(&prj);
+        assert!(wires(&prj, &an, "-WH1").iter().all(|w| w.routed), "every wire of it is in the panel wiring");
+        let mut taken = Taken::default();
+        let own = material::lines(&prj, &an, &an.ends, &prj.harnesses[0], &mut taken);
+        assert!(own.iter().all(|l| l.kind == material::Kind::Terminal && l.quantity >= 1.0) && !own.is_empty());
+        let beside = terminal_material_beside(&prj, &an.ends, &an.wiring, taken);
+        let mut sum: BTreeMap<String, usize> = beside.into_iter().collect();
+        for l in own {
+            *sum.entry(l.part).or_default() += l.quantity as usize;
+        }
+        let whole: BTreeMap<String, usize> = terminal_material(&prj, &an.ends, &an.wiring).into_iter().collect();
+        assert_eq!(sum, whole, "twin ferrules: {twins}");
+        // A harness with a part brings its ferrules: the panel wiring has only the others.
+        let count = |prj: &Project| -> f32 { whole.keys().filter_map(|p| billed(prj, p)).map(|(n, _)| n.parse::<f32>().unwrap()).sum() };
+        let all = count(&prj);
+        assert_eq!(all as usize, whole.values().sum::<usize>());
+        prj.harnesses[0].part = "HARNESS".into();
+        assert!(count(&prj) < all);
+    }
+}
+
+/// A terminal set in the harness stands for the ferrule of the panel wiring.
+#[test]
+fn a_terminal_set_in_the_harness_replaces_the_ferrule() {
+    let mut prj = sleeved();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let ws = wires(&prj, &an, "-WH1");
+    let (device, pin) = ws[0].from.clone();
+    let at = ws.iter().flat_map(|w| [&w.from, &w.to]).filter(|e| **e == (device.clone(), pin.clone())).count();
+    let ferrules = |prj: &Project| -> f32 {
+        let an = openecraft_analysis::checked_analysis(prj);
+        material::lines(prj, &an, &an.ends, &prj.harnesses[0], &mut Default::default()).iter().filter(|l| l.kind == material::Kind::Terminal).map(|l| l.quantity).sum()
+    };
+    let before = ferrules(&prj);
+    prj.harnesses[0].ends.insert(0, End { device, pin, terminal: "T.RING".into(), ..Default::default() });
+    assert_eq!(billed(&prj, "T.RING").unwrap().0, at.to_string());
+    assert!(ferrules(&prj) >= before);
+}
+
+/// A sleeve on a bundle whose length is not known is listed with a question mark, as a metered cable is.
+#[test]
+fn a_sleeve_on_segments_without_a_length_is_listed_as_unknown() {
+    let mut prj = sleeved();
+    let h = &mut prj.harnesses[0];
+    for n in &mut h.nodes {
+        (n.pos, n.item) = ([0.0; 3], 0);
+    }
+    for s in &mut h.segments {
+        s.length = 0.0;
+        s.points.clear();
+    }
+    assert!(billed(&prj, "T.SLEEVE").unwrap().0.ends_with('?'));
+}
+
+/// The plugs of a connector close the cavities its parts have and no wire of the harness uses.
+#[test]
+fn cavity_plugs_close_the_cavities_no_wire_uses() {
+    let mut prj = sleeved();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let con = connectors(&wires(&prj, &an, "-WH1")).into_iter().max_by_key(|c| material::cavities(&prj, &c.device).len()).unwrap();
+    let mut free = material::cavities(&prj, &con.device);
+    free.sort();
+    free.dedup();
+    free.retain(|c| !con.pins.iter().any(|p| p.0 == *c));
+    assert!(!free.is_empty(), "{con:?}");
+    prj.parts.push(openecraft_core::parts::Part { number: "T.PLUG".into(), ..Default::default() });
+    prj.harnesses[0].ends.retain(|e| e.device != con.device);
+    prj.harnesses[0].ends.push(End { device: con.device, cavity_plug: "T.PLUG".into(), ..Default::default() });
+    assert_eq!(billed(&prj, "T.PLUG"), Some((free.len().to_string(), "-WH1".into())));
+}

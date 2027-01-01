@@ -322,6 +322,7 @@ Harness data	Kablo demeti verileri
 Harness tag, e.g. -WH1	Kablo demeti etiketi, ör. -WH1
 Harness {} has no wires	Kablo demeti {} içinde tel yok
 Harnesses	Kablo demetleri
+Harnesses in the bill of materials	Malzeme listesindeki kablo demetleri
 Heating	Isıtma
 Height	Yükseklik
 Height above floor	Zeminden yükseklik

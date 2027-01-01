@@ -774,6 +774,7 @@ Functional assignment (==)	기능 할당(==)
 Functional bonding	기능 등전위 본딩
 Furniture is at least 10 mm wide, deep and high	가구의 너비, 깊이, 높이는 최소 10 mm입니다
 Furniture stands between the floor and the ceiling at {} mm	가구는 바닥과 천장 사이 {} mm에 놓입니다
+Further part	기타 부품
 Further placement of	추가 배치의 기능
 Further reference designations	추가 참조 지정
 Fuse (NFPA)	퓨즈(NFPA)
@@ -1002,6 +1003,9 @@ It is not known whether {} was sent: the folder does not answer ({}). The next s
 Item	항목
 Item ID	품목 ID
 Items from standards further down the list	목록 아래쪽 표준의 항목
+Its material	해당 자재
+Its part and its material	해당 부품과 해당 자재
+Its part, without one its material	해당 부품, 부품이 없으면 해당 자재
 JIS (JIS C 0617)	JIS(JIS C 0617)
 Joule	줄
 Jumpers	점퍼
@@ -2584,6 +2588,7 @@ Wire colour GNYE is reserved for protective conductors ({})	전선 색상 GNYE�
 Wire colours and cross-sections	전선 색상 및 단면적
 Wire crossings and connections	전선 교차 및 연결
 Wire defaults	전선 기본값
+Wire end terminal	전선 단자
 Wire jumper	와이어 점퍼
 Wire list (panel routing)	전선 목록(패널 배선 경로)
 Wire marker	전선 마커

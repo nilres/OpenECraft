@@ -86,7 +86,7 @@ fn metered_cable_unknown_lengths_keep_partial_material_totals_uncertain() {
         Cable {id:2,tag:"-W2".into(),part:"BULK".into(),..Default::default()},
         Cable {id:3,tag:"-W3".into(),part:"UNKNOWN".into(),..Default::default()},
         Cable {id:4,tag:"-W4".into(),part:"PIECE".into(),..Default::default()}];
-    let table=bom(&prj,&Index::build(&prj),&[],&Ends::default(), &[]);
+    let table=bom(&prj, &Index::build(&prj), &Analysis::default(), &Ends::default());
     let bulk=table.rows.iter().find(|r|r[3]=="BULK").unwrap();
     assert_eq!((bulk[1].as_str(),bulk[2].as_str(),bulk[9].as_str()),("2.50 + ?","m","5.00 + ?"));
     assert!(bulk[7].contains("-W1") && bulk[7].contains("-W2"));
@@ -96,7 +96,7 @@ fn metered_cable_unknown_lengths_keep_partial_material_totals_uncertain() {
     assert_eq!((piece[1].as_str(),piece[9].as_str()),("1","3.00"));
     assert_eq!(table.rows.last().unwrap()[9],"8.00 + ?");
     prj.cables[1].length=1.5;prj.cables[2].length=3.;
-    let table=bom(&prj,&Index::build(&prj),&[],&Ends::default(), &[]);
+    let table=bom(&prj, &Index::build(&prj), &Analysis::default(), &Ends::default());
     assert_eq!(table.rows.iter().find(|r|r[3]=="BULK").unwrap()[1],"4");
     assert_eq!(table.rows.last().unwrap()[9],"23.00");
 }
@@ -112,11 +112,11 @@ fn bill_of_materials_sums_each_currency_apart() {
     prj.parts.push(Part {number:"FREE".into(),currency:"CHF".into(),..Default::default()});
     prj.cables=["EUR-A","EUR-B","USD-A","FREE"].iter().enumerate()
         .map(|(i,p)|Cable {id:i as u64+1,tag:format!("-W{}",i+1),part:p.to_string(),..Default::default()}).collect();
-    let table=bom(&prj,&Index::build(&prj),&[],&Ends::default(), &[]);
+    let table=bom(&prj, &Index::build(&prj), &Analysis::default(), &Ends::default());
     let sums:Vec<&str>=table.rows.iter().filter(|r|r[6]=="Sum").map(|r|r[9].as_str()).collect();
     assert_eq!(sums,["8.86 EUR","10.00 USD"]);
     prj.cables.retain(|c|c.part!="USD-A");
-    let table=bom(&prj,&Index::build(&prj),&[],&Ends::default(), &[]);
+    let table=bom(&prj, &Index::build(&prj), &Analysis::default(), &Ends::default());
     let sums:Vec<&str>=table.rows.iter().filter(|r|r[6]=="Sum").map(|r|r[9].as_str()).collect();
     assert_eq!(sums,["8.86"]);
 }
@@ -128,7 +128,7 @@ fn metered_cable_length_check_names_unknown_cables_and_accepts_configured_length
     let check=crate::checks::builtin().into_iter().find(|c|c.name=="wires").unwrap();
     let issues=(check.run)(&prj,&Analysis::build(&prj)).unwrap();
     assert!(issues.iter().any(|i|i.message().contains("-W1: cable length is missing") && i.severity==Severity::Warning));
-    let table=bom(&prj,&Index::build(&prj),&[],&Ends::default(), &[]);
+    let table=bom(&prj, &Index::build(&prj), &Analysis::default(), &Ends::default());
     assert_eq!(table.rows.iter().find(|r|r[3]=="GEN.CBL-4G1.5").unwrap()[1],"?");
     prj.cables[0].length=25.;
     assert!(!(check.run)(&prj,&Analysis::build(&prj)).unwrap().iter().any(|i|i.message().contains("length is missing")));
@@ -137,7 +137,7 @@ fn metered_cable_length_check_names_unknown_cables_and_accepts_configured_length
 }
 
 fn material_quantity(prj:&Project,number:&str)->f32 {
-    bom(prj,&Index::build(prj),&[],&Ends::default(), &[]).rows.iter().find(|r|r[3]==number).map(|r|r[1].parse().unwrap()).unwrap_or(0.)
+    bom(prj, &Index::build(prj), &Analysis::default(), &Ends::default()).rows.iter().find(|r|r[3]==number).map(|r|r[1].parse().unwrap()).unwrap_or(0.)
 }
 
 #[test]
@@ -762,8 +762,14 @@ fn bom_groups_before_the_bill_of_parts(prj: &Project, an: &Analysis) -> BTreeMap
         }
     }
     let catalog = openecraft_core::parts::catalog();
-    for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
-        add(h.part.clone(), 1.0, &mut std::iter::once(h.tag.clone()), false);
+    // The material of the harnesses came later (roadmap 2.42); no example has a part for one.
+    let ends = openecraft_core::production::Ends::new(prj, conns);
+    let mut taken = openecraft_core::production::Taken::default();
+    for h in &prj.harnesses {
+        assert!(h.part.is_empty());
+        for l in openecraft_core::harness::material::lines(prj, an, &ends, h, &mut taken) {
+            add(l.part, l.quantity, &mut std::iter::once(h.tag.clone()), false);
+        }
     }
     for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
         let metered = prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m");
@@ -773,7 +779,7 @@ fn bom_groups_before_the_bill_of_parts(prj: &Project, an: &Analysis) -> BTreeMap
     for (part, qty, used) in openecraft_core::field::material(prj).into_iter().chain(panel::layout_material(prj)) {
         add(part, qty, &mut used.into_iter(), false);
     }
-    for (part, n) in openecraft_core::production::terminal_material(prj, &openecraft_core::production::Ends::new(prj, conns), &an.wiring) {
+    for (part, n) in openecraft_core::production::terminal_material_beside(prj, &ends, &an.wiring, taken) {
         add(part, n as f32, &mut std::iter::once("wiring".to_string()), false);
     }
     for (part, n) in openecraft_core::marking::material(&openecraft_core::marking::markers(prj, idx, conns)) {
@@ -795,7 +801,7 @@ fn the_bill_of_parts_keeps_the_bom_of_the_demo_and_every_example() {
         let runs: Vec<_> = projects.iter().map(|(key, prj)| s.spawn(move || {
             let an = Analysis::build(prj);
             let close = |a: f32, b: f32| (a - b).abs() <= 1e-3 * a.abs().max(1.0);
-            let (now, before) = (bom_groups(prj, &an.index, &an.wiring, &an.ends, &an.connections), bom_groups_before_the_bill_of_parts(prj, &an));
+            let (now, before) = (bom_groups(prj, &an.index, &an, &an.ends), bom_groups_before_the_bill_of_parts(prj, &an));
             assert_eq!(now.keys().collect::<Vec<_>>(), before.keys().collect::<Vec<_>>(), "{key}: lines");
             for (part, (n, b)) in now.iter().map(|(p, n)| (p, (n, &before[p]))) {
                 assert!(close(n.qty, b.qty) && n.used == b.used, "{key}: {part} {n:?} != {b:?}");
@@ -831,7 +837,7 @@ fn the_components_of_an_assembly_come_from_the_bill_of_parts() {
     assert!(rows.iter().all(|r| r.device == prj.devices.id_of(&r.tag).unwrap() && r.device != 0 && r.row == prj.devices[&r.tag].parts[0].id));
     assert_eq!(bill_of_parts(&prj, &idx, Scope::Devices(&["-K1".to_string()])).len(), 3);
     assert_eq!(openecraft_core::bill::totals(&rows), [("T.ASM".to_string(), 3.0), ("T.SUB".into(), 6.0), ("T.SCREW".into(), 24.0)]);
-    let t = bom(&prj, &idx, &[], &Ends::default(), &[]);
+    let t = bom(&prj, &idx, &Analysis::default(), &Ends::default());
     let lines: Vec<[&str; 3]> = t.rows.iter().take(3).map(|r| [r[0].as_str(), r[1].as_str(), r[3].as_str()]).collect();
     assert_eq!(lines, [["1", "3", "T.ASM"], ["1.1", "6", "T.SUB"], ["1.2", "24", "T.SCREW"]]);
     assert_eq!(t.rows[0][7], "-K1, -K2");
@@ -848,7 +854,7 @@ fn a_variant_shows_the_data_of_its_base_in_the_reports() {
     let id = prj.new_id();
     prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.24V".into(), count: 1, total: true, id, ..Default::default() });
     prj.sync_device_ids();
-    let t = bom(&prj, &Index::build(&prj), &[], &Ends::default(), &[]);
+    let t = bom(&prj, &Index::build(&prj), &Analysis::default(), &Ends::default());
     let line = t.rows.iter().find(|r| r[3] == "T.24V").unwrap();
     assert_eq!([line[4].as_str(), line[5].as_str(), line[6].as_str(), line[9].as_str()], ["C-9", "Maker", "Contactor 24 V", "12.50"]);
 }
@@ -864,7 +870,7 @@ fn the_bom_shows_the_chosen_currency_and_never_another_price() {
     prj.parts.push(Part { number: "A".into(), description: "Cable".into(), descriptions: BTreeMap::from([("de".to_string(), "Kabel".to_string())]), price: 8.0, prices: list(90.0, 10), ..Default::default() });
     prj.parts.push(Part { number: "B".into(), price: 5.0, ..Default::default() });
     prj.cables = ["A", "B"].iter().enumerate().map(|(i, p)| Cable { id: i as u64 + 1, tag: format!("-W{}", i + 1), part: p.to_string(), ..Default::default() }).collect();
-    let rows = |prj: &Project| bom(prj, &Index::build(prj), &[], &Ends::default(), &[]).rows;
+    let rows = |prj: &Project| bom(prj, &Index::build(prj), &Analysis::default(), &Ends::default()).rows;
     assert!(rows(&prj).iter().any(|r| r[3] == "A" && r[9] == "8.00"), "each part in its own currency");
     prj.info.properties.insert(openecraft_core::settings::PART_CURRENCY.into(), "chf".into());
     let chf = rows(&prj);
@@ -1181,7 +1187,8 @@ fn the_bill_of_materials_names_a_device_once_for_each_part() {
         prj.devices.entry(tag.into()).or_default().parts = parts;
     }
     prj.sync_device_ids();
-    let groups = bom_groups(&prj, &Index::build(&prj), &[], &Ends::default(), &[]);
+    let an = Analysis::build(&prj);
+    let groups = bom_groups(&prj, &an.index, &an, &an.ends);
     assert_eq!((groups["T.A"].qty, groups["T.A"].used.join(" ")), (4.0, "-K1 -K2 -K10".to_string()));
     assert_eq!((groups["T.B"].qty, groups["T.B"].used.join(" ")), (2.0, "-K1 -K2".to_string()));
 }
