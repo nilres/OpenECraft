@@ -209,6 +209,7 @@ pub fn visit(object: &mut Object, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
         Object::ConnDef(c) => {
             field!(f, WireColor, c.color);
             field!(f, CrossSection, c.cross_section);
+            field!(f, WireType, c.wire_type);
             field!(f, Class, c.class);
         }
         Object::Junction(j) => {

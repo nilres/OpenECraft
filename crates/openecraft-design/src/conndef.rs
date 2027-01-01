@@ -50,6 +50,7 @@ pub fn adopt_on(prj: &Project, open: &Netlist, page: usize, line: u64, pos: P) -
         cd.color = w.color.clone();
         cd.cross_section = w.cross_section.clone();
         cd.class = w.class.clone();
+        cd.wire_type = w.wire_type.clone();
         adopt_core(prj, open, page, &mut cd);
         if let Some(unit) = crate::wirenum::unit_of_wire(prj, open, w.id) {
             let index = Index::new(prj, unit.wires.iter().map(|w| w.0));
@@ -112,6 +113,9 @@ fn give(prj: &mut Project, open: &Netlist, page: usize, id: u64, cores: &mut Vec
             if !win.class.text.is_empty() {
                 w.class = win.class.text.clone();
             }
+            if !win.wire_type.text.is_empty() {
+                w.wire_type = win.wire_type.text.clone();
+            }
         }
     }
     if let Some(w) = prj.pages[page].wires.iter_mut().find(|w| Some(w.id) == at) {
@@ -123,6 +127,9 @@ fn give(prj: &mut Project, open: &Netlist, page: usize, id: u64, cores: &mut Vec
     }
 }
 
+/// The longest length a connection can be given, in metres.
+pub const MAX_LENGTH: f32 = 100_000.0;
+
 /// Values for several points at once: a field left out stays as each point has it.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Change {
@@ -130,6 +137,10 @@ pub struct Change {
     pub color: Option<String>,
     pub cross_section: Option<String>,
     pub class: Option<String>,
+    pub wire_type: Option<String>,
+    pub part: Option<String>,
+    /// In metres; 0 takes it off.
+    pub length: Option<f32>,
     pub description: Option<String>,
 }
 
@@ -145,11 +156,16 @@ impl Change {
             (&mut cd.color, &self.color),
             (&mut cd.cross_section, &self.cross_section),
             (&mut cd.class, &self.class),
+            (&mut cd.wire_type, &self.wire_type),
+            (&mut cd.part, &self.part),
             (&mut cd.description, &self.description),
         ] {
             if let Some(v) = value {
                 field.clone_from(v);
             }
+        }
+        if let Some(length) = self.length {
+            cd.length = length;
         }
     }
 }
@@ -174,7 +190,7 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
             let ids: HashSet<u64> = definition_points_of(&index, &net.wires).into_iter().filter(|c| !c.hidden).map(|c| c.id).collect();
             pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(move |c| (pi, c.id))).collect()
         };
-        let gives = [&change.color, &change.cross_section, &change.class, &change.description].into_iter().flatten().any(|v| !v.is_empty());
+        let gives = [&change.color, &change.cross_section, &change.class, &change.wire_type, &change.part, &change.description].into_iter().flatten().any(|v| !v.is_empty()) || change.length.is_some_and(|l| l > 0.0);
         if points.is_empty() && gives {
             let first = unit.wires.iter().map(|w| w.0).min().unwrap_or_default();
             let at = crate::wirenum::label_wire(&prj.pages[first], first, &unit).map(|w| (w.id, w.at_share(0.5)));
@@ -192,6 +208,7 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
             (&change.color, (|w| &mut w.color) as fn(&mut Wire) -> &mut String),
             (&change.cross_section, |w| &mut w.cross_section),
             (&change.class, |w| &mut w.class),
+            (&change.wire_type, |w| &mut w.wire_type),
         ] {
             if value.as_ref().is_some_and(String::is_empty) {
                 for &(pi, id) in &net.wires {
@@ -248,7 +265,7 @@ pub fn label(cd: &ConnDef) -> String {
 }
 
 /// Connections whose points placed by hand give different numbers, colours,
-/// cross-sections, connection classes or, on one wire, cable cores (check
+/// cross-sections, connection classes, wire types, parts or, on one wire, lengths and cable cores (check
 /// `conflicting_definition_points`): the point nearer the source wins
 /// ([`crate::wirenum::points_in`]), the number per part that carries one
 /// ([`crate::wirenum::units_of`]); one issue per connection, on the first point that loses.
@@ -276,6 +293,9 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
                 || differs(&c.color, &win.color.text)
                 || differs(&c.cross_section, &win.cross_section.text)
                 || differs(&c.class, &win.class.text)
+                || differs(&c.wire_type, &win.wire_type.text)
+                || differs(&c.part, &win.part.text)
+                || c.length > 0.0 && points.iter().any(|o| o.line == c.line && o.length > 0.0 && o.length != c.length)
                 || differs(&c.cable, &line.cable.text)
                 || differs(&c.core, &line.core.text)
         };
@@ -432,6 +452,8 @@ fn set_on(prj: &Project, net: &Net) -> ConnDef {
         color: own(&given.color, |w| &w.color),
         cross_section: own(&given.cross_section, |w| &w.cross_section),
         class: own(&given.class, |w| &w.class),
+        wire_type: own(&given.wire_type, |w| &w.wire_type),
+        part: given.part.text.clone(),
         description: points.iter().map(|p| &p.description).find(|d| !d.is_empty()).cloned().unwrap_or_default(),
         ..Default::default()
     }
@@ -453,7 +475,7 @@ pub fn unplace(prj: &mut Project, line: u64) -> Result<u64, String> {
         return Err(tr_fmt!("The connection is a core of cable {}: take it off the cable first", c.cable));
     }
     let end = |q: crate::netlist::PinRef| PinKey(prj.pages[q.page].symbols[q.sym].id, q.pin);
-    let plan = ConnDef { from: Some(end(c.a)), to: Some(end(c.b)), ..set_on(prj, &net) };
+    let plan = ConnDef { from: Some(end(c.a)), to: Some(end(c.b)), length: c.length, ..set_on(prj, &net) };
     let page = c.a.page;
     let pages: std::collections::BTreeSet<usize> = net.wires.iter().map(|w| w.0).collect();
     for pi in pages {

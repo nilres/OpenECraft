@@ -4213,3 +4213,24 @@ fn an_unplaced_connection_is_adopted_by_its_drawing_and_back() {
     assert!(listed(&mut s).is_empty());
     assert!(run(&mut s, "delete_unplaced_connection", json!({ "id": back["id"] })).is_err());
 }
+
+/// F06.6: the commands of the definition points take wire type, part and length, and the list gives them.
+#[test]
+fn definition_points_take_wire_type_part_and_length() {
+    let mut s = new_session();
+    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
+    }
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
+    let values = |s: &mut Session| {
+        let list = run(s, "list_connections", json!({})).unwrap();
+        (list[0]["wire_type"].clone(), list[0]["part"].clone(), list[0]["length"].clone())
+    };
+    let placed = run(&mut s, "add_connection_definition", json!({ "page": "1", "x": 100, "y": 60, "wire_type": "H07V-K", "part": "LAPP.4520", "length": 2.5 })).unwrap();
+    assert_eq!(values(&mut s), (json!("H07V-K"), json!("LAPP.4520"), json!(2.5)));
+    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [placed["id"]], "length": 3 })).unwrap();
+    assert_eq!(values(&mut s), (json!("H07V-K"), json!("LAPP.4520"), json!(3.0)));
+    run(&mut s, "update_connections", json!({ "wires": [wire], "part": "", "length": 0 })).unwrap();
+    assert_eq!(values(&mut s), (json!("H07V-K"), json!(""), json!(0.0)));
+    assert!(run(&mut s, "update_connections", json!({ "wires": [wire], "length": -1 })).is_err());
+}

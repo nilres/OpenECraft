@@ -70,6 +70,8 @@ fn harnesses(n: u64) -> (Project, Conns) {
         harness: format!("-WH{h}"),
         joint: "",
         wires: Arc::new([]),
+        part: String::new(),
+        length: 0.0,
         description: String::new(),
         route_traced: false,
         planned: false,

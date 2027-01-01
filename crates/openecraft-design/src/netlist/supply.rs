@@ -47,6 +47,8 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
                 color: props.color,
                 cross_section: props.cross_section,
                 wire_type: wire.map_or_else(|| crate::potentials::wire_type_of(prj, &wires), |w| if w.wire_type.is_empty() { crate::potentials::wire_type_of(prj, &wires) } else { &w.wire_type }).to_string(),
+                part: String::new(),
+                length: 0.0,
                 description: String::new(),
                 number: wire.and_then(|w| numbers.get(&w.id)).cloned().unwrap_or_default(),
                 cable: wire.map(|w| w.cable.clone()).unwrap_or_default(),

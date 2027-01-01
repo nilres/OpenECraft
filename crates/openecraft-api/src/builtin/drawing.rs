@@ -1109,6 +1109,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| add_connection_definition(p, a)),
@@ -1126,6 +1129,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| place_definition_point(p, a)),
@@ -1139,6 +1145,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| update_connections(p, a)),
@@ -1153,6 +1162,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| add_unplaced_connection(p, a)),
@@ -1267,6 +1279,9 @@ const MIRROR: Param = optional("mirror", Kind::Bool, tr_const!("Mirror the symbo
 const TAG: Param = optional("tag", Kind::Str, tr_const!("Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)"));
 
 const CLASS: Param = optional("class", Kind::Str, tr_const!("Connection class (empty = none): colour, cross-section and wire type where none is set"));
+const WIRE_TYPE: Param = optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K"));
+const WIRE_PART: Param = optional("part", Kind::Str, tr_const!("Part number of the wire"));
+const WIRE_LENGTH: Param = optional("length", Kind::Num, tr_const!("Length of the connection in metres (0: not set)"));
 /// The value of the parameter `class` when given: a connection class of the project or empty.
 fn class_arg(prj: &Project, a: &Args) -> Result<Option<String>, String> {
     let Some(v) = a.str("class").map(str::trim) else { return Ok(None) };
@@ -3831,7 +3846,18 @@ fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
         cross_section: a.str("cross_section").map(cross_section).transpose()?,
         class: class_arg(prj, a)?,
         description: a.str("description").map(str::to_string),
+        ..wire_change(a)?
     })
+}
+
+/// The wire type, the part and the length `a` gives, checked.
+fn wire_change(a: &Args) -> Result<conndef::Change, String> {
+    let length = num(a, "length").map(|l| l as f32);
+    if length.is_some_and(|l| !(0.0..=conndef::MAX_LENGTH).contains(&l)) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The length of a connection is from 0 to {} m", conndef::MAX_LENGTH)));
+    }
+    let text = |name: &str| a.str(name).map(|v| v.trim().to_string());
+    Ok(conndef::Change { wire_type: text("wire_type"), part: text("part"), length, ..Default::default() })
 }
 
 fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<(), String> {
@@ -3945,6 +3971,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?.unwrap_or_default();
+    let wire = wire_change(a)?;
     let text = |name: &str| a.str(name).unwrap_or_default().to_string();
     let fixed = a.str("number").is_some_and(|n| !n.is_empty());
     let key = connection::ConnectionKey::new(from.into(), to.into());
@@ -3965,10 +3992,13 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
         if a.str("class").is_some() {
             cd.class = class;
         }
+        wire.put(cd);
         return Ok(json!({ "id": cd.id, "wires_changed": 0 }));
     }
     let id = prj.new_id();
-    prj.pages[i].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), description: text("description"), class, ..Default::default() });
+    let mut cd = ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), description: text("description"), class, ..Default::default() };
+    wire.put(&mut cd);
+    prj.pages[i].conn_defs.push(cd);
     Ok(json!({ "id": id, "wires_changed": 0 }))
 }
 
@@ -3979,8 +4009,10 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?;
+    let wire = wire_change(a)?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
     let mut cd = conndef::adopt_on(prj, &open, i, line, pos);
+    wire.put(&mut cd);
     if let Some(c) = class {
         cd.class = c;
     }

@@ -233,6 +233,13 @@ Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
 (`orphan_definition_point`) meldet Punkte neben
 Leitungen.
 
+Ein Definitionspunkt legt auch den **Leitertyp**, den **Artikel** (die Artikelnummer der Leitung) und die **Länge** in
+Metern seiner Verbindung fest. Der Leitertyp geht wie die Farbe auf die Leitungen; Artikel und Länge werden vom
+Punkt gelesen. Die Länge gilt für eine Verbindung: Auf Leitungen, die sich mehrere Verbindungen teilen, wird sie nicht
+verwendet, und die Listen lassen die Länge leer. Die Befehle, die Definitionspunkte setzen oder ändern, und
+`update_connections` nehmen `wire_type`, `part` und `length`; `list_connections` und die Auswertungsformate
+`connection.wire_type`, `connection.part` und `connection.length` geben sie aus.
+
 ## Verbindungssymbole: T-Stücke, Ecken, Kreuzungen und Brücken
 
 Drei Betriebsmittel auf einem Potenzial können als A–B und A–C oder als A–B und B–C

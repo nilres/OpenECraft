@@ -222,6 +222,13 @@ comprobación notifica las líneas de cables desconocidos; la
 comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
 puntos situados junto a los hilos.
 
+Un punto de definición fija también el **tipo de conductor**, el **artículo** (la referencia del hilo) y la **longitud**
+en metros de su conexión. El tipo de conductor pasa a los hilos como el color; el artículo y la longitud se leen del
+punto. La longitud vale para una sola conexión: en hilos que comparten varias conexiones no se usa, y las listas
+dejan la longitud vacía. Los comandos que colocan o cambian puntos de definición y `update_connections` admiten
+`wire_type`, `part` y `length`; `list_connections` y los formatos de informe `connection.wire_type`,
+`connection.part` y `connection.length` los dan.
+
 ## Símbolos de conexión: piezas en T, esquinas, cruces y puentes
 
 Tres dispositivos en un mismo potencial se pueden cablear como A–B y A–C o como A–B y

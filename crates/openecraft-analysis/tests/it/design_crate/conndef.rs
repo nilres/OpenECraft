@@ -594,3 +594,52 @@ fn a_plan_to_a_parked_symbol_is_no_orphan_and_is_not_selected_with_the_drawing()
     prj.pages[0].symbols.retain(|s| s.id != lamp);
     assert_eq!(conndef::orphans(&prj).len(), 1);
 }
+
+/// F06.6: the wire type goes onto the wires, the part and the length are read from the point; a second
+/// point that says something else is reported, and a save keeps them.
+#[test]
+fn a_point_gives_its_connection_wire_type_part_and_length() {
+    let (mut prj, [first, second]) = two_connections();
+    let id = point(&mut prj, p(40.0, 40.0), "");
+    let open = Netlist::build(&prj, false);
+    let change = conndef::Change { wire_type: Some("H07V-K".into()), part: Some("LAPP.4520".into()), length: Some(2.5), ..Default::default() };
+    assert!(conndef::set_values(&mut prj, &open, first, &change));
+    let read = |prj: &Project, line: u64| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let c = connections(prj, &nl, &open).into_iter().find(|c| c.wires.contains(&(0, line))).unwrap();
+        (c.wire_type, c.part, c.length)
+    };
+    assert_eq!(read(&prj, first), ("H07V-K".into(), "LAPP.4520".into(), 2.5));
+    assert_eq!(read(&prj, second), (String::new(), String::new(), 0.0));
+    let reloaded = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(read(&reloaded, first), ("H07V-K".into(), "LAPP.4520".into(), 2.5));
+    assert!(conndef::conflicts(&prj, &open).is_empty());
+    let other = prj.new_id();
+    let twin = ConnDef { id: other, length: 3.0, ..the_point(&prj, id).clone() };
+    prj.pages[0].conn_defs.push(twin);
+    assert_eq!(conndef::conflicts(&prj, &open).len(), 1);
+    prj.pages[0].conn_defs.retain(|c| c.id != other);
+    let off = conndef::Change { wire_type: Some(String::new()), part: Some(String::new()), length: Some(0.0), ..Default::default() };
+    assert!(conndef::set_values(&mut prj, &open, first, &off));
+    assert_eq!(read(&prj, first), (String::new(), String::new(), 0.0));
+}
+
+/// F06.6: a length on a wire that two connections share is the length of neither.
+#[test]
+fn a_length_on_a_shared_wire_is_left_out() {
+    let mut prj = Project::default();
+    let ends = [("no", p(40.0, 20.0), 1), ("lamp", p(40.0, 100.0), 0), ("lamp", p(100.0, 100.0), 0)].map(|(key, pos, pin)| (sym(&mut prj, key, pos), pin));
+    let at = ends.map(|(id, pin)| pins(&prj, id)[pin]);
+    // The trunk from the contact to a branch, from there a wire to each lamp.
+    let branch = p(at[0].x, 60.0);
+    let trunk = wire(&mut prj, at[0], branch);
+    wire(&mut prj, branch, at[1]);
+    wire(&mut prj, branch, p(at[2].x, 60.0));
+    wire(&mut prj, p(at[2].x, 60.0), at[2]);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, pos: p(at[0].x, 50.0), line: trunk, part: "LAPP.4520".into(), length: 2.5, ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = connections(&prj, &nl, &open);
+    assert_eq!(all.len(), 2);
+    assert!(all.iter().all(|c| c.length == 0.0 && c.part == "LAPP.4520"), "{all:?}");
+}

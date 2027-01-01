@@ -288,10 +288,13 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         }
         Step::Connections(wires, change) => {
             let mut args = json!({ "wires": wires });
-            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("description", change.description)] {
+            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("wire_type", change.wire_type), ("part", change.part), ("description", change.description)] {
                 if let Some(v) = value {
                     args[name] = json!(v);
                 }
+            }
+            if let Some(length) = change.length {
+                args["length"] = json!(length);
             }
             run_named(session, plugins, "update_connections", args)?;
             Ok(Done::Nothing)

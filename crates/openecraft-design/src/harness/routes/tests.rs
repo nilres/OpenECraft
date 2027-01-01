@@ -35,6 +35,8 @@ fn cabinet(depth: f32) -> (Project, Vec<Connection>) {
         harness: "-WH1".into(),
         joint: "",
         wires: Arc::new([]),
+        part: String::new(),
+        length: 0.0,
         description: String::new(),
         route_traced: false,
         planned: false,
