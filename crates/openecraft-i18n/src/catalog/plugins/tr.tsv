@@ -464,6 +464,7 @@ First byte of the inputs (and outputs)	Girişlerin (ve çıkışların) ilk bayt
 First byte of the outputs if it differs; -1 removes it	Farklıysa çıkışların ilk baytı; -1 kaldırır
 First counter value (default 1)	İlk sayaç değeri (varsayılan 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Önce harfleri projenin harf kodlarına uymayan cihazlara sınıflarının kodunu ver (-K3'ten -QA3'e, tüm işlevleriyle)
+First number (default 1)	İlk numara (varsayılan 1)
 First page number (default 1)	İlk sayfa numarası (varsayılan 1)
 First row with the column names	Sütun adlarını içeren ilk satır
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Bir panonun veya her panonun alan ızgarasındaki tüm panellerin plastik kapaklarını takar ya da hepsini çıkarır
@@ -613,6 +614,7 @@ Ids of the symbols of the pins to move (see get_plug)	Taşınacak pinlerin sembo
 Ids of the symbols of the pins to number (see get_plug); without them all	Numaralandırılacak pinlerin sembol Id'leri (bkz. get_plug); verilmezse tümü
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Birleştirilecek klemenslerin kimlikleri (bkz. get_strip); bir blok tüm katlarıyla birleşir
 Ids of the terminals to move (see get_strip)	Taşınacak klemenslerin kimlikleri (bkz. get_strip)
+Ids of the terminals (see get_strip)	Klemenslerin kimlikleri (bkz. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Numaralandırılacak klemenslerin Id'leri (bkz. get_strip); verilmezse tümü
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Alanın çalışma düzleminde ulaşması gereken aydınlık şiddeti, lx cinsinden; verilmezse: odanın istediği
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Bir yılın gün ışığı saatlerinin yarısının ulaştığı dış aydınlık şiddeti, lx cinsinden; 0: bilinmiyor
