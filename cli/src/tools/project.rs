@@ -302,11 +302,15 @@ fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         let value = p.kind.parse(&v).ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", k))?;
         options.insert(k, value);
     }
-    let got = importer.import(&bytes, options, &s.manufacturers()?)?;
+    let (makers, unread) = s.manufacturers()?;
+    let got = importer.import(&bytes, options, &makers)?;
     s.replace(got.project, None);
     let mut out = summary(s)?;
     out["importer"] = json!(importer.name);
     out["not_imported"] = json!(got.left_out);
+    if let Some(error) = unread {
+        out["manufacturers_error"] = json!(error);
+    }
     Ok(out)
 }
 

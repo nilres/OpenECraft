@@ -311,12 +311,18 @@ impl Session {
         }
     }
 
-    /// The manufacturers of the parts database in use: that of `--parts_database`, else the built-in ones.
-    pub fn manufacturers(&self) -> Result<Manufacturers, String> {
-        match &self.parts_database {
-            Some(path) => crate::tools::parts::manufacturers_of(path),
-            None => Ok(Manufacturers::default()),
-        }
+    /// The manufacturers of the parts database in use: that of `--parts_database`, else the parts
+    /// server the user named, else the built-in ones. A server that does not answer holds up no work
+    /// on a project: the built-in ones with the error, for the answer of the tool.
+    pub fn manufacturers(&self) -> Result<(Manufacturers, Option<String>), String> {
+        Ok(match &self.parts_database {
+            Some(path) => (crate::tools::parts::manufacturers_of(path)?, None),
+            None if self.server.chosen => match self.server.manufacturers() {
+                Ok(makers) => (makers, None),
+                Err(e) => (Manufacturers::default(), Some(e)),
+            },
+            None => (Manufacturers::default(), None),
+        })
     }
 
     /// Refuses a path a tool takes from the project (a linked file, the master library) that no agent may use

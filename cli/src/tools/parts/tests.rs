@@ -974,3 +974,32 @@ fn check_parts_uses_the_manufacturers_of_the_checked_database() {
         assert!(found["findings"][0]["message"].as_str().unwrap().contains("ACME"), "{found}");
     }
 }
+
+#[test]
+fn the_manufacturers_of_the_chosen_server_are_used() {
+    let dir = temp_dir("server-makers");
+    let xml = dir.join("acme.xml");
+    std::fs::write(&xml, r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.K1" P_ARTICLE_MANUFACTURER="ACME"/></partsmanagement>"#).unwrap();
+    let args = json!({ "path": xml.to_str().unwrap() });
+    let server = FakeServer::default();
+    let mut s = session_with(&server);
+    run(&mut s, "new_project", json!({})).unwrap();
+    let maker = |s: &Session| s.project().unwrap().parts.iter().find(|p| p.number == "ACME.K1").unwrap().manufacturer.clone();
+    // A server of an older version has no list.
+    let out = run(&mut s, "import_eplan_symbols", args.clone()).unwrap();
+    assert_eq!((maker(&s).as_str(), out.get("manufacturers_error")), ("ACME", None));
+    let mut list = Manufacturers::default();
+    list.set(None, "ACME", "Acme Controls").unwrap();
+    *server.manufacturers.borrow_mut() = Some(list);
+    let mut s2 = session_with(&server);
+    run(&mut s2, "new_project", json!({})).unwrap();
+    run(&mut s2, "import_eplan_symbols", args.clone()).unwrap();
+    assert_eq!(maker(&s2), "Acme Controls");
+    // A server that does not answer holds up no import.
+    let mut s3 = session_with(&server);
+    run(&mut s3, "new_project", json!({})).unwrap();
+    s3.server.endpoint.url = "http://elsewhere".into();
+    let out = run(&mut s3, "import_eplan_symbols", args).unwrap();
+    assert_eq!(maker(&s3), "ACME");
+    assert!(out["manufacturers_error"].is_string(), "{out}");
+}

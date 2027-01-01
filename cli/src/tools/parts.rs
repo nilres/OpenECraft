@@ -813,8 +813,12 @@ fn delete(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn import_eplan_symbols(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = std::path::absolute(a.req("path")).map_err(|e| e.to_string())?;
     let part = a.str("part").filter(|n| !n.is_empty());
-    let makers = s.manufacturers()?;
-    edit_copy(s, "import_eplan_symbols", |project| eplan_symbols(project, &path, part, a, &makers))
+    let (makers, unread) = s.manufacturers()?;
+    let mut out = edit_copy(s, "import_eplan_symbols", |project| eplan_symbols(project, &path, part, a, &makers))?;
+    if let Some(error) = unread {
+        out["manufacturers_error"] = json!(error);
+    }
+    Ok(out)
 }
 
 /// The symbols of `path` into the project (see [`import_eplan_symbols`]).
@@ -972,7 +976,7 @@ fn symbol_definitions(project: &mut openecraft_core::model::Project, path: &std:
 fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
     use openecraft_edz::master_data::{read_with, Found, MasterData};
     s.server.writable()?;
-    let makers = Manufacturers::default();
+    let makers = s.server.manufacturers()?;
     let path = a.req("path");
     let mut master = a.str("master_data").filter(|d| !d.is_empty()).map(MasterData::from_list);
     if let Some(m) = &master {
@@ -1290,7 +1294,7 @@ fn export(s: &mut Session, a: &Args) -> Result<Value, String> {
     let csv = s.server.export()?;
     let csv = match a.str("format").unwrap_or("csv") {
         "csv" => csv,
-        "eplan_xml" => openecraft_core::parts::to_eplan_xml(&openecraft_core::parts::from_csv(&csv)?),
+        "eplan_xml" => openecraft_core::parts::to_eplan_xml_with(&openecraft_core::parts::from_csv(&csv)?, &s.server.manufacturers()?),
         other => return Err(tr_fmt!("Unknown format: {}", other)),
     };
     match a.str("path") {
