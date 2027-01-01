@@ -200,7 +200,9 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   (vollständiger Name, Kurzzeichen, Telefon, E-Mail): Wer am selben Projekt arbeitet,
   sieht es im Fenster *Projektserver* (*Auch in diesem Projekt*) und in der Meldung einer
   abgelehnten Sperre oder Änderung, die alle nennt, die etwas davon gesperrt haben.
-  Anonyme Aufrufer erhalten nur die Benutzernamen. *Benutzer importieren…* in der
+  Anonyme Aufrufer erhalten nur die Benutzernamen. Telefon und E-Mail ändern
+  die Benutzer selbst mit *Meine Kontaktdaten…* über der Liste der Projekte. *Projekte…* eines Benutzers in der Verwaltung
+  listet die Projekte auf, die er sehen darf, mit seinen Rechten. *Benutzer importieren…* in der
   Verwaltung legt Konten aus einer CSV-Datei an und ändert sie (eine Kopfzeile und ein Benutzer je Zeile: name,
   role, projects, groups, full_name, code, phone, email, password, provider): Es zeigt zuerst, was jede Zeile
   bewirkt, und übernimmt alle oder keine. Eine leere Zelle behält, was das Konto hat, ein vorhandenes Konto
@@ -391,7 +393,7 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   `GET /projects/{name}/inspection.xlsx?lang=de` (das Protokoll als Excel-Arbeitsmappe:
   eine Zusammenfassung, die Stromkreise und die Quellen),
   `POST /login` (`user` und `password`; `name` wird für `user` angenommen, wie auf dem
-  Artikelserver), `POST /logout`, `GET|POST /users` (`POST`: Konten aus einer Tabelle, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET|PUT /access`,
+  Artikelserver), `POST /logout`, `GET|POST /users` (`POST`: Konten aus einer Tabelle, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET /users/{name}/projects`, `PUT /session/contact`, `GET|PUT /access`,
   `GET /directories`, `PUT|DELETE /directories/{id}`, `POST /directories/{id}/test`
   (Administratoren; die Passwörter der Dienstkonten werden nie zurückgesendet),
   `GET /sessions?limit=` (Administratoren: die offenen Sitzungen und die zuletzt

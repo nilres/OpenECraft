@@ -672,6 +672,9 @@ Left side bayed (no side panel)	Partea stângă alăturată (fără perete later
 Length added at each cable end in metres	Lungime adăugată la fiecare capăt de cablu în metri
 Length added to each cable end in mm	Lungimea adăugată la fiecare capăt de cablu în mm
 Length from the node to the device in metres	Lungimea de la nod la dispozitiv în metri
+Length from which an edge of a cutout gets one holding tab, mm	Lungimea de la care o margine a unui decupaj primește o punte de fixare, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Lungimea de la care o margine a unui decupaj primește trei punți de fixare, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Lungimea de la care o margine a unui decupaj primește două punți de fixare, mm
 Length in metres	Lungime în metri
 Length in metres (default from the node positions)	Lungime în metri (implicit din pozițiile nodurilor)
 Length inside an enclosure per end in metres	Lungime în interiorul unei carcase pe capăt în metri
@@ -1561,6 +1564,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Tipul elementului, de ex. part, symbol sau title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schema de marcare {} este selectată pentru exportul marcării: după această modificare niciun standard al proiectului nu ar mai avea-o
 The length must not be negative	Lungimea nu trebuie să fie negativă
+The lengths for one, two and three holding tabs must not fall	Lungimile pentru una, două și trei punți de fixare nu trebuie să scadă
 The library items of the project with their IDs and content hashes	Elementele de bibliotecă ale proiectului cu ID-urile și hash-urile de conținut
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
 The linked file, relative to the project folder or absolute	Fișierul legat, relativ la folderul proiectului sau absolut
@@ -1774,6 +1778,7 @@ Which line the position is on: top (first), middle or bottom (last)	Rândul pe c
 Who accepted it	Cine l-a acceptat
 Whole words only	Numai cuvinte întregi
 Width in mm	Lățime în mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Lățimea punților de fixare care țin piesa unui decupaj frezat în tablă, mm; 0: niciuna
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Lățimea literelor față de lățimea lor obișnuită, 0,1 … 10 (0,8: scris îngust; implicit 1)
 Width of the path in mm (default 50)	Lățimea căii în mm (implicit 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Lățimea căii în mm, de la 500 la 2000 (implicit 1000)

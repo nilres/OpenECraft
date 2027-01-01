@@ -177,7 +177,9 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   grant in the access settings. Administrators can give an account a **profile** (full name,
   code, phone, email): whoever works on the same project sees it in the *Project server*
   pane (*Also in this project*) and in the notice of a refused lock or change, which names
-  everyone who holds something of it. Anonymous callers get the user names only. *Import users…* in the
+  everyone who holds something of it. Anonymous callers get the user names only. Users change their own
+  phone and email with *My contact data…* above the list of projects. *Projects…* of a user in the administration lists the
+  projects they may see, with their rights. *Import users…* in the
   administration adds and changes accounts from a CSV file (a header and a user per line: name, role, projects,
   groups, full_name, code, phone, email, password, provider): it first shows what each row does and takes
   all of them or none. An empty cell keeps what the account has, an account that exists keeps its password, and
@@ -341,7 +343,7 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   `GET /projects/{name}/inspection.xlsx?lang=de` (the report as an Excel workbook: a
   summary, the circuits and the sources),
   `POST /login` (`user` and `password`; `name` is taken for `user`, as on the parts
-  server), `POST /logout`, `GET|POST /users` (`POST`: accounts from a table, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET|PUT /access`,
+  server), `POST /logout`, `GET|POST /users` (`POST`: accounts from a table, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET /users/{name}/projects`, `PUT /session/contact`, `GET|PUT /access`,
   `GET /directories`, `PUT|DELETE /directories/{id}`, `POST /directories/{id}/test`
   (administrators; the passwords of the service accounts are never sent back),
   `GET /sessions?limit=` (administrators: the open sessions and the last ended ones,

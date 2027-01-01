@@ -447,7 +447,10 @@ Größe, Gewinde und Bearbeitung; eine Bohrung mit glattem Durchmesser
 *Durchgangsbohrung*. Eine Seite *Bohrbild* eines Gehäuses (*Neue
 Bohrbild-Seite*, `add_page kind=drilling enclosure=+CAB1`) zeichnet seine Flächen mit
 ihren Bohrungen und Ausschnitten in einem Maßstab, bemaßt von dieser Ecke, daneben die
-Arten der Bohrungen und Ausschnitte mit ihrer Anzahl.
+Arten der Bohrungen und Ausschnitte mit ihrer Anzahl. Die Auswertung *Ausschnittlegende*
+(`cutout_legend`) listet nur die Ausschnitte, jeden mit seinem Buchstaben auf dieser Seite,
+seiner Form, seiner Mitte von der linken unteren Ecke der Fläche, seiner Breite und Höhe vor der
+Drehung, seinem Eckenradius, seiner Drehung und dem Element, für das er ist.
 
 Eine zweiflügelige Tür (siehe [Gehäusetür](#gehäusetür)) wird Flügel für Flügel
 gebohrt: Auswertung, Seite und *NC-Daten* nehmen jeden Flügel als eigenes Blech, bemaßt
@@ -478,6 +481,17 @@ Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gef
 dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
 Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius
 zu dick, sagen der Plan und die Prüfung, welchen Radius die Ecken erhalten.
+
+Das Teil eines gefrästen Ausschnitts löst sich am Ende des Schnitts und kann das Werkzeug
+verklemmen. Die Strategie kann es mit Haltestegen im Blech halten: Geben Sie ihre Breite an und die
+Längen, ab denen eine Kante einen, zwei oder drei erhält
+(`machining_strategy tab_width=2 one_tab_from=100`). Das Werkzeug wird über jedem Steg abgehoben; er
+bleibt so dick wie das Blech und ist von Hand zu entfernen. Ein Viertel eines Kreises zählt als
+Kante. Hielten weniger als drei Stege ein Teil, erhält jede dieser Kanten einen mehr, damit es nicht
+kippt. Der Plan zählt die Stege (`tabs`) und nennt einen Ausschnitt, dessen Teil sie nicht halten
+können, weil es zu schmal ist, in Stücke zerfällt oder nur an einer Kante Stege hätte: Er wird ohne
+Stege geschnitten. Programme für Stanzmaschinen haben keine, und die CSV-Liste zählt sie nur: Eine
+Maschine, die sie liest, muss die Stege selbst stehen lassen.
 
 Für eine Maschine, die eine Zeichnung liest, legt der Befehl `nc_dxf_settings` fest, wie die
 NC-Daten der Bleche als DXF und DWG geschrieben werden (im Editor: *Plugins ›

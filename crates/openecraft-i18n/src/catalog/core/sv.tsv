@@ -443,6 +443,7 @@ Cores and cross-section	Ledare och area
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hörnet på sida {} passar inte sina ledare: det behöver en ledare i var och en av sina två riktningar och ingen anslutningspunkt där
+Corner radius (mm)	Hörnradie (mm)
 Corridor	Korridor
 Counter contact NC	Räknarkontakt, brytande
 Counter contact NC, cam operated	Räknarkontakt, brytande, kammanövrerad
@@ -457,6 +458,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Försättsblad, innehållsförteckning, schemasidor med funktion och placering, apparatlista, stycklista, plint- och kabelscheman
 Create projects	Skapa projekt
 Creation date	Skapandedatum
+Cross fitting	Korskoppling
 Cross reference display	Visning av korsreferenser
 Cross-section of the motor circuit	Motorkretsens tvärsnitt
 Cross-section {} carries {} A, less than the {} A of {}	Tvärsnitt {} klarar {} A, mindre än {} A för {}
@@ -484,6 +486,7 @@ Customer phone	Kundens telefon
 Customs tariff number	Tulltaxenummer
 Cut length (m)	Kaplängd (m)
 Cut length (mm)	Kaplängd (mm)
+Cutout legend	Urtagsförteckning
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dubbelverkande
 Cylinder, single-acting	Cylinder, enkelverkande
@@ -635,6 +638,7 @@ Edit project data	Redigera projektdata
 Edit the library	Redigera biblioteket
 Efficiency	Verkningsgrad
 Efficiency class	Verkningsgradsklass
+Elbow fitting	Vinkelkoppling
 Electrical data	Elektriska data
 Electrical device	Elektrisk apparat
 Electrical endurance (operating cycles)	Elektrisk livslängd (kopplingscykler)
@@ -900,6 +904,7 @@ Heating (W)	Värme (W)
 Heating element	Värmeelement
 Heating element three-phase	Värmeelement trefas
 Heating, ventilation and air conditioning	Värme, ventilation och luftkonditionering
+Height (mm)	Höjd (mm)
 Height of the room	Rummets höjd
 Hertz	Hertz
 Hexagon	Sexkant
@@ -2174,6 +2179,7 @@ Stop category	Stoppkategori
 Storage temperature range	Lagringstemperaturområde
 Storeroom	Förråd
 Straight	Rak
+Straight fitting	Rak koppling
 Straight through from {} to {}, across from {} to {} and from {} to {}	Rakt fram från {} till {}, tvärs över från {} till {} och från {} till {}
 Strain relief	Dragavlastning
 Stretched	Utsträckt
@@ -2252,6 +2258,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enskilda linjer och texter i stället för block med apparatbeteckningar och anslutningspunkter som attribut
 Symbols {} and {} have the same item number {}	Symbolerna {} och {} har samma objektnummer {}
 Syntax error in the formula at {}	Syntaxfel i formeln vid {}
+T fitting	T-koppling
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
 Tabloid landscape	Tabloid liggande
 Tachometer	Varvtalsmätare
@@ -2585,6 +2592,7 @@ Tubes	Slangar
 Tubing	Rör
 Tubing / piping list	Rör- / slanglista
 Tubing {}	Rör {}
+Turn (°)	Vridning (°)
 Turned once (quarter landing)	Svängd en gång (kvartsvilplan)
 Turned twice (two quarter landings)	Svängd två gånger (två kvartsvilplan)
 Twin ferrule	Dubbel ändhylsa
@@ -3085,6 +3093,7 @@ yellow	gul
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: felströmmen {} A vid {} kopplar inte från inom {} s (kräver {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: funktionsdefinitionen {} anger inga par som passar anslutningspunkterna, potentialen stannar där
 {}: function texts differ in the single-line diagram and the schematic	{}: funktionstexterna skiljer sig mellan enlinjeschemat och kretsschemat
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: hållflikar på {} mm kan inte hålla biten i det här urtaget, den lossnar
 {}: hole of {} is too close to the cutout of {} on the {}	{}: hålet för {} ligger för nära urtaget för {} på {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: hålet för {} på {} ligger i ett område där inga urtag får göras
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: hålet Ø{} för {} på {} ligger {} mm från kanten, minst {} mm krävs

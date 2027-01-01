@@ -42,6 +42,8 @@
 0 = rated diversity factor of IEC 61439-1, table 101	0 = Bemessungsbelastungsfaktor nach IEC 61439-1, Tabelle 101	0 = facteur de diversité assigné de l'IEC 61439-1, tableau 101	0 = factor de diversidad asignado de IEC 61439-1, tabla 101
 0 = three for each bunched circuit	0 = drei je gehäuftem Stromkreis	0 = trois par circuit groupé	0 = tres por circuito agrupado
 0 = typical value of the rated power	0 = typischer Wert der Bemessungsleistung	0 = valeur typique de la puissance assignée	0 = valor típico de la potencia asignada
+0: all in one line, 1: one below the other, more: rows and columns	0: alle in einer Zeile, 1: untereinander, mehr: Zeilen und Spalten	0 : tous sur une ligne, 1 : l'un sous l'autre, plus : lignes et colonnes	0: todas en una línea, 1: una debajo de otra, más: filas y columnas
+0: all; otherwise the number of the others follows, such as +12. The list of cross references keeps all.	0: alle; sonst folgt die Zahl der übrigen, etwa +12. Die Liste der Querverweise behält alle.	0 : tous ; sinon le nombre des autres suit, par exemple +12. La liste des renvois les garde tous.	0: todas; si no, sigue el número de las demás, por ejemplo +12. La lista de referencias cruzadas las conserva todas.
 0: by the size of the room	0: nach der Größe des Raums	0 : selon la taille de la salle	0: según el tamaño de la sala
 0: no wrapping	0: kein Umbruch	0 : pas de retour à la ligne	0: sin ajuste
 0: that of the use	0: der Wert der Nutzung	0 : la valeur de l'usage	0: el valor del uso
@@ -296,6 +298,7 @@ Addresses and sign-in of the servers are set in their panes:	Adressen und Anmeld
 Adds / replaces all parts of the local database on the server	Fügt alle Artikel der lokalen Datenbank auf dem Server hinzu / ersetzt sie	Ajoute / remplace tous les articles de la base locale sur le serveur	Añade / reemplaza en el servidor todos los artículos de la base de datos local
 Adds a line type to the line-type table of the project	Fügt der Linientyptabelle des Projekts einen Linientyp hinzu	Ajoute un type de trait à la table des types de trait du projet	Añade un tipo de línea a la tabla de tipos de línea del proyecto
 Adds a point one metre beyond the exit: the new exit	Fügt einen Punkt einen Meter hinter dem Ausgang hinzu: den neuen Ausgang	Ajoute un point un mètre au-delà de la sortie : la nouvelle sortie	Añade un punto un metro más allá de la salida: la nueva salida
+Adds a segment below this one with the preset values and the devices of the template	Fügt unter diesem ein Segment mit den Vorgabewerten und den Geräten der Vorlage hinzu	Ajoute sous celui-ci un segment avec les valeurs prédéfinies et les appareils du modèle	Añade debajo de este un segmento con los valores predefinidos y los dispositivos de la plantilla
 Adds a task area on its top, as large as it; it moves with it	Legt einen Bereich der Sehaufgabe auf seine Oberseite, so groß wie es; er wandert mit	Ajoute une zone de travail sur son dessus, de la même taille ; elle se déplace avec lui	Añade un área de tarea sobre su parte superior, del mismo tamaño; se mueve con él
 Adds a task area to the room picked in the lighting view, on top of the piece of furniture picked: a rectangle where the light is calculated on its own and has to reach the values of its use	Fügt dem in der Beleuchtungsansicht gewählten Raum einen Bereich der Sehaufgabe hinzu, auf dem gewählten Möbelstück: ein Rechteck, auf dem das Licht eigens berechnet wird und die Werte seiner Nutzung erreichen muss	Ajoute une zone de travail à la salle choisie dans la vue d'éclairage, sur le meuble choisi : un rectangle où la lumière est calculée à part et doit atteindre les valeurs de son usage	Añade un área de tarea a la sala elegida en la vista de iluminación, sobre el mueble elegido: un rectángulo donde la luz se calcula por separado y debe alcanzar los valores de su uso
 Adds a view of a face to the mounting layout page: drag it to its place, click it for its settings in the Properties pane	Ergänzt eine Ansicht einer Fläche auf der Aufbauplanseite: an ihren Platz ziehen, ein Klick zeigt ihre Einstellungen im Fenster Eigenschaften	Ajoute une vue d'une face à la page d'implantation : faites-la glisser à sa place, cliquez dessus pour ses réglages dans le volet Propriétés	Añade una vista de una cara a la página de montaje: arrástrela a su lugar, haga clic en ella para sus ajustes en el panel Propiedades
@@ -353,6 +356,7 @@ All levels of {}	Alle Ebenen von {}	Tous les niveaux de {}	Todos los niveles de 
 All objects	Alle Objekte	Tous les objets	Todos los objetos
 All of the picture	Das ganze Bild	Toute l'image	Toda la imagen
 All other points of the name	Alle anderen Punkte des Namens	Tous les autres points du nom	Todos los demás puntos del nombre
+All other points of this name refer to the source and the source to them, whatever the project sets below.	Alle anderen Punkte dieses Namens verweisen auf die Quelle und die Quelle auf sie, was immer das Projekt unten festlegt.	Tous les autres points de ce nom renvoient à la source et la source à eux, quoi que règle le projet ci-dessous.	Todos los demás puntos de este nombre remiten al origen y el origen a ellos, sea cual sea el ajuste del proyecto más abajo.
 All own title blocks as library file	Alle eigenen Schriftfelder als Bibliotheksdatei	Tous les cartouches propres en fichier de bibliothèque	Todos los cajetines propios como archivo de biblioteca
 All pages	Alle Seiten	Toutes les pages	Todas las páginas
 All pages in the simulated state (PDF)	Alle Seiten im simulierten Zustand (PDF)	Toutes les pages dans l'état simulé (PDF)	Todas las páginas en el estado simulado (PDF)
@@ -2766,6 +2770,7 @@ New shaft	Neuer Schacht	Nouvelle gaine	Nuevo patinillo
 New stair	Neue Treppe	Nouvel escalier	Nueva escalera
 New standard, e.g. acme	Neue Norm, z. B. acme	Nouvelle norme, p. ex. acme	Norma nueva, p. ej. acme
 New sub-page	Neue Unterseite	Nouvelle sous-page	Nueva subpágina
+New sub-segment from template	Neues Untersegment aus Vorlage	Nouveau sous-segment à partir du modèle	Nuevo subsegmento a partir de la plantilla
 New subsection	Neuer Unterabschnitt	Nouvelle sous-section	Nueva subsección
 New swing frame	Neuer Schwenkrahmen	Nouveau cadre pivotant	Nuevo bastidor pivotante
 New symbol	Neues Symbol	Nouveau symbole	Símbolo nuevo
@@ -3665,6 +3670,8 @@ Reference drawing {} read again: {} drawing elements (not shown: {})	Referenzzei
 Reference drawing…	Referenzzeichnung…	Dessin de référence…	Dibujo de referencia…
 Reference point	Bezugspunkt	Point de référence	Punto de referencia
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Bezugspunkt bei x {} m, z {} m gesetzt; seine Koordinaten im Bereich Gebäude eingeben	Point de référence placé en x {} m, z {} m ; saisir ses coordonnées dans le volet Bâtiments	Punto de referencia colocado en x {} m, z {} m; introduzca sus coordenadas en el panel Edificios
+References drawn	Gezeichnete Verweise	Renvois dessinés	Referencias dibujadas
+References in a row	Verweise in einer Zeile	Renvois par ligne	Referencias por fila
 Reflectance	Reflexionsgrad	Facteur de réflexion	Reflectancia
 Refresh example catalog parts (GEN.*)	Beispielkatalog-Artikel (GEN.*) aktualisieren	Actualiser les articles du catalogue d'exemple (GEN.*)	Actualizar los artículos del catálogo de ejemplo (GEN.*)
 Region	Region	Région	Región
@@ -3892,7 +3899,6 @@ Right edges	Rechte Kanten	Bords droits	Bordes derechos
 Right neighbour	Rechter Nachbar	Voisine de droite	Vecino derecho
 Right or bottom end	Rechtes oder unteres Ende	Extrémité droite ou inférieure	Extremo derecho o inferior
 Right-click the route to add a control point, then drag it	Rechtsklick auf die Verlegung fügt einen Stützpunkt hinzu, dann ziehen	Clic droit sur le tracé pour ajouter un point de passage, puis faites-le glisser	Clic derecho en el recorrido para añadir un punto de paso y luego arrástrelo
-Rights	Rechte	Droits	Derechos
 Risers	Steigungen	Contremarches	Contrahuellas
 Rod holder	Stangenhalter	Support de tige	Soporte de punta
 Roof pitch	Dachneigung	Pente du toit	Pendiente del tejado
@@ -5399,6 +5405,7 @@ Value sets	Wertesätze	Jeux de valeurs	Conjuntos de valores
 Values	Werte	Valeurs	Valores
 Values (KEY=value; …)	Werte (KEY=Wert; …)	Valeurs (KEY=valeur ; …)	Valores (KEY=valor; …)
 Values may be set for	Werte dürfen gesetzt werden für	Valeurs modifiables pour	Valores que se pueden fijar para
+Values of new segments made from this template	Werte neuer Segmente aus dieser Vorlage	Valeurs des nouveaux segments créés à partir de ce modèle	Valores de los segmentos nuevos creados a partir de esta plantilla
 Values only you can tell	Werte, die nur Sie angeben können	Valeurs à indiquer par vos soins	Valores que solo usted puede indicar
 Values separated by commas	Werte durch Kommas getrennt	Valeurs séparées par des virgules	Valores separados por comas
 Values without a property definition (free project properties, removed definitions)	Werte ohne Eigenschaftsdefinition (freie Projekteigenschaften, entfernte Definitionen)	Valeurs sans définition de propriété (propriétés de projet libres, définitions supprimées)	Valores sin definición de propiedad (propiedades de proyecto libres, definiciones eliminadas)

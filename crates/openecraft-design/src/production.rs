@@ -352,6 +352,27 @@ impl Opening {
         }
     }
 
+    /// The short sides are half circles.
+    fn is_full(&self) -> bool {
+        self.shape == CutoutShape::Rect && self.radius > 0.0 && self.radius >= self.w.min(self.h) / 2.0 - 0.01
+    }
+
+    /// A circle, also one given as a square with half its side as the radius.
+    pub fn is_round(&self) -> bool {
+        self.round || (self.is_full() && (self.w - self.h).abs() < 0.01)
+    }
+
+    /// Its shape, in the current language: a rectangle whose short sides are half circles is a slotted hole.
+    pub fn shape_title(&self) -> &'static str {
+        if self.is_round() {
+            tr("Round")
+        } else if self.is_full() {
+            CutoutShape::Slot.title()
+        } else {
+            self.shape.title()
+        }
+    }
+
     /// A rectangle, also a turned one or one with rounded corners.
     pub fn is_rect(&self) -> bool {
         !self.round && matches!(self.shape, CutoutShape::Rect | CutoutShape::Slot)

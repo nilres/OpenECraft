@@ -441,6 +441,7 @@ Cores and cross-section	Erek és keresztmetszet
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	A(z) {}. lapon lévő sarok nem illik a vezetékeihez: mindkét irányában egy vezeték kell, és nem lehet ott csatlakozási pont
+Corner radius (mm)	Sarokrádiusz (mm)
 Corridor	Folyosó
 Counter contact NC	Számlálóérintkező, nyitó
 Counter contact NC, cam operated	Számlálóérintkező, nyitó, bütyökműködtetésű
@@ -455,6 +456,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Fedlap, tartalomjegyzék, kapcsolásirajz-oldalak funkcióval és szerelési hellyel, készüléklista, anyagjegyzék, sorkapocs- és kábeltervek
 Create projects	Projektek létrehozása
 Creation date	Létrehozás dátuma
+Cross fitting	Kereszt csatlakozó
 Cross reference display	Kereszthivatkozások megjelenítése
 Cross-section of the motor circuit	A motoráramkör keresztmetszete
 Cross-section {} carries {} A, less than the {} A of {}	A(z) {} keresztmetszet {} A-t visel el, kevesebbet, mint a(z) {} A ({})
@@ -482,6 +484,7 @@ Customer phone	Ügyfél telefonszáma
 Customs tariff number	Vámtarifaszám
 Cut length (m)	Vágási hossz (m)
 Cut length (mm)	Vágási hossz (mm)
+Cutout legend	Kivágások jegyzéke
 Cylinder	Henger
 Cylinder, double-acting	Henger, kettős működésű
 Cylinder, single-acting	Henger, egyszeres működésű
@@ -633,6 +636,7 @@ Edit project data	Projektadatok szerkesztése
 Edit the library	Könyvtár szerkesztése
 Efficiency	Hatásfok
 Efficiency class	Hatásfokosztály
+Elbow fitting	Könyök csatlakozó
 Electrical data	Villamos adatok
 Electrical device	Villamos készülék
 Electrical endurance (operating cycles)	Villamos élettartam (kapcsolási ciklusok)
@@ -898,6 +902,7 @@ Heating (W)	Fűtés (W)
 Heating element	Fűtőelem
 Heating element three-phase	Háromfázisú fűtőelem
 Heating, ventilation and air conditioning	Fűtés, szellőzés és légkondicionálás
+Height (mm)	Magasság (mm)
 Height of the room	A helyiség magassága
 Hertz	Hertz
 Hexagon	Hatszög
@@ -2170,6 +2175,7 @@ Stop category	Leállítási kategória
 Storage temperature range	Tárolási hőmérséklet-tartomány
 Storeroom	Raktár
 Straight	Egyenes
+Straight fitting	Egyenes csatlakozó
 Straight through from {} to {}, across from {} to {} and from {} to {}	Egyenesen {} – {}, keresztben {} – {} és {} – {}
 Strain relief	Húzásmentesítő
 Stretched	Nyújtott
@@ -2248,6 +2254,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Szimbólumok különálló vonalakként és szövegekként blokkok helyett, amelyekben az eszközjelölések és a csatlakozási pontok attribútumok
 Symbols {} and {} have the same item number {}	A(z) {} és {} szimbólumnak azonos a tételszáma: {}
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
+T fitting	T csatlakozó
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
 Tabloid landscape	Tabloid fekvő
 Tachometer	Fordulatszámmérő
@@ -2581,6 +2588,7 @@ Tubes	Csövek
 Tubing	Csövek
 Tubing / piping list	Cső- / tömlőanyag-lista
 Tubing {}	{}. cső
+Turn (°)	Elforgatás (°)
 Turned once (quarter landing)	Egyszer forduló (negyedpihenő)
 Turned twice (two quarter landings)	Kétszer forduló (két negyedpihenő)
 Twin ferrule	Iker érvéghüvely
@@ -3078,6 +3086,7 @@ yellow	sárga
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a(z) {} A hibaáram a(z) {} helyen nem kapcsol le {} s-on belül ({} A szükséges)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: a(z) {} funkciódefiníció nem ad meg a csatlakozási pontokhoz illő párokat, a potenciál ott megáll
 {}: function texts differ in the single-line diagram and the schematic	{}: a funkciószövegek eltérnek az egyvonalas rajzon és a kapcsolási rajzon
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: a {} mm-es tartóhidak nem tudják megtartani ennek a kivágásnak a darabját, az kiesik
 {}: hole of {} is too close to the cutout of {} on the {}	{}: {} furata túl közel van {} kivágásához ezen: {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: {} furata ezen: {} kivágásra tiltott területen van
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{0}: {2} Ø{1} furata ezen: {3} {4} mm-re van a széltől, legalább {5} mm szükséges

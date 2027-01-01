@@ -436,7 +436,10 @@ pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes
-con su número.
+con su número. El informe *Leyenda de recortes* (`cutout_legend`) lista solo los recortes, cada
+uno con su letra en esa página, su forma, su centro desde la esquina inferior izquierda de la
+cara, su ancho y su alto antes del giro, su radio de esquina, su giro y el elemento para el que
+es.
 
 Una puerta doble (ver [Puerta del armario](#puerta-del-armario)) se taladra hoja por
 hoja: el informe, la página y los *Datos CN* toman cada hoja como una chapa propia,
@@ -467,6 +470,17 @@ Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su co
 herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
 gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
+
+La pieza de un recorte fresado se suelta al final del corte y puede atascar la herramienta. La
+estrategia puede mantenerla en la chapa con puentes de sujeción: indique su anchura y las longitudes
+a partir de las cuales un borde recibe uno, dos o tres
+(`machining_strategy tab_width=2 one_tab_from=100`). La herramienta se levanta sobre cada puente, que
+conserva el grosor de la chapa y se quita a mano. Un cuarto de círculo cuenta como un borde. Si menos
+de tres puentes sujetaran una pieza, cada uno de esos bordes recibe uno más, para que no se incline.
+El plan cuenta los puentes (`tabs`) y nombra un recorte cuya pieza no pueden sujetar, porque es
+demasiado estrecha, se divide en partes o solo tendría puentes en un borde: se corta sin puentes. Los
+programas de las punzonadoras no tienen ninguno, y la lista CSV solo los cuenta: una máquina que la
+lee debe dejar los puentes por sí misma.
 
 Para una máquina que lee un dibujo, el comando `nc_dxf_settings` fija cómo se escriben los
 datos CN de las chapas en DXF y DWG (en el editor: *Plugins › Comandos de plugin*): la capa y

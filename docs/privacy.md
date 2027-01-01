@@ -61,7 +61,7 @@ These services have privacy policies of their own. Some of them process data out
 
 A server stores what its users save on it, so that a team can work together:
 
-- **Accounts:** user name, role, groups, the profile an administrator entered (full name, code, phone, email) and, for
+- **Accounts:** user name, role, groups, the profile an administrator or the user entered (full name, code, phone, email) and, for
   local accounts, the password as an Argon2 hash. With a company
   directory or Cloudflare Access, the name (which can be an email address) and the groups come from there. A
   sign-in ends after 30 days.

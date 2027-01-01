@@ -673,6 +673,9 @@ Left side bayed (no side panel)	Linkerzijde gekoppeld (geen zijwand)
 Length added at each cable end in metres	Toeslag per kabeleinde in meter
 Length added to each cable end in mm	Lengte die aan elk kabeleinde wordt toegevoegd, in mm
 Length from the node to the device in metres	Lengte van het knooppunt tot het apparaat in meter
+Length from which an edge of a cutout gets one holding tab, mm	Lengte vanaf waar een rand van een uitsparing één bevestigingsbrug krijgt, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Lengte vanaf waar een rand van een uitsparing drie bevestigingsbruggen krijgt, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Lengte vanaf waar een rand van een uitsparing twee bevestigingsbruggen krijgt, mm
 Length in metres	Lengte in meter
 Length in metres (default from the node positions)	Lengte in meter (standaard uit de knooppuntposities)
 Length inside an enclosure per end in metres	Lengte in de behuizing per einde in meter
@@ -1562,6 +1565,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	De soort van het element, bijv. part, symbol of title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Het markeringsschema {} is gekozen voor de export van de markering: na deze wijziging zou geen norm van het project het hebben
 The length must not be negative	De lengte mag niet negatief zijn
+The lengths for one, two and three holding tabs must not fall	De lengtes voor één, twee en drie bevestigingsbruggen mogen niet kleiner worden
 The library items of the project with their IDs and content hashes	De bibliotheekitems van het project met hun ID's en inhoudshashes
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
@@ -1775,6 +1779,7 @@ Which line the position is on: top (first), middle or bottom (last)	Op welke reg
 Who accepted it	Wie de melding heeft geaccepteerd
 Whole words only	Alleen hele woorden
 Width in mm	Breedte in mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Breedte van de bevestigingsbruggen die het stuk van een gefreesde uitsparing in de plaat houden, mm; 0: geen
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Breedte van de letters ten opzichte van hun gewone breedte, 0,1 … 10 (0,8: smalle letters; standaard 1)
 Width of the path in mm (default 50)	Breedte van het pad in mm (standaard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Breedte van de route in mm, 500 tot 2000 (standaard 1000)

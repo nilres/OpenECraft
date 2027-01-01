@@ -673,6 +673,9 @@ Left side bayed (no side panel)	Lado esquerdo acoplado (sem painel lateral)
 Length added at each cable end in metres	Comprimento adicionado em cada extremidade de cabo em metros
 Length added to each cable end in mm	Comprimento adicionado a cada extremidade de cabo em mm
 Length from the node to the device in metres	Comprimento do nó até o dispositivo em metros
+Length from which an edge of a cutout gets one holding tab, mm	Comprimento a partir do qual uma borda de um recorte recebe uma ponte de fixação, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Comprimento a partir do qual uma borda de um recorte recebe três pontes de fixação, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Comprimento a partir do qual uma borda de um recorte recebe duas pontes de fixação, mm
 Length in metres	Comprimento em metros
 Length in metres (default from the node positions)	Comprimento em metros (padrão a partir das posições dos nós)
 Length inside an enclosure per end in metres	Comprimento dentro de um gabinete por extremidade em metros
@@ -1562,6 +1565,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	O tipo do item, p. ex. part, symbol ou title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	O esquema de etiquetagem {} está selecionado para a exportação da marcação: após esta alteração nenhuma norma do projeto o teria
 The length must not be negative	O comprimento não pode ser negativo
+The lengths for one, two and three holding tabs must not fall	Os comprimentos para uma, duas e três pontes de fixação não podem diminuir
 The library items of the project with their IDs and content hashes	Os itens de biblioteca do projeto com seus IDs e hashes de conteúdo
 The line of a crossing is vertical or horizontal, not {}	A linha de um cruzamento é vertical ou horizontal, não {}
 The linked file, relative to the project folder or absolute	O arquivo vinculado, relativo à pasta do projeto ou absoluto
@@ -1775,6 +1779,7 @@ Which line the position is on: top (first), middle or bottom (last)	Em qual linh
 Who accepted it	Quem a aceitou
 Whole words only	Somente palavras inteiras
 Width in mm	Largura em mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Largura das pontes de fixação que seguram a peça de um recorte fresado na chapa, mm; 0: nenhuma
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Largura das letras em relação à sua largura habitual, 0,1 … 10 (0,8: letras estreitas; padrão 1)
 Width of the path in mm (default 50)	Largura do caminho em mm (padrão 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Largura da rota em mm, 500 a 2000 (padrão 1000)

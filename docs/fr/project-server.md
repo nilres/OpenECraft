@@ -196,7 +196,9 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   (nom complet, code, téléphone, e-mail) : qui travaille sur le même projet le voit dans le
   volet *Serveur de projets* (*Aussi dans ce projet*) et dans le message d'un verrou ou d'une
   modification refusés, qui nomme tous ceux qui en détiennent une partie. Les appelants
-  anonymes ne reçoivent que les noms d'utilisateur. *Importer des utilisateurs…* dans
+  anonymes ne reçoivent que les noms d'utilisateur. Les utilisateurs changent
+  eux-mêmes leur téléphone et leur e-mail avec *Mes coordonnées…* au-dessus de la liste des projets. *Projets…* d'un
+  utilisateur dans l'administration liste les projets qu'il peut voir, avec ses droits. *Importer des utilisateurs…* dans
   l'administration ajoute et modifie des comptes à partir d'un fichier CSV (un en-tête et un utilisateur par ligne :
   name, role, projects, groups, full_name, code, phone, email, password, provider) : il montre d'abord l'effet de
   chaque ligne et les reprend toutes ou aucune. Une cellule vide garde ce qu'a le compte, un compte existant garde
@@ -384,7 +386,7 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   `GET /projects/{name}/inspection.xlsx?lang=de` (le rapport comme classeur Excel : un
   résumé, les circuits et les sources),
   `POST /login` (`user` et `password` ; `name` est pris pour `user`, comme sur le serveur
-  d'articles), `POST /logout`, `GET|POST /users` (`POST` : comptes à partir d'un tableau, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET|PUT /access`,
+  d'articles), `POST /logout`, `GET|POST /users` (`POST` : comptes à partir d'un tableau, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET /users/{name}/projects`, `PUT /session/contact`, `GET|PUT /access`,
   `GET /directories`, `PUT|DELETE /directories/{id}`, `POST /directories/{id}/test`
   (administrateurs ; les mots de passe des comptes de service ne sont jamais renvoyés),
   `GET /sessions?limit=` (administrateurs : les sessions ouvertes et les dernières

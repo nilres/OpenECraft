@@ -1241,6 +1241,9 @@ Left side bayed (no side panel)	Vasen puoli rivitetty (ei sivuseinää)
 Length added at each cable end in metres	Kuhunkin kaapelin päähän lisättävä pituus metreinä
 Length added to each cable end in mm	Jokaiseen kaapelin päähän lisättävä pituus millimetreinä
 Length from the node to the device in metres	Pituus solmusta laitteeseen metreinä
+Length from which an edge of a cutout gets one holding tab, mm	Pituus, josta alkaen aukon reuna saa yhden pitokannaksen, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Pituus, josta alkaen aukon reuna saa kolme pitokannasta, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Pituus, josta alkaen aukon reuna saa kaksi pitokannasta, mm
 Length in m	Pituus metreinä
 Length in metres	Pituus metreinä
 Length in metres (default from the node positions)	Pituus metreinä (oletus solmujen sijainneista)
@@ -2915,6 +2918,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The latest changes that match, at most this many (200 when left out, 0 for all)	Viimeisimmät täsmäävät muutokset, enintään näin monta (200 ilman arvoa, 0 kaikki)
 The layout of an enclosure cannot be built or operated as drawn: items collide or lie outside the mounting area, a clearance for mounting, ventilation or EMC is too small, or a height or temperature is out of its limits. Fix: move the items named apart or into the mounting area, choose a larger enclosure, or correct the size and clearances of the part.	Kotelon asettelua ei voida rakentaa tai käyttää piirretyssä muodossa: kohteet törmäävät tai ovat asennusalueen ulkopuolella, asennus-, jäähdytys- tai EMC-etäisyys on liian pieni tai korkeus tai lämpötila ylittää rajansa. Korjaus: siirrä nimetyt kohteet erilleen tai asennusalueen sisälle, valitse suurempi kotelo tai korjaa osan koko ja suojaetäisyydet.
 The length must not be negative	Pituus ei saa olla negatiivinen
+The lengths for one, two and three holding tabs must not fall	Yhden, kahden ja kolmen pitokannaksen pituudet eivät saa pienentyä
 The library items of the project with their IDs and content hashes	Projektin kirjaston kohteet tunnisteineen ja sisällön tiivisteineen
 The lighting calculation of a room cannot run as meant: the use or the required illuminance is missing or unknown, a luminaire has no light data, or furniture, a task area, an observer or a luminaire lies outside the room. Fix: enter the use of the room, give the luminaire a light distribution or a luminous flux, or move the object into the room.	Huoneen valaistuslaskentaa ei voida suorittaa tarkoitetulla tavalla: käyttötarkoitus tai vaadittu valaistusvoimakkuus puuttuu tai on tuntematon, valaisimelta puuttuvat valotiedot tai kaluste, tehtäväalue, tarkkailija tai valaisin on huoneen ulkopuolella. Korjaus: syötä huoneen käyttötarkoitus, anna valaisimelle valonjako tai valovirta tai siirrä objekti huoneen sisälle.
 The line of a crossing is vertical or horizontal, not {}	Risteyksen linja on vertical tai horizontal, ei {}
@@ -3341,6 +3345,7 @@ Width in mm	Leveys millimetreinä
 Width in mm (default 600)	Leveys millimetreinä (oletus 600)
 Width of the covered rectangle in mm	Peitetyn suorakulmion leveys millimetreinä
 Width of the flights in mm (default 1000)	Porrassyöksyjen leveys millimetreinä (oletus 1000)
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Jyrsityn aukon palan levyssä pitävien pitokannasten leveys, mm; 0: ei yhtään
 Width of the letters to their usual width (0.1 to 10)	Kirjainten leveys suhteessa tavanomaiseen leveyteen (0.1–10)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Kirjainten leveys suhteessa niiden tavalliseen leveyteen, 0,1 … 10 (0,8: kapea teksti; oletus 1)
 Width of the path in mm (default 50)	Polun leveys millimetreinä (oletus 50)

@@ -443,6 +443,7 @@ Cores and cross-section	Ledere og tværsnit
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der
+Corner radius (mm)	Hjørneradius (mm)
 Corridor	Korridor
 Counter contact NC	Tællerkontakt, bryde
 Counter contact NC, cam operated	Tællerkontakt, bryde, kamaktiveret
@@ -457,6 +458,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Forside, indholdsfortegnelse, diagramsider med funktion og placering, enhedsliste, stykliste, klemme- og kabeldiagrammer
 Create projects	Opret projekter
 Creation date	Oprettelsesdato
+Cross fitting	Krydsfitting
 Cross reference display	Visning af krydsreferencer
 Cross-section of the motor circuit	Motorkredsens tværsnit
 Cross-section {} carries {} A, less than the {} A of {}	Tværsnittet {} kan bære {} A, mindre end de {} A for {}
@@ -484,6 +486,7 @@ Customer phone	Kundens telefon
 Customs tariff number	Toldtarifnummer
 Cut length (m)	Skærelængde (m)
 Cut length (mm)	Afkortningslængde (mm)
+Cutout legend	Udskæringsoversigt
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dobbeltvirkende
 Cylinder, single-acting	Cylinder, enkeltvirkende
@@ -635,6 +638,7 @@ Edit project data	Redigér projektdata
 Edit the library	Redigér biblioteket
 Efficiency	Virkningsgrad
 Efficiency class	Effektivitetsklasse
+Elbow fitting	Vinkelfitting
 Electrical data	Elektriske data
 Electrical device	Elektrisk enhed
 Electrical endurance (operating cycles)	Elektrisk levetid (koblingscyklusser)
@@ -900,6 +904,7 @@ Heating (W)	Opvarmning (W)
 Heating element	Varmelegeme
 Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
+Height (mm)	Højde (mm)
 Height of the room	Rumhøjde
 Hertz	Hertz
 Hexagon	Sekskant
@@ -2174,6 +2179,7 @@ Stop category	Stopkategori
 Storage temperature range	Opbevaringstemperaturområde
 Storeroom	Lagerrum
 Straight	Lige
+Straight fitting	Lige fitting
 Straight through from {} to {}, across from {} to {} and from {} to {}	Ligeud fra {} til {}, på tværs fra {} til {} og fra {} til {}
 Strain relief	Trækaflastning
 Stretched	Strakt
@@ -2252,6 +2258,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enkelte linjer og tekster i stedet for blokke med enhedsbetegnelser og tilslutningspunkter som attributter
 Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme elementnummer {}
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
+T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
 Tabloid landscape	Tabloid liggende
 Tachometer	Omdrejningstæller
@@ -2584,6 +2591,7 @@ Tubes	Slanger
 Tubing	Rør
 Tubing / piping list	Rør- / slangeliste
 Tubing {}	Rør {}
+Turn (°)	Drejning (°)
 Turned once (quarter landing)	Drejet én gang (kvartreposen)
 Turned twice (two quarter landings)	Drejet to gange (to kvartreposer)
 Twin ferrule	Dobbelt terminalrør
@@ -3084,6 +3092,7 @@ yellow	gul
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: Fejlstrømmen {} A ved {} udkobler ikke inden for {} s (kræver {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: funktionsdefinitionen {} angiver ingen par, der passer til tilslutningspunkterne, potentialet stopper der
 {}: function texts differ in the single-line diagram and the schematic	{}: funktionsteksterne er forskellige i enstregsdiagrammet og diagrammet
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: holdetapper på {} mm kan ikke holde stykket i denne udskæring, det løsner sig
 {}: hole of {} is too close to the cutout of {} on the {}	{}: hul for {} er for tæt på udskæringen for {} på {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: hul for {} på {} ligger i et område, hvor der ikke må skæres ud
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: hul Ø{} for {} på {} er {} mm fra kanten, mindst {} mm påkrævet

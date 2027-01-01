@@ -2317,3 +2317,31 @@ fn a_user_of_a_directory_is_imported_without_a_password() {
     assert!(server.change_account(&None, change("emil", Some("long-password"), "corp")).is_err(), "the directory keeps the password");
     assert!(server.change_account(&None, change("root", None, "corp")).is_err(), "a local account is none of the directory");
 }
+
+#[tokio::test]
+async fn users_change_how_to_reach_them_and_administrators_see_their_projects() {
+    let app = app(Some(TOKEN));
+    let anna = sign_in(&app, &[("anna", Some(ProjectRole::Editor), &[])]).await.remove(0);
+    let named = UserUpdate { role: Some(ProjectRole::Editor), projects: vec!["Plant*".into()], profile: Some(Profile { full_name: "Anna Berg".into(), phone: "1".into(), ..Default::default() }), ..Default::default() };
+    assert!(with(&app, "PUT", "/api/v1/users/anna", TOKEN, &named).await.0.is_success());
+    for name in ["Plant 1", "Secret"] {
+        let (s, text) = with(&app, "POST", "/api/v1/projects", TOKEN, &CreateRequest { name: name.into(), user: "office".into(), project: two_pages() }).await;
+        assert_eq!(s, StatusCode::CREATED, "{text}");
+    }
+
+    let contact = Contact { phone: " 22 ".into(), email: "anna@example.com".into() };
+    let (s, text) = with(&app, "PUT", "/api/v1/session/contact", &anna, &contact).await;
+    assert!(s.is_success(), "{text}");
+    let user: ProjectUser = serde_json::from_str(&text).unwrap();
+    assert_eq!(user.profile, Profile { full_name: "Anna Berg".into(), code: String::new(), phone: "22".into(), email: "anna@example.com".into() });
+    assert_eq!((user.role, user.projects), (named.role, named.projects), "nothing else of the account");
+    assert_eq!(with(&app, "PUT", "/api/v1/session/contact", &anna, &Contact { phone: "1\n2".into(), ..Default::default() }).await.0, StatusCode::BAD_REQUEST);
+    assert_eq!(with(&app, "PUT", "/api/v1/session/contact", TOKEN, &contact).await.0, StatusCode::UNAUTHORIZED, "the server token is no user");
+
+    let (_, text) = with(&app, "GET", "/api/v1/users/Anna/projects", TOKEN, &()).await;
+    let list: Vec<UserProject> = serde_json::from_str(&text).unwrap();
+    assert_eq!(list.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Plant 1"]);
+    assert!(list[0].rights.contains(&ProjectRight::EditPages) && !list[0].rights.contains(&ProjectRight::Administer));
+    assert_eq!(with(&app, "GET", "/api/v1/users/anna/projects", &anna, &()).await.0, StatusCode::FORBIDDEN);
+    assert_eq!(with(&app, "GET", "/api/v1/users/nobody/projects", TOKEN, &()).await.0, StatusCode::NOT_FOUND);
+}

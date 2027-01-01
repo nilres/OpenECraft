@@ -443,6 +443,7 @@ Cores and cross-section	Aders en doorsnede
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	De hoek op pagina {} past niet bij zijn draden: hij heeft één draad in elk van zijn twee richtingen en geen aansluitpunt daar nodig
+Corner radius (mm)	Hoekradius (mm)
 Corridor	Gang
 Counter contact NC	Tellercontact verbreekcontact
 Counter contact NC, cam operated	Tellercontact verbreekcontact, nokbediend
@@ -457,6 +458,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Voorblad, inhoudsopgave, schemapagina's met functie en plaats, apparatenlijst, stuklijst, klem- en kabelschema's
 Create projects	Projecten maken
 Creation date	Aanmaakdatum
+Cross fitting	Kruisfitting
 Cross reference display	Weergave van kruisverwijzingen
 Cross-section of the motor circuit	Doorsnede van de motorstroomkring
 Cross-section {} carries {} A, less than the {} A of {}	Doorsnede {} voert {} A, minder dan de {} A van {}
@@ -484,6 +486,7 @@ Customer phone	Telefoon van de klant
 Customs tariff number	Douanetariefnummer
 Cut length (m)	Snijlengte (m)
 Cut length (mm)	Snijlengte (mm)
+Cutout legend	Legenda van uitsparingen
 Cylinder	Cilinder
 Cylinder, double-acting	Cilinder, dubbelwerkend
 Cylinder, single-acting	Cilinder, enkelwerkend
@@ -635,6 +638,7 @@ Edit project data	Projectgegevens bewerken
 Edit the library	Bibliotheek bewerken
 Efficiency	Rendement
 Efficiency class	Efficiëntieklasse
+Elbow fitting	Haakse fitting
 Electrical data	Elektrische gegevens
 Electrical device	Elektrisch apparaat
 Electrical endurance (operating cycles)	Elektrische levensduur (schakelcycli)
@@ -900,6 +904,7 @@ Heating (W)	Verwarming (W)
 Heating element	Verwarmingselement
 Heating element three-phase	Verwarmingselement driefasig
 Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
+Height (mm)	Hoogte (mm)
 Height of the room	Hoogte van de ruimte
 Hertz	Hertz
 Hexagon	Zeshoek
@@ -2176,6 +2181,7 @@ Stop category	Stopcategorie
 Storage temperature range	Opslagtemperatuurbereik
 Storeroom	Opslagruimte
 Straight	Recht
+Straight fitting	Rechte fitting
 Straight through from {} to {}, across from {} to {} and from {} to {}	Rechtdoor van {} naar {}, dwars van {} naar {} en van {} naar {}
 Strain relief	Trekontlasting
 Stretched	Uitgerekt
@@ -2254,6 +2260,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolen als losse lijnen en teksten in plaats van blokken met hun apparaataanduidingen en aansluitpunten als attributen
 Symbols {} and {} have the same item number {}	Symbolen {} en {} hebben hetzelfde itemnummer {}
 Syntax error in the formula at {}	Syntaxisfout in de formule bij {}
+T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
 Tabloid landscape	Tabloid liggend
 Tachometer	Toerenteller
@@ -2590,6 +2597,7 @@ Tubes	Slangen
 Tubing	Buizen
 Tubing / piping list	Buis- / leidinglijst
 Tubing {}	Buis {}
+Turn (°)	Draaiing (°)
 Turned once (quarter landing)	Eenmaal gedraaid (kwartbordes)
 Turned twice (two quarter landings)	Tweemaal gedraaid (twee kwartbordessen)
 Twin ferrule	Dubbele adereindhuls
@@ -3090,6 +3098,7 @@ yellow	geel
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: foutstroom {} A bij {} schakelt niet binnen {} s uit (vereist {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: functiedefinitie {} geeft geen paren op die bij de aansluitpunten passen, het potentiaal stopt daar
 {}: function texts differ in the single-line diagram and the schematic	{}: functieteksten verschillen in het eenlijnschema en het schema
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: bevestigingsbruggen van {} mm kunnen het stuk van deze uitsparing niet vasthouden, het komt los
 {}: hole of {} is too close to the cutout of {} on the {}	{}: boring van {} ligt te dicht bij de uitsparing van {} op {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: gat van {} op {} ligt in een verboden zone voor uitsparingen
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: boring Ø{} van {} op {} ligt {} mm van de rand, minimaal {} mm vereist

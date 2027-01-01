@@ -274,3 +274,29 @@ fn the_new_settings_are_written_only_where_they_are_used() {
     assert!(text.contains("\"next_tool\":\"bigger\"") && text.contains("\"exceptions\":[{"), "{text}");
     assert_eq!(serde_json::from_str::<(Strategy, Machine)>(&text).unwrap(), used);
 }
+
+#[test]
+fn milled_cutouts_keep_their_holding_tabs() {
+    let (prj, mill) = (project(), machine("drill_mill_iso"));
+    let off = plan(&prj, 0, Face::Door, &mill, &Strategy::default());
+    assert_eq!(off.tabs(), 0);
+    let s = Strategy { tab_width: 2.0, tabs_from: [80.0, 400.0, 800.0], ..Default::default() };
+    let p = plan(&prj, 0, Face::Door, &mill, &s);
+    // Only the 92 x 92 cutout has edges of that length.
+    assert_eq!((p.tabs(), p.ops.iter().find(|o| o.item == 3).unwrap().tabs.len()), (4, 4));
+    assert!(p.problems.is_empty() && p.milled < off.milled && p.travel > off.travel, "{:?}", p.problems);
+    // Every edge is to have tabs of 20 mm: the two smaller cutouts have no room for enough of them, and the plan says so.
+    let s = Strategy { tab_width: 20.0, tabs_from: [1.0; 3], ..Default::default() };
+    let p = plan(&prj, 0, Face::Door, &mill, &s);
+    assert!(p.problems.len() == 2 && p.problems.iter().all(|t| t.contains("holding tabs of 20 mm cannot hold the piece")), "{:?}", p.problems);
+    assert!(p.ops.iter().all(|o| o.tabs.is_empty() == (o.item != 3)));
+    // A punching machine mills nothing.
+    let punch = machine("punch_turret");
+    assert_eq!(plan(&prj, 0, Face::Door, &punch, &s), plan(&prj, 0, Face::Door, &punch, &Strategy::default()));
+    // The edge lengths alone change nothing, and a project without tabs is written without the fields.
+    let lengths = Strategy { tabs_from: [1.0; 3], ..Default::default() };
+    assert_eq!(plan(&prj, 0, Face::Door, &mill, &lengths), off);
+    let text = serde_json::to_string(&Strategy::default()).unwrap();
+    assert!(!text.contains("tab_width") && !text.contains("tabs_from"), "{text}");
+    assert_eq!(serde_json::from_str::<Strategy>(&serde_json::to_string(&s).unwrap()).unwrap(), s);
+}

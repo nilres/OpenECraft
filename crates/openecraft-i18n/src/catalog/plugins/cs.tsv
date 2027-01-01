@@ -673,6 +673,9 @@ Left side bayed (no side panel)	Levá strana spojená do řady (bez boční stě
 Length added at each cable end in metres	Přídavek délky na každém konci kabelu v metrech
 Length added to each cable end in mm	Délka přičtená ke každému konci kabelu v mm
 Length from the node to the device in metres	Délka od uzlu k přístroji v metrech
+Length from which an edge of a cutout gets one holding tab, mm	Délka, od které hrana výřezu dostane jeden přídržný můstek, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Délka, od které hrana výřezu dostane tři přídržné můstky, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Délka, od které hrana výřezu dostane dva přídržné můstky, mm
 Length in metres	Délka v metrech
 Length in metres (default from the node positions)	Délka v metrech (výchozí z poloh uzlů)
 Length inside an enclosure per end in metres	Délka uvnitř skříně na konec v metrech
@@ -1562,6 +1565,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Druh položky, např. part, symbol nebo title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schéma popisování {} je vybráno pro export značení: po této změně by je neměla žádná norma projektu
 The length must not be negative	Délka nesmí být záporná
+The lengths for one, two and three holding tabs must not fall	Délky pro jeden, dva a tři přídržné můstky se nesmějí zmenšovat
 The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
 The linked file, relative to the project folder or absolute	Propojený soubor, relativní ke složce projektu nebo absolutní
@@ -1775,6 +1779,7 @@ Which line the position is on: top (first), middle or bottom (last)	Na kterém �
 Who accepted it	Kdo jej přijal
 Whole words only	Pouze celá slova
 Width in mm	Šířka v mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Šířka přídržných můstků, které drží kus frézovaného výřezu v plechu, mm; 0: žádné
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Šířka písmen vůči jejich obvyklé šířce, 0,1 … 10 (0,8: úzké písmo; výchozí 1)
 Width of the path in mm (default 50)	Šířka trasy v mm (výchozí 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Šířka cesty v mm, 500 až 2000 (výchozí 1000)

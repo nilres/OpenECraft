@@ -662,6 +662,9 @@ Left side bayed (no side panel)	왼쪽 측면 결합(측면 패널 없음)
 Length added at each cable end in metres	각 케이블 끝에 추가되는 길이(m)
 Length added to each cable end in mm	각 케이블 끝에 더해지는 길이(mm)
 Length from the node to the device in metres	노드에서 장치까지의 길이(m)
+Length from which an edge of a cutout gets one holding tab, mm	컷아웃 가장자리에 고정 탭 1개를 두는 길이(mm)
+Length from which an edge of a cutout gets three holding tabs, mm	컷아웃 가장자리에 고정 탭 3개를 두는 길이(mm)
+Length from which an edge of a cutout gets two holding tabs, mm	컷아웃 가장자리에 고정 탭 2개를 두는 길이(mm)
 Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
 Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
@@ -1539,6 +1542,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The kind of the item, e.g. part, symbol or title_block	항목의 종류(예: part, symbol 또는 title_block)
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	라벨링 스키마 {}은(는) 마킹 내보내기에 선택되어 있습니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
 The length must not be negative	길이는 음수일 수 없습니다
+The lengths for one, two and three holding tabs must not fall	고정 탭 1개, 2개, 3개의 길이는 점점 작아질 수 없습니다
 The library items of the project with their IDs and content hashes	프로젝트의 라이브러리 항목과 해당 ID 및 내용 해시
 The line of a crossing is vertical or horizontal, not {}	교차의 선은 vertical 또는 horizontal입니다. {}은(는) 아닙니다
 The linked file, relative to the project folder or absolute	연결된 파일, 프로젝트 폴더 기준 상대 경로 또는 절대 경로
@@ -1749,6 +1753,7 @@ Which line the position is on: top (first), middle or bottom (last)	위치가 �
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
 Width in mm	너비(mm)
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	밀링한 컷아웃의 조각을 판에 고정하는 탭의 너비(mm), 0: 없음
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	평소 폭에 대한 글자의 폭, 0.1 … 10(0.8: 좁은 글자, 기본값 1)
 Width of the path in mm (default 50)	경로 너비(mm, 기본값 50)
 Width of the route in mm, 500 to 2000 (default 1000)	경로 너비(mm), 500~2000 (기본값 1000)

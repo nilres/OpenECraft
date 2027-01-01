@@ -699,6 +699,9 @@ Left side bayed (no side panel)	Sol taraf yan yana bağlı (yan panel yok)
 Length added at each cable end in metres	Metre cinsinden her kablo ucuna eklenen uzunluk
 Length added to each cable end in mm	mm cinsinden her kablo ucuna eklenen uzunluk
 Length from the node to the device in metres	Metre cinsinden düğümden cihaza uzunluk
+Length from which an edge of a cutout gets one holding tab, mm	Bir kesim kenarının bir tutma köprüsü aldığı en küçük uzunluk, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Bir kesim kenarının üç tutma köprüsü aldığı en küçük uzunluk, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Bir kesim kenarının iki tutma köprüsü aldığı en küçük uzunluk, mm
 Length in metres	Metre cinsinden uzunluk
 Length in metres (default from the node positions)	Metre cinsinden uzunluk (varsayılan: düğüm konumlarından)
 Length in mm	mm cinsinden uzunluk
@@ -1639,6 +1642,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Öğenin türü, örn. part, symbol veya title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Etiketleme şeması {} işaretlemenin dışa aktarımı için seçili: bu değişiklikten sonra projenin hiçbir standardında bulunmaz
 The length must not be negative	Uzunluk negatif olamaz
+The lengths for one, two and three holding tabs must not fall	Bir, iki ve üç tutma köprüsü için uzunluklar azalmamalıdır
 The library items of the project with their IDs and content hashes	Projenin kütüphane öğeleri, kimlikleri ve içerik özetleriyle
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
 The linked file, relative to the project folder or absolute	İlişkilendirilmiş dosya, proje klasörüne göre göreli veya mutlak
@@ -1861,6 +1865,7 @@ Which line the position is on: top (first), middle or bottom (last)	Konumun hang
 Who accepted it	Kabul eden kişi
 Whole words only	Yalnızca tam sözcükler
 Width in mm	mm cinsinden genişlik
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Frezelenen bir kesimin parçasını sacda tutan köprülerin genişliği, mm; 0: yok
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Harflerin olağan genişliklerine göre genişliği, 0,1 … 10 (0,8: dar yazı; varsayılan 1)
 Width of the path in mm (default 50)	mm cinsinden yolun genişliği (varsayılan 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Yolun mm cinsinden genişliği, 500 ila 2000 (varsayılan 1000)

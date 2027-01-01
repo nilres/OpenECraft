@@ -117,19 +117,34 @@ async function adminUsers() {
     html += "<tr><td><strong>" + esc(u.name) + "</strong>" + (u.name.toLowerCase() === me ? ' <span class="muted">(' + esc(t("you")) + ")</span>" : "") +
       (profile ? '<div class="muted">' + esc(profile) + "</div>" : "") + "</td><td>" + esc(userRole(u) || "–") +
       '</td><td class="hide-narrow">' + esc((u.projects || []).join(", ") || (u.role ? t("All projects") : "")) + "</td><td>" + esc((u.groups || []).join(", ")) + '</td><td class="hide-narrow">' + esc(u.provider || t("Local")) +
-      '</td><td class="actions"><button class="small" data-edit="' + i + '">' + esc(t("Edit")) + '</button><button class="small danger" data-del="' + i + '">' + esc(t("Delete")) + "</button></td></tr>";
+      '</td><td class="actions"><button class="small" data-projects="' + i + '">' + esc(t("Projects…")) + '</button><button class="small" data-edit="' + i + '">' + esc(t("Edit")) + '</button><button class="small danger" data-del="' + i + '">' + esc(t("Delete")) + "</button></td></tr>";
   });
   if (!users.length) html += '<tr><td colspan="6" class="muted">' + esc(t("No users")) + "</td></tr>";
   adminBody(html + '</tbody></table></div><p id="users-msg"></p>');
   document.getElementById("new-user").onclick = () => userForm(null, users);
   document.getElementById("import-users").onclick = importForm;
   document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => userForm(users[+b.dataset.edit], users));
+  document.querySelectorAll("[data-projects]").forEach(b => b.onclick = () => userProjects(users[+b.dataset.projects].name));
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
     const u = users[+b.dataset.del];
     if (!confirm(tp("Delete user {}? Their open projects are closed.", u.name))) return;
     try { await api("/users/" + encodeURIComponent(u.name), { method: "DELETE" }); await adminUsers(); refreshSession(); }
     catch (e) { message("users-msg", e.status === 409 ? t("The last administrator cannot lose the right to manage users") : e.message); }
   });
+}
+
+/// The projects a user may see, with their rights.
+async function userProjects(name) {
+  let list;
+  try { list = await api("/users/" + encodeURIComponent(name) + "/projects"); }
+  catch (e) { message("users-msg", e.message); return; }
+  const box = document.getElementById("user-form");
+  if (!box) return;
+  const row = p => '<tr><td><a href="#' + esc(new URLSearchParams({ project: p.name }).toString()) + '">' + esc(p.name) + '</a></td><td><div class="rights">' + rightsBadges(p.rights) + "</div></td></tr>";
+  box.innerHTML = '<div class="box section"><h3>' + tf("Projects {} may see", name) + '</h3><div class="table-wrap"><table class="plain"><thead><tr><th>' + esc(t("Project")) + "</th><th>" + esc(t("Rights")) + "</th></tr></thead><tbody>" +
+    (list.map(row).join("") || '<tr><td colspan="2" class="muted">' + esc(t("No projects")) + "</td></tr>") + '</tbody></table></div><div class="buttons"><button id="up-close">' + esc(t("Close")) + "</button></div></div>";
+  document.getElementById("up-close").onclick = () => { box.innerHTML = ""; };
+  box.scrollIntoView({ block: "nearest" });
 }
 
 const IMPORT_OUTCOMES = { new: "New", changed: "Changed", unchanged: "Unchanged", refused: "Refused" };

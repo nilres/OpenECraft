@@ -62,7 +62,7 @@ Estos servicios tienen sus propias políticas de privacidad. Algunos tratan dato
 
 Un servidor almacena lo que sus usuarios guardan en él, para que un equipo pueda trabajar en común:
 
-- **Cuentas:** nombre de usuario, rol, grupos, el perfil que introdujo un administrador (nombre completo, código, teléfono,
+- **Cuentas:** nombre de usuario, rol, grupos, el perfil que introdujo un administrador o el usuario (nombre completo, código, teléfono,
   correo electrónico) y, en las cuentas locales, la contraseña como hash Argon2. Con un
   directorio de empresa o Cloudflare Access, el nombre (que puede ser una dirección de correo electrónico) y los
   grupos proceden de allí. Una sesión iniciada termina a los 30 días.

@@ -313,6 +313,8 @@ Modulators	Modulatoren	Modulateurs	Moduladores
 Motor overload switch	Motorschutzschalter	Disjoncteur-protecteur moteur	Interruptor guardamotor
 Mounting chassis	Montage-Chassis	Châssis de montage	Chasis de montaje
 Mounting panels	Montageplatten	Plaques de montage	Placas de montaje
+My contact data	Meine Kontaktdaten	Mes coordonnées	Mis datos de contacto
+My contact data…	Meine Kontaktdaten…	Mes coordonnées…	Mis datos de contacto…
 Name attribute	Namensattribut	Attribut du nom	Atributo del nombre
 New accounts need the approval of an administrator	Neue Konten brauchen die Freigabe eines Administrators	Les nouveaux comptes doivent être approuvés par un administrateur	Las cuentas nuevas necesitan la aprobación de un administrador
 New catalog	Neuer Katalog	Nouveau catalogue	Nuevo catálogo
@@ -334,6 +336,7 @@ No grants: the roles of the users apply	Keine Zuweisungen: es gelten die Rollen 
 No grants: users have the rights of their role	Keine Zuweisungen: Benutzer haben die Rechte ihrer Rolle	Aucune attribution : les utilisateurs ont les droits de leur rôle	Sin asignaciones: los usuarios tienen los derechos de su rol
 No groups	Keine Gruppen	Aucun groupe	Sin grupos
 No open sessions	Keine offenen Sitzungen	Aucune session ouverte	No hay sesiones abiertas
+No projects	Keine Projekte	Aucun projet	Ningún proyecto
 No settings file for the level {}	Keine Einstellungsdatei für die Ebene {}	Aucun fichier de réglages pour le niveau {}	Ningún archivo de ajustes para el nivel {}
 No submissions	Keine Vorschläge	Aucune proposition	No hay propuestas
 No symbol libraries yet	Noch keine Symbolbibliotheken	Aucune bibliothèque de symboles pour l'instant	Todavía no hay bibliotecas de símbolos
@@ -433,6 +436,8 @@ Project {} not found	Projekt {} nicht gefunden	Projet {} introuvable	Proyecto {}
 Projects	Projekte	Projets	Proyectos
 Projects in use	Projekte in Bearbeitung	Projets utilisés	Proyectos en uso
 Projects not opened	Nicht geöffnete Projekte	Projets non ouverts	Proyectos no abiertos
+Projects {} may see	Projekte, die {} sehen darf	Projets que {} peut voir	Proyectos que {} puede ver
+Projects…	Projekte…	Projets…	Proyectos…
 Protection devices	Schutzeinrichtungen	Dispositifs de protection	Dispositivos de protección
 Proximity switches	Näherungsschalter	Détecteur de proximité	Interruptor de proximidad
 Pump brackets	Pumpenträger	Supports pour pompes	Porta bombas
@@ -509,6 +514,7 @@ Set by the start options of the server (--registration or OPENECRAFT_REGISTRATIO
 Short name without blanks; qualifies the groups (id:group)	Kurzname ohne Leerzeichen; kennzeichnet die Gruppen (id:gruppe)	Nom court sans espaces ; qualifie les groupes (id:groupe)	Nombre corto sin espacios; califica los grupos (id:grupo)
 Show parts	Artikel anzeigen	Afficher les articles	Mostrar artículos
 Show the dashboard with graphs of the parts	Dashboard mit Grafiken der Artikel anzeigen	Afficher le tableau de bord avec les graphiques des articles	Mostrar el panel con gráficos de los artículos
+Shown to the signed-in users who work on the same project. An administrator changes your name and code.	Sichtbar für die angemeldeten Benutzer, die am selben Projekt arbeiten. Ihren Namen und Ihr Kurzzeichen ändert ein Administrator.	Visible pour les utilisateurs connectés qui travaillent sur le même projet. Un administrateur modifie votre nom et votre code.	Visible para los usuarios con sesión iniciada que trabajan en el mismo proyecto. Un administrador cambia su nombre y su código.
 Shut-off accumulators	Absperrspeicher	Accumulateurs d'arrêt	Acumuladores de cierre
 Shut-off control valve	Absperrarmatur	Armature d'arrêt	Dispositivo de cierre
 Shut-off flap	Absperrklappe	Clapet d'arrêt	Mariposa de cierre
@@ -610,7 +616,7 @@ The manufacturer's download pages, online catalog and EPLAN data of the catalog'
 The part number is not allowed	Die Artikelnummer ist nicht erlaubt	Le numéro d'article n'est pas autorisé	El número de artículo no está permitido
 The password needs at least {} characters	Das Passwort braucht mindestens {} Zeichen	Le mot de passe doit comporter au moins {} caractères	La contraseña necesita al menos {} caracteres
 The passwords do not match	Die Passwörter stimmen nicht überein	Les mots de passe ne correspondent pas	Las contraseñas no coinciden
-The profile of an account (full name, code, phone, email), as an administrator entered it, is shown to the signed-in users who work on the same project.	Das Profil eines Kontos (vollständiger Name, Kurzzeichen, Telefon, E-Mail), wie es ein Administrator eingetragen hat, sehen die angemeldeten Benutzer, die am selben Projekt arbeiten.	Le profil d'un compte (nom complet, code, téléphone, e-mail), tel qu'un administrateur l'a saisi, est montré aux utilisateurs connectés qui travaillent sur le même projet.	El perfil de una cuenta (nombre completo, código, teléfono, correo electrónico), tal como lo introdujo un administrador, se muestra a los usuarios con sesión iniciada que trabajan en el mismo proyecto.
+The profile of an account (full name, code, phone, email), as an administrator or the user entered it, is shown to the signed-in users who work on the same project.	Das Profil eines Kontos (vollständiger Name, Kurzzeichen, Telefon, E-Mail), wie es ein Administrator oder der Benutzer eingetragen hat, sehen die angemeldeten Benutzer, die am selben Projekt arbeiten.	Le profil d'un compte (nom complet, code, téléphone, e-mail), tel qu'un administrateur ou l'utilisateur l'a saisi, est montré aux utilisateurs connectés qui travaillent sur le même projet.	El perfil de una cuenta (nombre completo, código, teléfono, correo electrónico), tal como lo introdujo un administrador o el usuario, se muestra a los usuarios con sesión iniciada que trabajan en el mismo proyecto.
 The project changed while loading. Its changes will be loaded again.	Das Projekt wurde während des Ladens geändert. Die Änderungen werden erneut geladen.	Le projet a changé pendant le chargement. Ses modifications seront rechargées.	El proyecto cambió durante la carga. Se volverán a cargar sus cambios.
 The project has no devices	Das Projekt hat keine Betriebsmittel	Le projet n'a aucun appareil	El proyecto no tiene dispositivos
 The project has no pages	Das Projekt hat keine Seiten	Le projet n'a aucune page	El proyecto no tiene páginas
