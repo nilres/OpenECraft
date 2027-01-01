@@ -47,6 +47,14 @@ de protección no toma ningún color por defecto. Un proyecto anterior sigue mos
 los potenciales* en el panel Potenciales, que indica antes cuántas conexiones reciben otros valores; el comando `set_wire_defaults` admite
 `through_potentials`, y `dry_run` solo cuenta.
 
+**Orden de cableado**: en las propiedades de un hilo o de un punto de definición de conexión en una red de tres o más puntos de conexión, *Orden de cableado*
+los lista en el orden en que se cablean. Las flechas mueven uno, *Uno tras otro* cablea cada uno con el siguiente, *Todos desde el primero* cablea cada
+otro con el primero. El orden se guarda en un punto de definición de conexión de la red y cuenta en la lista de
+conexiones, las listas de cableado y la disposición del armario; *Como está dibujada* lo quita. Los destinos dibujados prevalecen: una red con una pieza en T
+o en una página que usa sus destinos de hilo dibujados se cablea como está dibujada. Los puntos de conexión que
+llegan más tarde siguen al final. Se queda con sus aparatos cuando se renombran, mueven o copian; la comprobación de los puntos de definición
+contradictorios notifica el que nombra un punto de conexión que ya no está en la red. Comando: `set_wiring_order`.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

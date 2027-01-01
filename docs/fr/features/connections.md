@@ -47,6 +47,14 @@ de protection ne prend pas de couleur par défaut. Un projet plus ancien montre 
 potentiels* soit activé dans le volet Potentiels, qui indique d'abord combien de liaisons reçoivent d'autres valeurs ; la commande
 `set_wire_defaults` prend `through_potentials`, et `dry_run` ne fait que compter.
 
+**Ordre de câblage** : dans les propriétés d'un fil ou d'un point de définition de liaison sur un réseau de trois points de raccordement ou plus, *Ordre de
+câblage* les liste dans l'ordre où ils sont câblés. Les flèches en déplacent un, *L'un après l'autre* câble chacun au suivant, *Tous depuis le premier*
+câble chaque autre au premier. L'ordre est gardé à un point de définition de liaison sur le réseau et compte dans la liste des
+liaisons, les listes de câblage et l'implantation d'armoire ; *Tel que dessiné* l'enlève. Les cibles dessinées l'emportent : un réseau avec une pièce en T
+ou sur une page qui utilise ses cibles de fil dessinées est câblé comme il est dessiné. Les points de raccordement qui
+arrivent plus tard suivent à la fin. Il reste avec ses appareils quand ils sont renommés, déplacés ou copiés ; la vérification des points de définition
+contradictoires signale celui qui nomme un point de raccordement qui n'est plus sur le réseau. Commande : `set_wiring_order`.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
