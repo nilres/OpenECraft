@@ -109,6 +109,11 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
+the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
+`Terminal type` of the part, else it is a feed-through terminal. The strip check also names a terminal whose connection points are connected inside
+it but have different potential types (attribute `potential_type` of the points).
+
 **PLC address behind a terminal or pin**: the terminal diagram and the plug diagram have the column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. The table form shows it when the report form names it; report definitions over terminals and plug pins have it as `plc_address`. Supply potentials name no address.
 
 **Reports of a strip** (strip window, *Reports*; `set_strip left_out_of=…`): a strip can be left out of the terminal diagram, the terminal connection diagram, the terminal strip overview or the terminal line-up, each by itself. It stays a strip everywhere else: on the rail, in the bill of materials, in the netlist and in the checks. Report blocks lose the pages of a strip left out with their next generation. Report definitions of your own over terminals, terminal strips and strip elements show every strip; the name `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) tells whether the built-in report shows it, also as a filter.
