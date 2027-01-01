@@ -15,6 +15,7 @@
 (set, type to replace)	(setată, tastați pentru a înlocui)
 (standard columns)	(coloane standard)
 (top level)	(nivelul superior)
+(unchanged)	(neschimbat)
 (whole project)	(tot proiectul)
 (your grid size)	(dimensiunea grilei dumneavoastră)
 * (all)	* (toate)
@@ -1533,7 +1534,6 @@ KiCad netlist	Listă de conexiuni KiCad
 LM Studio (on this computer)	LM Studio (pe acest computer)
 Label (grey)	Etichetă (gri)
 Label field	Câmp de etichetă
-Labeling scheme	Schemă de marcare
 Ladder rungs	Trepte de scară
 Landscape	Vedere
 Large dot	Punct mare
@@ -2617,7 +2617,6 @@ Review	Comentarii
 Review ({})	Comentarii ({})
 Revision marks	Marcaje de revizie
 Revision overview	Prezentare revizii
-Revision style	Stil de revizie
 Revision {} approved by {}	Revizia {} a fost avizată de {}
 Revision {} created	Revizia {} a fost creată
 Revision {} rejected by {}	Revizia {} a fost respinsă de {}
@@ -3361,6 +3360,7 @@ The project of the last session is now kept in the browser's file system.	Proiec
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
 The project server has confirmed no save of this session yet	Serverul de proiecte nu a confirmat încă nicio salvare a acestei sesiuni
 The project server {} could not open {}.	Serverul de proiecte {} nu a putut deschide {}.
+The project uses the schemes of {}	Proiectul folosește schemele din {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proiectul ar fi salvat ca {}. Acolo există deja un proiect, care ar fi înlocuit.
 The project's list; a change here gives the kind a list of its own.	Lista proiectului; o modificare aici dă tipului o listă proprie.
 The project's own page templates as a file	Șabloanele de pagină proprii ale proiectului ca fișier
@@ -3568,6 +3568,7 @@ Use as my default	Folosește ca implicit al meu
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
+Use schemes	Folosește schemele
 Use the project's list	Folosește lista proiectului
 Use the title bar of the system	Folosește bara de titlu a sistemului
 Used by {} pages	Utilizat de {} pagini
@@ -3894,6 +3895,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagină fixă dintr-un alt proiect)
 {} (in development)	{} (în dezvoltare)
 {} (locked by {})	{} (blocat de {})
+{} (missing)	{} (lipsește)
 {} (no such device)	{} (aparat inexistent)
 {} (not placed in the layout)	{} (neplasat în amplasare)
 {} (own list)	{} (listă proprie)

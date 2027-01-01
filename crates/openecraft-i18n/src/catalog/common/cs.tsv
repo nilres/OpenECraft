@@ -379,6 +379,7 @@ Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
 Label	Popisek
+Labeling scheme	Schéma popisování
 Language	Jazyk
 Languages	Jazyky
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
@@ -793,6 +794,7 @@ Restore	Obnovit
 Result	Výsledek
 Reviewer	Kontrolor
 Revision	Revize
+Revision style	Styl revize
 Revision {}	Revize {}
 Rework	Přepracování
 Right	Vpravo
@@ -1064,6 +1066,7 @@ Wired	Zapojeno
 Wires	Vodiče
 Wiring	Zapojování
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Provádí se tam práce, která je ve tmě nebezpečná: oblast v nouzovém provozu udrží desetinu své osvětlenosti, nejméně 15 lx
+Workflow bundles	Sady schémat
 Working plane	Pracovní rovina
 X position in mm (not for a whole page)	Poloha X v mm (ne pro celou stránku)
 Y position in mm, downwards (not for a whole page)	Poloha Y v mm, směrem dolů (ne pro celou stránku)

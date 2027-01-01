@@ -15,6 +15,7 @@
 (set, type to replace)	(ustawiony, wpisz, aby zastąpić)
 (standard columns)	(kolumny standardowe)
 (top level)	(najwyższy poziom)
+(unchanged)	(bez zmian)
 (whole project)	(cały projekt)
 (your grid size)	(Twój rozmiar siatki)
 * (all)	* (wszystkie)
@@ -1534,7 +1535,6 @@ KiCad netlist	Lista połączeń KiCad
 LM Studio (on this computer)	LM Studio (na tym komputerze)
 Label (grey)	Etykieta (szara)
 Label field	Pole etykiety
-Labeling scheme	Schemat oznaczania
 Ladder rungs	Szczeble drabinki
 Landscape	Poziomo
 Large dot	Duża kropka
@@ -2618,7 +2618,6 @@ Review	Komentarze
 Review ({})	Komentarze ({})
 Revision marks	Znaczniki rewizji
 Revision overview	Przegląd rewizji
-Revision style	Styl rewizji
 Revision {} approved by {}	Rewizja {} zatwierdzona przez {}
 Revision {} created	Utworzono rewizję {}
 Revision {} rejected by {}	Rewizja {} odrzucona przez {}
@@ -3363,6 +3362,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Serwer projektów nie odpowiada: zmiany nie są na nim zapisywane, dopóki połączenie nie wróci
 The project server has confirmed no save of this session yet	Serwer projektów nie potwierdził jeszcze żadnego zapisu w tej sesji
 The project server {} could not open {}.	Serwer projektów {} nie mógł otworzyć {}.
+The project uses the schemes of {}	Projekt używa schematów z {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projekt zostałby zapisany jako {}. Jest tam już projekt, który zostałby zastąpiony.
 The project's list; a change here gives the kind a list of its own.	Lista projektu; zmiana tutaj daje rodzajowi własną listę.
 The project's own page templates as a file	Własne szablony stron projektu jako plik
@@ -3571,6 +3571,7 @@ Use as my default	Użyj jako mojego domyślnego
 Use as project default	Użyj jako domyślnej projektu
 Use for all pages	Użyj dla wszystkich stron
 Use key	Użyj klucza
+Use schemes	Użyj schematów
 Use the project's list	Użyj listy projektu
 Use the title bar of the system	Używaj paska tytułu systemu
 Used by {} pages	Używana przez strony: {}
@@ -3897,6 +3898,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (stała strona z innego projektu)
 {} (in development)	{} (w przygotowaniu)
 {} (locked by {})	{} (zablokowane przez {})
+{} (missing)	{} (brak)
 {} (no page)	{} (brak strony)
 {} (no such device)	{} (brak takiego urządzenia)
 {} (not placed in the layout)	{} (nie umieszczono w zabudowie)

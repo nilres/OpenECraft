@@ -15,6 +15,7 @@
 (set, type to replace)	(설정됨, 입력하여 바꾸기)
 (standard columns)	(표준 열)
 (top level)	(최상위)
+(unchanged)	(변경 없음)
 (whole project)	(전체 프로젝트)
 (your grid size)	(사용자 그리드 크기)
 * (all)	*(모두)
@@ -1489,7 +1490,6 @@ Keywords: {}	키워드: {}
 LM Studio (on this computer)	LM Studio(이 컴퓨터)
 Label (grey)	레이블(회색)
 Label field	레이블 필드
-Labeling scheme	라벨링 스키마
 Ladder rungs	래더 가로줄
 Landscape	가로
 Large dot	큰 점
@@ -2532,7 +2532,6 @@ Review	검토
 Review ({})	검토({})
 Revision marks	개정 표시
 Revision overview	개정 개요
-Revision style	리비전 스타일
 Revision {} approved by {}	개정 {0}이(가) {1}에 의해 승인됨
 Revision {} created	개정 {} 만들어짐
 Revision {} rejected by {}	개정 {0}이(가) {1}에 의해 거부됨
@@ -3251,6 +3250,7 @@ The project keeps its revision of this item: unpin it to take the source's	프�
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
 The project server has confirmed no save of this session yet	프로젝트 서버가 이 세션의 저장을 아직 확인하지 않았습니다
 The project server {} could not open {}.	프로젝트 서버 {}에서 {}을(를) 열 수 없습니다.
+The project uses the schemes of {}	프로젝트가 {}의 스키마를 사용합니다
 The project would be saved as {}. There is a project already, which would be replaced.	프로젝트가 {}(으)로 저장됩니다. 그곳에 이미 프로젝트가 있으며, 해당 프로젝트는 바뀝니다.
 The project's list; a change here gives the kind a list of its own.	프로젝트 목록입니다. 여기서 변경하면 이 종류에 자체 목록이 생깁니다.
 The project's own page templates as a file	프로젝트 고유 페이지 템플릿(파일)
@@ -3455,6 +3455,7 @@ Use as my default	내 기본값으로 사용
 Use as project default	프로젝트 기본값으로 사용
 Use for all pages	모든 페이지에 사용
 Use key	키 사용
+Use schemes	스키마 사용
 Use the project's list	프로젝트 목록 사용
 Use the title bar of the system	시스템 제목 표시줄 사용
 Used by {} pages	페이지 {}개에서 사용
@@ -3771,6 +3772,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (다른 프로젝트의 고정 페이지)
 {} (in development)	{} (개발 중)
 {} (locked by {})	{}(잠금: {})
+{} (missing)	{} (없음)
 {} (no such device)	{} (장치가 없음)
 {} (not placed in the layout)	{} (레이아웃에 배치되지 않음)
 {} (own list)	{} (자체 목록)
