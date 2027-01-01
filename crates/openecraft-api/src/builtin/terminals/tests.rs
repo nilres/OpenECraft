@@ -600,8 +600,8 @@ fn an_area_has_a_part_of_its_own() {
     use crate::builtin::step_testing::step;
     let mut s = demo_session();
     let bill = |s: &mut Session| {
-        let list = run(s, "list_bill_of_materials", json!({})).unwrap();
-        list.to_string().matches("GEN.TB-DISC-4").count()
+        let parts = strips::device_parts(s.project().unwrap(), "-X1", true, &|_| false);
+        parts.iter().filter(|(number, _)| number == "GEN.TB-DISC-4").map(|(_, count)| *count as usize).sum::<usize>()
     };
     let none = bill(&mut s);
     let ids: Vec<u64> = strips::terminals(s.project().unwrap(), "-X1").iter().map(|t| t.id).collect();
