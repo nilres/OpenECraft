@@ -9,6 +9,7 @@ use crate::model::*;
 use crate::netlist::{self, Connection, WireCores};
 use crate::shield_point;
 use openecraft_i18n::tr_fmt;
+use std::collections::BTreeMap;
 
 /// The cores of its cable the line `def` of page row `page` crosses, in order from its start. `cores`: the cores the
 /// wires show ([`netlist::wire_cores`]).
@@ -115,10 +116,14 @@ pub fn problems(prj: &Project, connections: &[Connection]) -> Vec<Issue> {
         return v;
     }
     let cores = netlist::wire_cores(connections);
+    let mut cables: BTreeMap<&str, &Cable> = BTreeMap::new();
+    for c in &prj.cables {
+        cables.entry(&c.tag).or_insert(c);
+    }
     for (pi, pg) in prj.pages.iter().enumerate() {
         for d in pg.cable_defs.iter().filter(named) {
             // A line of an unknown cable is reported by the check of the definition lines.
-            let Some(cable) = prj.cable(&d.cable) else { continue };
+            let Some(&cable) = cables.get(d.cable.as_str()) else { continue };
             let target = Some((pi, d.id));
             let Some(s) = row(cable, &d.shield_name) else {
                 v.push(crate::issue!(Severity::Warning, target, "The shield {} drawn on page {} is not a shield of cable {}", d.shield_name, pg.name, d.cable));
