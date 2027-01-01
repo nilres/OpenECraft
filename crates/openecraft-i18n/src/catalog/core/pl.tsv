@@ -124,6 +124,7 @@ Align top	Wyrównaj do góry
 All aspects (with product)	Wszystkie aspekty (z produktem)
 All devices of page {} are in the schematic already	Wszystkie urządzenia strony {} są już na schemacie elektrycznym
 All symbols of the library instead of those the project uses	Wszystkie symbole biblioteki zamiast tych, których używa projekt
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Także gdy połączone pliki nie są zebrane w projekcie: są pomijane (domyślnie: eksport jest odrzucany)
 American wire gauge	Amerykańska miara przewodów (AWG)
 Ammeter	Amperomierz
 Ammeter, reactive current	Amperomierz, prąd bierny
@@ -1148,6 +1149,7 @@ Limit switch NO (NFPA)	Wyłącznik krańcowy NO (NFPA)
 Line reactor	Dławik sieciowy
 Linear motor 3-phase	Silnik liniowy 3-fazowy
 Lines of the type {} are drawn dashed.	Linie typu {} są rysowane jako kreskowe.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Połączone pliki, które nie są zebrane w projekcie: {}. Najpierw je zbierz lub eksportuj bez nich (skip_missing)
 List of values	Lista wartości
 Lists of devices outside the pages bound to the device of their tag	Listy urządzeń poza stronami powiązane z urządzeniem ich oznaczenia
 Literal braces	Nawiasy klamrowe (dosłownie)
@@ -1559,6 +1561,7 @@ PCT loop {}: devices not in the schematic yet: {}	Pętla AKPiA {}: urządzenia j
 PCT loops	Pętle AKPiA
 PDF document	Dokument PDF
 PDF document (bookmarks, linked cross references)	Dokument PDF (zakładki, połączone odsyłacze)
+PDF document with its linked documents (ZIP)	Dokument PDF z połączonymi dokumentami (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Dokumenty i metadane PDM (JSON)
 PE	PE
@@ -2381,6 +2384,7 @@ The drawing refers to the block {}, which it does not define	Rysunek odwołuje s
 The embedded copy of the reference drawing is damaged	Osadzona kopia rysunku referencyjnego jest uszkodzona
 The embedded document {} is damaged	Osadzony dokument {} jest uszkodzony
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Wyjątek dla Ø{} wymaga wiertła, na wykrawarce okrągłego stempla: T{} nim nie jest
+The export lacks the linked file {}: it is not collected in the project	W eksporcie brakuje połączonego pliku {}: nie jest zebrany w projekcie
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profil eksportu {} pochodzi z normy {}: aby zmienić profil projektu, usuń go z normy lub usuń normę z listy
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Oczy obserwatora są co najmniej 300 mm nad podłogą i pod sufitem na {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Plik nie zawiera symboli: wyeksportuj w EPLAN samą bibliotekę symboli
@@ -2482,6 +2486,7 @@ The project does not open: {}	Projekt się nie otwiera: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
+The project has no linked files collected in it	W projekcie nie ma zebranych połączonych plików
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project has no report blocks	Projekt nie ma bloków raportów
 The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną

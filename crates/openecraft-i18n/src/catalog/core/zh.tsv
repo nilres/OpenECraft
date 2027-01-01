@@ -113,6 +113,7 @@ Align right	右对齐
 Align top	顶端对齐
 All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	即使链接的文件未收集到项目中：将其省略（默认：拒绝导出）
 American wire gauge	美国线规 (AWG)
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
@@ -1069,6 +1070,7 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	未收集到项目中的链接文件：{}。请先收集它们，或在不包含它们的情况下导出 (skip_missing)
 List of values	值列表
 Lists of devices outside the pages bound to the device of their tag	页面之外的设备列表已关联到其标识符对应的设备
 Literal braces	大括号（原义）
@@ -1458,6 +1460,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 回路 {}：设备尚未�
 PCT loops	PCT 回路
 PDF document	PDF 文档
 PDF document (bookmarks, linked cross references)	PDF 文档（书签、链接的交叉引用）
+PDF document with its linked documents (ZIP)	PDF 文档及其链接的文档 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 文档和元数据 (JSON)
 PE	PE
@@ -2247,6 +2250,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded copy of the reference drawing is damaged	参考图纸的嵌入副本已损坏
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} 的例外需要钻头（冲床上为圆形冲头）：T{} 不是
+The export lacks the linked file {}: it is not collected in the project	导出中缺少链接的文件 {}：它未收集到项目中
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
 The file holds no symbols: export the symbol library itself in EPLAN	文件中没有符号：请在 EPLAN 中导出符号库本身
@@ -2339,6 +2343,7 @@ The project cannot send its library items to its own folder	项目不能将其�
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
+The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no panel layout	项目没有安装板布局
 The project has no report blocks	项目中没有报表块
 The project has several enclosures: name one	项目有多个机柜：请指定一个

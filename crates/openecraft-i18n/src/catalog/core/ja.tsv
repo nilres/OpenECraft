@@ -114,6 +114,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	リンクされたファイルがプロジェクトに取り込まれていない場合も、それらを除いて出力します（既定: エクスポートしません）
 American wire gauge	米国ワイヤゲージ (AWG)
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
@@ -1086,6 +1087,7 @@ Limit switch NO (NFPA)	リミットスイッチ a接点 (NFPA)
 Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
 Lines of the type {} are drawn dashed.	種類 {} の線は破線で描かれます。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	プロジェクトに取り込まれていないリンク先ファイル: {}。先に取り込むか、それらを除いてエクスポートしてください (skip_missing)
 List of values	値のリスト
 Lists of devices outside the pages bound to the device of their tag	ページ外のデバイス一覧をタグのデバイスに結び付けました
 Literal braces	波かっこ (リテラル)
@@ -1480,6 +1482,7 @@ PCT loop {}: devices not in the schematic yet: {}	計装ループ {}: まだ回�
 PCT loops	計装ループ
 PDF document	PDF ドキュメント
 PDF document (bookmarks, linked cross references)	PDF ドキュメント (ブックマーク、リンク付き相互参照)
+PDF document with its linked documents (ZIP)	PDF 文書とリンクされた文書 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM ドキュメントとメタデータ (JSON)
 PE	PE
@@ -2273,6 +2276,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded copy of the reference drawing is damaged	参照図面の埋め込みコピーが破損しています
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} の例外にはドリル (パンチングマシンでは丸パンチ) が必要です。T{} は該当しません
+The export lacks the linked file {}: it is not collected in the project	エクスポートにリンク先ファイル {} がありません。プロジェクトに取り込まれていません
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	エクスポートプロファイル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	観測者の目は床から300 mm以上、天井より下の {} mm にあります
 The file holds no symbols: export the symbol library itself in EPLAN	ファイルにシンボルがありません。EPLAN でシンボルライブラリ自体をエクスポートしてください
@@ -2365,6 +2369,7 @@ The project cannot send its library items to its own folder	プロジェクト�
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
+The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください

@@ -78,6 +78,12 @@ perfiles en *Perfiles de exportación del proyecto* y la línea de comandos ejec
 `export --profile Customer --path plan.pdf`. Un perfil solo nombra una página si se indica otra distinta de la abierta;
 una página vacía significa todas las páginas. Una contraseña nunca se guarda.
 
+Los archivos que nombran los enlaces del proyecto acompañan a la exportación *Documento PDF con sus documentos enlazados (ZIP)*
+(`pdf_documents`): el PDF y junto a él una carpeta `documents` con los archivos recopilados en el proyecto
+(`collect_referenced_files`), a los que llevan los enlaces de los textos; los archivos del disco no se leen. Si hay archivos
+enlazados sin recopilar, la exportación los nombra y no crea ningún archivo; con `skip_missing` los omite y dice cuáles. Una
+contraseña protege el PDF, no los documentos que están junto a él.
+
 **Un dibujo en la página abierta** (*Insertar › Gráficos › DXF / DWG…*): un archivo DXF o DWG
 se coloca como una imagen, con el siguiente clic. Un diálogo muestra primero su tamaño y toma
 la escala, la anchura o la altura; nunca se reduce sin pedirlo, un botón ajusta uno grande al

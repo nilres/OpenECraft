@@ -124,6 +124,7 @@ Align top	Aliniere sus
 All aspects (with product)	Toate aspectele (cu produs)
 All devices of page {} are in the schematic already	Toate dispozitivele paginii {} sunt deja în schemă
 All symbols of the library instead of those the project uses	Toate simbolurile bibliotecii în locul celor folosite de proiect
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Și când fișierele legate nu sunt colectate în proiect: sunt omise (implicit: exportul este refuzat)
 American wire gauge	Calibrul american al firelor (AWG)
 Ammeter	Ampermetru
 Ammeter, reactive current	Ampermetru, curent reactiv
@@ -1138,6 +1139,7 @@ Limit switch NO (NFPA)	Limitator de cursă ND (NFPA)
 Line reactor	Bobină de rețea
 Linear motor 3-phase	Motor liniar trifazat
 Lines of the type {} are drawn dashed.	Liniile de tipul {} sunt desenate întrerupt.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Fișiere legate care nu sunt colectate în proiect: {}. Colectați-le mai întâi sau exportați fără ele (skip_missing)
 List of values	Listă de valori
 Lists of devices outside the pages bound to the device of their tag	Liste de dispozitive din afara paginilor legate de dispozitivul identificatorului lor
 Literal braces	Acolade literale
@@ -1547,6 +1549,7 @@ PCT loop {}: devices not in the schematic yet: {}	Bucla AMC {}: dispozitive care
 PCT loops	Bucle AMC
 PDF document	Document PDF
 PDF document (bookmarks, linked cross references)	Document PDF (marcaje, referințe încrucișate legate)
+PDF document with its linked documents (ZIP)	Document PDF cu documentele sale legate (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Documente și metadate PDM (JSON)
 PE	PE
@@ -2363,6 +2366,7 @@ The drawing refers to the block {}, which it does not define	Desenul face referi
 The embedded copy of the reference drawing is damaged	Copia încorporată a desenului de referință este deteriorată
 The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Excepția pentru Ø{} are nevoie de un burghiu, pe o mașină de poansonat de un poanson rotund: T{} nu este
+The export lacks the linked file {}: it is not collected in the project	Din export lipsește fișierul legat {}: nu este colectat în proiect
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profilul de export {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Ochii unui observator se află la cel puțin 300 mm deasupra podelei și sub tavan, la {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Fișierul nu conține simboluri: exportați în EPLAN chiar biblioteca de simboluri
@@ -2464,6 +2468,7 @@ The project does not open: {}	Proiectul nu se deschide: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
+The project has no linked files collected in it	Proiectul nu are fișiere legate colectate
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una

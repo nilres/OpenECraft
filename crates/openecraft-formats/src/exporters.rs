@@ -6,6 +6,8 @@ use openecraft_core::dxf::DxfStyle;
 use crate::page_files;
 use crate::page_image::{self, Format, Style, DEFAULT_WIDTH, QUALITIES, WIDTHS};
 use openecraft_core::exporters::{marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
+use openecraft_core::collected_files;
+use openecraft_core::model::Project;
 use openecraft_core::charset::{Changed, Charset};
 use openecraft_core::frame::Paper;
 use openecraft_core::ext::{Export, Exported, Exporter, Registry};
@@ -35,6 +37,7 @@ const MARGIN: Param = optional("margin", Kind::Num, tr_const!("Margin around the
 const ZOOM: Param = optional("zoom", Kind::Str, tr_const!("What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200"));
 const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)"), &crate::pdf::Bookmarks::NAMES);
 const BOOKMARK_TEXT: Param = optional("bookmark_text", Kind::Str, tr_const!("Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)"));
+const SKIP_MISSING: Param = optional("skip_missing", Kind::Bool, tr_const!("Also when linked files are not collected in the project: they are left out (default: the export is refused)"));
 const READ_ONLY: Param = optional("read_only", Kind::Bool, tr_const!("The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)"));
 const PASSWORD: Param = optional("password", Kind::Str, tr_const!("Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)"));
 const FAST_WEB_VIEW: Param = optional("fast_web_view", Kind::Bool, tr_const!("Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first"));
@@ -65,6 +68,16 @@ fn finished(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Ex
     write(&pdf()?, protection).map(Export::Binary)
 }
 
+/// The PDF document of the arguments `a`, with links to the collected files `documents` beside it.
+fn pdf_document(prj: &Project, an: &Analysis, a: &Args, documents: &[(String, String)]) -> Result<String, String> {
+    let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), documents };
+    let pages = selected_pages(prj, a)?;
+    if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
+        return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
+    }
+    marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
+}
+
 /// A wire machine list with the names and markings in the characters of the argument `charset`
 /// (an export profile), else as the project has them; and those that changed.
 fn wire_machine(accepts: fn() -> Charset, f: WireMachine) -> impl Fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
@@ -72,7 +85,7 @@ fn wire_machine(accepts: fn() -> Charset, f: WireMachine) -> impl Fn(&openecraft
         with_harnesses(prj)?;
         let charset = a.value(openecraft_core::interchange::CHARSET).map(|_| openecraft_core::interchange::charset_of(a, accepts()));
         let (text, changed) = f(prj, an, a.str("harness"), charset.as_ref())?;
-        Ok(Exported { content: Export::Text(text), changed })
+        Ok(Exported { content: Export::Text(text), changed, left_out: Vec::new() })
     }
 }
 
@@ -162,7 +175,8 @@ const PLACES: &[(&str, &str)] = &[
     ("svg_zip", "png_zip"),
     ("pdf", "html"),
     ("pdf_zip", "pdf"),
-    ("dxf", "pdf_zip"),
+    ("pdf_documents", "pdf_zip"),
+    ("dxf", "pdf_documents"),
     ("dxf_zip", "dxf"),
     ("dwg", "dxf_zip"),
     ("dwg_zip", "dwg"),
@@ -223,18 +237,24 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim() };
-        let pages = selected_pages(prj, a)?;
-        if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
-            return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
-        }
-        marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
-    }))
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
     .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, ..Default::default() };
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| finished(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
+    })
+    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
+        let documents = page_files::documents(prj);
+        let missing = collected_files::missing(prj);
+        if !missing.is_empty() && !a.flag("skip_missing") {
+            return Err(tr_fmt!("Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)", missing.join(", ")));
+        }
+        let pdf = finished(a, || pdf_document(prj, an, a, &documents))?.into_bytes();
+        let mut left_out: Vec<String> = missing.iter().map(|link| tr_fmt!("The export lacks the linked file {}: it is not collected in the project", link)).collect();
+        if documents.is_empty() && missing.is_empty() {
+            left_out.push(tr("The project has no linked files collected in it").into());
+        }
+        Ok(Exported { content: Export::Binary(page_files::with_documents(prj, &pdf, &documents)?), changed: Vec::new(), left_out })
     })
     .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, with_dxf_style(vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE]), text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));

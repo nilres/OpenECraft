@@ -124,6 +124,7 @@ Align top	Allinea in alto
 All aspects (with product)	Tutti gli aspetti (con prodotto)
 All devices of page {} are in the schematic already	Tutti i dispositivi della pagina {} sono già nello schema
 All symbols of the library instead of those the project uses	Tutti i simboli della libreria invece di quelli usati dal progetto
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Anche se dei file collegati non sono raccolti nel progetto: vengono tralasciati (predefinito: l'esportazione viene rifiutata)
 American wire gauge	Calibro americano dei fili (AWG)
 Ammeter	Amperometro
 Ammeter, reactive current	Amperometro, corrente reattiva
@@ -1140,6 +1141,7 @@ Limit switch NO (NFPA)	Finecorsa NA (NFPA)
 Line reactor	Reattanza di rete
 Linear motor 3-phase	Motore lineare trifase
 Lines of the type {} are drawn dashed.	Le linee del tipo {} vengono disegnate tratteggiate.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	File collegati che non sono raccolti nel progetto: {}. Raccoglierli prima o esportare senza di essi (skip_missing)
 List of values	Elenco di valori
 Lists of devices outside the pages bound to the device of their tag	Elenchi di dispositivi fuori dalle pagine collegati al dispositivo della loro sigla
 Literal braces	Parentesi graffe letterali
@@ -1550,6 +1552,7 @@ PCT loop {}: devices not in the schematic yet: {}	Loop PCT {}: dispositivi non a
 PCT loops	Loop PCT
 PDF document	Documento PDF
 PDF document (bookmarks, linked cross references)	Documento PDF (segnalibri, riferimenti incrociati collegati)
+PDF document with its linked documents (ZIP)	Documento PDF con i suoi documenti collegati (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Documenti e metadati PDM (JSON)
 PE	PE
@@ -2369,6 +2372,7 @@ The drawing refers to the block {}, which it does not define	Il disegno rimanda 
 The embedded copy of the reference drawing is damaged	La copia incorporata del disegno di riferimento è danneggiata
 The embedded document {} is damaged	Il documento incorporato {} è danneggiato
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	L'eccezione per Ø{} richiede una punta, su una punzonatrice un punzone tondo: T{} non lo è
+The export lacks the linked file {}: it is not collected in the project	Nell'esportazione manca il file collegato {}: non è raccolto nel progetto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il profilo di esportazione {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Gli occhi di un osservatore si trovano ad almeno 300 mm dal pavimento e sotto il soffitto a {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Il file non contiene simboli: esporta in EPLAN la libreria di simboli stessa
@@ -2470,6 +2474,7 @@ The project does not open: {}	Il progetto non si apre: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
+The project has no linked files collected in it	Il progetto non contiene file collegati raccolti
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project has no report blocks	Il progetto non ha blocchi di report
 The project has several enclosures: name one	Il progetto ha più armadi: indicarne uno

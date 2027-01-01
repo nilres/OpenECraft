@@ -114,6 +114,7 @@ Align right	오른쪽 맞춤
 Align top	위쪽 맞춤
 All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	연결된 파일이 프로젝트에 수집되지 않은 경우에도: 해당 파일은 제외됩니다 (기본값: 내보내기를 하지 않음)
 American wire gauge	미국 전선 규격(AWG)
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
@@ -1072,6 +1073,7 @@ Limit switch NO (NFPA)	리밋 스위치 a접점(NFPA)
 Line reactor	라인 리액터
 Linear motor 3-phase	3상 리니어 모터
 Lines of the type {} are drawn dashed.	{} 유형의 선은 파선으로 그려집니다.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	프로젝트에 수집되지 않은 연결된 파일: {}. 먼저 수집하거나 해당 파일 없이 내보내세요 (skip_missing)
 List of values	값 목록
 Lists of devices outside the pages bound to the device of their tag	페이지 밖의 장치 목록을 태그의 장치에 연결했습니다
 Literal braces	중괄호(리터럴)
@@ -1466,6 +1468,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 루프 {}: 아직 회로�
 PCT loops	PCT 루프
 PDF document	PDF 문서
 PDF document (bookmarks, linked cross references)	PDF 문서(책갈피, 링크된 상호 참조)
+PDF document with its linked documents (ZIP)	PDF 문서와 연결된 문서 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 문서 및 메타데이터(JSON)
 PE	PE
@@ -2254,6 +2257,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded copy of the reference drawing is damaged	참조 도면의 포함된 사본이 손상되었습니다
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{}의 예외에는 드릴(펀칭기에서는 원형 펀치)이 필요합니다. T{}은(는) 해당하지 않습니다
+The export lacks the linked file {}: it is not collected in the project	내보내기에 연결된 파일 {}이(가) 없습니다. 프로젝트에 수집되지 않았습니다
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	내보내기 프로필 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	관찰자의 눈은 바닥에서 300 mm 이상, 천장 아래 {} mm에 있어야 합니다
 The file holds no symbols: export the symbol library itself in EPLAN	파일에 심볼이 없습니다. EPLAN에서 심볼 라이브러리 자체를 내보내십시오
@@ -2346,6 +2350,7 @@ The project cannot send its library items to its own folder	프로젝트는 자�
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
+The project has no linked files collected in it	프로젝트에 수집된 연결된 파일이 없습니다
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The project has no report blocks	프로젝트에 보고서 블록이 없습니다
 The project has several enclosures: name one	프로젝트에 외함이 여러 개 있습니다: 하나를 지정하세요

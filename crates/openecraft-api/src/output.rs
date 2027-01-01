@@ -958,16 +958,23 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
+    let left_out = out.left_out.clone();
+    let told = |mut answer: Value| {
+        if !left_out.is_empty() {
+            answer["left_out"] = json!(left_out);
+        }
+        answer
+    };
     match a.str("path") {
         Some(path) => {
             let content = out.into_bytes();
             files.write(path, &content)?;
-            Ok(json!({ "path": path, "bytes": content.len(), "changed": changed }))
+            Ok(told(json!({ "path": path, "bytes": content.len(), "changed": changed })))
         }
-        None if out.changed.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
+        None if out.changed.is_empty() && out.left_out.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
         None => {
             let content = out.text().ok_or_else(|| tr("This format needs an output file (path)").to_string())?;
-            Ok(json!({ "content": content, "changed": changed }))
+            Ok(told(json!({ "content": content, "changed": changed })))
         }
     }
 }

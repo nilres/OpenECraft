@@ -69,6 +69,12 @@ models of the parts.
 the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
 when another one than the page open is entered; a page left empty means all pages. A password is never kept.
 
+The files the links of the project name go along with the export *PDF document with its linked documents (ZIP)*
+(`pdf_documents`): the PDF and beside it a folder `documents` with the files collected into the project
+(`collect_referenced_files`), which the links of texts lead to; the files on the disk are not read. When linked files are not collected,
+the export names them and makes no file; with `skip_missing` it leaves them out and says which. A password protects the PDF,
+not the documents beside it.
+
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,
 the width or the height; it is never scaled down unasked, a button fits a large one into the
