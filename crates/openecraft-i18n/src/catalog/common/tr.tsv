@@ -289,6 +289,7 @@ Floor plan	Kat planı
 Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
+Fluid power	Akışkan gücü
 Format	Format
 Forms and frames	Formlar ve çerçeveler
 Frame	Çerçeve
@@ -590,6 +591,7 @@ On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only the boxes this update scheme takes	Yalnızca bu güncelleme şemasının aldığı kutular
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
+Only {} connected	Yalnızca {} bağlı
 Open	Açık
 Open link	Bağlantıyı aç
 Open the dialogs again that were open at exit in the reopened project	Yeniden açılan projede çıkışta açık olan iletişim kutularını yeniden aç
@@ -833,6 +835,7 @@ Search	Ara
 Search parts	Parça ara
 Searching…	Aranıyor…
 Section	Bölüm
+Section of the option	Seçeneğin bölümü
 Segment	Segment
 Segment {} already exists	{} segmenti zaten var
 Select	Seç

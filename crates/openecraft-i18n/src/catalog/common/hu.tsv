@@ -291,6 +291,7 @@ Floor plan	Alaprajz
 Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
+Fluid power	Fluidtechnika
 Format	Formátum
 Forms and frames	Űrlapok és keretek
 Frame	Keret
@@ -592,6 +593,7 @@ On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only the boxes this update scheme takes	Csak azok a dobozok, amelyeket ez a frissítési séma kiválaszt
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
+Only {} connected	Csak {} van bekötve
 Open	Nyitott
 Open link	Hivatkozás megnyitása
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
@@ -835,6 +837,7 @@ Search	Keresés
 Search parts	Alkatrészek keresése
 Searching…	Keresés…
 Section	Szakasz
+Section of the option	Az opció szakasza
 Segment	Szakasz
 Segment {} already exists	A(z) {} szegmens már létezik
 Select	Kijelölés

@@ -288,6 +288,7 @@ Floor plan	Planta baixa
 Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
+Fluid power	Tecnologia de fluidos
 Format	Formato
 Forms and frames	Formulários e molduras
 Frame	Moldura
@@ -589,6 +590,7 @@ On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
 Only the boxes this update scheme takes	Apenas as caixas que este esquema de atualização abrange
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
+Only {} connected	Somente {} conectado
 Open	Aberto
 Open link	Abrir link
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
@@ -832,6 +834,7 @@ Search	Pesquisar
 Search parts	Pesquisar peças
 Searching…	Pesquisando…
 Section	Seção
+Section of the option	Seção da opção
 Segment	Trecho
 Segment {} already exists	O segmento {} já existe
 Select	Selecionar

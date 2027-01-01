@@ -288,6 +288,7 @@ Floor plan	Pianta
 Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
+Fluid power	Fluidica
 Format	Formato
 Forms and frames	Moduli e cornici
 Frame	Cornice
@@ -589,6 +590,7 @@ On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
 Only the boxes this update scheme takes	Solo i riquadri presi da questo schema di aggiornamento
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
+Only {} connected	Solo {} collegato
 Open	Aperto
 Open link	Apri collegamento
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
@@ -832,6 +834,7 @@ Search	Cerca
 Search parts	Cerca articoli
 Searching…	Ricerca in corso…
 Section	Sezione
+Section of the option	Sezione dell'opzione
 Segment	Tratto
 Segment {} already exists	Il segmento {} esiste già
 Select	Seleziona

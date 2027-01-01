@@ -288,6 +288,7 @@ Floor plan	План помещения
 Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
+Fluid power	Гидропневматика
 Format	Формат
 Forms and frames	Формы и рамки
 Frame	Рамка
@@ -589,6 +590,7 @@ On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only the boxes this update scheme takes	Только рамки, которые берёт эта схема обновления
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
+Only {} connected	Подключён только {}
 Open	Открытые
 Open link	Открыть ссылку
 Open the dialogs again that were open at exit in the reopened project	Снова открывать в снова открытом проекте диалоги, открытые при выходе
@@ -832,6 +834,7 @@ Search	Поиск
 Search parts	Поиск изделий
 Searching…	Поиск…
 Section	Раздел
+Section of the option	Раздел опции
 Segment	Участок
 Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать

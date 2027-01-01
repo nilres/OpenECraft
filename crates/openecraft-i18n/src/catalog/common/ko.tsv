@@ -281,6 +281,7 @@ Floor plan	평면도
 Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
+Fluid power	유체 동력
 Format	형식
 Forms and frames	양식 및 프레임
 Frame	프레임
@@ -580,6 +581,7 @@ On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
 Only the boxes this update scheme takes	이 업데이트 스키마가 선택하는 박스만
 Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
+Only {} connected	{}만 연결됨
 Open	미완료
 Open link	링크 열기
 Open the dialogs again that were open at exit in the reopened project	다시 연 프로젝트에서 종료 시 열려 있던 대화 상자 다시 열기
@@ -821,6 +823,7 @@ Search	검색
 Search parts	부품 검색
 Searching…	검색 중…
 Section	구역
+Section of the option	옵션의 구역
 Segment	구간
 Segment {} already exists	세그먼트 {}이(가) 이미 있습니다
 Select	선택

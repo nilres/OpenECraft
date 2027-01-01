@@ -288,6 +288,7 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
+Fluid power	Fluïdtechniek
 Format	Indeling
 Forms and frames	Formulieren en kaders
 Frame	Kader
@@ -589,6 +590,7 @@ On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only the boxes this update scheme takes	Alleen de kaders die dit updateschema neemt
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
+Only {} connected	Alleen {} aangesloten
 Open	Open
 Open link	Koppeling openen
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
@@ -832,6 +834,7 @@ Search	Zoeken
 Search parts	Artikelen zoeken
 Searching…	Zoeken…
 Section	Sectie
+Section of the option	Sectie van de optie
 Segment	Segment
 Segment {} already exists	Segment {} bestaat al
 Select	Selecteren

@@ -288,6 +288,7 @@ Floor plan	Plantegning
 Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
+Fluid power	Fluidteknik
 Format	Format
 Forms and frames	Formularer og rammer
 Frame	Ramme
@@ -589,6 +590,7 @@ On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only the boxes this update scheme takes	Kun de bokse, som dette opdateringsskema tager
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
+Only {} connected	Kun {} tilsluttet
 Open	Åben
 Open link	Åbn link
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
@@ -832,6 +834,7 @@ Search	Søg
 Search parts	Søg efter artikler
 Searching…	Søger…
 Section	Afsnit
+Section of the option	Optionens afsnit
 Segment	Afsnit
 Segment {} already exists	Segment {} findes allerede
 Select	Vælg
