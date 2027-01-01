@@ -974,7 +974,6 @@ Inductive sensor, 2-wire	Induktív érzékelő, 2 vezetékes
 Inductive sensor, 3-wire	Induktív érzékelő, 3 vezetékes
 Inductor	Induktivitás
 Inductor, choke	Induktivitás, fojtótekercs
-Info	Tájékoztatás
 Initial value	Kezdőérték
 Inner wall	Belső fal
 Inner wall {}, side {}	{}. belső fal, {} oldal

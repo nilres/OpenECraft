@@ -342,6 +342,7 @@ Import schemes	Schematy importu
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
 Inch	Cal
 Incomplete	Niekompletne
+Info	Informacja
 Input	Wejście
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
 Inspection and test report	Protokół z badań odbiorczych

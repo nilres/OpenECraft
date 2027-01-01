@@ -1809,6 +1809,7 @@ New enclosure	Nuovo armadio
 New enclosure in this room…	Nuovo armadio in questo locale…
 New enclosure like this one	Nuovo involucro come questo
 New enclosure…	Nuovo armadio…
+New errors: open the session log	Nuovi errori: apri il registro della sessione
 New graphics page	Nuova pagina di grafica
 New harness	Nuovo cablaggio
 New items go onto this layer	I nuovi elementi vengono inseriti in questo livello
@@ -2805,6 +2806,7 @@ Server project properties	Proprietà del progetto del server
 Server type	Tipo di server
 Servers	Server
 Service space in front	Spazio di servizio anteriore
+Session log	Registro della sessione
 Set base point	Imposta punto base
 Set by hand	Imposta a mano
 Set length	Lunghezza impostata
@@ -3494,6 +3496,7 @@ UGR at most {}	UGR al massimo {}
 UGR {}, at most {}	UGR {}, al massimo {}
 UI scale	Scala dell'interfaccia
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; prima alle {}
 Understood	Capito
 Undo brings it back.	Annulla lo ripristina.
 Undo list	Elenco annullamenti
@@ -3589,6 +3592,7 @@ Wall {}: moved by {}	Parete {}: spostata di {}
 Wall-mounted part	Articolo a parete
 Walls	Pareti
 Walls and ceiling	Pareti e soffitto
+Warnings and errors	Avvisi ed errori
 Weather	Meteo
 Weather file …	File meteo …
 Web at cutouts	Nervatura alle forature
@@ -3603,6 +3607,7 @@ What it may do	Che cosa può fare
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	A cosa servono i suoi dispositivi (IEC 81346-2): assegna loro le lettere dello schema del progetto e consente alla verifica di confrontarne le sigle
 What should be checked or changed?	Cosa deve essere verificato o modificato?
 What the copy holds	Cosa contiene la copia
+What the program told since it was started: messages, warnings and errors with their time	Ciò che il programma ha segnalato dall'avvio: messaggi, avvisi ed errori con la loro ora
 What waited for the files of the project was not done: another project or branch is shown there now	Ciò che attendeva i file del progetto non è stato eseguito: ora lì è mostrato un altro progetto o un altro ramo
 What waited for the files of the project was not done: the window closes	Ciò che attendeva i file del progetto non è stato eseguito: la finestra si chiude
 What's new in OpenECraft {}	Novità di OpenECraft {}
@@ -4156,8 +4161,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
-Session log	Registro della sessione
-What the program told since it was started: messages, warnings and errors with their time	Ciò che il programma ha segnalato dall'avvio: messaggi, avvisi ed errori con la loro ora
-New errors: open the session log	Nuovi errori: apri il registro della sessione
-Warnings and errors	Avvisi ed errori
-UTC; first at {}	UTC; prima alle {}

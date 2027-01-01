@@ -338,6 +338,7 @@ Import schemes	Importscheman
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerar en PLC-hårdvarukonfiguration från AutomationML (t.ex. exporterad från TIA Portal): stationer, moduler, adresser, subnät, portanslutningar och variabelkommentarer
 Inch	Tum
 Incomplete	Ofullständig
+Info	Information
 Input	Ingång
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
 Inspection and test report	Besiktnings- och provningsprotokoll

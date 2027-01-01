@@ -974,7 +974,6 @@ Inductive sensor, 2-wire	Індуктивний датчик, 2-провідни
 Inductive sensor, 3-wire	Індуктивний датчик, 3-провідний
 Inductor	Котушка індуктивності
 Inductor, choke	Котушка індуктивності, дросель
-Info	Інформація
 Initial value	Початкове значення
 Inner wall	Внутрішня стіна
 Inner wall {}, side {}	Внутрішня стіна {}, сторона {}

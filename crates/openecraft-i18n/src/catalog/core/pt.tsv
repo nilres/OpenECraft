@@ -976,7 +976,6 @@ Inductive sensor, 2-wire	Sensor indutivo, 2 fios
 Inductive sensor, 3-wire	Sensor indutivo, 3 fios
 Inductor	Indutor
 Inductor, choke	Indutor, reator
-Info	Informação
 Initial value	Valor inicial
 Inner wall	Parede interna
 Inner wall {}, side {}	Parede interna {}, lado {}

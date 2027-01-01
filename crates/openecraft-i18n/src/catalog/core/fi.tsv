@@ -1404,7 +1404,6 @@ Inductive sensor, 3-wire	Induktiivinen anturi, 3-johtiminen
 Inductor	Induktori
 Inductor, choke	Induktori, kuristin
 Industrial control panels for North America: listed components, with the rules of NFPA 79	Teollisuuden ohjauskeskukset Pohjois-Amerikkaan: listatut komponentit NFPA 79 -sääntöjen mukaan
-Info	Tieto
 Initial value	Alkuarvo
 Inner wall	Väliseinä
 Inner wall {}, side {}	Väliseinä {}, puoli {}

@@ -976,7 +976,6 @@ Inductive sensor, 2-wire	Sensore induttivo, 2 fili
 Inductive sensor, 3-wire	Sensore induttivo, 3 fili
 Inductor	Induttore
 Inductor, choke	Induttore, reattanza
-Info	Informazione
 Initial value	Valore iniziale
 Inner wall	Parete interna
 Inner wall {}, side {}	Parete interna {}, lato {}

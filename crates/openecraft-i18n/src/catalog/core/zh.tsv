@@ -930,7 +930,6 @@ Inductive sensor, 2-wire	电感式传感器，2 线制
 Inductive sensor, 3-wire	电感式传感器，3 线制
 Inductor	电感器
 Inductor, choke	电感器、电抗器
-Info	信息
 Initial value	初始值
 Inner wall	内墙
 Inner wall {}, side {}	内墙 {}，{} 面

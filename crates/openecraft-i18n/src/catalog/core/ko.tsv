@@ -933,7 +933,6 @@ Inductive sensor, 2-wire	유도형 센서, 2선식
 Inductive sensor, 3-wire	유도형 센서, 3선식
 Inductor	인덕터
 Inductor, choke	인덕터, 초크
-Info	정보
 Initial value	초기값
 Inner wall	내벽
 Inner wall {}, side {}	내벽 {}, {} 면

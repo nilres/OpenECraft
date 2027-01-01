@@ -935,7 +935,6 @@ Inductive sensor, 2-wire	誘導形センサー (2 線式)
 Inductive sensor, 3-wire	誘導形センサー (3 線式)
 Inductor	インダクター
 Inductor, choke	インダクター、チョーク
-Info	情報
 Initial value	初期値
 Inner wall	内壁
 Inner wall {}, side {}	内壁 {}、{} 側

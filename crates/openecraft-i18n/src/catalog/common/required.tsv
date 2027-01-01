@@ -397,6 +397,7 @@ Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA P
 Inch	Zoll	Pouce	Pulgada
 Incomplete	Unvollständig	Incomplet	Incompleto
 Infer panel rotation from part dimensions	Drehung aus Artikelabmessungen ableiten	Déduire la rotation des dimensions de l’article	Deducir la rotación de las dimensiones del artículo
+Info	Hinweis	Info	Información
 Input	Eingang	Entrée	Entrada
 Input {} is given by the macro {}. Change the values of the macro	Die Eingabe {} gibt das Makro {} vor. Die Werte des Makros ändern	L'entrée {} est donnée par la macro {}. Modifier les valeurs de la macro	La entrada {} la da la macro {}. Cambie los valores de la macro
 Insert after this page (default: at the end)	Nach dieser Seite einfügen (Standard: am Ende)	Insérer après cette page (par défaut : à la fin)	Insertar después de esta página (por defecto: al final)

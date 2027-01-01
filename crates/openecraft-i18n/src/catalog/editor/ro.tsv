@@ -1809,6 +1809,7 @@ New enclosure	Carcasă nouă
 New enclosure in this room…	Carcasă nouă în această încăpere…
 New enclosure like this one	Carcasă nouă ca aceasta
 New enclosure…	Carcasă nouă…
+New errors: open the session log	Erori noi: deschide jurnalul sesiunii
 New graphics page	Pagină de grafică nouă
 New harness	Cablaj nou
 New items go onto this layer	Elementele noi se plasează pe acest strat
@@ -2805,6 +2806,7 @@ Server project properties	Proprietățile proiectului de pe server
 Server type	Tip de server
 Servers	Servere
 Service space in front	Spațiu de service în față
+Session log	Jurnalul sesiunii
 Set base point	Setați punctul de bază
 Set by hand	Setare manuală
 Set length	Lungime impusă
@@ -3493,6 +3495,7 @@ UGR at most {}	UGR cel mult {}
 UGR {}, at most {}	UGR {}, cel mult {}
 UI scale	Scara interfeței
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; prima dată la {}
 Understood	Am înțeles
 Undo brings it back.	Anulare îl readuce.
 Undo list	Listă de anulare
@@ -3588,6 +3591,7 @@ Wall {}: moved by {}	Perete {}: mutat cu {}
 Wall-mounted part	Articol de montat pe perete
 Walls	Pereți
 Walls and ceiling	Pereți și tavan
+Warnings and errors	Avertismente și erori
 Weather	Meteo
 Weather file …	Fișier meteo …
 Web at cutouts	Punte de material la decupaje
@@ -3602,6 +3606,7 @@ What it may do	Ce are voie să facă
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	La ce servesc dispozitivele sale (IEC 81346-2): le dă literele schemei proiectului și permite verificării să le compare identificatorii
 What should be checked or changed?	Ce trebuie verificat sau modificat?
 What the copy holds	Ce conține copia
+What the program told since it was started: messages, warnings and errors with their time	Ce a comunicat programul de la pornire: mesaje, avertismente și erori cu ora lor
 What waited for the files of the project was not done: another project or branch is shown there now	Ce aștepta fișierele proiectului nu a fost făcut: acolo este afișat acum alt proiect sau altă ramură
 What waited for the files of the project was not done: the window closes	Ce aștepta fișierele proiectului nu a fost făcut: fereastra se închide
 What's new in OpenECraft {}	Noutăți în OpenECraft {}
@@ -4155,8 +4160,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
-Session log	Jurnalul sesiunii
-What the program told since it was started: messages, warnings and errors with their time	Ce a comunicat programul de la pornire: mesaje, avertismente și erori cu ora lor
-New errors: open the session log	Erori noi: deschide jurnalul sesiunii
-Warnings and errors	Avertismente și erori
-UTC; first at {}	UTC; prima dată la {}

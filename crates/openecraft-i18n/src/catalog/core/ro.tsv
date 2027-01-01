@@ -975,7 +975,6 @@ Inductive sensor, 2-wire	Senzor inductiv, 2 fire
 Inductive sensor, 3-wire	Senzor inductiv, 3 fire
 Inductor	Bobină (inductanță)
 Inductor, choke	Inductanță, bobină de șoc
-Info	Informație
 Initial value	Valoare inițială
 Inner wall	Perete interior
 Inner wall {}, side {}	Perete interior {}, partea {}

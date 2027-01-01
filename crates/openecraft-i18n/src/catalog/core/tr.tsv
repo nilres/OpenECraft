@@ -979,7 +979,6 @@ Inductive sensor, 2-wire	Endüktif sensör, 2 telli
 Inductive sensor, 3-wire	Endüktif sensör, 3 telli
 Inductor	Endüktör
 Inductor, choke	Endüktör, şok bobini
-Info	Bilgi
 Initial value	Başlangıç değeri
 Inner wall	İç duvar
 Inner wall {}, side {}	İç duvar {}, taraf {}

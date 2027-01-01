@@ -976,7 +976,6 @@ Inductive sensor, 2-wire	Induktiv givare, 2-tråds
 Inductive sensor, 3-wire	Induktiv givare, 3-tråds
 Inductor	Induktor
 Inductor, choke	Induktor, drossel
-Info	Information
 Initial value	Startvärde
 Inner wall	Innervägg
 Inner wall {}, side {}	Innervägg {}, sida {}

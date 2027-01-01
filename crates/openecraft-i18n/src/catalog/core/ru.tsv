@@ -974,7 +974,6 @@ Inductive sensor, 2-wire	Индуктивный датчик, 2-проводны
 Inductive sensor, 3-wire	Индуктивный датчик, 3-проводный
 Inductor	Катушка индуктивности
 Inductor, choke	Катушка индуктивности, дроссель
-Info	Информация
 Initial value	Начальное значение
 Inner wall	Внутренняя стена
 Inner wall {}, side {}	Внутренняя стена {}, сторона {}

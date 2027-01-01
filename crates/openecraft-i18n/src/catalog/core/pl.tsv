@@ -986,7 +986,6 @@ Inductive sensor, 2-wire	Czujnik indukcyjny, 2-przewodowy
 Inductive sensor, 3-wire	Czujnik indukcyjny, 3-przewodowy
 Inductor	Cewka (indukcyjność)
 Inductor, choke	Cewka, dławik
-Info	Informacja
 Initial value	Wartość początkowa
 Inner wall	Ściana wewnętrzna
 Inner wall {}, side {}	Ściana wewnętrzna {}, strona {}

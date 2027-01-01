@@ -976,7 +976,6 @@ Inductive sensor, 2-wire	Induktiv sensor, 2-leder
 Inductive sensor, 3-wire	Induktiv sensor, 3-leder
 Inductor	Spole (induktans)
 Inductor, choke	Induktans, drosselspole
-Info	Info
 Initial value	Startværdi
 Inner wall	Indervæg
 Inner wall {}, side {}	Indervæg {}, side {}

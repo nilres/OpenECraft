@@ -1758,6 +1758,7 @@ New enclosure	새 외함
 New enclosure in this room…	이 방에 새 외함…
 New enclosure like this one	이것과 같은 새 외함
 New enclosure…	새 외함…
+New errors: open the session log	새 오류: 세션 로그 열기
 New graphics page	새 그래픽 페이지
 New harness	새 하네스
 New items go onto this layer	새 항목이 이 레이어에 추가됩니다
@@ -2715,6 +2716,7 @@ Server project properties	서버 프로젝트 속성
 Server type	서버 유형
 Servers	서버
 Service space in front	전면 서비스 공간
+Session log	세션 로그
 Set base point	기준점 설정
 Set by hand	수동으로 설정
 Set length	지정 길이
@@ -3381,6 +3383,7 @@ UGR at most {}	UGR 최대 {}
 UGR {}, at most {}	UGR {}, 최대 {}
 UI scale	UI 배율
 UTC {} h	UTC {} h
+UTC; first at {}	UTC, 처음: {}
 Understood	확인
 Undo brings it back.	실행 취소로 되돌릴 수 있습니다.
 Undo list	실행 취소 목록
@@ -3474,6 +3477,7 @@ Wall {}: moved by {}	벽 {}: {} 이동
 Wall-mounted part	벽 설치 부품
 Walls	벽면
 Walls and ceiling	벽과 천장
+Warnings and errors	경고 및 오류
 Weather	기상
 Weather file …	기상 파일…
 Web at cutouts	컷아웃의 웹
@@ -3488,6 +3492,7 @@ What it may do	허용되는 작업
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	장치의 용도(IEC 81346-2): 프로젝트 체계의 문자를 부여하고 검사에서 태그를 비교할 수 있게 합니다
 What should be checked or changed?	무엇을 검사하거나 변경해야 합니까?
 What the copy holds	사본에 포함되는 내용
+What the program told since it was started: messages, warnings and errors with their time	시작한 후 프로그램이 알린 내용: 메시지, 경고, 오류와 그 시간
 What waited for the files of the project was not done: another project or branch is shown there now	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 지금은 다른 프로젝트 또는 브랜치가 표시되어 있습니다
 What waited for the files of the project was not done: the window closes	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 창이 닫힙니다
 What's new in OpenECraft {}	OpenECraft {}의 새로운 기능
@@ -4021,8 +4026,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
-Session log	세션 로그
-What the program told since it was started: messages, warnings and errors with their time	시작한 후 프로그램이 알린 내용: 메시지, 경고, 오류와 그 시간
-New errors: open the session log	새 오류: 세션 로그 열기
-Warnings and errors	경고 및 오류
-UTC; first at {}	UTC, 처음: {}

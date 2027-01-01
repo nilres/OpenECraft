@@ -1809,6 +1809,7 @@ New enclosure	Ny kapsling
 New enclosure in this room…	Ny kapsling i dette rum…
 New enclosure like this one	Ny kapsling som denne
 New enclosure…	Ny kapsling…
+New errors: open the session log	Nye fejl: åbn sessionsloggen
 New graphics page	Ny grafikside
 New harness	Nyt ledningsnet
 New items go onto this layer	Nye elementer placeres på dette lag
@@ -2805,6 +2806,7 @@ Server project properties	Egenskaber for serverprojektet
 Server type	Servertype
 Servers	Servere
 Service space in front	Serviceområde foran
+Session log	Sessionslog
 Set base point	Angiv basispunkt
 Set by hand	Sæt manuelt
 Set length	Angivet længde
@@ -3494,6 +3496,7 @@ UGR at most {}	UGR højst {}
 UGR {}, at most {}	UGR {}, højst {}
 UI scale	Skalering af brugerfladen
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; først kl. {}
 Understood	Forstået
 Undo brings it back.	Fortryd henter det tilbage.
 Undo list	Fortryd-liste
@@ -3589,6 +3592,7 @@ Wall {}: moved by {}	Væg {}: flyttet {}
 Wall-mounted part	Vægmonteret artikel
 Walls	Vægge
 Walls and ceiling	Vægge og loft
+Warnings and errors	Advarsler og fejl
 Weather	Vejr
 Weather file …	Vejrfil …
 Web at cutouts	Materiale ved udskæringer
@@ -3603,6 +3607,7 @@ What it may do	Hvad det må
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What the copy holds	Hvad kopien indeholder
+What the program told since it was started: messages, warnings and errors with their time	Hvad programmet har meldt siden start: meddelelser, advarsler og fejl med deres tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det, der ventede på projektets filer, blev ikke udført: et andet projekt eller en anden gren vises der nu
 What waited for the files of the project was not done: the window closes	Det, der ventede på projektets filer, blev ikke udført: vinduet lukkes
 What's new in OpenECraft {}	Nyt i OpenECraft {}
@@ -4156,8 +4161,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
-Session log	Sessionslog
-What the program told since it was started: messages, warnings and errors with their time	Hvad programmet har meldt siden start: meddelelser, advarsler og fejl med deres tid
-New errors: open the session log	Nye fejl: åbn sessionsloggen
-Warnings and errors	Advarsler og fejl
-UTC; first at {}	UTC; først kl. {}

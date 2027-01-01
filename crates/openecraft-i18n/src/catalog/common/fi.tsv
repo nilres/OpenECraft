@@ -396,6 +396,7 @@ Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA P
 Inch	Tuuma
 Incomplete	Keskeneräinen
 Infer panel rotation from part dimensions	Päättele keskuksen kiertokulma osan mitoista
+Info	Tieto
 Input	Tulo
 Input {} is given by the macro {}. Change the values of the macro	Syötteen {} antaa makro {}. Muuta makron arvoja
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)

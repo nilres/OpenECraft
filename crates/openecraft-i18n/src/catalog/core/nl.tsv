@@ -976,7 +976,6 @@ Inductive sensor, 2-wire	Inductieve sensor, 2-draads
 Inductive sensor, 3-wire	Inductieve sensor, 3-draads
 Inductor	Spoel (inductor)
 Inductor, choke	Spoel, smoorspoel
-Info	Info
 Initial value	Beginwaarde
 Inner wall	Binnenwand
 Inner wall {}, side {}	Binnenwand {}, zijde {}

@@ -1809,6 +1809,7 @@ New enclosure	Nová skříň
 New enclosure in this room…	Nová skříň v této místnosti…
 New enclosure like this one	Nová skříň jako tato
 New enclosure…	Nová skříň…
+New errors: open the session log	Nové chyby: otevřít protokol relace
 New graphics page	Nová stránka grafiky
 New harness	Nový kabelový svazek
 New items go onto this layer	Nové objekty se umístí do této vrstvy
@@ -2805,6 +2806,7 @@ Server project properties	Vlastnosti projektu na serveru
 Server type	Typ serveru
 Servers	Servery
 Service space in front	Servisní prostor vpředu
+Session log	Protokol relace
 Set base point	Nastavit základní bod
 Set by hand	Nastavit ručně
 Set length	Zadaná délka
@@ -3494,6 +3496,7 @@ UGR at most {}	UGR nanejvýš {}
 UGR {}, at most {}	UGR {}, nanejvýš {}
 UI scale	Měřítko rozhraní
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; poprvé v {}
 Understood	Rozumím
 Undo brings it back.	Zpět jej obnoví.
 Undo list	Seznam zpět
@@ -3589,6 +3592,7 @@ Wall {}: moved by {}	Stěna {}: posunuta o {}
 Wall-mounted part	Díl na stěnu
 Walls	Stěny
 Walls and ceiling	Stěny a strop
+Warnings and errors	Varování a chyby
 Weather	Počasí
 Weather file …	Soubor počasí …
 Web at cutouts	Můstek u výřezů
@@ -3603,6 +3607,7 @@ What it may do	Co smí dělat
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	K čemu slouží jeho přístroje (IEC 81346-2): dává jim písmena schématu projektu a umožňuje kontrole porovnat jejich označení
 What should be checked or changed?	Co se má zkontrolovat nebo změnit?
 What the copy holds	Co kopie obsahuje
+What the program told since it was started: messages, warnings and errors with their time	Co program ohlásil od spuštění: zprávy, varování a chyby s časem
 What waited for the files of the project was not done: another project or branch is shown there now	To, co čekalo na soubory projektu, nebylo provedeno: nyní je tam zobrazen jiný projekt nebo jiná větev
 What waited for the files of the project was not done: the window closes	To, co čekalo na soubory projektu, nebylo provedeno: okno se zavírá
 What's new in OpenECraft {}	Novinky v OpenECraft {}
@@ -4156,8 +4161,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
-Session log	Protokol relace
-What the program told since it was started: messages, warnings and errors with their time	Co program ohlásil od spuštění: zprávy, varování a chyby s časem
-New errors: open the session log	Nové chyby: otevřít protokol relace
-Warnings and errors	Varování a chyby
-UTC; first at {}	UTC; poprvé v {}

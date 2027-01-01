@@ -976,7 +976,6 @@ Inductive sensor, 2-wire	Indukční senzor, 2vodičový
 Inductive sensor, 3-wire	Indukční senzor, 3vodičový
 Inductor	Tlumivka (indukčnost)
 Inductor, choke	Induktor, tlumivka
-Info	Informace
 Initial value	Počáteční hodnota
 Inner wall	Vnitřní stěna
 Inner wall {}, side {}	Vnitřní stěna {}, strana {}
