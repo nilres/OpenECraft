@@ -440,6 +440,7 @@ Cores and cross-section	Жили та переріз
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Кут на сторінці {} не відповідає своїм проводам: потрібен один провід у кожному з його двох напрямків і жодної точки підключення там
+Corner radius (mm)	Радіус кута (мм)
 Corridor	Коридор
 Counter contact NC	Контакт лічильника, розмикальний
 Counter contact NC, cam operated	Контакт лічильника, розмикальний, з кулачковим приводом
@@ -481,6 +482,7 @@ Customer phone	Телефон замовника
 Customs tariff number	Код митного тарифу
 Cut length (m)	Довжина відрізання (м)
 Cut length (mm)	Довжина відрізання (мм)
+Cutout legend	Експлікація вирізів
 Cylinder	Циліндр
 Cylinder, double-acting	Циліндр двосторонньої дії
 Cylinder, single-acting	Циліндр односторонньої дії
@@ -896,6 +898,7 @@ Heating (W)	Обігрів (W)
 Heating element	Нагрівальний елемент
 Heating element three-phase	Нагрівальний елемент трифазний
 Heating, ventilation and air conditioning	Опалення, вентиляція та кондиціонування
+Height (mm)	Висота (мм)
 Height of the room	Висота приміщення
 Hertz	Герц
 Hexagon	Шестикутник
@@ -2575,6 +2578,7 @@ Tubes	Шланги
 Tubing	Труби
 Tubing / piping list	Перелік труб / шлангів
 Tubing {}	Труба {}
+Turn (°)	Поворот (°)
 Turned once (quarter landing)	З одним поворотом (кутовий майданчик)
 Turned twice (two quarter landings)	З двома поворотами (два кутові майданчики)
 Twin ferrule	Подвійний наконечник-гільза

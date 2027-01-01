@@ -442,6 +442,7 @@ Cores and cross-section	Žíly a průřez
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Roh na straně {} neodpovídá svým vodičům: potřebuje jeden vodič v každém ze svých dvou směrů a žádný připojovací bod v místě
+Corner radius (mm)	Poloměr rohu (mm)
 Corridor	Chodba
 Counter contact NC	Kontakt čítače, rozpínací
 Counter contact NC, cam operated	Kontakt čítače, rozpínací, ovládaný vačkou
@@ -483,6 +484,7 @@ Customer phone	Telefon zákazníka
 Customs tariff number	Celní sazebníkové číslo
 Cut length (m)	Délka řezu (m)
 Cut length (mm)	Délka řezu (mm)
+Cutout legend	Legenda výřezů
 Cylinder	Válec
 Cylinder, double-acting	Válec, dvojčinný
 Cylinder, single-acting	Válec, jednočinný
@@ -898,6 +900,7 @@ Heating (W)	Topení (W)
 Heating element	Topné těleso
 Heating element three-phase	Topné těleso třífázové
 Heating, ventilation and air conditioning	Vytápění, větrání a klimatizace
+Height (mm)	Výška (mm)
 Height of the room	Výška místnosti
 Hertz	Hertz
 Hexagon	Šestiúhelník
@@ -2578,6 +2581,7 @@ Tubes	Trubky
 Tubing	Trubky
 Tubing / piping list	Seznam trubek / potrubí
 Tubing {}	Trubka {}
+Turn (°)	Otočení (°)
 Turned once (quarter landing)	Jednou zalomené (čtvrtinová podesta)
 Turned twice (two quarter landings)	Dvakrát zalomené (dvě čtvrtinové podesty)
 Twin ferrule	Dvojitá dutinka

@@ -442,6 +442,7 @@ Cores and cross-section	Aders en doorsnede
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	De hoek op pagina {} past niet bij zijn draden: hij heeft één draad in elk van zijn twee richtingen en geen aansluitpunt daar nodig
+Corner radius (mm)	Hoekradius (mm)
 Corridor	Gang
 Counter contact NC	Tellercontact verbreekcontact
 Counter contact NC, cam operated	Tellercontact verbreekcontact, nokbediend
@@ -483,6 +484,7 @@ Customer phone	Telefoon van de klant
 Customs tariff number	Douanetariefnummer
 Cut length (m)	Snijlengte (m)
 Cut length (mm)	Snijlengte (mm)
+Cutout legend	Legenda van uitsparingen
 Cylinder	Cilinder
 Cylinder, double-acting	Cilinder, dubbelwerkend
 Cylinder, single-acting	Cilinder, enkelwerkend
@@ -898,6 +900,7 @@ Heating (W)	Verwarming (W)
 Heating element	Verwarmingselement
 Heating element three-phase	Verwarmingselement driefasig
 Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
+Height (mm)	Hoogte (mm)
 Height of the room	Hoogte van de ruimte
 Hertz	Hertz
 Hexagon	Zeshoek
@@ -2584,6 +2587,7 @@ Tubes	Slangen
 Tubing	Buizen
 Tubing / piping list	Buis- / leidinglijst
 Tubing {}	Buis {}
+Turn (°)	Draaiing (°)
 Turned once (quarter landing)	Eenmaal gedraaid (kwartbordes)
 Turned twice (two quarter landings)	Tweemaal gedraaid (twee kwartbordessen)
 Twin ferrule	Dubbele adereindhuls

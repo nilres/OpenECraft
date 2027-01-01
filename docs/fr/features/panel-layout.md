@@ -440,7 +440,10 @@ opération ; un trou d'un diamètre lisse (`Mounting holes: Ø6: …`) là où l
 reçoit des trous taraudés est un *Trou de passage*. Une page *Plan de perçage* d'une armoire (*Nouvelle page de plan de
 perçage*, `add_page kind=drilling enclosure=+CAB1`) dessine ses faces avec leurs trous
 et découpes à une même échelle, cotées depuis ce coin, avec à côté les types de trous et
-de découpes et leur nombre.
+de découpes et leur nombre. Le rapport *Légende des découpes* (`cutout_legend`) ne liste que
+les découpes, chacune avec sa lettre sur cette page, sa forme, son milieu depuis le coin
+inférieur gauche de la face, sa largeur et sa hauteur avant la rotation, son rayon d'angle, sa
+rotation et l'élément auquel elle sert.
 
 Une porte double (voir [Porte de l'armoire](#porte-de-larmoire)) est percée vantail par
 vantail : le rapport, la page et les *Données CN* prennent chaque vantail comme une tôle

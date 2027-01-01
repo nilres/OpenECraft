@@ -442,6 +442,7 @@ Cores and cross-section	Ledere og tværsnit
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der
+Corner radius (mm)	Hjørneradius (mm)
 Corridor	Korridor
 Counter contact NC	Tællerkontakt, bryde
 Counter contact NC, cam operated	Tællerkontakt, bryde, kamaktiveret
@@ -483,6 +484,7 @@ Customer phone	Kundens telefon
 Customs tariff number	Toldtarifnummer
 Cut length (m)	Skærelængde (m)
 Cut length (mm)	Afkortningslængde (mm)
+Cutout legend	Udskæringsoversigt
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dobbeltvirkende
 Cylinder, single-acting	Cylinder, enkeltvirkende
@@ -898,6 +900,7 @@ Heating (W)	Opvarmning (W)
 Heating element	Varmelegeme
 Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
+Height (mm)	Højde (mm)
 Height of the room	Rumhøjde
 Hertz	Hertz
 Hexagon	Sekskant
@@ -2578,6 +2581,7 @@ Tubes	Slanger
 Tubing	Rør
 Tubing / piping list	Rør- / slangeliste
 Tubing {}	Rør {}
+Turn (°)	Drejning (°)
 Turned once (quarter landing)	Drejet én gang (kvartreposen)
 Turned twice (two quarter landings)	Drejet to gange (to kvartreposer)
 Twin ferrule	Dobbelt terminalrør

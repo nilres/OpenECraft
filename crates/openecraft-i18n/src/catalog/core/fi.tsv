@@ -720,6 +720,7 @@ Cores and cross-section	Johtimet ja poikkipinta
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
+Corner radius (mm)	Kulman säde (mm)
 Corridor	Käytävä
 Corrugated tube	Suojaputki
 Counter contact NC	Laskurin kosketin, avautuva
@@ -771,6 +772,7 @@ Customs tariff number	Tullinimike
 Cut length (m)	Katkaisupituus (m)
 Cut length (mm)	Katkaisupituus (mm)
 Cut length {} mm	Katkaisupituus {} mm
+Cutout legend	Aukkoluettelo
 Cylinder	Sylinteri
 Cylinder, double-acting	Sylinteri, kaksitoiminen
 Cylinder, single-acting	Sylinteri, yksitoiminen
@@ -1311,6 +1313,7 @@ Heating element (installation)	Lämmitysvastus / sähkölämmitin (asennus)
 Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating water	Lämmitysvesi
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
+Height (mm)	Korkeus (mm)
 Height of the room	Tilan korkeus
 Hertz	Hertsi
 Hexagon	Kuusikulmio
@@ -3892,6 +3895,7 @@ Tubes	Putket
 Tubing	Putket
 Tubing / piping list	Putki- / putkistoluettelo
 Tubing {}	Putki {}
+Turn (°)	Kierto (°)
 Turned once (quarter landing)	Kerran kääntyvät (kulmatasanne)
 Turned twice (two quarter landings)	Kahdesti kääntyvät (kaksi kulmatasannetta)
 Twin ferrule	Kaksoispääteholkki

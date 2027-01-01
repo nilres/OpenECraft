@@ -442,6 +442,7 @@ Cores and cross-section	Damarlar ve kesit
 Cores used	Kullanılan damarlar
 Cores × cross-section	Damar × kesit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sayfa {} üzerindeki köşe tellerine uymuyor: iki yönünün her birinde bir tel gerekir ve orada bağlantı noktası olmamalı
+Corner radius (mm)	Köşe yarıçapı (mm)
 Corridor	Koridor
 Counter contact NC	Sayaç kontağı NK
 Counter contact NC, cam operated	Sayaç kontağı NK, kam tahrikli
@@ -483,6 +484,7 @@ Customer phone	Müşteri telefonu
 Customs tariff number	Gümrük tarife numarası
 Cut length (m)	Kesim uzunluğu (m)
 Cut length (mm)	Kesim uzunluğu (mm)
+Cutout legend	Kesim listesi
 Cylinder	Silindir
 Cylinder, double-acting	Silindir, çift etkili
 Cylinder, single-acting	Silindir, tek etkili
@@ -901,6 +903,7 @@ Heating (W)	Isıtma (W)
 Heating element	Isıtıcı eleman
 Heating element three-phase	Üç fazlı ısıtıcı eleman
 Heating, ventilation and air conditioning	Isıtma, havalandırma ve iklimlendirme
+Height (mm)	Yükseklik (mm)
 Height of the room	Odanın yüksekliği
 Hertz	Hertz
 Hexagon	Altıgen
@@ -2588,6 +2591,7 @@ Tubes	Tüpler
 Tubing	Tüpler
 Tubing / piping list	Tüp / boru listesi
 Tubing {}	Tüp {}
+Turn (°)	Dönüş (°)
 Turned once (quarter landing)	Bir kez dönen (köşe sahanlığı)
 Turned twice (two quarter landings)	İki kez dönen (iki köşe sahanlığı)
 Twin ferrule	İkiz yüksük
