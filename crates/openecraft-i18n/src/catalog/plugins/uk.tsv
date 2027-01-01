@@ -443,6 +443,7 @@ First byte of the inputs (and outputs)	Перший байт входів (і в
 First byte of the outputs if it differs; -1 removes it	Перший байт виходів, якщо відрізняється; -1 вилучає його
 First counter value (default 1)	Перше значення лічильника (за замовчуванням 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Спочатку дати пристроям, літери яких не відповідають літерним кодам проєкту, код їхнього класу (-K3 на -QA3, з усіма їхніми функціями)
+First number (default 1)	Перший номер (типово 1)
 First page number (default 1)	Номер першої сторінки (за замовчуванням 1)
 First row with the column names	Перший рядок із назвами стовпців
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Встановлює пластикові кришки всіх полів сітки полів шафи або кожної шафи чи знімає їх усі
@@ -591,6 +592,7 @@ Ids of the symbols of the pins to move (see get_plug)	Id символів кон
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символів контактів для нумерації (див. get_plug); без них — усі
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id клем для об'єднання (див. get_strip); блок об'єднується з усіма своїми ярусами
 Ids of the terminals to move (see get_strip)	Id клем, що переміщуються (див. get_strip)
+Ids of the terminals (see get_strip)	Ідентифікатори клем (див. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id клем для нумерації (див. get_strip); без них — усі
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освітленість на робочій площині, яку має досягати поле, в lx; без: що вимагає приміщення
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Зовнішня освітленість, яку досягає половина світлових годин року, в lx; 0: невідомо
