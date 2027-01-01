@@ -67,7 +67,6 @@ impl App {
                     let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.page_grid()) } else { tr("Grid off").to_string() };
                     let r = ui.add(egui::Button::new(grid).frame(false)).on_hover_text(tr("Grid size"));
                     egui::Popup::menu(&r).show(|ui| {
-                    self.session_log.seen();
                         self.cmd_button(ui, Cmd::Grid);
                         self.cmd_menu(ui, Cmd::GridSize);
                     });
@@ -113,6 +112,7 @@ impl App {
                     self.show_pane(Pane::Tool(ToolPane::SessionLog));
                 }
                 egui::Popup::menu(&r).show(|ui| {
+                    self.session_log.seen();
                     egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                         let normal = ui.visuals().text_color();
                         for m in self.messages.iter().rev() {

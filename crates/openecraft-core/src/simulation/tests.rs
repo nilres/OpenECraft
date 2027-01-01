@@ -1003,3 +1003,28 @@ fn a_normally_open_trip_contact_reports_the_trip_and_not_the_operation() {
     assert_eq!(run.trips().len(), 1);
     assert_eq!(lit(&run), [false, true, false], "after the trip");
 }
+
+#[test]
+fn a_negative_direct_voltage_feeds_its_load_with_the_other_polarity() {
+    let mut k = lamp_circuit();
+    k.prj.potentials.iter_mut().find(|d| d.name == "+24V").unwrap().voltage = "-24 V DC".into();
+    k.prj.parts.iter_mut().for_each(|p| p.voltage = "-24 V DC".into());
+    let mut run = run_of(&k.prj);
+    let (s1, p1) = (dev(&run, "-S1"), element(&run, "-P1"));
+    run.operate(s1, true);
+    assert!(run.works(p1));
+    assert!(near(run.power(p1), 2.4), "{}", run.power(p1));
+    let plus = run.circuit().nodes.iter().position(|n| n.name == "+24V").unwrap();
+    assert!(near(run.voltage(plus).re, -24.0), "{:?}", run.voltage(plus));
+}
+
+#[test]
+fn a_power_supply_gives_the_size_of_a_negative_voltage_at_its_plus() {
+    let mut k = load_behind_a_power_supply("lamp", "-P1", ("X1", "X2"));
+    k.prj.parts[0].voltage = "230 V AC / -24 V DC".into();
+    k.part("-P1", FnKind::Signal, "X1 X2", |p| (p.voltage, p.power) = ("24 V DC".into(), "2.4 W".into()));
+    let run = run_of(&k.prj);
+    let output = run.circuit().converters[0].output;
+    assert!(run.works(element(&run, "-P1")));
+    assert!(near(run.across(output).re, 24.0), "{:?}", run.across(output));
+}

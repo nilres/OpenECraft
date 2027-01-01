@@ -119,6 +119,7 @@ Align top	Allinea in alto
 All aspects (with product)	Tutti gli aspetti (con prodotto)
 All devices of page {} are in the schematic already	Tutti i dispositivi della pagina {} sono già nello schema
 All symbols of the library instead of those the project uses	Tutti i simboli della libreria invece di quelli usati dal progetto
+American wire gauge	Calibro americano dei fili (AWG)
 Ammeter	Amperometro
 Ammeter, reactive current	Amperometro, corrente reattiva
 Ampere	Ampere
@@ -924,9 +925,12 @@ Hose {} – {} without length	Tubo flessibile {} – {} senza lunghezza
 Hose {} – {}: length {} m shorter than the routed {} m	Tubo flessibile {} – {}: lunghezza {} m inferiore ai {} m instradati
 Hose {}: different media on its wires ({})	Tubo flessibile {}: fluidi diversi sui suoi conduttori ({})
 Hose {}: different nominal sizes on its wires ({})	Tubo flessibile {}: diametri nominali diversi sui suoi conduttori ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Tubo flessibile {}: il raccordo {} ({}) non è adatto alla sua dimensione {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Tubo flessibile {}: il raccordo {} ({}) non è adatto all'attacco {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Tubo flessibile {}: lunghezza {} m inferiore al suo percorso 3D di {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Tubo flessibile {}: linea di pressione {} collegata a ritorno / scarico {}
 Hose {}: rated for {} bar, operating pressure {} bar	Tubo flessibile {}: dimensionato per {} bar, pressione di esercizio {} bar
+Hose {}: size {} does not fit port {} ({})	Tubo flessibile {}: la dimensione {} non è adatta all'attacco {} ({})
 Hoses	Tubi flessibili
 Hour	Ora
 Hour meter	Contaore
@@ -2487,6 +2491,7 @@ This computer keeps no record of its working copies	Questo computer non tiene un
 This format needs a page	Questo formato richiede una pagina
 This is subproject {} of {}	Questo è il sottoprogetto {} di {}
 This project is not a subproject	Questo progetto non è un sottoprogetto
+Thousand circular mils	Mille circular mil
 Through hole	Foro passante
 Through hole with nut	Foro passante con dado
 Through-beam receiver, 3-wire	Ricevitore barriera a sbarramento, 3 fili
@@ -3164,7 +3169,10 @@ yellow	giallo
 {}: there is no letter-code class {}	{}: non esiste la classe di codice letterale {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: questo è l'unico posizionamento della funzione principale; trasferire il ruolo con set_main_function o eliminare il dispositivo con delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: caduta di tensione verificata con {} A, la corrente massima secondo le correnti nominali di {} e del dispositivo di protezione a monte
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: caduta di tensione dall'alimentazione a {} non verificata: {} % se i carichi assorbono la corrente massima, superiore al {} %
 {}: voltage drop {} V ({} %) above {} %	{}: caduta di tensione {} V ({} %) superiore al {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: caduta di tensione {} V ({} %) dall'alimentazione a {}, superiore al {} % raccomandato in totale da NFPA 70 (raccomandazione, non requisito): {} % in questo cavo, {} % in {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: caduta di tensione {} V ({} %) dall'alimentazione a {}, superiore al {} %: {} % in questo cavo, {} % in {}
 {}: wire colour {} differs from the potential definition ({})	{}: il colore del conduttore {} differisce dalla definizione del potenziale ({})
 {}: wire without core designation	{}: conduttore senza designazione dell'anima
 {}: {} ({})	{}: {} ({})
@@ -3190,6 +3198,7 @@ yellow	giallo
 {}: {} is not a number	{}: {} non è un numero
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} non è previsto per il montaggio a parete, montarlo su una guida
 {}: {} is not one of its choices	{}: {} non è una delle sue scelte
+{}: {} is too large (at most {})	{}: {} è troppo grande (al massimo {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} è a {} … {} mm dal pavimento, consentiti {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg su {} superano il suo carico di {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lascia passare {} A²s a {} kA, il sistema di sbarre {} sopporta {} A²s

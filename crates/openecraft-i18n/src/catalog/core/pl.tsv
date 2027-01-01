@@ -119,6 +119,7 @@ Align top	Wyrównaj do góry
 All aspects (with product)	Wszystkie aspekty (z produktem)
 All devices of page {} are in the schematic already	Wszystkie urządzenia strony {} są już na schemacie elektrycznym
 All symbols of the library instead of those the project uses	Wszystkie symbole biblioteki zamiast tych, których używa projekt
+American wire gauge	Amerykańska miara przewodów (AWG)
 Ammeter	Amperomierz
 Ammeter, reactive current	Amperomierz, prąd bierny
 Ampere	Amper
@@ -934,9 +935,12 @@ Hose {} – {} without length	Wąż {} – {} bez długości
 Hose {} – {}: length {} m shorter than the routed {} m	Wąż {} – {}: długość {} m krótsza niż poprowadzone {} m
 Hose {}: different media on its wires ({})	Wąż {}: różne media na jego przewodach ({})
 Hose {}: different nominal sizes on its wires ({})	Wąż {}: różne średnice nominalne na jego przewodach ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Wąż {}: złączka {} ({}) nie pasuje do jego rozmiaru {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Wąż {}: złączka {} ({}) nie pasuje do przyłącza {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Wąż {}: długość {} m krótsza niż jego trasa 3D o długości {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Wąż {}: przewód ciśnieniowy {} połączony z powrotem / odpowietrzeniem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Wąż {}: przewidziany na {} bar, ciśnienie robocze {} bar
+Hose {}: size {} does not fit port {} ({})	Wąż {}: rozmiar {} nie pasuje do przyłącza {} ({})
 Hoses	Węże
 Hour	Godzina
 Hour meter	Licznik godzin pracy
@@ -2500,6 +2504,7 @@ This computer keeps no record of its working copies	Ten komputer nie prowadzi re
 This format needs a page	Ten format wymaga strony
 This is subproject {} of {}	To jest podprojekt {} projektu {}
 This project is not a subproject	Ten projekt nie jest podprojektem
+Thousand circular mils	Tysiąc circular mil
 Thread	Gwint
 Through hole	Otwór przelotowy
 Through hole with nut	Otwór przelotowy z nakrętką
@@ -3185,7 +3190,10 @@ yellow	żółty
 {}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: to jedyne umieszczenie funkcji głównej; przenieś rolę za pomocą set_main_function lub usuń urządzenie za pomocą delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spadek napięcia sprawdzono dla {} A, największego prądu według prądów znamionowych {} i poprzedzającego zabezpieczenia
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spadek napięcia od zasilania do {} niezweryfikowany: {} %, gdy odbiorniki pobierają największy prąd, powyżej {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: spadek napięcia {} V ({} %) od zasilania do {}, powyżej {} %, które NFPA 70 zaleca łącznie (zalecenie, nie wymóg): {} % w tym kablu, {} % w {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: spadek napięcia {} V ({} %) od zasilania do {}, powyżej {} %: {} % w tym kablu, {} % w {}
 {}: wire colour {} differs from the potential definition ({})	{}: kolor przewodu {} różni się od definicji potencjału ({})
 {}: wire without core designation	{}: przewód bez oznaczenia żyły
 {}: {} ({})	{}: {} ({})
@@ -3211,6 +3219,7 @@ yellow	żółty
 {}: {} is not a number	{}: {} nie jest liczbą
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} nie jest przeznaczony do montażu naściennego, zamontuj go na szynie
 {}: {} is not one of its choices	{}: {} nie jest jedną z jego wartości do wyboru
+{}: {} is too large (at most {})	{}: {} jest za duże (najwyżej {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} znajduje się {} … {} mm nad podłogą, dopuszczalne {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} przekracza jej nośność {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} przepuszcza {} A²s przy {} kA, system szyn zbiorczych {} wytrzymuje {} A²s

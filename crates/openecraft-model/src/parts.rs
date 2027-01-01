@@ -156,7 +156,7 @@ pub fn add_to_device(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
     ensure_in_project(prj, db, number);
     let dev = prj.devices.entry(tag.to_string()).or_default();
     match dev.parts.iter_mut().find(|r| r.number == number && !r.total && r.of_device()) {
-        Some(r) => r.count += count,
+        Some(r) => r.count = r.count.saturating_add(count),
         None => {
             dev.add_part(PartRef { number: number.into(), count, total:false, ..Default::default() });
         }
@@ -234,7 +234,7 @@ fn replace_rows(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, part: &Pa
         }
         match rows.iter_mut().find(|x| x.number == r.number && x.total == r.total && x.of_device() && r.of_device()) {
             Some(x) => {
-                x.count += r.count;
+                x.count = x.count.saturating_add(r.count);
                 if r.id != 0 {
                     joined.insert(r.id, x.id);
                 }
@@ -726,8 +726,11 @@ fn all_placed_functions<'a>(prj:&'a Project,tag:Option<&str>,on:Option<&'a [usiz
     v
 }
 
-/// Functions available from the parts of a device (templates × count); contacts on pins of a plug
-/// bring none.
+/// The most functions [`available_functions`] lists: a file may hold any count of parts.
+const MAX_FUNCTIONS: usize = 100_000;
+
+/// Functions available from the parts of a device (templates × count, at most [`MAX_FUNCTIONS`]); contacts on pins of a
+/// plug bring none.
 pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<FunctionTemplate> {
     let Some(dev) = prj.devices.get(tag) else { return Vec::new() };
     let mut v = Vec::new();
@@ -735,9 +738,8 @@ pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Ve
         // A variant fills the functions of its base (roadmap 2.22); the parts read stay those of
         // the project and the database, so the numbers of kept templates do not shift.
         if let Some(p) = lookup(prj, db, &r.number).map(|p| variant::resolve(p, &|n| stored_part(prj, db, n))) {
-            for _ in 0..r.quantity() {
-                v.extend(p.functions.iter().cloned());
-            }
+            let pieces = if p.functions.is_empty() { 0 } else { r.quantity() };
+            v.extend((0..pieces).flat_map(|_| p.functions.iter().cloned()).take(MAX_FUNCTIONS - v.len()));
         }
     }
     v

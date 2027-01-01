@@ -613,7 +613,12 @@ er sich nach dem Namen des Parameters (`path`, `output`, `folder`, `target`, `ba
 und `"file": false` für einen Text, der nur so heißt. Ein Host davor ignoriert `file`.
 
 Eine Zahl außerhalb des Bereichs einer 32-Bit-Gleitkommazahl (etwa ±3.4e38) wird in jeder Tiefe
-eines Parameters abgelehnt: Die meisten Felder eines Projekts könnten sie nicht aufnehmen.
+eines Parameters abgelehnt: Die meisten Felder eines Projekts könnten sie nicht aufnehmen. Ebenso,
+auch in jeder Tiefe, eine unsinnig große Zahl unter einem Namen, der sagt, was sie misst: über
+1.000.000 bei `count`, `columns` und `rows`, über 1.000.000.000 bei `start` und `step`, jenseits von
+±10.000.000 bei Größen und Abständen (`width`, `length`, `distance`, …) und jenseits von
+±10.000.000.000 bei Positionen (`x`, `y`, `z`, `points`, …). Für einen Zahlenparameter, der ein
+`maximum` angibt, gilt nur dieses.
 
 Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
 die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),
@@ -650,7 +655,7 @@ Die Nummernschemata des Revisionsindex sind `revision_marking.index_schemes` (Ro
 
 Das Aussehen der Revisionsmarken ist `revision_marking.marker` (#1362): `hidden` (true: kein Dreieck mit dem Revisionsindex, auch wo der Revisionsstil eines setzt), `color` (`[r, g, b]`, fehlt: die Farbe der Marke des Stils) und `size` (die Höhe in mm; 0 oder fehlt: 3,8). `set_revision_marking` setzt sie mit `marker` (bool), `marker_color` (`#rrggbb`, leer löscht) und `marker_size` (1,5 bis 20, 0 die Vorgabe) und gibt sie als `marker` (`shown`, `color`, `size`) aus. `edit_revision` (`revision`, `date`, `author`, `description`) berichtigt eine Revision oder einen Zwischenstand in jedem Zustand; `delete_revision` (`revision`) löscht eine in jedem Zustand: eine freigegebene setzt `info.revision` auf die letzte verbliebene freigegebene zurück und auch `revision_marking.since`, wenn es sie nannte. Ein Deckblatt mit der Seiteneigenschaft `page.cover_layout` = `own` zeichnet Titel, Beschreibung und Rahmen nicht von selbst: `edit_cover_layout` (`page`) setzt sie als Texte und ein Rechteck auf die Seite und setzt die Eigenschaft, `copy_page_template` (`name`, `new_name`) kopiert jede Seitenvorlage, auch eine eingebaute, in das Projekt (ein Deckblatt mit dem eingebauten Aufbau erhält dieselben Elemente). Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
-Eigenschaftswerte sind SI (#1211): Die eingebauten Zahlen mit Einheit (`device.rated_power` in kW, Längen in mm, Zeiten in ms, Temperaturen in °C …) sind Größen, gehalten in `property_rows` in der SI-Einheit ihrer Gruppe und nicht mehr in den `values` ihres Objekts. `get_properties` gibt `value` in SI (`"5500"` für 5,5 kW) und `unit`, diese SI-Einheit (`"W"`; `null` für eine Eigenschaft, die keine Größe ist); `display` bleibt in der Einheit der Eigenschaft (`"5.5 kW"`). `set_properties`, `set_project_defaults` und die `values` einer Region nehmen eine Zahl in SI oder eine Zahl mit Einheit (`"5.5 kW"`). Auch jeder andere gespeicherte eingebaute Wert ist eine Zeile von `property_rows` (#1211, Schritt a2) und kein Eintrag von `values` mehr: Zahlen und Ja/Nein-Werte typisiert, andere Werte und ein Text, der sich nicht als sein Typ lesen lässt (`"007"`), als Text. Nur die Werte, die das Modell ohne das Projekt liest, bleiben in `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` bleibt 2.
+Eigenschaftswerte sind SI (#1211): Die eingebauten Zahlen mit Einheit (`device.rated_power` in kW, Längen in mm, Zeiten in ms, Temperaturen in °C …) sind Größen, gehalten in `property_rows` in der SI-Einheit ihrer Gruppe und nicht mehr in den `values` ihres Objekts. `get_properties` gibt `value` in SI (`"5500"` für 5,5 kW) und `unit`, diese SI-Einheit (`"W"`; `null` für eine Eigenschaft, die keine Größe ist); `display` bleibt in der Einheit der Eigenschaft (`"5.5 kW"`). `set_properties`, `set_project_defaults` und die `values` einer Region nehmen eine Zahl in SI oder eine Zahl mit Einheit (`"5.5 kW"`). Eine Fläche nimmt und zeigt auch Drahtgrößen: `"14 AWG"`, `"2/0 AWG"`, `"250 kcmil"`. Auch jeder andere gespeicherte eingebaute Wert ist eine Zeile von `property_rows` (#1211, Schritt a2) und kein Eintrag von `values` mehr: Zahlen und Ja/Nein-Werte typisiert, andere Werte und ein Text, der sich nicht als sein Typ lesen lässt (`"007"`), als Text. Nur die Werte, die das Modell ohne das Projekt liest, bleiben in `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` bleibt 2.
 
 Jede Seite von `project` hat eine Art `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` oder `"Document"`, und eine Seite, die etwas vom Projekt zeigt, dazu, was sie
@@ -1210,7 +1215,7 @@ platzierten Element, und geben sie als `macro_items` aus; ein erneut platziertes
 verschoben, auf derselben Fläche mit dem, was darauf montiert ist.
 
 `list_part_functions` gibt die Funktionen eines Artikels des Projekts aus: `function` (ihre Nummer), `kind`, `pins`,
-`description`, `symbol` und `default`. `set_part_function` setzt das `symbol`, mit dem die `function` platziert wird
+`description`, `symbol`, `default` und `sizes` (der Anschlüsse eines Fluidartikels; auch sie setzt `set_part_function`). `set_part_function` setzt das `symbol`, mit dem die `function` platziert wird
 (der Schlüssel eines eingebauten Symbols, eines des Projekts oder einer Symbolvariante des Artikels, mit so vielen
 Anschlüssen; leer für das eingebaute ihrer Art), und mit `default` die Funktion, die `place_part` platziert; die Antwort
 ist die Liste. `open_templates` zeigt das `symbol` einer Vorlage, die eines nennt, und `place_open_template` platziert es.

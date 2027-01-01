@@ -119,6 +119,7 @@ Align top	Igazítás felülre
 All aspects (with product)	Minden aspektus (termékkel)
 All devices of page {} are in the schematic already	A(z) {} oldal összes készüléke már szerepel a kapcsolási rajzon
 All symbols of the library instead of those the project uses	A könyvtár összes szimbóluma a projekt által használtak helyett
+American wire gauge	Amerikai huzalméret (AWG)
 Ammeter	Árammérő
 Ammeter, reactive current	Árammérő, meddő áram
 Ampere	Amper
@@ -922,9 +923,12 @@ Hose {} – {} without length	{} – {} tömlő hossz nélkül
 Hose {} – {}: length {} m shorter than the routed {} m	{} – {} tömlő: a(z) {} m hossz rövidebb a fektetett {} m-nél
 Hose {}: different media on its wires ({})	{} tömlő: különböző közegek a vezetékein ({})
 Hose {}: different nominal sizes on its wires ({})	{} tömlő: különböző névleges méretek a vezetékein ({})
+Hose {}: fitting {} ({}) does not fit its size {}	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} méretéhez
+Hose {}: fitting {} ({}) does not fit port {} ({})	{} tömlő: a(z) {} ({}) csatlakozószerelvény nem illik a(z) {} ({}) csatlakozóhoz
 Hose {}: length {} m shorter than its 3D route of {} m	{} tömlő: a(z) {} m hossz rövidebb a(z) {} m-es 3D nyomvonalánál
 Hose {}: pressure line {} connected to return / exhaust {}	{} tömlő: a(z) {} nyomóvezeték a(z) {} visszafolyóval / kipufogóval van összekötve
 Hose {}: rated for {} bar, operating pressure {} bar	{} tömlő: {} bar névleges nyomásra méretezve, üzemi nyomás {} bar
+Hose {}: size {} does not fit port {} ({})	{} tömlő: a(z) {} méret nem illik a(z) {} ({}) csatlakozóhoz
 Hoses	Tömlők
 Hour	Óra
 Hour meter	Üzemóra-számláló
@@ -2479,6 +2483,7 @@ This computer keeps no record of its working copies	Ez a számítógép nem tart
 This format needs a page	Ehhez a formátumhoz oldal szükséges
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This project is not a subproject	Ez a projekt nem alprojekt
+Thousand circular mils	Ezer circular mil
 Through hole	Átmenő furat
 Through hole with nut	Átmenő furat anyával
 Through-beam receiver, 3-wire	Egyutas fénysorompó vevője, 3 vezetékes
@@ -3153,7 +3158,10 @@ yellow	sárga
 {}: there is no letter-code class {}	{}: nincs {} betűkód-osztály
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: ez a főfunkció egyetlen elhelyezése; helyezze át a szerepet a set_main_function paranccsal, vagy törölje a készüléket a delete_device paranccsal
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: feszültségesés ellenőrizve {} A árammal, a legnagyobbal a(z) {} és az előtte lévő védelmi készülék névleges árama szerint
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: a feszültségesés a betáplálástól eddig: {} nincs igazolva: {} %, ha a fogyasztók a legnagyobb áramukat veszik fel, több mint {} %
 {}: voltage drop {} V ({} %) above {} %	{}: feszültségesés {} V ({} %), több mint {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: feszültségesés {} V ({} %) a betáplálástól eddig: {}, több mint az NFPA 70 által összesen ajánlott {} % (ajánlás, nem követelmény): {} % ebben a kábelben, {} % ezekben: {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: feszültségesés {} V ({} %) a betáplálástól eddig: {}, több mint {} %: {} % ebben a kábelben, {} % ezekben: {}
 {}: wire colour {} differs from the potential definition ({})	{}: a(z) {} érszín eltér a potenciáldefiníciótól ({})
 {}: wire without core designation	{}: vezeték érmegnevezés nélkül
 {}: {} ({})	{}: {} ({})
@@ -3179,6 +3187,7 @@ yellow	sárga
 {}: {} is not a number	{}: a(z) {} nem szám
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} nem falra szerelésre készült, szerelje sínre
 {}: {} is not one of its choices	{}: a(z) {} nem tartozik a választható értékei közé
+{}: {} is too large (at most {})	{}: a(z) {} túl nagy (legfeljebb {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} {} … {} mm-rel van a padló felett, megengedett {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg ezen: {} meghaladja a(z) {} kg-os teherbírást
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} {} A²s-t enged át {} kA-nél, a(z) {} gyűjtősínrendszer {} A²s-t bír ki

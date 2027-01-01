@@ -119,6 +119,7 @@ Align top	Alinhar acima
 All aspects (with product)	Todos os aspectos (com produto)
 All devices of page {} are in the schematic already	Todos os dispositivos da página {} já estão no esquema elétrico
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
+American wire gauge	Bitola americana de fios (AWG)
 Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
@@ -924,9 +925,12 @@ Hose {} – {} without length	Mangueira {} – {} sem comprimento
 Hose {} – {}: length {} m shorter than the routed {} m	Mangueira {} – {}: comprimento {} m menor que os {} m roteados
 Hose {}: different media on its wires ({})	Mangueira {}: meios diferentes em seus fios ({})
 Hose {}: different nominal sizes on its wires ({})	Mangueira {}: diâmetros nominais diferentes em seus fios ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Mangueira {}: o engate {} ({}) não serve no seu tamanho {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Mangueira {}: o engate {} ({}) não serve na conexão {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Mangueira {}: comprimento {} m menor que sua rota 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Mangueira {}: linha de pressão {} conectada ao retorno / escape {}
 Hose {}: rated for {} bar, operating pressure {} bar	Mangueira {}: especificada para {} bar, pressão de operação {} bar
+Hose {}: size {} does not fit port {} ({})	Mangueira {}: o tamanho {} não serve na conexão {} ({})
 Hoses	Mangueiras
 Hour	Hora
 Hour meter	Horímetro
@@ -2487,6 +2491,7 @@ This computer keeps no record of its working copies	Este computador não guarda 
 This format needs a page	Este formato requer uma página
 This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
+Thousand circular mils	Mil circular mils
 Through hole	Furo passante
 Through hole with nut	Furo passante com porca
 Through-beam receiver, 3-wire	Receptor de barreira, 3 fios
@@ -3164,7 +3169,10 @@ yellow	amarelo
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: este é o único posicionamento da função principal; transfira o papel com set_main_function ou exclua o dispositivo com delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: queda de tensão verificada com {} A, a corrente máxima conforme as correntes nominais de {} e do dispositivo de proteção a montante
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: queda de tensão da alimentação até {} não verificada: {} % se as cargas consumirem a corrente máxima, acima de {} %
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: queda de tensão {} V ({} %) da alimentação até {}, acima dos {} % que a NFPA 70 recomenda no total (recomendação, não requisito): {} % neste cabo, {} % em {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: queda de tensão {} V ({} %) da alimentação até {}, acima de {} %: {} % neste cabo, {} % em {}
 {}: wire colour {} differs from the potential definition ({})	{}: a cor de fio {} difere da definição do potencial ({})
 {}: wire without core designation	{}: fio sem designação de veia
 {}: {} ({})	{}: {} ({})
@@ -3190,6 +3198,7 @@ yellow	amarelo
 {}: {} is not a number	{}: {} não é um número
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} não é feito para montagem na parede, monte-o em um trilho
 {}: {} is not one of its choices	{}: {} não é uma de suas opções
+{}: {} is too large (at most {})	{}: {} é grande demais (no máximo {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} está a {} … {} mm acima do piso, permitido {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg em {} excedem sua carga de {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} deixa passar {} A²s a {} kA, o sistema de barramento {} suporta {} A²s

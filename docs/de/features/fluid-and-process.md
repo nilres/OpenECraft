@@ -23,6 +23,9 @@ nummeriert (`H1`, `H2` …), mit Medium, Nennweite, Farbe und Länge, aufgeliste
   die Kanäle der Montageplatte.
   Die *Rohr- / Schlauchmaterialliste* summiert Stücke, Zuschnittlängen, Bögen und
   Verschraubungen je Typ, Nennweite und Artikel.
+- *Anschlussgrößen*: Eine Funktion eines Artikels nennt die Gewinde oder Außendurchmesser
+  ihrer Anschlüsse (`G1/4`, `8 mm`), eine Größe für alle oder je eine; eine Verschraubung
+  nennt zuerst die Größe, mit der sie eingeschraubt wird, dann die für den Schlauch.
 - *Fluid-Gerätegruppen*: Ventilinseln, Wartungseinheiten, Verteilerblöcke und Aggregate
   mit ihren Geräten in der Reihenfolge der Steckplätze und der Anzahl der Plätze.
 - *Elektro-Fluid*: Fluidgeräte werden mit den elektrischen Betriebsmitteln verknüpft,
@@ -31,7 +34,7 @@ nummeriert (`H1`, `H2` …), mit Medium, Nennweite, Farbe und Länge, aufgeliste
   mit der Spule derselben Nummer (`-QM3` → `-MB3`) und kopiert Funktionstexte.
 - Prüfungen: Druckleitungen an einem Rücklauf / einer Entlüftung, unterschiedliche
   Medien oder Nennweiten an einem Schlauch oder einem Gerät, Schläuche, die für weniger
-  als den Betriebsdruck ausgelegt oder kürzer als ihr Weg sind, Magnetventile ohne
+  als den Betriebsdruck ausgelegt oder kürzer als ihr Weg sind, Verschraubungen, die nicht zu Anschluss oder Schlauch passen, Magnetventile ohne
   Spule, Spulen ohne Ventil, falsche oder fehlende Verknüpfungen, volle oder doppelte
   Gruppen; offene Entlüftungen pneumatischer Geräte entlüften in die Atmosphäre und
   sind keine offenen Anschlusspunkte.

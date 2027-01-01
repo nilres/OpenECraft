@@ -249,7 +249,7 @@ impl<'a> Sources<'a> {
     }
 
     fn stated_at(&self, name: &str) -> Option<f32> {
-        self.prj.potential(name).and_then(|d| parse_voltage(&d.voltage)).filter(|u| *u > 0.0)
+        self.prj.potential(name).and_then(|d| crate::units::voltage_size(&d.voltage)).filter(|u| *u > 0.0)
     }
 
     /// The voltage a power supply, a transformer or a converter gives.

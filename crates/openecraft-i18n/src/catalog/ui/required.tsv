@@ -51,6 +51,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Verbinden Sie sich mit einem Artikelserver und suchen Sie.	Connectez-vous à un serveur d'articles et lancez une recherche.	Conéctese a un servidor de artículos y busque.
 Connected: {} {} – {} parts, revision {}, {}	Verbunden: {} {} – {} Artikel, Revision {}, {}	Connecté : {} {} – {} articles, révision {}, {}	Conectado: {} {} – {} artículos, revisión {}, {}
 Connection designations	Verbindungsbezeichnungen	Désignations des liaisons	Designaciones de conexión
+Connection sizes	Anschlussgrößen	Tailles des raccordements	Tamaños de conexión
 Copy report	Bericht kopieren	Copier le rapport	Copiar el informe
 Copy screenshot	Bildschirmfoto kopieren	Copier la capture d'écran	Copiar la captura de pantalla
 Copy symbols into the part	Symbole in den Artikel kopieren	Copier les symboles dans l'article	Copiar los símbolos al artículo

@@ -40,6 +40,7 @@ Compares the local parts with the parts server: newer versions, phase-out, disco
 Connect to a parts server and search.	Anslut till en artikelserver och sök.
 Connected: {} {} – {} parts, revision {}, {}	Ansluten: {} {} – {} artiklar, revision {}, {}
 Connection designations	Förbindelsebeteckningar
+Connection sizes	Anslutningsstorlekar
 Copy report	Kopiera rapporten
 Copy screenshot	Kopiera skärmbilden
 Copy symbols into the part	Kopiera symboler till artikeln

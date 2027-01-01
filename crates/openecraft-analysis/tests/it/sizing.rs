@@ -805,3 +805,42 @@ fn a_lamp_that_does_not_state_its_consumption_is_not_left_out() {
     k.part("-P1", FnKind::Signal, "", |_| {});
     assert_eq!(drops_of(&k)[0].missing().iter().map(|t| t.text()).collect::<Vec<_>>(), ["-W1: not verified, what -P1 draws is not stated"]);
 }
+
+#[test]
+fn a_motor_current_in_ma_or_ka_is_read_for_the_sizing() {
+    for (text, amps) in [("800 mA", 0.8), ("0.02 kA", 20.0)] {
+        let mut k = starter("35 A", "4 - 6 A", text, "10 mm²");
+        let w = k.prj.pages[0].wires[1].id;
+        k.prj.pages[0].wires.iter_mut().find(|x| x.id == w).unwrap().set_cable("-W1");
+        k.cable("-W1", "1 2 GNYE", "10 mm²", 10.0);
+        k.prj.parts.last_mut().unwrap().voltage = "400 V AC".into();
+        let d = &cable_drops(&k.prj, &openecraft_core::analysis::Analysis::build(&k.prj).connections)[0];
+        assert_eq!((d.load.as_str(), d.current, d.missing().len()), ("-M1", Some(amps), 0), "{text}: {d:?}");
+    }
+}
+
+/// A -48 V supply for telecommunication: its loads are rated by the size of the voltage.
+#[test]
+fn a_load_at_a_negative_voltage_is_sized_like_at_a_positive_one() {
+    let drop = |name: &str, voltage: &str, rated: &str| {
+        let mut k = Kit::new();
+        k.prj.potentials.push(openecraft_core::model::potentials::PotentialDef { name: name.into(), kind: openecraft_core::model::potentials::PotentialKind::DcPlus, voltage: voltage.into(), ..Default::default() });
+        let plus = k.sym("pot_24", 100.0, 20.0, "", name);
+        let e1 = k.sym("heater", 100.0, 80.0, "-E1", "");
+        let minus = k.sym("pot_0v", 100.0, 120.0, "", "0V");
+        let f1 = k.sym("cb1", 100.0, 40.0, "-F1", "");
+        k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "6 A".into());
+        k.wire((plus, ""), (f1, "1"));
+        k.core((f1, "2"), (e1, "1"), "-W1", "1");
+        k.wire((e1, "2"), (minus, ""));
+        k.cable("-W1", "1 2", "1.5 mm²", 10.0);
+        k.part("-E1", FnKind::Heater, "1 2", |p| (p.power, p.voltage) = ("96 W".into(), rated.into()));
+        let d = cable_drops(&k.prj, &openecraft_core::analysis::Analysis::build(&k.prj).connections).remove(0);
+        assert_eq!(d.voltage, Some(48.0), "{name}: {d:?}");
+        (d.current, d.voltage, d.drop)
+    };
+    let plus = drop("+48V", "48 V DC", "48 V DC");
+    assert_eq!((plus.0, plus.1), (Some(2.0), Some(48.0)));
+    assert_eq!(drop("-48V", "-48 V DC", "-48 V DC"), plus);
+    assert_eq!(drop("-48V", "-48 V DC", ""), plus);
+}
