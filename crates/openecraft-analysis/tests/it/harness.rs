@@ -291,7 +291,14 @@ fn a_ferrule_of_a_harness_wire_is_counted_once() {
         prj.layout.ferrules = true;
         prj.layout.twin_ferrules = twins;
         let an = openecraft_analysis::checked_analysis(&prj);
-        assert!(wires(&prj, &an, "-WH1").iter().all(|w| w.routed), "every wire of it is in the panel wiring");
+        // All wires: those of the panel, and those of the harness that leave it.
+        let mut wiring = an.wiring.to_vec();
+        let outside: Vec<_> = wires(&prj, &an, "-WH1").into_iter().filter(|w| !w.routed).collect();
+        assert!(!outside.is_empty());
+        for w in outside {
+            let (from, to) = (format!("{}:{}", w.from.0, w.from.1), format!("{}:{}", w.to.0, w.to.1));
+            wiring.push(openecraft_core::panel::RoutedWire { from, to, cross_section: w.cross_section, ..wiring[0].clone() });
+        }
         let mut taken = Taken::default();
         let own = material::lines(&prj, &an, &an.ends, &prj.harnesses[0], &mut taken);
         assert!(own.iter().all(|l| l.kind == material::Kind::Terminal && l.quantity >= 1.0) && !own.is_empty());
@@ -300,7 +307,7 @@ fn a_ferrule_of_a_harness_wire_is_counted_once() {
         for l in own {
             *sum.entry(l.part).or_default() += l.quantity as usize;
         }
-        let whole: BTreeMap<String, usize> = terminal_material(&prj, &an.ends, &an.wiring).into_iter().collect();
+        let whole: BTreeMap<String, usize> = terminal_material(&prj, &an.ends, &wiring).into_iter().collect();
         assert_eq!(sum, whole, "twin ferrules: {twins}");
         // A harness with a part brings its ferrules: the panel wiring has only the others.
         let count = |prj: &Project| -> f32 { whole.keys().filter_map(|p| billed(prj, p)).map(|(n, _)| n.parse::<f32>().unwrap()).sum() };
