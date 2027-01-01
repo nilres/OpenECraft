@@ -440,6 +440,7 @@ First byte of the inputs (and outputs)	Primul octet al intrărilor (și ieșiril
 First byte of the outputs if it differs; -1 removes it	Primul octet al ieșirilor, dacă diferă; -1 îl elimină
 First counter value (default 1)	Prima valoare a contorului (implicit 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dă mai întâi dispozitivelor ale căror litere nu se potrivesc cu codurile de litere ale proiectului codul clasei lor (-K3 în -QA3, cu toate funcțiile lor)
+First number (default 1)	Primul număr (implicit 1)
 First page number (default 1)	Numărul primei pagini (implicit 1)
 First row with the column names	Primul rând cu numele coloanelor
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Montează capacele din plastic ale tuturor câmpurilor grilei unei carcase, sau ale fiecărei carcase, sau le scoate pe toate
@@ -588,6 +589,7 @@ Ids of the symbols of the pins to move (see get_plug)	Id-urile simbolurilor pini
 Ids of the symbols of the pins to number (see get_plug); without them all	Id-urile simbolurilor pinilor de numerotat (vezi get_plug); fără ele, toți
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id-urile bornelor de unit (vezi get_strip); un bloc se unește cu toate nivelurile sale
 Ids of the terminals to move (see get_strip)	Id-urile bornelor de mutat (vezi get_strip)
+Ids of the terminals (see get_strip)	Id-urile bornelor (vezi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id-urile bornelor de numerotat (vezi get_strip); fără ele, toate
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminarea pe planul util pe care trebuie să o atingă câmpul, în lx; fără: ce cere încăperea
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an, în lx; 0: necunoscută

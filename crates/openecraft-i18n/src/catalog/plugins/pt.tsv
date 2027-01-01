@@ -441,6 +441,7 @@ First byte of the inputs (and outputs)	Primeiro byte das entradas (e saídas)
 First byte of the outputs if it differs; -1 removes it	Primeiro byte das saídas, se for diferente; -1 o remove
 First counter value (default 1)	Primeiro valor do contador (padrão 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Dar primeiro aos dispositivos cujas letras não se ajustam aos códigos de letras do projeto o código da sua classe (-K3 para -QA3, com todas as suas funções)
+First number (default 1)	Primeiro número (padrão 1)
 First page number (default 1)	Primeiro número de página (padrão 1)
 First row with the column names	Primeira linha com os nomes das colunas
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monta as tampas plásticas de todos os campos da grade de campos de um gabinete, ou de todos os gabinetes, ou retira todas
@@ -589,6 +590,7 @@ Ids of the symbols of the pins to move (see get_plug)	Ids dos símbolos dos pino
 Ids of the symbols of the pins to number (see get_plug); without them all	Ids dos símbolos dos pinos a numerar (ver get_plug); sem eles, todos
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Ids dos bornes a unir (ver get_strip); um bloco é unido com todos os seus níveis
 Ids of the terminals to move (see get_strip)	Ids dos bornes a mover (ver get_strip)
+Ids of the terminals (see get_strip)	Ids dos bornes (ver get_strip)
 Ids of the terminals to number (see get_strip); without them all	Ids dos bornes a numerar (ver get_strip); sem eles, todos
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminância no plano de trabalho que o campo deve atingir, em lx; sem: o que a sala exige
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Iluminância externa que metade das horas de luz do dia de um ano atinge, em lx; 0: desconhecida
