@@ -1602,6 +1602,27 @@ das Versionen vor ihnen nicht lesen können. Das Beispiel *Schaltschrank mit ein
 ein Relais auf einer Platte vor der Montageplatte mit den Drähten zwischen den beiden
 Ebenen.
 
+## Von einem ähnlichen Gehäuse übernehmen
+
+*Ähnliche Gehäuse* in den Eigenschaften eines Schranks vergleicht ihn mit den anderen Schränken des
+Projekts und listet die zehn ähnlichsten, den besten zuerst, mit einem Prozentwert. Ein Viertel davon
+ist die Größe des Schranks, der Rest seine Elemente: Ein Element zählt mit seiner Größe, seiner Lage
+auf seiner Fläche und seinem Artikel oder, wenn der ein anderer ist, den Wörtern der
+Artikelbeschreibung. Ein Element ohne Gegenstück zählt nichts.
+
+*Übernehmen* gibt dem Schrank, was der andere hat und ihm fehlt: Montageebenen, die Fläche der
+Montageplatte sowie Befestigung, Bohrbild, Kollisionsklasse und Kanaleinstellungen (gesperrt,
+bevorzugt) der Elemente mit Gegenstück. Eine Ebene behält ihre Abstände zu den Kanten der Fläche, zu
+der sie parallel ist, eine Trennwand oder Abdeckung die zu den Wänden, ein Schwenkrahmen den zur Tür;
+ein Blech, das seine Größe ändert, verliert seinen Artikel. Was der Schrank oder der Artikel eines
+Elements angibt, bleibt. Kein Element kommt hinzu, und ein Element behält seinen Platz auf seiner
+Fläche, wenn es nicht an einer Kante verankert ist, die sich verschoben hat. Die Tür und die
+Anreihung bleiben, wie sie sind.
+
+*Von Hand einzustellen* listet, was nicht passt, die Bleche, die einen Artikel brauchen, und die
+Elemente ohne Gegenstück; ein Klick wählt die Elemente aus. Das ist ein Rückgängig-Schritt. Befehle:
+`similar_enclosures`, `take_over_enclosure`.
+
 ## Innere Unterteilung (IEC 61439-2)
 
 Die Trennwände und Abdeckungen eines Schaltschranks unterteilen sein Inneres in

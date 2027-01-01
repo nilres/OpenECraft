@@ -1429,6 +1429,26 @@ versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
 
+## Take over from a similar enclosure
+
+*Similar enclosures* in the properties of a cabinet compares it with the other cabinets of the
+project and lists the ten most similar, the best first, with a percentage. A quarter of it is the
+size of the cabinet, the rest its items: an item counts with its size, its place on its face and its
+part, or the words of the part's description where that is another one. An item without a
+counterpart counts nothing.
+
+*Take over* gives the cabinet what the other one has and it lacks: mounting planes, the area of the
+mounting plate, and the fastening, drilling pattern, collision class and duct settings (closed,
+preferred) of the items with a counterpart. A plane keeps its distances to the edges of the face it is
+parallel to, a partition or a barrier those to the walls, a swing frame that to the door; a sheet that
+changes its size loses its part. What the cabinet or the part of an item states stays. No item is added,
+and an item keeps its place on its face unless it is anchored to an edge that moved. The door and the
+line-up stay as they are.
+
+*To be set by hand* lists what does not fit, the sheets that need a part and the items without a
+counterpart; a click selects the items. It is one undo step. Commands: `similar_enclosures`,
+`take_over_enclosure`.
+
 ## Internal separation (IEC 61439-2)
 
 The partitions and barriers of a cabinet divide its inside into **compartments**: the
