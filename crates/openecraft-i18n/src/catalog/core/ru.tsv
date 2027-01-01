@@ -3187,6 +3187,7 @@ yellow	жёлтый
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: её свободный край ударился бы о бок шкафа
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: {} на её задней стороне ударился бы о бок шкафа
 {}: symbol {} draws no main function; exchange the symbol first	{}: символ {} не изображает главную функцию; сначала замените символ
+{}: symbol {} has not as many connection points as the terminal	{}: у символа {} не столько точек подключения, сколько у клеммы
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: число точек подключения у символа {} — {}, у начерченного символа — {}
 {}: symbol {} is no function of this device	{}: символ {} не является функцией этого устройства
 {}: terminal {} does not stand next to its block {}	{}: клемма {} стоит не рядом со своим блоком {}
@@ -3235,6 +3236,7 @@ yellow	жёлтый
 {}: the station has no port {}	{}: у станции нет порта {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: цепочки фотоэлектрического поля {} соединяют {} модулей, в поле {}
 {}: the symbol is the function of further placements	{}: символ является функцией дополнительных размещений
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: сама клемма находится на листе {}, который не обрабатывается; для части она нужна на листе схемы
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) больше рабочей зоны {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: толщина {} – {} мм, {} обрабатывает не более {} мм
 {}: there is no letter-code class {}	{}: класса буквенного кода {} нет

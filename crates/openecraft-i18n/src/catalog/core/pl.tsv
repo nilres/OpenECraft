@@ -3215,6 +3215,7 @@ yellow	żółty
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: rama uchylna {} nie może się wychylić: jej swobodna krawędź uderzyłaby w bok szafy
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: rama uchylna {} nie może się wychylić: {} na jej tylnej stronie uderzyłby w bok szafy
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} nie przedstawia funkcji głównej; najpierw wymień symbol
+{}: symbol {} has not as many connection points as the terminal	{}: symbol {} nie ma tylu punktów połączeń co zacisk
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} ma punkty połączeń w liczbie {}, a narysowany symbol: {}
 {}: symbol {} is no function of this device	{}: symbol {} nie jest funkcją tego urządzenia
 {}: terminal {} does not stand next to its block {}	{}: zacisk {} nie stoi obok swojego bloku {}
@@ -3263,6 +3264,7 @@ yellow	żółty
 {}: the station has no port {}	{}: stacja nie ma portu {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: łańcuchy instalacji PV {} łączą {} modułów, instalacja ma {}
 {}: the symbol is the function of further placements	{}: symbol jest funkcją dodatkowych umieszczeń
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: sam zacisk jest na stronie {}, która nie jest analizowana; część wymaga, aby był na stronie schematu
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) jest większa niż obszar roboczy {}
 {}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{}: {} płaskowniki szyny miedzianej {} są oddalone o {} mm, wymagane co najmniej {} mm
 {}: the {} bars of copper bar {} collide with each other	{}: {} płaskowniki szyny miedzianej {} kolidują ze sobą

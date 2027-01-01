@@ -3067,6 +3067,7 @@ yellow	黄
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 空いている端がエンクロージャーの側面に当たります
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 背面の {} がエンクロージャーの側面に当たります
 {}: symbol {} draws no main function; exchange the symbol first	{}: シンボル {} は主機能を表しません。先にシンボルを交換してください
+{}: symbol {} has not as many connection points as the terminal	{}: シンボル {} の接続ポイントの数が端子より少なくなっています
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: シンボル {} の接続ポイントは {} 個ですが、描画されているシンボルは {} 個です
 {}: symbol {} is no function of this device	{}: シンボル {} はこのデバイスの機能ではありません
 {}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
@@ -3112,6 +3113,7 @@ yellow	黄
 {}: the station has no port {}	{}: ステーションにポート {} がありません
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：PVアレイ {} のストリングは {} 枚のモジュールを接続していますが、アレイには {} 枚です
 {}: the symbol is the function of further placements	{}: このシンボルは追加の配置の機能です
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: 端子自体は評価されないページ {} にあります。端子の部分を描画するには、端子が回路図ページにある必要があります
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) は {} の加工範囲より大きいです
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません

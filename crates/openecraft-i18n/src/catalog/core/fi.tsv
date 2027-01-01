@@ -5032,6 +5032,7 @@ yellow	keltainen
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: sen vapaa reuna osuisi kaapin sivuun
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: {} sen takapuolella osuisi kaapin sivuun
 {}: symbol {} draws no main function; exchange the symbol first	{}: symboli {} ei esitä päätoimintoa; vaihda ensin symboli
+{}: symbol {} has not as many connection points as the terminal	{}: symbolilla {} ei ole yhtä monta liitäntäpistettä kuin riviliittimellä
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbolissa {} on {} liitäntäpistettä, piirretyssä symbolissa {}
 {}: symbol {} is no function of this device	{}: symboli {} ei ole tämän laitteen toiminto
 {}: terminal {} does not stand next to its block {}	{}: riviliitin {} ei ole lohkonsa {} vieressä
@@ -5107,6 +5108,7 @@ yellow	keltainen
 {}: the supply delivers {} A, above the rated current of the assembly {} A, and no protective device limits it	{}: syöttö antaa {} A, mikä ylittää kojeiston mitoitusvirran {} A, eikä mikään suojalaite rajoita sitä
 {}: the symbol is the function of further placements	{}: symboli on lisäsijoitusten toiminto
 {}: the temperature rise must be verified by test ({})	{}: lämpenemä on todennettava testauksella ({})
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: itse riviliitin on sivulla {}, jota ei arvioida; pala edellyttää, että se on piirikaaviosivulla
 {}: the terminals {} and {} of different functional units are both in compartment {}: form {} separates them	{}: eri toimintayksiköiden liittimet {} ja {} ovat molemmat osastossa {}: muoto {} erottaa ne
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) on suurempi kuin koneen {} työalue
 {}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{0}: kuparikiskon {2} {1} kiskoa ovat {3} mm:n päässä toisistaan, vähintään {4} mm vaaditaan
