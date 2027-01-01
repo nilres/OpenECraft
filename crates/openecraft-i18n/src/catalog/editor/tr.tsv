@@ -15,6 +15,7 @@
 (set, type to replace)	(ayarlı, değiştirmek için yazın)
 (standard columns)	(standart sütunlar)
 (top level)	(en üst düzey)
+(unchanged)	(değişmedi)
 (whole project)	(tüm proje)
 (your grid size)	(ızgara boyutunuz)
 * (all)	* (tümü)
@@ -168,6 +169,7 @@ Add point	Nokta ekle
 Add profile for this connector	Bu bağlayıcı için profil ekle
 Add property	Özellik ekle
 Add rule	Kural ekle
+Add selection	Seçimi ekle
 Add sort key	Sıralama ölçütü ekle
 Add task area	Görev alanı ekle
 Add the facing cutout in {}	{} içine karşılıklı kesimi ekle
@@ -232,6 +234,7 @@ All own title blocks as library file	Kendi antetlerinin tümü kitaplık dosyas�
 All pages	Tüm sayfalar
 All pages in the simulated state (PDF)	Simüle edilen durumdaki tüm sayfalar (PDF)
 All report pages	Tüm rapor sayfaları
+All states	Tüm durumlar
 All the way down	Tamamen aşağıda
 All user symbols as library file	Kütüphane dosyası olarak tüm kullanıcı sembolleri
 All wires of this potential are highlighted.	Bu potansiyelin tüm telleri vurgulanır.
@@ -411,6 +414,8 @@ Bus system	Bus sistemi
 Bus systems	Bus sistemleri
 Bus topology	Bus topolojisi
 Busbar systems in the duct and rail totals	Kanal ve ray toplamlarında bara sistemleri
+By macro	Makroya göre
+By page	Sayfaya göre
 By placement: the end placed first	Yerleşime göre: ilk yerleştirilen uç
 By tag order: the end whose device tag comes first	Etiket sırasına göre: cihaz etiketi önce gelen uç
 Byte order mark	Bayt sırası işareti
@@ -779,6 +784,7 @@ Dark grey	Koyu gri
 Dark grid	Koyu ızgara
 Dash-dot	Çizgi-nokta
 Dashed	Kesik çizgili
+Data entered by hand was replaced in {} macro boxes	Elle girilen veriler {} makro kutusunda değiştirildi
 Data of the project: {}	Projenin verileri: {}
 Day	Gün
 Daylight	Gün ışığı
@@ -815,6 +821,7 @@ Delete enclosure	Panoyu sil
 Delete enclosure {} with everything placed in it?	{} panosu içine yerleştirilen her şeyle birlikte silinsin mi?
 Delete group	Grubu sil
 Delete harness (its wires are removed from it)	Kablo demetini sil (telleri demetten çıkarılır)
+Delete its content too	İçeriğini de sil
 Delete link	Bağlantıyı sil
 Delete loop	Döngüyü sil
 Delete macro	Makroyu sil
@@ -845,6 +852,7 @@ Deleted by {} on {}	Silen: {}, {}
 Deleted completely: {} items of the layout, {} functions on the pages	Tamamen silindi: yerleşimin {} öğesi, sayfalardaki {} fonksiyon
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Tamamen silindi: yerleşimin {} öğesi, sayfalardaki {} fonksiyon; {} fonksiyon düzenlenemeyen sayfalarda kalır
 Deleted on {}	Silinme zamanı: {}
+Deletes the pages and objects of the option from the project	Seçeneğin sayfalarını ve nesnelerini projeden siler
 Deletes the report blocks at and below this level with the pages they generated	Bu seviyedeki ve altındaki rapor bloklarını oluşturdukları sayfalarla birlikte siler
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Seçili cihazları tüm projeden siler: tüm sayfalardaki fonksiyonlarını, pano yerleşimindeki ve 3D görünümdeki yerlerini, cihaz verilerini; seçili bir klemens tek başına silinir
 Deletes this copy of your changes for good	Değişikliklerinizin bu kopyasını kalıcı olarak siler
@@ -1117,6 +1125,7 @@ Every symbol of the project is placed	Projenin tüm sembolleri yerleştirilmiş
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Everything	Tümü
+Everything solid	Her şey opak
 Example projects	Örnek projeler
 Example: {}	Örnek: {}
 Exchange log	Değişim günlüğü
@@ -1380,6 +1389,7 @@ Highlights the net of the selected wire on every page, up to the next connection
 Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Seçili telin potansiyelini her sayfada, onu ileten her cihazın içinden geçerek vurgular; yeniden seçilince kapanır
 Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Seçili telin sinyalini her sayfada, klemenslerin ve koruma cihazlarının içinden geçerek anahtarlama kontaklarına ve yüklere kadar vurgular; yeniden seçilince kapanır
 Hinge	Menteşe
+Hold the view	Görünümü tut
 Holder distance	Tutucu aralığı
 Holders on the roof	Çatıdaki tutucular
 Holders on the walls	Duvarlardaki tutucular
@@ -1550,6 +1560,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Bua
 K, Q, MM …	K, Q, MM …
 Keep	Koru
 Keep connections	Bağlantıları koru
+Keep its content	İçeriğini koru
 Keep on this page	Bu sayfada tut
 Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki sayfayla birlikte tut
 Keep the degree of protection	Koruma derecesini koru
@@ -1580,7 +1591,6 @@ KiCad netlist	KiCad net listesi
 LM Studio (on this computer)	LM Studio (bu bilgisayarda)
 Label (grey)	Yazı (gri)
 Label field	Yazı alanı
-Labeling scheme	Etiketleme şeması
 Ladder rungs	Merdiven basamakları
 Landscape	Yatay
 Large dot	Büyük nokta
@@ -1713,6 +1723,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makro kütüphaneye kaydedildi
 Macro {} inserted as page {}	{} makrosu {} sayfası olarak eklendi
 Macro {} saved	{} makrosu kaydedildi
+Macro, page or state	Makro, sayfa veya durum
 Macros ({})	Makrolar ({})
 Macros inserted from now on are recorded as macro boxes.	Bundan sonra eklenen makrolar makro kutuları olarak kaydedilir.
 Macros not read ({})	Okunamayan makrolar ({})
@@ -1979,6 +1990,7 @@ No jump: plain crossing, connections have dots	Atlama yok: düz kesişim, bağla
 No local recovery copy of these changes has been written yet	Bu değişikliklerin yerel kurtarma kopyası henüz yazılmadı
 No longer reported	Artık bildirilmiyor
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Işık dağılımı veya ışık akısı bilinen bir tavan armatürü yok
+No macro box fits the filter.	Filtreye uyan makro kutusu yok.
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
 No modules: plug in PLC cards of the schematic.	Modül yok: şemadaki PLC kartlarını takın.
 No numbers for	Numara verilmeyecekler
@@ -2112,6 +2124,7 @@ Only in the project	Yalnızca projede
 Only messages of the current page	Yalnızca geçerli sayfanın mesajları
 Only of the same function category	Yalnızca aynı işlev kategorisinden
 Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfalarda (hiçbiri işaretli değil: tümünde)
+Only one option of a group is active	Bir grubun yalnızca bir seçeneği etkindir
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
@@ -2496,6 +2509,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Simülasyonun tüm cihazlarını durağan duruma, zamanını da sıfıra döndürür
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Başka bir disiplinin DXF / DWG çizimini sayfanın altına koyar, dosyasına bağlı ve kökenine göre sayfanın ölçeğinde yerleştirilmiş; öğeleri düzenlenemez
 Puts the page back into the main window	Sayfayı ana pencereye geri koyar
+Puts the pages and objects of the option back into the project	Seçeneğin sayfalarını ve nesnelerini projeye geri koyar
 Puts the project into the folder it was opened from	Projeyi açıldığı klasöre koyar
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Bu armatürün gerekli aydınlık şiddetine ulaşan en küçük düzenli alanını odanın tavanına yerleştirir
 Quick fix: one undo step	Hızlı düzeltme: bir geri alma adımı
@@ -2584,6 +2598,7 @@ Remove the folder from the database	Klasörü veritabanından kaldır
 Remove the language (its translations stay in the dictionary)	Dili kaldır (çevirileri sözlükte kalır)
 Remove the macro box (its items stay)	Makro kutusunu kaldır (öğeleri kalır)
 Remove the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldır
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Kapalı {} seçeneği kaldırılsın mı? {} nesnesi var, bunların {} tanesi sayfa.
 Remove the value	Değeri kaldır
 Remove the {} messages no longer reported	Artık bildirilmeyen {} mesajı kaldır
 Remove unused	Kullanılmayanları kaldır
@@ -2684,7 +2699,6 @@ Review	İnceleme
 Review ({})	İnceleme ({})
 Revision marks	Revizyon işaretleri
 Revision overview	Revizyon genel bakışı
-Revision style	Revizyon stili
 Revision {} approved by {}	Revizyon {}, {} tarafından onaylandı
 Revision {} created	Revizyon {} oluşturuldu
 Revision {} rejected by {}	Revizyon {}, {} tarafından reddedildi
@@ -3064,6 +3078,7 @@ Source and target	Kaynak ve hedef
 Source and target of connections	Bağlantıların kaynağı ve hedefi
 Source language	Kaynak dil
 Source or target	Kaynak veya hedef
+Source project	Kaynak proje
 Space	Ara çubuğu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Kapının arkasında cihazların boş bırakması gereken alan (kapıya monte cihazlar, kollar)
 Space kept free of routes, or for one class only: click two corners	Güzergâhlardan boş tutulan veya yalnızca bir sınıfa ayrılan alan: iki köşeye tıklayın
@@ -3157,6 +3172,7 @@ Switched-off option	Kapalı seçenek
 Switched-off options	Kapalı seçenekler
 Switches	Anahtarlar
 Switches the options with a condition by the configurator options	Koşullu seçenekleri yapılandırıcı seçeneklerine göre değiştirir
+Switches the other options of its group off	Grubundaki diğer seçenekleri kapatır
 Switches to this workspace with its panes at their default places	Bu çalışma alanına geçer ve bölmeleri varsayılan yerlerine koyar
 Switches, push buttons and room thermostats	Anahtarlar, butonlar ve oda termostatları
 Symbol editor	Sembol düzenleyici
@@ -3194,11 +3210,14 @@ Take over selected ({})	Seçilenleri aktar ({})
 Take over {} changes	{} değişikliği devral
 Take page out of its option	Sayfayı seçeneğinden çıkar
 Take pre-planning from the selected segment	Ön planlamayı seçili segmentten al
+Take selection out	Seçimi çıkar
 Take selection out of its option	Seçimi seçeneğinden çıkar
 Take single-line from the open page	Tek hatlıyı açık sayfadan al
 Take the acceptance back	Kabulü geri al
 Take the panel layout from the open mounting layout	Pano yerleşimini açık montaj planından al
 Take the room out of the building; it stays where it stands	Odayı binadan çıkar; olduğu yerde kalır
+Take the selection into the macro box; an update of the box replaces it	Seçimi makro kutusuna al; kutunun güncellenmesi onu değiştirir
+Take the selection out of the macro box; its items stay on the page	Seçimi makro kutusundan çıkar; öğeleri sayfada kalır
 Taken into the drawing: drawn faded	Çizime aktarıldı: soluk çizilir
 Takes over the layers of a settings scheme, e.g. exported from another project	Bir ayar şemasının katmanlarını alır, ör. başka bir projeden dışa aktarılmış
 Takes the comments as function texts (matched by address)	Açıklamaları fonksiyon metni olarak alır (adrese göre eşleştirilir)
@@ -3459,6 +3478,7 @@ The project of the last session is now kept in the browser's file system.	Son ot
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
 The project server has confirmed no save of this session yet	Proje sunucusu bu oturumun henüz hiçbir kaydını onaylamadı
 The project server {} could not open {}.	Proje sunucusu {} şunu açamadı: {}.
+The project uses the schemes of {}	Proje şunun şemalarını kullanıyor: {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proje {} olarak kaydedilecek. Orada zaten bir proje var ve değiştirilecek.
 The project's list; a change here gives the kind a list of its own.	Projenin listesi; buradaki bir değişiklik türe kendi listesini verir.
 The project's own page templates as a file	Projenin kendi sayfa şablonları dosya olarak
@@ -3475,6 +3495,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Rapor tablolar ve rapor sayfaları olarak
 The report block has changed	Rapor bloğu değişti
 The report definition comes from the standard {}: give it another name to store it as the project's own	Rapor tanımı {} standardından geliyor: projenin kendi tanımı olarak kaydetmek için ona başka bir ad verin
+The rest hidden	Geri kalanı gizli
+The rest see-through	Geri kalanı saydam
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Dosya sekmeli şerit menülerin yerini alır; Ctrl+Shift+P her komutu bulur.
 The room has no window to the sky	Odanın gökyüzüne bakan penceresi yok
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Aydınlatma görünümünde seçilen oda veya armatür: bir odanın kullanımı, gerekli aydınlık şiddeti, çalışma düzlemi ve yansıtma oranları; bir armatürün yeri, asılması, dönüşü ve ışığı
@@ -3536,6 +3558,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Gözl
 The update failed	Güncelleme başarısız oldu
 The values are texts in the source language: the dictionary translates them and the missing words list them	Değerler kaynak dildeki metinlerdir: sözlük bunları çevirir ve eksik sözcükler listesi gösterir
 The vertical wire	Dikey tel
+The view keeps its angle, zoom and place while you go from one to the next	Birinden diğerine geçerken görünüm açısını, yakınlaştırmasını ve yerini korur
 The view shows the whole face again	Görünüm yeniden yüzün tamamını gösterir
 The views of an enclosure are dragged together and have one scale and enclosure; this one stands for itself	Bir panonun görünüşleri birlikte sürüklenir, ölçekleri ve panoları ortaktır; bu görünüş tek başınadır
 The web version is updated on its server.	Web sürümü kendi sunucusunda güncellenir.
@@ -3678,6 +3701,7 @@ Use as page default	Sayfa varsayılanı yap
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
+Use schemes	Şemaları kullan
 Use the project's list	Projenin listesini kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
 Used by {} pages	{} sayfa tarafından kullanılıyor
@@ -3710,6 +3734,7 @@ Verify the project against it	Projeyi buna göre doğrula
 Verify while reading	Okurken doğrula
 Version history	Sürüm geçmişi
 Version {}	Sürüm {}
+Version, source and description of the macro	Makronun sürümü, kaynağı ve açıklaması
 Vertical	Dikey
 Vertical (mm, downwards)	Dikey (mm, aşağı doğru)
 Vertical alignment	Dikey hizalama
@@ -4014,6 +4039,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (başka bir projeden sabit sayfa)
 {} (in development)	{} (geliştiriliyor)
 {} (locked by {})	{} ({} tarafından kilitlendi)
+{} (missing)	{} (eksik)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not defined)	{} (tanımlı değil)
 {} (not placed in the layout)	{} (yerleşime konmamış)
@@ -4096,6 +4122,7 @@ x {}, z {}	x {}, z {}
 {} devices renamed	{} cihaz yeniden adlandırıldı
 {} differences to {}	{} ile {} fark
 {} dimensions selected	{} ölçü seçili
+{} do not fit	{} tanesi uymuyor
 {} doors	{} kapı
 {} down conductors with test joints, {} m of conductors	Ölçü klemensli {} iniş iletkeni, {} m iletken
 {} entries in {}	{1} içinde {0} giriş
