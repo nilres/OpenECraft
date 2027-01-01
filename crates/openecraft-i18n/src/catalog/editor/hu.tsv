@@ -841,6 +841,7 @@ Description {}	Leírás {}
 Descriptions	Leírások
 Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
+Designations of the parts	Az alkatrészek megnevezései
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
 Designations with letters	Betűs megnevezések
 Destination: each end shows the connection point at the other end	Cél: mindkét vég a másik végen lévő csatlakozási pontot mutatja
@@ -3492,6 +3493,7 @@ This representation has no drawing to place	Ennek az ábrázolásnak nincs elhel
 This value is no longer followed	Ennek az értéknek a követése megszűnt
 This value is set by hand	Ez az érték kézzel van beállítva
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Ez az ablak több projekt paneljeit mutatja: húzza a projektet a főablakra vagy egy projekt ablakára
+Those the function templates of the parts name; a row without one stays as it is	Azok, amelyeket az alkatrészek funkciósablonjai megadnak; az ilyen nélküli sor változatlan marad
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál

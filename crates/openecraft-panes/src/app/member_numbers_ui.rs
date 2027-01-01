@@ -74,7 +74,7 @@ pub enum CardOut {
 fn rule_args(rule: &Numbering) -> Value {
     json!({
         "start": rule.start, "step": rule.step, "prefix": rule.prefix, "suffix": rule.suffix, "sequence": rule.sequence.key(), "letters": rule.letters.key(),
-        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort
+        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort, "by_part": rule.by_part
     })
 }
 
@@ -163,7 +163,9 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
         openecraft_ui::ui_kit::card_header(ui, if terminals { tr("Number terminals") } else { tr("Number pins") });
         out = schemes_row(ui, prj, st, off);
         let rule = &mut st.rule;
-        ui.horizontal_wrapped(|ui| {
+        ui.checkbox(&mut rule.by_part, tr("Designations of the parts")).on_hover_text(tr("Those the function templates of the parts name; a row without one stays as it is"));
+        let numbers = !rule.by_part;
+        ui.add_enabled_ui(numbers, |ui| ui.horizontal_wrapped(|ui| {
             ui.label(tr("Start value"));
             ui.add(egui::DragValue::new(&mut rule.start).range(0..=MAX_NUMBER).clamp_existing_to_range(true));
             ui.label(tr("Step"));
@@ -172,13 +174,13 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
             ui.add(egui::TextEdit::singleline(&mut rule.prefix).desired_width(50.0));
             ui.label(tr("Suffix"));
             ui.add(egui::TextEdit::singleline(&mut rule.suffix).desired_width(50.0));
-        });
+        }));
         egui::Grid::new("numbering_rule").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Sequence"));
             let all: Vec<Sequence> = Sequence::ALL.into_iter().filter(|s| terminals || *s != Sequence::Level).collect();
-            choice(ui, "numbering_sequence", &mut rule.sequence, &all, Sequence::title);
+            ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_sequence", &mut rule.sequence, &all, Sequence::title));
             ui.label(tr("Designations with letters"));
-            choice(ui, "numbering_letters", &mut rule.letters, &Letters::ALL, Letters::title);
+            ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_letters", &mut rule.letters, &Letters::ALL, Letters::title));
             ui.end_row();
             ui.label(tr("Neutral conductor (N)"));
             choice(ui, "numbering_n", &mut rule.n, &Conductor::ALL, Conductor::title);
@@ -187,13 +189,13 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
             ui.end_row();
             if terminals {
                 ui.label(tr("Levels of a block"));
-                choice(ui, "numbering_levels", &mut rule.levels, &Levels::ALL, Levels::title);
+                ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_levels", &mut rule.levels, &Levels::ALL, Levels::title));
                 ui.end_row();
             }
         });
         ui.horizontal_wrapped(|ui| {
             ui.checkbox(&mut rule.open_only, tr("Only designations with ?")).on_hover_text(tr("A ? is the place of a number not given yet"));
-            ui.checkbox(&mut rule.fill_gaps, tr("Fill gaps")).on_hover_text(tr("Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered"));
+            ui.add_enabled(numbers, egui::Checkbox::new(&mut rule.fill_gaps, tr("Fill gaps"))).on_hover_text(tr("Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered"));
             ui.checkbox(&mut rule.sort, tr("Sort by the new designations")).on_hover_text(tr("Otherwise everything keeps its place"));
         });
         let ids = st.ids();

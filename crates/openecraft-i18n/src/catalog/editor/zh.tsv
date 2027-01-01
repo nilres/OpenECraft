@@ -815,6 +815,7 @@ Description {}	说明 {}
 Descriptions	描述
 Deselect	取消选择
 Designation side	标识侧
+Designations of the parts	部件的标识
 Designations separated by blanks; empty: those of the symbol	以空格分隔的代号；留空：使用符号的代号
 Designations with letters	带字母的标识
 Destination: each end shows the connection point at the other end	目标：每一端显示另一端的连接点
@@ -3373,6 +3374,7 @@ This representation has no drawing to place	此表示没有可放置的图形
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
+Those the function templates of the parts name; a row without one stays as it is	即部件功能模板指定的标识；没有标识的行保持原样
 Three fingers	三指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	此处必须有三条连接线相交：一条沿其方向，两条横向。在此之前连接按原理图顺序串接。
 Three-phase short-circuit current at the supply point	电源进线点的三相短路电流

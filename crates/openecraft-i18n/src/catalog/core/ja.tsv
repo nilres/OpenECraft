@@ -2360,15 +2360,16 @@ The pages were changed after the submission; submit the revision again	提出後
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	部品が名称 {} を複数回指定しているか、番号を付けない端子がすでに使用しています。番号を付ける行をマークしてください
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	図面のシールドの接続端がケーブルの設定と異なります。接続リストは図面に従います。対処: シールドを接続する各端にケーブルシールドのシンボルを配置するか、ケーブルのシールドの端の設定を変更してください。
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The prefix and the suffix cannot contain @, ? or a comma	プレフィックスとサフィックスに @、?、コンマは使用できません
 The program name is longer than {} characters	プログラム名が {} 文字を超えています
 The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
-The prefix and the suffix cannot contain @, ? or a comma	プレフィックスとサフィックスに @、?、コンマは使用できません
 The project cannot send its library items to its own folder	プロジェクトは自分のフォルダにライブラリ項目を送信できません
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}

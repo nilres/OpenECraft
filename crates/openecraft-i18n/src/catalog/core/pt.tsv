@@ -2463,15 +2463,16 @@ The pages were changed after the submission; submit the revision again	As págin
 The pairs the current passes through name connection point {}, which the definition does not have	Os pares pelos quais a corrente passa citam o ponto de conexão {}, que a definição não tem
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The part {} belongs in {}	A peça {} pertence a {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	As peças dão a designação {} mais de uma vez, ou um borne que não é numerado já a tem; marque as linhas a numerar
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	O esquema desenha a blindagem em extremidades diferentes das indicadas no cabo; a lista de conexões segue o esquema. Solução: coloque um símbolo de blindagem do cabo em cada extremidade onde a blindagem é conectada, ou altere as extremidades da blindagem do cabo.
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The prefix and the suffix cannot contain @, ? or a comma	O prefixo e o sufixo não podem conter @, ? nem vírgula
 The program name is longer than {} characters	O nome do programa tem mais de {} caracteres
 The program name {} is taken, reserved or too long: the program is called {}	O nome de programa {} está ocupado, reservado ou é longo demais: o programa chama-se {}
-The prefix and the suffix cannot contain @, ? or a comma	O prefixo e o sufixo não podem conter @, ? nem vírgula
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
 The project cannot send its library items to its own folder	O projeto não pode enviar seus itens de biblioteca para a própria pasta
 The project does not open: {}	O projeto não abre: {}

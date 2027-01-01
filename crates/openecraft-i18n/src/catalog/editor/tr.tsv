@@ -867,6 +867,7 @@ Description {}	Açıklama {}
 Descriptions	Açıklamalar
 Deselect	Seçimi kaldır
 Designation side	Tanım tarafı
+Designations of the parts	Parçaların tanımları
 Designations separated by blanks; empty: those of the symbol	Boşlukla ayrılmış tanımlamalar; boş: sembolünkiler
 Designations with letters	Harfli tanımlar
 Destination: each end shows the connection point at the other end	Hedef: her uç, diğer uçtaki bağlantı noktasını gösterir
@@ -3603,6 +3604,7 @@ This representation has no drawing to place	Bu gösterimin yerleştirilecek çiz
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın
+Those the function templates of the parts name; a row without one stays as it is	Parçaların fonksiyon şablonlarının belirttikleri; tanımı olmayan satır olduğu gibi kalır
 Three fingers	Üç parmak
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Burada üç tel birleşmeli: biri yönünde, ikisi enine. O zamana kadar bağlantı şema sırasında zincirlenir.
 Three-phase short-circuit current at the supply point	Besleme noktasındaki üç fazlı kısa devre akımı

@@ -646,3 +646,20 @@ fn an_area_has_a_part_of_its_own() {
     let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": ids[0], "part": "GEN.TB-2.5" }), true, &[]);
     step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
 }
+
+/// The designations of the function templates as a typed step, by a scheme too.
+#[test]
+fn terminals_are_named_by_the_templates_of_their_part() {
+    use crate::builtin::step_testing::step;
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let mut prj = openecraft_core::sample::demo_project();
+    let functions = ["U1", "V1"].map(|d| FunctionTemplate { designation: d.into(), ..FunctionTemplate::new(FnKind::Terminal, "1 2") });
+    prj.parts.push(Part { number: "ACME.MOTOR".into(), functions: functions.to_vec(), ..Default::default() });
+    prj.normalize();
+    let id = strips::terminals(&prj, "-X1")[0].id;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": id, "part": "ACME.MOTOR" }), true, &[]);
+    let prj = step(&p, &prj, "set_member_numbering", json!({ "name": "Motor", "by_part": true }), true, &[]);
+    let prj = step(&p, &prj, "number_terminals", json!({ "strip": "-X1", "scheme": "Motor" }), true, &[]);
+    assert_eq!(strips::terminals(&prj, "-X1").into_iter().map(|t| t.label).collect::<Vec<_>>(), ["U1", "V1", "3", "PE"]);
+}

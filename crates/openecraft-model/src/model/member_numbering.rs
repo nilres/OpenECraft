@@ -204,6 +204,9 @@ pub struct Numbering {
     pub fill_gaps: bool,
     /// The strip or plug is sorted by its new designations; else everything keeps its place.
     pub sort: bool,
+    /// The designations the function templates of the parts name for what fills them, instead of numbers.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub by_part: bool,
 }
 
 impl Default for Numbering {
@@ -221,6 +224,7 @@ impl Default for Numbering {
             open_only: false,
             fill_gaps: true,
             sort: false,
+            by_part: false,
         }
     }
 }

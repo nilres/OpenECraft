@@ -839,6 +839,7 @@ Description {}	Описание {}
 Descriptions	Описания
 Deselect	Снять выбор
 Designation side	Сторона обозначения
+Designations of the parts	Обозначения из изделий
 Designations separated by blanks; empty: those of the symbol	Обозначения через пробел; пусто: обозначения символа
 Designations with letters	Обозначения с буквами
 Destination: each end shows the connection point at the other end	Адресная: каждый конец показывает точку подключения на другом конце
@@ -3487,6 +3488,7 @@ This representation has no drawing to place	У этого представлен
 This value is no longer followed	Это значение больше не отслеживается
 This value is set by hand	Это значение задано вручную
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Это окно показывает панели нескольких проектов: перетащите проект в главное окно или в окно проекта
+Those the function templates of the parts name; a row without one stays as it is	Те, что называют шаблоны функций изделий; строка без такого остаётся как есть
 Three fingers	Три пальца
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Здесь должны сходиться три провода: один в его направлении и два поперёк. До тех пор соединение выстраивается в порядке схемы.
 Three-phase short-circuit current at the supply point	Ток трёхфазного короткого замыкания в точке питания

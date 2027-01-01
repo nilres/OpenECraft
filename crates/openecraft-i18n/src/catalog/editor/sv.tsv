@@ -840,6 +840,7 @@ Description {}	Beskrivning {}
 Descriptions	Beskrivningar
 Deselect	Avmarkera
 Designation side	Beteckningens sida
+Designations of the parts	Artiklarnas beteckningar
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Designations with letters	Beteckningar med bokstäver
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
@@ -3488,6 +3489,7 @@ This representation has no drawing to place	Den här representationen har ingen 
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
+Those the function templates of the parts name; a row without one stays as it is	De som artiklarnas funktionsmallar anger; en rad utan någon förblir som den är
 Three fingers	Tre fingrar
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Här måste tre ledare mötas: en i dess riktning och två tvärs över. Till dess kedjas förbindelsen i schemats ordning.
 Three-phase short-circuit current at the supply point	Trefasig kortslutningsström vid matningspunkten

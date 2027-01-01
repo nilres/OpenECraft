@@ -840,6 +840,7 @@ Description {}	Popis {}
 Descriptions	Popisy
 Deselect	Zrušit výběr
 Designation side	Strana označení
+Designations of the parts	Označení z artiklů
 Designations separated by blanks; empty: those of the symbol	Označení oddělená mezerami; prázdné: označení symbolu
 Designations with letters	Označení s písmeny
 Destination: each end shows the connection point at the other end	Cíl: každý konec ukazuje přípojný bod na druhém konci
@@ -3488,6 +3489,7 @@ This representation has no drawing to place	Toto zobrazení nemá výkres k umí
 This value is no longer followed	Tato hodnota se již nesleduje
 This value is set by hand	Tato hodnota je nastavena ručně
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Toto okno zobrazuje panely několika projektů: přetáhněte projekt do hlavního okna nebo do okna některého projektu
+Those the function templates of the parts name; a row without one stays as it is	Ta, která uvádějí šablony funkcí artiklů; řádek bez něj zůstane, jak je
 Three fingers	Tři prsty
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Zde se musí stýkat tři vodiče: jeden v jeho směru a dva napříč. Do té doby je spojení řetězeno v pořadí ve schématu.
 Three-phase short-circuit current at the supply point	Třífázový zkratový proud v místě přívodu

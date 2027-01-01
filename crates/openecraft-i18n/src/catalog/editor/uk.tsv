@@ -839,6 +839,7 @@ Description {}	Опис {}
 Descriptions	Описи
 Deselect	Скасувати вибір
 Designation side	Сторона позначення
+Designations of the parts	Позначення з виробів
 Designations separated by blanks; empty: those of the symbol	Позначення через пробіл; порожньо: позначення символу
 Designations with letters	Позначення з літерами
 Destination: each end shows the connection point at the other end	Призначення: кожен кінець показує точку підключення на іншому кінці
@@ -3487,6 +3488,7 @@ This representation has no drawing to place	Це подання не має кр
 This value is no longer followed	Це значення більше не відстежується
 This value is set by hand	Це значення задано вручну
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Це вікно показує панелі кількох проєктів: перетягніть проєкт у головне вікно або у вікно проєкту
+Those the function templates of the parts name; a row without one stays as it is	Ті, що називають шаблони функцій виробів; рядок без такого залишається як є
 Three fingers	Три пальці
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Тут мають сходитися три проводи: один у його напрямку і два впоперек. До того з'єднання вибудовується в порядку схеми.
 Three-phase short-circuit current at the supply point	Трифазний струм короткого замикання в точці живлення

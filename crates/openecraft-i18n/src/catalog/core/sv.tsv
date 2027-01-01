@@ -2459,15 +2459,16 @@ The pages were changed after the submission; submit the revision again	Sidorna �
 The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklarna ger beteckningen {} mer än en gång, eller så har en som inte numreras den redan; markera raderna som ska numreras
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat ritar skärmen vid andra ändar än kabeln anger; förbindningslistan följer schemat. Åtgärd: placera en kabelskärmsymbol vid varje ände där skärmen är ansluten, eller ändra ändarna för kabelns skärm.
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The prefix and the suffix cannot contain @, ? or a comma	Prefixet och suffixet får inte innehålla @, ? eller kommatecken
 The program name is longer than {} characters	Programnamnet är längre än {} tecken
 The program name {} is taken, reserved or too long: the program is called {}	Programnamnet {} är upptaget, reserverat eller för långt: programmet heter {}
-The prefix and the suffix cannot contain @, ? or a comma	Prefixet och suffixet får inte innehålla @, ? eller kommatecken
 The project cannot be written as files: {}	Projektet kan inte skrivas som filer: {}
 The project cannot send its library items to its own folder	Projektet kan inte skicka sina biblioteksobjekt till sin egen mapp
 The project does not open: {}	Projektet går inte att öppna: {}

@@ -113,6 +113,26 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
     out
 }
 
+/// The designations `names` (`None`: none for it) for the `items` to be numbered. What stays keeps its designation to
+/// itself, as in [`assign`]: a name it has already, or that comes twice, is refused.
+fn by_name(items: &[Item], names: Vec<Option<String>>, taken: &[String], rule: &Numbering) -> Result<Vec<Option<String>>, String> {
+    let named: Vec<Option<String>> = items
+        .iter()
+        .zip(names)
+        .map(|(it, name)| name.filter(|_| it.chosen && it.conductor == Conductor::Number && (!rule.open_only || it.label.contains('?'))))
+        .collect();
+    let mut used: HashSet<&str> = taken.iter().map(String::as_str).chain(items.iter().zip(&named).filter(|(_, n)| n.is_none()).map(|(it, _)| it.label.as_str())).collect();
+    for (i, name) in named.iter().enumerate() {
+        let Some(name) = name else { continue };
+        // The levels of a block may share one.
+        let shared = (0..i).any(|k| items[k].block == items[i].block && items[k].level != items[i].level && named[k].as_ref() == Some(name));
+        if !used.insert(name) && !shared {
+            return Err(tr_fmt!("The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered", name));
+        }
+    }
+    Ok(named.into_iter().zip(items).map(|(n, it)| n.filter(|n| *n != it.label)).collect())
+}
+
 /// The connection points where a cable lands, each with the place of the tag among the cables and
 /// of the core in its cable.
 struct Cables {
@@ -211,7 +231,7 @@ pub fn plan_terminals(prj: &Project, nl: &Netlist, conns: &[Connection], strip: 
         })
         .collect();
     let places: Vec<(usize, usize, u8)> = list.iter().map(|t| (t.page, t.sym, t.level)).collect();
-    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &[], rule);
+    let new = if rule.by_part { by_name(&items, strips::areas::designations(prj, strip), &[], rule)? } else { assign(&items, &sequence(prj, conns, &places, rule.sequence), &[], rule) };
     Ok(list.into_iter().zip(new).filter_map(|(t, new)| new.map(|new| Change { symbols: vec![(t.page, t.sym, t.id)], old: t.label, new })).collect())
 }
 
@@ -272,7 +292,12 @@ pub fn plan_pins(prj: &Project, nl: &Netlist, conns: &[Connection], plug: &str, 
     let theirs = plugs::mating_plug(prj, plug).into_iter().flat_map(|other| plugs::designations(prj, &other).into_iter().chain(open(&other)).collect::<Vec<_>>());
     let taken: Vec<String> = theirs.chain(open(plug)).filter(|l| !pins.iter().any(|(label, _)| label == l)).collect();
     let places: Vec<(usize, usize, u8)> = pins.iter().map(|(_, all)| (all[0].page, all[0].sym, 1)).collect();
-    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule);
+    let new = if rule.by_part {
+        let mut names = plugs::part_designations(prj, plug).into_iter();
+        by_name(&items, items.iter().map(|_| names.next()).collect(), &taken, rule)?
+    } else {
+        assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule)
+    };
     Ok(pins.into_iter().zip(new).filter_map(|((old, all), new)| new.map(|new| Change { symbols: all.iter().map(|p| (p.page, p.sym, p.id)).collect(), old, new })).collect())
 }
 

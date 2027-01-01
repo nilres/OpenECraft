@@ -2341,15 +2341,16 @@ The pages were changed after the submission; submit the revision again	제출 �
 The pairs the current passes through name connection point {}, which the definition does not have	전류가 통과하는 쌍에 정의에 없는 연결 지점 {}이(가) 있습니다
 The part numbers {} differ only in case	부품 번호 {}은(는) 대소문자만 다릅니다
 The part {} belongs in {}	부품 {}은(는) {}에 있어야 합니다
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	부품이 명칭 {}을(를) 두 번 이상 지정하거나, 번호를 지정하지 않는 단자가 이미 사용 중입니다. 번호를 지정할 행을 표시하십시오
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	도면의 실드 연결 끝이 케이블 설정과 다릅니다. 연결 목록은 도면을 따릅니다. 해결: 실드가 연결되는 각 끝에 케이블 실드 심볼을 배치하거나 케이블 실드의 끝 설정을 변경하세요.
 The plot boundary crosses itself	부지 경계가 자기 자신과 교차합니다
 The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않습니다
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The prefix and the suffix cannot contain @, ? or a comma	접두사와 접미사에는 @, ? 또는 쉼표를 쓸 수 없습니다
 The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
 The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
-The prefix and the suffix cannot contain @, ? or a comma	접두사와 접미사에는 @, ? 또는 쉼표를 쓸 수 없습니다
 The project cannot send its library items to its own folder	프로젝트는 자신의 폴더로 라이브러리 항목을 보낼 수 없습니다
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}

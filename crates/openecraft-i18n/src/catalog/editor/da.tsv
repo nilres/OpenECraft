@@ -840,6 +840,7 @@ Description {}	Beskrivelse {}
 Descriptions	Beskrivelser
 Deselect	Fravælg
 Designation side	Betegnelsens side
+Designations of the parts	Artiklernes betegnelser
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
 Designations with letters	Betegnelser med bogstaver
 Destination: each end shows the connection point at the other end	Destination: Hver ende viser tilslutningspunktet i den anden ende
@@ -3488,6 +3489,7 @@ This representation has no drawing to place	Denne repræsentation har ingen tegn
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
+Those the function templates of the parts name; a row without one stays as it is	Dem, som artiklernes funktionsskabeloner angiver; en række uden en forbliver, som den er
 Three fingers	Tre fingre
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Her skal tre ledere mødes: en i dets retning og to på tværs. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Three-phase short-circuit current at the supply point	Trefaset kortslutningsstrøm ved forsyningspunktet

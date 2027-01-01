@@ -2458,15 +2458,16 @@ The pages were changed after the submission; submit the revision again	Stránky 
 The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artikly dávají označení {} vícekrát, nebo ho už má svorka, která se nečísluje; označte řádky, které se mají číslovat
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schéma kreslí stínění na jiných koncích, než uvádí kabel; seznam spojení se řídí schématem. Náprava: umístěte symbol stínění kabelu na každý konec, kde je stínění připojeno, nebo změňte konce stínění kabelu.
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rámeček výkresu {} pochází z normy {}: chcete-li změnit rámeček projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
+The prefix and the suffix cannot contain @, ? or a comma	Předpona ani přípona nesmí obsahovat @, ? ani čárku
 The program name is longer than {} characters	Název programu je delší než {} znaků
 The program name {} is taken, reserved or too long: the program is called {}	Název programu {} je obsazený, vyhrazený nebo příliš dlouhý: program se jmenuje {}
-The prefix and the suffix cannot contain @, ? or a comma	Předpona ani přípona nesmí obsahovat @, ? ani čárku
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project cannot send its library items to its own folder	Projekt nemůže odeslat své položky knihovny do vlastní složky
 The project does not open: {}	Projekt nelze otevřít: {}
