@@ -2210,7 +2210,7 @@ fn storing_the_state_of_the_app_waits_for_no_fold() {
     app.session.suspend();
     assert!(app.session.is_folding());
     let mut kept = Kept(Default::default());
-    eframe::App::save(&mut app, &mut kept);
+    eframe::App::save(&mut *app, &mut kept);
     assert!(app.session.is_folding() && app.session.dirty(), "the fold goes on");
     let shell: ShellState = stored::get(&kept, UI_KEY).unwrap();
     assert!(!shell.dirty, "the journal has the edit");
@@ -2561,7 +2561,7 @@ fn a_file_changed_between_two_runs_of_the_editor_is_asked_about() {
     rename_project(&mut app, "First run");
     app.save(&ctx, false);
     let mut kept = crate::app::tests::Memory::default();
-    eframe::App::save(&mut app, &mut kept);
+    eframe::App::save(&mut *app, &mut kept);
     // The copy of the project, which the editor keeps in a store of its own.
     eframe::Storage::set_string(&mut kept, "project_packed", openecraft_core::archive::pack(&app.session.prj));
     let mut theirs = openecraft_core::sample::demo_project();
