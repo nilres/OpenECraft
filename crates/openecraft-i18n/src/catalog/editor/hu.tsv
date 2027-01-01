@@ -143,6 +143,7 @@ Above the project name	A projekt neve fölött
 Accept as checked	Elfogadás ellenőrzöttként
 Accepted messages ({})	Elfogadott üzenetek ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	A már nem található elfogadott üzenetek eltűnnek; a többi üzenet változatlan marad
+Across flats	Laptávolság
 Active	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add I/O point texts	I/O pont szövegeinek hozzáadása
@@ -701,6 +702,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Javítsa
 Correct the tags in red to number the devices.	Javítsa ki a piros azonosítókat a készülékek számozásához.
 Counted as 0 kg, no part: {}	0 kg-mal számolva, alkatrész nélkül: {}
 Counted as 0 kg, no weight: {}	0 kg-mal számolva, tömeg nélkül: {}
+Counter-clockwise, about the middle of the cutout	Az óramutató járásával ellentétesen, a kivágás közepe körül
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
 Cover sheet, overview, graphics, report, mounting layout or a page template	Fedőlap, áttekintés, grafika, kimutatás, szerelési elrendezés vagy oldalsablon
 Covers	Lefed
@@ -730,7 +732,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Áram maximális teljesítménynél
 Current page only	Csak az aktuális oldal
 Current passes through	Áthaladó áram
-Current-carrying capacity: {} × IEC 60204-1, table 6	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat; 120 mm² felett IEC 60364-5-52, B.52.4 és B.52.5 táblázat
 Current: {} A	Áram: {} A
 Customer rule sets	Ügyfél-szabálykészletek
 Customer, plant or standard	Ügyfél, üzem vagy szabvány
@@ -2284,7 +2286,7 @@ Placeholders	Helyőrzők
 Placeholders are filled, e.g. a link with {project} and {page}	A helyőrzők kitöltődnek, pl. egy hivatkozás {project} és {page} értékkel
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Az azonosítókban, szövegekben és funkciószövegekben lévő helyőrzők, például {MOTOR}, beszúráskor töltődnek ki.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Helyőrzők: {n} számláló (a szöveg többi részének értékenként számolva), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} nélkül az azonos szövegű összeköttetések ugyanazt a számot kapják.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Helyőrzők: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Helyőrzők: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
@@ -3482,6 +3484,7 @@ Trust and start	Megbízom benne, indítás
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Csak akkor bízzon meg benne, ha tudja, ki készítette. Ezután a következő munkamenetekre is megmarad; egy másik verziónál a program újra kérdez.
 Trust this plugin?	Megbízik ebben a bővítményben?
 Try again	Újra
+Turn	Elforgatás
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Elforgatás a függőleges tengely körül, felülről nézve az óramutató járásával ellentétesen (90 °: az előlapok jobbra néznek)
 Turn along a vertical conductor	Elforgatás a függőleges vezető mentén
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Kapcsolja be, ha az ablaknak fekete széle van, és a kattintások az egérmutató mellé esnek: egyes grafikus illesztőprogramok eltolva rajzolják a rendszer címsora nélküli ablakot

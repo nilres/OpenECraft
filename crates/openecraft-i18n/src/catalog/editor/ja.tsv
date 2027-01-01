@@ -141,6 +141,7 @@ Above the project name	プロジェクト名の上
 Accept as checked	確認済みとして承認
 Accepted messages ({})	承認済みメッセージ ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	見つからなくなった承認済みメッセージは消え、その他のメッセージはそのまま残ります
+Across flats	二面幅
 Active	有効
 Actuators on the door	扉の操作部
 Add I/O point texts	I/O点のテキストを追加
@@ -682,6 +683,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	フィ�
 Correct the tags in red to number the devices.	デバイスに番号を付けるには、赤いタグを修正してください。
 Counted as 0 kg, no part: {}	0 kg として計算、部品なし: {}
 Counted as 0 kg, no weight: {}	0 kg として計算、重量なし: {}
+Counter-clockwise, about the middle of the cutout	切り欠きの中心を軸に反時計回り
 Counter-clockwise, e.g. 90 for texts running upwards	反時計回り。例: 上向きの文字は 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	表紙、概要、グラフィック、レポート、取付レイアウト、またはページテンプレート
 Covers	範囲
@@ -710,7 +712,7 @@ Ctrl + click on the text opens it as well	テキストを Ctrl + クリックし
 Ctrl+A	Ctrl+A
 Current at maximum power	最大出力時の電流
 Current passes through	電流の通過
-Current-carrying capacity: {} × IEC 60204-1, table 6	許容電流: {} × IEC 60204-1、表 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	許容電流: {} × IEC 60204-1、表 6。120 mm² 超は IEC 60364-5-52、表 B.52.4 および B.52.5
 Current: {} A	電流: {} A
 Customer rule sets	顧客ルールセット
 Customer, plant or standard	顧客、工場、または規格
@@ -2214,7 +2216,7 @@ Placeholders	プレースホルダー
 Placeholders are filled, e.g. a link with {project} and {page}	プレースホルダーが入ります（例: {project} と {page} を含むリンク）
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	タグ、テキスト、機能テキスト内の {MOTOR} などのプレースホルダーは、挿入時に値が入ります。
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	プレースホルダー: {n} カウンター (残りのテキストの値ごとにカウント)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}。{n} がない場合、同じテキストの接続は同じ番号を共有します。
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	プレースホルダー: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	プレースホルダー: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	配置スキーム
 Places	位置数
 Placing symbols	シンボルの配置
@@ -3369,6 +3371,7 @@ Trust and start	信頼して起動
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	作成者がわかっている場合にのみ信頼してください。その後は次回以降のセッションのために保存されます。別のバージョンの場合はもう一度確認します。
 Trust this plugin?	このプラグインを信頼しますか?
 Try again	再試行
+Turn	回転
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	鉛直軸まわりの回転 (上から見て反時計回り、90 °: 正面が右向き)
 Turn along a vertical conductor	垂直な導体に沿って回転
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	ウィンドウに黒い縁があり、クリックがマウス ポインターからずれる場合にオンにします：一部のグラフィック ドライバーは、システムのタイトル バーのないウィンドウをずらして描画します

@@ -142,6 +142,7 @@ Above the project name	Boven de projectnaam
 Accept as checked	Accepteren als gecontroleerd
 Accepted messages ({})	Geaccepteerde meldingen ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Geaccepteerde meldingen die niet meer gevonden worden verdwijnen; de andere meldingen blijven zoals ze zijn
+Across flats	Sleutelwijdte
 Active	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
@@ -700,6 +701,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Corrigee
 Correct the tags in red to number the devices.	Corrigeer de rode aanduidingen om de apparaten te nummeren.
 Counted as 0 kg, no part: {}	Geteld als 0 kg, zonder onderdeel: {}
 Counted as 0 kg, no weight: {}	Geteld als 0 kg, zonder gewicht: {}
+Counter-clockwise, about the middle of the cutout	Tegen de klok in, om het midden van de uitsparing
 Counter-clockwise, e.g. 90 for texts running upwards	Tegen de klok in, bijv. 90 voor teksten die omhoog lopen
 Cover sheet, overview, graphics, report, mounting layout or a page template	Voorblad, overzicht, grafiek, rapport, montagelay-out of een paginasjabloon
 Covers	Bedekt
@@ -729,7 +731,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Stroom bij maximaal vermogen
 Current page only	Alleen huidige pagina
 Current passes through	Stroom loopt door
-Current-carrying capacity: {} × IEC 60204-1, table 6	Stroombelastbaarheid: {} × IEC 60204-1, tabel 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Stroombelastbaarheid: {} × IEC 60204-1, tabel 6; boven 120 mm² IEC 60364-5-52, tabellen B.52.4 en B.52.5
 Current: {} A	Stroom: {} A
 Customer rule sets	Klantspecifieke regelsets
 Customer, plant or standard	Klant, fabriek of norm
@@ -2280,7 +2282,7 @@ Placeholders	Tijdelijke aanduidingen
 Placeholders are filled, e.g. a link with {project} and {page}	Plaatshouders worden ingevuld, bijv. een link met {project} en {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Tijdelijke aanduidingen zoals {MOTOR} in aanduidingen, teksten en functieteksten worden bij het invoegen ingevuld.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
@@ -3478,6 +3480,7 @@ Trust and start	Vertrouwen en starten
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Vertrouw de plugin alleen als u weet wie hem heeft gemaakt. Hij blijft dan bewaard voor de volgende sessies; bij een andere versie wordt het opnieuw gevraagd.
 Trust this plugin?	Deze plugin vertrouwen?
 Try again	Opnieuw proberen
+Turn	Draaiing
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Draaiing om de verticale as, van boven gezien linksom (90 °: de fronten wijzen naar rechts)
 Turn along a vertical conductor	Draaien langs een verticale geleider
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Inschakelen als het venster een zwarte rand heeft en klikken naast de muisaanwijzer terechtkomen: sommige grafische stuurprogramma's tekenen een venster zonder de titelbalk van het systeem verschoven

@@ -141,6 +141,7 @@ Above the project name	프로젝트 이름 위
 Accept as checked	확인됨으로 승인
 Accepted messages ({})	승인된 메시지({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	더 이상 발견되지 않는 승인된 메시지는 사라지고 다른 메시지는 그대로 남습니다
+Across flats	맞변 거리
 Active	활성
 Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
@@ -680,6 +681,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	필드�
 Correct the tags in red to number the devices.	장치에 번호를 매기려면 빨간색 태그를 수정하세요.
 Counted as 0 kg, no part: {}	0 kg로 계산, 부품 없음: {}
 Counted as 0 kg, no weight: {}	0 kg로 계산, 무게 없음: {}
+Counter-clockwise, about the middle of the cutout	컷아웃의 중심을 기준으로 반시계 방향
 Counter-clockwise, e.g. 90 for texts running upwards	시계 반대 방향, 예: 위쪽으로 쓰는 텍스트는 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	표지, 개요, 그래픽, 보고서, 장착 레이아웃 또는 페이지 템플릿
 Covers	범위
@@ -708,7 +710,7 @@ Ctrl + click on the text opens it as well	텍스트를 Ctrl + 클릭해도 열�
 Ctrl+A	Ctrl+A
 Current at maximum power	최대 전력 시 전류
 Current passes through	전류 통과
-Current-carrying capacity: {} × IEC 60204-1, table 6	허용 전류: {} × IEC 60204-1, 표 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	허용 전류: {} × IEC 60204-1, 표 6; 120 mm² 초과는 IEC 60364-5-52, 표 B.52.4 및 B.52.5
 Current: {} A	전류: {} A
 Customer rule sets	고객 규칙 세트
 Customer, plant or standard	고객, 공장 또는 표준
@@ -2211,7 +2213,7 @@ Placeholders	자리 표시자
 Placeholders are filled, e.g. a link with {project} and {page}	자리 표시자가 채워집니다(예: {project}와 {page}가 포함된 링크)
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	태그, 텍스트 및 기능 텍스트의 {MOTOR}와 같은 자리 표시자는 삽입 시 채워집니다.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	자리 표시자: {n} 카운터(나머지 값별로 카운트), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n}이 없으면 텍스트가 같은 연결은 번호를 공유합니다.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	자리 표시자: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	자리 표시자: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	배치 스키마
 Places	자리
 Placing symbols	심볼 배치
@@ -3365,6 +3367,7 @@ Trust and start	신뢰하고 시작
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	누가 만들었는지 아는 경우에만 신뢰하세요. 그러면 다음 세션을 위해 보관됩니다. 다른 버전이면 다시 묻습니다.
 Trust this plugin?	이 플러그인을 신뢰하시겠습니까?
 Try again	다시 시도
+Turn	회전
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	수직축 기준 회전, 위에서 볼 때 시계 반대 방향(90 °: 전면이 오른쪽을 향함)
 Turn along a vertical conductor	수직 도체를 따라 회전
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	창에 검은 테두리가 있고 클릭이 마우스 포인터 옆에 맞으면 켜십시오: 일부 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 잘못된 위치에 그립니다

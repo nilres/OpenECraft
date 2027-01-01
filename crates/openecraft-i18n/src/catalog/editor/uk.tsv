@@ -142,6 +142,7 @@ Above the project name	Над назвою проєкту
 Accept as checked	Прийняти як перевірене
 Accepted messages ({})	Прийняті повідомлення ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Прийняті повідомлення, які більше не знайдено, зникають; решта повідомлень лишається як є
+Across flats	Розмір під ключ
 Active	Активна
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
@@ -699,6 +700,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Випр
 Correct the tags in red to number the devices.	Виправте позначення, виділені червоним, щоб пронумерувати пристрої.
 Counted as 0 kg, no part: {}	Враховано як 0 кг, без виробу: {}
 Counted as 0 kg, no weight: {}	Враховано як 0 кг, без маси: {}
+Counter-clockwise, about the middle of the cutout	Проти годинникової стрілки, навколо центра вирізу
 Counter-clockwise, e.g. 90 for texts running upwards	Проти годинникової стрілки, наприклад 90 для текстів, що йдуть угору
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульна сторінка, огляд, графіка, звіт, монтажне компонування або шаблон сторінки
 Covers	Накриває
@@ -728,7 +730,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Струм за максимальної потужності
 Current page only	Лише поточна сторінка
 Current passes through	Струм проходить через
-Current-carrying capacity: {} × IEC 60204-1, table 6	Допустимий струм: {} × IEC 60204-1, таблиця 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Допустимий струм: {} × IEC 60204-1, таблиця 6; понад 120 mm² IEC 60364-5-52, таблиці B.52.4 і B.52.5
 Current: {} A	Струм: {} A
 Customer rule sets	Набори правил замовників
 Customer, plant or standard	Замовник, підприємство або стандарт
@@ -2279,7 +2281,7 @@ Placeholders	Заповнювачі
 Placeholders are filled, e.g. a link with {project} and {page}	Заповнювачі заповнюються, наприклад посилання з {project} і {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заповнювачі на кшталт {MOTOR} у позначеннях, текстах і текстах функцій заповнюються під час вставлення.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заповнювачі: {n} – лічильник (рахується для кожного значення решти тексту), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} з’єднання з однаковим текстом мають спільний номер.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Заповнювачі: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Заповнювачі: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Схеми розміщення
 Placements: {} of {} checked	Розміщення: позначено {} з {}
 Places	Місця
@@ -3477,6 +3479,7 @@ Trust and start	Довіряти й запустити
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Довіряйте йому, лише якщо знаєте, хто його створив. Тоді він зберігається для наступних сеансів; для іншої версії запитання з'явиться знову.
 Trust this plugin?	Довіряти цьому плагіну?
 Try again	Повторити
+Turn	Поворот
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Поворот навколо вертикалі проти годинникової стрілки, якщо дивитися згори (90 °: фронти повернуті праворуч)
 Turn along a vertical conductor	Повернути вздовж вертикального провідника
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Увімкніть, якщо вікно має чорну рамку, а клацання потрапляють повз вказівник миші: деякі графічні драйвери малюють вікно без системного заголовка зі зміщенням

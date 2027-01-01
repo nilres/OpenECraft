@@ -59,6 +59,7 @@ A region has at most {} corners	Et område har højst {} hjørner
 A region needs at least 3 corners	Et område skal have mindst 3 hjørner
 A room goes before or after another room	Et rum flyttes før eller efter et andet rum
 A room needs at least four walls	Et rum skal have mindst fire vægge
+A round cutout has no turn and no corner radius	En rund udskæring har hverken drejning eller hjørneradius
 A save of the project was stopped: open the project once, which finishes it	En lagring af projektet blev afbrudt: åbn projektet én gang, det fuldfører den
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En gemning af projektet blev afbrudt, før den var færdig. Åbn projektet én gang i skrivebordsprogrammet, som fuldfører gemningen, og åbn det derefter her igen.
 A section number consists of letters and digits and does not start with 0	Et afsnitsnummer består af bogstaver og cifre og begynder ikke med 0
@@ -458,6 +459,7 @@ Creation date	Oprettelsesdato
 Cross reference display	Visning af krydsreferencer
 Cross-section of the motor circuit	Motorkredsens tværsnit
 Cross-section {} carries {} A, less than the {} A of {}	Tværsnittet {} kan bære {} A, mindre end de {} A for {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Tværsnittet {} kan bære {} A, mindre end de {} A for {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Krydsningen på side {} passer ikke til sine ledere: den kræver en leder i alle fire retninger og intet tilslutningspunkt der
 Cubic metre per hour	Kubikmeter pr. time
 Cubic metre per second	Kubikmeter pr. sekund
@@ -898,6 +900,7 @@ Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
 Height of the room	Rumhøjde
 Hertz	Hertz
+Hexagon	Sekskant
 Hide the axis triad of the 3D view	Skjul aksekorset i 3D-visningen
 High-risk task area	Højrisiko-arbejdsplads
 Higher-level product (-)	Overordnet produkt (-)
@@ -1447,6 +1450,7 @@ Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
 Observer {}	Observatør {}
+Octagon	Ottekant
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1460,6 +1464,7 @@ One-way flow control valve	Envejs-strømningsventil
 Only a luminaire on the ceiling hangs below it	Kun en armatur på loftet hænger under det
 Only a luminaire on the ceiling is moved on the floor plan	Kun en armatur på loftet flyttes i plantegningen
 Only a place on the line of the rail takes an offset	Kun en plads på skinnens linje har en afstand
+Only a rectangular cutout has a corner radius	Kun en rektangulær udskæring har en hjørneradius
 Only another enclosure can be bayed there	Kun en anden kapsling kan sammenbygges der
 Only devices are mounted on a rail	Kun apparater monteres på en skinne
 Only revisions that are not released can be submitted	Kun revisioner, der ikke er frigivet, kan sendes
@@ -2106,6 +2111,7 @@ Slats are tilted by -90 to 90 degrees	Lameller hælder -90 til 90 grader
 Slats reflect 0 to less than 1 of the light	Lameller reflekterer 0 til mindre end 1 af lyset
 Sliding to the left	Skydes til venstre
 Sliding to the right	Skydes til højre
+Slotted hole	Langhul
 Smallest (lx)	Mindste (lx)
 Smoke alarm	Røgalarm
 Smoke detector	Røgdetektor
@@ -2318,6 +2324,7 @@ The connection point at {} has no name.	Tilslutningspunktet ved {} har intet nav
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
 The coordinates of the reference point must be numbers	Referencepunktets koordinater skal være tal
 The coordinates of the reference point {} are not valid	Referencepunktets {} koordinater er ugyldige
+The corner radius is at most half the short side: {} mm	Hjørneradius er højst halvdelen af den korte side: {} mm
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Grundens dagslys er sat til et tidspunkt, og dens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
@@ -2464,6 +2471,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Klokkeslættet er 0 til 24 timer
 The time zone is -12 to 14 hours from UTC	Tidszonen er -12 til 14 timer fra UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tegningshovedet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
+The turn or the corner radius is not a number	Drejningen eller hjørneradius er ikke et tal
 The view {} has no input named {}	Visningen {} har intet input med navnet {}
 The wall zone and the distance of the points cannot be negative	Vægzonen og afstanden mellem punkterne kan ikke være negative
 The weather file has {} of the 8760 hours of a year	Vejrfilen har {} af et års 8760 timer
@@ -2809,6 +2817,7 @@ pigtail {} mm	pigtail {} mm
 pilot	styre
 pink	lyserød
 pressure	tryk
+rated current of the busbar {}	mærkestrøm for samleskinnen {}
 red	rød
 released	frigivet
 rerouted (frozen route no longer possible)	ført igen (fastlåst føring ikke længere mulig)
@@ -3006,6 +3015,7 @@ yellow	gul
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: strengene leverer {} A, mere end de {} A, den bruger (effekten begrænses)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: strengene når en kortslutningsstrøm på {} A, mere end de {} A, den tåler
 {}, {} m apart	{}, {} m mellem dem
+{}, {}, installation method {}, {} × {}	{}, {}, installationsmetode {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} år er under 3 år
 {}: PV array {} covers a roof window	{}: solcelleanlæg {} dækker et ovenlysvindue
 {}: PV array {} has {} modules, its device {} has {}	{}: solcelleanlæg {} har {} moduler, dets enhed {} har {}
@@ -3088,6 +3098,7 @@ yellow	gul
 {}: none for this cross-section	{}: ingen til dette tværsnit
 {}: not in the single-line diagram	{}: ikke i enstregsdiagrammet
 {}: not placed in the panel layout	{}: ikke placeret i tavlelayoutet
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: ikke eftervist, i komponentdataene for samleskinnen {} bagved mangler mærkestrømmen eller skinnestørrelsen
 {}: only a single-line or overview symbol can be a further placement	{}: kun et enstreget symbol eller et oversigtssymbol kan være en yderligere placering
 {}: only terminals on schematic pages have levels ({})	{}: kun klemmer på diagramsider har etager ({})
 {}: open the project and save it before the folder is reorganised	{}: åbn projektet, og gem det, før mappen reorganiseres
@@ -3186,6 +3197,8 @@ yellow	gul
 {}: {} blocks the service space in front of {}	{}: {} spærrer serviceområdet foran {}
 {}: {} cannot be made on {}	{}: {} kan ikke fremstilles på {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} kan bære {} A, belastningen {} kræver {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} kan bære {} A, belastningen {} på {} A kræver {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} kan bære {} A, belastningerne {} på i alt {} A kræver {} A ({})
 {}: {} changed after it was mounted	{}: {} er ændret, efter at det blev monteret
 {}: {} collides with {}	{}: {} kolliderer med {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} nedledere, klasse {} kræver {} rundt om bygningen
