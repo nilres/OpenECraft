@@ -2723,6 +2723,11 @@ impl SymbolInst {
             None => self.label.clone(),
         }
     }
+
+    /// Whether an interruption point is the source of a star, by its own value of `function.star_source`.
+    pub fn is_star_source(&self) -> bool {
+        self.values.get("function.star_source").is_some_and(|v| v == "true")
+    }
 }
 
 /// The level of a terminal symbol in a project file: 2 to 9 is a level of its own, 0 and

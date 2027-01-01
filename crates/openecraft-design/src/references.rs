@@ -44,7 +44,7 @@ pub const STAR_PROPERTY: &str = "function.star_source";
 
 /// Is the interruption point the source of a star? By its own value: a default for all points would leave none to refer to it.
 pub fn star_source(symbol: &SymbolInst) -> bool {
-    symbol.values.get(STAR_PROPERTY).is_some_and(|v| *v == "true")
+    symbol.is_star_source()
 }
 
 /// Whether a function shows its cross references: `Automatic`, `Never` or `Always`
