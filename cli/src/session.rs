@@ -22,6 +22,7 @@ use openecraft_core::store::{journal_history as folder_history, journal, layout,
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
+use openecraft_parts::Manufacturers;
 use openecraft_session::copies::{self, CopyNotice};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
@@ -166,6 +167,8 @@ pub struct Session {
     /// `OPENECRAFT_TEMPLATES`, otherwise in the data folder of the editor); `None` in
     /// the tests.
     pub templates: Option<PathBuf>,
+    /// The parts folder or JSON parts database whose manufacturers the commands use (`--parts_database`).
+    pub parts_database: Option<PathBuf>,
     /// The folder plugins are installed in (`plugin_install`).
     pub plugins_dir: Option<PathBuf>,
     /// Further folders of external plugins (`OPENECRAFT_PLUGINS`).
@@ -289,6 +292,7 @@ impl Session {
             mcp_root: None,
             mcp_kept: Default::default(),
             templates: None,
+            parts_database: None,
             plugins_dir: None,
             plugin_folders: Vec::new(),
             trusted_plugins: None,
@@ -304,6 +308,14 @@ impl Session {
             hold_writes: false,
             branch: None,
             mcp_branch: None,
+        }
+    }
+
+    /// The manufacturers of the parts database in use: that of `--parts_database`, else the built-in ones.
+    pub fn manufacturers(&self) -> Result<Manufacturers, String> {
+        match &self.parts_database {
+            Some(path) => crate::tools::parts::manufacturers_of(path),
+            None => Ok(Manufacturers::default()),
         }
     }
 
@@ -344,6 +356,7 @@ impl Session {
         run.role_rights = self.role_rights.clone();
         run.follow_rights();
         run.templates = self.templates.clone();
+        run.parts_database = self.parts_database.clone();
         run.mcp_tools = self.mcp_tools.clone();
         run.mcp_tools_restricted = self.mcp_tools_restricted;
         run.mcp_root = self.mcp_root.clone();

@@ -77,7 +77,7 @@ pub fn unpack(bytes: &[u8], licence: &str, shared: bool) -> Result<Unpacked, Str
     folder.default_licence(licence)?;
     let mut failed = Vec::new();
     let mut refused = HashSet::new();
-    for f in folder.check(shared).into_iter().filter(|f| f.finding.severity == Severity::Error) {
+    for f in folder.check(shared, &openecraft_parts::BUILT_IN).into_iter().filter(|f| f.finding.severity == Severity::Error) {
         if !f.number.is_empty() {
             refused.insert(f.number.clone());
         }

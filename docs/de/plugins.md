@@ -20,7 +20,9 @@ Parameter eines Importers (`Registry::importer_with`) sind das, was der Benutzer
 kann: Der Editor fragt vor dem Import nach ihnen, die Kommandozeile nimmt sie als
 `--options`. Ein Importer kann außerdem sagen, was über eine Datei zu wissen ist, bevor
 sie importiert wird (`Registry::notes`): Der Editor zeigt diese Sätze über den
-Parametern, die Kommandozeile mit `import_project --inspect`. Das eingebaute Plugin
+Parametern, die Kommandozeile mit `import_project --inspect`. Ein Importer, der einen optionalen Parameter
+`manufacturers` vom Typ `object` angibt, bekommt darin die geänderten Hersteller der verwendeten
+Artikeldatenbank (`{ "ACME": "Acme Controls", "GE": null }`); niemand wird danach gefragt. Das eingebaute Plugin
 `project_imports` liest die Projekte von Elektroplanung (`.epr`), die Projektexporte von EPLAN (`.epj`) und
 Visio-Zeichnungen (`.vsdx`, `.vdx`); bei
 `.epr` nennt es auch die Blätter, die nicht auf ihre Seite passen.

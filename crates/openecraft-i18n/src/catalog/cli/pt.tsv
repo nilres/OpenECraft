@@ -334,6 +334,7 @@ Vault user name (signs in)	Nome de usuário do Vault (entra)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	O que a cópia contém: full (padrão), without_reports, header (somente dados de cabeçalho) ou interactive (dados de cabeçalho e páginas interativas)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	O que é gravado: oec (arquivo de projeto), oecproj (pasta de projeto em uma pasta própria), oecp (projeto dividido em uma pasta própria) ou oecz (arquivo compactado); padrão: pela extensão da saída
 Who creates the project (Created by)	Quem cria o projeto (Criado por)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	Com --parts_database, as importações de projetos e símbolos EPLAN usam os fabricantes desta pasta de peças ou banco de dados de peças JSON
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calcula os valores de um modelo de projeto para os parâmetros informados (corrente nominal, faixas de ajuste, peças) sem iniciar um projeto
 Workspace file (JSON, exported by the editor)	Arquivo de espaços de trabalho (JSON, exportado pelo editor)
 Workspace file to take the workspaces of	Arquivo de espaços de trabalho cujos espaços de trabalho são usados

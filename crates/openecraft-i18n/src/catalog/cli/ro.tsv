@@ -334,6 +334,7 @@ Vault user name (signs in)	Nume de utilizator Vault (pentru conectare)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Ce conține copia: full (implicit), without_reports, header (numai date de antet) sau interactive (date de antet și pagini interactive)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecproj (dosar de proiect într-un dosar propriu), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
 Who creates the project (Created by)	Cine creează proiectul (Creat de)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	Cu --parts_database, importurile de proiecte și simboluri EPLAN folosesc producătorii din acest dosar de piese sau din această bază de date de piese JSON
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calculează valorile unui șablon de proiect pentru parametrii dați (curent nominal, domenii de reglaj, articole) fără a porni un proiect
 Workspace file (JSON, exported by the editor)	Fișier de spații de lucru (JSON, exportat de editor)
 Workspace file to take the workspaces of	Fișierul de spații de lucru din care se preiau spațiile de lucru

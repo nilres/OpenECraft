@@ -110,7 +110,7 @@ impl Session {
     /// Part-number consistency of the draft. A server of one's own only warns: the part
     /// can still be saved. A server of the shared parts refuses the same findings.
     pub fn consistency_findings(&self) -> Vec<openecraft_parts::quality::Finding> {
-        self.draft.as_ref().map(|d| openecraft_parts::quality::consistency(&d.part, false)).unwrap_or_default()
+        self.draft.as_ref().map(|d| openecraft_parts::quality::consistency(&d.part, false, &openecraft_parts::BUILT_IN)).unwrap_or_default()
     }
 
     /// Why the draft cannot be saved, if it cannot.
