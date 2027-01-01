@@ -585,8 +585,8 @@ Ids of the kept content (default: all of it)	Id del contenuto conservato (predef
 Ids of the pages to move, instead of or beside their names	ID delle pagine da spostare, al posto dei nomi o in aggiunta
 Ids of the symbols of the pins to move (see get_plug)	Id dei simboli dei pin da spostare (vedi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id dei simboli dei pin da numerare (vedi get_plug); senza di essi, tutti
-Ids of the terminals to move (see get_strip)	Id dei morsetti da spostare (vedi get_strip)
 Ids of the terminals (see get_strip)	Id dei morsetti (vedi get_strip)
+Ids of the terminals to move (see get_strip)	Id dei morsetti da spostare (vedi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id dei morsetti da numerare (vedi get_strip); senza di essi, tutti
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Illuminamento sul piano di lavoro che il campo deve raggiungere, in lx; senza: quanto richiede il locale
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Illuminamento esterno raggiunto da metà delle ore diurne di un anno, in lx; 0: non noto

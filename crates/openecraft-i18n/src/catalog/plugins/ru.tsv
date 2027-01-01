@@ -584,8 +584,8 @@ Ids of the kept content (default: all of it)	Id сохранённого сод�
 Ids of the pages to move, instead of or beside their names	ID перемещаемых страниц, вместо имён или вместе с ними
 Ids of the symbols of the pins to move (see get_plug)	Id символов перемещаемых контактов (см. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символов нумеруемых контактов (см. get_plug); без них — все
-Ids of the terminals to move (see get_strip)	Id перемещаемых клемм (см. get_strip)
 Ids of the terminals (see get_strip)	Идентификаторы клемм (см. get_strip)
+Ids of the terminals to move (see get_strip)	Id перемещаемых клемм (см. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id нумеруемых клемм (см. get_strip); без них — все
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освещённость на рабочей плоскости, которой должно достигать поле, в lx; без указания: требуемая помещению
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Освещённость снаружи, которой достигает половина светлых часов года, в lx; 0: неизвестна

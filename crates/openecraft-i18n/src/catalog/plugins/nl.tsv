@@ -585,8 +585,8 @@ Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standa
 Ids of the pages to move, instead of or beside their names	ID's van de te verplaatsen pagina's, in plaats van of naast hun namen
 Ids of the symbols of the pins to move (see get_plug)	Id's van de symbolen van de te verplaatsen pennen (zie get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id's van de symbolen van de te nummeren pennen (zie get_plug); zonder deze alle
-Ids of the terminals to move (see get_strip)	Id's van de te verplaatsen klemmen (zie get_strip)
 Ids of the terminals (see get_strip)	Id's van de klemmen (zie get_strip)
+Ids of the terminals to move (see get_strip)	Id's van de te verplaatsen klemmen (zie get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id's van de te nummeren klemmen (zie get_strip); zonder deze alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Verlichtingssterkte buiten die de helft van de daglichturen van een jaar haalt, in lx; 0: niet bekend
