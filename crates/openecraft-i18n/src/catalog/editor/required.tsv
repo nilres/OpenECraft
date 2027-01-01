@@ -676,7 +676,6 @@ Cannot keep the backup {}: {}	Die Sicherung {} kann nicht angelegt werden: {}	Im
 Cannot open {}: {}	{} kann nicht geöffnet werden: {}	Impossible d'ouvrir {} : {}	No se puede abrir {}: {}
 Cards without station: {}	Karten ohne Station: {}	Cartes sans station : {}	Tarjetas sin estación: {}
 Case	Fall	Cas	Caso
-Cavity plug	Blindstopfen	Bouchon d'alvéole	Tapón de cavidad
 Ceiling lights, downlights and wall lights	Deckenleuchten, Einbaustrahler und Wandleuchten	Plafonniers, spots encastrés et appliques	Luminarias de techo, downlights y apliques
 Cell temperatures of the strings	Zelltemperaturen der Strings	Températures de cellule des chaînes	Temperaturas de célula de los strings
 Centre	Mitte	Centre	Centro
@@ -1826,7 +1825,6 @@ Fitted to the text	An den Text angepasst	Ajustée au texte	Ajustado al texto
 Fitting the terminal ({} mm)	Passend zur Klemme ({} mm)	Adapté à la borne ({} mm)	Adecuada para la borna ({} mm)
 Fix all {} of this kind	Alle {} dieser Art beheben	Corriger les {} de ce type	Corregir los {} de este tipo
 Fixed page output from another project	Feste Seite aus einem anderen Projekt	Page figée issue d'un autre projet	Página fija de otro proyecto
-Fixing	Befestigung	Fixation	Fijación
 Float	Abdocken	Détacher	Desacoplar
 Floor	Boden	Fond	Suelo
 Floor above ground	Boden über Gelände	Sol au-dessus du terrain	Suelo sobre el terreno
@@ -2941,6 +2939,7 @@ No parts marked for wall mounting yet. Mark one in the parts management: part ed
 No parts of the product group Cables in the parts database.	Keine Artikel der Produktgruppe Kabel in der Artikeldatenbank.	Aucun article du groupe de produits Câbles dans la base d'articles.	No hay artículos del grupo de productos Cables en la base de datos de artículos.
 No parts of the product group Marking in the parts database.	Keine Artikel der Produktgruppe Marking in der Artikeldatenbank.	Aucun article du groupe de produits Marking dans la base d'articles.	Ningún artículo del grupo de productos Marking en la base de datos de artículos.
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	Keine Artikel: Gehäuse in den Eigenschaften eines Stifts zuordnen (Artikel mit der Funktion Steckerstift geben die Polzahl vor).	Aucun article : affectez les boîtiers dans les propriétés d'une broche (les articles avec la fonction Broche de connecteur donnent le nombre de broches).	Sin artículos: asigne las carcasas en las propiedades de un pin (los artículos con la función Pin de conector dan el número de pines).
+No parts: choose those of the ends, protections and fixings.	Keine Artikel: die der Enden, des Schutzes und der Befestigungen wählen.	Aucun article : choisir ceux des extrémités, des protections et des fixations.	Sin artículos: elija los de los extremos, las protecciones y las fijaciones.
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Kein Pinbild in den technischen Daten des Artikels: die Pins werden in einer Reihe gezeigt (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Pas de disposition des broches dans les données techniques de l'article : les broches sont affichées en ligne (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Sin disposición de pines en los datos técnicos del artículo: los pines se muestran en una fila (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Keine zu ersetzende Platzierung ist angehakt	Aucun placement à remplacer n'est coché	No hay ninguna colocación marcada para reemplazar
 No plugin adds a pane.	Kein Plugin fügt ein Fenster hinzu.	Aucun plugin n'ajoute de panneau.	Ningún plugin añade un panel.
@@ -4149,7 +4148,6 @@ Scrolling pans in every direction; pinch or Ctrl + scroll to zoom.	Scrollen vers
 Scrolling up and down pans sideways	Scrollen nach oben und unten verschiebt seitwärts	Le défilement vertical déplace latéralement	Desplazar arriba y abajo mueve la vista hacia los lados
 Scrolling up and down zooms at the pointer, sideways (horizontal wheel, Shift + wheel) pans.	Scrollen nach oben und unten zoomt am Mauszeiger, seitwärts (horizontales Rad, Umschalt + Rad) verschiebt.	Défiler vers le haut et le bas zoome au pointeur, latéralement (molette horizontale, Maj + molette) déplace la vue.	Desplazar arriba y abajo hace zoom en el puntero, de lado (rueda horizontal, Mayús + rueda) desplaza la vista.
 Scrolling zooms, also where it pans	Scrollen zoomt, auch wo es sonst verschiebt	Le défilement zoome, même là où il déplace	Desplazar hace zoom, también donde mueve la vista
-Seal	Einzeladerabdichtung	Joint	Junta
 Search (* and ? as placeholders)…	Suchen (* und ? als Platzhalter)…	Rechercher (* et ? comme jokers)…	Buscar (* y ? como comodines)…
 Search all folders…	Alle Ordner durchsuchen…	Rechercher dans tous les dossiers…	Buscar en todas las carpetas…
 Search below this folder	Unterhalb dieses Ordners suchen	Rechercher sous ce dossier	Buscar debajo de esta carpeta

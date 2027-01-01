@@ -31,6 +31,15 @@ fixations. Un clic sur un segment montre sa longueur, son diamètre, ce qui s'y 
 ses fils ; un fil choisi marque les segments qu'il parcourt. *Afficher › Masquer les
 faisceaux* omet les torons.
 
+## Matériel
+
+Le matériel d'un faisceau comprend les contacts, joints et bouchons d'alvéole de ses extrémités, ses protections selon
+la longueur couverte (en mètres si l'article est vendu au mètre), ses fixations et ses autres articles. La nomenclature
+contient l'article d'un faisceau, ou le matériel d'un faisceau sans article ; le choix *Faisceaux dans la nomenclature*
+dans la fenêtre des faisceaux (réglage `project.harness_material`) en fait toujours le matériel, ou les deux. L'embout
+d'un fil du faisceau est compté avec le faisceau et non une seconde fois avec le câblage de l'armoire. La fenêtre des
+faisceaux et la commande `harness_material` listent le matériel.
+
 ## KBL
 
 VDA 4964, schéma KBL 2.4 SR-1, vérifié par rapport au schéma dans les tests : un

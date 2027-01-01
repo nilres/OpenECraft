@@ -820,6 +820,7 @@ Functional assignment (==)	Funktionel tilordning (==)
 Functional bonding	Funktionel udligning
 Furniture is at least 10 mm wide, deep and high	Møbler er mindst 10 mm brede, dybe og høje
 Furniture stands between the floor and the ceiling at {} mm	Møbler står mellem gulvet og loftet i {} mm højde
+Further part	Øvrig artikel
 Further placement of	Yderligere placering af
 Further reference designations	Yderligere referencebetegnelser
 Fuse (NFPA)	Sikring (NFPA)
@@ -1062,6 +1063,9 @@ Item numbers of the project's symbols and function definitions	Elementnumre for 
 Items from standards further down the list	Elementer fra standarder længere nede i listen
 Items that no longer fit on their face: {}	Elementer, der ikke længere passer på deres flade: {}
 Items without a counterpart in {}: {}	Elementer uden modstykke i {}: {}
+Its material	Deres materiale
+Its part and its material	Deres artikel og deres materiale
+Its part, without one its material	Deres artikel, uden artikel deres materiale
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
@@ -2757,6 +2761,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Ledningsfarven GNYE 
 Wire colours and cross-sections	Ledningsfarver og tværsnit
 Wire crossings and connections	Ledningskrydsninger og -forbindelser
 Wire defaults	Ledningsstandarder
+Wire end terminal	Ledningsendekontakt
 Wire jumper	Ledningsbro
 Wire list (panel routing)	Ledningsliste (føring i tavlen)
 Wire marker	Ledningsmærkat
