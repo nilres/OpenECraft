@@ -497,6 +497,7 @@ struct Rec {
     urls: Vec<(P, P, String)>,
     lines: Vec<Ink>,
     line_positions: Vec<(P,P)>,
+    line_widths: Vec<f32>,
     page_links: Vec<(P,P,usize)>,
     images: Vec<(String, [P; 4])>,
     now: Option<String>,
@@ -508,8 +509,9 @@ struct Rec {
 }
 
 impl Draw for Rec {
-    fn line(&mut self, a: P, b: P, _: f32, ink: Ink, _: bool) {
+    fn line(&mut self, a: P, b: P, width: f32, ink: Ink, _: bool) {
         self.lines.push(ink);
+        self.line_widths.push(width);
         self.line_positions.push((a,b));
         self.line_layers.push(self.now.clone());
     }
@@ -1802,6 +1804,40 @@ fn black_wires_are_drawn_black_not_in_the_wire_ink() {
     assert!(!d.lines.contains(&Ink::Wire), "no wire falls back to the wire ink");
 }
 
+/// F06.6: the layer of a definition point gives its connection line weight, line type and, where the wire shows no
+/// colour of its own, colour; a hidden layer hides no connection.
+#[test]
+fn a_connection_is_drawn_as_the_layer_of_its_definition_point() {
+    let mut prj = Project { wire_colors: true, ..Default::default() };
+    prj.potentials.clear();
+    prj.wire_defaults = Default::default();
+    prj.layers.push(graphics::Layer { color: Some([200, 0, 0]), weight: 0.7, visible: false, print: false, ..graphics::Layer::new("Power") });
+    prj.pages[0].wires.push(Wire { id: 1, a: p(100.0, 100.0), b: p(200.0, 100.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 2, a: p(100.0, 150.0), b: p(200.0, 150.0), ..Default::default() });
+    prj.pages[0].conn_defs.push(ConnDef { id: 3, pos: p(150.0, 100.0), line: 1, t: 0.5, layer: "Power".into(), ..Default::default() });
+    let drawn = |prj: &Project, opts: &Opts| {
+        let an = Analysis::build(prj);
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &an.index, &an, 0, opts);
+        let at = |y: f32| d.line_positions.iter().enumerate().filter(|(_, l)| l.0.y == y && l.1.y == y && l.0.x.min(l.1.x) >= 100.0 && l.0.x.max(l.1.x) <= 200.0 && l.0.dist(l.1) > 0.1).map(|(i, _)| (d.line_widths[i], d.lines[i])).collect::<Vec<_>>();
+        let dashes = d.polys.iter().filter(|q| q.0.iter().all(|c| c.y == 100.0)).count();
+        (at(100.0), at(150.0), dashes)
+    };
+    for screen in [true, false] {
+        let (thick, plain, _) = drawn(&prj, &Opts { screen, ..Default::default() });
+        assert!(thick.contains(&(0.7, Ink::Color([200, 0, 0]))), "{thick:?}");
+        assert!(plain.contains(&(WIRE_W, Ink::Wire)), "{plain:?}");
+    }
+    let selected = Opts { selected: [1].into_iter().collect(), ..Default::default() };
+    assert!(drawn(&prj, &selected).0.contains(&(0.7, Ink::Selected)));
+    prj.pages[0].wires[0].color = "BK".into();
+    let black = Ink::Color(crate::potentials::color_rgb("BK").unwrap());
+    assert!(drawn(&prj, &Opts::default()).0.contains(&(0.7, black)), "the colour of the wire wins");
+    prj.layers.last_mut().unwrap().line_type = graphics::LineType::Dashed;
+    let (lines, _, dashes) = drawn(&prj, &Opts::default());
+    assert!(lines.len() + dashes > 30, "100 mm in dashes of 1.5 mm: {} {dashes}", lines.len());
+}
+
 #[test]
 fn only_web_links_are_exported() {
     let mut prj = Project::default();
@@ -1958,7 +1994,7 @@ fn the_door_shows_its_crossings_with_their_names() {
 fn curve_dash_phase_continues_over_short_segments() {
     let path: Vec<_> = (0..=16).map(|i| p(i as f32 * 0.25, 0.)).collect();
     let mut record = Rec::default();
-    dashed_wire_path(&mut record, &path, Ink::Wire);
+    dashed_wire_path(&mut record, &path, WIRE_W, Ink::Wire);
     assert_eq!(record.polys.len(), 2);
     for ((points, _, _), start) in record.polys.iter().zip([0., 2.5]) {
         assert!(points.first().unwrap().same(p(start, 0.)));

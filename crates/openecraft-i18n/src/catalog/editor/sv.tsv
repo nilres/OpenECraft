@@ -3199,6 +3199,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Kommentaren eller markeringen finns inte längre i projektet
 The comparison scheme {} is not there any more	Jämförelseschemat {} finns inte längre
 The connection runs from {} to {} now	Förbindelsen går nu från {} till {}
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Förbindelserna ritas med lagrets linjetyp och linjetjocklek och med dess färg där de inte visar någon ledarfärg; att dölja lagret döljer dem inte
 The coordinates start from the page origin again	Koordinaterna utgår åter från sidans origo
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopian skapas från det läge som är sparat på projektservern. Ändringar som andra användare ännu inte har sparat ingår inte. Sessioner, lås och åtkomsträttigheter kopieras inte; originalet förblir som det är.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopian från den senaste sessionen kan innehålla ändringar som saknas i den reparerade mappen: den förblir öppen, och det reparerade projektet öppnas i ett eget fönster.

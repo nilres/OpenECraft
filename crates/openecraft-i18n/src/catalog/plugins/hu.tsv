@@ -676,6 +676,7 @@ Layer of the outline of the sheet (placeholder {face})	A lemez körvonalának r�
 Layer of the threads (placeholders {face}, {diameter}, {thread})	A menetek rétege (helyőrzők: {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	A hegesztőcsapok rétege (helyőrzők: {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Az a réteg, amely elé kerül; nélküle: a végére
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Réteg, amelynek színével, vonaltípusával és vonalvastagságával az összeköttetések rajzolódnak (üres = nincs)
 Layers not to print, separated by commas (* for all)	Nem nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)
 Layers to hide, separated by commas (* for all)	Elrejtendő rétegek, vesszővel elválasztva (* az összeshez)
 Layers to print, separated by commas (* for all)	Nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)

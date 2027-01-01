@@ -3199,6 +3199,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	O comentário ou a marcação não está mais no projeto
 The comparison scheme {} is not there any more	O esquema de comparação {} já não existe
 The connection runs from {} to {} now	A conexão vai agora de {} para {}
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	As conexões são desenhadas com o tipo e a espessura de linha da camada, e com a cor dela onde não mostram uma cor de fio; ocultar a camada não as oculta
 The coordinates start from the page origin again	As coordenadas voltam a partir da origem da página
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A cópia é criada a partir do estado salvo no servidor de projetos. As alterações que outros usuários ainda não salvaram não fazem parte dela. Sessões, bloqueios e direitos de acesso não são copiados; o original permanece como está.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	A cópia da última sessão pode conter alterações que faltam na pasta reparada: ela permanece aberta, e o projeto reparado abre em uma janela própria.

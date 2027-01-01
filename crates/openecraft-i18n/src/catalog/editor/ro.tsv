@@ -3199,6 +3199,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
 The comparison scheme {} is not there any more	Schema de comparare {} nu mai există
 The connection runs from {} to {} now	Conexiunea merge acum de la {} la {}
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Conexiunile sunt desenate cu tipul și grosimea de linie ale stratului și cu culoarea lui acolo unde nu arată o culoare de conductor; ascunderea stratului nu le ascunde
 The coordinates start from the page origin again	Coordonatele pornesc din nou de la originea paginii
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Copia ultimei sesiuni poate conține modificări care lipsesc din dosarul reparat: rămâne deschisă, iar proiectul reparat se deschide într-o fereastră proprie.

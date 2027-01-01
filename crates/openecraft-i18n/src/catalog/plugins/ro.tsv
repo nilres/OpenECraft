@@ -676,6 +676,7 @@ Layer of the outline of the sheet (placeholder {face})	Stratul conturului tablei
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Stratul filetelor (substituenți {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Stratul bolțurilor sudate (substituenți {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Stratul înaintea căruia să fie plasat; fără: la sfârșit
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Stratul cu a cărui culoare, tip și grosime de linie sunt desenate conexiunile (gol = niciunul)
 Layers not to print, separated by commas (* for all)	Straturi care nu se tipăresc, separate prin virgule (* pentru toate)
 Layers to hide, separated by commas (* for all)	Straturi de ascuns, separate prin virgule (* pentru toate)
 Layers to print, separated by commas (* for all)	Straturi de tipărit, separate prin virgule (* pentru toate)

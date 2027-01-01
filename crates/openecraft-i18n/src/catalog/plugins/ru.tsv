@@ -676,6 +676,7 @@ Layer of the outline of the sheet (placeholder {face})	Слой контура �
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Слой резьбы (заполнители {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Слой приварных шпилек (заполнители {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Слой, перед которым его поставить; без него: в конец
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Слой, цветом, типом и толщиной линии которого рисуются соединения (пусто = нет)
 Layers not to print, separated by commas (* for all)	Слои, которые не печатать, через запятую (* для всех)
 Layers to hide, separated by commas (* for all)	Слои, которые скрыть, через запятую (* для всех)
 Layers to print, separated by commas (* for all)	Слои для печати, через запятую (* для всех)

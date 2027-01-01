@@ -92,6 +92,10 @@ The card *Places in the drawing* of the Potentials pane (*Connections › Potent
 without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
 *Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
 
+A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
+`line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

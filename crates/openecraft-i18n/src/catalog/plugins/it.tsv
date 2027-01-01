@@ -677,6 +677,7 @@ Layer of the outline of the sheet (placeholder {face})	Livello del contorno dell
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Livello delle filettature (segnaposto {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Livello dei perni a saldare (segnaposto {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Livello prima del quale inserirlo; senza: alla fine
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Livello con il cui colore, tipo e spessore di linea sono disegnati i collegamenti (vuoto = nessuno)
 Layers not to print, separated by commas (* for all)	Livelli da non stampare, separati da virgole (* per tutti)
 Layers to hide, separated by commas (* for all)	Livelli da nascondere, separati da virgole (* per tutti)
 Layers to print, separated by commas (* for all)	Livelli da stampare, separati da virgole (* per tutti)

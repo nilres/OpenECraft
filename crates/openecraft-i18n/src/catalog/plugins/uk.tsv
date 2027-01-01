@@ -676,6 +676,7 @@ Layer of the outline of the sheet (placeholder {face})	Шар контуру л�
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Шар різьби (заповнювачі {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Шар приварних шпильок (заповнювачі {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Шар, перед яким його поставити; без нього: в кінець
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Шар, кольором, типом і товщиною лінії якого малюються з’єднання (порожньо = немає)
 Layers not to print, separated by commas (* for all)	Шари, які не друкувати, через кому (* для всіх)
 Layers to hide, separated by commas (* for all)	Шари, які приховати, через кому (* для всіх)
 Layers to print, separated by commas (* for all)	Шари для друку, через кому (* для всіх)

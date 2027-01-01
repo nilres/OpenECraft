@@ -677,6 +677,7 @@ Layer of the outline of the sheet (placeholder {face})	Lag for pladens omrids (p
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Lag for gevindene (pladsholdere {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Lag for svejseboltene (pladsholdere {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Lag, det skal placeres foran; uden: til sidst
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Lag, hvis farve, linjetype og linjetykkelse forbindelserne tegnes med (tom = intet)
 Layers not to print, separated by commas (* for all)	Lag der ikke skal udskrives, adskilt af kommaer (* for alle)
 Layers to hide, separated by commas (* for all)	Lag der skal skjules, adskilt af kommaer (* for alle)
 Layers to print, separated by commas (* for all)	Lag der skal udskrives, adskilt af kommaer (* for alle)

@@ -1163,6 +1163,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            LINE_LAYER,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1185,6 +1186,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            LINE_LAYER,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1203,6 +1205,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            LINE_LAYER,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1222,6 +1225,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            LINE_LAYER,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1240,6 +1244,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            LINE_LAYER,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| update_connections(p, a)),
@@ -1258,6 +1263,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            LINE_LAYER,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| add_unplaced_connection(p, a)),
@@ -4068,7 +4074,7 @@ fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
         cross_section: a.str("cross_section").map(cross_section).transpose()?,
         class: class_arg(prj, a)?,
         description: a.str("description").map(str::to_string),
-        ..wire_change(a)?
+        ..wire_change(prj, a)?
     })
 }
 
@@ -4078,8 +4084,8 @@ fn refuse_values(number_only: bool, a: &Args) -> Result<(), String> {
     if number_only && given { Err(tr("A connection definition point for the wire number only takes no other values").to_string()) } else { Ok(()) }
 }
 
-/// The wire type, the part and the length `a` gives, checked.
-fn wire_change(a: &Args) -> Result<conndef::Change, String> {
+/// The wire type, the part, the length and the layer `a` gives, checked.
+fn wire_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
     let length = num(a, "length").map(|l| l as f32);
     if length.is_some_and(|l| !(0.0..=conndef::MAX_LENGTH).contains(&l)) {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The length of a connection is from 0 to {} m", conndef::MAX_LENGTH)));
@@ -4090,7 +4096,7 @@ fn wire_change(a: &Args) -> Result<conndef::Change, String> {
     if text("pair").is_some_and(|p| p == openecraft_core::model::line::NO_PAIR || p.contains(char::is_whitespace)) {
         return Err(tr("A pair index is one word, e.g. 2").to_string());
     }
-    Ok(conndef::Change { pair: text("pair"), number_only, wire_type: text("wire_type"), part: text("part"), length, ..Default::default() })
+    Ok(conndef::Change { pair: text("pair"), number_only, wire_type: text("wire_type"), part: text("part"), length, layer: line_layer_arg(prj, a)?, ..Default::default() })
 }
 
 fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<(), String> {
@@ -4309,7 +4315,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?.unwrap_or_default();
-    let wire = wire_change(a)?;
+    let wire = wire_change(prj, a)?;
     let text = |name: &str| a.str(name).unwrap_or_default().to_string();
     let fixed = a.str("number").is_some_and(|n| !n.is_empty());
     let key = connection::ConnectionKey::new(from.into(), to.into());
@@ -4348,7 +4354,7 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?;
-    let wire = wire_change(a)?;
+    let wire = wire_change(prj, a)?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
     let mut cd = conndef::adopt_on(prj, &open, i, line, pos);
     wire.put(&mut cd);
