@@ -38,6 +38,15 @@ Knoten, zeichnet ein neues von einem Knoten aus, fügt eine Befestigung oder ein
 hinzu, schließt oder löscht das Segment und führt eine Leitung hindurch oder hält sie
 fern (eine Verlegungsregel).
 
+## Material
+
+Das Material eines Kabelbaums sind die Kontakte, Dichtungen und Blindstopfen seiner Enden, sein Schutz nach der
+abgedeckten Länge (in Metern, wenn der Artikel nach Metern verkauft wird), seine Befestigungen und seine weiteren
+Artikel. Die Stückliste führt den Artikel eines Kabelbaums oder das Material eines Kabelbaums ohne Artikel; die Auswahl
+*Kabelbäume in der Stückliste* im Kabelbaumfenster (Einstellung `project.harness_material`) macht daraus immer das
+Material oder beides. Eine Aderendhülse einer Leitung des Kabelbaums zählt zum Kabelbaum und nicht noch einmal zur
+Schaltschrankverdrahtung. Das Kabelbaumfenster und der Befehl `harness_material` listen das Material auf.
+
 ## KBL
 
 VDA 4964, Schema KBL 2.4 SR-1, in den Tests gegen das Schema geprüft: ein Container je

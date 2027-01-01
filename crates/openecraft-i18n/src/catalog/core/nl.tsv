@@ -820,6 +820,7 @@ Functional assignment (==)	Functionele toewijzing (==)
 Functional bonding	Functionele potentiaalvereffening
 Furniture is at least 10 mm wide, deep and high	Meubilair is minstens 10 mm breed, diep en hoog
 Furniture stands between the floor and the ceiling at {} mm	Meubilair staat op {} mm tussen de vloer en het plafond
+Further part	Overig artikel
 Further placement of	Verdere plaatsing van
 Further reference designations	Verdere referentieaanduidingen
 Fuse (NFPA)	Zekering (NFPA)
@@ -1062,6 +1063,9 @@ Item numbers of the project's symbols and function definitions	Itemnummers van d
 Items from standards further down the list	Items uit normen verder omlaag in de lijst
 Items that no longer fit on their face: {}	Elementen die niet meer op hun vlak passen: {}
 Items without a counterpart in {}: {}	Elementen zonder tegenhanger in {}: {}
+Its material	Hun materiaal
+Its part and its material	Hun artikel en hun materiaal
+Its part, without one its material	Hun artikel, zonder artikel hun materiaal
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
@@ -2766,6 +2770,7 @@ Wire colour GNYE is reserved for protective conductors ({})	De draadkleur GNYE i
 Wire colours and cross-sections	Draadkleuren en doorsneden
 Wire crossings and connections	Draadkruisingen en -verbindingen
 Wire defaults	Standaardwaarden voor draden
+Wire end terminal	Draadeindcontact
 Wire jumper	Draadbrug
 Wire list (panel routing)	Draadlijst (routering in de kast)
 Wire marker	Draadmarkering

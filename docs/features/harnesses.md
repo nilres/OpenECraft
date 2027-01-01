@@ -34,6 +34,15 @@ context menu splits the segment at the pointer, joins two at a node, draws a new
 from a node, adds a fixing or a protection, closes or deletes the segment and leads a wire
 through it or keeps it out (a routing rule).
 
+## Material
+
+The material of a harness is the terminals, seals and cavity plugs of its ends, its protections by the length they
+cover (in metres when the part is sold by the metre), its fixings and its further parts. The bill of materials has the
+part of a harness, or the material of one without a part; the choice *Harnesses in the bill of materials* in the harness
+window (setting `project.harness_material`) makes it the material always, or both. A ferrule of a harness wire is counted
+with the harness and not with the panel wiring again. The harness window and the command `harness_material` list the
+material.
+
 ## KBL
 
 VDA 4964, schema KBL 2.4 SR-1, checked against the schema in the tests: one container

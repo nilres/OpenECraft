@@ -818,6 +818,7 @@ Functional assignment (==)	Функциональная принадлежнос
 Functional bonding	Функциональное уравнивание потенциалов
 Furniture is at least 10 mm wide, deep and high	Мебель имеет ширину, глубину и высоту не менее 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Мебель стоит между полом и потолком на {} mm
+Further part	Другое изделие
 Further placement of	Дополнительное размещение
 Further reference designations	Другие референсные обозначения
 Fuse (NFPA)	Предохранитель (NFPA)
@@ -1060,6 +1061,9 @@ Item numbers of the project's symbols and function definitions	Номера эл
 Items from standards further down the list	Элементы из стандартов ниже по списку
 Items that no longer fit on their face: {}	Элементы, которые больше не помещаются на своей поверхности: {}
 Items without a counterpart in {}: {}	Элементы без соответствия в {}: {}
+Its material	Их материал
+Its part and its material	Их изделие и их материал
+Its part, without one its material	Их изделие, без него их материал
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
@@ -2758,6 +2762,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Цвет прово�
 Wire colours and cross-sections	Цвета проводов и сечения
 Wire crossings and connections	Пересечения и соединения проводов
 Wire defaults	Параметры проводов по умолчанию
+Wire end terminal	Наконечник провода
 Wire jumper	Проволочная перемычка
 Wire list (panel routing)	Список проводов (прокладка в шкафу)
 Wire marker	Маркировка провода
