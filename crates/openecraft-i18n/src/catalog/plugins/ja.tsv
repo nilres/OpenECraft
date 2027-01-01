@@ -63,7 +63,7 @@ Adds the outline of a machine, building or area to the plant layout	機械、建
 Adds, replaces or removes a profile: a connector with the column names the other system uses	プロファイル (相手システムで使用される列名を持つコネクター) を追加、置換、または削除します
 After it instead of before	前ではなく後ろへ
 Air-termination rod: its name	突針：その名前
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	アイテムの整列、均等配置、レール上へのデバイスの整列、パターンでのアイテムのコピーを行います
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	アイテムの整列、均等配置、寄せて並べる配置、ダクト間へのレールと配線ダクトの調整、レール上へのデバイスの整列、パターンでのアイテムのコピーを行います
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	シンボル、テキスト、グラフィックを共通の端または中央に揃えます。接続された電線の端も追従します
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	建物の平面図(x、z、mm)における中心線のすべての点、始点から出口まで
 Allow renaming onto an identifier in use: both become one	使用中の識別子への名前変更を許可: 両方が 1 つになります
@@ -470,7 +470,7 @@ Further device tags of the loop, separated by commas or blanks	ループのそ�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
-Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	レール上のデバイス間または寄せたアイテム間の間隔、あるいはアイテムを合わせるダクトや端の手前の間隔 (mm)
 General always comes last: {}	General は常に最後です: {}
 Generates a report as table	レポートを表として生成します
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
@@ -486,6 +486,7 @@ Give only one of {}	{} のうち 1 つだけを指定してください
 Give the corners of the outline or a drawing, not both	輪郭の角または図面のどちらか一方を指定してください
 Give the latitude and the longitude together	緯度と経度を一緒に指定してください
 Give the latitude and the longitude: the reference point of the plot has none	緯度と経度を指定してください: 敷地の基準点にはありません
+Give the length	長さを指定してください
 Give the month and the day together	月と日を一緒に指定してください
 Give the name and the text of the file, or remove	ファイルの名前とテキストを指定するか、削除してください
 Give the text of a weather file (epw), synthetic or remove	気象ファイル(epw)のテキストまたは synthetic を指定するか、削除してください
@@ -668,6 +669,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	切り欠き�
 Length from which an edge of a cutout gets two holding tabs, mm	切り欠きの辺に保持タブを 2 つ付ける長さ (mm)
 Length in metres	長さ (m)
 Length in metres (default from the node positions)	長さ (m) (既定はノード位置から算出)
+Length in mm (action length)	長さ (mm)（アクション length）
 Length inside an enclosure per end in metres	端ごとのエンクロージャー内の長さ (m)
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
@@ -1170,7 +1172,7 @@ Product (-) the region gives; empty = inherited	領域が与える製品 (-)。�
 Product filter (-)	製品フィルター (-)
 Production status	製造状況
 Profile name, e.g. SAP	プロファイル名 (例: SAP)
-Program format: iso, heidenhain, punch or csv	プログラム形式: iso、heidenhain、punch または csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	プログラム形式: iso、heidenhain、punch、csv または template (機械のテンプレートに従う)
 Programs	プログラム
 Progress (%)	進捗 (%)
 Project checks	プロジェクトチェック
@@ -1567,6 +1569,7 @@ The plugin program failed: {}	プラグインプログラムが失敗しまし�
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	部屋の平面図(x、z、mm)での中心線の点、始点から出口まで。省略時: 部屋の中央からその扉まで
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	電位は極を通過します（1 から 2、3 から 4、N から N'）：その後の電線は色と断面積を引き継ぎます。指定しない場合は機能テンプレートに従います
 The program as Structured Text	ストラクチャードテキストのプログラム
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	プログラム形式のテンプレート: 設定に続いて、波かっこ内のプレースホルダーを含む行のセクション ([header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch]、[footer] など)。空の場合は ISO 形式から始めます
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	送信先のプロジェクトフォルダ (またはそのマニフェスト) またはライブラリフォルダ。既定: プロジェクトのマスターライブラリ (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	プロジェクトにチェックスキーム {} がなく、ファイルとしても読み取れません: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
@@ -1633,7 +1636,7 @@ Top edge in mm from the top of the title block area	上端。表題欄領域の�
 Top edge in the coordinates of the face it is parallel to, mm	平行になる面の座標での上端、mm
 Top edge on the face in mm	面上の上端の位置 (mm)
 Top edge on the mounting plate in mm	取付板上の上端の位置 (mm)
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	エンクロージャーの総重量 (kg): 自身の部品 (本体、側板、台座) と、内部に取り付けた機器、レール、ダクト、ブスバー、付属品。重量のない部品と部品のない要素は 0 kg として数え、一覧にします
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	エンクロージャーの総重量 (kg): 自身の部品 (本体、側板、台座)、内部に取り付けた機器、レール、ダクト、ブスバー、付属品、銅バー、内部のケーブル。合計に含まれないものがあるとき complete は false です: 重量のない部品、部品のない要素、重量または経路のないケーブル、単線。すべて一覧または数で示します
 Translated line	翻訳された行
 Turn about the origin in degrees, counter-clockwise	原点を中心とした回転角（度）、反時計回り
 Turn about the vertical in degrees, clockwise on the plan	鉛直軸まわりの回転(度)、平面図で時計回り
@@ -1814,6 +1817,7 @@ json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xl
 keepout (default), power, control, signal or fluid	keepout (既定)、power、control、signal、または fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l、n、pe、dc_plus、dc_minus、signal、または other
 left, center, right, top, middle or bottom	left、center、right、top、middle または bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (その端に向けて並べる), fit (レール、配線ダクト、ブスバーの両端を最も近いダクトまたは端まで), fit_left, fit_right, fit_top, fit_bottom (その端のみ), length (すべて同じ長さ。fit と length は変更しなかったものの ID を refused で返します), rotate, rail または pattern
 left, right, above or below in the symbol's own orientation, or auto	シンボル自身の向きでの left, right, above または below, または auto
 left, right, above or below on the page, or auto (default)	ページ上の left, right, above または below, または auto (既定)
 limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0 以上である必要があります

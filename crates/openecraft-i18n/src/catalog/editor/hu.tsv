@@ -1043,7 +1043,7 @@ Emergency unit	Biztonsági egység
 Enclosure system	Szekrényrendszer
 Enclosure {} added	{} szekrény hozzáadva
 Enclosure {} added in room {}	{} szekrény hozzáadva a(z) {} helyiségben
-Enclosure {} kg, mounted parts {} kg	Szekrény {} kg, beépített alkatrészek {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Szekrény {} kg, beépített alkatrészek {} kg, rézsínek {} kg, kábelek {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Szekrények (+CAB1), készülékek (-M1) és géphelyek (+M1) a csomópontokon
 Enclosures and rooms	Szekrények és helyiségek
 Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és elhelyezett készülékek
@@ -1159,6 +1159,7 @@ First row	Első sor
 First rung	Első létrafok
 First value	Első érték
 Fit all plastic covers	Az összes műanyag burkolat felhelyezése
+Fit in	Beillesztés közé
 Fit into the drawing area	Igazítás a rajzterülethez
 Fit level	Szint illesztése
 Fit page	Oldal méretre igazítása
@@ -1557,6 +1558,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés
 Leave repeated values of the first column blank	Az első oszlop ismétlődő értékeinek üresen hagyása
 Left / top edge	Bal / felső él
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Változatlan maradt ({}): nincs hely, kábelcsatorna keresztezi, vagy egy rászerelt elem a végén túl lenne
 Left button	Bal gomb
 Left edges	Bal élek
 Left leaf	Bal szárny
@@ -1570,6 +1572,7 @@ Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
 Length {}	Hossz: {}
 Length {} mm	Hossz: {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	A kijelölt síneket, csatornákat és gyűjtősíneket mindkét végükön a legközelebbi kábelcsatornáig vagy a szélig hosszabbítja vagy rövidíti
 Let AI agents use the open project	MI-ügynökök használhatják a megnyitott projektet
 Let go	Felszabadítás
 Lets 10 ms of the simulation pass while it is paused	A szüneteltetett szimulációt 10 ms-mal lépteti tovább
@@ -1800,6 +1803,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigátorok
 Nested in {}	Beágyazva ebbe: {}
 Neutral exchange file…	Semleges cserefájl…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Soha nincs beleszámolva: rögzítőanyag, síntávtartók, gyűjtősíntartók, tömlők és csövek
 New barrier	Új védőburkolat
 New block	Új blokk
 New building	Új épület
@@ -1965,6 +1969,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nem módosult: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nem módosult: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Még nincs bekötve: nincs készülék, nincs kábel. Válassza ki az áramköre védőkészülékét.
+Not counted, cables without a weight or a route: {}	Nincs beleszámolva, kábelek tömeg vagy útvonal nélkül: {}
+Not counted, single wires: {} ({} m routed)	Nincs beleszámolva, egyes vezetékek: {} ({} m vezetve)
 Not declared	Nincs megadva
 Not every setting of the settings files of this computer could be read	A számítógép beállításfájljainak nem minden beállítása volt olvasható
 Not found: {}	Nem található: {}
@@ -2030,6 +2036,7 @@ One category a line, shown first in this order	Soronként egy kategória, elsők
 One counter for different identifying letters (-K1, -KT2, -KA3)	Egy számláló a különböző kódbetűkhöz (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Soronként egy formátum: az összesben egyenlő objektumok egy sort osztanak meg
 One leaf	Egy szárny
+One length for the rails, ducts and busbars selected	Egy hossz a kijelölt síneknek, csatornáknak és gyűjtősíneknek
 One level down	Egy szinttel lejjebb
 One level up	Egy szinttel feljebb
 One row per label	Címkénként egy sor
@@ -2168,6 +2175,7 @@ PV array {} lies outside the protection of the air-termination system	A(z) {} PV
 PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
+Pack	Összetolás
 Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek
@@ -3157,6 +3165,7 @@ The browser keeps no settings file: the environment keeps the program default.	A
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
 The browser's file system cannot be used	A böngésző fájlrendszere nem használható
 The cable whose shield this symbol connects	A kábel, amelynek árnyékolását ez a szimbólum csatlakoztatja
+The cables are still being routed: their weight may change	A kábelek útvonala még készül: a tömegük változhat
 The change request is gone	A módosítási kérelem már nincs meg
 The changes are written in English.	A változások angolul vannak leírva.
 The check failed: {}	Az ellenőrzés nem sikerült: {}
@@ -4009,6 +4018,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elem törölve
 {} items selected	{} elem kijelölve
 {} items, {} %	{} elem, {} %
+{} kg, incomplete	{} kg, hiányos
 {} library items removed	{} könyvtári elem eltávolítva
 {} library items sent	{} könyvtárelem elküldve
 {} links created, {} function texts copied	{} kapcsolat létrehozva, {} funkciószöveg átmásolva

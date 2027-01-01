@@ -1041,7 +1041,7 @@ Emergency unit	Unidade de emergência
 Enclosure system	Sistema de gabinete
 Enclosure {} added	Gabinete {} adicionado
 Enclosure {} added in room {}	Gabinete {} adicionado na sala {}
-Enclosure {} kg, mounted parts {} kg	Gabinete {} kg, peças montadas {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Gabinete {} kg, peças montadas {} kg, barras de cobre {} kg, cabos {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Gabinetes (+CAB1), dispositivos (-M1) e localizações de máquina (+M1) nos nós
 Enclosures and rooms	Gabinetes e salas
 Enclosures, devices to place and placed devices	Invólucros, dispositivos a posicionar e dispositivos posicionados
@@ -1157,6 +1157,7 @@ First row	Primeira linha
 First rung	Primeiro degrau
 First value	Primeiro valor
 Fit all plastic covers	Montar todas as tampas plásticas
+Fit in	Encaixar entre
 Fit into the drawing area	Ajustar à área de desenho
 Fit level	Ajustar nível
 Fit page	Ajustar página
@@ -1555,6 +1556,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
 Leave repeated values of the first column blank	Deixar em branco os valores repetidos da primeira coluna
 Left / top edge	Borda esquerda / superior
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Mantidos como estão ({}): não há espaço, uma canaleta os cruza ou algo montado neles ficaria além da extremidade
 Left button	Botão esquerdo
 Left edges	Bordas esquerdas
 Left leaf	Folha esquerda
@@ -1568,6 +1570,7 @@ Length of the rod	Comprimento da haste
 Length of wires that are not routed in the panel layout	Comprimento dos fios que não estão roteados no layout do painel
 Length {}	Comprimento {}
 Length {} mm	Comprimento {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Alonga ou encurta os trilhos, canaletas e barramentos selecionados até a canaleta mais próxima ou a borda em ambas as extremidades
 Let AI agents use the open project	Permitir que agentes de IA usem o projeto aberto
 Let go	Liberar
 Lets 10 ms of the simulation pass while it is paused	Deixa passar 10 ms da simulação enquanto ela está em pausa
@@ -1798,6 +1801,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navegadores
 Nested in {}	Aninhado em {}
 Neutral exchange file…	Arquivo de intercâmbio neutro…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nunca contados: material de fixação, espaçadores dos trilhos, suportes de barramento, mangueiras e tubos
 New barrier	Nova barreira
 New block	Novo bloco
 New building	Novo edifício
@@ -1962,6 +1966,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Não alterado: {}
 Not changed: {}. Your version is kept in the Project server pane.	Não alterado: {}. Sua versão fica guardada no painel Servidor de projetos.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ainda não ligado: nenhum equipamento, nenhum cabo. Escolha o dispositivo de proteção do seu circuito.
+Not counted, cables without a weight or a route: {}	Não contados, cabos sem peso ou sem rota: {}
+Not counted, single wires: {} ({} m routed)	Não contados, fios avulsos: {} ({} m roteados)
 Not declared	Não declarada
 Not every setting of the settings files of this computer could be read	Nem todas as configurações dos arquivos de configurações deste computador puderam ser lidas
 Not found: {}	Não encontrado: {}
@@ -2026,6 +2032,7 @@ One category a line, shown first in this order	Uma categoria por linha, mostrada
 One counter for different identifying letters (-K1, -KT2, -KA3)	Um só contador para letras de identificação diferentes (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Um formato por linha: objetos iguais em todos compartilham uma linha
 One leaf	Uma folha
+One length for the rails, ducts and busbars selected	Um só comprimento para os trilhos, canaletas e barramentos selecionados
 One level down	Um nível abaixo
 One level up	Um nível acima
 One row per label	Uma linha por etiqueta
@@ -2164,6 +2171,7 @@ PV array {} lies outside the protection of the air-termination system	O arranjo 
 PV array {} of building {}: {} modules	Arranjo FV {} do edifício {}: {} módulos
 PV array {} of building {}: {} modules, {} kWp	Arranjo FV {} do edifício {}: {} módulos, {} kWp
 PV arrays	Sistemas fotovoltaicos
+Pack	Juntar
 Page back to main window	Página de volta à janela principal
 Page beside the 3D view	Página ao lado da vista 3D
 Page conditions	Condições de página
@@ -3152,6 +3160,7 @@ The browser keeps no settings file: the environment keeps the program default.	O
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The browser's file system cannot be used	O sistema de arquivos do navegador não pode ser usado
 The cable whose shield this symbol connects	O cabo cuja blindagem este símbolo conecta
+The cables are still being routed: their weight may change	Os cabos ainda estão sendo roteados: o peso deles pode mudar
 The change request is gone	A solicitação de alteração não existe mais
 The changes are written in English.	As alterações estão escritas em inglês.
 The check failed: {}	A verificação falhou: {}
@@ -4005,6 +4014,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} itens excluídos
 {} items selected	{} itens selecionados
 {} items, {} %	{} itens, {} %
+{} kg, incomplete	{} kg, incompleto
 {} library items removed	{} itens de biblioteca removidos
 {} library items sent	{} itens de biblioteca enviados
 {} links created, {} function texts copied	{} vínculos criados, {} textos de função copiados

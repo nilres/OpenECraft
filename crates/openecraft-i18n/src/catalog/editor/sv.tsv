@@ -1041,7 +1041,7 @@ Emergency unit	Nödljusenhet
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tillagd
 Enclosure {} added in room {}	Kapsling {} tillagd i rum {}
-Enclosure {} kg, mounted parts {} kg	Kapsling {} kg, monterade delar {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Kapsling {} kg, monterade delar {} kg, kopparskenor {} kg, kablar {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapslingar (+CAB1), apparater (-M1) och maskinplaceringar (+M1) vid noderna
 Enclosures and rooms	Kapslingar och rum
 Enclosures, devices to place and placed devices	Skåp, apparater att placera och placerade apparater
@@ -1157,6 +1157,7 @@ First row	Första raden
 First rung	Första stegpinnen
 First value	Första värde
 Fit all plastic covers	Montera alla plastkåpor
+Fit in	Passa in emellan
 Fit into the drawing area	Anpassa till ritområdet
 Fit level	Anpassa nivå
 Fit page	Anpassa sida
@@ -1555,6 +1556,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
 Left / top edge	Vänster / övre kant
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lämnade som de är ({}): ingen plats, en kabelkanal tvärs över, eller något monterat på dem skulle hamna utanför änden
 Left button	Vänster knapp
 Left edges	Vänsterkanter
 Left leaf	Vänster blad
@@ -1568,6 +1570,7 @@ Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
 Length {}	Längd {}
 Length {} mm	Längd {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Förlänger eller förkortar de markerade skenorna, kanalerna och samlingsskenorna till närmaste kabelkanal eller kanten i båda ändar
 Let AI agents use the open project	Låt AI-agenter använda det öppna projektet
 Let go	Frigör
 Lets 10 ms of the simulation pass while it is paused	Låter 10 ms av simuleringen gå medan den är pausad
@@ -1798,6 +1801,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatorer
 Nested in {}	Kapslad i {}
 Neutral exchange file…	Neutral utbytesfil…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Räknas aldrig: fästmaterial, distanser för skenor, samlingsskenhållare, slangar och rör
 New barrier	Nytt skydd
 New block	Nytt block
 New building	Ny byggnad
@@ -1962,6 +1966,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Inte ändrad: {}
 Not changed: {}. Your version is kept in the Project server pane.	Inte ändrad: {}. Din version sparas i fönstret Projektserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Inte ansluten ännu: ingen apparat, ingen kabel. Välj skyddsdonet för dess grupp.
+Not counted, cables without a weight or a route: {}	Räknas inte, kablar utan vikt eller utan väg: {}
+Not counted, single wires: {} ({} m routed)	Räknas inte, enskilda ledare: {} ({} m dragna)
 Not declared	Ej angiven
 Not every setting of the settings files of this computer could be read	Alla inställningar i den här datorns inställningsfiler kunde inte läsas
 Not found: {}	Hittades inte: {}
@@ -2026,6 +2032,7 @@ One category a line, shown first in this order	En kategori per rad, visas först
 One counter for different identifying letters (-K1, -KT2, -KA3)	En räknare för olika kodbokstäver (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ett format per rad: objekt som är lika i alla delar en rad
 One leaf	Ett blad
+One length for the rails, ducts and busbars selected	En längd för de markerade skenorna, kanalerna och samlingsskenorna
 One level down	En nivå ned
 One level up	En nivå upp
 One row per label	En rad per etikett
@@ -2164,6 +2171,7 @@ PV array {} lies outside the protection of the air-termination system	Solcellsf�
 PV array {} of building {}: {} modules	Solcellsfält {} i byggnad {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellsfält {} i byggnad {}: {} moduler, {} kWp
 PV arrays	Solcellsfält
+Pack	Skjut ihop
 Page back to main window	Sidan tillbaka till huvudfönstret
 Page beside the 3D view	Sidan bredvid 3D-vyn
 Page conditions	Sidvillkor
@@ -3152,6 +3160,7 @@ The browser keeps no settings file: the environment keeps the program default.	W
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
 The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
 The cable whose shield this symbol connects	Kabeln vars skärm denna symbol ansluter
+The cables are still being routed: their weight may change	Kablarna dras fortfarande: deras vikt kan ändras
 The change request is gone	Ändringsbegäran finns inte längre
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check failed: {}	Kontrollen misslyckades: {}
@@ -4005,6 +4014,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} objekt borttagna
 {} items selected	{} objekt markerade
 {} items, {} %	{} objekt, {} %
+{} kg, incomplete	{} kg, ofullständig
 {} library items removed	{} biblioteksobjekt borttagna
 {} library items sent	{} biblioteksobjekt skickade
 {} links created, {} function texts copied	{} länkar skapade, {} funktionstexter kopierade

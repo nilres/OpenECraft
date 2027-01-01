@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Přidá, nahradí nebo odebere profil: konektor s názvy sloupců, které používá jiný systém
 After it instead of before	Za ni místo před ni
 Air-termination rod: its name	Jímací tyč: její název
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Zarovná prvky, rovnoměrně je rozmístí, seřadí přístroje na liště nebo zkopíruje prvky do vzoru
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Zarovná prvky, rovnoměrně je rozmístí, srazí je k sobě, vsadí lišty a kabelové kanály mezi kanály, seřadí přístroje na liště nebo zkopíruje prvky do vzoru
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Zarovná symboly, texty a grafiku ke společné hraně nebo středu; připojené konce vodičů následují
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Všechny body její osy v půdorysu budovy (x, z v mm), od začátku k východu
 Allow renaming onto an identifier in use: both become one	Povolit přejmenování na používaný identifikátor: oba se stanou jedním
@@ -475,7 +475,7 @@ Further device tags of the loop, separated by commas or blanks	Další označen�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Další parametry exportu jako název=hodnota, oddělené čárkou (viz list_exports), např. harness=-WH1
 Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
-Gap between the devices on the rail in mm	Mezera mezi přístroji na liště v mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Mezera v mm mezi přístroji na liště nebo sraženými prvky, nebo před kanálem či okrajem, ke kterému se prvek vsadí
 General always comes last: {}	General je vždy poslední: {}
 Generates a report as table	Vytvoří výkaz jako tabulku
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
@@ -491,6 +491,7 @@ Give only one of {}	Zadejte jen jedno z {}
 Give the corners of the outline or a drawing, not both	Zadejte rohy obrysu, nebo výkres, ne obojí
 Give the latitude and the longitude together	Zadejte zeměpisnou šířku a délku společně
 Give the latitude and the longitude: the reference point of the plot has none	Zadejte zeměpisnou šířku a délku: vztažný bod pozemku je nemá
+Give the length	Zadejte délku
 Give the month and the day together	Zadejte měsíc a den společně
 Give the name and the text of the file, or remove	Zadejte název a text souboru, nebo remove
 Give the segments or the scheme of a plugin, not both	Zadejte segmenty, nebo schéma pluginu, ne obojí
@@ -679,6 +680,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	Délka, od kte
 Length from which an edge of a cutout gets two holding tabs, mm	Délka, od které hrana výřezu dostane dva přídržné můstky, mm
 Length in metres	Délka v metrech
 Length in metres (default from the node positions)	Délka v metrech (výchozí z poloh uzlů)
+Length in mm (action length)	Délka v mm (akce length)
 Length inside an enclosure per end in metres	Délka uvnitř skříně na konec v metrech
 Length of a shield pigtail in mm	Délka pigtailu stínění v mm
 Letter-code class (list_letter_codes), e.g. relay	Třída písmenného kódu (list_letter_codes), např. relay
@@ -1188,7 +1190,7 @@ Product (-) the region gives; empty = inherited	Produkt (-), který oblast dáv�
 Product filter (-)	Filtr produktu (-)
 Production status	Stav výroby
 Profile name, e.g. SAP	Název profilu, např. SAP
-Program format: iso, heidenhain, punch or csv	Formát programu: iso, heidenhain, punch nebo csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Formát programu: iso, heidenhain, punch, csv nebo template (podle šablony stroje)
 Programs	Programy
 Progress (%)	Průběh (%)
 Project checks	Kontroly projektu
@@ -1591,6 +1593,7 @@ The point is the active one of its safety channel pair	Bod je aktivním bodem sv
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Body její osy v půdorysu místnosti (x, z v mm), od začátku k východu; bez zadání: od středu místnosti k jejím dveřím
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Šablona formátu programu: nastavení, potom sekce řádků jako [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] a [footer] se zástupnými symboly ve složených závorkách; prázdné: formát ISO pro začátek
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Složka projektu (nebo její manifest) nebo složka knihovny, do které se odesílá; výchozí: hlavní knihovna projektu (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nemá schéma kontroly {} a nelze ho přečíst jako soubor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
@@ -1659,7 +1662,7 @@ Top edge in mm from the top of the title block area	Horní okraj v mm od horní 
 Top edge in the coordinates of the face it is parallel to, mm	Horní okraj v souřadnicích plochy, se kterou je rovnoběžná, mm
 Top edge on the face in mm	Horní okraj na ploše v mm
 Top edge on the mounting plate in mm	Horní okraj na montážní desce v mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Celková hmotnost skříní v kg: jejich vlastní díly (korpus, stěny, sokl) a v nich namontované přístroje, lišty, kabelové žlaby, přípojnice a příslušenství; díly bez hmotnosti a prvky bez dílu se počítají jako 0 kg a jsou vypsány
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Celková hmotnost skříní v kg: jejich vlastní díly (korpus, stěny, sokl), v nich namontované přístroje, lišty, kabelové žlaby, přípojnice a příslušenství, jejich měděné přípojnice a kabely v nich; complete je false, když v součtu něco chybí: díly bez hmotnosti, prvky bez dílu, kabely bez hmotnosti nebo bez trasy a jednotlivé vodiče, vše je vypsáno nebo spočítáno
 Translated line	Přeložený řádek
 Turn about the origin in degrees, counter-clockwise	Natočení kolem původu ve stupních, proti směru hodinových ručiček
 Turn about the vertical in degrees, clockwise on the plan	Otočení kolem svislice ve stupních, ve směru hodinových ručiček v plánu
@@ -1840,6 +1843,7 @@ json (default), csv or xlsx (Excel, needs path)	json (výchozí), csv nebo xlsx 
 keepout (default), power, control, signal or fluid	keepout (výchozí), power, control, signal nebo fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal nebo other
 left, center, right, top, middle or bottom	left, center, right, top, middle nebo bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (vedle sebe k tomuto konci), fit (lišty, kabelové kanály a přípojnice na obou koncích k nejbližšímu kanálu nebo k okraji), fit_left, fit_right, fit_top, fit_bottom (jen na tomto konci), length (jedna délka pro všechny; fit a length vracejí refused, ID těch, které zůstaly beze změny), rotate, rail nebo pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above nebo below ve vlastní orientaci symbolu, nebo auto
 left, right, above or below on the page, or auto (default)	left, right, above nebo below na stránce, nebo auto (výchozí)
 limit must be at least 1 and offset at least 0	limit musí být alespoň 1 a offset alespoň 0
