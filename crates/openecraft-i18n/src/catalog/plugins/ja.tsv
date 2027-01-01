@@ -111,6 +111,7 @@ Bend radius of tubes as a multiple of the diameter	チューブの曲げ半径 (
 Bend radius of wires as a multiple of the diameter	電線の曲げ半径 (直径の倍数)
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	区間間の曲げ: 角度、エッジワイズは e、r<半径> (例: 90; -90 e; 45 r10)
 Between page and column (default .)	ページと列の間 (既定 .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	ケーブルシールドのシンボルをケーブルのシールドに割り当てます: その接続はシールドの接続です
 Black on white, as printed in black and white	白地に黒、白黒印刷のように
 Bonding point	ボンディング点
 Border around the text	テキストの外枠
@@ -536,6 +537,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	盤アイテムの ID (mounting_list から)
 Id of the path or reservation	経路または予約領域の ID
 Id of the region	領域の id
+Id of the shield (without it the overall shield, else the only one)	シールドの ID (省略時は全体シールド、なければただ 1 つのシールド)
 Id of the symbol, wire or cable definition line the text belongs to	テキストが属するシンボル、電線またはケーブル定義線の ID
 Id of the text	テキストの ID
 Id of the wire	電線の ID

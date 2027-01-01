@@ -245,6 +245,7 @@ Bend radius of wires as a multiple of the diameter	Johtojen taivutussäde halkai
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Taivutukset osuuksien välillä: kulma, e syrjälleen, r<säde>, esim. 90; -90 e; 45 r10
 Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)	Sarakkeen ja rivin välissä, kun rivi näytetään (oletus: sama kuin erotin; tyhjä merkkijono yhdistää ne, esim. /3.4B)
 Between page and column (default .)	Sivun ja sarakkeen välissä (oletus .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Sitoo kaapelin suojan symbolin kaapelin suojaan: sen liitännät ovat suojan liitäntöjä
 Black on white, as printed in black and white	Mustaa valkoisella, kuten mustavalkoisena tulostettuna
 Bold letters	Lihavoidut kirjaimet
 Bonding point	Potentiaalintasauksen liitäntäpiste
@@ -1006,6 +1007,7 @@ Id of the routing rule	Reitityssäännön tunnus
 Id of the second item	Toisen elementin tunnus
 Id of the shape	Muodon ID
 Id of the shield	Suojan ID
+Id of the shield (without it the overall shield, else the only one)	Suojan ID (ilman sitä kokonaissuoja, muuten ainoa suoja)
 Id of the structure box	Rakennekehyksen ID
 Id of the symbol whose texts are the example	Sen symbolin tunnus (ID), jonka tekstit ovat mallina
 Id of the symbol, wire or cable definition line the text belongs to	Sen symbolin, johdon tai kaapelimääritysviivan tunnus (ID), johon teksti kuuluu
@@ -1754,7 +1756,6 @@ No section numbered {}	Osiota numerolla {} ei ole
 No segment {} (1 to {})	Osuutta {} ei ole (1–{})
 No shaft {} in {}	Kohteessa {1} ei ole kuilua {0}
 No shape with id {}	Muotoa ID:llä {} ei ole
-No shield {} on cable {}	Kaapelissa {1} ei ole suojaa {0}
 No sky is \"{}\": clear, partly_cloudy or overcast	Ei ole taivasta \"{}\": clear, partly_cloudy tai overcast
 No socket outlet, switch, light or heating element behind {} in the schematic	Piirikaaviossa ei ole pistorasiaa, kytkintä, valaisinta tai lämmityselementtiä kohteen {} takana
 No source {}	Ei lähdettä {}

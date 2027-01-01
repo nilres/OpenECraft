@@ -115,6 +115,7 @@ Bend radius of tubes as a multiple of the diameter	Promień gięcia węży jako 
 Bend radius of wires as a multiple of the diameter	Promień gięcia przewodów jako wielokrotność średnicy
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Gięcia między odcinkami: kąt, e dla gięcia na płask, r<promień>, np. 90; -90 e; 45 r10
 Between page and column (default .)	Między stroną a kolumną (domyślnie .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Wiąże symbol ekranu kabla z ekranem kabla: jego połączenia są połączeniami ekranu
 Black on white, as printed in black and white	Czarne na białym, jak w druku czarno-białym
 Bonding point	Punkt połączenia wyrównawczego
 Border around the text	Obramowanie wokół tekstu
@@ -543,6 +544,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Identyfikator elementu zabudowy (z mounting_list)
 Id of the path or reservation	Identyfikator ścieżki lub rezerwacji
 Id of the region	Id obszaru
+Id of the shield (without it the overall shield, else the only one)	ID ekranu (bez niego ekran ogólny, w przeciwnym razie jedyny)
 Id of the symbol, wire or cable definition line the text belongs to	Id symbolu, przewodu lub linii definicji kabla, do której należy tekst
 Id of the text	Identyfikator tekstu
 Id of the wire	ID przewodu

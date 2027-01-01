@@ -115,6 +115,7 @@ Bend radius of tubes as a multiple of the diameter	Raio de curvatura dos tubos c
 Bend radius of wires as a multiple of the diameter	Raio de curvatura dos fios como múltiplo do diâmetro
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Dobras entre os trechos: ângulo, e para dobra de cutelo, r<raio>, por exemplo, 90; -90 e; 45 r10
 Between page and column (default .)	Entre a página e a coluna (padrão .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Vincula um símbolo de blindagem do cabo a uma blindagem de um cabo: suas conexões são as da blindagem
 Black on white, as printed in black and white	Preto sobre branco, como impresso em preto e branco
 Bonding point	Ponto de equipotencialização
 Border around the text	Borda em volta do texto
@@ -542,6 +543,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	ID do item do painel (de mounting_list)
 Id of the path or reservation	ID do caminho ou da reserva
 Id of the region	Id da região
+Id of the shield (without it the overall shield, else the only one)	ID da blindagem (sem ele a blindagem geral, senão a única)
 Id of the symbol, wire or cable definition line the text belongs to	ID do símbolo, do fio ou da linha de definição de cabo ao qual o texto pertence
 Id of the text	ID do texto
 Id of the wire	ID do fio
