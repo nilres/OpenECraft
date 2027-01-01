@@ -251,7 +251,6 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
     c.step("delete_generated_cables", json!({}));
-    c.step("number_cables", json!({ "start": 10 }));
     c.step("cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "max_voltage": 500 }, "GEN.CBL-NYY-12X2.5"], "spares": 1 }));
     c.step("cable_end_rules", json!({ "rules": [{ "by": "letters", "letters": "M", "end": "source" }] }));
     c.step("select_cable_parts", json!({ "manual": true }));
@@ -259,6 +258,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
     c.step("reassign_cores", json!({ "cable": "-W1" }));
     c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
+    c.step("number_cables", json!({ "start": 10 }));
     c.covers(CTX_COMMANDS);
 }
 
