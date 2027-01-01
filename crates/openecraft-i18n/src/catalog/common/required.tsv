@@ -178,6 +178,7 @@ Contact voltage UB (V)	Berührungsspannung UB (V)	Tension de contact UB (V)	Tens
 Contactor	Schütz	Contacteur	Contactor
 Contacts bounce when they close	Kontakte prellen beim Schließen	Les contacts rebondissent à la fermeture	Los contactos rebotan al cerrarse
 Content	Inhalt	Contenu	Contenido
+Contents	Inhalt	Contenu	Contenido
 Control	Steuerung	Commande	Control
 Control voltage	Steuerspannung	Tension de commande	Tensión de mando
 Controller	Steuerung	Contrôleur	Controlador
@@ -563,6 +564,7 @@ Name of the working section (snake_case)	Name des Arbeitsabschnitts (snake_case)
 Names changed because the target does not accept them: {}	Namen geändert, weil das Ziel sie nicht annimmt: {}	Noms modifiés parce que la cible ne les accepte pas : {}	Nombres cambiados porque el destino no los acepta: {}
 Net	Netz	Réseau	Red
 Never	Nie	Jamais	Nunca
+New	Neu	Nouveau	Nuevo
 New accessory list	Neue Zubehörliste	Nouvelle liste d'accessoires	Nueva lista de accesorios
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
 New installation	Neuanlage	Installation neuve	Instalación nueva
@@ -1140,6 +1142,7 @@ Type designation	Typbezeichnung	Désignation de type	Designación de tipo
 Type number	Typnummer	Numéro de type	Número de tipo
 UGR	UGR	UGR	UGR
 UGR {}	UGR {}	UGR {}	UGR {}
+Unchanged	Unverändert	Inchangé	Sin cambios
 Underline	Unterstrichen	Souligné	Subrayado
 Undo	Rückgängig	Annuler	Deshacer
 Unexpected argument: {}	Unerwartetes Argument: {}	Argument inattendu : {}	Argumento inesperado: {}
@@ -1288,6 +1291,7 @@ yes	ja	oui	sí
 {} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} für Rückgängig aufbewahrte Zeichnungen konnten nicht aus dem Ordner gelesen werden, in dem das Projekt zuvor gespeichert war: Behalten Sie diesen Ordner	{} dessins conservés pour l'annulation n'ont pas pu être lus dans le dossier où le projet était enregistré auparavant : conservez ce dossier	No se pudieron leer {} dibujos guardados para deshacer de la carpeta en la que se guardó antes el proyecto: conserve esa carpeta
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe
 {} exists already: pass overwrite to replace it	{} existiert bereits: overwrite angeben, um sie zu ersetzen	{} existe déjà : passez overwrite pour le remplacer	{} ya existe: indique overwrite para reemplazarlo
+{} files replaced, {} removed, {} new, {} unchanged	{} Dateien ersetzt, {} entfernt, {} neu, {} unverändert	{} fichiers remplacés, {} supprimés, {} nouveaux, {} inchangés	{} archivos sustituidos, {} eliminados, {} nuevos, {} sin cambios
 {} is laid by hand: its control points say where it lies in the cable ducts	{} ist von Hand verlegt: Wo sie in den Kabelkanälen liegt, bestimmen ihre Stützpunkte	{} est posé à la main : ses points de passage déterminent sa place dans les goulottes	{} está tendido a mano: sus puntos de paso determinan su lugar en las canaletas
 {} is locked and cannot be changed	{} ist gesperrt und kann nicht geändert werden	{} est verrouillé et ne peut pas être modifié	{} está bloqueado y no se puede cambiar
 {} is missing at this revision	{} fehlt in dieser Revision	{} manque dans cette révision	{} falta en esta revisión
@@ -1318,33 +1322,3 @@ yes	ja	oui	sí
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
 {}: {} is too large	{}: {} ist zu groß	{} : {} est trop grand	{}: {} es demasiado grande
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio
-Replaced	Ersetzt	Remplacé	Sustituido
-Removed	Entfernt	Supprimé	Eliminado
-Folder	Ordner	Dossier	Carpeta
-{} bytes	{} Byte	{} octets	{} bytes
-The PDF of the archive stays in the archive	Das PDF des Archivs bleibt im Archiv	Le PDF de l'archive reste dans l'archive	El PDF del archivo comprimido se queda en él
-The file is no project archive	Die Datei ist kein Projektarchiv	Le fichier n'est pas une archive de projet	El archivo no es un archivo comprimido de proyecto
-The archive does not hold the whole project: {}	Das Archiv enthält nicht das ganze Projekt: {}	L'archive ne contient pas tout le projet : {}	El archivo comprimido no contiene todo el proyecto: {}
-The folder {} holds the project {}: it is only replaced when that is asked for	Der Ordner {} enthält das Projekt {}: Es wird nur ersetzt, wenn das verlangt wird	Le dossier {} contient le projet {} : il n'est remplacé que si cela est demandé	La carpeta {} contiene el proyecto {}: solo se sustituye si se pide
-The project in {} cannot be moved aside: {}	Das Projekt in {} kann nicht beiseitegelegt werden: {}	Le projet dans {} ne peut pas être mis de côté : {}	El proyecto de {} no se puede apartar: {}
-The project that was in the folder is kept as {}	Das Projekt, das im Ordner war, bleibt erhalten als {}	Le projet qui était dans le dossier est conservé sous {}	El proyecto que estaba en la carpeta se conserva como {}
-{}. The project that was in the folder is kept as {}: {}	{}. Das Projekt, das im Ordner war, bleibt erhalten als {}: {}	{}. Le projet qui était dans le dossier est conservé sous {} : {}	{}. El proyecto que estaba en la carpeta se conserva como {}: {}
-{} files replaced, {} removed, {} new, {} unchanged	{} Dateien ersetzt, {} entfernt, {} neu, {} unverändert	{} fichiers remplacés, {} supprimés, {} nouveaux, {} inchangés	{} archivos sustituidos, {} eliminados, {} nuevos, {} sin cambios
-{} files restored into {}	{} Dateien wiederhergestellt in {}	{} fichiers restaurés dans {}	{} archivos restaurados en {}
-{} is a file, not a folder	{} ist eine Datei, kein Ordner	{} est un fichier, pas un dossier	{} es un archivo, no una carpeta
-{} is a git repository: restore into another folder, or take the earlier state from git	{} ist ein git-Repository: in einen anderen Ordner wiederherstellen oder den früheren Stand aus git holen	{} est un dépôt git : restaurez dans un autre dossier ou reprenez l'état antérieur depuis git	{} es un repositorio git: restaure en otra carpeta o tome el estado anterior de git
-What the archive holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Was das Archiv enthält: full (Vorgabe), without_reports, header (nur Kopfdaten) oder interactive (Kopfdaten und interaktive Seiten)	Ce que contient l'archive : full (par défaut), without_reports, header (données d'en-tête seulement) ou interactive (données d'en-tête et pages interactives)	Qué contiene el archivo comprimido: full (predeterminado), without_reports, header (solo datos de cabecera) o interactive (datos de cabecera y páginas interactivas)
-Shows the manifest of a project archive and, with a folder, what restoring it there would replace, remove and add	Zeigt das Manifest eines Projektarchivs und mit einem Ordner, was das Wiederherstellen dort ersetzen, entfernen und hinzufügen würde	Affiche le manifeste d'une archive de projet et, avec un dossier, ce que sa restauration y remplacerait, supprimerait et ajouterait	Muestra el manifiesto de un archivo comprimido de proyecto y, con una carpeta, qué sustituiría, eliminaría y añadiría su restauración allí
-Folder the archive would be restored into	Ordner, in den das Archiv wiederhergestellt würde	Dossier dans lequel l'archive serait restaurée	Carpeta en la que se restauraría el archivo comprimido
-Restores a project archive into a new or empty folder as a project folder; with replace also over the project of the folder, which is kept beside it	Stellt ein Projektarchiv in einem neuen oder leeren Ordner als Projektordner wieder her; mit replace auch über das Projekt des Ordners, das daneben erhalten bleibt	Restaure une archive de projet dans un dossier nouveau ou vide comme dossier de projet ; avec replace aussi sur le projet du dossier, conservé à côté	Restaura un archivo comprimido de proyecto en una carpeta nueva o vacía como carpeta de proyecto; con replace también sobre el proyecto de la carpeta, que se conserva al lado
-Folder of the restored project	Ordner des wiederhergestellten Projekts	Dossier du projet restauré	Carpeta del proyecto restaurado
-Replace the project that is in the folder; it is moved beside it and named in the messages	Das Projekt im Ordner ersetzen; es wird daneben gelegt und in den Meldungen genannt	Remplacer le projet qui est dans le dossier ; il est déplacé à côté et nommé dans les messages	Sustituir el proyecto que está en la carpeta; se mueve al lado y se nombra en los mensajes
-Restore archive…	Archiv wiederherstellen…	Restaurer une archive…	Restaurar archivo comprimido…
-Shows what the archive holds and what it replaces before it is written into a folder	Zeigt, was das Archiv enthält und was es ersetzt, bevor es in einen Ordner geschrieben wird	Montre ce que contient l'archive et ce qu'elle remplace avant de l'écrire dans un dossier	Muestra qué contiene el archivo comprimido y qué sustituye antes de escribirlo en una carpeta
-Restore {}	{} wiederherstellen	Restaurer {}	Restaurar {}
-Choose the folder of the restored project to see what is replaced there.	Den Ordner des wiederhergestellten Projekts wählen, um zu sehen, was dort ersetzt wird.	Choisissez le dossier du projet restauré pour voir ce qui y est remplacé.	Elija la carpeta del proyecto restaurado para ver qué se sustituye allí.
-Replace the project in this folder; it is kept beside it	Das Projekt in diesem Ordner ersetzen; es bleibt daneben erhalten	Remplacer le projet de ce dossier ; il est conservé à côté	Sustituir el proyecto de esta carpeta; se conserva al lado
-The folder holds the open project: close it first or choose another folder	Der Ordner enthält das geöffnete Projekt: zuerst schließen oder einen anderen Ordner wählen	Le dossier contient le projet ouvert : fermez-le d'abord ou choisissez un autre dossier	La carpeta contiene el proyecto abierto: ciérrelo primero o elija otra carpeta
-{} restored into {}	{} wiederhergestellt in {}	{} restauré dans {}	{} restaurado en {}
-Archive {} made: {} files, {} pages	Archiv {} erstellt: {} Dateien, {} Seiten	Archive {} créée : {} fichiers, {} pages	Archivo comprimido {} creado: {} archivos, {} páginas
-Left out: {}	Ausgelassen: {}	Omis : {}	Omitido: {}
