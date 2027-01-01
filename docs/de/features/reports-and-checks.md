@@ -38,7 +38,10 @@ Länge eines Artikels, der stückweise verkauft wird, sonst von der Aufbauregel
 *Lagerlänge*; die Stücke werden die längsten zuerst aus den Stangen geschnitten, ein
 Stück, das länger als eine Stange ist, nimmt ganze Stangen. Mit der Aufbauregel
 *Sammelschienensysteme in den Summen der Kanäle und Schienen*
-(`panel_rules --busbars_in_totals true`) stehen auch die Sammelschienensysteme darin. Berichtsformulare filtern
+(`panel_rules --busbars_in_totals true`) stehen auch die Sammelschienensysteme darin. Darunter stehen die
+Kabelpritschen, Kabelleitern und Rohre des Anlagenlayouts: 7,3 m einer Pritsche mit `Stock length: 3 m` in ihren Daten
+sind drei Stücke, die auch die Stückliste zählt, wenn der Artikel stückweise verkauft wird. Ein Kabelträger ohne
+diese Angabe hat keine Stückzahl, und die Stückliste nennt seine Meter. Berichtsformulare filtern
 sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 `cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
 

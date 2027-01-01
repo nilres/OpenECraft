@@ -34,7 +34,10 @@ in the part's data `Stock length: 2000 mm`, else of the length of a part sold by
 piece, else of the panel rule *Stock length*; the pieces are cut from the bars longest
 first, a piece longer than a bar takes whole bars. The busbar systems are listed too
 with the panel rule *Busbar systems in the duct and rail totals*
-(`panel_rules --busbars_in_totals true`). Report forms filter them by any
+(`panel_rules --busbars_in_totals true`). Below them come the cable trays, ladders and conduits of the plant
+layout: 7.3 m of a tray with `Stock length: 3 m` in its data are three pieces, which the bill of materials
+counts too when the part is sold by the piece. A carrier without that data has no number of pieces, and the
+bill of materials gives its metres. Report forms filter them by any
 column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` on the command line).
 

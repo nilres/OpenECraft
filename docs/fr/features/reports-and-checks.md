@@ -37,7 +37,10 @@ barres à commander : de la longueur dans les données de l'article
 règle d'implantation *Longueur de stock* ; les morceaux sont coupés dans les barres les
 plus longs d'abord, un morceau plus long qu'une barre prend des barres entières. Avec la
 règle d'implantation *Systèmes de barres dans les totaux des goulottes et rails*
-(`panel_rules --busbars_in_totals true`), les systèmes de barres y figurent aussi. Les
+(`panel_rules --busbars_in_totals true`), les systèmes de barres y figurent aussi. En dessous viennent les chemins
+de câbles, échelles et conduits du plan d'installation : 7,3 m d'un chemin avec `Stock length: 3 m`
+dans ses données font trois pièces, que la nomenclature compte aussi si l'article est vendu à la pièce. Un support
+sans cette donnée n'a pas de nombre de pièces, et la nomenclature donne ses mètres. Les
 formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un aspect
 (`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
 de commande).
