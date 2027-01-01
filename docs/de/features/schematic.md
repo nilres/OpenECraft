@@ -347,6 +347,10 @@ Befehl: `set_interruption_direction`.
 Unter dem Typ zeigen die Eigenschaften, worauf Unterbrechungspunkte verweisen, und ändern
 es für das ganze Projekt (Befehl: `set_cross_references --interruptions`). Der Typ bestimmt
 die Querverweise nur in einer Kette; bei einer anderen Wahl sagen es die Eigenschaften.
+*Sternquelle* macht einen Namen zum Stern, was immer das Projekt festlegt: alle anderen Punkte
+des Namens verweisen auf die Quelle und die Quelle auf sie, sodass ein Projekt Sterne neben
+seinen Ketten haben kann. Von mehreren Quellen verweist jede auf die Punkte, die keine sind.
+Befehl: `set_star_source`.
 Sind mehrere Punkte ausgewählt, geben die Eigenschaften allen einen Namen oder jedem
 seinen eigenen (Enter: der nächste). Befehl: `rename_interruption_points`.
 

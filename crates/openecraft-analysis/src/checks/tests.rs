@@ -1269,6 +1269,18 @@ fn chain(pages: &[&[bool]]) -> Project {
 }
 
 #[test]
+fn a_star_source_ends_the_rules_of_the_chain_and_needs_another_point() {
+    let source = |prj: &mut Project, page: usize| _ = prj.pages[page].symbols[0].values.insert(openecraft_core::references::STAR_PROPERTY.into(), "true".into());
+    let found = |prj: &Project| -> Vec<String> { Analysis::build(prj).issues.iter().map(|i| i.message()).filter(|m| m.contains("'24V'")).collect() };
+    let mut prj = chain(&[&[false], &[false]]);
+    assert_eq!(found(&prj).len(), 1);
+    source(&mut prj, 1);
+    assert_eq!(found(&prj), Vec::<String>::new());
+    source(&mut prj, 0);
+    assert_eq!(found(&prj), ["Interruption point '24V' has no counterpart"; 2]);
+}
+
+#[test]
 fn interruption_points_against_their_direction_are_reported_from_page_to_page_only() {
     let check = builtin().into_iter().find(|c| c.name == "interruption_directions").expect("registered");
     let run = |prj: &Project| -> Vec<String> { (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(|i| i.message()).collect() };
