@@ -938,7 +938,6 @@ No dimension {}	Немає розміру {}
 No earth electrode {} in building {}	Немає заземлювача {} у будівлі {}
 No entry for {} and {}	Немає запису для {} і {}
 No freestanding PV array {}	Немає наземного фотоелектричного поля {}
-No hose {}	Немає шланга {}
 No identifier {} in the project	У проєкті немає позначення {}
 No kind of blind is \"{}\": fabric or slats	Немає виду сонцезахисту \"{}\": fabric або slats
 No luminaire is item {}	Елемент {} не є світильником
@@ -1718,11 +1717,9 @@ Unknown kind of mounting plane: {}	Невідомий вид монтажної 
 Unknown kind: {}	Невідомий тип: {}
 Unknown labels: {}	Невідомі позначення: {}
 Unknown level: {}	Невідомий рівень: {}
-Unknown line type: {}	Невідомий тип лінії: {}
 Unknown machine kind {}	Невідомий тип верстата {}
 Unknown marker category: {}	Невідома категорія маркера: {}
 Unknown material: {}	Невідомий матеріал: {}
-Unknown medium: {}	Невідоме середовище: {}
 Unknown method {}	Невідомий метод {}
 Unknown numbering scheme: {}	Невідома схема нумерації: {}
 Unknown order: {}	Невідомий порядок: {}

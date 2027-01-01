@@ -329,6 +329,8 @@ Height above the mounting plate	Hoogte boven de montageplaat
 Highest short-circuit current	Hoogste kortsluitstroom
 History	Geschiedenis
 Hose no.	Slangnr.
+Hose number	Slangnummer
+Hoses and pipes	Slangen en buizen
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Hoe vaag de tekening wordt getekend, procent richting het papier (0: in zijn eigen kleuren)
 IT system	IT-stelsel
 Identifier	Identificatie
@@ -507,6 +509,7 @@ No enclosure {}	Geen behuizing {}
 No escape route {}	Geen vluchtroute {}
 No fixing {}	Geen bevestiging {}
 No furniture {}	Geen meubilair {}
+No hose {}	Geen slang {}
 No item with id {}	Geen element met id {}
 No item {}	Geen element {}
 No items to save in {}	Geen elementen om op te slaan in {}
@@ -1001,8 +1004,10 @@ Unknown function definition: {}	Onbekende functiedefinitie: {}
 Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}
+Unknown line type: {}	Onbekend leidingtype: {}
 Unknown macro	Onbekende macro
 Unknown macro box	Onbekend macrokader
+Unknown medium: {}	Onbekend medium: {}
 Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown node: {}	Onbekend knooppunt: {}
 Unknown object class: {}	Onbekende objectklasse: {}

@@ -939,7 +939,6 @@ No dimension {}	Ingen måttsättning {}
 No earth electrode {} in building {}	Inget jordtag {} i byggnad {}
 No entry for {} and {}	Ingen post för {} och {}
 No freestanding PV array {}	Inget markmonterat solcellsfält {}
-No hose {}	Ingen slang {}
 No identifier {} in the project	Ingen beteckning {} i projektet
 No kind of blind is \"{}\": fabric or slats	Ingen typ av solskydd är \"{}\": fabric eller slats
 No luminaire is item {}	Post {} är ingen armatur
@@ -1719,11 +1718,9 @@ Unknown kind of mounting plane: {}	Okänd typ av monteringsplan: {}
 Unknown kind: {}	Okänd typ: {}
 Unknown labels: {}	Okända etiketter: {}
 Unknown level: {}	Okänd nivå: {}
-Unknown line type: {}	Okänd ledningstyp: {}
 Unknown machine kind {}	Okänd maskintyp {}
 Unknown marker category: {}	Okänd märkningskategori: {}
 Unknown material: {}	Okänt material: {}
-Unknown medium: {}	Okänt medium: {}
 Unknown method {}	Okänd metod {}
 Unknown numbering scheme: {}	Okänt numreringsschema: {}
 Unknown order: {}	Okänd ordning: {}

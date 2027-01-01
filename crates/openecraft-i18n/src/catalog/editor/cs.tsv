@@ -1344,8 +1344,6 @@ Horizontally	Vodorovně
 Hose / pipe {}	Hadice / potrubí {}
 Hose / tube / pipe, sold by the metre	Hadice / trubka / potrubí, metrové zboží
 Hose defaults and PCT loops of the pre-planning	Výchozí hodnoty hadic a smyčky MaR předběžného návrhu
-Hose number	Číslo hadice
-Hoses and pipes	Hadice a potrubí
 Hoses rated below it are errors; 0 = not checked	Hadice dimenzované na nižší tlak jsou chyby; 0 = nekontroluje se
 Hours of sun	Hodiny slunce
 Hours of use	Hodiny využití

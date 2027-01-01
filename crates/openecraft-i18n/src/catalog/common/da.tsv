@@ -329,6 +329,8 @@ Height above the mounting plate	Højde over monteringspladen
 Highest short-circuit current	Højeste kortslutningsstrøm
 History	Historik
 Hose no.	Slangenr.
+Hose number	Slangenummer
+Hoses and pipes	Slanger og rør
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Hvor svagt den tegnes, procent mod papiret (0: i sine egne farver)
 IT system	IT-system
 Identifier	Id
@@ -507,6 +509,7 @@ No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen flugtvej {}
 No fixing {}	Ingen fastgørelse {}
 No furniture {}	Intet møbel {}
+No hose {}	Ingen slange {}
 No item with id {}	Intet element med id {}
 No item {}	Intet element {}
 No items to save in {}	Ingen elementer at gemme i {}
@@ -1001,8 +1004,10 @@ Unknown function definition: {}	Ukendt funktionsdefinition: {}
 Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
+Unknown line type: {}	Ukendt ledningstype: {}
 Unknown macro	Ukendt makro
 Unknown macro box	Ukendt makroboks
+Unknown medium: {}	Ukendt medie: {}
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown node: {}	Ukendt knude: {}
 Unknown object class: {}	Ukendt objektklasse: {}

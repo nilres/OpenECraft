@@ -924,7 +924,6 @@ No dimension {}	没有尺寸标注 {}
 No earth electrode {} in building {}	建筑物 {1} 中没有接地极 {0}
 No entry for {} and {}	没有 {} 和 {} 的条目
 No freestanding PV array {}	没有地面光伏阵列 {}
-No hose {}	没有软管 {}
 No identifier {} in the project	项目中没有标识符 {}
 No kind of blind is \"{}\": fabric or slats	没有名为 \"{}\" 的遮阳帘类型：fabric 或 slats
 No luminaire is item {}	没有项目为 {} 的灯具
@@ -1693,11 +1692,9 @@ Unknown kind of mounting plane: {}	未知的安装平面类型：{}
 Unknown kind: {}	未知类型：{}
 Unknown labels: {}	未知标签：{}
 Unknown level: {}	未知级别：{}
-Unknown line type: {}	未知管路类型：{}
 Unknown machine kind {}	未知机器类型 {}
 Unknown marker category: {}	未知标记类别：{}
 Unknown material: {}	未知材料：{}
-Unknown medium: {}	未知介质：{}
 Unknown method {}	未知方法 {}
 Unknown numbering scheme: {}	未知编号方案：{}
 Unknown order: {}	未知顺序：{}

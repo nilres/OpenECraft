@@ -1311,8 +1311,6 @@ Horizontally	水平方向
 Hose / pipe {}	ホース / 配管 {}
 Hose / tube / pipe, sold by the metre	ホース / チューブ / 配管 (メートル単位販売)
 Hose defaults and PCT loops of the pre-planning	ホースの既定値と事前計画の計装ループ
-Hose number	ホース番号
-Hoses and pipes	ホースと配管
 Hoses rated below it are errors; 0 = not checked	これより定格の低いホースはエラーになります。0 = チェックしない
 Hours of sun	日照時間
 Hours of use	使用時間

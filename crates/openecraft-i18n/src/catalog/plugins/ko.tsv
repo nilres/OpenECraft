@@ -924,7 +924,6 @@ No dimension {}	치수 {} 없음
 No earth electrode {} in building {}	건물 {1}에 접지극 {0}이(가) 없습니다
 No entry for {} and {}	{}과(와) {}에 대한 항목이 없습니다
 No freestanding PV array {}	지상형 태양광 어레이 {}이(가) 없습니다
-No hose {}	호스 {} 없음
 No identifier {} in the project	프로젝트에 식별자 {}이(가) 없습니다
 No kind of blind is \"{}\": fabric or slats	\"{}\"은(는) 블라인드 종류가 아닙니다: fabric 또는 slats
 No luminaire is item {}	항목 {}인 조명기구가 없습니다
@@ -1693,11 +1692,9 @@ Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}
 Unknown labels: {}	알 수 없는 레이블: {}
 Unknown level: {}	알 수 없는 수준: {}
-Unknown line type: {}	알 수 없는 라인 유형: {}
 Unknown machine kind {}	알 수 없는 기계 종류 {}
 Unknown marker category: {}	알 수 없는 마커 범주: {}
 Unknown material: {}	알 수 없는 재질: {}
-Unknown medium: {}	알 수 없는 매체: {}
 Unknown method {}	알 수 없는 방법 {}
 Unknown numbering scheme: {}	알 수 없는 번호 지정 체계: {}
 Unknown order: {}	알 수 없는 순서: {}

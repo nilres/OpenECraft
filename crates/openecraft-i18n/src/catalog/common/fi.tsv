@@ -386,6 +386,8 @@ Hide automatic wire and cable labels	Piilota automaattiset johdin- ja kaapelimer
 Highest short-circuit current	Suurin oikosulkuvirta
 History	Historia
 Hose no.	Letkunro
+Hose number	Letkun numero
+Hoses and pipes	Letkut ja putket
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Kuinka vaaleana se piirretään, prosentteina kohti paperia (0: omilla väreillään)
 ID of the other system	Toisen järjestelmän tunniste
 IT system	IT-järjestelmä
@@ -601,6 +603,7 @@ No export profile named {}	Vientiprofiilia nimeltä {} ei löydy
 No fixing {}	Ei kiinnitystä {}
 No furniture {}	Ei kalustetta {}
 No harness {}	Johtosarjaa {} ei löydy
+No hose {}	Ei letkua {}
 No import scheme named {}	Tuontimääritystä nimeltä {} ei löydy
 No item with id {}	Ei kohdetta tunnisteella {}
 No item {}	Ei kohdetta {}
@@ -1171,8 +1174,10 @@ Unknown function definition: {}	Tuntematon toimintomäärittely: {}
 Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
+Unknown line type: {}	Tuntematon linjatyyppi: {}
 Unknown macro	Tuntematon makro
 Unknown macro box	Tuntematon makrolaatikko
+Unknown medium: {}	Tuntematon väliaine: {}
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown node: {}	Tuntematon solmu: {}
 Unknown object class: {}	Tuntematon objektiluokka: {}

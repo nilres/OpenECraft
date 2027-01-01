@@ -1345,8 +1345,6 @@ Horizontally	W poziomie
 Hose / pipe {}	Wąż / rura {}
 Hose / tube / pipe, sold by the metre	Wąż / przewód rurowy / rurociąg, sprzedawany na metry
 Hose defaults and PCT loops of the pre-planning	Domyślne wartości węży i pętle AKPiA planowania wstępnego
-Hose number	Numer węża
-Hoses and pipes	Węże i rury
 Hoses rated below it are errors; 0 = not checked	Węże o niższej klasie ciśnienia są błędami; 0 = bez sprawdzania
 Hours of sun	Godziny słońca
 Hours of use	Godziny użytkowania

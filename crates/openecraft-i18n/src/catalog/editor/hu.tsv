@@ -1346,8 +1346,6 @@ Horizontally	Vízszintesen
 Hose / pipe {}	{} tömlő / cső
 Hose / tube / pipe, sold by the metre	Tömlő / cső / csővezeték, méteráru
 Hose defaults and PCT loops of the pre-planning	Tömlő-alapértékek és az előtervezés PCT-körei
-Hose number	Tömlőszám
-Hoses and pipes	Tömlők és csövek
 Hoses rated below it are errors; 0 = not checked	Az ennél kisebb névleges nyomású tömlők hibának számítanak; 0 = nincs ellenőrzés
 Hours of sun	Napsütéses órák
 Hours of use	Használati órák

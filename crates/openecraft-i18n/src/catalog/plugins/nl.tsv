@@ -939,7 +939,6 @@ No dimension {}	Geen maat {}
 No earth electrode {} in building {}	Geen aardelektrode {} in gebouw {}
 No entry for {} and {}	Geen item voor {} en {}
 No freestanding PV array {}	Geen vrijstaand PV-veld {}
-No hose {}	Geen slang {}
 No identifier {} in the project	Geen aanduiding {} in het project
 No kind of blind is \"{}\": fabric or slats	Geen soort zonwering is \"{}\": fabric of slats
 No luminaire is item {}	Geen armatuur is positie {}
@@ -1719,11 +1718,9 @@ Unknown kind of mounting plane: {}	Onbekende soort montagevlak: {}
 Unknown kind: {}	Onbekende soort: {}
 Unknown labels: {}	Onbekende labels: {}
 Unknown level: {}	Onbekend niveau: {}
-Unknown line type: {}	Onbekend leidingtype: {}
 Unknown machine kind {}	Onbekend machinetype {}
 Unknown marker category: {}	Onbekende markeringscategorie: {}
 Unknown material: {}	Onbekend materiaal: {}
-Unknown medium: {}	Onbekend medium: {}
 Unknown method {}	Onbekende methode {}
 Unknown numbering scheme: {}	Onbekend nummeringsschema: {}
 Unknown order: {}	Onbekende volgorde: {}

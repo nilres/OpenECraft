@@ -1344,8 +1344,6 @@ Horizontally	Vandret
 Hose / pipe {}	Slange / rør {}
 Hose / tube / pipe, sold by the metre	Slange / rør / rørledning, sælges i metermål
 Hose defaults and PCT loops of the pre-planning	Standardværdier for slanger og PCT-sløjfer i forplanlægningen
-Hose number	Slangenummer
-Hoses and pipes	Slanger og rør
 Hoses rated below it are errors; 0 = not checked	Slanger med lavere trykklasse er fejl; 0 = kontrolleres ikke
 Hours of sun	Soltimer
 Hours of use	Brugstimer

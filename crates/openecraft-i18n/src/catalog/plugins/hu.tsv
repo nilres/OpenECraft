@@ -938,7 +938,6 @@ No dimension {}	Nincs {} méretezés
 No earth electrode {} in building {}	Nincs {} földelő a(z) {} épületben
 No entry for {} and {}	Nincs bejegyzés ehhez: {} és {}
 No freestanding PV array {}	Nincs {} szabadföldi PV-mező
-No hose {}	Nincs {} tömlő
 No identifier {} in the project	A projektben nincs {} azonosító
 No kind of blind is \"{}\": fabric or slats	Nincs ilyen árnyékolótípus: \"{}\": fabric vagy slats
 No luminaire is item {}	A(z) {} elem nem lámpatest
@@ -1718,11 +1717,9 @@ Unknown kind of mounting plane: {}	Ismeretlen szerelősíkfajta: {}
 Unknown kind: {}	Ismeretlen típus: {}
 Unknown labels: {}	Ismeretlen feliratok: {}
 Unknown level: {}	Ismeretlen szint: {}
-Unknown line type: {}	Ismeretlen vezetékfajta: {}
 Unknown machine kind {}	Ismeretlen géptípus: {}
 Unknown marker category: {}	Ismeretlen felirattípus: {}
 Unknown material: {}	Ismeretlen anyag: {}
-Unknown medium: {}	Ismeretlen közeg: {}
 Unknown method {}	Ismeretlen módszer: {}
 Unknown numbering scheme: {}	Ismeretlen számozási séma: {}
 Unknown order: {}	Ismeretlen sorrend: {}

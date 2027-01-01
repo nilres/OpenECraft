@@ -2001,8 +2001,6 @@ Horizontally	Vaakasuunnassa
 Hose / pipe {}	Letku / putki {}
 Hose / tube / pipe, sold by the metre	Letku / putki / putkisto, metritavara
 Hose defaults and PCT loops of the pre-planning	Letkujen oletusarvot ja esisuunnittelun instrumentointipiirit
-Hose number	Letkun numero
-Hoses and pipes	Letkut ja putket
 Hoses rated below it are errors; 0 = not checked	Sitä pienemmälle paineelle mitoitetut letkut ovat virheitä; 0 = ei tarkisteta
 Hours of sun	Aurinkotunnit
 Hours of use	Käyttötunnit

@@ -939,7 +939,6 @@ No dimension {}	Nenhuma cota {}
 No earth electrode {} in building {}	Nenhum eletrodo de aterramento {} no edifício {}
 No entry for {} and {}	Nenhuma entrada para {} e {}
 No freestanding PV array {}	Nenhum arranjo FV no solo {}
-No hose {}	Nenhuma mangueira {}
 No identifier {} in the project	Nenhum identificador {} no projeto
 No kind of blind is \"{}\": fabric or slats	Nenhum tipo de persiana é \"{}\": fabric ou slats
 No luminaire is item {}	Nenhuma luminária é o item {}
@@ -1719,11 +1718,9 @@ Unknown kind of mounting plane: {}	Tipo de plano de montagem desconhecido: {}
 Unknown kind: {}	Tipo desconhecido: {}
 Unknown labels: {}	Rótulos desconhecidos: {}
 Unknown level: {}	Nível desconhecido: {}
-Unknown line type: {}	Tipo de linha desconhecido: {}
 Unknown machine kind {}	Tipo de máquina desconhecido {}
 Unknown marker category: {}	Categoria de marcador desconhecida: {}
 Unknown material: {}	Material desconhecido: {}
-Unknown medium: {}	Meio desconhecido: {}
 Unknown method {}	Método desconhecido {}
 Unknown numbering scheme: {}	Esquema de numeração desconhecido: {}
 Unknown order: {}	Ordem desconhecida: {}

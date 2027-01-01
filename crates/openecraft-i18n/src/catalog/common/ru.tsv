@@ -329,6 +329,8 @@ Height above the mounting plate	Высота над монтажной пане�
 Highest short-circuit current	Наибольший ток короткого замыкания
 History	История
 Hose no.	№ шланга
+Hose number	Номер шланга
+Hoses and pipes	Шланги и трубы
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Насколько блёкло он рисуется, в процентах в сторону бумаги (0: в собственных цветах)
 IT system	Система IT
 Identifier	Идентификатор
@@ -507,6 +509,7 @@ No enclosure {}	Нет корпуса {}
 No escape route {}	Нет эвакуационного пути {}
 No fixing {}	Нет крепления {}
 No furniture {}	Нет мебели {}
+No hose {}	Нет шланга {}
 No item with id {}	Нет элемента с ID {}
 No item {}	Нет элемента {}
 No items to save in {}	Нет элементов для сохранения в {}
@@ -1002,8 +1005,10 @@ Unknown function definition: {}	Неизвестное определение ф
 Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown language: {}	Неизвестный язык: {}
+Unknown line type: {}	Неизвестный тип линии: {}
 Unknown macro	Неизвестный макрос
 Unknown macro box	Неизвестная рамка макроса
+Unknown medium: {}	Неизвестная среда: {}
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown node: {}	Неизвестный узел: {}
 Unknown object class: {}	Неизвестный класс объекта: {}

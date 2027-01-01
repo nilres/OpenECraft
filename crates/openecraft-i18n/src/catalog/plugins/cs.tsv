@@ -939,7 +939,6 @@ No dimension {}	Kóta {} neexistuje
 No earth electrode {} in building {}	Žádný zemnič {} v budově {}
 No entry for {} and {}	Žádná položka pro {} a {}
 No freestanding PV array {}	Žádné pozemní FV pole {}
-No hose {}	Žádná hadice {}
 No identifier {} in the project	V projektu není identifikátor {}
 No kind of blind is \"{}\": fabric or slats	Žádný druh stínění není \"{}\": fabric nebo slats
 No luminaire is item {}	Položka {} není svítidlo
@@ -1719,11 +1718,9 @@ Unknown kind of mounting plane: {}	Neznámý druh montážní roviny: {}
 Unknown kind: {}	Neznámý druh: {}
 Unknown labels: {}	Neznámé popisky: {}
 Unknown level: {}	Neznámá úroveň: {}
-Unknown line type: {}	Neznámý typ vedení: {}
 Unknown machine kind {}	Neznámý druh stroje {}
 Unknown marker category: {}	Neznámá kategorie popisu: {}
 Unknown material: {}	Neznámý materiál: {}
-Unknown medium: {}	Neznámé médium: {}
 Unknown method {}	Neznámá metoda {}
 Unknown numbering scheme: {}	Neznámé schéma číslování: {}
 Unknown order: {}	Neznámé pořadí: {}

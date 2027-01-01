@@ -333,6 +333,8 @@ Height above the mounting plate	Wysokość nad płytą montażową
 Highest short-circuit current	Największy prąd zwarciowy
 History	Historia
 Hose no.	Nr węża
+Hose number	Numer węża
+Hoses and pipes	Węże i rury
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak blado jest rysowany, w procentach w stronę papieru (0: we własnych kolorach)
 IT system	Układ IT
 Identifier	Identyfikator
@@ -511,6 +513,7 @@ No enclosure {}	Brak obudowy {}
 No escape route {}	Brak drogi ewakuacyjnej {}
 No fixing {}	Brak mocowania {}
 No furniture {}	Brak mebla {}
+No hose {}	Brak węża {}
 No item with id {}	Brak elementu o identyfikatorze {}
 No item {}	Brak elementu {}
 No items to save in {}	Brak elementów do zapisania w {}
@@ -1006,8 +1009,10 @@ Unknown function definition: {}	Nieznana definicja funkcji: {}
 Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
+Unknown line type: {}	Nieznany rodzaj przewodu: {}
 Unknown macro	Nieznane makro
 Unknown macro box	Nieznana ramka makra
+Unknown medium: {}	Nieznane medium: {}
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown node: {}	Nieznany węzeł: {}
 Unknown object class: {}	Nieznana klasa obiektu: {}

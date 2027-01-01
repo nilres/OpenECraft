@@ -1308,8 +1308,6 @@ Horizontally	水平
 Hose / pipe {}	软管 / 管道 {}
 Hose / tube / pipe, sold by the metre	软管 / 管子 / 管道，按米销售
 Hose defaults and PCT loops of the pre-planning	软管默认值和预规划的 PCT 回路
-Hose number	软管编号
-Hoses and pipes	软管和管道
 Hoses rated below it are errors; 0 = not checked	额定压力低于此值的软管视为错误；0 = 不检查
 Hours of sun	日照小时数
 Hours of use	使用小时数

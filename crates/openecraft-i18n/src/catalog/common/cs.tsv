@@ -329,6 +329,8 @@ Height above the mounting plate	Výška nad montážní deskou
 Highest short-circuit current	Nejvyšší zkratový proud
 History	Historie
 Hose no.	Č. hadice
+Hose number	Číslo hadice
+Hoses and pipes	Hadice a potrubí
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak světle se kreslí, v procentech směrem k papíru (0: ve svých vlastních barvách)
 IT system	Soustava IT
 Identifier	Identifikátor
@@ -507,6 +509,7 @@ No enclosure {}	Žádná skříň {}
 No escape route {}	Žádná úniková cesta {}
 No fixing {}	Žádné upevnění {}
 No furniture {}	Žádný nábytek {}
+No hose {}	Žádná hadice {}
 No item with id {}	Žádný prvek s ID {}
 No item {}	Žádný prvek {}
 No items to save in {}	Žádné prvky k uložení v {}
@@ -1002,8 +1005,10 @@ Unknown function definition: {}	Neznámá definice funkce: {}
 Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
+Unknown line type: {}	Neznámý typ vedení: {}
 Unknown macro	Neznámé makro
 Unknown macro box	Neznámý rámeček makra
+Unknown medium: {}	Neznámé médium: {}
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown node: {}	Neznámý uzel: {}
 Unknown object class: {}	Neznámá třída objektu: {}

@@ -1343,8 +1343,6 @@ Horizontally	По горизонтали
 Hose / pipe {}	Шланг / труба {}
 Hose / tube / pipe, sold by the metre	Шланг / трубка / труба, метражный товар
 Hose defaults and PCT loops of the pre-planning	Параметры шлангов по умолчанию и контуры КИПиА предварительного проектирования
-Hose number	Номер шланга
-Hoses and pipes	Шланги и трубы
 Hoses rated below it are errors; 0 = not checked	Шланги, рассчитанные на меньшее давление, – ошибки; 0 = не проверяется
 Hours of sun	Часы солнца
 Hours of use	Часы использования

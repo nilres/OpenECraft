@@ -332,6 +332,8 @@ Height above the mounting plate	Magasság a szerelőlap fölött
 Highest short-circuit current	Legnagyobb zárlati áram
 History	Előzmények
 Hose no.	Tömlőszám
+Hose number	Tömlőszám
+Hoses and pipes	Tömlők és csövek
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Mennyire halványan rajzolódik, százalékban a papír felé (0: a saját színeivel)
 IT system	IT-rendszer
 Identifier	Azonosító
@@ -510,6 +512,7 @@ No enclosure {}	Nincs {} szekrény
 No escape route {}	Nincs ilyen menekülési útvonal: {}
 No fixing {}	Nincs rögzítés: {}
 No furniture {}	Nincs ilyen bútor: {}
+No hose {}	Nincs {} tömlő
 No item with id {}	Nincs {} azonosítójú elem
 No item {}	Nincs {} elem
 No items to save in {}	Nincs menthető elem itt: {}
@@ -1006,8 +1009,10 @@ Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
 Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
+Unknown line type: {}	Ismeretlen vezetékfajta: {}
 Unknown macro	Ismeretlen makró
 Unknown macro box	Ismeretlen makródoboz
+Unknown medium: {}	Ismeretlen közeg: {}
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown node: {}	Ismeretlen csomópont: {}
 Unknown object class: {}	Ismeretlen objektumosztály: {}

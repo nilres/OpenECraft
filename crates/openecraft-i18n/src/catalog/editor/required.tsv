@@ -2087,8 +2087,6 @@ Horizontally	Horizontal	Horizontalement	Horizontalmente
 Hose / pipe {}	Schlauch / Rohr {}	Flexible / tuyau {}	Manguera / tubería {}
 Hose / tube / pipe, sold by the metre	Schlauch / Rohr / Rohrleitung, Meterware	Flexible / tube / tuyauterie, vendu au mètre	Manguera / tubo / tubería, vendida por metros
 Hose defaults and PCT loops of the pre-planning	Schlauch-Standardwerte und PLT-Stellen der Vorplanung	Valeurs par défaut des flexibles et boucles CCP de la pré-étude	Valores predeterminados de mangueras y lazos PCT de la preplanificación
-Hose number	Schlauchnummer	Numéro de flexible	Número de manguera
-Hoses and pipes	Schläuche und Rohre	Flexibles et tuyaux	Mangueras y tuberías
 Hoses rated below it are errors; 0 = not checked	Schläuche mit geringerer Druckstufe sind Fehler; 0 = nicht geprüft	Les flexibles prévus pour moins sont des erreurs ; 0 = non vérifié	Las mangueras aptas para menos son errores; 0 = no se comprueba
 Hours of sun	Sonnenstunden	Heures de soleil	Horas de sol
 Hours of use	Nutzungsstunden	Heures d'utilisation	Horas de uso

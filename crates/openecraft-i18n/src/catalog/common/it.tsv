@@ -329,6 +329,8 @@ Height above the mounting plate	Altezza sopra la piastra di montaggio
 Highest short-circuit current	Corrente di cortocircuito massima
 History	Cronologia
 Hose no.	N. tubo flessibile
+Hose number	Numero tubo flessibile
+Hoses and pipes	Tubi flessibili e tubazioni
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Quanto è sbiadito il disegno, in percentuale verso la carta (0: nei suoi colori)
 IT system	Sistema IT
 Identifier	Identificatore
@@ -507,6 +509,7 @@ No enclosure {}	Nessun armadio {}
 No escape route {}	Nessuna via di fuga {}
 No fixing {}	Nessun fissaggio {}
 No furniture {}	Nessun arredo {}
+No hose {}	Nessun tubo flessibile {}
 No item with id {}	Nessun elemento con ID {}
 No item {}	Nessun elemento {}
 No items to save in {}	Nessun elemento da salvare in {}
@@ -1002,8 +1005,10 @@ Unknown function definition: {}	Definizione di funzione sconosciuta: {}
 Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
+Unknown line type: {}	Tipo di linea sconosciuto: {}
 Unknown macro	Macro sconosciuta
 Unknown macro box	Riquadro macro sconosciuto
+Unknown medium: {}	Fluido sconosciuto: {}
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown node: {}	Nodo sconosciuto: {}
 Unknown object class: {}	Classe di oggetto sconosciuta: {}

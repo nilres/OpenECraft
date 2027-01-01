@@ -1744,7 +1744,6 @@ No earth electrode {} in building {}	Ei maadoituselektrodia {} rakennuksessa {}
 No entry for {} and {}	Ei merkintää kohteille {} ja {}
 No freestanding PV array {}	Ei maa-asennettua aurinkopaneelikenttää {}
 No grid operator profile {}	Verkkoyhtiöprofiilia {} ei ole
-No hose {}	Ei letkua {}
 No identifier {} in the project	Projektissa ei ole tunnusta {}
 No installation zone {}	Asennusvyöhykettä {} ei ole
 No interruption points among the ids	Tunnisteiden joukossa ei ole katkospisteitä
@@ -3219,11 +3218,9 @@ Unknown level {}: use project or global	Tuntematon taso {}: käytä arvoa projec
 Unknown level: {}	Tuntematon taso: {}
 Unknown line medium: {}	Tuntematon linjaväliaine: {}
 Unknown line style: {}	Tuntematon viivatyyli: {}
-Unknown line type: {}	Tuntematon linjatyyppi: {}
 Unknown machine kind {}	Tuntematon konetyyppi {}
 Unknown marker category: {}	Tuntematon merkintäluokka: {}
 Unknown material: {}	Tuntematon materiaali: {}
-Unknown medium: {}	Tuntematon väliaine: {}
 Unknown method {}	Tuntematon menetelmä {}
 Unknown mode {}: offer or apply	Tuntematon tila {}: offer tai apply
 Unknown mounting: {}	Tuntematon asennustapa: {}

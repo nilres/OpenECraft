@@ -1309,8 +1309,6 @@ Horizontally	가로
 Hose / pipe {}	호스 / 배관 {}
 Hose / tube / pipe, sold by the metre	호스 / 튜브 / 배관, 미터 단위 판매
 Hose defaults and PCT loops of the pre-planning	사전 계획의 호스 기본값 및 PCT 루프
-Hose number	호스 번호
-Hoses and pipes	호스 및 배관
 Hoses rated below it are errors; 0 = not checked	정격이 이보다 낮은 호스는 오류입니다. 0 = 검사 안 함
 Hours of sun	일조 시간
 Hours of use	사용 시간

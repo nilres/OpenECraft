@@ -323,6 +323,8 @@ Height above the mounting plate	取付板からの高さ
 Highest short-circuit current	最大短絡電流
 History	履歴
 Hose no.	ホース番号
+Hose number	ホース番号
+Hoses and pipes	ホースと配管
 How faint it is drawn, per cent towards the paper (0: in its own colours)	描画の薄さ、用紙の色に向けたパーセント（0：本来の色）
 IT system	IT 系統
 Identifier	識別子
@@ -499,6 +501,7 @@ No enclosure {}	エンクロージャー {} はありません
 No escape route {}	避難経路 {} はありません
 No fixing {}	固定具 {} がありません
 No furniture {}	家具 {} はありません
+No hose {}	ホース {} はありません
 No item with id {}	ID {} のアイテムはありません
 No item {}	アイテム {} はありません
 No items to save in {}	{} に保存するアイテムがありません
@@ -987,8 +990,10 @@ Unknown function definition: {}	不明な機能定義: {}
 Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
+Unknown line type: {}	不明なラインタイプ: {}
 Unknown macro	不明なマクロ
 Unknown macro box	不明なマクロボックス
+Unknown medium: {}	不明な媒体: {}
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown node: {}	不明なノード: {}
 Unknown object class: {}	不明なオブジェクトクラス: {}

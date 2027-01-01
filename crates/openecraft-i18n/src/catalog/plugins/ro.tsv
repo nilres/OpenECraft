@@ -938,7 +938,6 @@ No dimension {}	Nu există cota {}
 No earth electrode {} in building {}	Nicio priză de pământ {} în clădirea {}
 No entry for {} and {}	Nicio intrare pentru {} și {}
 No freestanding PV array {}	Niciun câmp PV la sol {}
-No hose {}	Niciun furtun {}
 No identifier {} in the project	Niciun identificator {} în proiect
 No kind of blind is \"{}\": fabric or slats	Niciun tip de jaluzea nu este \"{}\": fabric sau slats
 No luminaire is item {}	Elementul {} nu este un corp de iluminat
@@ -1718,11 +1717,9 @@ Unknown kind of mounting plane: {}	Tip necunoscut de plan de montaj: {}
 Unknown kind: {}	Tip necunoscut: {}
 Unknown labels: {}	Etichete necunoscute: {}
 Unknown level: {}	Nivel necunoscut: {}
-Unknown line type: {}	Tip de conductă necunoscut: {}
 Unknown machine kind {}	Tip de mașină necunoscut {}
 Unknown marker category: {}	Categorie de marcaj necunoscută: {}
 Unknown material: {}	Material necunoscut: {}
-Unknown medium: {}	Mediu necunoscut: {}
 Unknown method {}	Metodă necunoscută {}
 Unknown numbering scheme: {}	Schemă de numerotare necunoscută: {}
 Unknown order: {}	Ordine necunoscută: {}

@@ -924,7 +924,6 @@ No dimension {}	寸法 {} はありません
 No earth electrode {} in building {}	建物 {1} に接地極 {0} はありません
 No entry for {} and {}	{} と {} のエントリがありません
 No freestanding PV array {}	野立てPVアレイ {} はありません
-No hose {}	ホース {} はありません
 No identifier {} in the project	プロジェクトに識別子 {} はありません
 No kind of blind is \"{}\": fabric or slats	ブラインドの種類 \"{}\" はありません: fabric または slats
 No luminaire is item {}	項目 {} の照明器具はありません
@@ -1693,11 +1692,9 @@ Unknown kind of mounting plane: {}	不明な取付面の種類: {}
 Unknown kind: {}	不明な種類: {}
 Unknown labels: {}	不明なラベル: {}
 Unknown level: {}	不明なレベル: {}
-Unknown line type: {}	不明なラインタイプ: {}
 Unknown machine kind {}	不明な機械の種類 {}
 Unknown marker category: {}	不明なマーカーの種類: {}
 Unknown material: {}	不明な材質: {}
-Unknown medium: {}	不明な媒体: {}
 Unknown method {}	不明な方法 {}
 Unknown numbering scheme: {}	不明な番号付けスキーム: {}
 Unknown order: {}	不明な順序: {}

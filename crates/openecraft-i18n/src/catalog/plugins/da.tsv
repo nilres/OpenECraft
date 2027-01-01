@@ -939,7 +939,6 @@ No dimension {}	Ingen målsætning {}
 No earth electrode {} in building {}	Ingen jordelektrode {} i bygning {}
 No entry for {} and {}	Ingen post for {} og {}
 No freestanding PV array {}	Intet jordmonteret solcellefelt {}
-No hose {}	Ingen slange {}
 No identifier {} in the project	Ingen betegnelse {} i projektet
 No kind of blind is \"{}\": fabric or slats	Ingen type solafskærmning er \"{}\": fabric eller slats
 No luminaire is item {}	Element {} er ikke en armatur
@@ -1719,11 +1718,9 @@ Unknown kind of mounting plane: {}	Ukendt type monteringsplan: {}
 Unknown kind: {}	Ukendt type: {}
 Unknown labels: {}	Ukendte etiketter: {}
 Unknown level: {}	Ukendt niveau: {}
-Unknown line type: {}	Ukendt ledningstype: {}
 Unknown machine kind {}	Ukendt maskintype {}
 Unknown marker category: {}	Ukendt mærkatkategori: {}
 Unknown material: {}	Ukendt materiale: {}
-Unknown medium: {}	Ukendt medie: {}
 Unknown method {}	Ukendt metode {}
 Unknown numbering scheme: {}	Ukendt nummereringsskema: {}
 Unknown order: {}	Ukendt rækkefølge: {}

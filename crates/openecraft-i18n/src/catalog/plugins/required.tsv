@@ -1812,7 +1812,6 @@ No earth electrode {} in building {}	Kein Erder {} in Gebäude {}	Pas de prise d
 No entry for {} and {}	Kein Eintrag für {} und {}	Aucune entrée pour {} et {}	No hay ninguna entrada para {} y {}
 No freestanding PV array {}	Keine Freiflächenanlage {}	Pas de champ au sol {}	No hay campo sobre suelo {}
 No grid operator profile {}	Kein Netzbetreiberprofil {}	Aucun profil de gestionnaire de réseau {}	Ningún perfil de distribuidora {}
-No hose {}	Kein Schlauch {}	Aucun flexible {}	No hay manguera {}
 No identifier {} in the project	Kein Kennzeichen {} im Projekt	Aucun identificateur {} dans le projet	No hay ningún identificador {} en el proyecto
 No installation zone {}	Keine Installationszone {}	Pas de zone d'installation {}	No hay zona de instalación {}
 No interruption points among the ids	Keine Unterbrechungspunkte unter den IDs	Aucun point d'interruption parmi les identifiants	Ningún punto de interrupción entre los identificadores
@@ -3366,11 +3365,9 @@ Unknown level {}: use project or global	Unbekannte Ebene {}: project oder global
 Unknown level: {}	Unbekannte Stufe: {}	Niveau inconnu : {}	Nivel desconocido: {}
 Unknown line medium: {}	Unbekanntes Leitungsmedium: {}	Milieu de ligne inconnu : {}	Medio de línea desconocido: {}
 Unknown line style: {}	Unbekannte Linienart: {}	Style de ligne inconnu : {}	Estilo de línea desconocido: {}
-Unknown line type: {}	Unbekannte Leitungsart: {}	Type de conduite inconnu : {}	Tipo de línea desconocido: {}
 Unknown machine kind {}	Unbekannte Maschinenart {}	Type de machine inconnu {}	Tipo de máquina desconocido {}
 Unknown marker category: {}	Unbekannte Beschriftungsart: {}	Type de repère inconnu : {}	Tipo de marcador desconocido: {}
 Unknown material: {}	Unbekanntes Material: {}	Matériau inconnu : {}	Material desconocido: {}
-Unknown medium: {}	Unbekanntes Medium: {}	Fluide inconnu : {}	Medio desconocido: {}
 Unknown method {}	Unbekannte Methode {}	Méthode inconnue {}	Método desconocido {}
 Unknown mode {}: offer or apply	Unbekannter Modus {}: offer oder apply	Mode inconnu {} : offer ou apply	Modo desconocido {}: offer o apply
 Unknown mounting: {}	Unbekannte Montage: {}	Montage inconnu : {}	Montaje desconocido: {}

@@ -329,6 +329,8 @@ Height above the mounting plate	Höjd över monteringsplåten
 Highest short-circuit current	Högsta kortslutningsström
 History	Historik
 Hose no.	Slangnr
+Hose number	Slangnummer
+Hoses and pipes	Slangar och rör
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Hur blekt den ritas, procent mot papperet (0: i sina egna färger)
 IT system	IT-system
 Identifier	Identifierare
@@ -507,6 +509,7 @@ No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen utrymningsväg {}
 No fixing {}	Ingen fästning {}
 No furniture {}	Ingen möbel {}
+No hose {}	Ingen slang {}
 No item with id {}	Inget objekt med ID {}
 No item {}	Inget objekt {}
 No items to save in {}	Inga objekt att spara i {}
@@ -1002,8 +1005,10 @@ Unknown function definition: {}	Okänd funktionsdefinition: {}
 Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
+Unknown line type: {}	Okänd ledningstyp: {}
 Unknown macro	Okänt makro
 Unknown macro box	Okänd makroruta
+Unknown medium: {}	Okänt medium: {}
 Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown node: {}	Okänd nod: {}
 Unknown object class: {}	Okänd objektklass: {}

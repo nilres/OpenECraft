@@ -1343,8 +1343,6 @@ Horizontally	По горизонталі
 Hose / pipe {}	Шланг / трубопровід {}
 Hose / tube / pipe, sold by the metre	Шланг / трубка / трубопровід, метражний виріб
 Hose defaults and PCT loops of the pre-planning	Параметри шлангів за замовчуванням і контури КВПіА попереднього планування
-Hose number	Номер шланга
-Hoses and pipes	Шланги й трубопроводи
 Hoses rated below it are errors; 0 = not checked	Шланги з меншим номінальним тиском – помилки; 0 = не перевіряється
 Hours of sun	Години сонця
 Hours of use	Години використання

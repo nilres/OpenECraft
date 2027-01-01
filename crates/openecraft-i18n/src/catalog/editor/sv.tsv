@@ -1344,8 +1344,6 @@ Horizontally	Vågrätt
 Hose / pipe {}	Slang / rör {}
 Hose / tube / pipe, sold by the metre	Slang / rör / rörledning, säljs per meter
 Hose defaults and PCT loops of the pre-planning	Standardvärden för slangar och instrumentslingor i förprojekteringen
-Hose number	Slangnummer
-Hoses and pipes	Slangar och rör
 Hoses rated below it are errors; 0 = not checked	Slangar som är dimensionerade under det här värdet är fel; 0 = kontrolleras inte
 Hours of sun	Soltimmar
 Hours of use	Användningstimmar
