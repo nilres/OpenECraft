@@ -133,6 +133,7 @@ An escape route has at least two points	Úniková cesta má alespoň dva body
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Úniková cesta je široká {} až {} mm; širší je protipanická oblast nebo několik cest
 An observer has to stand in the floor plan of {}	Pozorovatel musí stát v půdorysu místnosti {}
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
+An outline has 3 to {} corners, not {}	Obrys má 3 až {} rohů, ne {}
 Analog input module	Modul analogových vstupů
 Analog output module	Modul analogových výstupů
 Analysis	Analýza
@@ -791,6 +792,7 @@ Foundation earth electrode	Základový zemnič
 Frame size	Konstrukční velikost
 Free	Volné
 Free air (mm)	Volné vedení (mm)
+Free outline	Volný obrys
 Free run	Volné uložení
 FreeCAD panel layout (macro, .FCStd)	Rozvržení rozváděče pro FreeCAD (makro, .FCStd)
 Freestanding on posts	Pozemní na sloupcích
@@ -2338,11 +2340,13 @@ The drawing has more than one symbol (block OEC_SYMBOL)	Výkres má více než j
 The drawing has more than {} MB	Výkres má více než {} MB
 The drawing has more than {} objects	Výkres má více než {} objektů
 The drawing has more than {} points	Výkres má více než {} bodů
+The drawing has no closed outline	Výkres nemá žádný uzavřený obrys
 The drawing of page {} cannot be read: {}	Výkres stránky {} nelze přečíst: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Výkres je větší než kreslicí plocha stránky (listů: {}): volba přizpůsobení jej zmenší
 The drawing refers to the block {}, which it does not define	Výkres odkazuje na blok {}, který nedefinuje
 The embedded copy of the reference drawing is damaged	Vložená kopie referenčního výkresu je poškozena
 The embedded document {} is damaged	Vložený dokument {} je poškozen
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Výjimka pro Ø{} potřebuje vrták, na děrovacím lisu kruhový razník: T{} jím není
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profil exportu {} pochází z normy {}: chcete-li změnit profil projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Oči pozorovatele jsou alespoň 300 mm nad podlahou a pod stropem ve výšce {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Soubor neobsahuje žádné symboly: exportujte v EPLANu samotnou knihovnu symbolů
@@ -2411,6 +2415,7 @@ The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({
 The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
 The option needs a name	Volba potřebuje název
 The outer walls of a room are 0 to 2000 mm thick	Vnější stěny místnosti jsou tlusté 0 až 2000 mm
+The outline encloses no area	Obrys neuzavírá žádnou plochu
 The outline of region {} on page {} crosses itself	Obrys oblasti {} na stránce {} protíná sám sebe
 The outline of the region crosses itself	Obrys oblasti protíná sám sebe
 The outline of the region encloses no area	Obrys oblasti neuzavírá žádnou plochu
@@ -2468,6 +2473,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The scale must be greater than 0	Měřítko musí být větší než 0
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
+The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulace se zastavila v čase {} s v kroku {}: obvod a program PLC mají příliš mnoho k výpočtu. Čekejte kratší dobu nebo dejte PLC delší cyklus
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
 The subproject needs a name	Podprojekt potřebuje název
@@ -2738,6 +2744,7 @@ Wrong number of values for {}	Nesprávný počet hodnot pro {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok výroby
 Zener diode	Zenerova dioda
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}“ není výjimka: průměr a nástroj, např. 4.1 T4
 \"{}\" is not a file name	„{}“ není název souboru
 above	nahoře
 accepted	přijatý
@@ -3080,6 +3087,7 @@ yellow	žlutá
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: poruchový proud {} A na {} neodpojí do {} s (potřeba {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: definice funkce {} neuvádí žádné páry odpovídající přípojným bodům, potenciál tam končí
 {}: function texts differ in the single-line diagram and the schematic	{}: texty funkcí se v jednopólovém schématu a ve schématu zapojení liší
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: přídržné můstky o šířce {} mm nemohou udržet kus tohoto výřezu, uvolní se
 {}: hole of {} is too close to the cutout of {} on the {}	{}: otvor {} je příliš blízko výřezu {} na {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: otvor {} na {} leží v oblasti zakázané pro výřezy
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: otvor Ø{} prvku {} na {} je {} mm od okraje, vyžaduje se alespoň {} mm
@@ -3236,6 +3244,7 @@ yellow	žlutá
 {}: {} is too large (at most {})	{}: {} je příliš velké (nejvýše {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} je {} … {} mm nad podlahou, povoleno {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} překračuje nosnost {} kg
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} nechá až {} mm obrysu v rohu nebo úzkém místě, dokončit ručně
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} propouští {} A²s při {} kA, přípojnicový systém {} vydrží {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} leží v oblasti zakázané pro umístění na {}
 {}: {} lx, {}	{}: {} lx, {}
@@ -3262,6 +3271,8 @@ yellow	žlutá
 {}: {} values of undefined properties	{}: {} hodnot nedefinovaných vlastností
 {}: {} wires end there, the connection point takes {}	{}: končí tam {} vodičů, přípojný bod pojme {}
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} umístěno, přiřazené artikly poskytují {}
+{}: Ø{} with {}	{}: Ø{} nástrojem {}
 {}{} has to be reworked: {}	{}{} je nutné přepracovat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
+Ø{} has two exceptions	Ø{} má dvě výjimky

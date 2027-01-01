@@ -63,7 +63,9 @@ PCT* muestra si cada lazo está planificado, en ingeniería o diseñado en el es
 segmentos (planta, área, unidad, …) con la función y el lugar heredados árbol abajo y los
 dispositivos planificados en ellos (designación, tipo, descripción, potencia, tensión,
 artículo, macro); la potencia planificada por segmento, plantillas de
-segmentos, el estado de cada dispositivo planificado frente al esquema (planificado,
+segmentos (los dispositivos de un segmento y la descripción, la función, el lugar y el nivel de
+detalle con los que empieza un segmento nuevo creado a partir de la plantilla: *Nuevo subsegmento
+a partir de la plantilla*, `add_segment` con `template`, `set_segment_template`), el estado de cada dispositivo planificado frente al esquema (planificado,
 diseñado, artículo distinto; también una comprobación y el informe *Preplanificación*),
 páginas de esquema generadas a partir de las macros de los dispositivos aún no
 diseñados, y el intercambio como CSV / Excel (comandos `preplanning`, `add_segment`,

@@ -54,7 +54,9 @@ engineered in the schematic.
 **Pre-planning** (*Devices › Pre-planning…*): the plant as a tree of segments
 (plant, area, unit, …) with function and location inherited down the tree and the
 devices planned in them (tag, kind, description, power, voltage, part, macro);
-the planned power per segment, segment templates, the state of every planned device
+the planned power per segment, segment templates (the devices of a segment, and the description,
+function, location and level of detail a new segment made from the template starts with:
+*New sub-segment from template*, `add_segment` with `template`, `set_segment_template`), the state of every planned device
 against the schematic (planned, engineered, part differs; also a check and the
 report *Pre-planning*), schematic pages generated from the macros of the
 devices not engineered yet, and the exchange as CSV / Excel (commands

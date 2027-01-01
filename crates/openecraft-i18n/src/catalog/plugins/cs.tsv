@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Tak�
 Altitude of the site in m	Nadmořská výška místa v m
 Ambient temperature of the conductors in °C	Okolní teplota vodičů v °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Objekt bez vlastní hodnoty převezme hodnotu nejvnitřnější oblasti, která jej obsahuje a hodnotu má
+An outline is the shape and the size of the cutout	Obrys je tvar i velikost výřezu
 An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ukotvení podél osy: free, start:<mm>, center:<mm>, end:<mm> nebo stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Úhel ve stupních, proti směru hodinových ručiček
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Označení žíly, př
 Corner points in metres	Rohové body v metrech
 Corner points on the mounting plate in mm	Rohové body na montážní desce v mm
 Corner radius of a rectangular cutout in mm	Poloměr rohu obdélníkového výřezu v mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Rohy volného výřezu v mm od libovolného bodu, x doprava a y dolů, např. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Rohy obrysu v mm, alespoň 3, např. 0,0 100,0 100,80
 Correction of the time estimate	Korekce odhadu času
 Cost of free air against ducts and routing paths	Cena volného vedení oproti kanálům a trasám vedení
@@ -335,6 +337,7 @@ Diameter of a hole at both ends (0: none)	Průměr otvoru na obou koncích (0: �
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Průměr kruhového výřezu, rozměr klíče šestiúhelníku nebo osmiúhelníku, v mm
 Diameter of the conductors, mm (default 8)	Průměr vodičů, mm (výchozí 8)
 Diameter of the rod, mm (default 16)	Průměr tyče, mm (výchozí 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Průměry, které vyrábí vrták nebo kruhový razník jiné velikosti, např. 4.1 T4; 22 T116; prázdné: žádné
 Dimension id	Id kóty
 Direction of the stem: left, right, up or down (default: from the wires there)	Směr stopky: left, right, up nebo down (výchozí: podle vodičů v místě)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Směr pohledu ve stupních, ve směru hodinových ručiček v plánu: 0 se dívá podél x
@@ -484,6 +487,7 @@ Give a macro or the name of one the project has	Zadejte makro nebo název makra 
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either view or definition	Zadejte buď view, nebo definition
 Give only one of {}	Zadejte jen jedno z {}
+Give the corners of the outline or a drawing, not both	Zadejte rohy obrysu, nebo výkres, ne obojí
 Give the latitude and the longitude together	Zadejte zeměpisnou šířku a délku společně
 Give the latitude and the longitude: the reference point of the plot has none	Zadejte zeměpisnou šířku a délku: vztažný bod pozemku je nemá
 Give the month and the day together	Zadejte měsíc a den společně
@@ -528,6 +532,7 @@ Highest ambient temperature in °C	Nejvyšší okolní teplota v °C
 Highest device above the floor (0: not checked)	Nejvyšší přístroj nad podlahou (0: nekontroluje se)
 Highest inside temperature in °C	Nejvyšší vnitřní teplota v °C
 Highest three-phase short-circuit current at the supply in kA	Nejvyšší třífázový zkratový proud na přívodu v kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Otvory bez nástroje své velikosti: none (frézují se, prostřihují nebo zůstanou na ruční práci), smaller nebo bigger (nejbližší menší nebo větší vrták či razník; ne pro závity)
 Horizontal alignment: left, center or right	Vodorovné zarovnání: left, center nebo right
 Horizontal pitch of the pattern in mm	Vodorovná rozteč vzoru v mm
 Hose colour	Barva hadice
@@ -643,6 +648,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Jazyk, ve kterém jsou texty projektu napsány, např. en
 Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
 Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
+Largest difference of the next tool from the hole, mm	Největší rozdíl nejbližšího nástroje od otvoru, mm
 Latitude in degrees, north positive; give it with the longitude	Zeměpisná šířka ve stupních, sever kladně; zadejte ji spolu se zeměpisnou délkou
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Zeměpisná šířka roku bez souboru ve stupních, sever kladně; bez zadání: hodnota pozemku (se zeměpisnou délkou)
 Layer name	Název vrstvy
@@ -667,6 +673,9 @@ Left side bayed (no side panel)	Levá strana spojená do řady (bez boční stě
 Length added at each cable end in metres	Přídavek délky na každém konci kabelu v metrech
 Length added to each cable end in mm	Délka přičtená ke každému konci kabelu v mm
 Length from the node to the device in metres	Délka od uzlu k přístroji v metrech
+Length from which an edge of a cutout gets one holding tab, mm	Délka, od které hrana výřezu dostane jeden přídržný můstek, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Délka, od které hrana výřezu dostane tři přídržné můstky, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Délka, od které hrana výřezu dostane dva přídržné můstky, mm
 Length in metres	Délka v metrech
 Length in metres (default from the node positions)	Délka v metrech (výchozí z poloh uzlů)
 Length inside an enclosure per end in metres	Délka uvnitř skříně na konec v metrech
@@ -1364,7 +1373,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Nastaví, zda kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně (výchozí zapnuto)
 Settings levels	Úrovně nastavení
 Settings of the project resolved through the program default, company, workstation, user and project levels	Nastavení projektu určená úrovněmi výchozí hodnota programu, firma, pracovní stanice, uživatel a projekt
-Shape of a cutout: rect, round, slot, hexagon or octagon	Tvar výřezu: rect, round, slot, hexagon nebo octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Tvar výřezu: rect, round, slot, hexagon nebo octagon (volný pomocí outline nebo dxf)
 Share of the capacity kept free in percent	Podíl kapacity ponechaný volný v procentech
 Share of the opening that frame and bars take, 0 to less than 1	Podíl otvoru, který zabírají rám a příčky, 0 až méně než 1
 Share of the wire's length from its start, 0 to 1	Podíl délky vodiče od začátku, 0 až 1
@@ -1513,6 +1522,7 @@ Text height in mm (default 3.5)	Výška textu v mm (výchozí 3.5)
 Text in id, name or order number	Text v ID, názvu nebo objednacím čísle
 Text in the key or name	Text v klíči nebo názvu
 Text in the line or a translation	Text v řádku nebo v překladu
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Text výkresu DXF, jehož největší uzavřený obrys je výřez (čáry, oblouky, křivky a kružnice, v jednotce výkresu)
 Text of the file	Text souboru
 Text to find; empty: fill	Hledaný text; prázdné: vyplnit
 Text when everything is released, e.g. AS BUILT	Text, když je vše uvolněno, např. SKUTEČNÉ PROVEDENÍ
@@ -1555,6 +1565,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Druh položky, např. part, symbol nebo title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schéma popisování {} je vybráno pro export značení: po této změně by je neměla žádná norma projektu
 The length must not be negative	Délka nesmí být záporná
+The lengths for one, two and three holding tabs must not fall	Délky pro jeden, dva a tři přídržné můstky se nesmějí zmenšovat
 The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
 The linked file, relative to the project folder or absolute	Propojený soubor, relativní ke složce projektu nebo absolutní
@@ -1714,6 +1725,7 @@ Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
 Unknown report scheme: {}	Neznámé schéma výkazu: {}
+Unknown rule {}: none, smaller or bigger	Neznámé pravidlo {}: none, smaller nebo bigger
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Neznámý tvar {}: rect, round, slot, hexagon nebo octagon
@@ -1767,6 +1779,7 @@ Which line the position is on: top (first), middle or bottom (last)	Na kterém �
 Who accepted it	Kdo jej přijal
 Whole words only	Pouze celá slova
 Width in mm	Šířka v mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Šířka přídržných můstků, které drží kus frézovaného výřezu v plechu, mm; 0: žádné
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Šířka písmen vůči jejich obvyklé šířce, 0,1 … 10 (0,8: úzké písmo; výchozí 1)
 Width of the path in mm (default 50)	Šířka trasy v mm (výchozí 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Šířka cesty v mm, 500 až 2000 (výchozí 1000)
@@ -1798,6 +1811,7 @@ X of the point in mm from the left of the enclosure	X bodu v mm od levé strany 
 X position in mm	Poloha X v mm
 Y of the point in mm from the top of the enclosure	Y bodu v mm od horní strany skříně
 Y position in mm (downwards)	Poloha Y v mm (směrem dolů)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}“ není roh: dvě čísla s čárkou, např. 60,40
 along needs the side auto	along vyžaduje stranu auto
 any, wires, cables or tubes	any, wires, cables nebo tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) nebo document (&)
