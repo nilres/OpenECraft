@@ -54,6 +54,7 @@ A place, a size or the feed is no usable number	En placering, et mål eller tils
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Et planlægningshjælpemiddel, ikke en dokumentation efter en standard: rummets vedligeholdte belysningsstyrke ud fra lysfordelingerne for dets armaturer og det lys, dets flader og møbler reflekterer, uden dagslys
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Et programnavn må ud over sine pladsholdere indeholde bogstaver fra A til Z, cifre, - og _
 A reflectance lies between 0 and 1	En reflektans ligger mellem 0 og 1
 A region cannot belong to a model option	Et område kan ikke høre til en modelindstilling
 A region has at most {} corners	Et område har højst {} hjørner
@@ -2361,6 +2362,8 @@ The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller
 The file is empty	Filen er tom
 The file is named after client {}, which has no file {}	Filen er opkaldt efter klient {}, som ikke har filen {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Filen er ikke en vejrfil (EPW): dens første linje begynder ikke med LOCATION
+The file of the machine is too large	Maskinens fil er for stor
+The file of the machine lacks the setting {}	Maskinens fil mangler indstillingen {}
 The file {} is outside the folder that may be used	Filen {} ligger uden for den mappe, der må bruges
 The first column must be Key	Den første kolonne skal være Key
 The first value of a variable has to be a constant	En variabels startværdi skal være en konstant
@@ -2401,6 +2404,7 @@ The limit diameter is not a length	Grænsediameteren er ikke en længde
 The lock {} was left by a program that stopped and was taken over	Låsen {} blev efterladt af et program, der stoppede, og er overtaget
 The loop does not end within a cycle	Løkken slutter ikke inden for en cyklus
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {} mm under loftet
+The machine cannot be read: {}	Maskinen kan ikke læses: {}
 The macro box has no items left	Makroboksen har ikke flere elementer
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artiklens makro {} har samme navn som en anden i standarden {}: en opdatering af makroboksene ville erstatte dens tegning
@@ -2443,6 +2447,8 @@ The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The program name is longer than {} characters	Programnavnet er længere end {} tegn
+The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project cannot send its library items to its own folder	Projektet kan ikke sende sine bibliotekselementer til sin egen mappe
 The project does not open: {}	Projektet kan ikke åbnes: {}
@@ -2528,6 +2534,7 @@ This computer has no ID in the project	Denne computer har intet ID i projektet
 This computer is registered in the client table of neither side	Denne computer er ikke registreret i klienttabellen på nogen af siderne
 This computer keeps no record of its working copies	Denne computer fører intet register over sine arbejdskopier
 This format needs a page	Dette format kræver en side
+This is no file of a CNC machine	Dette er ikke en fil for en CNC-maskine
 This is subproject {} of {}	Dette er delprojekt {} af {}
 This project is not a subproject	Dette projekt er ikke et delprojekt
 Thousand circular mils	Tusind circular mils
@@ -2563,6 +2570,8 @@ Title block {} comes from standard {}, further down the list than {}	Tegningshov
 Title blocks and report forms	Tegningshoveder og rapportformularer
 To order	Skal bestilles
 Tonne	Ton
+Tool number {} is used twice	Værktøjsnummer {} bruges to gange
+Tool {} has no usable size	Værktøj {} har ingen brugbar størrelse
 Total length (m)	Samlet længde (m)
 Total length (mm)	Samlet længde (mm)
 Total price	Samlet pris
@@ -2614,8 +2623,10 @@ Twin ferrules	Dobbelte terminalrør
 Two connection points are named {}.	To tilslutningspunkter hedder {}.
 Two connection symbols on page {} lie on the same point	To forbindelsessymboler på side {} ligger i samme punkt
 Two devices of this run would get the tag {}	To enheder i denne nummerering ville få betegnelsen {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	To numre ved siden af hinanden kan ikke skelnes: giv det ene en bredde, som i {number:3}
 Two pages would get the same name	To sider ville få samme navn
 Two points of an escape route lie on each other	To punkter på en flugtvej ligger oven på hinanden
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	To programmer ville få samme navn: der skal være {enclosure} eller {enclosure_number}, og {sheet} eller {number}
 Two-way switch (installation)	Korrespondanceafbryder (installation)
 Type designation (%)	Typebetegnelse (%)
 Type numbers	Typenumre

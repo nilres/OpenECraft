@@ -26,6 +26,8 @@ pub struct Plan {
     pub leaf: Option<usize>,
     /// Key of the sheet in file names and programs ([`Sheet::key`]).
     pub sheet: String,
+    /// The name of the program ([`super::program_names`]), without its extension.
+    pub program: String,
     pub machine: String,
     pub width: f32,
     pub height: f32,
@@ -413,8 +415,10 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     if b.format.is_some() && template::clean(&e.name) != e.name {
         b.problems.push(tr_fmt!("{}: characters of this name that could end a comment or a line are written as _ in the program", e.name));
     }
+    let (program, renamed) = super::program_names::name(prj, enc, Some(sheet), m);
+    b.problems.extend(renamed);
     let Builder { ops, problems, other_size, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size };
+    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), program, machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size };
     estimate(&mut out, m);
     out
 }

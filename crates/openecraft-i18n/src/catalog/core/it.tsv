@@ -54,6 +54,7 @@ A place, a size or the feed is no usable number	Una posizione, una misura o l'av
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Un ausilio alla progettazione, non una verifica secondo una norma: l'illuminamento mantenuto del locale in base alle distribuzioni luminose dei suoi apparecchi di illuminazione e alla luce riflessa dalle sue superfici e dai suoi arredi, senza luce diurna
 A plot boundary has at least three corners	Un confine del lotto ha almeno tre vertici
 A port cannot be connected to itself	Una porta non può essere collegata a se stessa
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Un nome di programma accetta, oltre ai segnaposto, lettere dalla A alla Z, cifre, - e _
 A reflectance lies between 0 and 1	Un fattore di riflessione è compreso tra 0 e 1
 A region cannot belong to a model option	Una regione non può appartenere a un'opzione di modello
 A region has at most {} corners	Una regione ha al massimo {} vertici
@@ -2365,6 +2366,8 @@ The file is damaged or not a project of Elektroplanung	Il file è danneggiato o 
 The file is empty	Il file è vuoto
 The file is named after client {}, which has no file {}	Il file prende il nome dal client {}, che non ha un file {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Il file non è un file meteo (EPW): la sua prima riga non inizia con LOCATION
+The file of the machine is too large	Il file della macchina è troppo grande
+The file of the machine lacks the setting {}	Nel file della macchina manca l'impostazione {}
 The file {} is outside the folder that may be used	Il file {} è fuori dalla cartella consentita
 The first column must be Key	La prima colonna deve essere Key
 The first value of a variable has to be a constant	Il valore iniziale di una variabile deve essere una costante
@@ -2405,6 +2408,7 @@ The limit diameter is not a length	Il diametro limite non è una lunghezza
 The lock {} was left by a program that stopped and was taken over	Il blocco {} lasciato da un programma terminato è stato rilevato
 The loop does not end within a cycle	Il loop non termina entro un ciclo
 The luminaire can hang 0 to {} mm below the ceiling	L'apparecchio di illuminazione può essere sospeso da 0 a {} mm sotto il soffitto
+The machine cannot be read: {}	Impossibile leggere la macchina: {}
 The macro box has no items left	Il riquadro macro non ha più elementi
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La macro {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	La macro {} dell'articolo ha il nome di un'altra nella norma {}: l'aggiornamento dei riquadri macro ne sostituirebbe il disegno
@@ -2447,6 +2451,8 @@ The plot boundary encloses no area	Il confine del lotto non racchiude alcuna sup
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Il confine del lotto non è un poligono: si interseca o ha meno di tre vertici
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La cornice di stampa {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La tabella degli stili di stampa viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
+The program name is longer than {} characters	Il nome del programma supera i {} caratteri
+The program name {} is taken, reserved or too long: the program is called {}	Il nome del programma {} è occupato, riservato o troppo lungo: il programma si chiama {}
 The project cannot be written as files: {}	Il progetto non può essere scritto come file: {}
 The project cannot send its library items to its own folder	Il progetto non può inviare i suoi elementi di libreria alla propria cartella
 The project does not open: {}	Il progetto non si apre: {}
@@ -2532,6 +2538,7 @@ This computer has no ID in the project	Questo computer non ha un ID nel progetto
 This computer is registered in the client table of neither side	Questo computer non è registrato nella tabella dei client di nessuno dei due lati
 This computer keeps no record of its working copies	Questo computer non tiene un registro delle sue copie di lavoro
 This format needs a page	Questo formato richiede una pagina
+This is no file of a CNC machine	Questo non è il file di una macchina CNC
 This is subproject {} of {}	Questo è il sottoprogetto {} di {}
 This project is not a subproject	Questo progetto non è un sottoprogetto
 Thousand circular mils	Mille circular mil
@@ -2567,6 +2574,8 @@ Title block {} comes from standard {}, further down the list than {}	Il cartigli
 Title blocks and report forms	Cartigli e moduli di report
 To order	Da ordinare
 Tonne	Tonnellata
+Tool number {} is used twice	Il numero utensile {} è usato due volte
+Tool {} has no usable size	L'utensile {} non ha una misura utilizzabile
 Total length (m)	Lunghezza totale (m)
 Total length (mm)	Lunghezza totale (mm)
 Total price	Prezzo totale
@@ -2619,8 +2628,10 @@ Twin ferrules	Puntalini doppi
 Two connection points are named {}.	Due punti di connessione si chiamano {}.
 Two connection symbols on page {} lie on the same point	Due simboli di collegamento a pagina {} si trovano nello stesso punto
 Two devices of this run would get the tag {}	Due dispositivi di questa numerazione riceverebbero la sigla {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Due numeri affiancati non si distinguono: dia una larghezza a uno, come in {number:3}
 Two pages would get the same name	Due pagine avrebbero lo stesso nome
 Two points of an escape route lie on each other	Due punti di una via di fuga sono sovrapposti
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Due programmi avrebbero lo stesso nome: servono {enclosure} o {enclosure_number}, e {sheet} o {number}
 Two-way switch (installation)	Deviatore (installazione)
 Type designation (%)	Designazione del tipo (%)
 Type numbers	Numeri di tipo

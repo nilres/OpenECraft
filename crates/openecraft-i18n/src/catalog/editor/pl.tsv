@@ -15,6 +15,7 @@
 (set, type to replace)	(ustawiony, wpisz, aby zastąpić)
 (standard columns)	(kolumny standardowe)
 (top level)	(najwyższy poziom)
+(unchanged)	(bez zmian)
 (whole project)	(cały projekt)
 (your grid size)	(Twój rozmiar siatki)
 * (all)	* (wszystkie)
@@ -1074,6 +1075,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Każde narzędzie jest panelem: przeciągnij jego kartę obok strony, do nawigatorów lub na zewnątrz jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Każdy przewód między dwoma punktami połączenia otrzymuje własny numer, np. dla przewodów przyciętych wstępnie: połączenie z A przez B do C otrzymuje dwa.
 Everything	Wszystko
+Everything solid	Wszystko nieprzezroczyste
 Example projects	Projekty przykładowe
 Example: {}	Przykład: {}
 Exchange log	Dziennik wymiany
@@ -1328,6 +1330,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Najwyższa: najniższe napięcie
 Highlight device	Wyróżnij urządzenie
 Hinge	Zawias
+Hold the view	Zatrzymaj widok
 Holder distance	Odstęp uchwytów
 Holders on the roof	Uchwyty na dachu
 Holders on the walls	Uchwyty na ścianach
@@ -1525,7 +1528,6 @@ KiCad netlist	Lista połączeń KiCad
 LM Studio (on this computer)	LM Studio (na tym komputerze)
 Label (grey)	Etykieta (szara)
 Label field	Pole etykiety
-Labeling scheme	Schemat oznaczania
 Ladder rungs	Szczeble drabinki
 Landscape	Poziomo
 Large dot	Duża kropka
@@ -2604,7 +2606,6 @@ Review	Komentarze
 Review ({})	Komentarze ({})
 Revision marks	Znaczniki rewizji
 Revision overview	Przegląd rewizji
-Revision style	Styl rewizji
 Revision {} approved by {}	Rewizja {} zatwierdzona przez {}
 Revision {} created	Utworzono rewizję {}
 Revision {} rejected by {}	Rewizja {} odrzucona przez {}
@@ -3347,6 +3348,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Serwer projektów nie odpowiada: zmiany nie są na nim zapisywane, dopóki połączenie nie wróci
 The project server has confirmed no save of this session yet	Serwer projektów nie potwierdził jeszcze żadnego zapisu w tej sesji
 The project server {} could not open {}.	Serwer projektów {} nie mógł otworzyć {}.
+The project uses the schemes of {}	Projekt używa schematów z {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projekt zostałby zapisany jako {}. Jest tam już projekt, który zostałby zastąpiony.
 The project's list; a change here gives the kind a list of its own.	Lista projektu; zmiana tutaj daje rodzajowi własną listę.
 The project's own page templates as a file	Własne szablony stron projektu jako plik
@@ -3363,6 +3365,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Protokół jako tabele i strony raportów
 The report block has changed	Blok raportu uległ zmianie
 The report definition comes from the standard {}: give it another name to store it as the project's own	Definicja raportu pochodzi z normy {}: nadaj jej inną nazwę, aby zapisać ją jako własną definicję projektu
+The rest hidden	Reszta ukryta
+The rest see-through	Reszta przezroczysta
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Wstążka z kartą Plik zastępuje menu; Ctrl+Shift+P znajduje dowolne polecenie.
 The room has no window to the sky	Pomieszczenie nie ma okna skierowanego na niebo
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Pomieszczenie lub oprawa wybrane w widoku oświetlenia: przeznaczenie, wymagane natężenie oświetlenia, płaszczyzna robocza i współczynniki odbicia pomieszczenia; miejsce, zawieszenie, obrót i światło oprawy
@@ -3419,6 +3423,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Ujedn
 The update failed	Aktualizacja nie powiodła się
 The values are texts in the source language: the dictionary translates them and the missing words list them	Wartości są tekstami w języku źródłowym: słownik je tłumaczy, a lista brakujących słów je pokazuje
 The vertical wire	Przewód pionowy
+The view keeps its angle, zoom and place while you go from one to the next	Widok zachowuje kąt, powiększenie i miejsce podczas przechodzenia od jednego do następnego
 The web version is updated on its server.	Wersja internetowa jest aktualizowana na jej serwerze.
 The wire tool routes around symbols and other wires	Narzędzie przewodu prowadzi wokół symboli i innych przewodów
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Przewody za jego biegunami (1 do 2, 3 do 4, N do N') przejmują potencjał sprzed nich, z jego kolorem i przekrojem: przewód za wyłącznikiem nadprądowym nadal jest L1
@@ -3554,6 +3559,7 @@ Use as my default	Użyj jako mojego domyślnego
 Use as project default	Użyj jako domyślnej projektu
 Use for all pages	Użyj dla wszystkich stron
 Use key	Użyj klucza
+Use schemes	Użyj schematów
 Use the project's list	Użyj listy projektu
 Use the title bar of the system	Używaj paska tytułu systemu
 Used by {} pages	Używana przez strony: {}
@@ -3880,6 +3886,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (stała strona z innego projektu)
 {} (in development)	{} (w przygotowaniu)
 {} (locked by {})	{} (zablokowane przez {})
+{} (missing)	{} (brak)
 {} (no page)	{} (brak strony)
 {} (no such device)	{} (brak takiego urządzenia)
 {} (not placed in the layout)	{} (nie umieszczono w zabudowie)
