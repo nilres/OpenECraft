@@ -55,6 +55,7 @@ A region has at most {} corners	영역의 꼭짓점은 최대 {}개입니다
 A region needs at least 3 corners	영역에는 최소 3개의 꼭짓점이 필요합니다
 A room goes before or after another room	방은 다른 방의 앞이나 뒤로만 이동할 수 있습니다
 A room needs at least four walls	방에는 벽이 4개 이상 필요합니다
+A round cutout has no turn and no corner radius	원형 컷아웃에는 회전과 모서리 반경이 없습니다
 A section number consists of letters and digits and does not start with 0	구역 번호는 문자와 숫자로 이루어지며 0으로 시작하지 않습니다
 A section number must not be empty or contain a dot	구역 번호는 비어 있거나 점을 포함할 수 없습니다
 A task area is at least 100 mm wide and deep	작업 영역의 너비와 깊이는 최소 100 mm입니다
@@ -432,6 +433,7 @@ Creation date	작성 날짜
 Cross reference display	상호 참조 표시
 Cross-section of the motor circuit	모터 회로의 단면적
 Cross-section {} carries {} A, less than the {} A of {}	단면적 {0}의 허용 전류 {1} A가 {3}의 {2} A보다 작습니다
+Cross-section {} carries {} A, less than the {} A of {} ({})	단면적 {0}의 허용 전류 {1} A가 {3}의 {2} A보다 작습니다 ({4})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	페이지 {}의 교차가 연결선과 맞지 않습니다: 네 방향 모두에 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Current capacity (A)	허용 전류(A)
 Current consumption	소비 전류
@@ -854,6 +856,7 @@ Heating element	발열체
 Heating element three-phase	3상 발열체
 Heating, ventilation and air conditioning	난방, 환기 및 공조
 Height of the room	방의 높이
+Hexagon	6각형
 Hide the axis triad of the 3D view	3D 보기의 좌표축 숨기기
 High-risk task area	고위험 작업 영역
 Higher-level product (-)	상위 제품 (-)
@@ -1364,6 +1367,7 @@ Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
 Observer {}	관찰자 {}
+Octagon	8각형
 Office	사무실
 Ohm	옴
 Ohmmeter	저항계
@@ -1377,6 +1381,7 @@ One-way flow control valve	일방향 유량 제어 밸브
 Only a luminaire on the ceiling hangs below it	천장의 조명기구만 아래로 매달 수 있습니다
 Only a luminaire on the ceiling is moved on the floor plan	천장의 조명기구만 평면도에서 이동할 수 있습니다
 Only a place on the line of the rail takes an offset	레일의 선 위의 위치에만 거리를 지정할 수 있습니다
+Only a rectangular cutout has a corner radius	사각형 컷아웃에만 모서리 반경이 있습니다
 Only another enclosure can be bayed there	그곳에는 다른 외함만 연결할 수 있습니다
 Only devices are mounted on a rail	레일에는 기기만 장착됩니다
 Only revisions that are not released can be submitted	릴리스되지 않은 개정만 제출할 수 있습니다
@@ -2012,6 +2017,7 @@ Slats are tilted by -90 to 90 degrees	슬랫의 기울기는 -90~90도입니다
 Slats reflect 0 to less than 1 of the light	슬랫은 빛의 0 이상 1 미만을 반사합니다
 Sliding to the left	왼쪽으로 미닫이
 Sliding to the right	오른쪽으로 미닫이
+Slotted hole	슬롯 구멍
 Smallest (lx)	최소 (lx)
 Smoke alarm	연기 감지기
 Smoke detector	연기 감지기
@@ -2209,6 +2215,7 @@ The connection point at {} has no name.	{}의 연결 지점에 이름이 없습�
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	첫 릴리스 이후의 컨베이어: 릴리스되어 잠긴 개정, 그 이후 표시된 변경 사항, 레드라인이 있는 검토 의견, 변경 요청, 승인 워크플로 중인 개정 B 및 비교할 기준선.
 The coordinates of the reference point must be numbers	기준점의 좌표는 숫자여야 합니다
 The coordinates of the reference point {} are not valid	기준점 {}의 좌표가 유효하지 않습니다
+The corner radius is at most half the short side: {} mm	모서리 반경은 짧은 변의 절반 이하입니다: {} mm
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
@@ -2338,6 +2345,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	시각은 0~24시간입니다
 The time zone is -12 to 14 hours from UTC	시간대는 UTC 기준 -12~14시간입니다
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	표제란 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The turn or the corner radius is not a number	회전 또는 모서리 반경이 숫자가 아닙니다
 The view {} has no input named {}	보기 {}에 이름이 {}인 입력이 없습니다
 The wall zone and the distance of the points cannot be negative	벽 구역과 점 간격은 음수일 수 없습니다
 The weather file has {} of the 8760 hours of a year	기상 파일에는 한 해 8760시간 중 {}시간이 있습니다
@@ -2679,6 +2687,7 @@ pigtail {} mm	피그테일 {} mm
 pilot	파일럿
 pink	분홍
 pressure	압력
+rated current of the busbar {}	부스바 {}의 정격 전류
 red	빨강
 released	릴리스됨
 rerouted (frozen route no longer possible)	경로 재지정됨(고정된 경로가 더 이상 불가능)
@@ -2861,6 +2870,7 @@ yellow	노랑
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP 트래커 {}: 스트링이 {} A를 공급하여 사용 가능한 {} A를 초과합니다 (출력 제한)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP 트래커 {}: 스트링 단락 전류가 {} A로 허용치 {} A를 초과합니다
 {}, {} m apart	{}, {} m 간격
+{}, {}, installation method {}, {} × {}	{}, {}, 포설 방법 {}, {} × {}
 {}: MTTFd {} years is below 3 years	{0}: MTTFd {1}년이 3년 미만입니다
 {}: PV array {} covers a roof window	{}: 태양광 어레이 {}이(가) 지붕창을 덮습니다
 {}: PV array {} has {} modules, its device {} has {}	{}: 태양광 어레이 {}의 모듈은 {}개, 그 장치 {}의 모듈은 {}개
@@ -2943,6 +2953,7 @@ yellow	노랑
 {}: none for this cross-section	{}: 이 단면적용 없음
 {}: not in the single-line diagram	{}: 단선도에 없습니다
 {}: not placed in the panel layout	{}: 패널 레이아웃에 배치되지 않음
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 검증되지 않음, 뒤쪽 부스바 {}의 부품 데이터에 정격 전류 또는 바 크기가 없습니다
 {}: only a single-line or overview symbol can be a further placement	{}: 단선 심볼 또는 개요 심볼만 추가 배치가 될 수 있습니다
 {}: only terminals on schematic pages have levels ({})	{}: 회로도 페이지의 단자만 단이 있습니다({})
 {}: open the project and save it before the folder is reorganised	{}: 폴더를 재구성하기 전에 프로젝트를 열고 저장하십시오
@@ -3036,6 +3047,8 @@ yellow	노랑
 {}: {} blocks the service space in front of {}	{}: {}이(가) {} 앞의 서비스 공간을 막고 있습니다
 {}: {} cannot be made on {}	{}: {}은(는) {}에서 가공할 수 없습니다
 {}: {} carries {} A, the load {} needs {} A	{0}: {1}의 허용 전류는 {2} A이며, 부하 {3}에는 {4} A가 필요합니다
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{0}: {1}의 허용 전류는 {2} A이며, {4} A 부하 {3}에는 {5} A가 필요합니다 ({6})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{0}: {1}의 허용 전류는 {2} A이며, 합계 {4} A인 부하 {3}에는 {5} A가 필요합니다 ({6})
 {}: {} changed after it was mounted	{}: 장착 후 {}이(가) 변경되었습니다
 {}: {} collides with {}	{0}: {1}이(가) {2}와(과) 충돌함
 {}: {} down conductors, class {} needs {} round the building	{}: 인하 도선 {}개, 등급 {}에는 건물 주위에 {}개가 필요합니다

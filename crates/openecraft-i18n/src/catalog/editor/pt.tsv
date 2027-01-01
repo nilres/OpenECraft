@@ -142,6 +142,7 @@ Above the project name	Acima do nome do projeto
 Accept as checked	Aceitar como verificada
 Accepted messages ({})	Mensagens aceitas ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	As mensagens aceitas que não são mais encontradas desaparecem; as outras mensagens ficam como estão
+Across flats	Entre faces
 Active	Ativa
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
@@ -700,6 +701,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Corrija 
 Correct the tags in red to number the devices.	Corrija os identificadores em vermelho para numerar os dispositivos.
 Counted as 0 kg, no part: {}	Contados como 0 kg, sem peça: {}
 Counted as 0 kg, no weight: {}	Contadas como 0 kg, sem peso: {}
+Counter-clockwise, about the middle of the cutout	No sentido anti-horário, em torno do centro do recorte
 Counter-clockwise, e.g. 90 for texts running upwards	Sentido anti-horário, p. ex. 90 para textos que sobem
 Cover sheet, overview, graphics, report, mounting layout or a page template	Capa, visão geral, gráfico, relatório, layout de montagem ou um modelo de página
 Covers	Cobre
@@ -729,7 +731,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Corrente na potência máxima
 Current page only	Somente a página atual
 Current passes through	Corrente passante
-Current-carrying capacity: {} × IEC 60204-1, table 6	Capacidade de condução de corrente: {} × IEC 60204-1, tabela 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Capacidade de condução de corrente: {} × IEC 60204-1, tabela 6; acima de 120 mm² IEC 60364-5-52, tabelas B.52.4 e B.52.5
 Current: {} A	Corrente: {} A
 Customer rule sets	Conjuntos de regras de clientes
 Customer, plant or standard	Cliente, planta ou norma
@@ -2280,7 +2282,7 @@ Placeholders	Espaços reservados
 Placeholders are filled, e.g. a link with {project} and {page}	Os marcadores são preenchidos, p. ex. um link com {project} e {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Espaços reservados como {MOTOR} em identificadores, textos e textos de função são preenchidos ao inserir.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Espaços reservados: {n} contador (contado por valor do restante), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Sem {n}, conexões com o mesmo texto compartilham o número.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Espaços reservados: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Espaços reservados: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições
@@ -3479,6 +3481,7 @@ Trust and start	Confiar e iniciar
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Confie nele somente se souber quem o criou. Ele é então mantido para as próximas sessões; em outra versão, a pergunta é feita de novo.
 Trust this plugin?	Confiar neste plug-in?
 Try again	Tentar novamente
+Turn	Rotação
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Rotação em torno da vertical, no sentido anti-horário visto de cima (90 °: as frentes ficam voltadas para a direita)
 Turn along a vertical conductor	Rodar ao longo de um condutor vertical
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Ative quando a janela tiver uma borda preta e os cliques caírem ao lado do ponteiro do mouse: alguns drivers gráficos desenham deslocada uma janela sem a barra de título do sistema

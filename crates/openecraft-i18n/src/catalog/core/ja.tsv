@@ -55,6 +55,7 @@ A region has at most {} corners	領域の角は最大 {} 個です
 A region needs at least 3 corners	領域には少なくとも 3 つの角が必要です
 A room goes before or after another room	部屋は別の部屋の前か後ろにしか移動できません
 A room needs at least four walls	部屋には少なくとも4つの壁が必要です
+A round cutout has no turn and no corner radius	円形の切り欠きには回転と角の半径がありません
 A section number consists of letters and digits and does not start with 0	セクション番号は英字と数字からなり、0 で始まりません
 A section number must not be empty or contain a dot	セクション番号は空にできず、ドットを含めることもできません
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
@@ -431,6 +432,7 @@ Creation date	作成日
 Cross reference display	相互参照の表示
 Cross-section of the motor circuit	モーター回路の断面積
 Cross-section {} carries {} A, less than the {} A of {}	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています
+Cross-section {} carries {} A, less than the {} A of {} ({})	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています ({4})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	ページ {} の交差がその接続線と合いません：4方向すべてに接続線が必要で、その位置に接続点があってはなりません
 Cubic metre per hour	立方メートル/時
 Cubic metre per second	立方メートル/秒
@@ -857,6 +859,7 @@ Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
 Height of the room	部屋の高さ
 Hertz	ヘルツ
+Hexagon	6角形
 Hide the axis triad of the 3D view	3D ビューの座標軸を隠す
 High-risk task area	高リスク作業領域
 Higher-level product (-)	上位製品 (-)
@@ -1378,6 +1381,7 @@ Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Observer {}	観測者 {}
+Octagon	8角形
 Office	オフィス
 Ohm	オーム
 Ohmmeter	抵抗計
@@ -1391,6 +1395,7 @@ One-way flow control valve	ワンウェイ流量制御弁
 Only a luminaire on the ceiling hangs below it	天井の照明器具だけが吊り下げられます
 Only a luminaire on the ceiling is moved on the floor plan	天井の照明器具だけが平面図上で移動します
 Only a place on the line of the rail takes an offset	距離を指定できるのはレールの線上の位置だけです
+Only a rectangular cutout has a corner radius	角の半径があるのは四角形の切り欠きだけです
 Only another enclosure can be bayed there	そこに連結できるのは別の筐体だけです
 Only devices are mounted on a rail	レールに取り付けられるのは機器だけです
 Only revisions that are not released can be submitted	提出できるのはリリースされていないリビジョンのみです
@@ -2028,6 +2033,7 @@ Slats are tilted by -90 to 90 degrees	スラットの傾きは -90～90度です
 Slats reflect 0 to less than 1 of the light	スラットの光の反射は0以上1未満です
 Sliding to the left	左引き（引き戸）
 Sliding to the right	右引き（引き戸）
+Slotted hole	長穴
 Smallest (lx)	最小 (lx)
 Smoke alarm	煙感知器
 Smoke detector	煙感知器
@@ -2228,6 +2234,7 @@ The connection point at {} has no name.	{} の接続ポイントに名前があ�
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
 The coordinates of the reference point must be numbers	基準点の座標は数値でなければなりません
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
+The corner radius is at most half the short side: {} mm	角の半径は短い辺の半分以下です: {} mm
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
@@ -2357,6 +2364,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	表題欄 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The turn or the corner radius is not a number	回転または角の半径が数値ではありません
 The view {} has no input named {}	ビュー {} に {} という名前の入力はありません
 The wall zone and the distance of the points cannot be negative	壁際帯と点の間隔は負にできません
 The weather file has {} of the 8760 hours of a year	気象ファイルには1年の8760時間のうち {} 時間があります
@@ -2698,6 +2706,7 @@ pigtail {} mm	ピグテール {} mm
 pilot	パイロット
 pink	ピンク
 pressure	圧力
+rated current of the busbar {}	ブスバー {} の定格電流
 red	赤
 released	リリース済み
 rerouted (frozen route no longer possible)	再配線 (固定されたルートが使用できなくなりました)
@@ -2880,6 +2889,7 @@ yellow	黄
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}、MPPトラッカー {}：ストリングは {} A を供給し、使用できる {} A を超えています（出力が制限されます）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}、MPPトラッカー {}：ストリングの短絡電流は {} A に達し、許容値 {} A を超えています
 {}, {} m apart	{}、{} m 間隔
+{}, {}, installation method {}, {} × {}	{}、{}、敷設方法 {}、{} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} 年が 3 年を下回っています
 {}: PV array {} covers a roof window	{}：PVアレイ {} が天窓を覆っています
 {}: PV array {} has {} modules, its device {} has {}	{}：PVアレイ {} のモジュールは {} 枚、その機器 {} では {} 枚
@@ -2962,6 +2972,7 @@ yellow	黄
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません
 {}: not placed in the panel layout	{}: 盤レイアウトに配置されていません
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 未検証、後方のブスバー {} の部品データに定格電流またはバーの寸法がありません
 {}: only a single-line or overview symbol can be a further placement	{}: 追加の配置にできるのは単線シンボルまたは概要シンボルだけです
 {}: only terminals on schematic pages have levels ({})	{}: 段があるのは回路図ページの端子だけです（{}）
 {}: open the project and save it before the folder is reorganised	{}: フォルダーを再編成する前にプロジェクトを開いて保存してください
@@ -3055,6 +3066,8 @@ yellow	黄
 {}: {} blocks the service space in front of {}	{}: {} が {} の前面のサービススペースをふさいでいます
 {}: {} cannot be made on {}	{}: {} は {} では加工できません
 {}: {} carries {} A, the load {} needs {} A	{0}: {1} の許容電流は {2} A ですが、負荷 {3} には {4} A が必要です
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{0}: {1} の許容電流は {2} A ですが、{4} A の負荷 {3} には {5} A が必要です ({6})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{0}: {1} の許容電流は {2} A ですが、合計 {4} A の負荷 {3} には {5} A が必要です ({6})
 {}: {} changed after it was mounted	{}: {} は取付後に変更されました
 {}: {} collides with {}	{}: {} が {} と干渉しています
 {}: {} down conductors, class {} needs {} round the building	{}：引下げ導線 {} 本、クラス {} では建物の周囲に {} 本必要です

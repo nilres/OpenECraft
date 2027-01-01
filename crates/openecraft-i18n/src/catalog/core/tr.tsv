@@ -59,6 +59,7 @@ A region has at most {} corners	Bir bölgenin en fazla {} köşesi olabilir
 A region needs at least 3 corners	Bir bölge en az 3 köşe gerektirir
 A room goes before or after another room	Bir oda yalnızca başka bir odanın önüne veya arkasına taşınabilir
 A room needs at least four walls	Bir oda en az dört duvar gerektirir
+A round cutout has no turn and no corner radius	Yuvarlak kesimin dönüşü ve köşe yarıçapı yoktur
 A save of the project was stopped: open the project once, which finishes it	Projenin kaydedilmesi yarıda kaldı: projeyi bir kez açın, bu işlemi tamamlar
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Bu projenin kaydı tamamlanmadan durduruldu. Projeyi bir kez kaydı tamamlayan masaüstü programında açın, ardından burada yeniden açın.
 A section number consists of letters and digits and does not start with 0	Bölüm numarası harf ve rakamlardan oluşur ve 0 ile başlamaz
@@ -458,6 +459,7 @@ Creation date	Oluşturma tarihi
 Cross reference display	Çapraz referans gösterimi
 Cross-section of the motor circuit	Motor devresinin kesiti
 Cross-section {} carries {} A, less than the {} A of {}	{} kesiti {} A taşıyor, {} A gerektiren {} için yetersiz
+Cross-section {} carries {} A, less than the {} A of {} ({})	{} kesiti {} A taşıyor, {} A gerektiren {} için yetersiz ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sayfa {} üzerindeki kesişme tellerine uymuyor: dört yönde de tel gerekir ve orada bağlantı noktası olmamalı
 Cubic metre per hour	Saatte metreküp
 Cubic metre per second	Saniyede metreküp
@@ -900,6 +902,7 @@ Heating element three-phase	Üç fazlı ısıtıcı eleman
 Heating, ventilation and air conditioning	Isıtma, havalandırma ve iklimlendirme
 Height of the room	Odanın yüksekliği
 Hertz	Hertz
+Hexagon	Altıgen
 Hide the axis triad of the 3D view	3B görünümün eksen üçlüsünü gizle
 High-risk task area	Yüksek riskli görev alanı
 Higher-level product (-)	Üst düzey ürün (-)
@@ -1446,6 +1449,7 @@ Numbers (1, 2, 3)	Sayılar (1, 2, 3)
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Nesneler yalnızca şema, genel bakış veya grafik sayfasına kopyalanır; {} sayfası bunlardan hiçbiri değil
 Observer {}	Gözlemci {}
+Octagon	Sekizgen
 Office	Ofis
 Ohm	Ohm
 Ohmmeter	Ohmmetre
@@ -1459,6 +1463,7 @@ One-way flow control valve	Tek yönlü akış kontrol valfi
 Only a luminaire on the ceiling hangs below it	Yalnızca tavandaki bir armatür tavanın altına asılabilir
 Only a luminaire on the ceiling is moved on the floor plan	Yalnızca tavandaki bir armatür kat planında taşınır
 Only a place on the line of the rail takes an offset	Yalnızca rayın çizgisindeki bir yer mesafe alır
+Only a rectangular cutout has a corner radius	Yalnızca dikdörtgen kesimin köşe yarıçapı vardır
 Only another enclosure can be bayed there	Oraya yalnızca başka bir pano eklenebilir
 Only devices are mounted on a rail	Raya yalnızca cihazlar monte edilir
 Only revisions that are not released can be submitted	Yalnızca yayımlanmamış revizyonlar gönderilebilir
@@ -2108,6 +2113,7 @@ Slats are tilted by -90 to 90 degrees	Lameller -90 ila 90 derece eğimlidir
 Slats reflect 0 to less than 1 of the light	Lameller ışığın 0 ila 1'den azını yansıtır
 Sliding to the left	Sola sürgülü
 Sliding to the right	Sağa sürgülü
+Slotted hole	Oval delik
 Smallest (lx)	En küçük (lx)
 Smoke alarm	Duman dedektörü
 Smoke detector	Duman dedektörü
@@ -2321,6 +2327,7 @@ The connection point at {} has no name.	{} konumundaki bağlantı noktasının a
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.
 The coordinates of the reference point must be numbers	Referans noktasının koordinatları sayı olmalıdır
 The coordinates of the reference point {} are not valid	{} referans noktasının koordinatları geçerli değil
+The corner radius is at most half the short side: {} mm	Köşe yarıçapı en fazla kısa kenarın yarısıdır: {} mm
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Arsanın gün ışığı bir ana ayarlanmış ve referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
@@ -2468,6 +2475,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Günün saati 0 ila 24 saattir
 The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat farklıdır
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Antet {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The turn or the corner radius is not a number	Dönüş veya köşe yarıçapı bir sayı değil
 The view {} has no input named {}	{} görünümünde {} adlı bir giriş yok
 The wall zone and the distance of the points cannot be negative	Duvar bölgesi ve noktaların aralığı negatif olamaz
 The way is narrowest at {} mm in {}.	Yol en dar {} mm konumunda, {} içinde.
@@ -2817,6 +2825,7 @@ pigtail {} mm	pigtail {} mm
 pilot	pilot
 pink	pembe
 pressure	basınç
+rated current of the busbar {}	{} barasının anma akımı
 red	kırmızı
 released	yayımlandı
 rerouted (frozen route no longer possible)	yeniden yönlendirildi (dondurulmuş güzergâh artık mümkün değil)
@@ -3015,6 +3024,7 @@ yellow	sarı
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP izleyici {}: diziler {} A veriyor, kullandığı {} A'dan fazla (güç sınırlanır)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP izleyici {}: diziler {} A kısa devre akımına ulaşıyor, kaldırabildiği {} A'dan fazla
 {}, {} m apart	{}, {} m aralıklı
+{}, {}, installation method {}, {} × {}	{}, {}, döşeme yöntemi {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} yıl, 3 yılın altında
 {}: PV array {} covers a roof window	{}: PV dizisi {} bir çatı penceresini örtüyor
 {}: PV array {} has {} modules, its device {} has {}	{}: PV dizisi {} {} modüle sahip, cihazı {} ise {}
@@ -3100,6 +3110,7 @@ yellow	sarı
 {}: none for this cross-section	{}: bu kesit için yok
 {}: not in the single-line diagram	{}: tek hat şemasında yok
 {}: not placed in the panel layout	{}: pano yerleşiminde yerleştirilmemiş
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: doğrulanmadı, arkasındaki {} barasının parça verilerinde anma akımı veya bara boyutu eksik
 {}: only a single-line or overview symbol can be a further placement	{}: yalnızca tek hat veya genel bakış sembolü ek yerleştirme olabilir
 {}: only terminals on schematic pages have levels ({})	{}: yalnızca şema sayfalarındaki klemenslerin katı olur ({})
 {}: open the project and save it before the folder is reorganised	{}: klasör yeniden düzenlenmeden önce projeyi açıp kaydedin
@@ -3198,6 +3209,8 @@ yellow	sarı
 {}: {} blocks the service space in front of {}	{0}: {1}, {2} önündeki servis alanını kapatıyor
 {}: {} cannot be made on {}	{0}: {1}, {2} üzerinde üretilemez
 {}: {} carries {} A, the load {} needs {} A	{}: {}, {} A taşıyor; {} yükü {} A gerektiriyor
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {}, {} A taşıyor; {} yükü ({} A) {} A gerektiriyor ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {}, {} A taşıyor; {} yükleri (toplam {} A) {} A gerektiriyor ({})
 {}: {} changed after it was mounted	{}: {} monte edildikten sonra değiştirildi
 {}: {} collides with {}	{}: {}, {} ile çakışıyor
 {}: {} down conductors, class {} needs {} round the building	{}: {} iniş iletkeni, {} sınıfı bina çevresinde {} gerektirir
