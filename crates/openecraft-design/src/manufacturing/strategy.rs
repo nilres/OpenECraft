@@ -324,7 +324,9 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     let mut untapped = 0;
     for (item, pos, thread, _) in taps {
         let size: f32 = thread.trim_start_matches('M').parse().unwrap_or(0.0);
-        match m.tool(ToolKind::Tap, size, 0.01).filter(|_| s.tap).cloned() {
+        // A tap in a hole that is left to the hand runs into the solid sheet.
+        let hole = !b.ops.iter().any(|o| o.item == item && o.pos == pos && matches!(o.kind, OpKind::Manual { .. }));
+        match m.tool(ToolKind::Tap, size, 0.01).filter(|_| s.tap && hole).cloned() {
             Some(tool) => b.push(item, Some(&tool), pos, OpKind::Tap { thread }),
             None => untapped += 1,
         }

@@ -199,6 +199,12 @@ fn the_next_tool_makes_a_hole_that_has_none_of_its_size() {
     // A thread keeps its tap drill: without it the rule takes no other.
     m.tools.retain(|t| (t.diameter - 4.2).abs() > 0.01);
     assert_eq!(made(&prj, &m, &rule(NextTool::Bigger), 2).0, Vec::<f32>::new());
+    // Its hole is left to the hand, and so is the thread: the tap would run into the solid sheet.
+    let p = plan(&prj, 0, Face::Plate, &m, &Strategy::default());
+    assert!(m.tools.iter().any(|t| t.kind == ToolKind::Tap && t.diameter == 5.0));
+    assert_eq!(p.count("tap"), 0, "{:?}", p.ops);
+    assert!(p.problems.iter().any(|t| t.contains("threads on the")), "{:?}", p.problems);
+    assert_eq!(plan(&prj, 0, Face::Plate, &machine("drill_mill_iso"), &Strategy::default()).count("tap"), 1);
     // A punching machine.
     let p = plan(&prj, 0, Face::Plate, &machine("punch_turret"), &rule(NextTool::Smaller));
     assert_eq!((p.count("punch"), p.other_size.as_slice()), (2, &["-A1: Ø4.35 with R4.2".to_string()][..]));
