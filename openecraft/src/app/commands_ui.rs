@@ -113,7 +113,7 @@ impl App {
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
             Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
-            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.one_function().is_some(),
+            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.may_unplace_selection(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
@@ -567,12 +567,26 @@ impl App {
         Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
     }
 
-    /// The one selected symbol, if it is the function of a device.
-    fn one_function(&self) -> Option<u64> {
-        let mut ids = self.editor.selection.iter();
-        let (Some(id), None) = (ids.next(), ids.next()) else { return None };
-        let page = self.session.prj.pages.get(self.session.page)?;
-        page.symbols.iter().find(|s| s.id == *id && !s.tag.is_empty() && !s.is_placement()).map(|s| s.id)
+    /// The selection has a function that can be kept unplaced.
+    fn may_unplace_selection(&self) -> bool {
+        let prj = &self.session.prj;
+        let page = prj.pages.get(self.session.page);
+        page.is_some_and(|p| p.symbols.iter().any(|s| self.editor.selection.contains(&s.id) && openecraft_core::placement_ops::may_unplace(prj, s)))
+    }
+
+    /// Takes the functions of the selection off the page in one step. What cannot be kept unplaced stays there and selected.
+    fn unplace_selection(&mut self, ctx: &egui::Context) {
+        let Some(page) = self.session.prj.pages.get(self.session.page) else { return };
+        let ids: Vec<u64> = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.id).collect();
+        let Some(done) = self.named_step(ctx, "unplace_function", json!({ "ids": ids })) else { return };
+        let left = done["left"].as_array().cloned().unwrap_or_default();
+        self.editor.selection = left.iter().filter_map(|l| l["id"].as_u64()).collect();
+        if !left.is_empty() {
+            let taken = done["functions"].as_array().map_or(0, Vec::len);
+            let why: std::collections::BTreeSet<&str> = left.iter().filter_map(|l| l["reason"].as_str()).collect();
+            let text = tr_fmt!("Functions taken off the page: {}, symbols left: {}", taken, left.len());
+            self.post(ctx, Message { text, detail: why.into_iter().collect::<Vec<_>>().join("\n"), level: crate::style::Level::Warning });
+        }
     }
 
     /// The user symbol of the project the selection is placed with, if any: its
@@ -1137,11 +1151,7 @@ impl App {
                 }
             }
             Cmd::UnplaceFunction => {
-                if let Some(id) = self.one_function() {
-                    if self.named_step(ctx, "unplace_function", json!({ "id": id })).is_some() {
-                        self.editor.selection.clear();
-                    }
-                }
+                self.unplace_selection(ctx);
             }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
             Cmd::ShowInLayout | Cmd::ShowIn3d => {

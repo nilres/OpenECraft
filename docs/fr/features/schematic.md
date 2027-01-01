@@ -890,7 +890,8 @@ repère, adresse et désignations. Commande :
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
 propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
-points API restent avec leur bornier, connecteur ou carte. Les propriétés d'une fonction conservée se modifient une fois
+points API restent avec leur bornier, connecteur ou carte. Si plusieurs symboles sont sélectionnés, toutes leurs fonctions quittent la page en une étape ;
+ce qui ne peut pas être conservé y reste, toujours sélectionné ; pointer le message montre pourquoi. Les propriétés d'une fonction conservée se modifient une fois
 qu'elle est placée. Supprimer un symbole supprime toujours sa
 fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
 `delete_unplaced_function`.
