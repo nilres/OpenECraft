@@ -1794,7 +1794,6 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Навігатори
 Nested in {}	Вкладено в {}
 Neutral exchange file…	Нейтральний файл обміну…
-New	Новий
 New barrier	Нове огородження
 New block	Новий блок
 New building	Нова будівля
@@ -2282,7 +2281,7 @@ Placeholders	Заповнювачі
 Placeholders are filled, e.g. a link with {project} and {page}	Заповнювачі заповнюються, наприклад посилання з {project} і {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заповнювачі на кшталт {MOTOR} у позначеннях, текстах і текстах функцій заповнюються під час вставлення.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заповнювачі: {n} – лічильник (рахується для кожного значення решти тексту), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} з’єднання з однаковим текстом мають спільний номер.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Заповнювачі: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Заповнювачі: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Схеми розміщення
 Placements: {} of {} checked	Розміщення: позначено {} з {}
 Places	Місця

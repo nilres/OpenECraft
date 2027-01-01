@@ -1476,6 +1476,11 @@ impl App {
             };
             match done {
                 Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out }) => {
+                    if extension == openecraft_core::archive::ARCHIVE_EXT {
+                        let m = openecraft_core::archive::manifest(&out).unwrap_or_default();
+                        let made = tr_fmt!("Archive {} made: {} files, {} pages", name, m.files.len(), m.pages);
+                        self.projects_ui.messages = std::iter::once(made).chain(left_out.iter().map(|l| tr_fmt!("Left out: {}", l))).collect();
+                    }
                     self.export_bytes(ctx, name, (&title, &extension), &out);
                     self.notify_changed_names(ctx, &changed);
                     self.notify_left_out(ctx, &left_out);
@@ -1849,6 +1854,7 @@ impl App {
                 self.open_loaded_project(ctx, &mut loaded, new_window);
                 self.release_handles();
             }
+            Purpose::RestoreArchive => self.projects_ui.restoring = Some(openecraft_panes::app::projects_ui::Restoring::new(loaded.name, loaded.bytes)),
             Purpose::Rescue => self.read_rescue(ctx, loaded.name.clone(), loaded.bytes, true),
             // Asked for like a template of the library: name, creator, date and parameters.
             Purpose::ProjectTemplate => match self.read_beside(ctx, &loaded) {
