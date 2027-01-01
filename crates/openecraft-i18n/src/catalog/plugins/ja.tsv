@@ -502,6 +502,7 @@ Gives a building a lightning protection system or changes it: its class, the num
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	ページに、その種類の組み込みタイプに基づくタイプを設定します。機能を含むページにはグラフィックタイプを設定できません
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルのテキストからメーカーの配光を与えるか、取り除きます。照明計算は、この部品を持つすべての照明器具にそれを使います
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	壁の窓または天窓(または部屋のすべての窓)に、ある時刻の昼光計算用のブラインドを付けるか、付いているものを変更します: 光を通す割合と開口部の割合を持つ生地、または幅、間隔、傾き、反射率を持つスラット、そしてどこまで下ろすか。新しいブラインドはいっぱいまで下ろされます。ブラインドが覆う窓の部分は、ブラインドを通した分だけ太陽と空の光を通し、ブラインドを通った光の残りは部屋に散乱します。昼光率はブラインドなしで計算されます
+Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	端子から始まる領域に端子部品を割り当てます。この部品は 1 回だけ数え、領域の端子が端子台の順にその機能テンプレートを使用し、次の領域の端子は使用しません。その端子は主端子になります。get_strip は、各領域の空きテンプレートとテンプレートのない端子を一覧表示します
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	プロジェクトのシンボルまたは機能定義の項目番号に、同梱のものの代わりにプロジェクトの番号体系 (ライブラリ項目) を設定します。remove を指定すると同梱の番号体系に戻ります。番号は変更しません: 番号体系に合わない番号の項目を返します
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	部屋の年間の昼光(calculate_daylight_year)のため、敷地に年間気象を与えます: 1年の8760時間それぞれの太陽と空の放射を含む気象ファイル(EPW)のテキスト、またはその場所のファイルがない場合は、緯度と経度に基づいて晴れ、薄曇り、曇りの日で作った年(どの場所の気象でもありません)。1年の昼光時間の半分が達する照度が敷地のもの(set_daylight)になります。敷地の昼光に、その年の場所、日照時間、地面の平面に当たる量を与えます
 Greatest distance of the conductor holders, mm (default 1000)	導体支持金具の最大間隔、mm (既定 1000)
@@ -557,6 +558,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	同じ識別記号を持つケーブルのためのケーブルの ID (古いファイル)
 Id of the door or window (as listed by list_rooms)	ドアまたは窓の Id（list_rooms の一覧どおり）
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	取り付け先の部品の ID、面は 0。既定ではレール、背面の基準点では現在の取り付け先
+Id of the main terminal (see get_strip)	主端子の ID (get_strip を参照)
 Id of the panel item (from mounting_list)	盤アイテムの ID (mounting_list から)
 Id of the path or reservation	経路または予約領域の ID
 Id of the region	領域の id
@@ -796,9 +798,11 @@ Machine of the sheet metal faces	板金面の機械
 Machine {} is in use	機械 {} は使用中です
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ) またはプロジェクトのマクロ。プロジェクトの規格にこの名前のマクロがあれば、それが優先されます
 Macro that generates its schematic	回路図を生成するマクロ
+Main terminals (default); false: ordinary ones	主端子 (既定)。false: 通常の端子
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	保守率: ランプの劣化と表面の汚れの後に残る光の割合、0より大きく1まで(初期値 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	機能をそのデバイスの主機能にします。デバイスの他の主機能のシンボルは補助機能になります
 Makes pages or page items content of a project option	ページまたはページアイテムをプロジェクトオプションの内容にします
+Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	端子台の端子を主端子にするか、通常の端子に戻します。主端子は次の主端子まで続く領域の始まりで、独自の部品を持てるレール上のデバイスです (set_area_part)。通常の端子にすると領域の部品は外れます。ブロックでは最初の端子だけを主端子にできます
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	プラグのピンの電線をフラットケーブルの心線にします: IDC コネクタと同様にピン n に心線 n
 Manufacturer to prefer	優先するメーカー
 Manufacturing package (CNC programs, JSON)	製造パッケージ (CNC プログラム、JSON)
@@ -1092,6 +1096,7 @@ Parameter {} does not go with {}	パラメーター {} は {} と一緒に使用
 Parameters of the prompt	プロンプトのパラメーター
 Part lifecycle	部品のライフサイクル
 Part number of a luminaire for the ceiling	天井用照明器具の部品番号
+Part number of a terminal part; empty: the area has the parts of the strip	端子部品の部品番号。空欄: 領域には端子台の部品を使います
 Part number of the base	ベースの部品番号
 Part number of the cable	ケーブルの部品番号
 Part number of the carrier (per metre)	支持材の部品番号 (1 m あたり)
@@ -1573,6 +1578,7 @@ The library items of the project with their IDs and content hashes	プロジェ�
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
 The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	部屋の天井の照明器具は残り、フィールドとともに点灯します。省略時: フィールドがそれらの代わりになります
+The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts	主端子は端子台を独自の部品を持つ領域に分けます (既定)。false: 端子台は独自の部品を持つ 1 つのデバイスです
 The message text, kept for the list of accepted messages	承認済みメッセージの一覧用に保持するメッセージテキスト
 The name must not be empty	名前は空にできません
 The name of a report definition must be snake_case: {}	レポート定義の名前は snake_case にしてください: {}

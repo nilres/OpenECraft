@@ -2208,6 +2208,7 @@ Strip (mm)	Soyma (mm)
 Strip element {}	Klemens şeridi elemanı {}
 Strip elements	Klemens şeridi elemanları
 Strip {} already has {} spare terminals	{} klemens şeridinde zaten {} yedek klemens var
+Strip {} does not use main terminals: its parts are those of the whole strip	{} şeridi ana klemens kullanmıyor: parçaları tüm şeridin parçalarıdır
 Stripping from (mm)	Soyma başlangıç (mm)
 Stripping to (mm)	Soyma bitiş (mm)
 Stroke	Strok
@@ -2316,6 +2317,7 @@ Terminal strip overview	Klemens şeridi genel bakışı
 Terminal strip {}	Klemens şeridi {}
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Terminal {}	Klemens {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	{1} klemens dizisinin {0} klemensi, alanının {2} parçasına sahip: alanın parçasını ana klemensinde değiştirin
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
@@ -3194,6 +3196,8 @@ yellow	sarı
 {}: operations per year needed for the B10d of {}	{}: {} cihazının B10d değeri için yıllık çalışma sayısı gerekli
 {}: part {} is not in the project parts	{}: {} parçası proje parçalarında yok
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: {} parçası proje parçalarında yok (Parça yönetimi › eşitle)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{0}: {2} ana klemensinin {1} parçasında {3} klemensleri için fonksiyon şablonu yok, bunların parçası yok
+{}: part {} of main terminal {} is not known, terminals {} have no part	{0}: {2} ana klemensinin {1} parçası bilinmiyor, {3} klemenslerinin parçası yok
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: {} kA tepe kısa devre akımı, {} bara sisteminin {} kA anma tepe dayanım akımının üzerinde
 {}: pin {} is not a pin of the part {}	{}: pin {}, {} parçasının bir pini değil
 {}: pin {} placed {} times	{}: pin {} {} kez yerleştirildi
@@ -3228,7 +3232,9 @@ yellow	sarı
 {}: terminal {} does not stand next to its block {}	{}: {} klemensi {} bloğunun yanında değil
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: {} klemensi zaten var; o kattaki ikinci bir sembol aynı klemens olurdu
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: {} klemensinin proje dosyasındaki katı 1 ile 9 arasında değil; kat yok sayılır
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: {} klemensi, önündeki {} klemensiyle aynı blokta; yalnızca bir bloğun ilk klemensi ana klemens olabilir
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: {} klemensi, şeritte olmayan bir klemensin bloğunda duruyor
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: {} klemensi, {} klemensinin bloğunda ama başka bir alanda
 {}: terminal {} uses {} levels, its part {} has {}	{}: {} klemensi {} kat kullanıyor, {} parçasında {} var
 {}: terminals {} are {} mm above the floor, at least {} mm required	{0}: {1} klemensleri zeminden {2} mm yukarıda, en az {3} mm gerekli
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: {} için 3B model {} mm, pano {} mm: kullanılmıyor, 3B görünüm düz duvarlar gösteriyor
