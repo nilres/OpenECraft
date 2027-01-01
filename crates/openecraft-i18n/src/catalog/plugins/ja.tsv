@@ -580,9 +580,8 @@ Ids of the kept content (default: all of it)	保持されている内容の id (
 Ids of the pages to move, instead of or beside their names	移動するページの ID（名前の代わり、または名前に加えて）
 Ids of the symbols of the pins to move (see get_plug)	移動するピンの記号の ID (get_plug を参照)
 Ids of the symbols of the pins to number (see get_plug); without them all	番号を付けるピンのシンボル ID (get_plug を参照)。指定しない場合はすべて
-Ids of the terminals to join (see get_strip); a block joins with all its levels	結合する端子の ID (get_strip を参照)。ブロックはすべての段とともに結合されます
-Ids of the terminals to move (see get_strip)	移動する端子の ID (get_strip を参照)
 Ids of the terminals (see get_strip)	端子の ID（get_strip を参照）
+Ids of the terminals to join (see get_strip); a block joins with all its levels	結合する端子の ID (get_strip を参照)。ブロックはすべての段とともに結合されます
 Ids of the terminals to move (see get_strip)	移動する端子の ID (get_strip を参照)
 Ids of the terminals to number (see get_strip); without them all	番号を付ける端子の ID (get_strip を参照)。指定しない場合はすべて
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	フィールドが達するべき作業面の照度(lx)。省略時: 部屋が求める値
