@@ -691,7 +691,7 @@ Length in mm (action length)	Длина в мм (действие length)
 Length inside an enclosure per end in metres	Длина внутри корпуса на конец в метрах
 Length of a shield pigtail in mm	Длина косички экрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Класс буквенного кода (list_letter_codes), напр. relay
-Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Ярусы блока: designation (ярусы с общим обозначением и дальше имеют общее; по умолчанию), block (один номер на блок: 3, 4+, 5- при letters=keep становятся 1, 1+, 1-) или each (номер для каждого яруса)
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Ярусы блока: designation (ярусы с общим обозначением и дальше имеют общее; по умолчанию), block (один номер на блок: 7, 8a, 9b при letters=keep становятся 1, 1a, 1b) или each (номер для каждого яруса)
 Library id or customer rule set name to no longer verify against	ID библиотеки или имя набора правил заказчика, по которому больше не выполняется проверка
 Library id or customer rule set name to verify against	ID библиотеки или имя набора правил заказчика, по которому выполняется проверка
 Library the symbols are listed under (default: KiCad)	Библиотека, в которой перечисляются символы (по умолчанию: KiCad)

@@ -164,7 +164,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_SUFFIX,
             optional_values("sequence", tr_const!("Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)"), &Sequence::KEYS),
             NUMBER_LETTERS,
-            optional_values("levels", tr_const!("Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)"), &Levels::KEYS),
+            optional_values("levels", tr_const!("Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)"), &Levels::KEYS),
             NUMBER_N,
             NUMBER_PE,
             NUMBER_OPEN,
