@@ -311,6 +311,7 @@ fn the_changed_wires_are_listed_with_those_that_are_gone() {
         let seen = |text: &str| texts.iter().any(|t| t == text);
         assert_eq!(seen("-Z1:1 – -Z1:2"), filter == Filter::Changed, "{texts:?}");
         assert!(!seen("-Z1:1 – -Z1:3"), "nothing of it is in the cabinet");
+    }
 }
 
 #[test]
