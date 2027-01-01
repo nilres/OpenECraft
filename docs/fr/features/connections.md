@@ -449,6 +449,8 @@ liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par sou
 Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section, classe et description au-dessus de la
 liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
 reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
+Après la modification d'un numéro de fil à cet endroit, le volet propose de donner le nouveau aux autres liaisons qui ont encore l'ancien (commande
+`carry_over_wire_number`) ; les liaisons sur des pages validées et celles d'un type de potentiel que la numérotation des fils laisse de côté gardent le leur.
 Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
 `add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
 points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et

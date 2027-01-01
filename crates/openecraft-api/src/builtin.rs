@@ -329,7 +329,7 @@ pub const TYPED: &[&str] = &[
     // structure
     "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "structure_notation", "set_structure_notation", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring
-    "renumber_wires", "next_wire_number", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks",
+    "renumber_wires", "next_wire_number", "carry_over_wire_number", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks",
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "set_pin_designation_side", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "define_macro_box", "generate_macros", "insert_macro", "update_macro", "set_macro_values", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "define_macro", "set_macro_representation", "list_symbols", "place_symbol", "place_function", "move_placement", "remove_placement", "link_placement", "set_main_function", "replace_symbol", "list_symbol_replacements", "list_symbol_types", "copy_symbol_to_project", "copy_symbol_for_all", "delete_symbol_definition", "rename_symbol_definition", "retire_symbol_definition", "replace_symbol_for_all", "set_symbol_inputs", "define_symbol_inputs", "place_part", "update_symbol", "place_pin_label", "list_points", "set_point_property", "reset_point_property", "place_contact_image", "add_wire", "connect", "update_wire",

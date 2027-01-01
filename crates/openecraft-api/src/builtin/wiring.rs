@@ -1,8 +1,8 @@
 //! Wiring assistant commands: the routed wires of the panel layout as a checklist with
 //! the wiring state, marking wires as wired or as a problem.
 
-use crate::builtin::common::{check_placeholders, int_in};
-use crate::params::{optional, optional_values, param, Args, Kind};
+use crate::builtin::common::{check_placeholders, int_in, words};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
@@ -15,6 +15,7 @@ use openecraft_core::marking;
 use openecraft_core::wirenum;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::collections::HashSet;
 
 pub struct Wiring;
 
@@ -30,6 +31,9 @@ impl Plugin for Wiring {
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
+const RUN_PAGES: Param = optional("pages", Kind::Str, tr_const!("Only connections with a wire on these pages, comma-separated (default: all)"));
+const RUN_WIRES: Param = optional("wires", Kind::Str, tr_const!("Only the connections of the wires with these IDs, comma-separated; added to those of the pages"));
+
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "wiring_list",
@@ -85,6 +89,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             let open = openecraft_core::netlist::Netlist::build(c.project(), false);
             Ok(json!({ "number": openecraft_core::wirenum::next_free(c.project(), &open, a.str("after").unwrap_or_default()) }))
         },
+    },
+    CtxSpec {
+        name: "carry_over_wire_number",
+        help: tr_const!("Gives the connections that still have a wire number the new one, set by hand, after the number of one of them was changed; connections on released pages keep theirs, as do those of a potential kind the wire numbering leaves out"),
+        params: &[
+            param("from", Kind::Str, tr_const!("The old wire number")),
+            param("to", Kind::Str, tr_const!("The new wire number")),
+            RUN_PAGES,
+            RUN_WIRES,
+            optional("dry_run", Kind::Bool, tr_const!("Only list the old and new numbers, change nothing")),
+        ],
+        run: carry_over_wire_number,
     },
     CtxSpec {
         name: "set_wire_numbering",
@@ -217,6 +233,52 @@ fn renumber_wires(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let n = wirenum::renumber(prj, &an.open, &an.netlist, a.flag("overwrite_fixed"));
         Ok(json!({ "renumbered": n }))
     })
+}
+
+fn run_wires(prj: &Project, a: &Args) -> Result<Option<HashSet<u64>>, String> {
+    let given = |name| a.str(name).is_some_and(|v| !v.trim().is_empty());
+    if !given("pages") && !given("wires") {
+        return Ok(None);
+    }
+    let mut wires = wirenum::wires_on_pages(prj, &super::devices::page_list(prj, a.str("pages"))?);
+    for word in words(a.str("wires").unwrap_or_default()) {
+        let id = word.parse::<u64>().ok().filter(|id| prj.pages.iter().any(|pg| pg.wires.iter().any(|w| w.id == *id)));
+        wires.insert(id.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire {}", word)))?);
+    }
+    Ok(Some(wires))
+}
+
+fn number_changes(prj: &Project, changes: &[wirenum::Change]) -> Value {
+    changes
+        .iter()
+        .filter_map(|c| {
+            let &(page, wire) = c.wires.iter().min()?;
+            Some(json!({ "page": openecraft_core::structure::page_full_name(&prj.pages[page]), "wire": wire, "old": c.old, "new": c.new }))
+        })
+        .collect()
+}
+
+fn carry_over_wire_number(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (from, to) = (a.req("from").trim(), a.req("to").trim());
+    if from.is_empty() || to.is_empty() {
+        return Err(tr("The old and the new wire number are needed").to_string());
+    }
+    if from == to {
+        return Err(tr("The old and the new wire number are the same").to_string());
+    }
+    let prj = ctx.project();
+    let wires = run_wires(prj, a)?;
+    let an = Analysis::build(prj);
+    let (changes, released) = wirenum::carried(prj, &an.open, &an.netlist, from, to, wires.as_ref());
+    let answer = json!({ "dry_run": a.flag("dry_run"), "changes": number_changes(prj, &changes), "released": released });
+    if !a.flag("dry_run") && !changes.is_empty() {
+        ctx.edit(|prj| {
+            let numbers: Vec<(&[(usize, u64)], &str)> = changes.iter().map(|c| (c.wires.as_slice(), c.new.as_str())).collect();
+            openecraft_core::model::connection::set_numbers(prj, &numbers, true);
+            Ok(())
+        })?;
+    }
+    Ok(answer)
 }
 
 fn scheme_code(s: NumberScheme) -> &'static str {

@@ -68,6 +68,7 @@
 1 object copied to {}, with 1 definition it lacked	1 Objekt nach {} kopiert, mit 1 dort fehlenden Definition	1 objet copié dans {}, avec 1 définition qui lui manquait	1 objeto copiado a {}, con 1 definición que le faltaba
 1 object copied to {}, with {} definitions it lacked	1 Objekt nach {} kopiert, mit {} dort fehlenden Definitionen	1 objet copié dans {}, avec {} définitions qui lui manquaient	1 objeto copiado a {}, con {} definiciones que le faltaban
 1 object pasted	1 Objekt eingefügt	1 objet collé	1 objeto pegado
+1 other connection still has the wire number {}	1 andere Verbindung hat noch die Leitungsnummer {}	1 autre liaison a encore le numéro de fil {}	1 conexión más tiene todavía el número de hilo {}
 1 page copied	1 Seite kopiert	1 page copiée	1 página copiada
 1 page copied to {}	1 Seite nach {} kopiert	1 page copiée dans {}	1 página copiada a {}
 1 page copied to {}, with 1 definition it lacked	1 Seite nach {} kopiert, mit 1 dort fehlenden Definition	1 page copiée dans {}, avec 1 définition qui lui manquait	1 página copiada a {}, con 1 definición que le faltaba
@@ -695,6 +696,7 @@ Change requests (CSV, JSON)	Änderungsanträge (CSV, JSON)	Demandes de modificat
 Change the address	Adresse ändern	Modifier l’adresse	Cambiar la dirección
 Change the project	Projekt ändern	Modifier le projet	Cambiar el proyecto
 Change them	Ändern	Les modifier	Cambiarlas
+Change to {}	Auf {} ändern	Changer en {}	Cambiar a {}
 Change user…	Benutzer wechseln…	Changer d'utilisateur…	Cambiar de usuario…
 Changed against the frozen routes:	Geändert gegenüber den eingefrorenen Verlegungen:	Modifié par rapport aux tracés figés :	Cambiado respecto a los recorridos congelados:
 Changed by another user before you got the lock	Von einem anderen Benutzer geändert, bevor Sie die Sperre erhielten	Modifié par un autre utilisateur avant que vous obteniez le verrou	Modificado por otro usuario antes de que obtuviera el bloqueo
@@ -6230,6 +6232,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} on {}	{} auf {}	{} sur {}	{} en {}
 {} on {}: {}	{} auf {}: {}	{} sur {} : {}	{} en {}: {}
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas
+{} other connections still have the wire number {}	{} andere Verbindungen haben noch die Leitungsnummer {}	{} autres liaisons ont encore le numéro de fil {}	{} conexiones más tienen todavía el número de hilo {}
 {} pages copied	{} Seiten kopiert	{} pages copiées	{} páginas copiadas
 {} pages copied to {}	{} Seiten nach {} kopiert	{} pages copiées dans {}	{} páginas copiadas a {}
 {} pages copied to {}, with 1 definition it lacked	{} Seiten nach {} kopiert, mit 1 dort fehlenden Definition	{} pages copiées dans {}, avec 1 définition qui lui manquait	{} páginas copiadas a {}, con 1 definición que le faltaba
