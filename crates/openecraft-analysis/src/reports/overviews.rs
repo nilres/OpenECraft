@@ -59,6 +59,7 @@ pub(super) fn assembly_overview(prj: &Project, idx: &Index, wiring: &[RoutedWire
             row(within.len(), &number, amount(one), one * total, String::new());
         }
     }
+    t.other_tag_columns = vec![8];
     t
 }
 
@@ -117,6 +118,7 @@ pub(super) fn plc_card_overview(prj: &Project, idx: &Index) -> Table {
             loc.map(|l| (l.page, l.sym_id)),
         );
     }
+    t.other_tag_columns = vec![0];
     t
 }
 
