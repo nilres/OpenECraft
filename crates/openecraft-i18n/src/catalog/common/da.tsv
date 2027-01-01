@@ -326,6 +326,7 @@ Harness data	Ledningsnetdata
 Harness tag, e.g. -WH1	Ledningsnettets betegnelse, f.eks. -WH1
 Harness {} has no wires	Ledningsnet {} har ingen ledninger
 Harnesses	Ledningsnet
+Harnesses in the bill of materials	Ledningsnet i styklisten
 Heating	Opvarmning
 Height	Højde
 Height above floor	Højde over gulv
@@ -855,7 +856,6 @@ Segment {} already exists	Segment {} findes allerede
 Select	Vælg
 Select a part in the tree or create a new one.	Vælg en artikel i træet, eller opret en ny.
 Selection list	Valgliste
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensorer, afbrydere, trykknapper
 Separator text	Skilletekst
 Server	Server
@@ -863,6 +863,7 @@ Service space	Serviceområde
 Settings	Indstillinger
 Shape	Form
 Sheets	Ark
+Shield	Skærm
 Short-circuit current	Kortslutningsstrøm
 Short-circuit voltage	Kortslutningsspænding
 Shortest path between the hits of a tool	Korteste vej mellem et værktøjs slag

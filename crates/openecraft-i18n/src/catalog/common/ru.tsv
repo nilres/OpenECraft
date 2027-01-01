@@ -326,6 +326,7 @@ Harness data	Данные жгута
 Harness tag, e.g. -WH1	Обозначение жгута, например -WH1
 Harness {} has no wires	У жгута {} нет проводов
 Harnesses	Жгуты
+Harnesses in the bill of materials	Жгуты в спецификации
 Heating	Обогрев
 Height	Высота
 Height above floor	Высота над полом
@@ -855,7 +856,6 @@ Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать
 Select a part in the tree or create a new one.	Выберите изделие в дереве или создайте новое.
 Selection list	Список выбора
-Sensor	Датчик
 Sensors, switches, pushbuttons	Датчики, выключатели, кнопки
 Separator text	Текст-разделитель
 Server	Сервер
@@ -863,6 +863,7 @@ Service space	Зона обслуживания
 Settings	Настройки
 Shape	Форма
 Sheets	Оформление листов
+Shield	Экран
 Short-circuit current	Ток короткого замыкания
 Short-circuit voltage	Напряжение короткого замыкания
 Shortest path between the hits of a tool	Кратчайший путь между ударами инструмента
