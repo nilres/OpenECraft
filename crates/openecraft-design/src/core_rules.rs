@@ -95,14 +95,30 @@ struct Core {
     cross_section: Option<f32>,
 }
 
-/// The pair index the definition points placed by hand on the connection name for its core ([`ConnDef::pair`]).
-pub fn pair_asked(prj: &Project, c: &Connection) -> String {
-    let points = |&(pi, id): &(usize, u64)| prj.pages.get(pi).into_iter().flat_map(move |pg| pg.conn_defs.iter().filter(move |d| d.line == id && !d.hidden));
-    let asked = c.wires.iter().flat_map(points).find(|d| !d.pair.is_empty());
-    asked.map(|d| d.pair.clone()).unwrap_or_default()
+/// The pair indexes the definition points placed by hand name for the cores of their connections ([`ConnDef::pair`]), by wire.
+pub struct PairsAsked<'a>(HashMap<(usize, u64), &'a str>);
+
+impl<'a> PairsAsked<'a> {
+    pub fn new(prj: &'a Project) -> PairsAsked<'a> {
+        let mut by_wire = HashMap::new();
+        for (pi, pg) in prj.pages.iter().enumerate() {
+            for d in pg.conn_defs.iter().filter(|d| !d.hidden && !d.pair.is_empty()) {
+                by_wire.entry((pi, d.line)).or_insert(d.pair.as_str());
+            }
+        }
+        PairsAsked(by_wire)
+    }
+
+    /// The pair named for the core of `c`, empty where there is none.
+    pub fn of(&self, c: &Connection) -> &'a str {
+        if self.0.is_empty() {
+            return "";
+        }
+        c.wires.iter().find_map(|w| self.0.get(w)).copied().unwrap_or_default()
+    }
 }
 
-fn asks(prj: &Project, c: &Connection) -> Asks {
+fn asks(prj: &Project, pairs: &PairsAsked, c: &Connection) -> Asks {
     let wires: Vec<&Wire> = c.wires.iter().filter_map(|&(pi, id)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id)).collect();
     let set = |of: fn(&Wire) -> &String| wires.iter().map(|w| of(w).as_str()).find(|t| !t.is_empty());
     let potential = [&c.potential, &c.net].into_iter().find_map(|n| prj.potential(n));
@@ -117,7 +133,7 @@ fn asks(prj: &Project, c: &Connection) -> Asks {
     };
     Asks {
         kind,
-        pair: pair_asked(prj, c),
+        pair: pairs.of(c).to_string(),
         // The colour of a potential is that of its single wires, not of a cable core.
         color: set(|w| &w.color).map(normalize_color).unwrap_or_default(),
         cross_section: set(|w| &w.cross_section).or(potential.map(|p| p.cross_section.as_str())).and_then(cross_section_mm2),
@@ -178,7 +194,8 @@ pub fn plan(prj: &Project, conns: &[Connection], tag: &str, keep: bool) -> Vec<P
     let fixed: Vec<bool> = on.iter().map(|c| !c.core.is_empty() && !rows.contains_key(&c.key)).collect();
     let mut closed: HashSet<usize> = cable.core_rows.iter().filter(|r| r.spare || r.connection.is_some_and(|k| !seen.contains(&k))).filter_map(|r| at(&r.name)).collect();
     closed.extend((0..on.len()).filter(|&i| fixed[i]).filter_map(|i| was[i]));
-    let asks: Vec<Asks> = on.iter().map(|c| asks(prj, c)).collect();
+    let pairs = PairsAsked::new(prj);
+    let asks: Vec<Asks> = on.iter().map(|c| asks(prj, &pairs, c)).collect();
     let fits = |i: usize, k: usize| misfit(&asks[i], &cores[k]).is_none();
     let mut stays: Vec<bool> = fixed.clone();
     let taken = loop {
