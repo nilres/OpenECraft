@@ -283,6 +283,29 @@ los muestran.
   superior sobre la inferior.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Disponer, juntar y encajar
+
+Las propiedades de varios elementos seleccionados los alinean, los distribuyen por igual y los
+**juntan** uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación.
+El primer elemento de una fila se queda y los demás se acercan a él. Cada fila se junta por
+separado, igual que los elementos de cada carril y de cada hoja de puerta. Los aparatos van con su
+carril. Lo que no está seleccionado, por ejemplo una canaleta, se queda y no se pasa por encima. Si
+un elemento fuera a salir de su carril o de la placa o a chocar con algo, no se mueve nada y la barra
+de estado lo indica.
+
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos
+hasta la canaleta más cercana, o si no hasta el borde de la placa, de la cara o de la hoja de la
+puerta, con una separación. Un extremo que se alarga se detiene también ante un aparato u otro carril
+en su camino. Las canaletas se encajan antes que los carriles. Lo que está montado en un carril se
+queda donde está. *Longitud* da a todos una sola longitud; su extremo izquierdo o superior se queda.
+Un carril queda como está donde no hay sitio, donde una canaleta cruza su centro o donde un aparato
+montado en él quedaría más allá de su extremo; la barra de estado los cuenta. Las restricciones no
+retienen nada: la comprobación avisa de las que ya no se cumplen.
+
+El comando es `arrange_panel_items` con las acciones `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (un solo extremo) y `length`.
+Para `fit` y `length` su respuesta nombra en `refused` los elementos que quedan como están.
+
 ## Cotas y unidades
 
 *Espacio de montaje › Cota* dibuja cotas en la cara mostrada en la vista frontal, en la
@@ -436,7 +459,10 @@ pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes
-con su número.
+con su número. El informe *Leyenda de recortes* (`cutout_legend`) lista solo los recortes, cada
+uno con su letra en esa página, su forma, su centro desde la esquina inferior izquierda de la
+cara, su ancho y su alto antes del giro, su radio de esquina, su giro y el elemento para el que
+es.
 
 Una puerta doble (ver [Puerta del armario](#puerta-del-armario)) se taladra hoja por
 hoja: el informe, la página y los *Datos CN* toman cada hoja como una chapa propia,
@@ -499,7 +525,53 @@ manual. La estrategia puede tomar en su lugar la herramienta menor o mayor sigui
 rosca ni para los recortes. Las excepciones de una máquina dicen qué broca o punzón redondo hace
 los taladros y recortes redondos de un diámetro
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), también un taladro previo. El plan
-nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`).
+nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`
+y de cada programa del paquete de fabricación).
+
+Una máquina cuyo control quiere otra cosa recibe un formato de programa propio
+(`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo. La
+plantilla es un texto: ajustes y después una sección de líneas para cada paso. Las líneas con `#` antes de
+la primera sección son comentarios; en una sección, cada línea se escribe en el programa.
+
+| Ajustes | |
+| --- | --- |
+| `extension` | extensión de los archivos |
+| `decimals` | de 2 a 6, 3 por defecto |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` o `no`: `10.000`, `10.`, `+10` para las coordenadas |
+| `line_end` | `lf` o `crlf` |
+| `line_numbers`, `line_prefix` | paso de los números de línea (0: ninguno) y el texto que los precede |
+
+| Secciones | Marcadores |
+| --- | --- |
+| todas | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm por debajo de la chapa) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | los de `[tool]`, y `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | los de `[drill]`, y `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | los de `[drill]`, y el centro: `{i}`, `{j}` desde el inicio del arco o `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: el trabajo que se hace a mano |
+
+`[mill_lift]` lleva la herramienta por encima de un puente de sujeción; sin ella, el corte termina y
+vuelve a empezar detrás del puente. Un marcador en mayúsculas escribe su valor en mayúsculas, y `{{` es una
+llave. Aquello para lo que una plantilla no tiene sección se deja al trabajo manual, y el plan lo nombra.
+Una plantilla con un ajuste, una sección o un marcador desconocidos, un movimiento sin su posición o un
+arco sin su centro se rechaza. Nada comprueba si la máquina entiende las líneas: pruebe primero una
+plantilla nueva sin pieza.
+
+La exportación `cnc_machine` escribe una máquina con sus herramientas, excepciones y formato de programa
+en un archivo, e `import_cnc_machine` la toma en otro proyecto. Si el proyecto tiene otra máquina del
+mismo id, solo se sustituye con `replace=true`; `id=…` conserva ambas. Un archivo con datos erróneos o
+incompletos se rechaza. Los ajustes que esta versión no conoce se omiten y se nombran en `unknown`.
+
+`program_name` dice cómo se llaman los programas de una máquina, para un control que solo admite nombres
+cortos o números: `set_cnc_machine program_name="{enclosure_number}{number:3}"` da `1001.nc`. Los
+marcadores son `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (el lugar del
+armario en el proyecto) y `{number}` (el lugar de la chapa en su armario, las barras de cobre al final);
+`{number:3}` tiene tres cifras. Además, un nombre admite letras de la A a la Z, cifras, `-` y `_`, y
+tiene que distinguir los armarios y las chapas. Si dos programas del proyecto tuvieran aun así el mismo
+nombre, o si Windows lo reserva, se añade una suma de comprobación y el plan lo dice. Un número cambia
+cuando antes de él se añade o se quita un armario o una chapa. Un programa Heidenhain lleva el mismo
+nombre dentro, y una plantilla lo tiene como `{program}`.
 
 ## Cableado virtual y grados de llenado de las canaletas
 
@@ -574,10 +646,26 @@ artículo; los carriles, canaletas y barras colectoras su longitud de corte (por
 para un artículo que se vende por metros, si no en piezas de la longitud del artículo).
 Los artículos sin peso y los elementos sin artículo cuentan como 0 kg y se enumeran bajo
 el valor, igual que una envolvente sin artículo. El peso se vuelve a calcular cuando cambia un artículo de un dispositivo de la
-envolvente. El comando `enclosure_weight` da el mismo valor. La tornillería, los
-separadores de los carriles, los soportes de las barras colectoras y los hilos y cables
-de su interior no se cuentan, y un
-dispositivo colocado en varias envolventes cuenta entero en cada una.
+envolvente. Un dispositivo colocado en varias envolventes cuenta entero en cada una.
+
+Las *pletinas de cobre* fabricadas para la envolvente cuentan como cobre (8,93 g/cm³) con su
+longitud desarrollada, su sección y su número, sin los agujeros. Un *cable* cuenta con su
+longitud trazada en la envolvente, incluida la reserva en sus extremos; uno que pasa por
+varias envolventes de una alineación, o que va a una sala, cuenta en cada una con su longitud allí. Pesa
+lo que indica su propiedad *Peso del cable* (kg/km); si no, lo que pesa su artículo cuando se
+vende por metros. Los conductores están en el peso del cable y no se cuentan otra vez.
+
+No se estima nada. Mientras falte en el valor algo de la envolvente, lleva la indicación
+*incompleto*, y las líneas de debajo dicen qué: artículos sin peso, elementos sin
+artículo, cables sin peso o sin recorrido con su designación, y el número y la longitud
+trazada de los hilos sueltos, cuyo peso el proyecto aún no conoce. Lo mismo ocurre
+mientras los cables aún se están trazando. Nunca se cuentan, ni se nombran allí,
+la tornillería, los separadores de los carriles, los soportes de las barras colectoras, las mangueras y los tubos: añádalos
+antes de usar el valor para la elevación o para la carga de un suelo.
+
+El comando `enclosure_weight` da el mismo valor con sus partes; `complete` es false
+cuando falta algo. Para una sala da lo que está montado y tendido en ella y nombra
+los armarios que están allí, que tienen un peso propio.
 
 ## Alineaciones
 

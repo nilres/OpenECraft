@@ -1533,6 +1533,12 @@ footprint. `infer_rotation: true` clears the explicit angle; supplying both is a
 error. Item queries return `rotation` and `effective_rotation`.
 `arrange_panel_items(action: "rotate")` turns selected items 90 degrees around their
 centres and swaps width and height, matching the editor Rotate action.
+The actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom` push items
+together `gap` mm apart, `fit` (or one end:
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) fits rails, ducts and busbars in up to
+the nearest duct or the edge, and `length` gives them the `length`. For `fit` and `length`
+the answer has `refused`, the ids of the items left as they are. Packing without room is an
+error and changes nothing. The additions are backwards compatible.
 
 Optional boolean parameters in the editor offer Use plugin default, Enabled and
 Disabled. The first omits the argument so external plugins retain their documented

@@ -1637,6 +1637,13 @@ l'empreinte. `infer_rotation: true` efface l'angle explicite ; fournir les deux 
 erreur. Les interrogations d'éléments renvoient `rotation` et `effective_rotation`.
 `arrange_panel_items(action: "rotate")` fait tourner les éléments sélectionnés de 90 degrés
 autour de leur centre et échange largeur et hauteur, comme l'action Pivoter de l'éditeur.
+Les actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom` serrent
+les éléments à `gap` mm les uns des autres, `fit` (ou une extrémité :
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) ajuste rails, goulottes et jeux de barres
+jusqu'à la goulotte la plus proche ou au bord, et `length` leur donne la longueur `length`.
+Pour `fit` et `length`, la réponse contient `refused`, les identifiants des éléments laissés
+tels quels. Serrer sans place est une erreur et ne change rien. Les ajouts sont
+rétrocompatibles.
 
 Les paramètres booléens facultatifs proposent dans l'éditeur Utiliser la valeur par défaut
 du plugin, Activé et Désactivé. Le premier omet l'argument, de sorte que les plugins

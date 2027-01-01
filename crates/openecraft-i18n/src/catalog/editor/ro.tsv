@@ -1042,7 +1042,7 @@ Emergency unit	Modul de siguranță
 Enclosure system	Sistem de carcase
 Enclosure {} added	Carcasa {} a fost adăugată
 Enclosure {} added in room {}	Carcasa {} a fost adăugată în încăperea {}
-Enclosure {} kg, mounted parts {} kg	Carcasă {} kg, piese montate {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Carcasă {} kg, piese montate {} kg, bare de cupru {} kg, cabluri {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Carcase (+CAB1), dispozitive (-M1) și locuri ale mașinilor (+M1) la noduri
 Enclosures and rooms	Carcase și încăperi
 Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat și dispozitive plasate
@@ -1157,6 +1157,7 @@ First row	Primul rând
 First rung	Prima treaptă
 First value	Prima valoare
 Fit all plastic covers	Montează toate capacele din plastic
+Fit in	Încadrare între
 Fit into the drawing area	Încadrare în zona de desen
 Fit level	Ajustare nivel
 Fit page	Încadrare pagină
@@ -1553,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omite modulele câmpurilor PV în vizualizarea 3D: se văd șinele, cârligele de acoperiș, suporturile, împământarea și cablarea
 Leave repeated values of the first column blank	Lăsare necompletate a valorilor repetate din prima coloană
 Left / top edge	Marginea stângă / de sus
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lăsate neschimbate ({}): nu este loc, un canal de cablu le traversează sau ceva montat pe ele ar fi dincolo de capăt
 Left button	Butonul stâng
 Left edges	Marginile din stânga
 Left leaf	Canatul stâng
@@ -1566,6 +1568,7 @@ Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
 Length {}	Lungime {}
 Length {} mm	Lungime {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Lungește sau scurtează șinele, canalele și barele colectoare selectate până la cel mai apropiat canal de cablu sau până la margine, la ambele capete
 Let AI agents use the open project	Permite agenților IA să folosească proiectul deschis
 Let go	Eliberare
 Lets 10 ms of the simulation pass while it is paused	Lasă să treacă 10 ms din simulare cât timp este în pauză
@@ -1796,6 +1799,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatoare
 Nested in {}	Imbricat în {}
 Neutral exchange file…	Fișier de schimb neutru…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nu se socotesc niciodată: materialul de fixare, distanțierele șinelor, suporturile pentru bare colectoare, furtunurile și tuburile
 New barrier	Barieră nouă
 New block	Bloc nou
 New building	Clădire nouă
@@ -1960,6 +1964,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nemodificat: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nemodificat: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Încă neconectat: niciun aparat, niciun cablu. Alegeți dispozitivul de protecție al circuitului său.
+Not counted, cables without a weight or a route: {}	Nesocotite, cabluri fără greutate sau fără traseu: {}
+Not counted, single wires: {} ({} m routed)	Nesocotite, fire individuale: {} ({} m trasați)
 Not declared	Nedeclarată
 Not every setting of the settings files of this computer could be read	Nu toate setările din fișierele de setări ale acestui computer au putut fi citite
 Not found: {}	Negăsit: {}
@@ -1982,6 +1988,7 @@ Not working	Nu funcționează
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Nu se poate scrie nimic în dosarul proiectului: modificările sunt doar în memoria acestui program. Lăsați-l deschis și eliberați spațiu pe unitate, permiteți scrierea în dosar sau restabiliți conexiunea cu el: programul încearcă din nou singur. Sau salvați proiectul în alt loc cu Salvare ca; dacă un desen nu poate fi citit pentru aceasta, lăsați programul deschis până când dosarul este din nou disponibil.
 Nothing exchanged yet.	Încă nu s-a schimbat nimic.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Încă nu s-a schimbat nimic. Acționați un dispozitiv sau faceți Alt+clic pe un conductor sau pe un simbol din pagină pentru a-i urmări tensiunea sau curentul.
+Nothing has the code {}	Nimic nu are codul {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nimic din proiect nu face referire la aceste elemente, dar sunt folosite manual sau înlocuiesc un element încorporat.
 Nothing is measured here	Aici nu se măsoară nimic
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nimic nu este bifat sau preluat automat până când istoricul proiectului poate fi citit din nou în întregime: {}
@@ -2023,6 +2030,7 @@ One category a line, shown first in this order	O categorie pe linie, afișate pr
 One counter for different identifying letters (-K1, -KT2, -KA3)	Un singur contor pentru litere de identificare diferite (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Un format pe linie: obiectele egale în toate împart un rând
 One leaf	Un canat
+One length for the rails, ducts and busbars selected	O singură lungime pentru șinele, canalele și barele colectoare selectate
 One level down	Un nivel mai jos
 One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
@@ -2161,6 +2169,7 @@ PV array {} lies outside the protection of the air-termination system	Câmpul PV
 PV array {} of building {}: {} modules	Câmpul PV {} al clădirii {}: {} module
 PV array {} of building {}: {} modules, {} kWp	Câmpul PV {} al clădirii {}: {} module, {} kWp
 PV arrays	Câmpuri fotovoltaice
+Pack	Alipire
 Page back to main window	Pagina înapoi în fereastra principală
 Page beside the 3D view	Pagina lângă vederea 3D
 Page conditions	Condiții de pagină
@@ -2727,6 +2736,7 @@ Saving to the project server…	Se salvează pe serverul de proiecte…
 Scale 1 :	Scară 1 :
 Scale and round to 0.1 mm	Scalează și rotunjește la 0,1 mm
 Scale to keep the printed height	Scalează pentru a păstra înălțimea tipărită
+Scan or type a code	Scanați sau introduceți un cod
 Schematic crosshair	Reticulul schemei electrice
 Scheme	Schemă
 Scheme name	Nume schemă
@@ -2797,6 +2807,8 @@ Selection ({})	Selecție ({})
 Selection: {}	Selecție: {}
 Selective up to (kA)	Selectiv până la (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectivitatea și protecția de rezervă a perechilor de dispozitive, așa cum au fost testate de producător, după numărul de articol. Acestea înlocuiesc estimarea din caracteristicile timp-curent.
+Selects the item with this device tag or part number	Selectează elementul cu această etichetă de aparat sau acest număr de articol
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Selectează conductorul cu acest număr, punct de conexiune sau aparat ori cu acest ID din listele pentru mașini de conductoare
 Semicircle	Semicerc
 Semicolon	Punct și virgulă
 Send	Trimite
@@ -3145,6 +3157,7 @@ The browser keeps no settings file: the environment keeps the program default.	B
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
 The cable whose shield this symbol connects	Cablul al cărui ecran este conectat de acest simbol
+The cables are still being routed: their weight may change	Cablurile sunt încă în curs de trasare: greutatea lor se poate schimba
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check failed: {}	Verificarea a eșuat: {}
@@ -3997,6 +4010,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Elemente șterse: {}
 {} items selected	{} elemente selectate
 {} items, {} %	{} elemente, {} %
+{} kg, incomplete	{} kg, incomplet
 {} library items removed	{} elemente de bibliotecă eliminate
 {} library items sent	{} elemente de bibliotecă trimise
 {} links created, {} function texts copied	{} legături create, {} texte de funcție copiate
@@ -4142,6 +4156,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} est, {} nord, {}° față de nord
 {}: {} holes, {} cutouts	{}: {} găuri, {} decupaje
 {}: {} is on	{}: {} este activ
+{}: {} of {}, Enter for the next one	{}: {} din {}, Enter pentru următorul
 {}: {} slots, ports {}	{}: {} sloturi, porturi {}
 {}: {} terminals renumbered	{}: {} borne renumerotate
 {}: {} wires, {} m wire in total	{}: {} conductoare, în total {} m de conductor

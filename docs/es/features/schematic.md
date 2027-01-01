@@ -353,6 +353,10 @@ los hilos y el punto de conexión. *Según la flecha* quita el tipo. Comando:
 Bajo el tipo, las propiedades muestran a qué remiten los puntos de interrupción y lo cambian,
 para todo el proyecto (comando: `set_cross_references --interruptions`). El tipo decide las
 referencias cruzadas solo en una cadena; con otra opción, las propiedades lo indican.
+*Origen en estrella* convierte un nombre en una estrella, sea cual sea el ajuste del proyecto:
+todos los demás puntos del nombre remiten al origen y el origen a ellos, de modo que un proyecto
+puede tener estrellas junto a sus cadenas. De varios orígenes, cada uno remite a los puntos que
+no lo son. Comando: `set_star_source`.
 Con varios puntos seleccionados, las propiedades dan un nombre a todos o a cada uno el
 suyo (Intro: el siguiente). Comando: `rename_interruption_points`.
 

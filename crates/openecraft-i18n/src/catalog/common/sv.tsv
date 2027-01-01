@@ -266,6 +266,7 @@ Face	Yta
 Failed	Misslyckad
 Fastening	Fastsättning
 Favorites	Favoriter
+Ferrule	Ändhylsa
 Field	Fält
 Field cables	Fältkablar
 Field wiring	Fältkablage
@@ -437,7 +438,9 @@ Main	Huvud
 Main earthing busbar (device) it is connected to; empty: none	Huvudjordningsskena (apparat) som det är anslutet till; tom: ingen
 Main earthing terminal	Huvudjordningsskena
 Main equipotential bonding (Ω)	Huvudpotentialutjämning (Ω)
+Main function	Huvudfunktion
 Maintenance factor	Underhållsfaktor
+Manual	Handbok
 Manufacturer	Tillverkare
 Manufacturers	Tillverkare
 Manufacturing	Tillverkning
@@ -878,6 +881,7 @@ Stairs	Trappor
 Stand-offs	Distanser
 Standard	Standard
 Standards	Standarder
+Star source	Stjärnkälla
 Start	Start
 Started	Påbörjad
 State	Tillstånd
@@ -963,6 +967,7 @@ The sign-in was cancelled	Inloggningen avbröts
 The symbol is placed in the project	Symbolen är placerad i projektet
 The template has no parameter {}	Mallen har ingen parameter {}
 There is a connection symbol at this point already	Det finns redan en förbindelsesymbol i den här punkten
+There is no room for the items side by side	Det finns ingen plats för objekten sida vid sida
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Den här sidan sätter inga kakor, använder ingen spårning och läser inte in något från andra servrar.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gängor eller ytterdiametrar för portarna på en fluidartikel, t.ex. G1/4 eller 8 mm: en för alla anslutningspunkter, eller en för var och en i deras ordning, åtskilda med semikolon
