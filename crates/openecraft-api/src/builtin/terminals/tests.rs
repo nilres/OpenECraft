@@ -652,7 +652,6 @@ fn a_strip_is_sorted_by_the_criterion_given() {
         add_terminal(&mut s, label);
     }
     let by = |s: &mut Session, by: &str| labels(&run(s, "sort_strip", json!({ "strip": "-X1", "by": by })).unwrap());
-    assert_eq!(by(&mut s, "alphanumeric"), ["1", "10", "2", "2+", "3", "PE"]);
     assert_eq!(by(&mut s, "numeric"), ["1", "2", "2+", "3", "10", "PE"]);
     // The terminals of a jumper side by side.
     for key in ["1", "3"] {

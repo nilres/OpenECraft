@@ -1848,8 +1848,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection(연결의 모든 전선에 번호 하나) 또는 wire(두 연결 지점 사이의 각 전선에 고유 번호)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi 또는 other
 copper or aluminium	copper 또는 aluminium
-designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation(기본값), numeric(첫 번째 숫자순), alphanumeric(문자 단위: 10이 2보다 앞), page(페이지별, 왼쪽에서 오른쪽) 또는 cable(케이블과 그 심선순)
-designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation(직접 정한 순서를 버림), numeric(첫 번째 숫자순), alphanumeric(문자 단위: 10이 2보다 앞), page(페이지별, 왼쪽에서 오른쪽), cable(외부 케이블과 그 심선순) 또는 jumper(점퍼의 단자를 나란히 배치)
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation(기본값), page(페이지별, 왼쪽에서 오른쪽), cable(케이블과 그 심선순) 또는 numeric(첫 번째 숫자순)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation(직접 정한 순서를 버림), page(페이지별, 왼쪽에서 오른쪽), cable(외부 케이블과 그 심선순), jumper(점퍼의 단자를 나란히 배치) 또는 numeric(첫 번째 숫자순)
 device (default), position, cross_section or number	device(기본값), position, cross_section 또는 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 또는 inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off 또는 변경을 되돌리려면 default

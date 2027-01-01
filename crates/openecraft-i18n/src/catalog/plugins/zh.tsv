@@ -1848,8 +1848,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection（一个连接的所有导线使用一个编号）或 wire（两个连接点之间的每根导线都有自己的编号）
 controller, io_device, drive, hmi or other	controller、io_device、drive、hmi 或 other
 copper or aluminium	copper 或 aluminium
-designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation（默认）、numeric（按第一个数字）、alphanumeric（逐个字符：10 在 2 之前）、page（逐页，从左到右）或 cable（按电缆及其芯线）
-designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation（丢弃手动排定的顺序）、numeric（按第一个数字）、alphanumeric（逐个字符：10 在 2 之前）、page（逐页，从左到右）、cable（按外部电缆及其芯线）或 jumper（同一跳线的端子并排放置）
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation（默认）、page（逐页，从左到右）、cable（按电缆及其芯线）或 numeric（按第一个数字）
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation（丢弃手动排定的顺序）、page（逐页，从左到右）、cable（按外部电缆及其芯线）、jumper（同一跳线的端子并排放置）或 numeric（按第一个数字）
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off，或 default 以撤销更改

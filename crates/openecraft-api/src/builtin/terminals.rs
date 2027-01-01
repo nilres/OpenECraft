@@ -221,7 +221,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "sort_strip",
         help: tr_const!("Sorts the terminals of a strip once by a criterion; the levels of a block stay together"),
-        params: &[STRIP, param_values("by", tr_const!("designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)"), &SortBy::KEYS)],
+        params: &[STRIP, param_values("by", tr_const!("designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)"), &SortBy::KEYS)],
         run: sort_strip,
     },
     CtxSpec {
