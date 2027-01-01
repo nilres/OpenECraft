@@ -124,17 +124,15 @@ pub(super) fn add(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(other) => return Err(tr_fmt!("Unknown chain: {} (continued or baseline)", other)),
     };
     let spacing = num_in(a, "spacing", 0.0, NO_MAX)?.unwrap_or(graphics::BASELINE_SPACING);
-    let made;
-    if kind.is_linear() && pts.len() > 2 {
+    let mut made = if kind.is_linear() && pts.len() > 2 {
         if kind == DimKind::Aligned && !in_line(&pts) {
             return Err(tr("The points of an aligned chain must lie on one line; measure it horizontally or vertically").into());
         }
-        made = graphics::dim_chain(&first, &pts, baseline.then_some(spacing));
+        graphics::dim_chain(&first, &pts, baseline.then_some(spacing))
     } else {
         set_points(&mut first, &pts)?;
-        made = vec![first];
-    }
-    let mut made: Vec<Dimension> = made;
+        vec![first]
+    };
     made.iter().try_for_each(measures)?;
     for d in &mut made {
         d.id = prj.new_id();
