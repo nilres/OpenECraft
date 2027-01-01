@@ -339,6 +339,7 @@ Floor plan	Pohjapiirros
 Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
+Fluid power	Fluiditekniikka
 Format	Muoto
 Forms and frames	Lomakkeet ja kehykset
 Frame	Kehys
@@ -699,6 +700,7 @@ On	Päällä
 On the head station	Pääasemalla
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
+Only {} connected	Vain {} kytketty
 Open	Avoin
 Open link	Avaa linkki
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
@@ -838,6 +840,7 @@ Project management	Projektinhallinta
 Project manager	Projektipäällikkö
 Project name	Projektin nimi
 Project properties	Projektin ominaisuudet
+Project the macro was made in	Projekti, jossa makro tehtiin
 Properties	Ominaisuudet
 Property	Ominaisuus
 Propose to delete it	Ehdota poistettavaksi
@@ -964,6 +967,7 @@ Search	Hae
 Search parts	Hae osia
 Searching…	Haetaan…
 Section	Osio
+Section of the option	Vaihtoehdon osio
 Segment	Osuus
 Segment {} already exists	Segmentti {} on jo olemassa
 Select	Valitse
@@ -1015,6 +1019,7 @@ Solenoid not linked	Magneettikelaa ei linkitetty
 Sort by	Lajitteluperuste
 Source	Lähde
 Source discrepancies	Lähdepoikkeamat
+Source of the macro, e.g. a drawing number	Makron lähde, esim. piirustusnumero
 Sources	Lähteet
 Spare	Vara
 Stairs	Portaat
@@ -1216,6 +1221,7 @@ Variant	Muunnelma
 Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)
 Verified	Todennettu
 Version	Versio
+Version of the macro, e.g. 1.2	Makron versio, esim. 1.2
 View	Näytä
 Viewer	Katselija
 Visual inspection	Silmämääräinen tarkastus
