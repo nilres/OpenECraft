@@ -339,3 +339,17 @@ fn cores_entered_as_a_notation_keep_the_wires() {
     set_cores(&mut prj, 0, "3G").unwrap();
     assert_eq!((prj.cables[0].cores.as_str(), prj.cables[0].cross_section.as_str()), ("1 2 GNYE", "2.5 mm²"));
 }
+
+/// `2x2x0.5` says which cores are twisted with each other (roadmap F06.6).
+#[test]
+fn the_notation_of_the_cores_gives_their_pairs() {
+    let mut c = Cable::default();
+    let mut pairs = |text: &str| {
+        enter_cores(&mut c, text).unwrap();
+        c.core_pairs.clone()
+    };
+    assert_eq!(pairs("2x2x0.5"), "1 1 2 2");
+    assert_eq!(pairs("WH BN GN YE"), "1 1 2 2", "renamed cores stay twisted");
+    assert_eq!(pairs("WH BN GN"), "", "other cores");
+    assert_eq!([pairs("2 x 4 x 0,75"), pairs("3x1x1.5"), pairs("2x2x14 AWG"), pairs("4G1.5"), pairs("4x1.5")], ["1 1 1 1 2 2 2 2", "", "1 1 2 2", "", ""]);
+}

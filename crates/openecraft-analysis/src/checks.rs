@@ -1343,6 +1343,13 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
             }
             carried.entry(key).or_default().push(r.id);
         }
+        let mut pairs: BTreeMap<&str, Vec<&String>> = BTreeMap::new();
+        for core in &names {
+            pairs.entry(c.pair_of(core)).or_default().push(core);
+        }
+        for (pair, cores) in pairs.iter().filter(|(pair, cores)| !pair.is_empty() && cores.len() == 1) {
+            v.push(openecraft_core::issue!(Severity::Warning, None, "{}: pair {} has only the core {}", c.tag, pair, cores[0]).about([c.id]).discriminated(pair.to_string()));
+        }
         for s in c.shields.iter().filter(|s| s.extent == line::ShieldExtent::Group) {
             if s.cores.iter().any(|id| !c.core_rows.iter().any(|r| r.id == *id && names.contains(&r.name))) {
                 v.push(openecraft_core::issue!(Severity::Warning, None, "{}: shield {} covers a core the cable does not have", c.tag, s.id).about([c.id, s.id]).discriminated(s.id.to_string()));

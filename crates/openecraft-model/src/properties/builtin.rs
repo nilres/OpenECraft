@@ -505,6 +505,7 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.type", tr_const!("Cable type"), Cable, General, Text, "").field(),
     r("cable.description", tr_const!("Description"), Cable, General, Text, "").field(),
     r("cable.cores", tr_const!("Cores"), Cable, General, Text, "").field(),
+    r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     r("cable.core_count", tr_const!("Number of cores"), Cable, General, Integer, "").ro(),
     r("cable.cross_section", tr_const!("Cross-section"), Cable, General, Text, "").field(),
     r("cable.length", tr_const!("Length"), Cable, General, Real, "m").field(),

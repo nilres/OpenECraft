@@ -720,6 +720,7 @@ impl DerivedRows {
                     text_value(&crate::reports::pin_place(prj, c.b)),
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
+                    text_value(prj.cable(&c.cable).map_or("", |cable| cable.pair_of(&c.core))),
                 ]);
                 (values, crate::reports::connection_target(prj, c))
             })

@@ -1057,7 +1057,10 @@ und Daten oder einen Gruppenschirm an einer Ader, die das Kabel nicht hat. Leite
 `cable` und `core`, bis stattdessen die Adern gelesen werden.
 `set_core_values` gibt einer Ader eigene `color` und `cross_section`, die die Verbindung liest, die
 sie führt, wo deren Leiter keine setzen (leer: die Farbe, die ihre Bezeichnung nennt, und der
-Querschnitt des Kabels). `unused_cores` listet die Adern eines Kabels, die keine Verbindung führen.
+Querschnitt des Kabels). `set_core_pairs` legt fest, welche Adern miteinander verseilt sind: `pairs` gibt den Paarindex jeder
+Ader in ihrer Reihenfolge (`1 1 2 2`, `-` für keinen), `size` gruppiert sie (2 für Paare, 4 für Sternvierer; Schutzleiter und
+übrige Adern sind in keinem). `list_cable_cores` und `list_connections` geben ihn als `pair` aus, und `cable_cores` meldet ein
+Paar aus einer Ader. `unused_cores` listet die Adern eines Kabels, die keine Verbindung führen.
 `select_line` wählt den Artikel eines Kabels aus einer Vorauswahlliste (`parts`, in ihrer
 Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels, der nächstliegende
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
