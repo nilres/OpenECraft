@@ -781,7 +781,6 @@ Flow switch NO (NFPA)	Stromingsschakelaar maakcontact (NFPA)
 Fluid	Fluïdum
 Fluid component	Vloeistoftechnisch component
 Fluid port connected to an electrical connection point: {}	Fluïdumpoort verbonden met een elektrisch aansluitpunt: {}
-Fluid power	Fluïdtechniek
 Fluid power (ISO 1219)	Vloeistoftechniek (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluïdtechniek en elektrotechniek in één project: pneumatisch schema met verzorgingseenheid, ventieleiland, 5/2-ventielen, smoorterugslagventielen en cilinders; magneetspoelen en eindschakelaars zijn gekoppeld aan de ventielen en cilinders.
 Fluid power and process	Fluïdtechniek en procestechniek
@@ -1172,6 +1171,8 @@ Machine frame	Machineframe
 Machine number	Machinenummer
 Macro {} comes from standard {}, further down the list than {}	Macro {} komt uit norm {}, verder omlaag in de lijst dan {}
 Macro {} has no variant {}	Macro {} heeft geen variant {}
+Macro {} has version {} and version {} (page {})	Macro {} heeft versie {} en versie {} (pagina {})
+Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
 Macros {} and {} have the same item number {}	Macro's {} en {} hebben hetzelfde itemnummer {}
@@ -1370,6 +1371,7 @@ No enclosure in the panel layout yet.	Er is nog geen behuizing in de paneelindel
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
 No furniture and no task area {}	Geen meubilair en geen taakgebied {}
 No identifying letter for the device tag.	Geen kenletter voor de apparaataanduiding.
+No item with id {} on page {}	Geen element met id {} op pagina {}
 No known column in the header row	Geen bekende kolom in de koprij
 No level {}	Geen niveau {}
 No light	Geen licht
@@ -1444,6 +1446,7 @@ Nothing required	Niets vereist
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Er is niets verzonden: een ander programma heeft {} intussen in de hoofdbibliotheek gewijzigd. Probeer het opnieuw
 Nothing was sent: {} cannot be written ({})	Er is niets verzonden: kan {} niet schrijven ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Er is niets verzonden: {} verzendt op dit moment bibliotheekitems naar deze hoofdbibliotheek ({}). Probeer het zo weer
+Nothing would be left in the macro box of {}: remove the box instead	Er zou niets overblijven in het macrokader van {}: verwijder in plaats daarvan het kader
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten
 Number of auxiliary functions	Aantal hulpfuncties
@@ -1498,6 +1501,7 @@ Operator desk	Bedieningspaneel
 Operator panel	Bedieningspaneel
 Option content {} is kept without a page: its page {} no longer exists	Optie-inhoud {} blijft zonder pagina bewaard: de pagina {} bestaat niet meer
 Option content {} is kept without a page: the project holds another state of it	Optie-inhoud {} blijft zonder pagina bewaard: het project bevat een andere toestand ervan
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Optiegroep {}: {} zijn tegelijk actief, maar slechts één optie van een groep mag dat zijn. Schakel er een opnieuw in om de andere uit te schakelen
 Option {} is inactive: its content is hidden	Optie {} is inactief: de inhoud ervan is verborgen
 Option {}: {}	Optie {}: {}
 Option {}: {} assigned objects no longer exist	Optie {}: {} toegewezen objecten bestaan niet meer
@@ -2246,6 +2250,7 @@ Surge protective device	Overspanningsbeveiliging
 Surge suppressor	Overspanningsbegrenzer
 Surroundings (lx)	Omgeving (lx)
 Swing frame {}	Zwenkframe {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Schakel eerst de optie {} uit: alleen de inhoud van een uitgeschakelde optie wordt samen ermee verwijderd
 Switch, 1-pole (installation)	Schakelaar, enkelpolig (installatie)
 Switch-disconnector (single-line)	Lastscheider (eenlijnig)
 Switch-disconnector 1-pole	Lastscheider 1-polig
@@ -2350,6 +2355,7 @@ The comment does not end	Het commentaar wordt niet afgesloten
 The comparison scheme {} has more than one rule for the kind {}	Het vergelijkingsschema {} heeft meer dan één regel voor de soort {}
 The comparison scheme {} has no usable matching key for the kind {}	Het vergelijkingsschema {} heeft geen bruikbare koppelsleutel voor de soort {}
 The computer ID does not belong to project {}	De computer-ID hoort niet bij project {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Aan de voorwaarden van de opties {} en {} is allebei voldaan, maar slechts één optie van de groep {} kan actief zijn
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
@@ -2466,6 +2472,7 @@ The program name is longer than {} characters	De programmanaam is langer dan {} 
 The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project cannot send its library items to its own folder	Het project kan zijn bibliotheekitems niet naar zijn eigen map verzenden
+The project does not have the macro {}: its macro library is needed to change the values	Het project heeft de macro {} niet: de macrobibliotheek is nodig om de waarden te wijzigen
 The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}

@@ -779,7 +779,6 @@ Flow switch NO (NFPA)	Реле протока, замыкающий контак
 Fluid	Гидропневматика
 Fluid component	Компонент гидропневматики
 Fluid port connected to an electrical connection point: {}	Порт гидропневматики соединён с электрической точкой подключения: {}
-Fluid power	Гидропневматика
 Fluid power (ISO 1219)	Гидропневматика (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Гидропневматика и электрика в одном проекте: пневмосхема с блоком подготовки воздуха, пневмоостровом, распределителями 5/2, дросселями с обратным клапаном и цилиндрами; катушки и концевые выключатели связаны с распределителями и цилиндрами.
 Fluid power and process	Гидропневматика и технологические процессы
@@ -1169,6 +1168,8 @@ Machine frame	Станина машины
 Machine number	Номер машины
 Macro {} comes from standard {}, further down the list than {}	Макрос {} взят из стандарта {}, ниже по списку, чем {}
 Macro {} has no variant {}	У макроса {} нет варианта {}
+Macro {} has version {} and version {} (page {})	Макрос {} имеет версию {} и версию {} (страница {})
+Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос изменился после размещения этой рамки. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
 Macros {} and {} have the same item number {}	Макросы {} и {} имеют одинаковый номер элемента {}
@@ -1368,6 +1369,7 @@ No enclosure in the panel layout yet.	В компоновке шкафа ещё 
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
 No furniture and no task area {}	Нет мебели и рабочей зоны {}
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
+No item with id {} on page {}	Нет элемента с id {} на странице {}
 No known column in the header row	В строке заголовка нет известных столбцов
 No level {}	Нет уровня {}
 No light	Нет света
@@ -1440,6 +1442,7 @@ Nothing required	Ничего не требуется
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Ничего не отправлено: другая программа тем временем изменила {} в основной библиотеке. Повторите попытку
 Nothing was sent: {} cannot be written ({})	Ничего не отправлено: не удаётся записать {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Ничего не отправлено: {} сейчас отправляет элементы в эту основную библиотеку ({}). Повторите попытку чуть позже
+Nothing would be left in the macro box of {}: remove the box instead	В рамке макроса {} ничего не осталось бы: вместо этого удалите рамку
 Number of NC contacts	Число размыкающих контактов
 Number of NO contacts	Число замыкающих контактов
 Number of auxiliary functions	Число вспомогательных функций
@@ -1494,6 +1497,7 @@ Operator desk	Пульт оператора
 Operator panel	Пульт оператора
 Option content {} is kept without a page: its page {} no longer exists	Содержимое опции {} сохранено без страницы: его страница {} больше не существует
 Option content {} is kept without a page: the project holds another state of it	Содержимое опции {} сохранено без страницы: в проекте есть другое его состояние
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Группа опций {}: {} активны одновременно, но в группе может быть активна только одна опция. Включите одну из них ещё раз, чтобы отключить остальные
 Option {} is inactive: its content is hidden	Опция {} неактивна: её содержимое скрыто
 Option {}: {}	Опция {}: {}
 Option {}: {} assigned objects no longer exist	Опция {}: назначенных объектов больше не существует: {}
@@ -2241,6 +2245,7 @@ Surge protective device	Устройство защиты от импульсн�
 Surge suppressor	Ограничитель перенапряжений
 Surroundings (lx)	Окружение (lx)
 Swing frame {}	Поворотная рама {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Сначала отключите опцию {}: вместе с опцией удаляется только содержимое отключённой опции
 Switch, 1-pole (installation)	Выключатель однополюсный (электроустановочный)
 Switch-disconnector (single-line)	Выключатель-разъединитель (однолинейный)
 Switch-disconnector 1-pole	Выключатель-разъединитель 1-полюсный
@@ -2342,6 +2347,7 @@ The comment does not end	Комментарий не закрыт
 The comparison scheme {} has more than one rule for the kind {}	В схеме сравнения {} больше одного правила для вида {}
 The comparison scheme {} has no usable matching key for the kind {}	В схеме сравнения {} нет пригодного ключа сопоставления для вида {}
 The computer ID does not belong to project {}	ID компьютера не относится к проекту {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Условия опций {} и {} выполнены одновременно, но в группе {} может быть активна только одна опция
 The configuration is not a JSON object	Конфигурация не является объектом JSON
 The connection point at {} has no name.	У точки подключения в {} нет имени.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвейер после первого выпуска: выпущенная и заблокированная ревизия, отмеченные с тех пор изменения, комментарии проверки с красными пометками, запрос на изменение, ревизия B в процессе согласования и базовая версия для сравнения.
@@ -2458,6 +2464,7 @@ The program name is longer than {} characters	Имя программы длин
 The program name {} is taken, reserved or too long: the program is called {}	Имя программы {} занято, зарезервировано или слишком длинное: программа называется {}
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
 The project cannot send its library items to its own folder	Проект не может отправить свои элементы библиотеки в собственную папку
+The project does not have the macro {}: its macro library is needed to change the values	В проекте нет макроса {}: для изменения значений нужна его библиотека макросов
 The project does not open: {}	Проект не открывается: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}

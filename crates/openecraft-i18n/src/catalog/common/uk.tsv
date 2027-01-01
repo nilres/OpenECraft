@@ -288,6 +288,7 @@ Floor plan	План приміщення
 Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
+Fluid power	Гідропневматика
 Format	Формат
 Forms and frames	Форми та рамки
 Frame	Рамка
@@ -379,6 +380,7 @@ Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
 Label	Мітка
+Labeling scheme	Схема маркування
 Language	Мова
 Languages	Мови
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Найбільша допустима оцінка засліплення (UGR), від 10 до 40; 0: значення призначення
@@ -718,6 +720,7 @@ Project management	Керування проєктами
 Project manager	Керівник проєкту
 Project name	Назва проєкту
 Project properties	Властивості проєкту
+Project the macro was made in	Проєкт, у якому створено макрос
 Properties	Властивості
 Property	Властивість
 Prospective fault current at the origin (kA)	Очікуваний струм КЗ на вводі (кА)
@@ -793,6 +796,7 @@ Restore	Відновити
 Result	Результат
 Reviewer	Рецензент
 Revision	Ревізія
+Revision style	Стиль ревізії
 Revision {}	Ревізія {}
 Rework	Доопрацювання
 Right	Праворуч
@@ -877,6 +881,7 @@ Smallest illuminance	Найменша освітленість
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
 Source	Джерело
+Source of the macro, e.g. a drawing number	Джерело макросу, напр. номер креслення
 Spare	Резерв
 Stairs	Сходи
 Stand-offs	Дистанційні стійки
@@ -1041,6 +1046,7 @@ Values	Значення
 Variant	Варіант
 Variant of the macro (default: its first)	Варіант макросу (за замовчуванням: перший)
 Version	Версія
+Version of the macro, e.g. 1.2	Версія макросу, напр. 1.2
 View	Вигляд
 Viewer	Переглядач
 Visual inspection	Візуальний огляд
@@ -1068,6 +1074,7 @@ Wired	Змонтовано
 Wires	Проводи
 Wiring	Монтаж проводів
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там виконують роботу, небезпечну в темряві: зона зберігає в аварійному режимі десяту частину своєї освітленості, щонайменше 15 lx
+Workflow bundles	Набори схем
 Working plane	Робоча площина
 X position in mm (not for a whole page)	Положення X у мм (не для всієї сторінки)
 Y position in mm, downwards (not for a whole page)	Положення Y у мм, донизу (не для всієї сторінки)
