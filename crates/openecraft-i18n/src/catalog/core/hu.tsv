@@ -2471,6 +2471,8 @@ The revision is not in review	A revízió nincs véleményezés alatt
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott revízióstílus már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A [mill_lift] szakasznak az {x} és {y} előtti sorban fel kell emelnie a szerszámot, és az utánuk következő sorban le kell engednie
+The section [{}] needs the placeholders {}	A(z) [{}] szakasznak szüksége van ezekre a helyőrzőkre: {}
 The segment {} has no length to split there	A(z) {} szakasznak ott nincs felosztható hossza
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The sides of the outline cross or touch each other	A körvonal oldalai keresztezik vagy érintik egymást

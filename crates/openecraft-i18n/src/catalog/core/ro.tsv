@@ -2473,6 +2473,8 @@ The revision is not in review	Revizia nu este în examinare
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Stilul de revizie ales nu mai există în niciun standard al proiectului și nu se aplică: alegeți altul sau restaurați fișierul lui
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Încăperea rândului de carcase cu pompele sale: motoare de pompă alimentate prin presetupe în acoperișurile dulapurilor, o pompă și un rezervor pe pardoseală, robinete cu bilă și un manometru pe perete și conductele DN25 ale circuitului de apă pozate 3D de-a lungul unui traseu de conducte pe perete.
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Secțiunea [mill_lift] trebuie să ridice scula într-o linie înainte de {x} și {y} și să o coboare într-o linie după ele
+The section [{}] needs the placeholders {}	Secțiunea [{}] are nevoie de substituenții {}
 The segment {} has no length to split there	Segmentul {} nu are acolo lungime de împărțit
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
 The sides of the outline cross or touch each other	Laturile conturului se intersectează sau se ating

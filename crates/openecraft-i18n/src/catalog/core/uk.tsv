@@ -2471,6 +2471,8 @@ The revision is not in review	Ревізія не на рецензуванні
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраного стилю ревізій більше немає в жодному стандарті проєкту, і він не діє: виберіть інший або відновіть його файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The scale must be greater than 0	Масштаб має бути більшим за 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Розділ [mill_lift] має підняти інструмент у рядку перед {x} і {y} та опустити його в рядку після них
+The section [{}] needs the placeholders {}	Розділу [{}] потрібні підстановки {}
 The segment {} has no length to split there	Сегмент {} не має там довжини для розділення
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The sides of the outline cross or touch each other	Сторони контуру перетинаються або торкаються одна одної

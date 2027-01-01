@@ -2474,6 +2474,8 @@ The revision is not in review	Revize není v kontrole
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolený styl revizí už není v žádné normě projektu a neplatí: zvolte jiný, nebo obnovte jeho soubor
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The scale must be greater than 0	Měřítko musí být větší než 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
+The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
 The segment {} has no length to split there	Úsek {} tam nemá délku k rozdělení
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
