@@ -32,6 +32,8 @@ impl ReadOnly {
                 Some((id, index)) => self.plc_point(prj, id.parse().ok()?, Some(index.parse().ok()?)),
                 None => self.plc_point(prj, row.key.parse().ok()?, None),
             },
+            // The number of a hose is where that of a connection is, all else on its wires.
+            (TableKind::Hoses, _) => self.connection(prj, open, row.key.parse().ok()?, if column == 3 { 3 } else { 0 }),
             (TableKind::Connections, _) => self.connection(prj, open, row.key.parse().ok()?, column),
         }
     }

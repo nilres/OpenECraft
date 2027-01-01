@@ -1911,7 +1911,7 @@ connection (one number for all wires of a connection) or wire (every wire betwee
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi veya other
 copper or aluminium	copper veya aluminium
 device (default), position, cross_section or number	device (varsayılan), position, cross_section veya number
-devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection veya inspection_data
+devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection veya inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off veya değişikliği geri almak için default
 false takes the acceptance back (default true)	false kabulü geri alır (varsayılan true)
 foundation, ring or rod	foundation, ring veya rod

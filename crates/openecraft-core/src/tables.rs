@@ -1,5 +1,5 @@
 //! Editing in tables: devices, connections, terminals, cables, plug pins, PLC points,
-//! pages, the project parts and the results of the inspection as rows with editable columns, for changing many at once (filter, fill, find and replace) and for the
+//! hoses, pages, the project parts and the results of the inspection as rows with editable columns, for changing many at once (filter, fill, find and replace) and for the
 //! round trip through a spreadsheet (CSV or an Excel workbook with the row key in the first
 //! column).
 
@@ -21,6 +21,8 @@ pub enum TableKind {
     Plc,
     Pages,
     Parts,
+    /// The hoses, tubes and pipes.
+    Hoses,
     /// The circuits of the inspection and test report with their results.
     Inspection,
     /// The data, visual inspection and verdict of the inspection and test report.
@@ -125,7 +127,7 @@ const INSPECTION: [Column; 24] = [
 const INSPECTION_DATA: [Column; 3] = [col(tr_const!("Item"), false), col(tr_const!("Value"), true), col(tr_const!("Note"), false)];
 
 impl TableKind {
-    pub const ALL: [TableKind; 10] = [
+    pub const ALL: [TableKind; 11] = [
         TableKind::Devices,
         TableKind::Connections,
         TableKind::Terminals,
@@ -134,6 +136,7 @@ impl TableKind {
         TableKind::Plc,
         TableKind::Pages,
         TableKind::Parts,
+        TableKind::Hoses,
         TableKind::Inspection,
         TableKind::InspectionData,
     ];
@@ -148,6 +151,7 @@ impl TableKind {
             TableKind::Plc => tr("PLC"),
             TableKind::Pages => tr("Pages"),
             TableKind::Parts => tr("Parts"),
+            TableKind::Hoses => tr("Hoses and pipes"),
             TableKind::Inspection => tr("Inspection and test report"),
             TableKind::InspectionData => tr("Inspection and test report: data"),
         }
@@ -164,6 +168,7 @@ impl TableKind {
             TableKind::Plc => "plc",
             TableKind::Pages => "pages",
             TableKind::Parts => "parts",
+            TableKind::Hoses => "hoses",
             TableKind::Inspection => "inspection",
             TableKind::InspectionData => "inspection_data",
         }
@@ -183,6 +188,7 @@ impl TableKind {
             TableKind::Plc => &PLC,
             TableKind::Pages => &PAGES,
             TableKind::Parts => &PARTS,
+            TableKind::Hoses => &hoses::COLUMNS,
             TableKind::Inspection => &INSPECTION,
             TableKind::InspectionData => &INSPECTION_DATA,
         }
@@ -194,6 +200,7 @@ impl TableKind {
     }
 }
 
+mod hoses;
 mod registry;
 pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
 
@@ -413,6 +420,7 @@ pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Conne
                 });
             }
         }
+        TableKind::Hoses => out = hoses::rows(prj, open),
         TableKind::Inspection => out = inspection_rows(prj, nl, open),
         TableKind::InspectionData => out = inspection_data_rows(prj, nl, open),
     }
@@ -803,6 +811,7 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 _ => return Err(tr_fmt!("Unknown column: {}", column)),
             });
         }
+        TableKind::Hoses => return hoses::set(prj, open, key, column, value),
         TableKind::Inspection => {
             let nl = Netlist::build(prj, true);
             if !crate::electrical::feeds(prj, &nl).iter().any(|f| f.device == key) {

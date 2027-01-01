@@ -347,7 +347,8 @@ La ordenación cambia la vista, no los datos del proyecto.
 
 **Edición en tablas** (*Datos de proyecto › Editar en tabla…*): dispositivos
 (identificador, texto de función, descripción, artículo), conexiones (número de hilo,
-color, sección, cable, conductor), bornes (regleta, número, texto de función) y el
+color, sección, cable, conductor), bornes (regleta, número, texto de función), mangueras y tuberías (número, tipo, medio,
+diámetro, color, longitud, artículo, racores, presión, radio de curvatura) y el
 informe de inspección y ensayo (los resultados, una fila por circuito; sus datos y la
 inspección visual, una fila por valor) como
 filas; filtrar, editar las celdas en su sitio, rellenar una

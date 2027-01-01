@@ -321,7 +321,8 @@ large tables draw only the visible rows. Sorting changes the view, not the proje
 
 **Editing in tables** (*Project data › Edit in table…*): devices (tag, function text,
 description, part), connections (wire number, colour, cross-section, cable, core),
-terminals (strip, number, function text) and the inspection and test report (the
+terminals (strip, number, function text), hoses and pipes (number, type, medium, size, colour, length, part,
+fittings, pressure, bend radius) and the inspection and test report (the
 results, one row per circuit; its data and visual inspection, one row per value) as
 rows; filter, edit cells in place, fill a
 column or find and replace in the filtered rows; CSV export / import for changes in a

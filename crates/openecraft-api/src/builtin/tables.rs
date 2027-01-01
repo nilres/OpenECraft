@@ -1,4 +1,4 @@
-//! Table commands: devices, connections, terminals, cables, plug pins, PLC points, pages and parts as rows to read and change in bulk,
+//! Table commands: devices, connections, terminals, cables, plug pins, PLC points, pages, parts and hoses as rows to read and change in bulk,
 //! and the CSV round trip.
 
 use crate::params::{optional, param, Args, Kind, Param};
@@ -104,7 +104,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-pub const KIND: Param = param("table", Kind::Str, tr_const!("devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data"));
+pub const KIND: Param = param("table", Kind::Str, tr_const!("devices, connections, terminals, cables, plugs, plc, pages, parts, hoses, inspection or inspection_data"));
 
 fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
     let potentials = Netlist::build(prj, true);

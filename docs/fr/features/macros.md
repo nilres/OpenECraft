@@ -353,7 +353,8 @@ sont dessinés. Le tri modifie la vue, pas les données du projet.
 
 **Édition en tableaux** (*Données de projet › Modifier dans un tableau…*) : appareils
 (repère, texte de fonction, description, article), liaisons (numéro de fil, couleur,
-section, câble, conducteur), bornes (bornier, numéro, texte de fonction) et le rapport de
+section, câble, conducteur), bornes (bornier, numéro, texte de fonction), flexibles et tuyaux (numéro, type, fluide,
+diamètre, couleur, longueur, article, raccords, pression, rayon de courbure) et le rapport de
 vérification (les résultats, une ligne par circuit ; ses données et l'examen visuel, une
 ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place,
 remplir une colonne ou rechercher et remplacer dans les lignes filtrées ; export / import

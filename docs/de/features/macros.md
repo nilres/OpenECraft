@@ -357,7 +357,8 @@ zeichnen nur sichtbare Zeilen. Die Sortierung ändert die Ansicht, nicht die Pro
 **Bearbeiten in Tabellen** (*Projektdaten › In Tabelle bearbeiten…*): Betriebsmittel
 (Kennzeichen, Funktionstext,
 Beschreibung, Artikel), Verbindungen (Verbindungsnummer, Farbe, Querschnitt, Kabel, Ader),
-Klemmen (Leiste, Nummer, Funktionstext) und das Prüfprotokoll (die
+Klemmen (Leiste, Nummer, Funktionstext), Schläuche und Rohre (Nummer, Typ, Medium, Nennweite, Farbe, Länge,
+Artikel, Verschraubungen, Druck, Biegeradius) und das Prüfprotokoll (die
 Ergebnisse, eine Zeile je Stromkreis; seine Daten und die Besichtigung, eine Zeile je
 Wert) als
 Zeilen; filtern, Zellen direkt bearbeiten, eine
