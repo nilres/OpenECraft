@@ -456,6 +456,13 @@ menos uno redondo un *Giro* alrededor de su centro; un hexágono y un octógono 
 muestran la forma; la vista 3D solo muestra el ancho y la altura. Las órdenes son
 `place_cutout` (por su centro) y `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
 
+*Desde un dibujo…* toma como forma el mayor contorno cerrado de un dibujo DXF o DWG: una
+polilínea cerrada, un círculo o líneas y arcos que se unen. Las órdenes lo toman con `dxf`, o las
+esquinas con `outline` (`0,0; 60,0; 60,40; 20,40`, y hacia abajo). El contorno se fresa con la
+herramienta más gruesa que lo recorre entero. Donde todas las herramientas dejan algo en una
+esquina aguda o un lugar estrecho, el plan dice cuánto; un recorte que ninguna herramienta
+rodea se deja al trabajo manual.
+
 Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su contorno, con la
 herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
@@ -474,6 +481,14 @@ editor también nombra así los archivos que guarda. Las exportaciones son `nc_d
 `nc_csv` (`enclosure`, `face`) y `nc_zip` (`files=dxf`, `dwg` o `csv`), que escribe cada chapa
 con un taladro o un recorte en un archivo ZIP. Las esquinas redondeadas de los recortes y los
 extremos de los agujeros rasgados son arcos en DXF y DWG.
+
+Un taladro sin broca o punzón de su tamaño se fresa o se mordisquea, o se deja al trabajo
+manual. La estrategia puede tomar en su lugar la herramienta menor o mayor siguiente
+(`machining_strategy next_tool=bigger next_limit=0.3`), pero no para el taladro previo de una
+rosca ni para los recortes. Las excepciones de una máquina dicen qué broca o punzón redondo hace
+los taladros y recortes redondos de un diámetro
+(`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), también un taladro previo. El plan
+nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`).
 
 ## Cableado virtual y grados de llenado de las canaletas
 

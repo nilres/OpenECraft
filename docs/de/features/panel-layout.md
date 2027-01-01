@@ -467,6 +467,13 @@ Größe als *Schlüsselweite*. Die Seite des Montageaufbaus, das Bohrbild, die N
 Programme zeigen die Form; die 3D-Ansicht zeigt nur Breite und Höhe. Die Befehle sind
 `place_cutout` (nach der Mitte) und `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
 
+*Aus einer Zeichnung…* nimmt die größte geschlossene Kontur einer DXF- oder DWG-Zeichnung als
+Form: eine geschlossene Polylinie, einen Kreis oder Linien und Bögen, die sich treffen. Die
+Befehle nehmen sie als `dxf` oder die Ecken als `outline` (`0,0; 60,0; 60,40; 20,40`, y nach
+unten). Die Kontur wird mit dem dicksten Werkzeug gefräst, das ganz an ihr entlangkommt. Wo
+jedes Werkzeug in einer spitzen Ecke oder engen Stelle etwas stehen lässt, sagt der Plan, wie
+viel; ein Ausschnitt, um den kein Werkzeug herumkommt, bleibt Handarbeit.
+
 Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gefräst, mit dem
 dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
 Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius
@@ -486,6 +493,14 @@ speichert. Die Exporte sind `nc_dxf`, `nc_dwg` und `nc_csv` (`enclosure`, `face`
 (`files=dxf`, `dwg` oder `csv`), der jedes Blech mit einer Bohrung oder einem Ausschnitt in
 eine ZIP-Datei schreibt. Abgerundete Ecken von Ausschnitten und die Enden von Langlöchern
 sind in DXF und DWG Bögen.
+
+Eine Bohrung ohne Bohrer oder Stempel ihrer Größe wird gefräst oder genibbelt oder bleibt
+Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrößere Werkzeug nehmen
+(`machining_strategy next_tool=bigger next_limit=0.3`), aber nicht für das Kernloch eines
+Gewindes und nicht für Ausschnitte. Die Ausnahmen einer Maschine sagen, welcher Bohrer oder runde
+Stempel runde Bohrungen und Ausschnitte eines Durchmessers macht
+(`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), auch ein Kernloch. Der Plan nennt jede
+Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`).
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 

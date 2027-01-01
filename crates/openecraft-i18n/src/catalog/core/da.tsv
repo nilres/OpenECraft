@@ -133,6 +133,7 @@ An escape route has at least two points	En flugtvej har mindst to punkter
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	En flugtvej er {} til {} mm bred; en bredere er et antipanikområde eller flere veje
 An observer has to stand in the floor plan of {}	En observatør skal stå i plantegningen for {}
 An option cannot hide all pages	En option kan ikke skjule alle sider
+An outline has 3 to {} corners, not {}	Et omrids har 3 til {} hjørner, ikke {}
 Analog input module	Analogt indgangsmodul
 Analog output module	Analogt udgangsmodul
 Analysis	Analyse
@@ -789,6 +790,7 @@ Foundation earth electrode	Fundamentjord
 Frame size	Byggestørrelse
 Free	Fri
 Free air (mm)	Fri luft (mm)
+Free outline	Frit omrids
 Free run	Fri føring
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-tavlelayout (makro, .FCStd)
 Freestanding on posts	Jordmonteret på stolper
@@ -2335,11 +2337,13 @@ The drawing has more than one symbol (block OEC_SYMBOL)	Tegningen har mere end �
 The drawing has more than {} MB	Tegningen er større end {} MB
 The drawing has more than {} objects	Tegningen har mere end {} objekter
 The drawing has more than {} points	Tegningen har mere end {} punkter
+The drawing has no closed outline	Tegningen har intet lukket omrids
 The drawing of page {} cannot be read: {}	Tegningen på side {} kan ikke læses: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Tegningen på {} ark er større end sidens tegneområde: indstillingen til tilpasning formindsker den
 The drawing refers to the block {}, which it does not define	Tegningen henviser til blokken {}, som den ikke definerer
 The embedded copy of the reference drawing is damaged	Referencetegningens indlejrede kopi er beskadiget
 The embedded document {} is damaged	Det integrerede dokument {} er beskadiget
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Undtagelsen for Ø{} kræver et bor, på en stansemaskine et rundt stempel: T{} er det ikke
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Eksportprofilen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	En observatørs øjne er mindst 300 mm over gulvet og under loftet i {} mm højde
 The file holds no symbols: export the symbol library itself in EPLAN	Filen indeholder ingen symboler: eksportér selve symbolbiblioteket i EPLAN
@@ -2408,6 +2412,7 @@ The operation journal cannot be written ({}): {}	Operationsjournalen kan ikke sk
 The operation journal stopped: its lines are not written	Operationsjournalen er stoppet: dens linjer skrives ikke
 The option needs a name	Optionen skal have et navn
 The outer walls of a room are 0 to 2000 mm thick	Et rums ydervægge er 0 til 2000 mm tykke
+The outline encloses no area	Omridset omslutter intet areal
 The outline of region {} on page {} crosses itself	Omridset af området {} på side {} krydser sig selv
 The outline of the region crosses itself	Områdets omrids krydser sig selv
 The outline of the region encloses no area	Områdets omrids omslutter intet areal
@@ -2465,6 +2470,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med sammenbygningen og dens pumper: pumpemotorer forsynet gennem kabelforskruninger i skabenes tage, en pumpe og en tank på gulvet, kugleventiler og et manometer på væggen og vandkredsløbets DN25-rør ført i 3D langs et rørtracé på væggen.
 The scale must be greater than 0	Målestokken skal være større end 0
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
+The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
 The subproject needs a name	Delprojektet skal have et navn
@@ -2734,6 +2740,7 @@ Wrong number of values for {}	Forkert antal værdier for {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår
 Zener diode	Zenerdiode
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" er ikke en undtagelse: en diameter og et værktøj, f.eks. 4.1 T4
 \"{}\" is not a file name	\"{}\" er ikke et filnavn
 above	oven
 accepted	accepteret
@@ -3233,6 +3240,7 @@ yellow	gul
 {}: {} is too large (at most {})	{}: {} er for stort (højst {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} er {} … {} mm over gulvet, tilladt {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg på {} overskrider dens bæreevne på {} kg
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} efterlader op til {} mm af omridset i et hjørne eller et smalt sted, færdiggøres manuelt
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} slipper {} A²s igennem ved {} kA, samleskinnesystemet {} tåler {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} ligger i et område på {}, hvor intet må placeres
 {}: {} lx, {}	{}: {} lx, {}
@@ -3259,6 +3267,8 @@ yellow	gul
 {}: {} values of undefined properties	{}: {} værdier for udefinerede egenskaber
 {}: {} wires end there, the connection point takes {}	{}: {} ledninger ender der, tilslutningspunktet tager {}
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} placeret, tildelte artikler leverer {}
+{}: Ø{} with {}	{}: Ø{} med {}
 {}{} has to be reworked: {}	{}{} skal efterbearbejdes: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
+Ø{} has two exceptions	Ø{} har to undtagelser

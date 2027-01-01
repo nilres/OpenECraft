@@ -449,6 +449,10 @@ fn the_references_over_the_limit_are_drawn_as_their_number() {
     assert_eq!(text(1, 2), [all[0].clone(), all[1].clone(), "+3".to_string()]);
     assert_eq!((text(1, 5), text(1, 9)), (all.clone(), all));
     assert_eq!(drawn_in_rows(1, 2, |_| {}).0.links.len(), 2, "the number leads nowhere");
+    let (one, area) = drawn_in_rows(0, 1, |_| {});
+    assert_eq!((one.texts.len(), one.links.len()), (1, 1));
+    let link = one.links[0].0;
+    assert!(link.max.x - link.min.x < (area.max.x - area.min.x) * 0.8, "not behind the only reference either");
 }
 
 /// Collects the texts and links of a drawing and counts the letters measured for them.

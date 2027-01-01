@@ -122,6 +122,7 @@ An escape route has at least two points	피난 경로에는 점이 두 개 이�
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	피난 경로의 너비는 {}~{} mm입니다. 더 넓으면 개방 영역이거나 여러 경로입니다
 An observer has to stand in the floor plan of {}	관찰자는 {}의 평면도 안에 서 있어야 합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
+An outline has 3 to {} corners, not {}	외곽선의 모서리는 3~{}개이며 {}개가 아닙니다
 Analog input module	아날로그 입력 모듈
 Analog output module	아날로그 출력 모듈
 Analysis	분석
@@ -752,6 +753,7 @@ Foundation earth electrode	기초 접지극
 Frame size	프레임 크기
 Free	자유
 Free air (mm)	자유 공간(mm)
+Free outline	자유 외곽선
 Free run	자유 포설
 Freestanding on posts	말뚝 위 지상형
 Frequency meter	주파수계
@@ -2226,9 +2228,11 @@ The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 �
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
 The drawing has more than {} points	도면의 점이 {}개를 넘습니다
+The drawing has no closed outline	도면에 닫힌 외곽선이 없습니다
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	시트 {}개의 도면이 페이지의 도면 영역보다 큽니다: 맞춤 옵션이 도면을 축소합니다
 The embedded copy of the reference drawing is damaged	참조 도면의 포함된 사본이 손상되었습니다
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{}의 예외에는 드릴(펀칭기에서는 원형 펀치)이 필요합니다. T{}은(는) 해당하지 않습니다
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	내보내기 프로필 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	관찰자의 눈은 바닥에서 300 mm 이상, 천장 아래 {} mm에 있어야 합니다
 The file holds no symbols: export the symbol library itself in EPLAN	파일에 심볼이 없습니다. EPLAN에서 심볼 라이브러리 자체를 내보내십시오
@@ -2290,6 +2294,7 @@ The operation journal cannot be written ({}): {}	작업 저널을 쓸 수 없습
 The operation journal stopped: its lines are not written	작업 저널이 중지되었습니다: 해당 줄이 기록되지 않았습니다
 The option needs a name	옵션에는 이름이 필요합니다
 The outer walls of a room are 0 to 2000 mm thick	방의 외벽 두께는 0~2000 mm입니다
+The outline encloses no area	외곽선이 면적을 둘러싸지 않습니다
 The outline of region {} on page {} crosses itself	페이지 {1}의 영역 {0}의 윤곽이 자기 자신과 교차합니다
 The outline of the region crosses itself	영역의 윤곽이 자기 자신과 교차합니다
 The outline of the region encloses no area	영역의 윤곽이 면적을 둘러싸지 않습니다
@@ -2343,6 +2348,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	열 배치와 펌프가 있는 방: 외함 지붕의 케이블 글랜드를 통해 전원을 받는 펌프 모터, 바닥에 놓인 펌프와 탱크, 벽의 볼 밸브와 압력계, 벽의 배관 경로를 따라 3D로 배선된 물 회로의 DN25 배관.
 The scale must be greater than 0	축척은 0보다 커야 합니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
+The sides of the outline cross or touch each other	외곽선의 변이 서로 교차하거나 닿습니다
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	시뮬레이션이 {} s에서 단계 {} 중에 중단되었습니다: 회로와 PLC 프로그램이 계산할 것이 너무 많습니다. 더 짧게 기다리거나 PLC 사이클을 늘리세요
 The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
 The subproject needs a name	하위 프로젝트에는 이름이 필요합니다
@@ -2608,6 +2614,7 @@ Wrong number of values for {}	{}의 값 개수가 잘못되었습니다
 XLPE / EPR (90 °C)	XLPE / EPR(90 °C)
 Year of construction	제작 연도
 Zener diode	제너 다이오드
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\"은(는) 예외가 아닙니다. 직경과 공구를 지정하세요(예: 4.1 T4)
 \"{}\" is not a file name	\"{}\"은(는) 파일 이름이 아닙니다
 above	위쪽
 accepted	수락됨
@@ -3084,6 +3091,7 @@ yellow	노랑
 {}: {} is too large (at most {})	{}: {}이(가) 너무 큽니다 (최대 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {}이(가) 바닥에서 {} … {} mm 높이에 있습니다. 허용 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg이(가) {}의 허용 하중 {} kg을 초과합니다
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {}은(는) 모서리나 좁은 곳에 외곽선을 최대 {} mm 남깁니다. 수동으로 마무리하세요
 {}: {} lies in a restricted placing area of the {}	{0}: {1}이(가) {2}의 배치 금지 영역에 있습니다
 {}: {} lx, {}	{}: {} lx, {}
 {}: {} modules of PV array {} are not connected to a string	{0}: 태양광 어레이 {2}의 모듈 {1}개가 스트링에 연결되어 있지 않습니다
@@ -3108,6 +3116,8 @@ yellow	노랑
 {}: {} values of undefined properties	{}: 정의되지 않은 속성의 값 {}개
 {}: {} wires end there, the connection point takes {}	{}: 이곳에 전선 {}개가 끝나지만 연결 지점은 {}개를 받습니다
 {}: {}× {} placed, assigned parts provide {}	{0}: {2} {1}× 배치됨, 지정된 부품이 {3} 제공
+{}: Ø{} with {}	{}: Ø{}을(를) {}(으)로 가공
 {}{} has to be reworked: {}	{}{}을(를) 재작업해야 합니다: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
+Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다

@@ -253,7 +253,9 @@ pub(super) fn draw_xref(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
     if !d.links() {
         return;
     }
-    if let [(_, page, id)] = targets[..] {
+    // Not with a limit of one: the number of the others behind it leads nowhere.
+    if targets.len() == 1 && targets[0].0 == txt {
+        let (_, page, id) = targets[0];
         d.link_symbol(id);
         if xref.angle == 0.0 {
             link_text(d, q, &txt, SMALL_SIZE, xref.anchor, page);
