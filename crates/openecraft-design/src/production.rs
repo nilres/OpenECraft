@@ -318,6 +318,8 @@ pub struct Opening {
     pub angle: f32,
     /// Radius of the corners of a rectangular opening, mm.
     pub radius: f32,
+    /// The corners of a free outline as [`Opening::corners`] gives them.
+    pub points: Vec<[f64; 2]>,
 }
 
 impl Opening {
@@ -339,6 +341,7 @@ impl Opening {
     pub fn corners(&self) -> Vec<[f64; 2]> {
         let (x, y) = (f64::from(self.w) / 2.0, f64::from(self.h) / 2.0);
         match self.shape {
+            CutoutShape::Free => self.points.clone(),
             CutoutShape::Rect | CutoutShape::Slot => vec![[-x, -y], [x, -y], [x, y], [-x, y]],
             CutoutShape::Hexagon => vec![[-x / 2.0, -y], [x / 2.0, -y], [x, 0.0], [x / 2.0, y], [-x / 2.0, y], [-x, 0.0]],
             CutoutShape::Octagon => {
@@ -347,6 +350,17 @@ impl Opening {
                 vec![[c - x, -y], [x - c, -y], [x, c - y], [x, y - c], [x - c, y], [c - x, y], [-x, y - c], [-x, c - y]]
             }
         }
+    }
+
+    /// A rectangle, also a turned one or one with rounded corners.
+    pub fn is_rect(&self) -> bool {
+        !self.round && matches!(self.shape, CutoutShape::Rect | CutoutShape::Slot)
+    }
+
+    /// Seen from behind the sheet, with its middle at `center`.
+    fn mirrored(self, center: P) -> Opening {
+        let points = self.points.iter().rev().map(|[x, y]| [-x, *y]).collect();
+        Opening { center, angle: (360.0 - self.angle).rem_euclid(360.0), points, ..self }
     }
 
     /// Its size as text: `Ø22.5`, `92 x 92`, `45 x 92 R2`, `HEX 30`, `OCT 40`, with its turn (`60 x 20 R10 30°`).
@@ -359,6 +373,7 @@ impl Opening {
             _ if self.round => return format!("Ø{}", dim(self.w)),
             CutoutShape::Hexagon => regular("HEX"),
             CutoutShape::Octagon => regular("OCT"),
+            CutoutShape::Free => format!("OUTLINE {} x {}", dim(self.w), dim(self.h)),
             _ if self.radius > 0.0 => format!("{} x {} R{}", dim(self.w), dim(self.h), dim(self.radius)),
             _ => format!("{} x {}", dim(self.w), dim(self.h)),
         };
@@ -367,7 +382,7 @@ impl Opening {
 
     /// The outline, round openings and rounded corners as polygons.
     pub fn outline(&self) -> Vec<P> {
-        if self.shape.is_regular() && !self.round {
+        if !self.is_rect() && !self.round {
             let (u, v) = self.axes();
             return self.corners().into_iter().map(|[x, y]| self.center + p(u.x * x as f32 - v.x * y as f32, u.y * x as f32 - v.y * y as f32)).collect();
         }
@@ -399,7 +414,7 @@ pub fn place_cutout(it: &PanelItem, part: Option<&Part>, c: &PlacedCutout) -> Op
     let [w, h] = c.size();
     let (w, h, angle) = upright(w, h, c.angle - rotation.degrees() as f32);
     let round = matches!(c.shape, Cutout::Round { .. });
-    Opening { item: it.id, center: it.center() + offset, w, h, round, shape: CutoutShape::Rect, angle: if round { 0.0 } else { angle }, radius: c.radius }
+    Opening { item: it.id, center: it.center() + offset, w, h, round, shape: CutoutShape::Rect, angle: if round { 0.0 } else { angle }, radius: c.radius, points: Vec::new() }
 }
 
 /// A rectangle turned by quarter turns as one along the axes: width, height and the turn that is left.
@@ -421,6 +436,8 @@ pub fn item_opening(it: &PanelItem) -> Opening {
     let (w, h, angle) = if form.shape == CutoutShape::Hexagon {
         // A half turn is the same hexagon, a quarter turn is not.
         (it.w, it.h, form.angle.rem_euclid(180.0))
+    } else if form.shape == CutoutShape::Free {
+        (it.w, it.h, form.angle.rem_euclid(360.0))
     } else {
         upright(it.w, it.h, form.angle)
     };
@@ -429,7 +446,55 @@ pub fn item_opening(it: &PanelItem) -> Opening {
         CutoutShape::Rect => (CutoutShape::Rect, form.radius.clamp(0.0, w.min(h) / 2.0)),
         s => (s, 0.0),
     };
-    Opening { item: it.id, center: it.center(), w, h, round: it.round, shape, angle, radius }
+    let mut points: Vec<[f64; 2]> = Vec::new();
+    if shape == CutoutShape::Free {
+        points = it.outline.iter().map(|[x, y]| [(f64::from(*x) - 0.5) * f64::from(w), (0.5 - f64::from(*y)) * f64::from(h)]).collect();
+        if signed_area(&points) < 0.0 {
+            points.reverse();
+        }
+    }
+    Opening { item: it.id, center: it.center(), w, h, round: it.round, shape, angle, radius, points }
+}
+
+/// The area of a polygon, positive counter-clockwise with y up.
+fn signed_area(points: &[[f64; 2]]) -> f64 {
+    let next = |i: usize| points[(i + 1) % points.len()];
+    points.iter().enumerate().map(|(i, a)| a[0] * next(i)[1] - next(i)[0] * a[1]).sum::<f64>() / 2.0
+}
+
+/// Most corners of a free outline.
+pub const OUTLINE_CORNERS: usize = 2000;
+
+/// Why an outline cannot be cut: too few or too many corners, no area, or sides that cross or touch each other.
+fn check_outline(it: &PanelItem) -> Result<(), String> {
+    let points = item_opening(it).points;
+    if !(3..=OUTLINE_CORNERS).contains(&points.len()) {
+        return Err(tr_fmt!("An outline has 3 to {} corners, not {}", OUTLINE_CORNERS, points.len()));
+    }
+    if !points.iter().flatten().all(|v| v.is_finite()) || signed_area(&points) < 0.01 {
+        return Err(tr("The outline encloses no area").to_string());
+    }
+    let q: Vec<P> = points.iter().map(|[x, y]| p(*x as f32, *y as f32)).collect();
+    let n = q.len();
+    let side = |i: usize| (q[i], q[(i + 1) % n]);
+    for i in 0..n {
+        for j in i + 1..n {
+            let ((a, b), (c, d)) = (side(i), side(j));
+            let near = |ends: &[(P, P, P)]| ends.iter().any(|(q, s, t)| crate::geom::dist_to_segment(*q, *s, *t) <= 0.001);
+            // Two sides of one corner share it, but neither may run back along the other.
+            let touch = if j == i + 1 {
+                near(&[(a, c, d), (d, a, b)])
+            } else if i == 0 && j == n - 1 {
+                near(&[(b, c, d), (c, a, b)])
+            } else {
+                crate::geom::segment_crossing(a, b, c, d).is_some() || near(&[(a, c, d), (b, c, d), (c, a, b), (d, a, b)])
+            };
+            if touch {
+                return Err(tr("The sides of the outline cross or touch each other").to_string());
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Why a cutout cannot have its shape.
@@ -449,6 +514,9 @@ pub fn check_cutout(it: &PanelItem) -> Result<(), String> {
     }
     if radius > it.w.min(it.h) / 2.0 + 0.001 {
         return Err(tr_fmt!("The corner radius is at most half the short side: {} mm", dim(it.w.min(it.h) / 2.0)));
+    }
+    if shape == CutoutShape::Free {
+        check_outline(it)?;
     }
     Ok(())
 }
@@ -522,7 +590,10 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     let mut v = Vec::new();
     // The sheet of a mounting plane: also what is cut into it from its other side.
     if let Some((back, w)) = back_of(e, face) {
-        v.extend(openings(e, parts, back).into_iter().map(|o| Opening { center: p(w - o.center.x, o.center.y), angle: (360.0 - o.angle).rem_euclid(360.0), ..o }));
+        v.extend(openings(e, parts, back).into_iter().map(|o| {
+            let center = p(w - o.center.x, o.center.y);
+            o.mirrored(center)
+        }));
     }
     for it in e.items.iter().filter(|i| i.face == face) {
         if it.kind == ItemKind::Cutout {
@@ -731,7 +802,7 @@ pub fn drilling(e: &Enclosure, parts: &[Part]) -> Vec<FaceDrilling> {
         let mut kinds: Vec<DrillKind> = Vec::new();
         let mut features = Vec::new();
         let same_hole = |a: &Hole, b: &Hole| (a.diameter - b.diameter).abs() < 0.01 && a.thread == b.thread && a.thread_size == b.thread_size && a.fastening == b.fastening;
-        let same_opening = |a: &Opening, b: &Opening| (a.round, a.shape) == (b.round, b.shape) && (a.w - b.w).abs() < 0.01 && (a.h - b.h).abs() < 0.01 && (a.radius - b.radius).abs() < 0.01 && (a.angle - b.angle).abs() < 0.01;
+        let same_opening = |a: &Opening, b: &Opening| (a.round, a.shape, &a.points) == (b.round, b.shape, &b.points) && (a.w - b.w).abs() < 0.01 && (a.h - b.h).abs() < 0.01 && (a.radius - b.radius).abs() < 0.01 && (a.angle - b.angle).abs() < 0.01;
         for h in holes {
             let k = match kinds.iter().position(|k| k.hole.as_ref().is_some_and(|o| same_hole(o, &h))) {
                 Some(k) => k,
@@ -788,6 +859,7 @@ pub fn nc_csv(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
             _ if o.round => ("Cutout round", csv_num(o.w)),
             CutoutShape::Hexagon => ("Cutout hexagonal", String::new()),
             CutoutShape::Octagon => ("Cutout octagonal", String::new()),
+            CutoutShape::Free => ("Cutout outline", String::new()),
             _ => ("Cutout rectangular", String::new()),
         };
         let (angle, radius) = (if o.angle != 0.0 { csv_num(o.angle) } else { String::new() }, if o.radius > 0.0 { csv_num(o.radius) } else { String::new() });

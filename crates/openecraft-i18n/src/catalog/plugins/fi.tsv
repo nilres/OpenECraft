@@ -196,6 +196,7 @@ An event handler cannot call the command {} like this	Tapahtumakäsittelijä ei 
 An expression of a script reads single values: name an element of a list by its position, as in pages[1].name	Skriptin lauseke lukee yksittäisiä arvoja: nimeä luettelon elementti sijaintinsa mukaan, kuten pages[1].name
 An installation plan page needs its building and level	Asennussuunnitelmasivu tarvitsee rakennuksensa ja kerroksensa
 An object without a value of its own takes the value of the innermost region that contains it and has one	Objekti, jolla ei ole omaa arvoa, saa arvon sisimmältä sen sisältävältä alueelta, jolla on arvo
+An outline is the shape and the size of the cutout	Ääriviiva on aukon muoto ja koko
 An outline needs {} points at least	Ääriviiva tarvitsee vähintään {} pistettä
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ankkuri akselin suuntaisesti: free, start:<mm>, center:<mm>, end:<mm> tai stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Kulma asteina, vastapäivään
@@ -449,6 +450,7 @@ Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä
 Corner radius of a rectangular cutout in mm	Suorakulmaisen aukon kulman säde millimetreinä
 Corners as x,z pairs in mm separated by semicolons, e.g. 0,0; 6000,0; 6000,6000; 3000,6000; 3000,3000; 0,3000	Kulmapisteet x,z-pareina millimetreinä puolipistein erotettuina, esim. 0,0; 6000,0; 6000,6000; 3000,6000; 3000,3000; 0,3000
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Vapaan aukon kulmat millimetreinä mistä tahansa pisteestä, x oikealle ja y alas, esim. 0,0; 60,0; 60,40; 20,40
 Corners of an outline that is no rectangle in mm, on the grid (instead of position and size)	Muun kuin suorakulmaisen ääriviivan kulmat millimetreinä ruudukossa (sijainnin ja koon sijaan)
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Ääriviivan kulmat millimetreinä, vähintään 3, esim. 0,0 100,0 100,80
 Corners of the plot boundary in the plant (x, z in mm)	Tontin rajan kulmapisteet laitoksessa (x, z millimetreinä)
@@ -631,6 +633,7 @@ Diameter of a hole at both ends (0: none)	Reiän halkaisija molemmissa päissä 
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Pyöreän aukon halkaisija, kuusikulmion tai kahdeksankulmion avainväli, millimetreinä
 Diameter of the conductors, mm (default 8)	Johtimien halkaisija, mm (oletus 8)
 Diameter of the rod, mm (default 16)	Tangon halkaisija, mm (oletus 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Halkaisijat, jotka tehdään erikokoisella poralla tai pyöreällä lävistimellä, esim. 4.1 T4; 22 T116; tyhjä: ei mitään
 Dictionary entries of texts that are gone (default: true)	Sanakirjamerkinnät poistuneille teksteille (oletus: true)
 Dimension id	Mitoituksen id
 Direction across the width, towards the edge that positive holes and edgewise bends turn to (default: the one for which a bend up turns the bar into the enclosure, -y for a bar along x on the plate)	Suunta leveyden poikki kohti reunaa, johon positiiviset reiät ja syrjälleen taivutukset osoittavat (oletus: suunta, jossa ylöspäin taivutus kääntää kiskon koteloon päin, -y x-suuntaiselle kiskolle asennuslevyllä)
@@ -878,6 +881,7 @@ Give either {} or {}	Anna joko {} tai {}
 Give letter and letter_format together	Anna letter ja letter_format yhdessä
 Give one of page, id, device and rule	Anna yksi seuraavista: page, id, device tai rule
 Give only one of {}	Anna vain yksi seuraavista: {}
+Give the corners of the outline or a drawing, not both	Anna ääriviivan kulmat tai piirustus, ei molempia
 Give the design specification either as JSON or as a sheet	Anna suunnittelumäärittely joko JSON-muodossa tai taulukkona
 Give the kind of the planning object or its segment definition	Anna suunnitteluobjektin laji tai sen segmenttimääritys
 Give the latitude and the longitude together	Anna leveysaste ja pituusaste yhdessä
@@ -967,6 +971,7 @@ Highest inside temperature in °C	Korkein sisälämpötila °C:na
 Highest level	Ylin kerros
 Highest level (default the highest of the building)	Ylin kerros (oletus rakennuksen ylin)
 Highest three-phase short-circuit current at the supply in kA	Suurin kolmivaiheinen oikosulkuvirta syötössä kA:na
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Reiät, joiden koolle ei ole työkalua: none (jyrsitään, nakerretaan tai tehdään käsin), smaller tai bigger (seuraavaksi pienempi tai suurempi pora tai lävistin; ei kierteille)
 Holes: segment:distance:diameter, a<mm> off the middle across the bar, s<mm> the length of a slot, e.g. 0:20:9; 2:30:13 a-25; 1:50:11 s30	Reiät: osuus:etäisyys:halkaisija, a<mm> poikittain kiskon keskeltä, s<mm> pitkänomaisen reiän pituus, esim. 0:20:9; 2:30:13 a-25; 1:50:11 s30
 Horizontal alignment: left, center or right	Vaakatasaus: left, center tai right
 Horizontal partitions inside the enclosure, 0 to 3 (IEC/TR 60890)	Vaakasuorat välipohjat kotelon sisällä, 0–3 (IEC/TR 60890)
@@ -1199,6 +1204,7 @@ Languages of the project the pages show together, in this order, separated by co
 Languages shown: source (as the project says: its display languages), stacked, side_by_side, neutral, a language code, dialog (the language of the user interface) or display1 to display5 (a display language)	Näytettävät kielet: source (projektin mukaisesti: sen näyttökielet), stacked, side_by_side, neutral, kielikoodi, dialog (käyttöliittymän kieli) tai display1–display5 (näyttökieli)
 Larger round holes are milled, mm	Suuremmat pyöreät reiät jyrsitään, mm
 Largest difference between hole and tool, mm	Suurin ero reiän ja työkalun välillä, mm
+Largest difference of the next tool from the hole, mm	Seuraavan työkalun suurin ero reikään, mm
 Largest rated current of the short-circuit protective device the Icc holds for, in A (0: any)	Suurin oikosulkusuojalaitteen nimellisvirta ampeereina, jolle Icc on voimassa (0: mikä tahansa)
 Latitude (WGS 84) in degrees	Leveysaste (WGS 84) asteina
 Latitude in degrees, north positive; give it with the longitude	Leveysaste asteina, pohjoinen positiivinen; anna se pituusasteen kanssa
@@ -2574,7 +2580,7 @@ Several configurations are named {}: give the id	Useilla kokoonpanoilla on nimi 
 Several groups on one page (per_group false): a group starts on a page only where at least this many of its rows, or all of them, fit; 0: the rows run on whatever their group	Useita ryhmiä samalla sivulla (per_group false): ryhmä alkaa sivulla vain, jos vähintään näin monta sen riviä tai kaikki niistä mahtuvat; 0: rivit jatkuvat ryhmästä riippumatta
 Several wires have the number {}: {}	Useilla johdoilla on numero {}: {}
 Shaft: its name	Kuilu: sen nimi
-Shape of a cutout: rect, round, slot, hexagon or octagon	Aukon muoto: rect, round, slot, hexagon tai octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Aukon muoto: rect, round, slot, hexagon tai octagon (vapaa: outline tai dxf)
 Share of the capacity kept free in percent	Vapaaksi jätettävä kapasiteetin osuus prosentteina
 Share of the opening that frame and bars take, 0 to less than 1	Karmin ja ristikkojen viemän aukon osuus, 0 – alle 1
 Share of the wire's length from its start, 0 to 1	Osuus johdon pituudesta alusta, 0:sta 1:een
@@ -2807,6 +2813,7 @@ Text height in mm, 0.5 to 100	Tekstin korkeus millimetreinä, 0,5–100
 Text in id, name or order number	Teksti tunnisteessa, nimessä tai tilausnumerossa
 Text in the key or name	Teksti avaimessa tai nimessä
 Text in the line or a translation	Teksti rivillä tai käännöksessä
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	DXF-piirustuksen teksti, jonka suurin suljettu ääriviiva on aukko (viivat, kaaret, murtoviivat ja ympyrät, piirustuksen yksikössä)
 Text of the file	Tiedoston teksti
 Text to find (not needed with compare)	Etsittävä teksti (ei tarvita parametrin compare kanssa)
 Text to find; empty: fill	Etsittävä teksti; tyhjä: täytä
@@ -3225,6 +3232,7 @@ Unknown protection {} (use none, read_only or locked)	Tuntematon suojaus {} (kä
 Unknown protection: {}	Tuntematon suojaus: {}
 Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown roof shape: {}	Tuntematon kattomuoto: {}
+Unknown rule {}: none, smaller or bigger	Tuntematon sääntö {}: none, smaller tai bigger
 Unknown segment kind: {}	Tuntematon osuuden laji: {}
 Unknown separator: {}	Tuntematon erotin: {}
 Unknown setting {}: use ask, always or never	Tuntematon asetus {}: käytä arvoa ask, always tai never
@@ -3391,6 +3399,7 @@ Z of the point in mm from the rear wall of the enclosure; on a face: how far it 
 Zero quantity requires total counting mode	Nollamäärä vaatii kokonaismäärän laskentatavan
 Zero-based PLC channel index	Nollapohjainen PLC-kanavaindeksi
 Zero-based connection point index	Nollapohjainen liitäntäpisteindeksi
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" ei ole kulma: kaksi lukua ja pilkku, esim. 60,40
 a point has no field {}	pisteellä ei ole kenttää {}
 above_floor, below_ceiling, beside_corners, beside_doors, beside_windows, floor or ceiling	above_floor, below_ceiling, beside_corners, beside_doors, beside_windows, floor tai ceiling
 accept_message, reopen_changed_messages, set_check, set_message_level, set_message_type, use_check_scheme, set_check_scheme_trades, delete_check_scheme, rule_sets or safety_functions	accept_message, reopen_changed_messages, set_check, set_message_level, set_message_type, use_check_scheme, set_check_scheme_trades, delete_check_scheme, rule_sets tai safety_functions

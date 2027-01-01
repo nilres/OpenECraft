@@ -86,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Az i
 Altitude of the site in m	A telepítési hely tengerszint feletti magassága m-ben
 Ambient temperature of the conductors in °C	A vezetők környezeti hőmérséklete °C-ban
 An object without a value of its own takes the value of the innermost region that contains it and has one	A saját érték nélküli objektum az őt tartalmazó legbelső olyan tartomány értékét kapja, amelynek van értéke
+An outline is the shape and the size of the cutout	A körvonal a kivágás alakja és mérete
 An outline needs {} points at least	A körvonalhoz legalább {} pont szükséges
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Horgony a tengely mentén: free, start:<mm>, center:<mm>, end:<mm> vagy stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Szög fokban, az óramutatóval ellentétesen
@@ -229,6 +230,7 @@ Core designation to put it before; without it: at the end	Annak az érnek a megn
 Corner points in metres	Sarokpontok méterben
 Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Corner radius of a rectangular cutout in mm	Téglalap alakú kivágás sarokrádiusza mm-ben
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Szabad kivágás sarkai mm-ben egy tetszőleges ponttól, x jobbra és y lefelé, pl. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	A körvonal sarkai mm-ben, legalább 3, pl. 0,0 100,0 100,80
 Correction of the time estimate	Az időbecslés korrekciója
 Cost of free air against ducts and routing paths	A szabad vezetés költsége a csatornákhoz és fektetési utakhoz képest
@@ -334,6 +336,7 @@ Diameter of a hole at both ends (0: none)	Furat átmérője mindkét végen (0: 
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Kerek kivágás átmérője, hatszög vagy nyolcszög laptávolsága, mm-ben
 Diameter of the conductors, mm (default 8)	A vezetők átmérője, mm (alapértelmezés 8)
 Diameter of the rod, mm (default 16)	A rúd átmérője, mm (alapértelmezés 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Más méretű fúróval vagy kerek lyukasztóval készülő átmérők, pl. 4.1 T4; 22 T116; üres: nincs
 Dimension id	A méretezés azonosítója
 Direction of the stem: left, right, up or down (default: from the wires there)	A szár iránya: left, right, up vagy down (alapértelmezés: az ottani vezetékek szerint)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Látásirány fokban, az alaprajzon az óramutató járásával megegyezően: a 0 az x mentén néz
@@ -483,6 +486,7 @@ Give a macro or the name of one the project has	Adjon meg egy makrót vagy a pro
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
 Give only one of {}	Csak egyet adjon meg ezek közül: {}
+Give the corners of the outline or a drawing, not both	A körvonal sarkait vagy egy rajzot adjon meg, ne mindkettőt
 Give the latitude and the longitude together	Adja meg együtt a szélességet és a hosszúságot
 Give the latitude and the longitude: the reference point of the plot has none	Adja meg a szélességet és a hosszúságot: a telek vonatkoztatási pontjának nincs
 Give the month and the day together	Adja meg együtt a hónapot és a napot
@@ -527,6 +531,7 @@ Highest ambient temperature in °C	Legmagasabb környezeti hőmérséklet °C-ba
 Highest device above the floor (0: not checked)	A legmagasabb készülék a padló felett (0: nincs ellenőrzés)
 Highest inside temperature in °C	Legmagasabb belső hőmérséklet °C-ban
 Highest three-phase short-circuit current at the supply in kA	Legnagyobb háromfázisú zárlati áram a betáplálásnál kA-ben
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Furatok, amelyek méretéhez nincs szerszám: none (marás, nibbelés vagy kézi munka), smaller vagy bigger (a következő kisebb vagy nagyobb fúró vagy lyukasztó; menethez nem)
 Horizontal alignment: left, center or right	Vízszintes igazítás: left, center vagy right
 Horizontal pitch of the pattern in mm	A minta vízszintes osztása mm-ben
 Hose colour	Tömlőszín
@@ -642,6 +647,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	A projektszövegek nyelve, pl. en
 Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
 Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
+Largest difference of the next tool from the hole, mm	A következő szerszám legnagyobb eltérése a furattól, mm
 Latitude in degrees, north positive; give it with the longitude	Szélesség fokban, észak pozitív; a hosszúsággal együtt adja meg
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	A fájl nélküli év szélessége fokban, észak pozitív; megadás nélkül: a teleké (a hosszúsággal)
 Layer name	Réteg neve
@@ -1363,7 +1369,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Beállítja, hogy a szekrényből kilépő kábel, amely nem talál szabad tömszelencét, kapjon-e a méretének megfelelőt: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél (alapértelmezetten be)
 Settings levels	Beállítási szintek
 Settings of the project resolved through the program default, company, workstation, user and project levels	A projekt beállításai a program alapértéke, vállalat, munkaállomás, felhasználó és projekt szinteken át
-Shape of a cutout: rect, round, slot, hexagon or octagon	A kivágás alakja: rect, round, slot, hexagon vagy octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	A kivágás alakja: rect, round, slot, hexagon vagy octagon (szabad: outline vagy dxf)
 Share of the capacity kept free in percent	A kapacitás szabadon tartott része százalékban
 Share of the opening that frame and bars take, 0 to less than 1	A nyílásból a keret és a bordák által elfoglalt hányad, 0-tól 1 alattig
 Share of the wire's length from its start, 0 to 1	A vezeték hosszának aránya a kezdetétől, 0 és 1 között
@@ -1512,6 +1518,7 @@ Text height in mm (default 3.5)	Szövegmagasság mm-ben (alapértelmezés: 3.5)
 Text in id, name or order number	Szöveg az azonosítóban, a névben vagy a rendelési számban
 Text in the key or name	Szöveg a kulcsban vagy a névben
 Text in the line or a translation	Szöveg a sorban vagy egy fordításban
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	DXF-rajz szövege, amelynek legnagyobb zárt körvonala a kivágás (vonalak, ívek, vonalláncok és körök, a rajz mértékegységében)
 Text of the file	A fájl szövege
 Text to find; empty: fill	Keresendő szöveg; üres: kitöltés
 Text when everything is released, e.g. AS BUILT	Szöveg, ha minden ki van adva, pl. MEGVALÓSULT
@@ -1713,6 +1720,7 @@ Unknown preset: {}	Ismeretlen előbeállítás: {}
 Unknown program format {}	Ismeretlen programformátum: {}
 Unknown prompt: {}	Ismeretlen prompt: {}
 Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
+Unknown rule {}: none, smaller or bigger	Ismeretlen szabály: {}; none, smaller vagy bigger
 Unknown segment kind: {}	Ismeretlen szakasztípus: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Ismeretlen alak: {}: rect, round, slot, hexagon vagy octagon
@@ -1797,6 +1805,7 @@ X of the point in mm from the left of the enclosure	A pont X koordinátája mm-b
 X position in mm	X pozíció mm-ben
 Y of the point in mm from the top of the enclosure	A pont Y koordinátája mm-ben a szekrény tetejétől
 Y position in mm (downwards)	Y pozíció mm-ben (lefelé)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}” nem sarok: két szám vesszővel, pl. 60,40
 along needs the side auto	az along az auto oldalt igényli
 any, wires, cables or tubes	any, wires, cables vagy tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) vagy document (&)

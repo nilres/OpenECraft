@@ -83,6 +83,7 @@ Also what inactive project options switch off; these hits name their option	也�
 Altitude of the site in m	安装地点海拔，单位 m
 Ambient temperature of the conductors in °C	导体的环境温度 (°C)
 An object without a value of its own takes the value of the innermost region that contains it and has one	没有自身值的对象取包含它且有值的最内层区域的值
+An outline is the shape and the size of the cutout	轮廓就是开孔的形状和尺寸
 An outline needs {} points at least	轮廓至少需要 {} 个点
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	沿轴的锚定：free、start:<mm>、center:<mm>、end:<mm> 或 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度），逆时针
@@ -225,6 +226,7 @@ Core designation to put it before; without it: at the end	要放在其前面的�
 Corner points in metres	角点，单位为米
 Corner points on the mounting plate in mm	安装板上的拐点 (mm)
 Corner radius of a rectangular cutout in mm	矩形开孔的圆角半径 (mm)
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	自由开孔的角 (mm)，从任意点起，x 向右，y 向下，例如 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	轮廓的角点，单位 mm，至少 3 个，例如 0,0 100,0 100,80
 Correction of the time estimate	时间估算修正
 Cost of free air against ducts and routing paths	自由布线相对于线槽和布线路径的成本
@@ -330,6 +332,7 @@ Diameter of a hole at both ends (0: none)	两端孔的直径（0：无）
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	圆形开孔的直径，6边形或8边形的对边宽度 (mm)
 Diameter of the conductors, mm (default 8)	导体直径，mm（默认 8）
 Diameter of the rod, mm (default 16)	接闪杆直径，mm（默认 16）
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	使用其他尺寸的钻头或圆形冲头加工的直径，例如 4.1 T4; 22 T116；空：无
 Dimension id	尺寸标注的 ID
 Direction of the stem: left, right, up or down (default: from the wires there)	主干方向：left、right、up 或 down（默认：按该处的连接线）
 Direction of view in degrees, clockwise on the plan: 0 looks along x	视线方向，单位为度，在平面图上顺时针：0 沿 x 方向看
@@ -479,6 +482,7 @@ Give a macro or the name of one the project has	请给出宏，或项目中某�
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give either view or definition	请指定 view 或 definition 之一
 Give only one of {}	仅提供 {} 中的一个
+Give the corners of the outline or a drawing, not both	请给出轮廓的角或图纸，不要同时给出两者
 Give the latitude and the longitude together	请同时给出纬度和经度
 Give the latitude and the longitude: the reference point of the plot has none	请给出纬度和经度：场地的参考点没有纬度和经度
 Give the month and the day together	请同时给出月份和日期
@@ -522,6 +526,7 @@ Highest ambient temperature in °C	最高环境温度 (°C)
 Highest device above the floor (0: not checked)	设备最高离地高度（0：不检查）
 Highest inside temperature in °C	最高内部温度 (°C)
 Highest three-phase short-circuit current at the supply in kA	电源进线处的最大三相短路电流 (kA)
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	没有相应尺寸刀具的孔：none（铣削、步冲或手动加工）、smaller 或 bigger（下一个较小或较大的钻头或冲头；不用于螺纹）
 Horizontal alignment: left, center or right	水平对齐：left, center 或 right
 Horizontal pitch of the pattern in mm	阵列的水平间距 (mm)
 Hose colour	软管颜色
@@ -632,6 +637,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
 Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
 Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
+Largest difference of the next tool from the hole, mm	下一个刀具与孔之间的最大差值，mm
 Latitude in degrees, north positive; give it with the longitude	纬度，单位为度，北为正；与经度一起给出
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	无文件一年的纬度，单位为度，北为正；不给出时：场地的值（与经度一起）
 Layer name	图层名称
@@ -1344,7 +1350,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	设置离开机柜且找不到空闲密封接头的电缆是否获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部（默认开启）
 Settings levels	设置级别
 Settings of the project resolved through the program default, company, workstation, user and project levels	通过程序默认值、公司、工作站、用户和项目级别确定的项目设置
-Shape of a cutout: rect, round, slot, hexagon or octagon	开孔的形状：rect、round、slot、hexagon 或 octagon
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	开孔的形状：rect、round、slot、hexagon 或 octagon（自由形状用 outline 或 dxf）
 Share of the capacity kept free in percent	保留的容量比例（百分比）
 Share of the opening that frame and bars take, 0 to less than 1	框架和格栅占开口的比例，0 到小于 1
 Share of the wire's length from its start, 0 to 1	从起点算起的导线长度比例，0 到 1
@@ -1493,6 +1499,7 @@ Text height in mm (default 3.5)	文本高度 (mm)（默认 3.5）
 Text in id, name or order number	ID、名称或订货号中的文本
 Text in the key or name	键或名称中的文本
 Text in the line or a translation	行或翻译中的文本
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	DXF 图纸的文本，其最大的封闭轮廓为开孔（直线、圆弧、多段线和圆，使用图纸的单位）
 Text of the file	文件文本
 Text to find; empty: fill	要查找的文本；空：填充
 Text when everything is released, e.g. AS BUILT	全部发布后的文字，例如“完成”
@@ -1688,6 +1695,7 @@ Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
 Unknown report scheme: {}	未知报表方案：{}
+Unknown rule {}: none, smaller or bigger	未知规则 {}：none、smaller 或 bigger
 Unknown segment kind: {}	未知布线段类型：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown shape {}: rect, round, slot, hexagon or octagon	未知形状 {}：rect、round、slot、hexagon 或 octagon
@@ -1772,6 +1780,7 @@ X of the point in mm from the left of the enclosure	点的 X，单位 mm，从�
 X position in mm	X 位置 (mm)
 Y of the point in mm from the top of the enclosure	点的 Y，单位 mm，从机柜顶部起
 Y position in mm (downwards)	Y 位置 (mm)（向下）
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	“{}”不是角：用逗号分隔的两个数字，例如 60,40
 along needs the side auto	along 需要侧为 auto
 any, wires, cables or tubes	any、wires、cables 或 tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-) 或 document (&)
