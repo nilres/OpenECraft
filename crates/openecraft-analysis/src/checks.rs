@@ -1487,8 +1487,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
     // A finding with the terminals it is about and its place at the first one, so that a check of the
     // strip alone finds it and a click leads there.
+    let pages = std::cell::LazyCell::new(|| prj.pages.iter().enumerate().flat_map(|(page, p)| p.symbols.iter().map(move |s| (s.id, page))).collect::<HashMap<u64, usize>>());
     let at_terminals = |severity, message: String, ids: Vec<u64>| {
-        let place = ids.first().and_then(|id| prj.pages.iter().enumerate().find(|(_, p)| p.symbols.iter().any(|s| s.id == *id)).map(|(page, _)| (page, *id)));
+        let place = ids.first().and_then(|id| Some((*pages.get(id)?, *id)));
         Issue::plain(severity, message, place).about(ids)
     };
     for strip in prj.strips.keys() {
