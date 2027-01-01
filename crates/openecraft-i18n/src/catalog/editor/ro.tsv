@@ -1075,6 +1075,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Everything	Tot
+Everything solid	Totul opac
 Example projects	Proiecte exemplu
 Example: {}	Exemplu: {}
 Exchange log	Jurnal de schimb
@@ -1328,6 +1329,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Cea mai ridicată: tensiunea cea mai mică
 Highlight device	Evidențiere dispozitiv
 Hinge	Balama
+Hold the view	Păstrează vederea
 Holder distance	Distanța suporturilor
 Holders on the roof	Suporturi pe acoperiș
 Holders on the walls	Suporturi pe pereți
@@ -3361,6 +3363,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Raportul ca tabele și pagini de raport
 The report block has changed	Blocul de raport s-a schimbat
 The report definition comes from the standard {}: give it another name to store it as the project's own	Definiția de raport provine din standardul {}: dați-i alt nume pentru a o salva ca proprie proiectului
+The rest hidden	Restul ascuns
+The rest see-through	Restul transparent
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Panglica cu fila Fișier înlocuiește meniurile; Ctrl+Shift+P găsește orice comandă.
 The room has no window to the sky	Încăperea nu are nicio fereastră către cer
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Încăperea sau corpul de iluminat ales în vizualizarea iluminatului: utilizarea, iluminarea necesară, planul util și factorii de reflexie ai unei încăperi; locul, suspendarea, rotirea și lumina unui corp de iluminat
@@ -3417,6 +3421,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Indic
 The update failed	Actualizarea a eșuat
 The values are texts in the source language: the dictionary translates them and the missing words list them	Valorile sunt texte în limba sursă: dicționarul le traduce și lista cuvintelor lipsă le afișează
 The vertical wire	Firul vertical
+The view keeps its angle, zoom and place while you go from one to the next	Vederea își păstrează unghiul, zoomul și locul când treceți de la unul la următorul
 The web version is updated on its server.	Versiunea web este actualizată pe serverul ei.
 The wire tool routes around symbols and other wires	Instrumentul de conductor ocolește simbolurile și alte conductoare
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Conductoarele de după polii săi (1 la 2, 3 la 4, N la N') preiau potențialul dinaintea lor, cu culoarea și secțiunea lui: conductorul de după un întrerupător automat rămâne L1

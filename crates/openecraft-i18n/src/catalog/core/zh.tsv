@@ -739,7 +739,6 @@ Flow switch NO (NFPA)	流量开关，常开 (NFPA)
 Fluid	流体
 Fluid component	流体元件
 Fluid port connected to an electrical connection point: {}	流体接口连接到了电气连接点：{}
-Fluid power	流体动力
 Fluid power (ISO 1219)	流体技术 (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	流体动力与电气同在一个项目中：带气源处理单元、阀岛、5/2 阀、流量控制阀和气缸的气动回路；电磁线圈和位置开关与阀和气缸相关联。
 Fluid power and process	流体动力和过程工程

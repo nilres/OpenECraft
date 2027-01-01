@@ -1075,6 +1075,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Everything	Alles
+Everything solid	Alles ondoorzichtig
 Example projects	Voorbeeldprojecten
 Example: {}	Voorbeeld: {}
 Exchange log	Uitwisselingslogboek
@@ -1328,6 +1329,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Hoogste: de laagste spanning
 Highlight device	Apparaat markeren
 Hinge	Scharnier
+Hold the view	Weergave vasthouden
 Holder distance	Houderafstand
 Holders on the roof	Houders op het dak
 Holders on the walls	Houders aan de muren
@@ -3362,6 +3364,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Het rapport als tabellen en rapportpagina's
 The report block has changed	Het rapportblok is gewijzigd
 The report definition comes from the standard {}: give it another name to store it as the project's own	De rapportdefinitie komt uit norm {}: geef deze een andere naam om haar als eigen definitie van het project op te slaan
+The rest hidden	De rest verborgen
+The rest see-through	De rest doorzichtig
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Het lint met het tabblad Bestand vervangt de menu's; Ctrl+Shift+P vindt elke opdracht.
 The room has no window to the sky	De ruimte heeft geen raam naar de hemel
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	De ruimte of het armatuur die in de verlichtingsweergave is gekozen: gebruik, vereiste verlichtingssterkte, werkvlak en reflectiefactoren van een ruimte; plaats, ophanging, draaiing en licht van een armatuur
@@ -3418,6 +3422,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	De ve
 The update failed	De update is mislukt
 The values are texts in the source language: the dictionary translates them and the missing words list them	De waarden zijn teksten in de brontaal: het woordenboek vertaalt ze en de lijst met ontbrekende woorden toont ze
 The vertical wire	De verticale draad
+The view keeps its angle, zoom and place while you go from one to the next	De weergave houdt hoek, zoom en plaats terwijl u van de een naar de volgende gaat
 The web version is updated on its server.	De webversie wordt op haar server bijgewerkt.
 The wire tool routes around symbols and other wires	Het draadgereedschap routeert om symbolen en andere draden heen
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	De draden na zijn polen (1 naar 2, 3 naar 4, N naar N') krijgen het potentiaal ervoor, met zijn kleur en doorsnede: de draad na een installatieautomaat blijft L1

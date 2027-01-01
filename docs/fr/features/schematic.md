@@ -839,6 +839,10 @@ actuelle* et *Dans la structure* (`=A1+L1` : appareils, bornes et câbles selon 
 reste selon sa page) limitent la recherche et le remplacement. Les potentiels et les macros
 placées se trouvent par leur nom.
 
+*Aller à* (*Accueil › Rechercher*, aussi d'un clic droit sur un appareil) liste tous les endroits
+de l'appareil sélectionné : ses fonctions sur les pages et ses éléments dans l'implantation
+d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`.
+
 ## Navigateurs
 
 Pages (au choix regroupées par structure avec les descriptions de la

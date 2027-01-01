@@ -751,6 +751,10 @@ is `$1` in the replacement. *Only the current page* and *In the structure* (`=A1
 terminals and cables by their tag, the rest by its page) limit the search and the replacement.
 Potentials and placed macros are found by name.
 
+*Go to* (*Home › Find*, also with a right click on a device) lists every place of the selected
+device: its functions on the pages and its items in the panel layout, there in the 2D and the 3D
+view. A click goes there. Command: `list_placements`.
+
 ## Navigators
 
 Pages (optionally grouped by structure with the descriptions of the

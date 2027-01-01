@@ -785,7 +785,6 @@ Flow switch NO (NFPA)	Czujnik przepływu, zwierny (NFPA)
 Fluid	Płyn
 Fluid component	Element płynowy
 Fluid port connected to an electrical connection point: {}	Przyłącze płynowe połączone z elektrycznym punktem połączenia: {}
-Fluid power	Technika płynowa
 Fluid power (ISO 1219)	Napędy płynowe (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Technika płynowa i elektryka w jednym projekcie: schemat pneumatyczny z zespołem przygotowania powietrza, wyspą zaworową, zaworami 5/2, zaworami dławiąco-zwrotnymi i siłownikami; cewki elektrozaworów i wyłączniki krańcowe są powiązane z zaworami i siłownikami.
 Fluid power and process	Technika płynowa i procesowa

@@ -1075,6 +1075,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt
+Everything solid	Allt ogenomskinligt
 Example projects	Exempelprojekt
 Example: {}	Exempel: {}
 Exchange log	Utbyteslogg
@@ -1328,6 +1329,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Högsta: den lägsta spänningen
 Highlight device	Markera apparat
 Hinge	Gångjärn
+Hold the view	Håll kvar vyn
 Holder distance	Hållaravstånd
 Holders on the roof	Hållare på taket
 Holders on the walls	Hållare på väggarna
@@ -3362,6 +3364,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Rapporten som tabeller och rapportsidor
 The report block has changed	Rapportblocket har ändrats
 The report definition comes from the standard {}: give it another name to store it as the project's own	Rapportdefinitionen kommer från standarden {}: ge den ett annat namn för att spara den som projektets egen
+The rest hidden	Resten dold
+The rest see-through	Resten genomskinlig
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Menyfliksområdet med fliken Arkiv ersätter menyerna; Ctrl+Shift+P hittar alla kommandon.
 The room has no window to the sky	Rummet har inget fönster mot himlen
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Rummet eller armaturen som valts i belysningsvyn: användning, krävd belysningsstyrka, arbetsplan och reflektanser för ett rum; plats, upphängning, vridning och ljus för en armatur
@@ -3418,6 +3422,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Enhet
 The update failed	Uppdateringen misslyckades
 The values are texts in the source language: the dictionary translates them and the missing words list them	Värdena är texter på källspråket: ordlistan översätter dem och listan över saknade ord visar dem
 The vertical wire	Den lodräta ledningen
+The view keeps its angle, zoom and place while you go from one to the next	Vyn behåller vinkel, zoom och plats när du går från den ena till nästa
 The web version is updated on its server.	Webbversionen uppdateras på sin server.
 The wire tool routes around symbols and other wires	Ledningsverktyget drar runt symboler och andra ledningar
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Ledningarna efter dess poler (1 till 2, 3 till 4, N till N') får potentialen före dem, med dess färg och tvärsnitt: ledningen efter en dvärgbrytare är fortfarande L1

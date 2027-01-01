@@ -1044,6 +1044,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Everything	全部
+Everything solid	全部不透明
 Example projects	示例项目
 Example: {}	示例：{}
 Exchange log	交换日志
@@ -1292,6 +1293,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	最高：最低电压
 Highlight device	突出显示设备
 Hinge	铰链
+Hold the view	保持视图
 Holder distance	支架间距
 Holders on the roof	屋顶上的支架
 Holders on the walls	墙上的支架
@@ -3248,6 +3250,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	以表格和报表页显示报告
 The report block has changed	报表块已更改
 The report definition comes from the standard {}: give it another name to store it as the project's own	报表定义来自标准 {}：请为其指定其他名称，以便存为项目自己的定义
+The rest hidden	隐藏其余部分
+The rest see-through	其余部分透明
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	带“文件”选项卡的功能区取代了菜单；Ctrl+Shift+P 可查找任意命令。
 The room has no window to the sky	房间没有通向天空的窗
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	在照明视图中选取的房间或灯具：房间的用途、要求照度、工作面和反射率；灯具的位置、悬吊、旋转和光线
@@ -3303,6 +3307,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	观�
 The update failed	更新失败
 The values are texts in the source language: the dictionary translates them and the missing words list them	这些值是源语言的文本：词典翻译它们，缺失词列表显示它们
 The vertical wire	垂直导线
+The view keeps its angle, zoom and place while you go from one to the next	从一个转到下一个时，视图保持其角度、缩放和位置
 The web version is updated on its server.	网页版在其服务器上更新。
 The wire tool routes around symbols and other wires	导线工具绕开符号和其他导线布线
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	其极之后的导线（1 到 2、3 到 4、N 到 N'）采用之前的电位及其颜色和截面积：断路器之后的导线仍为 L1

@@ -1075,6 +1075,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Everything	Vše
+Everything solid	Vše neprůhledné
 Example projects	Ukázkové projekty
 Example: {}	Příklad: {}
 Exchange log	Protokol výměny
@@ -1328,6 +1329,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Nejvyšší: nejnižší napětí
 Highlight device	Zvýraznit přístroj
 Hinge	Závěs
+Hold the view	Podržet pohled
 Holder distance	Vzdálenost podpěr
 Holders on the roof	Podpěry na střeše
 Holders on the walls	Podpěry na stěnách
@@ -3362,6 +3364,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Zpráva jako tabulky a stránky výkazů
 The report block has changed	Blok výkazů se změnil
 The report definition comes from the standard {}: give it another name to store it as the project's own	Definice výkazu pochází z normy {}: dejte jí jiný název, aby se uložila jako vlastní definice projektu
+The rest hidden	Zbytek skrytý
+The rest see-through	Zbytek průhledný
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Pás karet s kartou Soubor nahrazuje nabídky; Ctrl+Shift+P najde libovolný příkaz.
 The room has no window to the sky	Místnost nemá okno k obloze
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Místnost nebo svítidlo vybrané v zobrazení osvětlení: využití, požadovaná osvětlenost, pracovní rovina a činitele odrazu místnosti; místo, zavěšení, otočení a světlo svítidla
@@ -3418,6 +3422,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Jedno
 The update failed	Aktualizace se nezdařila
 The values are texts in the source language: the dictionary translates them and the missing words list them	Hodnoty jsou texty ve zdrojovém jazyce: slovník je překládá a seznam chybějících slov je zobrazí
 The vertical wire	Svislý vodič
+The view keeps its angle, zoom and place while you go from one to the next	Pohled si ponechá úhel, přiblížení i místo, když přecházíte od jednoho k dalšímu
 The web version is updated on its server.	Webová verze se aktualizuje na svém serveru.
 The wire tool routes around symbols and other wires	Nástroj pro vodiče vede vodiče kolem symbolů a jiných vodičů
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Vodiče za jeho póly (1 do 2, 3 do 4, N do N') přebírají potenciál před nimi, s jeho barvou a průřezem: vodič za jističem je stále L1

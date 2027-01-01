@@ -1672,6 +1672,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every group on pages of its own	Jede Gruppe auf eigenen Seiten	Chaque groupe sur ses propres pages	Cada grupo en sus propias páginas
 Every item of the scope that meets the conditions must meet the requirement.	Jedes Element des Bereichs, das die Bedingungen erfüllt, muss die Anforderung erfüllen.	Chaque élément de la portée qui remplit les conditions doit remplir l'exigence.	Cada elemento del ámbito que cumple las condiciones debe cumplir el requisito.
 Every library item that can be judged is used.	Jedes Bibliothekselement, das sich beurteilen lässt, wird verwendet.	Chaque élément de bibliothèque qui peut être jugé est utilisé.	Todos los elementos de biblioteca que se pueden juzgar se usan.
+Every place of the selected device: its functions on the pages, its items in the panel layout	Alle Stellen des ausgewählten Betriebsmittels: seine Funktionen auf den Seiten, seine Elemente im Schaltschrankaufbau	Tous les endroits de l'appareil sélectionné : ses fonctions sur les pages, ses éléments dans l'implantation d'armoire	Todos los lugares del dispositivo seleccionado: sus funciones en las páginas, sus elementos en el diseño del armario
 Every project without a value of its own takes this one	Jedes Projekt ohne eigenen Wert übernimmt diesen	Chaque projet sans valeur propre prend celle-ci	Cada proyecto sin valor propio toma este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jeder Start beginnt ohne Projekt: zuletzt verwendete Projekte, die Demo- und die Beispielprojekte und das Tutorial	Chaque démarrage commence sans projet : projets récents, le projet de démonstration et les exemples, et le tutoriel	Cada inicio comienza sin proyecto: proyectos recientes, el proyecto de demostración y los de ejemplo, y el tutorial
 Every symbol of the project is placed	Jedes Symbol des Projekts ist platziert	Chaque symbole du projet est placé	Todos los símbolos del proyecto están colocados
@@ -1679,6 +1680,7 @@ Every tool is a pane: drag its tab beside the page, into the navigators or out a
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jede Leitung zwischen zwei Anschlüssen erhält eine eigene Nummer, z. B. für vorkonfektionierte Leitungen: Eine Verbindung von A über B nach C erhält zwei.	Chaque fil entre deux points de raccordement reçoit son propre numéro, p. ex. pour des fils précoupés : une liaison bouclée de A par B vers C en reçoit deux.	Cada hilo entre dos puntos de conexión recibe su propio número, p. ej. para hilos precortados: una conexión puenteada de A por B a C recibe dos.
 Everyone who can see the repository sees it at once	Alle, die das Repository sehen können, sehen ihn sofort	Tous ceux qui peuvent voir le dépôt la voient aussitôt	Todos los que pueden ver el repositorio lo ven al momento
 Everything	Alles	Tout	Todo
+Everything solid	Alles undurchsichtig	Tout opaque	Todo opaco
 Example projects	Beispielprojekte	Projets d'exemple	Proyectos de ejemplo
 Example: {}	Beispiel: {}	Exemple : {}	Ejemplo: {}
 Exchange log	Austauschprotokoll	Journal des échanges	Registro de intercambios
@@ -1916,6 +1918,7 @@ Function properties	Funktionseigenschaften	Propriétés de la fonction	Propiedad
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstext der Funktionen in dieser Spalte, die keinen eigenen haben (Betriebsmittelliste, Klemmen-, Stecker- und SPS-Pläne)	Texte de fonction des fonctions de cette colonne qui n'en ont pas (liste des appareils, plans de bornes, de connecteurs et d'API)	Texto de función de las funciones de esta columna que no tienen uno propio (lista de dispositivos, diagramas de bornes, conectores y PLC)
 Function texts	Funktionstexte	Textes de fonction	Textos de función
 Function {}	Funktion {}	Fonction {}	Función {}
+Functional	Funktional	Fonctionnel	Funcional
 Functions of the parts	Funktionen der Artikel	Fonctions des articles	Funciones de los artículos
 Functions of the program	Funktionen des Programms	Fonctions du programme	Funciones del programa
 Functions of the project data not placed yet	Funktionen der Projektdaten, die noch nicht platziert sind	Fonctions des données de projet pas encore placées	Funciones de los datos del proyecto aún no colocadas
@@ -1983,6 +1986,7 @@ Global variable list with direct addresses for CODESYS, TwinCAT and others	Globa
 Glossary	Glossar	Glossaire	Glosario
 Go back to before this request: the project and the chat	Zum Stand vor dieser Anfrage zurückkehren: Projekt und Chat	Revenir à l'état d'avant cette requête : le projet et la discussion	Volver al estado anterior a esta solicitud: el proyecto y el chat
 Go on working locally; Save saves to a local file	Lokal weiterarbeiten; Speichern speichert in eine lokale Datei	Continuer en local ; Enregistrer enregistre dans un fichier local	Seguir trabajando localmente; Guardar guarda en un archivo local
+Go to	Gehe zu	Aller à	Ir a
 Go to page	Zur Seite	Aller à la page	Ir a la página
 Goes back by itself while nothing moves it forward	Fährt von selbst zurück, solange nichts sie vorwärts bewegt	Revient de lui-même tant que rien ne le fait avancer	Vuelve por sí solo mientras nada lo mueve hacia delante
 Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Geht zur Ansicht davor zurück: die Seite und der Zoom vor einem Einpassen, einem Sprung zu einer anderen Seite oder einem Element oder vor dem Zoomen und Verschieben	Revient à la vue d'avant : la page et le zoom affichés avant un ajustement, un saut vers une autre page ou un élément, ou un zoom et un déplacement	Vuelve a la vista anterior: la página y el zoom mostrados antes de un ajuste, un salto a otra página o elemento, o de hacer zoom y desplazar
@@ -2065,6 +2069,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Höchste: die niedrigste Spannung	La plus haute : la tension la plus basse	Más alta: la tensión más baja
 Highlight device	Betriebsmittel hervorheben	Mettre l'appareil en évidence	Resaltar dispositivo
 Hinge	Scharnier	Charnière	Bisagra
+Hold the view	Ansicht halten	Garder la vue	Mantener la vista
 Holder distance	Halterabstand	Distance des supports	Distancia de soportes
 Holders on the roof	Halter auf dem Dach	Supports sur le toit	Soportes en el tejado
 Holders on the walls	Halter an den Wänden	Supports sur les murs	Soportes en los muros
@@ -3247,6 +3252,7 @@ Own drawn form	Eigenes gezeichnetes Formular	Formulaire dessiné personnalisé	F
 Own groups	Eigene Gruppen	Groupes personnels	Grupos propios
 Own picture	Eigenes Bild	Image propre	Imagen propia
 Own place	Eigene Stelle	Place propre	Lugar propio
+P&I diagram	R&I-Fließschema	Schéma TI	Diagrama P&I
 PCT loops (pre-planning)	PLT-Stellen (Vorplanung)	Boucles CCP (pré-étude)	Lazos PCT (preplanificación)
 PDF with comments	PDF mit Kommentaren	PDF avec commentaires	PDF con comentarios
 PDF {}	PDF {}	PDF {}	PDF {}
@@ -3305,6 +3311,7 @@ Pages to insert: {}	Einzufügende Seiten: {}	Pages à insérer : {}	Páginas por
 Pages, panel layout and plans	Seiten, Schaltschrankaufbau und Pläne	Pages, implantation d'armoire et plans	Páginas, diseño del armario y planos
 Pages: {}	Seiten: {}	Pages : {}	Páginas: {}
 Pages: {} inserted, {} changed, {} deleted, {} left as they are	Seiten: {} eingefügt, {} geändert, {} gelöscht, {} unverändert gelassen	Pages : {} insérées, {} modifiées, {} supprimées, {} laissées telles quelles	Páginas: {} insertadas, {} cambiadas, {} eliminadas, {} dejadas como están
+Pair cross-reference	Paarverweis	Renvoi par paire	Referencia cruzada por pares
 Pair objects by	Objekte zuordnen nach	Associer les objets par	Emparejar objetos por
 Paired objects: {}	Zugeordnete Objekte: {}	Objets associés : {}	Objetos emparejados: {}
 Pairs in schematic order (1-2, 3-4 …)	Paare in Schaltplanreihenfolge (1-2, 3-4 …)	Paires dans l'ordre du schéma (1-2, 3-4 …)	Pares en el orden del esquema (1-2, 3-4 …)
@@ -4143,6 +4150,7 @@ Segments	Abschnitte	Tronçons	Tramos
 Segregation	Trennung	Séparation	Separación
 Segregation factor	Trennungsfaktor	Facteur de séparation	Factor de separación
 Select / move (Esc)	Auswählen / Verschieben (Esc)	Sélectionner / déplacer (Échap)	Seleccionar / mover (Esc)
+Select a device first	Zuerst ein Betriebsmittel auswählen	Sélectionner d'abord un appareil	Seleccione primero un dispositivo
 Select a file to import it	Datei auswählen, um sie zu importieren	Sélectionnez un fichier pour l'importer	Seleccione un archivo para importarlo
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Funktionsdefinition auswählen. Projektdefinitionen (fett) können geändert werden und werden in Eigenschaftsbibliotheken gespeichert.	Sélectionnez une définition de fonction. Les définitions de projet (en gras) sont modifiables et enregistrées dans les bibliothèques de propriétés.	Seleccione una definición de función. Las definiciones de proyecto (en negrita) se pueden modificar y se guardan en las bibliotecas de propiedades.
 Select a macro.	Wählen Sie ein Makro.	Sélectionnez une macro.	Selecciona una macro.
@@ -5148,6 +5156,8 @@ The report that sums the parts of a project: one row per part with its quantity.
 The repository is set up	Das Repository ist eingerichtet	Le dépôt est configuré	El repositorio está configurado
 The repository is set up. The set-up can be run again, for example to add the workflow:	Das Repository ist eingerichtet. Die Einrichtung kann erneut ausgeführt werden, etwa um den Workflow hinzuzufügen:	Le dépôt est configuré. La configuration peut être relancée, par exemple pour ajouter le workflow :	El repositorio está configurado. La configuración se puede ejecutar de nuevo, por ejemplo para añadir el workflow:
 The repository names submodules, which were not fetched: git submodule update --init gets them	Das Repository nennt Submodule, die nicht geholt wurden: git submodule update --init holt sie	Le dépôt nomme des sous-modules, qui n'ont pas été récupérés : git submodule update --init les récupère	El repositorio nombra submódulos, que no se obtuvieron: git submodule update --init los obtiene
+The rest hidden	Übriges ausgeblendet	Le reste masqué	El resto oculto
+The rest see-through	Übriges durchscheinend	Le reste transparent	El resto translúcido
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Das Menüband mit der Registerkarte Datei ersetzt die Menüs; Strg+Umschalt+P findet jeden Befehl.	Le ruban avec l'onglet Fichier remplace les menus ; Ctrl+Maj+P trouve n'importe quelle commande.	La cinta de opciones con la pestaña Archivo sustituye a los menús; Ctrl+Mayús+P encuentra cualquier comando.
 The ribbon: File opens, saves, imports, exports and prints; the tabs hold the commands by topic. Alt shows the key tips, Ctrl+Shift+P finds any command, F6 moves between the panes, F1 opens the help of the pane in use.	Das Menüband: Datei öffnet, speichert, importiert, exportiert und druckt; die Registerkarten enthalten die Befehle nach Thema. Alt zeigt die Tastentipps, Strg+Umschalt+P findet jeden Befehl, F6 wechselt zwischen den Bereichen, F1 öffnet die Hilfe des verwendeten Bereichs.	Le ruban : Fichier ouvre, enregistre, importe, exporte et imprime ; les onglets regroupent les commandes par thème. Alt affiche les infobulles de touches, Ctrl+Maj+P trouve n'importe quelle commande, F6 passe d'un volet à l'autre, F1 ouvre l'aide du volet utilisé.	La cinta: Archivo abre, guarda, importa, exporta e imprime; las pestañas agrupan los comandos por tema. Alt muestra las sugerencias de teclas, Ctrl+Mayús+P encuentra cualquier comando, F6 cambia entre paneles, F1 abre la ayuda del panel en uso.
 The roofs of the building with their windows and PV arrays	Die Dächer des Gebäudes mit ihren Fenstern und PV-Anlagen	Les toits du bâtiment avec leurs fenêtres et champs photovoltaïques	Las cubiertas del edificio con sus ventanas y campos fotovoltaicos
@@ -5240,6 +5250,7 @@ The users and computers met over a project folder on a share, with their keys, a
 The values are texts in the source language: the dictionary translates them and the missing words list them	Die Werte sind Texte in der Quellsprache: das Wörterbuch übersetzt sie und die Liste der fehlenden Wörter zeigt sie	Les valeurs sont des textes dans la langue source : le dictionnaire les traduit et la liste des mots manquants les affiche	Los valores son textos en el idioma de origen: el diccionario los traduce y la lista de palabras que faltan los muestra
 The values that exist together, each with its part. Without a combination every value can be inserted.	Die Werte, die es zusammen gibt, jeweils mit ihrem Artikel. Ohne Kombination kann jeder Wert eingefügt werden.	Les valeurs qui existent ensemble, chacune avec son article. Sans combinaison, toute valeur peut être insérée.	Los valores que existen juntos, cada uno con su artículo. Sin combinaciones se puede insertar cualquier valor.
 The vertical wire	Die senkrechte Leitung	Le fil vertical	El cable vertical
+The view keeps its angle, zoom and place while you go from one to the next	Die Ansicht behält Winkel, Zoom und Ort, während Sie vom einen zum nächsten gehen	La vue garde son angle, son zoom et sa place pendant que vous passez de l'un au suivant	La vista conserva su ángulo, zoom y sitio mientras pasa de uno al siguiente
 The view shows the whole face again	Die Ansicht zeigt wieder die ganze Fläche	La vue montre de nouveau toute la face	La vista muestra de nuevo toda la cara
 The views of an enclosure are dragged together and have one scale and enclosure; this one stands for itself	Die Ansichten eines Gehäuses werden gemeinsam gezogen und haben einen Maßstab und ein Gehäuse; diese steht für sich	Les vues d'une armoire se déplacent ensemble et ont une même échelle et une même armoire ; celle-ci est à part	Las vistas de un armario se arrastran juntas y tienen una misma escala y un mismo armario; esta va aparte
 The web version is updated on its server.	Die Webversion wird auf ihrem Server aktualisiert.	La version web est mise à jour sur son serveur.	La versión web se actualiza en su servidor.
@@ -5348,6 +5359,7 @@ Top left corner	Linke obere Ecke	Coin supérieur gauche	Esquina superior izquier
 Top level	Oberste Ebene	Premier niveau	Nivel superior
 Top right	Oben rechts	En haut à droite	Arriba a la derecha
 Top right corner	Rechte obere Ecke	Coin supérieur droit	Esquina superior derecha
+Topology	Topologie	Topologie	Topología
 Total quantity	Gesamtmenge	Quantité totale	Cantidad total
 Total row	Summenzeile	Ligne de total	Fila de total
 Total selectivity	Vollselektivität	Sélectivité totale	Selectividad total

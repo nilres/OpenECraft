@@ -778,7 +778,6 @@ Flow switch NO (NFPA)	Flussostato NA (NFPA)
 Fluid	Fluido
 Fluid component	Componente fluidico
 Fluid port connected to an electrical connection point: {}	Attacco fluidico collegato a un punto di connessione elettrico: {}
-Fluid power	Fluidica
 Fluid power (ISO 1219)	Oleodinamica e pneumatica (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidica ed elettrica in un unico progetto: schema pneumatico con gruppo trattamento aria, isola di valvole, valvole 5/2, regolatori di flusso e cilindri; bobine e finecorsa sono collegati alle valvole e ai cilindri.
 Fluid power and process	Fluidica e processo

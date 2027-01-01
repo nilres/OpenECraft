@@ -35,6 +35,18 @@ Ein in der 2D- oder 3D-Ansicht angeklickter Draht oder ein Element wird in seine
 Checkliste ins Bild geblättert; Einstellungen › Erscheinungsbild › *Zum ausgewählten Draht oder
 Betriebsmittel blättern* schaltet dies ab.
 
+## Die 3D-Ansicht der Assistenten
+
+Die Ansicht wendet sich jedem Draht oder Element zu, das das aktuelle wird. *Ansicht halten* behält
+stattdessen Winkel, Zoom und Ort; nur bei einem anderen Gehäuse, oder wenn vom Gehäuse nichts zu sehen
+ist, zeigt sie das ganze Gehäuse von derselben Seite. *Einpassen* zeigt das ganze Gehäuse von der
+üblichen Seite. Die Ausrüstung ist undurchsichtig, durchscheinend oder ausgeblendet: das aktuelle
+Element oder die Betriebsmittel an beiden Enden des aktuellen Drahts bleiben immer undurchsichtig, und
+solange nichts das aktuelle ist, ist alles undurchsichtig. Ein Klick wählt durchscheinende Ausrüstung,
+ausgeblendete nicht; im Verdrahtungsassistenten auch einen Draht hinter durchscheinender Ausrüstung. Der
+aktuelle Draht ist auf seinem ganzen Weg in der Farbe der Auswahl gezeichnet, welche Farbe er selbst
+auch hat. Diese Einstellungen gehören nicht zum Projekt.
+
 ## Über einen gescannten Code finden
 
 Beide Assistenten haben ein Feld für einen **gescannten oder eingegebenen Code**. Einmal hineinklicken.
