@@ -1,0 +1,1 @@
+- **Small faults repaired (#2810):** a device without parts shows the price and weight `0`, not `-0`; a whole number that is too large for a command (a first page number, a counting step) is called that, not negative; `duplicate_pages` copies a page that is named twice once.

@@ -215,7 +215,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                 egui::ScrollArea::vertical().id_salt("macrolist").auto_shrink([false, false]).show(ui, |ui| {
                     // The tree of the Insert center: category levels split at " / ", the same search.
                     let search = crate::insert_center::InsertCenter { query: st.macro_filter.clone(), ..Default::default() };
-                    let tree = st.macro_tree.macros(&lib.macros.iter().collect::<Vec<_>>(), &search);
+                    let tree = st.macro_tree.macros(&lib.macros.iter().collect::<Vec<_>>(), &lib.order, &search);
                     let searching = !search.query.trim().is_empty();
                     for node in &tree.children {
                         macro_node(ui, lib, st.macro_sel.as_deref(), node, searching, &mut pick);
@@ -886,7 +886,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         });
         ui.add_space(4.0);
         egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("strip").striped(true).num_columns(9).spacing([10.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("strip_terminals").striped(true).num_columns(9).spacing([10.0, 4.0]).show(ui, |ui| {
                 for h in ["", tr("Terminal"), tr("Level"), tr("Jumper"), tr("External (top)"), tr("Internal (bottom)"), tr("Potential"), tr("Function text"), tr("Location")] {
                     ui.label(RichText::new(h).strong());
                 }
@@ -977,10 +977,8 @@ pub struct PlcOverviewOut {
     pub notes: Vec<String>,
     /// The click that changes the project, one undo step.
     pub step: Option<Step>,
-    /// The symbol table to save (CSV).
-    pub csv: Option<String>,
-    /// The symbol table waits for the analysis of the project as it is now ([`symbol_table`]).
-    pub csv_later: bool,
+    /// The symbol table is to be saved (CSV).
+    pub csv: bool,
     /// A symbol table is to be opened.
     pub import: bool,
     /// The page and the object to show.
@@ -1140,15 +1138,6 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
     if readdress {
         out.step = Some(Step::Readdress(card));
     }
-    if export {
-        out.csv_later = !session.reports_ready(&[]);
-        out.csv = (!out.csv_later).then(|| symbol_table(session, plugins));
-    }
+    out.csv = export;
     out
-}
-
-/// The symbol table (CSV) of the project as it is now.
-pub fn symbol_table(session: &mut Session, plugins: &Plugins) -> String {
-    session.analysis_now(plugins);
-    plc::symbol_table(&session.prj, &session.analysis.netlist)
 }

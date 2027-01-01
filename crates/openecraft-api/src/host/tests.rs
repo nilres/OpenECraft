@@ -838,6 +838,33 @@ mod released_pages {
         assert_eq!(prj, before);
     }
 
+    /// #2787: the data of a device or a cable lies beside the pages; it stays where a released page shows it.
+    #[test]
+    fn data_beside_the_pages_stays_where_a_released_page_shows_it() {
+        let run = |prj: &Project, name: &str, a: Value| {
+            let (p, mut work) = (Plugins::new(Vec::<String>::new()), prj.clone());
+            let mut h = History::new(&work);
+            p.run_txn(p.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, &args(a)).map(|_| work)
+        };
+        let (_, mut prj, _, _) = released();
+        let describe = || json!({ "object": "device:-K1", "values": { "device.description": "Main contactor" } });
+        assert!(run(&prj, "set_properties", describe()).is_ok(), "no released page shows the description");
+        let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
+        let shown = openecraft_core::model::PlacedProp { key: "device.description".into(), ..Default::default() };
+        prj.pages[at].symbols.iter_mut().find(|s| s.tag == "-K1").unwrap().props.push(shown);
+        let e = run(&prj, "set_properties", describe()).unwrap_err();
+        assert!(e.contains(&format!("released pages {}:", prj.pages[at].name)) && e.contains("start_revision"), "{e}");
+        prj.pages[at].locked = false;
+        assert!(run(&prj, "set_properties", describe()).is_ok(), "the page is not released");
+        // The cores of a cable are the labels of its wires; its length is on no page.
+        let (_, prj, _, _) = released();
+        let cable = prj.cables.iter().find(|c| c.core_rows.iter().any(|r| r.connection.is_some())).expect("a cable with connections");
+        let other: Vec<String> = cable.core_list().iter().map(|c| format!("{c}x")).collect();
+        let e = run(&prj, "set_cable", json!({ "cable": cable.tag, "cores": other.join(" ") })).unwrap_err();
+        assert!(e.contains("start_revision"), "{e}");
+        assert!(run(&prj, "set_cable", json!({ "cable": cable.tag, "length": 77 })).is_ok());
+    }
+
     #[test]
     fn every_command_that_changes_the_project_takes_the_parameter() {
         let (p, _, _, _) = released();

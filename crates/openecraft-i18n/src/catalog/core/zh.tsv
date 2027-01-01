@@ -43,6 +43,7 @@ A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
 A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
+A page of the PDF file has no size or is too large	PDF 文件的一个页面没有大小或太大
 A pair the current passes through joins connection point {} to itself	电流通过的一对连接点把连接点 {} 与自身相连
 A pipe run turns at right angles	管道走线只能直角转弯
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	这是规划辅助，而非依据标准的验证：房间的维持照度，由其灯具的配光以及表面和家具反射的光计算得出，不含日光
@@ -330,7 +331,6 @@ Communication	通信
 Communication and data	通信与数据
 Communication module	通信模块
 Compact enclosure (wall-mounted)	紧凑型机柜（壁挂式）
-Comparison schemes	比较方案
 Completed	已完成
 Components must be UL listed or recognized (UL 508A, 29)	元件必须经过 UL 列名或认可 (UL 508A, 29)
 Compressed air	压缩空气
@@ -663,7 +663,6 @@ Every page but the report pages; the report blocks stay to generate them again	�
 Excel workbook	Excel 工作簿
 Exhaust {} open to the atmosphere (no silencer)	排气口 {} 向大气开放（无消声器）
 Explosion protection marking	防爆标志
-Export profiles	导出配置
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	导出含物料主数据的物料清单；导入 ERP 编号、价格、库存和交货期
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	导出用于 PCB 设计的设备和点对点连接；导入元器件的部件分配和描述
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	导出工程物料清单（位置、设备、部件）；导入物料 ID、修订和生命周期状态
@@ -910,7 +909,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	抗冲击等级 (IK)
-Import schemes	导入方案
 Imported A3 landscape, {} columns	导入的 A3 横向，{} 列
 Imported A3 portrait, {} columns	导入的 A3 纵向，{} 列
 Imported A4 landscape, {} columns	导入的 A4 横向，{} 列
@@ -1351,7 +1349,6 @@ Number of switch positions	开关挡位数
 Number of symbols	符号数
 Number of undo steps	撤销步数
 Numbering schemes of the library items	库条目的编号方案
-Numbering schemes of the revision index	修订索引的编号方案
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
@@ -2073,6 +2070,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	结构标识符 {} 未在结构标识符管理中定义
 Structure identifier {} must not contain blanks or the signs = + - & # / :	结构标识符 {} 不得包含空格或符号 = + - & # / :
 Structure identifier {} must not contain the reserved character {}	结构标识符 {} 不得包含保留字符 {}
+Structure identifier {} must not have an empty level	结构标识符 {} 不得包含空级别
 Structure identifiers	结构标识符
 Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
@@ -2315,7 +2313,6 @@ The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
-The scheme needs a name	方案需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
