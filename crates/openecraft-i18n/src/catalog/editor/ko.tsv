@@ -2212,7 +2212,7 @@ Placeholders	자리 표시자
 Placeholders are filled, e.g. a link with {project} and {page}	자리 표시자가 채워집니다(예: {project}와 {page}가 포함된 링크)
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	태그, 텍스트 및 기능 텍스트의 {MOTOR}와 같은 자리 표시자는 삽입 시 채워집니다.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	자리 표시자: {n} 카운터(나머지 값별로 카운트), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n}이 없으면 텍스트가 같은 연결은 번호를 공유합니다.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	자리 표시자: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	자리 표시자: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	배치 스키마
 Places	자리
 Placing symbols	심볼 배치

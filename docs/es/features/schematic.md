@@ -318,8 +318,8 @@ página remite hacia delante, la última hacia atrás; los puntos de una sola p�
 remiten entre sí.
 
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
-cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`
-y `{column}` de la contraparte, `{label}` su nombre, `{device}` la designación del
+cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`,
+`{column}` y `{row}` de la contraparte, `{label}` su nombre, `{device}` la designación del
 dispositivo al que el conductor llega primero desde la contraparte (un borne, un pin de
 conector o un punto de conexión de un dispositivo en su página), `{device.short}` esa
 designación sin la estructura igual a la del punto, `{pin}` su punto de conexión (`A1`,
@@ -328,6 +328,14 @@ el borne `3@2`, con su punto de conexión `1:a`). `{device.short}:{pin} {ref}` m
 un punto cuyo conductor no llega a ningún dispositivo solo muestra `/3.2`. Un punto de
 interrupción puede tener un texto propio en su propiedad *Texto de la referencia
 cruzada*. Comando: `set_cross_references --interruption_text`.
+
+*En las líneas de fluido* da a los puntos de interrupción cuya línea llega a un dispositivo de fluidos un texto propio
+(vacío: como los demás puntos). `{medium}` es allí la letra del medio: `P` aire comprimido y vacío, `H` aceite hidráulico,
+`C` refrigerante, `L` lubricante, `G` gas, ninguna para los medios de un edificio o de una planta de proceso. *Como en ISO
+1219-2* escribe `{label}-{medium}{page}-{row}/{column}`: una línea `001` cortada entre dos páginas muestra en un extremo
+`001-P4-B/2`, su nombre, el medio y la página del otro extremo y la fila y la columna allí, y el otro extremo remite de la
+misma manera. Ambos siguen cuando se mueve una página o un punto. Comando:
+`set_cross_references --fluid_interruption_text`.
 
 Un punto de interrupción es *entrante* o *saliente*. Las propiedades muestran ambos tipos
 como imágenes, para el punto que se coloca (Tab: el otro tipo) y para los colocados, uno o

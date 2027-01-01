@@ -282,8 +282,8 @@ lists them all, and each of them refers back to it. The first page refers on, th
 back; points all on one page refer to each other.
 
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
-in the same dialog: `{ref}` the reference as above (the default), `{page}` and
-`{column}` of the counterpart, `{label}` its name, `{device}` the tag of the device the
+in the same dialog: `{ref}` the reference as above (the default), `{page}`,
+`{column}` and `{row}` of the counterpart, `{label}` its name, `{device}` the tag of the device the
 conductor reaches first from the counterpart (a terminal, plug pin or connection point
 of a device on its page), `{device.short}` that tag without the structure equal to the
 point's, `{pin}` its connection point (`A1`, the terminal `3@2`, with its connection
@@ -291,6 +291,13 @@ point `1:a`). `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder 
 a value takes the text up to the next one along, so that a point whose conductor reaches
 no device shows only `/3.2`. An interruption point can have a text of its own in its
 property *Cross reference text*. Command: `set_cross_references --interruption_text`.
+
+*On fluid lines* gives the interruption points whose line reaches a fluid device a text of their own (empty: as the
+other points). `{medium}` is the letter of the medium there: `P` compressed air and vacuum, `H` hydraulic oil, `C`
+coolant, `L` lubricant, `G` gas, none for the media of a building or a process plant. *As in ISO 1219-2* fills in
+`{label}-{medium}{page}-{row}/{column}`: a line `001` cut between two pages shows at one end `001-P4-B/2`, its name, the
+medium and page of the other end and the row and column there, and the other end refers back in the same way. Both
+follow when a page or a point moves. Command: `set_cross_references --fluid_interruption_text`.
 
 An interruption point is *incoming* or *outgoing*. The properties show both types as
 pictures, for the point being placed (Tab: the other type) and for placed ones, one or

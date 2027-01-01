@@ -319,8 +319,8 @@ les cite tous et chacun renvoie à lui. La première page renvoie à la suite, l
 en arrière ; des points sur une seule page renvoient les uns aux autres.
 
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
-même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}` et
-`{column}` de la contrepartie, `{label}` son nom, `{device}` le repère de l'appareil que
+même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}`,
+`{column}` et `{row}` de la contrepartie, `{label}` son nom, `{device}` le repère de l'appareil que
 le conducteur atteint d'abord depuis la contrepartie (une borne, une broche de
 connecteur ou un point de raccordement d'un appareil sur sa page), `{device.short}` ce
 repère sans la structure égale à celle du point, `{pin}` son point de raccordement
@@ -329,6 +329,14 @@ repère sans la structure égale à celle du point, `{pin}` son point de raccord
 emporte le texte jusqu'au suivant, de sorte qu'un point dont le conducteur n'atteint
 aucun appareil n'affiche que `/3.2`. Un point d'interruption peut avoir son propre texte
 dans sa propriété *Texte du renvoi*. Commande : `set_cross_references --interruption_text`.
+
+*Sur les lignes de fluide* donne aux points d'interruption dont la ligne atteint un appareil fluide un texte propre (vide :
+comme les autres points). `{medium}` y est la lettre du fluide : `P` air comprimé et vide, `H` huile hydraulique, `C`
+liquide de refroidissement, `L` lubrifiant, `G` gaz, aucune pour les fluides d'un bâtiment ou d'une installation de
+procédé. *Comme dans ISO 1219-2* inscrit `{label}-{medium}{page}-{row}/{column}` : une ligne `001` coupée entre deux pages
+affiche à une extrémité `001-P4-B/2`, son nom, le fluide et la page de l'autre extrémité ainsi que la ligne et la colonne
+à cet endroit, et l'autre extrémité renvoie de la même façon. Les deux suivent quand une page ou un point est déplacé.
+Commande : `set_cross_references --fluid_interruption_text`.
 
 Un point d'interruption est *entrant* ou *sortant*. Les propriétés montrent les deux types
 en images, pour le point à placer (Tab : l'autre type) et pour les points placés, un ou

@@ -317,7 +317,7 @@ der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seit
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
 
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
-selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}` und `{column}` des
+selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
 Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das
 der Leiter vom Gegenstück aus zuerst erreicht (eine Klemme, ein Steckerpin oder ein
 Anschluss eines Betriebsmittels auf dessen Seite), `{device.short}` dieses Kennzeichen
@@ -327,6 +327,14 @@ ohne die Struktur, die der des Punkts gleicht, `{pin}` sein Anschluss (`A1`, die
 ein Punkt, dessen Leiter kein Betriebsmittel erreicht, nur `/3.2` zeigt. Ein
 Unterbrechungspunkt kann in seiner Eigenschaft *Querverweistext* einen eigenen Text
 haben. Befehl: `set_cross_references --interruption_text`.
+
+*Auf Fluidleitungen* gibt den Unterbrechungspunkten, deren Leitung ein Fluidbetriebsmittel erreicht, einen eigenen Text
+(leer: wie die anderen Punkte). `{medium}` ist dort der Buchstabe des Mediums: `P` Druckluft und Vakuum, `H` Hydrauliköl,
+`C` Kühlmittel, `L` Schmierstoff, `G` Gas, keiner bei den Medien eines Gebäudes oder einer Prozessanlage. *Wie in ISO
+1219-2* trägt `{label}-{medium}{page}-{row}/{column}` ein: Eine zwischen zwei Seiten aufgetrennte Leitung `001` zeigt an
+einem Ende `001-P4-B/2`, ihren Namen, Medium und Seite des anderen Endes sowie Zeile und Spalte dort, und das andere Ende
+verweist ebenso zurück. Beide folgen, wenn eine Seite oder ein Punkt verschoben wird. Befehl:
+`set_cross_references --fluid_interruption_text`.
 
 Ein Unterbrechungspunkt ist *ankommend* oder *abgehend*. Die Eigenschaften zeigen beide
 Typen als Bilder, für den Punkt, der platziert wird (Tab: der andere Typ), und für
