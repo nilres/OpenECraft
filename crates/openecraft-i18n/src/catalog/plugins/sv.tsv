@@ -1187,7 +1187,7 @@ Product (-) the region gives; empty = inherited	Produkt (-) som området ger; to
 Product filter (-)	Produktfilter (-)
 Production status	Produktionsstatus
 Profile name, e.g. SAP	Profilnamn, t.ex. SAP
-Program format: iso, heidenhain, punch or csv	Programformat: iso, heidenhain, punch eller csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programformat: iso, heidenhain, punch, csv eller template (som maskinens mall anger)
 Programs	Program
 Progress (%)	Förlopp (%)
 Project checks	Projektkontroller
@@ -1590,6 +1590,7 @@ The point is the active one of its safety channel pair	Punkten är den aktiva i 
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterna på dess mittlinje i rummets planritning (x, z i mm), från start till utgång; utan: från rummets mitt till dess dörr
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialen fortsätter genom polerna (1 till 2, 3 till 4, N till N'): ledningarna efter dem får dess färg och tvärsnitt; utan angivelse som funktionsmallen har det
 The program as Structured Text	Programmet som strukturerad text
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Mallen för programformatet: inställningar, sedan avsnitt med rader som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] och [footer] med platshållare inom klammerparenteser; tomt: ISO-formatet att börja med
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dess manifest) eller biblioteksmappen att skicka till; standard: projektets huvudbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har inget kontrollschema {}, och det kan inte läsas som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder

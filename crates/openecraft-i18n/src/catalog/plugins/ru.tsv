@@ -1186,7 +1186,7 @@ Product (-) the region gives; empty = inherited	Изделие (-), задава
 Product filter (-)	Фильтр продукта (-)
 Production status	Состояние производства
 Profile name, e.g. SAP	Имя профиля, например SAP
-Program format: iso, heidenhain, punch or csv	Формат программы: iso, heidenhain, punch или csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Формат программы: iso, heidenhain, punch, csv или template (как указывает шаблон станка)
 Programs	Программы
 Progress (%)	Ход выполнения (%)
 Project checks	Проверки проекта
@@ -1589,6 +1589,7 @@ The point is the active one of its safety channel pair	Точка являетс
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Шаблон формата программы: настройки, затем разделы со строками, например [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] и [footer], с подстановками в фигурных скобках; пусто: формат ISO для начала
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проекта (или её манифест) или папка библиотеки, в которую отправить; по умолчанию: основная библиотека проекта (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	В проекте нет схемы проверки {}, и её нельзя прочитать как файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов

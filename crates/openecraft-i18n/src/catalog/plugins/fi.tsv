@@ -2228,7 +2228,7 @@ Product filter (-)	Tuotesuodatin (-)
 Production status	Tuotannon tila
 Profile id of the grid operator, e.g. de-netze-bw (empty: national rules only)	Verkkoyhtiön profiilin ID, esim. de-netze-bw (tyhjä: vain kansalliset säännöt)
 Profile name, e.g. SAP	Profiilin nimi, esim. SAP
-Program format: iso, heidenhain, punch or csv	Ohjelmamuoto: iso, heidenhain, punch tai csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Ohjelmamuoto: iso, heidenhain, punch, csv tai template (koneen mallin mukaan)
 Programs	Ohjelmat
 Progress (%)	Edistyminen (%)
 Project checks	Projektin tarkistukset
@@ -2985,6 +2985,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The profile as JSON: name, exporter (list_exports), language, options (parameter names and values as text), charset (extra, replacement, unicode, max_len, no_leading_digit, collapse)	Profiili JSON-muodossa: name, exporter (list_exports), language, options (parametrien nimet ja arvot tekstinä), charset (extra, replacement, unicode, max_len, no_leading_digit, collapse)
 The profiles as JSON text	Profiilit JSON-tekstinä
 The program as Structured Text	Ohjelma rakenteisena tekstinä
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Ohjelmamuodon malli: asetukset, sitten riviosiot kuten [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] ja [footer], joissa paikkamerkit ovat aaltosulkeissa; tyhjä: ISO-muoto aluksi
 The program of the PLC gateway is missing	PLC-yhdyskäytävän ohjelma puuttuu
 The program the simulated PLC runs cannot be read, so its outputs stay off in the simulation. The message gives the line. Fix: correct the program at that line.	Simuloidun PLC:n suorittamaa ohjelmaa ei voi lukea, joten sen lähdöt pysyvät pois päältä simulaatiossa. Viesti ilmoittaa rivin. Korjaus: korjaa ohjelma kyseiseltä riviltä.
 The program {} is no file in the folder of the plugin ({})	Ohjelma {} ei ole tiedosto lisäosan kansiossa ({})

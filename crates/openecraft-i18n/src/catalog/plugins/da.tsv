@@ -1187,7 +1187,7 @@ Product (-) the region gives; empty = inherited	Produkt (-), som området giver;
 Product filter (-)	Filter for produkt (-)
 Production status	Produktionsstatus
 Profile name, e.g. SAP	Profilnavn, f.eks. SAP
-Program format: iso, heidenhain, punch or csv	Programformat: iso, heidenhain, punch eller csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programformat: iso, heidenhain, punch, csv eller template (som maskinens skabelon angiver)
 Programs	Programmer
 Progress (%)	Fremskridt (%)
 Project checks	Projektkontroller
@@ -1590,6 +1590,7 @@ The point is the active one of its safety channel pair	Punktet er det aktive i s
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterne på dens midterlinje i rummets plantegning (x, z i mm), fra start til udgang; uden: fra rummets midte til dets dør
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Skabelonen for programformatet: indstillinger, derefter sektioner med linjer som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] og [footer] med pladsholdere i krøllede parenteser; tom: ISO-formatet at starte med
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dens manifest) eller biblioteksmappen, der sendes til; standard: projektets hovedbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har intet kontrolskema {}, og det kan ikke læses som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder

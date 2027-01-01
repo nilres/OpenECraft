@@ -269,6 +269,43 @@ fn the_new_settings_are_written_only_where_they_are_used() {
     assert_eq!(serde_json::from_str::<(Strategy, Machine)>(&text).unwrap(), used);
 }
 
+/// What a template cannot write is named and left to the hand with its size; nothing is made on a machine whose template
+/// or feed cannot be used.
+#[test]
+fn what_a_template_cannot_write_is_left_to_the_hand() {
+    use openecraft_core::manufacturing::{post::program, template::EXAMPLE, Dialect};
+    let own = |template: &str| Machine { dialect: Dialect::Template, template: template.into(), ..machine("drill_mill_iso") };
+    let of = |prj: &Project, face: Face, m: &Machine| plan(prj, 0, face, m, &Strategy::default());
+    let by_hand = |p: &Plan| p.ops.iter().filter_map(|o| if let OpKind::Manual { what } = &o.kind { Some(what.clone()) } else { None }).collect::<Vec<_>>();
+    let prj = project();
+    // The example writes all, but names the template in no problem.
+    let (iso, all) = (of(&prj, Face::Door, &machine("drill_mill_iso")), of(&prj, Face::Door, &own(EXAMPLE)));
+    assert_eq!(iso, all);
+    // Straight lines only: the round cutout is left.
+    let text = "[tool]\nT{tool}\n[mill_start]\nS{x} {y}\n[line]\nL{x} {y}\n[mill_end]\nE\n[manual]\n{text}";
+    let p = of(&prj, Face::Door, &own(text));
+    assert_eq!((by_hand(&p), p.problems.len()), (vec!["Ø22.5".to_string()], 1));
+    assert!(p.problems[0].contains("Ø22.5") && p.problems[0].contains("[arc_cw]"), "{:?}", p.problems);
+    assert!(program(&p, &own(text)).contains("MANUAL D22.5"));
+    // A tap does not go into a hole that is not drilled.
+    let holes = of(&prj, Face::Plate, &machine("drill_mill_iso")).count("drill");
+    let p = of(&prj, Face::Plate, &own("[tool]\nT{tool}\n[tap]\nX{x} Y{y} F{tap_feed}"));
+    assert_eq!((p.count("tap"), by_hand(&p).len(), p.tool_changes), (0, 2 * holes, 0));
+    assert!(p.problems.iter().any(|t| t.contains("The hole of the thread is not made")), "{:?}", p.problems);
+    // A template that cannot be read and a feed too large for a number: nothing is made, and it is said once.
+    for bad in [own("[drill]\nX{x}"), Machine { feed: f32::INFINITY, ..own(EXAMPLE) }, Machine { feed: 0.0, ..own(EXAMPLE) }] {
+        let p = of(&prj, Face::Door, &bad);
+        assert!(p.ops.iter().all(|o| o.tool.is_none()) && by_hand(&p).len() == 3, "{:?}", p.ops);
+        assert!(p.problems.len() == 1 && p.problems[0].ends_with("nothing is made on it"), "{:?}", p.problems);
+    }
+    // The name of an enclosure cannot end a comment; the plan tells that it is changed.
+    let mut prj = project();
+    prj.layout.enclosures[0].name = "+C1) M30".into();
+    let p = of(&prj, Face::Door, &own(EXAMPLE));
+    assert!(p.problems.len() == 1 && p.problems[0].contains("written as _"), "{:?}", p.problems);
+    assert!(program(&p, &own(EXAMPLE)).contains("(OPENECRAFT +C1_ M30 DOOR)"));
+}
+
 #[test]
 fn milled_cutouts_keep_their_holding_tabs() {
     let (prj, mill) = (project(), machine("drill_mill_iso"));

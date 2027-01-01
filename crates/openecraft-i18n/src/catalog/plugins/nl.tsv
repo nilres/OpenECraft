@@ -1187,7 +1187,7 @@ Product (-) the region gives; empty = inherited	Product (-) dat het gebied geeft
 Product filter (-)	Filter product (-)
 Production status	Productiestatus
 Profile name, e.g. SAP	Profielnaam, bijv. SAP
-Program format: iso, heidenhain, punch or csv	Programma-indeling: iso, heidenhain, punch of csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programma-indeling: iso, heidenhain, punch, csv of template (zoals het sjabloon van de machine zegt)
 Programs	Programma's
 Progress (%)	Voortgang (%)
 Project checks	Projectcontroles
@@ -1590,6 +1590,7 @@ The point is the active one of its safety channel pair	Het punt is het actieve v
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	De punten van zijn hartlijn in de plattegrond van de ruimte (x, z in mm), van het begin tot de uitgang; zonder: van het midden van de ruimte tot zijn deur
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Het sjabloon van de programma-indeling: instellingen, daarna secties met regels zoals [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] en [footer] met plaatsaanduidingen tussen accolades; leeg: de ISO-indeling als begin
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	De projectmap (of haar manifest) of bibliotheekmap waarnaar wordt verzonden; standaard: de hoofdbibliotheek van het project (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Het project heeft geen controleschema {}, en het kan niet als bestand worden gelezen: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in

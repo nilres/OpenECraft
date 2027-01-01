@@ -3,7 +3,7 @@
 //! released job keeps the checksums of its programs, so that changes of the layout
 //! after the hand-off are found.
 
-use super::{bars, checksum, machines, post, strategy};
+use super::{bars, checksum, machines, post, strategy, template};
 use crate::model::Project;
 use crate::panel::Sheet;
 use openecraft_i18n::tr_fmt;
@@ -38,6 +38,7 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
     }
     for sheet in cut_sheets(prj, enc) {
         let m = machines::get(prj, mf.machine_of(sheet.face))?;
+        template::check(&m)?;
         let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
         let content = post::program(&plan, &m);
         v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, content });

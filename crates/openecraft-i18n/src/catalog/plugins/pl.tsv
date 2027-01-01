@@ -1188,7 +1188,7 @@ Product (-) the region gives; empty = inherited	Produkt (-) nadawany przez obsza
 Product filter (-)	Filtr produktu (-)
 Production status	Stan produkcji
 Profile name, e.g. SAP	Nazwa profilu, np. SAP
-Program format: iso, heidenhain, punch or csv	Format programu: iso, heidenhain, punch lub csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Format programu: iso, heidenhain, punch, csv lub template (według szablonu maszyny)
 Programs	Programy
 Progress (%)	Postęp (%)
 Project checks	Kontrole projektu
@@ -1591,6 +1591,7 @@ The point is the active one of its safety channel pair	Punkt jest aktywnym punkt
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkty jej osi na rzucie pomieszczenia (x, z w mm), od początku do wyjścia; bez: od środka pomieszczenia do jego drzwi
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potencjał przechodzi przez bieguny (1 do 2, 3 do 4, N do N'): przewody za nimi przejmują jego kolor i przekrój; bez podania tak, jak ma szablon funkcji
 The program as Structured Text	Program jako tekst strukturalny
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Szablon formatu programu: ustawienia, potem sekcje wierszy, takie jak [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] i [footer], z symbolami zastępczymi w nawiasach klamrowych; puste: format ISO na początek
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Folder projektu (lub jego manifest) lub folder biblioteki, do którego wysłać; domyślnie: biblioteka główna projektu (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nie ma schematu kontroli {}, a nie można go odczytać jako pliku: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas

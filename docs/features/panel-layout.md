@@ -448,6 +448,35 @@ not for cutouts. The exceptions of a machine say which drill or round punch make
 cutouts of a diameter (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), a tap drill too.
 The plan names every hole made with another size (`other_size` of `machining_plan`).
 
+A machine whose control wants something else gets a program format of its own
+(`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an example. The
+template is a text: settings, then a section of lines for every step. Lines with `#` before the first
+section are comments; in a section every line is written to the program.
+
+| Settings | |
+| --- | --- |
+| `extension` | extension of the files |
+| `decimals` | 2 to 6, 3 by default |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` or `no`: `10.000`, `10.`, `+10` for coordinates |
+| `line_end` | `lf` or `crlf` |
+| `line_numbers`, `line_prefix` | step of the line numbers (0: none) and the text before them |
+
+| Sections | Placeholders |
+| --- | --- |
+| all | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | those of `[drill]`, and `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | those of `[drill]`, and the centre: `{i}`, `{j}` from the start of the arc or `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: work that is done by hand |
+
+`[mill_lift]` leads the tool over a holding tab; without it the cut ends and starts again behind the tab.
+A placeholder in capitals writes its value in capitals, and `{{` is a brace. What a template has no
+section for is left to the hand, and the plan names it. A template with an unknown setting, section or
+placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
+machine understands the lines: try a new template without a workpiece first.
+
 ## Virtual wiring and duct fill levels
 
 Every schematic connection between placed devices is routed from its connection point
