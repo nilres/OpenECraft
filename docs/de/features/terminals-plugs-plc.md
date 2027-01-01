@@ -79,7 +79,7 @@ Sammelschiene oder auf der Tragschiene sind schon verbunden; eine Linie zwischen
 von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht verdrahtet,
 abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
 Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
-`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Artikel einer Klemme**: Eine Klemme kann statt des Artikels der Leiste einen eigenen haben. Im Reiter *Artikel* einer Klemme sagt *Gilt für*, ob ein gewählter Artikel für diese Klemme, die ausgewählten Klemmen oder die ganze Leiste ist, und *Zurück zum Artikel der Leiste* nimmt der Klemme ihren eigenen Artikel; mehrere ausgewählte Klemmen zeigen dieselbe Karte. Die anderen Klemmen behalten ihren Artikel; nur Klemmen ganz ohne Artikel nehmen den ersten, den die Leiste erhält, was eine Meldung sagt. Ein Artikel, der keine Klemme ist, etwa ein Endhalter, ein Abschlussdeckel oder eine Brücke, wird abgelehnt. Befehl: `set_terminal_part`, mit `terminals`, `ids` oder `whole_strip` und `part` (ohne: wieder der Artikel der Leiste).
@@ -119,6 +119,8 @@ Klemmstellen sagt (gebraucht wird eine Klemme mit mehr Anschlusspunkten, eine Br
 oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten* hat zwei
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
+
+**Brücken aus der Zeichnung** (Leistenfenster, *Zwischen Klemmen gezeichnete Linien*): Eine Linie zwischen zwei Klemmen einer Leiste, die nebeneinander auf einer Etage stehen und denselben Artikel haben, wird mit *Linien zu Brücken machen* eine Sattelbrücke, eine Steckbrücke oder eine Sammelschiene (`jumpers_from_drawing`). Das Fenster nennt jede Linie, die ein Draht bleibt, und warum: andere Klemmen oder ein Abschlussdeckel dazwischen, verschiedene Etagen, verschiedene Artikel oder eine Klemme, die diese Art Brücke nicht aufnimmt. Die Linien bleiben in der Zeichnung und werden dann als diese Brücke geführt.
 
 **Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
 die Klemmen der Leiste sind Durchgangsklemmen für die Leitungsnummern. Beim Nummerieren der

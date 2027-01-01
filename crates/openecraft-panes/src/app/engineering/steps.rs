@@ -72,6 +72,8 @@ pub enum Step {
     RenumberJumpers(String),
     /// A terminal (by its designation) moved before another one (none: to the end).
     Move { strip: String, terminal: String, before: Option<String> },
+    /// The lines drawn between neighbouring terminals made jumpers of this kind.
+    DrawnJumpers { strip: String, kind: JumperKind },
     /// The terminals in the order of their designations.
     Sort(String),
     /// The terminals numbered 1 … n.
@@ -103,7 +105,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "move_terminal", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.
@@ -309,6 +311,12 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::Sort(strip) => {
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "order": "" })).map(|_| None)
+        }
+        Step::DrawnJumpers { strip, kind } => {
+            terminals(plugins)?;
+            let out = run_named(session, plugins, "jumpers_from_drawing", json!({ "strip": strip, "kind": kind.code() }))?;
+            let made = out["drawn"].as_array().map_or(0, |d| d.iter().filter(|d| d["jumper"] == true).count());
+            Ok(Some(tr_fmt!("{}: {} lines are jumpers now", strip, made)))
         }
         Step::Renumber(strip) => {
             terminals(plugins)?;

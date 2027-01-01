@@ -7,6 +7,7 @@ use crate::params::{optional, optional_values, param, param_values, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::drawn_jumpers;
 use openecraft_core::model::{JumperKind, Project};
 use openecraft_core::panel;
 use openecraft_core::strips::{self, ElementKind};
@@ -83,6 +84,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sets how the terminals of a jumper are bridged"),
         params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")).range(0, u32::MAX as i64), param_values("kind", tr_const!("plug_in, saddle, wire or busbar"), &JumperKind::KEYS)],
         run: set_jumper_kind,
+    },
+    CtxSpec {
+        name: "jumpers_from_drawing",
+        help: tr_const!("Makes jumpers of the lines drawn between neighbouring terminals of a strip; what does not fit (not side by side, other levels, other parts, an end plate between) stays a wire and is listed with the reason"),
+        params: &[STRIP, optional_values("kind", tr_const!("saddle (default), plug_in or busbar"), &["saddle", "plug_in", "busbar"])],
+        run: jumpers_from_drawing,
     },
     CtxSpec {
         name: "set_strip",
@@ -296,6 +303,22 @@ fn set_jumper_kind(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         };
         strips::set_jumper_kind(prj, &strip, number, kind).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
         get_strip(prj, a)
+    })
+}
+
+fn jumpers_from_drawing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let kind = JumperKind::ALL.into_iter().find(|k| Some(k.code()) == a.str("kind")).unwrap_or(JumperKind::Saddle);
+    ctx.edit(|prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let conns = Analysis::build(prj).connections;
+        let lines: Vec<Value> = drawn_jumpers::make(prj, &conns, &strip, kind)
+            .iter()
+            .map(|d| json!({ "terminals": [d.terminals[0].key, d.terminals[1].key], "jumper": d.why.is_none(), "reason": d.why.as_ref().map(|w| w.text()) }))
+            .collect();
+        let mut out = get_strip(prj, a)?;
+        out["drawn"] = json!(lines);
+        Ok(out)
     })
 }
 

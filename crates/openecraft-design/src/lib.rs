@@ -11,6 +11,7 @@ pub mod climate;
 pub mod conductors;
 pub mod conndef;
 pub mod device_boxes;
+pub mod drawn_jumpers;
 pub mod dxf_header;
 pub mod electrical;
 pub mod electrofluid;

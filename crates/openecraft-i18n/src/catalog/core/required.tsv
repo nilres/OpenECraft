@@ -4196,6 +4196,8 @@ accepted	angenommen	acceptée	aceptada
 added	hinzugefügt	ajouté	añadido
 all cables	alle Kabel	tous les câbles	todos los cables
 all wires	alle Drähte	tous les fils	todos los hilos
+an end plate or end bracket lies between them	ein Abschlussdeckel oder ein Endhalter liegt dazwischen	un flasque d’extrémité ou une butée d’arrêt se trouve entre elles	hay una tapa final o un soporte final entre ellos
+and {} more parts	und {} weitere Artikel	et {} autres articles	y {} artículos más
 and {} more task areas	und {} weitere Bereiche der Sehaufgabe	et {} autres zones de travail	y {} áreas de tarea más
 another program wrote the file at the same time	ein anderes Programm hat die Datei gleichzeitig geschrieben	un autre programme a écrit le fichier en même temps	otro programa escribió el archivo al mismo tiempo
 another sender took over the lock	ein anderer Absender hat die Sperre übernommen	un autre expéditeur a repris le verrou	otro remitente tomó el bloqueo
@@ -4301,8 +4303,12 @@ not in the panel layout	nicht im Schaltschrankaufbau	pas dans l'implantation	no 
 not in the same line-up or room	nicht in derselben Anreihung oder demselben Raum	pas dans la même juxtaposition ni la même salle	no está en la misma alineación ni en la misma sala
 not reached	nicht erreicht	non atteint	no alcanzado
 not routed: {}	nicht verlegt: {}	non routé : {}	no tendido: {}
+not side by side: {} between them	nicht nebeneinander: {} dazwischen	pas côte à côte : {} entre elles	no están uno junto a otro: {} entre ellos
 number of conductors not stated	Anzahl der Leiter nicht angegeben	nombre de conducteurs non indiqué	número de conductores no indicado
+number of current-carrying conductors together missing (Electrical calculations, installation conditions)	Anzahl der stromführenden Leiter zusammen fehlt (Elektrische Berechnungen, Verlegebedingungen)	nombre de conducteurs actifs groupés manquant (Calculs électriques, conditions de pose)	falta el número de conductores activos agrupados (Cálculos eléctricos, condiciones de instalación)
+of different parts	verschiedene Artikel	d’articles différents	de artículos diferentes
 olive	oliv	olive	oliva
+on different levels	auf verschiedenen Etagen	à des étages différents	en niveles diferentes
 on page {}	auf Seite {}	sur la page {}	en la página {}
 on the door	auf der Tür	sur la porte	en la puerta
 on the left	links	à gauche	a la izquierda
@@ -4339,6 +4345,7 @@ suction	Saug	aspiration	aspiración
 supply	Versorgung	alimentation	alimentación
 table {}	Tabelle {}	table {}	tabla {}
 temperature rating of the terminals missing (Electrical calculations, installation conditions)	Temperaturbeständigkeit der Anschlussklemmen fehlt (Elektrische Berechnungen, Verlegebedingungen)	température assignée des bornes manquante (Calculs électriques, conditions de pose)	falta la temperatura nominal de los bornes (Cálculos eléctricos, condiciones de instalación)
+terminal {} does not take this kind of jumper	Klemme {} nimmt diese Art Brücke nicht auf	la borne {} n’accepte pas ce type de pont	el borne {} no admite este tipo de puente
 terminals not stated, by the size (NFPA 70, 110.14(C))	Anschlussklemmen nicht angegeben, nach der Leitergröße (NFPA 70, 110.14(C))	bornes non indiquées, selon la section (NFPA 70, 110.14(C))	bornes no indicados, según el tamaño (NFPA 70, 110.14(C))
 terminals {} – {}	Klemmen {} – {}	bornes {} – {}	bornas {} – {}
 the catalog cannot be read: {}	der Katalog kann nicht gelesen werden: {}	le catalogue ne peut pas être lu : {}	no se puede leer el catálogo: {}

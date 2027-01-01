@@ -50,6 +50,8 @@ pub struct EngineeringUi {
     pub show_strips: bool,
     pub show_potentials: bool,
     pub strip: String,
+    /// The kind of jumper lines of the drawing become (none: saddle jumpers).
+    pub drawn_kind: Option<JumperKind>,
     /// The tag typed for a new terminal strip (New terminal strip dialog).
     pub new_strip: Option<String>,
     pub show_plc: bool,
@@ -923,6 +925,33 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     });
                 }
             });
+            let drawn = openecraft_core::drawn_jumpers::drawn(&session.prj, &session.analysis.connections, &strip, st.drawn_kind.unwrap_or(JumperKind::Saddle));
+            if !drawn.is_empty() {
+                egui::CollapsingHeader::new(tr_fmt!("Lines drawn between terminals: {}", drawn.len())).id_salt("strip_drawn").show(ui, |ui| {
+                    for d in &drawn {
+                        ui.horizontal_wrapped(|ui| {
+                            ui.label(RichText::new(d.title()).monospace());
+                            match &d.why {
+                                Some(why) => ui.weak(tr_fmt!("stays a wire: {}", why.text())),
+                                None => ui.label(tr("a jumper fits")),
+                            };
+                        });
+                    }
+                    ui.horizontal(|ui| {
+                        let kind = st.drawn_kind.get_or_insert(JumperKind::Saddle);
+                        egui::ComboBox::from_id_salt("drawn_kind").selected_text(strips::jumper_kind_title(*kind)).show_ui(ui, |ui| {
+                            for k in [JumperKind::Saddle, JumperKind::PlugIn, JumperKind::Busbar] {
+                                ui.selectable_value(kind, k, strips::jumper_kind_title(k));
+                            }
+                        });
+                        let fits = drawn.iter().any(|d| d.why.is_none());
+                        let off = if settings { tr("No line can become a jumper") } else { why(&shut.data) };
+                        if ui.add_enabled(settings && fits, egui::Button::new(tr("Make jumpers of the lines"))).on_disabled_hover_text(off).clicked() {
+                            out.steps.push(Step::DrawnJumpers { strip: strip.clone(), kind: *kind });
+                        }
+                    });
+                });
+            }
             for problem in &level_problems {
                 ui.colored_label(crate::style::lock(), problem);
             }
