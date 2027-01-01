@@ -281,6 +281,7 @@ Floor plan	平面图
 Fluid device	流体设备
 Fluid device groups	流体设备组
 Fluid netlist	流体网络表
+Fluid power	流体动力
 Format	格式
 Forms and frames	表单和图框
 Frame	外框
@@ -579,6 +580,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	开
 Only rows containing this text	仅包含此文本的行
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
+Only {} connected	仅 {} 已连接
 Open	待完成
 Open link	打开链接
 Open the dialogs again that were open at exit in the reopened project	在重新打开的项目中重新打开退出时打开的对话框
@@ -710,6 +712,7 @@ Project management	项目管理
 Project manager	项目经理
 Project name	项目名称
 Project properties	项目属性
+Project the macro was made in	创建宏的项目
 Properties	属性
 Property	属性
 Prospective fault current at the origin (kA)	电源进线处的预期故障电流 (kA)
@@ -820,6 +823,7 @@ Search	搜索
 Search parts	搜索部件
 Searching…	正在搜索…
 Section	分节
+Section of the option	选项的分节
 Segment	布线段
 Segment {} already exists	规划段 {} 已存在
 Select	选择
@@ -867,6 +871,7 @@ Smallest illuminance	最小照度
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
 Source	来源
+Source of the macro, e.g. a drawing number	宏的来源，例如图纸编号
 Spare	备用
 Stairs	楼梯
 Stand-offs	支座
@@ -1023,6 +1028,7 @@ Value	值
 Variant	变体
 Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本
+Version of the macro, e.g. 1.2	宏的版本，例如 1.2
 View	视图
 Viewer	查看者
 Visual inspection	目视检查
