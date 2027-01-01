@@ -187,6 +187,16 @@ fn the_line_of_a_radius_and_a_diameter_ends_on_the_circle_or_outside_at_the_text
 }
 
 #[test]
+fn the_place_of_the_line_tells_the_direction_of_a_distance() {
+    let (a, b) = (p(40.0, 40.0), p(80.0, 60.0));
+    for (place, kind) in [(p(60.0, 20.0), DimKind::Horizontal), (p(60.0, 75.0), DimKind::Horizontal), (p(20.0, 50.0), DimKind::Vertical), (p(95.0, 50.0), DimKind::Vertical)] {
+        assert_eq!(dim_kind_at(a, b, place), kind, "{place:?}");
+    }
+    assert_eq!(dim_kind_at(a, p(80.0, 40.0), p(95.0, 40.0)), DimKind::Horizontal, "points side by side have no height");
+    assert_eq!(dim_kind_at(a, p(40.0, 80.0), p(40.0, 20.0)), DimKind::Vertical, "points above each other have no width");
+}
+
+#[test]
 fn an_angle_is_measured_on_the_side_its_arc_lies_on() {
     let mut d = Dimension { kind: DimKind::Angle, a: p(50.0, 50.0), b: p(90.0, 50.0), leg: p(0.0, 10.0), ..Default::default() };
     for (place, text) in [(p(65.0, 65.0), "90\u{b0}"), (p(35.0, 35.0), "270\u{b0}"), (p(65.0, 35.0), "270\u{b0}")] {

@@ -606,7 +606,9 @@ capa de ese tipo de línea.
 
 **Cotas** (*Insertar › Cota*): además de las distancias, *Radio* y *Diámetro* toman el centro, un punto del círculo y
 el lugar del texto, dentro o fuera del círculo; *Ángulo* toma el vértice, un punto de cada lado y el lugar del arco, que
-mide el ángulo del lado en que está. Las propiedades dan a una cota un *Prefijo* y un *Sufijo* alrededor del valor
+mide el ángulo del lado en que está. *Cadena* y *Línea base* toman
+dos puntos y el lugar de la línea, horizontal o vertical según dónde esté, y luego cada punto siguiente: cada uno medido desde
+el anterior en una línea, o todos desde el primero, línea sobre línea, hasta Esc. Las propiedades dan a una cota un *Prefijo* y un *Sufijo* alrededor del valor
 medido y sus *Extremos de línea* (flecha, trazo oblicuo, punto o ninguno). Línea de comandos / MCP: `list_dimensions`,
 `add_dimension` y `update_dimension`; `add_dimension` con más de dos puntos dibuja una cadena, `continued` en una línea
 o como `baseline` desde el primer punto.

@@ -125,7 +125,7 @@ pub static TABS: &[Tab] = &[
                 tr_const!("Graphics"),
                 &[S(C::LineTool), S(C::RectTool), S(C::CircleTool), S(C::EllipseTool), S(C::ArcTool), S(C::SectorTool), S(C::SplineTool), S(C::PolylineTool), S(C::PolygonTool), S(C::InsertImage), S(C::InsertDrawing)],
             ),
-            g("dimensions", tr_const!("Dimension"), &[S(C::DimAligned), S(C::DimHorizontal), S(C::DimVertical), S(C::DimRadius), S(C::DimDiameter), S(C::DimAngle)]),
+            g("dimensions", tr_const!("Dimension"), &[S(C::DimAligned), S(C::DimHorizontal), S(C::DimVertical), S(C::DimRadius), S(C::DimDiameter), S(C::DimAngle), S(C::DimChain), S(C::DimBaseline)]),
             g("review", tr_const!("Review"), &[L(C::CommentTool), S(C::Markup)]),
             g("page", tr_const!("Page"), &[S(C::NewDocumentPage), S(C::ImportDrawing), S(C::InsertRefDrawing), S(C::ReloadRefDrawings)]),
         ],

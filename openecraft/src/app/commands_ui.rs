@@ -396,6 +396,8 @@ impl App {
             Cmd::DimRadius => *tool == Tool::Dimension(DimKind::Radius),
             Cmd::DimDiameter => *tool == Tool::Dimension(DimKind::Diameter),
             Cmd::DimAngle => *tool == Tool::Dimension(DimKind::Angle),
+            Cmd::DimChain => *tool == Tool::DimensionChain { baseline: false },
+            Cmd::DimBaseline => *tool == Tool::DimensionChain { baseline: true },
             Cmd::LayoutSelect => self.panel_ui.tool == crate::panel_ui::Tool::Select,
             Cmd::LayoutRail => self.panel_ui.tool == crate::panel_ui::Tool::Rail,
             Cmd::LayoutDuct => self.panel_ui.tool == crate::panel_ui::Tool::Duct,
@@ -951,6 +953,8 @@ impl App {
             Cmd::DimRadius => self.set_tool(Tool::Dimension(DimKind::Radius)),
             Cmd::DimDiameter => self.set_tool(Tool::Dimension(DimKind::Diameter)),
             Cmd::DimAngle => self.set_tool(Tool::Dimension(DimKind::Angle)),
+            Cmd::DimChain => self.set_tool(Tool::DimensionChain { baseline: false }),
+            Cmd::DimBaseline => self.set_tool(Tool::DimensionChain { baseline: true }),
             Cmd::CommentTool => self.set_tool(Tool::Comment),
             // ------------------------------------------------------------ edit
             Cmd::AutoConnect => self.editor.autoconnect = !self.editor.autoconnect,

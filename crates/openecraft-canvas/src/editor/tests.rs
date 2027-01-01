@@ -514,6 +514,30 @@ fn a_radius_takes_three_clicks_and_an_angle_four() {
 }
 
 #[test]
+fn a_chain_goes_on_with_every_click_until_it_is_ended() {
+    for (baseline, texts, offsets) in [(false, ["20", "40"], [12.0, 20.0]), (true, ["20", "60"], [12.0, 19.0])] {
+        let mut prj = Project::default();
+        let ctx = egui::Context::default();
+        let mut ed = Editor::default();
+        ready(&mut ed, &ctx, &mut prj);
+        ed.set_tool(Tool::DimensionChain { baseline });
+        // The place of the line above the points makes it horizontal. The last click has no distance in that direction.
+        for q in [p(40.0, 40.0), p(60.0, 48.0), p(52.0, 28.0), p(100.0, 48.0), p(100.0, 60.0)] {
+            click(&mut ed, &ctx, &mut prj, 0, q);
+        }
+        let made = prj.pages[0].graphics().dimensions().to_vec();
+        let n = if baseline { 3 } else { 2 };
+        assert_eq!(made.len(), n, "baseline {baseline}");
+        for (d, (text, offset)) in made.iter().zip(texts.into_iter().zip(offsets)) {
+            assert_eq!((d.kind, openecraft_core::graphics::dim_text(d).as_str()), (DimKind::Horizontal, text));
+            assert!((d.offset - offset).abs() < 1e-3, "{} instead of {offset}", d.offset);
+        }
+        assert!(ed.cancel_step() && !ed.busy(), "Esc ends the chain, the tool stays");
+        assert_eq!(ed.tool, Tool::DimensionChain { baseline });
+    }
+}
+
+#[test]
 fn cable_definition_tool_makes_a_new_cable_for_every_line() {
     let mut prj = Project::default();
     for (i, x) in [40.0, 48.0, 80.0, 88.0, 96.0].into_iter().enumerate() {

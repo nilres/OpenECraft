@@ -614,7 +614,9 @@ auf einer Ebene dieser Linienart.
 
 **Bemaßungen** (*Einfügen › Bemaßung*): außer Abständen nehmen *Radius* und *Durchmesser* den Mittelpunkt, einen
 Punkt auf dem Kreis und die Stelle des Textes, im Kreis oder außerhalb; *Winkel* nimmt den Scheitel, einen Punkt auf
-jedem Schenkel und die Stelle des Bogens, der den Winkel auf seiner Seite misst. Die Eigenschaften geben einer
+jedem Schenkel und die Stelle des Bogens, der den Winkel auf seiner Seite misst. *Kette* und *Grundlinie* nehmen zwei
+Punkte und die Stelle der Linie, waagerecht oder senkrecht je nach ihrer Lage, dann jeden weiteren Punkt: jeder vom vorigen aus
+in einer Linie gemessen oder alle vom ersten aus, Linie über Linie, bis Esc. Die Eigenschaften geben einer
 Bemaßung ein *Präfix* und ein *Suffix* um den gemessenen Wert und ihre *Linienenden* (Pfeil, Schrägstrich, Punkt oder
 keine). Befehlszeile / MCP: `list_dimensions`, `add_dimension` und `update_dimension`; `add_dimension` mit mehr als
 zwei Punkten zeichnet eine Kette, `continued` in einer Linie oder als `baseline` vom ersten Punkt aus.

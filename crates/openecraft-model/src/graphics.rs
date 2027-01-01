@@ -991,6 +991,37 @@ pub fn dim_offset_through(d: &Dimension, q: P) -> f32 {
     }
 }
 
+/// Distance between the lines of dimensions from a common baseline, mm on the page.
+pub const BASELINE_SPACING: f32 = 7.0;
+
+/// The distances between `pts` with the look of `first`, whose line belongs to the first two: each from the point before
+/// it, all in one line, or from the first point, line above line.
+pub fn dim_chain(first: &Dimension, pts: &[P], baseline: Option<f32>) -> Vec<Dimension> {
+    let Some((&a, rest)) = pts.split_first() else { return Vec::new() };
+    let Some(&b) = rest.first() else { return Vec::new() };
+    let line = dim_geom(&Dimension { a, b, ..first.clone() }).line.0;
+    let between = |(n, &to): (usize, &P)| match baseline {
+        Some(spacing) => {
+            let out = if first.offset < 0.0 { -spacing } else { spacing };
+            Dimension { a, b: to, offset: first.offset + out * n as f32, ..first.clone() }
+        }
+        None => {
+            let d = Dimension { a: pts[n], b: to, ..first.clone() };
+            Dimension { offset: dim_offset_through(&d, line), ..d }
+        }
+    };
+    rest.iter().enumerate().map(between).collect()
+}
+
+/// The direction a distance from `a` to `b` is measured in with its line through `place`: across where the line lies
+/// above or below the two points, upright where it lies beside them.
+pub fn dim_kind_at(a: P, b: P, place: P) -> DimKind {
+    let r = R::from_points(a, b);
+    let out = |v: f32, min: f32, max: f32| (min - v).max(v - max).max(0.0);
+    let (x, y) = (out(place.x, r.min.x, r.max.x), out(place.y, r.min.y, r.max.y));
+    if r.height() < 0.01 || (r.width() >= 0.01 && y >= x) { DimKind::Horizontal } else { DimKind::Vertical }
+}
+
 /// Shown text: the value in real units or the text set by hand.
 pub fn dim_text(d: &Dimension) -> String {
     if !d.text.is_empty() {
