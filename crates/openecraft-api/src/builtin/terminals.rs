@@ -227,7 +227,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "join_terminals",
-        help: tr_const!("Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay"),
+        help: tr_const!("Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay"),
         params: &[
             STRIP,
             param("ids", Kind::Ids, tr_const!("Ids of the terminals to join (see get_strip); a block joins with all its levels")),

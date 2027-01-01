@@ -714,26 +714,26 @@ fn moving_and_sorting_terminals_are_typed_steps_that_undo() {
     step(&p, &prj, "sort_strip", json!({ "strip": "-X1", "by": "cable" }), true, &[]);
 }
 
-/// Roadmap F08.6: eight terminals joined in threes give two three-level terminals and two singles.
+/// Roadmap F08.6: ten terminals joined in fours give two four-level terminals and two singles.
 #[test]
-fn eight_terminals_joined_in_threes_give_two_blocks_and_two_singles() {
+fn ten_terminals_joined_in_fours_give_two_blocks_and_two_singles() {
     let mut s = demo_session();
-    for label in ["4", "5", "6", "7", "8"] {
+    for label in ["4", "5", "6", "7", "8", "9", "10"] {
         add_terminal(&mut s, label);
     }
     let strip = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap();
-    let ids = ["1", "2", "3", "4", "5", "6", "7", "8"].map(|n| strip["terminals"].as_array().unwrap().iter().find(|t| t["terminal"] == n).unwrap()["id"].as_u64().unwrap());
-    let joined = run(&mut s, "join_terminals", json!({ "strip": "-X1", "ids": ids, "levels": 3 })).unwrap();
+    let ids = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map(|n| strip["terminals"].as_array().unwrap().iter().find(|t| t["terminal"] == n).unwrap()["id"].as_u64().unwrap());
+    let joined = run(&mut s, "join_terminals", json!({ "strip": "-X1", "ids": ids, "levels": 4 })).unwrap();
     assert_eq!(joined["joined"], 2);
-    assert_eq!(joined["blocks"], json!([["1", "2", "3"], ["4", "5", "6"], ["7"], ["8"], ["PE"]]));
-    // Blocks join with all their levels: 1, 2, 3 and 7 are four levels, the first on top.
-    let four = run(&mut s, "join_terminals", json!({ "strip": "-X1", "ids": [ids[1], ids[6]], "falling": true })).unwrap();
-    assert_eq!(four["blocks"], json!([["7", "3", "2", "1"], ["4", "5", "6"], ["8"], ["PE"]]));
-    assert!(four["level_problems"].as_array().unwrap().iter().all(|p| !p.as_str().unwrap().contains("stand next")), "{}", four["level_problems"]);
-    let split = run(&mut s, "split_terminals", json!({ "strip": "-X1", "ids": [ids[4]] })).unwrap();
-    assert_eq!((split["split"].clone(), split["blocks"].clone()), (json!(1), json!([["7", "3", "2", "1"], ["4"], ["5"], ["6"], ["8"], ["PE"]])));
+    assert_eq!(joined["blocks"], json!([["1", "2", "3", "4"], ["5", "6", "7", "8"], ["9"], ["10"], ["PE"]]));
+    // Blocks join with all their levels: 1 to 4 and 9 are five levels, the first on top.
+    let five = run(&mut s, "join_terminals", json!({ "strip": "-X1", "ids": [ids[1], ids[8]], "falling": true })).unwrap();
+    assert_eq!(five["blocks"], json!([["9", "4", "3", "2", "1"], ["5", "6", "7", "8"], ["10"], ["PE"]]));
+    assert!(five["level_problems"].as_array().unwrap().iter().all(|p| !p.as_str().unwrap().contains("stand next")), "{}", five["level_problems"]);
+    let split = run(&mut s, "split_terminals", json!({ "strip": "-X1", "ids": [ids[5]] })).unwrap();
+    assert_eq!((split["split"].clone(), split["blocks"].clone()), (json!(1), json!([["9", "4", "3", "2", "1"], ["5"], ["6"], ["7"], ["8"], ["10"], ["PE"]])));
     // One terminal alone, no levels to split, no such terminal.
-    for (command, id) in [("join_terminals", ids[7]), ("split_terminals", ids[7]), ("join_terminals", 999_999)] {
+    for (command, id) in [("join_terminals", ids[9]), ("split_terminals", ids[9]), ("join_terminals", 999_999)] {
         assert!(run(&mut s, command, json!({ "strip": "-X1", "ids": [id] })).is_err());
     }
 }
