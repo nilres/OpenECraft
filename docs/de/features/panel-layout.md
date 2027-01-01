@@ -291,6 +291,29 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Anordnen, zusammenschieben und einpassen
+
+Die Eigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das
+erste Element einer Reihe bleibt, die anderen rücken zu ihm. Jede Reihe wird für sich
+zusammengeschoben, ebenso die Elemente jeder Schiene und jedes Türflügels. Geräte gehen mit ihrer
+Schiene mit. Was nicht gewählt ist, etwa ein Kabelkanal, bleibt stehen und wird nicht überfahren.
+Würde ein Element seine Schiene oder die Platte verlassen oder an etwas stoßen, bewegt sich
+nichts, und die Statuszeile sagt es.
+
+*Dazwischen einpassen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen
+an beiden Enden bis zum nächsten Kabelkanal, sonst bis zum Rand der Platte, der Fläche oder des
+Türflügels, mit einem Abstand. Ein Ende, das länger wird, hält auch vor einem Gerät oder einer
+anderen Schiene in seinem Weg. Kanäle werden vor Schienen eingepasst. Was auf einer Schiene montiert
+ist, bleibt, wo es ist. *Länge* gibt allen eine Länge; ihr linkes oder oberes Ende bleibt. Eine
+Schiene bleibt unverändert, wo kein Platz ist, wo ein Kanal quer über ihrer Mitte liegt oder wo ein
+Gerät auf ihr hinter ihrem Ende läge; die Statuszeile zählt diese. Bedingungen zwischen Elementen
+halten nichts zurück: Die Prüfung meldet die, die nicht mehr gelten.
+
+Der Befehl ist `arrange_panel_items` mit den Aktionen `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+Bei `fit` und `length` nennt seine Antwort die unveränderten Elemente in `refused`.
+
 ## Bemaßungen und Einheiten
 
 *Layoutbereich › Bemaßung* zeichnet Bemaßungen auf die in der Frontansicht gezeigte
@@ -517,6 +540,52 @@ Stempel runde Bohrungen und Ausschnitte eines Durchmessers macht
 Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`
 und jedes Programms im Fertigungspaket).
 
+Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat
+(`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als Beispiel beginnt. Die
+Vorlage ist ein Text: Einstellungen, dann ein Abschnitt mit Zeilen für jeden Schritt. Zeilen mit `#` vor
+dem ersten Abschnitt sind Kommentare; in einem Abschnitt kommt jede Zeile ins Programm.
+
+| Einstellungen | |
+| --- | --- |
+| `extension` | Endung der Dateien |
+| `decimals` | 2 bis 6, sonst 3 |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` oder `no`: `10.000`, `10.`, `+10` bei Koordinaten |
+| `line_end` | `lf` oder `crlf` |
+| `line_numbers`, `line_prefix` | Schritt der Zeilennummern (0: keine) und der Text davor |
+
+| Abschnitte | Platzhalter |
+| --- | --- |
+| alle | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm unter dem Blech) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | die von `[tool]` und `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | die von `[drill]` und `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | die von `[drill]` und die Mitte: `{i}`, `{j}` vom Anfang des Bogens aus oder `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: Arbeiten, die von Hand gemacht werden |
+
+`[mill_lift]` führt das Werkzeug über einen Haltesteg; ohne diesen Abschnitt endet der Schnitt und beginnt
+hinter dem Steg neu. Ein Platzhalter in Großbuchstaben schreibt seinen Wert groß, und `{{` ist eine
+Klammer. Wofür eine Vorlage keinen Abschnitt hat, das bleibt Handarbeit, und der Plan nennt es. Eine
+Vorlage mit einer unbekannten Einstellung, einem unbekannten Abschnitt oder Platzhalter, einer Bewegung
+ohne ihren Ort oder einem Bogen ohne seine Mitte wird abgelehnt. Nichts prüft, ob die Maschine die Zeilen
+versteht: Probieren Sie eine neue Vorlage zuerst ohne Werkstück aus.
+
+Der Export `cnc_machine` schreibt eine Maschine mit ihren Werkzeugen, Ausnahmen und ihrem
+Programmformat als Datei, und `import_cnc_machine` übernimmt sie in ein anderes Projekt. Hat das Projekt
+eine andere Maschine derselben ID, wird sie nur mit `replace=true` ersetzt; `id=…` behält beide. Eine
+Datei mit falschen oder fehlenden Daten wird abgelehnt. Einstellungen, die diese Version nicht kennt,
+werden ausgelassen und in `unknown` genannt.
+
+`program_name` sagt, wie die Programme einer Maschine heißen, für eine Steuerung, die nur kurze Namen
+oder Nummern nimmt: `set_cnc_machine program_name="{enclosure_number}{number:3}"` ergibt `1001.nc`. Die
+Platzhalter sind `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (der Platz
+des Schranks im Projekt) und `{number}` (der Platz des Blechs in seinem Schrank, die Kupferschienen
+zuletzt); `{number:3}` hat drei Stellen. Daneben nimmt ein Name Buchstaben von A bis Z, Ziffern, `-` und
+`_`, und er muss Schränke und Bleche unterscheiden. Erhielten zwei Programme des Projekts trotzdem
+denselben Namen oder reserviert Windows ihn, kommt eine Prüfsumme dazu, und der Plan nennt es. Eine
+Nummer ändert sich, wenn davor ein Schrank oder ein Blech dazukommt oder wegfällt. Ein
+Heidenhain-Programm trägt denselben Namen im Inneren, und eine Vorlage hat ihn als `{program}`.
+
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 
 Jede Schaltplanverbindung zwischen platzierten Betriebsmitteln wird von ihrem
@@ -589,9 +658,26 @@ Artikel; Tragschienen, Kabelkanäle und Sammelschienen ihre Schnittlänge (nach 
 einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des Artikels).
 Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
 aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
-im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
-Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
-Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+im Gehäuse ändert. Ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
+Die für das Gehäuse gefertigten *Kupferschienen* zählen als Kupfer (8,93 g/cm³) mit ihrer gestreckten
+Länge, ihrem Querschnitt und ihrer Anzahl, ohne die Löcher. Ein *Kabel* zählt mit seiner
+verlegten Länge im Gehäuse, die Reserve an seinen Enden eingeschlossen; eines, das durch
+mehrere Gehäuse einer Anreihung oder in einen Raum läuft, zählt in jedem mit seiner Länge dort. Es wiegt,
+was seine Eigenschaft *Kabelgewicht* (kg/km) angibt, sonst was sein Artikel wiegt, wenn er
+nach Metern verkauft wird. Die Adern sind im Gewicht des Kabels enthalten und zählen nicht noch einmal.
+
+Nichts wird geschätzt. Solange im Wert etwas aus dem Gehäuse fehlt, steht *unvollständig*
+dabei, und die Zeilen darunter sagen, was: Artikel ohne Gewicht, Elemente ohne
+Artikel, Kabel ohne Gewicht oder ohne Weg mit ihrem Kennzeichen sowie die Anzahl und die verlegte
+Länge der Einzeldrähte, deren Gewicht das Projekt noch nicht kennt. Dasselbe gilt,
+solange die Kabel noch verlegt werden. Nie gezählt und dort nicht genannt werden
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter, Schläuche und Rohre: Rechnen Sie
+sie hinzu, bevor Sie den Wert zum Heben oder für die Last auf einem Boden verwenden.
+
+Der Befehl `enclosure_weight` liefert denselben Wert mit seinen Anteilen; `complete` ist false,
+wenn etwas fehlt. Für einen Raum liefert er, was darin eingebaut und verlegt ist, und nennt
+die Schränke, die dort stehen: sie haben ein eigenes Gewicht.
 
 ## Anreihungen
 

@@ -15,6 +15,7 @@
 (set, type to replace)	（已设置，输入以替换）
 (standard columns)	（标准列）
 (top level)	（顶层）
+(unchanged)	（不变）
 (whole project)	（整个项目）
 (your grid size)	（您的栅格大小）
 * (all)	*（全部）
@@ -1013,7 +1014,7 @@ Emergency unit	应急装置
 Enclosure system	机柜系统
 Enclosure {} added	已添加机柜 {}
 Enclosure {} added in room {}	已在房间 {1} 中添加机柜 {0}
-Enclosure {} kg, mounted parts {} kg	机柜 {} kg，安装的部件 {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	机柜 {} kg，安装的部件 {} kg，铜排 {} kg，电缆 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	节点上的机柜 (+CAB1)、设备 (-M1) 和机器位置 (+M1)
 Enclosures and rooms	机柜和房间
 Enclosures, devices to place and placed devices	机柜、待放置和已放置的设备
@@ -1043,6 +1044,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Everything	全部
+Everything solid	全部不透明
 Example projects	示例项目
 Example: {}	示例：{}
 Exchange log	交换日志
@@ -1122,6 +1124,7 @@ First row	第一行
 First rung	第一个梯级
 First value	第一个值
 Fit all plastic covers	安装所有塑料盖板
+Fit in	适配到之间
 Fit into the drawing area	适合绘图区域
 Fit level	适应楼层
 Fit page	适合页面
@@ -1290,6 +1293,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	最高：最低电压
 Highlight device	突出显示设备
 Hinge	铰链
+Hold the view	保持视图
 Holder distance	支架间距
 Holders on the roof	屋顶上的支架
 Holders on the walls	墙上的支架
@@ -1478,7 +1482,6 @@ Keywords: {}	关键字: {}
 LM Studio (on this computer)	LM Studio（在此计算机上）
 Label (grey)	标签（灰色）
 Label field	标签字段
-Labeling scheme	标记方案
 Ladder rungs	梯形图梯级
 Landscape	横向
 Large dot	大圆点
@@ -1508,6 +1511,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
 Leave repeated values of the first column blank	第一列中重复的值留空
 Left / top edge	左 / 上边缘
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	保持不变 ({})：空间不足、有线槽横穿，或安装在其上的元素将超出末端
 Left button	左键
 Left edges	左边缘
 Left leaf	左门扇
@@ -1521,6 +1525,7 @@ Length of the rod	接地极长度
 Length of wires that are not routed in the panel layout	未在安装板布局中布线的导线长度
 Length {}	长度 {}
 Length {} mm	长度 {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	将所选导轨、线槽和母线的两端延长或缩短到最近的线槽或边缘
 Let AI agents use the open project	允许 AI 智能体使用打开的项目
 Let go	释放
 Lets 10 ms of the simulation pass while it is paused	仿真挂起时使仿真前进 10 ms
@@ -1746,6 +1751,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Navigators	导航器
 Neutral exchange file…	中性交换文件…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	始终不计：紧固件、导轨支架、母线支架、软管和管
 New block	新建块
 New cable	新建电缆
 New change request	新建变更请求
@@ -1900,6 +1906,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	未更改：{}
 Not changed: {}. Your version is kept in the Project server pane.	未更改：{}。你的版本保留在项目服务器窗格中。
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	尚未连接：没有设备，没有电缆。请选择其回路的保护设备。
+Not counted, cables without a weight or a route: {}	未计入，没有重量或路径的电缆：{}
+Not counted, single wires: {} ({} m routed)	未计入，单根导线：{}（已布线 {} m）
 Not every setting of the settings files of this computer could be read	这台计算机的设置文件中并非所有设置都能读取
 Not found: {}	未找到：{}
 Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
@@ -1920,6 +1928,7 @@ Not working	未工作
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	无法向项目文件夹写入任何内容：更改仅保存在本程序的内存中。请保持程序打开，并释放驱动器上的空间、允许写入该文件夹或恢复与它的连接：程序会自动重试。或者用“另存为”将项目保存到其他位置；如果为此无法读取某个图纸，请保持程序打开，直到该文件夹恢复可用。
 Nothing exchanged yet.	尚未进行任何交换。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	尚无任何变化。操作一个设备，或在页上的导线或符号上按 Alt+单击，以跟踪其电压或电流。
+Nothing has the code {}	没有与代码 {} 对应的内容
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	项目中没有任何内容引用这些项目，但它们由人工使用或替换了内置项目。
 Nothing is measured here	此处没有测量内容
 Nothing is ticked or followed until the history of the project can be read whole again: {}	在能够再次完整读取项目的历史之前，不会自动选择或获取任何条目：{}
@@ -1959,6 +1968,7 @@ On the roof, joined to the air-termination conductors; move it to its place	在�
 One counter for different identifying letters (-K1, -KT2, -KA3)	不同标识字母共用一个计数器 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	每行一个格式：在所有格式中都相同的对象共用一行
 One leaf	单扇
+One length for the rails, ducts and busbars selected	所选导轨、线槽和母线使用同一长度
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
@@ -2094,6 +2104,7 @@ PV array {} lies outside the protection of the air-termination system	光伏阵�
 PV array {} of building {}: {} modules	建筑物 {1} 的光伏阵列 {0}：{2} 块组件
 PV array {} of building {}: {} modules, {} kWp	建筑物 {1} 的光伏阵列 {0}：{2} 块组件，{3} kWp
 PV arrays	光伏阵列
+Pack	靠紧
 Page back to main window	将页面放回主窗口
 Page beside the 3D view	页面与 3D 视图并排
 Page conditions	页条件
@@ -2507,7 +2518,6 @@ Review	审阅
 Review ({})	审阅（{}）
 Revision marks	修订标记
 Revision overview	修订概览
-Revision style	修订样式
 Revision {} approved by {}	修订 {} 已由 {} 批准
 Revision {} created	已创建修订 {}
 Revision {} rejected by {}	修订 {} 已被 {} 拒绝
@@ -2639,6 +2649,7 @@ Saving to the project server…	正在保存到项目服务器…
 Scale 1 :	比例 1 :
 Scale and round to 0.1 mm	缩放并取整到 0.1 mm
 Scale to keep the printed height	缩放以保持打印高度
+Scan or type a code	读取或输入代码
 Scheme	方案
 Scheme name	方案名称
 Scheme placed again at {} symbols	已在 {} 个符号处重新放置方案
@@ -2705,6 +2716,8 @@ Selection ({})	选择（{}）
 Selection: {}	选择：{}
 Selective up to (kA)	选择性至 (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	经制造商测试的设备对选择性和后备保护，按部件编号。它们将替代根据时间-电流曲线所作的估算。
+Selects the item with this device tag or part number	选择具有此设备标识或部件编号的元件
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	选择具有此线号、连接点或设备，或具有导线加工机列表中此 ID 的导线
 Semicircle	半圆
 Semicolon	分号
 Send	发送
@@ -3042,6 +3055,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	浏览器没有设置文件：环境保持程序默认值。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	浏览器不保存设置文件：名称和最近的项目保持程序默认值；撤销步数来自项目或程序默认值。
 The cable whose shield this symbol connects	此符号连接其屏蔽的电缆
+The cables are still being routed: their weight may change	电缆仍在布线：其重量可能改变
 The change request is gone	变更请求已不存在
 The changes are written in English.	更改内容用英文编写。
 The check failed: {}	检查失败：{}
@@ -3219,6 +3233,7 @@ The project keeps its revision of this item: unpin it to take the source's	项�
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
+The project uses the schemes of {}	项目使用 {} 的方案
 The project would be saved as {}. There is a project already, which would be replaced.	项目将保存为 {}。那里已有一个项目，它将被替换。
 The project's list; a change here gives the kind a list of its own.	项目的列表；在此更改会为该类型建立自己的列表。
 The project's own page templates as a file	项目自己的页模板，作为文件
@@ -3235,6 +3250,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	以表格和报表页显示报告
 The report block has changed	报表块已更改
 The report definition comes from the standard {}: give it another name to store it as the project's own	报表定义来自标准 {}：请为其指定其他名称，以便存为项目自己的定义
+The rest hidden	隐藏其余部分
+The rest see-through	其余部分透明
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	带“文件”选项卡的功能区取代了菜单；Ctrl+Shift+P 可查找任意命令。
 The room has no window to the sky	房间没有通向天空的窗
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	在照明视图中选取的房间或灯具：房间的用途、要求照度、工作面和反射率；灯具的位置、悬吊、旋转和光线
@@ -3290,6 +3307,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	观�
 The update failed	更新失败
 The values are texts in the source language: the dictionary translates them and the missing words list them	这些值是源语言的文本：词典翻译它们，缺失词列表显示它们
 The vertical wire	垂直导线
+The view keeps its angle, zoom and place while you go from one to the next	从一个转到下一个时，视图保持其角度、缩放和位置
 The web version is updated on its server.	网页版在其服务器上更新。
 The wire tool routes around symbols and other wires	导线工具绕开符号和其他导线布线
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	其极之后的导线（1 到 2、3 到 4、N 到 N'）采用之前的电位及其颜色和截面积：断路器之后的导线仍为 L1
@@ -3423,6 +3441,7 @@ Use as my default	用作我的默认值
 Use as project default	用作项目默认值
 Use for all pages	用于所有页
 Use key	使用密钥
+Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
 Used by {} pages	由 {} 个页使用
@@ -3738,6 +3757,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{}（来自其他项目的固定页面）
 {} (in development)	{}（开发中）
 {} (locked by {})	{}（已被 {} 锁定）
+{} (missing)	{}（缺失）
 {} (no such device)	{}（设备不存在）
 {} (not placed in the layout)	{}（未放置在布局中）
 {} (own list)	{}（自己的列表）
@@ -3863,6 +3883,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	已删除 {} 个项目
 {} items selected	已选择 {} 个元素
 {} items, {} %	{} 个元素，{} %
+{} kg, incomplete	{} kg，不完整
 {} library items removed	已删除 {} 个库项目
 {} library items sent	已发送 {} 个库条目
 {} links created, {} function texts copied	已创建 {} 个关联，已复制 {} 个功能文本
@@ -4005,6 +4026,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}：向东 {}，向北 {}，与北向夹角 {}°
 {}: {} holes, {} cutouts	{}：{} 个孔，{} 个开孔
 {}: {} is on	{}：{} 已开启
+{}: {} of {}, Enter for the next one	{}：第 {} 个，共 {} 个，按 Enter 转到下一个
 {}: {} slots, ports {}	{}：{} 个插槽，端口 {}
 {}: {} terminals renumbered	{}：已为 {} 个端子重新编号
 {}: {} wires, {} m wire in total	{}：{} 条导线，导线总长 {} m

@@ -288,6 +288,7 @@ Floor plan	План помещения
 Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
+Fluid power	Гидропневматика
 Format	Формат
 Forms and frames	Формы и рамки
 Frame	Рамка
@@ -378,6 +379,7 @@ Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
 Label	Надпись
+Labeling scheme	Схема маркировки
 Language	Язык
 Languages	Языки
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
@@ -791,6 +793,7 @@ Restore	Восстановить
 Result	Результат
 Reviewer	Рецензент
 Revision	Ревизия
+Revision style	Стиль ревизии
 Revision {}	Ревизия {}
 Rework	Доработка
 Right	Справа
@@ -965,6 +968,7 @@ The sign-in was cancelled	Вход отменён
 The symbol is placed in the project	Символ используется в проекте
 The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
+There is no room for the items side by side	Нет места, чтобы разместить элементы рядом
 Thermal	Тепловой режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Резьбы или наружные диаметры портов гидравлического или пневматического изделия, например G1/4 или 8 mm: один для всех точек подключения или по одному для каждой в их порядке, через точку с запятой
@@ -1061,6 +1065,7 @@ Wired	Смонтирован
 Wires	Провода
 Wiring	Монтаж проводов
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там выполняется работа, опасная в темноте: зона сохраняет в аварийном режиме десятую часть своей освещённости, не менее 15 lx
+Workflow bundles	Наборы схем
 Working plane	Рабочая плоскость
 X position in mm (not for a whole page)	Положение по X в мм (не для всего листа)
 Y position in mm, downwards (not for a whole page)	Положение по Y в мм, вниз (не для всего листа)

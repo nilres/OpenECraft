@@ -33,3 +33,26 @@ dotés d'un autre article après leur montage sont signalés par le contrôle. C
 Un fil ou un élément cliqué dans la vue 2D ou 3D est rendu visible dans sa liste de
 contrôle ; Paramètres › Apparence › *Faire défiler jusqu'au fil ou composant sélectionné*
 désactive ce comportement.
+
+## La vue 3D des assistants
+
+La vue se tourne vers chaque fil ou élément qui devient l'actuel. *Garder la vue* conserve plutôt son
+angle, son zoom et sa place ; seulement pour une autre armoire, ou quand rien de l'armoire n'est
+visible, elle montre toute l'armoire du même côté. *Ajuster* montre toute l'armoire du côté habituel.
+L'équipement est opaque, transparent ou masqué : l'élément actuel, ou les appareils aux deux extrémités
+du fil actuel, restent toujours opaques, et tant que rien n'est l'actuel, tout est opaque. Un clic
+choisit l'équipement transparent, pas l'équipement masqué ; dans l'assistant de câblage aussi un fil
+derrière l'équipement transparent. Le fil actuel est dessiné dans la couleur de la sélection sur tout
+son chemin, quelle que soit sa propre couleur. Ces réglages ne font pas partie du projet.
+
+## Trouver par un code scanné
+
+Les deux assistants ont un champ pour un **code scanné ou saisi**. Cliquez-y une fois. Un lecteur de codes-barres
+ou de codes QR qui fonctionne comme un clavier saisit le code et envoie Entrée ou Tab ; le champ est alors prêt
+pour le code suivant, même après le marquage du fil ou de l'élément. Dans l'assistant de câblage, un code est l'ID
+d'un fil dans les listes pour machines à fils, un numéro de fil ou, à défaut, un point de raccordement
+(`-K1:A1`), une borne ou un appareil (`-K1`) ; dans l'assistant de montage, un repère d'appareil ou, à défaut, un
+numéro d'article. Un repère est trouvé aussi sans sa structure. Les majuscules et minuscules ne comptent que si
+quelque chose est écrit exactement comme le code. Parmi plusieurs résultats vient d'abord le premier qui demande
+encore du travail, ceux de l'armoire affichée avant les autres ; Entrée ou le même code encore une fois passe au
+suivant. La commande est `find_by_code`.

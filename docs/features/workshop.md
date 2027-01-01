@@ -29,3 +29,25 @@ another part after they were mounted are flagged by the check. Commands
 
 A wire or item clicked in the 2D or 3D view is scrolled into view in its checklist;
 Settings › Appearance › *Scroll to the selected wire or component* turns this off.
+
+## The 3D view of the assistants
+
+The view turns to every wire or item that becomes the current one. *Hold the view* keeps its angle,
+zoom and place instead; only for another enclosure, or when nothing of the enclosure is in sight, it
+shows the whole enclosure from the same side. *Fit* shows the whole enclosure from the usual side. The
+equipment is solid, see-through or hidden: the current item, or the devices at both ends of the current
+wire, always stay solid, and while nothing is the current one everything is solid. A click picks
+see-through equipment, not hidden equipment; in the wiring assistant also a wire behind see-through
+equipment. The current wire is drawn in the colour of the selection along its whole way, whatever its
+own colour is. These settings are not part of the project.
+
+## Find by a scanned code
+
+Both assistants have a field for a **scanned or typed code**. Click into it once. A barcode or QR
+scanner that works as a keyboard types the code and sends Enter or Tab; the field is then ready for
+the next code, also after the wire or item was marked. In the wiring assistant a code is the ID of a
+wire in the lists for wire machines, a wire number, or else a connection point (`-K1:A1`), a terminal
+or a device (`-K1`); in the mounting assistant a device tag or else a part number. A tag is also found
+without its structure. Upper and lower case count only if something is written exactly as the code. Of
+several matches the first that still needs work comes first, those of the enclosure shown before the
+others; Enter or the same code again goes on with the next one. The command is `find_by_code`.

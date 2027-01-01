@@ -5,7 +5,7 @@
 
 use crate::manufacturing::machines::ToolExt;
 use super::machines::{Dialect, Machine};
-use super::{contour, num};
+use super::{contour, num, template};
 use super::strategy::{OpKind, Operation, Plan};
 use crate::model::manufacturing::ContourMove;
 use crate::geom::P;
@@ -24,9 +24,14 @@ pub fn thread_pitch(thread: &str) -> f32 {
     }
 }
 
-/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`.
+/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`, or as the machine names its programs.
 pub fn file_name(plan: &Plan, m: &Machine) -> String {
-    format!("{}_{}.{}", plan.stem, plan.sheet, m.dialect.extension())
+    format!("{}.{}", plan.program, extension(m))
+}
+
+/// The extension of the programs of a machine.
+fn extension(m: &Machine) -> String {
+    template::check(m).ok().flatten().map_or_else(|| m.dialect.extension().to_string(), |t| t.extension)
 }
 
 /// The program of a plan for its machine.
@@ -36,6 +41,7 @@ pub fn program(plan: &Plan, m: &Machine) -> String {
         Dialect::Heidenhain => heidenhain(plan, m),
         Dialect::Punch => punch(plan, m),
         Dialect::Csv => csv(plan, m),
+        Dialect::Template => template::program(plan, m),
     }
 }
 
@@ -48,13 +54,13 @@ fn tool_label(m: &Machine, n: u32) -> String {
 }
 
 /// Spindle speed for a tool (cutting speed 25 m/min for drills and mills).
-fn speed(m: &Machine, n: u32) -> u32 {
+pub(super) fn speed(m: &Machine, n: u32) -> u32 {
     let d = m.tool_by_number(n).map(|t| t.diameter).unwrap_or(5.0).max(1.0);
     ((25_000.0 / (std::f32::consts::PI * d)) / 10.0).round() as u32 * 10
 }
 
 /// The path of the tool `n` in a milling operation, in pieces between its holding tabs.
-fn pieces(o: &Operation, m: &Machine, n: u32) -> Vec<Vec<ContourMove>> {
+pub(super) fn pieces(o: &Operation, m: &Machine, n: u32) -> Vec<Vec<ContourMove>> {
     let d = m.tool_by_number(n).map(|t| t.diameter).unwrap_or(0.0);
     contour::pieces(&contour::tool_path(o, d).unwrap_or_default(), &o.tabs)
 }
@@ -158,7 +164,8 @@ fn heidenhain(plan: &Plan, m: &Machine) -> String {
     let mut lines: Vec<String> = Vec::new();
     // The name of the enclosure as it is where it is not changed: released programs are compared.
     let of = if plan.stem == super::file_stem(&plan.enclosure) { &plan.enclosure } else { &plan.stem };
-    let pgm = super::file_stem(&format!("{of}_{}", plan.sheet)).to_uppercase();
+    let default = plan.program == format!("{}_{}", plan.stem, plan.sheet);
+    let pgm = if default { super::file_stem(&format!("{of}_{}", plan.sheet)) } else { plan.program.clone() }.to_uppercase();
     lines.push(format!("BEGIN PGM {pgm} MM"));
     lines.push(format!("BLK FORM 0.1 Z X+0 Y+0 Z-{}", num(plan.thickness)));
     lines.push(format!("BLK FORM 0.2 X+{} Y+{} Z+0", num(plan.width), num(plan.height)));
@@ -293,11 +300,17 @@ fn csv(plan: &Plan, m: &Machine) -> String {
 fn manual_comments(out: &mut String, plan: &Plan, fmt: impl Fn(&str) -> String) {
     for o in plan.ops.iter().filter(|o| o.tool.is_none()) {
         let (x, y) = xy(plan, o.pos);
-        let what = match &o.kind {
-            OpKind::Stud { thread } => format!("STUD {thread} X{x} Y{y}"),
-            OpKind::Manual { what } => format!("MANUAL {} X{x} Y{y}", what.replace('Ø', "D")),
-            _ => continue,
-        };
-        let _ = writeln!(out, "{}", fmt(&what));
+        if let Some(what) = manual_text(o, &x, &y) {
+            let _ = writeln!(out, "{}", fmt(&what));
+        }
+    }
+}
+
+/// What a program says of an operation that is not done on the machine.
+pub(super) fn manual_text(o: &Operation, x: &str, y: &str) -> Option<String> {
+    match &o.kind {
+        OpKind::Stud { thread } => Some(format!("STUD {thread} X{x} Y{y}")),
+        OpKind::Manual { what } => Some(format!("MANUAL {} X{x} Y{y}", what.replace('Ø', "D"))),
+        _ => None,
     }
 }

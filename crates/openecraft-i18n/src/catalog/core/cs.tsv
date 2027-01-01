@@ -50,9 +50,11 @@ A page needs a name	Stránka musí mít název
 A page of the PDF file has no size or is too large	Stránka souboru PDF nemá žádnou velikost nebo je příliš velká
 A pair the current passes through joins connection point {} to itself	Pár, kterým prochází proud, spojuje přípojný bod {} se sebou samým
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
+A place, a size or the feed is no usable number	Poloha, rozměr nebo posuv není použitelné číslo
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Pomůcka pro plánování, nikoli ověření podle normy: udržovaná osvětlenost místnosti z rozložení svítivosti jejích svítidel a ze světla, které odrážejí její plochy a nábytek, bez denního světla
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Název programu smí vedle zástupných symbolů obsahovat písmena od A do Z, číslice, - a _
 A reflectance lies between 0 and 1	Činitel odrazu leží mezi 0 a 1
 A region cannot belong to a model option	Oblast nemůže patřit k možnosti modelu
 A region has at most {} corners	Oblast má nejvýše {} rohů
@@ -68,6 +70,7 @@ A segment of the operation journal cannot be read and stays: {}	Segment deníku 
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Probíhá sloučení squash, revert nebo jsou soubory ještě nesloučené: nejprve to vraťte (git reset --merge nebo git revert --abort), pak spusťte resolve_client_clash
 A task area is at least 100 mm wide and deep	Oblast zrakového úkolu je široká a hluboká alespoň 100 mm
 A task area lies between the floor and the ceiling at {} mm	Oblast zrakového úkolu leží mezi podlahou a stropem ve výšce {} mm
+A template writes programs of sheets, not of copper bars	Šablona zapisuje programy pro plechy, ne pro měděné přípojnice
 A text of {} is closer than {} mm to a text of {}	Text prvku {} je blíže než {} mm k textu prvku {}
 A text of {} is {} mm high, less than the least height of {} mm	Text prvku {} je vysoký {} mm, méně než nejmenší výška {} mm
 A text of {} is {} mm high, less than {} mm	Text prvku {} je vysoký {} mm, méně než {} mm
@@ -775,7 +778,6 @@ Flow switch NO (NFPA)	Průtokový spínač, spínací (NFPA)
 Fluid	Tekutiny
 Fluid component	Tekutinová komponenta
 Fluid port connected to an electrical connection point: {}	Přípoj tekutiny spojen s elektrickým přípojným bodem: {}
-Fluid power	Tekutinová technika
 Fluid power (ISO 1219)	Tekutinové mechanismy (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Tekutinové mechanismy a elektro v jednom projektu: pneumatické schéma s jednotkou úpravy vzduchu, ventilovým terminálem, ventily 5/2, škrticími ventily a válci; cívky a polohové spínače jsou propojeny s ventily a válci.
 Fluid power and process	Tekutinová a procesní technika
@@ -1576,6 +1578,10 @@ PLC variables for Schneider Control Expert (XSY)	Proměnné PLC pro Schneider Co
 PLM	PLM
 PLM engineering BOM (JSON)	Konstrukční kusovník PLM (JSON)
 PV strings	FV stringy
+Pack downwards	Srazit dolů
+Pack to the left	Srazit doleva
+Pack to the right	Srazit doprava
+Pack upwards	Srazit nahoru
 Page / column (3.4.1)	Stránka / sloupec (3.4.1)
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
@@ -2274,6 +2280,7 @@ Temperature sensor	Snímač teploty
 Temperature switch	Teplotní spínač
 Temperature switch NC	Teplotní spínač rozpínací
 Temperature switch NO (NFPA)	Teplotní spínač, spínací (NFPA)
+Template, line {}: {}	Šablona, řádek {}: {}
 Terminal XT (GB)	Svorka XT (GB)
 Terminal XT (GOST)	Svorka XT (GOST)
 Terminal block TB (JIS)	Svorkovnice TB (JIS)
@@ -2355,6 +2362,8 @@ The file is damaged or not a project of Elektroplanung	Soubor je poškozený neb
 The file is empty	Soubor je prázdný
 The file is named after client {}, which has no file {}	Soubor je pojmenován po klientovi {}, který nemá soubor {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Soubor není soubor počasí (EPW): jeho první řádek nezačíná slovem LOCATION
+The file of the machine is too large	Soubor stroje je příliš velký
+The file of the machine lacks the setting {}	V souboru stroje chybí nastavení {}
 The file {} is outside the folder that may be used	Soubor {} je mimo složku, která se smí používat
 The first column must be Key	První sloupec musí být Key
 The first value of a variable has to be a constant	Počáteční hodnota proměnné musí být konstanta
@@ -2371,6 +2380,7 @@ The function shown by {} is in an inactive option or outside this subproject	Fun
 The function shown by {} is not in the project	Funkce zobrazená symbolem {} není v projektu
 The glare from the windows at the seat with the most: DGP {}, {}	Oslnění od oken na místě s nejvyšší hodnotou: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Úchopový bod {} nepatří na montážní bod {}
+The hole of the thread is not made on the machine	Otvor závitu se na stroji nevyrábí
 The illuminance outside is above 0	Venkovní osvětlenost je nad 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma importu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
@@ -2394,6 +2404,7 @@ The limit diameter is not a length	Mezní průměr není délka
 The lock {} was left by a program that stopped and was taken over	Zámek {} zanechaný zastaveným programem byl převzat
 The loop does not end within a cycle	Smyčka neskončí během jednoho cyklu
 The luminaire can hang 0 to {} mm below the ceiling	Svítidlo může viset 0 až {} mm pod stropem
+The machine cannot be read: {}	Stroj nelze přečíst: {}
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Makro {} dílu má stejný název jako jiné makro v normě {}: aktualizace rámečků maker by nahradila jeho výkres
@@ -2436,6 +2447,8 @@ The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rámeček výkresu {} pochází z normy {}: chcete-li změnit rámeček projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
+The program name is longer than {} characters	Název programu je delší než {} znaků
+The program name {} is taken, reserved or too long: the program is called {}	Název programu {} je obsazený, vyhrazený nebo příliš dlouhý: program se jmenuje {}
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project cannot send its library items to its own folder	Projekt nemůže odeslat své položky knihovny do vlastní složky
 The project does not have the macro {}: its macro library is needed to change the values	Projekt nemá makro {}: ke změně hodnot je potřeba jeho knihovna maker
@@ -2474,6 +2487,8 @@ The revision is not in review	Revize není v kontrole
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolený styl revizí už není v žádné normě projektu a neplatí: zvolte jiný, nebo obnovte jeho soubor
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The scale must be greater than 0	Měřítko musí být větší než 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
+The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulace se zastavila v čase {} s v kroku {}: obvod a program PLC mají příliš mnoho k výpočtu. Čekejte kratší dobu nebo dejte PLC delší cyklus
@@ -2485,6 +2500,9 @@ The symbol has no inputs	Symbol nemá vstupy
 The symbol has no name.	Symbol nemá název.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symbol {} pochází z normy {}: chcete-li změnit symbol projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbol {} by měl jiné připojovací body než symbol, který nahrazuje: chybí {}; nové {}. Dejte oběma stejná označení a polohy
+The template has no section	Šablona nemá žádnou sekci
+The template is longer than {} characters	Šablona je delší než {} znaků
+The template of {} has no section [{}]	Šablona stroje {} nemá sekci [{}]
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu
@@ -2517,6 +2535,7 @@ This computer has no ID in the project	Tento počítač nemá v projektu ID
 This computer is registered in the client table of neither side	Tento počítač není zapsán v tabulce klientů ani jedné strany
 This computer keeps no record of its working copies	Tento počítač nevede záznam svých pracovních kopií
 This format needs a page	Tento formát vyžaduje stránku
+This is no file of a CNC machine	Toto není soubor stroje CNC
 This is subproject {} of {}	Toto je podprojekt {} projektu {}
 This project is not a subproject	Tento projekt není podprojekt
 Thousand circular mils	Tisíc kruhových milů
@@ -2552,6 +2571,8 @@ Title block {} comes from standard {}, further down the list than {}	Rohové raz
 Title blocks and report forms	Rohová razítka a formuláře výkazů
 To order	K objednání
 Tonne	Tuna
+Tool number {} is used twice	Číslo nástroje {} je použito dvakrát
+Tool {} has no usable size	Nástroj {} nemá použitelný rozměr
 Total length (m)	Celková délka (m)
 Total length (mm)	Celková délka (mm)
 Total price	Celková cena
@@ -2604,8 +2625,10 @@ Twin ferrules	Dvojité dutinky
 Two connection points are named {}.	Dva přípojné body se jmenují {}.
 Two connection symbols on page {} lie on the same point	Dva symboly spojení na straně {} leží v tomtéž bodě
 Two devices of this run would get the tag {}	Dva přístroje tohoto číslování by dostaly označení {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Dvě čísla vedle sebe nelze rozlišit: zadejte jednomu šířku, jako v {number:3}
 Two pages would get the same name	Dvě stránky by dostaly stejný název
 Two points of an escape route lie on each other	Dva body únikové cesty leží na sobě
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Dva programy by měly stejný název: je třeba {enclosure} nebo {enclosure_number} a {sheet} nebo {number}
 Two-way switch (installation)	Střídavý přepínač (instalace)
 Type designation (%)	Typové označení (%)
 Type numbers	Typová čísla
@@ -2748,7 +2771,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok výroby
 Zener diode	Zenerova dioda
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}“ není výjimka: průměr a nástroj, např. 4.1 T4
+\"{}\" is no setting	\"{}\" není nastavení
+\"{}\" is no value of {}	\"{}\" není hodnota {}
 \"{}\" is not a file name	„{}“ není název souboru
+a brace has no counterpart	složená závorka nemá protějšek
 above	nahoře
 accepted	přijatý
 added	přidáno
@@ -2856,7 +2882,11 @@ supply	napájení
 terminals {} – {}	svorky {} – {}
 the definition of the library symbol has other connection points	definice symbolu z knihovny má jiné přípojné body
 the library symbol is not in the file	symbol z knihovny není v souboru
+the line has a control character	řádek obsahuje řídicí znak
 the macro names no library symbol for it	makro pro něj neuvádí žádný symbol z knihovny
+the section [{}] has no placeholder \"{}\"	sekce [{}] nemá zástupný symbol \"{}\"
+the section [{}] is there twice	sekce [{}] je zde dvakrát
+there is no section [{}]	sekce [{}] neexistuje
 this version cannot read the object	tato verze nedokáže objekt přečíst
 through cable passages into the neighbouring enclosure	kabelovými průchodkami do sousední skříně
 turquoise	tyrkysová
@@ -3032,6 +3062,7 @@ yellow	žlutá
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} vede ke dveřím: nelze jej vést přes jeho průchozí body. Odstraňte je.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: ohyby těsnější než poloměr ohybu ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: průchozí body nenechávají místo pro ohyb s poloměrem {} mm. Vede se bez průchozích bodů; posuňte je dál od sebe.
+{} – nothing is made on it	{} – nic se na něm nevyrábí
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: propojeno v jednopólovém schématu, ale ne ve schématu zapojení
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP tracker {}: jeho stringy se liší napětím ({} V a {} V)
@@ -3068,6 +3099,7 @@ yellow	žlutá
 {}: category 4 needs a high DCavg and MTTFd	{}: kategorie 4 vyžaduje vysoké DCavg a MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategorie {} vyžaduje DCavg alespoň 60 %
 {}: category {} needs measures against common cause failure	{}: kategorie {} vyžaduje opatření proti poruchám se společnou příčinou
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaky tohoto názvu, které by mohly ukončit komentář nebo řádek, jsou v programu zapsány jako _
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
 {}: compression method not supported	{}: metoda komprese není podporována
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
@@ -3239,6 +3271,7 @@ yellow	žlutá
 {}: {} is higher than the ceiling	{}: {} je vyšší než strop
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} leží v odstupu EMC {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} leží ve větracím odstupu {}
+{}: {} is left to the hand: {}	{}: {} zůstává pro ruční práci: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} je určen pro montážní lištu, ale sedí přímo na desce
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} je určen pro přípojnicové systémy s roztečí {} mm, přípojnice, na kterých je namontován, jsou od sebe {} mm
 {}: {} is not a number	{}: {} není číslo
