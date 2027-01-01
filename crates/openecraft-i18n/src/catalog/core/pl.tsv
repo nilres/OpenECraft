@@ -50,6 +50,7 @@ A page needs a name	Strona musi mieć nazwę
 A page of the PDF file has no size or is too large	Strona pliku PDF nie ma rozmiaru lub jest za duża
 A pair the current passes through joins connection point {} to itself	Para, przez którą przepływa prąd, łączy punkt połączenia {} z nim samym
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
+A place, a size or the feed is no usable number	Położenie, wymiar lub posuw nie jest użyteczną liczbą
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Pomoc w planowaniu, a nie dowód zgodności z normą: utrzymywane natężenie oświetlenia pomieszczenia z rozsyłów światła jego opraw oraz ze światła odbitego od jego powierzchni i mebli, bez światła dziennego
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
@@ -68,6 +69,7 @@ A segment of the operation journal cannot be read and stays: {}	Segmentu dzienni
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Trwa scalanie squash, revert lub są jeszcze nie scalone pliki: najpierw to cofnij (git reset --merge lub git revert --abort), potem uruchom resolve_client_clash
 A task area is at least 100 mm wide and deep	Obszar zadania wzrokowego ma co najmniej 100 mm szerokości i głębokości
 A task area lies between the floor and the ceiling at {} mm	Obszar zadania wzrokowego leży między podłogą a sufitem na wysokości {} mm
+A template writes programs of sheets, not of copper bars	Szablon zapisuje programy dla blach, a nie dla szyn miedzianych
 A text of {} is closer than {} mm to a text of {}	Tekst elementu {} jest bliżej niż {} mm od tekstu elementu {}
 A text of {} is {} mm high, less than the least height of {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż najmniejsza wysokość {} mm
 A text of {} is {} mm high, less than {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż {} mm
@@ -449,6 +451,7 @@ Cores and cross-section	Żyły i przekrój
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Narożnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w każdym ze swoich dwu kierunków i braku punktu przyłączenia w tym miejscu
+Corner radius (mm)	Promień narożnika (mm)
 Corridor	Korytarz
 Counter contact NC	Styk licznika, rozwierny
 Counter contact NC, cam operated	Styk licznika, rozwierny, sterowany krzywką
@@ -463,6 +466,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Strona tytułowa, spis treści, strony schematu z funkcją i miejscem montażu, lista urządzeń, zestawienie materiałów, schematy zacisków i kabli
 Create projects	Tworzenie projektów
 Creation date	Data utworzenia
+Cross fitting	Złączka krzyżowa
 Cross reference display	Wyświetlanie odsyłaczy
 Cross-section of the motor circuit	Przekrój obwodu silnika
 Cross-section {} carries {} A, less than the {} A of {}	Przekrój {} przenosi {} A, mniej niż {} A z {}
@@ -491,6 +495,7 @@ Customs tariff number	Kod taryfy celnej
 Cut length (m)	Długość cięcia (m)
 Cut length (mm)	Długość cięcia (mm)
 Cut length {} mm	Długość cięcia {} mm
+Cutout legend	Legenda wycięć
 Cylinder	Siłownik
 Cylinder, double-acting	Siłownik dwustronnego działania
 Cylinder, single-acting	Siłownik jednostronnego działania
@@ -642,6 +647,7 @@ Edit project data	Edycja danych projektu
 Edit the library	Edycja biblioteki
 Efficiency	Sprawność
 Efficiency class	Klasa sprawności
+Elbow fitting	Złączka kolankowa
 Electrical data	Dane elektryczne
 Electrical device	Urządzenie elektryczne
 Electrical endurance (operating cycles)	Trwałość łączeniowa (cykle łączeniowe)
@@ -730,7 +736,6 @@ Fan 3-phase	Wentylator 3-fazowy
 Fan 3-phase, 6 terminals	Wentylator 3-fazowy, 6 zacisków
 Feeder 1	Odpływ 1
 Feeder 2	Odpływ 2
-Ferrule	Tulejka kablowa
 Ferrule from	Tulejka kablowa od
 Ferrule to	Tulejka kablowa do
 Ferrule {} mm² {}	Tulejka {} mm² {}
@@ -908,6 +913,7 @@ Heating (W)	Ogrzewanie (W)
 Heating element	Element grzejny
 Heating element three-phase	Element grzejny trójfazowy
 Heating, ventilation and air conditioning	Ogrzewanie, wentylacja i klimatyzacja
+Height (mm)	Wysokość (mm)
 Height of the room	Wysokość pomieszczenia
 Hertz	Herc
 Hexagon	Sześciokąt
@@ -1183,7 +1189,6 @@ Main contacts 3-pole NC	Styki główne 3-biegunowe, rozwierne
 Main contacts 3-pole, automatic tripping	Styki główne 3-biegunowe, wyzwalanie samoczynne
 Main contacts 4-pole	Styki główne 4-biegunowe
 Main distribution board	Rozdzielnica główna
-Main function	Funkcja główna
 Main function with contact image	Funkcja główna z obrazem styków
 Main functions	Funkcje główne
 Main switch	Wyłącznik główny
@@ -1203,7 +1208,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Zm
 Maker's enclosure models	Modele obudów producenta
 Manage project access	Zarządzanie dostępem do projektów
 Manifold	Blok rozdzielczy
-Manual	Instrukcja
 Manual switch NC	Łącznik ręczny, rozwierny
 Manual switch NC, latching	Łącznik ręczny, rozwierny, z zatrzaskiem
 Manual switch NO	Łącznik ręczny, zwierny
@@ -2188,6 +2192,7 @@ Stop category	Kategoria zatrzymania
 Storage temperature range	Zakres temperatury składowania
 Storeroom	Magazyn
 Straight	Proste
+Straight fitting	Złączka prosta
 Straight through from {} to {}, across from {} to {} and from {} to {}	Na wprost z {} do {}, poprzecznie z {} do {} i z {} do {}
 Strain relief	Odciążenie
 Stretched	Rozciągnięte
@@ -2266,6 +2271,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbole jako pojedyncze linie i teksty zamiast bloków z oznaczeniami urządzeń i punktami przyłączeniowymi jako atrybutami
 Symbols {} and {} have the same item number {}	Symbole {} i {} mają ten sam numer elementu {}
 Syntax error in the formula at {}	Błąd składni w formule w miejscu {}
+T fitting	Złączka trójnikowa
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
 Tabloid landscape	Tabloid poziomo
 Tachometer	Obrotomierz
@@ -2284,6 +2290,7 @@ Temperature sensor	Czujnik temperatury
 Temperature switch	Termostat
 Temperature switch NC	Termostat NC
 Temperature switch NO (NFPA)	Termostat, zwierny (NFPA)
+Template, line {}: {}	Szablon, wiersz {}: {}
 Terminal XT (GB)	Zacisk XT (GB)
 Terminal XT (GOST)	Zacisk XT (GOST)
 Terminal block TB (JIS)	Listwa zaciskowa TB (JIS)
@@ -2383,6 +2390,7 @@ The function shown by {} is in an inactive option or outside this subproject	Fun
 The function shown by {} is not in the project	Funkcji pokazanej przez {} nie ma w projekcie
 The glare from the windows at the seat with the most: DGP {}, {}	Olśnienie od okien na miejscu z największym: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Punkt chwytu {} nie pasuje do punktu montażowego {}
+The hole of the thread is not made on the machine	Otwór gwintu nie jest wykonywany na maszynie
 The illuminance outside is above 0	Natężenie oświetlenia na zewnątrz jest powyżej 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat importu {} pochodzi z normy {}: aby zmienić schemat projektu, usuń go z normy lub usuń normę z listy
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
@@ -2485,6 +2493,8 @@ The revision is not in review	Rewizja nie jest w przeglądzie
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Wybranego stylu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
 The scale must be greater than 0	Skala musi być większa od 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekcja [mill_lift] musi podnieść narzędzie w wierszu przed {x} i {y} oraz opuścić je w wierszu po nich
+The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC
@@ -2496,6 +2506,9 @@ The symbol has no inputs	Symbol nie ma wejść
 The symbol has no name.	Symbol nie ma nazwy.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symbol {} pochodzi z normy {}: aby zmienić symbol projektu, usuń go z normy lub usuń normę z listy
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbol {} miałby inne punkty przyłączeniowe niż symbol, który zastępuje: brakuje {}; nowe {}. Nadaj obu te same oznaczenia i położenia
+The template has no section	Szablon nie ma żadnej sekcji
+The template is longer than {} characters	Szablon jest dłuższy niż {} znaków
+The template of {} has no section [{}]	Szablon maszyny {} nie ma sekcji [{}]
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabliczka rysunkowa {} pochodzi z normy {}: aby zmienić tabliczkę projektu, usuń ją z normy lub usuń normę z listy
@@ -2602,6 +2615,7 @@ Tubes	Węże
 Tubing	Rury
 Tubing / piping list	Lista rur / przewodów rurowych
 Tubing {}	Rura {}
+Turn (°)	Obrót (°)
 Turned once (quarter landing)	Zabiegowe raz (spocznik narożny)
 Turned twice (two quarter landings)	Zabiegowe dwa razy (dwa spoczniki narożne)
 Twin ferrule	Tulejka podwójna
@@ -2759,7 +2773,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok produkcji
 Zener diode	Dioda Zenera
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nie jest wyjątkiem: średnica i narzędzie, np. 4.1 T4
+\"{}\" is no setting	\"{}\" nie jest ustawieniem
+\"{}\" is no value of {}	\"{}\" nie jest wartością {}
 \"{}\" is not a file name	„{}” nie jest nazwą pliku
+a brace has no counterpart	nawias klamrowy nie ma pary
 above	u góry
 accepted	zaakceptowany
 added	dodano
@@ -2867,7 +2884,11 @@ supply	zasilanie
 terminals {} – {}	zaciski {} – {}
 the definition of the library symbol has other connection points	definicja symbolu z biblioteki ma inne punkty połączeń
 the library symbol is not in the file	symbolu z biblioteki nie ma w pliku
+the line has a control character	wiersz zawiera znak sterujący
 the macro names no library symbol for it	makro nie podaje dla niego symbolu z biblioteki
+the section [{}] has no placeholder \"{}\"	sekcja [{}] nie ma symbolu zastępczego \"{}\"
+the section [{}] is there twice	sekcja [{}] występuje dwa razy
+there is no section [{}]	nie ma sekcji [{}]
 this version cannot read the object	ta wersja nie może odczytać obiektu
 through cable passages into the neighbouring enclosure	przez przepusty kablowe do sąsiedniej obudowy
 turquoise	turkusowy
@@ -3043,6 +3064,7 @@ yellow	żółty
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} biegnie do drzwi: nie może przechodzić przez swoje punkty pośrednie. Usuń je.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: zagięcia ciaśniejsze niż promień gięcia ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: punkty pośrednie nie zostawiają miejsca na zgięcie z promieniem {} mm. Jest prowadzony bez punktów pośrednich; rozsuń je bardziej.
+{} – nothing is made on it	{} – nic nie jest na niej wykonywane
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: połączone na schemacie jednokreskowym, ale nie na schemacie elektrycznym
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, tracker MPP {}: jego łańcuchy różnią się napięciem ({} V i {} V)
@@ -3080,6 +3102,7 @@ yellow	żółty
 {}: category 4 needs a high DCavg and MTTFd	{}: kategoria 4 wymaga wysokiego DCavg i MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaki tej nazwy, które mogłyby zakończyć komentarz lub wiersz, są zapisywane w programie jako _
 {}: column {} holds a formula without a value: {}	{}: kolumna {} zawiera formułę bez wartości: {}
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
@@ -3258,6 +3281,7 @@ yellow	żółty
 {}: {} is higher than the ceiling	{}: {} jest wyższy niż sufit
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} znajduje się w odstępie EMC {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} znajduje się w odstępie wentylacyjnym {}
+{}: {} is left to the hand: {}	{}: {} pozostaje do wykonania ręcznie: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} jest przeznaczony na szynę montażową, ale jest zamocowany bezpośrednio na płycie
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} jest przeznaczony do systemów szyn zbiorczych o rozstawie {} mm, szyny, na których jest zamontowany, są oddalone o {} mm
 {}: {} is not a number	{}: {} nie jest liczbą

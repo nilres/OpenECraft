@@ -9,6 +9,9 @@ nets (not mixed with electrical potentials; a fluid port on an electrical net is
 error), numbered apart from the wires (`H1`, `H2` …), with medium, nominal size, colour
 and length, listed in the *hose list*.
 
+- *Fittings*: the symbols *T fitting*, *Cross fitting*, *Straight fitting* and *Elbow fitting* join lines as
+  devices with a tag and a part: each arm ends a hose, and the part is in the bill of materials. A plain branch of the drawn lines stays a tee without a part.
+
 - *Fluid netlist*: every port gets its function from its ISO 1219 / ISO 5599
   designation (supply, pressure P/1, working A/B/2/4, exhaust R/S/3/5, return T,
   pilot X/Y/Z/12/14, leakage L, in-line) and every hose line its kind (pressure,

@@ -266,6 +266,7 @@ Face	Flade
 Failed	Mislykkedes
 Fastening	Fastgørelse
 Favorites	Favoritter
+Ferrule	Terminalrør
 Field	Felt
 Field cables	Feltkabler
 Field wiring	Feltledningsføring
@@ -436,7 +437,9 @@ Main	Hoved
 Main earthing busbar (device) it is connected to; empty: none	Hovedjordskinne (apparat), som den er tilsluttet; tom: ingen
 Main earthing terminal	Hovedjordskinne
 Main equipotential bonding (Ω)	Hovedudligningsforbindelse (Ω)
+Main function	Hovedfunktion
 Maintenance factor	Vedligeholdelsesfaktor
+Manual	Manual
 Manufacturer	Producent
 Manufacturers	Producenter
 Manufacturing	Produktion
@@ -876,6 +879,7 @@ Stairs	Trapper
 Stand-offs	Afstandsbolte
 Standard	Standard
 Standards	Standarder
+Star source	Stjernekilde
 Start	Start
 Started	Startet
 State	Tilstand
