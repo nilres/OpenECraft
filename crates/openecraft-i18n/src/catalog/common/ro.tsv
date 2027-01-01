@@ -288,6 +288,7 @@ Floor plan	Plan
 Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
+Fluid power	Tehnică fluidică
 Format	Format
 Forms and frames	Formulare și chenare
 Frame	Cadru
@@ -322,6 +323,7 @@ Harness data	Date de cablaj
 Harness tag, e.g. -WH1	Identificatorul cablajului, de ex. -WH1
 Harness {} has no wires	Cablajul {} nu are conductoare
 Harnesses	Cablaje
+Harnesses in the bill of materials	Cablaje în lista de materiale
 Heating	Încălzire
 Height	Înălțime
 Height above floor	Înălțime deasupra podelei
@@ -590,6 +592,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
+Only {} connected	Doar {} conectat
 Open	Deschis
 Open link	Deschide linkul
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
@@ -720,6 +723,7 @@ Project management	Gestionarea proiectelor
 Project manager	Manager de proiect
 Project name	Nume proiect
 Project properties	Proprietăți proiect
+Project the macro was made in	Proiectul în care a fost creat macro-ul
 Properties	Proprietăți
 Property	Proprietate
 Prospective fault current at the origin (kA)	Curent de defect prezumat la origine (kA)
@@ -832,12 +836,12 @@ Search	Căutare
 Search parts	Căutare articole
 Searching…	Se caută…
 Section	Secțiune
+Section of the option	Secțiunea opțiunii
 Segment	Segment
 Segment {} already exists	Segmentul {} există deja
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
 Selection list	Listă de selecție
-Sensor	Senzor
 Sensors, switches, pushbuttons	Senzori, comutatoare, butoane
 Separator text	Text separator
 Server	Server
@@ -845,6 +849,7 @@ Service space	Spațiu de service
 Settings	Setări
 Shape	Formă
 Sheets	Foi
+Shield	Ecran
 Short-circuit current	Curent de scurtcircuit
 Short-circuit voltage	Tensiune de scurtcircuit
 Show history	Afișare istoric
@@ -879,6 +884,7 @@ Smallest illuminance	Cea mai mică iluminare
 Solenoid not linked	Bobină nelegată
 Sort by	Sortare după
 Source	Sursă
+Source of the macro, e.g. a drawing number	Sursa macro-ului, de ex. un număr de desen
 Spare	Rezervă
 Stairs	Scări
 Stand-offs	Distanțiere
@@ -1042,6 +1048,7 @@ Value	Valoare
 Variant	Variantă
 Variant of the macro (default: its first)	Varianta macro-ului (implicit: prima)
 Version	Versiune
+Version of the macro, e.g. 1.2	Versiunea macro-ului, de ex. 1.2
 View	Vizualizare
 Viewer	Vizualizator
 Visual inspection	Examinare vizuală

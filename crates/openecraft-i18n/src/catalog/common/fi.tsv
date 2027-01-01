@@ -31,7 +31,6 @@ Accessories	Tarvikkeet
 Accessories several parts share: the parts refer to the list, it is edited once	Useiden osien jakamat lisävarusteet: osat viittaavat luetteloon, jota muokataan kerran
 Accessory	Tarvike
 Actuated	Aktivoitu
-Actuator	Toimilaite
 Add	Lisää
 Add a PDF of all pages	Lisää kaikista sivuista PDF
 Add an item	Lisää kohta
@@ -115,6 +114,7 @@ Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Luokka; \" / \" erottaa sen tasot, esim. Moottorit / Tähti-kolmio
+Cavity plug	Sokeatulppa
 Centimetre	Senttimetri
 Centre point	Keskipiste
 Centred	Keskitetty
@@ -335,10 +335,12 @@ Fit	Sovita
 Fits	Sopii
 Fitting at the end	Putkiliitin lopussa
 Fitting at the start	Putkiliitin alussa
+Fixing	Kiinnitys
 Floor plan	Pohjapiirros
 Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
+Fluid power	Fluiditekniikka
 Format	Muoto
 Forms and frames	Lomakkeet ja kehykset
 Frame	Kehys
@@ -378,6 +380,7 @@ Harness tag, e.g. -WH1	Johtosarjan tunnus, esim. -WH1
 Harness tag, e.g. -WH1 (default: all harnesses)	Johtosarjan tunnus, esim. -WH1 (oletus: kaikki johtosarjat)
 Harness {} has no wires	Johtosarjassa {} ei ole johtoja
 Harnesses	Johtosarjat
+Harnesses in the bill of materials	Johtosarjat osaluettelossa
 Heat pump	Lämpöpumppu
 Heating	Lämmitys
 Height	Korkeus
@@ -701,6 +704,7 @@ On	Päällä
 On the head station	Pääasemalla
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
+Only {} connected	Vain {} kytketty
 Open	Avoin
 Open link	Avaa linkki
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
@@ -840,6 +844,7 @@ Project management	Projektinhallinta
 Project manager	Projektipäällikkö
 Project name	Projektin nimi
 Project properties	Projektin ominaisuudet
+Project the macro was made in	Projekti, jossa makro tehtiin
 Properties	Ominaisuudet
 Property	Ominaisuus
 Propose to delete it	Ehdota poistettavaksi
@@ -962,17 +967,18 @@ Scale of the drawing: 20 for one at 1:20, whose title block is drawn 20 times it
 Scenarios	Skenaariot
 Schematic	Piirikaavio
 Screw	Ruuvi
+Seal	Johdintiiviste
 Search	Hae
 Search parts	Hae osia
 Searching…	Haetaan…
 Section	Osio
+Section of the option	Vaihtoehdon osio
 Segment	Osuus
 Segment {} already exists	Segmentti {} on jo olemassa
 Select	Valitse
 Select a part in the tree or create a new one.	Valitse osa puusta tai luo uusi.
 Select a placed symbol	Valitse sijoitettu symboli
 Selection list	Valintaluettelo
-Sensor	Anturi
 Sensors, switches, pushbuttons	Anturit, kytkimet, painikkeet
 Separator text	Erotinteksti
 Series	Sarja
@@ -981,6 +987,7 @@ Service space	Huoltotila
 Settings	Asetukset
 Shape	Muoto
 Sheets	Arkit
+Shield	Suojavaippa
 Short-circuit current	Oikosulkuvirta
 Short-circuit voltage	Oikosulkujännite
 Show accepted messages again when their text changes	Näytä hyväksytyt viestit uudelleen, kun niiden teksti muuttuu
@@ -1017,6 +1024,7 @@ Solenoid not linked	Magneettikelaa ei linkitetty
 Sort by	Lajitteluperuste
 Source	Lähde
 Source discrepancies	Lähdepoikkeamat
+Source of the macro, e.g. a drawing number	Makron lähde, esim. piirustusnumero
 Sources	Lähteet
 Spare	Vara
 Stairs	Portaat
@@ -1220,6 +1228,7 @@ Variant	Muunnelma
 Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)
 Verified	Todennettu
 Version	Versio
+Version of the macro, e.g. 1.2	Makron versio, esim. 1.2
 View	Näytä
 Viewer	Katselija
 Visual inspection	Silmämääräinen tarkastus
