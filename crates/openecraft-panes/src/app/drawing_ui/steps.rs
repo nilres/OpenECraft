@@ -60,6 +60,9 @@ pub enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
+    /// The connection of the wire `line` takes the data of `connection` ([`openecraft_core::conndef::place`]) at the share
+    /// `t` of the wire.
+    UseConnection { connection: u64, page: usize, line: u64, t: f32 },
     /// Interruption points made the source of a star or not (page row, symbol rows and ids).
     StarSource(usize, Vec<(usize, u64)>, bool),
     /// What the interruption points of the whole project refer to.
@@ -360,6 +363,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             let ids = symbol_ids(&session.prj, page, &rows)?;
             let direction = if direction.is_empty() { "arrow" } else { &direction };
             run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
+            Ok(Done::Nothing)
+        }
+        Step::UseConnection { connection, page, line, t } => {
+            run_named(session, plugins, "place_connection", json!({ "connection": connection, "page": page_name(&session.prj, page)?, "line": line, "t": t }))?;
             Ok(Done::Nothing)
         }
         Step::StarSource(page, rows, source) => {

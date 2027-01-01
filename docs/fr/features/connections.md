@@ -389,6 +389,9 @@ points de raccordement sont refusés.
 fil, et avec plusieurs liaisons choisies sur l'un après l'autre. Un point de définition de liaison y donne à la liaison du fil ce qui est
 fixé sur celle placée. Une liaison non placée est alors dessinée et n'est plus parmi les non placées ; une liaison dessinée garde son numéro et sa
 longueur pour elle (`place_connection`).
+Dans l'autre sens, *Données d'une liaison existante* dans les propriétés d'un fil ou d'un point de définition de liaison liste les liaisons dont les données
+peuvent être reprises : d'abord celles entre les mêmes points de raccordement, puis celles qui en ont un en commun, puis les autres non placées. Le point
+de définition qui s'y trouve les reprend.
 
 ## Numérotation
 

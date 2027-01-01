@@ -1133,6 +1133,60 @@ pub fn drawing_steps(session: &mut Session, plugins: &Plugins, steps: Vec<Step>,
     made
 }
 
+/// The connections [`conndef::existing`] offers a wire, for an analysis.
+type ExistingList = (u64, u64, std::sync::Arc<Vec<conndef::Existing>>);
+
+/// A menu of the connections whose data the connection of the wire `wire` can take, those between its own connection points
+/// first; gives the one chosen, by its id for [`conndef::place`].
+pub fn existing_connection(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<u64> {
+    let mut chosen = None;
+    ui.menu_button(tr("Data of an existing connection"), |ui| {
+        let (key, typed) = (egui::Id::unique("existing_connections"), egui::Id::unique("existing_connections_filter"));
+        let kept = ui.data(|d| d.get_temp::<ExistingList>(key)).filter(|o| o.0 == session.analysis.id && o.1 == wire);
+        let all = kept.map_or_else(|| std::sync::Arc::new(conndef::existing(&session.prj, &session.analysis.connections, wire)), |o| o.2);
+        let mut filter = ui.data(|d| d.get_temp::<String>(typed)).unwrap_or_default();
+        ui.add(egui::TextEdit::singleline(&mut filter).hint_text(tr("Filter connections…")).desired_width(300.0));
+        let words = filter.to_lowercase();
+        let title = |e: &conndef::Existing| {
+            let data = [&e.number, &e.color, &e.cross_section].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join(" · ");
+            format!("{} – {}  {data}", e.ends[0], e.ends[1])
+        };
+        let shown: Vec<(&conndef::Existing, String)> = all.iter().map(|e| (e, title(e))).filter(|(_, t)| t.to_lowercase().contains(&words)).collect();
+        if shown.is_empty() {
+            ui.weak(tr("(no entries)"));
+        }
+        let row = ui.spacing().interact_size.y;
+        egui::ScrollArea::vertical().max_height(320.0).show_rows(ui, row, shown.len(), |ui, range| {
+            for (e, title) in &shown[range] {
+                let text = RichText::new(title.trim_end()).monospace();
+                let text = match e.fit {
+                    conndef::Fit::Both => text.strong(),
+                    _ if e.planned => text.italics(),
+                    _ => text,
+                };
+                let r = ui.button(text);
+                let r = match e.fit {
+                    conndef::Fit::Both => r.on_hover_text(tr("Between the same two connection points")),
+                    conndef::Fit::One => r.on_hover_text(tr("One connection point in common")),
+                    _ => r,
+                };
+                let r = if e.planned { r.on_hover_text(tr("Unplaced: not drawn yet")) } else { r };
+                if r.clicked() {
+                    chosen = Some(e.id);
+                    ui.close();
+                }
+            }
+        });
+        ui.data_mut(|d| {
+            d.insert_temp(key, (session.analysis.id, wire, all.clone()));
+            d.insert_temp(typed, filter);
+        });
+    })
+    .response
+    .on_hover_text(tr("This connection takes what is set on another one. An unplaced connection is drawn then; a drawn one keeps its number and its length."));
+    chosen
+}
+
 /// The wire type and the part the wire `wire` has, with where they come from, looked for once per analysis: a potential runs
 /// over many pages.
 fn wire_data(ui: &egui::Ui, session: &Session, wire: u64) -> potentials::WireData {
@@ -1553,8 +1607,12 @@ impl PropertiesState<'_> {
             ui.text_edit_singleline(&mut cd.description);
             ui.end_row();
         });
+        let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
+        if let Some((connection, line)) = taken {
+            steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
+        }
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
         }

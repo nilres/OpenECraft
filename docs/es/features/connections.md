@@ -386,6 +386,9 @@ puntos de conexión se rechazan.
 hilo, y con varias conexiones elegidas en uno tras otro. Un punto de definición de conexión da allí a la conexión del hilo lo que
 está fijado en la colocada. Una conexión sin colocar queda entonces dibujada y ya no está entre las sin colocar; una dibujada conserva su número y su
 longitud (`place_connection`).
+Al revés, *Datos de una conexión existente* en las propiedades de un hilo o de un punto de definición de conexión lista las conexiones cuyos datos se
+pueden tomar: primero las que van entre los mismos puntos de conexión, luego las que tienen uno en común, luego las demás sin colocar. El punto de
+definición que hay allí los toma.
 
 ## Numeración
 

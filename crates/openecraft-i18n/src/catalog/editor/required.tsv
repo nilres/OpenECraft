@@ -568,6 +568,7 @@ Bend radius wires	Biegeradius Drähte	Rayon de courbure fils	Radio de curvatura 
 Bends without an emergency luminaire within {} m: {}	Knicke ohne Notleuchte innerhalb von {} m: {}	Coudes sans bloc de secours à moins de {} m : {}	Giros sin luminaria de emergencia a menos de {} m: {}
 Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Neben denen der IEC 60757, z. B. LBU hellblau und DBU dunkelblau; gelten überall, wo eine Aderfarbe angegeben wird.	En plus de ceux de l'IEC 60757, p. ex. LBU bleu clair et DBU bleu foncé ; acceptés partout où une couleur de fil l'est.	Además de los de IEC 60757, p. ej. LBU azul claro y DBU azul oscuro; se aceptan allí donde se indica un color de hilo.
 Between section and page number	Zwischen Abschnitt und Seitennummer	Entre section et numéro de page	Entre sección y número de página
+Between the same two connection points	Zwischen denselben zwei Anschlüssen	Entre les deux mêmes points de raccordement	Entre los mismos dos puntos de conexión
 Bindings	Bindungen	Liaisons	Enlaces
 Blinds	Sonnenschutz	Stores	Persianas
 Blinds as set	Sonnenschutz wie eingestellt	Stores comme réglés	Persianas como ajustadas
@@ -1216,6 +1217,7 @@ Dark grid	Dunkles Raster	Grille foncée	Cuadrícula oscura
 Dash-dot	Strichpunkt	Trait mixte	Trazo y punto
 Dash-dot-dot	Strich-Punkt-Punkt	Trait double point	Trazo y dos puntos
 Dashed	Gestrichelt	Pointillé	Discontinuo
+Data of an existing connection	Daten einer vorhandenen Verbindung	Données d'une liaison existante	Datos de una conexión existente
 Data of the project: {}	Daten des Projekts: {}	Données du projet : {}	Datos del proyecto: {}
 Date format	Datumsformat	Format de date	Formato de fecha
 Day	Tag	Jour	Día
@@ -3085,6 +3087,7 @@ On the centre line, straight from the luminaires that shine in emergency operati
 On the roof, joined to the air-termination conductors; move it to its place	Auf dem Dach, mit den Fangleitungen verbunden; an ihren Platz verschieben	Sur le toit, reliée aux conducteurs de capture ; la déplacer à sa place	En el tejado, unida a los conductores captadores; muévala a su lugar
 One KBL file (VDA 4964) per harness	Eine KBL-Datei (VDA 4964) je Kabelbaum	Un fichier KBL (VDA 4964) par faisceau	Un archivo KBL (VDA 4964) por mazo de cables
 One category a line, shown first in this order	Eine Kategorie pro Zeile, in dieser Reihenfolge zuerst gezeigt	Une catégorie par ligne, affichées en premier dans cet ordre	Una categoría por línea, mostradas primero en este orden
+One connection point in common	Ein gemeinsamer Anschluss	Un point de raccordement en commun	Un punto de conexión en común
 One counter for different identifying letters (-K1, -KT2, -KA3)	Ein Zähler für verschiedene Kennbuchstaben (-K1, -KT2, -KA3)	Un seul compteur pour différentes lettres d'identification (-K1, -KT2, -KA3)	Un solo contador para letras identificativas distintas (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ein Format je Zeile: Objekte, die in allen gleich sind, teilen sich eine Zeile	Un format par ligne : les objets égaux dans tous partagent une ligne	Un formato por línea: los objetos iguales en todos comparten una fila
 One leaf	Ein Flügel	Un vantail	Una hoja
@@ -5292,6 +5295,7 @@ This branch does not follow the one at GitHub yet. Push it: nothing is sent then
 This branch: {}	Dieser Zweig: {}	Cette branche : {}	Esta rama: {}
 This change would edit the released pages {}.	Diese Änderung würde die freigegebenen Seiten {} ändern.	Cette modification changerait les pages libérées {}.	Este cambio modificaría las páginas liberadas {}.
 This component is not there any more	Diese Komponente gibt es nicht mehr	Ce composant n'existe plus	Este componente ya no existe
+This connection takes what is set on another one. An unplaced connection is drawn then; a drawn one keeps its number and its length.	Diese Verbindung übernimmt, was an einer anderen gesetzt ist. Eine unplatzierte Verbindung ist damit gezeichnet; eine gezeichnete behält ihre Nummer und ihre Länge.	Cette liaison reprend ce qui est fixé sur une autre. Une liaison non placée est alors dessinée ; une liaison dessinée garde son numéro et sa longueur.	Esta conexión toma lo que está fijado en otra. Una conexión sin colocar queda entonces dibujada; una dibujada conserva su número y su longitud.
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Diese Zeichnung ist kein exportiertes Schriftfeld. Exportieren Sie zuerst eines als DXF oder DWG, setzen Sie Ihr eigenes in einem CAD-Programm hinein und importieren Sie diese Datei.	Ce dessin n'est pas un cartouche exporté. Exportez d'abord un cartouche en DXF ou DWG, placez-y le vôtre dans un logiciel de CAO et importez ce fichier.	Este dibujo no es un cajetín exportado. Exporte primero uno como DXF o DWG, coloque el suyo en él con un programa CAD e importe ese archivo.
 This editor has the project open: close it, then try again	Dieser Editor hat das Projekt geöffnet: Schließen Sie es und versuchen Sie es dann erneut	Le projet est ouvert dans cet éditeur : fermez-le, puis réessayez	Este editor tiene el proyecto abierto: ciérrelo y vuelva a intentarlo
 This format defines a list of values: edit it on the Text tab.	Dieses Format definiert eine Liste von Werten: Bearbeiten Sie es auf der Registerkarte Text.	Ce format définit une liste de valeurs : modifiez-le dans l'onglet Texte.	Este formato define una lista de valores: edítelo en la pestaña Texto.

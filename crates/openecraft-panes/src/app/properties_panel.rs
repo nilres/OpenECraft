@@ -1493,6 +1493,11 @@ impl PropertiesState<'_> {
                 out.opens.push(Open::WireNumber { wires, number: number.trim().to_string() });
             }
         }
+        if let Some(connection) = super::drawing_ui::existing_connection(ui, self.session, id) {
+            let (page, line, t) = openecraft_core::conndef::data_place(&self.session.prj, &self.session.analysis.open, self.session.page, id);
+            let args = serde_json::json!({ "connection": connection, "page": self.session.prj.pages[page].name, "line": line, "t": t });
+            out.steps.push(Step::Command { name: "place_connection", args });
+        }
         if !conns.is_empty() {
             ui.add_space(6.0);
             ui_kit::card(ui, |ui| {

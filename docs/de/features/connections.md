@@ -412,6 +412,9 @@ Anschlüssen werden abgelehnt.
 Zeichnung: auf die Leitung klicken, bei mehreren gewählten Verbindungen auf eine nach der anderen. Ein
 Verbindungsdefinitionspunkt dort gibt der Verbindung der Leitung, was an der platzierten gesetzt ist. Eine unplatzierte Verbindung ist damit
 gezeichnet und nicht mehr unter den unplatzierten; eine gezeichnete behält Nummer und Länge für sich (`place_connection`).
+Umgekehrt listet *Daten einer vorhandenen Verbindung* in den Eigenschaften einer Leitung oder eines Verbindungsdefinitionspunkts die Verbindungen, deren
+Daten übernommen werden können: zuerst die zwischen denselben Anschlüssen, dann die mit einem gemeinsamen, dann die übrigen unplatzierten. Der
+Definitionspunkt dort übernimmt sie.
 
 ## Nummerierung
 

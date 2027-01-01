@@ -353,6 +353,9 @@ connection points are refused.
 wire, and with several chosen connections on one after the other. A connection definition point there gives the connection of the wire what is
 set on the one placed. An unplaced connection is drawn then and gone from the unplaced ones; a drawn one keeps its number and its length to itself
 (`place_connection`).
+The other way round, *Data of an existing connection* in the properties of a wire or of a connection definition point lists the connections to take the
+data from: those between the same connection points first, then those with one in common, then the other unplaced ones. The definition point
+there takes it.
 
 ## Numbering
 
