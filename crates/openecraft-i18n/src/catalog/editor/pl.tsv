@@ -148,6 +148,7 @@ Actuators on the door	Elementy sterownicze na drzwiach
 Add I/O point texts	Dodaj teksty punktu we/wy
 Add a command	Dodaj polecenie
 Add a level	Dodaj poziom
+Add a medium	Dodaj medium
 Add a spare terminal	Dodaj zacisk rezerwowy
 Add a standard	Dodaj normę
 Add a target language to translate the project texts.	Dodaj język docelowy, aby przetłumaczyć teksty projektu.
@@ -776,6 +777,7 @@ Default medium	Medium domyślne
 Default of the definition	Domyślne z definicji
 Default rules	Reguły domyślne
 Default values	Wartości domyślne
+Defaults by medium	Wartości domyślne według medium
 Define	Zdefiniuj
 Define all used	Zdefiniuj wszystkie używane
 Defined potentials	Zdefiniowane potencjały
@@ -4174,5 +4176,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
-Defaults by medium	Wartości domyślne według medium
-Add a medium	Dodaj medium

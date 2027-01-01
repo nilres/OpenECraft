@@ -148,6 +148,7 @@ Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
 Add a command	Добавить команду
 Add a level	Добавить уровень
+Add a medium	Добавить среду
 Add a spare terminal	Добавить резервную клемму
 Add a standard	Добавить стандарт
 Add a target language to translate the project texts.	Добавьте целевой язык, чтобы переводить тексты проекта.
@@ -775,6 +776,7 @@ Default medium	Среда по умолчанию
 Default of the definition	По умолчанию из определения
 Default rules	Правила по умолчанию
 Default values	Значения по умолчанию
+Defaults by medium	Значения по умолчанию для среды
 Define	Определить
 Define all used	Определить все используемые
 Defined potentials	Определённые потенциалы
@@ -4168,5 +4170,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
-Defaults by medium	Значения по умолчанию для среды
-Add a medium	Добавить среду

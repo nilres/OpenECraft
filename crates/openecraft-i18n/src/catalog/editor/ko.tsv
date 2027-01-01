@@ -147,6 +147,7 @@ Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
 Add a command	명령 추가
 Add a level	수준 추가
+Add a medium	매체 추가
 Add a spare terminal	예비 단자 추가
 Add a standard	표준 추가
 Add a target language to translate the project texts.	프로젝트 텍스트를 번역하려면 대상 언어를 추가하세요.
@@ -754,6 +755,7 @@ Default medium	기본 매체
 Default of the definition	정의의 기본값
 Default rules	기본 규칙
 Default values	기본값
+Defaults by medium	매체별 기본값
 Define	정의
 Define all used	사용된 항목 모두 정의
 Defined potentials	정의된 전위
@@ -4034,5 +4036,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
-Defaults by medium	매체별 기본값
-Add a medium	매체 추가

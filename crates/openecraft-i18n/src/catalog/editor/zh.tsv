@@ -147,6 +147,7 @@ Actuators on the door	柜门上的操作元件
 Add I/O point texts	添加 I/O 点文本
 Add a command	添加命令
 Add a level	添加层级
+Add a medium	添加介质
 Add a spare terminal	添加备用端子
 Add a standard	添加标准
 Add a target language to translate the project texts.	添加目标语言以翻译项目文本。
@@ -753,6 +754,7 @@ Default medium	默认介质
 Default of the definition	定义的默认值
 Default rules	默认规则
 Default values	默认值
+Defaults by medium	按介质的默认值
 Define	定义
 Define all used	定义所有已使用的
 Defined potentials	已定义的电位
@@ -4032,5 +4034,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
-Defaults by medium	按介质的默认值
-Add a medium	添加介质

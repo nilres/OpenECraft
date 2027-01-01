@@ -148,6 +148,7 @@ Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
 Add a command	Adicionar um comando
 Add a level	Adicionar nível
+Add a medium	Adicionar um meio
 Add a spare terminal	Adicionar um borne de reserva
 Add a standard	Adicionar uma norma
 Add a target language to translate the project texts.	Adicione um idioma de destino para traduzir os textos do projeto.
@@ -776,6 +777,7 @@ Default medium	Meio padrão
 Default of the definition	Padrão da definição
 Default rules	Regras padrão
 Default values	Valores padrão
+Defaults by medium	Padrões por meio
 Define	Definir
 Define all used	Definir todos os usados
 Defined potentials	Potenciais definidos
@@ -4169,5 +4171,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
-Defaults by medium	Padrões por meio
-Add a medium	Adicionar um meio

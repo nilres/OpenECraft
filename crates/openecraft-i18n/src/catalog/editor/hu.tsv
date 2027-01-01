@@ -149,6 +149,7 @@ Actuators on the door	Kezelőelemek az ajtón
 Add I/O point texts	I/O pont szövegeinek hozzáadása
 Add a command	Parancs hozzáadása
 Add a level	Szint hozzáadása
+Add a medium	Közeg hozzáadása
 Add a spare terminal	Tartalék sorkapocs hozzáadása
 Add a standard	Szabvány hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
@@ -777,6 +778,7 @@ Default medium	Alapértelmezett közeg
 Default of the definition	A definíció alapértelmezése
 Default rules	Alapértelmezett szabályok
 Default values	Alapértelmezett értékek
+Defaults by medium	Alapértékek közegenként
 Define	Definiálás
 Define all used	Az összes használt definiálása
 Defined potentials	Definiált potenciálok
@@ -4174,5 +4176,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
-Defaults by medium	Alapértékek közegenként
-Add a medium	Közeg hozzáadása
