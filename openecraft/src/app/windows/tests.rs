@@ -49,7 +49,7 @@ fn rich_project(nan: bool) -> Project {
     prj.info.properties.insert("Drawing number".into(), "12345".into());
     prj.grid.country = "DE".into();
     prj.configuration.rules.push(openecraft_core::config::Rule { macro_name: "Motor".into(), ..Default::default() });
-    let lib = openecraft_core::macros::MacroLibrary { macros: vec![openecraft_core::macros::from_page(&prj.pages[1], "Motor")] };
+    let lib = openecraft_core::macros::MacroLibrary { macros: vec![openecraft_core::macros::from_page(&prj.pages[1], "Motor")], ..Default::default() };
     openecraft_core::config::generate(&mut prj, &lib).unwrap();
     let enclosure = prj.layout.enclosures.first().map_or(1, |e| e.id);
     for kind in [PageKind::Model(enclosure), PageKind::InstallationPlan(77), PageKind::Graphic] {

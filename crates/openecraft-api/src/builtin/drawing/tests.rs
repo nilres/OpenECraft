@@ -4060,3 +4060,16 @@ fn place_part_tells_of_missing_poles_and_places_the_built_in_symbol() {
     assert_eq!(built_in["pins"].as_array().unwrap().len(), 6);
     assert!(built_in["note"].is_null() && built_in["missing_poles"].is_null());
 }
+
+#[test]
+fn names_for_some_connection_points_leave_the_others() {
+    // Issue #2804: the points not named went back to the names of the symbol.
+    let mut s = new_session();
+    let placed = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100, "tag": "-K1", "pins": "11,12" })).unwrap();
+    let pins = |s: &Session| s.project().unwrap().pages[0].symbols.last().unwrap().pins.clone();
+    assert_eq!(pins(&s), ["11", "12"]);
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": placed["id"], "pins": "21" })).unwrap();
+    assert_eq!(pins(&s), ["21", "12"]);
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": placed["id"], "pins": "31,32" })).unwrap();
+    assert_eq!(pins(&s), ["31", "32"]);
+}
