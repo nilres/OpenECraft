@@ -464,6 +464,7 @@ First byte of the inputs (and outputs)	Girişlerin (ve çıkışların) ilk bayt
 First byte of the outputs if it differs; -1 removes it	Farklıysa çıkışların ilk baytı; -1 kaldırır
 First counter value (default 1)	İlk sayaç değeri (varsayılan 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Önce harfleri projenin harf kodlarına uymayan cihazlara sınıflarının kodunu ver (-K3'ten -QA3'e, tüm işlevleriyle)
+First number (default 1)	İlk numara (varsayılan 1)
 First page number (default 1)	İlk sayfa numarası (varsayılan 1)
 First row with the column names	Sütun adlarını içeren ilk satır
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Bir panonun veya her panonun alan ızgarasındaki tüm panellerin plastik kapaklarını takar ya da hepsini çıkarır
