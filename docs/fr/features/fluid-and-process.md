@@ -10,6 +10,11 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
 (`H1`, `H2` …), avec fluide, diamètre nominal, couleur et longueur, listés dans la
 *liste des flexibles*.
 
+- *Raccords* : les symboles *Raccord en T*, *Raccord en croix*, *Raccord droit* et *Raccord coudé* relient des lignes
+  comme des appareils avec un repère et un article : un flexible se termine à chaque bras, et l'article figure dans la
+  nomenclature. Une simple dérivation des
+  lignes dessinées reste un té sans article.
+
 - *Liste des réseaux fluidiques* : chaque orifice reçoit sa fonction d'après sa
   désignation ISO 1219 / ISO 5599 (alimentation, pression P/1, travail A/B/2/4,
   échappement R/S/3/5, retour T, pilotage X/Y/Z/12/14, fuite L, en ligne) et chaque

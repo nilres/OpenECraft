@@ -441,6 +441,7 @@ Cores and cross-section	Жили та переріз
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Кут на сторінці {} не відповідає своїм проводам: потрібен один провід у кожному з його двох напрямків і жодної точки підключення там
+Corner radius (mm)	Радіус кута (мм)
 Corridor	Коридор
 Counter contact NC	Контакт лічильника, розмикальний
 Counter contact NC, cam operated	Контакт лічильника, розмикальний, з кулачковим приводом
@@ -455,6 +456,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульний аркуш, зміст, сторінки схем із функцією та місцем, перелік пристроїв, специфікація, схеми клем і кабелів
 Create projects	Створювати проєкти
 Creation date	Дата створення
+Cross fitting	Хрестовина
 Cross reference display	Відображення перехресних посилань
 Cross-section of the motor circuit	Переріз кола двигуна
 Cross-section {} carries {} A, less than the {} A of {}	Переріз {} витримує {} A, менше ніж {} A для {}
@@ -482,6 +484,7 @@ Customer phone	Телефон замовника
 Customs tariff number	Код митного тарифу
 Cut length (m)	Довжина відрізання (м)
 Cut length (mm)	Довжина відрізання (мм)
+Cutout legend	Експлікація вирізів
 Cylinder	Циліндр
 Cylinder, double-acting	Циліндр двосторонньої дії
 Cylinder, single-acting	Циліндр односторонньої дії
@@ -633,6 +636,7 @@ Edit project data	Редагувати дані проєкту
 Edit the library	Редагувати бібліотеку
 Efficiency	ККД
 Efficiency class	Клас енергоефективності
+Elbow fitting	Кутовий фітинг
 Electrical data	Електричні дані
 Electrical device	Електричний пристрій
 Electrical endurance (operating cycles)	Електрична зносостійкість (цикли комутації)
@@ -897,6 +901,7 @@ Heating (W)	Обігрів (W)
 Heating element	Нагрівальний елемент
 Heating element three-phase	Нагрівальний елемент трифазний
 Heating, ventilation and air conditioning	Опалення, вентиляція та кондиціонування
+Height (mm)	Висота (мм)
 Height of the room	Висота приміщення
 Hertz	Герц
 Hexagon	Шестикутник
@@ -2167,6 +2172,7 @@ Stop category	Категорія зупинки
 Storage temperature range	Діапазон температури зберігання
 Storeroom	Склад
 Straight	Прямі
+Straight fitting	Прямий фітинг
 Straight through from {} to {}, across from {} to {} and from {} to {}	Прямо від {} до {}, упоперек від {} до {} і від {} до {}
 Strain relief	Розвантаження від натягу
 Stretched	Розтягнуто
@@ -2245,6 +2251,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символи як окремі лінії й тексти замість блоків із позначеннями пристроїв і точками підключення як атрибутами
 Symbols {} and {} have the same item number {}	Символи {} і {} мають однаковий номер елемента {}
 Syntax error in the formula at {}	Синтаксична помилка у формулі в місці {}
+T fitting	Трійник
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-подібний вузол на сторінці {} не відповідає своїм проводам: потрібен один провід у його напрямку, два впоперек і жодної точки підключення там
 Tabloid landscape	Tabloid альбомна
 Tachometer	Тахометр
@@ -2578,6 +2585,7 @@ Tubes	Шланги
 Tubing	Труби
 Tubing / piping list	Перелік труб / шлангів
 Tubing {}	Труба {}
+Turn (°)	Поворот (°)
 Turned once (quarter landing)	З одним поворотом (кутовий майданчик)
 Turned twice (two quarter landings)	З двома поворотами (два кутові майданчики)
 Twin ferrule	Подвійний наконечник-гільза

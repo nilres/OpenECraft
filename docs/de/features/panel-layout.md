@@ -447,7 +447,10 @@ Größe, Gewinde und Bearbeitung; eine Bohrung mit glattem Durchmesser
 *Durchgangsbohrung*. Eine Seite *Bohrbild* eines Gehäuses (*Neue
 Bohrbild-Seite*, `add_page kind=drilling enclosure=+CAB1`) zeichnet seine Flächen mit
 ihren Bohrungen und Ausschnitten in einem Maßstab, bemaßt von dieser Ecke, daneben die
-Arten der Bohrungen und Ausschnitte mit ihrer Anzahl.
+Arten der Bohrungen und Ausschnitte mit ihrer Anzahl. Die Auswertung *Ausschnittlegende*
+(`cutout_legend`) listet nur die Ausschnitte, jeden mit seinem Buchstaben auf dieser Seite,
+seiner Form, seiner Mitte von der linken unteren Ecke der Fläche, seiner Breite und Höhe vor der
+Drehung, seinem Eckenradius, seiner Drehung und dem Element, für das er ist.
 
 Eine zweiflügelige Tür (siehe [Gehäusetür](#gehäusetür)) wird Flügel für Flügel
 gebohrt: Auswertung, Seite und *NC-Daten* nehmen jeden Flügel als eigenes Blech, bemaßt
@@ -511,7 +514,8 @@ Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrö�
 Gewindes und nicht für Ausschnitte. Die Ausnahmen einer Maschine sagen, welcher Bohrer oder runde
 Stempel runde Bohrungen und Ausschnitte eines Durchmessers macht
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), auch ein Kernloch. Der Plan nennt jede
-Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`).
+Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`
+und jedes Programms im Fertigungspaket).
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 

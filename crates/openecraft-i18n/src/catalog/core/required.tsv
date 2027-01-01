@@ -720,6 +720,7 @@ Cores and cross-section	Adern und Querschnitt	Conducteurs et section	Conductores
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
+Corner radius (mm)	Eckenradius (mm)	Rayon d'angle (mm)	Radio de esquina (mm)
 Corridor	Korridor	Couloir	Pasillo
 Corrugated tube	Wellrohr	Gaine annelée	Tubo corrugado
 Counter contact NC	Zählerkontakt Öffner	Contact NF de compteur	Contacto NC de contador
@@ -737,6 +738,8 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación
+Cross fitting	Kreuzverschraubung	Raccord en croix	Racor en cruz
+Cross reference	Querverweis	Renvoi	Referencia cruzada
 Cross reference display	Querverweisanzeige	Affichage des renvois	Visualización de referencias cruzadas
 Cross-section and cut length	Querschnitt und Zuschnittlänge	Section et longueur de coupe	Sección y longitud de corte
 Cross-section of the motor circuit	Querschnitt des Motorstromkreises	Section du circuit moteur	Sección del circuito del motor
@@ -770,6 +773,7 @@ Customs tariff number	Zolltarifnummer	Numéro de tarif douanier	Número de aranc
 Cut length (m)	Schnittlänge (m)	Longueur de coupe (m)	Longitud de corte (m)
 Cut length (mm)	Ablänglänge (mm)	Longueur de coupe (mm)	Longitud de corte (mm)
 Cut length {} mm	Ablänglänge {} mm	Longueur de coupe {} mm	Longitud de corte {} mm
+Cutout legend	Ausschnittlegende	Légende des découpes	Leyenda de recortes
 Cylinder	Zylinder	Vérin	Cilindro
 Cylinder, double-acting	Zylinder, doppeltwirkend	Vérin double effet	Cilindro de doble efecto
 Cylinder, single-acting	Zylinder, einfachwirkend	Vérin simple effet	Cilindro de simple efecto
@@ -966,6 +970,7 @@ Edit the library	Bibliothek bearbeiten	Modifier la bibliothèque	Editar la bibli
 Edits of {} are in its journal only: open it, which writes them into the files, and commit them	Bearbeitungen von {} sind nur im Journal: Öffnen Sie es, das schreibt sie in die Dateien, und committen Sie	Des modifications de {} ne sont que dans son journal : ouvrez-le, ce qui les écrit dans les fichiers, puis validez-les	Hay ediciones de {} solo en su diario: ábralo, lo que las escribe en los archivos, y haga un commit
 Efficiency	Wirkungsgrad	Rendement	Rendimiento
 Efficiency class	Effizienzklasse	Classe de rendement	Clase de eficiencia
+Elbow fitting	Winkelverschraubung	Raccord coudé	Racor acodado
 Electrical data	Elektrische Daten	Données électriques	Datos eléctricos
 Electrical device	Elektrisches Gerät	Appareil électrique	Dispositivo eléctrico
 Electrical endurance (operating cycles)	Elektrische Lebensdauer (Schaltspiele)	Endurance électrique (manœuvres)	Vida eléctrica (maniobras)
@@ -1312,6 +1317,7 @@ Heating element (installation)	Heizelement (Installation)	Élément chauffant (i
 Heating element three-phase	Heizelement dreiphasig	Élément chauffant triphasé	Elemento calefactor trifásico
 Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
 Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
+Height (mm)	Höhe (mm)	Hauteur (mm)	Altura (mm)
 Height of the room	Raumhöhe	Hauteur de la salle	Altura de la sala
 Hertz	Hertz	Hertz	Hercio
 Hexagon	Sechseck	Hexagone	Hexágono
@@ -3068,6 +3074,7 @@ Stop category	Stoppkategorie	Catégorie d'arrêt	Categoría de parada
 Storage temperature range	Lagertemperaturbereich	Plage de température de stockage	Rango de temperatura de almacenamiento
 Storeroom	Lagerraum	Réserve	Almacén
 Straight	Gerade	Droit	Recta
+Straight fitting	Gerade Verschraubung	Raccord droit	Racor recto
 Straight through from {} to {}, across from {} to {} and from {} to {}	Geradeaus von {} nach {}, quer von {} nach {} und von {} nach {}	Tout droit de {} à {}, en travers de {} à {} et de {} à {}	En línea recta de {} a {}, transversalmente de {} a {} y de {} a {}
 Strain relief	Zugentlastung	Serre-câble	Alivio de tracción
 Stretched	Gestreckt	Étiré	Estirado
@@ -3155,6 +3162,7 @@ Symbols of part functions	Symbole der Artikelfunktionen	Symboles des fonctions d
 Symbols {} and {} have the same item number {}	Die Symbole {} und {} haben dieselbe Elementnummer {}	Les symboles {} et {} ont le même numéro d'élément {}	Los símbolos {} y {} tienen el mismo número de elemento {}
 Syntax error in the formula at {}	Syntaxfehler in der Formel bei {}	Erreur de syntaxe dans la formule à {}	Error de sintaxis en la fórmula en {}
 System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)	System, dessen IDs die Datei erhält, z. B. erp (Standard: openecraft, die IDs dieses Projekts, um die Datei nach dem Bearbeiten an anderer Stelle wieder zu importieren)	Système dont le fichier reçoit les ID, p. ex. erp (par défaut : openecraft, les ID de ce projet, pour réimporter le fichier après l'avoir modifié ailleurs)	Sistema cuyos ID recibe el archivo, p. ej. erp (predeterminado: openecraft, los ID de este proyecto, para volver a importar el archivo tras editarlo en otro lugar)
+T fitting	T-Verschraubung	Raccord en T	Racor en T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-Stück auf Seite {} passt nicht zu seinen Verbindungslinien: es braucht eine Linie in seiner Richtung, zwei quer dazu und keinen Anschlusspunkt dort	La pièce en T en page {} ne correspond pas à ses fils : il lui faut un fil dans sa direction, deux en travers et aucun point de connexion à cet endroit	La pieza en T en la página {} no se ajusta a sus cables: necesita un cable en su dirección, dos transversales y ningún punto de conexión allí
 TIFF picture (one page)	TIFF-Bild (eine Seite)	Image TIFF (une page)	Imagen TIFF (una página)
 TN system	TN-System	schéma TN	esquema TN
@@ -3916,6 +3924,7 @@ Tubes	Schläuche	Tuyaux	Tubos
 Tubing	Rohrmaterial	Tubes	Tubos
 Tubing / piping list	Rohr- / Schlauchmaterialliste	Liste des tubes / tuyauteries	Lista de tubos / tuberías
 Tubing {}	Rohrmaterial {}	Tube {}	Tubo {}
+Turn (°)	Drehung (°)	Rotation (°)	Giro (°)
 Turned once (quarter landing)	Einmal gewinkelt (Viertelpodest)	Tournant une fois (palier d'angle)	Girada una vez (descansillo de esquina)
 Turned twice (two quarter landings)	Zweimal gewinkelt (zwei Viertelpodeste)	Tournant deux fois (deux paliers d'angle)	Girada dos veces (dos descansillos de esquina)
 Twin ferrule	Zwillingsaderendhülse	Embout double	Puntera doble

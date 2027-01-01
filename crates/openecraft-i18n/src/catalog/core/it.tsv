@@ -443,6 +443,7 @@ Cores and cross-section	Anime e sezione
 Cores used	Anime utilizzate
 Cores × cross-section	Anime × sezione
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	L'angolo a pagina {} non corrisponde ai suoi conduttori: serve un conduttore in ciascuna delle sue due direzioni e nessun punto di collegamento lì
+Corner radius (mm)	Raggio dell'angolo (mm)
 Corridor	Corridoio
 Counter contact NC	Contatto NC del contatore
 Counter contact NC, cam operated	Contatto NC del contatore, azionato a camma
@@ -457,6 +458,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Copertina, indice, pagine di schema con funzione e luogo, elenco dispositivi, distinta base, schemi di morsettiere e cavi
 Create projects	Crea progetti
 Creation date	Data di creazione
+Cross fitting	Raccordo a croce
 Cross reference display	Visualizzazione dei riferimenti incrociati
 Cross-section of the motor circuit	Sezione del circuito motore
 Cross-section {} carries {} A, less than the {} A of {}	La sezione {} porta {} A, meno dei {} A di {}
@@ -484,6 +486,7 @@ Customer phone	Telefono del cliente
 Customs tariff number	Codice doganale
 Cut length (m)	Lunghezza di taglio (m)
 Cut length (mm)	Lunghezza di taglio (mm)
+Cutout legend	Legenda delle aperture
 Cylinder	Cilindro
 Cylinder, double-acting	Cilindro a doppio effetto
 Cylinder, single-acting	Cilindro a semplice effetto
@@ -635,6 +638,7 @@ Edit project data	Modifica dati del progetto
 Edit the library	Modifica libreria
 Efficiency	Rendimento
 Efficiency class	Classe di efficienza
+Elbow fitting	Raccordo a gomito
 Electrical data	Dati elettrici
 Electrical device	Dispositivo elettrico
 Electrical endurance (operating cycles)	Durata elettrica (cicli di manovra)
@@ -899,6 +903,7 @@ Heating (W)	Riscaldamento (W)
 Heating element	Elemento riscaldante
 Heating element three-phase	Elemento riscaldante trifase
 Heating, ventilation and air conditioning	Riscaldamento, ventilazione e condizionamento
+Height (mm)	Altezza (mm)
 Height of the room	Altezza del locale
 Hertz	Hertz
 Hexagon	Esagono
@@ -2172,6 +2177,7 @@ Stop category	Categoria di arresto
 Storage temperature range	Campo di temperatura di immagazzinamento
 Storeroom	Magazzino
 Straight	Dritta
+Straight fitting	Raccordo diritto
 Straight through from {} to {}, across from {} to {} and from {} to {}	Dritto da {} a {}, trasversalmente da {} a {} e da {} a {}
 Strain relief	Fermacavo
 Stretched	Esteso
@@ -2250,6 +2256,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboli come linee e testi singoli invece di blocchi con le sigle dei dispositivi e i punti di connessione come attributi
 Symbols {} and {} have the same item number {}	I simboli {} e {} hanno lo stesso numero di elemento {}
 Syntax error in the formula at {}	Errore di sintassi nella formula in corrispondenza di {}
+T fitting	Raccordo a T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Il pezzo a T a pagina {} non corrisponde ai suoi conduttori: serve un conduttore nella sua direzione, due trasversali e nessun punto di collegamento lì
 Tabloid landscape	Tabloid orizzontale
 Tachometer	Tachimetro
@@ -2586,6 +2593,7 @@ Tubes	Tubi
 Tubing	Tubi
 Tubing / piping list	Lista tubi / tubazioni
 Tubing {}	Tubo {}
+Turn (°)	Rotazione (°)
 Turned once (quarter landing)	Con una svolta (pianerottolo d'angolo)
 Turned twice (two quarter landings)	Con due svolte (due pianerottoli d'angolo)
 Twin ferrule	Puntalino doppio
