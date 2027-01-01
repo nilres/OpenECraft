@@ -95,7 +95,8 @@ impl PanelUi {
     /// Draws the handles of the segment selected and moves the one dragged; gives the handle dropped and where.
     pub(super) fn segment_handles(&mut self, ui: &egui::Ui, resp: &egui::Response, painter: &egui::Painter, prj: &Project, an: &Analysis, seen: &Seen) -> Option<(SegmentHandle, V3)> {
         self.segment_edit.drawn.clear();
-        let Some((h, t, i)) = self.segment_of(prj, an) else {
+        // Nothing is edited in a view only looked at.
+        let Some((h, t, i)) = self.segment_of(prj, an).filter(|_| !self.look_only && self.shut.is_none()) else {
             self.segment_edit.drag = None;
             return None;
         };
@@ -185,7 +186,7 @@ impl PanelUi {
     /// Remembers where the segment selected was right-clicked (`screen`: a layout point on the screen).
     pub(super) fn segment_clicked(&mut self, prj: &Project, an: &Analysis, ptr: Pos2, screen: &dyn Fn(Option<usize>, V3) -> Option<Pos2>) {
         self.segment_edit.clicked = None;
-        let Some((h, t, i)) = self.segment_of(prj, an) else { return };
+        let Some((h, t, i)) = self.segment_of(prj, an).filter(|_| !self.look_only) else { return };
         let room = space::space_of(&prj.layout, h).filter(|k| prj.layout.enclosures[*k].is_room());
         let points = &t.segments[i].points;
         let flat = |_: (), q: V3| -> Option<P> { screen(room, q).map(|s| p(s.x, s.y)) };

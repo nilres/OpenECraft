@@ -1,6 +1,6 @@
 use super::*;
 use crate::panel_ui::View;
-use openecraft_core::engine::CopyOnWrite;
+use openecraft_core::engine::{CopyOnWrite, TypedOp};
 
 const VIEW: egui::Rect = egui::Rect { min: Pos2::ZERO, max: egui::pos2(1200.0, 800.0) };
 
@@ -11,6 +11,8 @@ struct Bench {
     ui: PanelUi,
     ctx: egui::Context,
     time: f64,
+    /// The ops of each frame that changed the project.
+    steps: Vec<Vec<TypedOp>>,
 }
 
 impl Bench {
@@ -21,7 +23,7 @@ impl Bench {
         space::place(&mut prj, &an, "-WH1", 0).unwrap();
         let an = Analysis::build(&prj);
         let ui = PanelUi { view: View::ThreeD, ..Default::default() };
-        let mut b = Bench { prj, an, ui, ctx: egui::Context::default(), time: 0.0 };
+        let mut b = Bench { prj, an, ui, ctx: egui::Context::default(), time: 0.0, steps: Vec::new() };
         b.frame(vec![]);
         b
     }
@@ -29,8 +31,21 @@ impl Bench {
     fn frame(&mut self, events: Vec<egui::Event>) {
         self.time += 0.1;
         let input = egui::RawInput { screen_rect: Some(VIEW), time: Some(self.time), events, ..Default::default() };
-        let (ui, prj, an) = (&mut self.ui, &mut self.prj, &self.an);
-        self.ctx.run_ui(input, |u| ui.view_3d(u, &mut CopyOnWrite::direct(prj), 0, an)).textures_delta.clear();
+        let (ui, an) = (&mut self.ui, &self.an);
+        let mut prj = CopyOnWrite::new(&self.prj);
+        self.ctx.run_ui(input, |u| ui.view_3d(u, &mut prj, 0, an)).textures_delta.clear();
+        let ops = prj.ops();
+        ops.iter().for_each(|op| op.apply(&mut self.prj).unwrap());
+        if !ops.is_empty() {
+            self.steps.push(ops);
+        }
+    }
+
+    /// Takes the last step back.
+    fn undo(&mut self) {
+        let ops = self.steps.pop().expect("a step");
+        ops.iter().rev().for_each(|op| op.inverse().apply(&mut self.prj).unwrap());
+        self.an = Analysis::build(&self.prj);
     }
 
     fn drag(&mut self, from: Pos2, to: Pos2) {
@@ -70,6 +85,7 @@ fn a_new_node_dragged_onto_the_corner_of_the_plate_changes_the_cut_lengths() {
     let lengths = |b: &Bench| b.an.harness_wires(&b.prj, &b.prj.harnesses[0]).iter().map(|w| w.length).collect::<Vec<_>>();
     let node = b.split();
     let before = lengths(&b);
+    let stored = b.prj.harnesses.clone();
     let id = b.prj.harnesses[0].nodes.iter().find(|n| n.name == node).unwrap().id;
     let handle = b.ui.segment_edit.drawn.iter().find(|d| d.handle == SegmentHandle::Node(id)).expect("the new node has a handle").clone();
     assert!(handle.free);
@@ -83,6 +99,25 @@ fn a_new_node_dragged_onto_the_corner_of_the_plate_changes_the_cut_lengths() {
     assert!(dist(at, corner) < 0.2, "{at:?} {corner:?}");
     b.an = Analysis::build(&b.prj);
     assert_ne!(lengths(&b), before);
+    // The whole drag is one step, and undo takes it back.
+    assert_eq!(b.steps.len(), 1);
+    b.undo();
+    assert!(b.prj.harnesses == stored);
+    assert_eq!(lengths(&b), before);
+}
+
+#[test]
+fn a_view_only_looked_at_or_shut_has_no_handles() {
+    let mut b = Bench::new();
+    b.split();
+    assert!(!b.ui.segment_edit.drawn.is_empty());
+    b.ui.shut = Some("released".into());
+    b.frame(vec![]);
+    assert!(b.ui.segment_edit.drawn.is_empty());
+    b.ui.shut = None;
+    b.ui.look_only = true;
+    b.frame(vec![]);
+    assert!(b.ui.segment_edit.drawn.is_empty());
 }
 
 #[test]
@@ -123,7 +158,9 @@ fn deleting_takes_the_segment_selected() {
     b.split();
     let (_, name) = b.ui.selected_segment.clone().unwrap();
     let n = b.prj.harnesses[0].segments.len();
-    b.ui.delete_selected_3d(&mut b.prj);
+    let key = egui::Event::Key { key: egui::Key::Delete, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() };
+    b.frame(vec![egui::Event::PointerMoved(VIEW.center())]);
+    b.frame(vec![key]);
     assert_eq!(b.prj.harnesses[0].segments.len(), n - 1);
     assert!(b.prj.harnesses[0].segments.iter().all(|s| s.name != name) && b.ui.selected_segment.is_none());
 }

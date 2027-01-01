@@ -123,6 +123,9 @@ fn what_cannot_be_split_or_joined_is_refused() {
     assert_eq!(connect(&mut prj, "-WH1", from, to).as_deref(), Some("S3"));
     assert!(join(&mut prj, &an, "-WH1", &node).unwrap_err().contains("between two"));
     assert_eq!(prj.harnesses[0].segments.len(), 3);
+    // Two ways between the same two nodes are not joined to a loop.
+    prj.harnesses[0].segments.remove(1);
+    assert!(join(&mut prj, &an, "-WH1", &node).unwrap_err().contains("loop"));
 }
 
 #[test]

@@ -114,6 +114,9 @@ pub fn join(prj: &mut Project, an: &dyn Wired, tag: &str, name: &str) -> Result<
     // The curve in the direction of the first segment.
     let (a_out, b_out) = (a.end == n, b.start == n);
     let far = if b_out { b.end } else { b.start };
+    if far == if a_out { a.start } else { a.end } {
+        return Err(tr_fmt!("The two segments at the node {} end at the same node: joined they would be a loop", name));
+    }
     let mut rest: Vec<V3> = b.points.clone();
     if b_out != a_out {
         rest.reverse();

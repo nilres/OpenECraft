@@ -244,6 +244,7 @@ impl PanelUi {
         if gesture.touch && !self.look_only {
             // Fingers navigating end a move of the first one: nothing is moved.
             self.drag_3d = None;
+            self.segment_edit.drag = None;
         }
         let drag = if gesture.touch || self.drag_3d.is_some() || self.control_drag.is_some() || self.plane_drag.is_some() || self.segment_edit.drag.is_some() { None } else { gestures.drag_of(&[MouseAction::Pan3d, MouseAction::Orbit3d], &resp, mods) };
         match drag {
@@ -283,7 +284,7 @@ impl PanelUi {
         }
         let cam = *cam;
         self.cam_goal = goal.map(|g| (g, cam));
-        if delete && (!self.selection.is_empty() || self.selected_plane.is_some()) {
+        if delete && (!self.selection.is_empty() || self.selected_plane.is_some() || self.selected_segment.is_some() && !self.look_only && self.shut.is_none()) {
             self.delete_selected_3d(prj.write());
             scene = self.scene_3d(ui.ctx(), prj, an, ei, &shown);
         }

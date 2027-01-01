@@ -1342,7 +1342,7 @@ impl PanelUi {
 
     /// True while a gesture is in progress (no undo step yet).
     pub fn busy(&self) -> bool {
-        self.start.is_some() || self.drag.is_some() || self.drag_3d.is_some() || !self.path_points.is_empty() || !self.wall_points.is_empty() || self.plan_drag.is_some() || self.site_move.is_some() || self.grip_drag.is_some() || self.plane_drag.is_some()
+        self.start.is_some() || self.drag.is_some() || self.drag_3d.is_some() || !self.path_points.is_empty() || !self.wall_points.is_empty() || self.plan_drag.is_some() || self.site_move.is_some() || self.grip_drag.is_some() || self.plane_drag.is_some() || self.segment_edit.drag.is_some()
     }
 
     /// A gesture changes the layout as it goes; a drag in the 3D view writes it when it ends.
@@ -1636,6 +1636,7 @@ impl PanelUi {
         self.selected_wire = None;
         self.selected_route = None;
         self.selected_segment = None;
+        self.segment_edit = Default::default();
         self.control_drag = None;
         self.hand.marker = None;
         self.selected_array = None;
