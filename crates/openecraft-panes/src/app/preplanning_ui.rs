@@ -287,12 +287,41 @@ fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>, te
     session.prj.preplanning.segments.iter().find(|s| s.parent == parent && s.name == name).map(|s| s.id).ok_or_else(|| tr("Unknown segment").into())
 }
 
+/// The templates: applied to the segment `id`, made from it, and the values new segments take from the chosen one.
+fn template_card(id: u64, templates: &mut [SegmentTemplate], st: &mut PreplanningUi, edited: &mut Edited, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
+    let names: Vec<String> = templates.iter().map(|t| t.name.clone()).collect();
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Template"));
+            egui::ComboBox::from_id_salt("pp_template").selected_text(st.template.as_str()).show_ui(ui, |ui| {
+                for t in &names {
+                    ui.selectable_value(&mut st.template, t.clone(), t);
+                }
+            });
+            if ui.add_enabled(names.contains(&st.template), egui::Button::new(tr("Apply"))).clicked() {
+                actions.push(Action::ApplyTemplate(id, st.template.clone()));
+            }
+            let add = ui.add_enabled(names.contains(&st.template), egui::Button::new(tr("New sub-segment from template")));
+            if add.on_hover_text(tr("Adds a segment below this one with the preset values and the devices of the template")).clicked() {
+                actions.push(Action::AddFromTemplate(id, st.template.clone()));
+            }
+            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.template, 120.0).hint_text(tr("name")));
+            if ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked() {
+                actions.push(Action::SaveTemplate(id, st.template.clone()));
+            }
+        });
+        if let Some(t) = templates.iter_mut().find(|t| t.name == st.template) {
+            template_presets(t, edited, ui);
+        }
+    });
+}
+
 /// The values new segments made from the template start with.
 fn template_presets(t: &mut SegmentTemplate, edited: &mut Edited, ui: &mut egui::Ui) {
     ui.weak(tr("Values of new segments made from this template"));
     egui::Grid::new("pp_presets").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
-        let fields: [(&str, &str, fn(&str) -> String); 3] = [("description", tr("Description"), trimmed), ("function", tr("Function (=)"), unsigned), ("location", tr("Location (+)"), unsigned)];
-        for (key, title, norm) in fields {
+        for (key, title) in [("description", tr("Description")), ("function", tr("Function (=)")), ("location", tr("Location (+)"))] {
+            let norm = if key == "description" { trimmed } else { unsigned };
             ui.label(title);
             let now = t.presets.get(key).cloned().unwrap_or_default();
             if let Some(text) = edited.text(typed_text(ui, ("pp_preset", &t.name, key), &now, norm, "", 200.0)) {
@@ -401,7 +430,6 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &Macr
         })
         .unwrap_or_default();
     let (inh_f, inh_l) = pp::structure(prj, id);
-    let templates: Vec<String> = prj.preplanning.templates.iter().map(|t| t.name.clone()).collect();
     let editable = exact(prj, id);
     // Outside of what is greyed out, so the reason stays legible.
     if let Err(e) = &editable {
@@ -492,30 +520,7 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &Macr
             }
         });
         ui.add_space(6.0);
-        openecraft_ui::ui_kit::card(ui, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                ui.label(tr("Template"));
-                egui::ComboBox::from_id_salt("pp_template").selected_text(st.template.as_str()).show_ui(ui, |ui| {
-                    for t in &templates {
-                        ui.selectable_value(&mut st.template, t.clone(), t);
-                    }
-                });
-                if ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("Apply"))).clicked() {
-                    actions.push(Action::ApplyTemplate(id, st.template.clone()));
-                }
-                let add = ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("New sub-segment from template")));
-                if add.on_hover_text(tr("Adds a segment below this one with the preset values and the devices of the template")).clicked() {
-                    actions.push(Action::AddFromTemplate(id, st.template.clone()));
-                }
-                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.template, 120.0).hint_text(tr("name")));
-                if ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked() {
-                    actions.push(Action::SaveTemplate(id, st.template.clone()));
-                }
-            });
-            if let Some(t) = pre.templates.iter_mut().find(|t| t.name == st.template) {
-                template_presets(t, edited, ui);
-            }
-        });
+        template_card(id, &mut pre.templates, st, edited, actions, ui);
         // The macros with a pre-planning representation (roadmap 4.2).
         let planned: Vec<&str> = available.iter().filter(|m| m.representation_keys().contains(&macros::PREPLANNING)).map(|m| m.name.as_str()).collect();
         if !planned.is_empty() {
