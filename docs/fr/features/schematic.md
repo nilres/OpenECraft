@@ -525,7 +525,12 @@ espaces réservés tels que `{page}`, `{project}` ou `{prop:Name}` (les mêmes q
 cartouches, Insertion › Texte spécial) sont remplis quand la page est dessinée. Un
 **texte de fonction de chemin** (Insertion › Texte de fonction de chemin) est le texte de
 fonction de toutes les fonctions de sa colonne qui n'en ont pas en propre ; la liste des
-appareils, les plans de bornes, de connecteurs et de l'API l'utilisent. Les textes
+appareils, les plans de bornes, de connecteurs et de l'API l'utilisent. Quand une colonne en a plusieurs, *Paramètres ›
+Autres paramètres du projet › Textes de fonction de chemin* dit lequel compte : le premier de la colonne (par défaut),
+celui de la même colonne et de la même ligne, le plus proche au-dessus ou au-dessous, ou aucun ; les fonctions
+auxiliaires, les bornes, les broches de connecteur et les points de connexion API peuvent avoir chacun leur règle.
+Commande : `set_setting --key path_text` (`path_text_contacts`, `path_text_terminals`, `path_text_plugs`,
+`path_text_plc`) avec `column`, `field`, `above`, `below` ou `off`. Les textes
 tournent avec une sélection pivotée ; l'import DXF / DWG conserve la rotation,
 l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eux aussi un
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /

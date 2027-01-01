@@ -153,6 +153,7 @@ impl App {
         });
         self.pin_label_settings(ui);
         self.dimension_settings(ui);
+        self.path_text_settings(ui);
         self.part_price_settings(ui);
         ui_kit::card(ui, |ui| {
             ui.weak(tr("These settings are edited in their panes:"));
@@ -285,6 +286,46 @@ impl App {
                 }
             });
             ui.weak(tr("For dimensions drawn from now on; those on the pages stay as they are. Decimal places: Automatic takes two in inches and none in millimetres."));
+        });
+        for (key, value) in write {
+            if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
+    }
+
+    /// Which path function text the functions take, in general and per kind of function (roadmap F02.13); a change is a
+    /// command of the registry, one undo step.
+    fn path_text_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, PATH_TEXT};
+        use openecraft_core::text::{PathKind, PathSearch};
+        let mut write: Vec<(&str, &str)> = Vec::new();
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("Path function texts"));
+            egui::Grid::new("path_text_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+                for kind in std::iter::once(None).chain(PathKind::ALL.map(Some)) {
+                    let key = kind.map_or(PATH_TEXT, PathKind::setting);
+                    let Some(def) = settings::def(key) else { continue };
+                    let (value, level) = settings::resolve(&self.session.prj, key);
+                    // A kind without a setting follows the first row.
+                    let set = PathSearch::from_key(&value).or_else(|| kind.is_none().then(PathSearch::default));
+                    let title = |s: Option<PathSearch>| s.map_or_else(|| tr("As functions in general"), PathSearch::title);
+                    ui.label(def.title());
+                    egui::ComboBox::from_id_salt(key).width(220.0).selected_text(title(set)).show_ui(ui, |ui| {
+                        for s in kind.map(|_| None).into_iter().chain(PathSearch::ALL.map(Some)) {
+                            if ui.selectable_label(s == set, title(s)).clicked() && s != set {
+                                write.push((key, s.map_or("", PathSearch::key)));
+                            }
+                        }
+                    });
+                    ui.weak(origin_text(level));
+                    if ui.add_enabled(level == SettingLevel::Project, egui::Button::new(tr("Reset to level above"))).clicked() {
+                        write.push((key, ""));
+                    }
+                    ui.end_row();
+                }
+            });
+            ui.weak(tr("For functions without a function text of their own. The text follows when the function or the path function text is moved or deleted."));
         });
         for (key, value) in write {
             if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {

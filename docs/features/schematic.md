@@ -469,7 +469,11 @@ project and page properties anywhere on a page: placeholders such as `{page}`,
 `{project}` or `{prop:Name}` (the same as in title blocks, Insert › Special text) are
 filled in when the page is drawn. A **path function text** (Insert › Path function
 text) is the function text of all functions in its column that have none of their
-own; the device list, terminal, plug and PLC diagrams use it. Texts turn with a
+own; the device list, terminal, plug and PLC diagrams use it. Where a column has several, *Settings › Further
+project settings › Path function texts* says which one counts: the first of the column (the default), the one in
+the same column and row, the nearest above or below, or none; auxiliary functions, terminals, plug pins and PLC
+connection points can each have a rule of their own. Command: `set_setting --key path_text` (`path_text_contacts`,
+`path_text_terminals`, `path_text_plugs`, `path_text_plc`) with `column`, `field`, `above`, `below` or `off`. Texts turn with a
 rotated selection; DXF / DWG import keeps text rotation, alignment and width factor. The texts of a symbol
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.

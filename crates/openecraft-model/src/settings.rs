@@ -8,6 +8,7 @@
 use crate::model::properties::{PropDef, Values};
 use crate::model::{DimEnd, Project};
 use crate::properties::{self, Object, Origin};
+use crate::text::{PathKind, PathSearch};
 use openecraft_i18n::{tr_const, tr_fmt};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
@@ -348,6 +349,14 @@ pub const PIN_LABEL_OFFSET_X: &str = "project.pin_label_offset_x";
 pub const PIN_LABEL_OFFSET_Y: &str = "project.pin_label_offset_y";
 const PIN_LABEL_OFFSET_RANGE: (f32, f32) = (-50.0, 50.0);
 
+/// Which path function text a function without one of its own takes, a key of [`PathSearch`]; none: the first in its column.
+pub const PATH_TEXT: &str = "project.path_text";
+/// The same for auxiliary functions, terminals, plug pins and PLC connection points; none: [`PATH_TEXT`].
+pub const PATH_TEXT_CONTACTS: &str = "project.path_text_contacts";
+pub const PATH_TEXT_TERMINALS: &str = "project.path_text_terminals";
+pub const PATH_TEXT_PLUGS: &str = "project.path_text_plugs";
+pub const PATH_TEXT_PLC: &str = "project.path_text_plc";
+
 /// What the line of a new dimension ends with, a key of [`DimEnd`]; none: a filled arrow.
 pub const DIMENSION_ENDS: &str = "project.dimension_ends";
 /// The decimal places of a new dimension; none: two in inches, else whole numbers.
@@ -659,6 +668,12 @@ pub fn pin_label_placing(prj: &Project, page_i: usize) -> PinLabelPlacing {
         _ => None,
     };
     PinLabelPlacing { right, offset: [mm("page.pin_label_offset_x", PIN_LABEL_OFFSET_X), mm("page.pin_label_offset_y", PIN_LABEL_OFFSET_Y)] }
+}
+
+/// The path function text functions of `kind` take ([`PATH_TEXT`]); none: those without a setting of their own.
+pub fn path_search(prj: &Project, kind: Option<PathKind>) -> PathSearch {
+    let set = |key: &str| PathSearch::from_key(&resolve(prj, key).0);
+    kind.and_then(|k| set(k.setting())).or_else(|| set(PATH_TEXT)).unwrap_or_default()
 }
 
 /// What the line of a new dimension ends with ([`DIMENSION_ENDS`]).

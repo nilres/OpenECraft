@@ -528,7 +528,11 @@ Projekt- und Seiteneigenschaften an beliebiger Stelle einer Seite: Platzhalter w
 Sondertext) werden ausgefüllt, wenn die Seite gezeichnet wird. Ein
 **Pfad-Funktionstext** (Einfügen › Pfad-Funktionstext) ist der Funktionstext aller
 Funktionen in seiner Spalte, die keinen eigenen haben; die Betriebsmittelliste, der
-Klemmen-, Stecker- und SPS-Plan verwenden ihn. Texte drehen sich mit einer gedrehten
+Klemmen-, Stecker- und SPS-Plan verwenden ihn. Hat eine Spalte mehrere, bestimmt *Einstellungen › Weitere
+Projekteinstellungen › Pfad-Funktionstexte*, welcher gilt: der erste der Spalte (Standard), der in derselben Spalte und
+Zeile, der nächste darüber oder darunter oder keiner; Hilfsfunktionen, Klemmen, Steckerstifte und SPS-Anschlusspunkte
+können je eine eigene Regel haben. Befehl: `set_setting --key path_text` (`path_text_contacts`, `path_text_terminals`, `path_text_plugs`,
+`path_text_plc`) mit `column`, `field`, `above`, `below` oder `off`. Texte drehen sich mit einer gedrehten
 Auswahl; der DXF- / DWG-Import behält Drehung, Ausrichtung und Breitenfaktor der
 Texte. Auch die Texte eines Symbols haben einen Breitenfaktor, einzustellen in den
 Eigenschaften des Symboleditors. Befehlszeile /
