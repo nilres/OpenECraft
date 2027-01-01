@@ -123,7 +123,7 @@ fn iso(plan: &Plan, m: &Machine) -> String {
                     let (x, y) = xy(plan, to);
                     let _ = match w[1].centre {
                         // The centre from the start of the arc.
-                        Some(c) => writeln!(out, "G3 X{x} Y{y} I{} J{}{feed}", num(c.x - from.x), num(from.y - c.y)),
+                        Some(c) => writeln!(out, "G{} X{x} Y{y} I{} J{}{feed}", if w[1].clockwise { 2 } else { 3 }, num(c.x - from.x), num(from.y - c.y)),
                         None => writeln!(out, "G1 X{x} Y{y}{feed}"),
                     };
                     feed.clear();
@@ -196,7 +196,7 @@ fn heidenhain(plan: &Plan, m: &Machine) -> String {
                     match step.centre {
                         Some(c) => {
                             lines.push(format!("CC {}", at(c)));
-                            lines.push(format!("C {} DR+{feed}", at(step.to)));
+                            lines.push(format!("C {} DR{}{feed}", at(step.to), if step.clockwise { "-" } else { "+" }));
                         }
                         None => lines.push(format!("L {}{feed}", at(step.to))),
                     }
