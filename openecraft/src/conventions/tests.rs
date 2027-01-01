@@ -554,7 +554,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("model", &["finite", "geom", "graphics", "item_number", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "table", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
-    ("netlist", &["changes", "device_boxes", "frame", "geom", "harness", "issue", "model", "panel", "parallel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
+    // text: a moved symbol still takes the path function text it took (`read_alike`, F02.13)
+    ("netlist", &["changes", "device_boxes", "frame", "geom", "harness", "issue", "model", "panel", "parallel", "potentials", "strips", "symbols", "symlib", "text", "wirenum"]),
     ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
     ("placements", &["engine", "model", "representation", "symbols"]),
@@ -568,7 +569,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("frame", &["geom", "model"]),
     ("draw", &["geom", "model", "symbols", "text", "text_height"]),
     ("dxf_header", &[]),
-    ("text", &["frame", "geom", "model", "symbols", "text_height"]),
+    // settings: which path function text a kind of function takes (F02.13)
+    ("text", &["frame", "geom", "model", "settings", "symbols", "text_height"]),
     ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
     ("arrange", &["geom", "model", "ops", "routing", "symlib"]),
     ("search", &["model", "properties", "schema", "symbols"]),

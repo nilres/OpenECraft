@@ -300,6 +300,12 @@ impl PathKind {
     }
 }
 
+/// The path function text functions of `kind` take; none: those without a setting of their own.
+fn path_search(prj: &Project, kind: Option<PathKind>) -> PathSearch {
+    let set = |key: &str| PathSearch::from_key(&crate::settings::resolve(prj, key).0);
+    kind.and_then(|k| set(k.setting())).or_else(|| set(crate::settings::PATH_TEXT)).unwrap_or_default()
+}
+
 /// The path function text at `pos` on a page that `search` finds: the first or nearest text with content.
 pub fn path_text(prj: &Project, page_i: usize, pos: P, search: PathSearch) -> Option<&TextItem> {
     let page = prj.pages.get(page_i)?;
@@ -328,7 +334,7 @@ fn has_path_texts(page: &Page) -> bool {
 pub fn path_text_of<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst, pos: P) -> Option<&'a TextItem> {
     // Few pages have one: the settings are read only there.
     prj.pages.get(page_i).filter(|page| has_path_texts(page))?;
-    path_text(prj, page_i, pos, crate::settings::path_search(prj, PathKind::of(prj, s)))
+    path_text(prj, page_i, pos, path_search(prj, PathKind::of(prj, s)))
 }
 
 /// Function text of a placed function: its own, or the path function text of the
