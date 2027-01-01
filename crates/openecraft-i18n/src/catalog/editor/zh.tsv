@@ -1922,6 +1922,7 @@ Not working	未工作
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	无法向项目文件夹写入任何内容：更改仅保存在本程序的内存中。请保持程序打开，并释放驱动器上的空间、允许写入该文件夹或恢复与它的连接：程序会自动重试。或者用“另存为”将项目保存到其他位置；如果为此无法读取某个图纸，请保持程序打开，直到该文件夹恢复可用。
 Nothing exchanged yet.	尚未进行任何交换。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	尚无任何变化。操作一个设备，或在页上的导线或符号上按 Alt+单击，以跟踪其电压或电流。
+Nothing has the code {}	没有与代码 {} 对应的内容
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	项目中没有任何内容引用这些项目，但它们由人工使用或替换了内置项目。
 Nothing is measured here	此处没有测量内容
 Nothing is ticked or followed until the history of the project can be read whole again: {}	在能够再次完整读取项目的历史之前，不会自动选择或获取任何条目：{}
@@ -2640,6 +2641,7 @@ Saving to the project server…	正在保存到项目服务器…
 Scale 1 :	比例 1 :
 Scale and round to 0.1 mm	缩放并取整到 0.1 mm
 Scale to keep the printed height	缩放以保持打印高度
+Scan or type a code	读取或输入代码
 Scheme	方案
 Scheme name	方案名称
 Scheme placed again at {} symbols	已在 {} 个符号处重新放置方案
@@ -2706,6 +2708,8 @@ Selection ({})	选择（{}）
 Selection: {}	选择：{}
 Selective up to (kA)	选择性至 (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	经制造商测试的设备对选择性和后备保护，按部件编号。它们将替代根据时间-电流曲线所作的估算。
+Selects the item with this device tag or part number	选择具有此设备标识或部件编号的元件
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	选择具有此线号、连接点或设备，或具有导线加工机列表中此 ID 的导线
 Semicircle	半圆
 Semicolon	分号
 Send	发送
@@ -4005,6 +4009,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}：向东 {}，向北 {}，与北向夹角 {}°
 {}: {} holes, {} cutouts	{}：{} 个孔，{} 个开孔
 {}: {} is on	{}：{} 已开启
+{}: {} of {}, Enter for the next one	{}：第 {} 个，共 {} 个，按 Enter 转到下一个
 {}: {} slots, ports {}	{}：{} 个插槽，端口 {}
 {}: {} terminals renumbered	{}：已为 {} 个端子重新编号
 {}: {} wires, {} m wire in total	{}：{} 条导线，导线总长 {} m

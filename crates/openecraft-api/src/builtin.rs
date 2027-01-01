@@ -108,7 +108,7 @@ const READ: &[&str] = &[
     "show_route", "project_statistics", "share_link", "check_panel", "panel_thermal", "cnc_machines", "machining_plan", "copper_bars", "production_status", "calculate_lighting", "estimate_luminaires",
     "plot", "locate", "run_report_definition", "measure", "check_settings", "preview_core_labels", "preview_cable_definition",
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
-    "integration_status", "preplanning", "refinement_diff", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
+    "integration_status", "preplanning", "refinement_diff", "find", "wiring_list", "find_by_code", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "fitting_places", "enclosure_weight", "make_macro", "define_macro", "set_macro_representation", "generate_macros", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "cnc_program", "copper_bar_program", "export_enclosure_configuration",
     "eval_format", "check_format", "query_property", "library_items", "resolve_library_item", "compare_projects", "revision_changes", "verify_incoming", "structure_notation",
@@ -419,7 +419,7 @@ pub const TYPED: &[&str] = &[
     "assign_function_definition", "save_property_scheme", "rename_property_scheme", "delete_property_scheme", "apply_property_scheme", "edit_property_schemes", "arrange_symbol_text",
     "set_default_property_scheme", "place_property", "place_list_property", "remove_placed_property", "reset_placed_property",
     // structure, tables, wiring
-    "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find_shorts", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
+    "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find_shorts", "find", "wiring_list", "find_by_code", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "rename_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrule_length", "set_ferrules",
     "exchange_connection_ends", "set_connection_point_end",
     // views

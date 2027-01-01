@@ -228,7 +228,7 @@ impl Hose {
 /// otherwise the project's defaults for the medium.
 pub fn props_of(prj: &Project, net: &Net) -> (Medium, String, String, f32) {
     let wires = crate::wirenum::wires_of(prj, net);
-    let medium = wires.iter().find_map(|w| w.medium).unwrap_or(prj.fluid.medium);
+    let medium = crate::wirenum::medium_of(prj, net);
     let pick = |f: &dyn Fn(&Wire) -> &String, default: &str| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).map_or(default, String::as_str).to_string();
     let size = pick(&|w| &w.cross_section, prj.fluid.size_of(medium));
     let color = pick(&|w| &w.color, prj.fluid.color_of(medium));

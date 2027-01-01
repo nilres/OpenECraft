@@ -423,6 +423,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	프로젝트 전체에서 텍스트를 찾습니다: 페이지, 장치 태그, 기능 텍스트, 자유 텍스트, 전선 번호, 단자, 케이블, 부품, 설명 및 정의된 속성의 값
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	방 천장에 놓을 수 있는 부품의 가장 작은 규칙적 조명기구 배열 중 요구 조도에 도달하는 것을 행과 열의 배열을 계산해 찾습니다: 조명기구 수, 열, 행과 그 간격(mm), 방 평면도에서의 위치(x, z, mm), 그리고 이 배열로 방이 얻는 값: 평균과 가장 어두운 점의 유지 조도(lx), 균제도, 조도와 균제도의 도달 여부, 작업면에 닿는 광속의 비율, 전력(W, W/m²). 벽의 조명기구는 그대로 유지되며 계산에 포함됩니다. 아무것도 변경하지 않습니다
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	레이아웃을 수용하는 외함 시스템의 가장 작은 표준 크기를 찾아 적용합니다
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	작업장의 라벨이나 목록에 있는 코드가 가리키는 것을 찾습니다: 전선은 번호, 연결점, 장치 또는 전선 가공기 목록의 ID로, 패널 항목은 장치 태그 또는 부품 번호로 찾습니다
 Fingerprint of the message as shown by check	check에 표시되는 메시지의 지문
 First address of the subnet, e.g. 192.168.0.0	서브넷의 첫 번째 주소(예: 192.168.0.0)
 First byte of the inputs (and outputs)	입력(및 출력)의 첫 번째 바이트
@@ -1169,7 +1170,7 @@ Product (-) the region gives; empty = inherited	영역이 주는 제품(-). 비�
 Product filter (-)	제품 필터(-)
 Production status	생산 상태
 Profile name, e.g. SAP	프로필 이름(예: SAP)
-Program format: iso, heidenhain, punch or csv	프로그램 형식: iso, heidenhain, punch 또는 csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	프로그램 형식: iso, heidenhain, punch, csv 또는 template(기계의 템플릿에 따름)
 Programs	프로그램
 Progress (%)	진행률(%)
 Project checks	프로젝트 검사
@@ -1566,6 +1567,7 @@ The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	방 평면도에서 중심선의 점(x, z, mm), 시작점부터 출구까지; 없으면: 방 중앙에서 도어까지
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	전위가 극을 통과합니다(1에서 2, 3에서 4, N에서 N'): 그 뒤의 전선은 색상과 단면적을 이어받습니다. 지정하지 않으면 기능 템플릿을 따릅니다
 The program as Structured Text	구조화 텍스트로 작성한 프로그램
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	프로그램 형식의 템플릿: 설정 다음에 [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch], [footer]와 같은 행 구역이 오며 자리 표시자는 중괄호로 씁니다. 비우면 ISO 형식으로 시작합니다
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	보낼 프로젝트 폴더(또는 매니페스트) 또는 라이브러리 폴더; 기본값: 프로젝트의 마스터 라이브러리 (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	프로젝트에 검사 스키마 {}이(가) 없고 파일로도 읽을 수 없습니다: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
@@ -1580,6 +1582,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	보고서 {}에 장치 태그 열이 없습니다
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
 The rung numbers start with the page name (page 20: 2001)	가로줄 번호가 페이지 이름으로 시작합니다(페이지 20: 2001)
+The scanned or typed code	읽거나 입력한 코드
 The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	순서대로 된 세그먼트: 키 key(세그먼트 points는 항목의 연결점과 비교됨), 표시되는 이름 name(기본값: 해당 키의 제공된 세그먼트 이름), 새 번호의 간격 step(기본값 1)을 가진 객체
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	창문 유리에 오염이 남기는 주광의 비율, 0 초과 1 이하 (기본값 0.9)

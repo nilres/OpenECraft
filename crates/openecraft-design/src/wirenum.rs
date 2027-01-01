@@ -248,6 +248,11 @@ pub fn wires_of<'a>(prj: &'a Project, net: &Net) -> Vec<&'a Wire> {
     v
 }
 
+/// The medium of a fluid net: the first one set on its wires, otherwise that of the project.
+pub fn medium_of(prj: &Project, net: &Net) -> crate::model::fluid::Medium {
+    wires_of(prj, net).iter().find_map(|w| w.medium).unwrap_or(prj.fluid.medium)
+}
+
 /// The wire segments `wires` of a net in its order. That is mostly the order on the pages, so that each is
 /// looked for after the one before: a potential has wires on every page and is read in every frame.
 pub(crate) fn found<'a, 'n>(prj: &'a Project, wires: &'n [(usize, u64)]) -> impl Iterator<Item = &'a Wire> + use<'a, 'n> {
@@ -513,7 +518,7 @@ pub fn renumber_only(prj: &mut Project, open: &Netlist, bridged: &Netlist, wires
 
 /// [`renumber`] of the hoses and pipes of `medium` only: all other numbers stay and are taken.
 pub fn renumber_medium(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_fixed: bool, medium: crate::model::fluid::Medium) -> usize {
-    let lines = open.nets.iter().filter(|n| n.fluid && !n.mixed && crate::fluid::props_of(prj, n).0 == medium);
+    let lines = open.nets.iter().filter(|n| n.fluid && !n.mixed && medium_of(prj, n) == medium);
     let wires: HashSet<u64> = lines.flat_map(|n| n.wires.iter().map(|w| w.1)).collect();
     renumber_in(prj, open, bridged, overwrite_fixed, Some(&wires))
 }
@@ -595,7 +600,7 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
         }
         let number = match settings.scheme {
             _ if net.fluid => {
-                let prefix = fluid.prefix_of(crate::fluid::props_of(prj, net).0);
+                let prefix = fluid.prefix_of(medium_of(prj, net));
                 let count = hoses.entry(prefix).or_default();
                 loop {
                     *count += 1;

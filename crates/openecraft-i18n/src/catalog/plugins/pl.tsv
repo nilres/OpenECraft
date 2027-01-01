@@ -428,6 +428,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Wyszukuje tekst w całym projekcie: strony, oznaczenia urządzeń, teksty funkcji, teksty swobodne, numery przewodów, zaciski, kable, artykuły, opisy i wartości zdefiniowanych właściwości
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Znajduje najmniejsze regularne pole opraw danego artykułu na suficie pomieszczenia, które osiąga wymagane natężenie oświetlenia, obliczając pola z rzędów i kolumn: liczbę opraw, kolumny, rzędy i ich rozstaw (mm), miejsca na rzucie pomieszczenia (x, z w mm) oraz to, co pomieszczenie dzięki nim uzyskuje: utrzymywane natężenie oświetlenia średnio i w najciemniejszym punkcie (lx), równomierność, czy natężenie oświetlenia i równomierność są osiągnięte, udział strumienia świetlnego, który trafia na płaszczyznę roboczą, oraz moc (W, W/m²). Oprawy na ścianach pozostają i są liczone. Niczego nie zmienia
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Znajduje najmniejszy rozmiar standardowy systemu obudów, który mieści zabudowę, i stosuje go
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Znajduje, co oznacza kod na etykiecie lub liście warsztatowej: ułożone przewody według numeru, punktu przyłączenia, aparatu lub ID z list dla maszyn do przewodów oraz elementy szafy według oznaczenia lub numeru artykułu
 Fingerprint of the message as shown by check	Odcisk komunikatu wyświetlany przez check
 First address of the subnet, e.g. 192.168.0.0	Pierwszy adres podsieci, np. 192.168.0.0
 First byte of the inputs (and outputs)	Pierwszy bajt wejść (i wyjść)
@@ -1188,7 +1189,7 @@ Product (-) the region gives; empty = inherited	Produkt (-) nadawany przez obsza
 Product filter (-)	Filtr produktu (-)
 Production status	Stan produkcji
 Profile name, e.g. SAP	Nazwa profilu, np. SAP
-Program format: iso, heidenhain, punch or csv	Format programu: iso, heidenhain, punch lub csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Format programu: iso, heidenhain, punch, csv lub template (według szablonu maszyny)
 Programs	Programy
 Progress (%)	Postęp (%)
 Project checks	Kontrole projektu
@@ -1591,6 +1592,7 @@ The point is the active one of its safety channel pair	Punkt jest aktywnym punkt
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkty jej osi na rzucie pomieszczenia (x, z w mm), od początku do wyjścia; bez: od środka pomieszczenia do jego drzwi
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potencjał przechodzi przez bieguny (1 do 2, 3 do 4, N do N'): przewody za nimi przejmują jego kolor i przekrój; bez podania tak, jak ma szablon funkcji
 The program as Structured Text	Program jako tekst strukturalny
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Szablon formatu programu: ustawienia, potem sekcje wierszy, takie jak [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] i [footer], z symbolami zastępczymi w nawiasach klamrowych; puste: format ISO na początek
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Folder projektu (lub jego manifest) lub folder biblioteki, do którego wysłać; domyślnie: biblioteka główna projektu (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nie ma schematu kontroli {}, a nie można go odczytać jako pliku: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas
@@ -1607,6 +1609,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	Raport {} nie ma kolumny z oznaczeniami urządzeń
 The rotation must be 0, 90, 180 or 270	Obrót musi wynosić 0, 90, 180 lub 270
 The rung numbers start with the page name (page 20: 2001)	Numery szczebli zaczynają się od nazwy strony (strona 20: 2001)
+The scanned or typed code	Zeskanowany lub wpisany kod
 The scheme names columns the report does not have: {}	Wzorzec wymienia kolumny, których raport nie ma: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenty w kolejności: obiekty z kluczem key (segment points jest porównywany z punktami przyłączeniowymi elementu), wyświetlaną nazwą name (domyślnie: dostarczonego segmentu o tym kluczu) i krokiem step nowych numerów (domyślnie 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Udział światła dziennego, który zabrudzenie pozostawia na szybie okien, powyżej 0 do 1 (domyślnie 0,9)
