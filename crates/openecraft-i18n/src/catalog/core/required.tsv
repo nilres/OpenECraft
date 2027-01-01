@@ -1394,6 +1394,8 @@ In engineering	In Bearbeitung	En cours d'étude	En ingeniería
 In production	In Fertigung	En production	En producción
 In the ceiling, along the walls	In der Decke, entlang der Wände	Dans le plafond, le long des murs	En el techo, a lo largo de las paredes
 In the floor, along the walls	Im Fußboden, entlang der Wände	Dans le sol, le long des murs	En el suelo, a lo largo de las paredes
+In the same column	In derselben Spalte	Dans la même colonne	En la misma columna
+In the same column and row	In derselben Spalte und Zeile	Dans la même colonne et la même ligne	En la misma columna y fila
 InA (A)	InA (A)	InA (A)	InA (A)
 Inches, decimal	Zoll, dezimal	Pouces, décimaux	Pulgadas, decimales
 Inches, fractions	Zoll, Brüche	Pouces, fractions	Pulgadas, fracciones
@@ -1862,6 +1864,8 @@ Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Da
 Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Dateien nicht haben	Nomme l'instantané {}, que les fichiers n'ont pas	Nombra la instantánea {}, que los archivos no tienen
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
 Names {}, which the files do not have	Nennt {}, das die Dateien nicht haben	Nomme {}, que les fichiers n'ont pas	Nombra {}, que los archivos no tienen
+Nearest above in the column	Nächster darüber in der Spalte	Le plus proche au-dessus dans la colonne	El más cercano por encima en la columna
+Nearest below in the column	Nächster darunter in der Spalte	Le plus proche au-dessous dans la colonne	El más cercano por debajo en la columna
 Needs the right {}	Benötigt das Recht {}	Nécessite le droit {}	Requiere el derecho {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Weder eine Excel-Arbeitsmappe (.xlsx) noch eine CSV-Datei in UTF-8	Ni un classeur Excel (.xlsx) ni un fichier CSV en UTF-8	Ni un libro de Excel (.xlsx) ni un archivo CSV en UTF-8
 Net {}	Netz {}	Réseau {}	Red {}
@@ -1915,6 +1919,7 @@ No option {}	Keine Option {}	Aucune option {}	No hay ninguna opción {}
 No page or page item with id {}	Keine Seite und kein Seitenelement mit der ID {}	Aucune page ni élément de page avec l'ID {}	No hay ninguna página ni elemento de página con el ID {}
 No page template {}	Keine Seitenvorlage {}	Aucun modèle de page {}	No hay plantilla de página {}
 No part found: {}	Kein Artikel gefunden: {}	Aucun article trouvé : {}	Ningún artículo encontrado: {}
+No path function text	Kein Pfad-Funktionstext	Aucun texte de fonction de chemin	Ningún texto de función de camino
 No pin view with this id on the page	Keine Anschlussansicht mit dieser ID auf der Seite	Aucune vue de connexions avec cet ID sur la page	Ninguna vista de conexiones con este ID en la página
 No pin {} on plug {}	Kein Pin {} am Stecker {}	Aucune broche {} sur le connecteur {}	Ningún pin {} en el conector {}
 No plugs	Keine Stecker	Aucun connecteur	Sin conectores
@@ -2355,6 +2360,11 @@ Passing NO contact, on actuation	Wischkontakt Schließer, beim Betätigen	Contac
 Passing NO contact, on release	Wischkontakt Schließer, beim Rückfall	Contact NO de passage, au relâchement	Contacto NA de paso, al soltar
 Passive components	Passive Bauteile	Composants passifs	Componentes pasivos
 Path areas of the plot frames	Pfadbereiche der Plotrahmen	Zones de chemin des cadres	Áreas de ruta de los marcos
+Path function text of PLC connection points	Pfad-Funktionstext von SPS-Anschlusspunkten	Texte de fonction de chemin des points de connexion API	Texto de función de camino de los puntos de conexión PLC
+Path function text of a function	Pfad-Funktionstext einer Funktion	Texte de fonction de chemin d'une fonction	Texto de función de camino de una función
+Path function text of auxiliary functions	Pfad-Funktionstext von Hilfsfunktionen	Texte de fonction de chemin des fonctions auxiliaires	Texto de función de camino de las funciones auxiliares
+Path function text of plug pins	Pfad-Funktionstext von Steckerstiften	Texte de fonction de chemin des broches de connecteur	Texto de función de camino de los pines de conector
+Path function text of terminals	Pfad-Funktionstext von Klemmen	Texte de fonction de chemin des bornes	Texto de función de camino de los bornes
 Pattern and length must be numbers, the length from 0 to 1000 mm	Muster und Länge müssen Zahlen sein, die Länge von 0 bis 1000 mm	Le motif et la longueur doivent être des nombres, la longueur de 0 à 1000 mm	El patrón y la longitud deben ser números, la longitud de 0 a 1000 mm
 Performance level (PL)	Performance Level (PL)	Niveau de performance (PL)	Nivel de prestaciones (PL)
 Permissible (W)	Zulässig (W)	Admissible (W)	Admisible (W)

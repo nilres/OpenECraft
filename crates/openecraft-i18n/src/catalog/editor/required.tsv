@@ -447,6 +447,7 @@ As a click on the page: a switch changes over, a push button is pressed for a mo
 As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
 As files beside the drawing	Als Dateien neben der Zeichnung	En fichiers à côté du dessin	Como archivos junto al dibujo
+As functions in general	Wie Funktionen allgemein	Comme les fonctions en général	Como las funciones en general
 As in the project	Wie im Projekt	Comme dans le projet	Como en el proyecto
 As placed	Wie platziert	Comme placé	Como se colocó
 As set all year	Ganzjährig wie eingestellt	Comme réglés toute l'année	Como ajustadas todo el año
@@ -1811,6 +1812,7 @@ Font sizes	Schriftgrößen	Tailles de police	Tamaños de fuente
 Foot	Antritt	Départ	Arranque
 For	Für	Pour	Para
 For dimensions drawn from now on; those on the pages stay as they are. Decimal places: Automatic takes two in inches and none in millimetres.	Für Bemaßungen, die ab jetzt gezeichnet werden; die auf den Seiten bleiben, wie sie sind. Nachkommastellen: Automatisch nimmt zwei in Zoll und keine in Millimetern.	Pour les cotations dessinées à partir de maintenant ; celles des pages restent telles quelles. Décimales : Automatique en prend deux en pouces et aucune en millimètres.	Para las cotas dibujadas a partir de ahora; las de las páginas quedan como están. Decimales: Automático toma dos en pulgadas y ninguno en milímetros.
+For functions without a function text of their own. The text follows when the function or the path function text is moved or deleted.	Für Funktionen ohne eigenen Funktionstext. Der Text folgt, wenn die Funktion oder der Pfad-Funktionstext verschoben oder gelöscht wird.	Pour les fonctions sans texte de fonction propre. Le texte suit quand la fonction ou le texte de fonction de chemin est déplacé ou supprimé.	Para las funciones sin texto de función propio. El texto sigue cuando la función o el texto de función de camino se mueve o se elimina.
 For pages that choose none; before the plot frame's title block and the project default.	Für Seiten, die keines wählen; vor dem Schriftfeld des Zeichnungsrahmens und dem Projektstandard.	Pour les pages qui n'en choisissent pas ; avant le cartouche du cadre de dessin et celui par défaut du projet.	Para las páginas que no eligen ninguno; antes del cajetín del marco de dibujo y del predeterminado del proyecto.
 For parts without Stock length; longer profiles have to be joined	Für Artikel ohne Stock length; längere Profile müssen gestoßen werden	Pour les articles sans Stock length ; les profilés plus longs doivent être raboutés	Para artículos sin Stock length; los perfiles más largos deben empalmarse
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Für Artikel ohne Temperaturangaben (Max temperature, Operating temperature); 0: nicht geprüft	Pour les articles sans données de température (Max temperature, Operating temperature) ; 0 : non contrôlé	Para artículos sin datos de temperatura (Max temperature, Operating temperature); 0: no se comprueba
@@ -3306,6 +3308,7 @@ Path areas with their own position and size, e.g. for a freely drawn frame	Pfadb
 Path areas: {} columns, {} rows	Pfadbereiche: {} Spalten, {} Zeilen	Zones de chemin : {} colonnes, {} lignes	Áreas de ruta: {} columnas, {} filas
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Weg für Kabel, Schläuche oder Drähte über der Platte: Eckpunkte klicken, Doppelklick oder Enter zum Abschließen	Chemin pour câbles, tuyaux ou fils au-dessus de la plaque : cliquer les angles, double-clic ou Entrée pour terminer	Ruta para mangueras, tubos o cables sobre la placa: haga clic en las esquinas, doble clic o Intro para terminar
 Path function text	Pfad-Funktionstext	Texte de fonction de chemin	Texto de función de camino
+Path function texts	Pfad-Funktionstexte	Textes de fonction de chemin	Textos de función de camino
 Path to connection point {}	Pfad zu Anschlusspunkt {}	Chemin vers le point de connexion {}	Ruta al punto de conexión {}
 Paths, categories and backup	Pfade, Kategorien und Sicherung	Chemins, catégories et sauvegarde	Rutas, categorías y copia de seguridad
 Pattern	Muster	Motif	Patrón

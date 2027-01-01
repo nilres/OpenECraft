@@ -1318,16 +1318,3 @@ yes	ja	oui	sí
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
 {}: {} is too large	{}: {} ist zu groß	{} : {} est trop grand	{}: {} es demasiado grande
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio
-Path function texts	Pfad-Funktionstexte	Textes de fonction de chemin	Textos de función de camino
-In the same column	In derselben Spalte	Dans la même colonne	En la misma columna
-In the same column and row	In derselben Spalte und Zeile	Dans la même colonne et la même ligne	En la misma columna y fila
-Nearest above in the column	Nächster darüber in der Spalte	Le plus proche au-dessus dans la colonne	El más cercano por encima en la columna
-Nearest below in the column	Nächster darunter in der Spalte	Le plus proche au-dessous dans la colonne	El más cercano por debajo en la columna
-No path function text	Kein Pfad-Funktionstext	Aucun texte de fonction de chemin	Ningún texto de función de camino
-As functions in general	Wie Funktionen allgemein	Comme les fonctions en général	Como las funciones en general
-Path function text of a function	Pfad-Funktionstext einer Funktion	Texte de fonction de chemin d'une fonction	Texto de función de camino de una función
-Path function text of auxiliary functions	Pfad-Funktionstext von Hilfsfunktionen	Texte de fonction de chemin des fonctions auxiliaires	Texto de función de camino de las funciones auxiliares
-Path function text of terminals	Pfad-Funktionstext von Klemmen	Texte de fonction de chemin des bornes	Texto de función de camino de los bornes
-Path function text of plug pins	Pfad-Funktionstext von Steckerstiften	Texte de fonction de chemin des broches de connecteur	Texto de función de camino de los pines de conector
-Path function text of PLC connection points	Pfad-Funktionstext von SPS-Anschlusspunkten	Texte de fonction de chemin des points de connexion API	Texto de función de camino de los puntos de conexión PLC
-For functions without a function text of their own. The text follows when the function or the path function text is moved or deleted.	Für Funktionen ohne eigenen Funktionstext. Der Text folgt, wenn die Funktion oder der Pfad-Funktionstext verschoben oder gelöscht wird.	Pour les fonctions sans texte de fonction propre. Le texte suit quand la fonction ou le texte de fonction de chemin est déplacé ou supprimé.	Para las funciones sin texto de función propio. El texto sigue cuando la función o el texto de función de camino se mueve o se elimina.
