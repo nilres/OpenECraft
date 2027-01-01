@@ -4269,6 +4269,27 @@ fn a_connection_is_placed_on_a_wire_with_its_data() {
     assert!(!s.project().unwrap().pages.iter().flat_map(|p| &p.conn_defs).any(|c| c.id == plan), "it is drawn now");
 }
 
+/// The connections of a net that runs through the whole project share the long list of its wires: it is gone through once, not
+/// once for each of them.
+#[test]
+fn the_existing_connections_of_a_long_net_are_listed_in_proportion() {
+    use openecraft_core::conndef::existing;
+    const MANY: u64 = 50_000;
+    let mut s = new_session();
+    for (tag, x) in [("-K1", 60), ("-K2", 100)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": x, "y": 40, "tag": tag })).unwrap();
+    }
+    run(&mut s, "connect", json!({ "page": "1", "from": "-K1:A2", "to": "-K2:A2" })).unwrap();
+    let prj = s.project().unwrap();
+    let like = Analysis::build(prj).connections[0].clone();
+    let wires: std::sync::Arc<[(usize, u64)]> = (1..=MANY).map(|id| (0, 1_000_000 + id)).collect();
+    let connections = vec![openecraft_core::netlist::Connection { wires, ..like }; MANY as usize];
+    let start = std::time::Instant::now();
+    assert_eq!(existing(prj, &connections, 1).len(), MANY as usize, "the wire is on none of them");
+    let time = start.elapsed();
+    assert!(time < openecraft_base::timing::limit(std::time::Duration::from_secs(1)), "{time:?}");
+}
+
 /// F06.8: the connections a wire can take the data of, best fit first; at a definition point they go onto it.
 #[test]
 fn the_data_of_an_existing_connection_goes_onto_the_point_there() {
