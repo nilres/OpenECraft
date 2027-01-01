@@ -160,6 +160,17 @@ pub fn lines(prj: &Project, an: &dyn Wired, ends: &Ends, h: &Harness, taken: &mu
     out
 }
 
+/// The material of the harness in the row `row`, as the bill of materials counts it: those before it are gone through
+/// first, as a twin ferrule two harnesses share is the first one's.
+pub fn lines_of(prj: &Project, an: &dyn Wired, ends: &Ends, row: usize) -> Vec<Line> {
+    let mut taken = Taken::default();
+    let mut out = Vec::new();
+    for h in prj.harnesses.iter().take(row + 1) {
+        out = lines(prj, an, ends, h, &mut taken);
+    }
+    out
+}
+
 impl Kind {
     fn order(self) -> u8 {
         match self {

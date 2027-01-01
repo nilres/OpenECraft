@@ -318,6 +318,23 @@ fn a_ferrule_of_a_harness_wire_is_counted_once() {
     }
 }
 
+/// The list of one harness in the window counts as the bill of materials: after the harnesses before it.
+#[test]
+fn the_material_of_a_later_harness_leaves_out_what_an_earlier_one_has() {
+    let mut prj = demo_project();
+    prj.layout.ferrules = true;
+    prj.layout.twin_ferrules = true;
+    // A second harness with the same wires shares every twin ferrule with the first.
+    let mut second = prj.harnesses[0].clone();
+    second.tag = "-WH99".into();
+    prj.harnesses.insert(1, second);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let mut taken = Default::default();
+    for (row, h) in prj.harnesses.iter().enumerate() {
+        assert_eq!(material::lines_of(&prj, &an, &an.ends, row), material::lines(&prj, &an, &an.ends, h, &mut taken), "{}", h.tag);
+    }
+}
+
 /// A terminal set in the harness stands for the ferrule of the panel wiring.
 #[test]
 fn a_terminal_set_in_the_harness_replaces_the_ferrule() {

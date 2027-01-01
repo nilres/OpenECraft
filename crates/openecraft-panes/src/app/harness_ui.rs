@@ -582,10 +582,7 @@ fn bill_choice(ui: &mut egui::Ui, prj: &Project, command: bool, steps: &mut Vec<
 
 /// The material of the harness in the row, as the bill of materials counts it.
 pub fn material_section(ui: &mut egui::Ui, prj: &Project, an: &openecraft_core::analysis::Analysis, row: usize) {
-    use openecraft_core::harness::material;
-    // Those before it first: a twin ferrule two harnesses share is the first one's.
-    let mut taken = Default::default();
-    let lines = prj.harnesses[..=row].iter().map(|h| material::lines(prj, an, &an.ends, h, &mut taken)).next_back().unwrap_or_default();
+    let lines = openecraft_core::harness::material::lines_of(prj, an, &an.ends, row);
     if lines.is_empty() {
         ui.weak(tr("No parts: choose those of the ends, protections and fixings."));
         return;
