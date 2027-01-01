@@ -672,11 +672,12 @@ fn bar_program(prj: &Project, a: &Args) -> Result<Value, String> {
     let id = a.str("machine").unwrap_or(&prj.layout.manufacturing.bar_machine).to_string();
     let m = machines::get(prj, &id)?;
     let enc = a.str("enclosure").filter(|s| !s.is_empty());
-    if let Some(name) = enc {
-        mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
-    }
+    let stem = match enc {
+        Some(name) => mf::program_stem(prj, mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?),
+        None => mf::file_stem(&prj.info.name),
+    };
     let (content, problems) = bars::program(prj, &m, enc);
-    let file = format!("{}_bars.{}", mf::file_stem(enc.unwrap_or(&prj.info.name)), m.dialect.extension());
+    let file = format!("{}_bars.{}", stem, m.dialect.extension());
     Ok(json!({ "machine": m.id, "file": file, "problems": problems, "content": content }))
 }
 

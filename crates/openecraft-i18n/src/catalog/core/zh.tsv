@@ -3003,7 +3003,10 @@ yellow	黄色
 {}: there is no letter-code class {}	{}：不存在字母代码类别 {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}：这是主功能仅有的一个放置；请使用 set_main_function 转移主功能，或使用 delete_device 删除设备
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：已按 {} A 校验电压降，这是根据 {} 及其前级保护电器的额定电流得出的最大电流
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}：从电源到 {1} 的电压降未校验：按最大电流为 {2} %，超过 {3} %
 {}: voltage drop {} V ({} %) above {} %	{}：电压降 {} V（{} %）超过 {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}：从电源到 {3} 的电压降 {1} V（{2} %）超过 NFPA 70 建议的总值 {4} %（建议，非要求）：本电缆 {5} %，{7} 中 {6} %
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}：从电源到 {3} 的电压降 {1} V（{2} %）超过 {4} %：本电缆 {5} %，{7} 中 {6} %
 {}: wire colour {} differs from the potential definition ({})	{}：导线颜色 {} 与电位定义不同（{}）
 {}: wire without core designation	{}：导线没有芯线标识
 {}: {} ({})	{}：{}（{}）

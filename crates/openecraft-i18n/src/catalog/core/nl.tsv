@@ -3166,7 +3166,10 @@ yellow	geel
 {}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dit is de enige plaatsing van de hoofdfunctie; draag de rol over met set_main_function of verwijder het apparaat met delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spanningsval gecontroleerd met {} A, de hoogste stroom volgens de nominale stromen van {} en van de beveiliging ervoor
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spanningsval van de voeding tot {} niet geverifieerd: {} % als de belastingen hun hoogste stroom opnemen, boven {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spanningsval {} V ({} %) boven {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: spanningsval {} V ({} %) van de voeding tot {}, boven de {} % die NFPA 70 in totaal aanbeveelt (aanbeveling, geen eis): {} % in deze kabel, {} % in {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: spanningsval {} V ({} %) van de voeding tot {}, boven {} %: {} % in deze kabel, {} % in {}
 {}: wire colour {} differs from the potential definition ({})	{}: draadkleur {} wijkt af van de potentiaaldefinitie ({})
 {}: wire without core designation	{}: draad zonder aderbenaming
 {}: {} ({})	{}: {} ({})

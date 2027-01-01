@@ -3159,7 +3159,10 @@ yellow	žlutá
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: toto je jediné umístění hlavní funkce; přesuňte roli pomocí set_main_function nebo odstraňte přístroj pomocí delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: úbytek napětí ověřen s {} A, největším proudem podle jmenovitých proudů {} a předřazeného jisticího přístroje
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: úbytek napětí od napájení k {} neověřen: {} %, když spotřebiče odebírají největší proud, nad {} %
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: úbytek napětí {} V ({} %) od napájení k {}, nad {} %, která celkem doporučuje NFPA 70 (doporučení, ne požadavek): {} % v tomto kabelu, {} % v {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: úbytek napětí {} V ({} %) od napájení k {}, nad {} %: {} % v tomto kabelu, {} % v {}
 {}: wire colour {} differs from the potential definition ({})	{}: barva vodiče {} se liší od definice potenciálu ({})
 {}: wire without core designation	{}: vodič bez označení žíly
 {}: {} ({})	{}: {} ({})

@@ -3156,7 +3156,10 @@ yellow	galben
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: aceasta este singura plasare a funcției principale; mutați rolul cu set_main_function sau ștergeți dispozitivul cu delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: căderea de tensiune verificată cu {} A, curentul maxim conform curenților nominali ai {} și ai dispozitivului de protecție din amonte
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: căderea de tensiune de la alimentare până la {} neverificată: {} % dacă sarcinile absorb curentul maxim, peste {} %
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: cădere de tensiune {} V ({} %) de la alimentare până la {}, peste cele {} % recomandate în total de NFPA 70 (recomandare, nu cerință): {} % în acest cablu, {} % în {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: cădere de tensiune {} V ({} %) de la alimentare până la {}, peste {} %: {} % în acest cablu, {} % în {}
 {}: wire colour {} differs from the potential definition ({})	{}: culoarea conductorului {} diferă de definiția potențialului ({})
 {}: wire without core designation	{}: conductor fără denumire de fir
 {}: {} ({})	{}: {} ({})
