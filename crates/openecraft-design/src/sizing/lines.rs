@@ -63,7 +63,7 @@ fn shares<'a>(prj: &Project, found: &Found<'a>, past: bool, evenly: bool, part: 
         let counted = found.counted(core, part);
         let current: f32 = counted.iter().map(|x| x.1).sum();
         let ahead = found.ahead.get(&core).copied().unwrap_or(f32::INFINITY);
-        let together = if past && counted.len() > 1 { crate::loads::diversity(&prj.electrical, counted.len()).min(ahead / current) } else { 1.0 };
+        let together = if past && counted.len() > 1 { crate::electrical::diversity(&prj.electrical, counted.len()).min(ahead / current) } else { 1.0 };
         // The neutral of three phases loaded alike carries nothing back.
         let one_way = |d: &Draw| if evenly && d.cores.len() == 1 { 0.5 } else { 1.0 };
         let sum: f32 = counted.iter().map(|(d, i)| part(d, *i) * one_way(d)).sum::<f32>() * together;
