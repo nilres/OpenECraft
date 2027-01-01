@@ -71,9 +71,8 @@ fn a_part_of_several_terminals_is_one_device_over_them() {
 #[test]
 fn a_block_stands_in_one_area() {
     let (mut prj, ids) = demo();
-    for (i, t) in terminals(&prj, "-X1").iter().enumerate().take(3).skip(1) {
-        set_symbol_level(&mut prj, "-X1", t.page, t.sym, i as u8 + 1).unwrap();
-    }
+    set_key_level(&mut prj, "-X1", "2", 2).unwrap();
+    set_key_level(&mut prj, "-X1", "3", 3).unwrap();
     let before = prj.clone();
     assert!(set_main(&mut prj, "-X1", &[ids[0], ids[1]], true).is_err());
     assert!(set_part(&mut prj, "-X1", ids[2], "GEN.TB-3L-1.5").is_err() && set_part(&mut prj, "-X1", ids[0], "GEN.CB-1NO").is_err());
