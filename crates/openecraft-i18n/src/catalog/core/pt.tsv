@@ -443,6 +443,7 @@ Cores and cross-section	Veias e seção
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	O canto na página {} não corresponde aos seus fios: precisa de um fio em cada uma das suas duas direções e nenhum ponto de conexão ali
+Corner radius (mm)	Raio do canto (mm)
 Corridor	Corredor
 Counter contact NC	Contato NF do contador
 Counter contact NC, cam operated	Contato NF do contador, acionado por came
@@ -485,6 +486,7 @@ Customer phone	Telefone do cliente
 Customs tariff number	Número da tarifa aduaneira
 Cut length (m)	Comprimento de corte (m)
 Cut length (mm)	Comprimento de corte (mm)
+Cutout legend	Legenda de recortes
 Cylinder	Cilindro
 Cylinder, double-acting	Cilindro de dupla ação
 Cylinder, single-acting	Cilindro de simples ação
@@ -902,6 +904,7 @@ Heating (W)	Aquecimento (W)
 Heating element	Elemento de aquecimento
 Heating element three-phase	Elemento de aquecimento trifásico
 Heating, ventilation and air conditioning	Aquecimento, ventilação e ar-condicionado
+Height (mm)	Altura (mm)
 Height of the room	Altura da sala
 Hertz	Hertz
 Hexagon	Hexágono
@@ -2593,6 +2596,7 @@ Tubes	Tubos
 Tubing	Tubos
 Tubing / piping list	Lista de tubos / tubulações
 Tubing {}	Tubo {}
+Turn (°)	Rotação (°)
 Turned once (quarter landing)	Com um giro (patamar de canto)
 Turned twice (two quarter landings)	Com dois giros (dois patamares de canto)
 Twin ferrule	Terminal tubular duplo

@@ -416,6 +416,7 @@ Cores and cross-section	心線と断面積
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	ページ {} のコーナーがその接続線と合いません：2つの方向にそれぞれ1本の接続線が必要で、その位置に接続点があってはなりません
+Corner radius (mm)	角の半径 (mm)
 Corridor	廊下
 Counter contact NC	カウンター接点 b接点
 Counter contact NC, cam operated	カウンター接点 b接点 (カム操作)
@@ -457,6 +458,7 @@ Customer phone	顧客の電話番号
 Customs tariff number	関税番号
 Cut length (m)	切断長 (m)
 Cut length (mm)	切断長 (mm)
+Cutout legend	切り欠き一覧
 Cylinder	シリンダー
 Cylinder, double-acting	シリンダー、複動
 Cylinder, single-acting	シリンダー、単動
@@ -862,6 +864,7 @@ Heating (W)	ヒーター (W)
 Heating element	ヒーター素子
 Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
+Height (mm)	高さ (mm)
 Height of the room	部屋の高さ
 Hertz	ヘルツ
 Hexagon	6角形
@@ -2482,6 +2485,7 @@ Tubes	チューブ
 Tubing	チューブ
 Tubing / piping list	チューブ / 配管リスト
 Tubing {}	チューブ {}
+Turn (°)	回転 (°)
 Turned once (quarter landing)	1 回曲がり (踊り場)
 Turned twice (two quarter landings)	2 回曲がり (2 つの踊り場)
 Twin ferrule	ツインフェルール

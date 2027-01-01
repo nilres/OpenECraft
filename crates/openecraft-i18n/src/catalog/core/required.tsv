@@ -721,6 +721,7 @@ Cores and cross-section	Adern und Querschnitt	Conducteurs et section	Conductores
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
+Corner radius (mm)	Eckenradius (mm)	Rayon d'angle (mm)	Radio de esquina (mm)
 Corridor	Korridor	Couloir	Pasillo
 Corrugated tube	Wellrohr	Gaine annelée	Tubo corrugado
 Counter contact NC	Zählerkontakt Öffner	Contact NF de compteur	Contacto NC de contador
@@ -773,6 +774,7 @@ Customs tariff number	Zolltarifnummer	Numéro de tarif douanier	Número de aranc
 Cut length (m)	Schnittlänge (m)	Longueur de coupe (m)	Longitud de corte (m)
 Cut length (mm)	Ablänglänge (mm)	Longueur de coupe (mm)	Longitud de corte (mm)
 Cut length {} mm	Ablänglänge {} mm	Longueur de coupe {} mm	Longitud de corte {} mm
+Cutout legend	Ausschnittlegende	Légende des découpes	Leyenda de recortes
 Cylinder	Zylinder	Vérin	Cilindro
 Cylinder, double-acting	Zylinder, doppeltwirkend	Vérin double effet	Cilindro de doble efecto
 Cylinder, single-acting	Zylinder, einfachwirkend	Vérin simple effet	Cilindro de simple efecto
@@ -1317,6 +1319,7 @@ Heating element (installation)	Heizelement (Installation)	Élément chauffant (i
 Heating element three-phase	Heizelement dreiphasig	Élément chauffant triphasé	Elemento calefactor trifásico
 Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
 Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
+Height (mm)	Höhe (mm)	Hauteur (mm)	Altura (mm)
 Height of the room	Raumhöhe	Hauteur de la salle	Altura de la sala
 Hertz	Hertz	Hertz	Hercio
 Hexagon	Sechseck	Hexagone	Hexágono
@@ -3925,6 +3928,7 @@ Tubes	Schläuche	Tuyaux	Tubos
 Tubing	Rohrmaterial	Tubes	Tubos
 Tubing / piping list	Rohr- / Schlauchmaterialliste	Liste des tubes / tuyauteries	Lista de tubos / tuberías
 Tubing {}	Rohrmaterial {}	Tube {}	Tubo {}
+Turn (°)	Drehung (°)	Rotation (°)	Giro (°)
 Turned once (quarter landing)	Einmal gewinkelt (Viertelpodest)	Tournant une fois (palier d'angle)	Girada una vez (descansillo de esquina)
 Turned twice (two quarter landings)	Zweimal gewinkelt (zwei Viertelpodeste)	Tournant deux fois (deux paliers d'angle)	Girada dos veces (dos descansillos de esquina)
 Twin ferrule	Zwillingsaderendhülse	Embout double	Puntera doble
