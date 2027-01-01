@@ -1,6 +1,6 @@
 //! CSV / JSON import and export of parts.
 
-use crate::{points_from_text, points_to_text, FnKind, FunctionTemplate, Part, PartsDb, TopGroup};
+use crate::{points_from_text, points_to_text, FnKind, FunctionTemplate, Manufacturers, Part, PartsDb, TopGroup, BUILT_IN};
 use std::collections::BTreeMap;
 
 const CSV_FIELDS: [&str; 33] = [
@@ -78,6 +78,14 @@ fn function_symbols_cell(functions: &[FunctionTemplate]) -> String {
     serde_json::to_string(&keys).unwrap_or_default()
 }
 
+/// The port sizes of the functions of a part in their order as a JSON array; empty when no function has one.
+fn function_sizes_cell(functions: &[FunctionTemplate]) -> String {
+    if functions.iter().all(|f| f.sizes.is_empty()) {
+        return String::new();
+    }
+    serde_json::to_string(&functions.iter().map(|f| f.sizes.as_str()).collect::<Vec<_>>()).unwrap_or_default()
+}
+
 /// The source discrepancies of a part in one cell, as a JSON array; empty without any.
 fn discrepancies_cell(discrepancies: &[crate::Discrepancy]) -> String {
     if discrepancies.is_empty() { String::new() } else { serde_json::to_string(discrepancies).unwrap_or_default() }
@@ -108,6 +116,10 @@ pub fn to_csv(parts: &[Part]) -> String {
     let function_symbols = parts.iter().any(|p| p.functions.iter().any(|f| f.default || !f.symbol.is_empty()));
     if function_symbols {
         out.push_str(";Function symbols");
+    }
+    let function_sizes = parts.iter().any(|p| p.functions.iter().any(|f| !f.sizes.is_empty()));
+    if function_sizes {
+        out.push_str(";Function sizes");
     }
     out.push_str(";Discrepancies");
     out.push('\n');
@@ -167,8 +179,9 @@ pub fn to_csv(parts: &[Part]) -> String {
         let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, numbers_to_text(&p.fits), crate::links_to_text(&p.links, " | "), numbers_to_text(&p.required_accessories), p.variant_of.clone(), p.variant.clone(), crate::archive_links_to_text(&p.links, " | "), p.accessory_list.key().into(), json_cell(&p.descriptions), json_cell(&p.notes), json_cell(&p.prices), p.variant_rule.clone()];
         let numbers = [&p.erp_number, &p.pdm_number].into_iter().filter(|_| system_numbers).cloned();
         let symbols = function_symbols.then(|| function_symbols_cell(&p.functions));
+        let sizes = function_sizes.then(|| function_sizes_cell(&p.functions));
         let discrepancies = [discrepancies_cell(&p.discrepancies)];
-        out.push_str(&row.into_iter().chain(typed).chain(components).chain(numbers).chain(symbols).chain(discrepancies).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
+        out.push_str(&row.into_iter().chain(typed).chain(components).chain(numbers).chain(symbols).chain(sizes).chain(discrepancies).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
         out.push('\n');
     }
     out
@@ -234,6 +247,7 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
     let number_cols = [col("ERP number"), col("PDM number")];
     let discrepancies_col = col("Discrepancies");
     let symbols_col = col("Function symbols");
+    let sizes_col = col("Function sizes");
     let variant_cols = [col("Required accessories"), col("Variant of"), col("Variant")];
     let mut parts = Vec::new();
     for r in data {
@@ -334,6 +348,10 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
                 f.default = s.starts_with('*');
                 f.symbol = s.trim_start_matches('*').to_string();
             }
+            let sizes: Vec<String> = sizes_col.and_then(|c| r.get(c)).and_then(|s| serde_json::from_str(s).ok()).unwrap_or_default();
+            for (f, s) in part.functions.iter_mut().zip(sizes) {
+                f.sizes = s;
+            }
             if let Some(c) = discrepancies_col {
                 part.discrepancies = discrepancies_from_text(&part.number, r.get(c).map(|s| s.as_str()).unwrap_or_default())?;
             }
@@ -361,19 +379,24 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
 
 /// Imports a parts file (JSON database / part list, BMEcat or CSV). Returns the parts.
 pub fn import(text: &str) -> Result<Vec<Part>, String> {
-    let mut parts = import_raw(text)?;
+    import_with(text, &BUILT_IN)
+}
+
+/// [`import`] with the manufacturers of the parts database the parts are for.
+pub fn import_with(text: &str, makers: &Manufacturers) -> Result<Vec<Part>, String> {
+    let mut parts = import_raw(text, makers)?;
     for p in &mut parts {
         p.migrate_tech_data();
     }
     Ok(parts)
 }
 
-fn import_raw(text: &str) -> Result<Vec<Part>, String> {
+fn import_raw(text: &str, makers: &Manufacturers) -> Result<Vec<Part>, String> {
     let t = text.trim_start_matches('\u{feff}').trim_start();
     if crate::bmecat::is_bmecat(t) {
         crate::bmecat::from_bmecat(t)
     } else if crate::eplan::is_eplan_xml(t) {
-        crate::eplan::from_eplan_xml(t)
+        crate::eplan::from_eplan_documents_with(&[t], makers)
     } else if t.starts_with('{') {
         serde_json::from_str::<PartsDb>(t).map(PartsDb::into_parts).map_err(|e| e.to_string())
     } else if t.starts_with('[') {

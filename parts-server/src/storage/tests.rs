@@ -126,7 +126,7 @@ fn dashboard_reads_the_parts_one_at_a_time() {
         assert!(all.iter().any(|p| p.model_2d.as_ref().is_some_and(|m| !m.prims.is_empty())));
         let now = 1_794_268_800;
         let d = store.dashboard(now).unwrap();
-        assert_eq!(d, openecraft_parts::dashboard::dashboard(&all, now));
+        assert_eq!(d, openecraft_parts::dashboard::dashboard(&all, now, store.makers()));
         assert!(d.coverage.model_2d > 0);
         assert_eq!(d.recent.iter().take(3).map(|p| p.number.as_str()).collect::<Vec<_>>(), ["TEST.1", "TEST.9", "TEST.10"]);
     }
@@ -734,7 +734,7 @@ fn the_dashboard_from_the_index_matches_the_whole_parts() {
         let (m2, m3, ds, files, links) = figures(&store);
         store.put_parts("test", dashboard_parts()).unwrap();
         let check = |store: &Store| {
-            let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), unix_now());
+            let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), unix_now(), store.makers());
             assert_eq!(store.dashboard(unix_now()).unwrap(), whole);
         };
         check(&store);
@@ -860,4 +860,52 @@ fn the_copies_of_symbols_are_stored_with_the_models() {
     }
     let plain = Part { eplan_variants: vec![serde_json::json!({ "symbol": "S" }).into()], ..part("PLAIN.1") };
     assert!(!serde_json::to_string(&split_models(&plain).1).unwrap().contains("symbols"));
+}
+
+fn acme() -> Manufacturers {
+    let mut makers = Manufacturers::default();
+    makers.set(None, "ACME", "Zenith Controls").unwrap();
+    makers
+}
+
+/// The stored text of a part holds the built-in names only: a word of a changed name must not
+/// leave out the parts that carry the other name.
+#[test]
+fn searches_follow_the_list_of_the_manufacturers() {
+    let empty = |sqlite: bool| {
+        let backend: Box<dyn Backend> = if sqlite { Box::new(SqliteBackend::in_memory().unwrap()) } else { Box::new(JsonBackend::in_memory()) };
+        Store::with_backend(backend, vec![part("X.1")]).unwrap()
+    };
+    for (mut store, keep) in [(empty(true), true), (empty(true), false), (empty(false), true), (empty(false), false)] {
+        store.set_search_index(keep);
+        store.put_parts("u", vec![Part { manufacturer: "ACME".into(), ..part("T.1") }, Part { manufacturer: "Zenith Controls".into(), ..part("T.2") }]).unwrap();
+        let found = |store: &Store, limit, numbers: Vec<String>| store.list(&PartQuery { q: Some("zenith".into()), limit, numbers, ..Default::default() }).unwrap().0;
+        assert_eq!(found(&store, None, vec![]), 1);
+        let revision = store.revision;
+        store.set_makers(acme()).unwrap();
+        assert_eq!(store.revision, revision, "the list does not change the parts revision");
+        for (limit, numbers) in [(None, vec![]), (Some(10), vec![]), (None, vec!["T.1".to_string(), "T.2".to_string()])] {
+            assert_eq!(found(&store, limit, numbers), 2, "{limit:?}");
+        }
+        let r = store.search(&PartQuery { manufacturer: Some("acme".into()), ..Default::default() }).unwrap();
+        assert_eq!(r.total, 2);
+        assert!(r.facet("manufacturer").unwrap().values.iter().any(|v| v.value == "Zenith Controls" && v.count == 2));
+        assert!(store.dashboard(0).unwrap().by_manufacturer.iter().any(|v| v.value == "Zenith Controls" && v.count == 2));
+    }
+}
+
+#[test]
+fn the_list_of_the_manufacturers_is_stored_and_copied() {
+    let path = temp_file("makers.json");
+    let _ = std::fs::remove_file(&path);
+    let mut store = json_file_store(&path);
+    assert!(store.makers().is_built_in());
+    store.set_makers(acme()).unwrap();
+    drop(store);
+    let store = json_file_store(&path);
+    assert_eq!(store.makers(), &acme());
+    let mut to = SqliteBackend::in_memory().unwrap();
+    migrate(store.backend.as_ref(), &mut to).unwrap();
+    assert_eq!(Store::with_backend(Box::new(to), Vec::new()).unwrap().makers(), &acme());
+    let _ = std::fs::remove_file(&path);
 }

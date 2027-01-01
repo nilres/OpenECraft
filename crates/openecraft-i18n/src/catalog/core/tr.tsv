@@ -119,6 +119,7 @@ Align top	Üste hizala
 All aspects (with product)	Tüm yönler (ürünle birlikte)
 All devices of page {} are in the schematic already	{} sayfasının tüm cihazları zaten şemada
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
+American wire gauge	Amerikan tel ölçüsü (AWG)
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
 Ampere	Amper
@@ -926,9 +927,12 @@ Hose {} – {} without length	Uzunluğu olmayan hortum {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	Hortum {} – {}: {} m uzunluk, yönlendirilen {} m'den kısa
 Hose {}: different media on its wires ({})	Hortum {}: tellerinde farklı ortamlar ({})
 Hose {}: different nominal sizes on its wires ({})	Hortum {}: tellerinde farklı nominal çaplar ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Hortum {}: {} ({}) rakoru {} boyutuna uymuyor
+Hose {}: fitting {} ({}) does not fit port {} ({})	Hortum {}: {} ({}) rakoru {} ({}) bağlantı ağzına uymuyor
 Hose {}: length {} m shorter than its 3D route of {} m	Hortum {}: {} m uzunluk, {} m'lik 3D güzergâhından kısa
 Hose {}: pressure line {} connected to return / exhaust {}	Hortum {}: basınç hattı {}, dönüş / egzoz {} ile bağlı
 Hose {}: rated for {} bar, operating pressure {} bar	Hortum {}: {} bar için derecelendirilmiş, çalışma basıncı {} bar
+Hose {}: size {} does not fit port {} ({})	Hortum {}: {} boyutu {} ({}) bağlantı ağzına uymuyor
 Hoses	Hortumlar
 Hour	Saat
 Hour meter	Çalışma saati sayacı
@@ -978,7 +982,6 @@ Inductive sensor, 2-wire	Endüktif sensör, 2 telli
 Inductive sensor, 3-wire	Endüktif sensör, 3 telli
 Inductor	Endüktör
 Inductor, choke	Endüktör, şok bobini
-Info	Bilgi
 Initial value	Başlangıç değeri
 Inner wall	İç duvar
 Inner wall {}, side {}	İç duvar {}, taraf {}
@@ -2492,6 +2495,7 @@ This computer keeps no record of its working copies	Bu bilgisayar çalışma kop
 This format needs a page	Bu biçim bir sayfa gerektirir
 This is subproject {} of {}	Bu, {1} projesinin {0} alt projesidir
 This project is not a subproject	Bu proje bir alt proje değil
+Thousand circular mils	Bin dairesel mil
 Through hole	Geçiş deliği
 Through hole with nut	Somunlu geçiş deliği
 Through-beam receiver, 3-wire	Karşılıklı tip alıcı, 3 telli
@@ -3174,7 +3178,10 @@ yellow	sarı
 {}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: bu, ana fonksiyonun tek yerleştirmesi; rolü set_main_function ile taşıyın veya cihazı delete_device ile silin
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: gerilim düşümü {} A ile kontrol edildi; bu, {} ve öndeki koruma cihazının anma akımlarına göre en yüksek akımdır
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: beslemeden {1} yüküne kadar gerilim düşümü doğrulanmadı: yükler en yüksek akımlarını çektiğinde %{2}, %{3} sınırının üzerinde
 {}: voltage drop {} V ({} %) above {} %	{}: gerilim düşümü {} V (%{}), %{} sınırının üzerinde
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}: beslemeden {3} yüküne kadar gerilim düşümü {1} V (%{2}), NFPA 70'in toplam için önerdiği %{4} değerinin üzerinde (öneri, zorunluluk değil): bu kabloda %{5}, {7} içinde %{6}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}: beslemeden {3} yüküne kadar gerilim düşümü {1} V (%{2}), %{4} sınırının üzerinde: bu kabloda %{5}, {7} içinde %{6}
 {}: wire colour {} differs from the potential definition ({})	{}: {} tel rengi potansiyel tanımından farklı ({})
 {}: wire without core designation	{}: damar tanımı olmayan tel
 {}: {} ({})	{}: {} ({})
@@ -3200,6 +3207,7 @@ yellow	sarı
 {}: {} is not a number	{}: {} bir sayı değil
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} duvara montaj için uygun değil, bir raya monte edin
 {}: {} is not one of its choices	{}: {} seçeneklerinden biri değil
+{}: {} is too large (at most {})	{}: {} çok büyük (en fazla {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} zeminden {} … {} mm yukarıda, izin verilen {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} üzerindeki {1} kg, {3} kg taşıma yükünü aşıyor
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} cihazı {} A²s enerjiyi {} kA'de geçiriyor, {} bara sistemi {} A²s dayanıyor

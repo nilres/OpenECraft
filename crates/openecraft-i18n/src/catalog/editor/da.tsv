@@ -808,6 +808,7 @@ Delete the group	Slet gruppen
 Delete the layer; its items move to the default layer	Slet laget; dets elementer flyttes til standardlaget
 Delete the property and all its values	Slet egenskaben og alle dens værdier
 Delete the symbol {}?	Slet symbolet {}?
+Delete this view	Slet denne visning
 Delete this workspace	Slet dette arbejdsområde
 Delete variant	Slet variant
 Delete zone	Slet zone
@@ -1809,6 +1810,7 @@ New enclosure	Ny kapsling
 New enclosure in this room…	Ny kapsling i dette rum…
 New enclosure like this one	Ny kapsling som denne
 New enclosure…	Ny kapsling…
+New errors: open the session log	Nye fejl: åbn sessionsloggen
 New graphics page	Ny grafikside
 New harness	Nyt ledningsnet
 New items go onto this layer	Nye elementer placeres på dette lag
@@ -1926,6 +1928,7 @@ No report pages to output	Ingen rapportsider at udskrive
 No revision yet. Changes are tracked from the first revision on.	Endnu ingen revision. Ændringer spores fra den første revision.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Ingen rum: tegn rummene i layoutrummet og placer armaturer på deres lofter
 No routed wires: place the devices in the panel layout.	Ingen førte ledninger: Placer enhederne i tavlelayoutet.
+No saved views yet.	Der er endnu ingen gemte visninger.
 No saved workspaces yet.	Der er endnu ingen gemte arbejdsområder.
 No segments yet: add one, or import a CSV / Excel file.	Ingen segmenter endnu: tilføj et, eller importér en CSV- / Excel-fil.
 No segments yet: draw them in the plant layout.	Ingen afsnit endnu: tegn dem i anlægslayoutet.
@@ -2697,6 +2700,7 @@ Save the box content as the macro in the library	Gem boksens indhold som makroen
 Save to project server	Gem på projektserveren
 Save to project server: {}	Gem på projektserveren: {}
 Save to project server: {} – the connection is lost, saving tries again	Gem på projektserveren: {} – forbindelsen er mistet, gemning prøver igen
+Save view	Gem visning
 Save workspace	Gem arbejdsområde
 Save workspace…	Gem arbejdsområde…
 Saved in the browser	Gemt i browseren
@@ -2704,6 +2708,7 @@ Saved in {}, where the command line finds it too	Gemt i {}, hvor kommandolinjen 
 Saved the properties of {} (revision {})	Egenskaberne for {} er gemt (revision {})
 Saved to	Gemt i
 Saved to the project server (revision {})	Gemt på projektserveren (revision {})
+Saved views	Gemte visninger
 Saved workspaces	Gemte arbejdsområder
 Saved {}, but the changes of another program could not be read: {}	{} gemt, men ændringerne fra et andet program kunne ikke læses: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} gemt. Et andet program har i mellemtiden ændret filer i projektet ({}): projektet blev læst igen med deres ændringer
@@ -2805,6 +2810,7 @@ Server project properties	Egenskaber for serverprojektet
 Server type	Servertype
 Servers	Servere
 Service space in front	Serviceområde foran
+Session log	Sessionslog
 Set base point	Angiv basispunkt
 Set by hand	Sæt manuelt
 Set length	Angivet længde
@@ -3369,7 +3375,6 @@ The share of the light the glass lets through (light transmittance)	Den andel af
 The share of the light the slats reflect	Den andel af lyset, lamellerne reflekterer
 The share of the opening its frame and bars take	Den andel af åbningen, dets ramme og sprosser optager
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Den andel af arbejdsplanet, hvor dagslyset alene rækker i mindst halvdelen af brugstimerne
-The short and long names of the manufacturers and suppliers	De korte og lange navne på producenter og leverandører
 The side of {} is open	Siden af {} er åben
 The standard {} has a macro of this name: that one is inserted.	Standarden {} har en makro med dette navn: det er den, der indsættes.
 The standard {} has a template of this name: choose another name	Standarden {} har en skabelon med dette navn: vælg et andet navn
@@ -3494,6 +3499,7 @@ UGR at most {}	UGR højst {}
 UGR {}, at most {}	UGR {}, højst {}
 UI scale	Skalering af brugerfladen
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; først kl. {}
 Understood	Forstået
 Undo brings it back.	Fortryd henter det tilbage.
 Undo list	Fortryd-liste
@@ -3589,6 +3595,7 @@ Wall {}: moved by {}	Væg {}: flyttet {}
 Wall-mounted part	Vægmonteret artikel
 Walls	Vægge
 Walls and ceiling	Vægge og loft
+Warnings and errors	Advarsler og fejl
 Weather	Vejr
 Weather file …	Vejrfil …
 Web at cutouts	Materiale ved udskæringer
@@ -3603,6 +3610,7 @@ What it may do	Hvad det må
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What the copy holds	Hvad kopien indeholder
+What the program told since it was started: messages, warnings and errors with their time	Hvad programmet har meldt siden start: meddelelser, advarsler og fejl med deres tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det, der ventede på projektets filer, blev ikke udført: et andet projekt eller en anden gren vises der nu
 What waited for the files of the project was not done: the window closes	Det, der ventede på projektets filer, blev ikke udført: vinduet lukkes
 What's new in OpenECraft {}	Nyt i OpenECraft {}

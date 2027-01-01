@@ -123,6 +123,7 @@ mod testkit;
 pub mod branches_ui;
 pub mod git_ui;
 pub mod requests_ui;
+pub mod session_log_ui;
 pub mod rescue_ui;
 pub mod review_ui;
 pub mod history_ui;

@@ -676,6 +676,12 @@ impl App {
                     self.show_pane(Pane::Tool(T::Compare));
                 }
             }
+            T::SessionLog => {
+                if let Some(csv) = openecraft_panes::app::session_log_ui::session_log_pane(&mut self.session_log, ui) {
+                    let ctx = ui.ctx().clone();
+                    self.export(&ctx, "session_log.csv".into(), ("CSV", "csv"), csv);
+                }
+            }
             T::ChangeRequests => {
                 let user = self.user_name();
                 let out = super::requests_ui::requests_pane(&mut self.session, &mut self.requests_ui, &user, ui);

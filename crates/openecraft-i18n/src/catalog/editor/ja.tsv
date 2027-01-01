@@ -785,6 +785,7 @@ Delete the group	グループを削除
 Delete the layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移動します
 Delete the property and all its values	プロパティとそのすべての値を削除
 Delete the symbol {}?	シンボル {} を削除しますか?
+Delete this view	このビューを削除
 Delete this workspace	このワークスペースを削除
 Delete variant	バリアントを削除
 Delete zone	ゾーンを削除
@@ -1760,6 +1761,7 @@ New enclosure	新しいエンクロージャー
 New enclosure in this room…	この部屋に新しいエンクロージャー…
 New enclosure like this one	これと同じ新しい筐体
 New enclosure…	新しいエンクロージャー…
+New errors: open the session log	新しいエラー: セッションログを開く
 New graphics page	新しい図形ページ
 New harness	新しいハーネス
 New items go onto this layer	新しいアイテムはこのレイヤーに配置されます
@@ -1873,6 +1875,7 @@ No report pages to output	出力するレポートページがありません
 No revision yet. Changes are tracked from the first revision on.	リビジョンはまだありません。変更は最初のリビジョンから追跡されます。
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	部屋がありません: レイアウト空間に部屋を描き、その天井に照明器具を置いてください
 No routed wires: place the devices in the panel layout.	配線ルートが設定された電線がありません: 盤レイアウトにデバイスを配置してください。
+No saved views yet.	保存されたビューはまだありません。
 No saved workspaces yet.	保存されたワークスペースはまだありません。
 No segments yet: add one, or import a CSV / Excel file.	セグメントはまだありません。追加するか、CSV / Excel ファイルをインポートしてください。
 No segments yet: draw them in the plant layout.	区間はまだありません。プラントレイアウトで描画してください。
@@ -2615,6 +2618,7 @@ Save the box content as the macro in the library	ボックスの内容をマク�
 Save to project server	プロジェクトサーバーに保存
 Save to project server: {}	プロジェクトサーバーに保存：{}
 Save to project server: {} – the connection is lost, saving tries again	プロジェクトサーバーに保存：{} – 接続が切れています。保存は再試行します
+Save view	ビューを保存
 Save workspace	ワークスペースを保存
 Save workspace…	ワークスペースを保存…
 Saved in the browser	ブラウザーに保存しました
@@ -2622,6 +2626,7 @@ Saved in {}, where the command line finds it too	{} に保存しました。コ�
 Saved the properties of {} (revision {})	{} のプロパティを保存しました (リビジョン {})
 Saved to	保存先
 Saved to the project server (revision {})	プロジェクトサーバーに保存しました (リビジョン {})
+Saved views	保存されたビュー
 Saved workspaces	保存されたワークスペース
 Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	プロジェクトのコピーを別の名前で保存します: プロジェクト全体、レポートなし、ヘッダーデータのみ、またはヘッダーデータとインタラクティブページ
 Saves the layers with their settings as a settings scheme for other projects	レイヤーとその設定を他のプロジェクト用の設定スキームとして保存します
@@ -2718,6 +2723,7 @@ Server project properties	サーバープロジェクトのプロパティ
 Server type	サーバーの種類
 Servers	サーバー
 Service space in front	前面のサービススペース
+Session log	セッションログ
 Set base point	基点を設定
 Set by hand	手動で設定
 Set length	指定した長さ
@@ -3260,7 +3266,6 @@ The share of the light the glass lets through (light transmittance)	ガラスが
 The share of the light the slats reflect	スラットが反射する光の割合
 The share of the opening its frame and bars take	枠と桟が占める開口部の割合
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	使用時間の少なくとも半分で昼光だけで足りる作業面の割合
-The short and long names of the manufacturers and suppliers	メーカーと仕入先の略称と正式名称
 The side of {} is open	{} の側面は開放されています
 The standard {} has a macro of this name: that one is inserted.	規格 {} に同じ名前のマクロがあります。挿入されるのはそのマクロです。
 The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
@@ -3385,6 +3390,7 @@ UGR at most {}	UGR 最大 {}
 UGR {}, at most {}	UGR {}、最大 {}
 UI scale	UI の拡大率
 UTC {} h	UTC {} 時間
+UTC; first at {}	UTC、最初は {}
 Understood	了解
 Undo brings it back.	元に戻すで復元できます。
 Undo list	元に戻す一覧
@@ -3478,6 +3484,7 @@ Wall {}: moved by {}	壁 {}: {} 移動
 Wall-mounted part	壁取付部品
 Walls	壁面
 Walls and ceiling	壁と天井
+Warnings and errors	警告とエラー
 Weather	気象
 Weather file …	気象ファイル…
 Web at cutouts	切り欠きの残し幅
@@ -3492,6 +3499,7 @@ What it may do	許可される操作
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
 What the copy holds	コピーの内容
+What the program told since it was started: messages, warnings and errors with their time	起動以降にプログラムが通知した内容: メッセージ、警告、エラーとその時刻
 What waited for the files of the project was not done: another project or branch is shown there now	プロジェクトのファイルを待っていた操作は実行されませんでした: 現在は別のプロジェクトまたはブランチが表示されています
 What waited for the files of the project was not done: the window closes	プロジェクトのファイルを待っていた操作は実行されませんでした: ウィンドウを閉じます
 What's new in OpenECraft {}	OpenECraft {} の新機能

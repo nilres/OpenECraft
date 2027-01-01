@@ -136,6 +136,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Only `copy_project --name` refuses such a name, with a list of the characters.
 - **Creator and date of a new project**: `new_project` now also takes `--creator` and
   `--date`; left empty, those of the template stay.
+- **Manufacturers**: `--parts_database <folder or file>` names a parts folder or a JSON parts
+  database whose [list of manufacturers](features/parts.md) `import_project` and
+  `import_eplan_symbols` use, for example `import_project --path plant.epj --parts_database
+  D:\parts`. Without it they use the list of the parts server named with `--server`, else the
+  built-in names; when that server does not answer, they use the built-in names and say so in
+  `manufacturers_error`. `check_parts` uses the list of the folder or file it checks, `import`
+  and the export to EPLAN that of the server.
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses

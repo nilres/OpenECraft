@@ -128,6 +128,11 @@ pub enum Cmd {
     DimAligned,
     DimHorizontal,
     DimVertical,
+    DimRadius,
+    DimDiameter,
+    DimAngle,
+    DimChain,
+    DimBaseline,
     CommentTool,
     Markup,
     // Edit
@@ -245,6 +250,7 @@ pub enum Cmd {
     CablesPane,
     LayersPane,
     MessagesPane,
+    SessionLog,
     ReviewPane,
     UnplacedPane,
     PlcPane,
@@ -405,6 +411,8 @@ pub enum Cmd {
     LayoutOpenDucts,
     LayoutCoversOff,
     LayoutFit,
+    LayoutViews,
+    LayoutSection,
     LayoutNcData,
     LayoutReports,
     LayoutMountingPage,
@@ -574,6 +582,11 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::DimAligned
             | Cmd::DimHorizontal
             | Cmd::DimVertical
+            | Cmd::DimRadius
+            | Cmd::DimDiameter
+            | Cmd::DimAngle
+            | Cmd::DimChain
+            | Cmd::DimBaseline
             | Cmd::ModelViewSection
             | Cmd::ModelViewExplode
     )
@@ -613,6 +626,11 @@ pub fn draws(cmd: Cmd) -> bool {
             | Cmd::DimAligned
             | Cmd::DimHorizontal
             | Cmd::DimVertical
+            | Cmd::DimRadius
+            | Cmd::DimDiameter
+            | Cmd::DimAngle
+            | Cmd::DimChain
+            | Cmd::DimBaseline
     )
 }
 
@@ -867,6 +885,11 @@ pub static ALL: &[Def] = &[
     d(C::DimAligned, "dimension_aligned", tr_const!("Aligned"), I::Dimension),
     d(C::DimHorizontal, "dimension_horizontal", tr_const!("Horizontal"), I::Dimension),
     d(C::DimVertical, "dimension_vertical", tr_const!("Vertical"), I::Dimension),
+    d(C::DimRadius, "dimension_radius", tr_const!("Radius"), I::Dimension).tip(tr_const!("Dimension the radius of a circle or arc: its centre, a point on it, then where the text goes")),
+    d(C::DimDiameter, "dimension_diameter", tr_const!("Diameter"), I::Dimension).tip(tr_const!("Dimension the diameter of a circle: its centre, a point on it, then where the text goes")),
+    d(C::DimAngle, "dimension_angle", tr_const!("Angle"), I::Dimension).tip(tr_const!("Dimension the angle between two lines: their corner, a point on each, then where the arc goes")),
+    d(C::DimChain, "dimension_chain", tr_const!("Chain"), I::Dimension).tip(tr_const!("Dimension one point after the other in one line: two points, the place of the line, then every further point")),
+    d(C::DimBaseline, "dimension_baseline", tr_const!("Baseline"), I::Dimension).tip(tr_const!("Dimension several points from the same first one, line above line: two points, the place of the line, then every further point")),
     d(C::CommentTool, "comment_tool", tr_const!("Comment"), I::Comment).tip(tr_const!("Place a comment on the page")),
     d(C::Markup, "markup", tr_const!("Markup"), I::Markup).menu().tip(tr_const!("Redline: to be changed · Greenline: changed as built")),
     // ---------------------------------------------------------------- edit
@@ -1085,6 +1108,7 @@ pub static ALL: &[Def] = &[
     d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
+    d(C::SessionLog, "session_log", tr_const!("Session log"), I::List).tool(ToolPane::SessionLog).tip(tr_const!("What the program told since it was started: messages, warnings and errors with their time")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),
     d(C::Branches, "branches", tr_const!("Project branches"), I::Compare)
         .tool(ToolPane::Branches)
@@ -1387,6 +1411,8 @@ pub static ALL: &[Def] = &[
         .toggle()
         .tip(tr_const!("Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all")),
     d(C::LayoutFit, "layout_fit", tr_const!("Fit"), I::Fit),
+    d(C::LayoutSection, "layout_section", tr_const!("Section in 3D"), I::Cut).toggle().tip(tr_const!("Cut the 3D view open at a plane: what lies beyond it is left out")),
+    d(C::LayoutViews, "layout_views", tr_const!("Saved views"), I::Eye).menu().tip(tr_const!("Views of the 3D view kept in the project: the direction, the place and what is shown")),
     d(C::LayoutNcData, "layout_nc_data", tr_const!("NC data"), I::Drill).menu().tip(tr_const!("Drilling pattern of the face shown as DXF, DWG or CSV")),
     d(C::LayoutReports, "layout_reports", tr_const!("Panel wiring report"), I::Report),
     d(C::LayoutMountingPage, "layout_mounting_page", tr_const!("New mounting layout page"), I::FileNew),
@@ -1549,13 +1575,14 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutOpenDucts
             | C::LayoutCoversOff
             | C::LayoutFit
+            | C::LayoutSection
     )
 }
 
 /// Menu commands whose menu stays open while it is used (its tabs, filters and
 /// fields are clicked); it closes when a choice is made or on a click outside it.
 pub fn stays_open(cmd: Cmd) -> bool {
-    matches!(cmd, Cmd::LayoutInstallation | Cmd::LayoutEarthing | Cmd::LightingMomentSet)
+    matches!(cmd, Cmd::LayoutInstallation | Cmd::LayoutEarthing | Cmd::LayoutViews | Cmd::LightingMomentSet)
 }
 
 /// The definition of a command.

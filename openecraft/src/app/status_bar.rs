@@ -107,7 +107,12 @@ impl App {
                 let others: f32 = ui.data(|d| d.get_temp(segments)).unwrap_or_default();
                 // Messages of the session: the newest for a few seconds, all on click.
                 let r = icons::button(ui, Icon::List, tr("Messages of this session"));
+                let unseen = self.session_log.unseen();
+                if unseen > 0 && openecraft_ui::ui_kit::severity_chip(ui, crate::style::Level::Error, &unseen.to_string(), true).on_hover_text(tr("New errors: open the session log")).clicked() {
+                    self.show_pane(Pane::Tool(ToolPane::SessionLog));
+                }
                 egui::Popup::menu(&r).show(|ui| {
+                    self.session_log.seen();
                     egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                         let normal = ui.visuals().text_color();
                         for m in self.messages.iter().rev() {

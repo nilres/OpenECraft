@@ -807,6 +807,7 @@ Delete the group	Видалити групу
 Delete the layer; its items move to the default layer	Видалити шар; його об’єкти переміщуються на стандартний шар
 Delete the property and all its values	Видалити властивість з усіма значеннями
 Delete the symbol {}?	Видалити символ {}?
+Delete this view	Видалити цей вигляд
 Delete this workspace	Видалити цей робочий простір
 Delete variant	Видалити варіант
 Delete zone	Видалити зону
@@ -1808,6 +1809,7 @@ New enclosure	Новий корпус
 New enclosure in this room…	Новий корпус у цьому приміщенні…
 New enclosure like this one	Нова шафа, як ця
 New enclosure…	Новий корпус…
+New errors: open the session log	Нові помилки: відкрити журнал сеансу
 New graphics page	Нова сторінка графіки
 New harness	Новий джгут
 New items go onto this layer	Нові об’єкти розміщуються на цьому шарі
@@ -1925,6 +1927,7 @@ No report pages to output	Немає сторінок звітів для вив
 No revision yet. Changes are tracked from the first revision on.	Ревізій ще немає. Зміни відстежуються, починаючи з першої ревізії.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Немає приміщень: накресліть приміщення в просторі компонування та розмістіть світильники на їхніх стелях
 No routed wires: place the devices in the panel layout.	Немає прокладених проводів: розмістіть пристрої в компонуванні шафи.
+No saved views yet.	Збережених виглядів ще немає.
 No saved workspaces yet.	Збережених робочих просторів ще немає.
 No segments yet: add one, or import a CSV / Excel file.	Сегментів ще немає: додайте сегмент або імпортуйте файл CSV / Excel.
 No segments yet: draw them in the plant layout.	Ділянок ще немає: накресліть їх на плані установки.
@@ -2696,6 +2699,7 @@ Save the box content as the macro in the library	Зберегти вміст р�
 Save to project server	Зберегти на сервері проєктів
 Save to project server: {}	Зберегти на сервері проєктів: {}
 Save to project server: {} – the connection is lost, saving tries again	Зберегти на сервері проєктів: {} – з'єднання втрачено, збереження спробує знову
+Save view	Зберегти вигляд
 Save workspace	Зберегти робочий простір
 Save workspace…	Зберегти робочий простір…
 Saved in the browser	Збережено в браузері
@@ -2703,6 +2707,7 @@ Saved in {}, where the command line finds it too	Збережено в {}, де 
 Saved the properties of {} (revision {})	Властивості {} збережено (ревізія {})
 Saved to	Збережено в
 Saved to the project server (revision {})	Збережено на сервері проєктів (ревізія {})
+Saved views	Збережені вигляди
 Saved workspaces	Збережені робочі простори
 Saved {}, but the changes of another program could not be read: {}	Збережено: {}, але зміни іншої програми не вдалося прочитати: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Збережено: {}. Інша програма тим часом змінила файли проєкту ({}): проєкт прочитано знову з їхніми змінами
@@ -2804,6 +2809,7 @@ Server project properties	Властивості проєкту сервера
 Server type	Тип сервера
 Servers	Сервери
 Service space in front	Простір для обслуговування спереду
+Session log	Журнал сеансу
 Set base point	Задати базову точку
 Set by hand	Задати вручну
 Set length	Задана довжина
@@ -3368,7 +3374,6 @@ The share of the light the glass lets through (light transmittance)	Частка
 The share of the light the slats reflect	Частка світла, яку відбивають ламелі
 The share of the opening its frame and bars take	Частка отвору, яку займають його рама та перехрестя
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Частка робочої площини, на якій одного денного світла вистачає щонайменше в половині годин використання
-The short and long names of the manufacturers and suppliers	Короткі та повні назви виробників і постачальників
 The side of {} is open	Сторона {} відкрита
 The standard {} has a macro of this name: that one is inserted.	У стандарті {} є макрос із такою назвою: вставляється він.
 The standard {} has a template of this name: choose another name	У стандарті {} є шаблон із цією назвою: виберіть іншу назву
@@ -3493,6 +3498,7 @@ UGR at most {}	UGR не більше {}
 UGR {}, at most {}	UGR {}, не більше {}
 UI scale	Масштаб інтерфейсу
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; уперше о {}
 Understood	Зрозуміло
 Undo brings it back.	Скасування поверне його.
 Undo list	Список скасування
@@ -3588,6 +3594,7 @@ Wall {}: moved by {}	Стіна {}: зсунута на {}
 Wall-mounted part	Настінний виріб
 Walls	Стінки
 Walls and ceiling	Стіни та стеля
+Warnings and errors	Попередження та помилки
 Weather	Погода
 Weather file …	Файл погоди …
 Web at cutouts	Перемичка біля вирізів
@@ -3602,6 +3609,7 @@ What it may do	Що йому дозволено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
 What the copy holds	Що містить копія
+What the program told since it was started: messages, warnings and errors with their time	Що програма повідомила від запуску: повідомлення, попередження та помилки з їхнім часом
 What waited for the files of the project was not done: another project or branch is shown there now	Те, що очікувало на файли проєкту, не виконано: там тепер показано інший проєкт або іншу гілку
 What waited for the files of the project was not done: the window closes	Те, що очікувало на файли проєкту, не виконано: вікно закривається
 What's new in OpenECraft {}	Що нового в OpenECraft {}

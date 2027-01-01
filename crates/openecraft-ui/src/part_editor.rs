@@ -1096,9 +1096,13 @@ struct GroupTyping {
 fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol]) {
     ui.weak(tr("Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks."));
     ui.add_space(4.0);
+    // Sizes are those of fluid ports: shown for the parts that have such ports.
+    let fluid = |k: FnKind| matches!(k, FnKind::Valve | FnKind::Cylinder | FnKind::Pump | FnKind::FluidComponent);
+    let sized = part.functions.iter().any(|f| fluid(f.kind) || !f.sizes.is_empty());
     let (mut remove, mut default) = (None, None);
-    egui::Grid::new("pf").num_columns(6).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
-        for title in [tr("Default"), tr("Function"), tr("Connection designations"), tr("Symbol"), tr("Description")] {
+    egui::Grid::new("pf").num_columns(if sized { 7 } else { 6 }).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+        let sizes = sized.then(|| tr("Connection sizes"));
+        for title in [tr("Default"), tr("Function"), tr("Connection designations")].into_iter().chain(sizes).chain([tr("Symbol"), tr("Description")]) {
             ui.label(RichText::new(title).strong());
         }
         ui.label("");
@@ -1113,6 +1117,9 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
                 }
             });
             ui.add(crate::ui_kit::text_field(ui, &mut f.pins, 140.0).font(egui::TextStyle::Monospace));
+            if sized {
+                ui.add(crate::ui_kit::text_field(ui, &mut f.sizes, 110.0)).on_hover_text(tr("Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons"));
+            }
             symbol_choice(ui, i, f, &part.eplan_variants, &part.symbols, symbols);
             ui.add(crate::ui_kit::text_field(ui, &mut f.description, 160.0));
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {

@@ -332,6 +332,7 @@ Import schemes	가져오기 구성표
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Inch	인치
 Incomplete	미완료
+Info	정보
 Input	입력
 Insert after this page (default: at the end)	이 페이지 뒤에 삽입(기본값: 끝에)
 Inspection and test report	검사 및 시험 보고서
@@ -935,12 +936,14 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	필요한 값에 도달하지 못했습니다
 The required values are reached	필요한 값에 도달했습니다
 The scheme needs a name	스키마에는 이름이 필요합니다
+The short and long names of the manufacturers and suppliers	제조업체와 공급업체의 약칭과 정식 명칭
 The sign-in was cancelled	로그인이 취소되었습니다
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니다
 There is a connection symbol at this point already	이 지점에는 이미 연결 기호가 있습니다
 Thermal	열
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	유체 부품 포트의 나사 또는 외경, 예: G1/4 또는 8 mm. 모든 연결점에 하나 또는 순서대로 각각 하나, 세미콜론으로 구분
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
 Time	시간
 Title block	표제란

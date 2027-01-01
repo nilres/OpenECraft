@@ -259,6 +259,7 @@ All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
 All symbols of the library instead of those the project uses	Kaikki kirjaston symbolit projektin käyttämien sijaan
+American wire gauge	Amerikkalainen lankamitta (AWG)
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
@@ -1342,9 +1343,12 @@ Hose {} – {} without length	Letku {} – {} ilman pituutta
 Hose {} – {}: length {} m shorter than the routed {} m	Letku {} – {}: pituus {} m lyhyempi kuin reititetty {} m
 Hose {}: different media on its wires ({})	Letku {}: eri väliaineita sen johdoissa ({})
 Hose {}: different nominal sizes on its wires ({})	Letku {}: eri nimelliskokoja sen johdoissa ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Letku {}: liitin {} ({}) ei sovi sen kokoon {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Letku {}: liitin {} ({}) ei sovi porttiin {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Letku {}: pituus {} m lyhyempi kuin sen {} m:n 3D-reitti
 Hose {}: pressure line {} connected to return / exhaust {}	Letku {}: painelinja {} yhdistetty paluuseen / poistoon {}
 Hose {}: rated for {} bar, operating pressure {} bar	Letku {}: mitoitettu {} barille, käyttöpaine {} bar
+Hose {}: size {} does not fit port {} ({})	Letku {}: koko {} ei sovi porttiin {} ({})
 Hoses	Letkut
 Hot water	Lämmin käyttövesi
 Hour	Tunti
@@ -1403,7 +1407,6 @@ Inductive sensor, 3-wire	Induktiivinen anturi, 3-johtiminen
 Inductor	Induktori
 Inductor, choke	Induktori, kuristin
 Industrial control panels for North America: listed components, with the rules of NFPA 79	Teollisuuden ohjauskeskukset Pohjois-Amerikkaan: listatut komponentit NFPA 79 -sääntöjen mukaan
-Info	Tieto
 Initial value	Alkuarvo
 Inner wall	Väliseinä
 Inner wall {}, side {}	Väliseinä {}, puoli {}
@@ -3792,6 +3795,7 @@ This project is not a subproject	Tämä projekti ei ole aliprojekti
 This project lets programs change no check settings: use suggest_check_change, a person confirms it in the check settings of the editor	Tämä projekti ei salli ohjelmien muuttaa tarkistusasetuksia: käytä komentoa suggest_check_change, ja henkilö vahvistaa muutoksen editorin tarkistusasetuksissa
 This project lets programs only suggest changes of the safety checks and the rule sets, and lower performance levels of the safety functions: use suggest_check_change, a person confirms it in the check settings of the editor	Tämä projekti sallii ohjelmien vain ehdottaa muutoksia turvallisuustarkistuksiin ja sääntöjoukkoihin sekä turvatoimintojen alempiin suoritustasoihin: käytä komentoa suggest_check_change, ja henkilö vahvistaa muutoksen editorin tarkistusasetuksissa
 This report cannot be limited to the working section {}: its rows are not each about one object of the kind it selects	Tätä raporttia ei voi rajata työosioon {}: sen rivit eivät kukin koske yhtä sen valitseman tyypin objektia
+Thousand circular mils	Tuhat circular miliä
 Thread	Kierre
 Through hole	Läpireikä
 Through hole with nut	Läpireikä mutterilla
@@ -5035,11 +5039,14 @@ yellow	keltainen
 {}: unknown, said by {}	{}: tuntematon, ilmoittaja {}
 {}: value {} of an input of its symbol: {}	{}: sen symbolin syötteen arvo {}: {}
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: jännitehäviö tarkistettu virralla {} A, joka on suurin virta kohteiden {} ja edeltävän suojalaitteen nimellisvirtojen mukaan
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: jännitehäviötä syötöstä kohteeseen {} ei todennettu: {} %, jos kuormat ottavat suurimman virtansa, yli {} %
 {}: voltage drop not verified, length missing	{}: jännitehäviötä ei ole todennettu, pituus puuttuu
 {}: voltage drop not verified, voltage of the load {} missing	{}: jännitehäviötä ei ole todennettu, kuorman {} jännite puuttuu
 {}: voltage drop not verified, {} may be fed over it, the current is not known	{}: jännitehäviötä ei ole todennettu, kohdetta {} saatetaan syöttää sen kautta, virtaa ei tiedetä
 {}: voltage drop {} V ({} %) above the {} % NFPA 70 recommends (a recommendation, not a requirement)	{}: jännitehäviö {} V ({} %) ylittää NFPA 70:n suositteleman {} % (suositus, ei vaatimus)
 {}: voltage drop {} V ({} %) above {} %	{}: jännitteenalenema {} V ({} %) yli {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: jännitehäviö {} V ({} %) syötöstä kohteeseen {}, yli NFPA 70:n yhteensä suositteleman {} % (suositus, ei vaatimus): {} % tässä kaapelissa, {} % kaapeleissa {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: jännitehäviö {} V ({} %) syötöstä kohteeseen {}, yli {} %: {} % tässä kaapelissa, {} % kaapeleissa {}
 {}: wire colour {} differs from the potential definition ({})	{}: johtoväri {} poikkeaa potentiaalin määrityksestä ({})
 {}: wire without core designation	{}: johto ilman johdinmerkintää
 {}: {} ({})	{}: {} ({})
@@ -5086,6 +5093,7 @@ yellow	keltainen
 {}: {} is on the roof of the room, but another room is above it	{}: {} on tilan katolla, mutta sen yläpuolella on toinen tila
 {}: {} is outside the rack units	{}: {} on räkkikorkeusyksiköiden ulkopuolella
 {}: {} is rated {} A, the rated conditional short-circuit current of the assembly holds for protective devices up to {} A	{}: kohteen {} mitoitusvirta on {} A, kojeiston ehdollinen mitoitusoikosulkuvirta pätee suojalaitteille enintään {} A
+{}: {} is too large (at most {})	{}: {} on liian suuri (enintään {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg kohteessa {} ylittää sen kantavuuden {} kg
 {}: {} leads into no room	{}: {} ei johda mihinkään tilaan

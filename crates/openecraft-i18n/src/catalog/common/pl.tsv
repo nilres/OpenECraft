@@ -343,6 +343,7 @@ Import schemes	Schematy importu
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
 Inch	Cal
 Incomplete	Niekompletne
+Info	Informacja
 Input	Wejście
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
 Inspection and test report	Protokół z badań odbiorczych
@@ -954,12 +955,14 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Wymagane wartości nie są osiągnięte
 The required values are reached	Wymagane wartości są osiągnięte
 The scheme needs a name	Schemat wymaga nazwy
+The short and long names of the manufacturers and suppliers	Skrócone i pełne nazwy producentów i dostawców
 The sign-in was cancelled	Logowanie zostało anulowane
 The symbol is placed in the project	Symbol jest używany w projekcie
 The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia
 Thermal	Termika
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
 Time	Czas
 Title block	Tabliczka rysunkowa

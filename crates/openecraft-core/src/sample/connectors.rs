@@ -79,8 +79,9 @@ pub(super) fn project() -> Project {
         ("-W11", "GEN.CBL-SENS-3X0.34", 5.0, "Proximity switch"),
         ("-W12", "GEN.CBL-SENS-3X0.34", 3.0, "Valve"),
         ("-W13", "GEN.CBL-4G1.5", 4.0, "Fan"),
-        // Short: the current of the fan passes the thermostat, and its thin cores drop 5 % at 2.8 m.
-        ("-W14", "GEN.CBL-SENS-3X0.34", 2.5, "Fan thermostat"),
+        // Short: the current of the fan passes the thermostat, and its thin cores drop 1.8 % a metre, beside the
+        // 1.6 % of -W13 in series.
+        ("-W14", "GEN.CBL-SENS-3X0.34", 1.5, "Fan thermostat"),
         ("-W20", "GEN.CBL-FLAT-10", 0.6, "Operator panel"),
     ] {
         add_cable(&mut prj, &db, tag, part, length, desc);
