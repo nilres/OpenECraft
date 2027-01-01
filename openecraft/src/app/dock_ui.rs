@@ -817,7 +817,9 @@ impl App {
                 self.projects_asked(ui.ctx(), out);
             }
             T::Structure => {
-                let out = super::structure_ui::structure_pane(&mut self.session, &self.plugins, &mut self.structure_ui, ui);
+                let (view_only, sections) = (self.view_only(), self.sections());
+                let st = self.structure_ui.entry(self.current).or_default();
+                let out = super::structure_ui::structure_pane(&mut self.session, &self.plugins, st, view_only, &sections, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {
                     self.notify_error(&ctx, e);

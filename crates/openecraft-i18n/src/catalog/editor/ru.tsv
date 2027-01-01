@@ -214,6 +214,7 @@ Align	Выровнять
 Aligned	Параллельный
 Alignment	Выравнивание
 All	Все
+All aspects	Все аспекты
 All bodies	Все тела
 All connections take the values of their connection definition points	Все соединения получают значения своих точек определения соединения
 All devices are numbered already.	Все устройства уже пронумерованы.
@@ -256,6 +257,7 @@ An item is taken from the first standard that has it, down to General. Drag a st
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Старый чертёж как графика на новом листе схемы (линии, дуги, тексты, блоки)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Открытый электротехнический САПР-редактор в духе EPLAN Electric P8.
 Another gesture for the same function	Ещё один жест для той же функции
+Another identifier has this text: both become one	Другой идентификатор имеет этот текст: оба станут одним
 Another tab of the browser edits this project – read only	Этот проект редактируется в другой вкладке браузера – только чтение
 Another tab of the browser holds the folder	Папка занята другой вкладкой браузера
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Ещё один вариант существующего макроса с этим именем (например, B), выбирается при вставке
@@ -436,6 +438,7 @@ Change project properties of the selected projects	Изменить свойст
 Change request	Запрос на изменение
 Change requests	Запросы на изменение
 Change requests (CSV, JSON)	Запросы на изменение (CSV, JSON)
+Change the identifiers	Изменить идентификаторы
 Changed against the frozen routes:	Изменено по сравнению с зафиксированными трассами:
 Changed by another user before you got the lock	Изменено другим пользователем до получения вами блокировки
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Тем временем изменено другим пользователем: {}. Ваша версия сохранена на панели «Сервер проектов».
@@ -778,6 +781,7 @@ Default rules	Правила по умолчанию
 Default values	Значения по умолчанию
 Define	Определить
 Define all used	Определить все используемые
+Define the rows	Определить строки
 Defined potentials	Определённые потенциалы
 Del	Del
 Delete PV array	Удалить фотоэлектрическое поле
@@ -1022,6 +1026,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	Изменить в таблице
 Edit in table…	Изменить в таблице…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим правки: перетаскивайте здания на их места на ситуационном плане и поворачивайте их; щелчок по помещению больше не открывает его
+Edit several identifiers	Изменить несколько идентификаторов
 Edit template	Изменить шаблон
 Editable copy of this plot frame	Редактируемая копия этой рамки листа
 Editable copy of this title block	Редактируемая копия этой основной надписи
@@ -1142,6 +1147,7 @@ Find	Найти
 Find a command	Найти команду
 Find a command ({})	Найти команду ({})
 Find a command…	Найти команду…
+Find and replace	Найти и заменить
 Find and replace in the whole project	Найти и заменить во всём проекте
 Find results	Результаты поиска
 Find unused library items	Найти неиспользуемые элементы библиотеки
@@ -1486,7 +1492,9 @@ Its pages and subsections go to the section above	Его листы и подр�
 Its pages replace the pages taken out	Его листы заменяют вынесенные
 Its wires take their values from the potential or the project default again	Его провода снова получают значения от потенциала или значения проекта по умолчанию
 Join collinear wires	Объединить коллинеарные провода
+Join identifiers that get the same text	Объединить идентификаторы с одинаковым новым текстом
 Joins	Соединяет
+Joins the identifier that exists	Объединяется с существующим идентификатором
 Joins wire pieces in a line where nothing else connects (current page)	Объединяет отрезки проводов на одной линии, к которым больше ничего не подключено (текущий лист)
 Jumper {}	Перемычка {}
 Jumps over the other:	Перескакивает через другой:
@@ -1992,6 +2000,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Здесь ничего не измеряется
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Ничего не отмечается и не берётся автоматически, пока историю проекта нельзя снова прочитать полностью: {}
 Nothing left in this list.	В этом списке больше ничего нет.
+Nothing to change	Нечего изменять
 Nothing to send: the target has every library item of the project as it is.	Нечего отправлять: в целевой папке есть каждый элемент библиотеки проекта в его текущем виде.
 Nothing to show	Нет данных для отображения
 Nothing to show.	Нечего показать.
@@ -2009,6 +2018,7 @@ Numbering	Нумерация
 Numbers removed from {} wires	Номера удалены у проводов: {}
 Numeric	Числовой
 Observer	Наблюдатель
+Of an identifier only the text of its own level is searched	В идентификаторе поиск идёт только по тексту его собственного уровня
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	От наружного диаметра; трубы гнутся отводами в полтора диаметра
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
@@ -2025,6 +2035,7 @@ On half of the working plane	На половине рабочей плоскос
 On startup	При запуске
 On the centre line, straight from the luminaires that shine in emergency operation	На осевой линии, прямо от светильников, горящих в аварийном режиме
 On the roof, joined to the air-termination conductors; move it to its place	На крыше, соединён с молниеприёмными проводниками; переместите его на место
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Вкл.: A1.1 становится A3.1, когда A1 становится A3. Выкл.: A1.1 остаётся
 One category a line, shown first in this order	Одна категория на строку, показываются первыми в этом порядке
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один счётчик для разных буквенных кодов (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на строку: объекты, равные во всех, делят строку
@@ -2234,6 +2245,7 @@ Parts store	База изделий
 Parts with functions: the device gets the part, its first function is placed.	Изделия с функциями: устройство получает изделие, его первая функция размещается.
 Parts: {}	Изделия: {}
 Paste	Вставить из буфера
+Paste rows	Вставить строки
 Patches of sunlight	Пятна солнечного света
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Путь для кабелей, трубок или проводов над панелью: щёлкайте углы, двойной щелчок или Enter – завершить
 Path function text	Текст функции пути
@@ -2524,7 +2536,7 @@ Rename in the whole project	Переименовать во всём проек�
 Rename property	Переименовать свойство
 Renames the code on all pages	Переименовывает код на всех листах
 Renames the devices (all their functions, also on other pages)	Переименовывает устройства (все их функции, в том числе на других листах)
-Renames the identifier and the levels below it on all pages and in all device tags	Переименовывает идентификатор и уровни под ним на всех листах и во всех обозначениях устройств
+Renames the identifier on all pages and in all device tags	Переименовывает идентификатор на всех листах и во всех обозначениях устройств
 Rename…	Переименовать…
 Renumber 1 … n	Перенумеровать 1 … n
 Renumber contact	Перенумеровать контакт
@@ -2655,6 +2667,7 @@ Row distance	Расстояние между рядами
 Row drawing	Чертёж строки
 Row labels	Подписи строк
 Rows	Ряды
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Строки, скопированные из электронной таблицы: идентификатор в первом столбце, его описание во втором
 Rows of tables behind each other	Ряды столов друг за другом
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряды наклонных столов на стойках перед тем, что стоит в установке, обращённые вперёд; переместите поле на его место
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Строки на выпущенных листах нельзя изменять. Разрыв строки в тексте записывается как \\n.
@@ -3546,6 +3559,7 @@ Upload database ({})	Выгрузить базу данных ({})
 Upload selected part	Выгрузить выбранное изделие
 Upload the current project as a new shared project:	Выгрузить текущий проект как новый общий проект:
 Upload to {}	Выгрузить в {}
+Upper case	Прописные буквы
 Upstream part	Вышестоящее изделие
 Use as my default	Использовать как моё значение по умолчанию
 Use as project default	Использовать по умолчанию для проекта
@@ -3701,6 +3715,7 @@ With everything below it	Со всем, что находится под ним
 With everything below it: =A1 takes the devices of =A1.P2 too	Со всем, что ниже: =A1 включает и устройства =A1.P2
 With its middle where the roof was clicked in the 3D view	Серединой там, где в 3D-виде щёлкнули по крыше
 With the current pages; the approvals so far become void	С текущими листами; полученные утверждения аннулируются
+With the levels below	С уровнями ниже
 With values only	Только со значениями
 Withdraw	Отозвать
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорной точки установка измеряется от начала координат, север — назад.
@@ -3984,6 +3999,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	В {} нет листа, на который можно скопировать объекты.
 {} has tripped at {} A	{}: срабатывание при {} A
 {} has unsaved changes. Discard them?	В {} есть несохранённые изменения. Отменить их?
+{} identifiers changed, on {} pages and devices	Изменено идентификаторов: {}, на листах и устройствах: {}
 {} imported into the parts database and added as enclosure {}	{} импортировано в базу изделий и добавлено как корпус {}
 {} imported into the parts database and placed as {}	{} импортировано в базу данных изделий и размещено как {}
 {} in emergency operation	{} в аварийном режиме

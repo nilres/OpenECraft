@@ -912,7 +912,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Navigatori ed elenchi di oggetti come definizioni
 New corners of the outline in mm	Nuovi vertici del contorno in mm
 New device tag	Nuova sigla dispositivo
-New identifier	Nuovo identificatore
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nuovo identificativo delle pagine per questo aspetto della struttura; vuoto: nessuno; omesso: resta
 New name (the wires of the class keep it)	Nuovo nome (i conduttori della classe la mantengono)
 New name of the title block	Nuovo nome del cartiglio

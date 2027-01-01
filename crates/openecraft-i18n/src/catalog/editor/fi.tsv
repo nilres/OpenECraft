@@ -334,6 +334,7 @@ Alignment	Tasaus
 Alignment box	Tasauskehys
 All	Kaikki
 All as KBL (ZIP)…	Kaikki KBL-muodossa (ZIP)…
+All aspects	Kaikki aspektit
 All bodies	Kaikki kappaleet
 All cables	Kaikki kaapelit
 All changes are saved on the project server	Kaikki muutokset on tallennettu projektipalvelimelle
@@ -396,6 +397,7 @@ An open electrical CAE editor in the spirit of EPLAN Electric P8.	Avoin sähkös
 Analysing the project	Analysoidaan projektia
 Anew at every corner	Uudelleen jokaisessa kulmassa
 Another gesture for the same function	Toinen ele samalle toiminnolle
+Another identifier has this text: both become one	Toisella tunnuksella on tämä teksti: molemmat yhdistyvät yhdeksi
 Another program changed the drawings of {} pages since the project was opened: they are shown as their files are now	Toinen ohjelma on muuttanut {} sivun piirustuksia projektin avaamisen jälkeen: ne näytetään nykyisten tiedostojen mukaisina
 Another program has the project folder open and writes its files: pull there	Toinen ohjelma pitää projektikansion avoinna ja kirjoittaa sen tiedostoja: tee pull siellä
 Another program has the project folder open and writes its files: reorganise it there	Toinen ohjelma pitää projektikansion avoinna ja kirjoittaa sen tiedostoja: järjestä se uudelleen siellä
@@ -657,6 +659,7 @@ Change request	Muutospyyntö
 Change requests	Muutospyynnöt
 Change requests (CSV, JSON)	Muutospyynnöt (CSV, JSON)
 Change the address	Muuta osoite
+Change the identifiers	Muuta tunnukset
 Change the project	Muuta projektia
 Change user…	Vaihda käyttäjää…
 Changed against the frozen routes:	Muuttunut lukittuihin reitteihin verrattuna:
@@ -1193,6 +1196,7 @@ Default rules	Oletussäännöt
 Default values	Oletusarvot
 Define	Määritä
 Define all used	Määritä kaikki käytetyt
+Define the rows	Määritä rivit
 Defined potentials	Määritetyt potentiaalit
 Del	Del
 Delete ({})	Poista ({})
@@ -1535,6 +1539,7 @@ Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
 Edit scheme…	Muokkaa mallia…
+Edit several identifiers	Muokkaa useita tunnuksia
 Edit template	Muokkaa mallia
 Edit the branch; the project waits unchanged	Muokkaa haaraa; projekti odottaa muuttumattomana
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Muokkaa kaapelin johdinluetteloa tai valitse toinen kaapeli ja kohdista sitten ylitetyt johtimet. Aiemmat kohdistukset on muutettava erikseen johtimen ominaisuuksissa.
@@ -1700,6 +1705,7 @@ Find	Etsi
 Find a command	Etsi komento
 Find a command ({})	Etsi komento ({})
 Find a command…	Etsi komento…
+Find and replace	Etsi ja korvaa
 Find and replace in the whole project	Etsi ja korvaa koko projektissa
 Find linked files	Etsi linkitetyt tiedostot
 Find results	Hakutulokset
@@ -2188,7 +2194,9 @@ Its rule decides again	Sen sääntö päättää taas
 Its wires take their values from the potential or the project default again	Sen johdot saavat arvonsa jälleen potentiaalista tai projektin oletuksesta
 Join	Liity
 Join collinear wires	Yhdistä samalla suoralla olevat johdot
+Join identifiers that get the same text	Yhdistä tunnukset, jotka saavat saman tekstin
 Joins	Yhdistää
+Joins the identifier that exists	Yhdistyy olemassa olevaan tunnukseen
 Joins wire pieces in a line where nothing else connects (current page)	Yhdistää johdonpalat linjassa, jossa mitään muuta ei liity (nykyinen sivu)
 Journal not written	Toimintolokia ei kirjoitettu
 Jumper numbers	Siltanumerot
@@ -2903,6 +2911,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Tässä ei mitata mitään
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Mitään ei valita eikä oteta automaattisesti, ennen kuin projektin historian voi taas lukea kokonaan: {}
 Nothing left in this list.	Tässä luettelossa ei ole enää mitään.
+Nothing to change	Ei muutettavaa
 Nothing to pull: the branch has all commits of its upstream branch	Ei haettavaa (pull): haarassa on jo kaikki upstream-haaran commitit
 Nothing to send: the target has every library item of the project as it is.	Ei lähetettävää: kohdekansiossa on projektin jokainen kirjastokohde sellaisenaan.
 Nothing to show	Ei näytettävää
@@ -2931,6 +2940,7 @@ Numeric	Luku
 Object snap	Objektitartunta
 Object {}	Objekti {}
 Observer	Tarkkailija
+Of an identifier only the text of its own level is searched	Tunnuksesta haetaan vain sen oman tason tekstistä
 Of it the feeder cables up to the board: {} %	Tästä syöttökaapelit jakokeskukseen asti: {} %
 Of the outer diameter, as laid fixed	Ulkohalkaisijasta, kiinteästi asennettuna
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ulkohalkaisijasta; putket taivutetaan puolentoista halkaisijan käyrillä
@@ -2959,6 +2969,7 @@ On schematic pages the texts of the box are drawn in the scale of the page: at 1
 On startup	Käynnistettäessä
 On the centre line, straight from the luminaires that shine in emergency operation	Keskilinjalla, suoraan hätäkäytössä palavista valaisimista
 On the roof, joined to the air-termination conductors; move it to its place	Katolla, yhdistetty sieppausjohtimiin; siirrä se paikalleen
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Päällä: A1.1 muuttuu tunnukseksi A3.1, kun A1 muuttuu tunnukseksi A3. Pois: A1.1 säilyy
 One KBL file (VDA 4964) per harness	Yksi KBL-tiedosto (VDA 4964) johtosarjaa kohden
 One category a line, shown first in this order	Yksi luokka riviä kohti, näytetään ensin tässä järjestyksessä
 One counter for different identifying letters (-K1, -KT2, -KA3)	Yksi laskuri eri tunnuskirjaimille (-K1, -KT2, -KA3)
@@ -3233,6 +3244,7 @@ Parts with functions: the device gets the part, its first function is placed.	Os
 Parts: {}	Osat: {}
 Paste	Liitä
 Paste pages	Liitä sivut
+Paste rows	Liitä rivejä
 Patches of sunlight	Auringonvalolaikut
 Path	Polku
 Path areas	Virtatiealueet
@@ -3679,7 +3691,7 @@ Rename property	Nimeä ominaisuus uudelleen
 Rename the folder {} to	Nimeä kansio {} uudelleen nimelle
 Renames the code on all pages	Nimeää koodin uudelleen kaikilla sivuilla
 Renames the devices (all their functions, also on other pages)	Nimeää laitteet uudelleen (kaikki niiden toiminnot, myös muilla sivuilla)
-Renames the identifier and the levels below it on all pages and in all device tags	Nimeää tunnuksen ja sen alemmat tasot uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
+Renames the identifier on all pages and in all device tags	Nimeää tunnuksen uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
 Rename…	Nimeä uudelleen…
 Renaming the folder {}…	Nimetään kansiota {} uudelleen…
 Renaming this cable requires permission to edit the project data and all affected pages.	Tämän kaapelin uudelleennimeäminen vaatii muokkausoikeuden projektitietoihin ja kaikkiin asianomaisiin sivuihin.
@@ -3854,6 +3866,7 @@ Row labels also on the right	Rivimerkinnät myös oikealla
 Row separator	Rivin erotin
 Row step	Riviväli
 Rows	Rivit
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Taulukkolaskennasta kopioidut rivit: tunnus ensimmäisessä sarakkeessa, sen kuvaus toisessa
 Rows of tables behind each other	Pöytärivit peräkkäin
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Kallistettujen pöytien rivejä paaluilla laitoksessa olevien kohteiden edessä, eteenpäin suunnattuina; siirrä se paikalleen
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Vapautettujen sivujen rivejä ei voi muuttaa. Rivinvaihto tekstissä kirjoitetaan muodossa \\n.
@@ -5246,6 +5259,7 @@ Upload database ({})	Lataa tietokanta palvelimelle ({})
 Upload selected part	Lataa valittu osa palvelimelle
 Upload the current project as a new shared project:	Lataa nykyinen projekti palvelimelle uutena jaettuna projektina:
 Upload to {}	Lataa kohteeseen {}
+Upper case	Isot kirjaimet
 Upstream part	Edeltävä osa
 Use as my default	Käytä oletuksenani
 Use as project default	Käytä projektin oletuksena
@@ -5445,6 +5459,7 @@ With everything below it	Kaikkine alla olevineen
 With everything below it: =A1 takes the devices of =A1.P2 too	Kaikki sen alla olevat mukaan lukien: =A1 ottaa myös rakenteen =A1.P2 laitteet
 With its middle where the roof was clicked in the 3D view	Keskikohta siinä, missä kattoa napsautettiin 3D-näkymässä
 With the current pages; the approvals so far become void	Nykyisillä sivuilla; tähänastiset hyväksynnät mitätöityvät
+With the levels below	Alempien tasojen kanssa
 With the wires and cables nothing is set for	Johdoille ja kaapeleille, joille ei ole asetettu mitään
 With values only	Vain arvolliset
 Withdraw	Peru
@@ -5839,6 +5854,7 @@ x {}, z {}	x {}, z {}
 {} has unsaved changes. Discard them?	Kohteessa {} on tallentamattomia muutoksia. Hylätäänkö ne?
 {} has {} pages: choose one in the Buildings pane	Kohteella {} on {} sivua: valitse yksi Rakennukset-ruudussa
 {} holds numbers no file can hold. The copy is a new project; the original stays as it is.	{} sisältää numeroita, joita mikään tiedosto ei voi tallentaa. Kopio on uusi projekti; alkuperäinen jää ennalleen.
+{} identifiers changed, on {} pages and devices	{} tunnusta muutettu, {} sivulla ja laitteessa
 {} imported as page {}: {} symbols, {} drawing elements, {} texts	{} tuotu sivuksi {}: {} symbolia, {} piiruselementtiä, {} tekstiä
 {} imported into the parts database and added as enclosure {}	{} tuotu osatietokantaan ja lisätty koteloksi {}
 {} imported into the parts database and placed as {}	{} tuotiin osatietokantaan ja sijoitettiin nimellä {}

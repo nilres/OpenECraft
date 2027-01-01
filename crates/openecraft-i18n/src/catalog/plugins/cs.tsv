@@ -912,7 +912,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Navigátory a seznamy objektů jako definice
 New corners of the outline in mm	Nové rohy obrysu v mm
 New device tag	Nové označení přístroje
-New identifier	Nový identifikátor
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nový identifikátor stránek v tomto aspektu struktury; prázdné: žádný; vynecháno: zůstane
 New name (the wires of the class keep it)	Nový název (vodiče třídy si ji ponechají)
 New name of the title block	Nový název rohového razítka

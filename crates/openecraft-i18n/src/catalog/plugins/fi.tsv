@@ -1695,7 +1695,6 @@ Navigators and lists of objects as definitions	Navigaattorit ja kohdeluettelot m
 New corners of the outline in mm	Ääriviivan uudet kulmat millimetreinä
 New device tag	Uusi laitetunnus
 New device tag of the box and its connection points	Laatikon ja sen liitäntäpisteiden uusi laitetunnus
-New identifier	Uusi tunnus
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Sivujen uusi tunniste tässä rakenteen aspektissa; tyhjä: ei mitään; pois jätetty: säilyy
 New key, e.g. user.customer_number	Uusi avain, esim. user.customer_number
 New length in mm; its end moves	Uusi pituus millimetreinä; sen päätepiste siirtyy

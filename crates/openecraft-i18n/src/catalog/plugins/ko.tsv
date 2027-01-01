@@ -898,7 +898,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	정의로 된 탐색기와 객체 목록
 New corners of the outline in mm	윤곽의 새 꼭짓점(mm)
 New device tag	새 장치 태그
-New identifier	새 식별자
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	구조의 이 측면에서 페이지의 새 식별자. 비어 있음: 없음, 생략: 유지
 New name (the wires of the class keep it)	새 이름 (클래스의 전선은 클래스를 유지합니다)
 New name of the title block	표제란의 새 이름

@@ -346,6 +346,7 @@ Alignment	Ausrichtung	Alignement	Alineación
 Alignment box	Ausrichtungsbox	Zone d'alignement	Caja de alineación
 All	Alle	Tous	Todos
 All as KBL (ZIP)…	Alle als KBL (ZIP)…	Tout en KBL (ZIP)…	Todos como KBL (ZIP)…
+All aspects	Alle Aspekte	Tous les aspects	Todos los aspectos
 All bodies	Alle Körper	Tous les corps	Todos los cuerpos
 All cables	Alle Kabel	Tous les câbles	Todos los cables
 All changes are saved on the project server	Alle Änderungen sind auf dem Projektserver gespeichert	Toutes les modifications sont enregistrées sur le serveur de projets	Todos los cambios están guardados en el servidor de proyectos
@@ -412,6 +413,7 @@ An open electrical CAE editor in the spirit of EPLAN Electric P8.	Ein offener El
 Analysing the project	Das Projekt wird analysiert	Analyse du projet	Analizando el proyecto
 Anew at every corner	An jeder Ecke neu	À nouveau à chaque coin	De nuevo en cada esquina
 Another gesture for the same function	Eine weitere Geste für dieselbe Funktion	Un autre geste pour la même fonction	Otro gesto para la misma función
+Another identifier has this text: both become one	Ein anderes Kennzeichen hat diesen Text: beide werden eins	Un autre identificateur a ce texte : les deux n'en font plus qu'un	Otro identificador tiene este texto: ambos pasan a ser uno
 Another program changed the drawings of {} pages since the project was opened: they are shown as their files are now	Ein anderes Programm hat die Zeichnungen von {} Seiten seit dem Öffnen des Projekts geändert: Sie werden so angezeigt, wie ihre Dateien jetzt sind	Un autre programme a modifié les dessins de {} pages depuis l'ouverture du projet : ils sont affichés tels que leurs fichiers sont maintenant	Otro programa cambió los dibujos de {} páginas desde que se abrió el proyecto: se muestran como están ahora sus archivos
 Another program has the project folder open and writes its files: pull there	Ein anderes Programm hat den Projektordner geöffnet und schreibt seine Dateien: Machen Sie den Pull dort	Un autre programme a ouvert le dossier de projet et écrit ses fichiers : faites le pull là-bas	Otro programa tiene abierta la carpeta del proyecto y escribe sus archivos: haga el pull allí
 Another program has the project folder open and writes its files: reorganise it there	Ein anderes Programm hat den Projektordner geöffnet und schreibt seine Dateien: Reorganisieren Sie ihn dort	Un autre programme a ouvert le dossier de projet et écrit ses fichiers : réorganisez-le là-bas	Otro programa tiene abierta la carpeta del proyecto y escribe sus archivos: reorganícela allí
@@ -684,6 +686,7 @@ Change request	Änderungsantrag	Demande de modification	Solicitud de cambio
 Change requests	Änderungsanträge	Demandes de modification	Solicitudes de cambio
 Change requests (CSV, JSON)	Änderungsanträge (CSV, JSON)	Demandes de modification (CSV, JSON)	Solicitudes de cambio (CSV, JSON)
 Change the address	Adresse ändern	Modifier l’adresse	Cambiar la dirección
+Change the identifiers	Kennzeichen ändern	Modifier les identificateurs	Cambiar los identificadores
 Change the project	Projekt ändern	Modifier le projet	Cambiar el proyecto
 Change user…	Benutzer wechseln…	Changer d'utilisateur…	Cambiar de usuario…
 Changed against the frozen routes:	Geändert gegenüber den eingefrorenen Verlegungen:	Modifié par rapport aux tracés figés :	Cambiado respecto a los recorridos congelados:
@@ -1240,6 +1243,7 @@ Default: tags	Standard: Kennzeichen	Par défaut : repères	Predeterminado: ident
 Default: views	Standard: Ansichten	Par défaut : vues	Predeterminado: vistas
 Define	Definieren	Définir	Definir
 Define all used	Alle verwendeten definieren	Définir tous les utilisés	Definir todos los usados
+Define the rows	Zeilen definieren	Définir les lignes	Definir las filas
 Defined potentials	Definierte Potenziale	Potentiels définis	Potenciales definidos
 Del	Entf	Suppr	Supr
 Delete ({})	Löschen ({})	Supprimer ({})	Eliminar ({})
@@ -1602,6 +1606,7 @@ Edit in table	In Tabelle bearbeiten	Modifier dans un tableau	Editar en tabla
 Edit in table…	In Tabelle bearbeiten…	Modifier dans un tableau…	Editar en tabla…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bearbeitungsmodus: Gebäude im Lageplan an ihren Platz ziehen und drehen; ein Klick auf einen Raum öffnet ihn dann nicht mehr	Mode édition : faire glisser les bâtiments à leur place dans le plan de situation et les tourner ; un clic sur une pièce ne l'ouvre plus	Modo de edición: arrastre los edificios a su sitio en el plano de situación y gírelos; un clic en un local ya no lo abre
 Edit scheme…	Schema bearbeiten…	Modifier le schéma…	Editar esquema…
+Edit several identifiers	Mehrere Kennzeichen bearbeiten	Modifier plusieurs identificateurs	Editar varios identificadores
 Edit template	Vorlage bearbeiten	Modifier le modèle	Editar plantilla
 Edit the branch; the project waits unchanged	Den Zweig bearbeiten; das Projekt wartet unverändert	Modifier la branche ; le projet attend sans changement	Editar la rama; el proyecto espera sin cambios
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Aderliste des Kabels bearbeiten oder anderes Kabel wählen, dann die gekreuzten Drähte zuordnen. Vorhandene Zuordnungen müssen ausdrücklich in den Drahteigenschaften geändert werden.	Modifiez la liste des conducteurs du câble ou sélectionnez un autre câble, puis affectez les fils croisés. Les affectations existantes doivent être modifiées explicitement dans les propriétés des fils.	Edite la lista de conductores del cable o seleccione otro cable y después asigne los hilos cruzados. Las asignaciones existentes deben modificarse expresamente en las propiedades de los hilos.
@@ -1772,6 +1777,7 @@ Find	Suchen	Rechercher	Buscar
 Find a command	Befehl suchen	Rechercher une commande	Buscar un comando
 Find a command ({})	Befehl suchen ({})	Rechercher une commande ({})	Buscar un comando ({})
 Find a command…	Befehl suchen…	Rechercher une commande…	Buscar un comando…
+Find and replace	Suchen und ersetzen	Rechercher et remplacer	Buscar y reemplazar
 Find and replace in the whole project	Im ganzen Projekt suchen und ersetzen	Rechercher et remplacer dans tout le projet	Buscar y reemplazar en todo el proyecto
 Find in the manual	Im Handbuch suchen	Chercher dans le manuel	Buscar en el manual
 Find linked files	Verlinkte Dateien suchen	Rechercher les fichiers liés	Buscar archivos enlazados
@@ -2276,7 +2282,9 @@ Its rule decides again	Ihre Regel entscheidet wieder	Sa règle décide de nouvea
 Its wires take their values from the potential or the project default again	Ihre Verbindungen übernehmen ihre Werte wieder vom Potenzial oder der Projektvorgabe	Ses fils reprennent leurs valeurs du potentiel ou de la valeur par défaut du projet	Sus cables vuelven a tomar sus valores del potencial o del valor por defecto del proyecto
 Join	Beitreten	Rejoindre	Unirse
 Join collinear wires	Fluchtende Verbindungen zusammenfassen	Fusionner les fils alignés	Unir cables alineados
+Join identifiers that get the same text	Kennzeichen mit gleichem neuen Text zusammenführen	Réunir les identificateurs qui reçoivent le même texte	Unir los identificadores que reciben el mismo texto
 Joins	Verbindet	Relie	Une
+Joins the identifier that exists	Wird mit dem vorhandenen Kennzeichen eins	Rejoint l'identificateur existant	Se une al identificador existente
 Joins wire pieces in a line where nothing else connects (current page)	Fasst Verbindungsstücke in einer Linie zusammen, an denen nichts anderes anschließt (aktuelle Seite)	Fusionne les segments de fil alignés où rien d'autre n'est connecté (page actuelle)	Une los tramos de cable alineados donde no se conecta nada más (página actual)
 Journal not written	Journal nicht geschrieben	Journal non écrit	Diario no escrito
 Jumper numbers	Brückennummern	Numéros des ponts	Números de los puentes
@@ -3012,6 +3020,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Hier wird nichts gemessen	Rien n'est mesuré ici	Aquí no se mide nada
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nichts wird angehakt oder automatisch übernommen, bis die Historie des Projekts wieder vollständig lesbar ist: {}	Rien n'est coché ni repris automatiquement tant que l'historique du projet n'est pas de nouveau entièrement lisible : {}	Nada se marca ni se toma automáticamente hasta que el historial del proyecto se pueda leer de nuevo por completo: {}
 Nothing left in this list.	Nichts mehr in dieser Liste.	Plus rien dans cette liste.	No queda nada en esta lista.
+Nothing to change	Nichts zu ändern	Rien à modifier	Nada que cambiar
 Nothing to pull: the branch has all commits of its upstream branch	Kein Pull nötig: Der Zweig hat alle Commits seines Upstream-Branches	Aucun pull nécessaire : la branche a tous les commits de sa branche amont	No hace falta pull: la rama tiene todos los commits de su rama upstream
 Nothing to send: the target has every library item of the project as it is.	Nichts zu senden: Das Ziel hat jedes Bibliothekselement des Projekts, wie es ist.	Rien à envoyer : la cible a chaque élément de bibliothèque du projet tel qu'il est.	Nada que enviar: el destino tiene cada elemento de biblioteca del proyecto tal como es.
 Nothing to show	Nichts anzuzeigen	Rien à afficher	Nada que mostrar
@@ -3041,6 +3050,7 @@ Object snap	Objektfang	Accrochage aux objets	Referencia a objetos
 Object {}	Objekt {}	Objet {}	Objeto {}
 Oblique stroke	Schrägstrich	Trait oblique	Trazo oblicuo
 Observer	Beobachter	Observateur	Observador
+Of an identifier only the text of its own level is searched	Von einem Kennzeichen wird nur der Text der eigenen Ebene durchsucht	D'un identificateur, seul le texte de son propre niveau est parcouru	De un identificador solo se busca en el texto de su propio nivel
 Of it the feeder cables up to the board: {} %	Davon die Zuleitungskabel bis zum Verteiler: {} %	Dont les câbles d'alimentation jusqu'au tableau : {} %	De ello, los cables de alimentación hasta el cuadro: {} %
 Of the outer diameter, as laid fixed	Vom Außendurchmesser, fest verlegt	Du diamètre extérieur, en pose fixe	Del diámetro exterior, en instalación fija
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vom Außendurchmesser; Rohre werden mit Bögen von anderthalb Durchmessern gebogen	Du diamètre extérieur ; les tuyaux sont coudés avec des coudes d'un diamètre et demi	Del diámetro exterior; las tuberías se curvan con codos de un diámetro y medio
@@ -3071,6 +3081,7 @@ On schematic pages the texts of the box are drawn in the scale of the page: at 1
 On startup	Beim Start	Au démarrage	Al iniciar
 On the centre line, straight from the luminaires that shine in emergency operation	Auf der Mittellinie, direkt von den Leuchten, die im Notbetrieb leuchten	Sur l'axe, directement des luminaires allumés en fonctionnement de secours	Sobre el eje, directamente de las luminarias que lucen en funcionamiento de emergencia
 On the roof, joined to the air-termination conductors; move it to its place	Auf dem Dach, mit den Fangleitungen verbunden; an ihren Platz verschieben	Sur le toit, reliée aux conducteurs de capture ; la déplacer à sa place	En el tejado, unida a los conductores captadores; muévala a su lugar
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Ein: Aus A1.1 wird A3.1, wenn aus A1 A3 wird. Aus: A1.1 bleibt	Activé : A1.1 devient A3.1 quand A1 devient A3. Désactivé : A1.1 reste	Activado: A1.1 pasa a A3.1 cuando A1 pasa a A3. Desactivado: A1.1 se queda
 One KBL file (VDA 4964) per harness	Eine KBL-Datei (VDA 4964) je Kabelbaum	Un fichier KBL (VDA 4964) par faisceau	Un archivo KBL (VDA 4964) por mazo de cables
 One category a line, shown first in this order	Eine Kategorie pro Zeile, in dieser Reihenfolge zuerst gezeigt	Une catégorie par ligne, affichées en premier dans cet ordre	Una categoría por línea, mostradas primero en este orden
 One counter for different identifying letters (-K1, -KT2, -KA3)	Ein Zähler für verschiedene Kennbuchstaben (-K1, -KT2, -KA3)	Un seul compteur pour différentes lettres d'identification (-K1, -KT2, -KA3)	Un solo contador para letras identificativas distintas (-K1, -KT2, -KA3)
@@ -3349,6 +3360,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts: {}	Artikel: {}	Articles : {}	Artículos: {}
 Paste	Einfügen	Coller	Pegar
 Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
+Paste rows	Zeilen einfügen	Coller des lignes	Pegar filas
 Patches of sunlight	Sonnenflecken	Taches de soleil	Manchas de sol
 Path	Pfad	Chemin	Ruta
 Path areas	Pfadbereiche	Zones de chemin	Áreas de ruta
@@ -3802,7 +3814,7 @@ Rename property	Eigenschaft umbenennen	Renommer la propriété	Renombrar propied
 Rename the folder {} to	Ordner {} umbenennen in	Renommer le dossier {} en	Renombrar la carpeta {} a
 Renames the code on all pages	Benennt den Code auf allen Seiten um	Renomme le code sur toutes les pages	Renombra el código en todas las páginas
 Renames the devices (all their functions, also on other pages)	Benennt die Betriebsmittel um (alle ihre Funktionen, auch auf anderen Seiten)	Renomme les appareils (toutes leurs fonctions, y compris sur d'autres pages)	Renombra los dispositivos (todas sus funciones, también en otras páginas)
-Renames the identifier and the levels below it on all pages and in all device tags	Benennt das Kennzeichen und die Ebenen darunter auf allen Seiten und in allen Betriebsmittelkennzeichen um	Renomme l'identifiant et les niveaux en dessous sur toutes les pages et dans tous les repères d'appareil	Renombra el identificador y los niveles inferiores en todas las páginas y en todos los identificadores de dispositivo
+Renames the identifier on all pages and in all device tags	Benennt das Kennzeichen auf allen Seiten und in allen Betriebsmittelkennzeichen um	Renomme l'identificateur sur toutes les pages et dans tous les repères d'appareil	Renombra el identificador en todas las páginas y en todos los identificadores de dispositivo
 Rename…	Umbenennen…	Renommer…	Renombrar…
 Renaming the folder {}…	Ordner {} wird umbenannt…	Renommage du dossier {}…	Renombrando la carpeta {}…
 Renaming this cable requires permission to edit the project data and all affected pages.	Zum Umbenennen dieses Kabels benötigen Sie Bearbeitungsrechte für die Projektdaten und alle betroffenen Seiten.	Le renommage de ce câble nécessite le droit de modifier les données du projet et toutes les pages concernées.	Para renombrar este cable se necesita permiso para editar los datos del proyecto y todas las páginas afectadas.
@@ -3983,6 +3995,7 @@ Row labels also on the right	Zeilenbeschriftung auch rechts	Repères de lignes a
 Row separator	Zeilentrennzeichen	Séparateur de ligne	Separador de fila
 Row step	Zeilenabstand	Pas des lignes	Paso de filas
 Rows	Reihen	Rangées	Filas
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Kopierte Zeilen einer Tabellenkalkulation: das Kennzeichen in der ersten Spalte, seine Beschreibung in der zweiten	Lignes copiées d'un tableur : l'identificateur dans la première colonne, sa description dans la deuxième	Filas copiadas de una hoja de cálculo: el identificador en la primera columna, su descripción en la segunda
 Rows of tables behind each other	Reihen von Modultischen hintereinander	Rangées de tables les unes derrière les autres	Filas de mesas una detrás de otra
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Reihen geneigter Modultische auf Pfosten vor dem, was in der Anlage steht, nach vorn ausgerichtet; an ihren Platz verschieben	Rangées de tables inclinées sur pieux devant ce qui se trouve dans l'installation, orientées vers l'avant ; déplacez-le à sa place	Filas de mesas inclinadas sobre postes delante de lo que hay en la instalación, orientadas hacia delante; muévalo a su sitio
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Zeilen auf freigegebenen Seiten können nicht geändert werden. Ein Zeilenumbruch in einem Text wird als \\n geschrieben.	Les lignes sur des pages validées ne peuvent pas être modifiées. Un saut de ligne dans un texte s'écrit \\n.	Las filas en páginas liberadas no se pueden cambiar. Un salto de línea en un texto se escribe como \\n.
@@ -5432,6 +5445,7 @@ Upload database ({})	Datenbank hochladen ({})	Envoyer la base ({})	Subir base de
 Upload selected part	Gewählten Artikel hochladen	Envoyer l'article sélectionné	Subir el artículo seleccionado
 Upload the current project as a new shared project:	Aktuelles Projekt als neues gemeinsames Projekt hochladen:	Envoyer le projet actuel comme nouveau projet partagé :	Subir el proyecto actual como nuevo proyecto compartido:
 Upload to {}	Hochladen nach {}	Envoyer vers {}	Subir a {}
+Upper case	Großbuchstaben	Majuscules	Mayúsculas
 Upstream part	Vorgeschalteter Artikel	Article amont	Artículo aguas arriba
 Use as my default	Als meine Vorgabe verwenden	Utiliser comme ma valeur par défaut	Usar como mi valor predeterminado
 Use as page default	Als Seitenstandard verwenden	Utiliser comme valeur de la page	Usar como valor de la página
@@ -5638,6 +5652,7 @@ With everything below it	Mit allem darunter	Avec tout ce qui se trouve en dessou
 With everything below it: =A1 takes the devices of =A1.P2 too	Mit allem darunter: =A1 nimmt auch die Betriebsmittel von =A1.P2	Avec tout ce qui est en dessous : =A1 prend aussi les appareils de =A1.P2	Con todo lo que hay debajo: =A1 toma también los dispositivos de =A1.P2
 With its middle where the roof was clicked in the 3D view	Mit ihrer Mitte dort, wo in der 3D-Ansicht auf das Dach geklickt wurde	Avec son milieu là où le toit a été cliqué dans la vue 3D	Con su centro donde se hizo clic en la cubierta en la vista 3D
 With the current pages; the approvals so far become void	Mit den aktuellen Seiten; die bisherigen Genehmigungen verfallen	Avec les pages actuelles ; les approbations précédentes deviennent caduques	Con las páginas actuales; las aprobaciones anteriores quedan anuladas
+With the levels below	Mit den Ebenen darunter	Avec les niveaux en dessous	Con los niveles inferiores
 With the wires and cables nothing is set for	Zu den Leitungen und Kabeln, für die nichts eingestellt ist	Avec les fils et câbles pour lesquels rien n'est défini	Con los hilos y cables para los que no se ha fijado nada
 With values only	Nur mit Werten	Uniquement avec valeurs	Solo con valores
 Withdraw	Zurückziehen	Retirer	Retirar
@@ -6056,6 +6071,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} has unsaved changes. Discard them?	{} hat ungespeicherte Änderungen. Verwerfen?	{} contient des modifications non enregistrées. Les abandonner ?	{} tiene cambios sin guardar. ¿Descartarlos?
 {} has {} pages: choose one in the Buildings pane	{} hat {} Seiten: eine im Bereich Gebäude wählen	{} a {} pages : choisissez-en une dans le panneau Bâtiments	{} tiene {} páginas: elija una en el panel Edificios
 {} holds numbers no file can hold. The copy is a new project; the original stays as it is.	{} enthält Zahlen, die keine Datei aufnehmen kann. Die Kopie ist ein neues Projekt; das Original bleibt, wie es ist.	{} contient des nombres qu'aucun fichier ne peut contenir. La copie est un nouveau projet ; l'original reste tel quel.	{} contiene números que ningún archivo puede contener. La copia es un proyecto nuevo; el original queda como está.
+{} identifiers changed, on {} pages and devices	{} Kennzeichen geändert, auf {} Seiten und Betriebsmitteln	{} identificateurs modifiés, sur {} pages et appareils	{} identificadores cambiados, en {} páginas y dispositivos
 {} imported as page {}: {} symbols, {} drawing elements, {} texts	{} als Seite {} importiert: {} Symbole, {} Zeichnungselemente, {} Texte	{} importé comme page {} : {} symboles, {} éléments de dessin, {} textes	{} importado como página {}: {} símbolos, {} elementos de dibujo, {} textos
 {} imported into the parts database and added as enclosure {}	{} in die Artikeldatenbank importiert und als Gehäuse {} angelegt	{} importé dans la base de données des articles et ajouté comme enveloppe {}	{} importado en la base de datos de artículos y añadido como envolvente {}
 {} imported into the parts database and placed as {}	{} in die Artikeldatenbank übernommen und als {} platziert	{} importé dans la base d'articles et placé comme {}	{} importado a la base de datos de artículos y colocado como {}

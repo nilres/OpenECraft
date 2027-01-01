@@ -198,6 +198,10 @@ folgen, in einem Rückgängig-Schritt. Ein nicht
 erlaubtes Zeichen wird abgelehnt, und Kennzeichen mit gleichem neuen Text werden nur mit
 `--merge` eins. Eine Umbenennung, nach der mehrere Seiten denselben vollständigen Namen
 hätten, wird abgelehnt und nennt sie.
+In der Strukturverwaltung macht *Mehrere Kennzeichen bearbeiten* dasselbe: Es zeigt vorher,
+was sich ändert, und führt Kennzeichen nur zusammen, wenn *Kennzeichen mit gleichem neuen
+Text zusammenführen* eingeschaltet ist. Eine Umbenennung hat dort die Option *Mit den
+Ebenen darunter*.
 
 **Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
 Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem

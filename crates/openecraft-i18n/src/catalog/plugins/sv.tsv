@@ -912,7 +912,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Navigatorer och listor över objekt som definitioner
 New corners of the outline in mm	Konturens nya hörn i mm
 New device tag	Ny apparatbeteckning
-New identifier	Ny beteckning
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Ny identifierare för sidorna i denna aspekt av strukturen; tomt: ingen; utelämnat: den behålls
 New name (the wires of the class keep it)	Nytt namn (klassens ledningar behåller den)
 New name of the title block	Nytt namn på namnrutan
