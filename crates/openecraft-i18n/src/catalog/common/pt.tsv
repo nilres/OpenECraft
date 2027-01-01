@@ -382,6 +382,7 @@ Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
 Label	Rótulo
+Labeling scheme	Esquema de etiquetagem
 Language	Idioma
 Languages	Idiomas
 Larger round holes are milled, mm	Furos redondos maiores são fresados, mm
@@ -808,6 +809,7 @@ Restore	Restaurar
 Result	Resultado
 Reviewer	Revisor
 Revision	Revisão
+Revision style	Estilo de revisão
 Revision {}	Revisão {}
 Rework	Retrabalho
 Right	Direita
@@ -1084,6 +1086,7 @@ Wired	Fiado
 Wires	Fios
 Wiring	Fiação
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ali se faz um trabalho que é perigoso no escuro: a área mantém um décimo de sua iluminância, pelo menos 15 lx, em operação de emergência
+Workflow bundles	Conjuntos de esquemas
 Working plane	Plano de trabalho
 X position in mm (not for a whole page)	Posição X em mm (não para uma página inteira)
 Y position in mm, downwards (not for a whole page)	Posição Y em mm, para baixo (não para uma página inteira)

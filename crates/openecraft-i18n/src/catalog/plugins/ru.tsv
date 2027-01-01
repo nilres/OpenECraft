@@ -207,7 +207,7 @@ Column {} is listed twice	Столбец {} указан дважды
 Columns of the pattern	Столбцы массива
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Столбцы по страницам (page), продолжаемые по проекту (project) или по страницам одной структуры (ключ аспекта: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Схема сравнения для проекта без общей истории: объекты сопоставляются по её ключам сопоставления, а не по ID (standard: поставляемая схема)
+Comparison scheme	Схема сравнения
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Завершённые данные планирования: запланированные устройства, уточнённые до устройства с их значениями, а также контейнеры и сегменты, в которых больше ничего нет; их запланированные мощность и напряжение также удаляются (по умолчанию: false)
 Conductive frame that needs equipotential bonding	Проводящая конструкция, требующая уравнивания потенциалов
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Конфигурация корпуса для конфигуратора производителя корпусов: система, размер, компоненты, принадлежности и обработка
@@ -1586,6 +1586,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	Программа в виде структурированного текста
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Шаблон формата программы: настройки, затем разделы со строками, например [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] и [footer], с подстановками в фигурных скобках; пусто: формат ISO для начала
 The program of this sheet leaves no holding tabs	Программа этого листа не оставляет удерживающих перемычек
+The project does not have these schemes: {}	В проекте нет этих схем: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проекта (или её манифест) или папка библиотеки, в которую отправить; по умолчанию: основная библиотека проекта (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	В проекте нет схемы проверки {}, и её нельзя прочитать как файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
