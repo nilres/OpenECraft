@@ -138,7 +138,7 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
                 "tag": c.tag,
                 "type": c.cable_type,
                 "part": c.part,
-                "outer_diameter_mm": r1(crate::routing3d::cable_diameter(c)),
+                "outer_diameter_mm": r1(first.map_or(0.0, |i| ws[i].cable_diameter)),
                 "length_mm": r1(ws.iter().filter(|w| w.cable == c.tag).map(|w| w.length).fold(0.0, f32::max)),
                 "cores": c.core_list(),
                 "shields": c.shields.iter().map(|s| json!({ "name": s.name, "extent": s.extent.key(), "cores": shielded_cores(c, s), "ends": s.ends.key() })).collect::<Vec<_>>(),
