@@ -302,6 +302,7 @@ Assign to cable	케이블에 지정
 Assign to existing device	기존 장치에 지정
 Assign to harness	하네스에 지정
 Assign wires: select them in the schematic › Assign to cable.	전선 지정: 회로도에서 전선을 선택 › 케이블에 지정.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	할당한 개체와 페이지는 옵션의 이 구역에 들어갑니다. 비워 두면 이미 구역에 있는 것은 그대로 남습니다
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	전원에 연결된 비동기 모터가 최대 단락 전류를 증가시킵니다(IEC 60909-0)
 At a moment	특정 시점
 At least, mm (0: any)	최소, mm (0: 제한 없음)
@@ -861,6 +862,7 @@ Discard draft	초안 취소
 Discard the corrected tags	수정한 태그 폐기
 Disconnection of distribution circuits	배전 회로의 차단
 Disconnection of final circuits	최종 회로의 차단
+Dissolve	해제
 Distance	거리
 Distance between rungs (mm)	가로줄 간격(mm)
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
@@ -1741,6 +1743,7 @@ NC data of this face (DXF)	이 면의 NC 데이터(DXF)
 Nailboard (SVG)…	네일보드(SVG)…
 Name and cross reference	이름 및 상호 참조
 Name on the server	서버의 이름
+Name or group	이름 또는 그룹
 Name the inspector in the report data first.	먼저 보고서 데이터에 검사자를 입력하십시오.
 Name, parameters, formulas and page conditions of the project as a template	템플릿으로서 프로젝트의 이름, 매개 변수, 수식 및 페이지 조건
 Name; Data Type; Logical Address; Comment – for PLC programming tools	이름; 데이터 유형; 논리 주소; 주석 – PLC 프로그래밍 도구용
@@ -1862,6 +1865,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	아직 매크로가 없습니다. 회로도에서 항목을 선택하고 매크로로 저장하세요.
 No modules: plug in PLC cards of the schematic.	모듈이 없습니다. 회로도의 PLC 카드를 장착하세요.
 No numbers for	번호를 붙이지 않을 대상
+No option fits the filter.	필터와 일치하는 옵션이 없습니다.
 No panel items: place the devices in the panel layout.	패널 항목이 없습니다. 패널 레이아웃에 장치를 배치하세요.
 No part matches.	일치하는 부품이 없습니다.
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	아직 바닥 설치로 표시된 부품이 없습니다. 부품 관리에서 표시하십시오: 부품 편집기 › 장착 데이터 › 바닥 설치.
@@ -2433,6 +2437,7 @@ Removes the definitions no page or device uses	어떤 페이지나 장치도 사
 Removes the list of this kind: its items are looked up in the project's list again	이 종류의 목록을 제거합니다. 항목을 다시 프로젝트 목록에서 찾습니다
 Removes the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거합니다
 Removes the option; its content stays in the project	옵션을 제거합니다. 해당 내용은 프로젝트에 남습니다
+Removes the section; its objects stay in the option	구역을 제거합니다. 해당 개체는 옵션에 남습니다
 Rename	이름 바꾸기
 Rename device	장치 이름 바꾸기
 Rename devices	장치 이름 바꾸기
@@ -2714,6 +2719,7 @@ Selection ({})	선택({})
 Selection: {}	선택: {}
 Selective up to (kA)	선택 차단 한계(kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	제조업체가 시험한 장치 쌍의 선택 차단 및 백업 보호(부품 번호별). 시간-전류 곡선에 따른 추정을 대체합니다.
+Selects the objects of the section on the open page	열린 페이지에서 구역의 개체를 선택합니다
 Semicircle	반원
 Semicolon	세미콜론
 Send	보내기
@@ -2957,8 +2963,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	회전 프레임을 열린 외함 밖으로 회전하거나 되돌립니다: 프레임에 장착된 것은 함께 회전하고, 전선은 힌지까지 회전합니다
 Switch off the check \"{}\"	\"{}\" 검사 끄기
 Switch the option on	옵션 활성화
+Switched off	꺼짐
 Switched off for this installation ({})	이 설치에서 꺼져 있습니다({})
 Switched off on this computer ({})	이 PC에서 꺼져 있습니다({})
+Switched on	켜짐
 Switched-off option	비활성 옵션
 Switched-off options	비활성 옵션
 Switches	스위치
@@ -3891,6 +3899,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	{}개의 이름이 대상에서 이미 사용 중이어서 새 이름을 받았습니다.
 {} new texts in the dictionary	사전의 새 텍스트 {}개
 {} notes	참고 {}개
+{} objects	개체 {}개
 {} objects copied to {}	개체 {}개를 {}에 복사했습니다
 {} objects copied to {}, with 1 definition it lacked	개체 {}개를 {}에 복사하고 누락된 정의 1개를 추가했습니다
 {} objects copied to {}, with {} definitions it lacked	개체 {}개를 {}에 복사하고 누락된 정의 {}개를 추가했습니다

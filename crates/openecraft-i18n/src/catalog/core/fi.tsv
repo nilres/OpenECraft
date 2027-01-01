@@ -2111,6 +2111,7 @@ Operator panel	Ohjauspaneeli
 Option content {} is kept without a page: its page {} no longer exists	Option sisältö {} säilytetään ilman sivua: sen sivua {} ei enää ole
 Option content {} is kept without a page: the project holds another state of it	Option sisältö {} säilytetään ilman sivua: projektissa on siitä toinen tila
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Vaihtoehtoryhmä {}: {} ovat aktiivisia yhtä aikaa, mutta vain yksi ryhmän vaihtoehto voi olla. Kytke yksi niistä uudelleen päälle, niin muut kytkeytyvät pois
+Option {} has no section {}	Vaihtoehdossa {} ei ole osiota {}
 Option {} is inactive: its content is hidden	Vaihtoehto {} ei ole aktiivinen: sen sisältö on piilotettu
 Option {} is there twice	Vaihtoehto {} esiintyy kahdesti
 Option {}: a parameter takes no braces and no blanks around a value	Vaihtoehto {}: parametri ei salli aaltosulkeita eikä välilyöntejä arvon ympärillä
@@ -3699,6 +3700,7 @@ The same function of the device is drawn more than once, so its wires and its pa
 The same wire number stands for different potentials, so someone who measures at one of the wires can be misled. Fix: number the wires again, or change the number typed by hand.	Sama johdonnumero edustaa eri potentiaaleja, joten johtoa mittaava henkilö voi harhautua. Korjaus: numeroi johdot uudelleen tai muuta käsin kirjoitettua numeroa.
 The scale must be greater than 0	Mittakaavan on oltava suurempi kuin 0
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
+The section needs a name	Osio tarvitsee nimen
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
 The session was not renewed in time	Istuntoa ei uusittu ajoissa

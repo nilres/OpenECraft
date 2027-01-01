@@ -908,6 +908,7 @@ New device tag	Nuova sigla dispositivo
 New identifier	Nuovo identificatore
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nuovo identificativo delle pagine per questo aspetto della struttura; vuoto: nessuno; omesso: resta
 New name (the wires of the class keep it)	Nuovo nome (i conduttori della classe la mantengono)
+New name of the section (without it the section is dissolved)	Nuovo nome della sezione (senza, la sezione viene sciolta)
 New name of the title block	Nuovo nome del cartiglio
 New page name	Nuovo nome pagina
 New pages for every value of the group column (default true)	Nuove pagine per ogni valore della colonna di raggruppamento (predefinito true)
@@ -1274,6 +1275,7 @@ Removes the wiring marks of wires that no longer exist	Rimuove i contrassegni di
 Renames a device with all its functions	Rinomina un dispositivo con tutte le sue funzioni
 Renames a layer together with the layer of its items	Rinomina un livello insieme al livello dei suoi elementi
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Rinomina un tipo di linea della tabella dei tipi di linea; le forme, i livelli, i modelli di pagina, le macro e gli stili di revisione che lo usano lo mantengono
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Rinomina una sezione di un'opzione di progetto (in una esistente: diventano una sola) o la scioglie; i suoi oggetti restano nell'opzione
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Rinomina un identificatore di struttura in tutto il progetto: pagine, dispositivi, cavi, definizione e aree di lavoro
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Rinomina un cartiglio del progetto; le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto lo seguono
 Renames the bus system	Rinomina il sistema bus
@@ -1329,6 +1331,7 @@ Saves the properties placed at a symbol as a placement scheme	Salva le propriet√
 Saw cut	Taglio della sega
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Scala 1 : n: millimetri del disegno per millimetro della pagina (1 sotto un piano)
 Seconds for the whole way (default: 1)	Secondi per l'intera corsa (predefinito: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Sezione dell'opzione che li accoglie, creata se √® nuova; vuoto: nessuna sezione (predefinito: restano nella loro)
 Segment name or id	Nome o ID del tratto
 Segment path, e.g. Plant/Area 1	Percorso del segmento, ad es. Plant/Area 1
 Segments not to use, comma separated	Tratti da non utilizzare, separati da virgola

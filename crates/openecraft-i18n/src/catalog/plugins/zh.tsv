@@ -894,6 +894,7 @@ New device tag	新设备标识符
 New identifier	新标识符
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	页面在此结构方面的新标识；空：无；省略：保持不变
 New name (the wires of the class keep it)	新名称（该类别的导线保留它）
+New name of the section (without it the section is dissolved)	分节的新名称（未指定时解散该分节）
 New name of the title block	标题栏的新名称
 New page name	新页名
 New pages for every value of the group column (default true)	为分组列的每个值新建页（默认 true）
@@ -1255,6 +1256,7 @@ Removes the wiring marks of wires that no longer exist	移除已不存在的导�
 Renames a device with all its functions	重命名设备及其所有功能
 Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	重命名线型表中的线型；使用该线型的图形、图层、页模板、宏和修订样式保持不变
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	重命名项目选项的分节（若名称已存在，则两者合并）或解散它；其对象保留在选项中
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	在整个项目中重命名结构标识符：页、设备、电缆、定义和工作区
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	重命名项目的标题栏；选择它的页、页模板、图框和页类型随之更改
 Renames the bus system	重命名总线系统
@@ -1309,6 +1311,7 @@ Saves the properties placed at a symbol as a placement scheme	将放置在符号
 Saw cut	锯切
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	比例 1 : n：图纸的毫米数，对应页的每毫米（楼层下为 1）
 Seconds for the whole way (default: 1)	走完整个行程所需的秒数（默认：1）
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	接收它们的选项分节，不存在时创建；留空：无分节（默认：保留在原分节中）
 Segment name or id	布线段名称或 ID
 Segment path, e.g. Plant/Area 1	规划段路径，例如 Plant/Area 1
 Segments not to use, comma separated	不得使用的布线段，以逗号分隔

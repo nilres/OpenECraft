@@ -310,6 +310,7 @@ Assign to cable	Tildel til kabel
 Assign to existing device	Tildel til eksisterende enhed
 Assign to harness	Tildel til ledningsnet
 Assign wires: select them in the schematic › Assign to cable.	Tildel ledninger: Vælg dem i diagrammet › Tildel til kabel.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Tildelte objekter og sider kommer i dette afsnit af optionen; tom: de, der er i et afsnit, bliver der
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynkronmotorer på nettet øger den største kortslutningsstrøm (IEC 60909-0)
 At a moment	På et tidspunkt
 At least, mm (0: any)	Mindst, mm (0: vilkårligt)
@@ -887,6 +888,7 @@ Discard draft	Kassér kladde
 Discard the corrected tags	Kassér de rettede betegnelser
 Disconnection of distribution circuits	Udkobling af fordelingskredse
 Disconnection of final circuits	Udkobling af slutkredse
+Dissolve	Opløs
 Distance	Afstand
 Distance between rungs (mm)	Afstand mellem trin (mm)
 Distance from devices, rails and busbars	Afstand fra enheder, skinner og samleskinner
@@ -1789,6 +1791,7 @@ NC data of this face (DXF)	NC-data for denne flade (DXF)
 Nailboard (SVG)…	Sømbræt (SVG)…
 Name and cross reference	Navn og krydshenvisning
 Name on the server	Navn på serveren
+Name or group	Navn eller gruppe
 Name the inspector in the report data first.	Angiv først kontrolløren i rapportens data.
 Name, parameters, formulas and page conditions of the project as a template	Projektets navn, parametre, formler og sidebetingelser som skabelon
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Navn; datatype; logisk adresse; kommentar – til PLC-programmeringsværktøjer
@@ -1915,6 +1918,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Endnu ingen makroer. Vælg elementer i et diagram, og gem dem som en makro.
 No modules: plug in PLC cards of the schematic.	Ingen moduler: Isæt PLC-kort fra diagrammet.
 No numbers for	Ingen numre for
+No option fits the filter.	Ingen option passer til filteret.
 No other symbol fits these placements	Intet andet symbol passer til disse placeringer
 No panel items: place the devices in the panel layout.	Ingen layoutelementer: placer enhederne i tavlelayoutet.
 No part matches.	Ingen dele passer.
@@ -2514,6 +2518,7 @@ Removes the definitions no page or device uses	Fjerner de definitioner, som inge
 Removes the list of this kind: its items are looked up in the project's list again	Fjerner listen for denne type: dens elementer søges igen i projektets liste
 Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
+Removes the section; its objects stay in the option	Fjerner afsnittet; dets objekter bliver i optionen
 Rename	Omdøb
 Rename device	Omdøb enhed
 Rename devices	Omdøb enheder
@@ -2804,6 +2809,7 @@ Selection ({})	Markering ({})
 Selection: {}	Markering: {}
 Selective up to (kA)	Selektiv op til (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivitet og backupbeskyttelse af enhedspar som testet af producenten efter artikelnummer. De erstatter estimatet ud fra tid-strøm-karakteristikkerne.
+Selects the objects of the section on the open page	Vælger afsnittets objekter på den åbne side
 Semicircle	Halvcirkel
 Semicolon	Semikolon
 Send	Send
@@ -3054,8 +3060,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sving svingrammerne ud af det åbne skab eller ind igen: det, der er monteret på en ramme, drejer med den, dens ledninger hen til hængslet
 Switch off the check \"{}\"	Slå kontrollen \"{}\" fra
 Switch the option on	Tænd optionen
+Switched off	Slukket
 Switched off for this installation ({})	Slået fra for denne installation ({})
 Switched off on this computer ({})	Slået fra på denne computer ({})
+Switched on	Tændt
 Switched-off option	Slukket option
 Switched-off options	Slukkede optioner
 Switches	Afbrydere
@@ -4023,6 +4031,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	{} navne var allerede brugt der og fik nye.
 {} new texts in the dictionary	{} nye tekster i ordbogen
 {} notes	{} bemærkninger
+{} objects	{} objekter
 {} objects copied to {}	{} objekter kopieret til {}
 {} objects copied to {}, with 1 definition it lacked	{} objekter kopieret til {}, med 1 definition, som manglede
 {} objects copied to {}, with {} definitions it lacked	{} objekter kopieret til {}, med {} definitioner, som manglede

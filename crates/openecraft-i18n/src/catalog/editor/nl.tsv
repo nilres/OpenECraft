@@ -310,6 +310,7 @@ Assign to cable	Aan kabel toewijzen
 Assign to existing device	Aan bestaand apparaat toewijzen
 Assign to harness	Aan kabelboom toewijzen
 Assign wires: select them in the schematic › Assign to cable.	Draden toewijzen: selecteer ze in het schema › Aan kabel toewijzen.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Toegewezen objecten en pagina's komen in deze sectie van de optie; leeg: die al in een sectie staan, blijven daar
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchrone motoren aan het net verhogen de hoogste kortsluitstroom (IEC 60909-0)
 At a moment	Op een moment
 At least, mm (0: any)	Minstens, mm (0: willekeurig)
@@ -887,6 +888,7 @@ Discard draft	Concept negeren
 Discard the corrected tags	Gecorrigeerde aanduidingen verwerpen
 Disconnection of distribution circuits	Uitschakeling van verdeelstroomkringen
 Disconnection of final circuits	Uitschakeling van eindgroepen
+Dissolve	Opheffen
 Distance	Afstand
 Distance between rungs (mm)	Afstand tussen de rungen (mm)
 Distance from devices, rails and busbars	Afstand tot apparaten, rails en stroomrails
@@ -1789,6 +1791,7 @@ NC data of this face (DXF)	NC-gegevens van dit vlak (DXF)
 Nailboard (SVG)…	Spijkerbord (SVG)…
 Name and cross reference	Naam en kruisverwijzing
 Name on the server	Naam op de server
+Name or group	Naam of groep
 Name the inspector in the report data first.	Vul eerst de inspecteur in bij de rapportgegevens.
 Name, parameters, formulas and page conditions of the project as a template	Naam, parameters, formules en paginavoorwaarden van het project als sjabloon
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Naam; gegevenstype; logisch adres; commentaar – voor PLC-programmeertools
@@ -1915,6 +1918,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Nog geen macro's. Selecteer elementen in een schema en sla ze op als macro.
 No modules: plug in PLC cards of the schematic.	Geen modules: plaats PLC-kaarten uit het schema.
 No numbers for	Geen nummers voor
+No option fits the filter.	Geen optie voldoet aan het filter.
 No other symbol fits these placements	Geen ander symbool past bij deze plaatsingen
 No panel items: place the devices in the panel layout.	Geen elementen: plaats de apparaten in de kastlay-out.
 No part matches.	Geen artikel komt overeen.
@@ -2514,6 +2518,7 @@ Removes the definitions no page or device uses	Verwijdert de definities die door
 Removes the list of this kind: its items are looked up in the project's list again	Verwijdert de lijst van deze soort: de items worden weer in de lijst van het project gezocht
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
+Removes the section; its objects stay in the option	Verwijdert de sectie; de objecten ervan blijven in de optie
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen
@@ -2804,6 +2809,7 @@ Selection ({})	Selectie ({})
 Selection: {}	Selectie: {}
 Selective up to (kA)	Selectief tot (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectiviteit en back-upbeveiliging van apparaatparen zoals getest door de fabrikant, op artikelnummer. Ze vervangen de schatting uit de tijd-stroomkarakteristieken.
+Selects the objects of the section on the open page	Selecteert de objecten van de sectie op de geopende pagina
 Semicircle	Halve cirkel
 Semicolon	Puntkomma
 Send	Verzenden
@@ -3054,8 +3060,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	De zwenkframes uit de open kast zwenken of weer terug: wat op een frame gemonteerd is, draait mee, de draden tot aan het scharnier
 Switch off the check \"{}\"	De controle \"{}\" uitschakelen
 Switch the option on	Optie inschakelen
+Switched off	Uitgeschakeld
 Switched off for this installation ({})	Uitgeschakeld voor deze installatie ({})
 Switched off on this computer ({})	Uitgeschakeld op deze computer ({})
+Switched on	Ingeschakeld
 Switched-off option	Uitgeschakelde optie
 Switched-off options	Uitgeschakelde opties
 Switches	Schakelaars
@@ -4023,6 +4031,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	{} namen waren daar al in gebruik en kregen nieuwe.
 {} new texts in the dictionary	{} nieuwe teksten in het woordenboek
 {} notes	{} opmerkingen
+{} objects	{} objecten
 {} objects copied to {}	{} objecten gekopieerd naar {}
 {} objects copied to {}, with 1 definition it lacked	{} objecten gekopieerd naar {}, met 1 definitie die er ontbrak
 {} objects copied to {}, with {} definitions it lacked	{} objecten gekopieerd naar {}, met {} definities die er ontbraken

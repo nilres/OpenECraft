@@ -1488,6 +1488,7 @@ Operator panel	Ovládací panel
 Option content {} is kept without a page: its page {} no longer exists	Obsah varianty {} je zachován bez stránky: jeho stránka {} již neexistuje
 Option content {} is kept without a page: the project holds another state of it	Obsah varianty {} je zachován bez stránky: projekt obsahuje jeho jiný stav
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Skupina voleb {}: {} jsou aktivní současně, ale aktivní může být jen jedna volba skupiny. Zapněte jednu z nich znovu, aby se ostatní vypnuly
+Option {} has no section {}	Volba {} nemá oddíl {}
 Option {} is inactive: its content is hidden	Volba {} je neaktivní: její obsah je skrytý
 Option {}: {}	Volba {}: {}
 Option {}: {} assigned objects no longer exist	Volba {}: {} přiřazených objektů již neexistuje
@@ -2475,6 +2476,7 @@ The revision is not in review	Revize není v kontrole
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolený styl revizí už není v žádné normě projektu a neplatí: zvolte jiný, nebo obnovte jeho soubor
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
 The scale must be greater than 0	Měřítko musí být větší než 0
+The section needs a name	Oddíl potřebuje název
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulace se zastavila v čase {} s v kroku {}: obvod a program PLC mají příliš mnoho k výpočtu. Čekejte kratší dobu nebo dejte PLC delší cyklus

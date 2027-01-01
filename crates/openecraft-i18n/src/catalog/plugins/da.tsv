@@ -908,6 +908,7 @@ New device tag	Ny enhedsmærkning
 New identifier	Ny betegnelse
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Ny identifikator for siderne ved dette aspekt af strukturen; tom: ingen; udeladt: den bliver
 New name (the wires of the class keep it)	Nyt navn (klassens ledninger beholder den)
+New name of the section (without it the section is dissolved)	Nyt navn på afsnittet (uden det opløses afsnittet)
 New name of the title block	Nyt navn på tegningshovedet
 New page name	Nyt sidenavn
 New pages for every value of the group column (default true)	Nye sider for hver værdi i grupperingskolonnen (standard true)
@@ -1274,6 +1275,7 @@ Removes the wiring marks of wires that no longer exist	Fjerner ledningsføringsm
 Renames a device with all its functions	Omdøber en enhed med alle dens funktioner
 Renames a layer together with the layer of its items	Omdøber et lag sammen med laget for dets elementer
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Omdøber en linjetype i linjetypetabellen; de former, lag, sideskabeloner, makroer og revisionsstile, der bruger den, beholder den
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Omdøber et afsnit i en projektoption (til et eksisterende: de to bliver til ét) eller opløser det; dets objekter bliver i optionen
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Omdøber en strukturbetegnelse i hele projektet: sider, enheder, kabler, definition og arbejdsområder
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Omdøber et tegningshoved i projektet; sider, sideskabeloner, plotrammer og sidetyper, der valgte det, følger med
 Renames the bus system	Omdøber bussystemet
@@ -1329,6 +1331,7 @@ Saves the properties placed at a symbol as a placement scheme	Gemmer de egenskab
 Saw cut	Savsnit
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: millimeter af tegningen pr. millimeter af siden (1 under en etage)
 Seconds for the whole way (default: 1)	Sekunder for hele vejen (standard: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Afsnit i optionen, der optager dem, oprettes, hvis det er nyt; tom: intet afsnit (standard: de bliver i deres)
 Segment name or id	Afsnittets navn eller id
 Segment path, e.g. Plant/Area 1	Segmentsti, f.eks. Plant/Area 1
 Segments not to use, comma separated	Afsnit, der ikke må bruges, kommasepareret

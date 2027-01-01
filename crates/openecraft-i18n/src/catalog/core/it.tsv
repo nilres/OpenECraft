@@ -1490,6 +1490,7 @@ Operator panel	Pannello operatore
 Option content {} is kept without a page: its page {} no longer exists	Il contenuto dell'opzione {} è conservato senza pagina: la sua pagina {} non esiste più
 Option content {} is kept without a page: the project holds another state of it	Il contenuto dell'opzione {} è conservato senza pagina: il progetto ne contiene un altro stato
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Gruppo di opzioni {}: {} sono attive insieme, ma può esserlo solo un'opzione di un gruppo. Riattiva una di esse per disattivare le altre
+Option {} has no section {}	L'opzione {} non ha la sezione {}
 Option {} is inactive: its content is hidden	L'opzione {} non è attiva: il suo contenuto è nascosto
 Option {}: {}	Opzione {}: {}
 Option {}: {} assigned objects no longer exist	Opzione {}: {} oggetti assegnati non esistono più
@@ -2480,6 +2481,7 @@ The revision is not in review	La revisione non è in riesame
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo stile di revisione scelto non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Il locale dell'affiancamento con le sue pompe: motori delle pompe alimentati tramite pressacavi nei tetti degli armadi, una pompa e un serbatoio a pavimento, valvole a sfera e un manometro a parete e le tubazioni DN25 del circuito dell'acqua instradate in 3D lungo un percorso tubazioni a parete.
 The scale must be greater than 0	La scala deve essere maggiore di 0
+The section needs a name	La sezione ha bisogno di un nome
 The separator of join stays its first argument	Il separatore di join resta il suo primo argomento
 The sides of the outline cross or touch each other	I lati del contorno si incrociano o si toccano
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	La simulazione si è fermata a {} s nel passo {}: il circuito e il programma del PLC hanno troppo da calcolare. Attendere meno tempo o dare al PLC un ciclo più lungo

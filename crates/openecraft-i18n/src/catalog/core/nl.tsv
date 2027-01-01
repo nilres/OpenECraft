@@ -1491,6 +1491,7 @@ Operator panel	Bedieningspaneel
 Option content {} is kept without a page: its page {} no longer exists	Optie-inhoud {} blijft zonder pagina bewaard: de pagina {} bestaat niet meer
 Option content {} is kept without a page: the project holds another state of it	Optie-inhoud {} blijft zonder pagina bewaard: het project bevat een andere toestand ervan
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Optiegroep {}: {} zijn tegelijk actief, maar slechts één optie van een groep mag dat zijn. Schakel er een opnieuw in om de andere uit te schakelen
+Option {} has no section {}	Optie {} heeft geen sectie {}
 Option {} is inactive: its content is hidden	Optie {} is inactief: de inhoud ervan is verborgen
 Option {}: {}	Optie {}: {}
 Option {}: {} assigned objects no longer exist	Optie {}: {} toegewezen objecten bestaan niet meer
@@ -2481,6 +2482,7 @@ The revision is not in review	De revisie is niet in review
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	De gekozen revisiestijl staat in geen enkele norm van het project meer en geldt niet: kies een andere of herstel het bestand
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	De ruimte van de koppeling met de pompen: pompmotoren gevoed via kabelwartels in de daken van de kasten, een pomp en een tank op de vloer, kogelkranen en een manometer aan de wand, en de DN25-leidingen van het watercircuit in 3D gelegd langs een leidingtracé aan de wand.
 The scale must be greater than 0	De schaal moet groter zijn dan 0
+The section needs a name	De sectie heeft een naam nodig
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The sides of the outline cross or touch each other	De zijden van de contour kruisen of raken elkaar
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus

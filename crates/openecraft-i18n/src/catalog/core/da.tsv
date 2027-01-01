@@ -1489,6 +1489,7 @@ Operator panel	Betjeningspanel
 Option content {} is kept without a page: its page {} no longer exists	Optionsindhold {} bevares uden side: dets side {} findes ikke længere
 Option content {} is kept without a page: the project holds another state of it	Optionsindhold {} bevares uden side: projektet har en anden tilstand af det
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Optionsgruppe {}: {} er aktive samtidig, men kun én option i en gruppe kan være det. Slå en af dem til igen for at slå de andre fra
+Option {} has no section {}	Optionen {} har intet afsnit {}
 Option {} is inactive: its content is hidden	Option {} er inaktiv: dens indhold er skjult
 Option {}: {}	Option {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} tildelte objekter findes ikke længere
@@ -2476,6 +2477,7 @@ The revision is not in review	Revisionen er ikke under gennemsyn
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Den valgte revisionsstil findes ikke længere i nogen standard i projektet og gælder ikke: vælg en anden, eller gendan dens fil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med sammenbygningen og dens pumper: pumpemotorer forsynet gennem kabelforskruninger i skabenes tage, en pumpe og en tank på gulvet, kugleventiler og et manometer på væggen og vandkredsløbets DN25-rør ført i 3D langs et rørtracé på væggen.
 The scale must be greater than 0	Målestokken skal være større end 0
+The section needs a name	Afsnittet skal have et navn
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus

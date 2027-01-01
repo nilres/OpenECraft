@@ -907,6 +907,7 @@ New device tag	Нове позначення пристрою
 New identifier	Нове позначення
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Новий ідентифікатор сторінок у цьому аспекті структури; порожньо: немає; не вказано: лишається
 New name (the wires of the class keep it)	Нова назва (проводи класу зберігають його)
+New name of the section (without it the section is dissolved)	Нова назва розділу (без неї розділ розформовується)
 New name of the title block	Нова назва основного напису
 New page name	Нова назва сторінки
 New pages for every value of the group column (default true)	Нові сторінки для кожного значення стовпця групування (за замовчуванням true)
@@ -1273,6 +1274,7 @@ Removes the wiring marks of wires that no longer exist	Вилучає позна
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
 Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Перейменовує тип лінії з таблиці типів ліній; фігури, шари, шаблони сторінок, макроси та стилі ревізій, які його використовують, зберігають його
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Перейменовує розділ опції проєкту (на наявний: обидва стануть одним) або розформовує його; його об’єкти залишаються в опції
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Перейменовує структурне позначення в усьому проєкті: сторінки, пристрої, кабелі, визначення та робочі області
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Перейменовує основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, слідують за ним
 Renames the bus system	Перейменовує шинну систему
@@ -1328,6 +1330,7 @@ Saves the properties placed at a symbol as a placement scheme	Зберігає �
 Saw cut	Пропил
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Масштаб 1 : n: міліметри креслення на міліметр сторінки (1 під поверхом)
 Seconds for the whole way (default: 1)	Секунд на весь шлях (за замовчуванням: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Розділ опції, який їх прийме, створюється, якщо він новий; порожньо: без розділу (типово: залишаються у своєму)
 Segment name or id	Назва або ідентифікатор ділянки
 Segment path, e.g. Plant/Area 1	Шлях сегмента, напр. Plant/Area 1
 Segments not to use, comma separated	Ділянки, яких слід уникати, через кому

@@ -1400,6 +1400,7 @@ Operator panel	操作面板
 Option content {} is kept without a page: its page {} no longer exists	选项内容 {} 在没有页的情况下保留：其页 {} 已不存在
 Option content {} is kept without a page: the project holds another state of it	选项内容 {} 在没有页的情况下保留：项目中有它的另一个状态
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	选项组 {}：{} 同时处于激活状态，但一个组中只能激活一个选项。请重新激活其中一个以停用其他选项
+Option {} has no section {}	选项 {} 没有分节 {}
 Option {} is inactive: its content is hidden	选项 {} 未激活：其内容已隐藏
 Option {}: {}	选项 {}：{}
 Option {}: {} assigned objects no longer exist	选项 {}：{} 个已分配的对象已不存在
@@ -2347,6 +2348,7 @@ The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
+The section needs a name	分节需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期

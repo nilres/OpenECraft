@@ -894,6 +894,7 @@ New device tag	新しいデバイスタグ
 New identifier	新しい識別子
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	構造のこの側面でのページの新しい識別子。空: なし、省略: 変更なし
 New name (the wires of the class keep it)	新しい名前 (クラスの電線はクラスを保持します)
+New name of the section (without it the section is dissolved)	セクションの新しい名前 (指定しない場合、セクションは解除されます)
 New name of the title block	表題欄の新しい名前
 New page name	新しいページ名
 New pages for every value of the group column (default true)	グループ列の値ごとに新しいページ (既定値 true)
@@ -1255,6 +1256,7 @@ Removes the wiring marks of wires that no longer exist	存在しなくなった�
 Renames a device with all its functions	デバイスの名前をすべての機能と共に変更します
 Renames a layer together with the layer of its items	レイヤーの名前を変更し、そのアイテムのレイヤーも変更します
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	線種テーブルの線種の名前を変更します。その線種を使用する図形、レイヤー、ページテンプレート、マクロ、リビジョンスタイルはそのまま使用します
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	プロジェクトオプションのセクションの名前を変更するか (既存の名前の場合は 1 つになります)、解除します。そのオブジェクトはオプションに残ります
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	プロジェクト全体で構造識別子の名前を変更します: ページ、デバイス、ケーブル、定義、作業領域
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	プロジェクトの表題欄の名前を変更します。それを選んだページ、ページテンプレート、図枠、ページタイプも変わります
 Renames the bus system	バスシステムの名前を変更します
@@ -1309,6 +1311,7 @@ Saves the properties placed at a symbol as a placement scheme	シンボルに配
 Saw cut	鋸の切り代
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	尺度 1 : n：ページの 1 ミリメートルあたりの図面のミリメートル数（レベルの下では 1）
 Seconds for the whole way (default: 1)	全行程にかかる秒数 (既定: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	割り当て先となるオプションのセクション。新しい場合は作成されます。空欄: セクションなし (既定: 元のセクションに残ります)
 Segment name or id	区間名または ID
 Segment path, e.g. Plant/Area 1	セグメントパス (例: Plant/Area 1)
 Segments not to use, comma separated	使用しない区間 (カンマ区切り)

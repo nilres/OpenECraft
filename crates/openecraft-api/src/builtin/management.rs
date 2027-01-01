@@ -207,8 +207,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Option name")),
             optional("ids", Kind::Ids, tr_const!("Ids of page items")),
             optional("pages", Kind::Str, tr_const!("Page names, separated by ','")),
+            optional("section", Kind::Str, tr_const!("Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)")),
         ],
         run: assign_model_option,
+    },
+    CtxSpec {
+        name: "set_model_option_section",
+        help: tr_const!("Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Option name")),
+            param("section", Kind::Str, tr_const!("Section of the option")),
+            optional("new_name", Kind::Str, tr_const!("New name of the section (without it the section is dissolved)")),
+        ],
+        run: set_model_option_section,
     },
     CtxSpec {
         name: "unassign_model_option",
@@ -678,7 +689,7 @@ fn options_json(prj: &Project) -> Value {
         .model_options
         .options
         .iter()
-        .map(|o| json!({ "name": o.name, "group": o.group, "description": o.description, "condition": o.condition, "active": o.active, "members": o.members.len(), "pages": options::page_count(prj, o) }))
+        .map(|o| json!({ "name": o.name, "group": o.group, "description": o.description, "condition": o.condition, "active": o.active, "members": o.members.len(), "pages": options::page_count(prj, o), "sections": o.sections.iter().map(|(name, ids)| (name, ids.len())).collect::<std::collections::BTreeMap<_, _>>() }))
         .collect::<Vec<_>>())
 }
 
@@ -686,7 +697,7 @@ fn list_model_options(prj: &Project, _: &Args) -> Result<Value, String> {
     let mut out = options_json(prj);
     let content = prj.option_content();
     for (v, o) in out.as_array_mut().into_iter().flatten().zip(&prj.model_options.options) {
-        let members = o.members.iter().filter_map(|id| content.get(id).map(|(kind, page)| json!({ "id": id, "kind": kind, "page": page.map(|pg| &pg.name) })));
+        let members = o.members.iter().filter_map(|id| content.get(id).map(|(kind, page)| json!({ "id": id, "kind": kind, "page": page.map(|pg| &pg.name), "section": o.section_of(*id) })));
         v["content"] = members.collect();
     }
     Ok(out)
@@ -760,13 +771,23 @@ fn assign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ids = targets(prj, a)?;
         let skipped = options::regions_among(prj, &ids).len();
-        let n = options::assign(prj, a.req("name"), &ids)?;
+        let n = match a.str("section") {
+            Some(section) => options::assign_to_section(prj, a.req("name"), section, &ids)?,
+            None => options::assign(prj, a.req("name"), &ids)?,
+        };
         let mut v = json!({ "assigned": n, "options": options_json(prj) });
         if let Some(note) = options::regions_left_out(skipped) {
             v["skipped_regions"] = json!(skipped);
             v["note"] = json!(note);
         }
         Ok(v)
+    })
+}
+
+fn set_model_option_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        options::set_section(prj, a.req("name"), a.req("section"), a.str("new_name"))?;
+        Ok(options_json(prj))
     })
 }
 

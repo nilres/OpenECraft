@@ -909,6 +909,7 @@ New device tag	Nowe oznaczenie urządzenia
 New identifier	Nowy identyfikator
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nowy identyfikator stron w tym aspekcie struktury; puste: brak; pominięte: pozostaje
 New name (the wires of the class keep it)	Nowa nazwa (przewody klasy ją zachowują)
+New name of the section (without it the section is dissolved)	Nowa nazwa sekcji (bez niej sekcja zostaje rozwiązana)
 New name of the title block	Nowa nazwa tabliczki rysunkowej
 New page name	Nowa nazwa strony
 New pages for every value of the group column (default true)	Nowe strony dla każdej wartości kolumny grupowania (domyślnie true)
@@ -1275,6 +1276,7 @@ Removes the wiring marks of wires that no longer exist	Usuwa znaczniki okablowan
 Renames a device with all its functions	Zmienia nazwę urządzenia wraz ze wszystkimi jego funkcjami
 Renames a layer together with the layer of its items	Zmienia nazwę warstwy razem z warstwą jej elementów
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Zmienia nazwę typu linii z tabeli typów linii; kształty, warstwy, szablony stron, makra i style rewizji, które go używają, zachowują go
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Zmienia nazwę sekcji opcji projektu (na istniejącą: obie się łączą) lub ją rozwiązuje; jej obiekty pozostają w opcji
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Zmienia nazwę identyfikatora struktury w całym projekcie: strony, urządzenia, kable, definicja i obszary robocze
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Zmienia nazwę tabliczki rysunkowej projektu; strony, szablony stron, ramki rysunku i typy stron, które ją wybrały, podążają za nią
 Renames the bus system	Zmienia nazwę systemu magistrali
@@ -1330,6 +1332,7 @@ Saves the properties placed at a symbol as a placement scheme	Zapisuje właściw
 Saw cut	Rzaz piły
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: milimetry rysunku na milimetr strony (1 pod poziomem)
 Seconds for the whole way (default: 1)	Sekundy na całą drogę (domyślnie: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Sekcja opcji, do której trafią, tworzona, jeśli jest nowa; puste: bez sekcji (domyślnie: pozostają w swojej)
 Segment name or id	Nazwa lub identyfikator odcinka
 Segment path, e.g. Plant/Area 1	Ścieżka segmentu, np. Plant/Area 1
 Segments not to use, comma separated	Odcinki, których nie należy używać, rozdzielone przecinkami

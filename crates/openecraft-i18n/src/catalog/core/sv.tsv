@@ -1489,6 +1489,7 @@ Operator panel	Manöverpanel
 Option content {} is kept without a page: its page {} no longer exists	Alternativinnehåll {} behålls utan sida: dess sida {} finns inte längre
 Option content {} is kept without a page: the project holds another state of it	Alternativinnehåll {} behålls utan sida: projektet har ett annat tillstånd av det
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Alternativgrupp {}: {} är aktiva samtidigt, men bara ett alternativ i en grupp kan vara det. Slå på ett av dem igen för att stänga av de andra
+Option {} has no section {}	Alternativet {} har inget avsnitt {}
 Option {} is inactive: its content is hidden	Alternativ {} är inaktivt: dess innehåll är dolt
 Option {}: {}	Alternativ {}: {}
 Option {}: {} assigned objects no longer exist	Alternativ {}: {} tilldelade objekt finns inte längre
@@ -2476,6 +2477,7 @@ The revision is not in review	Revisionen är inte under granskning
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Den valda revisionsstilen finns inte längre i någon standard i projektet och gäller inte: välj en annan eller återställ dess fil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med skåpraden och dess pumpar: pumpmotorer matade genom kabelförskruvningar i skåpens tak, en pump och en tank på golvet, kulventiler och en manometer på väggen och vattenkretsens DN25-rör dragna i 3D längs en rörgata på väggen.
 The scale must be greater than 0	Skalan måste vara större än 0
+The section needs a name	Avsnittet behöver ett namn
 The separator of join stays its first argument	Avgränsaren för join förblir dess första argument
 The sides of the outline cross or touch each other	Konturens sidor korsar eller rör varandra
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel

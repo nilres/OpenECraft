@@ -908,6 +908,7 @@ New device tag	Nové označení přístroje
 New identifier	Nový identifikátor
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nový identifikátor stránek v tomto aspektu struktury; prázdné: žádný; vynecháno: zůstane
 New name (the wires of the class keep it)	Nový název (vodiče třídy si ji ponechají)
+New name of the section (without it the section is dissolved)	Nový název oddílu (bez něj se oddíl rozpustí)
 New name of the title block	Nový název rohového razítka
 New page name	Nový název stránky
 New pages for every value of the group column (default true)	Nové stránky pro každou hodnotu sloupce seskupení (výchozí true)
@@ -1274,6 +1275,7 @@ Removes the wiring marks of wires that no longer exist	Odebere značky zapojení
 Renames a device with all its functions	Přejmenuje přístroj se všemi jeho funkcemi
 Renames a layer together with the layer of its items	Přejmenuje vrstvu i vrstvu jejích objektů
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Přejmenuje typ čáry v tabulce typů čar; tvary, vrstvy, šablony stránek, makra a styly revizí, které jej používají, si jej ponechají
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Přejmenuje oddíl projektové volby (na existující: oba se spojí) nebo jej rozpustí; jeho objekty zůstanou ve volbě
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Přejmenuje identifikátor struktury v celém projektu: stránky, přístroje, kabely, definici a pracovní oblasti
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Přejmenuje rohové razítko projektu; stránky, šablony stránek, rámečky výkresů a typy stránek, které ho zvolily, ho následují
 Renames the bus system	Přejmenuje sběrnicový systém
@@ -1329,6 +1331,7 @@ Saves the properties placed at a symbol as a placement scheme	Uloží vlastnosti
 Saw cut	Řez pilou
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Měřítko 1 : n: milimetry výkresu na milimetr stránky (1 pod hladinou)
 Seconds for the whole way (default: 1)	Sekundy na celou dráhu (výchozí: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Oddíl volby, který je převezme, vytvoří se, pokud je nový; prázdné: žádný oddíl (výchozí: zůstanou ve svém)
 Segment name or id	Název nebo ID úseku
 Segment path, e.g. Plant/Area 1	Cesta segmentu, např. Plant/Area 1
 Segments not to use, comma separated	Úseky, které se nemají použít, oddělené čárkou

@@ -310,6 +310,7 @@ Assign to cable	Přiřadit ke kabelu
 Assign to existing device	Přiřadit k existujícímu přístroji
 Assign to harness	Přiřadit ke svazku
 Assign wires: select them in the schematic › Assign to cable.	Přiřazení vodičů: vyberte je ve schématu › Přiřadit ke kabelu.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Přiřazené objekty a stránky přijdou do tohoto oddílu volby; prázdné: ty, které v oddílu jsou, v něm zůstanou
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchronní motory na síti zvyšují nejvyšší zkratový proud (IEC 60909-0)
 At a moment	V určitém okamžiku
 At least, mm (0: any)	Nejméně, mm (0: libovolně)
@@ -887,6 +888,7 @@ Discard draft	Zahodit koncept
 Discard the corrected tags	Zahodit opravená označení
 Disconnection of distribution circuits	Odpojení distribučních obvodů
 Disconnection of final circuits	Odpojení koncových obvodů
+Dissolve	Rozpustit
 Distance	Vzdálenost
 Distance between rungs (mm)	Vzdálenost příček (mm)
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
@@ -1789,6 +1791,7 @@ NC data of this face (DXF)	Data NC této plochy (DXF)
 Nailboard (SVG)…	Formovací deska (SVG)…
 Name and cross reference	Název a křížový odkaz
 Name on the server	Název na serveru
+Name or group	Název nebo skupina
 Name the inspector in the report data first.	Nejprve uveďte revizního technika v údajích zprávy.
 Name, parameters, formulas and page conditions of the project as a template	Název, parametry, vzorce a podmínky stránek projektu jako šablony
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Název; datový typ; logická adresa; komentář – pro programovací nástroje PLC
@@ -1915,6 +1918,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Zatím žádná makra. Vyberte prvky ve schématu a uložte je jako makro.
 No modules: plug in PLC cards of the schematic.	Žádné moduly: zasuňte karty PLC ze schématu.
 No numbers for	Bez čísel pro
+No option fits the filter.	Filtru neodpovídá žádná volba.
 No other symbol fits these placements	Těmto umístěním nevyhovuje žádný jiný symbol
 No panel items: place the devices in the panel layout.	Žádné prvky rozváděče: umístěte přístroje v rozvržení rozváděče.
 No part matches.	Žádný díl neodpovídá.
@@ -2514,6 +2518,7 @@ Removes the definitions no page or device uses	Odebere definice, které nepouž�
 Removes the list of this kind: its items are looked up in the project's list again	Odebere seznam tohoto druhu: jeho položky se znovu hledají v seznamu projektu
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
+Removes the section; its objects stay in the option	Odebere oddíl; jeho objekty zůstanou ve volbě
 Rename	Přejmenovat
 Rename device	Přejmenovat přístroj
 Rename devices	Přejmenovat přístroje
@@ -2804,6 +2809,7 @@ Selection ({})	Výběr ({})
 Selection: {}	Výběr: {}
 Selective up to (kA)	Selektivní do (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivita a záložní ochrana dvojic přístrojů podle zkoušek výrobce, podle čísla artiklu. Nahrazují odhad z ampérsekundových charakteristik.
+Selects the objects of the section on the open page	Vybere objekty oddílu na otevřené stránce
 Semicircle	Půlkruh
 Semicolon	Středník
 Send	Odeslat
@@ -3054,8 +3060,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Vyklopit výklopné rámy z otevřeného rozváděče nebo zpět: co je na rámu namontováno, otáčí se s ním, jeho vodiče až k závěsu
 Switch off the check \"{}\"	Vypnout kontrolu \"{}\"
 Switch the option on	Zapnout volbu
+Switched off	Vypnuté
 Switched off for this installation ({})	Vypnuto pro tuto instalaci ({})
 Switched off on this computer ({})	Vypnuto na tomto počítači ({})
+Switched on	Zapnuté
 Switched-off option	Vypnutá volba
 Switched-off options	Vypnuté volby
 Switches	Spínače
@@ -4023,6 +4031,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	Názvy ({}) tam již byly použity a dostaly nové.
 {} new texts in the dictionary	Nové texty ve slovníku: {}
 {} notes	Poznámky: {}
+{} objects	Objekty: {}
 {} objects copied to {}	Objekty ({}) zkopírovány do {}
 {} objects copied to {}, with 1 definition it lacked	Objekty ({}) zkopírovány do {} s 1 definicí, která tam chyběla
 {} objects copied to {}, with {} definitions it lacked	Objekty ({}) zkopírovány do {} s definicemi, které tam chyběly ({})

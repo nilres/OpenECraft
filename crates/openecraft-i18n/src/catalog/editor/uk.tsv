@@ -310,6 +310,7 @@ Assign to cable	Призначити кабелю
 Assign to existing device	Призначити наявному пристрою
 Assign to harness	Призначити джгуту
 Assign wires: select them in the schematic › Assign to cable.	Призначення проводів: виберіть їх на схемі › Призначити кабелю.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Призначені об’єкти та сторінки потрапляють до цього розділу опції; порожньо: ті, що вже в розділі, залишаються в ньому
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Асинхронні двигуни в мережі збільшують максимальний струм короткого замикання (IEC 60909-0)
 At a moment	У момент часу
 At least, mm (0: any)	Не менше, мм (0: будь-яке)
@@ -886,6 +887,7 @@ Discard draft	Відхилити чернетку
 Discard the corrected tags	Скасувати виправлені позначення
 Disconnection of distribution circuits	Вимкнення розподільних кіл
 Disconnection of final circuits	Вимкнення кінцевих кіл
+Dissolve	Розформувати
 Distance	Відстань
 Distance between rungs (mm)	Відстань між щаблями (мм)
 Distance from devices, rails and busbars	Відстань від пристроїв, рейок і збірних шин
@@ -1788,6 +1790,7 @@ NC data of this face (DXF)	Дані ЧПК цієї грані (DXF)
 Nailboard (SVG)…	Шаблон джгута (SVG)…
 Name and cross reference	Ім'я та перехресне посилання
 Name on the server	Назва на сервері
+Name or group	Назва або група
 Name the inspector in the report data first.	Спочатку вкажіть перевіряльника в даних протоколу.
 Name, parameters, formulas and page conditions of the project as a template	Назва, параметри, формули та умови сторінок проєкту як шаблону
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Ім’я; тип даних; логічна адреса; коментар – для засобів програмування ПЛК
@@ -1914,6 +1917,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Макросів ще немає. Виберіть елементи на схемі та збережіть їх як макрос.
 No modules: plug in PLC cards of the schematic.	Немає модулів: встановіть плати ПЛК зі схеми.
 No numbers for	Без номерів для
+No option fits the filter.	Жодна опція не відповідає фільтру.
 No other symbol fits these placements	Жоден інший символ не підходить для цих розміщень
 No panel items: place the devices in the panel layout.	Немає елементів компонування: розмістіть пристрої в компонуванні шафи.
 No part matches.	Немає відповідних виробів.
@@ -2513,6 +2517,7 @@ Removes the definitions no page or device uses	Вилучає визначенн
 Removes the list of this kind: its items are looked up in the project's list again	Видаляє список цього виду: його елементи знову шукаються у списку проєкту
 Removes the mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
+Removes the section; its objects stay in the option	Вилучає розділ; його об’єкти залишаються в опції
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
 Rename devices	Перейменувати пристрої
@@ -2803,6 +2808,7 @@ Selection ({})	Виділення ({})
 Selection: {}	Вибір: {}
 Selective up to (kA)	Селективний до (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Селективність і резервний захист пар пристроїв, перевірені виробником, за номером виробу. Вони замінюють оцінку за час-струмовими характеристиками.
+Selects the objects of the section on the open page	Вибирає об’єкти розділу на відкритій сторінці
 Semicircle	Півколо
 Semicolon	Крапка з комою
 Send	Надіслати
@@ -3053,8 +3059,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернути поворотні рами з відкритої шафи або назад: усе, що змонтовано на рамі, повертається з нею, її проводи — до петлі
 Switch off the check \"{}\"	Вимкнути перевірку «{}»
 Switch the option on	Увімкнути опцію
+Switched off	Вимкнені
 Switched off for this installation ({})	Вимкнено для цієї інсталяції ({})
 Switched off on this computer ({})	Вимкнено на цьому комп'ютері ({})
+Switched on	Увімкнені
 Switched-off option	Вимкнена опція
 Switched-off options	Вимкнені опції
 Switches	Вимикачі
@@ -4022,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	Назви ({}) там уже були зайняті й отримали нові.
 {} new texts in the dictionary	Нових текстів у словнику: {}
 {} notes	Приміток: {}
+{} objects	Об’єктів: {}
 {} objects copied to {}	Об’єкти ({}) скопійовано до {}
 {} objects copied to {}, with 1 definition it lacked	Об’єкти ({}) скопійовано до {} разом з 1 визначенням, якого там не було
 {} objects copied to {}, with {} definitions it lacked	Об’єкти ({}) скопійовано до {} разом з визначеннями, яких там не було ({})

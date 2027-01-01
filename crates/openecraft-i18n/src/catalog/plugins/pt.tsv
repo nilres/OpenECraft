@@ -908,6 +908,7 @@ New device tag	Novo identificador de dispositivo
 New identifier	Novo identificador
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Novo identificador das páginas neste aspeto da estrutura; vazio: nenhum; omitido: mantém-se
 New name (the wires of the class keep it)	Novo nome (os fios da classe a mantêm)
+New name of the section (without it the section is dissolved)	Novo nome da seção (sem ele, a seção é dissolvida)
 New name of the title block	Novo nome do selo
 New page name	Novo nome de página
 New pages for every value of the group column (default true)	Novas páginas para cada valor da coluna de agrupamento (padrão true)
@@ -1274,6 +1275,7 @@ Removes the wiring marks of wires that no longer exist	Remove as marcas de fiaç
 Renames a device with all its functions	Renomeia um dispositivo com todas as suas funções
 Renames a layer together with the layer of its items	Renomeia uma camada junto com a camada de seus itens
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Renomeia um tipo de linha da tabela de tipos de linha; as formas, camadas, modelos de página, macros e estilos de revisão que o usam o mantêm
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Renomeia uma seção de uma opção de projeto (para uma existente: as duas se tornam uma) ou a dissolve; seus objetos permanecem na opção
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Renomeia um identificador de estrutura em todo o projeto: páginas, dispositivos, cabos, definição e áreas de trabalho
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Renomeia um selo do projeto; as páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram o acompanham
 Renames the bus system	Renomeia o sistema de barramento
@@ -1329,6 +1331,7 @@ Saves the properties placed at a symbol as a placement scheme	Salva as proprieda
 Saw cut	Corte de serra
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Escala 1 : n: milímetros do desenho por milímetro da página (1 sob um nível)
 Seconds for the whole way (default: 1)	Segundos para o curso inteiro (padrão: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Seção da opção que os recebe, criada se for nova; vazio: nenhuma seção (padrão: permanecem na sua)
 Segment name or id	Nome ou ID do trecho
 Segment path, e.g. Plant/Area 1	Caminho do segmento, por exemplo, Plant/Area 1
 Segments not to use, comma separated	Trechos a não usar, separados por vírgula

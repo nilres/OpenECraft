@@ -1695,6 +1695,7 @@ New length in mm; its end moves	Uusi pituus millimetreinä; sen päätepiste sii
 New length of the wall in mm; its end moves	Seinän uusi pituus millimetreinä; sen päätepiste siirtyy
 New name (the wires of the class keep it)	Uusi nimi (luokan johdot säilyttävät sen)
 New name of the enclosure (location, e.g. +CAB2)	Kotelon uusi nimi (sijainti, esim. +CAB2)
+New name of the section (without it the section is dissolved)	Osion uusi nimi (ilman sitä osio puretaan)
 New name of the symbol	Symbolin uusi nimi
 New name of the title block	Nimiön uusi nimi
 New number within the parent	Uusi numero yläosion sisällä
@@ -2400,6 +2401,7 @@ Renames a layer together with the layer of its items	Nimeää tason uudelleen yh
 Renames a level, changes its elevation or height (the rooms on it move with it) or removes it (its rooms stay where they stand)	Nimeää kerroksen uudelleen, muuttaa sen korkeusasemaa tai korkeutta (sen huoneet siirtyvät mukana) tai poistaa sen (huoneet jäävät paikoilleen)
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Nimeää viivatyyppitaulukon viivatyypin uudelleen; sitä käyttävät muodot, tasot, sivumallit, makrot ja revisiotyylit säilyttävät sen
 Renames a placement scheme of the project; symbols, symbol variants and function definitions keep using it	Nimeää projektin sijoituskaavion uudelleen; symbolit, symbolivariantit ja toimintomääritykset jatkavat sen käyttöä
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Nimeää projektivaihtoehdon osion uudelleen (olemassa olevaksi: ne yhdistyvät) tai purkaa sen; sen objektit jäävät vaihtoehtoon
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Nimeää projektin nimiön uudelleen; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit seuraavat
 Renames an enclosure or room; its copper bars, manufacturing jobs, installation plan pages and place in the plant layout follow	Nimeää kotelon tai huoneen uudelleen; sen kuparikiskot, valmistustyöt, asennussuunnitelmasivut ja paikka laitosasettelussa seuraavat mukana
@@ -2490,6 +2492,7 @@ Second port as station:port or device:port	Toinen portti muodossa asema:portti t
 Seconds for the whole way (default: 1)	Koko matkan kesto sekunteina (oletus: 1)
 Section number as shown by list_sections, e.g. 2.3	Osion numero komennon list_sections mukaisesti, esim. 2.3
 Section of the generated pages (list_sections); empty: the section of the block's first page	Luotujen sivujen osio (list_sections); tyhjä: lohkon ensimmäisen sivun osio
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Vaihtoehdon osio, johon ne tulevat, luodaan, jos se on uusi; tyhjä: ei osiota (oletus: ne jäävät omaansa)
 Section of the page (list_sections; default: that of the page before)	Sivun osio (list_sections; oletus: edellisen sivun osio)
 Section to add a subsection to (default: top level)	Osio, johon alaosio lisätään (oletus: ylätaso)
 Segment definition {} makes another kind of planning object	Segmenttimääritys {} luo toisenlaisen suunnitteluobjektin

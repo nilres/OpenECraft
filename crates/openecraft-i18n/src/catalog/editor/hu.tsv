@@ -311,6 +311,7 @@ Assign to cable	Hozzárendelés kábelhez
 Assign to existing device	Hozzárendelés meglévő készülékhez
 Assign to harness	Hozzárendelés kábelköteghez
 Assign wires: select them in the schematic › Assign to cable.	Vezetékek hozzárendelése: jelölje ki őket a kapcsolási rajzon › Hozzárendelés kábelhez.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	A hozzárendelt objektumok és oldalak az opciónak ebbe a szakaszába kerülnek; üres: a már szakaszban lévők ott maradnak
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	A hálózatra kapcsolt aszinkronmotorok növelik a legnagyobb zárlati áramot (IEC 60909-0)
 At a moment	Egy időpontban
 At least, mm (0: any)	Legalább, mm (0: bármennyi)
@@ -888,6 +889,7 @@ Discard draft	Piszkozat elvetése
 Discard the corrected tags	A javított azonosítók elvetése
 Disconnection of distribution circuits	Elosztó áramkörök lekapcsolása
 Disconnection of final circuits	Végáramkörök lekapcsolása
+Dissolve	Feloszlatás
 Distance	Távolság
 Distance between rungs (mm)	Létrafokok távolsága (mm)
 Distance from devices, rails and busbars	Távolság a készülékektől, sínektől és gyűjtősínektől
@@ -1791,6 +1793,7 @@ NC data of this face (DXF)	A felület NC-adatai (DXF)
 Nailboard (SVG)…	Szögestábla (SVG)…
 Name and cross reference	Név és kereszthivatkozás
 Name on the server	Név a szerveren
+Name or group	Név vagy csoport
 Name the inspector in the report data first.	Először adja meg az ellenőrt a jegyzőkönyv adataiban.
 Name, parameters, formulas and page conditions of the project as a template	A projekt neve, paraméterei, képletei és oldalfeltételei sablonként
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Név; Adattípus; Logikai cím; Megjegyzés – PLC-programozó eszközökhöz
@@ -1918,6 +1921,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
 No modules: plug in PLC cards of the schematic.	Nincsenek modulok: helyezze be a kapcsolási rajz PLC-kártyáit.
 No numbers for	Nincs szám ezekhez:
+No option fits the filter.	Egy opció sem felel meg a szűrőnek.
 No other symbol fits these placements	Ezekhez az elhelyezésekhez nem illik más szimbólum
 No panel items: place the devices in the panel layout.	Nincsenek elrendezési elemek: helyezze el a készülékeket a szekrényelrendezésben.
 No part matches.	Nincs egyező alkatrész.
@@ -2518,6 +2522,7 @@ Removes the definitions no page or device uses	Eltávolítja azokat a definíci�
 Removes the list of this kind: its items are looked up in the project's list again	Eltávolítja ennek a fajtának a listáját: elemeit újra a projekt listájában keresik
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
+Removes the section; its objects stay in the option	Eltávolítja a szakaszt; az objektumai az opcióban maradnak
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése
@@ -2808,6 +2813,7 @@ Selection ({})	Kijelölés ({})
 Selection: {}	Kijelölés: {}
 Selective up to (kA)	Szelektív eddig (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Készülékpárok szelektivitása és tartalékvédelme a gyártó vizsgálatai szerint, cikkszám alapján. Ezek felváltják az idő-áram jelleggörbékből készült becslést.
+Selects the objects of the section on the open page	Kijelöli a szakasz objektumait a megnyitott oldalon
 Semicircle	Félkör
 Semicolon	Pontosvessző
 Send	Küldés
@@ -3058,8 +3064,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	A lengőkeretek kifordítása a nyitott szekrényből vagy vissza: ami a keretre van szerelve, vele fordul, vezetékei a zsanérig
 Switch off the check \"{}\"	A(z) \"{}\" ellenőrzés kikapcsolása
 Switch the option on	Opció bekapcsolása
+Switched off	Kikapcsolva
 Switched off for this installation ({})	Ennél a telepítésnél kikapcsolva ({})
 Switched off on this computer ({})	Ezen a számítógépen kikapcsolva ({})
+Switched on	Bekapcsolva
 Switched-off option	Kikapcsolt opció
 Switched-off options	Kikapcsolt opciók
 Switches	Kapcsolók
@@ -4027,6 +4035,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	{} név ott már foglalt volt, ezek újat kaptak.
 {} new texts in the dictionary	{} új szöveg a szótárban
 {} notes	Megjegyzések: {}
+{} objects	{} objektum
 {} objects copied to {}	{} objektum átmásolva ide: {}
 {} objects copied to {}, with 1 definition it lacked	{} objektum átmásolva ide: {}, 1 ott hiányzó definícióval együtt
 {} objects copied to {}, with {} definitions it lacked	{} objektum átmásolva ide: {}, {} ott hiányzó definícióval együtt

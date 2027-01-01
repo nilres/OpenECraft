@@ -907,6 +907,7 @@ New device tag	Új készülékazonosító
 New identifier	Új azonosító
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Az oldalak új azonosítója a struktúra ezen aspektusában; üres: nincs; elhagyva: marad
 New name (the wires of the class keep it)	Új név (az osztály vezetékei megtartják)
+New name of the section (without it the section is dissolved)	A szakasz új neve (enélkül a szakasz feloszlik)
 New name of the title block	A szövegmező új neve
 New page name	Új oldalnév
 New pages for every value of the group column (default true)	Új oldalak a csoportosító oszlop minden értékéhez (alapértelmezés: true)
@@ -1273,6 +1274,7 @@ Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem 
 Renames a device with all its functions	Átnevez egy készüléket az összes funkciójával együtt
 Renames a layer together with the layer of its items	Átnevez egy réteget az elemei rétegével együtt
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Átnevezi a vonaltípus-táblázat egyik vonaltípusát; az azt használó alakzatok, rétegek, oldalsablonok, makrók és revízióstílusok megtartják
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Átnevezi egy projektopció szakaszát (meglévőre: a kettő eggyé válik) vagy feloszlatja; az objektumai az opcióban maradnak
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok követik
 Renames the bus system	Átnevezi a buszrendszert
@@ -1328,6 +1330,7 @@ Saves the properties placed at a symbol as a placement scheme	Elmenti egy szimb�
 Saw cut	Fűrészvágás
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Lépték 1 : n: a rajz milliméterei az oldal egy milliméterére (1 egy szint alatt)
 Seconds for the whole way (default: 1)	A teljes út ideje másodpercben (alapértelmezés: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Az opció szakasza, amelybe kerülnek, ha új, létrejön; üres: nincs szakasz (alapértelmezés: a sajátjukban maradnak)
 Segment name or id	Szakasz neve vagy azonosítója
 Segment path, e.g. Plant/Area 1	Szegmens elérési útja, pl. Plant/Area 1
 Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasztva

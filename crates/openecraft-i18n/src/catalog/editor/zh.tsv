@@ -300,6 +300,7 @@ Assign to cable	分配给电缆
 Assign to existing device	分配给现有设备
 Assign to harness	分配给线束
 Assign wires: select them in the schematic › Assign to cable.	分配导线：在原理图中选择导线 › 分配给电缆。
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	分配的对象和页将放入选项的此分节；留空：已在分节中的保持不变
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	电网上的异步电机会增大最大短路电流 (IEC 60909-0)
 At a moment	某一时刻
 At least, mm (0: any)	最小值，mm（0：任意）
@@ -860,6 +861,7 @@ Discard draft	放弃草稿
 Discard the corrected tags	放弃更正的标识符
 Disconnection of distribution circuits	配电电路的切断
 Disconnection of final circuits	终端电路的切断
+Dissolve	解散
 Distance	距离
 Distance between rungs (mm)	梯级间距 (mm)
 Distance from devices, rails and busbars	与设备、导轨和母线的距离
@@ -1740,6 +1742,7 @@ NC data of this face (DXF)	此面的 NC 数据 (DXF)
 Nailboard (SVG)…	钉板图 (SVG)…
 Name and cross reference	名称和交叉引用
 Name on the server	服务器上的名称
+Name or group	名称或组
 Name the inspector in the report data first.	请先在报告数据中填写检验员。
 Name, parameters, formulas and page conditions of the project as a template	项目作为模板的名称、参数、公式和页条件
 Name; Data Type; Logical Address; Comment – for PLC programming tools	名称; 数据类型; 逻辑地址; 注释 – 用于 PLC 编程工具
@@ -1860,6 +1863,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
 No numbers for	不编号
+No option fits the filter.	没有符合筛选条件的选项。
 No panel items: place the devices in the panel layout.	没有布局元件：请在安装板布局中放置设备。
 No part matches.	没有匹配的部件。
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	尚无标记为落地安装的部件。请在部件管理中标记：部件编辑器 › 安装数据 › 落地安装。
@@ -2431,6 +2435,7 @@ Removes the definitions no page or device uses	移除没有页或设备使用的
 Removes the list of this kind: its items are looked up in the project's list again	删除此类型的列表：其项重新在项目的列表中查找
 Removes the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
 Removes the option; its content stays in the project	删除该选项；其内容保留在项目中
+Removes the section; its objects stay in the option	移除分节；其对象保留在选项中
 Rename	重命名
 Rename device	重命名设备
 Rename devices	重命名设备
@@ -2711,6 +2716,7 @@ Selection ({})	选择（{}）
 Selection: {}	选择：{}
 Selective up to (kA)	选择性至 (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	经制造商测试的设备对选择性和后备保护，按部件编号。它们将替代根据时间-电流曲线所作的估算。
+Selects the objects of the section on the open page	选择打开的页上该分节的对象
 Semicircle	半圆
 Semicolon	分号
 Send	发送
@@ -2954,8 +2960,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	将旋转框架从打开的机柜中转出或转回：安装在框架上的内容随之转动，其导线到铰链为止
 Switch off the check \"{}\"	关闭检查 \"{}\"
 Switch the option on	激活选项
+Switched off	未激活
 Switched off for this installation ({})	已为此安装关闭（{}）
 Switched off on this computer ({})	已在此计算机上关闭（{}）
+Switched on	已激活
 Switched-off option	未激活的选项
 Switched-off options	未激活的选项
 Switches	开关
@@ -3889,6 +3897,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	{} 个名称在目标中已被占用，已改用新名称。
 {} new texts in the dictionary	词典中有 {} 个新文本
 {} notes	{} 个提示
+{} objects	{} 个对象
 {} objects copied to {}	已将 {} 个对象复制到 {}
 {} objects copied to {}, with 1 definition it lacked	已将 {} 个对象复制到 {}，并添加了 1 个缺少的定义
 {} objects copied to {}, with {} definitions it lacked	已将 {} 个对象复制到 {}，并添加了 {} 个缺少的定义

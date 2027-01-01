@@ -907,6 +907,7 @@ New device tag	Identificator de dispozitiv nou
 New identifier	Identificator nou
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Noul identificator al paginilor la acest aspect al structurii; gol: niciunul; omis: rămâne
 New name (the wires of the class keep it)	Nume nou (conductoarele clasei o păstrează)
+New name of the section (without it the section is dissolved)	Numele nou al secțiunii (fără el, secțiunea este dizolvată)
 New name of the title block	Numele nou al cartușului
 New page name	Nume de pagină nou
 New pages for every value of the group column (default true)	Pagini noi pentru fiecare valoare a coloanei de grupare (implicit true)
@@ -1273,6 +1274,7 @@ Removes the wiring marks of wires that no longer exist	Elimină marcajele de cab
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
 Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Redenumește un tip de linie din tabelul tipurilor de linie; formele, straturile, șabloanele de pagină, macrourile și stilurile de revizie care îl folosesc îl păstrează
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Redenumește o secțiune a unei opțiuni de proiect (în una existentă: cele două devin una) sau o dizolvă; obiectele ei rămân în opțiune
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Redenumește un identificator de structură în tot proiectul: pagini, dispozitive, cabluri, definiție și zone de lucru
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Redenumește un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales îl urmează
 Renames the bus system	Redenumește sistemul de magistrală
@@ -1328,6 +1330,7 @@ Saves the properties placed at a symbol as a placement scheme	Salvează propriet
 Saw cut	Tăietură de ferăstrău
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Scară 1 : n: milimetri ai desenului pe milimetru al paginii (1 sub un nivel)
 Seconds for the whole way (default: 1)	Secunde pentru întreaga cursă (implicit: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Secțiunea opțiunii care le primește, creată dacă este nouă; gol: nicio secțiune (implicit: rămân în a lor)
 Segment name or id	Nume sau ID segment
 Segment path, e.g. Plant/Area 1	Calea segmentului, de ex. Plant/Area 1
 Segments not to use, comma separated	Segmente care nu trebuie folosite, separate prin virgule

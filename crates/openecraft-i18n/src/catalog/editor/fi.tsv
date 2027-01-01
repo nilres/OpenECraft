@@ -472,6 +472,7 @@ Assign to cable	Määritä kaapeliin
 Assign to existing device	Määritä olemassa olevaan laitteeseen
 Assign to harness	Määritä johtosarjaan
 Assign wires: select them in the schematic › Assign to cable.	Määritä johdot: valitse ne piirikaaviosta › Määritä kaapeliin.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Liitetyt objektit ja sivut menevät tähän vaihtoehdon osioon; tyhjä: osiossa jo olevat jäävät siihen
 Assignment order from line start	Kohdistusjärjestys viivan alusta
 Assume Windows trackpad (default) pans unknown point-based or fractional-line scrolling; whole-line and page scrolling zoom. Strict treats every unknown source as a mouse wheel.	Oleta Windows-kosketuslevy (oletus) vierittää tuntemattomat piste- tai osarivivieritykset panoroimalla; kokonaiset rivi- ja sivuvieritykset zoomaavat. Tiukka käsittelee jokaisen tuntemattoman lähteen hiiren rullana.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Verkkoon liitetyt epätahtimoottorit lisäävät suurinta oikosulkuvirtaa (IEC 60909-0)
@@ -1356,6 +1357,7 @@ Dismiss the suggestion	Hylkää ehdotus
 Display language {}	Näyttökieli {}
 Display languages	Näyttökielet
 Display unit; values are stored in SI	Näyttöyksikkö; arvot tallennetaan SI-yksiköissä
+Dissolve	Pura
 Distance	Etäisyys
 Distance between rungs (mm)	Askelmien väli (mm)
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
@@ -2604,6 +2606,7 @@ Name of the new branch	Uuden haaran nimi
 Name of the new folder	Uuden kansion nimi
 Name of the plot style of the layer	Tason tulostustyylin nimi
 Name on the server	Nimi palvelimella
+Name or group	Nimi tai ryhmä
 Name the inspector in the report data first.	Anna ensin tarkastaja raportin tiedoissa.
 Name, if it is not in the list	Nimi, jos ei ole luettelossa
 Name, parameters, formulas and page conditions of the project as a template	Projektin nimi, parametrit, kaavat ja sivuehdot mallina
@@ -2787,6 +2790,7 @@ No macros yet. Select items in a schematic and save them as a macro.	Ei vielä m
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
 No numbers for	Ei numeroita kohteille
 No object of this project gives a text for it	Mikään tämän projektin objekti ei tuota sille tekstiä
+No option fits the filter.	Mikään vaihtoehto ei vastaa suodatinta.
 No other symbol fits the selected symbols	Mikään muu symboli ei sovi valittuihin symboleihin
 No other symbol fits these placements	Mikään muu symboli ei sovi näihin sijoituksiin
 No page looks different	Mikään sivu ei näytä erilaiselta
@@ -3662,6 +3666,7 @@ Removes the folder and keeps the branch. A work tree with changes that are not c
 Removes the list of this kind: its items are looked up in the project's list again	Poistaa tämän lajin luettelon: sen kohteita haetaan taas projektin luettelosta
 Removes the mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
+Removes the section; its objects stay in the option	Poistaa osion; sen objektit jäävät vaihtoehtoon
 Removes what the project no longer uses and the accepted check messages no finding matches any more	Poistaa projektin käyttämättömät kohteet sekä hyväksytyt tarkistusviestit, joita vastaavaa havaintoa ei enää ole
 Removing the saved sign-in…	Poistetaan tallennettua kirjautumista…
 Removing the work tree	Poistetaan työhakemistoa
@@ -4041,6 +4046,7 @@ Selection: {}	Valinta: {}
 Selective main circuit breakers	Selektiiviset pääjohdonsuojakatkaisijat
 Selective up to (kA)	Selektiivinen asti (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Laiteparien selektiivisyys ja varasuojaus valmistajan testaamina osanumeron mukaan. Ne korvaavat aika-virtakäyristä tehdyn arvion.
+Selects the objects of the section on the open page	Valitsee osion objektit avoimella sivulla
 Semicircle	Puoliympyrä
 Semicolon	Puolipiste
 Send	Lähetä
@@ -4418,8 +4424,10 @@ Swing the swing frames out of the open cabinet or back in: what is mounted on a 
 Switch off the check \"{}\"	Poista tarkistus \"{}\" käytöstä
 Switch the option on	Kytke vaihtoehto päälle
 Switch to it	Vaihda siihen
+Switched off	Pois päältä
 Switched off for this installation ({})	Poistettu käytöstä tässä asennuksessa ({})
 Switched off on this computer ({})	Poistettu käytöstä tässä tietokoneessa ({})
+Switched on	Päällä
 Switched to the branch {}	Vaihdettiin haaraan {}
 Switched-off option	Pois kytketty vaihtoehto
 Switched-off options	Pois kytketyt vaihtoehdot
@@ -5906,6 +5914,7 @@ x {}, z {}	x {}, z {}
 {} new texts in the dictionary	{} uutta tekstiä sanakirjassa
 {} nodes, {} segments, {} m bundle	{} solmua, {} segmenttiä, {} m nippua
 {} notes	Huomautuksia: {}
+{} objects	{} objektia
 {} objects changed	{} kohdetta muutettu
 {} objects changed: {}	{} kohdetta muutettu: {}
 {} objects copied to {}	{} objektia kopioitu kohteeseen {}

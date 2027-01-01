@@ -310,6 +310,7 @@ Assign to cable	Atribuir ao cabo
 Assign to existing device	Atribuir a dispositivo existente
 Assign to harness	Atribuir ao chicote
 Assign wires: select them in the schematic › Assign to cable.	Atribuir fios: selecione-os no esquema elétrico › Atribuir ao cabo.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Os objetos e páginas atribuídos vão para esta seção da opção; vazio: os que já estão em uma seção permanecem nela
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Motores assíncronos na rede aumentam a maior corrente de curto-circuito (IEC 60909-0)
 At a moment	Em um momento
 At least, mm (0: any)	No mínimo, mm (0: qualquer)
@@ -887,6 +888,7 @@ Discard draft	Descartar rascunho
 Discard the corrected tags	Descartar os identificadores corrigidos
 Disconnection of distribution circuits	Seccionamento de circuitos de distribuição
 Disconnection of final circuits	Seccionamento de circuitos terminais
+Dissolve	Dissolver
 Distance	Distância
 Distance between rungs (mm)	Distância entre os degraus (mm)
 Distance from devices, rails and busbars	Distância de dispositivos, trilhos e barramentos
@@ -1789,6 +1791,7 @@ NC data of this face (DXF)	Dados CN desta face (DXF)
 Nailboard (SVG)…	Gabarito de montagem (SVG)…
 Name and cross reference	Nome e referência cruzada
 Name on the server	Nome no servidor
+Name or group	Nome ou grupo
 Name the inspector in the report data first.	Indique primeiro o inspetor nos dados do relatório.
 Name, parameters, formulas and page conditions of the project as a template	Nome, parâmetros, fórmulas e condições de página do projeto como modelo
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Nome; tipo de dados; endereço lógico; comentário – para ferramentas de programação de CLP
@@ -1915,6 +1918,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Ainda não há macros. Selecione itens em um esquema elétrico e salve-os como macro.
 No modules: plug in PLC cards of the schematic.	Nenhum módulo: insira cartões de CLP do esquema elétrico.
 No numbers for	Sem números para
+No option fits the filter.	Nenhuma opção corresponde ao filtro.
 No other symbol fits these placements	Nenhum outro símbolo se ajusta a estas colocações
 No panel items: place the devices in the panel layout.	Nenhum item do painel: posicione os dispositivos no layout do painel.
 No part matches.	Nenhuma peça corresponde.
@@ -2514,6 +2518,7 @@ Removes the definitions no page or device uses	Remove as definições que nenhum
 Removes the list of this kind: its items are looked up in the project's list again	Remove a lista deste tipo: seus itens voltam a ser procurados na lista do projeto
 Removes the mounting plane with everything mounted on it	Remove o plano de montagem com tudo o que está montado nele
 Removes the option; its content stays in the project	Remove a opção; seu conteúdo permanece no projeto
+Removes the section; its objects stay in the option	Remove a seção; seus objetos permanecem na opção
 Rename	Renomear
 Rename device	Renomear dispositivo
 Rename devices	Renomear dispositivos
@@ -2804,6 +2809,7 @@ Selection ({})	Seleção ({})
 Selection: {}	Seleção: {}
 Selective up to (kA)	Seletivo até (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Seletividade e proteção back-up de pares de dispositivos conforme testado pelo fabricante, por número de peça. Elas substituem a estimativa a partir das curvas tempo-corrente.
+Selects the objects of the section on the open page	Seleciona os objetos da seção na página aberta
 Semicircle	Semicírculo
 Semicolon	Ponto e vírgula
 Send	Enviar
@@ -3054,8 +3060,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Girar os quadros basculantes para fora do armário aberto ou de volta: o que está montado num quadro gira com ele, seus fios até a dobradiça
 Switch off the check \"{}\"	Desativar a verificação \"{}\"
 Switch the option on	Ativar a opção
+Switched off	Desativadas
 Switched off for this installation ({})	Desativado para esta instalação ({})
 Switched off on this computer ({})	Desativado neste computador ({})
+Switched on	Ativadas
 Switched-off option	Opção desativada
 Switched-off options	Opções desativadas
 Switches	Interruptores
@@ -4023,6 +4031,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	{} nomes já estavam em uso lá e receberam novos.
 {} new texts in the dictionary	{} novos textos no dicionário
 {} notes	{} notas
+{} objects	{} objetos
 {} objects copied to {}	{} objetos copiados para {}
 {} objects copied to {}, with 1 definition it lacked	{} objetos copiados para {}, com 1 definição que faltava
 {} objects copied to {}, with {} definitions it lacked	{} objetos copiados para {}, com {} definições que faltavam

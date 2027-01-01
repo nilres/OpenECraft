@@ -908,6 +908,7 @@ New device tag	Ny apparatbeteckning
 New identifier	Ny beteckning
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Ny identifierare för sidorna i denna aspekt av strukturen; tomt: ingen; utelämnat: den behålls
 New name (the wires of the class keep it)	Nytt namn (klassens ledningar behåller den)
+New name of the section (without it the section is dissolved)	Avsnittets nya namn (utan det löses avsnittet upp)
 New name of the title block	Nytt namn på namnrutan
 New page name	Nytt sidnamn
 New pages for every value of the group column (default true)	Nya sidor för varje värde i grupperingskolumnen (standard true)
@@ -1274,6 +1275,7 @@ Removes the wiring marks of wires that no longer exist	Tar bort inkopplingsmarke
 Renames a device with all its functions	Byter namn på en apparat med alla dess funktioner
 Renames a layer together with the layer of its items	Byter namn på ett lager tillsammans med lagret för dess objekt
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Byter namn på en linjetyp i linjetypstabellen; de former, lager, sidmallar, makron och revisionsstilar som använder den behåller den
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Byter namn på ett avsnitt i ett projektalternativ (till ett befintligt: båda blir ett) eller löser upp det; dess objekt stannar i alternativet
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Byter namn på en strukturbeteckning i hela projektet: sidor, apparater, kablar, definition och arbetsområden
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Byter namn på en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den följer med
 Renames the bus system	Byter namn på bussystemet
@@ -1329,6 +1331,7 @@ Saves the properties placed at a symbol as a placement scheme	Sparar de egenskap
 Saw cut	Sågsnitt
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Skala 1 : n: millimeter av ritningen per millimeter av sidan (1 under en våning)
 Seconds for the whole way (default: 1)	Sekunder för hela sträckan (standard: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Avsnitt i alternativet som tar emot dem, skapas om det är nytt; tomt: inget avsnitt (standard: de stannar i sitt)
 Segment name or id	Avsnittets namn eller ID
 Segment path, e.g. Plant/Area 1	Segmentsökväg, t.ex. Plant/Area 1
 Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgränsade

@@ -894,6 +894,7 @@ New device tag	새 장치 태그
 New identifier	새 식별자
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	구조의 이 측면에서 페이지의 새 식별자. 비어 있음: 없음, 생략: 유지
 New name (the wires of the class keep it)	새 이름 (클래스의 전선은 클래스를 유지합니다)
+New name of the section (without it the section is dissolved)	구역의 새 이름(없으면 구역이 해제됩니다)
 New name of the title block	표제란의 새 이름
 New page name	새 페이지 이름
 New pages for every value of the group column (default true)	그룹 열의 각 값마다 새 페이지(기본값 true)
@@ -1255,6 +1256,7 @@ Removes the wiring marks of wires that no longer exist	더 이상 없는 전선�
 Renames a device with all its functions	장치의 이름을 모든 기능과 함께 변경합니다
 Renames a layer together with the layer of its items	레이어 이름을 바꾸고 그 항목의 레이어도 바꿉니다
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	선 종류 표의 선 종류 이름을 바꿉니다. 이를 사용하는 도형, 레이어, 페이지 템플릿, 매크로, 개정 스타일은 그대로 유지합니다
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	프로젝트 옵션의 구역 이름을 변경하거나(기존 이름이면 하나로 합쳐집니다) 해제합니다. 해당 개체는 옵션에 남습니다
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	전체 프로젝트에서 구조 식별자의 이름을 바꿉니다: 페이지, 장치, 케이블, 정의 및 작업 영역
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	프로젝트의 표제란 이름을 바꿉니다. 이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형도 따라갑니다
 Renames the bus system	버스 시스템 이름을 바꿉니다
@@ -1309,6 +1311,7 @@ Saves the properties placed at a symbol as a placement scheme	심볼에 배치�
 Saw cut	톱 절단폭
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	배율 1 : n: 페이지 1밀리미터당 도면의 밀리미터 수(층 아래에서는 1)
 Seconds for the whole way (default: 1)	전체 이동 경로에 걸리는 시간(초, 기본값: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	개체를 넣을 옵션의 구역, 새 이름이면 만들어집니다. 비워 두면 구역 없음(기본값: 원래 구역에 남습니다)
 Segment name or id	구간 이름 또는 ID
 Segment path, e.g. Plant/Area 1	세그먼트 경로(예: Plant/Area 1)
 Segments not to use, comma separated	사용하지 않을 구간(쉼표로 구분)

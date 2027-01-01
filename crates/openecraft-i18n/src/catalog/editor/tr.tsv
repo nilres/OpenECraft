@@ -319,6 +319,7 @@ Assign to cable	Kabloya ata
 Assign to existing device	Mevcut cihaza ata
 Assign to harness	Kablo demetine ata
 Assign wires: select them in the schematic › Assign to cable.	Telleri ata: bunları şemada seçin › Kabloya ata.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Atanan nesneler ve sayfalar seçeneğin bu bölümüne girer; boş: zaten bir bölümde olanlar orada kalır
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Şebekedeki asenkron motorlar en yüksek kısa devre akımını artırır (IEC 60909-0)
 At a moment	Bir anda
 At least, mm (0: any)	En az, mm (0: herhangi)
@@ -917,6 +918,7 @@ Discard draft	Taslağı at
 Discard the corrected tags	Düzeltilen etiketleri at
 Disconnection of distribution circuits	Dağıtım devrelerinin açması
 Disconnection of final circuits	Son devrelerin açması
+Dissolve	Dağıt
 Distance	Mesafe
 Distance between rungs (mm)	Basamaklar arası mesafe (mm)
 Distance from devices, rails and busbars	Cihazlara, raylara ve baralara olan mesafe
@@ -1851,6 +1853,7 @@ Nailboard (SVG)…	Çivili tahta (SVG)…
 Name and cross reference	Ad ve çapraz referans
 Name height	Ad yüksekliği
 Name on the server	Sunucudaki ad
+Name or group	Ad veya grup
 Name the inspector in the report data first.	Önce rapor verilerinde denetçiyi belirtin.
 Name, parameters, formulas and page conditions of the project as a template	Projenin şablon olarak adı, parametreleri, formülleri ve sayfa koşulları
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Ad; Veri tipi; Mantıksal adres; Açıklama – PLC programlama araçları için
@@ -1978,6 +1981,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
 No modules: plug in PLC cards of the schematic.	Modül yok: şemadaki PLC kartlarını takın.
 No numbers for	Numara verilmeyecekler
+No option fits the filter.	Filtreye uyan seçenek yok.
 No other symbol fits these placements	Bu yerleşimlere başka bir sembol uymuyor
 No panel items: place the devices in the panel layout.	Pano öğesi yok: cihazları pano yerleşimine yerleştirin.
 No part matches.	Eşleşen parça yok.
@@ -2590,6 +2594,7 @@ Removes the definitions no page or device uses	Hiçbir sayfanın veya cihazın k
 Removes the list of this kind: its items are looked up in the project's list again	Bu türün listesini kaldırır: öğeleri yeniden projenin listesinde aranır
 Removes the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
+Removes the section; its objects stay in the option	Bölümü kaldırır; nesneleri seçenekte kalır
 Rename	Yeniden adlandır
 Rename device	Cihazı yeniden adlandır
 Rename devices	Cihazları yeniden adlandır
@@ -2883,6 +2888,7 @@ Selection ({})	Seçim ({})
 Selection: {}	Seçim: {}
 Selective up to (kA)	Seçicilik sınırı (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Üretici tarafından test edildiği şekliyle cihaz çiftlerinin seçicilik ve yedek koruması, parça numarasına göre. Bunlar zaman-akım eğrilerinden yapılan tahminin yerini alır.
+Selects the objects of the section on the open page	Bölümün açık sayfadaki nesnelerini seçer
 Semicircle	Yarım daire
 Semicolon	Noktalı virgül
 Send	Gönder
@@ -3140,8 +3146,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Döner çerçeveleri açık panodan dışarı veya geri döndür: çerçeveye monte edilenler onunla, telleri menteşeye kadar döner
 Switch off the check \"{}\"	\"{}\" kontrolünü kapat
 Switch the option on	Seçeneği aç
+Switched off	Kapalı
 Switched off for this installation ({})	Bu kurulum için kapatıldı ({})
 Switched off on this computer ({})	Bu bilgisayarda kapatıldı ({})
+Switched on	Açık
 Switched-off option	Kapalı seçenek
 Switched-off options	Kapalı seçenekler
 Switches	Anahtarlar
@@ -4151,6 +4159,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	{} ad orada zaten kullanılıyordu ve yeni adlar aldı.
 {} new texts in the dictionary	Sözlükte {} yeni metin
 {} notes	{} not
+{} objects	{} nesne
 {} objects copied to {}	{} nesne {} projesine kopyalandı
 {} objects copied to {}, with 1 definition it lacked	{} nesne {} projesine kopyalandı; eksik olan 1 tanım da eklendi
 {} objects copied to {}, with {} definitions it lacked	{} nesne {} projesine kopyalandı; eksik olan {} tanım da eklendi

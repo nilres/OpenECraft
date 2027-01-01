@@ -310,6 +310,7 @@ Assign to cable	Przypisz do kabla
 Assign to existing device	Przypisz do istniejącego urządzenia
 Assign to harness	Przypisz do wiązki
 Assign wires: select them in the schematic › Assign to cable.	Przypisz przewody: zaznacz je na schemacie › Przypisz do kabla.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Przypisane obiekty i strony trafiają do tej sekcji opcji; puste: te, które są już w sekcji, w niej zostają
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Silniki asynchroniczne w sieci zwiększają największy prąd zwarciowy (IEC 60909-0)
 At a moment	W danym momencie
 At least, mm (0: any)	Co najmniej, mm (0: dowolnie)
@@ -887,6 +888,7 @@ Discard draft	Odrzuć wersję roboczą
 Discard the corrected tags	Odrzuć poprawione oznaczenia
 Disconnection of distribution circuits	Wyłączenie obwodów rozdzielczych
 Disconnection of final circuits	Wyłączenie obwodów odbiorczych
+Dissolve	Rozwiąż
 Distance	Odległość
 Distance between rungs (mm)	Odległość między szczeblami (mm)
 Distance from devices, rails and busbars	Odległość od urządzeń, szyn i szyn zbiorczych
@@ -1790,6 +1792,7 @@ NC data of this face (DXF)	Dane NC tej ściany (DXF)
 Nailboard (SVG)…	Deska montażowa (SVG)…
 Name and cross reference	Nazwa i odsyłacz
 Name on the server	Nazwa na serwerze
+Name or group	Nazwa lub grupa
 Name the inspector in the report data first.	Najpierw podaj sprawdzającego w danych protokołu.
 Name, parameters, formulas and page conditions of the project as a template	Nazwa, parametry, formuły i warunki stron projektu jako szablonu
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Nazwa; typ danych; adres logiczny; komentarz – dla narzędzi programowania PLC
@@ -1916,6 +1919,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Brak makr. Zaznacz elementy na schemacie i zapisz je jako makro.
 No modules: plug in PLC cards of the schematic.	Brak modułów: wstaw karty PLC ze schematu.
 No numbers for	Bez numerów dla
+No option fits the filter.	Żadna opcja nie pasuje do filtra.
 No other symbol fits these placements	Żaden inny symbol nie pasuje do tych umieszczeń
 No panel items: place the devices in the panel layout.	Brak elementów zabudowy: umieść urządzenia w zabudowie szafy.
 No part matches.	Żadna część nie pasuje.
@@ -2515,6 +2519,7 @@ Removes the definitions no page or device uses	Usuwa definicje, których nie uż
 Removes the list of this kind: its items are looked up in the project's list again	Usuwa listę tego rodzaju: jego elementy są znów szukane na liście projektu
 Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
+Removes the section; its objects stay in the option	Usuwa sekcję; jej obiekty pozostają w opcji
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
 Rename devices	Zmień nazwy urządzeń
@@ -2805,6 +2810,7 @@ Selection ({})	Zaznaczenie ({})
 Selection: {}	Zaznaczenie: {}
 Selective up to (kA)	Selektywny do (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektywność i ochrona wsteczna par urządzeń zgodnie z badaniami producenta, według numeru artykułu. Zastępują one oszacowanie na podstawie charakterystyk czasowo-prądowych.
+Selects the objects of the section on the open page	Zaznacza obiekty sekcji na otwartej stronie
 Semicircle	Półokrąg
 Semicolon	Średnik
 Send	Wyślij
@@ -3055,8 +3061,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Wychyl ramy uchylne z otwartej szafy lub z powrotem: to, co jest zamontowane na ramie, obraca się z nią, jej przewody do zawiasu
 Switch off the check \"{}\"	Wyłącz kontrolę \"{}\"
 Switch the option on	Włącz opcję
+Switched off	Wyłączone
 Switched off for this installation ({})	Wyłączone dla tej instalacji ({})
 Switched off on this computer ({})	Wyłączone na tym komputerze ({})
+Switched on	Włączone
 Switched-off option	Wyłączona opcja
 Switched-off options	Wyłączone opcje
 Switches	Łączniki
@@ -4028,6 +4036,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	Nazwy ({}) były tam już zajęte i otrzymały nowe.
 {} new texts in the dictionary	Nowe teksty w słowniku: {}
 {} notes	Uwagi: {}
+{} objects	Obiekty: {}
 {} objects copied to {}	Skopiowano obiekty ({}) do {}
 {} objects copied to {}, with 1 definition it lacked	Skopiowano obiekty ({}) do {} wraz z 1 definicją, której tam brakowało
 {} objects copied to {}, with {} definitions it lacked	Skopiowano obiekty ({}) do {} wraz z definicjami, których tam brakowało ({})
