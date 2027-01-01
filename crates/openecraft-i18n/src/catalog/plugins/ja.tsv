@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{} には {} がありません。使えるのは {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0、A1、A2、A3、A4、Letter、Legal、Tabloid、または custom
 Accepts a message as checked, so that it is no longer counted until it changes	メッセージを確認済みとして承認し、メッセージが変わるまでカウントしないようにします
 Accessory part number, e.g. GEN.GLAND-M25	付属品の部品番号 (例: GEN.GLAND-M25)
-Activates (shows) or deactivates (hides) the content of a project option	プロジェクトオプションの内容を有効化 (表示) または無効化 (非表示) します
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	プロジェクトオプションの内容を有効化 (表示) または無効化 (非表示) します。グループの 1 つを有効にすると、グループの他のオプションは無効になります
 Additional power loss in W	追加の損失電力 (W)
 Address scheme: siemens, iec or rockwell	アドレス方式: siemens、iec、または rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	屋根にPVアレイを追加します。勾配屋根では屋根面に平行にレールと屋根フックの上にモジュールの列を、陸屋根では傾斜または東西向きにバラスト式架台の上に設置します。x と z がなければ前面または右側の屋根面の中央に置きます。建物と屋根がなければ敷地上の野立てアレイになります。打込み杭の上に傾斜した架台を列に並べ、x と z がなければ施設内にあるものの手前に置きます。モジュールと取付材料は部品表に入ります
@@ -40,7 +40,7 @@ Adds a dimension between two points on a face of an enclosure; an end on a point
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	フィールドルートネットワークのノード (分岐点、貫通部、エンクロージャーまたはデバイスへの到達点) を追加します
 Adds a page	ページを追加します
 Adds a planned device to a segment or changes it	セグメントに計画済みデバイスを追加または変更します
-Adds a project option or changes its description and condition	プロジェクトオプションを追加するか、その説明と条件を変更します
+Adds a project option or changes its description, condition and group; what is not given stays	プロジェクトオプションを追加するか、その説明、条件、グループを変更します。指定しないものはそのままです
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	取付板上に、ルートが優先的に使用する配線経路 (ケーブルトレイ、チューブガイド) を追加します
 Adds a segment below another one (or at the top)	別のセグメントの下 (または最上位) にセグメントを追加します
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	2 つのノード間にフィールドルートネットワークの区間 (ケーブルトレイ、ラダー、配線ダクト、電線管、ケーブルキャリア、地中埋設、フリー敷設) を追加します
@@ -512,6 +512,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	導体支持金具の最大間隔、mm (既定 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	レールに沿った屋根フックの最大間隔 (野立て：架台に沿った杭の最大間隔) (mm)
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	ページのグリッドサイズ（mm）。エディターのグリッドサイズのいずれか（表示 › グリッドサイズ）で、エディターとコマンドはこのページでこれにスナップします（回路図ページ、概要ページ、図形ページのみ）。0：独自のものなし、エディターではユーザーのグリッドサイズ、コマンドでは 4 mm を適用
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	1 つだけ有効にできるオプションのグループ (例: Voltage) (空欄: なし)。グループの他のオプションが有効な間は、このオプションは無効になります
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	アイテムをアセンブリにグループ化し、まとめて選択、移動できるようにします。名前を指定しない場合、アイテムはアセンブリから外れます
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	部品の基準点: 機器のレール取付部の start (左端または上端)、center (既定) または end。背面の top_left, top, top_right, left, middle, right, bottom_left, bottom または bottom_right。部品の取付穴は hole1, hole2 …
@@ -1251,7 +1252,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	テンプレートのパラメーターまたは数式を削除します
 Removes a planned device from a segment	計画済みデバイスをセグメントから削除します
 Removes a project function definition; its symbols go back to their built-in one	プロジェクト機能定義を削除します。そのシンボルは組み込みの定義に戻ります
-Removes a project option; its content stays in the project	プロジェクトオプションを削除します。その内容はプロジェクトに残ります
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	プロジェクトオプションを削除します。その内容はプロジェクトに残るか、無効なオプションと一緒に削除されます (content)
 Removes a reference drawing from its page or level	参照図面をそのページまたはレベルから削除します
 Removes a report block; the pages it generated stay	レポートブロックを削除します。生成されたページは残ります
 Removes a routing path or reservation	配線経路または予約領域を削除します
@@ -1867,6 +1868,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s、tn_c、tn_c_s、tt、または it
 too long	長すぎます
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (既定)、ladder、trunking、conduit、drag_chain、buried または free
+true: delete the pages and objects of the option too; it has to be switched off	true: オプションのページとオブジェクトも削除します。オプションは無効になっている必要があります
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: 垂直な点の導体に沿って両方のテキストを回転 (側が auto である必要があり、手動配置のテキストは破棄)。false: 再び水平
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、service_unit、manifold、power_unit、または other
 wired, problem or open	wired、problem、または open

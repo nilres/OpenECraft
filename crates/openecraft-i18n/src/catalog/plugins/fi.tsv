@@ -78,7 +78,7 @@ Above or left of the definition line (default: true)	Määritysviivan ylä- tai 
 Accepted messages come back when their text changes (default true)	Hyväksytyt ilmoitukset palaavat, kun niiden teksti muuttuu (oletus true)
 Accepts a message as checked, so that it is no longer counted until it changes	Hyväksyy ilmoituksen tarkistetuksi, jolloin sitä ei enää lasketa ennen kuin se muuttuu
 Accessory part number, e.g. GEN.GLAND-M25	Tarvikkeen osanumero, esim. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktivoi (näyttää) tai poistaa käytöstä (piilottaa) projektivaihtoehdon sisällön
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	Aktivoi (näyttää) tai poistaa käytöstä (piilottaa) projektivaihtoehdon sisällön; ryhmän yhden vaihtoehdon aktivointi poistaa ryhmän muut käytöstä
 Additional power loss in W	Lisähäviöteho W:na
 Address areas as I0:16, Q4:8 (inputs or outputs, start byte, size in bits); they set the start bytes; empty: from the start bytes and the description	Osoitealueet muodossa I0:16, Q4:8 (tulot tai lähdöt, aloitustavu, koko bitteinä); ne asettavat aloitustavut; tyhjä: aloitustavuista ja kuvauksesta
 Address of the web editor (default: the public one, https://editor.openecraft.org/)	Verkkoeditorin osoite (oletus: julkinen osoite, https://editor.openecraft.org/)
@@ -108,7 +108,7 @@ Adds a page section with the next free number	Lisää sivuosion seuraavalla vapa
 Adds a pipe run on a wall, the ceiling or the floor of a room: a path through its corners along which the hoses, tubes and pipes of the schematic are routed	Lisää putkireitin huoneen seinälle, kattoon tai lattiaan: kulmapisteiden kautta kulkeva reitti, jota pitkin piirikaavion letkut, putket ja putkilinjat reititetään
 Adds a planned device to a segment or changes it	Lisää suunnitellun laitteen segmenttiin tai muuttaa sitä
 Adds a premade property to the project as a user defined one, whose format can be changed	Lisää valmiin ominaisuuden projektiin käyttäjän määrittämänä ominaisuutena, jonka muotoa voidaan muuttaa
-Adds a project option or changes its description and condition	Lisää projektivaihtoehdon tai muuttaa sen kuvausta ja ehtoa
+Adds a project option or changes its description, condition and group; what is not given stays	Lisää projektivaihtoehdon tai muuttaa sen kuvausta, ehtoa ja ryhmää; mitä ei anneta, säilyy
 Adds a roof to a building: flat, shed, gable, hip or pyramid; without a rectangle it covers the rooms of the building with its eaves on top of the highest level. A roof lower than the ceilings of the rooms below it slopes their ceilings	Lisää rakennukselle katon: tasa-, pulpetti-, harja-, auma- tai telttakatto; ilman suorakulmiota se peittää rakennuksen huoneet räystäs ylimmän kerroksen tasolla. Alla olevien huoneiden kattoja matalampi katto tekee niiden sisäkatoista viistot
 Adds a roof window to a slope of a roof; without x and z halfway up its front or right slope	Lisää kattoikkunan katon lappeelle; ilman x- ja z-koordinaatteja etu- tai oikean lappeen puoliväliin
 Adds a room in which cabinets stand; its walls and ceiling carry rails, cable ducts and wall-mounted devices	Lisää huoneen, jossa keskuskaapit sijaitsevat; sen seinät ja katto kantavat asennuskiskoja, johtokouruja ja seinäasennettavia laitteita
@@ -940,6 +940,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Johdinpidikkeiden 
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Kattokoukkujen suurin väli kiskoa pitkin (maa-asennus: paalujen pöytää pitkin) mm
 Grid in mm the control points of all routes snap to in the views; 0: none	Ruudukko millimetreinä, johon kaikkien reittien ohjauspisteet tarttuvat näkymissä; 0: ei mitään
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori ja komennot kohdistavat sivulla (vain piirikaavio-, yleiskatsaus- ja grafiikkasivut); 0: ei omaa, editorissa on voimassa käyttäjän ruudukon koko, komennoissa 4 mm
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Vaihtoehtojen ryhmä, josta vain yksi voi olla aktiivinen, esim. Voltage (tyhjä: ei mitään); jos toinen ryhmästä on aktiivinen, vaihtoehto kytketään pois
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Ryhmittää kohteet kokoonpanoksi, joka valitaan ja siirretään yhdessä; ilman nimeä kohteet poistuvat kokoonpanoistaan
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Osan tartuntapiste: start (vasen tai yläreuna), center (oletus) tai end laitteen kiskokiinnikkeessä; top_left, top, top_right, left, middle, right, bottom_left, bottom tai bottom_right sen takapuolella; hole1, hole2 … sen tuotteen porausrei'ille
@@ -2374,7 +2375,7 @@ Removes a part reference of a device by its id, with the accessories that accomp
 Removes a planned device from a segment	Poistaa suunnitellun laitteen segmentistä
 Removes a point of a polyline, polygon or spline; two points of an open one and three of a closed one stay	Poistaa murtoviivan, monikulmion tai splinin pisteen; avoimeen jää vähintään kaksi ja suljettuun kolme pistettä
 Removes a project function definition; its symbols go back to their built-in one	Poistaa projektin toimintomäärittelyn; sen symbolit palaavat sisäiseen määrittelyynsä
-Removes a project option; its content stays in the project	Poistaa projektivaihtoehdon; sen sisältö jää projektiin
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	Poistaa projektivaihtoehdon; sen sisältö jää projektiin tai poistetaan pois kytketyn vaihtoehdon mukana (content)
 Removes a property text placed beside a symbol (every copy of the key)	Poistaa symbolin viereen sijoitetun ominaisuustekstin (jokaisen avaimen kopion)
 Removes a rack of a PLC station; its cards stay on the station without rack	Poistaa PLC-aseman telineen; sen kortit jäävät asemaan ilman telinettä
 Removes a reference drawing from its page or level	Poistaa viitepiirustuksen sen sivulta tai kerroksesta
@@ -3539,6 +3540,7 @@ too long	liian pitkä
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (oletus), ladder, trunking, conduit, drag_chain, buried tai free
 trench, conduit or bridge	trench, conduit tai bridge
 true makes the change, false dismisses it	true tekee muutoksen, false hylkää sen
+true: delete the pages and objects of the option too; it has to be switched off	true: poista myös vaihtoehdon sivut ja objektit; sen on oltava pois kytketty
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: käännä molemmat tekstit pystysuoran pisteen johtimen suuntaan (vaatii sivun auto, poistaa käsin sijoitetut tekstit); false: taas vaakasuoraan
 up or down: swaps place and number with the neighbouring section	up tai down: vaihtaa paikkaa ja numeroa viereisen osion kanssa
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit tai other

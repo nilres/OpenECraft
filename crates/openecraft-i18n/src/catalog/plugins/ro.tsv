@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{} nu are {}; acceptă {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid sau custom
 Accepts a message as checked, so that it is no longer counted until it changes	Acceptă un mesaj ca verificat, astfel încât să nu mai fie numărat până când se modifică
 Accessory part number, e.g. GEN.GLAND-M25	Numărul de articol al accesoriului, de ex. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Activează (afișează) sau dezactivează (ascunde) conținutul unei opțiuni de proiect
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	Activează (afișează) sau dezactivează (ascunde) conținutul unei opțiuni de proiect; activarea uneia dintr-un grup le dezactivează pe celelalte ale grupului
 Additional power loss in W	Putere disipată suplimentară în W
 Address scheme: siemens, iec or rockwell	Schemă de adresare: siemens, iec sau rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Adaugă un câmp PV pe un acoperiș: rânduri de module pe șine și cârlige de acoperiș paralele cu o pantă, sau pe un acoperiș plat înclinate sau est-vest pe suporturi de montaj lestate; fără x și z în mijlocul pantei din față sau din dreapta. Fără clădire și acoperiș, un câmp la sol pe teren: rânduri de mese înclinate pe stâlpi bătuți, fără x și z în fața a ceea ce se află în instalație. Modulele și materialul de montaj intră în lista de materiale
@@ -42,7 +42,7 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Adaugă un nod al rețelei de trasee (ramificație, trecere, punctul în care se ajunge la o carcasă sau un dispozitiv)
 Adds a page	Adaugă o pagină
 Adds a planned device to a segment or changes it	Adaugă un dispozitiv planificat într-un segment sau îl modifică
-Adds a project option or changes its description and condition	Adaugă o opțiune de proiect sau îi modifică descrierea și condiția
+Adds a project option or changes its description, condition and group; what is not given stays	Adaugă o opțiune de proiect sau îi modifică descrierea, condiția și grupul; ce nu este dat rămâne
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Adaugă deasupra plăcii de montaj o cale de pozare (jgheab de cabluri, ghidaj de tuburi) pe care traseele o preferă
 Adds a segment below another one (or at the top)	Adaugă un segment sub altul (sau la nivelul superior)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Adaugă un segment al rețelei de trasee între două noduri: jgheab de cabluri, scară, canal de cablu, tub de protecție, lanț portcablu, îngropat sau pozare liberă
@@ -517,6 +517,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	Distanța maximă a suporturilor de conductor, mm (implicit 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Cea mai mare distanță a cârligelor de acoperiș de-a lungul unei șine (la sol: a stâlpilor de-a lungul unei mese) în mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Dimensiunea grilei paginii în mm, una dintre dimensiunile grilei editorului (Vizualizare › Dimensiunea grilei), la care editorul și comenzile se aliniază pe ea (doar pagini de schemă, de ansamblu și grafice); 0: niciuna proprie, se aplică dimensiunea grilei utilizatorului în editor și 4 mm în comenzi
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Grup de opțiuni dintre care numai una poate fi activă, de ex. Voltage (gol: niciunul); dacă alta din grup este activă, opțiunea este dezactivată
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupează elemente într-un ansamblu care se selectează și se mută împreună; fără nume, elementele își părăsesc ansamblurile
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Punctul de prindere al elementului: start (marginea stângă sau de sus), center (implicit) sau end al clemei de șină a unui aparat; top_left, top, top_right, left, middle, right, bottom_left, bottom sau bottom_right al spatelui; hole1, hole2 … pentru găurile articolului său
@@ -1269,7 +1270,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Elimină un parametru sau o formulă a șablonului
 Removes a planned device from a segment	Elimină un dispozitiv planificat dintr-un segment
 Removes a project function definition; its symbols go back to their built-in one	Elimină o definiție de funcție a proiectului; simbolurile sale revin la cea integrată
-Removes a project option; its content stays in the project	Elimină o opțiune de proiect; conținutul său rămâne în proiect
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	Elimină o opțiune de proiect; conținutul său rămâne în proiect sau este șters împreună cu o opțiune dezactivată (content)
 Removes a reference drawing from its page or level	Elimină un desen de referință de pe pagina sau nivelul său
 Removes a report block; the pages it generated stay	Elimină un bloc de raport; paginile generate de acesta rămân
 Removes a routing path or reservation	Elimină o cale de pozare sau o rezervare
@@ -1892,6 +1893,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt sau it
 too long	prea lung
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (implicit), ladder, trunking, conduit, drag_chain, buried sau free
+true: delete the pages and objects of the option too; it has to be switched off	true: șterge și paginile și obiectele opțiunii; ea trebuie să fie dezactivată
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: rotește ambele texte de-a lungul conductorului unui punct vertical (necesită partea auto, elimină textele plasate manual); false: din nou orizontale
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit sau other
 wired, problem or open	wired, problem sau open

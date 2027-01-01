@@ -796,6 +796,7 @@ Delete enclosure	Usuń obudowę
 Delete enclosure {} with everything placed in it?	Usunąć obudowę {} ze wszystkim, co w niej umieszczono?
 Delete group	Usuń grupę
 Delete harness (its wires are removed from it)	Usuń wiązkę (jej przewody zostaną z niej usunięte)
+Delete its content too	Usuń też jej zawartość
 Delete link	Usuń połączenie
 Delete loop	Usuń pętlę
 Delete macro	Usuń makro
@@ -825,6 +826,7 @@ Deleted by {} on {}	Usunięte przez {} {}
 Deleted completely: {} items of the layout, {} functions on the pages	Usunięto całkowicie: {} elementów układu, {} funkcji na stronach
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Usunięto całkowicie: {} elementów układu, {} funkcji na stronach; {} funkcji pozostaje na stronach, których nie można edytować
 Deleted on {}	Usunięto {}
+Deletes the pages and objects of the option from the project	Usuwa strony i obiekty opcji z projektu
 Deletes the report blocks at and below this level with the pages they generated	Usuwa bloki raportów na tym poziomie i poniżej wraz ze stronami, które wygenerowały
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Usuwa zaznaczone urządzenia z całego projektu: ich funkcje na wszystkich stronach, ich miejsca w układzie szafy i w widoku 3D, ich dane urządzenia; zaznaczony zacisk jest usuwany sam
 Deletes this copy of your changes for good	Trwale usuwa tę kopię Twoich zmian
@@ -1503,6 +1505,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Pus
 K, Q, MM …	K, Q, MM …
 Keep	Zachowaj
 Keep connections	Zachowaj połączenia
+Keep its content	Zachowaj jej zawartość
 Keep on this page	Zachowaj na tej stronie
 Keep sub-pages (3.a, 3.1) with the page before	Zachowaj podstrony (3.a, 3.1) przy poprzedniej stronie
 Keep the degree of protection	Zachowaj stopień ochrony
@@ -2052,6 +2055,7 @@ Only in the project	Tylko w projekcie
 Only messages of the current page	Tylko komunikaty bieżącej strony
 Only of the same function category	Tylko z tej samej kategorii funkcji
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
+Only one option of a group is active	Aktywna jest tylko jedna opcja grupy
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
 Only tags with a question mark (pasted to number later)	Tylko oznaczenia ze znakiem zapytania (wklejone do późniejszej numeracji)
@@ -2427,6 +2431,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Przywraca każde urządzenie symulacji do stanu spoczynku, a jej czas do zera
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Umieszcza rysunek DXF / DWG innej branży pod stroną, powiązany ze swoim plikiem i umieszczony według swojego początku w skali strony; jego elementów nie można edytować
 Puts the page back into the main window	Umieszcza stronę z powrotem w oknie głównym
+Puts the pages and objects of the option back into the project	Przywraca strony i obiekty opcji do projektu
 Puts the project into the folder it was opened from	Umieszcza projekt w folderze, z którego został otwarty
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Umieszcza na suficie pomieszczenia najmniejsze regularne pole tej oprawy, które osiąga wymagane natężenie oświetlenia
 Quick fix: one undo step	Szybka poprawka: jeden krok cofania
@@ -2513,6 +2518,7 @@ Remove the folder from the database	Usuń folder z bazy danych
 Remove the language (its translations stay in the dictionary)	Usuń język (jego tłumaczenia pozostają w słowniku)
 Remove the macro box (its items stay)	Usuń ramkę makra (jej elementy pozostają)
 Remove the mounting plane with everything mounted on it	Usuń płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Usunąć wyłączoną opcję {}? Obiekty: {}, w tym strony: {}.
 Remove the value	Usuń wartość
 Remove the {} messages no longer reported	Usuń komunikaty, które nie są już zgłaszane ({})
 Remove unused	Usuń nieużywane
@@ -3076,6 +3082,7 @@ Switched-off option	Wyłączona opcja
 Switched-off options	Wyłączone opcje
 Switches	Łączniki
 Switches the options with a condition by the configurator options	Przełącza opcje z warunkiem zgodnie z opcjami konfiguratora
+Switches the other options of its group off	Wyłącza pozostałe opcje swojej grupy
 Switches to this workspace with its panes at their default places	Przełącza na ten obszar roboczy z panelami w ich domyślnych miejscach
 Switches, push buttons and room thermostats	Łączniki, przyciski i termostaty pokojowe
 Symbol editor	Edytor symboli

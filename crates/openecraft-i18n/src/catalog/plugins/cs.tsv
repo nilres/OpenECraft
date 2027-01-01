@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{} nemá {}; přijímá {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid nebo custom
 Accepts a message as checked, so that it is no longer counted until it changes	Přijme hlášení jako zkontrolované, takže se již nezapočítává, dokud se nezmění
 Accessory part number, e.g. GEN.GLAND-M25	Číslo artiklu příslušenství, např. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Aktivuje (zobrazí) nebo deaktivuje (skryje) obsah projektové volby
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	Aktivuje (zobrazí) nebo deaktivuje (skryje) obsah projektové volby; aktivace jedné volby skupiny deaktivuje ostatní volby skupiny
 Additional power loss in W	Dodatečný ztrátový výkon ve W
 Address scheme: siemens, iec or rockwell	Schéma adresování: siemens, iec nebo rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Přidá FV pole na střechu: řady modulů na lištách a střešních hácích rovnoběžně se střešní plochou, nebo na ploché střeše skloněně nebo východ-západ na zatížených montážních podstavcích; bez x a z uprostřed přední nebo pravé střešní plochy. Bez budovy a střechy pozemní pole na pozemku: řady skloněných stolů na beraněných sloupcích, bez x a z před tím, co stojí v zařízení. Moduly a montážní materiál jdou do kusovníku
@@ -42,7 +42,7 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Přidá uzel sítě tras v poli (odbočení, průchodka, místo, kde trasa dosáhne skříně nebo přístroje)
 Adds a page	Přidá stránku
 Adds a planned device to a segment or changes it	Přidá plánovaný přístroj do segmentu nebo jej změní
-Adds a project option or changes its description and condition	Přidá projektovou volbu nebo změní její popis a podmínku
+Adds a project option or changes its description, condition and group; what is not given stays	Přidá projektovou volbu nebo změní její popis, podmínku a skupinu; co není zadáno, zůstane
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Přidá nad montážní deskou trasu vedení (kabelový žlab, vedení trubek), kterou trasy upřednostňují
 Adds a segment below another one (or at the top)	Přidá segment pod jiný segment (nebo na nejvyšší úroveň)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Přidá úsek sítě tras v poli mezi dvěma uzly: kabelový žlab, žebřík, elektroinstalační kanál, trubka, energetický řetěz, uložení v zemi nebo volné uložení
@@ -518,6 +518,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	Největší vzdálenost podpěr vedení, mm (výchozí 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor a příkazy na ní přichytávají (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, v editoru platí velikost mřížky uživatele, v příkazech 4 mm
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Skupina voleb, z nichž může být aktivní jen jedna, např. Voltage (prázdné: žádná); je-li jiná z nich aktivní, volba se vypne
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Seskupí prvky do sestavy, která se vybírá a přesouvá společně; bez názvu prvky opustí své sestavy
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Úchopový bod prvku: start (levý nebo horní okraj), center (výchozí) nebo end lištového úchytu přístroje; top_left, top, top_right, left, middle, right, bottom_left, bottom nebo bottom_right jeho zadní strany; hole1, hole2 … pro otvory jeho artiklu
@@ -1270,7 +1271,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Odebere parametr nebo vzorec šablony
 Removes a planned device from a segment	Odebere plánovaný přístroj ze segmentu
 Removes a project function definition; its symbols go back to their built-in one	Odebere projektovou definici funkce; její symboly opět dostanou vestavěnou definici
-Removes a project option; its content stays in the project	Odebere projektovou volbu; její obsah zůstane v projektu
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	Odebere projektovou volbu; její obsah zůstane v projektu, nebo se odstraní s vypnutou volbou (content)
 Removes a reference drawing from its page or level	Odebere referenční výkres z jeho stránky nebo hladiny
 Removes a report block; the pages it generated stay	Odebere blok výkazů; stránky, které vytvořil, zůstanou
 Removes a routing path or reservation	Odebere trasu vedení nebo rezervaci
@@ -1893,6 +1894,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt nebo it
 too long	příliš dlouhé
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (výchozí), ladder, trunking, conduit, drag_chain, buried nebo free
+true: delete the pages and objects of the option too; it has to be switched off	true: odstranit i stránky a objekty volby; musí být vypnutá
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: otočit oba texty podél vodiče svislého bodu (vyžaduje stranu auto, zruší ručně umístěné texty); false: opět vodorovně
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit nebo other
 wired, problem or open	wired, problem nebo open

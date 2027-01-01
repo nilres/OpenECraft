@@ -796,6 +796,7 @@ Delete enclosure	Ștergere carcasă
 Delete enclosure {} with everything placed in it?	Ștergeți carcasa {} cu tot ce este plasat în ea?
 Delete group	Ștergere grup
 Delete harness (its wires are removed from it)	Ștergere cablaj (conductoarele sale sunt eliminate din el)
+Delete its content too	Șterge și conținutul
 Delete link	Șterge legătura
 Delete loop	Ștergere buclă
 Delete macro	Ștergere macro
@@ -825,6 +826,7 @@ Deleted by {} on {}	Șters de {} la {}
 Deleted completely: {} items of the layout, {} functions on the pages	Șters complet: {} elemente ale dispunerii, {} funcții pe pagini
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Șters complet: {} elemente ale dispunerii, {} funcții pe pagini; {} funcții rămân pe pagini care nu pot fi editate
 Deleted on {}	Șters la {}
+Deletes the pages and objects of the option from the project	Șterge din proiect paginile și obiectele opțiunii
 Deletes the report blocks at and below this level with the pages they generated	Șterge blocurile de raport de pe acest nivel și de sub el, împreună cu paginile generate de ele
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Șterge dispozitivele selectate din întregul proiect: funcțiile lor de pe toate paginile, locurile lor în dispunerea dulapului și în vederea 3D, datele lor de dispozitiv; o clemă selectată este ștearsă singură
 Deletes this copy of your changes for good	Șterge definitiv această copie a modificărilor dvs.
@@ -1502,6 +1504,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Doz
 K, Q, MM …	K, Q, MM …
 Keep	Păstrează
 Keep connections	Păstrează conexiunile
+Keep its content	Păstrează conținutul
 Keep on this page	Păstrează pe această pagină
 Keep sub-pages (3.a, 3.1) with the page before	Păstrarea subpaginilor (3.a, 3.1) cu pagina anterioară
 Keep the degree of protection	Menținerea gradului de protecție
@@ -2051,6 +2054,7 @@ Only in the project	Numai în proiect
 Only messages of the current page	Numai mesajele paginii curente
 Only of the same function category	Doar din aceeași categorie de funcții
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
+Only one option of a group is active	Numai o opțiune a unui grup este activă
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
 Only tags with a question mark (pasted to number later)	Numai identificatori cu semn de întrebare (lipiți pentru numerotare ulterioară)
@@ -2426,6 +2430,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Readuce fiecare dispozitiv al simulării în repaus și timpul ei la zero
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Plasează desenul DXF / DWG al altei specialități sub pagină, legat de fișierul său și plasat după originea sa la scara paginii; elementele sale nu pot fi editate
 Puts the page back into the main window	Pune pagina înapoi în fereastra principală
+Puts the pages and objects of the option back into the project	Pune înapoi în proiect paginile și obiectele opțiunii
 Puts the project into the folder it was opened from	Plasează proiectul în folderul din care a fost deschis
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Plasează pe tavanul încăperii cel mai mic câmp regulat din acest corp de iluminat care atinge iluminarea necesară
 Quick fix: one undo step	Corecție rapidă: un pas de anulare
@@ -2512,6 +2517,7 @@ Remove the folder from the database	Eliminarea folderului din baza de date
 Remove the language (its translations stay in the dictionary)	Eliminare limbă (traducerile ei rămân în dicționar)
 Remove the macro box (its items stay)	Eliminarea casetei macro (elementele sale rămân)
 Remove the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Eliminați opțiunea dezactivată {}? Are {} obiecte, dintre care {} pagini.
 Remove the value	Eliminarea valorii
 Remove the {} messages no longer reported	Eliminare {} mesaje care nu mai sunt raportate
 Remove unused	Eliminare neutilizați
@@ -3075,6 +3081,7 @@ Switched-off option	Opțiune dezactivată
 Switched-off options	Opțiuni dezactivate
 Switches	Întrerupătoare
 Switches the options with a condition by the configurator options	Comută opțiunile cu condiție conform opțiunilor configuratorului
+Switches the other options of its group off	Dezactivează celelalte opțiuni ale grupului său
 Switches to this workspace with its panes at their default places	Comută la acest spațiu de lucru cu panourile la locurile lor implicite
 Switches, push buttons and room thermostats	Întrerupătoare, butoane și termostate de cameră
 Symbol editor	Editor de simboluri

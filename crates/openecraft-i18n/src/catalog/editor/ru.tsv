@@ -795,6 +795,7 @@ Delete enclosure	Удалить корпус
 Delete enclosure {} with everything placed in it?	Удалить корпус {} со всем, что в нём размещено?
 Delete group	Удалить группу
 Delete harness (its wires are removed from it)	Удалить жгут (его провода отвязываются от него)
+Delete its content too	Удалить и её содержимое
 Delete link	Удалить связь
 Delete loop	Удалить контур
 Delete macro	Удалить макрос
@@ -824,6 +825,7 @@ Deleted by {} on {}	Удалил(а) {} {}
 Deleted completely: {} items of the layout, {} functions on the pages	Удалено полностью: {} элементов компоновки, {} функций на страницах
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Удалено полностью: {} элементов компоновки, {} функций на страницах; {} функций остаются на страницах, которые нельзя редактировать
 Deleted on {}	Удалено {}
+Deletes the pages and objects of the option from the project	Удаляет листы и объекты опции из проекта
 Deletes the report blocks at and below this level with the pages they generated	Удаляет блоки отчётов на этом уровне и ниже вместе с созданными ими страницами
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Удаляет выбранные устройства из всего проекта: их функции на всех страницах, их места в компоновке шкафа и в 3D-виде, их данные устройства; выбранная клемма удаляется отдельно
 Deletes this copy of your changes for good	Окончательно удаляет эту копию ваших изменений
@@ -1501,6 +1503,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Р�
 K, Q, MM …	K, Q, MM …
 Keep	Оставить
 Keep connections	Сохранять соединения
+Keep its content	Сохранить её содержимое
 Keep on this page	Оставить на этом листе
 Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлисты (3.a, 3.1) при предыдущем листе
 Keep the degree of protection	Сохранять степень защиты
@@ -2050,6 +2053,7 @@ Only in the project	Только в проекте
 Only messages of the current page	Только сообщения текущего листа
 Only of the same function category	Только той же категории функций
 Only on pages of these types (none ticked: on all)	Только на листах этих типов (ничего не отмечено: на всех)
+Only one option of a group is active	В группе активна только одна опция
 Only parts whose function template provides the device's main function	Только изделия, шаблон функций которых предоставляет главную функцию устройства
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
 Only tags with a question mark (pasted to number later)	Только обозначения с вопросительным знаком (вставлены для последующей нумерации)
@@ -2425,6 +2429,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Возвращает все устройства симуляции в состояние покоя и обнуляет её время
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Помещает чертёж DXF / DWG другой специальности под страницу, связанным со своим файлом и размещённым по своему началу координат в масштабе страницы; его элементы нельзя редактировать
 Puts the page back into the main window	Возвращает лист в главное окно
+Puts the pages and objects of the option back into the project	Возвращает листы и объекты опции в проект
 Puts the project into the folder it was opened from	Помещает проект в папку, из которой он был открыт
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ставит на потолок помещения наименьшее правильное поле этого светильника, достигающее требуемой освещённости
 Quick fix: one undo step	Быстрое исправление: один шаг отмены
@@ -2511,6 +2516,7 @@ Remove the folder from the database	Удалить папку из базы да
 Remove the language (its translations stay in the dictionary)	Удалить язык (его переводы остаются в словаре)
 Remove the macro box (its items stay)	Удалить рамку макроса (её элементы остаются)
 Remove the mounting plane with everything mounted on it	Удалить монтажную плоскость со всем, что на ней смонтировано
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Удалить отключённую опцию {}? Объектов: {}, из них листов: {}.
 Remove the value	Удалить значение
 Remove the {} messages no longer reported	Удалить сообщения, которые больше не выдаются ({})
 Remove unused	Удалить неиспользуемые
@@ -3074,6 +3080,7 @@ Switched-off option	Отключённая опция
 Switched-off options	Отключённые опции
 Switches	Выключатели
 Switches the options with a condition by the configurator options	Переключает опции с условием по параметрам конфигуратора
+Switches the other options of its group off	Отключает остальные опции своей группы
 Switches to this workspace with its panes at their default places	Переключает на это рабочее пространство с панелями на их местах по умолчанию
 Switches, push buttons and room thermostats	Выключатели, кнопки и комнатные термостаты
 Symbol editor	Редактор символов

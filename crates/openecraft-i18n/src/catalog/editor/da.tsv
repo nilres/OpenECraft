@@ -796,6 +796,7 @@ Delete enclosure	Slet kapsling
 Delete enclosure {} with everything placed in it?	Slet kapslingen {} med alt, der er placeret i den?
 Delete group	Slet gruppe
 Delete harness (its wires are removed from it)	Slet ledningsnet (dets ledninger fjernes fra det)
+Delete its content too	Slet også indholdet
 Delete link	Slet forbindelse
 Delete loop	Slet sløjfe
 Delete macro	Slet makro
@@ -825,6 +826,7 @@ Deleted by {} on {}	Slettet af {} den {}
 Deleted completely: {} items of the layout, {} functions on the pages	Slettet helt: {} elementer i layoutet, {} funktioner på siderne
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Slettet helt: {} elementer i layoutet, {} funktioner på siderne; {} funktioner bliver på sider, der ikke kan redigeres
 Deleted on {}	Slettet den {}
+Deletes the pages and objects of the option from the project	Sletter optionens sider og objekter fra projektet
 Deletes the report blocks at and below this level with the pages they generated	Sletter rapportblokkene på og under dette niveau med de sider, de har genereret
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Sletter de markerede enheder fra hele projektet: deres funktioner på alle sider, deres pladser i skabslayoutet og i 3D-visningen, deres enhedsdata; en markeret klemme slettes alene
 Deletes this copy of your changes for good	Sletter denne kopi af dine ændringer for altid
@@ -1502,6 +1504,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Sam
 K, Q, MM …	K, Q, MM …
 Keep	Behold
 Keep connections	Bevar forbindelser
+Keep its content	Behold indholdet
 Keep on this page	Behold på denne side
 Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen med den forrige side
 Keep the degree of protection	Bevar kapslingsklassen
@@ -2051,6 +2054,7 @@ Only in the project	Kun i projektet
 Only messages of the current page	Kun meddelelser for den aktuelle side
 Only of the same function category	Kun af samme funktionskategori
 Only on pages of these types (none ticked: on all)	Kun på sider af disse typer (ingen markeret: på alle)
+Only one option of a group is active	Kun én option i en gruppe er aktiv
 Only parts whose function template provides the device's main function	Kun artikler, hvis funktionsskabelon leverer enhedens hovedfunktion
 Only rows that pass all filters are shown	Kun rækker, der opfylder alle filtre, vises
 Only tags with a question mark (pasted to number later)	Kun betegnelser med spørgsmålstegn (indsat til senere nummerering)
@@ -2426,6 +2430,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	Sætter alle simuleringens enheder tilbage i hvile og dens tid til nul
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Lægger DXF- / DWG-tegningen fra et andet fag under siden, knyttet til sin fil og placeret efter sin oprindelse i sidens skala; dens elementer kan ikke redigeres
 Puts the page back into the main window	Sætter siden tilbage i hovedvinduet
+Puts the pages and objects of the option back into the project	Lægger optionens sider og objekter tilbage i projektet
 Puts the project into the folder it was opened from	Lægger projektet i den mappe, det blev åbnet fra
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Placerer det mindste regelmæssige felt af denne armatur, der når den krævede belysningsstyrke, på rummets loft
 Quick fix: one undo step	Hurtig rettelse: ét fortryd-trin
@@ -2512,6 +2517,7 @@ Remove the folder from the database	Fjern mappen fra databasen
 Remove the language (its translations stay in the dictionary)	Fjern sproget (dets oversættelser bliver i ordbogen)
 Remove the macro box (its items stay)	Fjern makroboksen (dens elementer bevares)
 Remove the mounting plane with everything mounted on it	Fjern monteringsplanet med alt, hvad der er monteret på det
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Fjern den slukkede option {}? Den har {} objekter, heraf {} sider.
 Remove the value	Fjern værdien
 Remove the {} messages no longer reported	Fjern de {} meddelelser, der ikke længere rapporteres
 Remove unused	Fjern ubrugte
@@ -3075,6 +3081,7 @@ Switched-off option	Slukket option
 Switched-off options	Slukkede optioner
 Switches	Afbrydere
 Switches the options with a condition by the configurator options	Skifter optionerne med en betingelse efter konfiguratorens optioner
+Switches the other options of its group off	Slår de andre optioner i gruppen fra
 Switches to this workspace with its panes at their default places	Skifter til dette arbejdsområde med panelerne på deres standardpladser
 Switches, push buttons and room thermostats	Afbrydere, trykknapper og rumtermostater
 Symbol editor	Symboleditor

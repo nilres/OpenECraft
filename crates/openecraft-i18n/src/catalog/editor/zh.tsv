@@ -773,6 +773,7 @@ Delete enclosure	删除机柜
 Delete enclosure {} with everything placed in it?	删除机柜 {} 及其中放置的所有内容？
 Delete group	删除组
 Delete harness (its wires are removed from it)	删除线束（其导线将从中移除）
+Delete its content too	同时删除其内容
 Delete loop	删除回路
 Delete macro	删除宏
 Delete node	删除节点
@@ -800,6 +801,7 @@ Deleted by {} on {}	由 {} 删除：{}
 Deleted completely: {} items of the layout, {} functions on the pages	已完全删除：布局中的 {} 个元素，页面上的 {} 个功能
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	已完全删除：布局中的 {} 个元素，页面上的 {} 个功能；{} 个功能保留在无法编辑的页面上
 Deleted on {}	删除时间：{}
+Deletes the pages and objects of the option from the project	从项目中删除该选项的页和对象
 Deletes the report blocks at and below this level with the pages they generated	删除此层级及其下层的报表块及其生成的页面
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	从整个项目中删除所选设备：它们在所有页面上的功能、在柜体布局和3D视图中的位置以及设备数据；所选端子单独删除
 Deletes this copy of your changes for good	永久删除你的更改的此副本
@@ -1460,6 +1462,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	接
 K, Q, MM …	K、Q、MM …
 Keep	保留
 Keep connections	保持连接
+Keep its content	保留其内容
 Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
 Keep the degree of protection	保持防护等级
@@ -1986,6 +1989,7 @@ Only frames no page uses can be deleted	只能删除没有页使用的图框
 Only in the project	仅在项目中
 Only messages of the current page	仅限当前页的消息
 Only on pages of these types (none ticked: on all)	仅在这些类型的页上（未勾选 = 所有页）
+Only one option of a group is active	一个组中只能激活一个选项
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
 Only tags with a question mark (pasted to number later)	仅限带问号的标识符（粘贴后稍后编号）
@@ -2348,6 +2352,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	将仿真的所有设备恢复到初始状态，并将仿真时间重置为零
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	将其他专业的 DXF / DWG 图纸放在页下方，与其文件关联，按其原点以页的比例放置；其元素无法编辑
 Puts the page back into the main window	将页面放回主窗口
+Puts the pages and objects of the option back into the project	将该选项的页和对象放回项目
 Puts the project into the folder it was opened from	将项目放入打开时所在的文件夹
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	在房间天花板上放置此灯具达到所要求照度的最小规则阵列
 Quick fix: one undo step	快速修复：一个撤销步骤
@@ -2430,6 +2435,7 @@ Remove the folder from the database	从数据库中删除该文件夹
 Remove the language (its translations stay in the dictionary)	移除该语言（其翻译保留在词典中）
 Remove the macro box (its items stay)	删除宏边框（其元素保留）
 Remove the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
+Remove the switched-off option {}? It has {} objects, {} of them pages.	移除未激活的选项 {}？它有 {} 个对象，其中 {} 个是页。
 Remove the value	删除值
 Remove the {} messages no longer reported	删除 {} 条不再报告的消息
 Remove unused	移除未使用的
@@ -2975,6 +2981,7 @@ Switched-off option	未激活的选项
 Switched-off options	未激活的选项
 Switches	开关
 Switches the options with a condition by the configurator options	根据配置器选项切换带条件的选项
+Switches the other options of its group off	停用其组中的其他选项
 Switches to this workspace with its panes at their default places	切换到此工作区，并将其窗格恢复到默认位置
 Switches, push buttons and room thermostats	开关、按钮和室内温控器
 Symbol editor	符号编辑器

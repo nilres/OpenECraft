@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{}没有 {}；可用：{}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0、A1、A2、A3、A4、Letter、Legal、Tabloid 或 custom
 Accepts a message as checked, so that it is no longer counted until it changes	将消息接受为已检查，使其在发生变化之前不再计数
 Accessory part number, e.g. GEN.GLAND-M25	附件部件编号，例如 GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	激活（显示）或停用（隐藏）项目选项的内容
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	激活（显示）或停用（隐藏）项目选项的内容；激活组中的一个选项会停用该组的其他选项
 Additional power loss in W	附加功率损耗 (W)
 Address scheme: siemens, iec or rockwell	地址方案：siemens、iec 或 rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	向屋顶添加光伏阵列：组件行安装在导轨和屋面挂钩上并与坡面平行，或在平屋顶上倾斜或东西向安装在配重式安装底座上；未给出 x 和 z 时位于前坡面或右坡面的中间。未给出建筑物和屋顶时为场地上的地面阵列：打入式立柱上的倾斜支架排，未给出 x 和 z 时位于设施中已有对象的前方。组件和安装材料计入物料清单
@@ -40,7 +40,7 @@ Adds a dimension between two points on a face of an enclosure; an end on a point
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	添加布线网络的节点（分支点、穿墙点、到达机柜或设备的点）
 Adds a page	添加页
 Adds a planned device to a segment or changes it	向规划段添加或更改已规划设备
-Adds a project option or changes its description and condition	添加项目选项或更改其描述和条件
+Adds a project option or changes its description, condition and group; what is not given stays	添加项目选项或更改其描述、条件和组；未指定的内容保持不变
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	在安装板上方添加布线优先采用的布线路径（电缆桥架、管子导向）
 Adds a segment below another one (or at the top)	在另一个规划段下方（或顶层）添加规划段
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	在两个节点之间添加布线网络的布线段：电缆托盘、梯架、线槽、导管、拖链、直埋或自由敷设
@@ -512,6 +512,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	导体支架的最大间距，mm（默认 1000）
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器和命令在此页上捕捉到它（仅原理图页、概览页和图形页）；0：无自身栅格，编辑器使用用户的栅格大小，命令使用 4 mm
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	只能激活其中一个的选项组，例如 Voltage（留空：无）；组中另一个选项处于激活状态时，该选项会被停用
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	将元素组合为可一起选择和移动的组件；不指定名称时，元素将脱离其组件
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	元件的固定点：设备导轨卡扣的 start（左边或上边）、center（默认）或 end；背面的 top_left, top, top_right, left, middle, right, bottom_left, bottom 或 bottom_right；其部件的孔为 hole1, hole2 …
@@ -1251,7 +1252,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	删除模板的参数或公式
 Removes a planned device from a segment	从规划段中删除已规划设备
 Removes a project function definition; its symbols go back to their built-in one	删除项目功能定义；其符号恢复为内置定义
-Removes a project option; its content stays in the project	删除项目选项；其内容保留在项目中
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	删除项目选项；其内容保留在项目中，或随未激活的选项一起删除（content）
 Removes a reference drawing from its page or level	从页或楼层删除参考图纸
 Removes a report block; the pages it generated stay	移除报表块；其生成的页保留
 Removes a routing path or reservation	移除布线路径或预留
@@ -1867,6 +1868,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s、tn_c、tn_c_s、tt 或 it
 too long	过长
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray（默认）, ladder, trunking, conduit, drag_chain, buried 或 free
+true: delete the pages and objects of the option too; it has to be switched off	true：同时删除该选项的页和对象；该选项必须已停用
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true：将垂直点的两个文本沿导线旋转（需要侧为 auto，丢弃手动放置的文本）。false：恢复水平
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、service_unit、manifold、power_unit 或 other
 wired, problem or open	wired、problem 或 open

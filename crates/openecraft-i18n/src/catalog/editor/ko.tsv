@@ -774,6 +774,7 @@ Delete enclosure	외함 삭제
 Delete enclosure {} with everything placed in it?	외함 {}을(를) 그 안에 배치된 모든 것과 함께 삭제하시겠습니까?
 Delete group	그룹 삭제
 Delete harness (its wires are removed from it)	하네스 삭제(하네스의 전선은 하네스에서 제거됨)
+Delete its content too	내용도 삭제
 Delete loop	루프 삭제
 Delete macro	매크로 삭제
 Delete node	노드 삭제
@@ -801,6 +802,7 @@ Deleted by {} on {}	{}이(가) 삭제함: {}
 Deleted completely: {} items of the layout, {} functions on the pages	완전히 삭제됨: 레이아웃 요소 {}개, 페이지의 기능 {}개
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	완전히 삭제됨: 레이아웃 요소 {}개, 페이지의 기능 {}개. 기능 {}개는 편집할 수 없는 페이지에 남습니다
 Deleted on {}	삭제됨: {}
+Deletes the pages and objects of the option from the project	옵션의 페이지와 개체를 프로젝트에서 삭제합니다
 Deletes the report blocks at and below this level with the pages they generated	이 수준과 그 하위의 보고서 블록을 생성한 페이지와 함께 삭제합니다
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	선택한 장치를 전체 프로젝트에서 삭제합니다: 모든 페이지의 기능, 패널 레이아웃과 3D 뷰의 위치, 장치 데이터. 선택한 단자는 그것만 삭제됩니다
 Deletes this copy of your changes for good	이 변경 내용의 사본을 영구히 삭제합니다
@@ -1461,6 +1463,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	정
 K, Q, MM …	K, Q, MM …
 Keep	유지
 Keep connections	연결 유지
+Keep its content	내용 유지
 Keep on this page	이 페이지에 유지
 Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이전 페이지와 함께 유지
 Keep the degree of protection	보호 등급 유지
@@ -1988,6 +1991,7 @@ Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 
 Only in the project	프로젝트에만 있음
 Only messages of the current page	현재 페이지의 메시지만
 Only on pages of these types (none ticked: on all)	이 유형의 페이지에서만(선택 없음 = 모두)
+Only one option of a group is active	그룹에서 옵션 하나만 활성 상태입니다
 Only parts whose function template provides the device's main function	기능 템플릿이 장치의 주 기능을 제공하는 부품만
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
 Only tags with a question mark (pasted to number later)	물음표가 있는 태그만 (나중에 번호를 매기려고 붙여넣은 것)
@@ -2350,6 +2354,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	시뮬레이션의 모든 장치를 초기 상태로, 시간을 0으로 되돌립니다
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	다른 공종의 DXF / DWG 도면을 페이지 아래에 놓고, 해당 파일에 연결하여 원점 기준으로 페이지의 배율에 맞춰 배치합니다. 요소는 편집할 수 없습니다
 Puts the page back into the main window	페이지를 기본 창으로 되돌립니다
+Puts the pages and objects of the option back into the project	옵션의 페이지와 개체를 프로젝트에 다시 넣습니다
 Puts the project into the folder it was opened from	프로젝트를 연 폴더에 프로젝트를 넣습니다
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	요구 조도에 도달하는 이 조명기구의 가장 작은 규칙적 배열을 방 천장에 놓습니다
 Quick fix: one undo step	빠른 수정: 실행 취소 1단계
@@ -2432,6 +2437,7 @@ Remove the folder from the database	데이터베이스에서 폴더 제거
 Remove the language (its translations stay in the dictionary)	언어 제거(번역은 사전에 남음)
 Remove the macro box (its items stay)	매크로 박스 제거(항목은 유지됨)
 Remove the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거
+Remove the switched-off option {}? It has {} objects, {} of them pages.	비활성 옵션 {}을(를) 제거할까요? 개체 {}개가 있으며 그중 페이지는 {}개입니다.
 Remove the value	값 제거
 Remove the {} messages no longer reported	더 이상 보고되지 않는 메시지 {}개 제거
 Remove unused	사용하지 않는 항목 제거
@@ -2978,6 +2984,7 @@ Switched-off option	비활성 옵션
 Switched-off options	비활성 옵션
 Switches	스위치
 Switches the options with a condition by the configurator options	조건이 있는 옵션을 컨피규레이터 옵션에 따라 전환합니다
+Switches the other options of its group off	같은 그룹의 다른 옵션을 끕니다
 Switches to this workspace with its panes at their default places	이 작업 공간으로 전환하고 창을 기본 위치로 되돌립니다
 Switches, push buttons and room thermostats	스위치, 푸시 버튼 및 실내 온도 조절기
 Symbol editor	심볼 편집기

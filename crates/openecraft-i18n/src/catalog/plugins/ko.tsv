@@ -28,7 +28,7 @@ A {} has no {}; it takes {}	{}에는 {}이(가) 없습니다. 사용 가능: {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid 또는 custom
 Accepts a message as checked, so that it is no longer counted until it changes	메시지를 확인됨으로 승인하여 메시지가 변경될 때까지 더 이상 집계하지 않습니다
 Accessory part number, e.g. GEN.GLAND-M25	부속품 부품 번호(예: GEN.GLAND-M25)
-Activates (shows) or deactivates (hides) the content of a project option	프로젝트 옵션의 내용을 활성화(표시)하거나 비활성화(숨기기)합니다
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	프로젝트 옵션의 내용을 활성화(표시)하거나 비활성화(숨기기)합니다. 그룹의 한 옵션을 활성화하면 그룹의 다른 옵션은 비활성화됩니다
 Additional power loss in W	추가 전력 손실(W)
 Address scheme: siemens, iec or rockwell	주소 체계: siemens, iec 또는 rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	지붕에 태양광 어레이를 추가합니다: 경사 지붕면과 평행하게 레일과 지붕 후크 위에 모듈 열을 놓거나, 평지붕에는 기울여 또는 동서 방향으로 밸러스트 가대 위에 놓습니다. x와 z가 없으면 앞쪽 또는 오른쪽 지붕면의 가운데에 놓습니다. 건물과 지붕이 없으면 부지에 지상형 어레이를 만듭니다: 항타 말뚝 위에 기울어진 가대를 열로 놓으며, x와 z가 없으면 설비에 있는 것의 앞에 놓습니다. 모듈과 설치 자재는 자재 명세서에 들어갑니다
@@ -40,7 +40,7 @@ Adds a dimension between two points on a face of an enclosure; an end on a point
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
-Adds a project option or changes its description and condition	프로젝트 옵션을 추가하거나 설명과 조건을 변경합니다
+Adds a project option or changes its description, condition and group; what is not given stays	프로젝트 옵션을 추가하거나 설명, 조건 및 그룹을 변경합니다. 지정하지 않은 것은 그대로 유지됩니다
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	장착 플레이트 위에 경로가 우선 사용하는 배선 경로(케이블 트레이, 튜브 가이드)를 추가합니다
 Adds a segment below another one (or at the top)	다른 세그먼트 아래(또는 최상위)에 세그먼트를 추가합니다
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	두 노드 사이에 필드 경로 네트워크의 구간(케이블 트레이, 래더, 덕트, 전선관, 케이블 체인, 지중 매설 또는 자유 포설)을 추가합니다
@@ -512,6 +512,7 @@ Gives the plot a year of weather for the daylight of the rooms over a year (calc
 Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 최대 간격, mm (기본값 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	레일을 따라 지붕 후크의 최대 간격 (지상형: 가대를 따라 말뚝의 최대 간격) (mm)
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	페이지의 그리드 크기(mm), 편집기의 그리드 크기 중 하나(보기 › 그리드 크기), 편집기와 명령이 이 페이지에서 여기에 스냅합니다 (회로도, 개요 및 그래픽 페이지만). 0: 자체 크기 없음, 편집기에서는 사용자의 그리드 크기, 명령에서는 4 mm 적용
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	하나만 활성일 수 있는 옵션 그룹, 예: Voltage(비워 두면 없음). 그룹의 다른 옵션이 활성 상태이면 이 옵션은 꺼집니다
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	항목을 함께 선택되고 이동되는 어셈블리로 그룹화합니다. 이름이 없으면 항목이 어셈블리에서 해제됩니다
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	생성할 그룹, 와일드카드 허용(-X*, -W1). 비우면 모두
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	항목의 기준점: 기기의 레일 장착부의 start (왼쪽 또는 위쪽 끝), center (기본값) 또는 end; 후면의 top_left, top, top_right, left, middle, right, bottom_left, bottom 또는 bottom_right; 부품의 구멍은 hole1, hole2 …
@@ -1251,7 +1252,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	템플릿의 매개 변수 또는 수식을 제거합니다
 Removes a planned device from a segment	세그먼트에서 계획된 장치를 제거합니다
 Removes a project function definition; its symbols go back to their built-in one	프로젝트 기능 정의를 제거합니다. 해당 심볼은 기본 제공 정의로 되돌아갑니다
-Removes a project option; its content stays in the project	프로젝트 옵션을 제거합니다. 해당 내용은 프로젝트에 남습니다
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	프로젝트 옵션을 제거합니다. 해당 내용은 프로젝트에 남거나 비활성 옵션과 함께 삭제됩니다(content)
 Removes a reference drawing from its page or level	참조 도면을 해당 페이지 또는 층에서 제거합니다
 Removes a report block; the pages it generated stay	보고서 블록을 제거합니다. 생성된 페이지는 유지됩니다
 Removes a routing path or reservation	배선 경로 또는 예약을 제거합니다
@@ -1867,6 +1868,7 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt 또는 it
 too long	너무 김
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray(기본값), ladder, trunking, conduit, drag_chain, buried 또는 free
+true: delete the pages and objects of the option too; it has to be switched off	true: 옵션의 페이지와 개체도 삭제합니다. 옵션이 꺼져 있어야 합니다
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: 수직 점의 도체를 따라 두 텍스트를 회전 (측면이 auto여야 하며 수동 배치 텍스트는 삭제). false: 다시 수평
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit 또는 other
 wired, problem or open	wired, problem 또는 open

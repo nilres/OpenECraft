@@ -183,9 +183,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "define_model_option",
-        help: tr_const!("Adds a project option or changes its description and condition"),
+        help: tr_const!("Adds a project option or changes its description, condition and group; what is not given stays"),
         params: &[
             param("name", Kind::Str, tr_const!("Option name")),
+            optional("group", Kind::Str, tr_const!("Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off")),
             optional("description", Kind::Str, tr_const!("Description")),
             optional("condition", Kind::Str, tr_const!("Configurator condition, e.g. HEATER=yes (empty: switched by hand)")),
         ],
@@ -193,8 +194,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "remove_model_option",
-        help: tr_const!("Removes a project option; its content stays in the project"),
-        params: &[param("name", Kind::Str, tr_const!("Option name"))],
+        help: tr_const!("Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Option name")),
+            optional("content", Kind::Bool, tr_const!("true: delete the pages and objects of the option too; it has to be switched off")),
+        ],
         run: remove_model_option,
     },
     CtxSpec {
@@ -221,7 +225,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_model_option",
-        help: tr_const!("Activates (shows) or deactivates (hides) the content of a project option"),
+        help: tr_const!("Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group"),
         params: &[param("name", Kind::Str, tr_const!("Option name")), param("active", Kind::Bool, tr_const!("Show the content"))],
         run: set_model_option,
     },
@@ -680,7 +684,7 @@ fn options_json(prj: &Project) -> Value {
         .model_options
         .options
         .iter()
-        .map(|o| json!({ "name": o.name, "description": o.description, "condition": o.condition, "active": o.active, "members": o.members.len(), "pages": options::page_count(prj, o) }))
+        .map(|o| json!({ "name": o.name, "group": o.group, "description": o.description, "condition": o.condition, "active": o.active, "members": o.members.len(), "pages": options::page_count(prj, o) }))
         .collect::<Vec<_>>())
 }
 
@@ -707,20 +711,43 @@ fn restore_lost_content(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn define_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
     ctx.edit(|prj| {
-        let old = prj.model_options.get(a.req("name"));
+        let old = prj.model_options.get(name);
         let description = a.str("description").map(String::from).or_else(|| old.map(|o| o.description.clone())).unwrap_or_default();
         let condition = a.str("condition").map(String::from).or_else(|| old.map(|o| o.condition.clone())).unwrap_or_default();
-        options::define(prj, a.req("name"), &description, &condition)?;
-        Ok(options_json(prj))
-    })
+        options::define(prj, name, &description, &condition)?;
+        a.str("group").map_or(Ok(()), |group| options::set_group(prj, name, group))
+    })?;
+    if a.str("group").is_some() && !options::rivals(ctx.project(), name).is_empty() {
+        switch_option(ctx, name, false)?;
+    }
+    Ok(options_json(ctx.project()))
 }
 
 fn remove_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
+        if a.flag("content") {
+            let n = delete_option_content(prj, a.req("name"))?;
+            return Ok(json!({ "deleted": n, "options": options_json(prj) }));
+        }
         options::remove(prj, a.req("name"))?;
         Ok(options_json(prj))
     })
+}
+
+/// [`options::remove_with_content`]; a report block that follows the project goes with the last of its pages, as with
+/// `delete_page`: it would make them again.
+fn delete_option_content(prj: &mut Project, name: &str) -> Result<usize, String> {
+    let shown = |prj: &Project, i: usize| prj.whole_pages().any(|pg| pg.report.as_ref().is_some_and(|r| r.is_of(&prj.report_blocks[i])));
+    let had: Vec<usize> = (0..prj.report_blocks.len()).filter(|&i| prj.report_blocks[i].auto && shown(prj, i)).collect();
+    let n = options::remove_with_content(prj, name)?;
+    for i in had.into_iter().rev() {
+        if !shown(prj, i) {
+            prj.report_blocks.remove(i);
+        }
+    }
+    Ok(n)
 }
 
 /// Item ids and the ids of the named pages.
@@ -790,8 +817,13 @@ fn switch_option(ctx: &mut Ctx, name: &str, active: bool) -> Result<usize, Strin
 }
 
 fn set_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let moved = switch_option(ctx, a.req("name"), a.flag("active"))?;
-    Ok(json!({ "moved": moved, "options": options_json(ctx.project()) }))
+    let (name, active) = (a.req("name"), a.flag("active"));
+    let mut moved = switch_option(ctx, name, active)?;
+    let others = if active { options::rivals(ctx.project(), name) } else { Vec::new() };
+    for other in &others {
+        moved += switch_option(ctx, other, false)?;
+    }
+    Ok(json!({ "moved": moved, "switched_off": others, "options": options_json(ctx.project()) }))
 }
 
 fn set_accept_properties_from_macros(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

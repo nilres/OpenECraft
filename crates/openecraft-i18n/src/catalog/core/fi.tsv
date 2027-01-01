@@ -2117,6 +2117,7 @@ Operator desk	Ohjauspöytä
 Operator panel	Ohjauspaneeli
 Option content {} is kept without a page: its page {} no longer exists	Option sisältö {} säilytetään ilman sivua: sen sivua {} ei enää ole
 Option content {} is kept without a page: the project holds another state of it	Option sisältö {} säilytetään ilman sivua: projektissa on siitä toinen tila
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Vaihtoehtoryhmä {}: {} ovat aktiivisia yhtä aikaa, mutta vain yksi ryhmän vaihtoehto voi olla. Kytke yksi niistä uudelleen päälle, niin muut kytkeytyvät pois
 Option {} is inactive: its content is hidden	Vaihtoehto {} ei ole aktiivinen: sen sisältö on piilotettu
 Option {} is there twice	Vaihtoehto {} esiintyy kahdesti
 Option {}: a parameter takes no braces and no blanks around a value	Vaihtoehto {}: parametri ei salli aaltosulkeita eikä välilyöntejä arvon ympärillä
@@ -3123,6 +3124,7 @@ Surge suppressor	Ylijännitesuoja
 Surroundings (lx)	Ympäristö (lx)
 Swing frame {}	Kääntökehys {}
 Switch	Kytkin
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Kytke vaihtoehto {} ensin pois: vain pois kytketyn vaihtoehdon sisältö poistetaan sen mukana
 Switch, 1-pole (installation)	Kytkin, 1-napainen (asennus)
 Switch-disconnector (single-line)	Kuormanerotin (yksiviivakaavio)
 Switch-disconnector 1-pole	Kuormanerotin, 1-napainen
@@ -3332,6 +3334,7 @@ The comparison scheme {} has no usable matching key for the kind {}	Vertailukaav
 The component of the page fails	Sivun komponentti epäonnistuu
 The component {} is not pinned	Komponenttia {} ei ole kiinnitetty
 The computer ID does not belong to project {}	Tietokoneen tunnus ei kuulu projektiin {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Vaihtoehtojen {} ja {} ehdot täyttyvät molemmat, mutta vain yksi ryhmän {} vaihtoehto voi olla aktiivinen
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
 The configuration needs a name	Kokoonpano tarvitsee nimen
 The configuration {} has generated pages ({}): choose whether to keep or delete them	Konfiguraatiolla {} on luotuja sivuja ({}): valitse, säilytetäänkö vai poistetaanko ne
