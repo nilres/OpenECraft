@@ -911,6 +911,7 @@ Hip roof	Acoperiș în patru ape
 Hold-up time	Timp de menținere la căderea rețelei
 Holding power	Putere de menținere
 Holds both sides of a merge conflict of git	Conține ambele părți ale unui conflict de îmbinare git
+Holes	Găuri
 Horizontal, above the floor	Orizontală, deasupra pardoselii
 Horizontal, below the ceiling	Orizontală, sub tavan
 Horn (NFPA)	Claxon (NFPA)
@@ -1349,6 +1350,8 @@ No client number is left for this working copy	Nu a mai rămas niciun număr de 
 No connection between {} and {}	Nicio conexiune între {} și {}
 No devices to add to the single-line diagram	Niciun dispozitiv de adăugat în schema monofilară
 No document embedded - choose a file in the page properties	Niciun document încorporat - alegeți un fișier în proprietățile paginii
+No enclosure has a hole or a cutout	Nicio carcasă nu are o gaură sau un decupaj
+No enclosure in the panel layout yet.	Nu există încă nicio carcasă în amplasarea panoului.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nu există loc liber pentru o presetupă pe fețele prin care poate ieși cablul: faceți loc sau adăugați o flanșă de intrare a cablurilor
 No furniture and no task area {}	Nicio piesă de mobilier și nicio zonă de lucru {}
 No identifying letter for the device tag.	Nicio literă de identificare pentru identificatorul de dispozitiv.
@@ -2364,12 +2367,14 @@ The key {} is written more than once	Cheia {} este scrisă de mai multe ori
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Tipul aparatelor desenate ca {} în planuri: stau în încăperile lor ca doze de conectare pentru aparate
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schema de marcare {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
 The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
+The layer {} has two colours	Stratul {} are două culori
 The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Nivelurile bornelor cu mai multe niveluri: bornele cu același număr au fost puse pe niveluri în ordinea lor
 The library files could not be applied: {}	Fișierele bibliotecii nu au putut fi aplicate: {}
 The library holds {} macros; name one	Biblioteca conține {} macro-uri; indicați unul
 The light transmittance of a glass is above 0 and at most 1	Factorul de transmisie luminoasă al unei sticle este peste 0 și cel mult 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Iluminatul unui etaj de birouri: un birou open-space, un coridor și o sală de ședințe cu utilizările lor, panouri LED cu o distribuție luminoasă proprie și downlight-uri drept câmpurile pe care zona Iluminat le dispune pentru iluminarea cerută de fiecare utilizare; harta de lux a nivelului, raportul încăperilor cu ce cer și ce ating, corpurile de iluminat pe planul de instalare.
+The limit diameter is not a length	Diametrul limită nu este o lungime
 The lock {} was left by a program that stopped and was taken over	Blocarea {} lăsată de un program oprit a fost preluată
 The loop does not end within a cycle	Bucla nu se încheie într-un ciclu
 The luminaire can hang 0 to {} mm below the ceiling	Corpul de iluminat poate fi suspendat de la 0 la {} mm sub tavan
@@ -2422,6 +2427,7 @@ The project folder holds a backup of {}: {}	Folderul proiectului conține o copi
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project has no report blocks	Proiectul nu are blocuri de raport
+The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
 The project is in the older file format {}: upgrade it first	Proiectul are formatul de fișier mai vechi {}: convertiți-l mai întâi
 The project name must not contain these characters: {}	Numele proiectului nu trebuie să conțină aceste caractere: {}
@@ -2494,6 +2500,7 @@ This format needs a page	Acest format necesită o pagină
 This is subproject {} of {}	Acesta este subproiectul {} al {}
 This project is not a subproject	Acest proiect nu este un subproiect
 Thousand circular mils	O mie de circular mil
+Threads	Filete
 Through hole	Gaură de trecere
 Through hole with nut	Gaură de trecere cu piuliță
 Through-beam receiver, 3-wire	Receptor barieră unidirecțională, 3 fire
@@ -2674,6 +2681,7 @@ Wattmeter, recording	Wattmetru, înregistrator
 Wavemeter	Undametru
 Wearing part	Piesă de uzură
 Weld stud	Bolț sudat
+Weld studs	Bolțuri sudate
 Wetted material	Material în contact cu mediul
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ce lasă murdăria din lumina naturală pe sticlă este peste 0 și cel mult 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ce desenează foile de plan lângă încăperile lor, de exemplu legende și note
@@ -2718,6 +2726,7 @@ Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație
 Zener diode	Diodă Zener
+\"{}\" is not a file name	„{}” nu este un nume de fișier
 above	sus
 accepted	acceptat
 added	adăugat
@@ -2875,6 +2884,7 @@ yellow	galben
 {} from the right	{} văzut din dreapta
 {} frozen routes changed their length	{} trasee fixate și-au modificat lungimea
 {} further placements repaired	{} plasări suplimentare reparate
+{} has an unknown placeholder. Known are: {}	{} are un substituent necunoscut. Cunoscuți sunt: {}
 {} has neither a light distribution nor a luminous flux	{} nu are nici distribuție luminoasă, nici flux luminos
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
 {} has no door or window {}	{} nu are ușa sau fereastra {}
@@ -3013,6 +3023,8 @@ yellow	galben
 {}: PV arrays {} and {} lie over each other	{}: câmpurile fotovoltaice {} și {} se suprapun
 {}: \"{}\" is not one of {}	{}: \"{}\" nu este una dintre {}
 {}: a TT system needs a residual current device	{}: un sistem TT necesită un dispozitiv diferențial rezidual
+{}: a layer name has at most {} characters	{}: un nume de strat are cel mult {} caractere
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: un nume de strat are doar litere de la A la Z, cifre și caracterele _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: un ecran este desenat, dar cablul este setat fără ecran
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: un număr de bornă cu nivel se setează cu set_terminal, tabelul bornelor sau proprietățile editorului
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: un conductor de {} mm² este mai gros decât primește punctul de conexiune (cel mult {} mm²)
@@ -3132,6 +3144,7 @@ yellow	galben
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: sistemul de bare cu {} bare unește {} conductoare ({}): scurtcircuit
 {}: the busbar {} of earth electrode {} does not exist	{}: bara {} a prizei de pământ {} nu există
 {}: the class {} has the letter code {} in {}	{}: clasa {} are codul de litere {} în {}
+{}: the colour is a number from 1 to 255	{}: culoarea este un număr de la 1 la 255
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: constrângerea {} ({}) numește un element sau un punct care nu există
 {}: the constraint {} ({}) of {} is off by {}	{}: constrângerea {} ({}) pentru {} este depășită cu {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: decupajul pentru {} trece peste îmbinarea dintre canaturile ușii și se face manual
@@ -3154,6 +3167,7 @@ yellow	galben
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: istoricul nu arată că starea proiectului provine din cea a bibliotecii principale ({}). Trimiterea suprascrie acea stare pentru toți
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: istoricul proiectului nu poate fi citit în întregime, iar proiectul poate să fi eliminat elementul. Se preia numai când îl alegeți
 {}: the labels of the two symbols differ	{}: etichetele celor două simboluri diferă
+{}: the layer has no name	{}: stratul nu are nume
 {}: the lightning protection has no earth electrode	{}: protecția contra trăsnetului nu are priză de pământ
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
 {}: the module {} of PV array {} has no electrical data	{}: modulul {} al câmpului fotovoltaic {} nu are date electrice

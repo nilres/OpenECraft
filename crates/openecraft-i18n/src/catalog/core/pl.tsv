@@ -1360,6 +1360,8 @@ No client number is left for this working copy	Nie pozostał żaden numer klient
 No connection between {} and {}	Brak połączenia między {} a {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
+No enclosure has a hole or a cutout	Żadna obudowa nie ma otworu ani wycięcia
+No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Brak wolnego miejsca na dławnicę na ścianach, przez które kabel może wyjść: zrób miejsce lub dodaj kołnierz wprowadzenia kabli
 No furniture and no task area {}	Brak mebla ani obszaru zadania wzrokowego {}
 No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
@@ -2383,12 +2385,14 @@ The key {} is written more than once	Klucz {} występuje więcej niż raz
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Rodzaj urządzeń narysowanych na rzutach jako {}: stoją w swoich pomieszczeniach jako puszki przyłączeniowe urządzeń
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat oznaczania {} pochodzi z normy {}: aby zmienić schemat projektu, usuń go z normy lub usuń normę z listy
 The last page cannot be deleted	Nie można usunąć ostatniej strony
+The layer {} has two colours	Warstwa {} ma dwa kolory
 The letter code scheme needs a name	System kodów literowych musi mieć nazwę
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Poziomy zacisków wielopoziomowych: zaciski o tym samym numerze umieszczono na poziomach w ich kolejności
 The library files could not be applied: {}	Nie można zastosować plików biblioteki: {}
 The library holds {} macros; name one	Liczba makr w bibliotece: {}; podaj nazwę jednego z nich
 The light transmittance of a glass is above 0 and at most 1	Współczynnik przepuszczania światła przez szybę jest powyżej 0 i co najwyżej 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Oświetlenie piętra biurowego: biuro typu open space, korytarz i sala konferencyjna z ich przeznaczeniami, panele LED z własnym rozsyłem światła i downlighty jako pola, które obszar Oświetlenie rozmieszcza dla natężenia oświetlenia wymaganego przez każde przeznaczenie; mapa luksów poziomu, raport pomieszczeń z tym, czego wymagają i co osiągają, oprawy na planie instalacji.
+The limit diameter is not a length	Średnica graniczna nie jest długością
 The lock {} was left by a program that stopped and was taken over	Blokada {} pozostawiona przez zatrzymany program została przejęta
 The loop does not end within a cycle	Pętla nie kończy się w ciągu jednego cyklu
 The luminaire can hang 0 to {} mm below the ceiling	Oprawa może wisieć od 0 do {} mm pod sufitem
@@ -2441,6 +2445,7 @@ The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapas
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project has no report blocks	Projekt nie ma bloków raportów
+The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
 The project is in the older file format {}: upgrade it first	Projekt ma starszy format pliku {}: najpierw go przekonwertuj
 The project name must not contain these characters: {}	Nazwa projektu nie może zawierać tych znaków: {}
@@ -2514,6 +2519,7 @@ This is subproject {} of {}	To jest podprojekt {} projektu {}
 This project is not a subproject	Ten projekt nie jest podprojektem
 Thousand circular mils	Tysiąc circular mil
 Thread	Gwint
+Threads	Gwinty
 Through hole	Otwór przelotowy
 Through hole with nut	Otwór przelotowy z nakrętką
 Through-beam receiver, 3-wire	Odbiornik bariery jednodrożnej, 3-przewodowy
@@ -2694,6 +2700,7 @@ Wattmeter, recording	Watomierz rejestrujący
 Wavemeter	Falomierz
 Wearing part	Część zużywająca się
 Weld stud	Kołek do przyspawania
+Weld studs	Kołki do przyspawania
 Wetted material	Materiał w kontakcie z medium
 What dirt leaves of the daylight on the glass is above 0 and at most 1	To, co zabrudzenie pozostawia ze światła dziennego na szybie, jest powyżej 0 i co najwyżej 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	To, co arkusze rzutów rysują obok swoich pomieszczeń, np. legendy i uwagi
@@ -2738,6 +2745,7 @@ Wrong number of values for {}	Nieprawidłowa liczba wartości dla {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok produkcji
 Zener diode	Dioda Zenera
+\"{}\" is not a file name	„{}” nie jest nazwą pliku
 above	u góry
 accepted	zaakceptowany
 added	dodano
@@ -2895,6 +2903,7 @@ yellow	żółty
 {} from the right	{} – widok z prawej
 {} frozen routes changed their length	Zamrożone trasy, które zmieniły długość: {}
 {} further placements repaired	Naprawione dodatkowe umieszczenia: {}
+{} has an unknown placeholder. Known are: {}	{} ma nieznany symbol zastępczy. Znane są: {}
 {} has neither a light distribution nor a luminous flux	{} nie ma ani rozsyłu światła, ani strumienia świetlnego
 {} has no MTTFd, B10d, PL or PFHd	{} nie ma MTTFd, B10d, PL ani PFHd
 {} has no door or window {}	{} nie ma drzwi ani okna {}
@@ -3035,6 +3044,8 @@ yellow	żółty
 {}: PV arrays {} and {} lie over each other	{}: instalacje PV {} i {} nachodzą na siebie
 {}: \"{}\" is not one of {}	{}: \"{}\" nie należy do {}
 {}: a TT system needs a residual current device	{}: układ TT wymaga wyłącznika różnicowoprądowego
+{}: a layer name has at most {} characters	{}: nazwa warstwy ma najwyżej {} znaków
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: nazwa warstwy ma tylko litery od A do Z, cyfry i znaki _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: ekran jest narysowany, ale kabel ustawiono bez ekranu
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: numer zacisku z piętrem ustawia set_terminal, tabela zacisków lub właściwości edytora
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: przewód {} mm² jest grubszy, niż przyjmuje punkt połączenia (najwyżej {} mm²)
@@ -3160,6 +3171,7 @@ yellow	żółty
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: system szyn zbiorczych z {} szynami łączy {} przewody ({}): zwarcie
 {}: the busbar {} of earth electrode {} does not exist	{}: szyna {} uziomu {} nie istnieje
 {}: the class {} has the letter code {} in {}	{}: klasa {} ma kod literowy {} w {}
+{}: the colour is a number from 1 to 255	{}: kolor jest liczbą od 1 do 255
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: wiązanie {} ({}) wskazuje element lub punkt, który nie istnieje
 {}: the constraint {} ({}) of {} is off by {}	{}: wiązanie {} ({}) elementów {} odbiega o {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: wycięcie dla {} wystaje poza szczelinę między skrzydłami drzwi i jest wykonywane ręcznie
@@ -3182,6 +3194,7 @@ yellow	żółty
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: historia nie pokazuje, że stan projektu powstał ze stanu w bibliotece głównej ({}). Wysłanie nadpisuje ten stan wszystkim
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: historii projektu nie można odczytać w całości, a projekt mógł usunąć element. Zostanie przejęty tylko po wybraniu
 {}: the labels of the two symbols differ	{}: etykiety obu symboli są różne
+{}: the layer has no name	{}: warstwa nie ma nazwy
 {}: the lightning protection has no earth electrode	{}: ochrona odgromowa nie ma uziomu
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: the module {} of PV array {} has no electrical data	{}: moduł {} instalacji PV {} nie ma danych elektrycznych

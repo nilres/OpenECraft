@@ -869,6 +869,7 @@ Hip roof	모임지붕
 Hold-up time	정전 유지 시간
 Holding power	유지 전력
 Holds both sides of a merge conflict of git	git 병합 충돌의 양쪽 내용을 담고 있습니다
+Holes	구멍
 Horizontal, above the floor	수평, 바닥 위
 Horizontal, below the ceiling	수평, 천장 아래
 Horn (NFPA)	경음기(NFPA)
@@ -1278,6 +1279,8 @@ No blind is \"{}\": {}	\"{}\"은(는) 블라인드가 아닙니다: {}
 No connection between {} and {}	{}와 {} 사이에 연결이 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
 No document embedded - choose a file in the page properties	포함된 문서 없음 - 페이지 속성에서 파일을 선택하세요
+No enclosure has a hole or a cutout	구멍이나 컷아웃이 있는 외함이 없습니다
+No enclosure in the panel layout yet.	패널 레이아웃에 아직 외함이 없습니다.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	케이블이 나갈 수 있는 면에 케이블 글랜드를 놓을 빈 자리가 없습니다: 자리를 만들거나 케이블 인입 플랜지를 추가하십시오
 No furniture and no task area {}	가구와 작업 영역 {} 없음
 No identifying letter for the device tag.	장치 태그의 식별 문자가 없습니다.
@@ -2251,11 +2254,13 @@ The key {} is written more than once	키 {}이(가) 두 번 이상 있습니다
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	평면도에서 {}(으)로 그려진 장치의 종류: 방에서는 장치 연결 상자로 배치됩니다
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	라벨링 스키마 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The last page cannot be deleted	마지막 페이지는 삭제할 수 없습니다
+The layer {} has two colours	레이어 {}에 색상이 두 개 있습니다
 The letter code scheme needs a name	문자 코드 스키마에 이름이 필요합니다
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	다단 단자의 단: 번호가 같은 단자를 순서대로 단에 배치했습니다
 The library holds {} macros; name one	라이브러리에 매크로가 {}개 있습니다. 하나를 지정하세요
 The light transmittance of a glass is above 0 and at most 1	유리의 빛 투과율은 0 초과 1 이하입니다
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	사무실 층의 조명: 오픈 플랜 사무실, 복도, 회의실과 각각의 용도, 자체 배광을 가진 LED 패널, 각 용도가 요구하는 조도에 맞춰 조명 영역이 배치하는 배열로서의 다운라이트. 레벨의 룩스 지도, 방이 요구하는 값과 도달한 값의 보고서, 설치 도면의 조명기구.
+The limit diameter is not a length	한계 직경이 길이가 아닙니다
 The lock {} was left by a program that stopped and was taken over	잠금 {}은(는) 중지된 프로그램이 남긴 것으로, 인계되었습니다
 The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 않습니다
 The luminaire can hang 0 to {} mm below the ceiling	조명기구는 천장 아래 0~{} mm에 매달 수 있습니다
@@ -2304,6 +2309,7 @@ The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업�
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The project has no report blocks	프로젝트에 보고서 블록이 없습니다
+The project has several enclosures: name one	프로젝트에 외함이 여러 개 있습니다: 하나를 지정하세요
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	이 프로젝트는 파일 형식 {}이며 더 새로운 버전의 OpenECraft로 작성되었습니다. 이 버전({})은 파일 형식 {}까지 열 수 있습니다. 열려면 OpenECraft를 업데이트하세요.
 The project is in the older file format {}: upgrade it first	프로젝트가 이전 파일 형식 {}입니다: 먼저 업그레이드하세요
 The project name must not contain these characters: {}	프로젝트 이름에는 다음 문자를 사용할 수 없습니다: {}
@@ -2370,6 +2376,7 @@ This format needs a page	이 형식에는 페이지가 필요합니다
 This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
 Thousand circular mils	1000 원형 밀
+Threads	나사산
 Through hole	관통 구멍
 Through hole with nut	너트 체결 관통 구멍
 Through-beam receiver, 3-wire	투과형 수광기, 3선식
@@ -2549,6 +2556,7 @@ Wattmeter, recording	전력계, 기록식
 Wavemeter	파장계
 Wearing part	소모품
 Weld stud	용접 스터드
+Weld studs	용접 스터드
 Wetted material	접액부 재질
 What dirt leaves of the daylight on the glass is above 0 and at most 1	유리의 오염이 남기는 주광은 0 초과 1 이하입니다
 What the floor plan sheets draw beside their rooms, such as legends and notes	평면도 시트가 방 옆에 그린 것, 예: 범례와 메모
@@ -2593,6 +2601,7 @@ Wrong number of values for {}	{}의 값 개수가 잘못되었습니다
 XLPE / EPR (90 °C)	XLPE / EPR(90 °C)
 Year of construction	제작 연도
 Zener diode	제너 다이오드
+\"{}\" is not a file name	\"{}\"은(는) 파일 이름이 아닙니다
 above	위쪽
 accepted	수락됨
 added	추가됨
@@ -2746,6 +2755,7 @@ yellow	노랑
 {} from the right	{}(오른쪽에서)
 {} frozen routes changed their length	고정된 경로 {}개의 길이가 변경됨
 {} further placements repaired	추가 배치 {}개를 복구했습니다
+{} has an unknown placeholder. Known are: {}	{}에 알 수 없는 자리 표시자가 있습니다. 사용 가능: {}
 {} has neither a light distribution nor a luminous flux	{}에 배광도 광속도 없습니다
 {} has no MTTFd, B10d, PL or PFHd	{}에 MTTFd, B10d, PL 또는 PFHd가 없습니다
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
@@ -2875,6 +2885,8 @@ yellow	노랑
 {}: PV arrays {} and {} lie over each other	{}: 태양광 어레이 {}와(과) {}이(가) 겹칩니다
 {}: \"{}\" is not one of {}	{}: \"{}\"은(는) {} 중 하나가 아닙니다
 {}: a TT system needs a residual current device	{}: TT 계통에는 누전 차단기가 필요합니다
+{}: a layer name has at most {} characters	{}: 레이어 이름은 최대 {}자입니다
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: 레이어 이름에는 A~Z 문자, 숫자, 문자 _ - $ . 만 쓸 수 있습니다
 {}: a shield is drawn, but the cable is set to have none	{}: 실드가 그려져 있지만 케이블은 실드 없음으로 설정되어 있습니다
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 단이 있는 단자 번호는 set_terminal, 단자 표 또는 편집기 속성에서 설정합니다
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm² 전선이 연결 지점이 받는 것보다 굵습니다 (최대 {} mm²)
@@ -2990,6 +3002,7 @@ yellow	노랑
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 단자 {}이(가) 바닥에서 {} mm 높이에 있습니다. 최소 {} mm가 필요합니다
 {}: the busbar {} of earth electrode {} does not exist	{0}: 접지극 {2}의 부스바 {1}이(가) 없습니다
 {}: the class {} has the letter code {} in {}	{}: 클래스 {}의 문자 코드는 {}입니다({} 기준)
+{}: the colour is a number from 1 to 255	{}: 색상은 1~255의 숫자입니다
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: 구속 {} ({})이(가) 없는 요소 또는 점을 가리킵니다
 {}: the constraint {} ({}) of {} is off by {}	{}: 구속 {} ({}), {}: 편차 {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {}의 컷아웃이 도어 날개 사이의 이음새에 걸쳐 있어 수작업으로 가공합니다
@@ -3011,6 +3024,7 @@ yellow	노랑
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: 프로젝트의 상태가 마스터 라이브러리의 상태({})에서 만든 것임을 기록이 보여 주지 않습니다. 전송하면 모든 사용자의 해당 상태를 덮어씁니다
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: 프로젝트의 기록을 모두 읽을 수 없으며, 프로젝트가 이 항목을 제거했을 수 있습니다. 선택한 경우에만 가져옵니다
 {}: the labels of the two symbols differ	{}: 두 심볼의 레이블이 다릅니다
+{}: the layer has no name	{}: 레이어에 이름이 없습니다
 {}: the lightning protection has no earth electrode	{}: 피뢰에 접지극이 없습니다
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: 피뢰가 따라갈 벽이 없습니다: 건물에 방이나 지붕이 없습니다
 {}: the module {} of PV array {} has no electrical data	{0}: 태양광 어레이 {2}의 모듈 {1}에 전기 데이터가 없습니다

@@ -405,6 +405,19 @@ thickest tool that gets into the corners; a punching machine nibbles them with a
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the
 corner radius, the plan and the check say which radius the corners get.
 
+For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
+sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
+the colour of the outline, the holes, the threads, the weld studs and the cutouts
+(`hole_layer`, `hole_color`, …). A layer name may hold `{face}`, `{diameter}` and `{thread}`:
+`HOLE_D{diameter}` makes a layer per diameter. `limit_diameter` decides what is drilled: round
+holes and cutouts up to it are written as holes, larger ones as cutouts, but a tapped hole is
+always a hole. A tapped hole gets its tap drill and its nominal diameter, or only one of them,
+then on the layer of the threads (`thread_circle`). `file_name` takes `{project}`,
+`{enclosure}` and `{face}`; the editor names the files it saves by it too. The exports are
+`nc_dxf`, `nc_dwg` and `nc_csv` (`enclosure`, `face`) and `nc_zip` (`files=dxf`, `dwg` or
+`csv`), which writes every sheet with a hole or a cutout into one ZIP file. Rounded corners of
+cutouts and the ends of slots are arcs in the DXF and DWG.
+
 ## Virtual wiring and duct fill levels
 
 Every schematic connection between placed devices is routed from its connection point

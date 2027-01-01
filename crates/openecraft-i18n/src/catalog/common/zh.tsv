@@ -486,6 +486,7 @@ No connection point {}	没有连接点 {}
 No connection {}	没有连接 {}
 No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No device {}	没有设备 {}
+No enclosure named {}	没有名为 {} 的机柜
 No enclosure {}	没有机柜 {}
 No escape route {}	没有疏散路线 {}
 No fixing {}	没有固定件 {}

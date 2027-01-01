@@ -487,6 +487,7 @@ No connection point {}	接続点 {} がありません
 No connection {}	接続 {} はありません
 No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No device {}	デバイス {} はありません
+No enclosure named {}	{} という名前のエンクロージャーはありません
 No enclosure {}	エンクロージャー {} はありません
 No escape route {}	避難経路 {} はありません
 No fixing {}	固定具 {} がありません
