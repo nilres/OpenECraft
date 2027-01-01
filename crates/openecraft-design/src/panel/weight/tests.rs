@@ -136,3 +136,30 @@ fn a_part_an_item_stands_for_is_not_weighed_again_with_its_device() {
     prj.layout.enclosures[0].items.push(PanelItem { id: 20, kind: ItemKind::MountingPlate, tag: "-K1".into(), part: "PLATE".into(), w: 100.0, h: 100.0, ..Default::default() });
     assert_eq!(weight(&prj).mounted, 7.5 + 6.0);
 }
+
+#[test]
+fn copper_bars_weigh_their_volume_without_the_holes() {
+    use crate::model::manufacturing::{BarHole, Bend, CopperBar};
+    let mut prj = project();
+    prj.layout.enclosures[0].name = "+A1".into();
+    let bar = CopperBar { id: 1, enclosure: "+A1".into(), name: "L1".into(), width: 40.0, thickness: 10.0, count: 3, segments: vec![1000.0], ..Default::default() };
+    prj.layout.manufacturing.bars = vec![bar.clone()];
+    let w = weight(&prj);
+    assert!((w.bars - 3.0 * 3.572).abs() < 1e-3, "{w:?}");
+    assert!((w.total() - 19.5 - w.bars).abs() < 1e-4 && w.complete());
+    // A slot of 20 by 10 mm: a round hole and a rectangle of 10 by 10 mm.
+    prj.layout.manufacturing.bars[0].count = 1;
+    prj.layout.manufacturing.bars[0].holes.push(BarHole { at: 500.0, diameter: 10.0, slot: 20.0, ..Default::default() });
+    let gone = (std::f32::consts::PI * 25.0 + 100.0) * 10.0 * COPPER;
+    assert!((weight(&prj).bars - (3.572 - gone)).abs() < 1e-4, "{:?}", weight(&prj));
+    // Bent at a right angle with an inner radius of 10 mm: an L of 30 and 30 mm outside is 10 mm straight at each end and
+    // a quarter circle of 15 mm between.
+    let bent = CopperBar { segments: vec![30.0, 30.0], bends: vec![Bend { angle: 90.0, radius: 10.0, ..Default::default() }], count: 1, ..bar.clone() };
+    let volume = (20.0 + std::f32::consts::FRAC_PI_2 * 15.0) * 400.0;
+    assert!((copper::volume(&bent, &prj.layout.manufacturing.bar_rules) - volume).abs() < 0.1);
+    // The bar of another enclosure is not in it; one without a section is listed.
+    prj.layout.manufacturing.bars = vec![CopperBar { enclosure: "+B1".into(), ..bar.clone() }, CopperBar { name: "N".into(), width: 0.0, ..bar }];
+    let w = weight(&prj);
+    assert!(!w.complete());
+    assert_eq!((w.bars, w.without_weight), (0.0, vec!["N".to_string()]));
+}

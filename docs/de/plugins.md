@@ -1642,6 +1642,13 @@ Winkel; beides anzugeben ist ein Fehler. Elementabfragen liefern `rotation` und
 `effective_rotation`.
 `arrange_panel_items(action: "rotate")` dreht gewählte Elemente um 90 Grad um ihre
 Mittelpunkte und tauscht Breite und Höhe, passend zur Aktion Drehen des Editors.
+Die Aktionen `pack_left`, `pack_right`, `pack_top`, `pack_bottom` schieben
+Elemente im Abstand `gap` mm zusammen, `fit` (oder ein Ende:
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) passt Schienen, Kanäle und Sammelschienen
+bis zum nächsten Kanal oder zum Rand ein, und `length` gibt ihnen die Länge `length`. Bei
+`fit` und `length` enthält die Antwort `refused`, die IDs der unveränderten Elemente.
+Zusammenschieben ohne Platz ist ein Fehler und ändert nichts. Die Ergänzungen sind
+abwärtskompatibel.
 
 Optionale boolesche Parameter im Editor bieten Plugin-Standard verwenden, Aktiviert und
 Deaktiviert an. Das erste lässt das Argument aus, sodass externe Plugins ihre
