@@ -212,7 +212,7 @@ fn the_lines_of_a_medium_are_numbered_by_the_pane() {
     fluid.media.entry(medium).or_default().prefix = "AIR".into();
     open_fluid(&mut session, fluid);
     process_action(&mut session, &plugins, &mut st, Action::NumberLines(medium));
-    let numbers = |s: &Session| openecraft_core::fluid::fluid_nets(&s.prj, &s.analysis.open).into_iter().filter(|n| n.medium == medium).map(|n| n.number).collect::<Vec<_>>();
+    let numbers = |s: &Session| openecraft_core::fluid::fluid_nets(&s.prj, &openecraft_core::netlist::Netlist::build(&s.prj, false)).into_iter().filter(|n| n.medium == medium).map(|n| n.number).collect::<Vec<_>>();
     let after = numbers(&session);
     assert!(!after.is_empty() && after.iter().all(|n| n.starts_with("AIR")), "{after:?}");
     assert!(st.message.contains(&after.len().to_string()), "{}", st.message);
