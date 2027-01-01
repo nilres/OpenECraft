@@ -106,6 +106,11 @@ signal takes the layer of its potential. Hiding the layer, or not printing it, d
 A layer for a whole **type of potential** (*Layer by type of potential* below the definitions, `set_potential_type_layer`) counts where neither
 the potential nor a point names one: all phases thick, the protective conductor dashed.
 
+A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
+also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
+wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
+the potential: signal, type, voltage, frequency, counter potentials, colour, cross-section, wire type, part and layer, for the whole potential.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

@@ -112,6 +112,12 @@ vor, ein Signal übernimmt die Ebene seines Potenzials. Eine ausgeblendete oder 
 Eine Ebene für einen ganzen **Potenzialtyp** (*Ebene je Potenzialtyp* unter den Definitionen, `set_potential_type_layer`) gilt, wo weder das
 Potenzial noch ein Punkt eine nennt: alle Außenleiter dick, der Schutzleiter gestrichelt.
 
+Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
+ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
+Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den Geräten bleibt eine. Die Eigenschaften des Punkts, und jedes
+Potenzialsymbols, definieren das Potenzial: Signal, Typ, Spannung, Frequenz, Gegenpotenziale, Farbe, Querschnitt, Leitertyp, Artikel und Ebene, für
+das ganze Potenzial.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

@@ -1140,3 +1140,30 @@ fn a_type_of_potential_has_a_layer() {
     graphics::remove_layer(&mut read, "Power");
     assert_eq!((on(&read, supply), read.wire_defaults.type_layers.len()), (String::new(), 1));
 }
+
+/// F06.12: a potential definition point on the wire between two devices names its net and gives its connection the values of the
+/// potential; the connection stays one, no dot is drawn, and no wire is drawn to the point.
+#[test]
+fn a_definition_point_on_a_wire_names_its_potential() {
+    use openecraft_core::{netlist, potentials::{places, point_name}, routing, symbols::POTENTIAL_POINT};
+    let mut prj = Project::new_default();
+    sym(&mut prj, "fuse", 100.0, 120.0, "-F3", "");
+    let on = wire(&mut prj, 100.0, 124.0, 100.0, 140.0);
+    sym(&mut prj, "lamp", 100.0, 144.0, "-P1", "");
+    let ends = |prj: &Project| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        netlist::connections(prj, &nl, &open).into_iter().filter(|c| c.wires.iter().any(|w| w.1 == on)).map(|c| (netlist::pin_designation(prj, c.a), netlist::pin_designation(prj, c.b), c.color, c.potential)).collect::<Vec<_>>()
+    };
+    let before = ends(&prj);
+    assert_eq!((before.len(), point_name(&prj, &Netlist::build(&prj, false), on).as_str()), (1, "P1"), "a free name");
+    sym(&mut prj, POTENTIAL_POINT, 100.0, 132.0, "", "24V1");
+    prj.potentials.push(PotentialDef { name: "24V1".into(), color: "VT".into(), ..Default::default() });
+    let after = ends(&prj);
+    assert_eq!(after, [(before[0].0.clone(), before[0].1.clone(), "VT".to_string(), "24V1".to_string())]);
+    assert!(netlist::junctions(&prj, &prj.pages[0]).is_empty(), "no dot");
+    assert_eq!(point_name(&prj, &Netlist::build(&prj, false), on), "24V1", "that of the net");
+    assert_eq!(places(&prj, &Netlist::build(&prj, true)).iter().find(|q| q.name == "24V1").unwrap().symbols.len(), 1);
+    let id = prj.pages[0].symbols.last().unwrap().id;
+    prj.pages[0].wires.clear();
+    assert_eq!(routing::apply_autoconnect(&mut prj, 0, &[id].into()), 0);
+}

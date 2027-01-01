@@ -239,6 +239,7 @@ crates/openecraft-canvas/src/editor.rs::drag_step	gap	not certain for turning sh
 crates/openecraft-canvas/src/editor.rs::finish_poly	command	add_shape add_region
 crates/openecraft-canvas/src/editor.rs::keyboard	gap	as cut, delete, paste, rotate and mirror
 crates/openecraft-canvas/src/editor.rs::mouse	gap	the tools have commands (add_wire, place_symbol, add_text, add_shape, add_dimension) but comments and markups have none
+crates/openecraft-canvas/src/editor.rs::place_definition_point	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::place_queued	command	place_connection
 crates/openecraft-canvas/src/editor.rs::place_row	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation plan shows; not certain that set_panel_item covers every kind

@@ -111,6 +111,12 @@ potencial, una señal toma la capa de su potencial. Ocultar la capa, o no imprim
 Una capa para todo un **tipo de potencial** (*Capa por tipo de potencial* bajo las definiciones, `set_potential_type_layer`) vale donde ni el
 potencial ni un punto nombra una: todas las fases gruesas, el conductor de protección a trazos.
 
+Un **punto de definición de potencial** (*Insertar › Punto de definición de potencial*, símbolo `pot_def`) está sobre un hilo y nombra el
+potencial de su red, también donde no hay ningún símbolo de potencial en un extremo. Un clic coloca uno con el nombre que la red ya tiene, o uno libre
+(`P1`); arrastrar sobre varios hilos coloca uno en cada uno. La conexión entre los aparatos sigue siendo una. Las propiedades del punto, y de todo
+símbolo de potencial, definen el potencial: señal, tipo, tensión, frecuencia, contrapotenciales, color, sección, tipo de conductor, artículo y
+capa, para todo el potencial.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

@@ -430,3 +430,25 @@ fn a_type_of_potential_gets_a_layer_by_command() {
     assert!(set(&mut s, "l", "nope").is_err() && set(&mut s, "x", "Power").is_err());
     assert_eq!(set(&mut s, "l", "").unwrap()["type_layers"], json!([]));
 }
+
+/// F06.12: a potential definition point is placed on a wire only, with the name of its net or a free one.
+#[test]
+fn a_potential_definition_point_is_placed_by_command() {
+    let mut s = new_session();
+    let page = s.project().unwrap().pages[0].name.clone();
+    let place = |s: &mut Session, y: f64, label: Option<&str>| {
+        let mut args = json!({ "page": page, "symbol": "pot_def", "x": 80, "y": y });
+        if let Some(l) = label {
+            args["label"] = json!(l);
+        }
+        run(s, "place_symbol", args)
+    };
+    assert!(place(&mut s, 40.0, None).unwrap_err().contains("No wire at"));
+    let prj = s.project_mut().unwrap();
+    for y in [40.0, 60.0] {
+        let id = prj.new_id();
+        prj.pages[0].wires.push(openecraft_core::model::Wire { id, a: openecraft_core::geom::p(40.0, y), b: openecraft_core::geom::p(120.0, y), ..Default::default() });
+    }
+    assert_eq!(place(&mut s, 40.0, None).unwrap()["label"], "P1");
+    assert_eq!(place(&mut s, 60.0, Some("L1")).unwrap()["label"], "L1");
+}

@@ -1144,6 +1144,32 @@ fn a_drag_across_wires_places_a_definition_point_on_each() {
     assert_eq!(prj.pages[0].conn_defs.len(), 3);
 }
 
+/// F06.12: a potential definition point goes onto a wire only, takes the name of its net or a free one, and a drag
+/// places one on each wire crossed.
+#[test]
+fn a_potential_definition_point_goes_onto_a_wire() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let tool = Tool::Place(openecraft_core::symbols::POTENTIAL_POINT);
+    ed.set_tool(tool.clone());
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 120.0));
+    assert!(prj.pages[0].symbols.is_empty(), "not beside a wire");
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 40.0));
+    let placed = |prj: &Project| prj.pages[0].symbols.iter().map(|s| (s.label.clone(), s.pos)).collect::<Vec<_>>();
+    assert_eq!(placed(&prj), [("P1".to_string(), p(80.0, 40.0))]);
+    assert_eq!((ed.tool.clone(), prj.pages[0].wires.len()), (tool, 3), "the tool stays, the wire is not cut");
+    drag(&mut ed, &ctx, &mut prj, 0, p(100.0, 30.0), p(100.0, 90.0));
+    let names: Vec<String> = placed(&prj)[1..].iter().map(|s| s.0.clone()).collect();
+    assert_eq!(names, ["P1", "P2", "P3"], "the net named already keeps its name");
+    assert_eq!(ed.selection.len(), 3);
+}
+
 /// F06.8: connections chosen in their pane go onto the wires clicked, one after the other, or crossed by a drag.
 #[test]
 fn chosen_connections_are_placed_on_the_wires_clicked() {

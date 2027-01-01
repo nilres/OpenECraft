@@ -970,6 +970,7 @@ impl App {
             Cmd::BridgeTool => self.set_tool(Tool::Junction(JunctionKind::Bridge)),
             Cmd::InterruptionPoint => self.set_tool(Tool::Place("intr")),
             Cmd::PotentialPoint => self.set_tool(Tool::Place("pot")),
+            Cmd::PotentialDefPoint => self.set_tool(Tool::Place(openecraft_core::symbols::POTENTIAL_POINT)),
             Cmd::DeviceBoxTool => self.set_tool(Tool::DeviceBox),
             Cmd::DeviceBoxOutlineTool => self.set_tool(Tool::DeviceBoxOutline),
             Cmd::DeviceConnectionTool => self.set_tool(Tool::Place(openecraft_core::symbols::DEVICE_POINT)),

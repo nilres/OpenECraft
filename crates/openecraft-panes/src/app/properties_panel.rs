@@ -1025,6 +1025,13 @@ impl PropertiesState<'_> {
                     self.device_box_fields(ui, pi, &edited, box_points.len(), out);
                 } else if def.func == Func::Connection && !shield_point {
                     self.device_point_fields(ui, pi, &mut edited, out);
+                } else if def.func == Func::Potential && edited.label == s.label {
+                    ui_kit::hairline(ui);
+                    match potentials_ui::definition_at_symbol(ui, &self.session.prj, &s.label) {
+                        Some(potentials_ui::AtSymbol::Define(name)) => out.steps.push(Step::Command { name: "set_potential", args: serde_json::json!({ "name": name }) }),
+                        Some(potentials_ui::AtSymbol::Change(before, after)) => out.opens.push(Open::Potential { before, after }),
+                        None => {}
+                    }
                 }
             });
         }
