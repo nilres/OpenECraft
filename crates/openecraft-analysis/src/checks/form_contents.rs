@@ -128,9 +128,8 @@ fn report_forms(prj: &Project, v: &mut Vec<Issue>) {
         let Some(layout) = &form.layout else { continue };
         let page = |n: &str| n == "report" || forms::placeholder(prj, 0, n).is_some();
         let row = |n: &str| page(n) || headers.iter().any(|h| header_matches(h, n));
-        let own = layout.headings.iter().chain(&layout.sums).flat_map(|r| &r.items);
         let mut found = unfilled(texts(&layout.header), page);
-        for name in unfilled(texts(&layout.row), row).into_iter().chain(unfilled(texts(own), |n| n == "heading" || row(n))) {
+        for name in unfilled(texts(&layout.row), row) {
             if !found.contains(&name) {
                 found.push(name);
             }

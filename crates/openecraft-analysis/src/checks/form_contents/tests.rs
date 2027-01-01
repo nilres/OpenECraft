@@ -1,6 +1,6 @@
 use super::*;
 use openecraft_core::geom::p;
-use openecraft_core::model::forms::{Form, FormLayout, ReportScheme, RowDrawing, RowFilter};
+use openecraft_core::model::forms::{Form, FormLayout, ReportScheme, RowFilter};
 use openecraft_core::symbols::Anchor;
 
 fn found(prj: &Project) -> Vec<String> {
@@ -62,7 +62,6 @@ fn columns_and_placeholders_a_report_does_not_have_are_reported() {
     let layout = FormLayout {
         header: vec![text("{report} {Device tag}")],
         row: vec![text("{Device tag} {Terminal}")],
-        headings: vec![RowDrawing { items: vec![text("{heading} {Device tag}")], ..Default::default() }],
         ..Default::default()
     };
     // The manufacturer is a column once a part names one; the German title means the same column.
