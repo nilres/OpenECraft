@@ -757,6 +757,7 @@ Choose a revision, a checkpoint or a project file to compare the project with.	W
 Choose a room first: floor-standing parts go on its floor.	Zuerst einen Raum wählen: bodenstehende Artikel kommen auf seinen Boden.	Choisissez d'abord une salle : les articles posés au sol vont sur son sol.	Elija primero una sala: los artículos de pie sobre el suelo van en su suelo.
 Choose a room first: outlets, switches and heating circuit manifolds go on its walls.	Zuerst einen Raum wählen: Dosen, Schalter und Heizkreisverteiler kommen an seine Wände.	Choisissez d'abord une salle : prises, interrupteurs et collecteurs de chauffage se posent sur ses murs.	Elija primero una sala: tomas, interruptores y colectores de calefacción van en sus paredes.
 Choose a room first: wall-mounted parts go on its walls and ceiling.	Zuerst einen Raum wählen: Wandmontage-Artikel kommen an seine Wände und Decke.	Choisissez d'abord une salle : les articles à montage mural vont sur ses murs et son plafond.	Elija primero una sala: los artículos de montaje mural van en sus paredes y techo.
+Choose a scheme or make a new one.	Ein Schema wählen oder ein neues anlegen.	Choisissez un schéma ou créez-en un.	Elija un esquema o cree uno nuevo.
 Choose another project	Anderes Projekt wählen	Choisir un autre projet	Elegir otro proyecto
 Choose file…	Datei wählen…	Choisir un fichier…	Elegir archivo…
 Choose folder…	Ordner wählen…	Choisir le dossier…	Elegir carpeta…
@@ -937,7 +938,6 @@ Colour, cross-section and wire type that wires take by class, without joining th
 Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Farbe, Querschnitt und Leitertyp, wo die Verbindung keine hat (Verbindungen › Verbindungsklassen)	Couleur, section et type de conducteur là où le fil n'en a pas (Liaisons › Classes de liaison)	Color, sección y tipo de conductor donde el cable no tenga (Conexiones › Clases de conexión)
 Colours	Farben	Couleurs	Colores
 Colours of the colour index only	Nur Farben des Farbindex	Seulement les couleurs de l'index des couleurs	Solo colores del índice de colores
-Column	Spalte	Colonne	Columna
 Column / row strips	Spalten- / Zeilenleisten	Bandes de colonnes / lignes	Bandas de columnas / filas
 Column labels	Spaltenbeschriftung	Repères de colonnes	Rótulos de columnas
 Column labels also at the bottom	Spaltenbeschriftung auch unten	Repères de colonnes aussi en bas	Rótulos de columnas también abajo
@@ -1577,7 +1577,6 @@ Electrical devices	Elektrische Geräte	Appareils électriques	Dispositivos eléc
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Elektrische Geräte, die ein Fluidgerät betätigen oder überwachen (Magnetspulen, Positions- und Druckschalter); beide Schaltpläne zeigen Querverweise aufeinander.	Appareils électriques qui actionnent ou surveillent un appareil fluidique (bobines, détecteurs de position et pressostats) ; les deux schémas affichent des renvois l'un vers l'autre.	Dispositivos eléctricos que accionan o supervisan un dispositivo de fluidos (bobinas, interruptores de posición y presostatos); ambos esquemas muestran referencias cruzadas entre sí.
 Electrical installation	Elektroinstallation	Installation électrique	Instalación eléctrica
 Electro-fluid	Elektro-Fluid	Électro-fluidique	Electro-fluidos
-Elements	Elemente	Éléments	Elementos
 Ellipse	Ellipse	Ellipse	Elipse
 Embed as document page	Als Dokumentseite einbetten	Incorporer comme page de document	Incrustar como página de documento
 Embeds a file (PDF, Word, Excel, image …) as a page	Bettet eine Datei (PDF, Word, Excel, Bild …) als Seite ein	Intègre un fichier (PDF, Word, Excel, image …) comme page	Incrusta un archivo (PDF, Word, Excel, imagen …) como página
@@ -1702,13 +1701,11 @@ Fetched	Fetch ausgeführt	Fetch fait	Fetch hecho
 Fetches, and merges the commits of the upstream branch into this one. What both sides changed is shown before	Macht einen Fetch und führt die Commits des Upstream-Branches in diesen Zweig zusammen. Was beide Seiten geändert haben, wird vorher gezeigt	Fait un fetch et fusionne les commits de la branche amont dans celle-ci. Ce que les deux côtés ont modifié est montré avant	Hace fetch y fusiona los commits de la rama upstream en esta. Lo que cambiaron ambos lados se muestra antes
 Fetching	Fetch läuft	Fetch en cours	Haciendo fetch
 Fetching and checking what a pull brings	Fetch läuft, und es wird geprüft, was ein Pull bringt	Fetch en cours et vérification de ce qu'un pull apporte	Haciendo fetch y comprobando lo que trae un pull
-Field	Feld	Champ	Campo
 Field (name, description, company, creator, date, revision) or project property	Feld (name, description, company, creator, date, revision) oder Projekteigenschaft	Champ (name, description, company, creator, date, revision) ou propriété de projet	Campo (name, description, company, creator, date, revision) o propiedad de proyecto
 Field length	Feldlänge	Longueur sur site	Longitud en campo
 Field of luminaires	Leuchtenfeld	Champ de luminaires	Campo de luminarias
 Field widths and rows of meter and distribution cabinets	Feldbreiten und Reihen von Zähler- und Verteilerschränken	Colonnes et rangées des armoires de comptage et de distribution	Columnas y filas de los armarios de contadores y de distribución
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Feld; tech:<Name> für technische Daten von Artikeln, prop:<Name> für Projekteigenschaften	Champ ; tech:<nom> pour les données techniques des articles, prop:<nom> pour les propriétés du projet	Campo; tech:<nombre> para datos técnicos de artículos, prop:<nombre> para propiedades del proyecto
-Fields	Felder	Colonnes	Columnas
 Fields / rows	Felder / Reihen	Colonnes / rangées	Columnas / filas
 File and further commands	Datei und weitere Befehle	Fichier et autres commandes	Archivo y otros comandos
 File format version {}. Files of older versions are converted when they are opened.	Dateiformatversion {}. Dateien älterer Versionen werden beim Öffnen konvertiert.	Version du format de fichier {}. Les fichiers de versions antérieures sont convertis à l'ouverture.	Versión del formato de archivo {}. Los archivos de versiones anteriores se convierten al abrirlos.
@@ -2057,7 +2054,6 @@ How wires jump over the wires they cross, how T-connections are marked, which en
 I/O points	E/A-Punkte	Points d'E/S	Puntos de E/S
 ID (states of one project)	ID (Stände eines Projekts)	ID (états d'un même projet)	ID (estados de un mismo proyecto)
 ID of another system {}	ID eines anderen Systems {}	ID d'un autre système {}	ID de otro sistema {}
-ID of the other system	ID des anderen Systems	ID de l'autre système	ID del otro sistema
 ID {}	ID {}	ID {}	ID {}
 IEC 60529, e.g. IP54	IEC 60529, z. B. IP54	IEC 60529, p. ex. IP54	IEC 60529, p. ej. IP54
 IP / bus address	IP- / Busadresse	Adresse IP / de bus	Dirección IP / de bus
@@ -2403,7 +2399,6 @@ Links between buildings	Verbindungen zwischen Gebäuden	Liaisons entre bâtiment
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Verknüpft Magnetventile mit der Spule gleicher Nummer (-QM3 › -MB3) und übernimmt Funktionstexte	Lie les électrodistributeurs à la bobine de même numéro (-QM3 › -MB3) et copie les textes de fonction	Vincula las electroválvulas con la bobina del mismo número (-QM3 › -MB3) y copia los textos de función
 List a warning per line instead of reconnecting moved devices	Je Linie eine Warnung auflisten, statt verschobene Geräte neu zu verbinden	Lister un avertissement par ligne au lieu de reconnecter les appareils déplacés	Listar una advertencia por línea en lugar de reconectar los aparatos movidos
 List for	Liste für	Liste pour	Lista para
-List it	Markieren (in der Vorschau auflisten)	Le marquer (lister dans l'aperçu)	Marcarlo (listar en la vista previa)
 List projects	Projekte auflisten	Lister les projets	Listar proyectos
 Listening on {}	Erreichbar unter {}	À l'écoute sur {}	Escuchando en {}
 Lists the files that links of texts, properties and parts name by a path. Taken into the project, they are in its archives, backups and copies; the originals stay.	Listet die Dateien, die Links von Texten, Eigenschaften und Artikeln mit einem Pfad nennen. Ins Projekt übernommen sind sie in seinen Archiven, Sicherungen und Kopien enthalten; die Originale bleiben.	Liste les fichiers que des liens de textes, de propriétés et d'articles nomment par un chemin. Repris dans le projet, ils sont dans ses archives, sauvegardes et copies ; les originaux restent.	Lista los archivos que enlaces de textos, propiedades y artículos nombran por una ruta. Incorporados al proyecto, están en sus archivos comprimidos, copias de seguridad y copias; los originales se quedan.
@@ -3243,7 +3238,6 @@ Panes	Fenster	Panneaux	Paneles
 Paper	Papier	Papier	Papel
 Parallel to	Parallel zu	Parallèle à	Paralelo a
 Parameter	Parameter	Paramètre	Parámetro
-Parameters	Parameter	Paramètres	Parámetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameter werden beim Anlegen eines Projekts aus der Vorlage abgefragt; Formeln berechnen weitere Werte. Beide füllen {NAME} in den Texten des Projekts. Eine Seite mit einer Bedingung (REPORTS=yes) entfällt, wenn sie nicht zutrifft.	Les paramètres sont demandés quand un projet est démarré à partir du modèle ; les formules calculent d'autres valeurs. Les deux remplissent {NAME} dans les textes du projet. Une page avec une condition (REPORTS=yes) est omise quand elle n'est pas remplie.	Los parámetros se piden al iniciar un proyecto a partir de la plantilla; las fórmulas calculan otros valores. Ambos rellenan {NAME} en los textos del proyecto. Una página con una condición (REPORTS=yes) se omite cuando no se cumple.
 Parameters of the symbol, such as the number of outlets; elements can be there on a condition over them	Parameter des Symbols, etwa die Anzahl der Steckplätze; Elemente können unter einer Bedingung darüber da sein	Paramètres du symbole, par exemple le nombre de prises ; des éléments peuvent être présents selon une condition sur ceux-ci	Parámetros del símbolo, por ejemplo el número de tomas; los elementos pueden estar presentes según una condición sobre ellos
 Parent section	Übergeordneter Abschnitt	Section parente	Sección superior
@@ -3527,7 +3521,6 @@ Property removed with {} values	Eigenschaft mit {} Werten entfernt	Propriété s
 Property values no definition explains ({})	Eigenschaftswerte, die keine Definition erklärt ({})	Valeurs de propriétés qu'aucune définition n'explique ({})	Valores de propiedades que ninguna definición explica ({})
 Property {} added	Eigenschaft {} hinzugefügt	Propriété {} ajoutée	Propiedad {} añadida
 Proposal	Vorschlag	Proposition	Propuesta
-Propose to delete it	Zum Löschen vorschlagen	Proposer de le supprimer	Proponer su eliminación
 Proposed	Vorgeschlagen	Proposé	Propuesto
 Protections and fixings ({})	Schutz und Befestigungen ({})	Protections et fixations ({})	Protecciones y fijaciones ({})
 Protective device up to	Schutzeinrichtung bis	Dispositif de protection jusqu'à	Dispositivo de protección hasta
@@ -3829,6 +3822,7 @@ Retired: not offered for new placements	Zurückgezogen: nicht mehr zum Platziere
 Retry connection	Verbindung erneut versuchen	Réessayer la connexion	Reintentar la conexión
 Return path	Rückleiter	Conducteur de retour	Conductor de retorno
 Reverse	Linkslauf	Marche arrière	Marcha inversa
+Revert	Zurücksetzen	Rétablir	Revertir
 Review	Kommentare	Révision	Comentarios
 Review ({})	Kommentare ({})	Révision ({})	Comentarios ({})
 Review changes	Änderungen prüfen	Revoir les modifications	Revisar los cambios
@@ -4011,9 +4005,13 @@ Scale to keep the printed height	Skalieren, um die gedruckte Höhe zu behalten	M
 Scenario {} with the PLC {}	Szenario {} mit der SPS {}	Scénario {} avec l'automate {}	Escenario {} con el PLC {}
 Schematic crosshair	Fadenkreuz des Schaltplans	Croix de repérage du schéma	Cruz filar del esquema
 Scheme	Schema	Schéma	Esquema
+Scheme (JSON)	Schema (JSON)	Schéma (JSON)	Esquema (JSON)
 Scheme name	Name des Schemas	Nom du schéma	Nombre del esquema
 Scheme placed again at {} symbols	Schema an {} Symbolen neu platziert	Schéma replacé sur {} symboles	Esquema colocado de nuevo en {} símbolos
 Scheme {}	Schema {}	Schéma {}	Esquema {}
+Scheme {} applied	Schema {} übernommen	Schéma {} appliqué	Esquema {} aplicado
+Scheme {} deleted	Schema {} gelöscht	Schéma {} supprimé	Esquema {} eliminado
+Schemes	Schemata	Schémas	Esquemas
 Screws, nuts, washers and rivet nuts of the fixing points	Schrauben, Muttern, Scheiben und Einnietmuttern der Befestigungspunkte	Vis, écrous, rondelles et écrous à sertir des points de fixation	Tornillos, tuercas, arandelas y tuercas remachables de los puntos de fijación
 Scroll to the selected wire or component	Zum ausgewählten Draht oder Betriebsmittel blättern	Faire défiler jusqu'au fil ou composant sélectionné	Desplazarse hasta el hilo o componente seleccionado
 Scrolling	Scrollen	Défilement	Desplazamiento
@@ -4104,7 +4102,6 @@ Send to back	In den Hintergrund	Mettre à l'arrière-plan	Enviar al fondo
 Sends the commits of this branch to the remote. Commits of others there are never replaced	Sendet die Commits dieses Zweigs an das Remote. Commits anderer dort werden nie ersetzt	Envoie les commits de cette branche au dépôt distant. Les commits des autres n'y sont jamais remplacés	Envía los commits de esta rama al remoto. Los commits de otros allí nunca se reemplazan
 Sends the {} lines without a translation to {}; what it answers is marked as machine-made	Sendet die {} Zeilen ohne Übersetzung an {}; was er antwortet, wird als maschinell markiert	Envoie les {} lignes sans traduction à {} ; ce qu'il répond est marqué comme automatique	Envía las {} líneas sin traducción a {}; lo que responde se marca como automático
 Separator	Abscheider	Collecteur	Colector
-Separator text	Trenntext	Texte de séparation	Texto separador
 Server URL	Server-URL	URL du serveur	URL del servidor
 Server address and sign-in	Serveradresse und Anmeldung	Adresse du serveur et connexion	Dirección del servidor e inicio de sesión
 Server project properties	Eigenschaften des Serverprojekts	Propriétés du projet du serveur	Propiedades del proyecto del servidor
@@ -4349,6 +4346,7 @@ Some wires have no length: place their devices in the panel layout or set the fi
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Jemand an einem Platz, der in eine Richtung blickt: Die Blendung der Leuchten wird dort bewertet und nicht mehr an angenommenen Sitzplätzen	Quelqu'un à un emplacement qui regarde dans une direction : l'éblouissement des luminaires y est évalué, et non plus à des places supposées	Alguien en una posición que mira en una dirección: el deslumbramiento de las luminarias se evalúa allí, y ya no en asientos supuestos
 Sort	Sortierung	Tri	Ordenación
 Sort by designation	Nach Bezeichnung sortieren	Trier par désignation	Ordenar por designación
+Sort by number	Nach Nummer sortieren	Trier par numéro	Ordenar por número
 Sort order	Sortierung	Ordre de tri	Orden
 Sort pages by designation	Seiten nach Kennzeichnung sortieren	Trier les pages par désignation	Ordenar páginas por designación
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortiert die Seiten innerhalb ihrer Abschnitte nach ihrer Kennzeichnung: die Ebenen des Seitenbaums und die Reihenfolge der Dokumentarten (Strukturkennzeichenverwaltung)	Trie les pages dans leurs sections par leur désignation : les niveaux de l'arborescence des pages et l'ordre des types de document (gestion des identificateurs de structure)	Ordena las páginas dentro de sus secciones por su designación: los niveles del árbol de páginas y el orden de los tipos de documento (gestión de identificadores de estructura)
@@ -4403,7 +4401,6 @@ Stations and racks	Stationen und Baugruppenträger	Stations et châssis	Estacion
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stationen für CPUs und Buskoppler, Bussysteme, Steckplätze, Anfangsadressen, Adressen der Punkte, IP-Adressen und eine Linientopologie	Stations pour CPU et coupleurs de bus, systèmes de bus, emplacements, adresses de début, adresses des points, adresses IP et une topologie en ligne	Estaciones para CPU y acopladores de bus, sistemas de bus, slots, direcciones iniciales, direcciones de los puntos, direcciones IP y una topología en línea
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stationen, Baugruppen, Adressen, Subnetze und Variablenkommentare aus einem SPS-Werkzeug	Stations, modules, adresses, sous-réseaux et commentaires de variables depuis un outil automate	Estaciones, módulos, direcciones, subredes y comentarios de variables desde una herramienta PLC
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stationen, Baugruppenträger, Baugruppen, Bussysteme, AutomationML-Austausch mit SPS-Werkzeugen	Stations, châssis, modules, systèmes de bus, échange AutomationML avec les outils automate	Estaciones, bastidores, módulos, sistemas de bus, intercambio AutomationML con herramientas PLC
-Step	Schrittweite	Pas	Paso
 Step {}	Schritt {}	Étape {}	Paso {}
 Step {} by {}	Schritt {} von {}	Étape {} de {}	Paso {} de {}
 Step {} of {}: {}	Schritt {} von {}: {}	Étape {} sur {} : {}	Paso {} de {}: {}
@@ -4699,6 +4696,7 @@ The commit was not looked up	Der Commit wurde nicht gesucht	Le commit n'a pas é
 The comparison failed: {}	Der Vergleich ist fehlgeschlagen: {}	La comparaison a échoué : {}	La comparación falló: {}
 The comparison scheme {} is not there any more	Das Vergleichsschema {} gibt es nicht mehr	Le schéma de comparaison {} n'existe plus	El esquema de comparación {} ya no existe
 The comparison was stopped.	Der Vergleich wurde abgebrochen.	La comparaison a été interrompue.	La comparación se detuvo.
+The comparison, numbering, import and export schemes of the project: new, copy, edit, delete, import and export	Die Vergleichs-, Nummerierungs-, Import- und Exportschemata des Projekts: neu, kopieren, bearbeiten, löschen, importieren und exportieren	Les schémas de comparaison, de numérotation, d'importation et d'exportation du projet : créer, copier, modifier, supprimer, importer et exporter	Los esquemas de comparación, numeración, importación y exportación del proyecto: crear, copiar, editar, eliminar, importar y exportar
 The connection runs from {} to {} now	Die Verbindung läuft jetzt von {} nach {}	La liaison va maintenant de {} à {}	La conexión va ahora de {} a {}
 The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none	Auf diesen Linien rasten die Stützpunkte aller Leitungen, Kabel und Schläuche ein, auf allen Flächen eines Gehäuses auf denselben; 0: keins	Les points de passage de tous les fils, câbles et tubes s'accrochent à ces lignes, les mêmes sur toutes les faces d'une enveloppe ; 0 : aucune	Los puntos de paso de todos los hilos, cables y tubos se ajustan a estas líneas, las mismas en todas las caras de una envolvente; 0: ninguna
 The conversion cannot be applied, the column is not imported: {}	Die Umrechnung lässt sich nicht anwenden, die Spalte wird nicht importiert: {}	La conversion ne peut pas être appliquée, la colonne n'est pas importée : {}	No se puede aplicar la conversión, la columna no se importa: {}

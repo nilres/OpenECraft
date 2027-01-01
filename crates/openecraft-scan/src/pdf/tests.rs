@@ -208,3 +208,98 @@ fn scanned_plans_from_a_file() {
         assert!((s.paper - 25.4 / 150.0).abs() < 0.01);
     }
 }
+
+/// A file with a page for each of these media boxes, each with a black rectangle.
+fn boxes(media: &[&str]) -> Vec<u8> {
+    let kids: Vec<String> = (0..media.len()).map(|k| format!("{} 0 R", k + 4)).collect();
+    let mut objects = vec![
+        obj("<< /Type /Catalog /Pages 2 0 R >>"),
+        obj(&format!("<< /Type /Pages /Kids [{}] /Count {} >>", kids.join(" "), media.len())),
+        stream("", b"0 g 10 10 20 20 re f"),
+    ];
+    objects.extend(media.iter().map(|m| obj(&format!("<< /Type /Page /Parent 2 0 R /MediaBox [{m}] /Contents 3 0 R >>"))));
+    pdf(&objects)
+}
+
+const NO_PAGE_SIZE: &str = "A page of the PDF file has no size or is too large";
+const NO_IMAGE_SIZE: &str = "An image of the PDF file has no size or is too large";
+
+#[test]
+fn pages_with_an_absurd_size_are_refused() {
+    for media in ["0 0 1e12 1e12", "0 0 1e999 10", "0 0 1e300 1e-300", "-1e999 0 1e999 10", "0 0 0 50", "5 5 5 5", "0 0 NaN 50"] {
+        assert_eq!(pages(&boxes(&[media])).unwrap_err(), NO_PAGE_SIZE, "{media}");
+    }
+}
+
+#[test]
+fn a_refused_page_keeps_the_others() {
+    let sheets = pages(&boxes(&["0 0 72 36", "0 0 1e12 1e12", "0 0 36 72"])).unwrap();
+    assert_eq!(sheets.iter().map(|s| (s.img.w, s.img.h)).collect::<Vec<_>>(), [(200, 100), (100, 200)]);
+}
+
+#[test]
+fn the_pixels_of_a_page() {
+    // A0 as a drawing and scanned at 300 dpi (lowered to 240 dpi, as ever).
+    let (w, h) = (841.0 / 25.4 * 72.0, 1189.0 / 25.4 * 72.0);
+    assert_eq!(page_size(w, h, DRAWING_DPI), Some((200.0, 6622, 9362)));
+    assert_eq!(page_size(w, h, 300.0), Some((240.0, 7946, 11235)));
+    // The finest resolution, and one below 10 dpi of a picture on a large page.
+    assert_eq!(page_size(72.0, 72.0, 5000.0), Some((MAX_DPI, 600, 600)));
+    assert_eq!(page_size(720_000.0, 720_000.0, 1.0), Some((1.0, 10_000, 10_000)));
+    // A line as long as this has few points of area and too many pixels.
+    assert_eq!(page_size(1e12, 1e-6, DRAWING_DPI), None);
+    assert_eq!(page_size(f64::NAN, 10.0, DRAWING_DPI), None);
+    assert_eq!(page_size(-10.0, 10.0, DRAWING_DPI), None);
+}
+
+/// The error of an image of these entries and this data.
+fn image_error(d: &str, data: &[u8]) -> String {
+    let file = File::parse(&pdf(&[stream(&format!("/Subtype /Image {d}"), data)])).unwrap();
+    let read = image(&file, &file.objects[&1]);
+    read.err().unwrap_or_else(|| panic!("read: {d}"))
+}
+
+#[test]
+fn images_with_absurd_sizes_are_refused() {
+    let grey = "/ColorSpace /DeviceGray /BitsPerComponent 8";
+    for size in ["/Width 4294967296 /Height 4294967296", "/Width 1e999 /Height 2", "/Width -5 /Height 5", "/Width NaN /Height 5", "/Height 5"] {
+        assert_eq!(image_error(&format!("{size} {grey}"), b"x"), NO_IMAGE_SIZE, "{size}");
+    }
+}
+
+#[test]
+fn images_with_absurd_colours_are_refused() {
+    let small = "/Width 4 /Height 4";
+    assert_eq!(image_error(&format!("{small} /ColorSpace [/ICCBased << /N 1e18 >>] /BitsPerComponent 8"), b"x"), NO_IMAGE_SIZE);
+    assert!(image_error(&format!("{small} /ColorSpace /DeviceGray /BitsPerComponent 1e18"), b"x").contains("BitsPerComponent"));
+}
+
+#[test]
+fn fax_images_with_too_long_rows_are_refused() {
+    // The columns of a fax, not the width of its image, are what a row takes (105 MB
+    // here); the data is the end of the block.
+    let fax = "/Width 1 /Height 1600 /ImageMask true /Filter /CCITTFaxDecode /DecodeParms << /K -1 /Columns 65535 >>";
+    assert_eq!(image_error(fax, &[0x00, 0x10, 0x01]), NO_IMAGE_SIZE);
+}
+
+#[test]
+fn rows_of_a_predictor_reserve_no_more_than_the_data() {
+    let mut p = Dict::new();
+    p.insert("Predictor".into(), Obj::Num(12.0));
+    p.insert("Columns".into(), Obj::Num(1e19));
+    assert_eq!(predicted(&[1, 1, 2, 2], &p, &File::default()), [1, 3, 5]);
+    p.insert("Predictor".into(), Obj::Num(2.0));
+    assert!(predicted(&[], &p, &File::default()).is_empty());
+}
+
+#[test]
+fn a_palette_has_at_most_256_colours() {
+    let file = File::parse(&pdf(&[stream("/Subtype /Image /Width 2 /Height 1 /ColorSpace [/Indexed /DeviceGray 1e20 <0040>] /BitsPerComponent 8", &[0, 1])])).unwrap();
+    assert_eq!(image(&file, &file.objects[&1]).unwrap().grey, [0, 0x40]);
+}
+
+#[test]
+fn a_palette_of_absurdly_many_components_is_white() {
+    let file = File::parse(&pdf(&[stream("/Subtype /Image /Width 2 /Height 1 /ColorSpace [/Indexed [/ICCBased << /N 1e19 >>] 1 <0040>] /BitsPerComponent 8", &[0, 1])])).unwrap();
+    assert_eq!(image(&file, &file.objects[&1]).unwrap().grey, [255, 255]);
+}

@@ -586,7 +586,7 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
     // General's, as another standard was refused.
     let pinned = crate::macros::of_standards(prj, &b.name).cloned();
     let other = pinned.as_ref().is_some_and(|k| lib.get(&b.name).is_some_and(|l| crate::macros::as_kept(l) != crate::macros::as_kept(k)));
-    let mut own_copy = MacroLibrary { macros: pinned.iter().filter(|_| other).cloned().collect() };
+    let mut own_copy = MacroLibrary { macros: pinned.iter().filter(|_| other).cloned().collect(), ..Default::default() };
     let lib = if other { &mut own_copy } else { lib };
     // The parameters of a macro this library does not have are those of the one the project keeps.
     if let Some(kept) = crate::macros::kept(prj, &b.name).filter(|_| lib.get(&b.name).is_none()) {

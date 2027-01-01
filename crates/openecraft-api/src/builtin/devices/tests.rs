@@ -169,6 +169,7 @@ mod typed {
     /// project exactly (ids included), redo makes the change again.
     fn step(prj: &Project, name: &str, args: Value, area: &'static str) -> Project {
         let plugins = Plugins::new(Vec::<String>::new());
+        crate::builtin::step_testing::on_released_pages(&plugins, prj, name, &args);
         let mut work = prj.clone();
         let mut h = History::new(&work);
         plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, Origin::Cli, true, args.as_object().unwrap()).unwrap();
