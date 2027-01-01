@@ -337,6 +337,7 @@ Diameter of a hole at both ends (0: none)	Diâmetro de um furo em ambas as extre
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diâmetro de um recorte redondo, medida entre faces de um hexágono ou octógono, em mm
 Diameter of the conductors, mm (default 8)	Diâmetro dos condutores, mm (padrão 8)
 Diameter of the rod, mm (default 16)	Diâmetro da haste, mm (padrão 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diâmetros feitos com uma broca ou um punção redondo de outro tamanho, por exemplo, 4.1 T4; 22 T116; vazio: nenhum
 Dimension id	Id da cota
 Direction of the stem: left, right, up or down (default: from the wires there)	Direção da haste: left, right, up ou down (padrão: conforme os fios no local)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direção do olhar em graus, no sentido horário na planta: 0 olha ao longo de x
@@ -531,6 +532,7 @@ Highest ambient temperature in °C	Temperatura ambiente máxima em °C
 Highest device above the floor (0: not checked)	Dispositivo mais alto acima do piso (0: não verificado)
 Highest inside temperature in °C	Temperatura interna máxima em °C
 Highest three-phase short-circuit current at the supply in kA	Maior corrente de curto-circuito trifásica na alimentação em kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Furos sem ferramenta do seu tamanho: none (fresados, roídos ou feitos manualmente), smaller ou bigger (a próxima broca ou o próximo punção menor ou maior; não para roscas)
 Horizontal alignment: left, center or right	Alinhamento horizontal: left, center ou right
 Horizontal pitch of the pattern in mm	Passo horizontal do padrão em mm
 Hose colour	Cor da mangueira
@@ -646,6 +648,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Idioma em que os textos do projeto são escritos, por exemplo, en
 Larger round holes are milled, mm	Furos redondos maiores são fresados, mm
 Largest difference between hole and tool, mm	Maior diferença entre furo e ferramenta, mm
+Largest difference of the next tool from the hole, mm	Maior diferença entre a próxima ferramenta e o furo, mm
 Latitude in degrees, north positive; give it with the longitude	Latitude em graus, norte positivo; informe-a com a longitude
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitude do ano sem arquivo em graus, norte positivo; sem: a do terreno (com a longitude)
 Layer name	Nome da camada
@@ -1718,6 +1721,7 @@ Unknown preset: {}	Predefinição desconhecida: {}
 Unknown program format {}	Formato de programa desconhecido {}
 Unknown prompt: {}	Prompt desconhecido: {}
 Unknown report scheme: {}	Esquema de relatório desconhecido: {}
+Unknown rule {}: none, smaller or bigger	Regra desconhecida {}: none, smaller ou bigger
 Unknown segment kind: {}	Tipo de trecho desconhecido: {}
 Unknown separator: {}	Separador desconhecido: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Forma desconhecida {}: rect, round, slot, hexagon ou octagon

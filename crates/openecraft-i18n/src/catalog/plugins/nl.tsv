@@ -337,6 +337,7 @@ Diameter of a hole at both ends (0: none)	Diameter van een boring aan beide eind
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diameter van een ronde uitsparing, sleutelwijdte van een zeshoek of achthoek, in mm
 Diameter of the conductors, mm (default 8)	Diameter van de geleiders, mm (standaard 8)
 Diameter of the rod, mm (default 16)	Diameter van de staaf, mm (standaard 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diameters die met een boor of ronde stempel van een andere maat worden gemaakt, bijv. 4.1 T4; 22 T116; leeg: geen
 Dimension id	Id van de maat
 Direction of the stem: left, right, up or down (default: from the wires there)	Richting van de steel: left, right, up of down (standaard: volgens de draden daar)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Kijkrichting in graden, rechtsom op de plattegrond: 0 kijkt langs x
@@ -531,6 +532,7 @@ Highest ambient temperature in °C	Hoogste omgevingstemperatuur in °C
 Highest device above the floor (0: not checked)	Hoogste apparaat boven de vloer (0: niet gecontroleerd)
 Highest inside temperature in °C	Hoogste binnentemperatuur in °C
 Highest three-phase short-circuit current at the supply in kA	Hoogste driefasige kortsluitstroom bij de voeding in kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Gaten zonder gereedschap van hun maat: none (gefreesd, genibbeld of handwerk), smaller of bigger (de eerstvolgende kleinere of grotere boor of stempel; niet voor schroefdraad)
 Horizontal alignment: left, center or right	Horizontale uitlijning: left, center of right
 Horizontal pitch of the pattern in mm	Horizontale steek van het patroon in mm
 Hose colour	Slangkleur
@@ -646,6 +648,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Taal waarin de projectteksten zijn geschreven, bijv. en
 Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
 Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
+Largest difference of the next tool from the hole, mm	Grootste verschil tussen het volgende gereedschap en het gat, mm
 Latitude in degrees, north positive; give it with the longitude	Breedtegraad in graden, noord positief; geef die samen met de lengtegraad op
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Breedtegraad van het jaar zonder bestand in graden, noord positief; zonder: die van het perceel (met de lengtegraad)
 Layer name	Laagnaam
@@ -1718,6 +1721,7 @@ Unknown preset: {}	Onbekende voorinstelling: {}
 Unknown program format {}	Onbekende programma-indeling {}
 Unknown prompt: {}	Onbekende prompt: {}
 Unknown report scheme: {}	Onbekend rapportschema: {}
+Unknown rule {}: none, smaller or bigger	Onbekende regel {}: none, smaller of bigger
 Unknown segment kind: {}	Onbekende segmentsoort: {}
 Unknown separator: {}	Onbekend scheidingsteken: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Onbekende vorm {}: rect, round, slot, hexagon of octagon

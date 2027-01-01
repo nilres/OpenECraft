@@ -2343,6 +2343,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The drawing refers to the block {}, which it does not define	Чертёж ссылается на блок {}, который в нём не определён
 The embedded copy of the reference drawing is damaged	Встроенная копия опорного чертежа повреждена
 The embedded document {} is damaged	Встроенный документ {} повреждён
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Для исключения Ø{} нужно сверло, на координатно-пробивном прессе – круглый пуансон: T{} им не является
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Профиль экспорта {} взят из стандарта {}: чтобы изменить профиль проекта, удалите его из стандарта или уберите стандарт из списка
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Глаза наблюдателя находятся не менее чем в 300 mm над полом и ниже потолка на {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Файл не содержит символов: экспортируйте в EPLAN саму библиотеку символов
@@ -2741,6 +2742,7 @@ Wrong number of values for {}	Неверное количество значен
 XLPE / EPR (90 °C)	СПЭ / EPR (90 °C)
 Year of construction	Год выпуска
 Zener diode	Стабилитрон
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	«{}» не является исключением: нужны диаметр и инструмент, например 4.1 T4
 \"{}\" is not a file name	«{}» не является именем файла
 above	сверху
 accepted	принят
@@ -3264,6 +3266,8 @@ yellow	жёлтый
 {}: {} values of undefined properties	{}: значений неопределённых свойств: {}
 {}: {} wires end there, the connection point takes {}	{}: там заканчивается {} проводов, точка подключения принимает {}
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} размещено, назначенные изделия предоставляют {}
+{}: Ø{} with {}	{}: Ø{} инструментом {}
 {}{} has to be reworked: {}	{}{} требует доработки: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
+Ø{} has two exceptions	Для Ø{} задано два исключения

@@ -489,6 +489,14 @@ le calque des filetages (`thread_circle`). `file_name` accepte `{project}`, `{en
 `csv`), qui écrit chaque tôle avec un perçage ou une découpe dans un fichier ZIP. Les angles
 arrondis des découpes et les extrémités des trous oblongs sont des arcs en DXF et DWG.
 
+Un perçage sans foret ou poinçon de sa taille est fraisé ou grignoté, ou laissé au travail
+manuel. La stratégie peut prendre à la place l'outil plus petit ou plus grand suivant
+(`machining_strategy next_tool=bigger next_limit=0.3`), mais pas pour l'avant-trou d'un filetage
+ni pour les découpes. Les exceptions d'une machine disent quel foret ou poinçon rond fait les
+perçages et découpes ronds d'un diamètre
+(`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), un avant-trou aussi. Le plan nomme
+chaque perçage fait avec une autre taille (`other_size` de `machining_plan`).
+
 ## Câblage virtuel et taux de remplissage des goulottes
 
 Chaque liaison du schéma entre appareils placés est routée depuis son point de

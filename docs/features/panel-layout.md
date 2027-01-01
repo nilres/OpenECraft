@@ -434,6 +434,13 @@ then on the layer of the threads (`thread_circle`). `file_name` takes `{project}
 `csv`), which writes every sheet with a hole or a cutout into one ZIP file. Rounded corners of
 cutouts and the ends of slots are arcs in the DXF and DWG.
 
+A hole without a drill or punch of its size is milled or nibbled, or left to the hand. The
+strategy can take the next smaller or the next bigger tool instead
+(`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
+not for cutouts. The exceptions of a machine say which drill or round punch makes round holes and
+cutouts of a diameter (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), a tap drill too.
+The plan names every hole made with another size (`other_size` of `machining_plan`).
+
 ## Virtual wiring and duct fill levels
 
 Every schematic connection between placed devices is routed from its connection point

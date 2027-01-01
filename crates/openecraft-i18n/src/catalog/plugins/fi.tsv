@@ -633,6 +633,7 @@ Diameter of a hole at both ends (0: none)	Reiän halkaisija molemmissa päissä 
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Pyöreän aukon halkaisija, kuusikulmion tai kahdeksankulmion avainväli, millimetreinä
 Diameter of the conductors, mm (default 8)	Johtimien halkaisija, mm (oletus 8)
 Diameter of the rod, mm (default 16)	Tangon halkaisija, mm (oletus 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Halkaisijat, jotka tehdään erikokoisella poralla tai pyöreällä lävistimellä, esim. 4.1 T4; 22 T116; tyhjä: ei mitään
 Dictionary entries of texts that are gone (default: true)	Sanakirjamerkinnät poistuneille teksteille (oletus: true)
 Dimension id	Mitoituksen id
 Direction across the width, towards the edge that positive holes and edgewise bends turn to (default: the one for which a bend up turns the bar into the enclosure, -y for a bar along x on the plate)	Suunta leveyden poikki kohti reunaa, johon positiiviset reiät ja syrjälleen taivutukset osoittavat (oletus: suunta, jossa ylöspäin taivutus kääntää kiskon koteloon päin, -y x-suuntaiselle kiskolle asennuslevyllä)
@@ -970,6 +971,7 @@ Highest inside temperature in °C	Korkein sisälämpötila °C:na
 Highest level	Ylin kerros
 Highest level (default the highest of the building)	Ylin kerros (oletus rakennuksen ylin)
 Highest three-phase short-circuit current at the supply in kA	Suurin kolmivaiheinen oikosulkuvirta syötössä kA:na
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Reiät, joiden koolle ei ole työkalua: none (jyrsitään, nakerretaan tai tehdään käsin), smaller tai bigger (seuraavaksi pienempi tai suurempi pora tai lävistin; ei kierteille)
 Holes: segment:distance:diameter, a<mm> off the middle across the bar, s<mm> the length of a slot, e.g. 0:20:9; 2:30:13 a-25; 1:50:11 s30	Reiät: osuus:etäisyys:halkaisija, a<mm> poikittain kiskon keskeltä, s<mm> pitkänomaisen reiän pituus, esim. 0:20:9; 2:30:13 a-25; 1:50:11 s30
 Horizontal alignment: left, center or right	Vaakatasaus: left, center tai right
 Horizontal partitions inside the enclosure, 0 to 3 (IEC/TR 60890)	Vaakasuorat välipohjat kotelon sisällä, 0–3 (IEC/TR 60890)
@@ -1202,6 +1204,7 @@ Languages of the project the pages show together, in this order, separated by co
 Languages shown: source (as the project says: its display languages), stacked, side_by_side, neutral, a language code, dialog (the language of the user interface) or display1 to display5 (a display language)	Näytettävät kielet: source (projektin mukaisesti: sen näyttökielet), stacked, side_by_side, neutral, kielikoodi, dialog (käyttöliittymän kieli) tai display1–display5 (näyttökieli)
 Larger round holes are milled, mm	Suuremmat pyöreät reiät jyrsitään, mm
 Largest difference between hole and tool, mm	Suurin ero reiän ja työkalun välillä, mm
+Largest difference of the next tool from the hole, mm	Seuraavan työkalun suurin ero reikään, mm
 Largest rated current of the short-circuit protective device the Icc holds for, in A (0: any)	Suurin oikosulkusuojalaitteen nimellisvirta ampeereina, jolle Icc on voimassa (0: mikä tahansa)
 Latitude (WGS 84) in degrees	Leveysaste (WGS 84) asteina
 Latitude in degrees, north positive; give it with the longitude	Leveysaste asteina, pohjoinen positiivinen; anna se pituusasteen kanssa
@@ -3229,6 +3232,7 @@ Unknown protection {} (use none, read_only or locked)	Tuntematon suojaus {} (kä
 Unknown protection: {}	Tuntematon suojaus: {}
 Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown roof shape: {}	Tuntematon kattomuoto: {}
+Unknown rule {}: none, smaller or bigger	Tuntematon sääntö {}: none, smaller tai bigger
 Unknown segment kind: {}	Tuntematon osuuden laji: {}
 Unknown separator: {}	Tuntematon erotin: {}
 Unknown setting {}: use ask, always or never	Tuntematon asetus {}: käytä arvoa ask, always tai never

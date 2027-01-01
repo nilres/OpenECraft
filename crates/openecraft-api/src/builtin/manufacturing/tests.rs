@@ -404,3 +404,29 @@ fn the_nc_data_is_exported_with_the_layers_of_the_settings() {
     run(&p, &mut prj, "nc_dxf_settings", json!({ "reset": true })).unwrap();
     assert_eq!(text(&prj, "nc_dxf", json!({})), before);
 }
+
+#[test]
+fn the_next_tool_and_the_exceptions_are_set_by_commands() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let s = run(&p, &mut prj, "machining_strategy", json!({ "next_tool": "bigger", "next_limit": 0.3 })).unwrap();
+    assert_eq!((&s["next_tool"], s["next_limit"].as_f64().unwrap() as f32), (&json!("bigger"), 0.3));
+    let m = run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "exceptions": "4.2 T6" })).unwrap();
+    assert_eq!(m["exceptions"], "4.2 T6");
+    // The plan names the M5 threads of the demo, drilled with 5 mm now.
+    let args = json!({ "enclosure": prj.layout.enclosures[0].name, "face": "plate" });
+    let plan = run(&p, &mut prj, "machining_plan", args).unwrap();
+    let named = plan["other_size"].as_array().unwrap();
+    assert!(!named.is_empty() && named.iter().all(|t| t.as_str().unwrap().ends_with("M5: Ø4.2 with D5")), "{named:?}");
+    let kept = prj.clone();
+    assert!(run(&p, &mut prj, "machining_strategy", json!({ "next_tool": "any" })).is_err());
+    // An end mill, a tool taken from its exception, and a kind of machine with other tools.
+    for bad in [json!({ "exceptions": "4.1 T31" }), json!({ "tools": "D5 T1" }), json!({ "kind": "punching" }), json!({ "kind": "busbar" })] {
+        let mut args = bad.clone();
+        args["id"] = "drill_mill_iso".into();
+        assert!(run(&p, &mut prj, "set_cnc_machine", args).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "exceptions": "" })).unwrap();
+    assert!(prj.layout.manufacturing.machines[0].exceptions.is_empty());
+}

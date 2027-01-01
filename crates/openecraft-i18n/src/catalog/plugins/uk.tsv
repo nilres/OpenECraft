@@ -336,6 +336,7 @@ Diameter of a hole at both ends (0: none)	Діаметр отвору на об�
 Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Діаметр круглого вирізу, розмір під ключ шестикутника або восьмикутника, у мм
 Diameter of the conductors, mm (default 8)	Діаметр провідників, мм (типово 8)
 Diameter of the rod, mm (default 16)	Діаметр стрижня, мм (типово 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Діаметри, які виконує свердло або круглий пуансон іншого розміру, напр. 4.1 T4; 22 T116; порожньо: немає
 Dimension id	Id розміру
 Direction of the stem: left, right, up or down (default: from the wires there)	Напрямок ніжки: left, right, up або down (типово: за проводами в цій точці)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Напрямок погляду в градусах, за годинниковою стрілкою на плані: 0 дивиться уздовж x
@@ -530,6 +531,7 @@ Highest ambient temperature in °C	Максимальна температура
 Highest device above the floor (0: not checked)	Найвищий пристрій над підлогою (0: не перевіряється)
 Highest inside temperature in °C	Максимальна внутрішня температура в °C
 Highest three-phase short-circuit current at the supply in kA	Найбільший трифазний струм короткого замикання на вводі живлення в kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Отвори без інструмента їхнього розміру: none (фрезеруються, висікаються або робляться вручну), smaller або bigger (найближче менше або більше свердло чи пуансон; не для різьби)
 Horizontal alignment: left, center or right	Горизонтальне вирівнювання: left, center або right
 Horizontal pitch of the pattern in mm	Горизонтальний крок масиву в мм
 Hose colour	Колір шланга
@@ -645,6 +647,7 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Мова, якою написано тексти проєкту, напр. en
 Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
 Largest difference between hole and tool, mm	Найбільша різниця між отвором та інструментом, мм
+Largest difference of the next tool from the hole, mm	Найбільша різниця між найближчим інструментом та отвором, мм
 Latitude in degrees, north positive; give it with the longitude	Широта в градусах, північ додатна; вказувати разом із довготою
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Широта року без файлу в градусах, північ додатна; без: широта ділянки (з довготою)
 Layer name	Назва шару
@@ -1717,6 +1720,7 @@ Unknown preset: {}	Невідомий шаблон: {}
 Unknown program format {}	Невідомий формат програми {}
 Unknown prompt: {}	Невідомий промпт: {}
 Unknown report scheme: {}	Невідома схема звіту: {}
+Unknown rule {}: none, smaller or bigger	Невідоме правило {}: none, smaller або bigger
 Unknown segment kind: {}	Невідомий тип ділянки: {}
 Unknown separator: {}	Невідомий роздільник: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Невідома форма {}: rect, round, slot, hexagon або octagon
