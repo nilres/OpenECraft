@@ -295,6 +295,7 @@ Addresses and sign-in of the servers are set in their panes:	Adressen und Anmeld
 Adds / replaces all parts of the local database on the server	Fügt alle Artikel der lokalen Datenbank auf dem Server hinzu / ersetzt sie	Ajoute / remplace tous les articles de la base locale sur le serveur	Añade / reemplaza en el servidor todos los artículos de la base de datos local
 Adds a line type to the line-type table of the project	Fügt der Linientyptabelle des Projekts einen Linientyp hinzu	Ajoute un type de trait à la table des types de trait du projet	Añade un tipo de línea a la tabla de tipos de línea del proyecto
 Adds a point one metre beyond the exit: the new exit	Fügt einen Punkt einen Meter hinter dem Ausgang hinzu: den neuen Ausgang	Ajoute un point un mètre au-delà de la sortie : la nouvelle sortie	Añade un punto un metro más allá de la salida: la nueva salida
+Adds a segment below this one with the preset values and the devices of the template	Fügt unter diesem ein Segment mit den Vorgabewerten und den Geräten der Vorlage hinzu	Ajoute sous celui-ci un segment avec les valeurs prédéfinies et les appareils du modèle	Añade debajo de este un segmento con los valores predefinidos y los dispositivos de la plantilla
 Adds a task area on its top, as large as it; it moves with it	Legt einen Bereich der Sehaufgabe auf seine Oberseite, so groß wie es; er wandert mit	Ajoute une zone de travail sur son dessus, de la même taille ; elle se déplace avec lui	Añade un área de tarea sobre su parte superior, del mismo tamaño; se mueve con él
 Adds a task area to the room picked in the lighting view, on top of the piece of furniture picked: a rectangle where the light is calculated on its own and has to reach the values of its use	Fügt dem in der Beleuchtungsansicht gewählten Raum einen Bereich der Sehaufgabe hinzu, auf dem gewählten Möbelstück: ein Rechteck, auf dem das Licht eigens berechnet wird und die Werte seiner Nutzung erreichen muss	Ajoute une zone de travail à la salle choisie dans la vue d'éclairage, sur le meuble choisi : un rectangle où la lumière est calculée à part et doit atteindre les valeurs de son usage	Añade un área de tarea a la sala elegida en la vista de iluminación, sobre el mueble elegido: un rectángulo donde la luz se calcula por separado y debe alcanzar los valores de su uso
 Adds a view of a face to the mounting layout page: drag it to its place, click it for its settings in the Properties pane	Ergänzt eine Ansicht einer Fläche auf der Aufbauplanseite: an ihren Platz ziehen, ein Klick zeigt ihre Einstellungen im Fenster Eigenschaften	Ajoute une vue d'une face à la page d'implantation : faites-la glisser à sa place, cliquez dessus pour ses réglages dans le volet Propriétés	Añade una vista de una cara a la página de montaje: arrástrela a su lugar, haga clic en ella para sus ajustes en el panel Propiedades
@@ -2754,6 +2755,7 @@ New shaft	Neuer Schacht	Nouvelle gaine	Nuevo patinillo
 New stair	Neue Treppe	Nouvel escalier	Nueva escalera
 New standard, e.g. acme	Neue Norm, z. B. acme	Nouvelle norme, p. ex. acme	Norma nueva, p. ej. acme
 New sub-page	Neue Unterseite	Nouvelle sous-page	Nueva subpágina
+New sub-segment from template	Neues Untersegment aus Vorlage	Nouveau sous-segment à partir du modèle	Nuevo subsegmento a partir de la plantilla
 New subsection	Neuer Unterabschnitt	Nouvelle sous-section	Nueva subsección
 New swing frame	Neuer Schwenkrahmen	Nouveau cadre pivotant	Nuevo bastidor pivotante
 New symbol	Neues Symbol	Nouveau symbole	Símbolo nuevo
@@ -5376,6 +5378,7 @@ Value sets	Wertesätze	Jeux de valeurs	Conjuntos de valores
 Values	Werte	Valeurs	Valores
 Values (KEY=value; …)	Werte (KEY=Wert; …)	Valeurs (KEY=valeur ; …)	Valores (KEY=valor; …)
 Values may be set for	Werte dürfen gesetzt werden für	Valeurs modifiables pour	Valores que se pueden fijar para
+Values of new segments made from this template	Werte neuer Segmente aus dieser Vorlage	Valeurs des nouveaux segments créés à partir de ce modèle	Valores de los segmentos nuevos creados a partir de esta plantilla
 Values only you can tell	Werte, die nur Sie angeben können	Valeurs à indiquer par vos soins	Valores que solo usted puede indicar
 Values separated by commas	Werte durch Kommas getrennt	Valeurs séparées par des virgules	Valores separados por comas
 Values without a property definition (free project properties, removed definitions)	Werte ohne Eigenschaftsdefinition (freie Projekteigenschaften, entfernte Definitionen)	Valeurs sans définition de propriété (propriétés de projet libres, définitions supprimées)	Valores sin definición de propiedad (propiedades de proyecto libres, definiciones eliminadas)
