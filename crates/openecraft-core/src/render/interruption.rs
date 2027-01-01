@@ -167,13 +167,15 @@ pub fn interruption_xref(prj: &Project, idx: &Index, page_i: usize, def: &Symbol
 /// Distance of the rows of cross references ([`crate::model::CrossRefs::interruption_columns`]).
 const ROW: f32 = SMALL_SIZE * 1.5;
 
-/// A cross reference in rows and columns: its text, where it is anchored and the counterpart it leads to (none for the
-/// number of those left out).
+/// The page and the symbol a cross reference leads to, none for the number of those left out.
+type Leads = Option<(usize, u64)>;
+
+/// A cross reference in rows and columns: its text, where it is anchored and where it leads.
 struct Cell<'a> {
     text: &'a str,
     at: P,
     anchor: Anchor,
-    target: Option<(usize, u64)>,
+    target: Leads,
 }
 
 /// The cells of the cross reference `txt` of a point whose references are drawn in rows, at the place `xref`; `None`
@@ -183,7 +185,7 @@ fn cells<'a>(prj: &Project, def: &SymbolDef, s: &SymbolInst, txt: &'a str, targe
     let columns = prj.xref.interruption_columns as usize;
     let drawn: usize = targets.iter().map(|t| t.0.len() + 1).sum();
     let rest = txt.get(drawn..).filter(|t| !t.is_empty());
-    let all: Vec<(&str, Option<(usize, u64)>)> = targets.iter().map(|(t, page, id)| (t.as_str(), Some((*page, *id)))).chain(rest.map(|t| (t, None))).collect();
+    let all: Vec<(&str, Leads)> = targets.iter().map(|(t, page, id)| (t.as_str(), Some((*page, *id)))).chain(rest.map(|t| (t, None))).collect();
     if columns == 0 || all.len() <= columns {
         return None;
     }
@@ -199,7 +201,7 @@ fn cells<'a>(prj: &Project, def: &SymbolDef, s: &SymbolInst, txt: &'a str, targe
     };
     let up = s.xref_place.is_none() && s.text_side != TextSide::Auto && xref.angle == 0.0 && s.pos.y + xref.offset.y < arrow(def, s).0.y - GAP;
     let row = if up { -ROW } else { ROW };
-    let cell = |(i, (text, target)): (usize, (&'a str, Option<(usize, u64)>))| {
+    let cell = |(i, (text, target)): (usize, (&'a str, Leads))| {
         let (x, anchor) = if columns == 1 { (0.0, xref.anchor) } else { (left + widths[..i % columns].iter().map(|w| w + TEXT_GAP).sum::<f32>(), Anchor::Left) };
         Cell { text, at: s.pos + xref.offset + crate::text::rotate(p(x, row * (i / columns) as f32), xref.angle), anchor, target }
     };
