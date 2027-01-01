@@ -3562,9 +3562,7 @@ User / group	Felhasználó / csoport
 User defined property	Felhasználó által definiált tulajdonság
 User names, separated by commas	Felhasználónevek vesszővel elválasztva
 User setting: the page of the target in projects created with New project	Felhasználói beállítás: a cél oldala az Új projekt paranccsal létrehozott projektekben
-Value set	Értékkészlet
 Value sets	Értékkészletek
-Values	Értékek
 Values (KEY=value; …)	Értékek (KEY=érték; …)
 Values separated by commas	Vesszővel elválasztott értékek
 Values without a property definition (free project properties, removed definitions)	Tulajdonságdefiníció nélküli értékek (szabad projekttulajdonságok, eltávolított definíciók)

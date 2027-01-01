@@ -1209,7 +1209,9 @@ User name	Käyttäjänimi
 Users	Käyttäjät
 VAT ID	ALV-tunniste
 Value	Arvo
+Value set	Arvojoukko
 Value set of the macro; values given too come first	Makron arvojoukko; lisäksi annetut arvot ovat ensisijaisia
+Values	Arvot
 Values of the macro's parameters and placeholders by name	Makron parametrien ja paikkamerkkien arvot nimen mukaan
 Variant	Muunnelma
 Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)

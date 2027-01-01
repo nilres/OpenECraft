@@ -3441,9 +3441,7 @@ Used on {} of {} pages	在 {} / {} 页上使用
 User / group	用户 / 组
 User defined property	用户定义属性
 User names, separated by commas	用户名，以逗号分隔
-Value set	值集
 Value sets	值集
-Values	值
 Values (KEY=value; …)	值（KEY=值; …）
 Values separated by commas	值以逗号分隔
 Values without a property definition (free project properties, removed definitions)	无属性定义的值（自由项目属性、已删除的定义）

@@ -2,7 +2,7 @@ use super::*;
 use crate::reports::{table, Analysis};
 use openecraft_core::parts::Part;
 use openecraft_core::sample::{demo_project, EXAMPLES};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 fn report(prj: &Project, kind: ReportKind) -> Table {
     table(prj, &Analysis::build(prj), kind)
@@ -14,7 +14,7 @@ fn cell<'a>(t: &'a Table, row: usize, header: &str) -> &'a str {
 
 #[test]
 fn an_empty_project_gives_headers_only() {
-    for kind in [ReportKind::AssemblyOverview, ReportKind::PlcCardOverview] {
+    for kind in [ReportKind::AssemblyOverview, ReportKind::PlcCardOverview, ReportKind::PlacedMacros] {
         let t = report(&Project::default(), kind);
         assert!(!t.headers.is_empty() && t.rows.is_empty(), "{kind:?}: {:?}", t.rows);
     }
@@ -79,4 +79,22 @@ fn the_title_page_has_the_data_of_the_project_and_no_settings() {
     let names: BTreeSet<String> = EXAMPLES.iter().map(|e| (e.build)()).flat_map(|p| report(&p, ReportKind::TitlePage).rows).map(|r| r[0].clone()).collect();
     let shown = ["Company", "Created by", "Date", "Number of cables", "Number of devices", "Number of pages", "Project description", "Project name", "Project revision"];
     assert_eq!(names.iter().map(String::as_str).collect::<Vec<_>>(), shown);
+}
+
+#[test]
+fn the_placed_macros_come_with_their_values_and_their_value_set() {
+    let values = |of: &[(&str, &str)]| -> BTreeMap<String, String> { of.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect() };
+    let mut prj = demo_project();
+    let i = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    let symbol = prj.pages[i].symbols[0].id;
+    let placed = |id: u64, name: &str, variant: &str, v: &[(&str, &str)]| openecraft_core::model::macro_box::MacroBox { id, name: name.into(), variant: variant.into(), values: values(v), items: vec![symbol], ..Default::default() };
+    prj.pages[i].macro_boxes = vec![placed(900_001, "Pump", "B", &[("KW", "1.5")]), placed(900_002, "Fan", "", &[("KW", "2"), ("U", "400")]), placed(900_003, "Pump", "", &[("KW", "7")])];
+    // The project keeps the macros with parameters, no others.
+    let sets = vec![openecraft_core::macros::ValueSet { name: "Small".into(), values: values(&[("KW", "1.5")]) }];
+    prj.component_classes.push(openecraft_core::macros::Macro { name: "Pump".into(), description: "Pump drive".into(), value_sets: sets, ..Default::default() }.into());
+    let t = report(&prj, ReportKind::PlacedMacros);
+    let page = prj.pages[i].name.as_str();
+    assert_eq!(t.header_texts(), ["Macro", "Description", "Variant", "Value set", "Values", "Page"]);
+    assert_eq!(t.rows, [["Fan", "", "", "", "KW=2; U=400", page], ["Pump", "Pump drive", "B", "Small", "KW=1.5", page], ["Pump", "Pump drive", "", "", "KW=7", page]]);
+    assert!(t.targets.iter().all(|t| *t == Some((i, symbol))));
 }

@@ -1,4 +1,4 @@
-//! The overviews of the assemblies and of the PLC cards a project uses and of its own data (roadmap F14.1).
+//! The overviews of the assemblies and of the PLC cards a project uses, of the macros placed and of its own data (roadmap F14.1).
 
 use openecraft_core::index::{DeviceEntry, Index};
 use openecraft_core::model::plc_hw::{AddressArea, Scheme};
@@ -8,7 +8,7 @@ use openecraft_core::panel::RoutedWire;
 use openecraft_core::parts;
 use openecraft_core::properties::{self, Object};
 use openecraft_core::table::Table;
-use openecraft_core::{plc, plc_hw};
+use openecraft_core::{macro_boxes, macros, plc, plc_hw};
 use openecraft_i18n::{tr, tr_const};
 
 fn amount(quantity: f32) -> String {
@@ -116,6 +116,29 @@ pub(super) fn plc_card_overview(prj: &Project, idx: &Index) -> Table {
             ],
             loc.map(|l| (l.page, l.sym_id)),
         );
+    }
+    t
+}
+
+/// The window macros placed on the pages with the values of their placeholders. The value set is known only of a macro
+/// with parameters, which the project keeps: the first one the values given are those of.
+pub(super) fn placed_macros(prj: &Project) -> Table {
+    let mut t = Table::with_widths(&[
+        (tr_const!("Macro"), 1.6),
+        (tr_const!("Description"), 2.0),
+        (tr_const!("Variant"), 0.8),
+        (tr_const!("Value set"), 1.2),
+        (tr_const!("Values"), 2.4),
+        (tr_const!("Page"), 0.8),
+    ]);
+    let mut boxes = macro_boxes::all(prj);
+    boxes.sort_by(|a, b| a.1.name.cmp(&b.1.name));
+    for (page, b) in boxes {
+        let kept = macros::kept(prj, &b.name);
+        let set = kept.and_then(|m| m.value_sets.iter().find(|preset| !preset.values.is_empty() && preset.values == b.values)).map(|preset| preset.name.clone());
+        let values = b.values.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join("; ");
+        let item = macro_boxes::live_items(&prj.pages[page], b).first().copied().unwrap_or(0);
+        t.push(vec![b.name.clone(), kept.map(|m| m.description.clone()).unwrap_or_default(), b.variant.clone(), set.unwrap_or_default(), values, prj.pages[page].name.clone()], Some((page, item)));
     }
     t
 }

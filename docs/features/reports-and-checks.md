@@ -42,7 +42,9 @@ column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 components at any depth: how many one assembly has, how many the project needs. *PLC card overview*
 (`plc_card_overview`) lists the cards by station, rack and slot with their part, the inputs and outputs drawn and the
 bytes they take in the process image. *Title page* (`title_page`) lists the data of the project itself: its properties that have a value
-(name, customer, plant, mains, number of pages …) and your own ones, no settings. The drawn cover sheet stays a page type of its own.
+(name, customer, plant, mains, number of pages …) and your own ones, no settings. The drawn cover sheet stays a page type of its own. *Placed macros* (`placed_macros`) lists the
+window macros on the pages with their variant and the values of their placeholders; the description and the value set are
+shown for the macros the project keeps (those with parameters), for the others both stay empty.
 
 **Copper bars**: the report *Copper bars* (`copper_bars`) lists the bent and drilled
 copper bars of the layout (`add_copper_bar`) with profile, count, developed length, the
