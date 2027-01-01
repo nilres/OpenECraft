@@ -35,6 +35,10 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
 - *Désignation de ligne* : numéro et taille d'une ligne comme les schémas fluidiques les indiquent, p. ex. `H1 Ø20x2` pour un
   tuyau de 20 mm de diamètre extérieur et 2 mm de paroi, saisi comme diamètre nominal `20x2` ; affichée dans les propriétés
   de la ligne et comme propriété `identifier` dans les définitions de rapport. La simulation de pression déduit l'alésage de la paroi.
+- *Calques des lignes* : chaque sorte de ligne (pression, travail, retour, pilotage, aspiration, fuite, procédé) peut être placée sur un
+  calque de dessin ; elle en prend la couleur, le type et l'épaisseur de trait et est masquée avec lui, à l'écran et dans les
+  exports. *Créer les calques* donne un calque à chaque sorte, en traits interrompus pour le pilotage et les fuites. La sorte vient
+  des raccordements ; celle fixée sur la ligne (*Modifier dans un tableau…* › *Flexibles et tuyaux* ou `configure_hose`) l'emporte.
 - *Tailles des raccordements* : une fonction d'un article indique les filetages ou les
   diamètres extérieurs de ses orifices (`G1/4`, `8 mm`), une taille pour tous ou une pour
   chacun ; un raccord indique d'abord la taille avec laquelle il se visse, puis celle du flexible.

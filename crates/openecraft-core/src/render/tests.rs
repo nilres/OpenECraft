@@ -3104,6 +3104,47 @@ fn the_projection_decides_whether_the_pattern_starts_anew_at_a_corner() {
     assert!(draw.polys[1].0[0].same(p(4.0, 1.0)), "{:?}", draw.polys);
 }
 
+/// A fluid line takes the look of the layer of its kind and is hidden with it, on screen and on paper alike.
+#[test]
+fn a_fluid_line_is_drawn_as_the_layer_of_its_kind() {
+    let mut prj = crate::sample::example("pneumatic_press").unwrap();
+    let open = crate::netlist::Netlist::build(&prj, false);
+    let net = crate::fluid::fluid_nets(&prj, &open).into_iter().find(|n| n.line == crate::fluid::LineKind::Working).unwrap();
+    let (page, id) = open.nets[net.index].wires[0];
+    let w = prj.pages[page].wires.iter().find(|w| w.id == id).unwrap().clone();
+    let drawn = |prj: &Project, screen: bool| {
+        let mut d = Lines::default();
+        let an = Analysis::build(prj);
+        draw_page(&mut d, prj, &an.index, &an, page, &Opts { screen, ..Opts::default() });
+        d.0.into_iter().filter(|(a, b, ..)| w.distance_to(*a) < 0.01 && w.distance_to(*b) < 0.01 && !a.same(*b)).map(|(.., width, ink, layer)| (width, ink, layer)).collect::<Vec<_>>()
+    };
+    assert!(drawn(&prj, true).iter().all(|l| l.2.is_none()));
+    prj.layers.push(graphics::Layer { name: "Work".into(), color: Some([90, 180, 255]), weight: 0.7, ..Default::default() });
+    prj.fluid.layers.insert(crate::fluid::LineKind::Working, "Work".into());
+    for screen in [true, false] {
+        let lines = drawn(&prj, screen);
+        assert!(!lines.is_empty() && lines.iter().all(|l| *l == (0.7, Ink::Color([90, 180, 255]), Some("Work".to_string()))), "{lines:?}");
+    }
+    prj.layers.last_mut().unwrap().print = false;
+    assert!(!drawn(&prj, true).is_empty() && drawn(&prj, false).is_empty());
+    prj.layers.last_mut().unwrap().visible = false;
+    assert!(drawn(&prj, true).is_empty());
+}
+
+/// The lines drawn with their width, ink and layer.
+#[derive(Default)]
+struct Lines(Vec<(P, P, f32, Ink, Option<String>)>, Option<String>);
+
+impl Draw for Lines {
+    fn line(&mut self, a: P, b: P, width: f32, ink: Ink, _: bool) {
+        self.0.push((a, b, width, ink, self.1.clone()));
+    }
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn layer(&mut self, name: Option<&str>) { self.1 = name.map(String::from); }
+}
+
 #[test]
 fn a_layer_line_type_of_the_table_draws_its_dots_and_its_colour_index() {
     let mut prj = Project::default();

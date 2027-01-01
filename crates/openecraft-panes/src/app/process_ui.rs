@@ -11,7 +11,7 @@ use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::electrofluid::{self, GroupKind};
 use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
-use openecraft_core::fluid::{self, LineType, Medium};
+use openecraft_core::fluid::{self, LineKind, LineType, Medium};
 use openecraft_core::model::device_ref::DeviceText;
 use openecraft_core::model::{Project, ReportId, ReportKind, Wire};
 use openecraft_core::netlist::Net;
@@ -108,6 +108,8 @@ pub enum Action {
     RemoveLoop(String),
     /// Numbers the lines of the medium, all other numbers stay.
     NumberLines(Medium),
+    /// A layer for each kind of line without one.
+    LineLayers,
 }
 
 /// The fluid settings `after` instead of the project's, as an edit that stays open while the user
@@ -183,6 +185,7 @@ pub fn process_action(session: &mut Session, plugins: &Plugins, st: &mut Process
                 Err(e) => e,
             };
         }
+        Action::LineLayers => st.message = super::plugins_ui::run_named(session, plugins, "create_line_layers", serde_json::json!({})).err().unwrap_or_default(),
         Action::RemoveLoop(name) => {
             loops.retain(|l| l.name != name);
             step(session, "delete_pct_loop", FieldValue::pct_loops(loops_now), FieldValue::pct_loops(loops));
@@ -230,6 +233,7 @@ pub fn process_pane(session: &mut Session, plugins: &Plugins, st: &mut ProcessUi
 
 pub fn hoses_tab(session: &mut Session, st: &ProcessUi, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, action: &mut Option<Action>) {
     let mut fluid = session.prj.fluid.clone();
+    let layers = openecraft_core::graphics::layer_names(&session.prj);
     openecraft_ui::ui_kit::card(ui, |ui| {
         ui.weak(tr("Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list."));
         let f = &mut fluid;
@@ -269,6 +273,8 @@ pub fn hoses_tab(session: &mut Session, st: &ProcessUi, ui: &mut egui::Ui, jump:
         });
         ui.separator();
         media_defaults(ui, &mut fluid, action);
+        ui.separator();
+        line_layers(ui, &mut fluid, &layers, action);
         if !st.message.is_empty() {
             ui.weak(&st.message);
         }
@@ -370,6 +376,33 @@ fn line_combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, val
         ui.selectable_value(value, None, none);
         for t in LineType::ALL {
             ui.selectable_value(value, Some(t), t.title());
+        }
+    });
+}
+
+/// The layers of the lines by their kind.
+fn line_layers(ui: &mut egui::Ui, fluid: &mut fluid::FluidSettings, layers: &[String], action: &mut Option<Action>) {
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Layers of the lines")).on_hover_text(tr("Lines on a layer take its colour, line type and weight and are hidden with it, on screen and in prints"));
+        if ui.button(tr("Create layers")).on_hover_text(tr("A layer for each kind of line without one; pilot and leakage lines dashed")).clicked() {
+            *action = Some(Action::LineLayers);
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
+        for kind in LineKind::ALL {
+            let mut layer = fluid.layers.get(&kind).cloned().unwrap_or_default();
+            ui.label(kind.title());
+            egui::ComboBox::from_id_salt(("fline_layer", kind.code())).selected_text(if layer.is_empty() { tr("None") } else { layer.as_str() }.to_string()).show_ui(ui, |ui| {
+                ui.selectable_value(&mut layer, String::new(), tr("None"));
+                for l in layers {
+                    ui.selectable_value(&mut layer, l.clone(), l.as_str());
+                }
+            });
+            if layer.is_empty() {
+                fluid.layers.remove(&kind);
+            } else {
+                fluid.layers.insert(kind, layer);
+            }
         }
     });
 }

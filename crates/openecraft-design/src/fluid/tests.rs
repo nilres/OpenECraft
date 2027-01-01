@@ -223,6 +223,55 @@ fn pressure_lines_on_the_exhaust_are_errors() {
     assert_eq!(supply.branches(), 1);
 }
 
+/// The acceptance of F17.5: a drain on a pilot port is reported.
+#[test]
+fn ports_that_do_not_belong_on_one_line_are_reported() {
+    use crate::symlib::{UserPin, UserSymbol};
+    let found = |roles: [PortKind; 2], label: &str| {
+        let mut prj = Project { next_id: 100, ..Default::default() };
+        for (i, role) in roles.into_iter().enumerate() {
+            let key = format!("user:p{i}");
+            let pins = vec![UserPin { pos: p(0.0, 0.0), label: label.into(), ..Default::default() }];
+            prj.symbols.push(UserSymbol { key: key.clone(), domain: crate::symbols::SymbolDomain::Fluid, pins, fluid_ports: [(0, role)].into(), ..Default::default() });
+            prj.pages[0].symbols.push(SymbolInst { id: 1 + i as u64, sym: key, pos: p(20.0 + 40.0 * i as f32, 20.0), tag: format!("-QM{i}"), pins: vec![label.into()], ..Default::default() });
+        }
+        prj.pages[0].wires.push(wire(10, p(20.0, 20.0), p(60.0, 20.0)));
+        messages(&prj).into_iter().filter(|m| m.0 == Severity::Warning && m.1.contains("do not belong on one line")).count()
+    };
+    assert_eq!(found([PortKind::Leakage, PortKind::Pilot], "1"), 1);
+    assert_eq!(found([PortKind::Suction, PortKind::Pressure], "1"), 1);
+    assert_eq!(found([PortKind::Leakage, PortKind::Return], "1"), 0);
+    // Y is the drain of a hydraulic pilot valve.
+    assert_eq!(found([PortKind::Leakage, PortKind::Pilot], "Y"), 0);
+}
+
+/// A kind of line on a layer: the wires of its lines, by their ports or as set on the line.
+#[test]
+fn lines_are_on_the_layer_of_their_kind() {
+    let mut prj = pneumatics();
+    let open = Netlist::build(&prj, false);
+    assert!(wire_layers(&prj, &open, 0).is_empty());
+    assert_eq!(create_line_layers(&mut prj), 8);
+    assert_eq!(create_line_layers(&mut prj), 0);
+    let dashed: Vec<&str> = prj.layers.iter().filter(|l| l.line_type == crate::model::graphics::LineType::Dashed).map(|l| l.name.as_str()).collect();
+    assert_eq!(dashed, [LineKind::Pilot.title(), LineKind::Leakage.title()]);
+    for net in fluid_nets(&prj, &open) {
+        for w in &open.nets[net.index].wires {
+            assert_eq!(wire_layers(&prj, &open, w.0)[&w.1], net.line.title());
+        }
+    }
+    let net = fluid_nets(&prj, &open).remove(0);
+    let wire = open.nets[net.index].wires[0].1;
+    wire_mut(&mut prj, wire).hose = Some(HoseConfig { kind: Some(LineKind::Leakage), ..Default::default() });
+    assert_eq!(wire_layers(&prj, &open, 0)[&wire], LineKind::Leakage.title());
+    assert_eq!(fluid_nets(&prj, &open)[0].line, LineKind::Leakage);
+    // The names of the layers follow, and a removed one is taken off.
+    crate::graphics::rename_layer(&mut prj, LineKind::Leakage.title(), "Drains");
+    assert_eq!(wire_layers(&prj, &open, 0)[&wire], "Drains");
+    crate::graphics::remove_layer(&mut prj, "Drains");
+    assert!(!prj.fluid.layers.contains_key(&LineKind::Leakage) && !wire_layers(&prj, &open, 0).contains_key(&wire));
+}
+
 #[test]
 fn media_and_sizes_must_agree() {
     let mut prj = pneumatics();

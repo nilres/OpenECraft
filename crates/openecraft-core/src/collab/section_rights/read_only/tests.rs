@@ -191,6 +191,7 @@ fn values(prj: &Project, kind: TableKind, column: usize) -> Vec<String> {
         (TableKind::Connections, 6) => prj.cables.iter().map(|c| c.tag.clone()).chain([String::new()]).collect(),
         (TableKind::Connections, 7) => texts(&["1", "2", "7", ""]),
         (TableKind::Cables, 4) | (TableKind::Parts, 5) => texts(&["7"]),
+        (TableKind::Hoses, 2) => texts(&["suction", "process"]),
         (TableKind::Hoses, 4) => texts(&["pipe", "tube"]),
         (TableKind::Hoses, 5) => texts(&["vacuum", "gas"]),
         (TableKind::Hoses, 8 | 12 | 13) => texts(&["7"]),

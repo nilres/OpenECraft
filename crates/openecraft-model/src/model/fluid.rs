@@ -41,6 +41,22 @@ pub struct HoseConfig {
     pub pressure: f32,
     /// Smallest bend radius in mm; 0 = not set.
     pub bend_radius: f32,
+    /// What the line is for; None: what its ports make it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<LineKind>,
+}
+
+/// What a fluid line is for, from the ports it connects or set on it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum LineKind {
+    Pressure,
+    Working,
+    Return,
+    Pilot,
+    Suction,
+    Leakage,
+    Process,
+    Other,
 }
 
 /// Hose (flexible, with fittings), tube (cut to length, push-in or compression
@@ -81,6 +97,10 @@ pub struct FluidSettings {
     /// The defaults of single media, before `size` and `color` (roadmap F17.6).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub media: BTreeMap<Medium, MediumDefaults>,
+    /// The drawing layers of the lines by their kind: colour, line type and weight of the layer are those of the
+    /// line, which is hidden and left out of prints with it (roadmap F17.5).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub layers: BTreeMap<LineKind, String>,
     /// Put in front of the counted hose numbers, e.g. "H".
     pub prefix: String,
     /// Operating pressure of the system in bar; 0 = not set (ratings are not checked).
@@ -104,6 +124,7 @@ impl Default for FluidSettings {
             size: "8 mm".into(),
             color: "BU".into(),
             media: BTreeMap::new(),
+            layers: BTreeMap::new(),
             prefix: "H".into(),
             pressure: 0.0,
             allowance: 0.0,
@@ -153,6 +174,41 @@ impl HoseConfig {
 impl MediumDefaults {
     pub fn is_empty(&self) -> bool {
         *self == MediumDefaults::default()
+    }
+}
+
+impl LineKind {
+    pub const ALL: [LineKind; 8] = [Self::Pressure, Self::Working, Self::Return, Self::Pilot, Self::Suction, Self::Leakage, Self::Process, Self::Other];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            LineKind::Pressure => tr("Pressure line"),
+            LineKind::Working => tr("Working line"),
+            LineKind::Return => tr("Return / exhaust line"),
+            LineKind::Pilot => tr("Pilot line"),
+            LineKind::Suction => tr("Suction line"),
+            LineKind::Leakage => tr("Leakage line"),
+            LineKind::Process => tr("Process line"),
+            LineKind::Other => tr("Other"),
+        }
+    }
+
+    pub fn code(self) -> &'static str {
+        match self {
+            LineKind::Pressure => "pressure",
+            LineKind::Working => "working",
+            LineKind::Return => "return",
+            LineKind::Pilot => "pilot",
+            LineKind::Suction => "suction",
+            LineKind::Leakage => "leakage",
+            LineKind::Process => "process",
+            LineKind::Other => "other",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<LineKind> {
+        let c = code.trim().to_ascii_lowercase();
+        LineKind::ALL.into_iter().find(|k| k.code() == c)
     }
 }
 

@@ -35,6 +35,10 @@ nummeriert (`H1`, `H2` …), mit Medium, Nennweite, Farbe und Länge, aufgeliste
 - *Leitungsbezeichnung*: Nummer und Größe einer Leitung, wie Fluidpläne sie angeben, z. B. `H1 Ø20x2` für ein Rohr mit
   20 mm Außendurchmesser und 2 mm Wand, als Nennweite `20x2` eingegeben; sie steht in den Eigenschaften der Leitung und als
   Eigenschaft `identifier` in Auswertungsdefinitionen. Die Drucksimulation nimmt den Innendurchmesser aus der Wanddicke.
+- *Ebenen der Leitungen*: Jede Leitungsart (Druck, Arbeit, Rücklauf, Steuerung, Saugen, Leckage, Prozess) kann auf eine Zeichnungsebene
+  gelegt werden; sie hat dann deren Farbe, Linienart und Strichstärke und wird mit ihr ausgeblendet, am Bildschirm und in den
+  Exporten. *Ebenen anlegen* gibt jeder Art eine eigene Ebene, Steuer- und Leckleitungen gestrichelt. Die Art ergibt sich aus
+  den Anschlüssen; eine an der Leitung eingestellte (*In Tabelle bearbeiten…* › *Schläuche und Rohre* oder `configure_hose`) gilt vor ihnen.
 - *Anschlussgrößen*: Eine Funktion eines Artikels nennt die Gewinde oder Außendurchmesser
   ihrer Anschlüsse (`G1/4`, `8 mm`), eine Größe für alle oder je eine; eine Verschraubung
   nennt zuerst die Größe, mit der sie eingeschraubt wird, dann die für den Schlauch.

@@ -320,7 +320,8 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
     }
     d.item(None);
     let dots = netlist::junctions(prj, page);
-    let bent = draw_sheet_wires(d, prj, (nets, open), page_i, opts, &dots);
+    let fluid_layers = crate::fluid::wire_layers(prj, open, page_i);
+    let bent = draw_sheet_wires(d, prj, (nets, open), page_i, opts, &dots, &fluid_layers);
     d.item(None);
     let style = &prj.wire_settings;
     // A directed T-junction replaces the dot where it fits its wires.
@@ -331,7 +332,14 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
             continue;
         }
         if let Some(r) = jumps::dot_radius(arms.as_deref(), style.tee) {
-            d.circle(j, r, 0.0, Ink::Wire, true);
+            let layer = if fluid_layers.is_empty() { None } else { crate::conndef::wire_at(page, j).and_then(|w| fluid_layers.get(&w.id)) };
+            if layer.is_some_and(|l| !shown(l)) {
+                continue;
+            }
+            let color = layer.filter(|_| !opts.plain_wires).and_then(|l| layer_color(prj, l));
+            d.layer(layer.copied());
+            d.circle(j, r, 0.0, color.map_or(Ink::Wire, Ink::Color), true);
+            d.layer(None);
         }
     }
     for (ji, j) in page.junctions.iter().enumerate() {
@@ -342,7 +350,8 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
         let links: Vec<(usize, Option<Ink>)> = if ink == Ink::Selected { Vec::new() } else { bent.iter().filter(|b| b.junction == ji).map(|b| (b.link, b.ink)).collect() };
         draw_junction_with(d, prj, page, j, ink, &links);
     }
-    draw_wire_labels(d, prj, (nets, open), page_i, core_text, opts.numbers.as_deref(), !opts.screen);
+    let hidden: HashSet<u64> = fluid_layers.iter().filter(|(_, l)| !shown(l)).map(|(id, _)| *id).collect();
+    draw_wire_labels(d, prj, (nets, open), page_i, core_text, opts.numbers.as_deref(), !opts.screen, &hidden);
     d.item(None);
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     for s in &page.symbols {
@@ -1291,8 +1300,9 @@ struct BranchInk {
 
 /// Draws the wires of a sheet. A wire that leaves a directed T-junction towards a
 /// target reached by its diagonal bends into that diagonal instead of starting at the
-/// junction's point, so that the branch reads at a glance.
-fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, dots: &[P]) -> Vec<BranchInk> {
+/// junction's point, so that the branch reads at a glance. `layers`: the layers of the fluid
+/// lines ([`crate::fluid::wire_layers`]).
+fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, dots: &[P], layers: &std::collections::HashMap<u64, &str>) -> Vec<BranchInk> {
     let page = &prj.pages[page_i];
     let own;
     let colors = match &opts.wire_colors {
@@ -1312,6 +1322,10 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
     let branches = branches(prj, page);
     let mut bent = Vec::new();
     for w in &page.wires {
+        let layer = layers.get(&w.id).copied();
+        if layer.is_some_and(|l| !graphics::shown(prj, l, !opts.screen)) {
+            continue;
+        }
         d.item(Some(w.id));
         let ink = if opts.selected.contains(&w.id) {
             Ink::Selected
@@ -1320,11 +1334,20 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
         } else {
             opts.wire_inks.get(&w.id).copied().unwrap_or(Ink::Wire)
         };
-        let parts = colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default();
+        let parts = match layer.filter(|_| !opts.plain_wires).and_then(|l| layer_color(prj, l)) {
+            Some(c) => vec![c],
+            None => colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default(),
+        };
         let solid = parts.first().filter(|_| ink == Ink::Wire).map_or(ink, |c| Ink::Color(*c));
         let mut strokes = split_at_branches(jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump), &branches);
         for s in &mut strokes {
             bend_into_branches(s, &branches, solid, &mut bent);
+        }
+        if let Some(layer) = layer {
+            d.layer(Some(layer));
+            strokes.iter().for_each(|path| draw_line_on_layer(d, path, solid, graphics::Look::of(prj, layer)));
+            d.layer(None);
+            continue;
         }
         if w.bend.is_some() {
             for path in &strokes {
@@ -1486,6 +1509,24 @@ fn bend_into_branches(s: &mut Vec<P>, branches: &[Branch], ink: Ink, out: &mut V
 }
 
 /// Carry dash phase across every segment of one sheet wire (millimetres).
+/// The colour of the lines on `layer`: of its line type, else its own.
+fn layer_color(prj: &Project, layer: &str) -> Option<[u8; 3]> {
+    let look = graphics::Look::of(prj, layer);
+    line_type_color(look.line_type()).or_else(|| graphics::color(prj, layer)).map(|c| look.blend(c))
+}
+
+/// A stroke of a fluid line with the line weight and line type of its layer.
+fn draw_line_on_layer(d: &mut dyn Draw, path: &[P], ink: Ink, look: graphics::Look) {
+    let width = match look.weight(0.0) {
+        w if w > 0.0 => w,
+        _ => WIRE_W,
+    };
+    match look.line_type().dashes(0.0, width) {
+        Some(pattern) => patterned(d, path, false, width, ink, pattern.period, &pattern.marks),
+        None => path.windows(2).for_each(|s| d.line(s[0], s[1], width, ink, false)),
+    }
+}
+
 fn dashed_wire_path(d: &mut dyn Draw, points: &[P], ink: Ink) {
     let mut draw = true;
     let mut left: f32 = 1.5;
@@ -1580,10 +1621,11 @@ fn cabled_wires<'a>(page: &'a Page, pi: usize, cores: &netlist::WireCores<'a>) -
 
 /// Wire numbers (once per connection, or per wire when numbered per wire, and page,
 /// on its longest wire) and cable cores (a stroke across the wire, the core and once
-/// per page the cable tag).
-fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, (labels, cores): CoreTexts<'_>, numbers: Option<&wirenum::NumbersDrawn>, export: bool) {
+/// per page the cable tag); none on the wires `hidden`.
+#[allow(clippy::too_many_arguments)]
+fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, (labels, cores): CoreTexts<'_>, numbers: Option<&wirenum::NumbersDrawn>, export: bool, hidden: &HashSet<u64>) {
     let page = &prj.pages[page_i];
-    wire_labels::draw(d, prj, (nets, open), page_i, export);
+    wire_labels::draw(d, prj, (nets, open), page_i, export, hidden);
     let own;
     let numbers = match numbers {
         Some(n) => n,
@@ -1594,7 +1636,7 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
     };
     let on = crate::model::lookup::of(prj, page_i);
     for (id, number) in numbers {
-        let Some(w) = on.wire(*id) else { continue };
+        let Some(w) = on.wire(*id).filter(|w| !hidden.contains(&w.id)) else { continue };
         d.item(Some(w.id));
         if !number.is_empty() {
             // The number goes into the middle of the longer part of the wire beside
@@ -1622,13 +1664,13 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             wire_text(d, w, t.clamp(0.0, 1.0), number, false, Ink::Text);
         }
     }
-    for (w, cable, ..) in cabled_wires(page, page_i, cores) {
+    for (w, cable, ..) in cabled_wires(page, page_i, cores).into_iter().filter(|c| !hidden.contains(&c.0.id)) {
         d.item(Some(w.id));
         let t = crate::cabledef::core_position(page, w, cable);
         let q = w.point_at(t);
         d.line(q + p(-1.0, 0.8), q + p(1.0, -0.8), SYMBOL_W, Ink::Line, false);
     }
-    for label in labels {
+    for label in labels.iter().filter(|l| !hidden.contains(&l.wire)) {
         d.item(Some(label.wire));
         d.text(label.pos, &label.text, SMALL_SIZE, label.anchor, label.v, Ink::CrossRef);
     }

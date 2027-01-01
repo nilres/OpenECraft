@@ -9,7 +9,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
-use openecraft_core::fluid::{self, LineType, Medium, MediumDefaults};
+use openecraft_core::fluid::{self, LineKind, LineType, Medium, MediumDefaults};
 use openecraft_core::index::Index;
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
@@ -98,11 +98,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_medium_defaults,
     },
     CtxSpec {
+        name: "set_line_layer",
+        help: tr_const!("Puts the fluid lines of one kind on a drawing layer: its colour, line type and weight are theirs, and hiding it hides them on screen and in prints; an empty layer takes them off it"),
+        params: &[
+            param("kind", Kind::Str, tr_const!("pressure, working, return, pilot, suction, leakage, process or other")),
+            param("layer", Kind::Str, tr_const!("Layer name")),
+        ],
+        run: set_line_layer,
+    },
+    CtxSpec {
+        name: "create_line_layers",
+        help: tr_const!("Gives each kind of fluid line without a layer one of its own, those of pilot and leakage lines dashed"),
+        params: &[],
+        run: |ctx, a| ctx.edit(|prj| {
+            fluid::create_line_layers(prj);
+            list_hoses(prj, a)
+        }),
+    },
+    CtxSpec {
         name: "configure_hose",
         help: tr_const!("Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length"),
         params: &[
             param("hose", Kind::Str, tr_const!("Hose number or fluid net (F1)")),
             optional("line", Kind::Str, tr_const!("hose, tube or pipe; empty: that of the medium")),
+            optional("kind", Kind::Str, tr_const!("pressure, working, return, pilot, suction, leakage, process or other; empty: what its ports make it")),
             optional("part", Kind::Str, tr_const!("Part number of the hose / tube / pipe")),
             optional("fitting_a", Kind::Str, tr_const!("Fitting at the start")),
             optional("fitting_b", Kind::Str, tr_const!("Fitting at the end")),
@@ -182,13 +201,15 @@ fn list_hoses(prj: &Project, _: &Args) -> Result<Value, String> {
             let c = &h.config;
             json!({
                 "number": h.number, "identifier": h.identifier(), "key": h.key.to_string(), "net": h.net, "from": h.from, "to": h.to, "medium": h.medium.code(), "size": h.size, "color": h.color, "length_m": h.length,
+                "kind": open.nets.iter().find(|n| n.fluid && n.name == h.net).map(|n| fluid::kind_of_line(prj, n).code()),
                 "port_size_from": fluid::port_size(prj, h.a), "port_size_to": fluid::port_size(prj, h.b), "line": c.line().code(), "part": c.part, "fitting_a": c.fitting_a, "fitting_b": c.fitting_b, "max_pressure_bar": c.pressure, "bend_radius_mm": c.bend_radius,
                 "routed_m": h.routed.as_ref().map(|r| r.length), "cut_length_m": h.cut_length(f.allowance),
             })
         })
         .collect();
     let media: serde_json::Map<String, Value> = f.media.iter().map(|(m, d)| (m.code().to_string(), json!({ "line": d.line.map(LineType::code), "size": d.size, "color": d.color, "prefix": d.prefix }))).collect();
-    let defaults = json!({ "media": media, "medium": f.medium.code(), "size": f.size, "color": f.color, "prefix": f.prefix, "pressure_bar": f.pressure, "allowance_mm": f.allowance });
+    let layers: serde_json::Map<String, Value> = f.layers.iter().map(|(k, l)| (k.code().to_string(), json!(l))).collect();
+    let defaults = json!({ "media": media, "layers": layers, "medium": f.medium.code(), "size": f.size, "color": f.color, "prefix": f.prefix, "pressure_bar": f.pressure, "allowance_mm": f.allowance });
     Ok(json!({ "hoses": hoses, "defaults": defaults }))
 }
 
@@ -244,6 +265,23 @@ fn set_medium_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The kind of line a command names.
+fn kind_named(code: &str) -> Result<LineKind, String> {
+    LineKind::from_code(code).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind of line: {}", code)))
+}
+
+fn set_line_layer(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (kind, layer) = (kind_named(a.req("kind"))?, a.req("layer").trim());
+        if layer.is_empty() {
+            prj.fluid.layers.remove(&kind);
+        } else {
+            prj.fluid.layers.insert(kind, layer.into());
+        }
+        list_hoses(prj, a)
+    })
+}
+
 fn configure_hose(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("hose").trim().to_string();
@@ -253,6 +291,9 @@ fn configure_hose(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let mut config = fluid::own_config(prj, &net);
         if let Some(l) = a.str("line") {
             config.line = line_named(l)?;
+        }
+        if let Some(k) = a.str("kind") {
+            config.kind = if k.trim().is_empty() { None } else { Some(kind_named(k)?) };
         }
         for (field, value) in [("part", &mut config.part), ("fitting_a", &mut config.fitting_a), ("fitting_b", &mut config.fitting_b)] {
             if let Some(v) = a.str(field) {

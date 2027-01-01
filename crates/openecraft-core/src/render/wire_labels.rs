@@ -119,9 +119,9 @@ pub fn all_wire_labels(prj: &Project, (nets, open): (&netlist::Netlist, &netlist
 
 /// Draws the labels of [`placed_wire_labels`] on the layers they are on (`export`: a print
 /// or an export, which leaves out the layers that are not printed).
-pub(super) fn draw(d: &mut dyn Draw, prj: &Project, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, export: bool) {
+pub(super) fn draw(d: &mut dyn Draw, prj: &Project, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, export: bool, hidden: &HashSet<u64>) {
     for l in placed_wire_labels(prj, nets, page_i) {
-        if !graphics::shown(prj, &l.layer, export) {
+        if hidden.contains(&l.wire) || !graphics::shown(prj, &l.layer, export) {
             continue;
         }
         let layer = Some(l.layer.as_str()).filter(|n| !n.is_empty());

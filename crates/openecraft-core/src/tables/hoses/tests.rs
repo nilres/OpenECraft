@@ -33,6 +33,7 @@ fn a_hose_is_changed_by_its_cells() {
     };
     for (column, value, shown) in [
         ("Hose number", "S7", "S7"),
+        ("Line", "leakage", LineKind::Leakage.title()),
         ("Type", "pipe", LineType::Pipe.title()),
         ("Medium", "Vakuum", Medium::Vacuum.title()),
         ("Nominal size", "20x2", "20x2"),

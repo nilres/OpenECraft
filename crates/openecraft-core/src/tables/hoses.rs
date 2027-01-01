@@ -2,13 +2,13 @@
 //! or from the defaults of its medium, as the hose lists have it.
 
 use super::*;
-use crate::fluid::{self, HoseConfig, LineType, Medium};
+use crate::fluid::{self, HoseConfig, LineKind, LineType, Medium};
 use openecraft_i18n::{with_lang, Lang};
 
 pub(super) const COLUMNS: [Column; 15] = [
     col(tr_const!("From"), false),
     col(tr_const!("To"), false),
-    col(tr_const!("Line"), false),
+    col(tr_const!("Line"), true),
     col(tr_const!("Hose number"), true),
     col(tr_const!("Type"), true),
     col(tr_const!("Medium"), true),
@@ -67,7 +67,7 @@ fn named<T: Copy>(all: &[T], value: &str, code: fn(T) -> &'static str, title: fn
     all.iter().copied().find(|t| is(code(*t)) || is(title(*t))).or_else(|| all.iter().copied().find(|t| Lang::ALL.into_iter().any(|l| with_lang(l, || is(title(*t))))))
 }
 
-/// Changes one cell of the line with the wire `key`. An empty type or medium goes back to the default.
+/// Changes one cell of the line with the wire `key`. An empty kind of line, type or medium goes back to the default.
 pub(super) fn set(prj: &mut Project, open: &Netlist, key: &str, column: usize, value: &str) -> Result<bool, String> {
     let none = || tr_fmt!("No hose {}", key);
     let id: u64 = key.parse().map_err(|_| none())?;
@@ -89,6 +89,14 @@ pub(super) fn set(prj: &mut Project, open: &Netlist, key: &str, column: usize, v
     let name = COLUMNS[column].name;
     let (mut medium, mut length) = (None, None);
     match column {
+        2 if value.is_empty() => config.kind = None,
+        2 => {
+            let kind = named(&LineKind::ALL, value, LineKind::code, LineKind::title).ok_or_else(|| tr_fmt!("Unknown kind of line: {}", value))?;
+            if fluid::kind_of_line(prj, net) == kind {
+                return Ok(false);
+            }
+            config.kind = Some(kind);
+        }
         4 if value.is_empty() => config.line = None,
         4 => {
             let line = named(&LineType::ALL, value, LineType::code, LineType::title).ok_or_else(|| tr_fmt!("Unknown line type: {}", value))?;

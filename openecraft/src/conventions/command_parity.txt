@@ -326,7 +326,7 @@ crates/openecraft-panes/src/app/plc_ui.rs::plc_open_edit	command	set_station set
 crates/openecraft-panes/src/app/potentials_ui.rs::open_potentials	command	set_potential set_wire_defaults set_wire_colors
 crates/openecraft-panes/src/app/preplanning_ui.rs::open_edit	command	set_segment plan_device
 crates/openecraft-panes/src/app/process_ui.rs::hose_properties	command	configure_hose update_wire
-crates/openecraft-panes/src/app/process_ui.rs::open_fluid	command	set_fluid_defaults set_medium_defaults set_fluid_group
+crates/openecraft-panes/src/app/process_ui.rs::open_fluid	command	set_fluid_defaults set_medium_defaults set_line_layer set_fluid_group
 crates/openecraft-panes/src/app/process_ui.rs::open_loops	command	set_pct_loop
 crates/openecraft-panes/src/app/projects_ui.rs::open_model_options	command	define_model_option
 crates/openecraft-panes/src/app/properties_panel/steps.rs::open_edit	gap	properties of placed items; not checked field by field

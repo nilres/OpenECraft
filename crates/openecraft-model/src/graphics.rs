@@ -1,5 +1,5 @@
 //! Graphics of drawing pages: layers, outlines of shapes, dimensions and images.
-//! Electrical items (symbols, wires) are on no layer.
+//! Electrical items (symbols, wires) are on no layer; fluid lines can have one by their kind.
 
 use crate::geom::{dist_to_segment, inside_polygon, p, P, R};
 use crate::model::options::Item;
@@ -442,7 +442,7 @@ pub fn item_layer(page: &Page, id: u64) -> Option<&str> {
     page.graphics().images().iter().find(|i| i.id == id).map(|i| i.layer.as_str())
 }
 
-/// All layers of the project: the defined ones followed by names only used by items. The
+/// All layers of the project: the defined ones followed by names only used by items or by kinds of fluid lines. The
 /// drawn items' layers come from the pages without loading them (`Page::drawn_layers`).
 pub fn layer_names(prj: &Project) -> Vec<String> {
     let mut v: Vec<String> = prj.layers.iter().map(|l| l.name.clone()).collect();
@@ -458,6 +458,11 @@ pub fn layer_names(prj: &Project) -> Vec<String> {
             if !l.is_empty() && !v.contains(l) {
                 v.push(l.clone());
             }
+        }
+    }
+    for l in prj.fluid.layers.values() {
+        if !l.is_empty() && !v.contains(l) {
+            v.push(l.clone());
         }
     }
     v
@@ -559,6 +564,7 @@ pub fn rename_layer(prj: &mut Project, old: &str, new: &str) {
             *f = new.to_string();
         }
     }
+    prj.fluid.layers.values_mut().filter(|l| *l == old).for_each(|l| *l = new.to_string());
     for_each_layer_field(prj, |l| {
         if l == old {
             *l = new.to_string();
@@ -600,6 +606,7 @@ pub fn remove_layer(prj: &mut Project, name: &str) {
             f.clear();
         }
     }
+    prj.fluid.layers.retain(|_, l| l != name);
     for_each_layer_field(prj, |l| {
         if l == name {
             l.clear();

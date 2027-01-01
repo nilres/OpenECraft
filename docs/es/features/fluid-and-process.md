@@ -35,6 +35,10 @@ de mangueras*.
 - *Designación de línea*: número y tamaño de una línea como los indican los esquemas de fluidos, p. ej. `H1 Ø20x2` para una
   tubería de 20 mm de diámetro exterior y 2 mm de pared, introducida como diámetro nominal `20x2`; se muestra en las propiedades
   de la línea y como propiedad `identifier` en las definiciones de informes. La simulación de presión toma el interior de la pared.
+- *Capas de las líneas*: cada clase de línea (presión, trabajo, retorno, pilotaje, aspiración, fuga, proceso) se puede poner en una
+  capa de dibujo; toma su color, tipo y grosor de línea y se oculta con ella, en pantalla y en las exportaciones.
+  *Crear capas* da una capa a cada clase, a trazos las de pilotaje y fuga. La clase resulta de las conexiones; prevalece la
+  fijada en la línea (*Editar en tabla…* › *Mangueras y tuberías* o `configure_hose`).
 - *Tamaños de conexión*: una función de un artículo indica las roscas o los diámetros
   exteriores de sus conexiones (`G1/4`, `8 mm`), uno para todas o uno para cada una; un racor
   indica primero el tamaño con el que se enrosca y después el de la manguera.

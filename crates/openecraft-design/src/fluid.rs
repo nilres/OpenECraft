@@ -12,69 +12,29 @@ use crate::model::*;
 use crate::netlist::{chained_pins, pin_designation, Net, Netlist, PinRef};
 use crate::issue::Severity;
 use crate::symbols::{Category, SymbolDef};
-use std::collections::{BTreeMap, BTreeSet};
-pub use crate::model::fluid::{FluidSettings, HoseConfig, LineType, Medium, MediumDefaults};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+pub use crate::model::fluid::{FluidSettings, HoseConfig, LineKind, LineType, Medium, MediumDefaults};
 pub use crate::symbols::PortKind;
 
-/// What a fluid net is, from the ports it connects.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum LineKind {
-    Pressure,
-    Working,
-    Return,
-    Pilot,
-    Suction,
-    Leakage,
-    Process,
-    Other,
-}
-
-impl LineKind {
-    pub fn title(self) -> &'static str {
-        match self {
-            LineKind::Pressure => tr("Pressure line"),
-            LineKind::Working => tr("Working line"),
-            LineKind::Return => tr("Return / exhaust line"),
-            LineKind::Pilot => tr("Pilot line"),
-            LineKind::Suction => tr("Suction line"),
-            LineKind::Leakage => tr("Leakage line"),
-            LineKind::Process => tr("Process line"),
-            LineKind::Other => tr("Other"),
-        }
-    }
-
-    pub fn code(self) -> &'static str {
-        match self {
-            LineKind::Pressure => "pressure",
-            LineKind::Working => "working",
-            LineKind::Return => "return",
-            LineKind::Pilot => "pilot",
-            LineKind::Suction => "suction",
-            LineKind::Leakage => "leakage",
-            LineKind::Process => "process",
-            LineKind::Other => "other",
-        }
-    }
-
-    fn of(kinds: &[PortKind], process: bool) -> LineKind {
-        let has = |k: PortKind| kinds.contains(&k);
-        if has(PortKind::Supply) || has(PortKind::Pressure) {
-            LineKind::Pressure
-        } else if has(PortKind::Pilot) {
-            LineKind::Pilot
-        } else if has(PortKind::Working) {
-            LineKind::Working
-        } else if has(PortKind::Exhaust) || has(PortKind::Return) {
-            LineKind::Return
-        } else if has(PortKind::Suction) {
-            LineKind::Suction
-        } else if has(PortKind::Leakage) {
-            LineKind::Leakage
-        } else if process {
-            LineKind::Process
-        } else {
-            LineKind::Other
-        }
+/// What the ports of a fluid net make it; `process`: it connects process equipment.
+fn kind_of(kinds: &[PortKind], process: bool) -> LineKind {
+    let has = |k: PortKind| kinds.contains(&k);
+    if has(PortKind::Supply) || has(PortKind::Pressure) {
+        LineKind::Pressure
+    } else if has(PortKind::Pilot) {
+        LineKind::Pilot
+    } else if has(PortKind::Working) {
+        LineKind::Working
+    } else if has(PortKind::Exhaust) || has(PortKind::Return) {
+        LineKind::Return
+    } else if has(PortKind::Suction) {
+        LineKind::Suction
+    } else if has(PortKind::Leakage) {
+        LineKind::Leakage
+    } else if process {
+        LineKind::Process
+    } else {
+        LineKind::Other
     }
 }
 
@@ -149,6 +109,49 @@ impl FluidNet {
     }
 }
 
+/// What the line `net` is: as set on its wires, otherwise from its ports.
+pub fn kind_of_line(prj: &Project, net: &Net) -> LineKind {
+    line_kind(prj, net, &net.pins.iter().filter_map(|p| kind_of_pin(prj, *p)).collect::<Vec<_>>())
+}
+
+/// [`kind_of_line`] of a net with the ports `ports`.
+fn line_kind(prj: &Project, net: &Net, ports: &[PortKind]) -> LineKind {
+    own_config(prj, net).kind.unwrap_or_else(|| {
+        let process = net.pins.iter().any(|p| prj.symbol(&prj.pages[p.page].symbols[p.sym].sym).is_some_and(|d| d.category == Category::Process));
+        kind_of(ports, process)
+    })
+}
+
+/// The layer of each wire of page `page` that is part of a fluid line whose kind has one (roadmap F17.5).
+pub fn wire_layers<'a>(prj: &'a Project, open: &Netlist, page: usize) -> HashMap<u64, &'a str> {
+    let mut out = HashMap::new();
+    if prj.fluid.layers.is_empty() {
+        return out;
+    }
+    for net in open.nets.iter().filter(|n| n.fluid && !n.mixed && n.wires.iter().any(|w| w.0 == page)) {
+        if let Some(layer) = prj.fluid.layers.get(&kind_of_line(prj, net)) {
+            out.extend(net.wires.iter().filter(|w| w.0 == page).map(|w| (w.1, layer.as_str())));
+        }
+    }
+    out
+}
+
+/// Gives each kind of line without a layer one of its own, named after it. Pilot and leakage lines are dashed, as
+/// drawings of fluid power have them (ISO 1219-1). Returns how many were given.
+pub fn create_line_layers(prj: &mut Project) -> usize {
+    let missing: Vec<LineKind> = LineKind::ALL.into_iter().filter(|k| !prj.fluid.layers.contains_key(k)).collect();
+    for kind in &missing {
+        let name = kind.title();
+        if !prj.layers.iter().any(|l| l.name == name) {
+            let dashed = matches!(kind, LineKind::Pilot | LineKind::Leakage);
+            let line_type = if dashed { crate::model::graphics::LineType::Dashed } else { Default::default() };
+            prj.layers.push(crate::model::graphics::Layer { name: name.into(), line_type, ..Default::default() });
+        }
+        prj.fluid.layers.insert(*kind, name.into());
+    }
+    missing.len()
+}
+
 /// The fluid netlist: all fluid nets with wires, in schematic order.
 pub fn fluid_nets(prj: &Project, open: &Netlist) -> Vec<FluidNet> {
     let mut out = Vec::new();
@@ -159,9 +162,8 @@ pub fn fluid_nets(prj: &Project, open: &Netlist) -> Vec<FluidNet> {
             .filter_map(|pin| Some(Port { pin, designation: pin_designation(prj, pin), kind: kind_of_pin(prj, pin)? }))
             .collect();
         let kinds: Vec<PortKind> = ports.iter().map(|p| p.kind).collect();
-        let process = net.pins.iter().any(|p| prj.symbol(&prj.pages[p.page].symbols[p.sym].sym).is_some_and(|d| d.category == Category::Process));
         let (medium, size, _, _) = props_of(prj, net);
-        out.push(FluidNet { index, net: net.name.clone(), number: crate::wirenum::number_in(prj, &points, net), line: LineKind::of(&kinds, process), medium, size, ports });
+        out.push(FluidNet { index, net: net.name.clone(), number: crate::wirenum::number_in(prj, &points, net), line: line_kind(prj, net, &kinds), medium, size, ports });
     }
     out
 }
@@ -367,7 +369,7 @@ fn joined<T: Ord>(set: &BTreeSet<T>, f: impl Fn(&T) -> String) -> String {
 }
 
 /// Fluid problems: ports connected to electrical connection points, pressure lines
-/// short-circuited to the return, different media or sizes on one hose or one
+/// short-circuited to the return, drains on pilot or pressure lines, different media or sizes on one hose or one
 /// device, hoses rated below the operating pressure or shorter than their route,
 /// hoses without length and exhausts open to the atmosphere.
 /// `hoses`: those of the project with their routes.
@@ -388,6 +390,14 @@ pub fn problems(prj: &Project, open: &Netlist, hoses: &[Hose]) -> Vec<Problem> {
         let back = ports(&|k| matches!(k, PortKind::Exhaust | PortKind::Return));
         if !pressure.is_empty() && !back.is_empty() {
             v.push((Severity::Error, tr_fmt!("Hose {}: pressure line {} connected to return / exhaust {}", fnet.name(), pressure.join(", "), back.join(", ")), target));
+        }
+        // A port Y is a pilot port on a pneumatic valve and a drain on a hydraulic one: with a drain it fits.
+        let pilot: Vec<String> = fnet.ports.iter().filter(|p| p.kind == PortKind::Pilot && !p.designation.ends_with(":Y")).map(|p| p.designation.clone()).collect();
+        let (leakage, suction) = (ports(&|k| k == PortKind::Leakage), ports(&|k| k == PortKind::Suction));
+        for (a, b) in [(&leakage, &pilot), (&leakage, &pressure), (&suction, &pressure)] {
+            if !a.is_empty() && !b.is_empty() {
+                v.push((Severity::Warning, tr_fmt!("Hose {}: the ports {} and {} do not belong on one line", fnet.name(), a.join(", "), b.join(", ")), target));
+            }
         }
         let wires = crate::wirenum::wires_of(prj, net);
         let media: BTreeSet<Medium> = wires.iter().filter_map(|w| w.medium).collect();
