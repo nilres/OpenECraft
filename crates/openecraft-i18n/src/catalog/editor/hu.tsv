@@ -809,6 +809,7 @@ Delete the group	A csoport törlése
 Delete the layer; its items move to the default layer	A réteg törlése; elemei az alapértelmezett rétegre kerülnek
 Delete the property and all its values	Tulajdonság törlése az összes értékével együtt
 Delete the symbol {}?	Törli a(z) {} szimbólumot?
+Delete this view	A nézet törlése
 Delete this workspace	A munkaterület törlése
 Delete variant	Változat törlése
 Delete zone	Zóna törlése
@@ -1929,6 +1930,7 @@ No report pages to output	Nincsenek kiadható kimutatásoldalak
 No revision yet. Changes are tracked from the first revision on.	Még nincs revízió. A változások követése az első revíziótól kezdődik.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Nincsenek helyiségek: rajzolja meg a helyiségeket az elrendezési térben, és helyezzen lámpatesteket a mennyezetükre
 No routed wires: place the devices in the panel layout.	Nincsenek fektetett vezetékek: helyezze el a készülékeket a szekrényelrendezésben.
+No saved views yet.	Még nincsenek mentett nézetek.
 No saved workspaces yet.	Még nincsenek mentett munkaterületek.
 No segments yet: add one, or import a CSV / Excel file.	Még nincsenek szegmensek: adjon hozzá egyet, vagy importáljon egy CSV- / Excel-fájlt.
 No segments yet: draw them in the plant layout.	Még nincsenek szakaszok: rajzolja meg őket a létesítmény-elrendezésben.
@@ -2701,6 +2703,7 @@ Save the box content as the macro in the library	A doboz tartalmának mentése m
 Save to project server	Mentés a projektszerverre
 Save to project server: {}	Mentés a projektkiszolgálóra: {}
 Save to project server: {} – the connection is lost, saving tries again	Mentés a projektkiszolgálóra: {} – a kapcsolat megszakadt, a mentés újrapróbálkozik
+Save view	Nézet mentése
 Save workspace	Munkaterület mentése
 Save workspace…	Munkaterület mentése…
 Saved in the browser	Mentve a böngészőben
@@ -2708,6 +2711,7 @@ Saved in {}, where the command line finds it too	Mentve ide: {}, ahol a parancss
 Saved the properties of {} (revision {})	{} tulajdonságai mentve ({}. revízió)
 Saved to	Mentés helye
 Saved to the project server (revision {})	Mentve a projektszerverre ({}. revízió)
+Saved views	Mentett nézetek
 Saved workspaces	Mentett munkaterületek
 Saved {}, but the changes of another program could not be read: {}	{} mentve, de egy másik program módosításait nem sikerült beolvasni: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} mentve. Időközben egy másik program módosította a projekt fájljait ({}): a projekt újra be lett olvasva a módosításaikkal
@@ -4161,7 +4165,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
-Saved views	Mentett nézetek
-No saved views yet.	Még nincsenek mentett nézetek.
-Delete this view	A nézet törlése
-Save view	Nézet mentése

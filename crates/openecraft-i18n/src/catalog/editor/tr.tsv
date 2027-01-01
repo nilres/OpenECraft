@@ -833,6 +833,7 @@ Delete the group	Grubu sil
 Delete the layer; its items move to the default layer	Katmanı sil; öğeleri varsayılan katmana taşınır
 Delete the property and all its values	Özelliği ve tüm değerlerini sil
 Delete the symbol {}?	{} sembolü silinsin mi?
+Delete this view	Bu görünümü sil
 Delete this workspace	Bu çalışma alanını sil
 Delete variant	Varyantı sil
 Delete view (Del)	Görünümü sil (Del)
@@ -1989,6 +1990,7 @@ No report pages to output	Çıktısı alınacak rapor sayfası yok
 No revision yet. Changes are tracked from the first revision on.	Henüz revizyon yok. Değişiklikler ilk revizyondan itibaren izlenir.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Oda yok: odaları yerleşim alanına çizin ve tavanlarına armatür yerleştirin
 No routed wires: place the devices in the panel layout.	Yönlendirilmiş tel yok: cihazları pano yerleşimine yerleştirin.
+No saved views yet.	Henüz kaydedilmiş görünüm yok.
 No saved workspaces yet.	Henüz kaydedilmiş çalışma alanı yok.
 No segments yet: add one, or import a CSV / Excel file.	Henüz segment yok: bir segment ekleyin veya bir CSV / Excel dosyası içe aktarın.
 No segments yet: draw them in the plant layout.	Henüz segment yok: bunları tesis yerleşiminde çizin.
@@ -2776,6 +2778,7 @@ Save the box content as the macro in the library	Kutu içeriğini kütüphanede 
 Save to project server	Proje sunucusuna kaydet
 Save to project server: {}	Proje sunucusuna kaydet: {}
 Save to project server: {} – the connection is lost, saving tries again	Proje sunucusuna kaydet: {} – bağlantı kesildi, kaydetme yeniden dener
+Save view	Görünümü kaydet
 Save workspace	Çalışma alanını kaydet
 Save workspace…	Çalışma alanını kaydet…
 Saved in the browser	Tarayıcıda kaydedildi
@@ -2783,6 +2786,7 @@ Saved in {}, where the command line finds it too	{} konumuna kaydedildi; komut s
 Saved the properties of {} (revision {})	{} özellikleri kaydedildi (revizyon {})
 Saved to	Kaydedildiği yer
 Saved to the project server (revision {})	Proje sunucusuna kaydedildi (revizyon {})
+Saved views	Kaydedilmiş görünümler
 Saved workspaces	Kaydedilmiş çalışma alanları
 Saved {}, but the changes of another program could not be read: {}	{} kaydedildi, ancak başka bir programın değişiklikleri okunamadı: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} kaydedildi. Bu arada başka bir program projenin dosyalarını değiştirdi ({}): proje bu değişikliklerle yeniden okundu
@@ -4285,7 +4289,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
-Saved views	Kaydedilmiş görünümler
-No saved views yet.	Henüz kaydedilmiş görünüm yok.
-Delete this view	Bu görünümü sil
-Save view	Görünümü kaydet
