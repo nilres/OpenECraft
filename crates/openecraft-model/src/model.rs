@@ -207,6 +207,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// when nothing was moved, which 0.1.8 would drop on a save.
 /// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
 /// macro ([`macro_box::MacroBox::data`], roadmap F12.4), left out where there are none, which 0.1.8 would drop on a save.
+/// The project can have update schemes of macros ([`macro_box::MacroUpdateScheme`], roadmap F12.5), left out where there are
+/// none, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -373,6 +375,9 @@ pub struct Project {
     /// can contain ([`config::ConfigInstance`]), with parameters or not.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub component_classes: Vec<openecraft_parts::Shared<macros::Macro>>,
+    /// Which placed macros an update takes, kept by a name (roadmap F12.5).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub macro_update_schemes: Vec<macro_box::MacroUpdateScheme>,
     /// The kinds of the records of plugins (roadmap 2.47), by their key `<plugin>.<name>`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub record_kinds: BTreeMap<String, records::RecordKind>,
@@ -495,7 +500,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, macro_update_schemes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -541,6 +546,7 @@ impl Project {
             comparison_schemes: comparison_schemes.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
+            macro_update_schemes: macro_update_schemes.clone(),
             record_kinds: record_kinds.clone(),
             records: records.clone(),
             layers: layers.clone(),
@@ -627,6 +633,7 @@ impl Default for Project {
             comparison_schemes: Vec::new(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
+            macro_update_schemes: Vec::new(),
             record_kinds: Default::default(),
             records: Default::default(),
             layers: Vec::new(),

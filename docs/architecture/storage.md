@@ -319,6 +319,10 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   of it by the archive version 22. Those of the other standards (plan 3.6 PR 9) are the files
   `library/<standard>/component_class/<stem>.json` of the same layout and archive version: no release and no build of
   layout 31 wrote any before, and one that finds them leaves them alone.
+- Update schemes of macros (folder layout 33, roadmap F12.5): `Project::macro_update_schemes` is the kind `macro_update_scheme`, keyed
+  by the name, taken out of the index (`macro_update_schemes`). No earlier version knew them: the first save or commit of an older
+  folder only raises its layout. Older builds refuse a folder of layout 33 by its layout and an archive of it by the archive
+  version 24. Layout 32 and archive version 23 are kept free for a change that is not merged yet.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds and the pinned items are the field
   `Project::standards`, kept in the index
   (`project.json`; none while General is alone); General's items stay the project's own

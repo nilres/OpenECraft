@@ -1169,6 +1169,7 @@ Macro {} has version {} and version {} (page {})	Macro {} heeft versie {} en ver
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: het updateschema neemt maar enkele van de kaders, en het project bewaart één macro per naam. Werk alle kaders ervan bij
 Macros {} and {} have the same item number {}	Macro's {} en {} hebben hetzelfde itemnummer {}
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
@@ -2498,6 +2499,8 @@ The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Titelblok {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The turn or the corner radius is not a number	De draaiing of de hoekradius is geen getal
+The update scheme needs a name	Het updateschema heeft een naam nodig
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het updateschema {} komt uit de norm {}: om dat van het project te wijzigen, verwijdert u het uit de norm of haalt u de norm uit de lijst
 The view {} has no input named {}	De weergave {} heeft geen invoer met de naam {}
 The wall zone and the distance of the points cannot be negative	De wandstrook en de afstand van de punten kunnen niet negatief zijn
 The weather file has {} of the 8760 hours of a year	Het weerbestand heeft {} van de 8760 uren van een jaar

@@ -1098,6 +1098,7 @@ Macro {} has version {} and version {} (page {})	宏 {} 有版本 {} 和版本 {
 Macro {}: the macro changed since this box was placed. Update the box first	宏 {}：放置此边框后宏已更改。请先更新边框
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	宏 {}：更新方案只选取它的部分边框，而项目对每个名称只保留一个宏。请更新它的所有边框
 Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
@@ -2363,6 +2364,8 @@ The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	标题栏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The turn or the corner radius is not a number	旋转或圆角半径不是数字
+The update scheme needs a name	更新方案需要名称
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	更新方案 {} 来自标准 {}：要更改项目自身的方案，请将其从标准中删除，或将该标准从列表中移除
 The view {} has no input named {}	视图 {} 没有名为 {} 的输入
 The wall zone and the distance of the points cannot be negative	墙区和点距不能为负
 The weather file has {} of the 8760 hours of a year	气象文件有一年 8760 小时中的 {} 小时

@@ -7,6 +7,7 @@ use egui::RichText;
 use openecraft_api::scheme_kinds::{self, Edit, Field, SchemeKind, KINDS};
 use openecraft_api::Plugins;
 use openecraft_core::model::standards::GENERAL;
+use openecraft_core::model::Project;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::ui_kit;
@@ -56,6 +57,17 @@ impl SchemesUi {
         self.draft = Some(Draft { chosen: Value::Null, scheme, of: None });
         self.said = None;
         Ok(())
+    }
+
+    /// Chooses the scheme `name` of `prj` among those of the library kind `kind`, or starts a new one.
+    pub fn show(&mut self, prj: &Project, kind: &str, name: &str) {
+        let Some(i) = KINDS.iter().position(|k| k.kind == kind) else { return };
+        let found = KINDS[i].schemes(prj).into_iter().map(|(s, _)| s).find(|s| KINDS[i].name_of(s) == name);
+        (self.kind, self.said) = (i, None);
+        self.draft = Some(match found {
+            Some(scheme) => Draft { chosen: scheme.clone(), scheme, of: Some(name.to_string()) },
+            None => Draft { chosen: Value::Null, scheme: KINDS[i].new_scheme(), of: None },
+        });
     }
 
     /// Runs a command of the kind; the message says what was done.

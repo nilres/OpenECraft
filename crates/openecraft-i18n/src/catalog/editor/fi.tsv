@@ -348,6 +348,7 @@ All harness wires in processing order for cutting, stripping and crimping machin
 All installed plugins are up to date	Kaikki asennetut lisäosat ovat ajan tasalla
 All levels	Kaikki kerrokset
 All levels of {}	Kaikki kerrokset: {}
+All macro boxes	Kaikki makrolaatikot
 All objects	Kaikki objektit
 All of the picture	Koko kuva
 All other points of the name	Kaikkiin muihin samannimisiin kohtiin
@@ -2900,6 +2901,7 @@ Not working	Ei toiminnassa
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Projektikansioon ei voi kirjoittaa mitään: muutokset ovat vain tämän ohjelman muistissa. Pidä ohjelma auki ja vapauta tilaa asemalta, salli kirjoittaminen kansioon tai palauta yhteys siihen: ohjelma yrittää itse uudelleen. Tai tallenna projekti toiseen paikkaan Tallenna nimellä -toiminnolla; jos jotakin piirustusta ei voi lukea sitä varten, pidä ohjelma auki, kunnes kansio on taas käytettävissä.
 Nothing exchanged yet.	Mitään ei ole vielä siirretty.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Mikään ei ole vielä muuttunut. Käytä laitetta tai Alt+napsauta sivulla johtoa tai symbolia seurataksesi sen jännitettä tai virtaa.
+Nothing in the project fits: {}	Mikään projektissa ei vastaa: {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Mikään projektissa ei viittaa näihin kohteisiin, mutta niitä käytetään käsin tai ne korvaavat sisäänrakennetun kohteen.
 Nothing is measured here	Tässä ei mitata mitään
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Mitään ei valita eikä oteta automaattisesti, ennen kuin projektin historian voi taas lukea kokonaan: {}
@@ -5231,6 +5233,7 @@ Update its {} placements	Päivitä sen {} sijoitusta
 Update part links from Vault items	Päivitä osalinkit Vault-nimikkeistä
 Update placed 3D macros	Päivitä sijoitetut 3D-makrot
 Update report blocks	Päivitä raporttilohkot
+Update scheme	Päivityskaavio
 Update to {}	Päivitä versioon {}
 Update {} changed macros	Päivitä {} muuttunutta makroa
 Updates	Päivitykset

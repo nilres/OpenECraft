@@ -1169,6 +1169,7 @@ Macro {} has version {} and version {} (page {})	A macro {} tem a versão {} e a
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: a macro mudou desde que esta caixa foi colocada. Atualize a caixa primeiro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualize primeiro a caixa
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualizar a caixa desenha em seu lugar a da norma {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: o esquema de atualização abrange apenas algumas de suas caixas, e o projeto guarda uma única macro por nome. Atualize todas as suas caixas
 Macros {} and {} have the same item number {}	As macros {} e {} têm o mesmo número de item {}
 Magnetic sensor	Sensor magnético
 Magnetic trip current	Corrente de disparo magnético
@@ -2497,6 +2498,8 @@ The time of day is 0 to 24 hours	A hora do dia é de 0 a 24 horas
 The time zone is -12 to 14 hours from UTC	O fuso horário é de -12 a 14 horas em relação ao UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O selo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The turn or the corner radius is not a number	A rotação ou o raio do canto não é um número
+The update scheme needs a name	O esquema de atualização precisa de um nome
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de atualização {} vem da norma {}: para alterar o do projeto, remova-o da norma ou retire a norma da lista
 The view {} has no input named {}	A vista {} não tem nenhuma entrada chamada {}
 The wall zone and the distance of the points cannot be negative	A zona da parede e a distância dos pontos não podem ser negativas
 The weather file has {} of the 8760 hours of a year	O arquivo de clima tem {} das 8760 horas de um ano

@@ -58,6 +58,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	프로젝트의 라벨링 스키마를 추가, 변경 또는 제거하거나 마킹 내보내기에 사용할 스키마를 선택합니다
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	프로젝트의 기계를 추가 또는 변경하거나(ID가 같은 기본 제공 기계는 대체됨) 제거합니다
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	기본 제공 유형을 기반으로 프로젝트의 페이지 유형을 추가하거나 변경합니다. 기본 제공 유형의 키를 가진 유형이 그 자리를 대신합니다
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	라이브러리 항목인 매크로 업데이트 스키마를 추가하거나 변경합니다. 업데이트가 선택하는 매크로 박스의 매크로와 페이지를 지정합니다. 지정하지 않은 것은 그대로 유지됩니다. 이름에서 *는 임의의 문자, ?는 한 문자를 나타냅니다
 Adds the devices of a template to a segment	템플릿의 장치를 세그먼트에 추가합니다
 Adds the outline of a machine, building or area to the plant layout	플랜트 레이아웃에 기계, 건물 또는 구역의 외곽선을 추가합니다
 Adds, replaces or removes a profile: a connector with the column names the other system uses	프로필(다른 시스템에서 사용하는 열 이름을 가진 커넥터)을 추가, 대체 또는 제거합니다
@@ -755,6 +756,7 @@ Lists the terminations chosen for wire ends and the kinds there are	전선 끝�
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	페이지의 심볼, 전선 및 케이블 정의 선의 텍스트를 텍스트 모드에 표시되는 대로 빈 텍스트도 포함하여 나열합니다: 필드 이름, 텍스트, mm 단위 영역 및 설정
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	표제란(기본 제공 및 프로젝트 자체)을 요소, 프로젝트 기본값, 자리 표시자와 함께 나열합니다
 Lists the translation dictionary of the project texts (source line and translations)	프로젝트 텍스트의 번역 사전(원본 줄 및 번역)을 나열합니다
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	매크로 업데이트 스키마를 나열합니다. update_macro와 update_macro_boxes가 스키마로 선택하는 매크로 박스, 이름에 맞는 박스의 수, 프로젝트에 없는 이름, 스키마가 온 표준(general: 프로젝트 자체의 것)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	조명 계산에서 방이 가질 수 있는 용도를 각각이 요구하는 조도(lx), 균제도, 눈부심 등급(UGR) 한계와 함께 나열합니다
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	보기를 나열합니다 (기본 제공, 플러그인 및 프로젝트의 탐색기와 객체 목록): run_view의 이름, 제목 및 입력
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	시뮬레이션에서 회로가 움직이는 대상을 나열합니다: 프로젝트의 모션과 유체 회로도의 실린더용으로 만들어진 모션, 이를 움직이는 장치 및 위치 스위치
@@ -894,6 +896,8 @@ Name, e.g. light blue	이름, 예: 하늘색
 Name, e.g. the location +M1	이름(예: 위치 +M1)
 Name, parameters, formulas and page conditions of a project template	프로젝트 템플릿의 이름, 매개 변수, 수식 및 페이지 조건
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	이름: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	매크로 이름, 예: [\"Drive*\"] (비어 있음: 모든 매크로)
+Names of the pages, with their structure or without (empty: every page)	페이지 이름, 구조 포함 또는 제외 (비어 있음: 모든 페이지)
 Native macro JSON, or a macro library (JSON) with the macro given by name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON)
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON). 없으면 프로젝트에 있는 그 이름의 매크로
 Navigators and lists of objects as definitions	정의로 된 탐색기와 객체 목록
@@ -1000,6 +1004,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	문자마다 하나가 아니라 서로 다른 식별 문자의 장치에 하나의 카운터 (-K1, -KT2, -KA3)
 One end of the connection, e.g. -K1:13	연결의 한쪽 끝, 예: -K1:13
 One end, e.g. -K1:A1	한쪽 끝(예: -K1:A1)
+One name per line; * stands for any characters, ? for one. Empty: all	한 줄에 이름 하나. *는 임의의 문자, ?는 한 문자를 나타냅니다. 비어 있음: 모두
 One row per printed label instead of a count	개수 대신 인쇄된 라벨당 한 행
 Only a cable duct can be closed or preferred	케이블 덕트만 닫거나 우선으로 지정할 수 있습니다
 Only a cutout has a shape, a diameter, a turn and a corner radius	컷아웃에만 모양, 직경, 회전, 모서리 반경이 있습니다
@@ -1012,6 +1017,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
+Only macros that state another version than the box	박스와 다른 버전을 가진 매크로만
+Only macros with another version	다른 버전의 매크로만
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	연결 지점 쌍은 계측기, 일반 기능, 전위를 이어받는 기능만 선언할 수 있습니다
 Only schematic, overview and graphics pages keep a grid size	회로도, 개요 및 그래픽 페이지만 그리드 크기를 유지합니다
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
@@ -1890,6 +1897,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} must be at least {}	{}은(는) {} 이상이어야 합니다
 {} must be between {} and {}	{}은(는) {}에서 {} 사이여야 합니다
 {} names several reference drawings; give its id	{}은(는) 여러 참조 도면을 가리킵니다. ID를 지정하세요
+{} needs a list of names	{}에는 이름 목록이 필요합니다
 {} of job {} changed since the hand-off	작업 {1}의 {0}이(가) 인계 이후 변경되었습니다
 {} segments need {} bends	구간 {}개에는 굽힘 {}개가 필요합니다
 {} takes one of {}, not {}	{}은(는) {} 중 하나를 받습니다. {}이(가) 아닙니다

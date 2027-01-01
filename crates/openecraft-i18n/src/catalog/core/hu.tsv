@@ -1166,6 +1166,7 @@ Macro {} has version {} and version {} (page {})	A(z) {} makrónak {} és {} ver
 Macro {}: the macro changed since this box was placed. Update the box first	{} makró: a makró megváltozott a doboz elhelyezése óta. Előbb frissítse a dobozt
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. Először frissítse a keretet
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	{} makró: a frissítési séma csak néhány dobozát választja ki, a projekt pedig nevenként egy makrót őriz meg. Frissítse az összes dobozát
 Macros {} and {} have the same item number {}	A(z) {} és {} makrónak azonos a tételszáma: {}
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
@@ -2489,6 +2490,8 @@ The time of day is 0 to 24 hours	A napszak 0–24 óra
 The time zone is -12 to 14 hours from UTC	Az időzóna -12–14 órával tér el az UTC-től
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szövegmező a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The turn or the corner radius is not a number	Az elforgatás vagy a sarokrádiusz nem szám
+The update scheme needs a name	A frissítési sémának névre van szüksége
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} frissítési séma a(z) {} szabványból származik: a projekt saját sémájának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The view {} has no input named {}	A(z) {} nézetnek nincs {} nevű bevitele
 The wall zone and the distance of the points cannot be negative	A falzóna és a pontok távolsága nem lehet negatív
 The weather file has {} of the 8760 hours of a year	Az időjárási fájlban az év 8760 órájából {} van meg

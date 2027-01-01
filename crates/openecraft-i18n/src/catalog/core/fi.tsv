@@ -1656,6 +1656,7 @@ Macro {}: the macro changed since this box was placed. Update the box first	Makr
 Macro {}: the project does not have it, so its values cannot be changed	Makro {}: projektissa ei ole sitä, joten sen arvoja ei voi muuttaa
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: päivityskaavio ottaa vain osan sen laatikoista, ja projekti säilyttää yhden makron nimeä kohti. Päivitä kaikki sen laatikot
 Macro {}: value {} of {}: {}	Makro {}: arvo {} parametrille {}: {}
 Macro {}: {}	Makro {}: {}
 Macro: name	Makro: nimi
@@ -3753,6 +3754,8 @@ The translator {} gave {} answers for {} lines	Kääntäjä {} antoi {} vastaust
 The turn or the corner radius is not a number	Kierto tai kulman säde ei ole luku
 The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed	Kahdella puolella on {} yhdistämiskantaa: git yhdistää niistä kaikista yhden, kun taas tämä tarkistus vertaa vain kantaan {}, joten yhdistäminen voi poiketa luetellusta
 The type of a connection point is derived from its symbol and cannot be set	Liitäntäpisteen tyyppi määräytyy sen symbolin mukaan eikä sitä voi asettaa
+The update scheme needs a name	Päivityskaavio tarvitsee nimen
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Päivityskaavio {} tulee standardista {}: muuttaaksesi projektin omaa kaaviota poista se standardista tai poista standardi luettelosta
 The upstream branch has another name ({}): push with git, which asks which one is meant	Upstream-haaralla on toinen nimi ({}): tee push gitillä, joka kysyy mitä tarkoitetaan
 The upstream branch {} is on this computer too: there is no place to push to	Upstream-haara {} on myös tällä tietokoneella: ei ole kohdetta, johon tehdä push
 The value at {} does not match the pattern {}	Arvo kohdassa {} ei vastaa mallia {}

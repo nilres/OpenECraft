@@ -60,6 +60,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Přidá nebo změní schéma popisování projektu, odebere jej nebo vybere schéma použité pro export popisování
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Přidá nebo změní stroj projektu (vestavěný stroj se stejným ID se nahradí) nebo jej odebere
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Přidá nebo změní typ stránky projektu založený na vestavěném; typ s klíčem vestavěného zaujme jeho místo
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Přidá nebo změní schéma aktualizace maker, položku knihovny: makra a stránky, jejichž rámečky maker aktualizace bere; co není zadáno, zůstane. V názvech * zastupuje libovolné znaky a ? jeden znak
 Adds the devices of a template to a segment	Přidá přístroje šablony do segmentu
 Adds the outline of a machine, building or area to the plant layout	Přidá obrys stroje, budovy nebo oblasti do dispozice zařízení
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Přidá symboly knihovny symbolů KiCad k symbolům projektu; dříve načtené symboly se nahradí
@@ -767,6 +768,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Vypíše zvo
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Vypíše texty symbolů, vodičů a čar definice kabelu na stránce tak, jak je ukazuje textový režim, i prázdné: název pole, jeho text, plochu v mm a nastavení
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Vypíše rohová razítka (vestavěná i vlastní razítka projektu) s jejich prvky, výchozí razítko projektu a zástupné symboly
 Lists the translation dictionary of the project texts (source line and translations)	Vypíše překladový slovník textů projektu (zdrojový řádek a překlady)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Vypíše schémata aktualizace maker: které rámečky maker berou update_macro a update_macro_boxes se schématem, kolika rámečkům odpovídají jeho názvy, názvy, které v projektu nic nemá, a normu, ze které pochází (general: vlastní schéma projektu)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Vypíše využití, která může místnost mít pro výpočet osvětlení, s osvětleností (lx), rovnoměrností a mezní hodnotou hodnocení oslnění (UGR), které každé požaduje
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Vypíše pohledy (navigátory a seznamy objektů, vestavěné, z pluginů a z projektu): název pro run_view, titulek a vstupy
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Vypíše, čím obvod v simulaci pohybuje: pohyby projektu a pohyby vytvořené pro válce tekutinového schématu, s přístroji, které jimi pohybují, a jejich polohovými spínači
@@ -908,6 +910,8 @@ Name, e.g. light blue	Název, např. světle modrá
 Name, e.g. the location +M1	Název, např. umístění +M1
 Name, parameters, formulas and page conditions of a project template	Název, parametry, vzorce a podmínky stránek šablony projektu
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Název: otočení ve stupních proti směru hodinových ručiček (90 se čte zdola nahoru); bez posunů 90 nebo 270 na svislém bodě uloží text podél vodiče, jiný úhel jej otočí kolem kotvy
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Názvy maker, např. [\"Drive*\"] (prázdné: každé makro)
+Names of the pages, with their structure or without (empty: every page)	Názvy stránek, se strukturou nebo bez ní (prázdné: každá stránka)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Nativní makro ve formátu JSON nebo knihovna maker (JSON) s makrem zadaným názvem
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Nativní makro ve formátu JSON nebo knihovna maker (JSON) s makrem zadaným názvem; bez zadání makro, které má projekt pod tímto názvem
 Navigators and lists of objects as definitions	Navigátory a seznamy objektů jako definice
@@ -1016,6 +1020,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Jeden čítač pro přístroje s různými identifikačními písmeny (-K1, -KT2, -KA3) místo jednoho na písmeno
 One end of the connection, e.g. -K1:13	Jeden konec spojení, např. -K1:13
 One end, e.g. -K1:A1	Jeden konec, např. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Jeden název na řádek; * zastupuje libovolné znaky, ? jeden znak. Prázdné: vše
 One row per printed label instead of a count	Jeden řádek na každý vytištěný štítek místo počtu
 Only a cable duct can be closed or preferred	Uzavřít nebo upřednostnit lze jen kabelový kanál
 Only a cutout has a shape, a diameter, a turn and a corner radius	Tvar, průměr, otočení a poloměr rohu má jen výřez
@@ -1028,6 +1033,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Jen řádky bez překladu do tohoto jazyka
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only list what would be sent (default true); false sends it	Jen vypsat, co by se odeslalo (výchozí true); false to odešle
+Only macros that state another version than the box	Pouze makra, která uvádějí jinou verzi než rámeček
+Only macros with another version	Pouze makra s jinou verzí
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Pouze měřicí přístroje, obecné funkce a funkce, které předávají potenciál, deklarují páry přípojných bodů
 Only schematic, overview and graphics pages keep a grid size	Velikost mřížky si ponechávají jen stránky schématu, přehledu a grafiky
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
@@ -1917,6 +1924,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} must be at least {}	{} musí být alespoň {}
 {} must be between {} and {}	{} musí být mezi {} a {}
 {} names several reference drawings; give its id	{} označuje několik referenčních výkresů; zadejte jeho id
+{} needs a list of names	{} potřebuje seznam názvů
 {} of job {} changed since the hand-off	{} zakázky {} se od předání změnilo
 {} segments need {} bends	{} úseků vyžaduje {} ohybů
 {} takes one of {}, not {}	{} přijímá jednu z hodnot {}, ne {}

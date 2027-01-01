@@ -1115,6 +1115,7 @@ Macro {} has version {} and version {} (page {})	マクロ {} にバージョン
 Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	マクロ {}: 更新スキームはそのボックスの一部だけを対象としますが、プロジェクトは名前ごとに 1 つのマクロを保持します。すべてのボックスを更新してください
 Macros {} and {} have the same item number {}	マクロ {} と {} の項目番号が同じです: {}
 Magnetic sensor	磁気センサー
 Magnetic trip current	瞬時引き外し電流
@@ -2389,6 +2390,8 @@ The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	表題欄 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The turn or the corner radius is not a number	回転または角の半径が数値ではありません
+The update scheme needs a name	更新スキームには名前が必要です
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	更新スキーム {} は規格 {} のものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The view {} has no input named {}	ビュー {} に {} という名前の入力はありません
 The wall zone and the distance of the points cannot be negative	壁際帯と点の間隔は負にできません
 The weather file has {} of the 8760 hours of a year	気象ファイルには1年の8760時間のうち {} 時間があります

@@ -553,6 +553,7 @@ No terminal strip {}	Nincs ilyen sorkapocsléc: {}
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block named {}	Nincs {} nevű szövegmező
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
+No update scheme {}	Nincs ilyen frissítési séma: {}
 No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
 No wire with id {}	Nincs {} azonosítójú vezeték
 No workspace named {}	Nincs ilyen nevű munkaterület: {}
@@ -588,6 +589,7 @@ Off	Ki
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Az OpenECraft régebbi verziói, a kollégáké is, nem tudják megnyitni az átalakított projektet.
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
+Only the boxes this update scheme takes	Csak azok a dobozok, amelyeket ez a frissítési séma kiválaszt
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 Open	Nyitott
 Open link	Hivatkozás megnyitása
@@ -1028,6 +1030,7 @@ Unknown symbol: {}	Ismeretlen szimbólum: {}
 Unknown view: {}	Ismeretlen nézet: {}
 Unplaced	Nincs elhelyezve
 Update	Frissítés
+Update schemes of macros	Makrók frissítési sémái
 Upload	Feltöltés
 Uploading {}…	{} feltöltése…
 Use	Használat

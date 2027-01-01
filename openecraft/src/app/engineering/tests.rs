@@ -565,3 +565,43 @@ fn the_macro_boxes_are_a_tree_by_macro_or_page_filtered_by_state() {
     assert_eq!(shown(&mut p), [false, false, false]);
     assert!(!p.frame(Vec::new(), "No macro box fits the filter.").is_empty());
 }
+
+#[test]
+fn an_update_scheme_chooses_what_the_list_of_the_macro_boxes_updates() {
+    use openecraft_core::model::macro_box::MacroUpdateScheme;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let data = |version: &str| macros::MacroData { version: version.into(), ..Default::default() };
+    let lib = ["Pump", "Drive"].map(|name| macros::Macro { name: name.into(), data: data("2"), ..Default::default() });
+    for (m, item) in lib.iter().zip([0, 1]) {
+        let (id, item) = (prj.new_id(), prj.pages[1].symbols[item].id);
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: m.name.clone(), items: vec![item], source: macro_boxes::fingerprint(&m.clip), data: data("1"), ..Default::default() });
+    }
+    prj.macro_update_schemes.push(MacroUpdateScheme { name: "Drives".into(), macros: vec!["dr*".into(), "Gone".into()], ..Default::default() });
+    app.macro_lib.macros = lib.to_vec();
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    let versions = |p: &Pane| p.app.session.prj.pages[1].macro_boxes.iter().map(|b| b.data.version.clone()).collect::<Vec<_>>();
+    p.click("Macro boxes (2)");
+    assert!(!p.frame(Vec::new(), "Update 2 changed macros").is_empty());
+    p.click("Drives");
+    assert!(!p.frame(Vec::new(), "Nothing in the project fits: Gone").is_empty());
+    p.click("Update 1 changed macros");
+    assert_eq!(versions(&p), ["1", "2"]);
+    p.app.undo(1);
+    assert_eq!(versions(&p), ["1", "1"]);
+    // A scheme that is gone updates nothing, and not every box.
+    p.app.eng.update_scheme = "Old".into();
+    p.click("Macro boxes (2)");
+    assert!(!p.frame(Vec::new(), "No update scheme Old").is_empty());
+    p.click("Update 0 changed macros");
+    assert_eq!(versions(&p), ["1", "1"]);
+    p.click("All macro boxes");
+    p.click("Update 2 changed macros");
+    assert_eq!(versions(&p), ["2", "2"]);
+    // The schemes are made and changed in their pane.
+    p.click("Macro boxes (2)");
+    p.click("New scheme…");
+    assert!(p.app.pane_shown(crate::dock::Pane::Tool(ToolPane::Schemes)));
+}

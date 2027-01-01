@@ -58,6 +58,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	プロジェクトのラベリングスキームを追加、変更、または削除するか、マーキングのエクスポートに使用するスキームを選択します
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	プロジェクトの機械を追加または変更 (同じ ID の組み込み機械は置き換えられます)、または削除します
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	組み込みタイプに基づくプロジェクトのページタイプを追加または変更します。組み込みタイプのキーを持つタイプはそれに置き換わります
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	ライブラリ項目であるマクロの更新スキームを追加または変更します。更新の対象となるマクロボックスのマクロとページを指定します。指定しないものはそのままです。名前の中の * は任意の文字列、? は 1 文字を表します
 Adds the devices of a template to a segment	テンプレートのデバイスをセグメントに追加します
 Adds the outline of a machine, building or area to the plant layout	機械、建物、またはエリアの輪郭をプラントレイアウトに追加します
 Adds, replaces or removes a profile: a connector with the column names the other system uses	プロファイル (相手システムで使用される列名を持つコネクター) を追加、置換、または削除します
@@ -755,6 +756,7 @@ Lists the terminations chosen for wire ends and the kinds there are	電線端末
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	ページのシンボル、電線、ケーブル定義線のテキストをテキストモードの表示どおりに一覧表示します。空のものも含みます: フィールド名、テキスト、mm 単位の領域、設定
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	表題欄（組み込みとプロジェクト独自）を要素、プロジェクトの既定、プレースホルダーとともに一覧表示します
 Lists the translation dictionary of the project texts (source line and translations)	プロジェクトテキストの翻訳辞書 (ソース行と翻訳) を一覧表示します
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	マクロの更新スキームを一覧表示します。update_macro と update_macro_boxes がスキームで対象とするマクロボックス、名前に一致するボックスの数、プロジェクトに存在しない名前、およびスキームの元の規格 (general: プロジェクト自身のもの)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	照明計算で部屋が持てる用途を、それぞれが求める照度(lx)、均斉度、グレア評価の上限(UGR)とともに一覧にします
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	ビュー (組み込み、プラグイン、プロジェクトのナビゲーターとオブジェクトの一覧) を一覧表示します: run_view の名前、タイトル、入力
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	シミュレーションで回路が動かすものを一覧表示します: プロジェクトのモーションと流体回路図のシリンダー用に作成されたモーション、それらを動かすデバイスと位置スイッチ
@@ -894,6 +896,8 @@ Name, e.g. light blue	名前、例: 水色
 Name, e.g. the location +M1	名前 (例: 取付場所 +M1)
 Name, parameters, formulas and page conditions of a project template	プロジェクトテンプレートの名前、パラメーター、数式、ページ条件
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名前: 反時計回りの回転角度。90 は下から上へ読む。オフセットなしで垂直な点に 90 または 270 を指定すると導体に沿って配置し、他の角度はアンカーを中心に回転
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	マクロの名前、例: [\"Drive*\"] (空: すべてのマクロ)
+Names of the pages, with their structure or without (empty: every page)	ページの名前、構造付きまたは構造なし (空: すべてのページ)
 Native macro JSON, or a macro library (JSON) with the macro given by name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)。省略時はプロジェクトにあるその名前のマクロ
 Navigators and lists of objects as definitions	定義としてのナビゲーターとオブジェクトの一覧
@@ -1000,6 +1004,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	文字ごとではなく、異なる識別文字のデバイスに共通のカウンター (-K1, -KT2, -KA3)
 One end of the connection, e.g. -K1:13	接続の一方の端、例：-K1:13
 One end, e.g. -K1:A1	一方の端 (例: -K1:A1)
+One name per line; * stands for any characters, ? for one. Empty: all	1 行に 1 つの名前。* は任意の文字列、? は 1 文字を表します。空: すべて
 One row per printed label instead of a count	数量の代わりに印刷するラベルごとに 1 行
 Only a cable duct can be closed or preferred	閉止または優先に設定できるのは配線ダクトだけです
 Only a cutout has a shape, a diameter, a turn and a corner radius	形状、直径、回転、角の半径があるのは切り欠きだけです
@@ -1012,6 +1017,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	この言語への翻訳がない行のみ
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
+Only macros that state another version than the box	ボックスと異なるバージョンを持つマクロのみ
+Only macros with another version	別のバージョンのマクロのみ
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	接続ポイントのペアを指定できるのは計測器、汎用機能、電位を引き継ぐ機能のみです
 Only schematic, overview and graphics pages keep a grid size	グリッドサイズを保持するのは回路図ページ、概要ページ、図形ページのみです
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
@@ -1890,6 +1897,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} must be at least {}	{} は {} 以上である必要があります
 {} must be between {} and {}	{} は {} から {} の範囲である必要があります
 {} names several reference drawings; give its id	{} は複数の参照図面を指しています。ID を指定してください
+{} needs a list of names	{} には名前のリストが必要です
 {} of job {} changed since the hand-off	ジョブ {1} の {0} は引き渡し後に変更されました
 {} segments need {} bends	{} 区間には {} 箇所の曲げが必要です
 {} takes one of {}, not {}	{} は {} のいずれかを受け取ります。{} ではありません

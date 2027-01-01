@@ -60,6 +60,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Добавляет или изменяет схему маркировки проекта, удаляет её или выбирает схему для экспорта маркировки
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Добавляет или изменяет станок проекта (встроенный станок с тем же ID заменяется) или удаляет его
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Добавляет или изменяет тип листа проекта на основе встроенного; тип с ключом встроенного занимает его место
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Добавляет или изменяет схему обновления макросов, элемент библиотеки: макросы и листы, рамки макросов которых берёт обновление; что не указано, остаётся. В именах * заменяет любые символы, а ? один символ
 Adds the devices of a template to a segment	Добавляет устройства шаблона в сегмент
 Adds the outline of a machine, building or area to the plant layout	Добавляет контур машины, здания или участка на план установки
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Добавляет символы библиотеки символов KiCad к символам проекта; ранее считанные символы заменяются
@@ -766,6 +767,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Перечи
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Перечисляет тексты символов, проводов и линий определения кабеля листа, как их показывает режим текста, включая пустые: имя поля, его текст, область в мм и настройки
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Перечисляет основные надписи (встроенные и собственные проекта) с их элементами, надпись по умолчанию и заполнители
 Lists the translation dictionary of the project texts (source line and translations)	Выводит словарь переводов текстов проекта (исходная строка и переводы)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Перечисляет схемы обновления макросов: какие рамки макросов берут update_macro и update_macro_boxes со схемой, скольким рамкам соответствуют её имена, имена, которых в проекте ни у чего нет, и стандарт, из которого она взята (general: собственная схема проекта)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Перечисляет назначения, которые помещение может иметь для расчёта освещения, с освещённостью (lx), равномерностью и пределом оценки блескости (UGR), которые требует каждое
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Выводит представления (навигаторы и списки объектов, встроенные, из плагинов и из проекта): имя для run_view, заголовок и поля ввода
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Выводит список того, что схема перемещает в симуляции: движения проекта и созданные для цилиндров схемы гидропневматики, с устройствами, которые их двигают, и их позиционными выключателями
@@ -907,6 +909,8 @@ Name, e.g. light blue	Название, например голубой
 Name, e.g. the location +M1	Имя, например место установки +M1
 Name, parameters, formulas and page conditions of a project template	Имя, параметры, формулы и условия листов шаблона проекта
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Имя: поворот в градусах против часовой стрелки (90 читается снизу вверх); без смещений 90 или 270 у вертикальной точки размещает текст вдоль проводника, другой угол поворачивает его вокруг якоря
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Имена макросов, напр. [\"Drive*\"] (пусто: каждый макрос)
+Names of the pages, with their structure or without (empty: every page)	Имена листов, со структурой или без неё (пусто: каждый лист)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени; без него — макрос проекта с этим именем
 Navigators and lists of objects as definitions	Навигаторы и списки объектов в виде определений
@@ -1015,6 +1019,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Один счётчик для устройств с разными буквенными кодами (-K1, -KT2, -KA3) вместо отдельного для каждого кода
 One end of the connection, e.g. -K1:13	Один конец соединения, например -K1:13
 One end, e.g. -K1:A1	Один конец, например -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Одно имя в строке; * заменяет любые символы, ? один символ. Пусто: все
 One row per printed label instead of a count	Одна строка на каждый печатаемый маркер вместо количества
 Only a cable duct can be closed or preferred	Закрыть или сделать предпочтительным можно только кабельный канал
 Only a cutout has a shape, a diameter, a turn and a corner radius	Форма, диаметр, поворот и радиус угла есть только у выреза
@@ -1027,6 +1032,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Только строки без перевода на этот язык
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
 Only list what would be sent (default true); false sends it	Только перечислить, что было бы отправлено (по умолчанию true); false отправляет
+Only macros that state another version than the box	Только макросы, у которых указана другая версия, чем у рамки
+Only macros with another version	Только макросы с другой версией
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Только измерительные приборы, общие функции и функции, передающие потенциал, задают пары точек подключения
 Only schematic, overview and graphics pages keep a grid size	Шаг сетки сохраняют только листы схем, обзорные и графические листы
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
@@ -1916,6 +1923,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} must be at least {}	{} должно быть не меньше {}
 {} must be between {} and {}	{} должно быть от {} до {}
 {} names several reference drawings; give its id	{} обозначает несколько опорных чертежей; укажите id
+{} needs a list of names	{}: нужен список имён
 {} of job {} changed since the hand-off	{} задания {} изменилось после передачи
 {} segments need {} bends	Для участков ({}) требуется гибов: {}
 {} takes one of {}, not {}	{} принимает одно из значений {}, а не {}

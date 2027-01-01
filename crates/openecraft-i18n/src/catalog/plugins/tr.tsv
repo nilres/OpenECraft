@@ -65,6 +65,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Projenin bir etiketleme şemasını ekler veya değiştirir, kaldırır ya da etiketleme dışa aktarımı için kullanılacak şemayı seçer
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Projeye bir makine ekler veya değiştirir (aynı kimliğe sahip yerleşik bir makine değiştirilir) ya da kaldırır
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Projenin yerleşik bir tipe dayanan sayfa tipini ekler veya değiştirir; yerleşik bir tipin anahtarına sahip tip onun yerini alır
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Bir kitaplık öğesi olan makro güncelleme şemasını ekler veya değiştirir: bir güncellemenin makro kutularını aldığı makrolar ve sayfalar; verilmeyen olduğu gibi kalır. Adlarda * herhangi karakterleri, ? tek karakteri temsil eder
 Adds the devices of a template to a segment	Bir şablonun cihazlarını bir segmente ekler
 Adds the outline of a machine, building or area to the plant layout	Tesis yerleşimine bir makinenin, binanın veya alanın dış hatlarını ekler
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Bir KiCad sembol kütüphanesinin sembollerini projenin sembollerine ekler; daha önce okunan semboller değiştirilir
@@ -797,6 +798,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Tel uçları
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Bir sayfadaki sembollerin, tellerin ve kablo tanımı çizgilerinin metinlerini metin kipinin gösterdiği gibi listeler, boş olanları da: alan adı, metni, mm cinsinden alanı ve ayarları
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Antetleri (yerleşik ve projeye ait) öğeleriyle, projenin varsayılanını ve yer tutucuları listeler
 Lists the translation dictionary of the project texts (source line and translations)	Proje metinlerinin çeviri sözlüğünü listeler (kaynak satır ve çeviriler)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Makro güncelleme şemalarını listeler: update_macro ve update_macro_boxes bir şemayla hangi makro kutularını alır, adları kaç kutuya uyar, projede hiçbir şeyin taşımadığı adlar ve geldiği standart (general: projenin kendisi)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Bir odanın aydınlatma hesaplaması için sahip olabileceği kullanımları, her birinin istediği aydınlık şiddeti (lx), düzgünlük ve kamaşma değerlendirmesi sınırı (UGR) ile listeler
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Görünümleri listeler (yerleşik, eklentilerin ve projenin gezginleri ve nesne listeleri): run_view için ad, başlık ve girişler
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Devrenin simülasyonda hareket ettirdiklerini listeler: projenin hareketleri ve akışkan şemasındaki silindirler için oluşturulanlar, onları hareket ettiren cihazlar ve konum şalterleriyle birlikte
@@ -947,6 +949,8 @@ Name, e.g. light blue	Ad, ör. açık mavi
 Name, e.g. the location +M1	Ad, ör. +M1 konumu
 Name, parameters, formulas and page conditions of a project template	Bir proje şablonunun adı, parametreleri, formülleri ve sayfa koşulları
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ad: saatin tersi yönde derece cinsinden dönüş (90 aşağıdan yukarı okunur); kaydırma olmadan dikey bir noktada 90 veya 270 metni iletken boyunca yerleştirir, başka bir açı onu çapası etrafında döndürür
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Makroların adları, örn. [\"Drive*\"] (boş: her makro)
+Names of the pages, with their structure or without (empty: every page)	Sayfaların adları, yapılarıyla veya yapısız (boş: her sayfa)
 Native macro JSON, or a macro library (JSON) with the macro given by name	JSON biçiminde yerel makro veya makronun adıyla belirtildiği bir makro kütüphanesi (JSON)
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	JSON biçiminde yerel makro veya makronun adıyla belirtildiği bir makro kütüphanesi (JSON); verilmezse projedeki bu addaki makro
 Navigators and lists of objects as definitions	Tanım olarak gezginler ve nesne listeleri
@@ -1069,6 +1073,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Farklı tanıtıcı harfli cihazlar için harf başına bir sayaç yerine tek sayaç (-K1, -KT2, -KA3)
 One end of the connection, e.g. -K1:13	Bağlantının bir ucu, örn. -K1:13
 One end, e.g. -K1:A1	Bir uç, ör. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Her satıra bir ad; * herhangi karakterleri, ? tek karakteri temsil eder. Boş: tümü
 One row per printed label instead of a count	Sayı yerine yazdırılan her etiket için bir satır
 Only a cable duct can be closed or preferred	Yalnızca bir kablo kanalı kapatılabilir veya tercihli yapılabilir
 Only a cutout has a shape, a diameter, a turn and a corner radius	Yalnızca kesimin şekli, çapı, dönüşü ve köşe yarıçapı vardır
@@ -1081,6 +1086,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Yalnızca bu dile çevirisi olmayan satırlar
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
 Only list what would be sent (default true); false sends it	Yalnızca nelerin gönderileceğini listele (varsayılan true); false gönderir
+Only macros that state another version than the box	Yalnızca kutudan farklı bir sürüm belirten makrolar
+Only macros with another version	Yalnızca başka sürümü olan makrolar
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Yalnızca ölçü aletleri, genel işlevler ve potansiyeli ileten işlevler bağlantı noktası çiftlerini bildirir
 Only schematic, overview and graphics pages keep a grid size	Yalnızca şema, genel bakış ve grafik sayfaları bir ızgara boyutu tutar
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
@@ -2007,6 +2014,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} must be at least {}	{} en az {} olmalıdır
 {} must be between {} and {}	{}, {} ile {} arasında olmalıdır
 {} names several reference drawings; give its id	{} birkaç referans çizimini adlandırıyor; kimliğini verin
+{} needs a list of names	{} bir ad listesi gerektirir
 {} of job {} changed since the hand-off	{1} iş emrinin {0} öğesi teslimden bu yana değişti
 {} segments need {} bends	{} segment için {} büküm gerekli
 {} takes one of {}, not {}	{}, {} değerlerinden birini alır, {} değil

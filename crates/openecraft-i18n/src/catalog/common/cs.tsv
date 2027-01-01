@@ -550,6 +550,7 @@ No terminal strip {}	Žádná svorkovnice {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
 No title block named {}	Žádné rohové razítko s názvem {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
+No update scheme {}	Žádné schéma aktualizace {}
 No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
 No wire with id {}	Žádný vodič s ID {}
 No workspace named {}	Žádný pracovní prostor s názvem {}
@@ -585,6 +586,7 @@ Off	Vypnuto
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
+Only the boxes this update scheme takes	Pouze rámečky, které bere toto schéma aktualizace
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open	Otevřené
 Open link	Otevřít odkaz
@@ -1024,6 +1026,7 @@ Unknown symbol: {}	Neznámý symbol: {}
 Unknown view: {}	Neznámý pohled: {}
 Unplaced	Neumístěné
 Update	Aktualizovat
+Update schemes of macros	Schémata aktualizace maker
 Upload	Nahrát
 Uploading {}…	Nahrávání {}…
 Use	Využití

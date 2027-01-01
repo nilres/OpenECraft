@@ -60,6 +60,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Adiciona ou altera um esquema de etiquetagem do projeto, remove-o ou seleciona o esquema usado para a exportação de marcação
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Adiciona ou altera uma máquina do projeto (uma máquina integrada com o mesmo ID é substituída) ou a remove
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Adiciona ou altera um tipo de página do projeto baseado num integrado; um tipo com a chave de um integrado toma o seu lugar
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Adiciona ou altera um esquema de atualização de macros, um item de biblioteca: as macros e as páginas cujas caixas de macro uma atualização abrange; o que não é indicado permanece. Nos nomes, * representa quaisquer caracteres e ? apenas um
 Adds the devices of a template to a segment	Adiciona os dispositivos de um modelo a um segmento
 Adds the outline of a machine, building or area to the plant layout	Adiciona o contorno de uma máquina, edifício ou área ao layout da planta
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Adiciona os símbolos de uma biblioteca de símbolos do KiCad aos símbolos do projeto; os símbolos lidos anteriormente são substituídos
@@ -767,6 +768,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Lista as ter
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Lista os textos dos símbolos, fios e linhas de definição de cabo de uma página como o modo de texto os mostra, também os vazios: o nome do campo, seu texto, sua área em mm e suas configurações
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Lista os selos (integrados e os do projeto) com seus elementos, o padrão do projeto e os marcadores
 Lists the translation dictionary of the project texts (source line and translations)	Lista o dicionário de tradução dos textos do projeto (linha de origem e traduções)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Lista os esquemas de atualização de macros: quais caixas de macro update_macro e update_macro_boxes abrangem com um esquema, a quantas caixas seus nomes correspondem, os nomes que nada tem no projeto e a norma de onde vem (general: o do projeto)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Lista os usos que uma sala pode ter para o cálculo de iluminação, com a iluminância (lx), a uniformidade e o limite do índice de ofuscamento (UGR) que cada um exige
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Lista as vistas (navegadores e listas de objetos, integradas, de plugins e do projeto): nome para run_view, título e entradas
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Lista o que o circuito move na simulação: os movimentos do projeto e os criados para os cilindros do esquema de fluidos, com os dispositivos que os movem e suas chaves de posição
@@ -908,6 +910,8 @@ Name, e.g. light blue	Nome, ex.: azul-claro
 Name, e.g. the location +M1	Nome, por exemplo, a localização +M1
 Name, parameters, formulas and page conditions of a project template	Nome, parâmetros, fórmulas e condições de página de um modelo de projeto
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nome: rotação em graus no sentido anti-horário (90 lê-se de baixo para cima); sem deslocamentos, 90 ou 270 num ponto vertical coloca-o ao longo do condutor, outro ângulo roda-o em torno da sua âncora
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Nomes das macros, p. ex. [\"Drive*\"] (vazio: todas as macros)
+Names of the pages, with their structure or without (empty: every page)	Nomes das páginas, com sua estrutura ou sem ela (vazio: todas as páginas)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativa em JSON, ou uma biblioteca de macros (JSON) com a macro indicada pelo nome
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Macro nativa em JSON, ou uma biblioteca de macros (JSON) com a macro indicada pelo nome; sem ela, a macro que o projeto tem com esse nome
 Navigators and lists of objects as definitions	Navegadores e listas de objetos como definições
@@ -1016,6 +1020,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Um só contador para os dispositivos de letras de identificação diferentes (-K1, -KT2, -KA3) em vez de um por letra
 One end of the connection, e.g. -K1:13	Uma extremidade da conexão, p. ex. -K1:13
 One end, e.g. -K1:A1	Uma extremidade, por exemplo, -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Um nome por linha; * representa quaisquer caracteres, ? apenas um. Vazio: todos
 One row per printed label instead of a count	Uma linha por etiqueta impressa em vez de uma contagem
 Only a cable duct can be closed or preferred	Somente uma canaleta pode ser bloqueada ou preferida
 Only a cutout has a shape, a diameter, a turn and a corner radius	Só um recorte tem forma, diâmetro, rotação e raio do canto
@@ -1028,6 +1033,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Apenas linhas sem tradução para este idioma
 Only list the new tags, change nothing	Somente listar os novos identificadores, não alterar nada
 Only list what would be sent (default true); false sends it	Somente listar o que seria enviado (padrão true); false envia
+Only macros that state another version than the box	Apenas macros que indicam outra versão que a caixa
+Only macros with another version	Apenas macros com outra versão
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Somente medidores, funções genéricas e funções que transmitem o potencial declaram pares de pontos de conexão
 Only schematic, overview and graphics pages keep a grid size	Somente páginas de esquema, de visão geral e gráficas mantêm um tamanho de grade
 Only shows the package, no job is recorded	Somente mostra o pacote, nenhuma ordem é registrada
@@ -1917,6 +1924,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} must be at least {}	{} deve ser pelo menos {}
 {} must be between {} and {}	{} deve estar entre {} e {}
 {} names several reference drawings; give its id	{} nomeia vários desenhos de referência; informe o seu id
+{} needs a list of names	{} precisa de uma lista de nomes
 {} of job {} changed since the hand-off	{} da ordem {} foi alterado desde a entrega
 {} segments need {} bends	{} trechos precisam de {} dobras
 {} takes one of {}, not {}	{} aceita um de {}, não {}

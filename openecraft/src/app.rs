@@ -1794,6 +1794,7 @@ impl App {
         let same = file_name.is_some() && self.session.file_name == file_name && self.session.prj.info.id == prj.info.id;
         if !same {
             self.projects.replaced(self.current);
+            self.eng.update_scheme.clear();
         }
         self.take_project(fs, read_only, prj, file_name);
         self.compare_ui.project_replaced(same);

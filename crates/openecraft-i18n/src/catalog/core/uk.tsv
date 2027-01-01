@@ -1166,6 +1166,7 @@ Macro {} has version {} and version {} (page {})	Макрос {} має верс
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос змінився після розміщення цієї рамки. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема оновлення бере лише деякі його рамки, а проєкт зберігає один макрос із кожною назвою. Оновіть усі його рамки
 Macros {} and {} have the same item number {}	Макроси {} і {} мають однаковий номер елемента {}
 Magnetic sensor	Магнітний датчик
 Magnetic trip current	Струм електромагнітного розчеплення
@@ -2489,6 +2490,8 @@ The time of day is 0 to 24 hours	Час доби становить від 0 д�
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основний напис {} походить зі стандарту {}: щоб змінити напис проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The turn or the corner radius is not a number	Поворот або радіус кута не є числом
+The update scheme needs a name	Схемі оновлення потрібна назва
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема оновлення {} походить зі стандарту {}: щоб змінити власну схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The view {} has no input named {}	У поданні {} немає поля введення з назвою {}
 The wall zone and the distance of the points cannot be negative	Пристінна зона та відстань між точками не можуть бути від’ємними
 The weather file has {} of the 8760 hours of a year	Файл погоди має {} із 8760 годин року

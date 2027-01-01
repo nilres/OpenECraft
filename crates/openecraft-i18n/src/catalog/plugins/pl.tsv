@@ -60,6 +60,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Dodaje lub zmienia schemat oznaczania projektu, usuwa go lub wybiera schemat używany do eksportu oznaczeń
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Dodaje lub zmienia maszynę projektu (wbudowana maszyna o tym samym identyfikatorze zostaje zastąpiona) albo ją usuwa
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Dodaje lub zmienia typ strony projektu oparty na wbudowanym; typ z kluczem wbudowanego zajmuje jego miejsce
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Dodaje lub zmienia schemat aktualizacji makr, element biblioteki: makra i strony, których ramki makr obejmuje aktualizacja; to, czego nie podano, pozostaje. W nazwach * oznacza dowolne znaki, a ? jeden znak
 Adds the devices of a template to a segment	Dodaje urządzenia z szablonu do segmentu
 Adds the outline of a machine, building or area to the plant layout	Dodaje obrys maszyny, budynku lub obszaru do planu instalacji
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Dodaje symbole biblioteki symboli KiCad do symboli projektu; wcześniej wczytane symbole są zastępowane
@@ -768,6 +769,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Wyświetla w
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Podaje teksty symboli, przewodów i linii definicji kabli strony tak, jak pokazuje je tryb tekstu, także puste: nazwę pola, jego tekst, obszar w mm i ustawienia
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Wyświetla tabliczki rysunkowe (wbudowane i projektu) z ich elementami, domyślną projektu i symbole zastępcze
 Lists the translation dictionary of the project texts (source line and translations)	Wyświetla słownik tłumaczeń tekstów projektu (wiersz źródłowy i tłumaczenia)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Wymienia schematy aktualizacji makr: które ramki makr obejmują update_macro i update_macro_boxes ze schematem, do ilu ramek pasują jego nazwy, nazwy, których nic w projekcie nie ma, oraz normę, z której pochodzi (general: własny schemat projektu)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Wymienia przeznaczenia, jakie pomieszczenie może mieć w obliczeniach oświetlenia, z natężeniem oświetlenia (lx), równomiernością i wartością graniczną wskaźnika olśnienia (UGR), których każde wymaga
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Wyświetla widoki (nawigatory i listy obiektów, wbudowane, z wtyczek i z projektu): nazwa dla run_view, tytuł i pola
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Wyświetla listę tego, co obwód porusza w symulacji: ruchy projektu i ruchy utworzone dla siłowników schematu płynowego, z urządzeniami, które je poruszają, i ich łącznikami pozycyjnymi
@@ -909,6 +911,8 @@ Name, e.g. light blue	Nazwa, np. jasnoniebieski
 Name, e.g. the location +M1	Nazwa, np. miejsce montażu +M1
 Name, parameters, formulas and page conditions of a project template	Nazwa, parametry, formuły i warunki stron szablonu projektu
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nazwa: obrót w stopniach przeciwnie do ruchu wskazówek zegara (90 czyta się od dołu do góry); bez przesunięć 90 lub 270 przy punkcie pionowym układa tekst wzdłuż przewodu, inny kąt obraca go wokół kotwicy
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Nazwy makr, np. [\"Drive*\"] (puste: każde makro)
+Names of the pages, with their structure or without (empty: every page)	Nazwy stron, ze strukturą lub bez niej (puste: każda strona)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natywne makro w formacie JSON lub biblioteka makr (JSON) z makrem wskazanym nazwą
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Natywne makro w formacie JSON lub biblioteka makr (JSON) z makrem wskazanym nazwą; bez niego makro, które projekt ma pod tą nazwą
 Navigators and lists of objects as definitions	Nawigatory i listy obiektów jako definicje
@@ -1017,6 +1021,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Jeden licznik dla urządzeń o różnych literach kodu (-K1, -KT2, -KA3) zamiast jednego na literę
 One end of the connection, e.g. -K1:13	Jeden koniec połączenia, np. -K1:13
 One end, e.g. -K1:A1	Jeden koniec, np. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Jedna nazwa w wierszu; * oznacza dowolne znaki, ? jeden znak. Puste: wszystkie
 One row per printed label instead of a count	Jeden wiersz na drukowaną etykietę zamiast liczby
 Only a cable duct can be closed or preferred	Tylko kanał kablowy można zamknąć lub oznaczyć jako preferowane
 Only a cutout has a shape, a diameter, a turn and a corner radius	Kształt, średnicę, obrót i promień narożnika ma tylko wycięcie
@@ -1029,6 +1034,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Tylko wiersze bez tłumaczenia na ten język
 Only list the new tags, change nothing	Tylko wyświetl nowe oznaczenia, niczego nie zmieniaj
 Only list what would be sent (default true); false sends it	Tylko wypisz, co zostałoby wysłane (domyślnie true); false wysyła
+Only macros that state another version than the box	Tylko makra, które podają inną wersję niż ramka
+Only macros with another version	Tylko makra o innej wersji
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Tylko mierniki, funkcje ogólne i funkcje przekazujące potencjał deklarują pary punktów połączeń
 Only schematic, overview and graphics pages keep a grid size	Tylko strony schematu, przeglądowe i graficzne zachowują rozmiar siatki
 Only shows the package, no job is recorded	Tylko pokazuje pakiet, zlecenie nie jest rejestrowane
@@ -1920,6 +1927,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} must be at least {}	{} musi wynosić co najmniej {}
 {} must be between {} and {}	{} musi mieścić się w zakresie od {} do {}
 {} names several reference drawings; give its id	{} wskazuje kilka rysunków referencyjnych; podaj jego id
+{} needs a list of names	{} wymaga listy nazw
 {} of job {} changed since the hand-off	{} zlecenia {} zmienił się od przekazania
 {} segments need {} bends	{} odcinków wymaga {} gięć
 {} takes one of {}, not {}	{} przyjmuje jedną z wartości {}, a nie {}

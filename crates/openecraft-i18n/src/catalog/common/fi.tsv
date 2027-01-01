@@ -651,6 +651,7 @@ No terminal strip {}	Riviliitinrimaa {} ei ole
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block named {}	Nimiötä {} ei ole
 No title block of the project named {}	Projektissa ei ole nimiötä {}
+No update scheme {}	Ei päivityskaaviota {}
 No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
 No wire with id {}	Ei johtoa tunnisteella {}
 No workspace named {}	Työtilaa nimeltä {} ei ole
@@ -694,6 +695,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Päällä
 On the head station	Pääasemalla
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
+Only the boxes this update scheme takes	Vain laatikot, jotka tämä päivityskaavio ottaa
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 Open	Avoin
 Open link	Avaa linkki
@@ -1197,6 +1199,7 @@ Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat
 Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Update	Päivitä
+Update schemes of macros	Makrojen päivityskaaviot
 Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
 Use	Käyttötarkoitus

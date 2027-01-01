@@ -1171,6 +1171,7 @@ Macro {} has version {} and version {} (page {})	{} makrosunun {} sürümü ve {
 Macro {}: the macro changed since this box was placed. Update the box first	{} makrosu: bu kutu yerleştirildikten sonra makro değişti. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: güncelleme şeması kutularının yalnızca bazılarını alıyor ve proje her addan tek makro tutar. Tüm kutularını güncelleyin
 Macros {} and {} have the same item number {}	{} ve {} makroları aynı {} öğe numarasına sahip
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
@@ -2500,6 +2501,8 @@ The time of day is 0 to 24 hours	Günün saati 0 ila 24 saattir
 The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat farklıdır
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Antet {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The turn or the corner radius is not a number	Dönüş veya köşe yarıçapı bir sayı değil
+The update scheme needs a name	Güncelleme şemasının bir adı olmalıdır
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} güncelleme şeması {} standardından geliyor: projenin kendi şemasını değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The view {} has no input named {}	{} görünümünde {} adlı bir giriş yok
 The wall zone and the distance of the points cannot be negative	Duvar bölgesi ve noktaların aralığı negatif olamaz
 The way is narrowest at {} mm in {}.	Yol en dar {} mm konumunda, {} içinde.

@@ -1169,6 +1169,7 @@ Macro {} has version {} and version {} (page {})	La macro {} ha la versione {} e
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: la macro è cambiata da quando questo riquadro è stato posizionato. Aggiornare prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. Aggiorna prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: lo schema di aggiornamento prende solo alcuni dei suoi riquadri, e il progetto conserva una sola macro per nome. Aggiornare tutti i suoi riquadri
 Macros {} and {} have the same item number {}	Le macro {} e {} hanno lo stesso numero di elemento {}
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
@@ -2497,6 +2498,8 @@ The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il cartiglio {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The turn or the corner radius is not a number	La rotazione o il raggio dell'angolo non è un numero
+The update scheme needs a name	Lo schema di aggiornamento ha bisogno di un nome
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di aggiornamento {} viene dalla norma {}: per modificare quello del progetto, rimuoverlo dalla norma o togliere la norma dall'elenco
 The view {} has no input named {}	La vista {} non ha nessun input di nome {}
 The wall zone and the distance of the points cannot be negative	La zona perimetrale e la distanza dei punti non possono essere negative
 The weather file has {} of the 8760 hours of a year	Il file meteo contiene {} delle 8760 ore di un anno

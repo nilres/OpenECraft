@@ -40,8 +40,10 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// (folder layout 28), which version 18 would read without them; 20 the items of the standards other than General
 /// (folder layout 29), which version 19 would read without them; 21 the comparison schemes and the symbols of those
 /// standards (folder layout 30), which version 20 would read without them; 22 the macros with parameters
-/// (folder layout 31), which version 21 would read without them.
-pub const ARCHIVE_VERSION: u32 = 22;
+/// (folder layout 31), which version 21 would read without them;
+/// 24 the update schemes of macros (folder layout 33), which version 22 would read without them; 23 is kept free for a
+/// change not merged yet.
+pub const ARCHIVE_VERSION: u32 = 24;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.

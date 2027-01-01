@@ -1168,6 +1168,7 @@ Macro {} has version {} and version {} (page {})	Makro {} má verzi {} a verzi {
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro se od umístění tohoto rámečku změnilo. Nejprve aktualizujte rámeček
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Nejprve rámeček aktualizujte
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Aktualizace rámečku místo něj nakreslí makro normy {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: schéma aktualizace bere jen některé z jeho rámečků a projekt uchovává jedno makro od každého názvu. Aktualizujte všechny jeho rámečky
 Macros {} and {} have the same item number {}	Makra {} a {} mají stejné číslo položky {}
 Magnetic sensor	Magnetický senzor
 Magnetic trip current	Magnetický vybavovací proud
@@ -2492,6 +2493,8 @@ The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The turn or the corner radius is not a number	Otočení nebo poloměr rohu není číslo
+The update scheme needs a name	Schéma aktualizace potřebuje název
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma aktualizace {} pochází z normy {}: chcete-li změnit vlastní schéma projektu, odeberte je z normy nebo vyjměte normu ze seznamu
 The view {} has no input named {}	Pohled {} nemá vstup s názvem {}
 The wall zone and the distance of the points cannot be negative	Okrajová zóna a vzdálenost bodů nemohou být záporné
 The weather file has {} of the 8760 hours of a year	Soubor počasí má {} z 8760 hodin roku

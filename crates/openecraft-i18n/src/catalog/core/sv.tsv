@@ -1169,6 +1169,7 @@ Macro {} has version {} and version {} (page {})	Makrot {} har version {} och ve
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: uppdateringsschemat tar bara några av dess rutor, och projektet behåller ett makro per namn. Uppdatera alla dess rutor
 Macros {} and {} have the same item number {}	Makrona {} och {} har samma objektnummer {}
 Magnetic sensor	Magnetisk givare
 Magnetic trip current	Magnetisk utlösningsström
@@ -2493,6 +2494,8 @@ The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Namnrutan {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The turn or the corner radius is not a number	Vridningen eller hörnradien är inget tal
+The update scheme needs a name	Uppdateringsschemat behöver ett namn
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Uppdateringsschemat {} kommer från standarden {}: för att ändra projektets eget tar du bort det från standarden eller tar standarden ur listan
 The view {} has no input named {}	Vyn {} har ingen inmatning med namnet {}
 The wall zone and the distance of the points cannot be negative	Väggzonen och avståndet mellan punkterna kan inte vara negativa
 The weather file has {} of the 8760 hours of a year	Väderfilen har {} av årets 8760 timmar

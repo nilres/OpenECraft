@@ -542,6 +542,7 @@ No terminal strip {}	端子台 {} がありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No title block named {}	{} という名前の表題欄はありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
+No update scheme {}	更新スキーム {} はありません
 No user defined property {}	ユーザー定義プロパティ {} がありません
 No wire with id {}	ID {} の電線はありません
 No workspace named {}	{} という名前のワークスペースはありません
@@ -577,6 +578,7 @@ Off	オフ
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません。
 On	オン
 Only rows containing this text	このテキストを含む行のみ
+Only the boxes this update scheme takes	この更新スキームの対象となるボックスのみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 Open	未完了
 Open link	リンクを開く
@@ -1009,6 +1011,7 @@ Unknown symbol: {}	不明なシンボル: {}
 Unknown view: {}	不明なビュー: {}
 Unplaced	未配置
 Update	更新
+Update schemes of macros	マクロの更新スキーム
 Upload	アップロード
 Uploading {}…	{} をアップロードしています…
 Use	用途

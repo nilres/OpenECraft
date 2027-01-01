@@ -145,6 +145,7 @@ Adds or changes a node of the stored topology (the derived one is stored first),
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Lisää tai muuttaa projektin sivutyyppiä, joka perustuu sisäänrakennettuun; sisäänrakennetun avaimella oleva tyyppi korvaa sen
 Adds or changes a segment of the stored topology (the derived one is stored first), or removes it	Lisää tai muuttaa tallennetun topologian osuuden (johdettu tallennetaan ensin) tai poistaa sen
 Adds or changes a wire protection on a segment (or on all segments), or removes it	Lisää tai muuttaa johdinsuojan osuudella (tai kaikilla osuuksilla) tai poistaa sen
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Lisää makrojen päivityskaavion tai muuttaa sitä, kirjaston kohde: makrot ja sivut, joiden makrolaatikot päivitys ottaa; mitä ei anneta, säilyy. Nimissä * tarkoittaa mitä tahansa merkkejä ja ? yhtä
 Adds or replaces a comparison scheme of the project, a library item: how the objects of two projects without a common history pair and what is compared; with remove it removes the scheme of the name. A scheme named standard goes before the shipped one	Lisää tai korvaa projektin vertailumallin, joka on kirjastoelementti: miten kahden ilman yhteistä historiaa olevan projektin kohteet paritetaan ja mitä vertaillaan; parametrilla remove poistetaan nimetty malli. Malli nimeltä standard menee mukana toimitetun edelle
 Adds or replaces a numbering scheme of the revision index, a library item: separators (fixed text) and one counter, numeric or counting through the characters given (with A, K and S: A, K, S, AA, AK), with a minimum width and a filler; with remove it removes the scheme of the name	Lisää tai korvaa revisioindeksin numerointikaavan, kirjastokohteen: erottimet (kiinteä teksti) ja yksi laskuri, numeerinen tai annettuja merkkejä läpikäyvä (merkeillä A, K ja S: A, K, S, AA, AK), vähimmäisleveydellä ja täytemerkillä; parametrilla remove poistaa nimellä annetun kaavan
 Adds pins to the definition of a plug; without designations those of the function definitions of its housings it lacks	Lisää nastoja pistoliittimen määritykseen; ilman tunnuksia lisätään ne, jotka puuttuvat sen runkojen toimintomäärityksistä
@@ -1422,6 +1423,7 @@ Lists the texts that are not translated	Luettelee tekstit, joita ei käännetä
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Luettelee nimiöt (sisäänrakennetut ja projektin omat) elementteineen, projektin oletuksen ja paikkamerkit
 Lists the translation dictionary of the project texts (source line and translations)	Luettelee projektin tekstien käännössanakirjan (lähderivi ja käännökset)
 Lists the update a refined planned device proposes for its device: planning values changed since the transfer, conflicts where the device's value was changed by hand, or that the device is gone	Luettelee päivityksen, jota tarkennettu suunniteltu laite ehdottaa laitteelleen: siirron jälkeen muuttuneet suunnitteluarvot, ristiriidat joissa laitteen arvoa on muutettu käsin tai puuttuva laite
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Luettelee makrojen päivityskaaviot: mitkä makrolaatikot update_macro ja update_macro_boxes ottavat kaavion kanssa, kuinka moneen laatikkoon sen nimet sopivat, nimet, joita millään projektissa ei ole, ja standardin, josta se tulee (general: projektin oma)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Luettelee käyttötarkoitukset, jotka tilalla voi olla valaistuslaskennassa, sekä kunkin vaatiman valaistusvoimakkuuden (lx), tasaisuuden ja häikäisyluvun rajan (UGR)
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Luettelee näkymät (navigaattorit ja kohdeluettelot, sisäänrakennetut, lisäosien ja projektin): nimi komennolle run_view, otsikko ja syötteet
 Lists the working sections of the project with their filters, the number of their objects, their pages and the sections they overlap	Luettelee projektin työosiot suodattimineen, objektimäärineen, sivuineen ja osioineen, joiden kanssa ne menevät päällekkäin
@@ -1687,6 +1689,8 @@ Name, e.g. light blue	Nimi, esim. vaaleansininen
 Name, e.g. the location +M1	Nimi, esim. sijainti +M1
 Name, parameters, formulas and page conditions of a project template	Projektimallin nimi, parametrit, kaavat ja sivuehdot
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nimi: kierto asteina vastapäivään (90 luetaan alhaalta ylös); ilman siirtymiä 90 tai 270 pystysuoralla pisteellä asettaa tekstin johtimen suuntaan, muu kulma kiertää sen ankkurin ympäri
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Makrojen nimet, esim. [\"Drive*\"] (tyhjä: kaikki makrot)
+Names of the pages, with their structure or without (empty: every page)	Sivujen nimet, rakenteen kanssa tai ilman (tyhjä: kaikki sivut)
 Names of the schemes separated by commas (empty: all project schemes)	Kaavioiden nimet pilkuin erotettuina (tyhjä: kaikki projektin kaaviot)
 Names the configurator rule, or the configuration and the path of its component, that generated a page, an item or the symbols of a device, or lists what a rule generated (give one of page, id, device and rule)	Nimeää konfiguraattorisäännön tai konfiguraation ja sen komponentin polun, joka loi sivun, kohteen tai laitteen symbolit, tai listaa mitä sääntö loi (anna yksi arvoista page, id, device tai rule)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natiivi makro JSON-muodossa tai makrokirjasto (JSON), jossa makro annetaan nimellä
@@ -1896,6 +1900,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Yksi laskuri laitteille, joilla on eri tunnuskirjaimet (-K1, -KT2, -KA3), eikä yksi kirjainta kohti
 One end of the connection, e.g. -K1:13	Liitännän toinen pää, esim. -K1:13
 One end, e.g. -K1:A1	Ensimmäinen pää, esim. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Yksi nimi riviä kohti; * tarkoittaa mitä tahansa merkkejä, ? yhtä. Tyhjä: kaikki
 One pattern in mm, separated by spaces: above 0 a stroke, below 0 a gap, 0 a dot, e.g. 6 -1.2 0.4 -1.2	Yksi kuvio millimetreinä välilyönnein erotettuina: yli 0 on viiva, alle 0 on väli, 0 on piste, esim. 6 -1.2 0.4 -1.2
 One row per printed label instead of a count	Yksi rivi tulostettua merkintäkilpeä kohden määrän sijaan
 Only a Git repository has versions to choose from	Vain Git-tietovarastolla on valittavia versioita
@@ -1924,6 +1929,8 @@ Only list what the sync would take and keep; nothing is changed	Luettele vain, m
 Only list what the update would change	Luettelee vain, mitä päivitys muuttaisi
 Only list what would be removed (default: true)	Luettele vain, mitä poistettaisiin (oletus: true)
 Only list what would be sent (default true); false sends it	Luettele vain, mitä lähetettäisiin (oletus true); false lähettää
+Only macros that state another version than the box	Vain makrot, jotka ilmoittavat toisen version kuin laatikko
+Only macros with another version	Vain makrot, joilla on toinen versio
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Vain mittarit, yleiset toiminnot ja potentiaalin eteenpäin välittävät toiminnot ilmoittavat liitäntäpistepareja
 Only name the part, change nothing	Nimeää vain osan eikä muuta mitään
 Only pages, functions and devices can be protected: {}	Vain sivuja, toimintoja ja laitteita voidaan suojata: {}
@@ -3610,6 +3617,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} must be between {} and {}	{} on oltava välillä {} ja {}
 {} must lie between {} and {}	Arvon {} on oltava välillä {}–{}
 {} names several reference drawings; give its id	{} nimeää useita viitepiirustuksia; anna sen id
+{} needs a list of names	{} tarvitsee nimiluettelon
 {} needs an items array	{} tarvitsee items-taulukon
 {} of job {} changed since the hand-off	Työn {1} {0} on muuttunut luovutuksen jälkeen
 {} segments need {} bends	{} osuutta tarvitsee {} taivutusta

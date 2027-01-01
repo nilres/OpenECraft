@@ -60,6 +60,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Hozzáad vagy módosít egy projektbeli feliratozási sémát, eltávolítja, vagy kiválasztja a feliratozási exporthoz használt sémát
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Hozzáad vagy módosít egy projektgépet (az azonos azonosítójú beépített gépet lecseréli), vagy eltávolítja
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Hozzáad vagy módosít egy beépítetten alapuló oldaltípust a projektben; a beépített kulcsával rendelkező típus annak helyére lép
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Makrók frissítési sémáját adja hozzá vagy módosítja, ez egy könyvtári elem: azok a makrók és oldalak, amelyek makródobozait a frissítés kiválasztja; ami nincs megadva, az marad. A nevekben a * tetszőleges karaktereket, a ? egyet jelent
 Adds the devices of a template to a segment	Egy sablon készülékeit adja hozzá egy szegmenshez
 Adds the outline of a machine, building or area to the plant layout	Egy gép, épület vagy terület körvonalát adja a létesítmény-elrendezéshez
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Egy KiCad szimbólumkönyvtár szimbólumait hozzáadja a projekt szimbólumaihoz; a korábban beolvasott szimbólumokat lecseréli
@@ -766,6 +767,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Felsorolja a
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Felsorolja egy oldal szimbólumainak, vezetékeinek és kábeldefiníciós vonalainak szövegeit úgy, ahogyan a szöveg mód mutatja, az üreseket is: a mező nevét, szövegét, területét mm-ben és beállításait
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Felsorolja a szövegmezőket (beépített és a projekt saját) elemeikkel, a projekt alapértelmezését és a helyőrzőket
 Lists the translation dictionary of the project texts (source line and translations)	Felsorolja a projektszövegek fordítási szótárát (forrássor és fordítások)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Felsorolja a makrók frissítési sémáit: mely makródobozokat választja ki az update_macro és az update_macro_boxes egy sémával, hány dobozra illenek a nevei, mely neveket nem viseli semmi a projektben, és melyik szabványból származik (general: a projekt sajátja)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Felsorolja a használatokat, amelyeket egy helyiség a világításszámításhoz kaphat, a megvilágítással (lx), az egyenletességgel és a káprázási érték határával (UGR), amelyet mindegyik kér
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Felsorolja a nézeteket (navigátorok és objektumlisták, beépítettek, bővítményeké és a projekté): név a run_view számára, cím és bevitelek
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Felsorolja, mit mozgat az áramkör a szimulációban: a projekt mozgásait és a fluidterv hengereihez létrehozottakat, az őket mozgató készülékekkel és a helyzetkapcsolóikkal
@@ -907,6 +909,8 @@ Name, e.g. light blue	Név, pl. világoskék
 Name, e.g. the location +M1	Név, pl. a +M1 szerelési hely
 Name, parameters, formulas and page conditions of a project template	Egy projektsablon neve, paraméterei, képletei és oldalfeltételei
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Név: elforgatás fokban az óramutató járásával ellentétesen (a 90 alulról felfelé olvasható); eltolás nélkül a 90 vagy 270 függőleges ponton a vezető mentén helyezi el, más szög a horgony körül forgatja
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	A makrók nevei, pl. [\"Drive*\"] (üres: minden makró)
+Names of the pages, with their structure or without (empty: every page)	Az oldalak nevei, a struktúrájukkal vagy anélkül (üres: minden oldal)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Natív makró JSON-ként, vagy makrókönyvtár (JSON) a névvel megadott makróval
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Natív makró JSON-ként, vagy makrókönyvtár (JSON) a névvel megadott makróval; nélküle a projekt ilyen nevű makrója
 Navigators and lists of objects as definitions	Navigátorok és objektumlisták definícióként
@@ -1015,6 +1019,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Egy számláló a különböző kódbetűjű készülékekhez (-K1, -KT2, -KA3) betűnkénti számláló helyett
 One end of the connection, e.g. -K1:13	A kapcsolat egyik vége, pl. -K1:13
 One end, e.g. -K1:A1	Az egyik vég, pl. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Soronként egy név; a * tetszőleges karaktereket, a ? egyet jelent. Üres: mind
 One row per printed label instead of a count	Nyomtatott címkénként egy sor darabszám helyett
 Only a cable duct can be closed or preferred	Csak kábelcsatorna zárható le vagy részesíthető előnyben
 Only a cutout has a shape, a diameter, a turn and a corner radius	Csak a kivágásnak van alakja, átmérője, elforgatása és sarokrádiusza
@@ -1027,6 +1032,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Csak az erre a nyelvre le nem fordított sorok
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
 Only list what would be sent (default true); false sends it	Csak listázza, mi kerülne elküldésre (alapértelmezés true); a false elküldi
+Only macros that state another version than the box	Csak azok a makrók, amelyek a doboztól eltérő verziót adnak meg
+Only macros with another version	Csak a más verziójú makrók
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Csak a mérőműszerek, az általános funkciók és a potenciált továbbadó funkciók adhatnak meg csatlakozási pontpárokat
 Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási rajz-, áttekintő és grafikus oldalak tartanak meg rácsméretet
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
@@ -1916,6 +1923,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} must be at least {}	A(z) {} legalább {} legyen
 {} must be between {} and {}	A(z) {} értéke {} és {} között legyen
 {} names several reference drawings; give its id	{} több referenciarajzot jelöl; adja meg az azonosítóját
+{} needs a list of names	{}: nevek listája szükséges
 {} of job {} changed since the hand-off	A(z) {1} megbízás {0} eleme módosult az átadás óta
 {} segments need {} bends	{} szakaszhoz {} hajlítás szükséges
 {} takes one of {}, not {}	{} a(z) {} egyikét fogadja el, nem {}

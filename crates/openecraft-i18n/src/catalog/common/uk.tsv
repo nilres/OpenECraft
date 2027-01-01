@@ -550,6 +550,7 @@ No terminal strip {}	Немає клемної колодки {}
 No terminal {} on strip {}	Немає клеми {} на колодці {}
 No title block named {}	Немає основного напису з назвою {}
 No title block of the project named {}	Немає основного напису проєкту з назвою {}
+No update scheme {}	Немає схеми оновлення {}
 No user defined property {}	Немає користувацької властивості {}
 No wire with id {}	Немає проводу з ідентифікатором {}
 No workspace named {}	Немає робочого простору з назвою {}
@@ -585,6 +586,7 @@ Off	Вимк.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
+Only the boxes this update scheme takes	Лише рамки, які бере ця схема оновлення
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 Open	Відкрито
 Open link	Відкрити посилання
@@ -1024,6 +1026,7 @@ Unknown symbol: {}	Невідомий символ: {}
 Unknown view: {}	Невідоме подання: {}
 Unplaced	Не розміщено
 Update	Оновити
+Update schemes of macros	Схеми оновлення макросів
 Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
