@@ -3324,3 +3324,6 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 Ø{} has two exceptions	Ø{} ha due eccezioni
+Sets the standard form of a report, which its pages and blocks without a scheme use	Imposta il modulo standard di un report, usato dalle sue pagine e dai blocchi senza schema
+Report the form belongs to	Report a cui appartiene il modulo
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	L'intero modulo come lo accetta set_report_scheme, con layout per uno disegnato; senza, il report riprende il modulo integrato

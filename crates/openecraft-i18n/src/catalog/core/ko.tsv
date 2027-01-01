@@ -3168,3 +3168,6 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다
+Sets the standard form of a report, which its pages and blocks without a scheme use	보고서의 표준 양식을 설정합니다. 구성표가 없는 페이지와 블록이 사용합니다
+Report the form belongs to	양식이 속한 보고서
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme가 받는 형식의 전체 양식, 그린 양식에는 layout 포함. 없으면 보고서가 기본 제공 양식으로 돌아갑니다

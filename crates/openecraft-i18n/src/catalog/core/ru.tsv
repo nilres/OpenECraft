@@ -3314,3 +3314,6 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 Ø{} has two exceptions	Для Ø{} задано два исключения
+Sets the standard form of a report, which its pages and blocks without a scheme use	Задаёт стандартную форму отчёта для его страниц и блоков без схемы
+Report the form belongs to	Отчёт, к которому относится форма
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Вся форма, как её принимает set_report_scheme, с layout для чертёжной; без неё отчёт снова получает встроенную форму

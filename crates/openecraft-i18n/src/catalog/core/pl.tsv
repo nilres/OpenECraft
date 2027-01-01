@@ -3344,3 +3344,6 @@ yellow	żółty
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
 Ø{} has two exceptions	Ø{} ma dwa wyjątki
+Sets the standard form of a report, which its pages and blocks without a scheme use	Ustawia standardowy formularz raportu, używany przez jego strony i bloki bez schematu
+Report the form belongs to	Raport, do którego należy formularz
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Cały formularz w postaci dla set_report_scheme, z layout dla rysowanego; bez niego raport wraca do wbudowanego formularza

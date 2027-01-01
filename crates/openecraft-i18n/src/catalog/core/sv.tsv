@@ -3320,3 +3320,6 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 Ø{} has two exceptions	Ø{} har två undantag
+Sets the standard form of a report, which its pages and blocks without a scheme use	Anger rapportens standardformulär, som dess sidor och block utan schema använder
+Report the form belongs to	Rapport som formuläret hör till
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Hela formuläret som set_report_scheme tar det, med layout för ett ritat; utan det får rapporten sitt inbyggda formulär igen

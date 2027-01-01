@@ -890,3 +890,16 @@ fn detaching_the_pages_of_a_frozen_block_is_one_step() {
     assert!(pages_of(&free, "List").is_empty());
     assert_eq!(free.pages.len(), frozen.pages.len());
 }
+
+#[test]
+fn the_standard_form_of_a_report_is_set_and_reset_in_typed_steps() {
+    let (p, prj) = setup();
+    let kind = openecraft_core::model::ReportId::from(openecraft_core::model::ReportKind::DeviceList);
+    let form = json!({ "title": "Devices", "new_page": [device_list_headers(&prj)[1]] });
+    let set = step(&p, &prj, "set_report_form", json!({ "kind": "device_list", "form": form }), true, &[]);
+    assert_eq!((set.forms.reports[&kind].title.as_str(), set.forms.reports[&kind].new_page.len()), ("Devices", 1));
+    let reset = step(&p, &set, "set_report_form", json!({ "kind": "device_list" }), true, &[]);
+    assert!(!reset.forms.reports.contains_key(&kind));
+    assert!(refused(&p, &prj, "set_report_form", json!({ "kind": "rockets" })).contains("rockets"));
+    assert!(refused(&p, &prj, "set_report_form", json!({ "kind": "device_list", "form": { "new_page": 3 } })).contains("Invalid form"));
+}

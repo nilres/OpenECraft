@@ -3334,3 +3334,6 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
+Sets the standard form of a report, which its pages and blocks without a scheme use	Bir raporun şemasız sayfa ve bloklarının kullandığı standart formunu ayarlar
+Report the form belongs to	Formun ait olduğu rapor
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme komutunun aldığı biçimde tüm form, çizilmiş form için layout ile; verilmezse rapor yerleşik formuna döner

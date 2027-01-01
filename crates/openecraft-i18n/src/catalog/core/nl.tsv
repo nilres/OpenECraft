@@ -3325,3 +3325,6 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 Ø{} has two exceptions	Ø{} heeft twee uitzonderingen
+Sets the standard form of a report, which its pages and blocks without a scheme use	Stelt het standaardformulier van een rapport in, dat zijn pagina's en blokken zonder schema gebruiken
+Report the form belongs to	Rapport waar het formulier bij hoort
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Het hele formulier zoals set_report_scheme het neemt, met layout voor een getekend; zonder krijgt het rapport zijn ingebouwde formulier terug
