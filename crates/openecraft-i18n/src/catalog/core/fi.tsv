@@ -1187,6 +1187,7 @@ Functions of a device	Laitteen toiminnot
 Functions placed	Sijoitetut toiminnot
 Furniture is at least 10 mm wide, deep and high	Kaluste on vähintään 10 mm leveä, syvä ja korkea
 Furniture stands between the floor and the ceiling at {} mm	Kaluste seisoo lattian ja katon välissä korkeudella {} mm
+Further part	Muu osa
 Further placement of	Lisäsijoitus toiminnolle
 Further reference designations	Muut viitetunnukset
 Further values that do not fit the schema of the file: {}	Lisää arvoja, jotka eivät sovi tiedoston skeemaan: {}
@@ -1507,6 +1508,9 @@ Item {} is no symbol or text: decide for page {} as a whole	Kohde {} ei ole symb
 Items from standards further down the list	Kohteet listassa alempana olevista standardeista
 Items that no longer fit on their face: {}	Kohteet, jotka eivät enää mahdu pinnalleen: {}
 Items without a counterpart in {}: {}	Kohteet ilman vastinetta kotelossa {}: {}
+Its material	Niiden materiaali
+Its part and its material	Niiden osa ja materiaali
+Its part, without one its material	Niiden osa, ilman osaa niiden materiaali
 JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japani)
 JPG picture (one page)	JPG-kuva (yksi sivu)
@@ -4122,6 +4126,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Johtoväri GNYE on v
 Wire colours and cross-sections	Johtovärit ja poikkipinta-alat
 Wire crossings and connections	Johdinten risteykset ja liitokset
 Wire defaults	Johtojen oletukset
+Wire end terminal	Johdon pääteliitin
 Wire ends open at {}	Johdin jää avoimeksi kohdassa {}
 Wire jumper	Johdinsilta
 Wire list (panel routing)	Johtoluettelo (kaapin reititys)

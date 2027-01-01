@@ -559,8 +559,9 @@
 559	project.path_text_plugs
 560	project.path_text_plc
 561	function.star_source
-562	project.tag_identifier_characters
-563	project.tag_letter_characters
-564	project.tag_counter_characters
-565	project.tag_prefix_digits
-566	project.tag_special_characters
+562	project.harness_material
+563	project.tag_identifier_characters
+564	project.tag_letter_characters
+565	project.tag_counter_characters
+566	project.tag_prefix_digits
+567	project.tag_special_characters

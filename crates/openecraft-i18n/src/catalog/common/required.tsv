@@ -115,6 +115,7 @@ Catalog	Katalog	Catalogue	Catálogo
 Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" trennt ihre Ebenen, z. B. Motoren / Stern-Dreieck	Catégorie ; \" / \" sépare ses niveaux, p. ex. Moteurs / Étoile-triangle	Categoría; \" / \" separa sus niveles, p. ej. Motores / Estrella-triángulo
+Cavity plug	Blindstopfen	Bouchon d'alvéole	Tapón de cavidad
 Centimetre	Zentimeter	Centimètre	Centímetro
 Centre point	Zentrum	Centre	Centro
 Centred	Zentriert	Centré	Centrado
@@ -337,6 +338,7 @@ Fit	Einpassen	Ajuster	Ajustar
 Fits	Passt zu	Compatible avec	Compatible con
 Fitting at the end	Verschraubung am Ende	Raccord à la fin	Racor al final
 Fitting at the start	Verschraubung am Anfang	Raccord au début	Racor al inicio
+Fixing	Befestigung	Fixation	Fijación
 Floor plan	Grundriss	Plan	Plano
 Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
@@ -382,6 +384,7 @@ Harness tag, e.g. -WH1	Kennzeichen des Kabelbaums, z. B. -WH1	Repère du faiscea
 Harness tag, e.g. -WH1 (default: all harnesses)	Kabelbaum-BMK, z. B. -WH1 (Vorgabe: alle Kabelbäume)	Repère du faisceau, p. ex. -WH1 (par défaut : tous les faisceaux)	Identificador del mazo, p. ej. -WH1 (por defecto: todos los mazos)
 Harness {} has no wires	Kabelbaum {} hat keine Leitungen	Le faisceau {} n'a aucun fil	El mazo {} no tiene hilos
 Harnesses	Kabelbäume	Faisceaux	Mazos
+Harnesses in the bill of materials	Kabelbäume in der Stückliste	Faisceaux dans la nomenclature	Mazos en la lista de materiales
 Heat pump	Wärmepumpe	Pompe à chaleur	Bomba de calor
 Heating	Heizung	Chauffage	Calefacción
 Height	Höhe	Hauteur	Altura
@@ -968,6 +971,7 @@ Scenarios	Szenarien	Scénarios	Escenarios
 Schematic	Schaltplan	Schéma	Esquema
 Schemes	Schemata	Schémas	Esquemas
 Screw	Schraube	Vis	Tornillo
+Seal	Einzeladerabdichtung	Joint	Junta
 Search	Suchen	Rechercher	Buscar
 Search parts	Artikel suchen	Rechercher des articles	Buscar artículos
 Searching…	Suche läuft…	Recherche…	Buscando…

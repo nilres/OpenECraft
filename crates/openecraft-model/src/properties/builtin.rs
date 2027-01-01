@@ -675,6 +675,8 @@ pub(super) const ROWS: &[Row] = &[
     r("project.path_text_plc", tr_const!("Path function text of PLC connection points"), Project, General, Choice, "").of(&crate::text::PathSearch::KEYS).setting(),
     // An interruption point all others of its name refer to (F07.3).
     r("function.star_source", tr_const!("Star source"), Function, General, Bool, ""),
+    // What the bill of materials has of a harness (2.42).
+    r("project.harness_material", tr_const!("Harnesses in the bill of materials"), Project, General, Choice, "").of(&crate::settings::HarnessMaterial::KEYS).setting(),
     // The syntax rules of device tags (F04.6, `tag_syntax`).
     r("project.tag_identifier_characters", tr_const!("Identifier characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
     r("project.tag_letter_characters", tr_const!("Letter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),

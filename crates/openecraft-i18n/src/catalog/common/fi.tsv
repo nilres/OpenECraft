@@ -115,6 +115,7 @@ Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Luokka; \" / \" erottaa sen tasot, esim. Moottorit / Tähti-kolmio
+Cavity plug	Sokeatulppa
 Centimetre	Senttimetri
 Centre point	Keskipiste
 Centred	Keskitetty
@@ -335,6 +336,7 @@ Fit	Sovita
 Fits	Sopii
 Fitting at the end	Putkiliitin lopussa
 Fitting at the start	Putkiliitin alussa
+Fixing	Kiinnitys
 Floor plan	Pohjapiirros
 Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
@@ -380,6 +382,7 @@ Harness tag, e.g. -WH1	Johtosarjan tunnus, esim. -WH1
 Harness tag, e.g. -WH1 (default: all harnesses)	Johtosarjan tunnus, esim. -WH1 (oletus: kaikki johtosarjat)
 Harness {} has no wires	Johtosarjassa {} ei ole johtoja
 Harnesses	Johtosarjat
+Harnesses in the bill of materials	Johtosarjat osaluettelossa
 Heat pump	Lämpöpumppu
 Heating	Lämmitys
 Height	Korkeus
@@ -965,6 +968,7 @@ Scale of the drawing: 20 for one at 1:20, whose title block is drawn 20 times it
 Scenarios	Skenaariot
 Schematic	Piirikaavio
 Screw	Ruuvi
+Seal	Johdintiiviste
 Search	Hae
 Search parts	Hae osia
 Searching…	Haetaan…
