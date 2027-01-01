@@ -1551,7 +1551,6 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutOpenDucts
             | C::LayoutCoversOff
             | C::LayoutFit
-            | C::LayoutViews
             | C::LayoutSection
     )
 }
