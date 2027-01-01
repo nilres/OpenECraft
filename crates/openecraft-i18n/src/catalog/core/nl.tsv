@@ -133,6 +133,7 @@ An escape route has at least two points	Een vluchtroute heeft minstens twee punt
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Een vluchtroute is {} tot {} mm breed; een bredere is een open ruimte of meerdere routes
 An observer has to stand in the floor plan of {}	Een waarnemer moet in de plattegrond van {} staan
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
+An outline has 3 to {} corners, not {}	Een contour heeft 3 tot {} hoeken, niet {}
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
 Analysis	Analyse
@@ -789,6 +790,7 @@ Foundation earth electrode	Funderingsaarde
 Frame size	Bouwgrootte
 Free	Vrij
 Free air (mm)	Vrij in de lucht (mm)
+Free outline	Vrije contour
 Free run	Vrije installatie
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-kastlay-out (macro, .FCStd)
 Freestanding on posts	Vrijstaand op palen
@@ -2340,11 +2342,13 @@ The drawing has more than one symbol (block OEC_SYMBOL)	De tekening heeft meer d
 The drawing has more than {} MB	De tekening is groter dan {} MB
 The drawing has more than {} objects	De tekening heeft meer dan {} objecten
 The drawing has more than {} points	De tekening heeft meer dan {} punten
+The drawing has no closed outline	De tekening heeft geen gesloten contour
 The drawing of page {} cannot be read: {}	De tekening van pagina {} kan niet worden gelezen: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	De tekening van {} bladen is groter dan het tekengebied van de pagina: de optie om in te passen verkleint ze
 The drawing refers to the block {}, which it does not define	De tekening verwijst naar het blok {}, dat zij niet definieert
 The embedded copy of the reference drawing is damaged	De ingesloten kopie van de referentietekening is beschadigd
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	De uitzondering voor Ø{} heeft een boor nodig, op een ponsmachine een ronde stempel: T{} is dat niet
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het exportprofiel {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	De ogen van een waarnemer zijn minstens 300 mm boven de vloer en onder het plafond op {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Het bestand bevat geen symbolen: exporteer in EPLAN de symboolbibliotheek zelf
@@ -2413,6 +2417,7 @@ The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
 The outer walls of a room are 0 to 2000 mm thick	De buitenwanden van een ruimte zijn 0 tot 2000 mm dik
+The outline encloses no area	De contour omsluit geen oppervlak
 The outline of region {} on page {} crosses itself	De omtrek van gebied {} op pagina {} kruist zichzelf
 The outline of the region crosses itself	De omtrek van het gebied kruist zichzelf
 The outline of the region encloses no area	De omtrek van het gebied omsluit geen oppervlak
@@ -2470,6 +2475,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	De ruimte van de koppeling met de pompen: pompmotoren gevoed via kabelwartels in de daken van de kasten, een pomp en een tank op de vloer, kogelkranen en een manometer aan de wand, en de DN25-leidingen van het watercircuit in 3D gelegd langs een leidingtracé aan de wand.
 The scale must be greater than 0	De schaal moet groter zijn dan 0
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
+The sides of the outline cross or touch each other	De zijden van de contour kruisen of raken elkaar
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen
 The subproject needs a name	Het deelproject heeft een naam nodig
@@ -2740,6 +2746,7 @@ Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar
 Zener diode	Zenerdiode
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" is geen uitzondering: een diameter en een gereedschap, bijv. 4.1 T4
 \"{}\" is not a file name	\"{}\" is geen bestandsnaam
 above	boven
 accepted	geaccepteerd
@@ -3083,6 +3090,7 @@ yellow	geel
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: foutstroom {} A bij {} schakelt niet binnen {} s uit (vereist {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: functiedefinitie {} geeft geen paren op die bij de aansluitpunten passen, het potentiaal stopt daar
 {}: function texts differ in the single-line diagram and the schematic	{}: functieteksten verschillen in het eenlijnschema en het schema
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: bevestigingsbruggen van {} mm kunnen het stuk van deze uitsparing niet vasthouden, het komt los
 {}: hole of {} is too close to the cutout of {} on the {}	{}: boring van {} ligt te dicht bij de uitsparing van {} op {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: gat van {} op {} ligt in een verboden zone voor uitsparingen
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: boring Ø{} van {} op {} ligt {} mm van de rand, minimaal {} mm vereist
@@ -3239,6 +3247,7 @@ yellow	geel
 {}: {} is too large (at most {})	{}: {} is te groot (hoogstens {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligt {} … {} mm boven de vloer, toegestaan {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg op {} overschrijdt de draagkracht van {} kg
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} laat tot {} mm van de contour staan in een hoek of een smalle plaats, met de hand af te werken
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} laat {} A²s door bij {} kA, het railsysteem {} verdraagt {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} ligt in een verboden plaatsingszone op {}
 {}: {} lx, {}	{}: {} lx, {}
@@ -3265,6 +3274,8 @@ yellow	geel
 {}: {} values of undefined properties	{}: {} waarden van niet-gedefinieerde eigenschappen
 {}: {} wires end there, the connection point takes {}	{}: daar eindigen {} draden, het aansluitpunt neemt er {} op
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} geplaatst, toegewezen artikelen bieden {}
+{}: Ø{} with {}	{}: Ø{} met {}
 {}{} has to be reworked: {}	{}{} moet worden nabewerkt: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
+Ø{} has two exceptions	Ø{} heeft twee uitzonderingen

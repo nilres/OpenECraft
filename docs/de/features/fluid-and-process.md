@@ -56,7 +56,10 @@ jede Stelle geplant, in Bearbeitung oder im Schaltplan projektiert ist.
 **Vorplanung** (*Betriebsmittel › Vorplanung…*): die Anlage als Baum von Segmenten
 (Anlage, Bereich, Einheit, …) mit Funktion und Ort, die im Baum nach unten vererbt
 werden, und den darin geplanten Geräten (Kennzeichen, Art, Beschreibung, Leistung,
-Spannung, Artikel, Makro); die geplante Leistung je Segment, Segmentvorlagen, der
+Spannung, Artikel, Makro); die geplante Leistung je Segment, Segmentvorlagen (die Geräte
+eines Segments und Beschreibung, Funktion, Ort und Detaillierungsgrad, mit denen ein neues Segment
+aus der Vorlage beginnt: *Neues Untersegment aus Vorlage*, `add_segment` mit `template`,
+`set_segment_template`), der
 Zustand jedes geplanten Geräts gegenüber dem Schaltplan (geplant, projektiert, Artikel
 abweichend; auch eine Prüfung und die Auswertung *Vorplanung*), Schaltplanseiten, die
 aus den Makros der noch nicht projektierten Geräte erzeugt werden, und der

@@ -133,6 +133,7 @@ An escape route has at least two points	O cale de evacuare are cel puțin două 
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	O cale de evacuare are între {} și {} mm lățime; una mai lată este o zonă anti-panică sau mai multe căi
 An observer has to stand in the floor plan of {}	Un observator trebuie să se afle în planul lui {}
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
+An outline has 3 to {} corners, not {}	Un contur are între 3 și {} colțuri, nu {}
 Analog input module	Modul de intrări analogice
 Analog output module	Modul de ieșiri analogice
 Analysis	Analiză
@@ -788,6 +789,7 @@ Foundation earth electrode	Priză de pământ de fundație
 Frame size	Mărime constructivă
 Free	Liber
 Free air (mm)	Pozare liberă (mm)
+Free outline	Contur liber
 Free run	Pozare liberă
 FreeCAD panel layout (macro, .FCStd)	Amplasare în tablou pentru FreeCAD (macro, .FCStd)
 Freestanding on posts	La sol pe stâlpi
@@ -2333,11 +2335,13 @@ The drawing has more than one symbol (block OEC_SYMBOL)	Desenul are mai mult de 
 The drawing has more than {} MB	Desenul are mai mult de {} MB
 The drawing has more than {} objects	Desenul are mai mult de {} obiecte
 The drawing has more than {} points	Desenul are mai mult de {} puncte
+The drawing has no closed outline	Desenul nu are niciun contur închis
 The drawing of page {} cannot be read: {}	Desenul paginii {} nu poate fi citit: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Desenul a {} foi este mai mare decât zona de desen a paginii: opțiunea de potrivire îl micșorează
 The drawing refers to the block {}, which it does not define	Desenul face referire la blocul {}, pe care nu îl definește
 The embedded copy of the reference drawing is damaged	Copia încorporată a desenului de referință este deteriorată
 The embedded document {} is damaged	Documentul încorporat {} este deteriorat
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Excepția pentru Ø{} are nevoie de un burghiu, pe o mașină de poansonat de un poanson rotund: T{} nu este
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profilul de export {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Ochii unui observator se află la cel puțin 300 mm deasupra podelei și sub tavan, la {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Fișierul nu conține simboluri: exportați în EPLAN chiar biblioteca de simboluri
@@ -2406,6 +2410,7 @@ The operation journal cannot be written ({}): {}	Jurnalul operațiilor nu poate 
 The operation journal stopped: its lines are not written	Jurnalul operațiilor s-a oprit: liniile sale nu sunt scrise
 The option needs a name	Opțiunea necesită un nume
 The outer walls of a room are 0 to 2000 mm thick	Pereții exteriori ai unei încăperi au grosimea de la 0 la 2000 mm
+The outline encloses no area	Conturul nu cuprinde nicio suprafață
 The outline of region {} on page {} crosses itself	Conturul regiunii {} de pe pagina {} se intersectează cu el însuși
 The outline of the region crosses itself	Conturul regiunii se intersectează cu el însuși
 The outline of the region encloses no area	Conturul regiunii nu închide nicio suprafață
@@ -2463,6 +2468,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Încăperea rândului de carcase cu pompele sale: motoare de pompă alimentate prin presetupe în acoperișurile dulapurilor, o pompă și un rezervor pe pardoseală, robinete cu bilă și un manometru pe perete și conductele DN25 ale circuitului de apă pozate 3D de-a lungul unui traseu de conducte pe perete.
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
+The sides of the outline cross or touch each other	Laturile conturului se intersectează sau se ating
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simularea s-a oprit la {} s în pasul {}: circuitul și programul PLC au prea mult de calculat. Așteptați mai puțin sau dați PLC-ului un ciclu mai lung
 The slanted walls of {} rooms: they got corners at right angles	Pereții oblici ai {} încăperi: au primit colțuri în unghi drept
 The subproject needs a name	Subproiectul necesită un nume
@@ -2733,6 +2739,7 @@ Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație
 Zener diode	Diodă Zener
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nu este o excepție: un diametru și o sculă, de ex. 4.1 T4
 \"{}\" is not a file name	„{}” nu este un nume de fișier
 above	sus
 accepted	acceptat
@@ -3073,6 +3080,7 @@ yellow	galben
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: curentul de defect {} A la {} nu deconectează în {} s (necesită {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: definiția de funcție {} nu declară perechi care se potrivesc cu punctele de conexiune, potențialul se oprește acolo
 {}: function texts differ in the single-line diagram and the schematic	{}: textele de funcție diferă între schema monofilară și schemă
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: punțile de fixare de {} mm nu pot ține piesa acestui decupaj, ea se desprinde
 {}: hole of {} is too close to the cutout of {} on the {}	{}: gaura {} este prea aproape de decupajul {} pe {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: gaura {} pe {} se află într-o zonă interzisă decupajelor
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: gaura Ø{} a {} pe {} este la {} mm de margine, sunt necesari cel puțin {} mm
@@ -3229,6 +3237,7 @@ yellow	galben
 {}: {} is too large (at most {})	{}: {} este prea mare (cel mult {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} este la {} … {} mm deasupra podelei, permis {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg pe {} depășesc sarcina sa de {} kg
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}: {} lasă până la {} mm din contur într-un colț sau într-un loc îngust, de terminat manual
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lasă să treacă {} A²s la {} kA, sistemul de bare {} suportă {} A²s
 {}: {} lies in a restricted placing area of the {}	{}: {} se află într-o zonă interzisă amplasării pe {}
 {}: {} lx, {}	{}: {} lx, {}
@@ -3255,6 +3264,8 @@ yellow	galben
 {}: {} values of undefined properties	{}: {} valori ale unor proprietăți nedefinite
 {}: {} wires end there, the connection point takes {}	{}: acolo se termină {} conductoare, punctul de conexiune primește {}
 {}: {}× {} placed, assigned parts provide {}	{}: {}× {} plasate, articolele atribuite oferă {}
+{}: Ø{} with {}	{}: Ø{} cu {}
 {}{} has to be reworked: {}	{}{} trebuie remaniat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
+Ø{} has two exceptions	Ø{} are două excepții

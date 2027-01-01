@@ -121,6 +121,7 @@ An escape route has at least two points	疏散路线至少有两个点
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	疏散路线宽 {} 至 {} mm；更宽的是开放区域或多条路线
 An observer has to stand in the floor plan of {}	观察者必须位于 {} 的平面图内
 An option cannot hide all pages	选项不能隐藏所有页
+An outline has 3 to {} corners, not {}	轮廓有 3 到 {} 个角，而不是 {} 个
 Analog input module	模拟量输入模块
 Analog output module	模拟量输出模块
 Analysis	分析
@@ -749,6 +750,7 @@ Foundation earth electrode	基础接地极
 Frame size	机座号
 Free	自由
 Free air (mm)	自由布线 (mm)
+Free outline	自由轮廓
 Free run	自由敷设
 Freestanding on posts	立柱上的地面安装
 Frequency meter	频率表
@@ -2219,9 +2221,11 @@ The corners of the plot boundary must be numbers	场地边界的角点必须是�
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
 The drawing has more than {} points	图纸超过 {} 个点
+The drawing has no closed outline	图纸中没有封闭的轮廓
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 页的图大于页的绘图区域：适合选项可将其缩小
 The embedded copy of the reference drawing is damaged	参考图纸的嵌入副本已损坏
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
+The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} 的例外需要钻头（冲床上为圆形冲头）：T{} 不是
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
 The file holds no symbols: export the symbol library itself in EPLAN	文件中没有符号：请在 EPLAN 中导出符号库本身
@@ -2283,6 +2287,7 @@ The operation journal cannot be written ({}): {}	无法写入操作日志（{}�
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
 The outer walls of a room are 0 to 2000 mm thick	房间的外墙厚 0 到 2000 mm
+The outline encloses no area	轮廓没有围成面积
 The outline of region {} on page {} crosses itself	区域 {}（页 {}）的轮廓自相交
 The outline of the region crosses itself	区域的轮廓自相交
 The outline of the region encloses no area	区域的轮廓没有围成面积
@@ -2336,6 +2341,7 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
+The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
 The subproject needs a name	子项目需要名称
@@ -2597,6 +2603,7 @@ Wrong number of values for {}	{} 的值数量错误
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份
 Zener diode	齐纳二极管
+\"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	“{}”不是例外：需要直径和刀具，例如 4.1 T4
 \"{}\" is not a file name	\"{}\" 不是文件名
 above	上方
 accepted	已接受
@@ -2924,6 +2931,7 @@ yellow	黄色
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}：{2} 处的故障电流 {1} A 无法在 {3} s 内切断（需要 {4} A）
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 功能定义 {} 没有声明与连接点相符的连接点对，电位在此停止
 {}: function texts differ in the single-line diagram and the schematic	{}：单线图和原理图中的功能文本不同
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}：{} mm 的连接点无法固定此开孔的工件，工件会脱落
 {}: hole of {} is too close to the cutout of {} on the {}	{0}：{1} 的孔距离 {3} 上 {2} 的开孔太近
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}：{2} 上 {1} 的孔位于禁止开孔区域内
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{0}：{3} 上 {2} 的孔 Ø{1} 距边缘 {4} mm，至少需要 {5} mm
@@ -3073,6 +3081,7 @@ yellow	黄色
 {}: {} is too large (at most {})	{}：{} 过大（最大 {}）
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}：{} 离地 {} … {} mm，允许 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}：{2} 上的 {1} kg 超过其承载能力 {3} kg
+{}: {} leaves up to {} mm of the outline in a corner or a narrow place, to be finished by hand	{}：{} 在角或间距小的地方最多留下 {} mm 的轮廓，需手动完成
 {}: {} lies in a restricted placing area of the {}	{0}：{1} 位于 {2} 上的禁止放置区域内
 {}: {} lx, {}	{}：{} lx，{}
 {}: {} modules of PV array {} are not connected to a string	{0}：光伏阵列 {2} 中有 {1} 块组件未接入组串
@@ -3097,6 +3106,8 @@ yellow	黄色
 {}: {} values of undefined properties	{}：{} 个未定义属性的值
 {}: {} wires end there, the connection point takes {}	{}：有 {} 根导线接在此处，连接点可接 {} 根
 {}: {}× {} placed, assigned parts provide {}	{}：已放置 {}× {}，分配的部件提供 {}
+{}: Ø{} with {}	{}：Ø{} 使用 {}
 {}{} has to be reworked: {}	{}{} 需要返工：{}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
+Ø{} has two exceptions	Ø{} 有两个例外
