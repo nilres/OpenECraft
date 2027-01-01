@@ -781,7 +781,6 @@ Flow switch NO (NFPA)	Akış şalteri NA (NFPA)
 Fluid	Akışkan
 Fluid component	Akışkan bileşeni
 Fluid port connected to an electrical connection point: {}	Elektrik bağlantı noktasına bağlı akışkan portu: {}
-Fluid power	Akışkan gücü
 Fluid power (ISO 1219)	Akışkan gücü (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Akışkan gücü ve elektrik tek projede: şartlandırıcı, valf adası, 5/2 valfler, akış kontrol valfleri ve silindirlerle pnömatik devre; bobinler ve konum şalterleri valflere ve silindirlere bağlıdır.
 Fluid power and process	Akışkan gücü ve proses
@@ -1170,6 +1169,8 @@ Machine frame	Makine şasisi
 Machine number	Makine numarası
 Macro {} comes from standard {}, further down the list than {}	Makro {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Macro {} has no variant {}	{0} makrosunun {1} varyantı yok
+Macro {} has version {} and version {} (page {})	{} makrosunun {} sürümü ve {} sürümü var (sayfa {})
+Macro {}: the macro changed since this box was placed. Update the box first	{} makrosu: bu kutu yerleştirildikten sonra makro değişti. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
 Macros {} and {} have the same item number {}	{} ve {} makroları aynı {} öğe numarasına sahip
@@ -1368,6 +1369,7 @@ No enclosure in the panel layout yet.	Pano yerleşiminde henüz pano yok.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kablonun çıkabileceği yüzeylerde rakor için boş yer yok: yer açın veya bir kablo giriş flanşı ekleyin
 No furniture and no task area {}	Mobilya ve görev alanı {} yok
 No identifying letter for the device tag.	Cihaz etiketi için tanıtıcı harf yok.
+No item with id {} on page {}	{1} sayfasında {0} kimlikli öğe yok
 No known column in the header row	Başlık satırında bilinen sütun yok
 No level {}	Seviye {} yok
 No light	Işık yok
@@ -1439,6 +1441,7 @@ Nothing required	Gerekli bir şey yok
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Hiçbir şey gönderilmedi: bu sırada başka bir program ana kütüphanede şunu değiştirdi: {}. Yeniden deneyin
 Nothing was sent: {} cannot be written ({})	Hiçbir şey gönderilmedi: {} yazılamıyor ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Hiçbir şey gönderilmedi: {} şu anda bu ana kütüphaneye kütüphane öğeleri gönderiyor ({}). Birazdan yeniden deneyin
+Nothing would be left in the macro box of {}: remove the box instead	{} makro kutusunda hiçbir şey kalmazdı: bunun yerine kutuyu kaldırın
 Number of NC contacts	NK kontak sayısı
 Number of NO contacts	NA kontak sayısı
 Number of auxiliary functions	Yardımcı işlev sayısı
@@ -2459,6 +2462,7 @@ The program name is longer than {} characters	Program adı {} karakterden uzun
 The program name {} is taken, reserved or too long: the program is called {}	{} program adı kullanılıyor, ayrılmış veya çok uzun: programın adı {}
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
 The project cannot send its library items to its own folder	Proje, kütüphane öğelerini kendi klasörüne gönderemez
+The project does not have the macro {}: its macro library is needed to change the values	Projede {} makrosu yok: değerleri değiştirmek için makro kitaplığı gerekli
 The project does not open: {}	Proje açılmıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}

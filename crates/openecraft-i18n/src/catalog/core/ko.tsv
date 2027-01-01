@@ -742,7 +742,6 @@ Flow switch NO (NFPA)	유량 스위치 a접점(NFPA)
 Fluid	유체
 Fluid component	유체 구성 요소
 Fluid port connected to an electrical connection point: {}	유체 포트가 전기 연결 지점에 연결됨: {}
-Fluid power	유체 동력
 Fluid power (ISO 1219)	유체 동력(ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	유체 동력과 전기를 하나의 프로젝트에서: 서비스 유닛, 밸브 터미널, 5/2 밸브, 유량 제어 밸브 및 실린더가 있는 공압 회로; 솔레노이드 코일과 위치 스위치는 밸브 및 실린더와 연결됩니다.
 Fluid power and process	유체 동력 및 프로세스
@@ -1100,6 +1099,8 @@ Machine frame	기계 프레임
 Machine number	기계 번호
 Macro {} comes from standard {}, further down the list than {}	매크로 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Macro {} has no variant {}	매크로 {}에 변형 {}이(가) 없습니다
+Macro {} has version {} and version {} (page {})	매크로 {}에 버전 {}와(과) 버전 {}이(가) 있습니다(페이지 {})
+Macro {}: the macro changed since this box was placed. Update the box first	매크로 {}: 이 박스를 배치한 후 매크로가 변경되었습니다. 먼저 박스를 업데이트하세요
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	매크로 {}: 이 상자를 배치한 매크로가 프로젝트에 더 이상 없습니다. 먼저 상자를 업데이트하세요
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	매크로 {}: 이 상자를 배치한 매크로가 프로젝트에 더 이상 없습니다. 상자를 업데이트하면 대신 표준 {}의 매크로가 그려집니다
 Macros {} and {} have the same item number {}	매크로 {} 및 {}의 항목 번호가 같습니다: {}
@@ -1293,6 +1294,7 @@ No enclosure in the panel layout yet.	패널 레이아웃에 아직 외함이 �
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	케이블이 나갈 수 있는 면에 케이블 글랜드를 놓을 빈 자리가 없습니다: 자리를 만들거나 케이블 인입 플랜지를 추가하십시오
 No furniture and no task area {}	가구와 작업 영역 {} 없음
 No identifying letter for the device tag.	장치 태그의 식별 문자가 없습니다.
+No item with id {} on page {}	페이지 {1}에 id {0} 항목이 없습니다
 No known column in the header row	머리글 행에 알려진 열이 없습니다
 No level {}	레벨 {} 없음
 No light	빛 없음
@@ -1357,6 +1359,7 @@ Nothing required	요구 없음
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	아무것도 보내지 않았습니다: 그동안 다른 프로그램이 마스터 라이브러리의 {}을(를) 변경했습니다. 다시 시도하세요
 Nothing was sent: {} cannot be written ({})	아무것도 보내지 않았습니다: {0}을(를) 쓸 수 없음 ({1})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	아무것도 보내지 않았습니다: {}이(가) 지금 이 마스터 라이브러리에 라이브러리 항목을 보내고 있습니다 ({}). 잠시 후 다시 시도하세요
+Nothing would be left in the macro box of {}: remove the box instead	{}의 매크로 박스에 남는 항목이 없습니다: 대신 박스를 제거하세요
 Number of NC contacts	b접점 수
 Number of NO contacts	a접점 수
 Number of auxiliary functions	보조 기능 수
@@ -2333,6 +2336,7 @@ The plot style table comes from the standard {}: to change the project's own, re
 The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
 The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
 The project cannot send its library items to its own folder	프로젝트는 자신의 폴더로 라이브러리 항목을 보낼 수 없습니다
+The project does not have the macro {}: its macro library is needed to change the values	프로젝트에 매크로 {}이(가) 없습니다: 값을 변경하려면 해당 매크로 라이브러리가 필요합니다
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)

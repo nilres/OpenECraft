@@ -168,6 +168,7 @@ Add point	Pont hozzáadása
 Add profile for this connector	Profil hozzáadása ehhez az összekötőhöz
 Add property	Tulajdonság hozzáadása
 Add rule	Szabály hozzáadása
+Add selection	Kijelölés hozzáadása
 Add sort key	Rendezési kulcs hozzáadása
 Add task area	Látási feladat területének hozzáadása
 Add the facing cutout in {}	A szemközti kivágás hozzáadása ehhez: {}
@@ -231,6 +232,7 @@ All own title blocks as library file	Az összes saját szövegmező könyvtárf�
 All pages	Összes oldal
 All pages in the simulated state (PDF)	Összes oldal szimulált állapotban (PDF)
 All report pages	Összes kimutatásoldal
+All states	Minden állapot
 All the way down	Teljesen lent
 All user symbols as library file	Az összes felhasználói szimbólum könyvtárfájlként
 All wires of this potential are highlighted.	A potenciál összes vezetéke ki van emelve.
@@ -399,6 +401,8 @@ Bus system	Buszrendszer
 Bus systems	Buszrendszerek
 Bus topology	Busztopológia
 Busbar systems in the duct and rail totals	Gyűjtősínrendszerek a csatornák és sínek összesítőjében
+By macro	Makró szerint
+By page	Oldal szerint
 By placement: the end placed first	Elhelyezés szerint: az elsőként elhelyezett vég
 By tag order: the end whose device tag comes first	Jelölési sorrend szerint: az a vég, amelynek eszközjelölése előbb következik
 Byte order mark	Bájtsorrendjel (BOM)
@@ -762,6 +766,7 @@ Dark grey	Sötétszürke
 Dark grid	Sötét rács
 Dash-dot	Pontvonalas
 Dashed	Szaggatott
+Data entered by hand was replaced in {} macro boxes	Kézzel megadott adatok lecserélve {} makródobozban
 Data of the project: {}	A projekt adatai: {}
 Day	Nap
 Daylight	Nappali fény
@@ -1077,6 +1082,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Everything	Minden
+Everything solid	Minden átlátszatlan
 Example projects	Mintaprojektek
 Example: {}	Példa: {}
 Exchange log	Csereprotokoll
@@ -1330,6 +1336,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
 Highlight device	Készülék kiemelése
 Hinge	Zsanér
+Hold the view	Nézet megtartása
 Holder distance	Tartótávolság
 Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
@@ -1653,6 +1660,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makró mentve a könyvtárba
 Macro {} inserted as page {}	A(z) {} makró beszúrva {}. oldalként
 Macro {} saved	A(z) {} makró mentve
+Macro, page or state	Makró, oldal vagy állapot
 Macros ({})	Makrók ({})
 Macros inserted from now on are recorded as macro boxes.	A mostantól beszúrt makrók makródobozként kerülnek rögzítésre.
 Macros not read ({})	Be nem olvasott makrók ({})
@@ -1916,6 +1924,7 @@ No jump: plain crossing, connections have dots	Nincs átugrás: egyszerű keresz
 No local recovery copy of these changes has been written yet	Ezekről a módosításokról még nem készült helyi helyreállítási másolat
 No longer reported	Már nem jelentett
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nem ismert mennyezeti lámpatest fényeloszlással vagy fényárammal
+No macro box fits the filter.	Egyetlen makródoboz sem felel meg a szűrőnek.
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
 No modules: plug in PLC cards of the schematic.	Nincsenek modulok: helyezze be a kapcsolási rajz PLC-kártyáit.
 No numbers for	Nincs szám ezekhez:
@@ -2976,6 +2985,7 @@ Source and target	Forrás és cél
 Source and target of connections	Kapcsolatok forrása és célja
 Source language	Forrásnyelv
 Source or target	Forrás vagy cél
+Source project	Forrásprojekt
 Space	Szóköz
 Space behind the door that devices must keep free (door-mounted devices, handles)	Az ajtó mögötti tér, amelyet a készülékeknek szabadon kell hagyniuk (ajtóba szerelt készülékek, fogantyúk)
 Space kept free of routes, or for one class only: click two corners	Nyomvonalaktól mentesen tartott vagy egyetlen osztály számára fenntartott tér: kattintson két sarokra
@@ -3103,11 +3113,14 @@ Take over selected ({})	Kijelöltek átvétele ({})
 Take over {} changes	{} változás átvétele
 Take page out of its option	Oldal kivétele az opciójából
 Take pre-planning from the selected segment	Előtervezés átvétele a kijelölt szegmensből
+Take selection out	Kijelölés kivétele
 Take selection out of its option	Kijelölés kivétele az opciójából
 Take single-line from the open page	Egyvonalas átvétele a megnyitott oldalról
 Take the acceptance back	Az elfogadás visszavonása
 Take the panel layout from the open mounting layout	Szekrényelrendezés átvétele a megnyitott szerelési rajzról
 Take the room out of the building; it stays where it stands	A helyiség kivétele az épületből; ott marad, ahol áll
+Take the selection into the macro box; an update of the box replaces it	A kijelölés felvétele a makródobozba; a doboz frissítése lecseréli
+Take the selection out of the macro box; its items stay on the page	A kijelölés kivétele a makródobozból; elemei az oldalon maradnak
 Taken into the drawing: drawn faded	Átvéve a rajzba: halványan megjelenítve
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)
@@ -3366,6 +3379,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	A jegyzőkönyv táblázatként és kimutatásoldalakként
 The report block has changed	A kimutatásblokk megváltozott
 The report definition comes from the standard {}: give it another name to store it as the project's own	A kimutatásdefiníció a(z) {} szabványból származik: adjon neki másik nevet, hogy a projekt sajátjaként tárolja
+The rest hidden	A többi rejtve
+The rest see-through	A többi átlátszó
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A Fájl lappal rendelkező menüszalag felváltja a menüket; a Ctrl+Shift+P bármely parancsot megtalál.
 The room has no window to the sky	A helyiségnek nincs égre néző ablaka
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	A világítási nézetben kiválasztott helyiség vagy lámpatest: egy helyiség használata, előírt megvilágítása, munkasíkja és reflexiós tényezői; egy lámpatest helye, felfüggesztése, elforgatása és fénye
@@ -3422,6 +3437,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	A meg
 The update failed	A frissítés nem sikerült
 The values are texts in the source language: the dictionary translates them and the missing words list them	Az értékek forrásnyelvű szövegek: a szótár lefordítja őket, a hiányzó szavak listája megjeleníti őket
 The vertical wire	A függőleges vezeték
+The view keeps its angle, zoom and place while you go from one to the next	A nézet megtartja a szögét, a nagyítását és a helyét, miközben egyikről a következőre lép
 The web version is updated on its server.	A webes verzió a saját szerverén frissül.
 The wire tool routes around symbols and other wires	A vezetékeszköz kikerüli a szimbólumokat és más vezetékeket
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	A pólusai utáni vezetékek (1-ből 2, 3-ból 4, N-ből N') az előttük lévő potenciált kapják a színével és keresztmetszetével: a kismegszakító utáni vezeték továbbra is L1
@@ -3589,6 +3605,7 @@ Verify the project against it	A projekt ellenőrzése ez alapján
 Verify while reading	Ellenőrzés beolvasás közben
 Version history	Verziótörténet
 Version {}	Verzió {}
+Version, source and description of the macro	A makró verziója, forrása és leírása
 Vertical	Függőleges
 Vertical (mm, downwards)	Függőleges (mm, lefelé)
 Vertical centres	Függőleges középvonalak
@@ -3964,6 +3981,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} készülék elhelyezve, {} vezeték fektetve ({} m)
 {} devices renamed	{} készülék átnevezve
 {} differences to {}	{0} különbség ehhez képest: {1}
+{} do not fit	{} nem illik
 {} doors	{} ajtó
 {} down conductors with test joints, {} m of conductors	{} levezető mérési csatlakozókkal, {} m vezető
 {} entries in {}	{} bejegyzés itt: {}

@@ -776,7 +776,6 @@ Flow switch NO (NFPA)	Áramláskapcsoló, záróérintkező (NFPA)
 Fluid	Fluid
 Fluid component	Fluidkomponens
 Fluid port connected to an electrical connection point: {}	Fluidcsatlakozás elektromos csatlakozási ponttal összekötve: {}
-Fluid power	Fluidtechnika
 Fluid power (ISO 1219)	Fluidtechnika (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Folyadék- és gáztechnika és villamosság egy projektben: pneumatikus kapcsolás tápegységgel, szelepszigettel, 5/2-es szelepekkel, fojtó-visszacsapó szelepekkel és hengerekkel; a mágnestekercsek és a helyzetkapcsolók a szelepekhez és hengerekhez kapcsolódnak.
 Fluid power and process	Fluidtechnika és folyamattechnika
@@ -1165,6 +1164,8 @@ Machine frame	Gépváz
 Machine number	Gépszám
 Macro {} comes from standard {}, further down the list than {}	A(z) {} makró a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Macro {} has no variant {}	A(z) {} makrónak nincs {} változata
+Macro {} has version {} and version {} (page {})	A(z) {} makrónak {} és {} verziója is van ({}. oldal)
+Macro {}: the macro changed since this box was placed. Update the box first	{} makró: a makró megváltozott a doboz elhelyezése óta. Előbb frissítse a dobozt
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. Először frissítse a keretet
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
 Macros {} and {} have the same item number {}	A(z) {} és {} makrónak azonos a tételszáma: {}
@@ -1363,6 +1364,7 @@ No enclosure in the panel layout yet.	A szekrényelrendezésben még nincs szekr
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nincs szabad hely tömszelencének azokon az oldalakon, amelyeken a kábel kiléphet: csináljon helyet, vagy adjon hozzá kábelbevezető karimát
 No furniture and no task area {}	Nincs ilyen bútor és látási feladat területe: {}
 No identifying letter for the device tag.	Nincs kódbetű a készülékazonosítóhoz.
+No item with id {} on page {}	Nincs {} azonosítójú elem a(z) {} oldalon
 No known column in the header row	A fejlécsorban nincs ismert oszlop
 No level {}	Nincs ilyen szint: {}
 No light	Nincs fény
@@ -1434,6 +1436,7 @@ Nothing required	Semmi sincs előírva
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Semmi sem lett elküldve: egy másik program közben módosította a törzskönyvtárban: {}. Próbálja újra
 Nothing was sent: {} cannot be written ({})	Semmi sem lett elküldve: {} nem írható ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Semmi sem lett elküldve: {} éppen könyvtárelemeket küld ebbe a törzskönyvtárba ({}). Próbálja újra egy pillanat múlva
+Nothing would be left in the macro box of {}: remove the box instead	A(z) {} makródobozában semmi sem maradna: inkább távolítsa el a dobozt
 Number of NC contacts	Nyitóérintkezők száma
 Number of NO contacts	Záróérintkezők száma
 Number of auxiliary functions	Segédfunkciók száma
@@ -2448,6 +2451,7 @@ The program name is longer than {} characters	A programnév hosszabb {} karakter
 The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
+The project does not have the macro {}: its macro library is needed to change the values	A projektben nincs meg a(z) {} makró: az értékek módosításához a makrókönyvtára kell
 The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}

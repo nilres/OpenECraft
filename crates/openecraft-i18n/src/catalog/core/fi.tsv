@@ -1132,7 +1132,6 @@ Flow switch NO (NFPA)	Virtauskytkin, sulkeutuva (NFPA)
 Fluid	Fluidi
 Fluid component	Fluidikomponentti
 Fluid port connected to an electrical connection point: {}	Fluidiportti yhdistetty sähköiseen liitäntäpisteeseen: {}
-Fluid power	Fluiditekniikka
 Fluid power (ISO 1219)	Fluidivoimatekniikka (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluiditekniikka ja sähkö samassa projektissa: pneumatiikkakaavio huoltoyksikköineen, venttiiliterminaaleineen, 5/2-venttiileineen, virtauksensäätöventtiileineen ja sylintereineen; magneettikelat ja rajakytkimet on linkitetty venttiileihin ja sylintereihin.
 Fluid power and process	Fluidi- ja prosessitekniikka
@@ -1650,11 +1649,13 @@ Machine number	Koneen numero
 Macro project	Makroprojekti
 Macro {} comes from standard {}, further down the list than {}	Makro {} tulee standardista {}, listassa alempana kuin {}
 Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
+Macro {} has version {} and version {} (page {})	Makrolla {} on versio {} ja versio {} (sivu {})
 Macro {} is defined as a page macro and as a window macro (page {})	Makro {} on määritetty sekä sivumakroksi että ikkunamakroksi (sivu {})
 Macro {} representation {} is defined twice (page {})	Makron {} esitystapa {} on määritetty kahdesti (sivu {})
 Macro {} variant {} is defined twice (page {})	Makron {} muunnelma {} on määritetty kahdesti (sivu {})
 Macro {}: an option switches some of its items off. Switch it on to change the macro	Makro {}: optio kytkee osan sen kohteista pois päältä. Kytke se päälle makron muuttamiseksi
 Macro {}: missing on the page: {}	Makro {}: puuttuu sivulta: {}
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro on muuttunut tämän laatikon sijoittamisen jälkeen. Päivitä ensin laatikko
 Macro {}: the project does not have it, so its values cannot be changed	Makro {}: projektissa ei ole sitä, joten sen arvoja ei voi muuttaa
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
@@ -1904,6 +1905,7 @@ No generated page, symbol or text with id {}	Ei luotua sivua, symbolia tai tekst
 No holes or cutouts in this enclosure	Tässä kotelossa ei ole reikiä tai aukkoja
 No identifying letter for the device tag.	Laitetunnukselle ei ole tunnuskirjainta.
 No internal separation	Ei sisäistä erottelua
+No item with id {} on page {}	Ei kohdetta tunnisteella {} sivulla {}
 No jumper {} on strip {}	Siltaa {} ei ole riviliitinrimalla {}
 No known column in the header row	Otsikkorivillä ei ole tunnettua saraketta
 No level {}	Ei kerrosta {}
@@ -2042,6 +2044,7 @@ Nothing was pulled, but not every file could be put back: {}	Mitään ei noudett
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Mitään ei lähetetty: toinen ohjelma muutti sillä välin tiedostoa {} pääkirjastossa. Yritä uudelleen
 Nothing was sent: {} cannot be written ({})	Mitään ei lähetetty: {} ei ole kirjoitettavissa ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Mitään ei lähetetty: {} lähettää juuri nyt kirjastokohteita tähän pääkirjastoon ({}). Yritä hetken kuluttua uudelleen
+Nothing would be left in the macro box of {}: remove the box instead	Makron {} laatikkoon ei jäisi mitään: poista sen sijaan laatikko
 Number of NC contacts	Avautuvien koskettimien määrä
 Number of NO contacts	Sulkeutuvien koskettimien määrä
 Number of auxiliary functions	Aputoimintojen määrä
@@ -3519,7 +3522,6 @@ The macro is empty	Makro on tyhjä
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The macro {} contains others, which the rule does not insert and a component would	Makro {} sisältää muita makroja, joita sääntö ei lisää mutta komponentti lisäisi
 The macro {} has more than {} components with these values	Makrolla {} on näillä arvoilla yli {} komponenttia
-The macro {} has no parameters	Makrolla {} ei ole parametreja
 The macro {} is a part of a page: components are macros of a whole page, or macros without a drawing that only contain others	Makro {} on osa sivua: komponentit ovat koko sivun makroja tai piirustuksettomia makroja, jotka sisältävät vain muita makroja
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Osan makrolla {} on sama nimi kuin toisella makrolla standardissa {}: makrokehysten päivitys korvaisi sen piirustuksen
 The macro {} reads a value named variant, which chooses the variant of a component	Makro {} lukee variant-nimisen arvon, joka valitsee komponentin variantin
@@ -3625,6 +3627,7 @@ The project cannot be written as files: {}	Projektia ei voi kirjoittaa tiedostoi
 The project cannot send its library items to its own folder	Projekti ei voi lähettää kirjastokohteitaan omaan kansioonsa
 The project data	Projektin tiedot
 The project defines its potentials, but this one is only drawn, so its wires take the colour and cross-section of the project. Fix: define it in the Potentials pane, or correct its name if it is misspelt.	Projekti määrittää potentiaalinsa, mutta tämä on vain piirretty, joten sen johdot ottavat projektin värin ja poikkipinta-alan. Korjaus: määritä se Potentiaalit-paneelissa tai korjaa sen nimi, jos se on kirjoitettu väärin.
+The project does not have the macro {}: its macro library is needed to change the values	Projektissa ei ole makroa {}: arvojen muuttamiseen tarvitaan sen makrokirjasto
 The project does not keep a rule of the rule sets it is verified against; the message gives the rule and its source. Fix: change the object named as the rule asks, or correct or switch off the rule in its rule set if it does not apply here.	Projekti ei noudata jotakin tarkistuksessa käytettyjen sääntöjoukkojen sääntöä; ilmoitus kertoo säännön ja sen lähteen. Korjaus: muuta mainittua kohdetta säännön mukaisesti tai korjaa tai poista sääntö käytöstä sääntöjoukossaan, jos se ei päde tässä.
 The project does not open: {}	Projekti ei avaudu: {}
 The project draws a symbol whose definition is in none of its libraries, so nothing is shown and its connections are lost. Fix: import the library the symbol comes from, or replace the symbol.	Projekti piirtää symbolin, jonka määritystä ei ole missään sen kirjastoista, joten mitään ei näytetä ja sen kytkennät katoavat. Korjaus: tuo kirjasto, josta symboli on peräisin, tai korvaa symboli.

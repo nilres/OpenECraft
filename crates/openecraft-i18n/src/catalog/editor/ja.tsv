@@ -166,6 +166,7 @@ Add point	点を追加
 Add profile for this connector	このコネクターのプロファイルを追加
 Add property	プロパティを追加
 Add rule	ルールを追加
+Add selection	選択を追加
 Add sort key	並べ替えキーを追加
 Add task area	作業領域を追加
 Add the facing cutout in {}	{} に向かい合う切り欠きを追加
@@ -225,6 +226,7 @@ All own title blocks as library file	自分の表題欄すべてをライブラ�
 All pages	すべてのページ
 All pages in the simulated state (PDF)	シミュレーション状態のすべてのページ (PDF)
 All report pages	すべてのレポートページ
+All states	すべての状態
 All the way down	いっぱいまで下げる
 All user symbols as library file	すべてのユーザーシンボル (ライブラリファイル)
 All wires of this potential are highlighted.	この電位のすべての電線が強調表示されています。
@@ -388,6 +390,8 @@ Bus system	バスシステム
 Bus systems	バスシステム
 Bus topology	バストポロジー
 Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
+By macro	マクロ別
+By page	ページ別
 By placement: the end placed first	配置順：先に配置された端
 By tag order: the end whose device tag comes first	タグ順：機器タグが先に来る端
 Byte order mark	バイトオーダーマーク
@@ -741,6 +745,7 @@ DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF �
 Dark grey	ダークグレー
 Dark grid	暗いグリッド
 Dashed	破線
+Data entered by hand was replaced in {} macro boxes	手入力したデータが {} 個のマクロボックスで置き換えられました
 Data of the project: {}	プロジェクトのデータ: {}
 Day	日
 Daylight	昼光
@@ -1046,6 +1051,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
 Everything	すべて
+Everything solid	すべて不透明
 Example projects	サンプルプロジェクト
 Example: {}	例: {}
 Exchange log	交換ログ
@@ -1295,6 +1301,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	最高：最低電圧
 Highlight device	デバイスを強調表示
 Hinge	ヒンジ
+Hold the view	ビューを保持
 Holder distance	支持金具の間隔
 Holders on the roof	屋根の支持金具
 Holders on the walls	壁の支持金具
@@ -1605,6 +1612,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	マクロをライブラリに保存しました
 Macro {} inserted as page {}	マクロ {} をページ {} として挿入しました
 Macro {} saved	マクロ {} を保存しました
+Macro, page or state	マクロ、ページまたは状態
 Macros ({})	マクロ ({})
 Macros inserted from now on are recorded as macro boxes.	今後挿入するマクロはマクロボックスとして記録されます。
 Macros not read ({})	読み込めなかったマクロ ({})
@@ -1862,6 +1870,7 @@ No jump: plain crossing, connections have dots	ジャンプなし: 単純な交�
 No local recovery copy of these changes has been written yet	これらの変更のローカル復元コピーはまだ書き込まれていません
 No longer reported	報告されなくなりました
 No luminaire for the ceiling with a light distribution or a luminous flux is known	配光または光束が分かる天井用の照明器具がありません
+No macro box fits the filter.	フィルターに一致するマクロボックスはありません。
 No macros yet. Select items in a schematic and save them as a macro.	マクロはまだありません。回路図で要素を選択し、マクロとして保存してください。
 No modules: plug in PLC cards of the schematic.	モジュールがありません: 回路図の PLC カードを装着してください。
 No numbers for	番号を付けない対象
@@ -2881,6 +2890,7 @@ Source and target	ソースと接続先
 Source and target of connections	接続のソースと接続先
 Source language	ソース言語
 Source or target	ソースまたは接続先
+Source project	ソースプロジェクト
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	扉の裏側でデバイスが空けておく必要がある空間 (扉取付機器、ハンドル)
 Space kept free of routes, or for one class only: click two corners	ルートを通さない、または 1 つのクラス専用の空間: 2 つのコーナーをクリック
@@ -3003,11 +3013,14 @@ Take over selected ({})	選択した項目を反映 ({})
 Take over {} changes	{} 件の変更を反映
 Take page out of its option	ページをオプションから外す
 Take pre-planning from the selected segment	選択したセグメントから事前計画を取得
+Take selection out	選択を外す
 Take selection out of its option	選択内容をオプションから外す
 Take single-line from the open page	開いているページから単線を取得
 Take the acceptance back	承認を取り消す
 Take the panel layout from the open mounting layout	開いている取付レイアウトから盤レイアウトを取得
 Take the room out of the building; it stays where it stands	部屋を建物から外します。位置はそのままです
+Take the selection into the macro box; an update of the box replaces it	選択をマクロボックスに入れます。ボックスを更新すると置き換えられます
+Take the selection out of the macro box; its items stay on the page	選択をマクロボックスから外します。アイテムはページに残ります
 Taken into the drawing: drawn faded	図面に反映済み: 薄く表示
 Takes over the layers of a settings scheme, e.g. exported from another project	設定スキームのレイヤーを取り込みます (例: 別のプロジェクトからエクスポートしたもの)
 Takes the comments as function texts (matched by address)	コメントを機能テキストとして取り込みます (アドレスで照合)
@@ -3254,6 +3267,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	表とレポートページとしてのレポート
 The report block has changed	レポートブロックが変更されました
 The report definition comes from the standard {}: give it another name to store it as the project's own	レポート定義は規格 {} からのものです。プロジェクト自身のものとして保存するには、別の名前を付けてください
+The rest hidden	その他を非表示
+The rest see-through	その他を透過表示
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	ファイルタブ付きのリボンがメニューに代わります。Ctrl+Shift+P で任意のコマンドを検索できます。
 The room has no window to the sky	部屋に空に面する窓がありません
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	照明ビューで選んだ部屋または照明器具: 部屋の用途、必要照度、作業面、反射率、照明器具の位置、吊り下げ、回転、光
@@ -3309,6 +3324,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	観�
 The update failed	更新に失敗しました
 The values are texts in the source language: the dictionary translates them and the missing words list them	値はソース言語のテキストです：辞書が翻訳し、不足語リストに表示されます
 The vertical wire	垂直の配線
+The view keeps its angle, zoom and place while you go from one to the next	次の項目に移っても、ビューの角度、ズーム、位置を保持します
 The web version is updated on its server.	Web 版はそのサーバー上で更新されます。
 The wire tool routes around symbols and other wires	電線ツールはシンボルや他の電線を回避してルートを決めます
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	極の後の電線（1 から 2、3 から 4、N から N'）は、その前の電位を色と断面積とともに引き継ぎます：遮断器の後の電線は L1 のままです
@@ -3474,6 +3490,7 @@ Verify the project against it	このルールセットでプロジェクトを�
 Verify while reading	読み込み時に検証
 Version history	バージョン履歴
 Version {}	バージョン {}
+Version, source and description of the macro	マクロのバージョン、ソース、説明
 Vertical	垂直
 Vertical (mm, downwards)	垂直 (mm、下方向)
 Vertical centres	垂直方向の中央
@@ -3837,6 +3854,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	デバイス {} 個を配置、電線 {} 本を配線 ({} m)
 {} devices renamed	{} 個のデバイスの名前を変更しました
 {} differences to {}	{1} との相違点: {0} 件
+{} do not fit	{} 件は適合しません
 {} doors	ドア {}
 {} down conductors with test joints, {} m of conductors	試験用接続端子付き引下げ導線 {} 本、導体 {} m
 {} entries in {}	{1} 内のエントリ {0} 件

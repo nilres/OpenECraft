@@ -175,6 +175,8 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Змінює назву, положення, розмір, вид або артикули монтажної площини; усе, що на ній змонтовано, переміщується разом із нею
 Changes the properties of a wire	Змінює властивості проводу
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Змінює систему, розмір і компоненти корпусу (цоколь, приєднані сторони, фланцева панель); прив’язані елементи слідують за ними
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Змінює версію, джерело та опис рамки макросу; що не вказано, залишається. Макрос, згенерований або збережений із рамки, отримує їх; оновлення рамки замінює їх даними її макросу та повідомляє, що замінено
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Змінює значення розміщеного макросу на місці: його символи зберігають позначення пристроїв і проводи. Перелічує, що додано, вилучено й записано поверх ручних змін. Відхиляється, якщо провід поза макросом втратив би свою точку підключення
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Перевірити лише повідомлення, прийняті як перевірені: знайдені знову залишаються, решта наводиться як усунені
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Схема перевірки лише для цього запуску: схема проєкту за назвою або ID, файл схеми перевірки або його JSON
 Check the entire project whatever the scope says	Перевірити весь проєкт незалежно від області
@@ -312,6 +314,7 @@ Deletes a work area	Видаляє робочу область
 Deletes symbols, wires, texts and shapes	Видаляє символи, проводи, тексти та фігури
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Видаляє блоки звітів на рівні структури та нижче разом зі створеними ними сторінками; фіксовані сторінки з іншого проєкту залишаються
 Depth in mm	Глибина в мм
+Description of the macro	Опис макросу
 Device boxes	Блоки пристроїв
 Device description id (empty: from the parts)	Ідентифікатор опису пристрою (порожньо: з виробів)
 Device description id of the head (list_device_descriptions)	Ідентифікатор опису пристрою головного модуля (list_device_descriptions)
@@ -407,6 +410,7 @@ End brackets and end plates from the tech data of the terminal parts	Кінце�
 End holes from the bar end as a multiple of the width	Кінцеві отвори від кінця шини як кратне ширини
 End: device tag and connection point, e.g. -S1:14	Кінець: позначення пристрою та точка підключення, напр. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Евакуаційний шлях: його id, як його показує calculate_emergency_lighting
+Every macro box of the project	Усі рамки макросів проєкту
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Міняє місцями джерело і ціль з'єднання за один крок; оконцювання та інші дані кожного кінця залишаються біля його точки підключення
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Замінює символ розміщення іншим із такою самою кількістю точок підключення; дані та проводи зберігаються. update_symbol приймає і символ з іншою кількістю
 Explain a page	Пояснити сторінку
@@ -485,9 +489,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Знову створює сторінки блоків звітів на рівні структури та нижче; інші блоки та фіксовані сторінки залишаються без змін
 Generates the program of the busbar machine: cuts, punched holes and bends	Генерує програму верстата для обробки шин: різи, пробиті отвори та згини
 Give a device tag or a part number	Вкажіть позначення пристрою або номер виробу
+Give a macro box, the name of a macro or all	Укажіть рамку макросу, назву макросу або всі
 Give a macro or the name of one the project has	Укажіть макрос або назву макросу проєкту
 Give either a page or a building and a level	Вкажіть або сторінку, або будівлю та поверх
 Give either view or definition	Вкажіть або view, або definition
+Give items to add or to release	Укажіть елементи, які слід додати або звільнити
 Give only one of {}	Вкажіть лише одне з {}
 Give the corners of the outline or a drawing, not both	Вкажіть кути контуру або креслення, але не обидва
 Give the latitude and the longitude together	Вкажіть широту та довготу разом
@@ -498,6 +504,7 @@ Give the name and the text of the file, or remove	Вкажіть назву та
 Give the segments or the scheme of a plugin, not both	Вкажіть сегменти або схему плагіна, але не обидва
 Give the text of a weather file (epw), synthetic or remove	Вкажіть текст файлу погоди (epw), synthetic або remove
 Give the window (id) or the room	Вкажіть вікно (id) або приміщення
+Give values or a value set	Укажіть значення або набір значень
 Give x and y or a symbol	Вкажіть x і y або символ
 Give x and z together	Вкажіть x і z разом
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Вкажіть x і z з номером однієї точки: точки, яку переміщують, або точки, після якої додають нову
@@ -610,6 +617,8 @@ Item id of the symbol (list_placements)	Ідентифікатор елемен�
 Item id of the symbol of the function or of one of its placements (list_placements)	Ідентифікатор елемента символу функції або одного з її розміщень (list_placements)
 Item id of the symbol or the panel item (list_placements)	Ідентифікатор елемента символу або елемента компонування шафи (list_placements)
 Item ids	Ідентифікатори елементів
+Item ids to release from the box	Ідентифікатори елементів, що звільняються з рамки
+Item ids to take into the box	Ідентифікатори елементів, що включаються до рамки
 Item numbers	Номери елементів
 Item the first end follows, 0 for the face	Елемент, за яким рухається перший кінець, 0 – поверхня
 Item the second end follows, 0 for the face	Елемент, за яким рухається другий кінець, 0 – поверхня
@@ -1043,7 +1052,7 @@ Only the texts of this symbol, wire or cable definition line	Лише текст
 Only these devices (tags separated by commas)	Лише ці пристрої (позначення через кому)
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Лише ці елементи, у вигляді <kind>:<key> через кому (імена, які перелічує відповідь). Елемент із позначкою uncertain надсилається, лише якщо названий тут: історія не показує, що його стан отримано зі стану в головній бібліотеці, який надсилання перезапише для всіх
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Лише ці типи через кому: page, function_text, text, description
 Only these objects (ids of page items)	Лише ці об'єкти (ідентифікатори елементів сторінок)
 Only these pages (names separated by commas)	Лише ці сторінки (назви через кому)
@@ -1268,6 +1277,7 @@ Removes a segment with everything below it	Вилучає сегмент з ус
 Removes a station; its cards stay unassigned, its bus connections are removed	Вилучає станцію; її плати залишаються непризначеними, її шинні з’єднання вилучаються
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Видаляє символ пристрою. Якщо він містить дані своєї функції, їх переймає додаткове розміщення; єдине розміщення головної функції не видаляється (delete_device видаляє пристрій). Також прибирає пристрій із компонування шафи
 Removes a user property with all its values and placements	Вилучає властивість користувача з усіма значеннями та розміщеннями
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Видаляє рамки макросів; їхні елементи залишаються на сторінках і більше не слідують за макросом. Укажіть одну рамку, назву макросу або всі. Рамки згенерованих, випущених і заблокованих сторінок залишаються
 Removes the bus connection of a port	Вилучає шинне з’єднання порту
 Removes the bus system with its connections	Вилучає шинну систему з її з’єднаннями
 Removes the definition of a structure identifier (pages and devices keep it)	Вилучає визначення структурного позначення (сторінки та пристрої зберігають його)
@@ -1510,6 +1520,7 @@ Takes a task area out of its room	Вилучає зону зорової зад�
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Повертає текст символу, проводу або лінії визначення кабелю на автоматичне місце та до автоматичних налаштувань; без поля лише місця позначення, напису або назви, перехресного посилання та текстів графіки символу
 Takes an escape route off its level	Вилучає евакуаційний шлях з його рівня
 Takes an observer out of its room	Вилучає спостерігача з його приміщення
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Включає елементи сторінки до рамки макросу, вилучаючи їх з іншої, у якій вони є, якщо вона не оточує цю рамку, або звільняє їх із неї; на сторінці нічого не зміщується. Оновлення рамки замінює елементи, які вона тоді має
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Переносить корпус, налаштований у конфігураторі виробника корпусів (JSON): система, розмір, компоненти, аксесуари й вирізи
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Переносить зворотний зв’язок виробництва (CSV або JSON): завдання, програма, операція, елемент, стан, відхилення, час, повідомлення
 Takes pages or page items out of their project option (hidden content is shown again)	Вилучає сторінки або елементи сторінок з їхньої опції проєкту (прихований вміст знову показується)
@@ -1541,6 +1552,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Тек
 The ID this computer has in the project, as its entry in the client table holds it	ID цього комп'ютера в проєкті, як його зберігає запис у таблиці клієнтів
 The archive has no {}	В архіві немає {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Плечі кута – один вертикальний і один горизонтальний напрямок, наприклад down left, а не {}
+The boxes of the macro of this name	Рамки макросу з цією назвою
 The cable definition line crosses no wire	Лінія визначення кабелю не перетинає жодного проводу
 The cable definition line has no length	Лінія визначення кабелю не має довжини
 The cable has an overall shield	Кабель має загальний екран
@@ -1579,6 +1591,7 @@ The library items of the project with their IDs and content hashes	Елемен�
 The line of a crossing is vertical or horizontal, not {}	Лінія перехрестя – vertical або horizontal, а не {}
 The linked file, relative to the project folder or absolute	Пов’язаний файл, відносно теки проєкту або абсолютний
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Світильники на стелі приміщення залишаються та світять разом із полем; без: поле займає їхнє місце
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Макрос або бібліотека макросів із ним (JSON); потрібно для макросу без параметрів, який проєкт не зберігає
 The message text, kept for the list of accepted messages	Текст повідомлення, що зберігається для списку прийнятих повідомлень
 The name must not be empty	Назва не може бути порожньою
 The name of a report definition must be snake_case: {}	Назва визначення звіту має бути у форматі snake_case: {}

@@ -175,6 +175,8 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Schimbă numele, poziția, dimensiunea, tipul sau articolele unui plan de montaj; ce este montat pe el se mută odată cu el
 Changes the properties of a wire	Modifică proprietățile unui conductor
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifică sistemul, dimensiunea și componentele unei carcase (soclu, părți alăturate, placă pentru presetupe); elementele ancorate urmează
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Modifică versiunea, sursa și descrierea unei casete macro; ce nu este indicat rămâne. Un macro generat sau salvat din casetă le primește; o actualizare a casetei le înlocuiește cu cele ale macro-ului și indică ce a înlocuit
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Schimbă pe loc valorile unui macro plasat: simbolurile lui își păstrează etichetele de dispozitiv și firele. Enumeră ce s-a adăugat, s-a eliminat și s-a scris peste modificările făcute manual. Refuzat când un fir din afara macro-ului și-ar pierde punctul de conexiune
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Verificare doar a mesajelor acceptate ca verificate: cele găsite în continuare rămân, celelalte sunt listate ca rezolvate
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schemă de verificare doar pentru această rulare: una a proiectului după nume sau ID, un fișier de schemă de verificare sau JSON-ul lui
 Check the entire project whatever the scope says	Verificare a întregului proiect indiferent de domeniu
@@ -312,6 +314,7 @@ Deletes a work area	Șterge o zonă de lucru
 Deletes symbols, wires, texts and shapes	Șterge simboluri, conductoare, texte și forme
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Șterge blocurile de raport de pe un nivel de structură și de sub el, împreună cu paginile generate de ele; paginile fixe dintr-un alt proiect rămân
 Depth in mm	Adâncime în mm
+Description of the macro	Descrierea macro-ului
 Device boxes	Casete de dispozitiv
 Device description id (empty: from the parts)	ID descriere de dispozitiv (gol: din articole)
 Device description id of the head (list_device_descriptions)	ID-ul descrierii de dispozitiv a capului (list_device_descriptions)
@@ -407,6 +410,7 @@ End brackets and end plates from the tech data of the terminal parts	Opritoare d
 End holes from the bar end as a multiple of the width	Găurile de capăt de la capătul barei ca multiplu al lățimii
 End: device tag and connection point, e.g. -S1:14	Sfârșit: identificator de dispozitiv și punct de conexiune, de ex. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Cale de evacuare: id-ul ei așa cum îl arată calculate_emergency_lighting
+Every macro box of the project	Toate casetele macro ale proiectului
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Inversează sursa și destinația unei conexiuni într-un singur pas; terminațiile și celelalte date ale fiecărui capăt rămân la punctul său de conexiune
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Înlocuiește simbolul unei plasări cu unul cu același număr de puncte de conexiune; datele și conductoarele rămân. update_symbol acceptă și unul cu alt număr
 Explain a page	Explică o pagină
@@ -485,9 +489,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Generează din nou paginile blocurilor de raport de pe un nivel de structură și de sub el; celelalte blocuri și paginile fixe rămân neschimbate
 Generates the program of the busbar machine: cuts, punched holes and bends	Generează programul mașinii de prelucrare a barelor: tăieri, găuri poansonate și îndoiri
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
+Give a macro box, the name of a macro or all	Indicați o casetă macro, numele unui macro sau toate
 Give a macro or the name of one the project has	Indicați un macro sau numele unui macro al proiectului
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either view or definition	Indicați fie view, fie definition
+Give items to add or to release	Indicați elemente de adăugat sau de eliberat
 Give only one of {}	Indicați doar unul dintre {}
 Give the corners of the outline or a drawing, not both	Indicați colțurile conturului sau un desen, nu ambele
 Give the latitude and the longitude together	Indicați latitudinea și longitudinea împreună
@@ -498,6 +504,7 @@ Give the name and the text of the file, or remove	Indicați numele și textul fi
 Give the segments or the scheme of a plugin, not both	Indicați segmentele sau schema unui plugin, nu ambele
 Give the text of a weather file (epw), synthetic or remove	Indicați textul unui fișier meteo (epw), synthetic sau remove
 Give the window (id) or the room	Indicați fereastra (id) sau încăperea
+Give values or a value set	Indicați valori sau un set de valori
 Give x and y or a symbol	Indicați x și y sau un simbol
 Give x and z together	Indicați x și z împreună
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Indicați x și z cu numărul unui punct: punctul care este mutat sau punctul după care se adaugă unul nou
@@ -610,6 +617,8 @@ Item id of the symbol (list_placements)	ID-ul de element al simbolului (list_pla
 Item id of the symbol of the function or of one of its placements (list_placements)	ID-ul de element al simbolului funcției sau al uneia dintre plasările ei (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID-ul de element al simbolului sau al elementului din amplasarea în tablou (list_placements)
 Item ids	ID-uri elemente
+Item ids to release from the box	Id-urile elementelor de eliberat din casetă
+Item ids to take into the box	Id-urile elementelor de inclus în casetă
 Item numbers	Numere de element
 Item the first end follows, 0 for the face	Elementul urmat de primul capăt, 0 pentru față
 Item the second end follows, 0 for the face	Elementul urmat de al doilea capăt, 0 pentru față
@@ -1043,7 +1052,7 @@ Only the texts of this symbol, wire or cable definition line	Numai textele acest
 Only these devices (tags separated by commas)	Numai aceste dispozitive (identificatori separați prin virgule)
 Only these identifying letters (separated by commas, e.g. K,Q)	Numai aceste litere de identificare (separate prin virgule, de ex. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Numai aceste elemente, ca <kind>:<key> separate prin virgule (numele listate de răspuns). Un element marcat uncertain se trimite numai dacă este numit aici: istoricul nu arată că starea lui provine din cea a bibliotecii principale, pe care trimiterea o suprascrie pentru toți
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Numai aceste tipuri, separate prin virgule: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Numai aceste tipuri, separate prin virgule: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Numai aceste tipuri, separate prin virgule: page, function_text, text, description
 Only these objects (ids of page items)	Doar aceste obiecte (ID-uri ale elementelor de pagină)
 Only these pages (names separated by commas)	Numai aceste pagini (nume separate prin virgule)
@@ -1268,6 +1277,7 @@ Removes a segment with everything below it	Elimină un segment cu tot ce se afl�
 Removes a station; its cards stay unassigned, its bus connections are removed	Elimină o stație; cardurile sale rămân neatribuite, conexiunile sale de magistrală sunt eliminate
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Elimină un simbol al unui dispozitiv. Dacă acesta conține datele funcției sale, o plasare suplimentară le preia; singura plasare a unei funcții principale nu se elimină (delete_device șterge dispozitivul). Elimină și un dispozitiv din amplasarea în tablou
 Removes a user property with all its values and placements	Elimină o proprietate de utilizator cu toate valorile și plasările sale
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Elimină casete macro; elementele lor rămân pe pagini și nu mai urmează macro-ul. Indicați o casetă, numele unui macro sau toate. Casetele paginilor generate, eliberate și blocate rămân
 Removes the bus connection of a port	Elimină conexiunea de magistrală a unui port
 Removes the bus system with its connections	Elimină sistemul de magistrală cu conexiunile sale
 Removes the definition of a structure identifier (pages and devices keep it)	Elimină definiția unui identificator de structură (paginile și dispozitivele îl păstrează)
@@ -1510,6 +1520,7 @@ Takes a task area out of its room	Scoate o zonă de lucru din încăperea ei
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Readuce un text al unui simbol, conductor sau al unei linii de definire a cablului la locul și setările automate; fără câmp numai locurile etichetei, denumirii sau numelui, referinței încrucișate și ale textelor din grafica unui simbol
 Takes an escape route off its level	Elimină o cale de evacuare de pe nivelul ei
 Takes an observer out of its room	Scoate un observator din încăperea sa
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Include elemente ale paginii într-o casetă macro, scoțându-le din alta în care se află, dacă aceasta nu înconjoară caseta, sau le eliberează din ea; nimic nu se mută pe pagină. O actualizare a casetei înlocuiește elementele pe care le are atunci
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Preia o carcasă configurată în configuratorul producătorului de carcase (JSON): sistem, mărime, componente, accesorii și decupaje
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Preia confirmările producției (CSV sau JSON): comandă de lucru, program, operație, element, stare, abateri, timp, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Scoate pagini sau elemente de pagină din opțiunea lor de proiect (conținutul ascuns este afișat din nou)
@@ -1541,6 +1552,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; 
 The ID this computer has in the project, as its entry in the client table holds it	ID-ul acestui calculator în proiect, așa cum îl conține intrarea sa din tabelul de clienți
 The archive has no {}	Arhiva nu conține {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Brațele unui colț sunt o direcție verticală și una orizontală, de ex. down left, nu {}
+The boxes of the macro of this name	Casetele macro-ului cu acest nume
 The cable definition line crosses no wire	Linia de definire a cablului nu intersectează niciun conductor
 The cable definition line has no length	Linia de definire a cablului nu are lungime
 The cable has an overall shield	Cablul are un ecran general
@@ -1579,6 +1591,7 @@ The library items of the project with their IDs and content hashes	Elementele de
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
 The linked file, relative to the project folder or absolute	Fișierul legat, relativ la folderul proiectului sau absolut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Corpurile de iluminat de pe tavanul încăperii rămân și luminează împreună cu câmpul; fără: câmpul le ia locul
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Macro-ul sau o bibliotecă de macro-uri care îl conține (JSON); necesar pentru un macro fără parametri, pe care proiectul nu îl păstrează
 The message text, kept for the list of accepted messages	Textul mesajului, păstrat pentru lista mesajelor acceptate
 The name must not be empty	Numele nu poate fi gol
 The name of a report definition must be snake_case: {}	Numele unei definiții de raport trebuie să fie snake_case: {}

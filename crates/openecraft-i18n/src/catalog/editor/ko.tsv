@@ -166,6 +166,7 @@ Add point	점 추가
 Add profile for this connector	이 커넥터에 대한 프로필 추가
 Add property	속성 추가
 Add rule	규칙 추가
+Add selection	선택 추가
 Add sort key	정렬 키 추가
 Add task area	작업 영역 추가
 Add the facing cutout in {}	{}에 마주 보는 컷아웃 추가
@@ -225,6 +226,7 @@ All own title blocks as library file	모든 자체 표제란을 라이브러리 
 All pages	모든 페이지
 All pages in the simulated state (PDF)	시뮬레이션 상태의 모든 페이지(PDF)
 All report pages	모든 보고서 페이지
+All states	모든 상태
 All the way down	끝까지 내림
 All user symbols as library file	모든 사용자 심볼(라이브러리 파일)
 All wires of this potential are highlighted.	이 전위의 모든 전선이 강조 표시됩니다.
@@ -388,6 +390,8 @@ Bus system	버스 시스템
 Bus systems	버스 시스템
 Bus topology	버스 토폴로지
 Busbar systems in the duct and rail totals	덕트 및 레일 합계에 부스바 시스템 포함
+By macro	매크로별
+By page	페이지별
 By placement: the end placed first	배치 기준: 먼저 배치된 끝
 By tag order: the end whose device tag comes first	태그 순서 기준: 장치 태그가 먼저 오는 끝
 Byte order mark	바이트 순서 표시
@@ -740,6 +744,7 @@ Dark grey	어두운 회색
 Dark grid	어두운 그리드
 Dash-dot	일점쇄선
 Dashed	파선
+Data entered by hand was replaced in {} macro boxes	직접 입력한 데이터가 매크로 박스 {}개에서 교체되었습니다
 Data of the project: {}	프로젝트 데이터: {}
 Day	일
 Daylight	주광
@@ -1044,6 +1049,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	두 연결 지점 사이의 각 전선은 고유 번호를 받습니다. 예: 미리 절단한 전선의 경우 A에서 B를 거쳐 C로 이어진 연결은 두 개를 받습니다.
 Everything	모두
+Everything solid	모두 불투명
 Example projects	예제 프로젝트
 Example: {}	예: {}
 Exchange log	교환 로그
@@ -1293,6 +1299,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	최고: 최저 전압
 Highlight device	장치 강조 표시
 Hinge	힌지
+Hold the view	보기 유지
 Holder distance	지지대 간격
 Holders on the roof	지붕 위 지지대
 Holders on the walls	벽의 지지대
@@ -1603,6 +1610,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	매크로를 라이브러리에 저장했습니다
 Macro {} inserted as page {}	매크로 {0}이(가) 페이지 {1}(으)로 삽입됨
 Macro {} saved	매크로 {} 저장됨
+Macro, page or state	매크로, 페이지 또는 상태
 Macros ({})	매크로 ({})
 Macros inserted from now on are recorded as macro boxes.	지금부터 삽입되는 매크로는 매크로 박스로 기록됩니다.
 Macros not read ({})	읽지 못한 매크로 ({})
@@ -1860,6 +1868,7 @@ No jump: plain crossing, connections have dots	점프 없음: 단순 교차, 연
 No local recovery copy of these changes has been written yet	이 변경 내용의 로컬 복구 사본이 아직 기록되지 않았습니다
 No longer reported	더 이상 보고되지 않음
 No luminaire for the ceiling with a light distribution or a luminous flux is known	배광이나 광속을 아는 천장용 조명기구가 없습니다
+No macro box fits the filter.	필터에 맞는 매크로 박스가 없습니다.
 No macros yet. Select items in a schematic and save them as a macro.	아직 매크로가 없습니다. 회로도에서 항목을 선택하고 매크로로 저장하세요.
 No modules: plug in PLC cards of the schematic.	모듈이 없습니다. 회로도의 PLC 카드를 장착하세요.
 No numbers for	번호를 붙이지 않을 대상
@@ -2878,6 +2887,7 @@ Source and target	원본과 대상
 Source and target of connections	연결의 원본과 대상
 Source language	원본 언어
 Source or target	원본 또는 대상
+Source project	원본 프로젝트
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	장치가 비워 두어야 하는 도어 뒤 공간(도어 장착 장치, 손잡이)
 Space kept free of routes, or for one class only: click two corners	경로가 지나지 않도록 비워 두거나 한 클래스 전용으로 둘 공간: 두 모서리를 클릭하세요
@@ -3000,11 +3010,14 @@ Take over selected ({})	선택 항목 가져오기({})
 Take over {} changes	변경 내용 {}개 적용
 Take page out of its option	페이지를 옵션에서 제외
 Take pre-planning from the selected segment	선택한 세그먼트에서 사전 계획 가져오기
+Take selection out	선택 제외
 Take selection out of its option	선택 항목을 옵션에서 제외
 Take single-line from the open page	열린 페이지에서 단선 가져오기
 Take the acceptance back	승인 취소
 Take the panel layout from the open mounting layout	열린 설치 레이아웃에서 패널 레이아웃 가져오기
 Take the room out of the building; it stays where it stands	방을 건물에서 제외합니다. 위치는 그대로입니다
+Take the selection into the macro box; an update of the box replaces it	선택을 매크로 박스에 넣습니다. 박스를 업데이트하면 교체됩니다
+Take the selection out of the macro box; its items stay on the page	선택을 매크로 박스에서 제거합니다. 항목은 페이지에 남습니다
 Taken into the drawing: drawn faded	도면에 반영됨: 흐리게 표시
 Takes over the layers of a settings scheme, e.g. exported from another project	설정 스키마의 레이어를 가져옵니다(예: 다른 프로젝트에서 내보낸 스키마)
 Takes the comments as function texts (matched by address)	주석을 기능 텍스트로 가져옵니다(주소로 매칭)
@@ -3251,6 +3264,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	표와 보고서 페이지로 보는 보고서
 The report block has changed	보고서 블록이 변경되었습니다
 The report definition comes from the standard {}: give it another name to store it as the project's own	보고서 정의는 표준 {}에서 왔습니다. 프로젝트 자체의 것으로 저장하려면 다른 이름을 지정하십시오
+The rest hidden	나머지 숨김
+The rest see-through	나머지 투명
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	파일 탭이 있는 리본이 메뉴를 대신합니다. Ctrl+Shift+P로 모든 명령을 찾을 수 있습니다.
 The room has no window to the sky	방에 하늘로 난 창문이 없습니다
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	조명 보기에서 선택한 방 또는 조명기구: 방의 용도, 필요 조도, 작업면, 반사율; 조명기구의 위치, 매달림, 회전, 빛
@@ -3306,6 +3321,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	관�
 The update failed	업데이트에 실패했습니다
 The values are texts in the source language: the dictionary translates them and the missing words list them	값은 원본 언어의 텍스트입니다: 사전이 번역하고 누락 단어 목록에 표시됩니다
 The vertical wire	세로 전선
+The view keeps its angle, zoom and place while you go from one to the next	다음 항목으로 이동해도 보기의 각도, 확대/축소, 위치를 유지합니다
 The web version is updated on its server.	웹 버전은 해당 서버에서 업데이트됩니다.
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	극 뒤의 전선(1에서 2, 3에서 4, N에서 N')은 앞의 전위를 색상 및 단면적과 함께 이어받습니다: 차단기 뒤의 전선은 여전히 L1입니다
 The wires get the free cores of the cable in order (left to right)	전선은 케이블의 빈 심선을 순서대로(왼쪽에서 오른쪽) 받습니다
@@ -3470,6 +3486,7 @@ Verify the project against it	이에 대해 프로젝트 검증
 Verify while reading	읽는 동안 검증
 Version history	버전 기록
 Version {}	버전 {}
+Version, source and description of the macro	매크로의 버전, 원본, 설명
 Vertical	수직
 Vertical (mm, downwards)	세로(mm, 아래쪽 방향)
 Vertical centres	세로 가운데
@@ -3833,6 +3850,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	장치 {}개 배치됨, 전선 {}개 배선됨({} m)
 {} devices renamed	장치 {}개의 이름을 바꿨습니다
 {} differences to {}	{1}와(과)의 차이점 {0}개
+{} do not fit	{}개는 맞지 않음
 {} doors	문 {}개
 {} down conductors with test joints, {} m of conductors	시험 단자가 있는 인하 도선 {}개, 도체 {} m
 {} entries in {}	{1}의 항목 {0}개

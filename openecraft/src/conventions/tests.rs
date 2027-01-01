@@ -575,8 +575,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // settings: which path function text a kind of function takes (F02.13)
     ("text", &["frame", "geom", "model", "settings", "symbols", "text_height"]),
     ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
+<<<<<<< HEAD
     ("arrange", &["adoption", "geom", "model", "ops", "routing", "symlib"]),
     ("search", &["model", "properties", "schema", "symbols"]),
+=======
+    ("arrange", &["geom", "model", "ops", "routing", "symlib"]),
+    ("search", &["format_lang", "model", "options", "properties", "schema", "structure", "symbols"]),
+>>>>>>> origin/master
     ("unplaced", &["model", "parts", "plc", "plc_hw", "plugs", "symbols"]),
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
     ("mounting", &["model"]),
