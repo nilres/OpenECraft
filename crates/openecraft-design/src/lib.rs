@@ -6,6 +6,7 @@ use openecraft_model::{changes, devdesc, document, draw, engine, frame, function
 
 pub mod beyond;
 pub mod bill;
+pub mod cable_ends;
 pub mod cable_numbering;
 pub mod cable_selection;
 pub mod cabledef;

@@ -39,6 +39,7 @@ pub mod numbering_schemes;
 pub mod scripts;
 pub mod graphics;
 pub mod potentials;
+pub mod cable_ends;
 pub mod cable_selection;
 pub mod checks;
 pub mod mounting;
@@ -3320,6 +3321,9 @@ pub struct Cable {
     /// Its part is chosen by hand only: the automatic selection leaves it alone.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub manual_part: bool,
+    /// Source and target are the other way round than the rules say ([`WireSettings::cable_ends`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub exchange_ends: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -3966,6 +3970,10 @@ pub struct WireSettings {
     /// The preselection list of the automatic cable selection.
     #[serde(skip_serializing_if = "cable_selection::CableSelection::is_default")]
     pub cables: cable_selection::CableSelection,
+    /// Which end of a cable is its source: the first rule that tells its ends apart decides,
+    /// without one the source of its first connection.
+    #[serde(skip_serializing_if = "cable_ends::EndRules::is_empty")]
+    pub cable_ends: cable_ends::EndRules,
 }
 
 /// How the source of a connection is chosen.
