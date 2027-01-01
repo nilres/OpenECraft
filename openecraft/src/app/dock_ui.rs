@@ -376,6 +376,11 @@ impl App {
                 let out = super::windows::reports_pane(&mut self.session, &self.plugins, &mut self.report_filter, &mut self.report_kind, &mut self.report_section, ui);
                 self.reports_asked(ui.ctx(), out);
             }
+            T::BillOfMaterials => {
+                let (sections, view_only) = (self.sections(), self.view_only());
+                let out = openecraft_panes::app::bill_ui::bill_pane(&mut self.session, &self.plugins, &mut self.bill_ui, self.current, view_only, &sections, ui);
+                self.bill_asked(ui.ctx(), out);
+            }
             T::Tables => {
                 let sections = self.sections();
                 let out = super::tables_ui::tables_pane(&mut self.session, &mut self.tables_ui, &sections, ui);

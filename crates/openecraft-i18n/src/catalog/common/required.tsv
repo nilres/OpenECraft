@@ -370,6 +370,7 @@ Graphics	Grafik	Graphiques	Gráficos
 Grid	Raster	Grille	Cuadrícula
 Grid operator	Netzbetreiber	Gestionnaire de réseau	Distribuidora
 Group	Gruppe	Groupe	Grupo
+Group by	Gruppieren nach	Grouper par	Agrupar por
 Group the pages by structure	Seiten nach Struktur gruppieren	Grouper les pages par structure	Agrupar las páginas por estructura
 Groups	Gruppen	Groupes	Grupos
 Harness	Kabelbaum	Faisceau	Mazo
@@ -617,6 +618,7 @@ No observer {}	Kein Beobachter {}	Aucun observateur {}	Ningún observador {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
 No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
 No page {}	Keine Seite {}	Aucune page {}	No hay página {}
+No part reference {} on device {}	Keine Artikelreferenz {} am Gerät {}	Aucune référence d'article {} sur l'appareil {}	No hay referencia de artículo {} en el dispositivo {}
 No part {}	Kein Artikel {}	Pas d'article {}	No hay artículo {}
 No part {} in the project	Kein Artikel {} im Projekt	Pas d'article {} dans le projet	No hay ningún artículo {} en el proyecto
 No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron artículos

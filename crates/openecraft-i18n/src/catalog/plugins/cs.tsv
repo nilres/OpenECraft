@@ -707,6 +707,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Vypíše smyčky MaR předběžného návrhu a přístrojů P&ID s jejich přístroji a stavem projektování
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Vypíše T-kusy, rohy, křížení a mosty s jejich vedením a vodiči jejich spojení
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Vypisuje příslušenství hodící se k dílu nebo dílům přístroje a díly, ke kterým se příslušenství hodí (díly projektu, vestavěné a dodané katalogy)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Vypíše kusovník po skupinách: každý artikl s množstvím, odkazy na artikl u přístrojů (označení s indexem pro set_device_part_quantity a id pro replace_device_part) a co dalšího jej potřebuje
 Lists the checks of the project check (built-in and of plugins) and whether they run	Vypíše kontroly kontroly projektu (vestavěné a z pluginů) a zda se spouštějí
 Lists the code steps of plugins a report definition can name (code): name and title	Vypíše kódové kroky pluginů, které může definice výkazu uvést (code): název a titulek
 Lists the connection classes with the number of wires that refer to each	Vypíše třídy spojení s počtem vodičů, které na ně odkazují
@@ -1038,6 +1039,7 @@ Only the items whose number starts with these segments, e.g. 1.10	Jen položky, 
 Only the objects of this work area	Pouze objekty této pracovní oblasti
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Jen stránky tohoto uzlu struktury, např. =A1, +L1 nebo =A1+L1
 Only the pages of this work area (list_structure)	Jen stránky této pracovní oblasti (list_structure)
+Only the parts with this text in number, type, description or manufacturer	Jen artikly s tímto textem v čísle, typu, popisu nebo výrobci
 Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Jen symboly tohoto zařízení nebo definice kabelu tohoto kabelu (jeho označení)
 Only the texts of this symbol, wire or cable definition line	Pouze texty tohoto symbolu, vodiče nebo čáry definice kabelu
@@ -1859,6 +1861,7 @@ main (default), supplementary or functional	main (výchozí), supplementary nebo
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (desetinné palce) nebo fraction (palce se zlomky do 1/16)
 mounted, problem or open	mounted, problem nebo open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond nebo accessory
+none (default), manufacturer, product_group, structure or location of the devices	none (výchozí), manufacturer, product_group, structure nebo location přístrojů
 numbers or letters	numbers nebo letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (na střešních hácích), tilted (skloněně) nebo east_west (východ-západ, ploché střechy); pozemní pole: ground (na sloupcích)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (výchozí: číslo jednou v každém oddílu) nebo per_designation (&EFS/1 a &EMA/1)

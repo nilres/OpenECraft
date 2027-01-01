@@ -706,6 +706,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Listează buclele AMC ale preplanificării și ale instrumentelor din P&ID cu dispozitivele lor și starea proiectării
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Listează piesele T, colțurile, încrucișările și punțile cu traseul lor și firele conexiunii lor
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Listează accesoriile care se potrivesc cu un articol sau cu articolele unui aparat și articolele cu care se potrivește un accesoriu (articole ale proiectului, cataloage integrate și incluse)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Listează lista de materiale pe grupe: fiecare articol cu cantitatea, referințele de articol ale dispozitivelor care îl folosesc (reper cu indexul pentru set_device_part_quantity și id-ul pentru replace_device_part) și ce altceva are nevoie de el
 Lists the checks of the project check (built-in and of plugins) and whether they run	Listează verificările din verificarea proiectului (integrate și ale pluginurilor) și dacă rulează
 Lists the code steps of plugins a report definition can name (code): name and title	Listează pașii de cod ai pluginurilor pe care o definiție de raport îi poate numi (code): nume și titlu
 Lists the connection classes with the number of wires that refer to each	Listează clasele de conexiune cu numărul de conductoare care se referă la fiecare
@@ -1037,6 +1038,7 @@ Only the items whose number starts with these segments, e.g. 1.10	Doar elementel
 Only the objects of this work area	Numai obiectele acestei zone de lucru
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Doar paginile acestui nod de structură, de ex. =A1, +L1 sau =A1+L1
 Only the pages of this work area (list_structure)	Doar paginile acestei zone de lucru (list_structure)
+Only the parts with this text in number, type, description or manufacturer	Doar articolele cu acest text în număr, tip, descriere sau producător
 Only the settings that come from this level: default, company, workstation, user or project	Doar setările care provin de la acest nivel: default, company, workstation, user sau project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Doar simbolurile acestui dispozitiv sau definițiile de cablu ale acestui cablu (marcajul lui)
 Only the texts of this symbol, wire or cable definition line	Numai textele acestui simbol, conductor sau acestei linii de definire a cablului
@@ -1858,6 +1860,7 @@ main (default), supplementary or functional	main (implicit), supplementary sau f
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (inci zecimali) sau fraction (inci cu fracții până la 1/16)
 mounted, problem or open	mounted, problem sau open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond sau accessory
+none (default), manufacturer, product_group, structure or location of the devices	none (implicit), manufacturer, product_group, structure sau location ale dispozitivelor
 numbers or letters	numbers sau letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (pe cârlige de acoperiș), tilted (înclinat) sau east_west (est-vest, acoperișuri plate); la sol: ground (pe stâlpi)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (implicit: un număr o dată pe secțiune) sau per_designation (&EFS/1 și &EMA/1)

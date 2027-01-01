@@ -1,0 +1,227 @@
+use super::*;
+use crate::app::testkit::{click, click_nth, frame};
+use openecraft_core::parts::{Part, PartRef};
+
+const NONE: egui::Modifiers = egui::Modifiers::NONE;
+
+struct Kit {
+    session: Session,
+    plugins: Plugins,
+    st: BillUi,
+    ctx: egui::Context,
+    view_only: bool,
+}
+
+impl Kit {
+    /// The demo project with the part `ZZ-1` at two devices of its own, analysed as the window has it.
+    fn new() -> Kit {
+        let mut prj = openecraft_core::sample::demo_project();
+        prj.parts.push(Part { number: "ZZ-1".into(), description: "Spare lamp".into(), ..Default::default() });
+        for (tag, count) in [("=A1+L1-Z1", 2), ("=A2+L2-Z1", 3)] {
+            let parts = vec![PartRef { number: "ZZ-1".into(), count, total: true, ..Default::default() }];
+            prj.devices.insert(tag.into(), openecraft_core::model::DeviceData { parts, ..Default::default() });
+        }
+        prj.sync_device_ids();
+        let plugins = Plugins::new(Vec::<String>::new());
+        let mut session = Session::new(prj, None);
+        session.wait_opened(&plugins);
+        Kit { session, plugins, st: BillUi::default(), ctx: egui::Context::default(), view_only: false }
+    }
+
+    fn bill(&mut self) -> &mut Bill {
+        self.st.projects.entry(0).or_default()
+    }
+
+    /// Frames until the rows are those of the project as it is now.
+    fn settle(&mut self) {
+        for _ in 0..4000 {
+            self.session.refresh(&self.plugins, false);
+            self.draw(Vec::new());
+            let now = self.session.prj.generation();
+            if self.bill().job.is_none() && self.session.analysis_current() && self.bill().of.is_some_and(|of| of.0 == now && of.2 == self.st.projects[&0].by) {
+                self.draw(Vec::new());
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        panic!("the rows were not made");
+    }
+
+    fn draw(&mut self, events: Vec<egui::Event>) -> (BillOut, Vec<(String, egui::Rect)>) {
+        let Kit { session, plugins, st, ctx, view_only } = self;
+        frame(ctx, events, &mut |ui| bill_pane(session, plugins, st, 0, *view_only, &[], ui))
+    }
+
+    fn click(&mut self, text: &str) -> BillOut {
+        let Kit { session, plugins, st, ctx, view_only } = self;
+        click(ctx, text, NONE, &mut |ui| bill_pane(session, plugins, st, 0, *view_only, &[], ui))
+    }
+
+    fn count(&self, tag: &str) -> u32 {
+        self.session.prj.devices[tag].parts[0].count
+    }
+}
+
+fn line<'a>(bill: &'a Bill, part: &str) -> &'a Line {
+    &bill.rows.iter().find(|r| r.line.part == part).expect("a line of the part").line
+}
+
+#[test]
+fn drawing_the_pane_writes_nothing_in_every_grouping() {
+    let mut kit = Kit::new();
+    let (rev, writes) = (kit.session.history.rev, kit.session.prj.writes());
+    for by in GroupBy::ALL {
+        kit.bill().by = by;
+        kit.settle();
+        assert_eq!(kit.draw(Vec::new()).0, BillOut::default());
+        assert!(!kit.bill().order.is_empty(), "{by:?}");
+        assert_eq!(kit.bill().grouped, by);
+    }
+    assert_eq!((kit.session.history.rev, kit.session.prj.writes(), kit.session.has_open_ops()), (rev, writes, false));
+}
+
+/// On a project of thousands of parts the bill takes too long to be made in a frame, or in each.
+#[test]
+fn the_rows_stay_while_the_project_does_and_are_made_beside_the_window() {
+    let mut kit = Kit::new();
+    kit.settle();
+    let made = kit.bill().of;
+    for _ in 0..5 {
+        kit.draw(Vec::new());
+        assert!(kit.bill().job.is_none() && kit.bill().of == made);
+    }
+    let rows = kit.bill().rows.len();
+    let id = kit.session.prj.devices["=A1+L1-Z1"].parts[0].id;
+    set_quantity(&mut kit.session, &kit.plugins, "=A1+L1-Z1", id, 7).unwrap();
+    kit.draw(Vec::new());
+    assert_eq!(kit.bill().rows.len(), rows, "the earlier rows stay until the new ones are there");
+    kit.settle();
+    assert_ne!(kit.bill().of, made);
+    assert_eq!(line(kit.bill(), "ZZ-1").quantity, 10.0);
+}
+
+#[test]
+fn a_quantity_is_one_undo_step_and_finds_its_reference_by_id() {
+    let mut kit = Kit::new();
+    kit.settle();
+    let used = line(kit.bill(), "ZZ-1").uses[0].clone();
+    // Another part came before it since the rows were made.
+    let mut prj = Project::clone(&kit.session.prj);
+    prj.devices.get_mut(&used.tag).unwrap().parts.insert(0, PartRef { number: "ZZ-0".into(), count: 1, total: true, ..Default::default() });
+    prj.sync_device_ids();
+    let mut session = Session::new(prj, None);
+    session.wait_opened(&kit.plugins);
+    let (before, rev) = (Project::clone(&session.prj), session.history.rev);
+    set_quantity(&mut session, &kit.plugins, &used.tag, used.id, 9).unwrap();
+    let counts: Vec<u32> = session.prj.devices[&used.tag].parts.iter().map(|p| p.count).collect();
+    assert_eq!((counts.as_slice(), session.history.rev), ([1, 9].as_slice(), rev + 1));
+    session.undo();
+    assert_eq!(Project::clone(&session.prj), before);
+    assert!(set_quantity(&mut session, &kit.plugins, "-NOPE1", 1, 2).is_err());
+    assert!(set_quantity(&mut session, &kit.plugins, &used.tag, u64::MAX, 2).is_err(), "a reference that is gone");
+}
+
+#[test]
+fn a_quantity_typed_in_the_list_is_set_when_the_field_is_left() {
+    let mut kit = Kit::new();
+    kit.bill().filter = "spare lamp".into();
+    kit.settle();
+    kit.click("ZZ-1");
+    assert_eq!(kit.bill().selected.as_ref().map(|s| s.1.as_str()), Some("ZZ-1"));
+    let (_, texts) = kit.draw(Vec::new());
+    let tag = texts.iter().find(|t| t.0 == "=A1+L1-Z1").expect("its devices are shown").1;
+    let field = texts.iter().find(|t| t.0 == "2" && (t.1.center().y - tag.center().y).abs() < 6.0).expect("its quantity").1.center();
+    let rev = kit.session.history.rev;
+    let button = |pressed| egui::Event::PointerButton { pos: field, button: egui::PointerButton::Primary, pressed, modifiers: NONE };
+    kit.draw(vec![egui::Event::PointerMoved(field)]);
+    kit.draw(vec![button(true)]);
+    kit.draw(vec![button(false)]);
+    kit.draw(Vec::new());
+    kit.draw(vec![egui::Event::Text("45".into())]);
+    assert_eq!(kit.session.history.rev, rev, "nothing is set while it is typed");
+    let key = |pressed| egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed, repeat: false, modifiers: NONE };
+    kit.draw(vec![key(true)]);
+    kit.draw(vec![key(false)]);
+    assert_eq!((kit.count("=A1+L1-Z1"), kit.count("=A2+L2-Z1"), kit.session.history.rev), (45, 3, rev + 1), "one undo step");
+}
+
+#[test]
+fn a_device_is_shown_and_its_part_replaced() {
+    let mut kit = Kit::new();
+    kit.bill().filter = "ZZ-1".into();
+    kit.bill().by = GroupBy::Location;
+    kit.settle();
+    assert_eq!(kit.bill().order.len(), 2, "a line for each location");
+    kit.bill().selected = Some(("+L2".into(), "ZZ-1".into()));
+    let out = {
+        let Kit { session, plugins, st, ctx, .. } = &mut kit;
+        // The first is the cell of the line, the last the link below it.
+        click_nth(ctx, "=A2+L2-Z1", 1, egui::PointerButton::Primary, NONE, &mut |ui| bill_pane(session, plugins, st, 0, false, &[], ui))
+    };
+    let out = out.show.or_else(|| {
+        let Kit { session, plugins, st, ctx, .. } = &mut kit;
+        click_nth(ctx, "=A2+L2-Z1", 0, egui::PointerButton::Primary, NONE, &mut |ui| bill_pane(session, plugins, st, 0, false, &[], ui)).show
+    });
+    assert_eq!(out.as_deref(), Some("=A2+L2-Z1"));
+    let out = {
+        let Kit { session, plugins, st, ctx, .. } = &mut kit;
+        crate::app::testkit::click_icon(ctx, "Replace part", &mut |ui| bill_pane(session, plugins, st, 0, false, &[], ui))
+    };
+    assert_eq!(out.replace, Some(("=A2+L2-Z1".into(), "ZZ-1".into())));
+    kit.view_only = true;
+    let out = {
+        let Kit { session, plugins, st, ctx, .. } = &mut kit;
+        crate::app::testkit::click_icon(ctx, "Replace part", &mut |ui| bill_pane(session, plugins, st, 0, true, &[], ui))
+    };
+    assert_eq!(out, BillOut::default(), "a viewer changes nothing");
+}
+
+#[test]
+fn a_column_sorts_within_the_groups() {
+    let mut kit = Kit::new();
+    kit.bill().by = GroupBy::Manufacturer;
+    kit.settle();
+    let bill = kit.bill();
+    let cols = Col::of(GroupBy::Manufacturer);
+    assert!(!cols.contains(&Col::Manufacturer), "the group is the manufacturer");
+    let column = cols.iter().position(|c| *c == Col::Quantity).unwrap();
+    bill.sort_rows(&cols, Some(Sort { column, descending: true }));
+    for w in bill.order.windows(2) {
+        let (a, b) = (&bill.rows[w[0]], &bill.rows[w[1]]);
+        assert!(a.at <= b.at, "the groups stay together");
+        let known = !a.line.unknown_length && !b.line.unknown_length;
+        assert!(a.at < b.at || !known || a.line.quantity >= b.line.quantity - 0.01, "{} {}", a.quantity, b.quantity);
+    }
+}
+
+#[test]
+fn each_project_window_keeps_its_own_bill() {
+    let mut kit = Kit::new();
+    kit.bill().filter = "lamp".into();
+    kit.settle();
+    assert!(kit.st.ready(0) && !kit.st.ready(1));
+    assert!(kit.st.projects.entry(1).or_default().filter.is_empty());
+    kit.st.forget_project(0);
+    assert!(!kit.st.ready(0) && kit.st.projects.contains_key(&1));
+}
+
+/// A narrow pane shortens the cells; nothing is drawn beside it.
+#[test]
+fn a_narrow_pane_keeps_everything_inside() {
+    let mut kit = Kit::new();
+    kit.bill().filter = "spare lamp".into();
+    kit.settle();
+    kit.click("ZZ-1");
+    let Kit { session, plugins, st, .. } = &mut kit;
+    let ctx = egui::Context::default();
+    for _ in 0..3 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(260.0, 600.0))), ..Default::default() };
+        let mut used = egui::Rect::NOTHING;
+        ctx.run_ui(input, |ui| {
+            bill_pane(session, plugins, st, 0, false, &[], ui);
+            used = ui.min_rect();
+        })
+        .drop_without_applying_deltas();
+        assert!(used.width() <= 262.0, "{used:?}");
+    }
+}

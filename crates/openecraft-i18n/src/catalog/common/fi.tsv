@@ -369,6 +369,7 @@ Graphics	Grafiikka
 Grid	Ruudukko
 Grid operator	Verkkoyhtiö
 Group	Ryhmä
+Group by	Ryhmittelyperuste
 Group the pages by structure	Ryhmittele sivut rakenteen mukaan
 Groups	Ryhmät
 Harness	Johtosarja
@@ -616,6 +617,7 @@ No observer {}	Ei tarkkailijaa {}
 No page named {}	Ei sivua nimeltä {}
 No page with id {}	Sivua tunnuksella {} ei ole
 No page {}	Sivua {} ei ole
+No part reference {} on device {}	Laitteella {1} ei ole osaviittausta {0}
 No part {}	Ei osaa {}
 No part {} in the project	Projektissa ei ole osaa {}
 No parts found	Osia ei löytynyt

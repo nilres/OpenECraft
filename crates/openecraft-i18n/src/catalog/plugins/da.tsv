@@ -707,6 +707,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Viser PCT-sløjferne i forplanlægningen og P&ID-instrumenterne med deres enheder og projekteringsstatus
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Viser T-stykker, hjørner, krydsninger og broer med deres føring og forbindelsens ledere
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Viser tilbehør, der passer til en artikel eller en enheds artikler, og de artikler, et tilbehør passer til (projektartikler, indbyggede og medfølgende kataloger)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Viser styklisten i grupper: hver artikel med antal, artikelreferencerne for enhederne bag (betegnelse med indeks til set_device_part_quantity og id til replace_device_part) og hvad der ellers bruger den
 Lists the checks of the project check (built-in and of plugins) and whether they run	Viser projektkontrollens kontroller (indbyggede og fra plugins), og om de køres
 Lists the code steps of plugins a report definition can name (code): name and title	Viser kodetrinnene i plugins, som en rapportdefinition kan nævne (code): navn og titel
 Lists the connection classes with the number of wires that refer to each	Viser forbindelsesklasserne med antallet af ledninger, der henviser til hver
@@ -1038,6 +1039,7 @@ Only the items whose number starts with these segments, e.g. 1.10	Kun elementern
 Only the objects of this work area	Kun objekterne i dette arbejdsområde
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Kun siderne i denne strukturknude, f.eks. =A1, +L1 eller =A1+L1
 Only the pages of this work area (list_structure)	Kun siderne i dette arbejdsområde (list_structure)
+Only the parts with this text in number, type, description or manufacturer	Kun artikler med denne tekst i nummer, type, beskrivelse eller producent
 Only the settings that come from this level: default, company, workstation, user or project	Kun indstillingerne, der kommer fra dette niveau: default, company, workstation, user eller project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Kun symbolerne for denne enhed eller kabeldefinitionerne for dette kabel (dets betegnelse)
 Only the texts of this symbol, wire or cable definition line	Kun teksterne for dette symbol, denne ledning eller denne kabeldefinitionslinje
@@ -1859,6 +1861,7 @@ main (default), supplementary or functional	main (standard), supplementary eller
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale tommer) eller fraction (tommer med brøker ned til 1/16)
 mounted, problem or open	mounted, problem eller open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond eller accessory
+none (default), manufacturer, product_group, structure or location of the devices	none (standard), manufacturer, product_group, structure eller location for enhederne
 numbers or letters	numbers eller letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (på tagkroge), tilted (skråt) eller east_west (øst-vest, flade tage); jordmonteret: ground (på stolper)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standard: et nummer én gang pr. afsnit) eller per_designation (&EFS/1 og &EMA/1)

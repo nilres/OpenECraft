@@ -717,8 +717,13 @@ fn add_components(to: &mut Vec<(String, f32)>, components: impl IntoIterator<Ite
 /// their assemblies from the bill of parts (roadmap 2.22), then harnesses, cables, field, layout,
 /// wiring and marking material, whose assemblies are expanded the same way.
 pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core::production::Ends, conns: &[Connection]) -> BTreeMap<String, BomGroup> {
+    bom_groups_of(prj, openecraft_core::bill::bill_of_parts(prj, idx, openecraft_core::bill::Scope::Project), idx, wiring, ends, conns)
+}
+
+/// [`bom_groups`] with the bill of parts read already. In [`BomGroup::used`] the devices of its rows come first.
+pub(crate) fn bom_groups_of(prj: &Project, bill: Vec<openecraft_core::bill::BillRow>, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core::production::Ends, conns: &[Connection]) -> BTreeMap<String, BomGroup> {
     let mut groups: BTreeMap<String, BomGroup> = BTreeMap::new();
-    for r in openecraft_core::bill::bill_of_parts(prj, idx, openecraft_core::bill::Scope::Project) {
+    for r in bill {
         match r.within.first() {
             Some(top) => add_components(&mut groups.entry(top.clone()).or_default().components, [(r.part, r.quantity)]),
             None => {
@@ -773,6 +778,16 @@ pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends
     groups
 }
 
+/// The parts of metered cables without a length: how much of them is needed is not known.
+pub(crate) fn unknown_lengths(prj: &Project) -> BTreeSet<&String> {
+    prj.cables
+        .iter()
+        .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
+        .filter(|c| openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m"))
+        .map(|c| &c.part)
+        .collect()
+}
+
 /// The part data the forms of the bill of materials name (its standard form and its schemes)
 /// that are not columns of its own, in the order they are named.
 fn bom_part_columns(prj: &Project, own: &[Text]) -> Vec<&'static openecraft_core::properties::PropDef> {
@@ -814,14 +829,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core
     }
     let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
     let groups = bom_groups(prj, idx, wiring, ends, conns);
-    // Metered cable without a length: its quantity is not known.
-    let unknown_lengths: BTreeSet<&String> = prj
-        .cables
-        .iter()
-        .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
-        .filter(|c| openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m"))
-        .map(|c| &c.part)
-        .collect();
+    let unknown_lengths = unknown_lengths(prj);
     // Wiring and mounting material may come straight from the built-in catalog.
     let cuts = panel::cut_pieces(prj);
     // Totals per currency: prices in different currencies are never added up.

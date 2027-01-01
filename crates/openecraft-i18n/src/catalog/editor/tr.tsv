@@ -241,8 +241,10 @@ Allow until the editor closes	Düzenleyici kapanana kadar izin ver
 Along:	Birlikte:
 Also copy revisions, checkpoints and review records	Revizyonları, kontrol noktalarını ve inceleme kayıtlarını da kopyala
 Also for other devices with auxiliary contacts	Yardımcı kontakları olan diğer cihazlar için de
+Also for: {}	Ayrıca şunun için: {}
 Also taken back, as they were made after it: {}	Sonrasında yapıldıkları için bunlar da geri alındı: {}
 Also the groups that do not fit the function definition	Fonksiyon tanımına uymayan gruplar da
+Also written: {}	Şöyle de yazılmış: {}
 Alt+click follows this value in the timing diagram	Alt+tıklama bu değeri zaman diyagramında izler
 Altitude	Rakım
 Always	Her zaman
@@ -671,6 +673,7 @@ Consecutive addresses from the start byte, in schematic order	Başlangıç bayt�
 Contact image of coils and overload relays	Bobinlerin ve termik rölelerin kontak görüntüsü
 Contact image placed by hand	Kontak görüntüsü elle yerleştirildi
 Contacts with connection points	Bağlantı noktalı kontaklar
+Contains: {}	İçeriği: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Etkin olmayan bir seçeneğin içeriği değerlendirilmez, raporlanmaz veya dışa aktarılmaz. Sayfasında soluk çizilir veya gizlidir (Görünüm › Kapalı seçenekler).
 Context	Bağlam
 Control point {} added to {}: routing again…	Ara nokta {} eklendi ({}): yeniden döşeniyor…
@@ -716,8 +719,11 @@ Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
 Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi alanında düzeltin veya atmak için Metin sekmesine geçin.
 Correct the tags in red to number the devices.	Cihazları numaralandırmak için kırmızı etiketleri düzeltin.
+Counted	Sayılan
 Counted as 0 kg, no part: {}	0 kg sayıldı, parçası yok: {}
 Counted as 0 kg, no weight: {}	0 kg sayıldı, ağırlığı yok: {}
+Counted from the terminal strip	Klemens şeridinden sayıldı
+Counted once for each terminal or pin	Her klemens veya pin için bir kez sayılır
 Counter-clockwise, about the middle of the cutout	Saat yönünün tersine, kesimin ortası etrafında
 Counter-clockwise, e.g. 90 for texts running upwards	Saat yönünün tersine, ör. yukarı doğru giden metinler için 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	Kapak sayfası, genel bakış, grafik, rapor, montaj yerleşimi veya bir sayfa şablonu
@@ -1111,6 +1117,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Onarımın değiştirdiği her dosya önce proje klasörünün yanına kopyalanır. Diğer tüm dosyalar olduğu gibi kalır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
 Every library item that can be judged is used.	Değerlendirilebilen her kitaplık öğesi kullanılıyor.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Projenin her parçası miktarı ve cihazlarıyla, üreticiye, ürün grubuna veya yapıya göre: miktarları değiştirme, parçaları değiştirme
 Every project without a value of its own takes this one	Kendi değeri olmayan her proje bunu alır
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Her başlangıç projesiz başlar: son projeler, tanıtım ve örnek projeler ve eğitim
 Every symbol of the project is placed	Projenin tüm sembolleri yerleştirilmiş
@@ -2966,6 +2973,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	Pa
 Show the ribbon	Şeridi göster
 Show the welcome page	Başlangıç sayfasını göster
 Show this wire	Bu teli göster
+Show what needs it	Neyin gereksindiğini göster
 Show who may use the project	Projeyi kimlerin kullanabileceğini göster
 Shown	Gösterilir
 Shown as \"Name: value\"	\"Ad: değer\" olarak gösterilir
@@ -3444,6 +3452,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Proje klasörü tarayıcıda açılamadı.
 The project folder could not be written: {}	Proje klasörü yazılamadı: {}
 The project folder has a new project ID	Proje klasörünün yeni bir proje kimliği var
+The project has no data of this part	Projede bu parçanın verisi yok
 The project has no reference drawings	Projede referans çizimi yok
 The project has no rooms	Projede oda yok
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proje arka planda analiz edilip kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra analize ihtiyaç duyan görünümler bu bitene kadar boş kalır.

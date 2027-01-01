@@ -1444,3 +1444,17 @@ fn devices_are_numbered_by_scope_in_a_group_and_with_tags_of_their_own() {
         refused(&p, &prj, "renumber_devices", wrong);
     }
 }
+
+#[test]
+fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
+    let mut s = demo_session();
+    let all = run(&mut s, "list_bill_of_materials", json!({})).unwrap();
+    let parts = all[0]["parts"].as_array().unwrap().clone();
+    assert_eq!(all.as_array().unwrap().len(), 1);
+    let (line, used) = parts.iter().find_map(|l| Some((l, l["devices"].as_array()?.iter().find(|d| d["id"].is_u64() && d["index"].is_u64() && d["quantity"].as_f64() == d["count"].as_f64())?))).unwrap();
+    run(&mut s, "set_device_part_quantity", json!({ "tag": used["tag"], "index": used["index"], "count": used["count"].as_u64().unwrap() + 2 })).unwrap();
+    let now = run(&mut s, "list_bill_of_materials", json!({ "part": line["part"], "group_by": "manufacturer" })).unwrap();
+    let found = now.as_array().unwrap().iter().flat_map(|g| g["parts"].as_array().unwrap()).find(|l| l["part"] == line["part"]).unwrap();
+    assert_eq!(found["quantity"].as_f64().unwrap(), line["quantity"].as_f64().unwrap() + 2.0);
+    assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).is_err());
+}

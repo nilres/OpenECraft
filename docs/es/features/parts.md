@@ -382,6 +382,16 @@ una sala.
   nivel, y un mensaje aceptado como comprobado sigue aceptado en la siguiente ejecución. El árbol de artículos del
   proyecto marca los que tienen mensajes abiertos, y un clic en el mensaje del panel Mensajes abre el artículo.
 
+El panel *Lista de materiales* lista cada artículo con su cantidad tal como la cuenta el
+informe, sin agrupar o por fabricante, grupo de productos, estructura o ubicación de los
+dispositivos. Un clic en el título de una columna la ordena. Un clic en un número de artículo
+muestra sus dispositivos debajo de la lista: allí se cambia la cantidad, se reemplaza el
+artículo y un clic en el identificador lleva al dispositivo en su página o en la disposición
+del armario. Los cables, las envolventes y el material de cableado y de marcado se nombran allí
+sin cantidad propia que editar; un cable por metros sin longitud cuenta como `?`. Los números
+de artículo que solo difieren en mayúsculas o espacios se nombran entre sí. Comando:
+`list_bill_of_materials`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y

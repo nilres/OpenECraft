@@ -707,6 +707,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Lista as malhas de instrumentação do pré-planejamento e dos instrumentos do P&ID com seus dispositivos e o status de projeto
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Lista as peças em T, cantos, cruzamentos e pontes com o seu encaminhamento e os fios da sua conexão
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Lista os acessórios que servem numa peça ou nas peças de um dispositivo e as peças em que um acessório serve (peças do projeto, catálogos integrados e incluídos)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Lista a lista de materiais por grupos: cada peça com a quantidade, as referências de peça dos dispositivos que a usam (identificador com o índice para set_device_part_quantity e o id para replace_device_part) e o que mais precisa dela
 Lists the checks of the project check (built-in and of plugins) and whether they run	Lista as verificações da verificação do projeto (integradas e de plug-ins) e se elas são executadas
 Lists the code steps of plugins a report definition can name (code): name and title	Lista as etapas de código de plugins que uma definição de relatório pode nomear (code): nome e título
 Lists the connection classes with the number of wires that refer to each	Lista as classes de conexão com o número de fios que se referem a cada uma
@@ -1038,6 +1039,7 @@ Only the items whose number starts with these segments, e.g. 1.10	Somente os ite
 Only the objects of this work area	Somente os objetos desta área de trabalho
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Somente as páginas deste nó de estrutura, p. ex. =A1, +L1 ou =A1+L1
 Only the pages of this work area (list_structure)	Apenas as páginas desta área de trabalho (list_structure)
+Only the parts with this text in number, type, description or manufacturer	Apenas as peças com este texto no número, tipo, descrição ou fabricante
 Only the settings that come from this level: default, company, workstation, user or project	Só as configurações que vêm deste nível: default, company, workstation, user ou project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Somente os símbolos deste dispositivo ou as definições de cabo deste cabo (sua identificação)
 Only the texts of this symbol, wire or cable definition line	Somente os textos deste símbolo, fio ou linha de definição de cabo
@@ -1859,6 +1861,7 @@ main (default), supplementary or functional	main (padrão), supplementary ou fun
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (polegadas decimais) ou fraction (polegadas com frações até 1/16)
 mounted, problem or open	mounted, problem ou open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond ou accessory
+none (default), manufacturer, product_group, structure or location of the devices	none (padrão), manufacturer, product_group, structure ou location dos dispositivos
 numbers or letters	numbers ou letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (sobre ganchos de telhado), tilted (inclinado) ou east_west (leste-oeste, telhados planos); no solo: ground (sobre estacas)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (padrão: um número uma vez por seção) ou per_designation (&EFS/1 e &EMA/1)

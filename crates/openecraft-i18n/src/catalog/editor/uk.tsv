@@ -238,8 +238,10 @@ Allow until the editor closes	Дозволити до закриття реда�
 Along:	Разом із:
 Also copy revisions, checkpoints and review records	Копіювати також ревізії, контрольні точки та записи перевірок
 Also for other devices with auxiliary contacts	Також для інших пристроїв із допоміжними контактами
+Also for: {}	Також для: {}
 Also taken back, as they were made after it: {}	Також скасовано, бо зроблено після цього: {}
 Also the groups that do not fit the function definition	Також групи, що не відповідають визначенню функції
+Also written: {}	Також записано: {}
 Alt+click follows this value in the timing diagram	Alt+клацання відстежує це значення на часовій діаграмі
 Altitude	Висота встановлення
 Always	Завжди
@@ -655,6 +657,7 @@ Consecutive addresses from the start byte, in schematic order	Послідовн
 Contact image of coils and overload relays	Відображення контактів котушок і теплових реле
 Contact image placed by hand	Відображення контактів розміщено вручну
 Contacts with connection points	Контакти з точками підключення
+Contains: {}	Містить: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Вміст неактивної опції не обробляється, не потрапляє до звітів і не експортується. На своїй сторінці він намальований блідо або прихований (Вигляд › Вимкнені опції).
 Context	Контекст
 Control point {} added to {}: routing again…	Опорну точку {} додано до {}: повторне прокладання…
@@ -698,8 +701,11 @@ Corner {}	Кут {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Кут: два проводи під прямим кутом; за ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним
 Correct the element in its field, or switch to the Text tab to drop it.	Виправте елемент у його полі або перейдіть на вкладку «Текст», щоб відкинути його.
 Correct the tags in red to number the devices.	Виправте позначення, виділені червоним, щоб пронумерувати пристрої.
+Counted	Враховано
 Counted as 0 kg, no part: {}	Враховано як 0 кг, без виробу: {}
 Counted as 0 kg, no weight: {}	Враховано як 0 кг, без маси: {}
+Counted from the terminal strip	Пораховано за клемною колодкою
+Counted once for each terminal or pin	Враховується один раз на кожну клему або контакт
 Counter-clockwise, about the middle of the cutout	Проти годинникової стрілки, навколо центра вирізу
 Counter-clockwise, e.g. 90 for texts running upwards	Проти годинникової стрілки, наприклад 90 для текстів, що йдуть угору
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульна сторінка, огляд, графіка, звіт, монтажне компонування або шаблон сторінки
@@ -1068,6 +1074,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Кожен файл, який змінює виправлення, спочатку копіюється поруч із папкою проєкту. Усі інші файли залишаються без змін.
 Every item of the scope that meets the conditions must meet the requirement.	Кожен елемент області, що відповідає умовам, має відповідати вимозі.
 Every library item that can be judged is used.	Усі елементи бібліотеки, які можна оцінити, використовуються.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Кожен виріб проєкту з кількістю та пристроями, за виробником, групою виробів або структурою: зміна кількості, заміна виробів
 Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Кожен запуск починається без проєкту: останні проєкти, демонстраційний проєкт і приклади та навчальний посібник
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
@@ -2884,6 +2891,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	П
 Show the ribbon	Показати стрічку
 Show the welcome page	Показати початкову сторінку
 Show this wire	Показати цей провід
+Show what needs it	Показати, де він потрібен
 Show who may use the project	Показати, хто може використовувати проєкт
 Shown	Показується
 Shown as \"Name: value\"	Показано як «Назва: значення»
@@ -3335,6 +3343,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Не вдалося відкрити папку проєкту в браузері.
 The project folder could not be written: {}	Не вдалося записати папку проєкту: {}
 The project folder has a new project ID	Папка проєкту має новий ID проєкту
+The project has no data of this part	У проєкті немає даних про цей виріб
 The project has no reference drawings	У проєкті немає опорних креслень
 The project has no rooms	Проєкт не має приміщень
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проєкт аналізується й перевіряється у фоновому режимі; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів види, яким потрібен аналіз, залишаються порожніми до його завершення.

@@ -238,8 +238,10 @@ Allow until the editor closes	Permite până la închiderea editorului
 Along:	Împreună cu:
 Also copy revisions, checkpoints and review records	Copiază și reviziile, punctele de control și înregistrările de revizuire
 Also for other devices with auxiliary contacts	Și pentru alte dispozitive cu contacte auxiliare
+Also for: {}	Și pentru: {}
 Also taken back, as they were made after it: {}	Retrase și acestea, deoarece au fost făcute după aceea: {}
 Also the groups that do not fit the function definition	Inclusiv grupele care nu corespund definiției de funcție
+Also written: {}	Scris și: {}
 Alt+click follows this value in the timing diagram	Alt+clic urmărește această valoare în diagrama de timp
 Altitude	Altitudine
 Always	Întotdeauna
@@ -656,6 +658,7 @@ Consecutive addresses from the start byte, in schematic order	Adrese consecutive
 Contact image of coils and overload relays	Imaginea contactelor bobinelor și releelor termice
 Contact image placed by hand	Imaginea contactelor plasată manual
 Contacts with connection points	Contacte cu puncte de conexiune
+Contains: {}	Conține: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Conținutul unei opțiuni inactive nu este evaluat, raportat sau exportat. Pe pagina sa este desenat estompat sau ascuns (Vizualizare › Opțiuni dezactivate).
 Context	Context
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
@@ -699,8 +702,11 @@ Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Correct the element in its field, or switch to the Text tab to drop it.	Corectați elementul în câmpul său sau treceți la fila Text pentru a-l abandona.
 Correct the tags in red to number the devices.	Corectați identificatorii cu roșu pentru a numerota dispozitivele.
+Counted	Numărat
 Counted as 0 kg, no part: {}	Socotite 0 kg, fără piesă: {}
 Counted as 0 kg, no weight: {}	Socotite 0 kg, fără greutate: {}
+Counted from the terminal strip	Numărat din șirul de borne
+Counted once for each terminal or pin	Numărat o dată pentru fiecare bornă sau pin
 Counter-clockwise, about the middle of the cutout	În sens antiorar, în jurul centrului decupajului
 Counter-clockwise, e.g. 90 for texts running upwards	În sens antiorar, de ex. 90 pentru texte orientate în sus
 Cover sheet, overview, graphics, report, mounting layout or a page template	Copertă, prezentare generală, grafică, raport, amplasare de montaj sau un șablon de pagină
@@ -1069,6 +1075,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Fiecare fișier modificat de reparație este mai întâi copiat lângă dosarul proiectului. Toate celelalte fișiere rămân așa cum sunt.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every library item that can be judged is used.	Toate elementele de bibliotecă ce pot fi evaluate sunt folosite.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Fiecare articol al proiectului cu cantitatea și dispozitivele sale, după producător, grupă de produse sau structură: modificarea cantităților, înlocuirea articolelor
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Fiecare pornire începe fără proiect: proiecte recente, proiectele demonstrative și exemplele și tutorialul
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
@@ -2885,6 +2892,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	Af
 Show the ribbon	Afișarea panglicii
 Show the welcome page	Afișează pagina de start
 Show this wire	Afișare acest conductor
+Show what needs it	Arată ce are nevoie de el
 Show who may use the project	Afișați cine poate folosi proiectul
 Shown	Afișat
 Shown as \"Name: value\"	Afișat ca \"Nume: valoare\"
@@ -3335,6 +3343,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Dosarul de proiect nu a putut fi deschis în browser.
 The project folder could not be written: {}	Dosarul de proiect nu a putut fi scris: {}
 The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou
+The project has no data of this part	Proiectul nu are date despre acest articol
 The project has no reference drawings	Proiectul nu are desene de referință
 The project has no rooms	Proiectul nu are încăperi
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proiectul este analizat și verificat în fundal; până la final, rezultatele afișate sunt ale unei stări anterioare. După ce pagini, dispozitive sau fire au fost adăugate sau șterse, vederile care au nevoie de analiză rămân goale până când aceasta se termină.

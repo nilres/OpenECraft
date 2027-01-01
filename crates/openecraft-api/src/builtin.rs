@@ -325,7 +325,7 @@ pub const TYPED: &[&str] = &[
     "list_pages", "get_page", "list_cross_references", "list_sections",
     "list_page_types", "define_page_type", "set_page_type", "delete_page", "duplicate_pages", "move_pages", "sort_pages", "renumber_page", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
-    "add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "select_variants", "set_part_data", "replace_part", "save_project_part", "delete_project_part", "remove_device_part", "replace_device_part", "add_accessories", "list_accessory_lists", "set_accessory_list", "set_part_accessory", "remove_part_accessory", "set_part_mounting", "set_part_macro", "list_part_functions", "set_part_function", "copy_part_symbols", "use_part_symbols", "list_part_variants", "set_part_variant_default", "remove_part_variant",
+    "add_device_part", "list_bill_of_materials", "set_device_part_quantity", "add_accessory", "select_part", "select_variants", "set_part_data", "replace_part", "save_project_part", "delete_project_part", "remove_device_part", "replace_device_part", "add_accessories", "list_accessory_lists", "set_accessory_list", "set_part_accessory", "remove_part_accessory", "set_part_mounting", "set_part_macro", "list_part_functions", "set_part_function", "copy_part_symbols", "use_part_symbols", "list_part_variants", "set_part_variant_default", "remove_part_variant",
     // structure
     "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "structure_notation", "set_structure_notation", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring

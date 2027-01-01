@@ -238,8 +238,10 @@ Allow until the editor closes	Zezwól do zamknięcia edytora
 Along:	Razem z:
 Also copy revisions, checkpoints and review records	Kopiuj także rewizje, punkty kontrolne i zapisy przeglądów
 Also for other devices with auxiliary contacts	Także dla innych urządzeń ze stykami pomocniczymi
+Also for: {}	Także dla: {}
 Also taken back, as they were made after it: {}	Cofnięto także, ponieważ wykonano je później: {}
 Also the groups that do not fit the function definition	Także grupy, które nie pasują do definicji funkcji
+Also written: {}	Zapisano też: {}
 Alt+click follows this value in the timing diagram	Alt+kliknięcie śledzi tę wartość na wykresie czasowym
 Altitude	Wysokość n.p.m.
 Always	Zawsze
@@ -656,6 +658,7 @@ Consecutive addresses from the start byte, in schematic order	Kolejne adresy od 
 Contact image of coils and overload relays	Obraz styków cewek i przekaźników termicznych
 Contact image placed by hand	Obraz styków umieszczony ręcznie
 Contacts with connection points	Styki z punktami połączeń
+Contains: {}	Zawiera: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Zawartość nieaktywnej opcji nie jest oceniana, raportowana ani eksportowana. Na swojej stronie jest rysowana blado lub ukryta (Widok › Wyłączone opcje).
 Context	Kontekst
 Control point {} added to {}: routing again…	Dodano punkt pośredni {} do {}: ponowne prowadzenie…
@@ -699,8 +702,11 @@ Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
 Correct the tags in red to number the devices.	Popraw oznaczenia na czerwono, aby ponumerować urządzenia.
+Counted	Policzono
 Counted as 0 kg, no part: {}	Liczone jako 0 kg, bez części: {}
 Counted as 0 kg, no weight: {}	Liczone jako 0 kg, bez masy: {}
+Counted from the terminal strip	Policzone z listwy zaciskowej
+Counted once for each terminal or pin	Liczone raz na każdy zacisk lub styk
 Counter-clockwise, about the middle of the cutout	Przeciwnie do ruchu wskazówek zegara, wokół środka wycięcia
 Counter-clockwise, e.g. 90 for texts running upwards	Przeciwnie do ruchu wskazówek zegara, np. 90 dla tekstów biegnących w górę
 Cover sheet, overview, graphics, report, mounting layout or a page template	Strona tytułowa, przegląd, grafika, raport, zabudowa lub szablon strony
@@ -1069,6 +1075,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Każdy plik zmieniany przez naprawę jest najpierw kopiowany obok folderu projektu. Wszystkie inne pliki pozostają bez zmian.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
 Every library item that can be judged is used.	Każdy element biblioteki, który można ocenić, jest używany.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Każdy artykuł projektu z ilością i urządzeniami, według producenta, grupy produktów lub struktury: zmiana ilości, zastępowanie artykułów
 Every project without a value of its own takes this one	Każdy projekt bez własnej wartości przyjmuje tę
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Każde uruchomienie zaczyna się bez projektu: ostatnie projekty, projekty demonstracyjne i przykładowe oraz samouczek
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Każde narzędzie jest panelem: przeciągnij jego kartę obok strony, do nawigatorów lub na zewnątrz jako okno.
@@ -2886,6 +2893,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	Po
 Show the ribbon	Pokaż wstążkę
 Show the welcome page	Pokaż stronę startową
 Show this wire	Pokaż ten przewód
+Show what needs it	Pokaż, co go potrzebuje
 Show who may use the project	Pokaż, kto może korzystać z projektu
 Shown	Pokazywane
 Shown as \"Name: value\"	Wyświetlane jako \"Nazwa: wartość\"
@@ -3337,6 +3345,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Nie udało się otworzyć folderu projektu w przeglądarce.
 The project folder could not be written: {}	Nie udało się zapisać folderu projektu: {}
 The project folder has a new project ID	Folder projektu ma nowy identyfikator projektu
+The project has no data of this part	Projekt nie ma danych tego artykułu
 The project has no reference drawings	Projekt nie ma rysunków referencyjnych
 The project has no rooms	Projekt nie ma pomieszczeń
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt jest analizowany i sprawdzany w tle; do tego czasu pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów widoki, które potrzebują analizy, pozostają puste do jej zakończenia.

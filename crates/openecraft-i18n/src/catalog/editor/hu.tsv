@@ -239,8 +239,10 @@ Allow until the editor closes	Engedélyezés a szerkesztő bezárásáig
 Along:	Mellékelve:
 Also copy revisions, checkpoints and review records	A revíziók, ellenőrzőpontok és felülvizsgálati bejegyzések másolása is
 Also for other devices with auxiliary contacts	Más, segédérintkezős készülékekhez is
+Also for: {}	Ehhez is: {}
 Also taken back, as they were made after it: {}	Szintén visszavonva, mert utána készültek: {}
 Also the groups that do not fit the function definition	A funkciódefiníciónak nem megfelelő csoportok is
+Also written: {}	Így is írva: {}
 Alt+click follows this value in the timing diagram	Az Alt+kattintás követi ezt az értéket az idődiagramon
 Altitude	Tengerszint feletti magasság
 Always	Mindig
@@ -657,6 +659,7 @@ Consecutive addresses from the start byte, in schematic order	Egymást követő 
 Contact image of coils and overload relays	Tekercsek és hőkioldók érintkezőtükre
 Contact image placed by hand	Kézzel elhelyezett érintkezőtükör
 Contacts with connection points	Érintkezők csatlakozási pontokkal
+Contains: {}	Tartalma: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Az inaktív opció tartalma nem kerül kiértékelésre, kimutatásba vagy exportálásra. Az oldalán halványan látszik vagy rejtve van (Nézet › Kikapcsolt opciók).
 Context	Kontextus
 Control point {} added to {}: routing again…	{}. támpont hozzáadva ({}): újrafektetés…
@@ -700,8 +703,11 @@ Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Correct the element in its field, or switch to the Text tab to drop it.	Javítsa az elemet a mezőjében, vagy váltson a Szöveg lapra az elvetéséhez.
 Correct the tags in red to number the devices.	Javítsa ki a piros azonosítókat a készülékek számozásához.
+Counted	Számolva
 Counted as 0 kg, no part: {}	0 kg-mal számolva, alkatrész nélkül: {}
 Counted as 0 kg, no weight: {}	0 kg-mal számolva, tömeg nélkül: {}
+Counted from the terminal strip	A sorkapocsléc alapján számolva
+Counted once for each terminal or pin	Sorkapcsonként vagy érintkezőnként egyszer számolva
 Counter-clockwise, about the middle of the cutout	Az óramutató járásával ellentétesen, a kivágás közepe körül
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
 Cover sheet, overview, graphics, report, mounting layout or a page template	Fedőlap, áttekintés, grafika, kimutatás, szerelési elrendezés vagy oldalsablon
@@ -1071,6 +1077,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	A javítás minden fájlt, amelyet módosít, először a projektmappa mellé másol. Az összes többi fájl változatlan marad.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every library item that can be judged is used.	Minden megítélhető könyvtári elem használatban van.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	A projekt minden alkatrésze mennyiséggel és készülékekkel, gyártó, termékcsoport vagy struktúra szerint: mennyiségek módosítása, alkatrészek cseréje
 Every project without a value of its own takes this one	Minden saját érték nélküli projekt ezt veszi át
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Minden indítás projekt nélkül kezdődik: legutóbbi projektek, a bemutató- és mintaprojektek és az oktatóanyag
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
@@ -2889,6 +2896,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	A 
 Show the ribbon	A menüszalag megjelenítése
 Show the welcome page	A kezdőlap megjelenítése
 Show this wire	A vezeték megjelenítése
+Show what needs it	Mutassa, mihez kell
 Show who may use the project	Annak megjelenítése, hogy ki használhatja a projektet
 Shown	Megjelenik
 Shown as \"Name: value\"	Megjelenítve: \"Név: érték\"
@@ -3340,6 +3348,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	A projektmappát nem sikerült megnyitni a böngészőben.
 The project folder could not be written: {}	A projektmappát nem sikerült írni: {}
 The project folder has a new project ID	A projektmappa új projektazonosítót kapott
+The project has no data of this part	A projektben nincs adat erről az alkatrészről
 The project has no reference drawings	A projektnek nincsenek referenciarajzai
 The project has no rooms	A projektnek nincsenek helyiségei
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	A projekt elemzése és ellenőrzése a háttérben fut; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után az elemzést igénylő nézetek üresek maradnak, amíg el nem készül.

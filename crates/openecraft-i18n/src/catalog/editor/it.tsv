@@ -238,8 +238,10 @@ Allow until the editor closes	Consenti fino alla chiusura dell'editor
 Along:	Con:
 Also copy revisions, checkpoints and review records	Copia anche revisioni, punti di controllo e note di revisione
 Also for other devices with auxiliary contacts	Anche per altri dispositivi con contatti ausiliari
+Also for: {}	Anche per: {}
 Also taken back, as they were made after it: {}	Annullati anche questi, perché eseguiti dopo: {}
 Also the groups that do not fit the function definition	Anche i gruppi che non corrispondono alla definizione di funzione
+Also written: {}	Scritto anche: {}
 Alt+click follows this value in the timing diagram	Alt+clic segue questo valore nel diagramma temporale
 Altitude	Altitudine
 Always	Sempre
@@ -656,6 +658,7 @@ Consecutive addresses from the start byte, in schematic order	Indirizzi consecut
 Contact image of coils and overload relays	Immagine dei contatti di bobine e relè termici
 Contact image placed by hand	Immagine dei contatti posizionata manualmente
 Contacts with connection points	Contatti con punti di connessione
+Contains: {}	Contiene: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Il contenuto di un'opzione non attiva non viene valutato, incluso nei report o esportato. Sulla sua pagina è disegnato in modo tenue o nascosto (Visualizza › Opzioni disattivate).
 Context	Contesto
 Control point {} added to {}: routing again…	Punto di passaggio {} aggiunto a {}: nuovo instradamento…
@@ -699,8 +702,11 @@ Corner {}	Angolo {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Angolo: due conduttori ad angolo retto; con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati
 Correct the element in its field, or switch to the Text tab to drop it.	Correggi l'elemento nel suo campo o passa alla scheda Testo per scartarlo.
 Correct the tags in red to number the devices.	Correggere le sigle in rosso per numerare i dispositivi.
+Counted	Contato
 Counted as 0 kg, no part: {}	Contati come 0 kg, senza parte: {}
 Counted as 0 kg, no weight: {}	Contate come 0 kg, senza peso: {}
+Counted from the terminal strip	Contato dalla morsettiera
+Counted once for each terminal or pin	Contato una volta per ogni morsetto o pin
 Counter-clockwise, about the middle of the cutout	In senso antiorario, attorno al centro dell'apertura
 Counter-clockwise, e.g. 90 for texts running upwards	In senso antiorario, ad es. 90 per testi che salgono
 Cover sheet, overview, graphics, report, mounting layout or a page template	Copertina, panoramica, grafica, report, layout di montaggio o un modello di pagina
@@ -1069,6 +1075,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Ogni file modificato dalla riparazione viene prima copiato accanto alla cartella del progetto. Tutti gli altri file restano come sono.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
 Every library item that can be judged is used.	Ogni elemento di libreria che si può valutare è usato.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Ogni articolo del progetto con quantità e dispositivi, per produttore, gruppo di prodotti o struttura: modificare le quantità, sostituire gli articoli
 Every project without a value of its own takes this one	Ogni progetto senza un valore proprio usa questo
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Ogni avvio inizia senza progetto: progetti recenti, i progetti dimostrativi e di esempio e il tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
@@ -2885,6 +2892,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	Mo
 Show the ribbon	Mostra la barra multifunzione
 Show the welcome page	Mostra la pagina iniziale
 Show this wire	Mostra questo conduttore
+Show what needs it	Mostra che cosa lo richiede
 Show who may use the project	Mostra chi può usare il progetto
 Shown	Mostrato
 Shown as \"Name: value\"	Visualizzato come \"Nome: valore\"
@@ -3336,6 +3344,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Impossibile aprire la cartella di progetto nel browser.
 The project folder could not be written: {}	Impossibile scrivere la cartella di progetto: {}
 The project folder has a new project ID	La cartella di progetto ha un nuovo ID progetto
+The project has no data of this part	Il progetto non ha dati di questo articolo
 The project has no reference drawings	Il progetto non ha disegni di riferimento
 The project has no rooms	Il progetto non ha locali
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Il progetto viene analizzato e verificato in background; i risultati mostrati sono quelli di uno stato precedente finché non termina. Dopo che pagine, dispositivi o fili sono stati aggiunti o eliminati, le viste che richiedono l'analisi restano vuote finché non è completata.

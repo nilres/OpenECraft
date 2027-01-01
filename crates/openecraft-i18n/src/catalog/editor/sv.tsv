@@ -238,8 +238,10 @@ Allow until the editor closes	Tillåt tills redigeraren stängs
 Along:	Med:
 Also copy revisions, checkpoints and review records	Kopiera även revisioner, kontrollpunkter och granskningsposter
 Also for other devices with auxiliary contacts	Även för andra enheter med hjälpkontakter
+Also for: {}	Även till: {}
 Also taken back, as they were made after it: {}	Också återtagna, eftersom de gjordes efteråt: {}
 Also the groups that do not fit the function definition	Även de grupper som inte passar funktionsdefinitionen
+Also written: {}	Skrivs också: {}
 Alt+click follows this value in the timing diagram	Alt+klick följer det här värdet i tidsdiagrammet
 Altitude	Höjd över havet
 Always	Alltid
@@ -656,6 +658,7 @@ Consecutive addresses from the start byte, in schematic order	Löpande adresser 
 Contact image of coils and overload relays	Kontaktavbildning för spolar och termiska reläer
 Contact image placed by hand	Kontaktavbildning placerad manuellt
 Contacts with connection points	Kontakter med anslutningspunkter
+Contains: {}	Innehåller: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Innehåll i ett inaktivt alternativ utvärderas, rapporteras och exporteras inte. På sin sida är det svagt ritat eller dolt (Visa › Avstängda alternativ).
 Context	Kontext
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
@@ -699,8 +702,11 @@ Corner {}	Hörn {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
 Correct the element in its field, or switch to the Text tab to drop it.	Rätta elementet i dess fält eller byt till fliken Text för att kasta det.
 Correct the tags in red to number the devices.	Rätta de röda beteckningarna för att numrera apparaterna.
+Counted	Räknat
 Counted as 0 kg, no part: {}	Räknas som 0 kg, utan del: {}
 Counted as 0 kg, no weight: {}	Räknas som 0 kg, utan vikt: {}
+Counted from the terminal strip	Räknat från plintraden
+Counted once for each terminal or pin	Räknas en gång per plint eller stift
 Counter-clockwise, about the middle of the cutout	Moturs, kring urtagets mitt
 Counter-clockwise, e.g. 90 for texts running upwards	Moturs, t.ex. 90 för text som löper uppåt
 Cover sheet, overview, graphics, report, mounting layout or a page template	Försättsblad, översikt, grafik, rapport, monteringslayout eller en sidmall
@@ -1069,6 +1075,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Varje fil som reparationen ändrar kopieras först bredvid projektmappen. Alla andra filer förblir som de är.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
 Every library item that can be judged is used.	Alla biblioteksobjekt som kan bedömas används.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Varje artikel i projektet med antal och apparater, efter tillverkare, produktgrupp eller struktur: ändra antal, byt artiklar
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Varje start börjar utan projekt: senaste projekt, demo- och exempelprojekten och självstudien
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
@@ -2885,6 +2892,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	Vi
 Show the ribbon	Visa menyfliksområdet
 Show the welcome page	Visa startsidan
 Show this wire	Visa den här ledningen
+Show what needs it	Visa vad som behöver den
 Show who may use the project	Visa vem som får använda projektet
 Shown	Visas
 Shown as \"Name: value\"	Visas som \"Namn: värde\"
@@ -3336,6 +3344,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Projektmappen kunde inte öppnas i webbläsaren.
 The project folder could not be written: {}	Projektmappen kunde inte skrivas: {}
 The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
+The project has no data of this part	Projektet har inga data om den här artikeln
 The project has no reference drawings	Projektet har inga referensritningar
 The project has no rooms	Projektet har inga rum
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseras och kontrolleras i bakgrunden; resultaten som visas gäller ett tidigare tillstånd tills det är klart. Efter att sidor, enheter eller ledare har lagts till eller tagits bort förblir vyerna som behöver analysen tomma tills den är klar.

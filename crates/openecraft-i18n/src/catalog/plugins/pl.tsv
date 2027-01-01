@@ -708,6 +708,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Wyświetla listę pętli AKPiA planowania wstępnego i przyrządów P&ID z ich urządzeniami i stanem projektowania
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Wyświetla trójniki, narożniki, skrzyżowania i mostki z ich prowadzeniem i przewodami ich połączenia
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Wyświetla akcesoria pasujące do części lub części urządzenia oraz części, do których pasuje akcesorium (części projektu, katalogi wbudowane i dołączone)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Wyświetla zestawienie materiałów w grupach: każdy artykuł z ilością, odwołania do artykułu urządzeń (oznaczenie z indeksem dla set_device_part_quantity i id dla replace_device_part) oraz co jeszcze go potrzebuje
 Lists the checks of the project check (built-in and of plugins) and whether they run	Wyświetla listę kontroli wchodzących w skład kontroli projektu (wbudowanych i z wtyczek) oraz informację, czy są uruchamiane
 Lists the code steps of plugins a report definition can name (code): name and title	Wyświetla kroki kodu wtyczek, które definicja raportu może wskazać (code): nazwa i tytuł
 Lists the connection classes with the number of wires that refer to each	Wyświetla klasy połączeń z liczbą przewodów, które się do nich odwołują
@@ -1039,6 +1040,7 @@ Only the items whose number starts with these segments, e.g. 1.10	Tylko elementy
 Only the objects of this work area	Tylko obiekty tego obszaru roboczego
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Tylko strony tego węzła struktury, np. =A1, +L1 lub =A1+L1
 Only the pages of this work area (list_structure)	Tylko strony tego obszaru roboczego (list_structure)
+Only the parts with this text in number, type, description or manufacturer	Tylko artykuły z tym tekstem w numerze, typie, opisie lub producencie
 Only the settings that come from this level: default, company, workstation, user or project	Tylko ustawienia pochodzące z tego poziomu: default, company, workstation, user lub project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Tylko symbole tego urządzenia lub definicje kabla tego kabla (jego oznaczenie)
 Only the texts of this symbol, wire or cable definition line	Tylko teksty tego symbolu, przewodu lub linii definicji kabla
@@ -1862,6 +1864,7 @@ main (default), supplementary or functional	main (domyślnie), supplementary lub
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (cale dziesiętnie) lub fraction (cale z ułamkami do 1/16)
 mounted, problem or open	mounted, problem lub open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond lub accessory
+none (default), manufacturer, product_group, structure or location of the devices	none (domyślnie), manufacturer, product_group, structure lub location urządzeń
 numbers or letters	numbers lub letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (na hakach dachowych), tilted (pochylone) lub east_west (wschód-zachód, dachy płaskie); pole naziemne: ground (na słupach)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (domyślnie: numer raz na sekcję) lub per_designation (&EFS/1 i &EMA/1)

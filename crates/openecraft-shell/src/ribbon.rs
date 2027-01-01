@@ -231,7 +231,7 @@ pub static TABS: &[Tab] = &[
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
             g("languages", tr_const!("Languages"), &[L(C::ProjectLanguages), S(C::PdfInLanguage)]),
             g("options", tr_const!("Options"), &[L(C::Configurator)]),
-            g("tables", tr_const!("Tables"), &[L(C::TablesPane)]),
+            g("tables", tr_const!("Tables"), &[L(C::TablesPane), L(C::BillOfMaterials)]),
             g(
                 "management",
                 tr_const!("Management"),

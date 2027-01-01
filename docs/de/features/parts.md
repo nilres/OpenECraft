@@ -372,6 +372,16 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   geprüft akzeptierte Meldung bleibt beim nächsten Lauf akzeptiert. Der Artikelbaum der Projektartikel markiert die
   Artikel mit offenen Meldungen, und ein Klick auf die Meldung im Bereich Meldungen öffnet den Artikel.
 
+Der Bereich *Stückliste* listet jeden Artikel mit seiner Menge, wie der Report sie zählt,
+nicht gruppiert oder nach Hersteller, Produktgruppe, Struktur oder Ort der Betriebsmittel. Ein
+Klick auf einen Spaltentitel sortiert sie. Ein Klick auf eine Artikelnummer zeigt ihre
+Betriebsmittel unter der Liste: Dort wird die Menge geändert, der Artikel ersetzt, und ein
+Klick auf das Kennzeichen geht zum Betriebsmittel auf seiner Seite oder im Schaltschrankaufbau.
+Kabel, Gehäuse, Verdrahtungs- und Beschriftungsmaterial sind dort ohne eigene änderbare Menge
+genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die sich nur in
+Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
+`list_bill_of_materials`.
+
 ## Import und Export
 
 - **CSV** (durch `;` getrennt, Kopfzeilennamen) und **JSON**, Import und Export.

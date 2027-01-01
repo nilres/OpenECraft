@@ -149,6 +149,26 @@ impl App {
         self.show_probe();
     }
 
+    /// What the bill of materials pane asks for. A device is shown on its page, one that is only in the panel layout there.
+    pub(super) fn bill_asked(&mut self, ctx: &egui::Context, out: openecraft_panes::app::bill_ui::BillOut) {
+        if let Some(e) = out.error {
+            self.notify_error(ctx, e);
+        }
+        if let Some((tag, part)) = out.replace {
+            self.parts_ui.replace_for(&tag, &part);
+        }
+        let Some(tag) = out.show else { return };
+        self.session.probe = Probe { tag: Some(tag.clone()), function: None };
+        let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, self.session.page, &[], &[]);
+        if !shown.schematic.is_empty() {
+            self.show_probe();
+        } else if !shown.layout.is_empty() {
+            self.focus_device(&tag, false);
+        } else {
+            self.notify(ctx, tr_fmt!("{} is on no page", tag));
+        }
+    }
+
     /// Selects the probed device in the page and the panel layout (and so its 3D view).
     fn show_probe(&mut self) {
         let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, self.session.page, &[], &[]);

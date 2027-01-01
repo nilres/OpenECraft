@@ -335,6 +335,14 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   The part tree of the project parts marks the parts with open messages, and a click on the message in the
   Messages pane opens the part.
 
+The pane *Bill of materials* lists every part with its quantity as the report counts it, not
+grouped or by manufacturer, product group, structure or location of the devices. A click on a
+column title sorts it. A click on a part number shows its devices below the list: their
+quantity is changed there, the part replaced, and a click on the tag goes to the device on its
+page or in the panel layout. Cables, enclosures, wiring and marking material are named there
+without a quantity of their own to edit; a metered cable without a length counts as `?`. Part
+numbers that differ only in case or spaces name each other. Command: `list_bill_of_materials`.
+
 ## Import and export
 
 - **CSV** (`;` separated, header names) and **JSON**, import and export.

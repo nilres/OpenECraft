@@ -695,6 +695,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	사전 계획과 P&ID 계기의 PCT 루프를 장치 및 설계 상태와 함께 나열합니다
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	T분기점, 모서리, 교차, 브리지를 경로와 연결의 전선과 함께 나열합니다
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	부품 또는 장치의 부품에 맞는 액세서리와 액세서리가 맞는 부품을 나열합니다(프로젝트 부품, 내장 및 번들 카탈로그)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	자재 명세서를 그룹별로 나열합니다: 각 부품의 수량, 이를 사용하는 장치의 부품 참조(장치 태그, set_device_part_quantity용 인덱스, replace_device_part용 id) 및 그 밖의 사용처
 Lists the checks of the project check (built-in and of plugins) and whether they run	프로젝트 검사의 검사(기본 제공 및 플러그인)와 실행 여부를 나열합니다
 Lists the code steps of plugins a report definition can name (code): name and title	보고서 정의가 지정할 수 있는 플러그인의 코드 단계를 나열합니다 (code): 이름과 제목
 Lists the connection classes with the number of wires that refer to each	연결 클래스와 각 클래스를 참조하는 전선 수를 나열합니다
@@ -1022,6 +1023,7 @@ Only the items whose number starts with these segments, e.g. 1.10	번호가 이 
 Only the objects of this work area	이 작업 영역의 객체만
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	이 구조 노드의 페이지만(예: =A1, +L1 또는 =A1+L1)
 Only the pages of this work area (list_structure)	이 작업 영역의 페이지만(list_structure)
+Only the parts with this text in number, type, description or manufacturer	번호, 형식, 설명 또는 제조업체에 이 텍스트가 있는 부품만
 Only the settings that come from this level: default, company, workstation, user or project	이 수준에서 온 설정만: default, company, workstation, user 또는 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	이 장치의 기호 또는 이 케이블의 케이블 정의만(태그)
 Only the texts of this symbol, wire or cable definition line	이 심볼, 전선 또는 케이블 정의 선의 텍스트만
@@ -1833,6 +1835,7 @@ main (default), supplementary or functional	main(기본값), supplementary 또�
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in(소수 인치) 또는 fraction(1/16까지의 분수 인치)
 mounted, problem or open	mounted, problem 또는 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 또는 accessory
+none (default), manufacturer, product_group, structure or location of the devices	none(기본값), manufacturer, product_group, 장치의 structure 또는 location
 numbers or letters	numbers 또는 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (지붕 후크 위), tilted (기울임) 또는 east_west (동서, 평지붕); 지상형: ground (말뚝 위)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section(기본값: 구역마다 번호 한 번) 또는 per_designation(&EFS/1 및 &EMA/1)

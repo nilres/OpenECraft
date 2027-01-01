@@ -233,8 +233,10 @@ Allow until the editor closes	允许直到编辑器关闭
 Along:	附带：
 Also copy revisions, checkpoints and review records	同时复制修订、检查点和审阅记录
 Also for other devices with auxiliary contacts	也用于其他带辅助触点的设备
+Also for: {}	也用于: {}
 Also taken back, as they were made after it: {}	以下步骤在其后进行，也已撤回：{}
 Also the groups that do not fit the function definition	包括不符合功能定义的组
+Also written: {}	其他写法: {}
 Alt+click follows this value in the timing diagram	Alt+单击可在时序图中跟踪此值
 Altitude	海拔
 Always	始终
@@ -637,6 +639,7 @@ Consecutive addresses from the start byte, in schematic order	从起始字节开
 Contact image of coils and overload relays	线圈和热过载继电器的触点映像
 Contact image placed by hand	手动放置的触点映像
 Contacts with connection points	带连接点的触点
+Contains: {}	包含: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	未激活选项的内容不会被评估、生成报表或导出。在其页上以淡色绘制或隐藏（视图 › 未激活的选项）。
 Context	上下文
 Control point {} added to {}: routing again…	已添加控制点 {}（{}）：正在重新布线…
@@ -678,8 +681,11 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	拐角：两条直角相交的连接线；开启自动连接时，正对其分支的连接点会接到它上
 Correct the element in its field, or switch to the Text tab to drop it.	请在字段中更正该元素，或切换到“文本”选项卡以放弃它。
 Correct the tags in red to number the devices.	请更正红色的标识符，然后才能对设备编号。
+Counted	计入数量
 Counted as 0 kg, no part: {}	按 0 kg 计，无部件：{}
 Counted as 0 kg, no weight: {}	按 0 kg 计，无重量：{}
+Counted from the terminal strip	根据端子排计数
+Counted once for each terminal or pin	每个端子或针脚计一次
 Counter-clockwise, about the middle of the cutout	绕开孔中心逆时针
 Counter-clockwise, e.g. 90 for texts running upwards	逆时针，例如 90 表示向上书写的文字
 Cover sheet, overview, graphics, report, mounting layout or a page template	封面、概览、图形、报表、安装布局或页模板
@@ -1038,6 +1044,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	修复所更改的每个文件都会先复制到项目文件夹旁边。所有其他文件保持不变。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
 Every library item that can be judged is used.	所有可判断的库项目都在使用。
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	项目的每个部件及其数量和设备，按制造商、产品组或结构显示：更改数量、替换部件
 Every project without a value of its own takes this one	每个没有自己值的项目都采用此值
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	每次启动时不打开项目：最近的项目、演示和示例项目以及教程
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
@@ -2791,6 +2798,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	�
 Show the ribbon	显示功能区
 Show the welcome page	显示开始页
 Show this wire	显示此导线
+Show what needs it	显示使用它的对象
 Show who may use the project	显示可以使用该项目的人员
 Shown	显示
 Shown as \"Name: value\"	显示形式为 \"名称：值\"
@@ -3224,6 +3232,7 @@ The project data is locked by {}: the properties cannot be changed now.	项目�
 The project data of {} is locked by {}: nothing can be copied into it.	{} 的项目数据已被 {} 锁定：无法向其中复制任何内容。
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
 The project folder has a new project ID	项目文件夹已有新的项目 ID
+The project has no data of this part	项目中没有该部件的数据
 The project has no reference drawings	项目没有参考图纸
 The project has no rooms	项目没有房间
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	项目在后台进行分析和检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，需要分析的视图在分析完成之前保持为空。

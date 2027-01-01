@@ -238,8 +238,10 @@ Allow until the editor closes	Tillad, indtil editoren lukkes
 Along:	Med:
 Also copy revisions, checkpoints and review records	Kopiér også revisioner, kontrolpunkter og reviewposter
 Also for other devices with auxiliary contacts	Også for andre enheder med hjælpekontakter
+Also for: {}	Også til: {}
 Also taken back, as they were made after it: {}	Også taget tilbage, fordi de blev lavet derefter: {}
 Also the groups that do not fit the function definition	Også de grupper, der ikke passer til funktionsdefinitionen
+Also written: {}	Også skrevet: {}
 Alt+click follows this value in the timing diagram	Alt+klik følger denne værdi i tidsdiagrammet
 Altitude	Opstillingshøjde
 Always	Altid
@@ -656,6 +658,7 @@ Consecutive addresses from the start byte, in schematic order	Fortløbende adres
 Contact image of coils and overload relays	Kontaktspejl for spoler og termorelæer
 Contact image placed by hand	Kontaktspejl placeret manuelt
 Contacts with connection points	Kontakter med tilslutningspunkter
+Contains: {}	Indeholder: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Indhold i en inaktiv option evalueres, rapporteres og eksporteres ikke. På sin side er det tegnet svagt eller skjult (Vis › Slukkede optioner).
 Context	Kontekst
 Control point {} added to {}: routing again…	Støttepunkt {} tilføjet til {}: føres igen…
@@ -699,8 +702,11 @@ Corner {}	Hjørne {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
 Correct the element in its field, or switch to the Text tab to drop it.	Ret elementet i dets felt, eller skift til fanen Tekst for at kassere det.
 Correct the tags in red to number the devices.	Ret de røde betegnelser for at nummerere enhederne.
+Counted	Talt
 Counted as 0 kg, no part: {}	Talt som 0 kg, uden del: {}
 Counted as 0 kg, no weight: {}	Talt som 0 kg, uden vægt: {}
+Counted from the terminal strip	Talt fra klemrækken
+Counted once for each terminal or pin	Talt én gang for hver klemme eller pin
 Counter-clockwise, about the middle of the cutout	Mod uret, om midten af udskæringen
 Counter-clockwise, e.g. 90 for texts running upwards	Mod uret, f.eks. 90 for tekster, der løber opad
 Cover sheet, overview, graphics, report, mounting layout or a page template	Forside, oversigt, grafik, rapport, monteringslayout eller en sideskabelon
@@ -1069,6 +1075,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Hver fil, som reparationen ændrer, kopieres først ved siden af projektmappen. Alle andre filer forbliver, som de er.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
 Every library item that can be judged is used.	Alle bibliotekselementer, der kan vurderes, bruges.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Hver artikel i projektet med antal og enheder, efter producent, produktgruppe eller struktur: ret antal, udskift artikler
 Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Hver start begynder uden projekt: seneste projekter, demo- og eksempelprojekterne og selvstudiet
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Hvert værktøj er et panel: træk dets fane ved siden af siden, til navigatorerne eller ud som et vindue.
@@ -2885,6 +2892,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	Vi
 Show the ribbon	Vis båndet
 Show the welcome page	Vis startsiden
 Show this wire	Vis denne ledning
+Show what needs it	Vis, hvad der bruger den
 Show who may use the project	Vis, hvem der må bruge projektet
 Shown	Vises
 Shown as \"Name: value\"	Vises som \"Navn: værdi\"
@@ -3336,6 +3344,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Projektmappen kunne ikke åbnes i browseren.
 The project folder could not be written: {}	Projektmappen kunne ikke skrives: {}
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID
+The project has no data of this part	Projektet har ingen data om denne artikel
 The project has no reference drawings	Projektet har ingen referencetegninger
 The project has no rooms	Projektet har ingen rum
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseres og kontrolleres i baggrunden; de viste resultater er fra en tidligere tilstand, indtil det er færdigt. Efter at sider, enheder eller ledninger er tilføjet eller slettet, forbliver de visninger, der har brug for analysen, tomme, indtil den er færdig.

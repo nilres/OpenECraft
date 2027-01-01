@@ -238,8 +238,10 @@ Allow until the editor closes	Разрешить до закрытия реда�
 Along:	Вместе с:
 Also copy revisions, checkpoints and review records	Копировать также ревизии, контрольные точки и записи проверок
 Also for other devices with auxiliary contacts	Также для других устройств со вспомогательными контактами
+Also for: {}	Также для: {}
 Also taken back, as they were made after it: {}	Также отменены, так как сделаны после этого: {}
 Also the groups that do not fit the function definition	Также группы, не соответствующие определению функции
+Also written: {}	Также записано: {}
 Alt+click follows this value in the timing diagram	Alt+щелчок отслеживает это значение на временной диаграмме
 Altitude	Высота над уровнем моря
 Always	Всегда
@@ -655,6 +657,7 @@ Consecutive addresses from the start byte, in schematic order	Последова
 Contact image of coils and overload relays	Зеркало контактов катушек и тепловых реле
 Contact image placed by hand	Зеркало контактов размещено вручную
 Contacts with connection points	Контакты с точками подключения
+Contains: {}	Содержит: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Содержимое неактивной опции не обрабатывается, не включается в отчёты и не экспортируется. На своём листе оно нарисовано бледно или скрыто (Вид › Отключённые опции).
 Context	Контекст
 Control point {} added to {}: routing again…	Опорная точка {} добавлена к {}: повторная прокладка…
@@ -698,8 +701,11 @@ Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
 Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
 Correct the tags in red to number the devices.	Исправьте обозначения, выделенные красным, чтобы пронумеровать устройства.
+Counted	Учтено
 Counted as 0 kg, no part: {}	Учтены как 0 кг, без изделия: {}
 Counted as 0 kg, no weight: {}	Учтены как 0 кг, без массы: {}
+Counted from the terminal strip	Посчитано по клеммной колодке
+Counted once for each terminal or pin	Учитывается один раз на каждую клемму или контакт
 Counter-clockwise, about the middle of the cutout	Против часовой стрелки, вокруг центра выреза
 Counter-clockwise, e.g. 90 for texts running upwards	Против часовой стрелки, например 90 для текстов, идущих вверх
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульный лист, обзор, графика, отчёт, монтажная компоновка или шаблон листа
@@ -1068,6 +1074,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Каждый файл, который изменяется при исправлении, сначала копируется рядом с папкой проекта. Все остальные файлы остаются без изменений.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
 Every library item that can be judged is used.	Все элементы библиотеки, которые можно оценить, используются.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Каждое изделие проекта с количеством и устройствами, по изготовителю, группе изделий или структуре: изменение количества, замена изделий
 Every project without a value of its own takes this one	Каждый проект без собственного значения берёт это
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Каждый запуск начинается без проекта: последние проекты, демонстрационный проект и примеры и учебник
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
@@ -2884,6 +2891,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	П
 Show the ribbon	Показать ленту
 Show the welcome page	Показать начальную страницу
 Show this wire	Показать этот провод
+Show what needs it	Показать, где он нужен
 Show who may use the project	Показать, кто может использовать проект
 Shown	Показывается
 Shown as \"Name: value\"	Отображается как «Имя: значение»
@@ -3335,6 +3343,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder could not be opened in the browser.	Не удалось открыть папку проекта в браузере.
 The project folder could not be written: {}	Не удалось записать папку проекта: {}
 The project folder has a new project ID	У папки проекта новый ID проекта
+The project has no data of this part	В проекте нет данных об этом изделии
 The project has no reference drawings	В проекте нет опорных чертежей
 The project has no rooms	В проекте нет помещений
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проект анализируется и проверяется в фоновом режиме; до завершения показаны результаты для более раннего состояния. После добавления или удаления страниц, устройств или проводов виды, которым нужен анализ, остаются пустыми до его завершения.

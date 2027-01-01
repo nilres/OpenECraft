@@ -706,6 +706,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Felsorolja az előtervezés és a P&ID-műszerek PCT-köreit a készülékeikkel és a tervezési állapottal
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Felsorolja a T-elemeket, sarkokat, kereszteződéseket és hidakat az útvonalukkal és a kapcsolatuk vezetékeivel
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Felsorolja a cikkhez vagy egy készülék cikkeihez illeszkedő tartozékokat, és azokat a cikkeket, amelyekhez egy tartozék illeszkedik (projektcikkek, beépített és mellékelt katalógusok)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Csoportokban listázza az anyagjegyzéket: minden alkatrész mennyiséggel, a mögötte álló készülékek alkatrész-hivatkozásaival (jelölés, index a set_device_part_quantity és id a replace_device_part parancshoz), és hogy mi másnak kell még
 Lists the checks of the project check (built-in and of plugins) and whether they run	Felsorolja a projektellenőrzés ellenőrzéseit (beépítetteket és a bővítményekét), és hogy futnak-e
 Lists the code steps of plugins a report definition can name (code): name and title	Felsorolja a bővítmények kódlépéseit, amelyeket egy kimutatásdefiníció megnevezhet (code): név és cím
 Lists the connection classes with the number of wires that refer to each	Felsorolja az összeköttetési osztályokat a rájuk hivatkozó vezetékek számával
@@ -1037,6 +1038,7 @@ Only the items whose number starts with these segments, e.g. 1.10	Csak azok az e
 Only the objects of this work area	Csak ennek a munkaterületnek az objektumai
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúracsomópontnak az oldalai, pl. =A1, +L1 vagy =A1+L1
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
+Only the parts with this text in number, type, description or manufacturer	Csak azok az alkatrészek, amelyek számában, típusában, leírásában vagy gyártójában ez a szöveg szerepel
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Csak ennek az eszköznek a szimbólumai vagy ennek a kábelnek a kábeldefiníciói (a jelölése)
 Only the texts of this symbol, wire or cable definition line	Csak ennek a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak a szövegei
@@ -1858,6 +1860,7 @@ main (default), supplementary or functional	main (alapértelmezett), supplementa
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (tizedes hüvelyk) vagy fraction (hüvelyk törtekkel 1/16-ig)
 mounted, problem or open	mounted, problem vagy open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond vagy accessory
+none (default), manufacturer, product_group, structure or location of the devices	none (alapértelmezett), manufacturer, product_group, a készülékek structure vagy location értéke
 numbers or letters	numbers vagy letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (tetőkampókon), tilted (döntve) vagy east_west (kelet-nyugat, lapostetők); szabadföldi: ground (oszlopokon)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (alapértelmezett: szakaszonként egyszer egy szám) vagy per_designation (&EFS/1 és &EMA/1)

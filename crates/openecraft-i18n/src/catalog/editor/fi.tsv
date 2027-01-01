@@ -370,8 +370,10 @@ Allow until the editor closes	Salli, kunnes editori suljetaan
 Along:	Mukana:
 Also copy revisions, checkpoints and review records	Kopioi myös revisiot, tarkistuspisteet ja katselmointimerkinnät
 Also for other devices with auxiliary contacts	Myös muille laitteille, joissa on apukoskettimia
+Also for: {}	Myös: {}
 Also taken back, as they were made after it: {}	Myös peruttu, koska ne tehtiin sen jälkeen: {}
 Also the groups that do not fit the function definition	Myös ryhmät, jotka eivät sovi toimintomäärittelyyn
+Also written: {}	Kirjoitettu myös: {}
 Alt+click follows this value in the timing diagram	Alt+napsautus seuraa tätä arvoa ajoituskaaviossa
 Altitude	Korkeus merenpinnasta
 Always	Aina
@@ -1020,6 +1022,7 @@ Contact image of coils and overload relays	Kelojen ja lämpöreleiden kosketinku
 Contact image placed by hand	Kosketinkuvio sijoitettu käsin
 Contacts for a contact, coils for a coil; without it a device can become one of another kind	Koskettimet koskettimelle, kelat kelalle; ilman tätä laite voi muuttua toisen tyyppiseksi
 Contacts with connection points	Koskettimet liitäntäpisteineen
+Contains: {}	Sisältää: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	Ei-aktiivisen vaihtoehdon sisältöä ei arvioida, raportoida eikä viedä. Sivullaan se piirretään himmeänä tai on piilotettu (Näytä › Pois kytketyt vaihtoehdot).
 Context	Konteksti
 Continue on following pages	Jatka seuraavilla sivuilla
@@ -1089,8 +1092,11 @@ Correct the tags in red to number the devices.	Korjaa punaiset tunnukset, jotta 
 Could not acquire all locks. The cable was not renamed.	Kaikkia lukituksia ei saatu. Kaapelia ei nimetty uudelleen.
 Could not prepare the recovery data.	Palautustietoja ei voitu valmistella.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
+Counted	Laskettu
 Counted as 0 kg, no part: {}	Laskettu 0 kg:ksi, ei osaa: {}
 Counted as 0 kg, no weight: {}	Laskettu 0 kg:ksi, ei painoa: {}
+Counted from the terminal strip	Laskettu riviliitinrimasta
+Counted once for each terminal or pin	Lasketaan kerran jokaista liitintä tai nastaa kohti
 Counter-clockwise, about the middle of the cutout	Vastapäivään aukon keskipisteen ympäri
 Counter-clockwise, e.g. 90 for texts running upwards	Vastapäivään, esim. 90 ylöspäin kulkeville teksteille
 Counting the findings of the safety checks	Lasketaan turvallisuustarkistusten havaintoja
@@ -1600,6 +1606,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every group on pages of its own	Jokainen ryhmä omille sivuilleen
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
 Every library item that can be judged is used.	Kaikki arvioitavissa olevat kirjaston kohteet ovat käytössä.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Projektin jokainen osa määrineen ja laitteineen valmistajan, tuoteryhmän tai rakenteen mukaan: muuta määriä, vaihda osia
 Every project without a value of its own takes this one	Jokainen projekti ilman omaa arvoa käyttää tätä
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jokainen käynnistys alkaa ilman projektia: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Every symbol of the project is placed	Jokainen projektin symboli on sijoitettu
@@ -4168,6 +4175,7 @@ Show the whole building of the room in the 3D view: all its levels and rooms, th
 Show this cabinet; its place in the room is in its properties	Näytä tämä keskuskaappi; sen sijainti tilassa on sen ominaisuuksissa
 Show this wire	Näytä tämä johto
 Show unchanged	Näytä muuttumattomat
+Show what needs it	Näytä, mikä tarvitsee sitä
 Show who may use the project	Näytä, kuka saa käyttää projektia
 Shown	Näytetään
 Shown as \"Name: value\"	Näytetään muodossa \"Nimi: arvo\"
@@ -4910,6 +4918,7 @@ The project gives other verdicts or limits than when the report was signed: chec
 The project has changed since this plan was made	Projekti on muuttunut tämän suunnitelman tekemisen jälkeen
 The project has changes that are not committed, and the other branch would replace them. Commit them first, or create a new branch, which takes them along	Projektissa on commitoimattomia muutoksia, jotka toinen haara korvaisi. Commitoi ne ensin tai luo uusi haara, joka ottaa ne mukaansa
 The project has no changes that the branch {} lacks	Projektissa ei ole muutoksia, jotka puuttuisivat haarasta {}
+The project has no data of this part	Projektissa ei ole tietoja tästä osasta
 The project has no reference drawings	Projektissa ei ole viitepiirustuksia
 The project has no rooms	Projektissa ei ole tiloja
 The project has no working sections yet: give one a title and a filter below, then save it.	Projektissa ei ole vielä työosioita: anna sille otsikko ja suodatin alla ja tallenna se.

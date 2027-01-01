@@ -385,6 +385,15 @@ pièce.
   accepté comme contrôlé le reste à l'exécution suivante. L'arborescence des articles du projet marque ceux qui ont
   des messages ouverts, et un clic sur le message dans le volet Messages ouvre l'article.
 
+Le volet *Nomenclature* liste chaque article avec sa quantité telle que le rapport la compte,
+non groupé ou par fabricant, groupe de produits, structure ou emplacement des appareils. Un
+clic sur le titre d'une colonne la trie. Un clic sur un numéro d'article montre ses appareils
+sous la liste : on y change la quantité, on remplace l'article, et un clic sur le repère mène à
+l'appareil sur sa page ou dans l'implantation d'armoire. Les câbles, les enveloppes, le
+matériel de câblage et de repérage y sont nommés sans quantité modifiable ; un câble au mètre
+sans longueur compte comme `?`. Les numéros d'article qui ne diffèrent que par la casse ou les
+espaces se nomment entre eux. Commande : `list_bill_of_materials`.
+
 ## Import et export
 
 - **CSV** (séparé par `;`, noms d'en-tête) et **JSON**, import et export.

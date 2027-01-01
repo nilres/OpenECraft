@@ -233,8 +233,10 @@ Allow until the editor closes	エディターを閉じるまで許可
 Along:	添付:
 Also copy revisions, checkpoints and review records	リビジョン、チェックポイント、レビュー記録もコピー
 Also for other devices with auxiliary contacts	補助接点を持つほかの機器にも
+Also for: {}	ほかの用途: {}
 Also taken back, as they were made after it: {}	その後に行われたため、次も取り消されました: {}
 Also the groups that do not fit the function definition	機能定義に適合しないグループも含める
+Also written: {}	別の表記: {}
 Alt+click follows this value in the timing diagram	Alt+クリックでこの値をタイムチャートで追跡します
 Altitude	標高
 Always	常に
@@ -640,6 +642,7 @@ Consecutive addresses from the start byte, in schematic order	開始バイトか
 Contact image of coils and overload relays	コイルと熱動形過負荷継電器の接点イメージ
 Contact image placed by hand	手動で配置した接点イメージ
 Contacts with connection points	接続ポイント付きの接点
+Contains: {}	内容: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	無効なオプションの内容は、評価、レポート、エクスポートの対象外になります。ページ上では薄く描画されるか、非表示になります（表示 › 無効なオプション）。
 Context	コンテキスト
 Control point {} added to {}: routing again…	経由点 {}（{}）を追加しました: 再配線中…
@@ -681,8 +684,11 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	コーナー：直角に交わる2本の接続線。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます
 Correct the element in its field, or switch to the Text tab to drop it.	フィールドで要素を修正するか、「テキスト」タブに切り替えて破棄してください。
 Correct the tags in red to number the devices.	デバイスに番号を付けるには、赤いタグを修正してください。
+Counted	集計数
 Counted as 0 kg, no part: {}	0 kg として計算、部品なし: {}
 Counted as 0 kg, no weight: {}	0 kg として計算、重量なし: {}
+Counted from the terminal strip	端子台から数えます
+Counted once for each terminal or pin	端子またはピンごとに1回数えます
 Counter-clockwise, about the middle of the cutout	切り欠きの中心を軸に反時計回り
 Counter-clockwise, e.g. 90 for texts running upwards	反時計回り。例: 上向きの文字は 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	表紙、概要、グラフィック、レポート、取付レイアウト、またはページテンプレート
@@ -1040,6 +1046,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	修復で変更されるファイルは、先にすべてプロジェクトフォルダーの隣にコピーされます。その他のファイルはそのまま残ります。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
 Every library item that can be judged is used.	判定できるライブラリ項目はすべて使用されています。
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	プロジェクトのすべての部品を数量とデバイスとともに、メーカー、製品グループ、構造別に表示: 数量の変更、部品の置換
 Every project without a value of its own takes this one	独自の値を持たないすべてのプロジェクトがこの値を使います
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	起動のたびにプロジェクトなしで開始します：最近のプロジェクト、デモとサンプルのプロジェクト、チュートリアル
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
@@ -2797,6 +2804,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	�
 Show the ribbon	リボンを表示
 Show the welcome page	スタートページを表示
 Show this wire	この電線を表示
+Show what needs it	使用元を表示
 Show who may use the project	プロジェクトを使用できるユーザーを表示
 Shown	表示
 Shown as \"Name: value\"	「名前: 値」として表示
@@ -3230,6 +3238,7 @@ The project data is locked by {}: the properties cannot be changed now.	プロ�
 The project data of {} is locked by {}: nothing can be copied into it.	{} のプロジェクトデータは {} によってロックされています。ここには何もコピーできません。
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました
+The project has no data of this part	プロジェクトにこの部品のデータがありません
 The project has no reference drawings	プロジェクトに参照図面はありません
 The project has no rooms	プロジェクトに部屋がありません
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	プロジェクトはバックグラウンドで分析およびチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後、分析が必要なビューは完了するまで空のままです。

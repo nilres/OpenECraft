@@ -2012,6 +2012,7 @@ Not bounds as min..max: {}	Ei ole rajat muodossa min..max: {}
 Not connected	Ei kytketty
 Not every conflict is decided	Kaikkia ristiriitoja ei ole ratkaistu
 Not found	Ei löytynyt
+Not grouped	Ei ryhmitelty
 Not in the copy: the change of {} {} (line {} of the journal)	Ei kopiossa: kohteen {} {} muutos (lokin rivi {})
 Not in the copy: the step {} (line {} of the journal): {}	Ei kopiossa: vaihe {} (lokin rivi {}): {}
 Not in the file; it is used on pages or in the layout, so it is not deleted	Ei tiedostossa; sitä käytetään sivuilla tai asennussijoittelussa, joten sitä ei poisteta

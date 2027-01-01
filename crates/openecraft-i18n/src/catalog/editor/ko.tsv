@@ -233,8 +233,10 @@ Allow until the editor closes	편집기를 닫을 때까지 허용
 Along:	함께 보냄:
 Also copy revisions, checkpoints and review records	개정, 체크포인트 및 검토 기록도 복사
 Also for other devices with auxiliary contacts	보조 접점이 있는 다른 장치에도
+Also for: {}	다른 용도: {}
 Also taken back, as they were made after it: {}	그 후에 만든 변경이므로 다음도 취소됨: {}
 Also the groups that do not fit the function definition	기능 정의에 맞지 않는 그룹도 포함
+Also written: {}	다른 표기: {}
 Alt+click follows this value in the timing diagram	Alt+클릭하면 타임 차트에서 이 값을 추적합니다
 Altitude	고도
 Always	항상
@@ -638,6 +640,7 @@ Consecutive addresses from the start byte, in schematic order	시작 바이트�
 Contact image of coils and overload relays	코일과 열동형 과부하 계전기의 접점 이미지
 Contact image placed by hand	수동으로 배치된 접점 이미지
 Contacts with connection points	연결 지점이 있는 접점
+Contains: {}	포함: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	비활성 옵션의 내용은 평가, 보고 또는 내보내기에서 제외됩니다. 페이지에서는 흐리게 그려지거나 숨겨집니다(보기 › 비활성 옵션).
 Context	컨텍스트
 Control point {} added to {}: routing again…	경유점 {}({}) 추가됨: 다시 배선하는 중…
@@ -679,8 +682,11 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1,
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	모서리: 직각으로 만나는 두 연결선. 자동 연결이 켜져 있으면 그 쪽을 마주하는 접속점이 여기에 배선됩니다
 Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
 Correct the tags in red to number the devices.	장치에 번호를 매기려면 빨간색 태그를 수정하세요.
+Counted	집계
 Counted as 0 kg, no part: {}	0 kg로 계산, 부품 없음: {}
 Counted as 0 kg, no weight: {}	0 kg로 계산, 무게 없음: {}
+Counted from the terminal strip	단자대에서 계산됨
+Counted once for each terminal or pin	단자 또는 핀마다 한 번 계산됨
 Counter-clockwise, about the middle of the cutout	컷아웃의 중심을 기준으로 반시계 방향
 Counter-clockwise, e.g. 90 for texts running upwards	시계 반대 방향, 예: 위쪽으로 쓰는 텍스트는 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	표지, 개요, 그래픽, 보고서, 장착 레이아웃 또는 페이지 템플릿
@@ -1038,6 +1044,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	복구로 변경되는 모든 파일은 먼저 프로젝트 폴더 옆에 복사됩니다. 다른 파일은 모두 그대로 유지됩니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
 Every library item that can be judged is used.	판단할 수 있는 모든 라이브러리 항목이 사용 중입니다.
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	프로젝트의 모든 부품을 수량 및 장치와 함께 제조업체, 제품 그룹 또는 구조별로 표시: 수량 변경, 부품 교체
 Every project without a value of its own takes this one	자체 값이 없는 모든 프로젝트가 이 값을 사용합니다
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	시작할 때마다 프로젝트 없이 시작합니다: 최근 프로젝트, 데모 및 예제 프로젝트와 튜토리얼
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
@@ -2794,6 +2801,7 @@ Show the pane in a window of its own, to move to another monitor and maximize	�
 Show the ribbon	리본 표시
 Show the welcome page	시작 페이지 표시
 Show this wire	이 전선 표시
+Show what needs it	사용하는 항목 표시
 Show who may use the project	프로젝트를 사용할 수 있는 사람 표시
 Shown	표시
 Shown as \"Name: value\"	\"이름: 값\"으로 표시됨
@@ -3227,6 +3235,7 @@ The project data is locked by {}: the properties cannot be changed now.	프로�
 The project data of {} is locked by {}: nothing can be copied into it.	{}의 프로젝트 데이터가 {}에 의해 잠겨 있습니다. 아무것도 복사할 수 없습니다.
 The project database needs the desktop version: the browser cannot search folders.	프로젝트 데이터베이스에는 데스크톱 버전이 필요합니다. 브라우저에서는 폴더를 검색할 수 없습니다.
 The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다
+The project has no data of this part	프로젝트에 이 부품의 데이터가 없습니다
 The project has no reference drawings	프로젝트에 참조 도면이 없습니다
 The project has no rooms	프로젝트에 방이 없습니다
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	프로젝트를 백그라운드에서 분석하고 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 전선을 추가하거나 삭제한 후에는 분석이 필요한 보기가 완료될 때까지 비어 있습니다.
