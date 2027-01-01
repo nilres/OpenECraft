@@ -1077,7 +1077,7 @@ entfernt es, und `keep_generated_cables` macht es zu einem manuellen Kabel, das 
 Kabel auf freigegebenen Seiten bleiben (`released`), und Verbindungen, die auf einer enden, werden nur gezählt
 (`connections_on_released_pages`).
 `number_cables` gibt den Kabeln neue BMK in der Reihenfolge der Zeichnung, je Struktur und Kennbuchstaben
-(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`, `manual_first`, `by_ends`, `cables`,
+(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`: an, außer `false`, `manual_first`, `by_ends`, `cables`,
 `dry_run`); Kabel freigegebener Seiten behalten ihres (`released`). `cable_selection` zeigt und setzt die Vorauswahlliste des Projekts (`list` aus Objekten mit `part` und
 `max_voltage`, `spares`, `spares_from`), die auch `select_line` nimmt; `select_cable_parts` wählt daraus die Artikel
 der erzeugten Kabel (`cables`, `manual`: auch von Hand angelegte, `dry_run`) und nennt in `not_verified`, was wegen

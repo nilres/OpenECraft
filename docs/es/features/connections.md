@@ -91,7 +91,8 @@ liberada se dejan sin cable; el diálogo indica su número.
 **Numerar cables…** en *Conexiones › Numeración* da a los cables nuevos identificadores en el orden
 del dibujo, contados por estructura y letras identificativas, primero con una lista de los antiguos
 y los nuevos. *Conservar los identificadores de cable existentes* numera solo los cables con un
-signo de interrogación en su identificador (`-W?`). Los cables de las páginas liberadas conservan
+signo de interrogación en su identificador (`-W?`). Cada cable conserva sus letras mientras
+*Conservar las letras identificativas de cada cable* esté activado. Los cables de las páginas liberadas conservan
 el suyo y se nombran.
 
 **Elegir artículos de cable…** en *Conexiones › Cables* da a los cables generados (o a todos) un

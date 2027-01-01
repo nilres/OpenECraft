@@ -84,7 +84,7 @@ page are left without a cable; the dialog gives their number.
 
 **Number cables…** in *Connections › Numbering* gives the cables new tags in the order of the
 drawing, counted per structure and identifying letters, with a list of old and new tags first. *Keep
-existing cable tags* numbers only the cables whose tag has a question mark (`-W?`).
+existing cable tags* numbers only the cables whose tag has a question mark (`-W?`). Each cable keeps its letters unless *Keep the identifying letters of each cable* is off.
 The cables of released pages keep their tags and are named.
 
 **Select cable parts…** in *Connections › Cables* gives the generated cables (or all of them) a part:

@@ -1027,7 +1027,7 @@ made (`generated` in `list_cables`) and keeps its tag, part and length; `delete_
 `keep_generated_cables` makes it a manual cable, which no run touches. Cables shown on released pages stay (`released`),
 and connections that end on one are only counted (`connections_on_released_pages`).
 `number_cables` gives the cables new tags in the order of the drawing, per structure and identifying letters
-(`start`, `step`, `keep_existing`: only tags with a question mark, `keep_letters`, `manual_first`, `by_ends`,
+(`start`, `step`, `keep_existing`: only tags with a question mark, `keep_letters`: on unless `false`, `manual_first`, `by_ends`,
 `cables`, `dry_run`); cables of released pages keep theirs (`released`). `cable_selection` shows and sets the preselection list of the project (`list` of objects with
 `part` and `max_voltage`, `spares`, `spares_from`), which `select_line` takes too; `select_cable_parts` chooses the
 parts of the generated cables from it (`cables`, `manual`: those made by hand too, `dry_run`) and names in

@@ -1079,7 +1079,7 @@ ce que la précédente a créé (`generated` dans `list_cables`) et en garde le 
 touche. Les câbles montrés sur des pages libérées restent (`released`), et les liaisons qui aboutissent sur l'une
 d'elles sont seulement comptées (`connections_on_released_pages`).
 `number_cables` donne aux câbles de nouveaux repères dans l'ordre du dessin, par structure et lettres repères
-(`start`, `step`, `keep_existing` : seulement les repères avec un point d'interrogation, `keep_letters`,
+(`start`, `step`, `keep_existing` : seulement les repères avec un point d'interrogation, `keep_letters` : activé sauf `false`,
 `manual_first`, `by_ends`, `cables`, `dry_run`) ; les câbles des pages libérées gardent le leur (`released`). `cable_selection` montre et règle la liste de présélection du projet (`list` d'objets avec `part`
 et `max_voltage`, `spares`, `spares_from`), que `select_line` prend aussi ; `select_cable_parts` y choisit les articles
 des câbles générés (`cables`, `manual` : aussi ceux créés à la main, `dry_run`) et nomme dans `not_verified` ce qui n'a

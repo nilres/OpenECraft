@@ -91,7 +91,8 @@ dialogue en donne le nombre.
 **Numéroter les câbles…** dans *Liaisons › Numérotation* donne aux câbles de nouveaux repères dans
 l'ordre du dessin, comptés par structure et lettres repères, avec d'abord une liste des anciens et
 des nouveaux repères. *Conserver les repères de câble existants* ne numérote que les câbles dont le
-repère contient un point d'interrogation (`-W?`). Les câbles des pages libérées gardent leur repère et
+repère contient un point d'interrogation (`-W?`). Chaque câble garde ses lettres tant que
+*Conserver les lettres repères de chaque câble* est activé. Les câbles des pages libérées gardent leur repère et
 sont nommés.
 
 **Choisir les articles de câble…** dans *Liaisons › Câbles* donne aux câbles générés (ou à tous) un

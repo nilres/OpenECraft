@@ -39,8 +39,8 @@ fn only_open_tags_are_numbered_or_all_are() {
 #[test]
 fn identifying_letters_are_kept_or_replaced() {
     let tags = ["-WF9", "-WG1", "-WF?", "-WG7"];
-    assert_eq!(numbered(project(&tags), &Options { keep_letters: true, ..Default::default() }), ["-WF1", "-WG1", "-WF2", "-WG2"]);
-    assert_eq!(numbered(project(&tags), &Options::default()), ["-W1", "-W2", "-W3", "-W4"]);
+    assert_eq!(numbered(project(&tags), &Options::default()), ["-WF1", "-WG1", "-WF2", "-WG2"], "kept unless told otherwise");
+    assert_eq!(numbered(project(&tags), &Options { keep_letters: false, ..Default::default() }), ["-W1", "-W2", "-W3", "-W4"]);
 }
 
 #[test]
