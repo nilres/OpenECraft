@@ -438,6 +438,7 @@ Approving needs an approver; you are \"{}\".	Genehmigen kann nur ein Genehmiger;
 Arc	Bogen	Arc	Arco
 Archive and version	Archiv und Version	Archive et version	Archivo y versión
 Archive project…	Projekt archivieren…	Archiver le projet…	Archivar proyecto…
+Archive {} made: {} files, {} pages	Archiv {} erstellt: {} Dateien, {} Seiten	Archive {} créée : {} fichiers, {} pages	Archivo comprimido {} creado: {} archivos, {} páginas
 Arrange	Anordnen	Disposer	Distribuir
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
@@ -769,6 +770,7 @@ Choose pages	Seiten wählen	Choisir les pages	Elegir páginas
 Choose part…	Artikel wählen…	Choisir l'article…	Elegir artículo…
 Choose the building.	Das Gebäude wählen.	Choisir le bâtiment.	Elija el edificio.
 Choose the folder of the master library	Den Ordner der Stammbibliothek wählen	Choisir le dossier de la bibliothèque maître	Elegir la carpeta de la biblioteca maestra
+Choose the folder of the restored project to see what is replaced there.	Den Ordner des wiederhergestellten Projekts wählen, um zu sehen, was dort ersetzt wird.	Choisissez le dossier du projet restauré pour voir ce qui y est remplacé.	Elija la carpeta del proyecto restaurado para ver qué se sustituye allí.
 Choose the symbol to draw instead	Wählen Sie das Symbol, das stattdessen gezeichnet wird	Choisissez le symbole à dessiner à la place	Elija el símbolo que se dibujará en su lugar
 Choose the symbol to draw instead. A double click replaces at once.	Wählen Sie das Symbol, das stattdessen gezeichnet wird. Ein Doppelklick ersetzt sofort.	Choisissez le symbole à dessiner à la place. Un double-clic remplace aussitôt.	Elija el símbolo que se dibujará en su lugar. Un doble clic lo reemplaza de inmediato.
 Choose the symbol to replace	Wählen Sie das Symbol, das ersetzt wird	Choisissez le symbole à remplacer	Elija el símbolo que se reemplazará
@@ -1797,6 +1799,7 @@ Flow alignment	Blockausrichtung	Alignement du bloc	Alineación del bloque
 Flow: {} l/min	Durchfluss: {} l/min	Débit : {} l/min	Caudal: {} l/min
 Fluid and process	Fluid und Verfahrenstechnik	Fluide et procédé	Fluidos y proceso
 Flush-mounted lines run in slots in the walls along the installation zones, or down into the floor and along its zone	Unterputzleitungen verlaufen in Schlitzen der Wände entlang der Installationszonen oder hinab in den Fußboden und entlang seiner Zone	Les lignes encastrées passent dans des saignées des murs le long des zones d'installation, ou descendent dans le sol et suivent sa zone	Las líneas empotradas van en rozas de las paredes a lo largo de las zonas de instalación, o bajan al suelo y siguen su zona
+Folder	Ordner	Dossier	Carpeta
 Folder containing plugin subfolders with plugin.json files	Ordner mit Plugin-Unterordnern und plugin.json-Dateien	Dossier contenant des sous-dossiers de plugins avec des fichiers plugin.json	Carpeta que contiene subcarpetas de plugins con archivos plugin.json
 Follow a route	Einer Verbindung folgen	Suivre un parcours	Seguir un recorrido
 Follow a route: {}	Einer Verbindung folgen: {}	Suivre un parcours : {}	Seguir un recorrido: {}
@@ -2355,6 +2358,7 @@ Left edges	Linke Kanten	Bords gauches	Bordes izquierdos
 Left leaf	Linker Flügel	Vantail gauche	Hoja izquierda
 Left or top end	Linkes oder oberes Ende	Extrémité gauche ou supérieure	Extremo izquierdo o superior
 Left out when it is empty in every row	Weggelassen, wenn sie in jeder Zeile leer ist	Omise quand elle est vide dans chaque ligne	Se omite cuando está vacía en todas las filas
+Left out: {}	Ausgelassen: {}	Omis : {}	Omitido: {}
 Legend	Legende	Légende	Leyenda
 Legend at the right	Legende rechts	Légende à droite	Leyenda a la derecha
 Legend plates	Bezeichnungsschilder	Plaques indicatrices	Placas de leyenda
@@ -2679,7 +2683,6 @@ Navigators	Navigatoren	Navigateurs	Navegadores
 Nested in {}	Geschachtelt in {}	Imbriqué dans {}	Anidado en {}
 Network system	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
 Neutral exchange file…	Neutrale Austauschdatei…	Fichier d'échange neutre…	Archivo de intercambio neutro…
-New	Neu	Nouveau	Nuevo
 New and recent projects, the demo and example projects, the tutorial and what is new	Neue und zuletzt verwendete Projekte, das Demo- und die Beispielprojekte, das Tutorial und die Neuerungen	Projets nouveaux et récents, le projet de démonstration et les exemples, le tutoriel et les nouveautés	Proyectos nuevos y recientes, el proyecto de demostración y los de ejemplo, el tutorial y las novedades
 New barrier	Neue Abdeckung	Nouvelle barrière	Nueva barrera
 New block	Neuer Block	Nouveau bloc	Nuevo bloque
@@ -3770,6 +3773,7 @@ Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo�
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
 Replace text	Text ersetzen	Remplacer du texte	Reemplazar texto
+Replace the project in this folder; it is kept beside it	Das Projekt in diesem Ordner ersetzen; es bleibt daneben erhalten	Remplacer le projet de ce dossier ; il est conservé à côté	Sustituir el proyecto de esta carpeta; se conserva al lado
 Replace the symbol of {}	Symbol von {} ersetzen	Remplacer le symbole de {}	Reemplazar el símbolo de {}
 Replace the symbol of {} symbols	Symbol von {} Symbolen ersetzen	Remplacer le symbole de {} symboles	Reemplazar el símbolo de {} símbolos
 Replace the symbol of {} symbols of {}	Symbol von {} Symbolen von {} ersetzen	Remplacer le symbole de {} symboles de {}	Reemplazar el símbolo de {} símbolos de {}
@@ -3833,7 +3837,9 @@ Reset to level above	Auf die Ebene darüber zurücksetzen	Revenir au niveau sup�
 Reset to standard	Auf Standard zurücksetzen	Rétablir la valeur standard	Restablecer al estándar
 Residual current release (RCBO)	Fehlerstromauslöser (FI/LS)	Déclencheur différentiel (RCBO)	Disparador diferencial (RCBO)
 Restart and update	Neu starten und aktualisieren	Redémarrer et mettre à jour	Reiniciar y actualizar
+Restore archive…	Archiv wiederherstellen…	Restaurer une archive…	Restaurar archivo comprimido…
 Restore down	Verkleinern	Restaurer	Restaurar
+Restore {}	{} wiederherstellen	Restaurer {}	Restaurar {}
 Restored as it was last saved	Wiederhergestellt, wie zuletzt gespeichert	Restauré tel qu'il a été enregistré en dernier	Restaurado tal como se guardó por última vez
 Restored without the changes of the other side of the merge: the copy has both sides	Wiederhergestellt ohne die Änderungen der anderen Seite des Merge: Die Kopie enthält beide Seiten	Restauré sans les modifications de l'autre côté de la fusion : la copie contient les deux côtés	Restaurado sin los cambios del otro lado de la fusión: la copia tiene ambos lados
 Restored, but later changes are missing	Wiederhergestellt, aber spätere Änderungen fehlen	Restauré, mais des modifications ultérieures manquent	Restaurado, pero faltan cambios posteriores
@@ -4301,6 +4307,7 @@ Shows the task area in the lighting view	Zeigt den Bereich der Sehaufgabe in der
 Shows the texts of the symbol to place, turn and format them (Shift+T); Esc ends	Zeigt die Texte des Symbols, um sie zu platzieren, zu drehen und zu formatieren (Umschalt+T); Esc beendet	Affiche les textes du symbole pour les placer, les tourner et les mettre en forme (Maj+T) ; Échap termine	Muestra los textos del símbolo para colocarlos, girarlos y darles formato (Mayús+T); Esc termina
 Shows the texts of the title block to place, turn and format them (Shift+T); Esc ends	Zeigt die Texte des Schriftfelds, um sie zu platzieren, zu drehen und zu formatieren (Umschalt+T); Esc beendet	Affiche les textes du cartouche pour les placer, les tourner et les mettre en forme (Maj+T) ; Échap termine	Muestra los textos del cajetín para colocarlos, girarlos y darles formato (Mayús+T); Esc termina
 Shows the window in use full screen; F11 again ends it	Zeigt das Programmfenster, in dem gearbeitet wird, im Vollbild; F11 beendet es wieder	Affiche en plein écran la fenêtre utilisée ; F11 à nouveau le quitte	Muestra a pantalla completa la ventana en uso; F11 de nuevo lo termina
+Shows what the archive holds and what it replaces before it is written into a folder	Zeigt, was das Archiv enthält und was es ersetzt, bevor es in einen Ordner geschrieben wird	Montre ce que contient l'archive et ce qu'elle remplace avant de l'écrire dans un dossier	Muestra qué contiene el archivo comprimido y qué sustituye antes de escribirlo en una carpeta
 Shows when the page shown in the editor or the device selected there was changed, by whom and in which commit	Zeigt, wann, von wem und in welchem Commit die im Editor gezeigte Seite oder das dort gewählte Betriebsmittel geändert wurde	Montre quand, par qui et dans quel commit la page affichée dans l'éditeur ou l'appareil qui y est sélectionné a été modifié	Muestra cuándo, por quién y en qué commit se modificó la página que muestra el editor o el dispositivo seleccionado en él
 Shrink to fit	Verkleinern, bis es passt	Réduire pour ajuster	Reducir para ajustar
 Side by side	Nebeneinander	Côte à côte	Uno al lado del otro
@@ -4790,6 +4797,7 @@ The first main function and device box, not a list of all; the auxiliary contact
 The folder and its files stay where they are	Der Ordner und seine Dateien bleiben, wo sie sind	Le dossier et ses fichiers restent où ils sont	La carpeta y sus archivos se quedan donde están
 The folder holds no project folder (.oecproj file).	Der Ordner enthält keinen Projektordner (.oecproj-Datei).	Le dossier ne contient aucun dossier de projet (fichier .oecproj).	La carpeta no contiene ninguna carpeta de proyecto (archivo .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Der Ordner enthält mehrere Projektordner: Wählen Sie den Ordner eines davon.	Le dossier contient plusieurs dossiers de projet : choisissez le dossier de l'un d'eux.	La carpeta contiene varias carpetas de proyecto: elija la carpeta de una de ellas.
+The folder holds the open project: close it first or choose another folder	Der Ordner enthält das geöffnete Projekt: zuerst schließen oder einen anderen Ordner wählen	Le dossier contient le projet ouvert : fermez-le d'abord ou choisissez un autre dossier	La carpeta contiene el proyecto abierto: ciérrelo primero o elija otra carpeta
 The form comes from the standard {}: make a new scheme of it to change it	Das Formular kommt aus der Norm {}: Legen Sie daraus ein neues Schema an, um es zu ändern	Le formulaire vient de la norme {} : créez-en un nouveau schéma pour le modifier	El formulario viene de la norma {}: cree un nuevo esquema a partir de él para cambiarlo
 The format changed while this dialog was open. Reopen it to edit the format.	Das Format wurde bei geöffnetem Dialog geändert. Öffnen Sie den Dialog erneut.	Le format a changé pendant que cette boîte de dialogue était ouverte. Rouvrez-la pour le modifier.	El formato cambió mientras este diálogo estaba abierto. Vuelva a abrirlo para editarlo.
 The format is empty: add its first part.	Das Format ist leer: Fügen Sie seinen ersten Teil hinzu.	Le format est vide : ajoutez sa première partie.	El formato está vacío: añada su primera parte.
@@ -5305,7 +5313,6 @@ UI scale	Skalierung der Oberfläche	Échelle de l'interface	Escala de la interfa
 US: inches, NFPA symbols and ladder rungs	US: Zoll, NFPA-Symbole und Leitersprossen	US : pouces, symboles NFPA et barreaux d'échelle	EE. UU.: pulgadas, símbolos NFPA y peldaños de escalera
 UTC {} h	UTC {} h	UTC {} h	UTC {} h
 UTC; first at {}	UTC; zuerst um {}	UTC ; d'abord à {}	UTC; primero a las {}
-Unchanged	Unverändert	Inchangé	Sin cambios
 Uncheck all	Alle Haken entfernen	Tout décocher	Desmarcar todo
 Under all other wires and cables, on the floor of the duct	Unter alle anderen Leitungen und Kabel, auf den Boden des Kanals	Sous tous les autres fils et câbles, au fond de la goulotte	Debajo de todos los demás hilos y cables, en el fondo de la canaleta
 Under another one…	Unter eine andere…	Sous un autre…	Debajo de otro…
@@ -5858,6 +5865,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} bundles, {} branch points, {} cable ties	{} Bündel, {} Abzweigpunkte, {} Kabelbinder	{} faisceaux, {} points de dérivation, {} colliers de serrage	{} haces, {} puntos de derivación, {} bridas
 {} bus cables created	{} Buskabel angelegt	{} câbles de bus créés	{} cables de bus creados
 {} bus connections	{} Busverbindungen	{} liaisons bus	{} conexiones de bus
+{} bytes	{} Byte	{} octets	{} bytes
 {} cable ducts	{} Kabelkanäle	{} goulottes	{} canaletas
 {} cable glands added	{} Kabelverschraubungen hinzugefügt	{} presse-étoupes ajoutés	{} prensaestopas añadidos
 {} cable glands added; no free place for {}: make room or add a cable entry flange	{} Kabelverschraubungen ergänzt; kein freier Platz für {}: Platz schaffen oder einen Kabeleinführungsflansch ergänzen	{} presse-étoupes ajoutés ; pas de place libre pour {} : faites de la place ou ajoutez une bride d'entrée de câbles	{} prensaestopas añadidos; no hay sitio libre para {}: haga sitio o añada una brida de entrada de cables
@@ -6101,6 +6109,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} renamed: {} pages and devices	{} umbenannt: {} Seiten und Betriebsmittel	{} renommé : {} pages et appareils	{} renombrado: {} páginas y dispositivos
 {} report pages output to {}	{} Auswertungsseiten ausgegeben nach {}	{} pages de rapport sorties dans {}	{} páginas de informe emitidas a {}
 {} resolved check messages removed	{} erledigte Prüfmeldungen entfernt	{} messages de contrôle résolus supprimés	{} mensajes de comprobación resueltos eliminados
+{} restored into {}	{} wiederhergestellt in {}	{} restauré dans {}	{} restaurado en {}
 {} rooms made with {} doors and {} windows	{} Räume mit {} Türen und {} Fenstern angelegt	{} pièces créées avec {} portes et {} fenêtres	{} salas creadas con {} puertas y {} ventanas
 {} rooms not made: {}	{} Räume nicht angelegt: {}	{} pièces non créées : {}	{} salas no creadas: {}
 {} routes frozen	{} Verlegungen eingefroren	{} tracés figés	{} recorridos congelados
