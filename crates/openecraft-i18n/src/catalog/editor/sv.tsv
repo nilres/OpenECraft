@@ -67,6 +67,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Ett kretskort konstruerat i KiCad som apparatbox med en anslutningspunkt för varje stift i dess kontaktdon, utifrån dess nätlista
 A box that shades the light and reflects it	En låda som skuggar ljuset och reflekterar det
 A bug report takes along what the import knows about the file; the file itself is not sent.	En felrapport tar med det som importen vet om filen; själva filen skickas inte.
+A cable for each symbol of a device	En kabel för varje symbol i en apparat
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelförskruvning för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning som tar den
 A cable of the bus type for every connection without cable	En kabel av busstypen för varje anslutning utan kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	En kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
@@ -214,6 +215,7 @@ Aligned	Justerad
 Alignment	Justering
 All	Alla
 All bodies	Alla kroppar
+All connections of the selected devices	Alla förbindelser för de valda apparaterna
 All connections take the values of their connection definition points	Alla förbindelser får värdena från sina förbindelsedefinitionspunkter
 All devices are numbered already.	Alla apparater är redan numrerade.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alla apparater mellan de här höjderna (11.2.1); 0 … 0 stänger av kontrollen
@@ -646,6 +648,9 @@ Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är inte
 Connection:	Förbindelse:
 Connections ({})	Förbindelser ({})
 Connections / harness	Förbindelser / kabelstam
+Connections between locations, current page	Förbindelser mellan placeringar, aktuell sida
+Connections between locations, whole project	Förbindelser mellan placeringar, hela projektet
+Connections left without a cable, as they end on released pages: {}	Förbindelser som lämnats utan kabel eftersom de slutar på frisläppta sidor: {}
 Connections of four or more wires always have a dot.	Förbindelser mellan fyra eller fler ledningar har alltid en punkt.
 Connections whose two ends are both on selected wires	Förbindelser vars båda ändar ligger på markerade ledningar
 Connections without a defined potential	Förbindelser utan definierad potential
@@ -788,6 +793,7 @@ Delete completely	Ta bort helt
 Delete earth electrode	Ta bort jordtag
 Delete enclosure	Ta bort kapsling
 Delete enclosure {} with everything placed in it?	Ta bort kapslingen {} med allt som är placerat i den?
+Delete generated cables	Ta bort genererade kablar
 Delete group	Ta bort grupp
 Delete harness (its wires are removed from it)	Ta bort kabelstam (dess ledningar tas bort från den)
 Delete link	Ta bort förbindelse
@@ -956,6 +962,7 @@ Draw	Rita
 Draw a line across the wires that are cores of this cable	Rita en linje tvärs över de ledningar som är ledare i den här kabeln
 Draw another line for this cable	Rita en till linje för den här kabeln
 Draw cable definition	Rita kabeldefinition
+Draw cable definition lines	Rita kabeldefinitionslinjer
 Draw connections	Rita förbindelser
 Draw connections between facing connection points when symbols are placed or moved	Rita förbindelser mellan motstående anslutningspunkter när symboler placeras eller flyttas
 Draw inner walls	Rita innerväggar
@@ -998,6 +1005,7 @@ Drop {} onto {} to add it to the device	Släpp {} på {} för att lägga till de
 Duct fill	Kanalfyllnad
 Duct fill limit	Gräns för kanalfyllnad
 Duplicate	Duplicera
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	T.ex. en för motorn och en för dess broms; annars en kabel per apparatpar
 Each device tag of the column links to its device on a report page	Varje enhetsbeteckning i kolumnen länkar till sin enhet på en rapportsida
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
@@ -1239,6 +1247,8 @@ Gap	Mellanrum
 Gap between devices	Avstånd mellan apparater
 Gather windows	Samla fönstren
 Generate all	Generera alla
+Generate cables	Generera kablar
+Generate cables…	Generera kablar…
 Generate pages	Generera sidor
 Generate pages from macros by options and rules	Generera sidor från makron utifrån alternativ och regler
 Generate report pages per strip, plug, cable or device	Generera rapportsidor per plintrad, kontaktdon, kabel eller apparat
@@ -1493,6 +1503,8 @@ Jumps over the other:	Hoppar över den andra:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kopplingsdosor, anslutningsdosor för fast anslutna apparater och brandvarnare
 K, Q, MM …	K, Q, MM …
 Keep	Behåll
+Keep as manual cable	Behåll som manuell kabel
+Keep as manual cables	Behåll som manuella kablar
 Keep connections	Behåll anslutningar
 Keep on this page	Behåll på den här sidan
 Keep sub-pages (3.a, 3.1) with the page before	Behåll undersidor (3.a, 3.1) med föregående sida
@@ -1537,6 +1549,8 @@ Last released revision	Senast frisläppta revision
 Last save confirmed by the project server: {}	Senaste sparning som projektservern har bekräftat: {}
 Last {} s	Senaste {} s
 Later in the order of the pages	Senare i sidornas ordning
+Later runs leave the cables generated so far alone	Senare körningar rör inte de kablar som genererats hittills
+Later runs of Generate cables leave it alone	Senare körningar av Generera kablar rör den inte
 Latitude, longitude	Latitud, longitud
 Layer {}	Lager {}
 Layer: {}	Lager: {}
@@ -1663,6 +1677,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	Gör de markerade elementen i det här projektet lika med de jämförda
 Maker	Tillverkare
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Sätter ihop ett år för tomtens plats av klara, delvis molniga och mulna dagar: tillräckligt för att jämföra rum, inte platsens väder
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Skapar kablar för förbindelser som saknar kabel. En ny körning ersätter kablarna som skapats här; kablar gjorda för hand blir kvar.
 Makes the current page content of the option	Gör den aktuella sidan till innehåll i alternativet
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Gör texten i användargränssnittet ljusare i det mörka temat och mörkare i det ljusa temat
 Manage plugins	Hantera plugins
@@ -1891,6 +1906,7 @@ No cables defined.	Inga kablar definierade.
 No cables yet. Draw a cable definition across wires or add a cable.	Inga kablar ännu. Rita en kabeldefinition tvärs över ledningar eller lägg till en kabel.
 No change requests yet.	Inga ändringsbegäranden ännu.
 No changes since revision {}.	Inga ändringar sedan revision {}.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Ingen förbindelse utan kabel här. Förbindelser mellan placeringar kräver en placering (+) i båda apparaternas beteckning.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen apparat har monteringsdata ännu: tilldela apparaterna artiklar med mått (Egenskaper › Artiklar).
@@ -1993,6 +2009,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Ingenting mäts här
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Inget kryssas för eller tas automatiskt förrän projektets historik kan läsas helt igen: {}
 Nothing left in this list.	Inget kvar i den här listan.
+Nothing to generate	Inget att generera
 Nothing to send: the target has every library item of the project as it is.	Inget att skicka: målet har varje biblioteksobjekt i projektet som det är.
 Nothing to show	Inget att visa
 Nothing to show.	Inget att visa.
@@ -2513,6 +2530,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	Ta bort {} biblioteksobjekt
 Remove {} old marks	Ta bort {} gamla markeringar
 Removed in the target	Borttaget i målet
+Removed: {}	Borttagna: {}
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
 Removes the list of this kind: its items are looked up in the project's list again	Tar bort listan för detta slag: dess objekt söks i projektets lista igen
 Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
@@ -3339,6 +3357,7 @@ The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
 The project has no reference drawings	Projektet har inga referensritningar
 The project has no rooms	Projektet har inga rum
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseras och kontrolleras i bakgrunden; resultaten som visas gäller ett tidigare tillstånd tills det är klart. Efter att sidor, enheter eller ledare har lagts till eller tagits bort förblir vyerna som behöver analysen tomma tills den är klar.
+The project is being analysed…	Projektet analyseras…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektet kontrolleras i en worker bredvid sidan; resultaten som visas gäller ett tidigare tillstånd tills den är klar. Efter att sidor, enheter eller ledare har lagts till eller tagits bort är meddelanden som pekar på en plats dolda tills projektet kontrolleras igen.
 The project keeps its revision of this item: unpin it to take the source's	Projektet behåller sin revision av detta objekt: lossa det för att ta källans
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projektet från den senaste sessionen kunde inte läsas från webbläsarens filsystem. Det finns kvar där och visas igen vid nästa start som kan läsa det; ladda ner det du ritar tills dess.
@@ -3518,6 +3537,7 @@ UGR {}, at most {}	UGR {}, högst {}
 UI scale	Gränssnittets skala
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; först kl. {}
+Unchanged, on released pages: {}	Oförändrade, på frisläppta sidor: {}
 Understood	Uppfattat
 Undo brings it back.	Ångra tar tillbaka det.
 Undo list	Ångralista
@@ -3701,6 +3721,7 @@ With everything below it	Med allt under det
 With everything below it: =A1 takes the devices of =A1.P2 too	Med allt under den: =A1 tar även med apparaterna i =A1.P2
 With its middle where the roof was clicked in the 3D view	Med mitten där taket klickades i 3D-vyn
 With the current pages; the approvals so far become void	Med de aktuella sidorna; de hittillsvarande godkännandena blir ogiltiga
+With their definition lines, in the whole project	Med deras definitionslinjer, i hela projektet
 With values only	Endast med värden
 Withdraw	Dra tillbaka
 Without a reference point the plant is measured from its origin, north towards the rear.	Utan referenspunkt mäts anläggningen från sitt origo, norr bakåt.
@@ -3757,6 +3778,8 @@ any	valfritt
 both ends	båda ändarna
 built-in	inbyggd
 by hand	manuellt
+cable changes	kabeln ändras
+cable stays as it is	kabeln förblir som den är
 changed in the library	ändrat i biblioteket
 computed	beräknad
 connection point	anslutningspunkt
@@ -3811,6 +3834,7 @@ max. {} °C	max. {} °C
 may overlap	får överlappa
 model	modell
 name	namn
+new cable	ny kabel
 no	nej
 no answer	inget svar
 no electrical data of the module	inga elektriska data för modulen

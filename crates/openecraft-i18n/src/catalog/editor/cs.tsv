@@ -67,6 +67,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Deska navržená v KiCadu jako box zařízení s připojovacím bodem pro každý pin jejích konektorů, podle jejího seznamu sítí
 A box that shades the light and reflects it	Kvádr, který stíní světlo a odráží je
 A bug report takes along what the import knows about the file; the file itself is not sent.	Hlášení chyby obsahuje to, co import o souboru ví; samotný soubor se neodesílá.
+A cable for each symbol of a device	Kabel pro každý symbol přístroje
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kabelová vývodka pro každý kabel, který opouští skříň a nenajde volnou vývodku, která jej pojme
 A cable of the bus type for every connection without cable	Kabel typu sběrnice pro každé spojení bez kabelu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
@@ -214,6 +215,7 @@ Aligned	Zarovnaná
 Alignment	Zarovnání
 All	Vše
 All bodies	Všechna tělesa
+All connections of the selected devices	Všechna spojení vybraných přístrojů
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Všechny přístroje mezi těmito výškami (11.2.1); 0 … 0 kontrolu vypne
@@ -646,6 +648,9 @@ Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnit�
 Connection:	Spojení:
 Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
+Connections between locations, current page	Spojení mezi umístěními, aktuální stránka
+Connections between locations, whole project	Spojení mezi umístěními, celý projekt
+Connections left without a cable, as they end on released pages: {}	Spojení ponechaná bez kabelu, protože končí na uvolněných stránkách: {}
 Connections of four or more wires always have a dot.	Spojení čtyř a více vodičů mají vždy tečku.
 Connections whose two ends are both on selected wires	Spojení, jejichž oba konce leží na vybraných vodičích
 Connections without a defined potential	Spojení bez definovaného potenciálu
@@ -788,6 +793,7 @@ Delete completely	Odstranit úplně
 Delete earth electrode	Smazat zemnič
 Delete enclosure	Odstranit skříň
 Delete enclosure {} with everything placed in it?	Odstranit skříň {} se vším, co je v ní umístěno?
+Delete generated cables	Odstranit vytvořené kabely
 Delete group	Odstranit skupinu
 Delete harness (its wires are removed from it)	Odstranit svazek (jeho vodiče z něj budou odebrány)
 Delete link	Odstranit propojení
@@ -956,6 +962,7 @@ Draw	Kreslit
 Draw a line across the wires that are cores of this cable	Nakreslete čáru přes vodiče, které jsou žílami tohoto kabelu
 Draw another line for this cable	Nakreslit další čáru pro tento kabel
 Draw cable definition	Nakreslit definici kabelu
+Draw cable definition lines	Kreslit čáry definice kabelu
 Draw connections	Kreslit spojení
 Draw connections between facing connection points when symbols are placed or moved	Kreslit spojení mezi protilehlými přípojnými body při umísťování nebo přesouvání symbolů
 Draw inner walls	Kreslit vnitřní stěny
@@ -998,6 +1005,7 @@ Drop {} onto {} to add it to the device	Pusťte {} na {} a přidejte jej k pří
 Duct fill	Zaplnění kanálu
 Duct fill limit	Mez zaplnění kanálu
 Duplicate	Duplikovat
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Např. jeden pro motor a jeden pro jeho brzdu; jinak jeden kabel na dvojici přístrojů
 Each device tag of the column links to its device on a report page	Každé označení zařízení ve sloupci odkazuje na stránce sestavy na své zařízení
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
@@ -1239,6 +1247,8 @@ Gap	Mezera
 Gap between devices	Mezera mezi přístroji
 Gather windows	Shromáždit okna
 Generate all	Vytvořit vše
+Generate cables	Vytvořit kabely
+Generate cables…	Vytvořit kabely…
 Generate pages	Generovat stránky
 Generate pages from macros by options and rules	Vytvořit stránky z maker podle voleb a pravidel
 Generate report pages per strip, plug, cable or device	Vytvořit stránky výkazů pro každou svorkovnici, konektor, kabel nebo přístroj
@@ -1493,6 +1503,8 @@ Jumps over the other:	Přeskakuje druhý:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Odbočné krabice, přípojné krabice pro pevně připojené spotřebiče a hlásiče kouře
 K, Q, MM …	K, Q, MM …
 Keep	Ponechat
+Keep as manual cable	Ponechat jako ruční kabel
+Keep as manual cables	Ponechat jako ruční kabely
 Keep connections	Zachovat propojení
 Keep on this page	Ponechat na této stránce
 Keep sub-pages (3.a, 3.1) with the page before	Ponechat podstránky (3.a, 3.1) u předchozí stránky
@@ -1537,6 +1549,8 @@ Last released revision	Poslední uvolněná revize
 Last save confirmed by the project server: {}	Poslední uložení potvrzené projektovým serverem: {}
 Last {} s	Posledních {} s
 Later in the order of the pages	Později v pořadí stránek
+Later runs leave the cables generated so far alone	Další běhy se dosud vytvořených kabelů nedotknou
+Later runs of Generate cables leave it alone	Další běhy příkazu Vytvořit kabely se ho nedotknou
 Latitude, longitude	Zeměpisná šířka, délka
 Layer {}	Vrstva {}
 Layer: {}	Vrstva: {}
@@ -1663,6 +1677,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	Sladit vybrané prvky tohoto projektu s porovnávanými
 Maker	Výrobce
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Sestaví pro místo pozemku rok z jasných, polojasných a zatažených dnů: dostačuje k porovnání místností, není to počasí daného místa
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Vytvoří kabely pro spojení, která žádný nemají. Další běh nahradí kabely vytvořené zde; ručně vytvořené zůstanou.
 Makes the current page content of the option	Udělá z aktuální stránky obsah volby
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Zesvětlí text uživatelského rozhraní v tmavém motivu a ztmaví ho ve světlém motivu
 Manage plugins	Spravovat pluginy
@@ -1891,6 +1906,7 @@ No cables defined.	Nejsou definovány žádné kabely.
 No cables yet. Draw a cable definition across wires or add a cable.	Zatím žádné kabely. Nakreslete definici kabelu přes vodiče nebo přidejte kabel.
 No change requests yet.	Zatím žádné požadavky na změnu.
 No changes since revision {}.	Žádné změny od revize {}.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Zde není žádné spojení bez kabelu. Spojení mezi umístěními vyžadují umístění (+) v označení obou přístrojů.
 No data of other systems imported yet.	Zatím nebyla importována žádná data jiných systémů.
 No device has its main function in the box.	Žádný přístroj nemá hlavní funkci v rámečku.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Zatím žádný přístroj nemá montážní data: přiřaďte přístrojům artikly s rozměry (Vlastnosti › Artikly).
@@ -1993,6 +2009,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Zde se nic neměří
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nic se nezaškrtne ani automaticky nepřevezme, dokud nepůjde historii projektu znovu přečíst celou: {}
 Nothing left in this list.	V tomto seznamu nic nezbývá.
+Nothing to generate	Není co vytvořit
 Nothing to send: the target has every library item of the project as it is.	Není co odeslat: cíl má každou položku knihovny projektu tak, jak je.
 Nothing to show	Nic k zobrazení
 Nothing to show.	Nic k zobrazení.
@@ -2513,6 +2530,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	Odebrat položky knihovny: {}
 Remove {} old marks	Odebrat staré značky ({})
 Removed in the target	Odebráno v cíli
+Removed: {}	Odstraněno: {}
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
 Removes the list of this kind: its items are looked up in the project's list again	Odebere seznam tohoto druhu: jeho položky se znovu hledají v seznamu projektu
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
@@ -3339,6 +3357,7 @@ The project folder has a new project ID	Složka projektu má nové ID projektu
 The project has no reference drawings	Projekt nemá žádné referenční výkresy
 The project has no rooms	Projekt nemá žádné místnosti
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt se analyzuje a kontroluje na pozadí; do té doby zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení nebo vodičů zůstanou pohledy, které analýzu potřebují, prázdné, dokud neskončí.
+The project is being analysed…	Projekt se analyzuje…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt se kontroluje ve workeru vedle stránky; do jeho dokončení zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení či vodičů jsou až do další kontroly projektu skryty zprávy, které ukazují na místo.
 The project keeps its revision of this item: unpin it to take the source's	Projekt si ponechává svou revizi této položky: odepněte ji, chcete-li převzít revizi zdroje
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projekt z poslední relace se nepodařilo načíst ze souborového systému prohlížeče. Zůstává tam a zobrazí se znovu při příštím spuštění, které jej dokáže načíst; co do té doby nakreslíte, si stáhněte.
@@ -3518,6 +3537,7 @@ UGR {}, at most {}	UGR {}, nanejvýš {}
 UI scale	Měřítko rozhraní
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; poprvé v {}
+Unchanged, on released pages: {}	Beze změny, na uvolněných stránkách: {}
 Understood	Rozumím
 Undo brings it back.	Zpět jej obnoví.
 Undo list	Seznam zpět
@@ -3701,6 +3721,7 @@ With everything below it	Se vším, co je pod ním
 With everything below it: =A1 takes the devices of =A1.P2 too	Se vším pod ní: =A1 zahrne i přístroje =A1.P2
 With its middle where the roof was clicked in the 3D view	Se středem tam, kde se ve 3D pohledu kliklo na střechu
 With the current pages; the approvals so far become void	S aktuálními stránkami; dosavadní schválení pozbudou platnosti
+With their definition lines, in the whole project	S jejich definičními čarami, v celém projektu
 With values only	Pouze s hodnotami
 Withdraw	Stáhnout zpět
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez referenčního bodu se zařízení měří od počátku, sever směrem dozadu.
@@ -3757,6 +3778,8 @@ any	libovolně
 both ends	oba konce
 built-in	vestavěné
 by hand	ručně
+cable changes	kabel se změní
+cable stays as it is	kabel zůstane, jak je
 changed in the library	změněno v knihovně
 computed	vypočteno
 connection point	přípojný bod
@@ -3811,6 +3834,7 @@ max. {} °C	max. {} °C
 may overlap	smějí se překrývat
 model	model
 name	název
+new cable	nový kabel
 no	ne
 no answer	žádná odpověď
 no electrical data of the module	žádná elektrická data modulu

@@ -67,6 +67,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadben tervezett NYÁK eszközdobozként, csatlakozóinak minden érintkezőjéhez egy csatlakozási ponttal, a hálózati listája alapján
 A box that shades the light and reflects it	Egy doboz, amely árnyékolja és visszaveri a fényt
 A bug report takes along what the import knows about the file; the file itself is not sent.	A hibajelentés tartalmazza, amit az importálás a fájlról tud; maga a fájl nem kerül elküldésre.
+A cable for each symbol of a device	Külön kábel az eszköz minden szimbólumához
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
@@ -215,6 +216,7 @@ Aligned	Igazított
 Alignment	Igazítás
 All	Összes
 All bodies	Minden test
+All connections of the selected devices	A kijelölt eszközök összes összeköttetése
 All connections take the values of their connection definition points	Minden összeköttetés átveszi az összeköttetés-definíciós pontjainak értékeit
 All devices are numbered already.	Minden készülék számozva van már.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Minden készülék e magasságok között (11.2.1); 0 … 0 kikapcsolja az ellenőrzést
@@ -647,6 +649,9 @@ Connection points 1 and 2 are connected inside	Az 1. és 2. csatlakozási pont b
 Connection:	Összeköttetés:
 Connections ({})	Összeköttetések ({})
 Connections / harness	Összeköttetések / kábelköteg
+Connections between locations, current page	Helyek közötti összeköttetések, aktuális oldal
+Connections between locations, whole project	Helyek közötti összeköttetések, teljes projekt
+Connections left without a cable, as they end on released pages: {}	Kábel nélkül hagyott összeköttetések, mert kiadott oldalakon végződnek: {}
 Connections of four or more wires always have a dot.	Négy vagy több vezeték csatlakozásának mindig van pontja.
 Connections whose two ends are both on selected wires	Összeköttetések, amelyeknek mindkét vége kijelölt vezetéken van
 Connections without a defined potential	Definiált potenciál nélküli összeköttetések
@@ -789,6 +794,7 @@ Delete completely	Teljes törlés
 Delete earth electrode	Földelő törlése
 Delete enclosure	Szekrény törlése
 Delete enclosure {} with everything placed in it?	Törli a(z) {} szekrényt mindennel, ami benne van?
+Delete generated cables	Létrehozott kábelek törlése
 Delete group	Csoport törlése
 Delete harness (its wires are removed from it)	Kábelköteg törlése (a vezetékei lekerülnek róla)
 Delete link	Kapcsolat törlése
@@ -957,6 +963,7 @@ Draw	Rajzolás
 Draw a line across the wires that are cores of this cable	Húzzon egy vonalat a kábel ereit alkotó vezetékeken keresztül
 Draw another line for this cable	Újabb vonal rajzolása ehhez a kábelhez
 Draw cable definition	Kábeldefiníció rajzolása
+Draw cable definition lines	Kábeldefiníciós vonalak rajzolása
 Draw connections	Összeköttetések rajzolása
 Draw connections between facing connection points when symbols are placed or moved	Összeköttetések rajzolása a szemközti csatlakozási pontok között szimbólumok elhelyezésekor vagy mozgatásakor
 Draw inner walls	Belső falak rajzolása
@@ -999,6 +1006,7 @@ Drop {} onto {} to add it to the device	Ejtse a(z) {} elemet a(z) {} eszközre a
 Duct fill	Csatornatöltöttség
 Duct fill limit	Csatornatöltöttség határértéke
 Duplicate	Kettőzés
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Pl. egy a motorhoz és egy a fékjéhez; egyébként eszközpáronként egy kábel
 EPLAN master data: {}	EPLAN-törzsadatok: {}
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
@@ -1241,6 +1249,8 @@ Gap	Hézag
 Gap between devices	Készülékek közötti távolság
 Gather windows	Ablakok összegyűjtése
 Generate all	Összes generálása
+Generate cables	Kábelek létrehozása
+Generate cables…	Kábelek létrehozása…
 Generate pages	Oldalak generálása
 Generate pages from macros by options and rules	Oldalak generálása makrókból opciók és szabályok alapján
 Generate report pages per strip, plug, cable or device	Kimutatásoldalak generálása lécenként, csatlakozódugónként, kábelenként vagy készülékenként
@@ -1495,6 +1505,8 @@ Jumps over the other:	Átugorja a másikat:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kötődobozok, csatlakozódobozok fixen bekötött készülékekhez és füstérzékelők
 K, Q, MM …	K, Q, MM …
 Keep	Megtartás
+Keep as manual cable	Megtartás kézi kábelként
+Keep as manual cables	Megtartás kézi kábelekként
 Keep connections	Kapcsolatok megtartása
 Keep on this page	Megtartás ezen az oldalon
 Keep sub-pages (3.a, 3.1) with the page before	Az aloldalak (3.a, 3.1) az előző oldalnál maradnak
@@ -1539,6 +1551,8 @@ Last released revision	Utolsó kiadott revízió
 Last save confirmed by the project server: {}	A projektszerver által utoljára megerősített mentés: {}
 Last {} s	Utolsó {} s
 Later in the order of the pages	Hátrébb az oldalak sorrendjében
+Later runs leave the cables generated so far alone	A későbbi futtatások nem nyúlnak az eddig létrehozott kábelekhez
+Later runs of Generate cables leave it alone	A Kábelek létrehozása későbbi futtatásai nem nyúlnak hozzá
 Latitude, longitude	Szélesség, hosszúság
 Layer {}	{} réteg
 Layer: {}	Réteg: {}
@@ -1665,6 +1679,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	A projekt kijelölt elemeinek az összehasonlítottakhoz igazítása
 Maker	Gyártó
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	A telek helyére derült, részben felhős és borult napokból egy évet állít össze: elég helyiségek összehasonlítására, nem a hely időjárása
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Kábeleket hoz létre a kábel nélküli összeköttetésekhez. Egy újabb futtatás lecseréli az itt létrehozott kábeleket; a kézzel készítettek megmaradnak.
 Makes the current page content of the option	Az aktuális oldalt az opció tartalmává teszi
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Világosabbá teszi a felhasználói felület szövegét a sötét témában, és sötétebbé a világos témában
 Manage plugins	Bővítmények kezelése
@@ -1894,6 +1909,7 @@ No cables defined.	Nincsenek definiált kábelek.
 No cables yet. Draw a cable definition across wires or add a cable.	Még nincsenek kábelek. Rajzoljon kábeldefiníciót vezetékeken keresztül, vagy adjon hozzá egy kábelt.
 No change requests yet.	Még nincsenek módosítási kérelmek.
 No changes since revision {}.	Nincs változás a(z) {} revízió óta.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Itt nincs kábel nélküli összeköttetés. A helyek közötti összeköttetésekhez mindkét eszköz azonosítójában hely (+) kell.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Még egyik készüléknek sincsenek szerelési adatai: rendeljen a készülékekhez méretekkel rendelkező alkatrészeket (Tulajdonságok › Alkatrészek).
@@ -1997,6 +2013,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Itt nincs mérés
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Semmi sem kerül kijelölésre vagy automatikus átvételre, amíg a projekt előzményei nem olvashatók újra teljesen: {}
 Nothing left in this list.	Ebben a listában nem maradt semmi.
+Nothing to generate	Nincs mit létrehozni
 Nothing to send: the target has every library item of the project as it is.	Nincs mit küldeni: a cél a projekt minden könyvtárelemét úgy tartalmazza, ahogy van.
 Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
@@ -2517,6 +2534,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	{} könyvtári elem eltávolítása
 Remove {} old marks	{} régi jelölés eltávolítása
 Removed in the target	Eltávolítva a célban
+Removed: {}	Eltávolítva: {}
 Removes the definitions no page or device uses	Eltávolítja azokat a definíciókat, amelyeket egyetlen oldal vagy készülék sem használ
 Removes the list of this kind: its items are looked up in the project's list again	Eltávolítja ennek a fajtának a listáját: elemeit újra a projekt listájában keresik
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
@@ -3343,6 +3361,7 @@ The project folder has a new project ID	A projektmappa új projektazonosítót k
 The project has no reference drawings	A projektnek nincsenek referenciarajzai
 The project has no rooms	A projektnek nincsenek helyiségei
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	A projekt elemzése és ellenőrzése a háttérben fut; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után az elemzést igénylő nézetek üresek maradnak, amíg el nem készül.
+The project is being analysed…	A projekt elemzése folyik…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	A projekt ellenőrzése egy workerben fut az oldal mellett; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után a helyre mutató üzenetek a projekt következő ellenőrzéséig rejtve maradnak.
 The project keeps its revision of this item: unpin it to take the source's	A projekt megtartja ennek az elemnek a saját revízióját: oldja fel a rögzítést a forrásé átvételéhez
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Az utolsó munkamenet projektjét nem sikerült beolvasni a böngésző fájlrendszeréből. Ott marad, és a következő olyan indításkor jelenik meg újra, amely be tudja olvasni; töltse le, amit addig rajzol.
@@ -3522,6 +3541,7 @@ UGR {}, at most {}	UGR {}, legfeljebb {}
 UI scale	A felület mérete
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; először: {}
+Unchanged, on released pages: {}	Változatlan, kiadott oldalakon: {}
 Understood	Értem
 Undo brings it back.	A visszavonás visszahozza.
 Undo list	Visszavonási lista
@@ -3705,6 +3725,7 @@ With everything below it	Mindazzal együtt, ami alatta van
 With everything below it: =A1 takes the devices of =A1.P2 too	Mindennel, ami alatta van: az =A1 az =A1.P2 készülékeit is tartalmazza
 With its middle where the roof was clicked in the 3D view	A közepével ott, ahol a 3D nézetben a tetőre kattintottak
 With the current pages; the approvals so far become void	Az aktuális oldalakkal; az eddigi jóváhagyások érvényüket vesztik
+With their definition lines, in the whole project	A definíciós vonalaikkal együtt, a teljes projektben
 With values only	Csak értékkel rendelkezők
 Withdraw	Visszavonás
 Without a reference point the plant is measured from its origin, north towards the rear.	Referenciapont nélkül a létesítményt az origójától mérik, észak hátrafelé.
@@ -3761,6 +3782,8 @@ any	bármennyi
 both ends	mindkét vég
 built-in	beépített
 by hand	kézzel
+cable changes	a kábel változik
+cable stays as it is	a kábel marad, ahogy van
 changed in the library	módosult a könyvtárban
 computed	számított
 connection point	csatlakozási pont
@@ -3815,6 +3838,7 @@ max. {} °C	max. {} °C
 may overlap	átfedhetik egymást
 model	modell
 name	név
+new cable	új kábel
 no	nem
 no answer	nincs válasz
 no electrical data of the module	nincsenek a modul elektromos adatai

@@ -2258,6 +2258,20 @@ pub fn cable_released(prj:&Project,id:u64)->Refusal {
         page.symbols.iter().any(|symbol|symbol.values.get("function.cable")==Some(old))).map(|page|page.id))
 }
 
+/// The tags of the cables that belong to released pages: shown on one, or with a core whose connection ends on one.
+pub fn released_cables(prj:&Project)->BTreeSet<String> {
+    let locked=||prj.pages.iter().filter(|page|page.locked);
+    let symbols:HashSet<u64>=locked().flat_map(|page|page.symbols.iter().map(|s|s.id)).collect();
+    let ends=|c:&&Cable|c.core_rows.iter().filter_map(|r|r.connection).any(|key|key.ends().iter().any(|(s,_)|symbols.contains(s)));
+    let mut out:BTreeSet<&str>=prj.cables.iter().filter(ends).map(|c|c.tag.as_str()).collect();
+    for page in locked() {
+        out.extend(page.wires.iter().map(|w|w.cable.as_str()).chain(page.cable_defs.iter().map(|d|d.cable.as_str())));
+        out.extend(page.conn_defs.iter().map(|d|d.cable.as_str()).chain(page.symbols.iter().map(|s|s.values.cable())));
+    }
+    out.remove("");
+    out.into_iter().map(String::from).collect()
+}
+
 fn ordinary_device_identity(prj:&Project,tag:&str)->bool {
     let ordinary=|symbol:&SymbolInst| symbol.tag==tag && symbol.values.get("function.cable").map(String::as_str)!=Some(tag);
     if prj.devices.contains_key(tag) || prj.strips.contains_key(tag) || prj.plugs.contains_key(tag) || prj.plc_cards.contains_key(tag)

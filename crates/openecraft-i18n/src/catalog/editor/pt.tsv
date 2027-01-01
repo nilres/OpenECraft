@@ -67,6 +67,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
 A box that shades the light and reflects it	Uma caixa que faz sombra à luz e a reflete
 A bug report takes along what the import knows about the file; the file itself is not sent.	Um relatório de bug leva o que a importação sabe sobre o arquivo; o arquivo em si não é enviado.
+A cable for each symbol of a device	Um cabo para cada símbolo de um dispositivo
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Um prensa-cabo para cada cabo que sai de um invólucro e não encontra prensa-cabo livre que o aceite
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
@@ -214,6 +215,7 @@ Aligned	Alinhada
 Alignment	Alinhamento
 All	Todos
 All bodies	Todos os corpos
+All connections of the selected devices	Todas as conexões dos dispositivos selecionados
 All connections take the values of their connection definition points	Todas as conexões recebem os valores de seus pontos de definição de conexão
 All devices are numbered already.	Todos os dispositivos já estão numerados.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Todos os dispositivos entre estas alturas (11.2.1); 0 … 0 desativa a verificação
@@ -646,6 +648,9 @@ Connection points 1 and 2 are connected inside	Os pontos de conexão 1 e 2 estã
 Connection:	Conexão:
 Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
+Connections between locations, current page	Conexões entre locais, página atual
+Connections between locations, whole project	Conexões entre locais, projeto inteiro
+Connections left without a cable, as they end on released pages: {}	Conexões deixadas sem cabo, pois terminam em páginas liberadas: {}
 Connections of four or more wires always have a dot.	As junções de quatro ou mais fios sempre têm um ponto.
 Connections whose two ends are both on selected wires	Conexões cujas duas extremidades estão em fios selecionados
 Connections without a defined potential	Conexões sem potencial definido
@@ -788,6 +793,7 @@ Delete completely	Excluir por completo
 Delete earth electrode	Excluir eletrodo de aterramento
 Delete enclosure	Excluir gabinete
 Delete enclosure {} with everything placed in it?	Excluir o gabinete {} com tudo o que está colocado nele?
+Delete generated cables	Excluir cabos gerados
 Delete group	Excluir grupo
 Delete harness (its wires are removed from it)	Excluir chicote (seus fios são removidos dele)
 Delete link	Excluir ligação
@@ -956,6 +962,7 @@ Draw	Desenhar
 Draw a line across the wires that are cores of this cable	Desenhe uma linha atravessando os fios que são veias deste cabo
 Draw another line for this cable	Desenhar outra linha para este cabo
 Draw cable definition	Desenhar definição de cabo
+Draw cable definition lines	Desenhar linhas de definição de cabo
 Draw connections	Desenhar conexões
 Draw connections between facing connection points when symbols are placed or moved	Desenhar conexões entre pontos de conexão opostos quando símbolos são posicionados ou movidos
 Draw inner walls	Desenhar paredes internas
@@ -998,6 +1005,7 @@ Drop {} onto {} to add it to the device	Solte {} sobre {} para adicioná-lo ao d
 Duct fill	Ocupação da canaleta
 Duct fill limit	Limite de ocupação da canaleta
 Duplicate	Duplicar
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	P. ex., um para o motor e um para o freio; caso contrário, um cabo por par de dispositivos
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
@@ -1239,6 +1247,8 @@ Gap	Espaçamento
 Gap between devices	Espaço entre dispositivos
 Gather windows	Reunir as janelas
 Generate all	Gerar tudo
+Generate cables	Gerar cabos
+Generate cables…	Gerar cabos…
 Generate pages	Gerar páginas
 Generate pages from macros by options and rules	Gerar páginas a partir de macros por opções e regras
 Generate report pages per strip, plug, cable or device	Gerar páginas de relatório por régua, plugue, cabo ou dispositivo
@@ -1493,6 +1503,8 @@ Jumps over the other:	Salta sobre o outro:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Caixas de derivação, caixas de ligação para aparelhos fixos e detectores de fumaça
 K, Q, MM …	K, Q, MM …
 Keep	Manter
+Keep as manual cable	Manter como cabo manual
+Keep as manual cables	Manter como cabos manuais
 Keep connections	Manter conexões
 Keep on this page	Manter nesta página
 Keep sub-pages (3.a, 3.1) with the page before	Manter subpáginas (3.a, 3.1) com a página anterior
@@ -1537,6 +1549,8 @@ Last released revision	Última revisão liberada
 Last save confirmed by the project server: {}	Último salvamento confirmado pelo servidor de projetos: {}
 Last {} s	Últimos {} s
 Later in the order of the pages	Depois na ordem das páginas
+Later runs leave the cables generated so far alone	Execuções posteriores não alteram os cabos gerados até agora
+Later runs of Generate cables leave it alone	Execuções posteriores de Gerar cabos não o alteram
 Latitude, longitude	Latitude, longitude
 Layer {}	Camada {}
 Layer: {}	Camada: {}
@@ -1663,6 +1677,7 @@ Make reports of your own from formats: the objects, filter, groups, sorts and co
 Make the selected elements of this project equal to the compared ones	Igualar os elementos selecionados deste projeto aos comparados
 Maker	Fabricante
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Compõe um ano para o local do terreno com dias de céu limpo, parcialmente nublado e nublado: suficiente para comparar salas, não o clima do local
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Cria cabos para as conexões que não têm nenhum. Uma nova execução substitui os cabos criados aqui; os criados à mão permanecem.
 Makes the current page content of the option	Torna a página atual conteúdo da opção
 Makes the text of the user interface lighter in the dark theme and darker in the light theme	Deixa o texto da interface mais claro no tema escuro e mais escuro no tema claro
 Manage plugins	Gerenciar plug-ins
@@ -1891,6 +1906,7 @@ No cables defined.	Nenhum cabo definido.
 No cables yet. Draw a cable definition across wires or add a cable.	Ainda não há cabos. Desenhe uma definição de cabo atravessando fios ou adicione um cabo.
 No change requests yet.	Ainda não há solicitações de alteração.
 No changes since revision {}.	Nenhuma alteração desde a revisão {}.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Nenhuma conexão sem cabo aqui. Conexões entre locais precisam de um local (+) no identificador dos dois dispositivos.
 No data of other systems imported yet.	Nenhum dado de outros sistemas importado ainda.
 No device has its main function in the box.	Nenhum dispositivo tem sua função principal na caixa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nenhum dispositivo tem dados de montagem ainda: atribua peças com dimensões aos dispositivos (Propriedades › Peças).
@@ -1993,6 +2009,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Nada é medido aqui
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nada é marcado nem tomado automaticamente até que o histórico do projeto possa ser lido de novo por completo: {}
 Nothing left in this list.	Não resta nada nesta lista.
+Nothing to generate	Nada a gerar
 Nothing to send: the target has every library item of the project as it is.	Nada a enviar: o destino tem cada item de biblioteca do projeto como ele está.
 Nothing to show	Nada a exibir
 Nothing to show.	Nada a mostrar.
@@ -2513,6 +2530,7 @@ Remove {} from the browser? The copy kept there is deleted with the changes made
 Remove {} library items	Remover {} itens de biblioteca
 Remove {} old marks	Remover {} marcas antigas
 Removed in the target	Removido no destino
+Removed: {}	Removidos: {}
 Removes the definitions no page or device uses	Remove as definições que nenhuma página ou dispositivo usa
 Removes the list of this kind: its items are looked up in the project's list again	Remove a lista deste tipo: seus itens voltam a ser procurados na lista do projeto
 Removes the mounting plane with everything mounted on it	Remove o plano de montagem com tudo o que está montado nele
@@ -3339,6 +3357,7 @@ The project folder has a new project ID	A pasta de projeto tem um novo ID de pro
 The project has no reference drawings	O projeto não tem desenhos de referência
 The project has no rooms	O projeto não tem salas
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	O projeto é analisado e verificado em segundo plano; os resultados exibidos são de um estado anterior até que isso termine. Depois que páginas, dispositivos ou fios foram adicionados ou excluídos, as vistas que precisam da análise ficam vazias até que ela termine.
+The project is being analysed…	O projeto está sendo analisado…
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	O projeto é verificado em um worker ao lado da página; os resultados exibidos são de um estado anterior até que ele termine. Depois de adicionar ou excluir páginas, dispositivos ou fios, as mensagens que apontam para um local ficam ocultas até que o projeto seja verificado novamente.
 The project keeps its revision of this item: unpin it to take the source's	O projeto mantém sua revisão deste item: solte-o para usar a da origem
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Não foi possível ler o projeto da última sessão no sistema de arquivos do navegador. Ele permanece lá e reaparece na próxima inicialização que conseguir lê-lo; baixe o que desenhar até então.
@@ -3518,6 +3537,7 @@ UGR {}, at most {}	UGR {}, no máximo {}
 UI scale	Escala da interface
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; primeiro às {}
+Unchanged, on released pages: {}	Inalterados, em páginas liberadas: {}
 Understood	Entendi
 Undo brings it back.	Desfazer o recupera.
 Undo list	Lista de desfazer
@@ -3701,6 +3721,7 @@ With everything below it	Com tudo abaixo dele
 With everything below it: =A1 takes the devices of =A1.P2 too	Com tudo o que está abaixo: =A1 inclui também os dispositivos de =A1.P2
 With its middle where the roof was clicked in the 3D view	Com o centro onde o telhado foi clicado na vista 3D
 With the current pages; the approvals so far become void	Com as páginas atuais; as aprovações até agora perdem a validade
+With their definition lines, in the whole project	Com suas linhas de definição, no projeto inteiro
 With values only	Somente com valores
 Withdraw	Retirar
 Without a reference point the plant is measured from its origin, north towards the rear.	Sem ponto de referência, a instalação é medida a partir da origem, com o norte para trás.
@@ -3757,6 +3778,8 @@ any	qualquer
 both ends	ambas as extremidades
 built-in	integrado
 by hand	manualmente
+cable changes	o cabo muda
+cable stays as it is	o cabo fica como está
 changed in the library	alterada na biblioteca
 computed	calculado
 connection point	ponto de conexão
@@ -3811,6 +3834,7 @@ max. {} °C	máx. {} °C
 may overlap	podem se sobrepor
 model	modelo
 name	nome
+new cable	novo cabo
 no	não
 no answer	sem resposta
 no electrical data of the module	sem dados elétricos do módulo

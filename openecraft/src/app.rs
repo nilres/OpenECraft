@@ -28,6 +28,7 @@ pub(crate) use openecraft_panes::app::*;
 mod arrange_ui;
 mod assistant_ui;
 mod backstage;
+mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
 mod replace_symbol;
@@ -202,6 +203,8 @@ pub struct App {
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
     rename_cable: Option<cable_rename::Draft>,
+    /// The Generate cables dialog.
+    cable_gen: cablegen_ui::CableGen,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
     /// The pane Bulk replace symbols.
@@ -772,6 +775,7 @@ impl App {
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
+            cable_gen: Default::default(),
             replace_symbol: None,
             bulk_replace: Default::default(),
             format: None,

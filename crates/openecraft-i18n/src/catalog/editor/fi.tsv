@@ -110,6 +110,7 @@ A box that shades the light and reflects it	Laatikko, joka varjostaa valoa ja he
 A branch, a tag or a commit	Haara, tunniste tai commit
 A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
 A building with one level at ground level, beside what stands in the plant	Rakennus, jossa on yksi kerros maanpinnan tasolla laitoksen muiden rakennusten vieressä
+A cable for each symbol of a device	Oma kaapeli laitteen jokaiselle symbolille
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
@@ -336,6 +337,7 @@ All as KBL (ZIP)…	Kaikki KBL-muodossa (ZIP)…
 All bodies	Kaikki kappaleet
 All cables	Kaikki kaapelit
 All changes are saved on the project server	Kaikki muutokset on tallennettu projektipalvelimelle
+All connections of the selected devices	Valittujen laitteiden kaikki yhteydet
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
 All devices are numbered already.	Kaikki laitteet on jo numeroitu.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Kaikki laitteet näiden korkeuksien välillä (11.2.1); 0 … 0 poistaa tarkistuksen käytöstä
@@ -1008,6 +1010,9 @@ Connection to the project server restored. The last save failed: save again.	Yht
 Connection:	Yhteys:
 Connections ({})	Yhteydet ({})
 Connections / harness	Yhteydet / johtosarja
+Connections between locations, current page	Sijaintien väliset yhteydet, nykyinen sivu
+Connections between locations, whole project	Sijaintien väliset yhteydet, koko projekti
+Connections left without a cable, as they end on released pages: {}	Ilman kaapelia jätetyt yhteydet, koska ne päättyvät julkaistuille sivuille: {}
 Connections of four or more wires always have a dot.	Neljän tai useamman johtimen liitoksissa on aina piste.
 Connections of the circuits	Virtapiirien kytkennät
 Connections whose two ends are both on selected wires	Yhteydet, joiden molemmat päät ovat valituissa johdoissa
@@ -1205,6 +1210,7 @@ Delete earth electrode	Poista maadoituselektrodi
 Delete enclosure	Poista kotelo
 Delete enclosure {} with everything placed in it?	Poistetaanko kotelo {} kaikkineen, mitä siihen on sijoitettu?
 Delete folder	Poista kansio
+Delete generated cables	Poista luodut kaapelit
 Delete group	Poista ryhmä
 Delete harness (its wires are removed from it)	Poista johtosarja (sen johdot poistetaan siitä)
 Delete input	Poista syöte
@@ -1445,6 +1451,7 @@ Draw a line across the wires that are cores of cable {} · Esc or right click to
 Draw a line across the wires that are cores of this cable	Piirrä viiva niiden johtojen poikki, jotka ovat tämän kaapelin johtimia
 Draw another line for this cable	Piirrä toinen viiva tälle kaapelille
 Draw cable definition	Piirrä kaapelimääritys
+Draw cable definition lines	Piirrä kaapelimäärityksen viivat
 Draw connections	Piirrä yhteyksiä
 Draw connections between facing connection points when symbols are placed or moved	Piirrä yhteydet vastakkaisten liitäntäpisteiden välille, kun symboleja sijoitetaan tai siirretään
 Draw inner walls	Piirrä väliseinät
@@ -1503,6 +1510,7 @@ Duplicate	Monista
 Duplicate page	Monista sivu
 Dwelling units	Asuinhuoneistot
 Dynamic input	Dynaaminen syöttö
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Esim. yksi moottorille ja yksi sen jarrulle; muuten yksi kaapeli laiteparia kohti
 EPLAN master data: {}	EPLAN-perustiedot: {}
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jokainen simulaation kierto on yksi PLC:n kierto: simulaatio odottaa sitä
 Each device tag of the column links to its device on a report page	Sarakkeen jokainen laitetunnus linkittää laitteeseensa raporttisivulla
@@ -1852,6 +1860,8 @@ Gather windows	Kokoa ikkunat
 Gemini subscription (Gemini CLI)	Gemini-tilaus (Gemini CLI)
 General supply meter	Yleissähkön mittari
 Generate all	Luo kaikki
+Generate cables	Luo kaapelit
+Generate cables…	Luo kaapelit…
 Generate macros	Luo makrot
 Generate macros: every macro box and page macro of the macro project into the macro library	Luo makrot: jokainen makroprojektin makrolaatikko ja sivumakro makrokirjastoon
 Generate pages	Luo sivut
@@ -2200,6 +2210,8 @@ KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections 
 KBL (XML)…	KBL (XML)…
 KBL usage	KBL-käyttö
 Keep	Säilytä
+Keep as manual cable	Säilytä käsin tehtynä kaapelina
+Keep as manual cables	Säilytä käsin tehtyinä kaapeleina
 Keep connections	Säilytä liitännät
 Keep its pages	Säilytä sen sivut
 Keep me signed in	Pidä minut kirjautuneena
@@ -2265,6 +2277,8 @@ Last save confirmed by the project server: {}	Viimeisin projektipalvelimen vahvi
 Last {} s	Viimeiset {} s
 Later	Myöhemmin
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
+Later runs leave the cables generated so far alone	Myöhemmät ajot eivät koske tähän mennessä luotuihin kaapeleihin
+Later runs of Generate cables leave it alone	Luo kaapelit -toiminnon myöhemmät ajot eivät koske siihen
 Latitude, longitude	Leveys, pituus
 Lay it beside this route: it goes along when that one changes	Aseta se tämän reitin viereen: se kulkee mukana, kun reitti muuttuu
 Lay jumpers through the cable ducts	Vedä sillat johtokanavissa
@@ -2439,6 +2453,7 @@ Make the selected elements of this project equal to the compared ones	Tee tämä
 Maker	Valmistaja
 Makes a definition of the placed pins: the plug then exists without them, and its pins can carry contacts	Luo määrityksen sijoitetuista nastoista: pistoke on sen jälkeen olemassa ilmankin niitä, ja sen nastoilla voi olla koskettimia
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Kokoaa tontin paikalle vuoden kirkkaista, puolipilvisistä ja pilvisistä päivistä: riittää tilojen vertailuun, ei paikan säähän
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Luo kaapelit yhteyksille, joilla ei ole kaapelia. Uusi ajo korvaa tässä luodut kaapelit; käsin tehdyt säilyvät.
 Makes rooms on the level of the rooms found, with their doors and windows	Luo tunnistetut tilat kerrokseen ovineen ja ikkunoineen
 Makes the current page content of the option	Tekee nykyisestä sivusta vaihtoehdon sisältöä
 Makes the pages follow the configuration, as one undo step. What you changed by hand stays	Päivittää sivut vastaamaan konfiguraatiota yhtenä kumottavana toimintona. Käsin muokatut kohdat säilyvät
@@ -2748,6 +2763,7 @@ No clear placement found. Change the side or clearance, or move the labels indiv
 No computer was met yet.	Yhtään tietokonetta ei ole vielä tunnistettu.
 No conflicts of the operation journal are waiting.	Toimintolokissa ei ole odottavia ristiriitoja.
 No connection	Ei yhteyttä
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Täällä ei ole yhteyksiä ilman kaapelia. Sijaintien väliset yhteydet vaativat sijainnin (+) kummankin laitteen tunnukseen.
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
 No device has its main function in the box.	Minkään laitteen päätoiminto ei ole laatikossa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Millään laitteella ei vielä ole asennustietoja: liitä laitteisiin osat, joilla on mitat (Ominaisuudet › Osat).
@@ -2904,6 +2920,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Tässä ei mitata mitään
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Mitään ei valita eikä oteta automaattisesti, ennen kuin projektin historian voi taas lukea kokonaan: {}
 Nothing left in this list.	Tässä luettelossa ei ole enää mitään.
+Nothing to generate	Ei mitään luotavaa
 Nothing to pull: the branch has all commits of its upstream branch	Ei haettavaa (pull): haarassa on jo kaikki upstream-haaran commitit
 Nothing to send: the target has every library item of the project as it is.	Ei lähetettävää: kohdekansiossa on projektin jokainen kirjastokohde sellaisenaan.
 Nothing to show	Ei näytettävää
@@ -3660,6 +3677,7 @@ Removed in the project	Poistettu projektissa
 Removed in the source	Poistettu lähteessä
 Removed in the target	Poistettu kohdekansiossa
 Removed the work tree. Its branch stays	Työhakemisto poistettu. Sen haara säilyy
+Removed: {}	Poistettu: {}
 Removes the definitions no page or device uses	Poistaa määritykset, joita mikään sivu tai laite ei käytä
 Removes the folder and keeps the branch. A work tree with changes that are not committed, or with edits not written to the files, is not removed	Poistaa kansion ja säilyttää haaran. Työhakemistoa, jossa on commitoimattomia muutoksia tai tiedostoihin kirjoittamattomia muokkauksia, ei poisteta
 Removes the list of this kind: its items are looked up in the project's list again	Poistaa tämän lajin luettelon: sen kohteita haetaan taas projektin luettelosta
@@ -4914,6 +4932,7 @@ The project has no reference drawings	Projektissa ei ole viitepiirustuksia
 The project has no rooms	Projektissa ei ole tiloja
 The project has no working sections yet: give one a title and a filter below, then save it.	Projektissa ei ole vielä työosioita: anna sille otsikko ja suodatin alla ja tallenna se.
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektia analysoidaan ja tarkistetaan taustalla; näytetyt tulokset ovat aiemmasta tilasta, kunnes se on valmis. Kun sivuja, laitteita tai johtimia on lisätty tai poistettu, analyysia tarvitsevat näkymät pysyvät tyhjinä, kunnes se on valmis.
+The project is being analysed…	Projektia analysoidaan…
 The project is being saved.	Projektia tallennetaan.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektia tarkistetaan workerissa sivun vieressä; näytetyt tulokset ovat aiemmasta tilasta, kunnes se on valmis. Kun sivuja, laitteita tai johtimia on lisätty tai poistettu, paikkaan osoittavat viestit ovat piilossa, kunnes projekti tarkistetaan uudelleen.
 The project is in no git repository yet. The set-up makes one in its folder:	Projekti ei ole vielä git-tietovarastossa. Määritys luo sellaisen sen kansioon:
@@ -5203,6 +5222,7 @@ UI scale	Käyttöliittymän koko
 US: inches, NFPA symbols and ladder rungs	US: tuumat, NFPA-symbolit ja tikapuun askelmat
 UTC {} h	UTC {} h
 UTC; first at {}	UTC; ensin {}
+Unchanged, on released pages: {}	Ennallaan, julkaistuilla sivuilla: {}
 Uncheck all	Poista kaikki valinnat
 Under all other wires and cables, on the floor of the duct	Kaikkien muiden johtojen ja kaapelien alle, johtokourun pohjalle
 Under another one…	Toisen alle…
@@ -5446,6 +5466,7 @@ With everything below it: =A1 takes the devices of =A1.P2 too	Kaikki sen alla ol
 With its middle where the roof was clicked in the 3D view	Keskikohta siinä, missä kattoa napsautettiin 3D-näkymässä
 With the current pages; the approvals so far become void	Nykyisillä sivuilla; tähänastiset hyväksynnät mitätöityvät
 With the wires and cables nothing is set for	Johdoille ja kaapeleille, joille ei ole asetettu mitään
+With their definition lines, in the whole project	Määritysviivoineen, koko projektissa
 With values only	Vain arvolliset
 Withdraw	Peru
 Without a reference point the plant is measured from its origin, north towards the rear.	Ilman vertailupistettä laitos mitataan origostaan, pohjoinen taaksepäin.
@@ -5527,6 +5548,8 @@ any	mikä tahansa
 both ends	molemmat päät
 built-in	sisäinen
 by hand	käsin
+cable changes	kaapeli muuttuu
+cable stays as it is	kaapeli pysyy ennallaan
 changed in the library	muuttunut kirjastossa
 changed outside the history	muutettu historian ulkopuolella
 checked out	uloskuitattu
@@ -5604,6 +5627,7 @@ min..max	min..max
 model	malli
 moved	siirretty
 name	nimi
+new cable	uusi kaapeli
 no	ei
 no answer	ei vastausta
 no branch	ei haaraa

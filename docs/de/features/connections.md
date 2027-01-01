@@ -77,6 +77,19 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+**Kabel erzeugen…** in *Verbindungen › Kabel* erzeugt Kabel für die Verbindungen ohne Kabel:
+die zwischen Geräten verschiedener Einbauorte (`+`) im ganzen Projekt oder auf der aktuellen Seite
+oder alle Verbindungen der ausgewählten Geräte. Jedes Gerätepaar erhält ein Kabel mit einer Ader je
+Verbindung, oder jedes Symbol eines Geräts sein eigenes (der Motor und seine Bremse); der
+Schutzleiter nimmt die grün-gelbe Ader. Der Dialog listet die Kabel, bevor sich etwas ändert, und
+quer über die nebeneinander laufenden Leitungen wird eine Kabeldefinitionslinie gezeichnet. Ein
+Querschnitt, den keine Verbindung nennt, bleibt leer. Ein weiterer Lauf, auch mit anderen
+Einstellungen, ersetzt die zuvor erzeugten Kabel; ein Kabel, das noch eine Verbindung führt, behält
+Kennzeichen, Artikel und Länge. Von Hand angelegte Kabel werden nie geändert: *Als manuelle Kabel
+behalten* macht erzeugte zu solchen, *Erzeugte Kabel löschen* entfernt sie. Kabel auf
+freigegebenen Seiten bleiben, wie sie sind, und Verbindungen, die auf einer freigegebenen Seite
+enden, bleiben ohne Kabel; der Dialog nennt ihre Anzahl.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.
