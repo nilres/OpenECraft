@@ -701,7 +701,6 @@ Length in mm (action length)	长度 (mm)（操作 length）
 Length inside an enclosure per end in metres	每端在机柜内的长度，单位为米
 Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
 Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
-Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	块的层：designation（共用同一标识的层继续共用一个；默认）、block（整个块一个编号，因此在 letters=keep 时 3, 4+, 5- 变为 1, 1+, 1-）或 each（每层一个编号）
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	块的层：designation（共用同一标识的层继续共用一个；默认）、block（整个块一个编号，因此在 letters=keep 时 7, 8a, 9b 变为 1, 1a, 1b）或 each（每层一个编号）
 Levels of each block; without it all terminals form one	每个端子块的层数；不指定时所有端子组成一个
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
