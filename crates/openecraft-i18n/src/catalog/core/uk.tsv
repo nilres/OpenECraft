@@ -59,6 +59,7 @@ A region has at most {} corners	Область має щонайбільше {} 
 A region needs at least 3 corners	Області потрібно щонайменше 3 кути
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
 A room needs at least four walls	Приміщенню потрібні щонайменше чотири стіни
+A round cutout has no turn and no corner radius	Круглий виріз не має повороту та радіуса кута
 A save of the project was stopped: open the project once, which finishes it	Збереження проєкту було перервано: відкрийте проєкт один раз, це його завершить
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Збереження цього проєкту було перервано до завершення. Відкрийте проєкт один раз у настільній програмі, яка завершить збереження, а потім знову відкрийте його тут.
 A section number consists of letters and digits and does not start with 0	Номер розділу складається з літер і цифр і не починається з 0
@@ -456,6 +457,7 @@ Creation date	Дата створення
 Cross reference display	Відображення перехресних посилань
 Cross-section of the motor circuit	Переріз кола двигуна
 Cross-section {} carries {} A, less than the {} A of {}	Переріз {} витримує {} A, менше ніж {} A для {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Переріз {} витримує {} A, менше ніж {} A для {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Перехрестя на сторінці {} не відповідає своїм проводам: потрібен провід у всіх чотирьох напрямках і жодної точки підключення там
 Cubic metre per hour	Кубічний метр за годину
 Cubic metre per second	Кубічний метр за секунду
@@ -896,6 +898,7 @@ Heating element three-phase	Нагрівальний елемент трифаз
 Heating, ventilation and air conditioning	Опалення, вентиляція та кондиціонування
 Height of the room	Висота приміщення
 Hertz	Герц
+Hexagon	Шестикутник
 Hide the axis triad of the 3D view	Приховати осі координат 3D-виду
 High-risk task area	Зона зорової задачі підвищеної небезпеки
 Higher-level product (-)	Виріб вищого рівня (-)
@@ -1444,6 +1447,7 @@ Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
 Observer {}	Спостерігач {}
+Octagon	Восьмикутник
 Office	Офіс
 Ohm	Ом
 Ohmmeter	Омметр
@@ -1457,6 +1461,7 @@ One-way flow control valve	Дросель зі зворотним клапано
 Only a luminaire on the ceiling hangs below it	Лише світильник на стелі можна підвісити під нею
 Only a luminaire on the ceiling is moved on the floor plan	Лише світильник на стелі переміщується на плані
 Only a place on the line of the rail takes an offset	Зміщення має лише місце на лінії рейки
+Only a rectangular cutout has a corner radius	Радіус кута має лише прямокутний виріз
 Only another enclosure can be bayed there	Туди можна прибудувати лише іншу шафу
 Only devices are mounted on a rail	На рейку монтуються лише пристрої
 Only revisions that are not released can be submitted	Подавати можна лише незатверджені ревізії
@@ -2102,6 +2107,7 @@ Slats are tilted by -90 to 90 degrees	Ламелі нахилені від -90 �
 Slats reflect 0 to less than 1 of the light	Ламелі відбивають від 0 до менше 1 світла
 Sliding to the left	Розсувна вліво
 Sliding to the right	Розсувна вправо
+Slotted hole	Довгастий отвір
 Smallest (lx)	Найменше (lx)
 Smoke alarm	Димовий сповіщувач
 Smoke detector	Димовий сповіщувач
@@ -2314,6 +2320,7 @@ The connection point at {} has no name.	Точка підключення в {} 
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
 The coordinates of the reference point must be numbers	Координати опорної точки мають бути числами
 The coordinates of the reference point {} are not valid	Координати опорної точки {} недійсні
+The corner radius is at most half the short side: {} mm	Радіус кута не більший за половину короткої сторони: {} мм
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
@@ -2460,6 +2467,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основний напис {} походить зі стандарту {}: щоб змінити напис проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
+The turn or the corner radius is not a number	Поворот або радіус кута не є числом
 The view {} has no input named {}	У поданні {} немає поля введення з назвою {}
 The wall zone and the distance of the points cannot be negative	Пристінна зона та відстань між точками не можуть бути від’ємними
 The weather file has {} of the 8760 hours of a year	Файл погоди має {} із 8760 годин року
@@ -2806,6 +2814,7 @@ pigtail {} mm	косичка {} мм
 pilot	керування
 pink	рожевий
 pressure	тиск
+rated current of the busbar {}	номінальний струм збірної шини {}
 red	червоний
 released	затверджено
 rerouted (frozen route no longer possible)	прокладено заново (зафіксована траса більше неможлива)
@@ -3000,6 +3009,7 @@ yellow	жовтий
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-трекер {}: ланцюжки дають {} А, більше за {} А, які він використовує (потужність обмежується)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-трекер {}: ланцюжки досягають струму короткого замикання {} А, більше за допустимі {} А
 {}, {} m apart	{}, відстань {} m
+{}, {}, installation method {}, {} × {}	{}, {}, спосіб прокладання {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} років менше 3 років
 {}: PV array {} covers a roof window	{}: фотоелектричне поле {} закриває мансардне вікно
 {}: PV array {} has {} modules, its device {} has {}	{}: фотоелектричне поле {} має {} модулів, його пристрій {} — {}
@@ -3082,6 +3092,7 @@ yellow	жовтий
 {}: none for this cross-section	{}: немає для цього перерізу
 {}: not in the single-line diagram	{}: немає в однолінійній схемі
 {}: not placed in the panel layout	{}: не розміщено в компонуванні шафи
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: не перевірено, у даних виробу збірної шини {} за ним немає номінального струму або розміру шин
 {}: only a single-line or overview symbol can be a further placement	{}: додатковим розміщенням може бути лише однолінійний або оглядовий символ
 {}: only terminals on schematic pages have levels ({})	{}: яруси мають лише клеми на сторінках схеми ({})
 {}: open the project and save it before the folder is reorganised	{}: відкрийте проєкт і збережіть його перед реорганізацією папки
@@ -3180,6 +3191,8 @@ yellow	жовтий
 {}: {} blocks the service space in front of {}	{}: {} перекриває простір для обслуговування перед {}
 {}: {} cannot be made on {}	{}: {} неможливо виготовити на {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} витримує {} A, навантаження {} потребує {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} витримує {} A, навантаження {} на {} A потребує {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} витримує {} A, навантаження {} на {} A разом потребують {} A ({})
 {}: {} changed after it was mounted	{}: {} змінено після встановлення
 {}: {} collides with {}	{}: {} перетинається з {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} струмовідводів, класу {} потрібно {} навколо будівлі

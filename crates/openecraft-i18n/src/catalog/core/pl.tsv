@@ -59,6 +59,7 @@ A region has at most {} corners	Obszar ma co najwyżej {} narożników
 A region needs at least 3 corners	Obszar wymaga co najmniej 3 narożników
 A room goes before or after another room	Pomieszczenie można przenieść tylko przed inne pomieszczenie lub za nie
 A room needs at least four walls	Pomieszczenie wymaga co najmniej czterech ścian
+A round cutout has no turn and no corner radius	Okrągłe wycięcie nie ma obrotu ani promienia narożnika
 A save of the project was stopped: open the project once, which finishes it	Zapis projektu został przerwany: otwórz projekt raz, co go dokończy
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Zapisywanie tego projektu zostało przerwane przed ukończeniem. Otwórz projekt raz w programie desktopowym, który dokończy zapisywanie, a następnie otwórz go tutaj ponownie.
 A section number consists of letters and digits and does not start with 0	Numer sekcji składa się z liter i cyfr i nie zaczyna się od 0
@@ -464,6 +465,7 @@ Creation date	Data utworzenia
 Cross reference display	Wyświetlanie odsyłaczy
 Cross-section of the motor circuit	Przekrój obwodu silnika
 Cross-section {} carries {} A, less than the {} A of {}	Przekrój {} przenosi {} A, mniej niż {} A z {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Przekrój {} przenosi {} A, mniej niż {} A z {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Skrzyżowanie na stronie {} nie pasuje do swoich przewodów: potrzebuje przewodu we wszystkich czterech kierunkach i braku punktu przyłączenia w tym miejscu
 Cubic metre per hour	Metr sześcienny na godzinę
 Cubic metre per second	Metr sześcienny na sekundę
@@ -906,6 +908,7 @@ Heating element three-phase	Element grzejny trójfazowy
 Heating, ventilation and air conditioning	Ogrzewanie, wentylacja i klimatyzacja
 Height of the room	Wysokość pomieszczenia
 Hertz	Herc
+Hexagon	Sześciokąt
 Hide the axis triad of the 3D view	Ukryj trójścian osi widoku 3D
 High-risk task area	Stanowisko pracy o szczególnym zagrożeniu
 Higher-level product (-)	Produkt nadrzędny (-)
@@ -1458,6 +1461,7 @@ Numbers (1, 2, 3)	Liczby (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
 Observer {}	Obserwator {}
+Octagon	Ośmiokąt
 Office	Biuro
 Ohm	Om
 Ohmmeter	Omomierz
@@ -1471,6 +1475,7 @@ One-way flow control valve	Zawór dławiąco-zwrotny
 Only a luminaire on the ceiling hangs below it	Tylko oprawa na suficie może być zawieszona pod nim
 Only a luminaire on the ceiling is moved on the floor plan	Tylko oprawa na suficie jest przesuwana na rzucie
 Only a place on the line of the rail takes an offset	Tylko miejsce na linii szyny przyjmuje odległość
+Only a rectangular cutout has a corner radius	Promień narożnika ma tylko prostokątne wycięcie
 Only another enclosure can be bayed there	Można tam dołączyć tylko inną obudowę
 Only devices are mounted on a rail	Na szynie montuje się tylko urządzenia
 Only revisions that are not released can be submitted	Przesłać można tylko rewizje, które nie zostały wydane
@@ -2120,6 +2125,7 @@ Slats are tilted by -90 to 90 degrees	Lamele są nachylone o -90 do 90 stopni
 Slats reflect 0 to less than 1 of the light	Lamele odbijają od 0 do mniej niż 1 światła
 Sliding to the left	Przesuwne w lewo
 Sliding to the right	Przesuwne w prawo
+Slotted hole	Otwór podłużny
 Slotted holes	Otwory podłużne
 Smallest (lx)	Najmniejsza (lx)
 Smoke alarm	Czujka dymu
@@ -2335,6 +2341,7 @@ The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
 The coordinates of the reference point must be numbers	Współrzędne punktu odniesienia muszą być liczbami
 The coordinates of the reference point {} are not valid	Współrzędne punktu odniesienia {} są nieprawidłowe
+The corner radius is at most half the short side: {} mm	Promień narożnika to najwyżej połowa krótszego boku: {} mm
 The corners of the plot boundary must be numbers	Narożniki granicy działki muszą być liczbami
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Światło dzienne działki jest ustawione na moment, a jej punkt odniesienia nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Projekt demonstracyjny: wejścia i wyjścia PLC, rozmieszczenie w obudowie z szynami, korytkami i urządzeniami na drzwiach, wiązka drzwiowa i kabel silnika.
@@ -2481,6 +2488,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabliczka rysunkowa {} pochodzi z normy {}: aby zmienić tabliczkę projektu, usuń ją z normy lub usuń normę z listy
+The turn or the corner radius is not a number	Obrót lub promień narożnika nie jest liczbą
 The view {} has no input named {}	Widok {} nie ma pola o nazwie {}
 The wall zone and the distance of the points cannot be negative	Strefa przyścienna i odstęp między punktami nie mogą być ujemne
 The weather file has {} of the 8760 hours of a year	Plik pogodowy ma {} z 8760 godzin roku
@@ -2828,6 +2836,7 @@ pigtail {} mm	pigtail {} mm
 pilot	sterowanie
 pink	różowy
 pressure	ciśnienie
+rated current of the busbar {}	prąd znamionowy szyny zbiorczej {}
 red	czerwony
 released	wydana
 rerouted (frozen route no longer possible)	poprowadzony ponownie (zamrożona trasa nie jest już możliwa)
@@ -3024,6 +3033,7 @@ yellow	żółty
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, tracker MPP {}: łańcuchy dają {} A, więcej niż {} A, które wykorzystuje (moc jest ograniczona)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, tracker MPP {}: łańcuchy osiągają prąd zwarcia {} A, więcej niż {} A, które przyjmuje
 {}, {} m apart	{}, w odstępie {} m
+{}, {}, installation method {}, {} × {}	{}, {}, sposób ułożenia {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} lat jest poniżej 3 lat
 {}: PV array {} covers a roof window	{}: instalacja PV {} zakrywa okno dachowe
 {}: PV array {} has {} modules, its device {} has {}	{}: instalacja PV {} ma {} modułów, jej urządzenie {} ma {}
@@ -3112,6 +3122,7 @@ yellow	żółty
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym
 {}: not placed in the panel layout	{}: nie umieszczono w zabudowie szafy
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niezweryfikowane, w danych części szyny zbiorczej {} za nim brakuje prądu znamionowego lub wymiaru szyn
 {}: only a single-line or overview symbol can be a further placement	{}: dodatkowym umieszczeniem może być tylko symbol jednokreskowy lub przeglądowy
 {}: only terminals on schematic pages have levels ({})	{}: piętra mają tylko zaciski na stronach schematu ({})
 {}: open the project and save it before the folder is reorganised	{}: otwórz projekt i zapisz go przed reorganizacją folderu
@@ -3212,6 +3223,8 @@ yellow	żółty
 {}: {} blocks the service space in front of {}	{}: {} blokuje przestrzeń serwisową przed {}
 {}: {} cannot be made on {}	{}: nie można wykonać {} na {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} przenosi {} A, odbiornik {} wymaga {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} przenosi {} A, odbiornik {} o prądzie {} A wymaga {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} przenosi {} A, odbiorniki {} o łącznym prądzie {} A wymagają {} A ({})
 {}: {} changed after it was mounted	{}: {} zmieniono po zamontowaniu
 {}: {} collides with {}	{}: {} koliduje z {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} przewodów odprowadzających, klasa {} wymaga {} wokół budynku

@@ -142,6 +142,7 @@ Above the project name	Deasupra numelui proiectului
 Accept as checked	Acceptare ca verificat
 Accepted messages ({})	Mesaje acceptate ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Mesajele acceptate care nu mai sunt găsite dispar; celelalte mesaje rămân cum sunt
+Across flats	Deschidere cheie
 Active	Activă
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
@@ -700,6 +701,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Corecta�
 Correct the tags in red to number the devices.	Corectați identificatorii cu roșu pentru a numerota dispozitivele.
 Counted as 0 kg, no part: {}	Socotite 0 kg, fără piesă: {}
 Counted as 0 kg, no weight: {}	Socotite 0 kg, fără greutate: {}
+Counter-clockwise, about the middle of the cutout	În sens antiorar, în jurul centrului decupajului
 Counter-clockwise, e.g. 90 for texts running upwards	În sens antiorar, de ex. 90 pentru texte orientate în sus
 Cover sheet, overview, graphics, report, mounting layout or a page template	Copertă, prezentare generală, grafică, raport, amplasare de montaj sau un șablon de pagină
 Covers	Acoperă
@@ -729,7 +731,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Curent la putere maximă
 Current page only	Doar pagina curentă
 Current passes through	Curent de trecere
-Current-carrying capacity: {} × IEC 60204-1, table 6	Capacitate de curent: {} × IEC 60204-1, tabelul 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Capacitate de curent: {} × IEC 60204-1, tabelul 6; peste 120 mm² IEC 60364-5-52, tabelele B.52.4 și B.52.5
 Current: {} A	Curent: {} A
 Customer rule sets	Seturi de reguli ale clienților
 Customer, plant or standard	Client, fabrică sau standard
@@ -2280,7 +2282,7 @@ Placeholders	Substituenți
 Placeholders are filled, e.g. a link with {project} and {page}	Substituenții sunt completați, de ex. un link cu {project} și {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Substituenții precum {MOTOR} din identificatori, texte și texte de funcție se completează la inserare.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Substituenți: {n} contor (numărat pentru fiecare valoare a restului), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Fără {n}, conexiunile cu același text au același număr.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Substituenți: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Substituenți: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Scheme de plasare
 Placements: {} of {} checked	Amplasări: {} din {} bifate
 Places	Locuri
@@ -3478,6 +3480,7 @@ Trust and start	Acordă încredere și pornește
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Acordați-i încredere doar dacă știți cine l-a creat. Este apoi păstrat pentru sesiunile următoare; pentru altă versiune se întreabă din nou.
 Trust this plugin?	Aveți încredere în acest plugin?
 Try again	Reîncercare
+Turn	Rotire
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Rotire în jurul verticalei, în sens antiorar văzut de sus (90 °: fețele frontale sunt orientate spre dreapta)
 Turn along a vertical conductor	Rotește de-a lungul unui conductor vertical
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Activați când fereastra are o margine neagră și clicurile ajung lângă cursorul mouse-ului: unele drivere grafice desenează deplasat o fereastră fără bara de titlu a sistemului

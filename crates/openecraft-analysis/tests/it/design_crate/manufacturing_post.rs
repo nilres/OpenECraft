@@ -62,14 +62,14 @@ fn a_contour_is_written_with_its_arcs() {
     use openecraft_core::manufacturing::contour;
     use openecraft_core::production::Opening;
     let prj = demo_project();
-    let o = Opening { item: 1, center: p(200.0, 300.0), w: 80.0, h: 40.0, round: false, angle: 0.0, radius: 10.0 };
+    let o = Opening { item: 1, center: p(200.0, 300.0), w: 80.0, h: 40.0, round: false, shape: Default::default(), angle: 0.0, radius: 10.0 };
     let written = |machine: &str| {
         let m = builtin().into_iter().find(|m| m.id == machine).unwrap();
         let mut plan = plan(&prj, 0, Face::Door, &m, &Strategy::default());
         plan.height = 1000.0;
         plan.ops.truncate(1);
         plan.ops[0].tool = Some(31);
-        plan.ops[0].kind = OpKind::MillContour { w: 80.0, h: 40.0, angle: 0.0, radius: 10.0, path: contour::path(&o, 6.0) };
+        plan.ops[0].kind = OpKind::MillContour { shape: Default::default(), w: 80.0, h: 40.0, angle: 0.0, radius: 10.0, path: contour::path(&o, 6.0) };
         program(&plan, &m)
     };
     let iso = written("drill_mill_iso");

@@ -51,15 +51,14 @@ fn inside(corners: &[Point], radius: f64, tool: f64) -> Vec<(Point, Option<Point
     path
 }
 
-/// The path of a round tool of diameter `d` along the inside of a rectangular opening, in the coordinates of its sheet.
+/// The path of a round tool of diameter `d` along the inside of an opening with corners, in the coordinates of its sheet.
 pub fn path(o: &Opening, d: f32) -> Vec<ContourMove> {
     let (hw, hh) = (f64::from(o.w) / 2.0, f64::from(o.h) / 2.0);
-    let corners = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
     let (s, c) = f64::from(o.angle).to_radians().sin_cos();
     // Turned counter-clockwise, then from y up to y down.
     let place = |[x, y]: Point| p((f64::from(o.center.x) + c * x - s * y) as f32, (f64::from(o.center.y) - s * x - c * y) as f32);
     let radius = f64::from(o.radius).clamp(0.0, hw.min(hh));
-    inside(&corners, radius, f64::from(d) / 2.0).into_iter().map(|(to, centre)| ContourMove { to: place(to), centre: centre.map(place) }).collect()
+    inside(&o.corners(), radius, f64::from(d) / 2.0).into_iter().map(|(to, centre)| ContourMove { to: place(to), centre: centre.map(place) }).collect()
 }
 
 /// The angle of an arc that ends at `to`, counter-clockwise seen with y up.
