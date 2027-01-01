@@ -3046,6 +3046,7 @@ The band of 500 mm around the task area, as far as it lies in the room	作業領
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	ブラウザーはプロジェクトを保存できなくなり、再試行もされません。変更はこのページのメモリにのみあります。ページを開いたままにして「保存」を使用してください。プロジェクトがファイルとしてダウンロードされます。
 The browser keeps no settings file: the environment keeps the program default.	ブラウザーには設定ファイルがありません。環境はプログラムの既定値のままです。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	ブラウザーは設定ファイルを保持しません: 名前と最近のプロジェクトはプログラムの既定値のままです。元に戻す回数はプロジェクトまたはプログラムの既定値から取られます。
+The cable whose shield this symbol connects	このシンボルがシールドを接続するケーブル
 The change request is gone	変更依頼はもうありません
 The changes are written in English.	変更内容は英語で書かれています。
 The check failed: {}	チェックに失敗しました: {}

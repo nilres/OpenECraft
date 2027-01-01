@@ -251,6 +251,8 @@ Cable gland	Kabelforskruning
 Cable ladder	Kabelstige
 Cable marker	Kabelmærkat
 Cable route	Kabelføring
+Cable shield	Kabelskærm
+Cable shield on page {}: no cable is chosen	Kabelskærm på side {}: intet kabel er valgt
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spændingsfald)
 Cable ties	Kabelbindere
@@ -266,6 +268,8 @@ Cable {} already exists	Kablet {} findes allerede
 Cable {} carries analogue signals of {} and must be shielded	Kablet {} fører analoge signaler fra {} og skal være skærmet
 Cable {} carries power and signal conductors together	Kablet {} fører kraft- og signalledere sammen
 Cable {} defined {} times	Kabel {} defineret {} gange
+Cable {} has no shield: add one first	Kabel {} har ingen skærm: tilføj først en
+Cable {} has several shields: give the id of one	Kabel {} har flere skærme: angiv ID'et for en af dem
 Cable {} is a {} cable on a {} connection	Kablet {} er et {}-kabel på en {}-forbindelse
 Cable {} is used for {} bus connections	Kablet {} bruges til {} busforbindelser
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} kræver en bøjningsradius på {} mm, slæbekæde {} har {} mm
@@ -1945,6 +1949,7 @@ Routing list (3D)	Føringsliste (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Føringsregel {}: intet af det, den gælder for, går over hængslet ved: {}. Trin {} springes over
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Føringsregel {}: kabelkanalen, føringsvejen eller dørovergangen i trin {} findes ikke mere, trinnet springes over
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Føringsregel {}: ledningen {} går ikke over hængslet ved: {}. Trin {} springes over
+Row without a key not taken: {}	Række uden nøgle er ikke overtaget: {}
 Row {} not found	Rækken {} blev ikke fundet
 Row {}: no job	Række {}: ingen ordre
 Row {}: unknown status {}	Række {}: ukendt status {}
@@ -2230,6 +2235,7 @@ Switchgear assembly {}	Tavle {}
 Switching frequency	Koblingshyppighed
 Switching output	Koblingsudgang
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hører ikke til nogen enhed: det er ikke en placering af en funktion
+Symbol {} is no cable shield	Symbol {} er ikke en kabelskærm
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolet {} i standarden {} har en anden funktion end det medfølgende, som det erstatter: nettene på dets sider kan være anderledes
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Symbolet {} i standarden {} har andre tilslutningspunkter end det medfølgende, som det erstatter: ledninger når det måske ikke længere
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Symbolet {} i standarden {} forbinder sine tilslutningspunkter anderledes end det medfølgende, som det erstatter: nettene på dets sider kan være anderledes
@@ -2404,6 +2410,7 @@ The pages were changed after the submission; submit the revision again	Siderne b
 The pairs the current passes through name connection point {}, which the definition does not have	Parrene, som strømmen løber igennem, nævner tilslutningspunktet {}, som definitionen ikke har
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
+The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Diagrammet tegner skærmen ved andre ender, end kablet angiver; forbindelseslisten følger diagrammet. Løsning: placer et kabelskærmsymbol ved hver ende, hvor skærmen er tilsluttet, eller ret enderne for kablets skærm.
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
@@ -2449,6 +2456,7 @@ The separator of join stays its first argument	Separatoren for join forbliver de
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
 The subproject needs a name	Delprojektet skal have et navn
+The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbolet tilslutter et kabels skærm, og intet kabel er valgt, eller skærmen er fjernet. Løsning: vælg kablet og dets skærm i symbolets egenskaber, eller slet symbolet.
 The symbol has no connection points.	Symbolet har ingen tilslutningspunkter.
 The symbol has no inputs	Symbolet har ingen indgange
 The symbol has no name.	Symbolet har intet navn.
@@ -3009,6 +3017,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcelleanlæg {} og {} ligger over hinanden
 {}: \"{}\" is not one of {}	{}: \"{}\" er ikke en af {}
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
+{}: a shield is drawn, but the cable is set to have none	{}: en skærm er tegnet, men kablet er indstillet til ingen skærm
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: et klemnummer med etage sættes med set_terminal, klemtabellen eller editorens egenskaber
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: en ledning på {} mm² er tykkere, end tilslutningspunktet tager (højst {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: en ledning på {} mm² er tyndere, end tilslutningspunktet tager (mindst {} mm²)
@@ -3099,6 +3108,7 @@ yellow	gul
 {}: room {} stands outside the plot boundary	{}: rum {} står uden for grundgrænsen
 {}: routing path {} is full ({} % of its usable cross-section)	{}: Føringsvejen {} er fuld ({} % af dens anvendelige tværsnit)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dobbeltfejlstrøm {} A ved {} afbryder ikke inden for {} s (kræver {} A)
+{}: shield {} is drawn at {} points, but its ends are set to: {}	{}: skærm {} er tegnet ved {} punkter, men dens ender er indstillet til: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortslutningsstrøm {} kA ved samleskinnesystemet {} over dets mærkekorttidsstrøm {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: det enstregede symbol '{}' passer ikke til diagrammet ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: Slot {} i rack {} bruges af {} og {}
@@ -3156,6 +3166,7 @@ yellow	gul
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: Mærkestrømmen \"{}\" angivet for apparatet er ikke et tal over 0, beregningerne bruger artiklens
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: Mærkeeffekten \"{}\" angivet for apparatet er ikke et tal over 0, beregningerne bruger artiklens
 {}: the representation type {} is not active in this project	{}: repræsentationstypen {} er ikke aktiv i dette projekt
+{}: the shield of this symbol is no longer there	{}: skærmen for dette symbol findes ikke længere
 {}: the station has no port {}	{}: Stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strengene i solcelleanlæg {} forbinder {} moduler, anlægget har {}
 {}: the symbol is the function of further placements	{}: symbolet er funktionen for yderligere placeringer

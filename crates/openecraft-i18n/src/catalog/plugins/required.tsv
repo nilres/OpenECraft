@@ -259,6 +259,7 @@ Bend radius of wires as a multiple of the diameter	Biegeradius von Drähten als 
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Biegungen zwischen den Abschnitten: Winkel, e für hochkant, r<Radius>, z. B. 90; -90 e; 45 r10	Pliages entre les segments : angle, e sur chant, r<rayon>, p. ex. 90; -90 e; 45 r10	Dobleces entre los tramos: ángulo, e de canto, r<radio>, p. ej. 90; -90 e; 45 r10
 Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)	Zwischen Spalte und Zeile, wenn die Zeile angezeigt wird (Standard: wie Trennzeichen; leer verbindet beide, z. B. /3.4B)	Entre colonne et ligne lorsque la ligne est affichée (par défaut : identique au séparateur ; chaîne vide pour les joindre, par ex. /3.4B)	Entre columna y fila cuando se muestra la fila (por defecto: igual que el separador; cadena vacía las une, p. ej. /3.4B)
 Between page and column (default .)	Zwischen Seite und Spalte (Standard .)	Entre page et colonne (. par défaut)	Entre página y columna (. por defecto)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Bindet ein Symbol Kabelschirm an einen Schirm eines Kabels: Seine Verbindungen sind die des Schirms	Lie un symbole de blindage de câble à un blindage d'un câble : ses liaisons sont celles du blindage	Vincula un símbolo de pantalla de cable a una pantalla de un cable: sus conexiones son las de la pantalla
 Black on white, as printed in black and white	Schwarz auf Weiß, wie schwarz-weiß gedruckt	Noir sur blanc, comme imprimé en noir et blanc	Negro sobre blanco, como impreso en blanco y negro
 Bold letters	Fette Buchstaben	Lettres en gras	Letras en negrita
 Bonding point	Anschlusspunkt des Potentialausgleichs	Point d'équipotentialité	Punto equipotencial
@@ -1050,6 +1051,7 @@ Id of the routing rule	ID der Verlegeregel	ID de la règle de routage	ID de la r
 Id of the second item	ID des zweiten Elements	ID du second élément	ID del segundo elemento
 Id of the shape	Id der Form	Id de la forme	Id de la forma
 Id of the shield	ID des Schirms	Identifiant du blindage	Identificador de la pantalla
+Id of the shield (without it the overall shield, else the only one)	ID des Schirms (ohne Angabe der Gesamtschirm, sonst der einzige)	Identifiant du blindage (sans lui le blindage général, sinon le seul)	Identificador de la pantalla (sin él la pantalla general, si no la única)
 Id of the structure box	Id des Strukturkastens	Id du cadre de structure	Id del recuadro de estructura
 Id of the symbol whose texts are the example	ID des Symbols, dessen Texte die Vorlage sind	ID du symbole dont les textes servent de modèle	ID del símbolo cuyos textos son el modelo
 Id of the symbol, wire or cable definition line the text belongs to	Id des Symbols, der Verbindung oder der Kabeldefinitionslinie, zu der der Text gehört	Id du symbole, du fil ou de la ligne de définition de câble auquel appartient le texte	Id del símbolo, la conexión o la línea de definición de manguera a la que pertenece el texto
@@ -1821,7 +1823,6 @@ No section numbered {}	Kein Abschnitt mit der Nummer {}	Aucune section numérot�
 No segment {} (1 to {})	Kein Abschnitt {} (1 bis {})	Pas de tronçon {} (1 à {})	No hay tramo {} (1 a {})
 No shaft {} in {}	Kein Schacht {} in {}	Pas de gaine {} dans {}	No hay patinillo {} en {}
 No shape with id {}	Keine Form mit der ID {}	Aucune forme avec l'ID {}	No hay ninguna forma con el ID {}
-No shield {} on cable {}	Kein Schirm {} am Kabel {}	Aucun blindage {} sur le câble {}	No hay pantalla {} en el cable {}
 No side of a dimension: {} ({}, {}, none)	Keine Seite eines Maßes: {} ({}, {}, none)	Pas un côté de cote : {} ({}, {}, none)	No es un lado de una cota: {} ({}, {}, none)
 No sky is \"{}\": clear, partly_cloudy or overcast	Kein Himmel heißt \"{}\": clear, partly_cloudy oder overcast	Aucun ciel ne s'appelle \"{}\" : clear, partly_cloudy ou overcast	Ningún cielo se llama \"{}\": clear, partly_cloudy u overcast
 No socket outlet, switch, light or heating element behind {} in the schematic	Keine Steckdose, kein Schalter, keine Leuchte und kein Heizelement hinter {} im Schaltplan	Aucune prise, aucun interrupteur, luminaire ou élément chauffant derrière {} dans le schéma	Ninguna toma de corriente, interruptor, luminaria ni elemento calefactor detrás de {} en el esquema
