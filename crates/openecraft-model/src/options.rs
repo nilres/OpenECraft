@@ -17,7 +17,47 @@ pub use crate::model::options::{Item, ModelOption, ModelOptions, Parked, Switche
 
 impl Default for ModelOption {
     fn default() -> Self {
-        ModelOption { name: String::new(), group: String::new(), description: String::new(), condition: String::new(), active: true, members: BTreeSet::new() }
+        ModelOption { name: String::new(), group: String::new(), description: String::new(), condition: String::new(), active: true, members: BTreeSet::new(), sections: BTreeMap::new() }
+    }
+}
+
+impl ModelOption {
+    /// The section the member `id` is in.
+    pub fn section_of(&self, id: u64) -> Option<&str> {
+        self.sections.iter().find(|(_, ids)| ids.contains(&id)).map(|(name, _)| name.as_str())
+    }
+
+    /// Leaves only the members `keep` takes, in the sections too. Returns how many went.
+    pub fn retain(&mut self, keep: impl Fn(u64) -> bool) -> usize {
+        let had = self.members.len();
+        self.members.retain(|id| keep(*id));
+        self.sections.retain(|_, ids| {
+            ids.retain(|id| keep(*id));
+            !ids.is_empty()
+        });
+        had - self.members.len()
+    }
+
+    /// Takes the members of `from` over under the ids `new` gives them (none: left out), each in its section.
+    pub fn take_members(&mut self, from: &ModelOption, new: impl Fn(u64) -> Option<u64>) {
+        for (id, to) in from.members.iter().filter_map(|id| Some((*id, new(*id)?))) {
+            self.members.insert(to);
+            if let (Some(section), None) = (from.section_of(id), self.section_of(to)) {
+                self.sections.entry(section.into()).or_default().insert(to);
+            }
+        }
+    }
+
+    /// Moves the members among `ids` into the section `section`, or out of theirs (empty).
+    fn put_in_section(&mut self, ids: &BTreeSet<u64>, section: &str) {
+        self.sections.retain(|_, held| {
+            held.retain(|id| !ids.contains(id));
+            !held.is_empty()
+        });
+        let ids: BTreeSet<u64> = ids.intersection(&self.members).copied().collect();
+        if !section.is_empty() && !ids.is_empty() {
+            self.sections.entry(section.into()).or_default().extend(ids);
+        }
     }
 }
 
@@ -624,7 +664,7 @@ pub fn remove_with_content(prj: &mut Project, name: &str) -> Result<usize, Strin
     }
     prj.model_options.options.retain(|o| o.name != name);
     for o in &mut prj.model_options.options {
-        o.members.retain(|id| !with_pages.contains(id));
+        o.retain(|id| !with_pages.contains(&id));
     }
     settle(prj);
     Ok(gone.len())
@@ -648,16 +688,13 @@ pub fn assign(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, Strin
     if ids.is_empty() && !regions.is_empty() {
         return Err(tr("A region cannot belong to a model option").into());
     }
-    let ids = &ids[..];
-    for o in &mut prj.model_options.options {
-        for id in ids {
-            o.members.remove(id);
-        }
+    let ids: BTreeSet<u64> = ids.into_iter().collect();
+    for o in prj.model_options.options.iter_mut().filter(|o| o.name != name) {
+        o.retain(|id| !ids.contains(&id));
     }
-    let ids: BTreeSet<u64> = ids.iter().copied().collect();
     option_mut(prj, name)?.members.extend(ids.iter().copied());
     if !active && prj.pages.iter().all(|p| ids.contains(&p.id)) {
-        option_mut(prj, name)?.members.retain(|id| !ids.contains(id));
+        option_mut(prj, name)?.retain(|id| !ids.contains(&id));
         return Err(tr("An option cannot hide all pages").into());
     }
     settle(prj);
@@ -677,16 +714,32 @@ pub fn regions_left_out(n: usize) -> Option<String> {
 
 /// Content no longer belongs to an option; switched-off content is in effect again.
 pub fn unassign(prj: &mut Project, ids: &[u64]) -> usize {
-    let mut n = 0;
-    for o in &mut prj.model_options.options {
-        for id in ids {
-            if o.members.remove(id) {
-                n += 1;
-            }
-        }
-    }
+    let ids: BTreeSet<u64> = ids.iter().copied().collect();
+    let n = prj.model_options.options.iter_mut().map(|o| o.retain(|id| !ids.contains(&id))).sum();
     settle(prj);
     n
+}
+
+/// [`assign`] into the section `section` of the option (roadmap F12.6), made when the option has none of that name;
+/// empty: into no section. Without a section what is in one already stays there.
+pub fn assign_to_section(prj: &mut Project, name: &str, section: &str, ids: &[u64]) -> Result<usize, String> {
+    let n = assign(prj, name, ids)?;
+    option_mut(prj, name)?.put_in_section(&ids.iter().copied().collect(), section.trim());
+    Ok(n)
+}
+
+/// Renames the section `section` of the option `name`, into another one of that name too; without `new` it is
+/// dissolved. Its objects stay in the option.
+pub fn set_section(prj: &mut Project, name: &str, section: &str, new: Option<&str>) -> Result<(), String> {
+    let o = option_mut(prj, name)?;
+    let section = section.trim();
+    let ids = o.sections.get(section).cloned().ok_or_else(|| tr_fmt!("Option {} has no section {}", name, section))?;
+    let new = new.map(str::trim);
+    if new == Some("") {
+        return Err(tr("The section needs a name").into());
+    }
+    o.put_in_section(&ids, new.unwrap_or_default());
+    Ok(())
 }
 
 /// Activates (puts back) or deactivates (takes out) the content of an option.
@@ -1103,10 +1156,10 @@ fn set_copies_apart(prj: &mut Project) {
         let before = whole_ids(&item);
         renew(prj, &mut item);
         // It belongs to the options of the object it is a copy of.
-        let after = whole_ids(&item);
+        let renewed: HashMap<u64, u64> = before.into_iter().zip(whole_ids(&item)).collect();
         for o in &mut prj.model_options.options {
-            let copied: Vec<u64> = before.iter().zip(&after).filter(|(old, _)| o.members.contains(old)).map(|(_, new)| *new).collect();
-            o.members.extend(copied);
+            let from = o.clone();
+            o.take_members(&from, |id| renewed.get(&id).copied());
         }
         prj.model_options.lost.push(Parked { page: 0, index: 0, item, order: Vec::new() });
     }
