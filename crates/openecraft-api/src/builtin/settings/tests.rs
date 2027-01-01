@@ -95,3 +95,20 @@ fn the_search_direction_of_the_project_and_of_a_page_undo() {
     assert_eq!(openecraft_core::ops::search_direction(&page, 0), Some(openecraft_core::geom::p(-1.0, 0.0)));
     assert!(run(&mut demo_session(), "set_setting", json!({ "key": "search_direction", "value": "sideways" })).is_err());
 }
+
+/// F04.6: the syntax rules of tags are settings, and the check follows them.
+#[test]
+fn the_syntax_rules_of_tags_are_set_and_checked() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, mut prj) = setup();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-k77".into(), ..Default::default() });
+    prj.sync_device_ids();
+    let found = |prj: &openecraft_core::model::Project| openecraft_core::tag_syntax::problems(prj).iter().filter(|i| i.message().contains("-k77")).count();
+    assert_eq!(found(&prj), 0);
+    let set = step(&p, &prj, "set_setting", json!({ "key": "tag_letter_characters", "value": "Capitals and digits" }), true, &[]);
+    assert_eq!(found(&set), 1);
+    let allowed = step(&p, &set, "set_setting", json!({ "key": "tag_special_characters", "value": "k" }), true, &[]);
+    assert_eq!(found(&allowed), 0);
+    assert!(run(&mut demo_session(), "set_setting", json!({ "key": "tag_prefix_digits", "value": "Sometimes" })).is_err());
+}

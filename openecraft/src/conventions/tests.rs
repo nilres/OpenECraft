@@ -591,6 +591,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("names", &["issue", "model", "structure"]),
     // what the planning tree and the compressing of a project share (roadmap 3.23)
     ("planning", &["model", "structure"]),
+    ("tag_syntax", &["issue", "model", "properties", "structure"]),
     ("potentials", &["functions", "model", "netlist", "units", "wirenum"]),
     ("functions", &["model", "parts", "properties", "props", "symbols", "symlib"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
