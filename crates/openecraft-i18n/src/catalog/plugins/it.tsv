@@ -805,7 +805,7 @@ Manufacturer to prefer	Produttore preferito
 Manufacturing package (CNC programs, JSON)	Pacchetto di produzione (programmi CNC, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Marcatori, separati da virgola: device, terminal, wire, cable (vuoto: tutti)
 Marks a panel item as mounted or as a problem, or as open again	Contrassegna un elemento del layout come montato, come problema o di nuovo come aperto
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Segna un conduttore instradato come cablato, come problema o di nuovo come aperto; il conduttore viene indicato dalle sue due estremità
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Segna un conduttore instradato come cablato, collegato a un'estremità, bloccato, come problema o di nuovo come aperto; il conduttore viene indicato dalle sue due estremità
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiale: galvanised_steel, stainless_steel, copper, copper_bonded_steel o aluminium
 Maximum fill of a carrier in percent	Riempimento massimo di un supporto portacavi in percentuale
 Maximum operating pressure in bar	Pressione di esercizio massima in bar
@@ -1047,7 +1047,7 @@ Only this part number	Solo questo codice articolo
 Only those of this page	Solo quelli di questa pagina
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Solo ciò che si trova in questa struttura, ad esempio =A1+CAB1 o =A*: identificatori, dati di pianificazione e valori delle proprietà di pagine, simboli, dispositivi e cavi; articoli, traduzioni, disposizioni delle proprietà e codici di pagina non hanno un posto nella struttura e restano
 Only wire, cable or tube	Solo wire, cable o tube
-Only wires with this state: open, wired, changed or problem	Solo conduttori con questo stato: open, wired, changed o problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Solo conduttori con questo stato: open, one_end, locked, wired, changed o problem
 Opaque background in the paper colour	Sfondo opaco nel colore della carta
 Openings: auto (punch of the size, else contour) or contour	Aperture: auto (punzone della dimensione, altrimenti contorno) o contour
 Operating pressure in bar (0 = hose ratings are not checked)	Pressione di esercizio in bar (0 = le pressioni nominali dei tubi flessibili non vengono verificate)
@@ -1869,7 +1869,7 @@ too long	troppo lungo
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (predefinito), ladder, trunking, conduit, drag_chain, buried o free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: ruota i due testi lungo il conduttore di un punto verticale (richiede il lato auto, scarta i testi posizionati a mano); false: di nuovo orizzontali
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit o other
-wired, problem or open	wired, problem o open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from o to (questa estremità è collegata), locked (da non cablare per ora), unlocked, problem o open
 x of the foot of the rod in the floor plan of the building, mm	x del piede dell'asta nella pianta dell'edificio, mm
 z of the foot of the rod in the floor plan of the building, mm	z del piede dell'asta nella pianta dell'edificio, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} e {} sono le due estremità di una funzione: il conduttore la cortocircuiterebbe

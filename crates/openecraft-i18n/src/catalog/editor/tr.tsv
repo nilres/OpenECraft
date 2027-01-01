@@ -1679,6 +1679,7 @@ Local file	Yerel dosya
 Local file: {}	Yerel dosya: {}
 Local recovery copy of server project: {}	Sunucu projesinin yerel kurtarma kopyası: {}
 Local recovery copy with these changes written: {}	Bu değişiklikleri içeren yerel kurtarma kopyası yazıldı: {}
+Lock	Kilitle
 Lock all	Tümünü kilitle
 Lock all pages	Tüm sayfaları kilitle
 Lock current page	Geçerli sayfayı kilitle
@@ -1972,6 +1973,7 @@ No importer reads {}	Hiçbir içe aktarıcı {} dosyasını okumuyor
 No inverter	İnvertör yok
 No jump: plain crossing, connections have dots	Atlama yok: düz kesişim, bağlantılarda nokta var
 No local recovery copy of these changes has been written yet	Bu değişikliklerin yerel kurtarma kopyası henüz yazılmadı
+No longer in the project: take it out if it was wired	Artık projede yok: kablolandıysa sökün
 No longer reported	Artık bildirilmiyor
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Işık dağılımı veya ışık akısı bilinen bir tavan armatürü yok
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
@@ -2045,6 +2047,7 @@ Not set	Ayarlanmadı
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Alınmadı: tek başına sol düğme seçer, çizer ve taşır; bir değiştirici tuşu basılı tutun veya başka bir düğme kullanın.
 Not the shared project: changes are saved locally until it is opened on the project server again	Paylaşılan proje değil: proje sunucusunda yeniden açılana kadar değişiklikler yerel olarak kaydedilir
 Not this time	Bu sefer değil
+Not to be wired for now; say why in the note	Şimdilik kablolanmayacak; nedenini notta belirtin
 Not working	Çalışmıyor
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Proje klasörüne hiçbir şey yazılamıyor: değişiklikler yalnızca bu programın belleğinde. Programı açık tutun ve sürücüde yer açın, klasöre yazmaya izin verin ya da bağlantıyı yeniden kurun: program kendiliğinden yeniden dener. Veya projeyi Farklı kaydet ile başka bir yere kaydedin; bunun için bir çizim okunamıyorsa klasör yeniden kullanılabilir olana kadar programı açık tutun.
 Nothing exchanged yet.	Henüz hiçbir şey değiş tokuş edilmedi.
@@ -2959,6 +2962,7 @@ Show the pane beside its tabs	Paneli sekmelerinin yanında göster
 Show the pane in a window of its own, to move to another monitor and maximize	Paneli başka bir monitöre taşınıp büyütülebilen ayrı bir pencerede göster
 Show the ribbon	Şeridi göster
 Show the welcome page	Başlangıç sayfasını göster
+Show the wire with its buttons	Teli düğmeleriyle göster
 Show this wire	Bu teli göster
 Show who may use the project	Projeyi kimlerin kullanabileceğini göster
 Shown	Gösterilir
@@ -3530,6 +3534,7 @@ The view keeps its angle, zoom and place while you go from one to the next	Birin
 The view shows the whole face again	Görünüm yeniden yüzün tamamını gösterir
 The views of an enclosure are dragged together and have one scale and enclosure; this one stands for itself	Bir panonun görünüşleri birlikte sürüklenir, ölçekleri ve panoları ortaktır; bu görünüş tek başınadır
 The web version is updated on its server.	Web sürümü kendi sunucusunda güncellenir.
+The wire is as it was before it was locked	Tel, kilitlenmeden önceki durumuna döner
 The wire tool routes around symbols and other wires	Tel aracı sembollerin ve diğer tellerin etrafından yönlendirir
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Kutuplarından sonraki teller (1 ile 2, 3 ile 4, N ile N') önlerindeki potansiyeli rengi ve kesitiyle alır: devre kesiciden sonraki tel yine L1 olur
 The wires get the free cores of the cable in order (left to right)	Teller kablonun boş damarlarını sırayla (soldan sağa) alır
@@ -3552,6 +3557,7 @@ Thin lines	İnce çizgiler
 Thinner air needs more air flow	Daha seyrek hava daha fazla hava debisi gerektirir
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Bu çizim dışa aktarılmış bir antet değil. Önce bir anteti DXF veya DWG olarak dışa aktarın, bir CAD programında kendi antetinizi içine yerleştirin ve o dosyayı içe aktarın.
 This editor has the project open: close it, then try again	Proje bu düzenleyicide açık: kapatın, ardından yeniden deneyin
+This end is connected; with the other end the wire is wired	Bu uç bağlı; diğer uçla birlikte tel kablolanmış olur
 This format is saved when the property is saved in the property database.	Bu biçim, özellik özellik veritabanında kaydedildiğinde kaydedilir.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Bu grafik sürücüsü, sistemin başlık çubuğu olmayan bir pencereyi fare işaretçisine göre kaydırılmış çizer: OpenECraft başlık çubuğunu korur
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Bu kurulum paket yöneticisiyle veya elle güncellenir: OpenECraft yalnızca yeni bir sürümü bildirir.
@@ -3639,6 +3645,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Yerleşimin birimleri
 Unknown connection	Bilinmeyen bağlantı
 Unknown harness	Bilinmeyen kablo demeti
+Unlock	Kilidi aç
 Unlock all	Tümünün kilidini aç
 Unpin from the top of the list	Listenin en üstünden sabitlemeyi kaldır
 Unplaced ({})	Yerleştirilmemiş ({})
@@ -4057,6 +4064,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	{} yorum projede olmayan sayfalarda
 {} comments were imported before	{} yorum daha önce içe aktarılmış
 {} comments, {} replies and {} markups imported	{} yorum, {} yanıt ve {} işaretleme içe aktarıldı
+{} connected at one end · {} locked	{} bir ucundan bağlı · {} kilitli
 {} connections	{} bağlantı
 {} connections assigned to {}	{} bağlantı {} öğesine atandı
 {} connections drawn automatically	{} bağlantı otomatik olarak çizildi

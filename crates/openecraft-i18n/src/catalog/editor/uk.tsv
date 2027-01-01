@@ -1619,6 +1619,7 @@ Local file	Локальний файл
 Local file: {}	Локальний файл: {}
 Local recovery copy of server project: {}	Локальна копія відновлення проєкту сервера: {}
 Local recovery copy with these changes written: {}	Локальну копію відновлення з цими змінами записано: {}
+Lock	Заблокувати
 Lock all	Заблокувати все
 Lock all pages	Заблокувати всі сторінки
 Lock current page	Заблокувати поточну сторінку
@@ -1908,6 +1909,7 @@ No importer reads {}	Жоден імпортер не читає {}
 No inverter	Без інвертора
 No jump: plain crossing, connections have dots	Без перескоку: просте перетинання, з'єднання позначені крапками
 No local recovery copy of these changes has been written yet	Локальну копію відновлення цих змін ще не записано
+No longer in the project: take it out if it was wired	Більше немає в проєкті: видаліть його, якщо він був змонтований
 No longer reported	Більше не повідомляється
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Невідомо жодного стельового світильника зі світлорозподілом або світловим потоком
 No macros yet. Select items in a schematic and save them as a macro.	Макросів ще немає. Виберіть елементи на схемі та збережіть їх як макрос.
@@ -1979,6 +1981,7 @@ Not set	Не задано
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Не прийнято: сама ліва кнопка вибирає, малює та переміщує; утримуйте модифікатор або використайте іншу кнопку.
 Not the shared project: changes are saved locally until it is opened on the project server again	Це не спільний проєкт: зміни зберігаються локально, доки його знову не відкрито на сервері проєктів
 Not this time	Не зараз
+Not to be wired for now; say why in the note	Поки не монтувати; вкажіть причину в примітці
 Not working	Не працює
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	До папки проєкту нічого не можна записати: зміни є лише в пам'яті цієї програми. Не закривайте її та звільніть місце на диску, дозвольте запис у папку або відновіть з'єднання з нею: програма сама повторює спроби. Або збережіть проєкт в іншому місці командою «Зберегти як»; якщо для цього не вдається прочитати креслення, не закривайте програму, доки папка знову не стане доступною.
 Nothing exchanged yet.	Обміну ще не було.
@@ -2877,6 +2880,7 @@ Show the pane beside its tabs	Показати панель поруч із її
 Show the pane in a window of its own, to move to another monitor and maximize	Показати панель в окремому вікні, яке можна перенести на інший монітор і розгорнути
 Show the ribbon	Показати стрічку
 Show the welcome page	Показати початкову сторінку
+Show the wire with its buttons	Показати провід з його кнопками
 Show this wire	Показати цей провід
 Show who may use the project	Показати, хто може використовувати проєкт
 Shown	Показується
@@ -3414,6 +3418,7 @@ The values are texts in the source language: the dictionary translates them and 
 The vertical wire	Вертикальний провід
 The view keeps its angle, zoom and place while you go from one to the next	Вигляд зберігає кут, масштаб і місце під час переходу від одного до наступного
 The web version is updated on its server.	Вебверсія оновлюється на своєму сервері.
+The wire is as it was before it was locked	Провід знову такий, яким був до блокування
 The wire tool routes around symbols and other wires	Інструмент «Провід» прокладає проводи в обхід символів та інших проводів
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Проводи після його полюсів (1 до 2, 3 до 4, N до N') отримують потенціал перед ними, з його кольором і перерізом: провід після автоматичного вимикача залишається L1
 The wires get the free cores of the cable in order (left to right)	Проводи по черзі (зліва направо) отримують вільні жили кабелю
@@ -3436,6 +3441,7 @@ Thin lines	Тонкі лінії
 Thinner air needs more air flow	Розріджене повітря потребує більшої витрати повітря
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Це креслення не є експортованим основним написом. Спочатку експортуйте його в DXF або DWG, вставте туди свій у програмі САПР та імпортуйте цей файл.
 This editor has the project open: close it, then try again	Проєкт відкрито в цьому редакторі: закрийте його та повторіть спробу
+This end is connected; with the other end the wire is wired	Цей кінець підключено; разом з іншим кінцем провід змонтовано
 This format is saved when the property is saved in the property database.	Цей формат зберігається, коли властивість зберігається в базі даних властивостей.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Цей графічний драйвер малює вікно без системного заголовка зі зміщенням відносно вказівника миші: OpenECraft залишає заголовок
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ця інсталяція оновлюється менеджером пакетів або вручну: OpenECraft лише повідомляє про нову версію.
@@ -3523,6 +3529,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Одиниці компонування
 Unknown connection	Невідоме з'єднання
 Unknown harness	Невідомий джгут
+Unlock	Розблокувати
 Unlock all	Розблокувати все
 Unpin from the top of the list	Відкріпити від верху списку
 Unplaced ({})	Не розміщено ({})
@@ -3929,6 +3936,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	Коментарів на сторінках, яких немає в проєкті: {}
 {} comments were imported before	Коментарів, імпортованих раніше: {}
 {} comments, {} replies and {} markups imported	Імпортовано коментарів: {}, відповідей: {} і позначок: {}
+{} connected at one end · {} locked	Підключено з одного кінця: {} · заблоковано: {}
 {} connections	З’єднань: {}
 {} connections assigned to {}	{} з’єднань призначено {}
 {} connections drawn automatically	Автоматично намальовано з’єднань: {}

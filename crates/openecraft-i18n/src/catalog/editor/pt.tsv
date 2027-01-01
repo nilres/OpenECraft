@@ -1620,6 +1620,7 @@ Local file	Arquivo local
 Local file: {}	Arquivo local: {}
 Local recovery copy of server project: {}	Cópia de recuperação local do projeto do servidor: {}
 Local recovery copy with these changes written: {}	Cópia de recuperação local com estas alterações gravada: {}
+Lock	Bloquear
 Lock all	Bloquear tudo
 Lock all pages	Bloquear todas as páginas
 Lock current page	Bloquear página atual
@@ -1909,6 +1910,7 @@ No importer reads {}	Nenhum importador lê {}
 No inverter	Sem inversor
 No jump: plain crossing, connections have dots	Sem salto: cruzamento simples, as junções têm pontos
 No local recovery copy of these changes has been written yet	Ainda não foi gravada nenhuma cópia de recuperação local destas alterações
+No longer in the project: take it out if it was wired	Não está mais no projeto: retire-o se estava fiado
 No longer reported	Não é mais relatada
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nenhuma luminária para o teto com distribuição luminosa ou fluxo luminoso é conhecida
 No macros yet. Select items in a schematic and save them as a macro.	Ainda não há macros. Selecione itens em um esquema elétrico e salve-os como macro.
@@ -1980,6 +1982,7 @@ Not set	Não definido
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Não aceito: o botão esquerdo sozinho seleciona, desenha e move; mantenha uma tecla modificadora ou use outro botão.
 Not the shared project: changes are saved locally until it is opened on the project server again	Não é o projeto compartilhado: as alterações são salvas localmente até ele ser aberto novamente no servidor de projetos
 Not this time	Agora não
+Not to be wired for now; say why in the note	Não fiar por enquanto; informe o motivo na nota
 Not working	Sem funcionar
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Não é possível gravar nada na pasta do projeto: as alterações estão apenas na memória deste programa. Mantenha-o aberto e libere espaço na unidade, permita a gravação na pasta ou restabeleça a conexão com ela: o programa tenta novamente por conta própria. Ou salve o projeto em outro lugar com Salvar como; se um desenho não puder ser lido para isso, mantenha o programa aberto até a pasta voltar.
 Nothing exchanged yet.	Nada foi trocado ainda.
@@ -2878,6 +2881,7 @@ Show the pane beside its tabs	Mostrar o painel ao lado dos seus separadores
 Show the pane in a window of its own, to move to another monitor and maximize	Mostrar o painel numa janela própria, para mover para outro monitor e maximizar
 Show the ribbon	Mostrar a faixa de opções
 Show the welcome page	Mostrar a página inicial
+Show the wire with its buttons	Mostrar o fio com seus botões
 Show this wire	Mostrar este fio
 Show who may use the project	Mostrar quem pode usar o projeto
 Shown	Mostrado
@@ -3415,6 +3419,7 @@ The values are texts in the source language: the dictionary translates them and 
 The vertical wire	O fio vertical
 The view keeps its angle, zoom and place while you go from one to the next	A vista mantém o ângulo, o zoom e o lugar enquanto você passa de um para o próximo
 The web version is updated on its server.	A versão web é atualizada no seu servidor.
+The wire is as it was before it was locked	O fio volta a ser como era antes do bloqueio
 The wire tool routes around symbols and other wires	A ferramenta de fio roteia em torno de símbolos e outros fios
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Os fios após os seus polos (1 a 2, 3 a 4, N a N') recebem o potencial anterior, com a sua cor e seção transversal: o fio após um disjuntor continua sendo L1
 The wires get the free cores of the cable in order (left to right)	Os fios recebem as veias livres do cabo em ordem (da esquerda para a direita)
@@ -3437,6 +3442,7 @@ Thin lines	Linhas finas
 Thinner air needs more air flow	Ar mais rarefeito precisa de mais vazão de ar
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Este desenho não é uma legenda exportada. Exporte primeiro uma como DXF ou DWG, coloque a sua nela num programa CAD e importe esse arquivo.
 This editor has the project open: close it, then try again	Este editor tem o projeto aberto: feche-o e tente novamente
+This end is connected; with the other end the wire is wired	Esta extremidade está conectada; com a outra, o fio está fiado
 This format is saved when the property is saved in the property database.	Este formato é salvo quando a propriedade é salva no banco de dados de propriedades.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Este driver gráfico desenha uma janela sem a barra de título do sistema deslocada em relação ao ponteiro do mouse: o OpenECraft a mantém
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Esta instalação é atualizada pelo seu gerenciador de pacotes ou manualmente: o OpenECraft apenas avisa de uma nova versão.
@@ -3524,6 +3530,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Unidades do layout
 Unknown connection	Conexão desconhecida
 Unknown harness	Chicote desconhecido
+Unlock	Desbloquear
 Unlock all	Desbloquear tudo
 Unpin from the top of the list	Desafixar do topo da lista
 Unplaced ({})	Não posicionados ({})
@@ -3930,6 +3937,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	{} comentários estão em páginas que o projeto não tem
 {} comments were imported before	{} comentários já foram importados antes
 {} comments, {} replies and {} markups imported	{} comentários, {} respostas e {} marcações importados
+{} connected at one end · {} locked	{} conectados em uma extremidade · {} bloqueados
 {} connections	{} conexões
 {} connections assigned to {}	{} conexões atribuídas a {}
 {} connections drawn automatically	{} conexões desenhadas automaticamente

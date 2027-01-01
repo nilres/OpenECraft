@@ -2496,6 +2496,7 @@ The view {} has no input named {}	A vista {} não tem nenhuma entrada chamada {}
 The wall zone and the distance of the points cannot be negative	A zona da parede e a distância dos pontos não podem ser negativas
 The weather file has {} of the 8760 hours of a year	O arquivo de clima tem {} das 8760 horas de um ano
 The weather file states no latitude and longitude	O arquivo de clima não informa latitude nem longitude
+The wire {} – {} is locked: unlock it first	O fio {} – {} está bloqueado: desbloqueie-o primeiro
 The workbook has no sheet	A pasta de trabalho não tem planilha
 The working plane has to lie between the floor and the ceiling at {} mm	O plano de trabalho precisa ficar entre o piso e o teto, a {} mm
 The year of weather does not hold the 8760 hours of a year	O ano de clima não contém as 8760 horas de um ano
@@ -2727,6 +2728,7 @@ Wire no.	Nº do fio
 Wire number {} is used for {} different potentials	O número de fio {} é usado para {} potenciais diferentes
 Wire refers to unknown connection class {}	A conexão refere-se à classe de conexão desconhecida {}
 Wire {} – {} changed after it was wired	O fio {} – {} foi alterado após a fiação
+Wire {} – {} changed after one end of it was connected	O fio {} – {} foi alterado após a conexão de uma de suas extremidades
 Wires at connection points	Fios nos pontos de conexão
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Fios, símbolos de cabo, definições de conexão, definições de cabo, conexões de barramento e cabos de campo vinculados ao cabo do seu identificador
 Wires, cables and tubes	Fios, cabos e tubos

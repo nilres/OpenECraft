@@ -2488,6 +2488,7 @@ The view {} has no input named {}	A(z) {} nézetnek nincs {} nevű bevitele
 The wall zone and the distance of the points cannot be negative	A falzóna és a pontok távolsága nem lehet negatív
 The weather file has {} of the 8760 hours of a year	Az időjárási fájlban az év 8760 órájából {} van meg
 The weather file states no latitude and longitude	Az időjárási fájl nem ad meg szélességet és hosszúságot
+The wire {} – {} is locked: unlock it first	A(z) {} – {} vezeték zárolt: előbb oldja fel
 The workbook has no sheet	A munkafüzetben nincs munkalap
 The working plane has to lie between the floor and the ceiling at {} mm	A munkasíknak a padló és a mennyezet között kell feküdnie {} mm-nél
 The year of weather does not hold the 8760 hours of a year	Az időjárási év nem tartalmazza az év 8760 óráját
@@ -2719,6 +2720,7 @@ Wire no.	Vezetékszám
 Wire number {} is used for {} different potentials	A(z) {} vezetékszámot {} különböző potenciálhoz használják
 Wire refers to unknown connection class {}	Az összeköttetés ismeretlen összeköttetési osztályra hivatkozik: {}
 Wire {} – {} changed after it was wired	A(z) {} – {} vezeték a bekötése után módosult
+Wire {} – {} changed after one end of it was connected	A(z) {} – {} vezeték az egyik végének bekötése után módosult
 Wires at connection points	Vezetékek a csatlakozási pontokon
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók, kábeldefiníciók, buszkapcsolatok és terepi kábelek az azonosítójuk kábeléhez kötve
 Wires, cables and tubes	Vezetékek, kábelek és csövek

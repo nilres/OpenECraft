@@ -805,7 +805,7 @@ Manufacturer to prefer	Preferovaný výrobce
 Manufacturing package (CNC programs, JSON)	Výrobní balíček (programy CNC, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Popisy oddělené čárkou: device, terminal, wire, cable (prázdné: vše)
 Marks a panel item as mounted or as a problem, or as open again	Označí prvek rozváděče jako namontovaný, jako problém nebo znovu jako otevřený
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Označí vedený vodič jako zapojený nebo jako problém, nebo znovu jako otevřený; vodič se zadává svými dvěma konci
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Označí vedený vodič jako zapojený, připojený na jednom konci, uzamčený nebo jako problém, nebo znovu jako otevřený; vodič se zadává svými dvěma konci
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiál: galvanised_steel, stainless_steel, copper, copper_bonded_steel nebo aluminium
 Maximum fill of a carrier in percent	Maximální zaplnění nosné konstrukce v procentech
 Maximum operating pressure in bar	Maximální provozní tlak v bar
@@ -1047,7 +1047,7 @@ Only this part number	Pouze toto číslo artiklu
 Only those of this page	Pouze ty z této stránky
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Pouze to, co leží v této struktuře, například =A1+CAB1 nebo =A*: označení, plánovací data a hodnoty vlastností stránek, symbolů, přístrojů a kabelů; díly, překlady, uspořádání vlastností a kódy stránek nemají ve struktuře místo a zůstanou
 Only wire, cable or tube	Jen wire, cable nebo tube
-Only wires with this state: open, wired, changed or problem	Jen vodiče s tímto stavem: open, wired, changed nebo problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Jen vodiče s tímto stavem: open, one_end, locked, wired, changed nebo problem
 Opaque background in the paper colour	Neprůhledné pozadí v barvě papíru
 Openings: auto (punch of the size, else contour) or contour	Otvory: auto (razník dané velikosti, jinak obrys) nebo contour
 Operating pressure in bar (0 = hose ratings are not checked)	Provozní tlak v bar (0 = tlakové třídy hadic se nekontrolují)
@@ -1869,7 +1869,7 @@ too long	příliš dlouhé
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (výchozí), ladder, trunking, conduit, drag_chain, buried nebo free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: otočit oba texty podél vodiče svislého bodu (vyžaduje stranu auto, zruší ručně umístěné texty); false: opět vodorovně
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit nebo other
-wired, problem or open	wired, problem nebo open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from nebo to (tento konec je připojen), locked (zatím nezapojovat), unlocked, problem nebo open
 x of the foot of the rod in the floor plan of the building, mm	x paty tyče v půdorysu budovy, mm
 z of the foot of the rod in the floor plan of the building, mm	z paty tyče v půdorysu budovy, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} a {} jsou oba konce jedné funkce: vodič by ji zkratoval

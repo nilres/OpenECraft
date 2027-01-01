@@ -2500,6 +2500,7 @@ The wall zone and the distance of the points cannot be negative	Duvar bölgesi v
 The way is narrowest at {} mm in {}.	Yol en dar {} mm konumunda, {} içinde.
 The weather file has {} of the 8760 hours of a year	Hava durumu dosyasında bir yılın 8760 saatinden {} tanesi var
 The weather file states no latitude and longitude	Hava durumu dosyası enlem ve boylam belirtmiyor
+The wire {} – {} is locked: unlock it first	{} – {} teli kilitli: önce kilidini açın
 The workbook has no sheet	Çalışma kitabında sayfa yok
 The working plane has to lie between the floor and the ceiling at {} mm	Çalışma düzlemi tabanla tavan arasında {} mm yükseklikte bulunmalıdır
 The year of weather does not hold the 8760 hours of a year	Hava durumu yılı bir yılın 8760 saatini içermiyor
@@ -2732,6 +2733,7 @@ Wire no.	Tel no.
 Wire number {} is used for {} different potentials	Tel numarası {}, {} farklı potansiyel için kullanılıyor
 Wire refers to unknown connection class {}	Bağlantı bilinmeyen {} bağlantı sınıfına başvuruyor
 Wire {} – {} changed after it was wired	Tel {} – {} kablolandıktan sonra değiştirildi
+Wire {} – {} changed after one end of it was connected	Tel {} – {} bir ucu bağlandıktan sonra değiştirildi
 Wires at connection points	Bağlantı noktalarındaki teller
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Teller, kablo sembolleri, bağlantı tanımları, kablo tanımları, bus bağlantıları ve saha kabloları etiketlerinin kablosuna bağlandı
 Wires, cables and tubes	Teller, kablolar ve tüpler

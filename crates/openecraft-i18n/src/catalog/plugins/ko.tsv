@@ -793,7 +793,7 @@ Manufacturer to prefer	선호 제조업체
 Manufacturing package (CNC programs, JSON)	제조 패키지(CNC 프로그램, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	마커(쉼표로 구분): device, terminal, wire, cable(비워 두면 모두)
 Marks a panel item as mounted or as a problem, or as open again	패널 항목을 장착됨, 문제 또는 다시 미완료로 표시합니다
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	배선 경로가 지정된 전선을 배선 완료, 문제 또는 다시 미완료로 표시합니다. 전선은 양쪽 끝으로 지정합니다
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	배선 경로가 지정된 전선을 배선 완료, 한쪽 끝만 연결됨, 잠김, 문제 또는 다시 미완료로 표시합니다. 전선은 양쪽 끝으로 지정합니다
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	재질: galvanised_steel, stainless_steel, copper, copper_bonded_steel 또는 aluminium
 Maximum fill of a carrier in percent	케이블 지지대의 최대 충전율(%)
 Maximum operating pressure in bar	최대 작동 압력(bar)
@@ -1031,7 +1031,7 @@ Only this part number	이 부품 번호만
 Only those of this page	이 페이지의 것만
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	이 구조 안에 있는 것만(예: =A1+CAB1 또는 =A*): 식별자, 계획 데이터, 페이지·심볼·장치·케이블의 속성 값. 부품, 번역, 속성 배열, 페이지 코드는 구조에 위치가 없으므로 남습니다
 Only wire, cable or tube	wire, cable 또는 tube만
-Only wires with this state: open, wired, changed or problem	이 상태의 전선만: open, wired, changed 또는 problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	이 상태의 전선만: open, one_end, locked, wired, changed 또는 problem
 Opaque background in the paper colour	용지 색상의 불투명 배경
 Openings: auto (punch of the size, else contour) or contour	개구부: auto(크기에 맞는 펀치, 없으면 윤곽) 또는 contour
 Operating pressure in bar (0 = hose ratings are not checked)	작동 압력(bar, 0 = 호스 정격을 검사하지 않음)
@@ -1843,7 +1843,7 @@ too long	너무 김
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray(기본값), ladder, trunking, conduit, drag_chain, buried 또는 free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: 수직 점의 도체를 따라 두 텍스트를 회전 (측면이 auto여야 하며 수동 배치 텍스트는 삭제). false: 다시 수평
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit 또는 other
-wired, problem or open	wired, problem 또는 open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from 또는 to (이 끝이 연결됨), locked (지금은 배선하지 않음), unlocked, problem 또는 open
 x of the foot of the rod in the floor plan of the building, mm	건물 평면도에서 피뢰침 밑동의 x, mm
 z of the foot of the rod in the floor plan of the building, mm	건물 평면도에서 피뢰침 밑동의 z, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{}과(와) {}은(는) 한 기능의 양 끝입니다: 이 전선은 그 기능을 단락시킵니다

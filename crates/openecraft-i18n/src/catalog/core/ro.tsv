@@ -2490,6 +2490,7 @@ The view {} has no input named {}	Vizualizarea {} nu are nicio intrare numită {
 The wall zone and the distance of the points cannot be negative	Zona de lângă pereți și distanța dintre puncte nu pot fi negative
 The weather file has {} of the 8760 hours of a year	Fișierul meteo are {} din cele 8760 de ore ale unui an
 The weather file states no latitude and longitude	Fișierul meteo nu indică latitudine și longitudine
+The wire {} – {} is locked: unlock it first	Conductorul {} – {} este blocat: deblocați-l mai întâi
 The workbook has no sheet	Registrul de lucru nu are nicio foaie
 The working plane has to lie between the floor and the ceiling at {} mm	Planul util trebuie să se afle între podea și tavan, la {} mm
 The year of weather does not hold the 8760 hours of a year	Anul meteorologic nu conține cele 8760 de ore ale unui an
@@ -2721,6 +2722,7 @@ Wire no.	Nr. conductor
 Wire number {} is used for {} different potentials	Numărul de conductor {} este folosit pentru {} potențiale diferite
 Wire refers to unknown connection class {}	Conexiunea se referă la clasa de conexiune necunoscută {}
 Wire {} – {} changed after it was wired	Conductorul {} – {} a fost modificat după cablare
+Wire {} – {} changed after one end of it was connected	Conductorul {} – {} a fost modificat după conectarea unui capăt
 Wires at connection points	Conductoare la punctele de conexiune
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conductoare, simboluri de cablu, definiții de conexiune, definiții de cablu, conexiuni de magistrală și cabluri de câmp legate de cablul identificatorului lor
 Wires, cables and tubes	Conductoare, cabluri și tuburi

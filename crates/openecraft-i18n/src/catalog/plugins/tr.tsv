@@ -836,7 +836,7 @@ Manufacturer to prefer	Tercih edilen üretici
 Manufacturing package (CNC programs, JSON)	Üretim paketi (CNC programları, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	İşaretleyiciler, virgülle ayrılmış: device, terminal, wire, cable (boş: tümü)
 Marks a panel item as mounted or as a problem, or as open again	Bir pano öğesini monte edildi veya sorunlu ya da yeniden açık olarak işaretler
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Yönlendirilmiş bir teli kablolandı, sorunlu veya yeniden açık olarak işaretler; tel iki ucuyla belirtilir
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Yönlendirilmiş bir teli kablolandı, bir ucundan bağlı, kilitli, sorunlu veya yeniden açık olarak işaretler; tel iki ucuyla belirtilir
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Malzeme: galvanised_steel, stainless_steel, copper, copper_bonded_steel veya aluminium
 Maximum fill of a carrier in percent	Yüzde cinsinden bir taşıyıcının maksimum doluluğu
 Maximum operating pressure in bar	bar cinsinden maksimum çalışma basıncı
@@ -1103,7 +1103,7 @@ Only this part of the face, in real mm from its top left corner: x,y,width,heigh
 Only those of this page	Yalnızca bu sayfanınkiler
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Yalnızca bu yapının içinde olanlar, örneğin =A1+CAB1 veya =A*: tanımlayıcılar, planlama verileri ve sayfaların, sembollerin, cihazların ve kabloların özellik değerleri; parçaların, çevirilerin, özellik düzenlerinin ve sayfa kodlarının yapıda yeri yoktur ve kalırlar
 Only wire, cable or tube	Yalnızca wire, cable veya tube
-Only wires with this state: open, wired, changed or problem	Yalnızca bu durumdaki teller: open, wired, changed veya problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Yalnızca bu durumdaki teller: open, one_end, locked, wired, changed veya problem
 Opaque background in the paper colour	Kağıt renginde opak arka plan
 Openings: auto (punch of the size, else contour) or contour	Açıklıklar: auto (boyuta uygun zımba, yoksa kontur) veya contour
 Operating pressure in bar (0 = hose ratings are not checked)	bar cinsinden çalışma basıncı (0 = hortum basınç sınıfları kontrol edilmez)
@@ -1958,7 +1958,7 @@ too long	çok uzun
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (varsayılan), ladder, trunking, conduit, drag_chain, buried veya free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: dikey bir noktanın iki metnini iletken boyunca döndür (auto tarafını gerektirir, elle yerleştirilen metinleri atar); false: yeniden yatay
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit veya other
-wired, problem or open	wired, problem veya open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from veya to (bu uç bağlı), locked (şimdilik kablolanmayacak), unlocked, problem veya open
 x of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağının binanın planındaki x'i, mm
 z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağının binanın planındaki z'si, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} ve {} aynı işlevin iki ucu: tel onu kısa devre yapar

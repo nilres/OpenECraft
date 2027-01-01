@@ -2491,6 +2491,7 @@ The view {} has no input named {}	Pohled {} nemá vstup s názvem {}
 The wall zone and the distance of the points cannot be negative	Okrajová zóna a vzdálenost bodů nemohou být záporné
 The weather file has {} of the 8760 hours of a year	Soubor počasí má {} z 8760 hodin roku
 The weather file states no latitude and longitude	Soubor počasí neuvádí zeměpisnou šířku a délku
+The wire {} – {} is locked: unlock it first	Vodič {} – {} je uzamčen: nejprve ho odemkněte
 The workbook has no sheet	Sešit nemá žádný list
 The working plane has to lie between the floor and the ceiling at {} mm	Pracovní rovina musí ležet mezi podlahou a stropem ve výšce {} mm
 The year of weather does not hold the 8760 hours of a year	Meteorologický rok neobsahuje 8760 hodin roku
@@ -2722,6 +2723,7 @@ Wire no.	Č. vodiče
 Wire number {} is used for {} different potentials	Číslo vodiče {} se používá pro {} různé potenciály
 Wire refers to unknown connection class {}	Spoj odkazuje na neznámou třídu spojení {}
 Wire {} – {} changed after it was wired	Vodič {} – {} byl po zapojení změněn
+Wire {} – {} changed after one end of it was connected	Vodič {} – {} byl změněn po připojení jednoho konce
 Wires at connection points	Vodiče na přípojných bodech
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vodiče, symboly kabelů, definice spojení, definice kabelů, spojení sběrnice a polní kabely svázány s kabelem svého označení
 Wires, cables and tubes	Vodiče, kabely a trubky

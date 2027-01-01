@@ -1622,6 +1622,7 @@ Local file	Helyi fájl
 Local file: {}	Helyi fájl: {}
 Local recovery copy of server project: {}	A kiszolgálóprojekt helyi helyreállítási másolata: {}
 Local recovery copy with these changes written: {}	Helyi helyreállítási másolat ezekkel a módosításokkal kiírva: {}
+Lock	Zárolás
 Lock all	Összes zárolása
 Lock all pages	Összes oldal zárolása
 Lock current page	Aktuális oldal zárolása
@@ -1912,6 +1913,7 @@ No importer reads {}	Egyik importáló sem olvassa: {}
 No inverter	Nincs inverter
 No jump: plain crossing, connections have dots	Nincs átugrás: egyszerű kereszteződés, a csatlakozásoknak pontjuk van
 No local recovery copy of these changes has been written yet	Ezekről a módosításokról még nem készült helyi helyreállítási másolat
+No longer in the project: take it out if it was wired	Már nincs a projektben: ha be volt kötve, távolítsa el
 No longer reported	Már nem jelentett
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nem ismert mennyezeti lámpatest fényeloszlással vagy fényárammal
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
@@ -1984,6 +1986,7 @@ Not set	Nincs beállítva
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nincs átvéve: a bal gomb önmagában kijelöl, rajzol és mozgat; tartson nyomva egy módosítóbillentyűt, vagy használjon másik gombot.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nem a megosztott projekt: a módosítások helyben mentődnek, amíg újra meg nem nyitják a projektkiszolgálón
 Not this time	Most nem
+Not to be wired for now; say why in the note	Egyelőre nem kell bekötni; az okát írja a megjegyzésbe
 Not working	Nem üzemel
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	A projektmappába semmi sem írható: a módosítások csak ennek a programnak a memóriájában vannak. Hagyja nyitva, és szabadítson fel helyet a meghajtón, engedélyezze az írást a mappába, vagy állítsa helyre a kapcsolatot vele: a program magától újra próbálkozik. Vagy mentse a projektet máshová a Mentés másként paranccsal; ha ehhez egy rajz nem olvasható, hagyja nyitva a programot, amíg a mappa újra elérhető nem lesz.
 Nothing exchanged yet.	Még nem történt adatcsere.
@@ -2882,6 +2885,7 @@ Show the pane beside its tabs	A panel megjelenítése a lapjai mellett
 Show the pane in a window of its own, to move to another monitor and maximize	A panel megjelenítése saját ablakban, amely másik monitorra helyezhető és teljes méretűre nagyítható
 Show the ribbon	A menüszalag megjelenítése
 Show the welcome page	A kezdőlap megjelenítése
+Show the wire with its buttons	A vezeték megjelenítése a gombjaival
 Show this wire	A vezeték megjelenítése
 Show who may use the project	Annak megjelenítése, hogy ki használhatja a projektet
 Shown	Megjelenik
@@ -3419,6 +3423,7 @@ The values are texts in the source language: the dictionary translates them and 
 The vertical wire	A függőleges vezeték
 The view keeps its angle, zoom and place while you go from one to the next	A nézet megtartja a szögét, a nagyítását és a helyét, miközben egyikről a következőre lép
 The web version is updated on its server.	A webes verzió a saját szerverén frissül.
+The wire is as it was before it was locked	A vezeték újra olyan, mint a zárolás előtt
 The wire tool routes around symbols and other wires	A vezetékeszköz kikerüli a szimbólumokat és más vezetékeket
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	A pólusai utáni vezetékek (1-ből 2, 3-ból 4, N-ből N') az előttük lévő potenciált kapják a színével és keresztmetszetével: a kismegszakító utáni vezeték továbbra is L1
 The wires get the free cores of the cable in order (left to right)	A vezetékek sorrendben (balról jobbra) megkapják a kábel szabad ereit
@@ -3441,6 +3446,7 @@ Thin lines	Vékony vonalak
 Thinner air needs more air flow	A ritkább levegőhöz nagyobb légáram szükséges
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Ez a rajz nem exportált szövegmező. Először exportáljon egyet DXF vagy DWG formátumban, helyezze el benne a sajátját egy CAD-programban, majd importálja azt a fájlt.
 This editor has the project open: close it, then try again	A projekt ebben a szerkesztőben meg van nyitva: zárja be, majd próbálja újra
+This end is connected; with the other end the wire is wired	Ez a vég be van kötve; a másik véggel együtt a vezeték bekötött
 This format is saved when the property is saved in the property database.	Ez a formátum akkor kerül mentésre, amikor a tulajdonságot a tulajdonság-adatbázisban menti.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Ez a grafikus illesztőprogram a rendszer címsora nélküli ablakot az egérmutatóhoz képest eltolva rajzolja: az OpenECraft megtartja
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ezt a telepítést a csomagkezelője vagy kézzel lehet frissíteni: az OpenECraft csak jelzi az új verziót.
@@ -3528,6 +3534,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Az elrendezés mértékegységei
 Unknown connection	Ismeretlen kapcsolat
 Unknown harness	Ismeretlen kábelköteg
+Unlock	Feloldás
 Unlock all	Összes zárolásának feloldása
 Unpin from the top of the list	Rögzítés feloldása a lista tetején
 Unplaced ({})	Nincs elhelyezve ({})
@@ -3934,6 +3941,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	{} megjegyzés olyan oldalakon van, amelyek nincsenek a projektben
 {} comments were imported before	{} megjegyzést már korábban importáltak
 {} comments, {} replies and {} markups imported	{} megjegyzés, {} válasz és {} korrektúra importálva
+{} connected at one end · {} locked	{} az egyik végén bekötve · {} zárolt
 {} connections	{} összeköttetés
 {} connections assigned to {}	{0} összeköttetés hozzárendelve ehhez: {1}
 {} connections drawn automatically	{} összeköttetés automatikusan megrajzolva

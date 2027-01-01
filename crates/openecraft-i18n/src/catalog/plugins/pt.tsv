@@ -805,7 +805,7 @@ Manufacturer to prefer	Fabricante preferido
 Manufacturing package (CNC programs, JSON)	Pacote de fabricação (programas CNC, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Marcadores, separados por vírgula: device, terminal, wire, cable (vazio: todos)
 Marks a panel item as mounted or as a problem, or as open again	Marca um item do painel como montado, como problema ou novamente como aberto
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Marca um fio roteado como fiado ou como problema, ou novamente como aberto; o fio é indicado por suas duas extremidades
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Marca um fio roteado como fiado, conectado em uma extremidade, bloqueado ou como problema, ou novamente como aberto; o fio é indicado por suas duas extremidades
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel ou aluminium
 Maximum fill of a carrier in percent	Preenchimento máximo de um suporte em porcentagem
 Maximum operating pressure in bar	Pressão de operação máxima em bar
@@ -1047,7 +1047,7 @@ Only this part number	Somente este número de peça
 Only those of this page	Somente os desta página
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Apenas o que está dentro desta estrutura, por exemplo =A1+CAB1 ou =A*: identificadores, dados de planeamento e valores de propriedades de páginas, símbolos, dispositivos e cabos; os artigos, traduções, disposições de propriedades e códigos de página não têm lugar na estrutura e permanecem
 Only wire, cable or tube	Somente wire, cable ou tube
-Only wires with this state: open, wired, changed or problem	Apenas fios com este estado: open, wired, changed ou problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Apenas fios com este estado: open, one_end, locked, wired, changed ou problem
 Opaque background in the paper colour	Plano de fundo opaco na cor do papel
 Openings: auto (punch of the size, else contour) or contour	Aberturas: auto (punção do tamanho, senão contorno) ou contour
 Operating pressure in bar (0 = hose ratings are not checked)	Pressão de operação em bar (0 = as especificações das mangueiras não são verificadas)
@@ -1869,7 +1869,7 @@ too long	longo demais
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (padrão), ladder, trunking, conduit, drag_chain, buried ou free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: rodar ambos os textos ao longo do condutor de um ponto vertical (exige o lado auto, descarta os textos colocados à mão); false: novamente horizontais
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit ou other
-wired, problem or open	wired, problem ou open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from ou to (esta extremidade está conectada), locked (não fiar por enquanto), unlocked, problem ou open
 x of the foot of the rod in the floor plan of the building, mm	x do pé da haste na planta do edifício, mm
 z of the foot of the rod in the floor plan of the building, mm	z do pé da haste na planta do edifício, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} e {} são as duas extremidades de uma função: o fio a colocaria em curto-circuito

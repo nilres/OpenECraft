@@ -793,7 +793,7 @@ Manufacturer to prefer	优先制造商
 Manufacturing package (CNC programs, JSON)	制造包（CNC 程序，JSON）
 Markers, comma separated: device, terminal, wire, cable (empty: all)	标记，以逗号分隔：device, terminal, wire, cable（留空：全部）
 Marks a panel item as mounted or as a problem, or as open again	将布局元件标记为已安装、有问题或重新标记为未完成
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	将已布线的导线标记为已接线、有问题或重新标记为待完成；导线由其两端指定
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	将已布线的导线标记为已接线、一端已连接、已锁定、有问题或重新标记为待完成；导线由其两端指定
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	材料：galvanised_steel, stainless_steel, copper, copper_bonded_steel 或 aluminium
 Maximum fill of a carrier in percent	电缆桥架的最大填充率，单位为百分比
 Maximum operating pressure in bar	最大工作压力 (bar)
@@ -1031,7 +1031,7 @@ Only this part number	仅限此部件编号
 Only those of this page	仅此页的
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	仅限此结构内的内容，例如 =A1+CAB1 或 =A*：标识符、规划数据以及页面、符号、设备和电缆的属性值；部件、翻译、属性排列和页面代码在结构中没有位置，因此会保留
 Only wire, cable or tube	仅 wire、cable 或 tube
-Only wires with this state: open, wired, changed or problem	仅限具有此状态的导线：open、wired、changed 或 problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	仅限具有此状态的导线：open、one_end、locked、wired、changed 或 problem
 Opaque background in the paper colour	纸张颜色的不透明背景
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
@@ -1843,7 +1843,7 @@ too long	过长
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray（默认）, ladder, trunking, conduit, drag_chain, buried 或 free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true：将垂直点的两个文本沿导线旋转（需要侧为 auto，丢弃手动放置的文本）。false：恢复水平
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、service_unit、manifold、power_unit 或 other
-wired, problem or open	wired、problem 或 open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired、from 或 to（此端已连接）、locked（目前不接线）、unlocked、problem 或 open
 x of the foot of the rod in the floor plan of the building, mm	接闪杆底部在建筑物平面图中的 x，mm
 z of the foot of the rod in the floor plan of the building, mm	接闪杆底部在建筑物平面图中的 z，mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} 和 {} 是同一功能的两端：该导线会使其短路

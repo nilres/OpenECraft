@@ -2497,6 +2497,7 @@ The view {} has no input named {}	De weergave {} heeft geen invoer met de naam {
 The wall zone and the distance of the points cannot be negative	De wandstrook en de afstand van de punten kunnen niet negatief zijn
 The weather file has {} of the 8760 hours of a year	Het weerbestand heeft {} van de 8760 uren van een jaar
 The weather file states no latitude and longitude	Het weerbestand vermeldt geen breedtegraad en lengtegraad
+The wire {} – {} is locked: unlock it first	De draad {} – {} is vergrendeld: ontgrendel deze eerst
 The workbook has no sheet	De werkmap heeft geen werkblad
 The working plane has to lie between the floor and the ceiling at {} mm	Het werkvlak moet op {} mm tussen de vloer en het plafond liggen
 The year of weather does not hold the 8760 hours of a year	Het weerjaar bevat niet de 8760 uren van een jaar
@@ -2728,6 +2729,7 @@ Wire no.	Draadnr.
 Wire number {} is used for {} different potentials	Draadnummer {} wordt gebruikt voor {} verschillende potentialen
 Wire refers to unknown connection class {}	Verbinding verwijst naar de onbekende verbindingsklasse {}
 Wire {} – {} changed after it was wired	Draad {} – {} is gewijzigd nadat deze is bedraad
+Wire {} – {} changed after one end of it was connected	Draad {} – {} is gewijzigd nadat één uiteinde is aangesloten
 Wires at connection points	Draden op aansluitpunten
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Draden, kabelsymbolen, verbindingsdefinities, kabeldefinities, busverbindingen en veldkabels gekoppeld aan de kabel van hun aanduiding
 Wires, cables and tubes	Draden, kabels en slangen

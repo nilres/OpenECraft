@@ -1620,6 +1620,7 @@ Local file	Místní soubor
 Local file: {}	Místní soubor: {}
 Local recovery copy of server project: {}	Místní obnovovací kopie projektu ze serveru: {}
 Local recovery copy with these changes written: {}	Místní obnovovací kopie s těmito změnami zapsána: {}
+Lock	Zamknout
 Lock all	Uzamknout vše
 Lock all pages	Uzamknout všechny stránky
 Lock current page	Uzamknout aktuální stránku
@@ -1909,6 +1910,7 @@ No importer reads {}	Žádný importér nečte {}
 No inverter	Žádný střídač
 No jump: plain crossing, connections have dots	Bez přeskoku: prosté křížení, spojení mají tečky
 No local recovery copy of these changes has been written yet	Místní obnovovací kopie těchto změn ještě nebyla zapsána
+No longer in the project: take it out if it was wired	Už není v projektu: pokud byl zapojen, odstraňte ho
 No longer reported	Již se nehlásí
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Není znám žádné stropní svítidlo s rozložením svítivosti nebo světelným tokem
 No macros yet. Select items in a schematic and save them as a macro.	Zatím žádná makra. Vyberte prvky ve schématu a uložte je jako makro.
@@ -1980,6 +1982,7 @@ Not set	Nenastaveno
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nepřevzato: samotné levé tlačítko vybírá, kreslí a přesouvá; podržte modifikační klávesu nebo použijte jiné tlačítko.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nejde o sdílený projekt: změny se ukládají místně, dokud nebude znovu otevřen na serveru projektů
 Not this time	Tentokrát ne
+Not to be wired for now; say why in the note	Zatím nezapojovat; důvod uveďte v poznámce
 Not working	Nepracuje
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Do složky projektu nelze nic zapsat: změny jsou jen v paměti tohoto programu. Nechte jej otevřený a uvolněte místo na jednotce, povolte zápis do složky nebo obnovte připojení k ní: program to zkouší znovu sám. Nebo uložte projekt na jiné místo pomocí Uložit jako; pokud k tomu nelze načíst některý výkres, nechte program otevřený, dokud nebude složka opět dostupná.
 Nothing exchanged yet.	Zatím nebylo nic vyměněno.
@@ -2878,6 +2881,7 @@ Show the pane beside its tabs	Zobrazit panel vedle jeho karet
 Show the pane in a window of its own, to move to another monitor and maximize	Zobrazit panel ve vlastním okně, které lze přesunout na jiný monitor a maximalizovat
 Show the ribbon	Zobrazit pás karet
 Show the welcome page	Zobrazit úvodní stránku
+Show the wire with its buttons	Zobrazit vodič s jeho tlačítky
 Show this wire	Zobrazit tento vodič
 Show who may use the project	Zobrazit, kdo smí projekt používat
 Shown	Zobrazeno
@@ -3415,6 +3419,7 @@ The values are texts in the source language: the dictionary translates them and 
 The vertical wire	Svislý vodič
 The view keeps its angle, zoom and place while you go from one to the next	Pohled si ponechá úhel, přiblížení i místo, když přecházíte od jednoho k dalšímu
 The web version is updated on its server.	Webová verze se aktualizuje na svém serveru.
+The wire is as it was before it was locked	Vodič je zase takový jako před uzamčením
 The wire tool routes around symbols and other wires	Nástroj pro vodiče vede vodiče kolem symbolů a jiných vodičů
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Vodiče za jeho póly (1 do 2, 3 do 4, N do N') přebírají potenciál před nimi, s jeho barvou a průřezem: vodič za jističem je stále L1
 The wires get the free cores of the cable in order (left to right)	Vodiče dostanou postupně (zleva doprava) volné žíly kabelu
@@ -3437,6 +3442,7 @@ Thin lines	Tenké čáry
 Thinner air needs more air flow	Řidší vzduch vyžaduje větší průtok vzduchu
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tento výkres není exportované razítko. Nejprve některé exportujte jako DXF nebo DWG, vložte do něj v programu CAD své vlastní a tento soubor importujte.
 This editor has the project open: close it, then try again	Tento editor má projekt otevřený: zavřete jej a zkuste to znovu
+This end is connected; with the other end the wire is wired	Tento konec je připojen; s druhým koncem je vodič zapojen
 This format is saved when the property is saved in the property database.	Tento formát se uloží, až se vlastnost uloží v databázi vlastností.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Tento grafický ovladač vykresluje okno bez záhlaví systému posunuté vůči ukazateli myši: OpenECraft si ho ponechá
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Tato instalace se aktualizuje správcem balíčků nebo ručně: OpenECraft jen oznámí novou verzi.
@@ -3524,6 +3530,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Jednotky rozložení
 Unknown connection	Neznámé spojení
 Unknown harness	Neznámý svazek
+Unlock	Odemknout
 Unlock all	Odemknout vše
 Unpin from the top of the list	Odepnout ze začátku seznamu
 Unplaced ({})	Neumístěné ({})
@@ -3930,6 +3937,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	{} komentářů je na stránkách, které projekt nemá
 {} comments were imported before	{} komentářů již bylo importováno dříve
 {} comments, {} replies and {} markups imported	Importováno: komentáře {}, odpovědi {} a značky {}
+{} connected at one end · {} locked	Připojeno na jednom konci: {} · uzamčeno: {}
 {} connections	Spojení: {}
 {} connections assigned to {}	Spojení přiřazená k {}: {}
 {} connections drawn automatically	Automaticky nakresleno spojení: {}

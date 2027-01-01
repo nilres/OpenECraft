@@ -804,7 +804,7 @@ Manufacturer to prefer	Бажаний виробник
 Manufacturing package (CNC programs, JSON)	Виробничий пакет (програми ЧПК, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Маркери через кому: device, terminal, wire, cable (порожньо: усі)
 Marks a panel item as mounted or as a problem, or as open again	Позначає елемент компонування як встановлений, як проблемний або знову як відкритий
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Позначає прокладений провід як змонтований, як проблему або знову як відкритий; провід задається двома кінцями
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Позначає прокладений провід як змонтований, підключений з одного кінця, заблокований, як проблему або знову як відкритий; провід задається двома кінцями
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Матеріал: galvanised_steel, stainless_steel, copper, copper_bonded_steel або aluminium
 Maximum fill of a carrier in percent	Максимальне заповнення кабельної конструкції у відсотках
 Maximum operating pressure in bar	Максимальний робочий тиск у bar
@@ -1046,7 +1046,7 @@ Only this part number	Лише цей номер виробу
 Only those of this page	Лише з цієї сторінки
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Лише те, що лежить у цій структурі, наприклад =A1+CAB1 або =A*: позначення, дані планування та значення властивостей сторінок, символів, пристроїв і кабелів; вироби, переклади, набори властивостей і коди сторінок не мають місця в структурі й залишаються
 Only wire, cable or tube	Лише wire, cable або tube
-Only wires with this state: open, wired, changed or problem	Лише проводи з цим станом: open, wired, changed або problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Лише проводи з цим станом: open, one_end, locked, wired, changed або problem
 Opaque background in the paper colour	Непрозорий фон кольору паперу
 Openings: auto (punch of the size, else contour) or contour	Вирізи: auto (пуансон відповідного розміру, інакше контур) або contour
 Operating pressure in bar (0 = hose ratings are not checked)	Робочий тиск у bar (0 = номінальний тиск шлангів не перевіряється)
@@ -1868,7 +1868,7 @@ too long	задовга
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (за замовчуванням), ladder, trunking, conduit, drag_chain, buried або free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: повернути обидва тексти вздовж провідника вертикальної точки (потрібна сторона auto, прибирає вручну розміщені тексти); false: знову горизонтально
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit або other
-wired, problem or open	wired, problem або open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from або to (цей кінець підключено), locked (поки не монтувати), unlocked, problem або open
 x of the foot of the rod in the floor plan of the building, mm	x основи стрижня на плані будівлі, мм
 z of the foot of the rod in the floor plan of the building, mm	z основи стрижня на плані будівлі, мм
 {} and {} are both ends of one function: the wire would short-circuit it	{} і {} — обидва кінці однієї функції: провід замкнув би її накоротко

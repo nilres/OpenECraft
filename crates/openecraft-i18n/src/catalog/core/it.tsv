@@ -2496,6 +2496,7 @@ The view {} has no input named {}	La vista {} non ha nessun input di nome {}
 The wall zone and the distance of the points cannot be negative	La zona perimetrale e la distanza dei punti non possono essere negative
 The weather file has {} of the 8760 hours of a year	Il file meteo contiene {} delle 8760 ore di un anno
 The weather file states no latitude and longitude	Il file meteo non indica latitudine e longitudine
+The wire {} – {} is locked: unlock it first	Il conduttore {} – {} è bloccato: sbloccarlo prima
 The workbook has no sheet	La cartella di lavoro non ha fogli
 The working plane has to lie between the floor and the ceiling at {} mm	Il piano di lavoro deve trovarsi tra il pavimento e il soffitto a {} mm
 The year of weather does not hold the 8760 hours of a year	L'anno meteorologico non contiene le 8760 ore di un anno
@@ -2727,6 +2728,7 @@ Wire no.	N. conduttore
 Wire number {} is used for {} different potentials	Il numero conduttore {} è usato per {} potenziali diversi
 Wire refers to unknown connection class {}	Il collegamento fa riferimento alla classe di collegamento sconosciuta {}
 Wire {} – {} changed after it was wired	Il conduttore {} – {} è stato modificato dopo la cablatura
+Wire {} – {} changed after one end of it was connected	Il conduttore {} – {} è stato modificato dopo il collegamento di una sua estremità
 Wires at connection points	Conduttori ai punti di connessione
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conduttori, simboli di cavo, definizioni di collegamento, definizioni di cavo, collegamenti bus e cavi di campo collegati al cavo della loro sigla
 Wires, cables and tubes	Conduttori, cavi e tubi

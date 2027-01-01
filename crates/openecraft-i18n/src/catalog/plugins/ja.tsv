@@ -793,7 +793,7 @@ Manufacturer to prefer	優先するメーカー
 Manufacturing package (CNC programs, JSON)	製造パッケージ (CNC プログラム、JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	マーカー (カンマ区切り): device、terminal、wire、cable (空欄: すべて)
 Marks a panel item as mounted or as a problem, or as open again	盤アイテムを取付済み、問題あり、または未完了としてマークします
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	配線ルートが設定された電線を配線済み、問題あり、または再び未完了としてマークします。電線はその両端で指定します
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	配線ルートが設定された電線を配線済み、片方の端のみ接続、ロック、問題あり、または再び未完了としてマークします。電線はその両端で指定します
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	材料: galvanised_steel, stainless_steel, copper, copper_bonded_steel または aluminium
 Maximum fill of a carrier in percent	支持材の最大占有率 (%)
 Maximum operating pressure in bar	最大使用圧力 (bar)
@@ -1031,7 +1031,7 @@ Only this part number	この部品番号のみ
 Only those of this page	このページのものだけ
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	この構造内にあるもののみ (例: =A1+CAB1 または =A*): 識別子、計画データ、ページ・シンボル・デバイス・ケーブルのプロパティ値。部品、翻訳、プロパティの配置、ページコードは構造内に位置を持たないため残ります
 Only wire, cable or tube	wire、cable、または tube のみ
-Only wires with this state: open, wired, changed or problem	この状態の電線のみ: open、wired、changed、または problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	この状態の電線のみ: open、one_end、locked、wired、changed、または problem
 Opaque background in the paper colour	用紙色の不透明な背景
 Openings: auto (punch of the size, else contour) or contour	開口部: auto (サイズに合うパンチ、なければ輪郭) または contour
 Operating pressure in bar (0 = hose ratings are not checked)	使用圧力 (bar、0 = ホースの定格をチェックしない)
@@ -1843,7 +1843,7 @@ too long	長すぎます
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (既定)、ladder、trunking、conduit、drag_chain、buried または free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: 垂直な点の導体に沿って両方のテキストを回転 (側が auto である必要があり、手動配置のテキストは破棄)。false: 再び水平
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、service_unit、manifold、power_unit、または other
-wired, problem or open	wired、problem、または open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired、from または to (この端は接続済み)、locked (今は配線しない)、unlocked、problem、または open
 x of the foot of the rod in the floor plan of the building, mm	建物の平面図での突針の足元の x、mm
 z of the foot of the rod in the floor plan of the building, mm	建物の平面図での突針の足元の z、mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} と {} は同じ機能の両端です: この電線はそれを短絡させます

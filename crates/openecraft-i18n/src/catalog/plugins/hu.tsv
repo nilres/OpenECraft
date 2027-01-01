@@ -804,7 +804,7 @@ Manufacturer to prefer	Előnyben részesített gyártó
 Manufacturing package (CNC programs, JSON)	Gyártási csomag (CNC-programok, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Jelölők, vesszővel elválasztva: device, terminal, wire, cable (üres: mind)
 Marks a panel item as mounted or as a problem, or as open again	Egy elrendezési elemet felszereltként, problémásként vagy ismét nyitottként jelöl meg
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Egy fektetett vezetéket bekötöttként, problémásként vagy ismét nyitottként jelöl meg; a vezetéket a két vége adja meg
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Egy fektetett vezetéket bekötöttként, egyik végén bekötöttként, zároltként, problémásként vagy ismét nyitottként jelöl meg; a vezetéket a két vége adja meg
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Anyag: galvanised_steel, stainless_steel, copper, copper_bonded_steel vagy aluminium
 Maximum fill of a carrier in percent	Kábeltartó maximális telítettsége százalékban
 Maximum operating pressure in bar	Maximális üzemi nyomás bar-ban
@@ -1046,7 +1046,7 @@ Only this part number	Csak ez a cikkszám
 Only those of this page	Csak az ehhez az oldalhoz tartozók
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Csak ami ebben a struktúrában van, például =A1+CAB1 vagy =A*: azonosítók, tervezési adatok, valamint oldalak, szimbólumok, készülékek és kábelek tulajdonságértékei; az alkatrészeknek, fordításoknak, tulajdonság-elrendezéseknek és oldalkódoknak nincs helyük a struktúrában, ezért megmaradnak
 Only wire, cable or tube	Csak wire, cable vagy tube
-Only wires with this state: open, wired, changed or problem	Csak az ilyen állapotú vezetékek: open, wired, changed vagy problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Csak az ilyen állapotú vezetékek: open, one_end, locked, wired, changed vagy problem
 Opaque background in the paper colour	Fedő háttér papírszínben
 Openings: auto (punch of the size, else contour) or contour	Nyílások: auto (méretnek megfelelő lyukasztó, különben kontúr) vagy contour
 Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-ban (0 = a tömlők névleges nyomása nincs ellenőrizve)
@@ -1868,7 +1868,7 @@ too long	túl hosszú
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (alapértelmezett), ladder, trunking, conduit, drag_chain, buried vagy free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: mindkét szöveg elforgatása a függőleges pont vezetője mentén (auto oldalt igényel, eldobja a kézzel elhelyezett szövegeket); false: ismét vízszintes
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit vagy other
-wired, problem or open	wired, problem vagy open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from vagy to (ez a vég be van kötve), locked (egyelőre nem kell bekötni), unlocked, problem vagy open
 x of the foot of the rod in the floor plan of the building, mm	A rúd talppontjának x koordinátája az épület alaprajzán, mm
 z of the foot of the rod in the floor plan of the building, mm	A rúd talppontjának z koordinátája az épület alaprajzán, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} és {} ugyanannak a funkciónak a két vége: a vezeték rövidre zárná

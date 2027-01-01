@@ -3769,6 +3769,7 @@ The wire is gone	Johdinta ei enää ole
 The wire says which core of which cable it is, and that cable or core does not exist or is not named. Fix: assign the wire a core of a cable of the project, or define the cable.	Johto ilmoittaa, minkä kaapelin johdin se on, eikä kyseistä kaapelia tai johdinta ole olemassa tai nimetty. Korjaus: määritä johdolle projektin kaapelin johdin tai määritä kaapeli.
 The wire takes its values from a connection class the project no longer has. Fix: give the wire another class or none, or define the class again.	Johto ottaa arvonsa kytkentäluokasta, jota projektissa ei enää ole. Korjaus: anna johdolle toinen luokka tai poista luokka, tai määritä luokka uudelleen.
 The wire was marked as wired, and its ends, colour, cross-section or length changed since, so the enclosure may differ from the project. Fix: check the wire in the enclosure, change it if needed, and mark it again.	Johto merkittiin johdotetuksi, ja sen päät, väri, poikkipinta-ala tai pituus ovat muuttuneet sen jälkeen, joten kotelo voi poiketa projektista. Korjaus: tarkista johto kotelossa, muuta sitä tarvittaessa ja merkitse se uudelleen.
+The wire {} – {} is locked: unlock it first	Johto {} – {} on lukittu: avaa lukitus ensin
 The wires laid through a cable duct take more of its cross-section than its limit allows. Fix: choose a larger duct, lead wires through another duct, or change the limit of the duct.	Johtokourun kautta reititetyt johdot vievät sen poikkipinta-alasta enemmän kuin sen raja sallii. Korjaus: valitse suurempi johtokouru, vie johdot toisen johtokourun kautta tai muuta johtokourun rajaa.
 The work tree has a file that is in no commit, as git ignores it ({}): move or delete it first	Työhakemistossa on tiedosto, joka ei ole missään commitissa, koska git ohittaa sen ({}): siirrä tai poista se ensin
 The work tree has changes that are not committed ({}): commit them there first	Työhakemistossa on commitoimattomia muutoksia ({}): commitoi ne ensin siellä
@@ -4103,6 +4104,7 @@ Wire {}	Johdin {}
 Wire {} ends at a line of the macro that would go. Remove the wire first	Johto {} päättyy makron viivaan, joka poistuisi. Poista johto ensin
 Wire {} would run over a connection point of {} and bridge it. Remove the wire first	Johto {} kulkisi kohteen {} liitäntäpisteen yli ja siltaisi sen. Poista johto ensin
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
+Wire {} – {} changed after one end of it was connected	Johtoa {} – {} on muutettu sen yhden pään kytkemisen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
 Wires at terminal clamps	Johtimet riviliittimien liitäntäkohdissa
 Wires from the door into another enclosure cannot follow a route or be followed	Ovesta toiseen koteloon kulkevat johdot eivät voi seurata reittiä eikä niitä voi seurata

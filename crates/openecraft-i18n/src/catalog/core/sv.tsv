@@ -2492,6 +2492,7 @@ The view {} has no input named {}	Vyn {} har ingen inmatning med namnet {}
 The wall zone and the distance of the points cannot be negative	Väggzonen och avståndet mellan punkterna kan inte vara negativa
 The weather file has {} of the 8760 hours of a year	Väderfilen har {} av årets 8760 timmar
 The weather file states no latitude and longitude	Väderfilen anger ingen latitud och longitud
+The wire {} – {} is locked: unlock it first	Ledningen {} – {} är låst: lås upp den först
 The workbook has no sheet	Arbetsboken har inget kalkylblad
 The working plane has to lie between the floor and the ceiling at {} mm	Arbetsplanet måste ligga mellan golvet och taket på {} mm
 The year of weather does not hold the 8760 hours of a year	Väderåret innehåller inte årets 8760 timmar
@@ -2723,6 +2724,7 @@ Wire no.	Ledn.nr
 Wire number {} is used for {} different potentials	Ledningsnummer {} används för {} olika potentialer
 Wire refers to unknown connection class {}	Förbindelsen hänvisar till den okända förbindelseklassen {}
 Wire {} – {} changed after it was wired	Ledning {} – {} ändrades efter att den kopplats in
+Wire {} – {} changed after one end of it was connected	Ledning {} – {} ändrades efter att ena änden anslutits
 Wires at connection points	Ledningar vid anslutningspunkter
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Ledningar, kabelsymboler, förbindelsedefinitioner, kabeldefinitioner, bussförbindelser och fältkablar bundna till kabeln för sin beteckning
 Wires, cables and tubes	Ledningar, kablar och slangar

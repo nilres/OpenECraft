@@ -2488,6 +2488,7 @@ The view {} has no input named {}	У поданні {} немає поля вв�
 The wall zone and the distance of the points cannot be negative	Пристінна зона та відстань між точками не можуть бути від’ємними
 The weather file has {} of the 8760 hours of a year	Файл погоди має {} із 8760 годин року
 The weather file states no latitude and longitude	Файл погоди не вказує широти та довготи
+The wire {} – {} is locked: unlock it first	Провід {} – {} заблокований: спочатку розблокуйте його
 The workbook has no sheet	Книга не містить аркушів
 The working plane has to lie between the floor and the ceiling at {} mm	Робоча площина має лежати між підлогою та стелею на {} mm
 The year of weather does not hold the 8760 hours of a year	Рік погоди не містить 8760 годин року
@@ -2719,6 +2720,7 @@ Wire no.	№ проводу
 Wire number {} is used for {} different potentials	Номер проводу {} використовується для {} різних потенціалів
 Wire refers to unknown connection class {}	З’єднання посилається на невідомий клас з’єднання {}
 Wire {} – {} changed after it was wired	Провід {} – {} змінено після монтажу
+Wire {} – {} changed after one end of it was connected	Провід {} – {} змінено після підключення одного кінця
 Wires at connection points	Проводи в точках підключення
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань, визначення кабелів, шинні з’єднання і польові кабелі прив’язано до кабелю свого позначення
 Wires, cables and tubes	Проводи, кабелі та шланги

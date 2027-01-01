@@ -2508,6 +2508,7 @@ The view {} has no input named {}	Widok {} nie ma pola o nazwie {}
 The wall zone and the distance of the points cannot be negative	Strefa przyścienna i odstęp między punktami nie mogą być ujemne
 The weather file has {} of the 8760 hours of a year	Plik pogodowy ma {} z 8760 godzin roku
 The weather file states no latitude and longitude	Plik pogodowy nie podaje szerokości ani długości geograficznej
+The wire {} – {} is locked: unlock it first	Przewód {} – {} jest zablokowany: najpierw go odblokuj
 The workbook has no sheet	Skoroszyt nie ma arkusza
 The working plane has to lie between the floor and the ceiling at {} mm	Płaszczyzna robocza musi leżeć między podłogą a sufitem na {} mm
 The year of weather does not hold the 8760 hours of a year	Rok pogodowy nie zawiera 8760 godzin roku
@@ -2740,6 +2741,7 @@ Wire no.	Nr przewodu
 Wire number {} is used for {} different potentials	Numer przewodu {} jest używany dla {} różnych potencjałów
 Wire refers to unknown connection class {}	Połączenie odwołuje się do nieznanej klasy połączenia {}
 Wire {} – {} changed after it was wired	Przewód {} – {} został zmieniony po podłączeniu
+Wire {} – {} changed after one end of it was connected	Przewód {} – {} został zmieniony po podłączeniu jednego końca
 Wires at connection points	Przewody w punktach połączeń
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Przewody, symbole kabli, definicje połączeń, definicje kabli, połączenia magistrali i kable obiektowe powiązane z kablem swojego oznaczenia
 Wires, cables and tubes	Przewody, kable i węże

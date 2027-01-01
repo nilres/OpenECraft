@@ -1491,7 +1491,7 @@ Manufacturing package (CNC programs, JSON)	Valmistuspaketti (CNC-ohjelmat, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Merkinnät pilkuilla erotettuina: device, terminal, wire, cable (tyhjä: kaikki)
 Marks a core of a cable as spare (reserved, not used) or clears the mark	Merkitsee kaapelin johtimen varajohtimeksi (varattu, ei käytössä) tai poistaa merkinnän
 Marks a panel item as mounted or as a problem, or as open again	Merkitsee asennusosan asennetuksi tai ongelmaksi tai jälleen avoimeksi
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Merkitsee reititetyn johdon johdotetuksi tai ongelmaksi tai jälleen avoimeksi; johto annetaan sen kahden pään avulla
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Merkitsee reititetyn johdon johdotetuksi, yhdestä päästä kytketyksi, lukituksi tai ongelmaksi tai jälleen avoimeksi; johto annetaan sen kahden pään avulla
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiaali: galvanised_steel, stainless_steel, copper, copper_bonded_steel tai aluminium
 Maximum fill of a carrier in percent	Kannattimen suurin täyttöaste prosentteina
 Maximum operating pressure in bar	Suurin käyttöpaine bareina
@@ -1975,7 +1975,7 @@ Only those laid by hand or following another route	Vain käsin vedetyt tai toist
 Only those of this page	Vain tämän sivun
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Vain tämän rakenteen sisällä oleva, esimerkiksi =A1+CAB1 tai =A*: tunnukset, suunnittelutiedot sekä sivujen, symbolien, laitteiden ja kaapelien ominaisuusarvot; osilla, käännöksillä, ominaisuusasetteluilla ja sivukoodeilla ei ole paikkaa rakenteessa, joten ne säilyvät
 Only wire, cable or tube	Vain wire, cable tai tube
-Only wires with this state: open, wired, changed or problem	Vain johdot, joilla on tämä tila: open, wired, changed tai problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Vain johdot, joilla on tämä tila: open, one_end, locked, wired, changed tai problem
 Opaque background in the colour of the paper	Peittävä tausta paperin värisenä
 Opaque background in the paper colour	Peittävä tausta paperin värillä
 Open assemblies support only the mounting face	Avoimet kokoonpanot tukevat vain asennuspintaa
@@ -3518,7 +3518,7 @@ up or down: swaps place and number with the neighbouring section	up tai down: va
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit tai other
 wall1, wall2, …, inner1a, inner1b, … (as listed by list_rooms)	wall1, wall2, …, inner1a, inner1b, … (komennon list_rooms luettelemina)
 wall1, wall2, …, inner1a, inner1b, … (as listed by list_rooms), ceiling or floor; outside1, outside2, … (the outside of a wall) or rooftop	wall1, wall2, …, inner1a, inner1b, … (komennon list_rooms luettelemina), ceiling tai floor; outside1, outside2, … (seinän ulkopuoli) tai rooftop
-wired, problem or open	wired, problem tai open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from tai to (tämä pää on kytketty), locked (ei johdoteta toistaiseksi), unlocked, problem tai open
 x in the floor plan in mm	x pohjapiirroksessa millimetreinä
 x in the floor plan of the building in mm	x rakennuksen pohjapiirroksessa millimetreinä
 x in the plant in mm	x laitoksessa millimetreinä

@@ -2489,6 +2489,7 @@ The view {} has no input named {}	В представлении {} нет пол
 The wall zone and the distance of the points cannot be negative	Зона у стен и расстояние между точками не могут быть отрицательными
 The weather file has {} of the 8760 hours of a year	В файле погоды {} из 8760 часов года
 The weather file states no latitude and longitude	В файле погоды не указаны широта и долгота
+The wire {} – {} is locked: unlock it first	Провод {} – {} заблокирован: сначала разблокируйте его
 The workbook has no sheet	В книге нет листа
 The working plane has to lie between the floor and the ceiling at {} mm	Рабочая плоскость должна лежать между полом и потолком на {} mm
 The year of weather does not hold the 8760 hours of a year	Год погоды не содержит 8760 часов года
@@ -2720,6 +2721,7 @@ Wire no.	№ провода
 Wire number {} is used for {} different potentials	Номер провода {} используется для разных потенциалов ({})
 Wire refers to unknown connection class {}	Соединение ссылается на неизвестный класс соединения {}
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
+Wire {} – {} changed after one end of it was connected	Провод {} – {} изменён после подключения одного конца
 Wires at connection points	Провода в точках подключения
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Провода, символы кабелей, определения соединений, определения кабелей, шинные соединения и полевые кабели привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки

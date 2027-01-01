@@ -2382,6 +2382,7 @@ Local file	Paikallinen tiedosto
 Local file: {}	Paikallinen tiedosto: {}
 Local recovery copy of server project: {}	Palvelinprojektin paikallinen palautuskopio: {}
 Local recovery copy with these changes written: {}	Paikallinen palautuskopio näillä muutoksilla kirjoitettu: {}
+Lock	Lukitse
 Lock all	Lukitse kaikki
 Lock all pages	Lukitse kaikki sivut
 Lock current page	Lukitse nykyinen sivu
@@ -2780,6 +2781,7 @@ No library file was changed by another program	Mikään muu ohjelma ei muuttanut
 No limit	Ei raja-arvoa
 No link of the project names a file by a path.	Mikään projektin linkki ei viittaa tiedostoon polulla.
 No local recovery copy of these changes has been written yet	Näistä muutoksista ei ole vielä kirjoitettu paikallista palautuskopiota
+No longer in the project: take it out if it was wired	Ei enää projektissa: poista se, jos se oli johdotettu
 No longer reported	Ei enää ilmoiteta
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Tiedossa ei ole yhtään katon valaisinta, jolla on valonjako tai valovirta
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
@@ -2891,6 +2893,7 @@ Not set in the copy	Ei asetettu kopiossa
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Ei otettu: pelkkä vasen painike valitsee, piirtää ja siirtää; pidä muokkausnäppäin painettuna tai käytä toista painiketta.
 Not the shared project: changes are saved locally until it is opened on the project server again	Ei jaettu projekti: muutokset tallennetaan paikallisesti, kunnes se avataan uudelleen projektipalvelimella
 Not this time	Ei tällä kertaa
+Not to be wired for now; say why in the note	Ei johdoteta toistaiseksi; kerro syy huomautuksessa
 Not working	Ei toiminnassa
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Projektikansioon ei voi kirjoittaa mitään: muutokset ovat vain tämän ohjelman muistissa. Pidä ohjelma auki ja vapauta tilaa asemalta, salli kirjoittaminen kansioon tai palauta yhteys siihen: ohjelma yrittää itse uudelleen. Tai tallenna projekti toiseen paikkaan Tallenna nimellä -toiminnolla; jos jotakin piirustusta ei voi lukea sitä varten, pidä ohjelma auki, kunnes kansio on taas käytettävissä.
 Nothing exchanged yet.	Mitään ei ole vielä siirretty.
@@ -4159,6 +4162,7 @@ Show the values in full	Näytä arvot kokonaan
 Show the welcome page	Näytä aloitussivu
 Show the welcome page at start	Näytä aloitussivu käynnistyksessä
 Show the whole building of the room in the 3D view: all its levels and rooms, the floor slabs, stairs and roofs	Näytä koko rakennus 3D-näkymässä: kaikki sen kerrokset ja tilat, välipohjat, portaat ja katot
+Show the wire with its buttons	Näytä johto ja sen painikkeet
 Show this cabinet; its place in the room is in its properties	Näytä tämä keskuskaappi; sen sijainti tilassa on sen ominaisuuksissa
 Show this wire	Näytä tämä johto
 Show unchanged	Näytä muuttumattomat
@@ -5047,6 +5051,7 @@ The values that exist together, each with its part. Without a combination every 
 The vertical wire	Pystysuora johdin
 The view keeps its angle, zoom and place while you go from one to the next	Näkymä säilyttää kulman, zoomauksen ja paikan, kun siirryt yhdestä seuraavaan
 The web version is updated on its server.	Verkkoversio päivitetään sen palvelimella.
+The wire is as it was before it was locked	Johto on samassa tilassa kuin ennen lukitusta
 The wire tool routes around symbols and other wires	Johtotyökalu reitittää symbolien ja muiden johtojen ympäri
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Napojen jälkeiset johdot (1 ja 2, 3 ja 4, N ja N') saavat niitä edeltävän potentiaalin värineen ja poikkipinta-aloineen: johdonsuojakatkaisijan jälkeinen johto on edelleen L1
 The wires get the free cores of the cable in order (left to right)	Johdot saavat kaapelin vapaat johtimet järjestyksessä (vasemmalta oikealle)
@@ -5089,6 +5094,7 @@ This change would edit the released pages {}.	Tämä muutos muokkaisi julkaistuj
 This component is not there any more	Tätä komponenttia ei enää ole
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tämä piirustus ei ole viety otsikkotaulu. Vie ensin otsikkotaulu DXF- tai DWG-muodossa, sijoita omasi siihen CAD-ohjelmalla ja tuo se tiedosto.
 This editor has the project open: close it, then try again	Projekti on avoinna tässä editorissa: sulje se ja yritä uudelleen
+This end is connected; with the other end the wire is wired	Tämä pää on kytketty; kun toinenkin pää on kytketty, johto on johdotettu
 This format defines a list of values: edit it on the Text tab.	Tämä muoto määrittää arvoluettelon: muokkaa sitä Teksti-välilehdellä.
 This format is saved when the property is saved in the property database.	Tämä muoto tallennetaan, kun ominaisuus tallennetaan ominaisuustietokantaan.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Tämä näytönohjaimen ajuri piirtää ikkunan ilman järjestelmän otsikkopalkkia siirrettynä hiiren osoittimeen nähden: OpenECraft pitää sen
@@ -5216,6 +5222,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Asettelun yksiköt
 Unknown connection	Tuntematon liitäntä
 Unknown harness	Tuntematon johtosarja
+Unlock	Avaa lukitus
 Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
@@ -5771,6 +5778,7 @@ x {}, z {}	x {}, z {}
 {} comments were imported before	{} kommenttia on tuotu aiemmin
 {} comments, {} replies and {} markups imported	{} kommenttia, {} vastausta ja {} merkintää tuotiin
 {} commits ahead of {}, {} behind (as of the last fetch)	{} committia edellä haaraa {}, {} jäljessä (viimeisimmän fetch-haun tilanteen mukaan)
+{} connected at one end · {} locked	{} kytketty yhdestä päästä · {} lukittu
 {} connections	{} yhteyttä
 {} connections assigned to {}	{} yhteyttä määritetty kohteeseen {}
 {} connections drawn automatically	{} yhteyttä piirretty automaattisesti

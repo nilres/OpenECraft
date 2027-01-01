@@ -1620,6 +1620,7 @@ Local file	Fișier local
 Local file: {}	Fișier local: {}
 Local recovery copy of server project: {}	Copie locală de recuperare a proiectului de pe server: {}
 Local recovery copy with these changes written: {}	Copia locală de recuperare cu aceste modificări a fost scrisă: {}
+Lock	Blocare
 Lock all	Blocare toate
 Lock all pages	Blocare toate paginile
 Lock current page	Blocare pagină curentă
@@ -1909,6 +1910,7 @@ No importer reads {}	Niciun importator nu citește {}
 No inverter	Fără invertor
 No jump: plain crossing, connections have dots	Fără salt: încrucișare simplă, joncțiunile au puncte
 No local recovery copy of these changes has been written yet	Nu a fost scrisă încă nicio copie locală de recuperare a acestor modificări
+No longer in the project: take it out if it was wired	Nu mai este în proiect: scoateți-l dacă era cablat
 No longer reported	Nu mai este raportat
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nu se cunoaște niciun corp de iluminat de tavan cu distribuție luminoasă sau flux luminos
 No macros yet. Select items in a schematic and save them as a macro.	Încă nu există macro-uri. Selectați elemente într-o schemă și salvați-le ca macro.
@@ -1980,6 +1982,7 @@ Not set	Nesetat
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nepreluat: butonul stâng singur selectează, desenează și mută; țineți apăsată o tastă modificatoare sau folosiți alt buton.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nu este proiectul partajat: modificările sunt salvate local până când este redeschis pe serverul de proiecte
 Not this time	Nu de data aceasta
+Not to be wired for now; say why in the note	Nu se cablează deocamdată; indicați motivul în notă
 Not working	Nu funcționează
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Nu se poate scrie nimic în dosarul proiectului: modificările sunt doar în memoria acestui program. Lăsați-l deschis și eliberați spațiu pe unitate, permiteți scrierea în dosar sau restabiliți conexiunea cu el: programul încearcă din nou singur. Sau salvați proiectul în alt loc cu Salvare ca; dacă un desen nu poate fi citit pentru aceasta, lăsați programul deschis până când dosarul este din nou disponibil.
 Nothing exchanged yet.	Încă nu s-a schimbat nimic.
@@ -2878,6 +2881,7 @@ Show the pane beside its tabs	Afișează panoul lângă filele sale
 Show the pane in a window of its own, to move to another monitor and maximize	Afișează panoul într-o fereastră proprie, de mutat pe alt monitor și maximizat
 Show the ribbon	Afișarea panglicii
 Show the welcome page	Afișează pagina de start
+Show the wire with its buttons	Afișare conductor cu butoanele sale
 Show this wire	Afișare acest conductor
 Show who may use the project	Afișați cine poate folosi proiectul
 Shown	Afișat
@@ -3414,6 +3418,7 @@ The values are texts in the source language: the dictionary translates them and 
 The vertical wire	Firul vertical
 The view keeps its angle, zoom and place while you go from one to the next	Vederea își păstrează unghiul, zoomul și locul când treceți de la unul la următorul
 The web version is updated on its server.	Versiunea web este actualizată pe serverul ei.
+The wire is as it was before it was locked	Conductorul este din nou ca înainte de blocare
 The wire tool routes around symbols and other wires	Instrumentul de conductor ocolește simbolurile și alte conductoare
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Conductoarele de după polii săi (1 la 2, 3 la 4, N la N') preiau potențialul dinaintea lor, cu culoarea și secțiunea lui: conductorul de după un întrerupător automat rămâne L1
 The wires get the free cores of the cable in order (left to right)	Conductoarele primesc pe rând firele libere ale cablului (de la stânga la dreapta)
@@ -3436,6 +3441,7 @@ Thin lines	Linii subțiri
 Thinner air needs more air flow	Aerul mai rarefiat necesită un debit de aer mai mare
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Acest desen nu este un indicator exportat. Exportați mai întâi unul ca DXF sau DWG, plasați indicatorul dvs. în el cu un program CAD și importați acel fișier.
 This editor has the project open: close it, then try again	Acest editor are proiectul deschis: închideți-l, apoi încercați din nou
+This end is connected; with the other end the wire is wired	Acest capăt este conectat; cu celălalt capăt conductorul este cablat
 This format is saved when the property is saved in the property database.	Acest format este salvat când proprietatea este salvată în baza de date de proprietăți.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Acest driver grafic desenează o fereastră fără bara de titlu a sistemului deplasată față de cursorul mouse-ului: OpenECraft o păstrează
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Această instalare este actualizată de managerul ei de pachete sau manual: OpenECraft doar anunță o versiune nouă.
@@ -3523,6 +3529,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Unitățile amplasării
 Unknown connection	Conexiune necunoscută
 Unknown harness	Cablaj necunoscut
+Unlock	Deblocare
 Unlock all	Deblocare toate
 Unpin from the top of the list	Anulare fixare din partea de sus a listei
 Unplaced ({})	Neplasate ({})
@@ -3929,6 +3936,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	{} comentarii se află pe pagini pe care proiectul nu le are
 {} comments were imported before	{} comentarii au fost importate anterior
 {} comments, {} replies and {} markups imported	{} comentarii, {} răspunsuri și {} adnotări importate
+{} connected at one end · {} locked	{} conectate la un capăt · {} blocate
 {} connections	{} conexiuni
 {} connections assigned to {}	{} conexiuni atribuite lui {}
 {} connections drawn automatically	{} conexiuni desenate automat

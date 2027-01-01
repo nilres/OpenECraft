@@ -805,7 +805,7 @@ Manufacturer to prefer	Föredragen tillverkare
 Manufacturing package (CNC programs, JSON)	Tillverkningspaket (CNC-program, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Märkningar, kommaavgränsade: device, terminal, wire, cable (tomt: alla)
 Marks a panel item as mounted or as a problem, or as open again	Markerar ett layoutobjekt som monterat eller som ett problem, eller som öppet igen
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Markerar en dragen ledning som inkopplad eller som ett problem, eller som öppen igen; ledningen anges med sina två ändar
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Markerar en dragen ledning som inkopplad, ansluten i ena änden, låst eller som ett problem, eller som öppen igen; ledningen anges med sina två ändar
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel eller aluminium
 Maximum fill of a carrier in percent	Högsta fyllnadsgrad för en kabelbärare i procent
 Maximum operating pressure in bar	Maximalt drifttryck i bar
@@ -1047,7 +1047,7 @@ Only this part number	Endast det här artikelnumret
 Only those of this page	Bara de på den här sidan
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Endast det som ligger inom denna struktur, till exempel =A1+CAB1 eller =A*: beteckningar, planeringsdata och egenskapsvärden för sidor, symboler, enheter och kablar; artiklar, översättningar, egenskapsuppställningar och sidkoder har ingen plats i strukturen och blir kvar
 Only wire, cable or tube	Endast wire, cable eller tube
-Only wires with this state: open, wired, changed or problem	Endast ledningar med den här statusen: open, wired, changed eller problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Endast ledningar med den här statusen: open, one_end, locked, wired, changed eller problem
 Opaque background in the paper colour	Täckande bakgrund i pappersfärgen
 Openings: auto (punch of the size, else contour) or contour	Öppningar: auto (stans i den storleken, annars kontur) eller contour
 Operating pressure in bar (0 = hose ratings are not checked)	Drifttryck i bar (0 = slangarnas tryckklassning kontrolleras inte)
@@ -1869,7 +1869,7 @@ too long	för lång
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standard), ladder, trunking, conduit, drag_chain, buried eller free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: vrid båda texterna längs ledaren för en lodrät punkt (kräver sidan auto, tar bort handplacerade texter); false: vågrätt igen
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit eller other
-wired, problem or open	wired, problem eller open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from eller to (den här änden är ansluten), locked (ska inte kopplas in tills vidare), unlocked, problem eller open
 x of the foot of the rod in the floor plan of the building, mm	x för stavens fot i byggnadens planritning, mm
 z of the foot of the rod in the floor plan of the building, mm	z för stavens fot i byggnadens planritning, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} och {} är båda ändarna av en funktion: ledningen skulle kortsluta den

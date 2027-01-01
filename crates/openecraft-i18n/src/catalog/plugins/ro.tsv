@@ -804,7 +804,7 @@ Manufacturer to prefer	Producător preferat
 Manufacturing package (CNC programs, JSON)	Pachet de fabricație (programe CNC, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Marcaje, separate prin virgulă: device, terminal, wire, cable (gol: toate)
 Marks a panel item as mounted or as a problem, or as open again	Marchează un element de tablou ca montat, ca problemă sau din nou ca deschis
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Marchează un conductor pozat ca cablat sau ca problemă, ori din nou ca deschis; conductorul este dat prin cele două capete ale sale
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Marchează un conductor pozat ca cablat, conectat la un capăt, blocat sau ca problemă, ori din nou ca deschis; conductorul este dat prin cele două capete ale sale
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel sau aluminium
 Maximum fill of a carrier in percent	Grad maxim de umplere a unui suport de cabluri în procente
 Maximum operating pressure in bar	Presiunea de lucru maximă în bar
@@ -1046,7 +1046,7 @@ Only this part number	Numai acest număr de articol
 Only those of this page	Doar cele ale acestei pagini
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Numai ce se află în această structură, de exemplu =A1+CAB1 sau =A*: identificatori, date de planificare și valori ale proprietăților paginilor, simbolurilor, dispozitivelor și cablurilor; articolele, traducerile, aranjamentele de proprietăți și codurile de pagină nu au loc în structură și rămân
 Only wire, cable or tube	Doar wire, cable sau tube
-Only wires with this state: open, wired, changed or problem	Doar conductoarele cu această stare: open, wired, changed sau problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Doar conductoarele cu această stare: open, one_end, locked, wired, changed sau problem
 Opaque background in the paper colour	Fundal opac în culoarea hârtiei
 Openings: auto (punch of the size, else contour) or contour	Decupaje: auto (poanson de mărimea respectivă, altfel contur) sau contour
 Operating pressure in bar (0 = hose ratings are not checked)	Presiune de lucru în bar (0 = presiunile nominale ale furtunurilor nu se verifică)
@@ -1868,7 +1868,7 @@ too long	prea lung
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (implicit), ladder, trunking, conduit, drag_chain, buried sau free
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: rotește ambele texte de-a lungul conductorului unui punct vertical (necesită partea auto, elimină textele plasate manual); false: din nou orizontale
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit sau other
-wired, problem or open	wired, problem sau open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from sau to (acest capăt este conectat), locked (nu se cablează deocamdată), unlocked, problem sau open
 x of the foot of the rod in the floor plan of the building, mm	x al bazei tijei în planul clădirii, mm
 z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei în planul clădirii, mm
 {} and {} are both ends of one function: the wire would short-circuit it	{} și {} sunt ambele capete ale unei funcții: conductorul ar scurtcircuita-o

@@ -2362,6 +2362,7 @@ The view {} has no input named {}	视图 {} 没有名为 {} 的输入
 The wall zone and the distance of the points cannot be negative	墙区和点距不能为负
 The weather file has {} of the 8760 hours of a year	气象文件有一年 8760 小时中的 {} 小时
 The weather file states no latitude and longitude	气象文件没有给出纬度和经度
+The wire {} – {} is locked: unlock it first	导线 {} – {} 已锁定：请先解锁
 The workbook has no sheet	工作簿中没有工作表
 The working plane has to lie between the floor and the ceiling at {} mm	工作面必须位于地面与天花板之间，高度为 {} mm
 The year of weather does not hold the 8760 hours of a year	气象年不含一年的 8760 小时
@@ -2585,6 +2586,7 @@ Wire no.	线号
 Wire number {} is used for {} different potentials	线号 {} 用于 {} 个不同的电位
 Wire refers to unknown connection class {}	连接引用了未知的连接类别 {}
 Wire {} – {} changed after it was wired	导线 {} – {} 在接线后已更改
+Wire {} – {} changed after one end of it was connected	导线 {} – {} 在一端连接后已更改
 Wires at connection points	连接点处的导线
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	导线、电缆符号、连接定义、电缆定义、总线连接和现场电缆已关联到其标识符对应的电缆
 Wires, cables and tubes	导线、电缆和管子
