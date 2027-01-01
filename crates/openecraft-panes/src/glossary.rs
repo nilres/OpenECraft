@@ -25,7 +25,7 @@ pub static TERMS: &[Term] = &[
     term(tr_const!("Device tag"), tr_const!("item designation; equipment identifier; component name"), tr_const!("The name of a device in the project, such as -K1. All symbols with the same device tag are one device.")),
     term(tr_const!("Ferrule"), tr_const!("wire end sleeve; bootlace; crimp sleeve"), tr_const!("A metal sleeve pressed onto the stripped end of a stranded wire.")),
     term(tr_const!("Function text"), tr_const!("designation text; purpose text"), tr_const!("What a device does in the plant, such as Main pump on. Reports and labels show it.")),
-    term(tr_const!("Interruption point"), tr_const!("off-page connector; signal arrow; wire jump"), tr_const!("The end of a wire that goes on at another interruption point of the same name, on the same page or another one.")),
+    term(tr_const!("Interruption point"), tr_const!("off-page connector; signal arrow"), tr_const!("The end of a wire that goes on at another interruption point of the same name, on the same page or another one.")),
     term(tr_const!("Jumper"), tr_const!("link bar; shorting link; cross-connector"), tr_const!("A connection between neighbouring terminals of a strip, plugged, screwed or wired.")),
     term(tr_const!("Macro"), tr_const!("typical circuit; circuit template; drawing block"), tr_const!("A part of a page, a page or a panel layout kept for reuse and inserted as often as it is needed.")),
     term(tr_const!("Main function"), tr_const!("master symbol; parent symbol; primary element"), tr_const!("The symbol that stands for the whole device, such as the coil of a contactor. The parts of the device are kept there.")),
