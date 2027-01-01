@@ -444,6 +444,7 @@ Cores and cross-section	Жилы и сечение
 Cores used	Занято жил
 Cores × cross-section	Жилы × сечение
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Угол на странице {} не соответствует своим проводам: нужен один провод в каждом из его двух направлений и никакой точки подключения там
+Corner radius (mm)	Радиус угла (мм)
 Corridor	Коридор
 Counter contact NC	Контакт счётчика, размыкающий
 Counter contact NC, cam operated	Контакт счётчика, размыкающий, с кулачковым приводом
@@ -458,6 +459,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульный лист, содержание, листы схем с функциональным назначением и местом установки, список устройств, спецификация, схемы клемм и кабелей
 Create projects	Создание проектов
 Creation date	Дата создания
+Cross fitting	Крестовина
 Cross reference display	Отображение перекрёстных ссылок
 Cross-section of the motor circuit	Сечение цепи двигателя
 Cross-section {} carries {} A, less than the {} A of {}	Сечение {} выдерживает {} A, меньше, чем {} A у {}
@@ -485,6 +487,7 @@ Customer phone	Телефон заказчика
 Customs tariff number	Код ТН ВЭД
 Cut length (m)	Длина отрезка (м)
 Cut length (mm)	Длина отрезка (мм)
+Cutout legend	Экспликация вырезов
 Cylinder	Цилиндр
 Cylinder, double-acting	Цилиндр двустороннего действия
 Cylinder, single-acting	Цилиндр одностороннего действия
@@ -636,6 +639,7 @@ Edit project data	Редактирование данных проекта
 Edit the library	Редактирование библиотеки
 Efficiency	КПД
 Efficiency class	Класс энергоэффективности
+Elbow fitting	Угловой фитинг
 Electrical data	Электрические характеристики
 Electrical device	Электрическое устройство
 Electrical endurance (operating cycles)	Электрическая износостойкость (циклы коммутации)
@@ -724,7 +728,6 @@ Fan 3-phase	Вентилятор трёхфазный
 Fan 3-phase, 6 terminals	Вентилятор трёхфазный, 6 выводов
 Feeder 1	Фидер 1
 Feeder 2	Фидер 2
-Ferrule	Наконечник
 Ferrule from	Наконечник, начало
 Ferrule to	Наконечник, конец
 Ferrule {} mm² {}	Наконечник-гильза {} мм² {}
@@ -901,6 +904,7 @@ Heating (W)	Обогрев (W)
 Heating element	Нагревательный элемент
 Heating element three-phase	Нагревательный элемент трёхфазный
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
+Height (mm)	Высота (мм)
 Height of the room	Высота помещения
 Hertz	Герц
 Hexagon	Шестиугольник
@@ -1175,7 +1179,6 @@ Main contacts 3-pole NC	Главные контакты 3-полюсные, ра
 Main contacts 3-pole, automatic tripping	Главные контакты 3-полюсные, с автоматическим отключением
 Main contacts 4-pole	Главные контакты 4-полюсные
 Main distribution board	Главный распределительный щит
-Main function	Главная функция
 Main function with contact image	Главная функция с зеркалом контактов
 Main functions	Главные функции
 Main switch	Главный выключатель
@@ -1195,7 +1198,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	С
 Maker's enclosure models	Модели корпусов производителя
 Manage project access	Управление доступом к проектам
 Manifold	Распределительная плита
-Manual	Руководство
 Manual switch NC	Ручной выключатель, размыкающий контакт
 Manual switch NC, latching	Ручной выключатель, размыкающий контакт, с фиксацией
 Manual switch NO	Ручной выключатель, замыкающий контакт
@@ -2174,6 +2176,7 @@ Stop category	Категория останова
 Storage temperature range	Диапазон температуры хранения
 Storeroom	Кладовая
 Straight	Прямая
+Straight fitting	Прямой фитинг
 Straight through from {} to {}, across from {} to {} and from {} to {}	Прямо от {} к {}, поперёк от {} к {} и от {} к {}
 Strain relief	Разгрузка от натяжения
 Stretched	Растянуто
@@ -2252,6 +2255,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символы как отдельные линии и тексты вместо блоков с обозначениями устройств и точками подключения в виде атрибутов
 Symbols {} and {} have the same item number {}	Символы {} и {} имеют одинаковый номер элемента {}
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
+T fitting	Тройник
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
 Tabloid landscape	Tabloid альбомная
 Tachometer	Тахометр
@@ -2600,6 +2604,7 @@ Tubes	Трубки
 Tubing	Трубы
 Tubing / piping list	Список труб / трубок
 Tubing {}	Труба {}
+Turn (°)	Поворот (°)
 Turned once (quarter landing)	С одним поворотом (угловая площадка)
 Turned twice (two quarter landings)	С двумя поворотами (две угловые площадки)
 Twin ferrule	Двойной наконечник-гильза

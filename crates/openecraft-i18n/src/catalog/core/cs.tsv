@@ -446,6 +446,7 @@ Cores and cross-section	Žíly a průřez
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Roh na straně {} neodpovídá svým vodičům: potřebuje jeden vodič v každém ze svých dvou směrů a žádný připojovací bod v místě
+Corner radius (mm)	Poloměr rohu (mm)
 Corridor	Chodba
 Counter contact NC	Kontakt čítače, rozpínací
 Counter contact NC, cam operated	Kontakt čítače, rozpínací, ovládaný vačkou
@@ -460,6 +461,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Titulní list, obsah, stránky schématu s funkcí a umístěním, seznam přístrojů, kusovník, schémata svorek a kabelů
 Create projects	Vytvářet projekty
 Creation date	Datum vytvoření
+Cross fitting	Křížové šroubení
 Cross reference display	Zobrazení křížových odkazů
 Cross-section of the motor circuit	Průřez obvodu motoru
 Cross-section {} carries {} A, less than the {} A of {}	Průřez {} snese {} A, méně než {} A z {}
@@ -487,6 +489,7 @@ Customer phone	Telefon zákazníka
 Customs tariff number	Celní sazebníkové číslo
 Cut length (m)	Délka řezu (m)
 Cut length (mm)	Délka řezu (mm)
+Cutout legend	Legenda výřezů
 Cylinder	Válec
 Cylinder, double-acting	Válec, dvojčinný
 Cylinder, single-acting	Válec, jednočinný
@@ -638,6 +641,7 @@ Edit project data	Upravovat data projektu
 Edit the library	Upravovat knihovnu
 Efficiency	Účinnost
 Efficiency class	Třída účinnosti
+Elbow fitting	Úhlové šroubení
 Electrical data	Elektrické údaje
 Electrical device	Elektrický přístroj
 Electrical endurance (operating cycles)	Elektrická životnost (spínací cykly)
@@ -726,7 +730,6 @@ Fan 3-phase	Ventilátor 3fázový
 Fan 3-phase, 6 terminals	Ventilátor 3fázový, 6 svorek
 Feeder 1	Vývod 1
 Feeder 2	Vývod 2
-Ferrule	Dutinka
 Ferrule from	Dutinka od
 Ferrule to	Dutinka do
 Ferrule {} mm² {}	Dutinka {} mm² {}
@@ -903,6 +906,7 @@ Heating (W)	Topení (W)
 Heating element	Topné těleso
 Heating element three-phase	Topné těleso třífázové
 Heating, ventilation and air conditioning	Vytápění, větrání a klimatizace
+Height (mm)	Výška (mm)
 Height of the room	Výška místnosti
 Hertz	Hertz
 Hexagon	Šestiúhelník
@@ -1177,7 +1181,6 @@ Main contacts 3-pole NC	Hlavní kontakty 3pólové, rozpínací
 Main contacts 3-pole, automatic tripping	Hlavní kontakty 3pólové, samočinné vybavení
 Main contacts 4-pole	Hlavní kontakty 4pólové
 Main distribution board	Hlavní rozváděč
-Main function	Hlavní funkce
 Main function with contact image	Hlavní funkce se zrcadlem kontaktů
 Main functions	Hlavní funkce přístrojů
 Main switch	Hlavní vypínač
@@ -1197,7 +1200,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Ud
 Maker's enclosure models	Modely skříní výrobce
 Manage project access	Spravovat přístup k projektu
 Manifold	Rozvodový blok
-Manual	Příručka
 Manual switch NC	Ruční spínač, rozpínací
 Manual switch NC, latching	Ruční spínač, rozpínací, s aretací
 Manual switch NO	Ruční spínač, spínací
@@ -2176,6 +2178,7 @@ Stop category	Kategorie zastavení
 Storage temperature range	Rozsah skladovací teploty
 Storeroom	Sklad
 Straight	Přímé
+Straight fitting	Přímé šroubení
 Straight through from {} to {}, across from {} to {} and from {} to {}	Rovně z {} do {}, napříč z {} do {} a z {} do {}
 Strain relief	Odlehčení tahu
 Stretched	Roztaženo
@@ -2254,6 +2257,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboly jako jednotlivé čáry a texty místo bloků s označeními zařízení a připojovacími body jako atributy
 Symbols {} and {} have the same item number {}	Symboly {} a {} mají stejné číslo položky {}
 Syntax error in the formula at {}	Chyba syntaxe ve vzorci na místě {}
+T fitting	Šroubení T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
 Tabloid landscape	Tabloid na šířku
 Tachometer	Otáčkoměr
@@ -2602,6 +2606,7 @@ Tubes	Trubky
 Tubing	Trubky
 Tubing / piping list	Seznam trubek / potrubí
 Tubing {}	Trubka {}
+Turn (°)	Otočení (°)
 Turned once (quarter landing)	Jednou zalomené (čtvrtinová podesta)
 Turned twice (two quarter landings)	Dvakrát zalomené (dvě čtvrtinové podesty)
 Twin ferrule	Dvojitá dutinka

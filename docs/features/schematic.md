@@ -315,6 +315,9 @@ connection point. *From the arrow* takes the type away again. Command:
 Below the type the properties show what interruption points refer to and change it, for the
 whole project (command: `set_cross_references --interruptions`). The type decides the cross
 references only in a chain; with another choice the properties say so.
+*Star source* makes a name a star whatever the project sets: all other points of the name
+refer to the source and the source to them, so that one project can have stars beside its
+chains. Of several sources each refers to the points that are none. Command: `set_star_source`.
 With several points selected, the properties give all of them one name or each its own
 (Enter: the next one). Command: `rename_interruption_points`.
 

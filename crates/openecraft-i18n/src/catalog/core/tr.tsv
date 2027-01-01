@@ -446,6 +446,7 @@ Cores and cross-section	Damarlar ve kesit
 Cores used	Kullanılan damarlar
 Cores × cross-section	Damar × kesit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sayfa {} üzerindeki köşe tellerine uymuyor: iki yönünün her birinde bir tel gerekir ve orada bağlantı noktası olmamalı
+Corner radius (mm)	Köşe yarıçapı (mm)
 Corridor	Koridor
 Counter contact NC	Sayaç kontağı NK
 Counter contact NC, cam operated	Sayaç kontağı NK, kam tahrikli
@@ -460,6 +461,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kapak sayfası, içindekiler, fonksiyon ve konumlu şema sayfaları, cihaz listesi, malzeme listesi, klemens ve kablo şemaları
 Create projects	Proje oluştur
 Creation date	Oluşturma tarihi
+Cross fitting	Haç rakor
 Cross reference display	Çapraz referans gösterimi
 Cross-section of the motor circuit	Motor devresinin kesiti
 Cross-section {} carries {} A, less than the {} A of {}	{} kesiti {} A taşıyor, {} A gerektiren {} için yetersiz
@@ -487,6 +489,7 @@ Customer phone	Müşteri telefonu
 Customs tariff number	Gümrük tarife numarası
 Cut length (m)	Kesim uzunluğu (m)
 Cut length (mm)	Kesim uzunluğu (mm)
+Cutout legend	Kesim listesi
 Cylinder	Silindir
 Cylinder, double-acting	Silindir, çift etkili
 Cylinder, single-acting	Silindir, tek etkili
@@ -641,6 +644,7 @@ Edit project data	Proje verilerini düzenle
 Edit the library	Kitaplığı düzenle
 Efficiency	Verim
 Efficiency class	Verimlilik sınıfı
+Elbow fitting	Dirsek rakor
 Electrical data	Elektriksel veriler
 Electrical device	Elektrik cihazı
 Electrical endurance (operating cycles)	Elektriksel ömür (anahtarlama çevrimi)
@@ -729,7 +733,6 @@ Fan 3-phase	Fan 3 fazlı
 Fan 3-phase, 6 terminals	Fan 3 fazlı, 6 bağlantı ucu
 Feeder 1	Fider 1
 Feeder 2	Fider 2
-Ferrule	Kablo yüksüğü
 Ferrule from	Başlangıçta yüksük
 Ferrule to	Bitişte yüksük
 Ferrule {} mm² {}	Yüksük {} mm² {}
@@ -906,6 +909,7 @@ Heating (W)	Isıtma (W)
 Heating element	Isıtıcı eleman
 Heating element three-phase	Üç fazlı ısıtıcı eleman
 Heating, ventilation and air conditioning	Isıtma, havalandırma ve iklimlendirme
+Height (mm)	Yükseklik (mm)
 Height of the room	Odanın yüksekliği
 Hertz	Hertz
 Hexagon	Altıgen
@@ -1180,7 +1184,6 @@ Main contacts 3-pole NC	Ana kontaklar 3 kutuplu NK
 Main contacts 3-pole, automatic tripping	Ana kontaklar 3 kutuplu, otomatik açmalı
 Main contacts 4-pole	Ana kontaklar 4 kutuplu
 Main distribution board	Ana dağıtım panosu
-Main function	Ana fonksiyon
 Main function with contact image	Kontak görüntülü ana fonksiyon
 Main functions	Ana fonksiyonlar
 Main switch	Ana şalter
@@ -1200,7 +1203,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	{}
 Maker's enclosure models	Üreticinin pano modelleri
 Manage project access	Proje erişimini yönet
 Manifold	Manifold
-Manual	Kılavuz
 Manual switch NC	El şalteri NK
 Manual switch NC, latching	El şalteri NK, kalıcı
 Manual switch NO	El şalteri NA
@@ -2181,6 +2183,7 @@ Stop category	Durdurma kategorisi
 Storage temperature range	Depolama sıcaklığı aralığı
 Storeroom	Depo
 Straight	Düz
+Straight fitting	Düz rakor
 Straight through from {} to {}, across from {} to {} and from {} to {}	Düz {} ile {} arasında, enine {} ile {} ve {} ile {} arasında
 Strain relief	Çekme kuvveti giderici
 Stretched	Uzatılmış
@@ -2259,6 +2262,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Semboller, cihaz etiketleri ve bağlantı noktaları öznitelik olan bloklar yerine tek tek çizgiler ve metinler olarak
 Symbols {} and {} have the same item number {}	{} ve {} sembolleri aynı {} öğe numarasına sahip
 Syntax error in the formula at {}	Formülde {} konumunda sözdizimi hatası
+T fitting	T rakor
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sayfa {} üzerindeki T parçası tellerine uymuyor: yönünde bir tel, enine iki tel gerekir ve orada bağlantı noktası olmamalı
 Tabloid landscape	Tabloid yatay
 Tachometer	Takometre
@@ -2612,6 +2616,7 @@ Tubes	Tüpler
 Tubing	Tüpler
 Tubing / piping list	Tüp / boru listesi
 Tubing {}	Tüp {}
+Turn (°)	Dönüş (°)
 Turned once (quarter landing)	Bir kez dönen (köşe sahanlığı)
 Turned twice (two quarter landings)	İki kez dönen (iki köşe sahanlığı)
 Twin ferrule	İkiz yüksük

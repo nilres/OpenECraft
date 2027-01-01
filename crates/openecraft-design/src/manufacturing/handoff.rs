@@ -42,7 +42,7 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
         program_names::check(&m)?;
         let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
         let content = post::program(&plan, &m);
-        v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, content });
+        v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, content });
     }
     if has_bars(prj, enc) {
         let m = machines::get(prj, &mf.bar_machine)?;
@@ -53,7 +53,7 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
         let (name, renamed) = program_names::name(prj, enc, None, &m);
         let name = format!("{name}.{}", m.dialect.extension());
         problems.extend(renamed);
-        v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, content });
+        v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, other_size: Vec::new(), content });
     }
     Ok(v)
 }
@@ -87,7 +87,7 @@ pub fn package(prj: &Project, job: Option<&Job>, list: &[Program]) -> Value {
         "revision": prj.info.revision,
         "programs": list.iter().map(|p| {
             let r = reference(p);
-            json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "content": p.content })
+            json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "other_size": p.other_size, "content": p.content })
         }).collect::<Vec<_>>(),
     });
     // A package handed off as a job names it; the plain export has no job.

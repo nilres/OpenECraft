@@ -296,6 +296,8 @@ pub struct Program {
     /// Time factor of the machine in the estimate.
     pub factor: f32,
     pub problems: Vec<String>,
+    /// Holes made with a tool of another size.
+    pub other_size: Vec<String>,
     pub content: String,
 }
 
