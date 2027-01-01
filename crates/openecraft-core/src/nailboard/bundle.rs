@@ -347,4 +347,7 @@ pub(super) fn notes(bundle: &Bundle, branches: &[Branch], n: f32) -> Vec<String>
 }
 
 #[cfg(test)]
-pub(super) mod tests;
+pub(super) use tests::clear;
+
+#[cfg(test)]
+mod tests;

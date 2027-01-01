@@ -170,7 +170,7 @@ fn no_segments_cross_and_everything_is_on_the_sheet() {
     let nb = board(&prj);
     let b = nb.bundle.as_ref().unwrap();
     let ((w, h), n) = sheet(&nb);
-    bundle::tests::clear(b, &nb.branches, n);
+    bundle::clear(b, &nb.branches, n);
     let mut ends = Vec::new();
     draw(&mut Points(&mut ends), &nb);
     assert!(ends.iter().all(|q| q.x >= 0.0 && q.y >= 0.0 && q.x <= w && q.y <= h));

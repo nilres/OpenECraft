@@ -1,6 +1,7 @@
 use super::*;
+use crate::geom::dist_to_segment;
 
-/// No table lies on another or on a segment, and no two segments of the tree cross.
+/// No table lies on another or on a segment, and no two segments of the tree cross or touch but at a common node.
 pub(in crate::nailboard) fn clear(bundle: &Bundle, branches: &[Branch], n: f32) {
     let pl = place(bundle, branches, n);
     let boxes: Vec<(P, P)> = branches.iter().zip(&pl.tables).map(|(b, (t, _))| (*t, p(t.x + table_size(b).0, t.y + table_size(b).1))).collect();
@@ -13,7 +14,10 @@ pub(in crate::nailboard) fn clear(bundle: &Bundle, branches: &[Branch], n: f32) 
     for (i, s) in tree.iter().enumerate() {
         for o in tree[..i].iter().filter(|o| ![o.start, o.end].contains(&s.start) && ![o.start, o.end].contains(&s.end)) {
             let (a, b, c, d) = (pl.nodes[s.start], pl.nodes[s.end], pl.nodes[o.start], pl.nodes[o.end]);
-            assert!(side(a, b, c) * side(a, b, d) > 0.0 || side(c, d, a) * side(c, d, b) > 0.0, "{} and {}", s.name, o.name);
+            let crossing = side(a, b, c) * side(a, b, d) < 0.0 && side(c, d, a) * side(c, d, b) < 0.0;
+            // Two on one line, as those of a chain, are apart where no end of one is on the other.
+            let gap = [dist_to_segment(a, c, d), dist_to_segment(b, c, d), dist_to_segment(c, a, b), dist_to_segment(d, a, b)].into_iter().fold(f32::MAX, f32::min);
+            assert!(!crossing && gap > 0.1, "{} and {}", s.name, o.name);
         }
     }
 }
