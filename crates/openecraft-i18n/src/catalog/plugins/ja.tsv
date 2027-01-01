@@ -17,6 +17,7 @@ A pipe run keeps its corners: remove it and add it anew	配管ルートの角は
 A report definition named {} exists already	{} という名前のレポート定義は既に存在します
 A round cutout, a hexagon and an octagon have one size: give a diameter	円形の切り欠き、6角形、8角形の寸法は1つです: 直径を指定してください
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	配線ルールには、通過または回避する配線ダクト、配線経路または扉の渡り部が必要です
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	保持タブを残す各プログラムの 2 つ目のプログラム。部品を取り外した後、このタブだけを切り取ります
 A segment cannot be moved below itself	セグメントをそれ自身の下に移動することはできません
 A segment needs two different nodes	区間には異なる 2 つのノードが必要です
 A standard cannot hold {} yet: only {}	規格にはまだ {} を含められません: {} のみ
@@ -1574,6 +1575,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	電位は極を通過します（1 から 2、3 から 4、N から N'）：その後の電線は色と断面積を引き継ぎます。指定しない場合は機能テンプレートに従います
 The program as Structured Text	ストラクチャードテキストのプログラム
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	プログラム形式のテンプレート: 設定に続いて、波かっこ内のプレースホルダーを含む行のセクション ([header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch]、[footer] など)。空の場合は ISO 形式から始めます
+The program of this sheet leaves no holding tabs	この板のプログラムは保持タブを残しません
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	送信先のプロジェクトフォルダ (またはそのマニフェスト) またはライブラリフォルダ。既定: プロジェクトのマスターライブラリ (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	プロジェクトにチェックスキーム {} がなく、ファイルとしても読み取れません: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
@@ -1589,6 +1591,7 @@ The report {} has no column with device tags	レポート {} にはデバイス�
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The rung numbers start with the page name (page 20: 2001)	ラング番号はページ名で始まります (ページ 20: 2001)
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	代わりに 2 つ目のプログラム。最初のプログラムが残す保持タブだけを切り取ります
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窓のガラスに汚れが残す昼光の割合、0より大きく1まで(初期値 0.9)
 The share of the wire's length must be from 0 to 1	電線の長さの割合は 0 から 1 の範囲で指定してください
@@ -1748,6 +1751,7 @@ What it is made of: fabric or slats	素材: fabric または slats
 What it is: motor, valve, sensor, …	種類: モーター、バルブ、センサー、…
 What the circuit is to do, e.g. a motor starter with overload relay	回路の動作。例: 過負荷リレー付きモータースターター
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	時計の UTC との進み(時間)。省略時: 敷地の値、なければ経度から
+What the name of that second program ends with (default: _rework)	2 つ目のプログラムの名前の末尾 (既定: _rework)
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	その時計の UTC との進み(時間)、夏時間を含む(-12～14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	接点イメージの描画位置: symbol (シンボルの下、既定) または bottom (ページの下部)
 Where its middle goes in the floor plan of the room, mm along x (with z)	部屋の平面図でその中心を置く位置、x 方向の mm(z とともに)
@@ -1853,6 +1857,7 @@ valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、ser
 wired, problem or open	wired、problem、または open
 x of the foot of the rod in the floor plan of the building, mm	建物の平面図での突針の足元の x、mm
 z of the foot of the rod in the floor plan of the building, mm	建物の平面図での突針の足元の z、mm
+{} (holding tabs)	{} (保持タブ)
 {} and {} are both ends of one function: the wire would short-circuit it	{} と {} は同じ機能の両端です: この電線はそれを短絡させます
 {} and {} are needed together	{} と {} は同時に指定する必要があります
 {} cannot be bayed to itself	{} は自分自身に連結できません

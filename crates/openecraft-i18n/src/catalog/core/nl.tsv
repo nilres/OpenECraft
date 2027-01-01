@@ -2450,6 +2450,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The program name is longer than {} characters	De programmanaam is langer dan {} tekens
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	De programmanaam {} is geen nummer zoals die van het eerste programma: stel cijfers in als einde (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project cannot send its library items to its own folder	Het project kan zijn bibliotheekitems niet naar zijn eigen map verzenden
@@ -2538,6 +2539,7 @@ This computer keeps no record of its working copies	Deze computer houdt geen reg
 This format needs a page	Deze indeling heeft een pagina nodig
 This is no file of a CNC machine	Dit is geen bestand van een CNC-machine
 This is subproject {} of {}	Dit is deelproject {} van {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Dit programma snijdt de bevestigingsbruggen: een stuk dat nog in de plaat zit, komt los. Breek de stukken eerst uit of houd ze vast
 This project is not a subproject	Dit project is geen deelproject
 Thousand circular mils	Duizend circular mils
 Threads	Schroefdraden
@@ -2771,6 +2773,7 @@ Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar
 Zener diode	Zenerdiode
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" kan niet het einde van een programmanaam zijn: toegestaan zijn 1 tot {} letters van A tot Z, cijfers, - en _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" is geen uitzondering: een diameter en een gereedschap, bijv. 4.1 T4
 \"{}\" is no setting	\"{}\" is geen instelling
 \"{}\" is no value of {}	\"{}\" is geen waarde van {}
@@ -3154,6 +3157,8 @@ yellow	geel
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
 {}: no part assigned	{}: geen artikel toegewezen
+{}: no second program can cut the holding tabs, its program format names no path	{}: geen tweede programma kan de bevestigingsbruggen snijden, het programmaformaat noemt geen baan
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: geen tweede programma kan de bevestigingsbruggen snijden, het sjabloon heeft geen sectie [rework] met een regel die de machine stopt
 {}: no service space of {} mm in front of {} (the door is too close)	{}: geen serviceruimte van {} mm voor {} (de deur is te dichtbij)
 {}: none for this cross-section	{}: geen voor deze doorsnede
 {}: not in the single-line diagram	{}: niet in het eenlijnschema

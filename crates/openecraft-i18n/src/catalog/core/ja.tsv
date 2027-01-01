@@ -2346,6 +2346,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The program name is longer than {} characters	プログラム名が {} 文字を超えています
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	プログラム名 {} は最初のプログラムの名前のような番号ではありません。末尾に数字を設定してください (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
 The project cannot send its library items to its own folder	プロジェクトは自分のフォルダにライブラリ項目を送信できません
 The project does not open: {}	プロジェクトを開けません: {}
@@ -2426,6 +2427,7 @@ Thermometer / pyrometer	温度計 / 高温計
 This format needs a page	この形式にはページが必要です
 This is no file of a CNC machine	これは CNC 機械のファイルではありません
 This is subproject {} of {}	これは {1} のサブプロジェクト {0} です
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	このプログラムは保持タブを切り取ります。まだ板にある部品は外れます。先に部品を取り外すか固定してください
 This project is not a subproject	このプロジェクトはサブプロジェクトではありません
 Thousand circular mils	1000サーキュラーミル
 Threads	ねじ
@@ -2658,6 +2660,7 @@ Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年
 Zener diode	ツェナーダイオード
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" はプログラム名の末尾に使用できません。A から Z の文字、数字、-、_ を 1 から {} 文字使用できます
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	「{}」は例外ではありません。直径と工具を指定してください (例: 4.1 T4)
 \"{}\" is no setting	\"{}\" は設定ではありません
 \"{}\" is no value of {}	\"{}\" は {} の値ではありません
@@ -3025,6 +3028,8 @@ yellow	黄
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ジャンパー {} のジャンパー部品がありません (端子部品の技術データ Jumper)
 {}: no light	{}: 光なし
 {}: no part assigned	{}: 部品が割り当てられていません
+{}: no second program can cut the holding tabs, its program format names no path	{}: 2 つ目のプログラムで保持タブを切り取れません。プログラム形式に経路がありません
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: 2 つ目のプログラムで保持タブを切り取れません。テンプレートに機械を停止する行を含む [rework] セクションがありません
 {}: no service space of {} mm in front of {} (the door is too close)	{0}: {2} の前面に {1} mm のサービススペースがありません (扉が近すぎます)
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません

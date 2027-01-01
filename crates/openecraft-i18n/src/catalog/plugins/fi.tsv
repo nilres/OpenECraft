@@ -56,6 +56,7 @@ A script does not run the PLC {}: it is outside the simulation	Skripti ei suorit
 A script goes through at most {} elements of its lists	Skripti käy läpi enintään {} elementtiä luetteloistaan
 A script keeps at most {} MB of answers	Skripti säilyttää enintään {} MB vastauksia
 A script runs at most {} commands	Skripti suorittaa enintään {} komentoa
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Toinen ohjelma jokaiselle, joka jättää pitokannaksia: se leikkaa vain nämä kannakset, kun palat on irrotettu
 A segment cannot be moved below itself	Segmenttiä ei voi siirtää itsensä alle
 A segment needs two different nodes	Osuus tarvitsee kaksi eri solmua
 A shape draws dash-dot through its layer: put it on a layer with the line type dash-dot	Muoto piirretään pisteviivana tasonsa kautta: aseta se tasolle, jonka viivatyyppi on pisteviiva
@@ -2994,6 +2995,7 @@ The profiles as JSON text	Profiilit JSON-tekstinä
 The program as Structured Text	Ohjelma rakenteisena tekstinä
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Ohjelmamuodon malli: asetukset, sitten riviosiot kuten [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] ja [footer], joissa paikkamerkit ovat aaltosulkeissa; tyhjä: ISO-muoto aluksi
 The program of the PLC gateway is missing	PLC-yhdyskäytävän ohjelma puuttuu
+The program of this sheet leaves no holding tabs	Tämän levyn ohjelma ei jätä pitokannaksia
 The program the simulated PLC runs cannot be read, so its outputs stay off in the simulation. The message gives the line. Fix: correct the program at that line.	Simuloidun PLC:n suorittamaa ohjelmaa ei voi lukea, joten sen lähdöt pysyvät pois päältä simulaatiossa. Viesti ilmoittaa rivin. Korjaus: korjaa ohjelma kyseiseltä riviltä.
 The program {} is no file in the folder of the plugin ({})	Ohjelma {} ei ole tiedosto lisäosan kansiossa ({})
 The project check plays the simulation scenarios of the project, and a step did not find what it expects, such as a contactor that is off instead of on. Either the circuit has a mistake or the scenario is out of date. A project whose motor is switched by a contactor and that has no scenario gets a note. Fix: play the scenario in the simulation to see where the circuit differs, and correct the circuit or the step; add a scenario where none tests the motor.	Projektitarkistus suorittaa projektin simulaatioskenaariot, ja yksi vaihe ei löytänyt odottamaansa, esimerkiksi kontaktorin, joka on pois päältä päällä olemisen sijaan. Joko piirissä on virhe tai skenaario on vanhentunut. Projekti, jonka moottoria ohjaa kontaktori ja jolla ei ole skenaariota, saa huomautuksen. Korjaus: suorita skenaario simulaatiossa nähdäksesi, missä piiri poikkeaa, ja korjaa piiri tai vaihe; lisää skenaario, jos mikään ei testaa moottoria.
@@ -3041,6 +3043,7 @@ The script {} runs after an unknown kind of change or object: {}	Skripti {} suor
 The script {} runs after changes: its parameter {} needs a default	Skripti {} suoritetaan muutosten jälkeen: sen parametri {} tarvitsee oletusarvon
 The script {} was changed meanwhile: call it again	Skriptiä {} muutettiin sillä välin: kutsu sitä uudelleen
 The script: name (snake_case), help, params ([{\"name\", \"kind\": \"str\" | \"int\" | \"num\" | \"bool\" | \"ids\" | \"points\" | \"object\" | \"list\", \"required\", \"help\", \"default\"}]) on ({\"areas\", \"kinds\", \"objects\"}, only for a script that runs by itself after such changes, whose parameters created, changed, moved, deleted, objects, pages and enclosures get their ids) and steps ([{\"command\", \"args\", \"if\", \"for_each\", \"as\", \"result\"}]). An argument is a literal or an expression {\"=\": \"tag & \\\"-1\\\"\"} over the parameters and the results of earlier steps; for_each names a list, whose elements are called item or as the step says	Skripti: name (snake_case), help, params ([{\"name\", \"kind\": \"str\" | \"int\" | \"num\" | \"bool\" | \"ids\" | \"points\" | \"object\" | \"list\", \"required\", \"help\", \"default\"}]) on ({\"areas\", \"kinds\", \"objects\"}, vain skriptille, joka suoritetaan automaattisesti tällaisten muutosten jälkeen ja jonka parametrit created, changed, moved, deleted, objects, pages ja enclosures saavat niiden tunnisteet) ja steps ([{\"command\", \"args\", \"if\", \"for_each\", \"as\", \"result\"}]). Argumentti on vakioarvo tai lauseke {\"=\": \"tag & \\\"-1\\\"\"} parametreista ja aiempien vaiheiden tuloksista; for_each nimeää luettelon, jonka alkioiden nimi on item tai vaiheen määrittämä nimi
+The second program instead, which cuts only the holding tabs that the first one leaves	Sen sijaan toinen ohjelma, joka leikkaa vain ensimmäisen jättämät pitokannakset
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmentit järjestyksessä: oliot, joilla on avain key (segmenttiä points verrataan nimikkeen liitäntäpisteisiin), näytettävä nimi name (oletus: saman avaimen toimitetun segmentin nimi) ja uusien numeroiden askel step (oletus 1)
 The settings of the PLC (list_plc_backends), e.g. its AMS Net ID	PLC:n asetukset (list_plc_backends), esim. sen AMS Net ID
 The shape has no size	Muodolla ei ole kokoa
@@ -3318,6 +3321,7 @@ What the clocks are ahead of UTC in hours; without: that of the plot, else that 
 What the end of the bar is joined to: a device tag or another copper bar's name	Mihin kiskon pää on liitetty: laitetunnus tai toisen kuparikiskon nimi
 What the line bundles: cable, conduit, pipe, hose or busbar; the cores of a pipe or hose line carry hoses	Mitä linja niputtaa: cable, conduit, pipe, hose tai busbar; putki- tai letkulinjan johtimet kuljettavat letkuja
 What the message says as shown by check (content): with reopen_changed_messages the message comes back when it says something else	Ilmoituksen teksti komennon check mukaisesti (content): asetuksella reopen_changed_messages ilmoitus palaa, kun sen teksti muuttuu
+What the name of that second program ends with (default: _rework)	Mihin tämän toisen ohjelman nimi päättyy (oletus: _rework)
 What the shield covers: all, group, external or none (no shield)	Mitä suoja kattaa: all, group, external tai none (ei suojaa)
 What the start of the bar is joined to: a device tag or another copper bar's name; its joint is not checked against it (default: the device of to)	Mihin kiskon alku on liitetty: laitetunnus tai toisen kuparikiskon nimi; sen liitosta ei tarkisteta sitä vasten (oletus: parametrin to laite)
 What the working section selects: page (default for a new one), device or cable	Mitä työosio valitsee: page (oletus uudelle), device tai cable
@@ -3536,6 +3540,7 @@ z in the floor plan (towards the front) in mm	z pohjapiirroksessa (eteenpäin) m
 z in the floor plan of the building (towards the front) in mm	z rakennuksen pohjapiirroksessa (eteenpäin) millimetreinä
 z in the plant (towards the front) in mm	z laitoksessa (eteenpäin) millimetreinä
 z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z rakennuksen pohjapiirroksessa, mm
+{} (holding tabs)	{} (pitokannakset)
 {} and {} are both ends of one function: the wire would short-circuit it	{} ja {} ovat saman toiminnon molemmat päät: johdin oikosulkisi sen
 {} and {} are needed together	{} ja {} tarvitaan yhdessä
 {} cannot be bayed to itself	Kohdetta {} ei voi rivittää itseensä

@@ -17,6 +17,7 @@ A pipe run keeps its corners: remove it and add it anew	Um percurso de tubulaç�
 A report definition named {} exists already	Já existe uma definição de relatório chamada {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Um recorte redondo, um hexágono e um octógono têm uma só medida: informe um diâmetro
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Uma regra de roteamento precisa de uma canaleta, um caminho de roteamento ou uma passagem de porta a percorrer ou a evitar
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Um segundo programa para cada um que deixa pontes de fixação: corta apenas essas pontes, depois de retiradas as peças
 A segment cannot be moved below itself	Um segmento não pode ser movido para baixo de si mesmo
 A segment needs two different nodes	Um trecho precisa de dois nós diferentes
 A standard cannot hold {} yet: only {}	Uma norma ainda não pode conter {}: apenas {}
@@ -1598,6 +1599,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	O potencial continua através dos polos (1 a 2, 3 a 4, N a N'): os fios seguintes recebem a sua cor e seção transversal; sem indicação, conforme o modelo de função
 The program as Structured Text	O programa como texto estruturado
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	O modelo do formato do programa: configurações, depois seções de linhas como [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] e [footer] com marcadores entre chaves; vazio: o formato ISO para começar
+The program of this sheet leaves no holding tabs	O programa desta chapa não deixa pontes de fixação
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	A pasta de projeto (ou seu manifesto) ou de biblioteca para a qual enviar; padrão: a biblioteca mestre do projeto (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	O projeto não tem o esquema de verificação {}, e ele não pode ser lido como arquivo: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	O projeto não tem códigos de letras: escolha um esquema ou defina os códigos das classes
@@ -1615,6 +1617,7 @@ The report {} has no column with device tags	O relatório {} não tem coluna com
 The rotation must be 0, 90, 180 or 270	A rotação deve ser 0, 90, 180 ou 270
 The rung numbers start with the page name (page 20: 2001)	Os números dos degraus começam pelo nome da página (página 20: 2001)
 The scheme names columns the report does not have: {}	O esquema cita colunas que o relatório não tem: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	Em vez disso, o segundo programa, que corta apenas as pontes de fixação deixadas pelo primeiro
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Os segmentos na sua ordem: objetos com uma chave key (um segmento points é comparado com os pontos de conexão do item), um nome exibido name (padrão: o do segmento fornecido com essa chave) e o passo step dos novos números (padrão 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	A parcela da luz do dia que a sujeira deixa passar no vidro das janelas, acima de 0 até 1 (padrão 0,9)
 The share of the wire's length must be from 0 to 1	A fração do comprimento do fio deve estar entre 0 e 1
@@ -1774,6 +1777,7 @@ What it is made of: fabric or slats	Do que é feita: fabric ou slats
 What it is: motor, valve, sensor, …	O que é: motor, válvula, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	O que o circuito deve fazer, p. ex. uma partida de motor com relé de sobrecarga
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Quanto os relógios estão adiantados em relação ao UTC em horas; sem: o do terreno, senão o da longitude
+What the name of that second program ends with (default: _rework)	Como termina o nome desse segundo programa (padrão: _rework)
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Quanto esses relógios estão adiantados em relação ao UTC em horas, com horário de verão incluído (-12 a 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Onde os espelhos de contatos são desenhados: symbol (abaixo do símbolo, padrão) ou bottom (na parte inferior da página)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Para onde vai seu centro na planta baixa da sala, mm ao longo de x (com z)
@@ -1879,6 +1883,7 @@ valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, serv
 wired, problem or open	wired, problem ou open
 x of the foot of the rod in the floor plan of the building, mm	x do pé da haste na planta do edifício, mm
 z of the foot of the rod in the floor plan of the building, mm	z do pé da haste na planta do edifício, mm
+{} (holding tabs)	{} (pontes de fixação)
 {} and {} are both ends of one function: the wire would short-circuit it	{} e {} são as duas extremidades de uma função: o fio a colocaria em curto-circuito
 {} and {} are needed together	{} e {} são necessários juntos
 {} cannot be bayed to itself	{} não pode ser acoplado a si mesmo

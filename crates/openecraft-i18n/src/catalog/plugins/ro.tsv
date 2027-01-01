@@ -17,6 +17,7 @@ A pipe run keeps its corners: remove it and add it anew	Un traseu de conducte î
 A report definition named {} exists already	Există deja o definiție de raport numită {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Un decupaj rotund, un hexagon și un octogon au o singură dimensiune: indicați un diametru
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	O regulă de pozare are nevoie de un canal de cablu, o cale de pozare sau o trecere a ușii de parcurs sau de evitat
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Un al doilea program pentru fiecare care lasă punți de fixare: taie doar aceste punți, după ce piesele au fost scoase
 A segment cannot be moved below itself	Un segment nu poate fi mutat sub el însuși
 A segment needs two different nodes	Un segment necesită două noduri diferite
 A standard cannot hold {} yet: only {}	Un standard nu poate conține încă {}: doar {}
@@ -1597,6 +1598,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potențialul trece prin poli (1 la 2, 3 la 4, N la N'): conductoarele de după ei preiau culoarea și secțiunea lui; fără indicație, ca în șablonul de funcție
 The program as Structured Text	Programul ca Text structurat
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Șablonul formatului de program: setări, apoi secțiuni de linii precum [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] și [footer] cu substituenți între acolade; gol: formatul ISO pentru început
+The program of this sheet leaves no holding tabs	Programul acestei table nu lasă punți de fixare
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Folderul de proiect (sau manifestul său) sau de bibliotecă în care se trimite; implicit: biblioteca principală a proiectului (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Proiectul nu are schema de verificare {}, și nu poate fi citită ca fișier: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
@@ -1614,6 +1616,7 @@ The report {} has no column with device tags	Raportul {} nu are nicio coloană c
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The rung numbers start with the page name (page 20: 2001)	Numerele treptelor încep cu numele paginii (pagina 20: 2001)
 The scheme names columns the report does not have: {}	Schema numește coloane pe care raportul nu le are: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	În schimb, al doilea program, care taie doar punțile de fixare lăsate de primul
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmentele în ordinea lor: obiecte cu o cheie key (un segment points este comparat cu punctele de conexiune ale elementului), un nume afișat name (implicit: cel al segmentului livrat cu această cheie) și pasul step al numerelor noi (implicit 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Ponderea luminii naturale pe care o lasă murdăria de pe sticla ferestrelor, peste 0 până la 1 (implicit 0,9)
 The share of the wire's length must be from 0 to 1	Fracțiunea din lungimea conductorului trebuie să fie între 0 și 1
@@ -1773,6 +1776,7 @@ What it is made of: fabric or slats	Din ce este făcută: fabric sau slats
 What it is: motor, valve, sensor, …	Ce este: motor, supapă, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Ce trebuie să facă circuitul, de ex. un demaror de motor cu releu de suprasarcină
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Cu cât merg ceasurile înaintea UTC, în ore; fără: cel al terenului, altfel cel al longitudinii
+What the name of that second program ends with (default: _rework)	Cu ce se termină numele acelui al doilea program (implicit: _rework)
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Cu cât merg acele ceasuri înaintea UTC, în ore, cu ora de vară inclusă (-12 până la 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Unde se desenează imaginile contactelor: symbol (sub simbol, implicit) sau bottom (în partea de jos a paginii)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Unde ajunge mijlocul său în planul încăperii, mm de-a lungul lui x (cu z)
@@ -1878,6 +1882,7 @@ valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, serv
 wired, problem or open	wired, problem sau open
 x of the foot of the rod in the floor plan of the building, mm	x al bazei tijei în planul clădirii, mm
 z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei în planul clădirii, mm
+{} (holding tabs)	{} (punți de fixare)
 {} and {} are both ends of one function: the wire would short-circuit it	{} și {} sunt ambele capete ale unei funcții: conductorul ar scurtcircuita-o
 {} and {} are needed together	{} și {} sunt necesare împreună
 {} cannot be bayed to itself	{} nu poate fi alăturat lui însuși

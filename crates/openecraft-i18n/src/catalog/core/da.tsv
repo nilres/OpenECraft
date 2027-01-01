@@ -2445,6 +2445,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The program name is longer than {} characters	Programnavnet er længere end {} tegn
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnavnet {} er ikke et nummer som det første programs: angiv cifre som slutning (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project cannot send its library items to its own folder	Projektet kan ikke sende sine bibliotekselementer til sin egen mappe
@@ -2533,6 +2534,7 @@ This computer keeps no record of its working copies	Denne computer fører intet 
 This format needs a page	Dette format kræver en side
 This is no file of a CNC machine	Dette er ikke en fil for en CNC-maskine
 This is subproject {} of {}	Dette er delprojekt {} af {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Dette program skærer holdetapperne: et stykke, der stadig sidder i pladen, løsner sig. Bryd stykkerne ud, eller hold dem fast først
 This project is not a subproject	Dette projekt er ikke et delprojekt
 Thousand circular mils	Tusind circular mils
 Threads	Gevind
@@ -2765,6 +2767,7 @@ Wrong number of values for {}	Forkert antal værdier for {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår
 Zener diode	Zenerdiode
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" kan ikke være slutningen på et programnavn: det tager 1 til {} bogstaver fra A til Z, cifre, - og _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" er ikke en undtagelse: en diameter og et værktøj, f.eks. 4.1 T4
 \"{}\" is no setting	\"{}\" er ikke en indstilling
 \"{}\" is no value of {}	\"{}\" er ikke en værdi for {}
@@ -3148,6 +3151,8 @@ yellow	gul
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt
+{}: no second program can cut the holding tabs, its program format names no path	{}: intet andet program kan skære holdetapperne, programformatet angiver ingen bane
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: intet andet program kan skære holdetapperne, skabelonen har intet afsnit [rework] med en linje, der stopper maskinen
 {}: no service space of {} mm in front of {} (the door is too close)	{}: intet serviceområde på {} mm foran {} (døren er for tæt på)
 {}: none for this cross-section	{}: ingen til dette tværsnit
 {}: not in the single-line diagram	{}: ikke i enstregsdiagrammet

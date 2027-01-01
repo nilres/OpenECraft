@@ -17,6 +17,7 @@ A pipe run keeps its corners: remove it and add it anew	Potrubní trasa si ponec
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Kruhový výřez, šestiúhelník a osmiúhelník mají jeden rozměr: zadejte průměr
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Pravidlo vedení potřebuje kabelový kanál, trasu vedení nebo přechod dveří, kterým má vést nebo kterému se má vyhnout
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Druhý program ke každému, který nechává přídržné můstky: řeže jen tyto můstky, když jsou kusy vylomené
 A segment cannot be moved below itself	Segment nelze přesunout pod sebe sama
 A segment needs two different nodes	Úsek potřebuje dva různé uzly
 A standard cannot hold {} yet: only {}	Norma zatím nemůže obsahovat {}: pouze {}
@@ -1598,6 +1599,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Šablona formátu programu: nastavení, potom sekce řádků jako [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] a [footer] se zástupnými symboly ve složených závorkách; prázdné: formát ISO pro začátek
+The program of this sheet leaves no holding tabs	Program tohoto plechu nenechává žádné přídržné můstky
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Složka projektu (nebo její manifest) nebo složka knihovny, do které se odesílá; výchozí: hlavní knihovna projektu (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nemá schéma kontroly {} a nelze ho přečíst jako soubor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
@@ -1615,6 +1617,7 @@ The report {} has no column with device tags	Sestava {} nemá žádný sloupec s
 The rotation must be 0, 90, 180 or 270	Otočení musí být 0, 90, 180 nebo 270
 The rung numbers start with the page name (page 20: 2001)	Čísla příček začínají názvem stránky (stránka 20: 2001)
 The scheme names columns the report does not have: {}	Schéma uvádí sloupce, které výkaz nemá: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	Místo toho druhý program, který řeže jen přídržné můstky, které nechal první
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenty v pořadí: objekty s klíčem key (segment points se porovnává s přípojnými body položky), zobrazovaným názvem name (výchozí: název dodaného segmentu s tímto klíčem) a krokem step nových čísel (výchozí 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Podíl denního světla, který znečištění ponechá na skle oken, nad 0 až po 1 (výchozí 0,9)
 The share of the wire's length must be from 0 to 1	Podíl délky vodiče musí být od 0 do 1
@@ -1774,6 +1777,7 @@ What it is made of: fabric or slats	Z čeho je: fabric nebo slats
 What it is: motor, valve, sensor, …	Co to je: motor, ventil, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co má obvod dělat, např. spouštěč motoru s nadproudovým relé
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	O kolik hodin hodiny předcházejí UTC; bez zadání: hodnota pozemku, jinak hodnota podle zeměpisné délky
+What the name of that second program ends with (default: _rework)	Čím končí název tohoto druhého programu (výchozí: _rework)
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	O kolik hodin tyto hodiny předcházejí UTC, včetně letního času (-12 až 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Kde se kreslí zrcadla kontaktů: symbol (pod symbolem, výchozí) nebo bottom (dole na stránce)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Kam se přesune její střed v půdorysu místnosti, mm podél x (se z)
@@ -1879,6 +1883,7 @@ valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, serv
 wired, problem or open	wired, problem nebo open
 x of the foot of the rod in the floor plan of the building, mm	x paty tyče v půdorysu budovy, mm
 z of the foot of the rod in the floor plan of the building, mm	z paty tyče v půdorysu budovy, mm
+{} (holding tabs)	{} (přídržné můstky)
 {} and {} are both ends of one function: the wire would short-circuit it	{} a {} jsou oba konce jedné funkce: vodič by ji zkratoval
 {} and {} are needed together	{} a {} jsou potřeba společně
 {} cannot be bayed to itself	{} nelze připojit do řady samo k sobě

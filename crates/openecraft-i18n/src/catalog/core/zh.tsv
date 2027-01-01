@@ -2320,6 +2320,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The program name is longer than {} characters	程序名称超过 {} 个字符
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	程序名称 {} 不像第一个程序的名称那样是数字：请将其结尾设置为数字 (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
 The project cannot send its library items to its own folder	项目不能将其库条目发送到自己的文件夹
 The project does not open: {}	项目无法打开：{}
@@ -2400,6 +2401,7 @@ Thermometer / pyrometer	温度计 / 高温计
 This format needs a page	此格式需要一个页
 This is no file of a CNC machine	这不是 CNC 机器的文件
 This is subproject {} of {}	这是 {1} 的子项目 {0}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	此程序切除连接点：仍在板材中的工件会脱落。请先取出或固定工件
 This project is not a subproject	此项目不是子项目
 Threads	螺纹
 Through hole	通孔
@@ -2628,6 +2630,7 @@ Wrong number of values for {}	{} 的值数量错误
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份
 Zener diode	齐纳二极管
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" 不能作为程序名称的结尾：只能使用 1 到 {} 个 A 到 Z 的字母、数字、- 和 _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	“{}”不是例外：需要直径和刀具，例如 4.1 T4
 \"{}\" is no setting	\"{}\" 不是设置
 \"{}\" is no value of {}	\"{}\" 不是 {} 的值
@@ -2995,6 +2998,8 @@ yellow	黄色
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件
+{}: no second program can cut the holding tabs, its program format names no path	{}：第二个程序无法切除连接点，其程序格式不包含路径
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}：第二个程序无法切除连接点，模板没有包含停机行的 [rework] 段
 {}: no service space of {} mm in front of {} (the door is too close)	{0}：{2} 前方没有 {1} mm 的维护空间（柜门太近）
 {}: none for this cross-section	{}：无此截面规格
 {}: not in the single-line diagram	{}：不在单线图中

@@ -2441,6 +2441,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The program name is longer than {} characters	Назва програми довша за {} символів
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Назва програми {} не є номером, як назва першої програми: задайте цифри як її кінець (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project cannot send its library items to its own folder	Проєкт не може надіслати свої елементи бібліотеки до власної папки
@@ -2529,6 +2530,7 @@ This computer keeps no record of its working copies	Цей комп'ютер н�
 This format needs a page	Цей формат потребує сторінки
 This is no file of a CNC machine	Це не файл верстата з ЧПК
 This is subproject {} of {}	Це підпроєкт {} проєкту {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Ця програма зрізає утримувальні перемички: деталь, яка ще є в листі, відокремиться. Спочатку виламайте або закріпіть деталі
 This project is not a subproject	Цей проєкт не є підпроєктом
 Thousand circular mils	Тисяча кругових мілів
 Threads	Різьби
@@ -2762,6 +2764,7 @@ Wrong number of values for {}	Неправильна кількість знач
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
 Zener diode	Стабілітрон
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" не може бути кінцем назви програми: дозволено від 1 до {} літер від A до Z, цифр, - і _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	«{}» не є винятком: потрібні діаметр та інструмент, напр. 4.1 T4
 \"{}\" is no setting	\"{}\" не є налаштуванням
 \"{}\" is no value of {}	\"{}\" не є значенням {}
@@ -3142,6 +3145,8 @@ yellow	жовтий
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)
 {}: no light	{}: немає світла
 {}: no part assigned	{}: виріб не призначено
+{}: no second program can cut the holding tabs, its program format names no path	{}: жодна друга програма не може зрізати утримувальні перемички, формат програми не задає шляху
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: жодна друга програма не може зрізати утримувальні перемички, у шаблоні немає розділу [rework] з рядком, який зупиняє верстат
 {}: no service space of {} mm in front of {} (the door is too close)	{}: немає простору для обслуговування {} мм перед {} (дверцята надто близько)
 {}: none for this cross-section	{}: немає для цього перерізу
 {}: not in the single-line diagram	{}: немає в однолінійній схемі

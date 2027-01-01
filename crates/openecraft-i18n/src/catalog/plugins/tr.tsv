@@ -19,6 +19,7 @@ A pipe run keeps its corners: remove it and add it anew	Bir boru güzergâhı k�
 A report definition named {} exists already	{} adlı bir rapor tanımı zaten var
 A round cutout, a hexagon and an octagon have one size: give a diameter	Yuvarlak kesimin, altıgenin ve sekizgenin tek ölçüsü vardır: bir çap verin
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Bir yönlendirme kuralı, içinden geçilecek veya kaçınılacak bir kablo kanalı, yönlendirme yolu veya kapı geçişi gerektirir
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Tutma köprüsü bırakan her program için ikinci bir program: parçalar kırılıp çıkarıldıktan sonra yalnızca bu köprüleri keser
 A segment cannot be moved below itself	Bir segment kendi altına taşınamaz
 A segment needs two different nodes	Bir segment için iki farklı düğüm gerekli
 A standard cannot hold {} yet: only {}	Bir standart henüz {} içeremez: yalnızca {}
@@ -1676,6 +1677,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The program as Structured Text	Yapılandırılmış Metin olarak program
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Program formatının şablonu: ayarlar, ardından [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] ve [footer] gibi satır bölümleri, süslü parantez içinde yer tutucularla; boş: başlangıç için ISO formatı
+The program of this sheet leaves no holding tabs	Bu sacın programı tutma köprüsü bırakmıyor
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Gönderilecek proje klasörü (veya bildirimi) ya da kütüphane klasörü; varsayılan: projenin ana kütüphanesi (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projede {} kontrol şeması yok ve dosya olarak okunamıyor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
@@ -1693,6 +1695,7 @@ The report {} has no column with device tags	{} raporunda cihaz etiketleri içer
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
 The rung numbers start with the page name (page 20: 2001)	Basamak numaraları sayfa adıyla başlar (sayfa 20: 2001)
 The scheme names columns the report does not have: {}	Düzen, raporda olmayan sütunları adlandırıyor: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	Bunun yerine, yalnızca ilk programın bıraktığı tutma köprülerini kesen ikinci program
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Sırasıyla segmentler: bir key anahtarı (points segmenti öğenin bağlantı noktalarıyla karşılaştırılır), gösterilen name adı (varsayılan: bu anahtarlı birlikte gelen segmentinki) ve yeni numaraların step adımı (varsayılan 1) olan nesneler
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Pencerelerin camındaki kirin bıraktığı gün ışığı payı, 0'ın üzerinde 1'e kadar (varsayılan 0,9)
 The share of the wire's length must be from 0 to 1	Tel uzunluğunun payı 0 ile 1 arasında olmalıdır
@@ -1857,6 +1860,7 @@ What it is: motor, valve, sensor, …	Ne olduğu: motor, valf, sensör, …
 What the circuit is to do, e.g. a motor starter with overload relay	Devrenin ne yapacağı, örn. aşırı yük röleli bir motor yol vericisi
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Saatlerin UTC'den saat cinsinden ileride olduğu miktar; verilmezse: arsanınki, yoksa boylamınki
 What the dimension line ends with: filled, closed or open (arrows), oblique (a stroke), dot, none; default: as the level above has it	Ölçü çizgisinin ucu: filled, closed veya open (oklar), oblique (çizgi), dot, none; default: bir üst düzeydeki gibi
+What the name of that second program ends with (default: _rework)	Bu ikinci programın adının sonu (varsayılan: _rework)
 What the view leaves out, separated by commas: devices, rails (with ducts and busbars), tags, plates (the legend plates a region shows); none: shows all	Görünümün dışarıda bıraktıkları, virgülle ayrılmış: devices, rails (kanallar ve baralarla), tags, plates (bir bölgenin etiket plakaları); none: hepsini gösterir
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Bu saatlerin UTC'den saat cinsinden ileride olduğu miktar, yaz saati dahil (-12 ila 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Kontak görüntülerinin çizildiği yer: symbol (sembolün altında, varsayılan) veya bottom (sayfanın altında)
@@ -1968,6 +1972,7 @@ valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, serv
 wired, problem or open	wired, problem veya open
 x of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağının binanın planındaki x'i, mm
 z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağının binanın planındaki z'si, mm
+{} (holding tabs)	{} (tutma köprüleri)
 {} and {} are both ends of one function: the wire would short-circuit it	{} ve {} aynı işlevin iki ucu: tel onu kısa devre yapar
 {} and {} are needed together	{} ve {} birlikte gerekli
 {} cannot be bayed to itself	{} kendisine yan yana bağlanamaz

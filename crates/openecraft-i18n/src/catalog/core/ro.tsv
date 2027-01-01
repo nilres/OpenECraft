@@ -2443,6 +2443,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Chenarul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabelul stilurilor de plotare provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The program name is longer than {} characters	Numele programului are peste {} caractere
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Numele de program {} nu este un număr ca al primului program: setați cifre ca sfârșit (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Numele de program {} este ocupat, rezervat sau prea lung: programul se numește {}
 The project cannot be written as files: {}	Proiectul nu poate fi scris ca fișiere: {}
 The project cannot send its library items to its own folder	Proiectul nu își poate trimite elementele de bibliotecă în propriul folder
@@ -2531,6 +2532,7 @@ This computer keeps no record of its working copies	Acest calculator nu ține ev
 This format needs a page	Acest format necesită o pagină
 This is no file of a CNC machine	Acesta nu este fișierul unei mașini CNC
 This is subproject {} of {}	Acesta este subproiectul {} al {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Acest program taie punțile de fixare: o piesă care este încă în tablă se desprinde. Scoateți sau fixați mai întâi piesele
 This project is not a subproject	Acest proiect nu este un subproiect
 Thousand circular mils	O mie de circular mil
 Threads	Filete
@@ -2764,6 +2766,7 @@ Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație
 Zener diode	Diodă Zener
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" nu poate fi sfârșitul unui nume de program: acceptă de la 1 la {} litere de la A la Z, cifre, - și _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nu este o excepție: un diametru și o sculă, de ex. 4.1 T4
 \"{}\" is no setting	\"{}\" nu este o setare
 \"{}\" is no value of {}	\"{}\" nu este o valoare pentru {}
@@ -3144,6 +3147,8 @@ yellow	galben
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
 {}: no light	{}: fără lumină
 {}: no part assigned	{}: niciun articol atribuit
+{}: no second program can cut the holding tabs, its program format names no path	{}: niciun al doilea program nu poate tăia punțile de fixare, formatul programului nu indică niciun traseu
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: niciun al doilea program nu poate tăia punțile de fixare, șablonul nu are o secțiune [rework] cu o linie care oprește mașina
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nu există spațiu de service de {} mm în fața {} (ușa este prea aproape)
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară

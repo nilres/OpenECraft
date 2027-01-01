@@ -2449,6 +2449,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La cornice di stampa {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La tabella degli stili di stampa viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The program name is longer than {} characters	Il nome del programma supera i {} caratteri
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Il nome di programma {} non è un numero come quello del primo programma: impostare delle cifre come fine (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Il nome del programma {} è occupato, riservato o troppo lungo: il programma si chiama {}
 The project cannot be written as files: {}	Il progetto non può essere scritto come file: {}
 The project cannot send its library items to its own folder	Il progetto non può inviare i suoi elementi di libreria alla propria cartella
@@ -2537,6 +2538,7 @@ This computer keeps no record of its working copies	Questo computer non tiene un
 This format needs a page	Questo formato richiede una pagina
 This is no file of a CNC machine	Questo non è il file di una macchina CNC
 This is subproject {} of {}	Questo è il sottoprogetto {} di {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Questo programma taglia i ponticelli di tenuta: un pezzo ancora nella lamiera si stacca. Prima rimuovere o bloccare i pezzi
 This project is not a subproject	Questo progetto non è un sottoprogetto
 Thousand circular mils	Mille circular mil
 Threads	Filettature
@@ -2770,6 +2772,7 @@ Wrong number of values for {}	Numero di valori errato per {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Anno di costruzione
 Zener diode	Diodo Zener
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" non può essere la fine di un nome di programma: accetta da 1 a {} lettere dalla A alla Z, cifre, - e _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" non è un'eccezione: un diametro e un utensile, ad es. 4.1 T4
 \"{}\" is no setting	\"{}\" non è un'impostazione
 \"{}\" is no value of {}	\"{}\" non è un valore di {}
@@ -3153,6 +3156,8 @@ yellow	giallo
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce
 {}: no part assigned	{}: nessun articolo assegnato
+{}: no second program can cut the holding tabs, its program format names no path	{}: nessun secondo programma può tagliare i ponticelli di tenuta, il formato del programma non indica alcun percorso
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: nessun secondo programma può tagliare i ponticelli di tenuta, il modello non ha una sezione [rework] con una riga che arresta la macchina
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nessuno spazio di servizio di {} mm davanti a {} (la porta è troppo vicina)
 {}: none for this cross-section	{}: nessuno per questa sezione
 {}: not in the single-line diagram	{}: non nello schema unifilare

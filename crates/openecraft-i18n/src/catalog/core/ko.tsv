@@ -2327,6 +2327,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	프로그램 이름 {}은(는) 첫 번째 프로그램의 이름과 같은 번호가 아닙니다. 끝을 숫자로 설정하십시오(rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
 The project cannot send its library items to its own folder	프로젝트는 자신의 폴더로 라이브러리 항목을 보낼 수 없습니다
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
@@ -2407,6 +2408,7 @@ Thermometer / pyrometer	온도계 / 고온계
 This format needs a page	이 형식에는 페이지가 필요합니다
 This is no file of a CNC machine	CNC 기계의 파일이 아닙니다
 This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	이 프로그램은 고정 탭을 절단합니다. 아직 판에 있는 조각은 떨어집니다. 먼저 조각을 제거하거나 고정하십시오
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
 Thousand circular mils	1000 원형 밀
 Threads	나사산
@@ -2639,6 +2641,7 @@ Wrong number of values for {}	{}의 값 개수가 잘못되었습니다
 XLPE / EPR (90 °C)	XLPE / EPR(90 °C)
 Year of construction	제작 연도
 Zener diode	제너 다이오드
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\"은(는) 프로그램 이름의 끝으로 사용할 수 없습니다. A부터 Z까지의 문자, 숫자, -, _를 1~{}자 사용할 수 있습니다
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\"은(는) 예외가 아닙니다. 직경과 공구를 지정하세요(예: 4.1 T4)
 \"{}\" is no setting	\"{}\"은(는) 설정이 아닙니다
 \"{}\" is no value of {}	\"{}\"은(는) {}의 값이 아닙니다
@@ -3006,6 +3009,8 @@ yellow	노랑
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{0}: 점퍼 {1}에 대한 점퍼 부품 없음(단자 부품의 기술 데이터 Jumper)
 {}: no light	{}: 빛 없음
 {}: no part assigned	{}: 지정된 부품 없음
+{}: no second program can cut the holding tabs, its program format names no path	{}: 두 번째 프로그램으로 고정 탭을 절단할 수 없습니다. 프로그램 형식에 경로가 없습니다
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: 두 번째 프로그램으로 고정 탭을 절단할 수 없습니다. 템플릿에 기계를 정지하는 행이 있는 [rework] 구역이 없습니다
 {}: no service space of {} mm in front of {} (the door is too close)	{}: {} mm의 서비스 공간이 {} 앞에 없습니다(도어가 너무 가까움)
 {}: none for this cross-section	{}: 이 단면적용 없음
 {}: not in the single-line diagram	{}: 단선도에 없습니다

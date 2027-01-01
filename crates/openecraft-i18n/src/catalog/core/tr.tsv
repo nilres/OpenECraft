@@ -2452,6 +2452,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The program name is longer than {} characters	Program adı {} karakterden uzun
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	{} program adı, ilk programın adı gibi bir numara değil: sonuna rakam ayarlayın (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	{} program adı kullanılıyor, ayrılmış veya çok uzun: programın adı {}
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
 The project cannot send its library items to its own folder	Proje, kütüphane öğelerini kendi klasörüne gönderemez
@@ -2542,6 +2543,7 @@ This computer keeps no record of its working copies	Bu bilgisayar çalışma kop
 This format needs a page	Bu biçim bir sayfa gerektirir
 This is no file of a CNC machine	Bu bir CNC makinesi dosyası değil
 This is subproject {} of {}	Bu, {1} projesinin {0} alt projesidir
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Bu program tutma köprülerini keser: hâlâ sacda olan bir parça serbest kalır. Önce parçaları kırıp çıkarın veya sabitleyin
 This project is not a subproject	Bu proje bir alt proje değil
 Thousand circular mils	Bin dairesel mil
 Threads	Dişler
@@ -2776,6 +2778,7 @@ Wrong number of values for {}	{} için yanlış sayıda değer
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı
 Zener diode	Zener diyot
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" bir program adının sonu olamaz: 1 ile {} arasında A-Z harfi, rakam, - ve _ alır
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" bir istisna değil: bir çap ve bir takım, ör. 4.1 T4
 \"{}\" is no setting	\"{}\" bir ayar değil
 \"{}\" is no value of {}	\"{}\", {} için bir değer değil
@@ -3162,6 +3165,8 @@ yellow	sarı
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok
+{}: no second program can cut the holding tabs, its program format names no path	{}: hiçbir ikinci program tutma köprülerini kesemez, program biçimi yol belirtmiyor
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: hiçbir ikinci program tutma köprülerini kesemez, şablonda makineyi durduran bir satırı olan [rework] bölümü yok
 {}: no service space of {} mm in front of {} (the door is too close)	{0}: {2} önünde {1} mm servis alanı yok (kapı çok yakın)
 {}: no terminal uses part {}, it is missing from the bill of materials	{}: {} parçasını hiçbir klemens kullanmıyor, malzeme listesinde eksik
 {}: none for this cross-section	{}: bu kesit için yok

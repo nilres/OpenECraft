@@ -17,6 +17,7 @@ A pipe run keeps its corners: remove it and add it anew	Trasa rurociągu zachowu
 A report definition named {} exists already	Definicja raportu o nazwie {} już istnieje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Okrągłe wycięcie, sześciokąt i ośmiokąt mają jeden wymiar: podaj średnicę
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Reguła prowadzenia wymaga kanału kablowego, ścieżki prowadzenia lub przejścia drzwiowego, którym ma prowadzić lub które ma omijać
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Drugi program do każdego, który zostawia mostki podtrzymujące: przecina tylko te mostki, gdy elementy są wyłamane
 A segment cannot be moved below itself	Segmentu nie można przenieść pod niego samego
 A segment needs two different nodes	Odcinek wymaga dwóch różnych węzłów
 A standard cannot hold {} yet: only {}	Norma nie może jeszcze zawierać {}: tylko {}
@@ -1599,6 +1600,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potencjał przechodzi przez bieguny (1 do 2, 3 do 4, N do N'): przewody za nimi przejmują jego kolor i przekrój; bez podania tak, jak ma szablon funkcji
 The program as Structured Text	Program jako tekst strukturalny
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Szablon formatu programu: ustawienia, potem sekcje wierszy, takie jak [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] i [footer], z symbolami zastępczymi w nawiasach klamrowych; puste: format ISO na początek
+The program of this sheet leaves no holding tabs	Program tej blachy nie zostawia mostków podtrzymujących
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Folder projektu (lub jego manifest) lub folder biblioteki, do którego wysłać; domyślnie: biblioteka główna projektu (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nie ma schematu kontroli {}, a nie można go odczytać jako pliku: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas
@@ -1616,6 +1618,7 @@ The report {} has no column with device tags	Raport {} nie ma kolumny z oznaczen
 The rotation must be 0, 90, 180 or 270	Obrót musi wynosić 0, 90, 180 lub 270
 The rung numbers start with the page name (page 20: 2001)	Numery szczebli zaczynają się od nazwy strony (strona 20: 2001)
 The scheme names columns the report does not have: {}	Wzorzec wymienia kolumny, których raport nie ma: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	Zamiast tego drugi program, który przecina tylko mostki podtrzymujące pozostawione przez pierwszy
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenty w kolejności: obiekty z kluczem key (segment points jest porównywany z punktami przyłączeniowymi elementu), wyświetlaną nazwą name (domyślnie: dostarczonego segmentu o tym kluczu) i krokiem step nowych numerów (domyślnie 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Udział światła dziennego, który zabrudzenie pozostawia na szybie okien, powyżej 0 do 1 (domyślnie 0,9)
 The share of the wire's length must be from 0 to 1	Udział długości przewodu musi wynosić od 0 do 1
@@ -1777,6 +1780,7 @@ What it is made of: fabric or slats	Z czego jest wykonana: fabric lub slats
 What it is: motor, valve, sensor, …	Czym jest: silnik, zawór, czujnik, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co ma robić obwód, np. rozrusznik silnika z przekaźnikiem przeciążeniowym
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	O ile godzin zegary wyprzedzają UTC; bez podania: wartość działki, w przeciwnym razie wartość długości geograficznej
+What the name of that second program ends with (default: _rework)	Czym kończy się nazwa tego drugiego programu (domyślnie: _rework)
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	O ile godzin te zegary wyprzedzają UTC, wliczając czas letni (-12 do 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Gdzie rysowane są obrazy styków: symbol (pod symbolem, domyślnie) lub bottom (na dole strony)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Dokąd idzie jej środek na rzucie pomieszczenia, mm wzdłuż x (z z)
@@ -1882,6 +1886,7 @@ valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, serv
 wired, problem or open	wired, problem lub open
 x of the foot of the rod in the floor plan of the building, mm	x podstawy iglicy w rzucie budynku, mm
 z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy w rzucie budynku, mm
+{} (holding tabs)	{} (mostki podtrzymujące)
 {} and {} are both ends of one function: the wire would short-circuit it	{} i {} to oba końce jednej funkcji: przewód by ją zwarł
 {} and {} are needed together	{} i {} muszą być podane razem
 {} cannot be bayed to itself	{} nie może być szeregowana sama ze sobą

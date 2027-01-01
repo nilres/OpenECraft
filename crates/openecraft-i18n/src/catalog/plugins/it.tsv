@@ -17,6 +17,7 @@ A pipe run keeps its corners: remove it and add it anew	Un percorso tubazioni ma
 A report definition named {} exists already	Esiste già una definizione di report chiamata {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Un'apertura rotonda, un esagono e un ottagono hanno una sola misura: indicare un diametro
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Una regola di instradamento richiede una canalina, un percorso di instradamento o un passaggio porta da attraversare o da evitare
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Un secondo programma per ognuno che lascia ponticelli di tenuta: taglia solo questi ponticelli, una volta rimossi i pezzi
 A segment cannot be moved below itself	Un segmento non può essere spostato sotto se stesso
 A segment needs two different nodes	Un tratto richiede due nodi diversi
 A standard cannot hold {} yet: only {}	Una norma non può ancora contenere {}: solo {}
@@ -1598,6 +1599,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Il potenziale prosegue attraverso i poli (da 1 a 2, da 3 a 4, da N a N'): i conduttori successivi ne prendono colore e sezione; senza indicazione, come prevede il modello di funzione
 The program as Structured Text	Il programma come testo strutturato
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Il modello del formato del programma: impostazioni, poi sezioni di righe come [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] e [footer] con segnaposto tra parentesi graffe; vuoto: il formato ISO per cominciare
+The program of this sheet leaves no holding tabs	Il programma di questa lamiera non lascia ponticelli di tenuta
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	La cartella di progetto (o il suo manifesto) o di libreria a cui inviare; predefinita: la libreria principale del progetto (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Il progetto non ha lo schema di verifica {}, e non può essere letto come file: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Il progetto non ha codici letterali: scegliere uno schema o impostare i codici delle classi
@@ -1615,6 +1617,7 @@ The report {} has no column with device tags	Il report {} non ha colonne con sig
 The rotation must be 0, 90, 180 or 270	La rotazione deve essere 0, 90, 180 o 270
 The rung numbers start with the page name (page 20: 2001)	I numeri dei pioli iniziano con il nome della pagina (pagina 20: 2001)
 The scheme names columns the report does not have: {}	Lo schema indica colonne che il report non ha: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	Invece il secondo programma, che taglia solo i ponticelli di tenuta lasciati dal primo
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	I segmenti nel loro ordine: oggetti con una chiave key (un segmento points è confrontato con i punti di connessione dell'elemento), un nome mostrato name (predefinito: quello del segmento fornito con la chiave) e il passo step dei nuovi numeri (predefinito 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	La quota di luce diurna che la sporcizia lascia passare sul vetro delle finestre, superiore a 0 fino a 1 (predefinito 0,9)
 The share of the wire's length must be from 0 to 1	La frazione della lunghezza del conduttore deve essere tra 0 e 1
@@ -1774,6 +1777,7 @@ What it is made of: fabric or slats	Di cosa è fatta: fabric o slats
 What it is: motor, valve, sensor, …	Che cos'è: motore, valvola, sensore, …
 What the circuit is to do, e.g. a motor starter with overload relay	Cosa deve fare il circuito, ad es. un avviatore motore con relè di sovraccarico
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Di quante ore gli orologi anticipano rispetto a UTC; senza indicazione: quello del lotto, altrimenti quello della longitudine
+What the name of that second program ends with (default: _rework)	Con che cosa termina il nome di quel secondo programma (predefinito: _rework)
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Di quante ore quegli orologi anticipano rispetto a UTC, ora legale inclusa (da -12 a 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Dove vengono disegnate le immagini dei contatti: symbol (sotto il simbolo, predefinito) o bottom (in fondo alla pagina)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Dove va il suo centro nella pianta del locale, mm lungo x (con z)
@@ -1879,6 +1883,7 @@ valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, serv
 wired, problem or open	wired, problem o open
 x of the foot of the rod in the floor plan of the building, mm	x del piede dell'asta nella pianta dell'edificio, mm
 z of the foot of the rod in the floor plan of the building, mm	z del piede dell'asta nella pianta dell'edificio, mm
+{} (holding tabs)	{} (ponticelli di tenuta)
 {} and {} are both ends of one function: the wire would short-circuit it	{} e {} sono le due estremità di una funzione: il conduttore la cortocircuiterebbe
 {} and {} are needed together	{} e {} sono richiesti insieme
 {} cannot be bayed to itself	{} non può essere affiancato a se stesso

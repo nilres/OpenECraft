@@ -431,6 +431,15 @@ hold, because it is too narrow, falls into parts or has tabs on one edge only: i
 tabs. Programs for punching machines have none, and the CSV list only counts them: a machine that
 reads it has to leave the tabs itself.
 
+With `machining_strategy rework=true` every program that leaves tabs comes with a second one, which cuts
+only these tabs, so that no rest of them has to be filed off (`cnc_program rework=true` shows it).
+**A piece that is still in the sheet comes loose: break out or hold the pieces first.** The program
+stops for that before it starts (`M0`, in Heidenhain `STOP M0`). Leave the sheet clamped in its place
+between the two programs. From tab to tab the tool goes 50 mm above the sheet: nothing that holds a
+piece may be higher or lie where the tabs are. The name ends with `_rework`, or as `rework_suffix`
+says: digits for a control that takes only numbers. The program is made in ISO, in Heidenhain and by a
+template with a section `[rework]`; for other formats there is none, and the plan names it.
+
 For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
 sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
 the colour of the outline, the holes, the threads, the weld studs and the cutouts
@@ -468,7 +477,7 @@ section are comments; in a section every line is written to the program.
 | Sections | Placeholders |
 | --- | --- |
 | all | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
-| `[header]`, `[footer]` | |
+| `[header]`, `[rework]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
 | `[tap]`, `[tap_next]` | those of `[drill]`, and `{thread}`, `{pitch}`, `{tap_feed}` |
@@ -476,6 +485,10 @@ section are comments; in a section every line is written to the program.
 | `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: work that is done by hand |
 
 `[mill_lift]` leads the tool over a holding tab; without it the cut ends and starts again behind the tab.
+`[rework]` is written behind the header of the program that cuts the holding tabs and has to stop the
+machine, as `M0` does. Without a line in it that is more than a comment there is no such program. That
+program goes from tab to tab with `[mill_end]` and `[mill_start]`, so `[mill_end]` has to lift the tool
+above all that holds the pieces.
 A placeholder in capitals writes its value in capitals, and `{{` is a brace. What a template has no
 section for is left to the hand, and the plan names it. A template with an unknown setting, section or
 placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
