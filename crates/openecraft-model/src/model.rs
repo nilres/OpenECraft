@@ -2505,6 +2505,10 @@ pub struct SymbolInst {
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
     pub template: u32,
+    /// Shield points ([`SymbolInst::is_shield_point`]): the id of the shield row ([`line::Shield`]) the symbol
+    /// connects, which also names its cable; 0: none chosen.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub shield: u64,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -2619,6 +2623,24 @@ impl SymbolInst {
     /// a cable symbol belongs to the cable, not to a device.
     pub fn is_cable_symbol(&self) -> bool {
         !self.values.cable().is_empty() && self.values.cable() == self.tag
+    }
+
+    /// Whether the symbol is the connection point of a cable shield: a cable symbol that stands for the shield row
+    /// [`SymbolInst::shield`] and is no function of a device, no core and no load.
+    pub fn is_shield_point(&self) -> bool {
+        self.library_key() == crate::symbols::CABLE_SHIELD
+    }
+
+    /// The cable of a shield point: no function data, it stands at the point itself and has no further placements.
+    pub fn shield_cable(&self) -> &str {
+        self.values.cable()
+    }
+
+    /// Makes a shield point show the shield `shield` of the cable `cable` (empty and 0: none).
+    pub fn set_shield(&mut self, cable: &str, shield: u64) {
+        self.set_tag(cable);
+        self.values.set_cable(cable);
+        self.shield = shield;
     }
 
     /// The own text of a property of the symbol ([`crate::properties::own`]).
@@ -2792,6 +2814,7 @@ impl Default for SymbolInst {
             sort_key: String::new(),
             block: 0,
             template: 0,
+            shield: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,
@@ -5672,7 +5695,7 @@ impl Project {
             .pages
             .iter()
             .flat_map(|pg| pg.symbols.iter())
-            .filter(|s| !s.tag.is_empty())
+            .filter(|s| !s.tag.is_empty() && !s.is_shield_point())
             .map(|s| s.tag.clone())
             .collect();
         v.sort_by(|a, b| natural_cmp(a, b));

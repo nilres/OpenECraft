@@ -467,6 +467,8 @@ Cable ladder	Kaapelitikas
 Cable marker	Kaapelimerkki
 Cable of each connection at its connection points	Kunkin yhteyden kaapeli sen liitäntäpisteissä
 Cable route	Kaapelireitti
+Cable shield	Kaapelin suoja
+Cable shield on page {}: no cable is chosen	Kaapelin suoja sivulla {}: kaapelia ei ole valittu
 Cable sizing	Kaapelien mitoitus
 Cable sizing (voltage drop)	Kaapelien mitoitus (jännitteenalenema)
 Cable tie	Nippuside
@@ -484,6 +486,8 @@ Cable {} carries analogue signals of {} and must be shielded	Kaapeli {} siirtä�
 Cable {} carries power and signal conductors together	Kaapeli {} siirtää teho- ja signaalijohtimia yhdessä
 Cable {} defined {} times	Kaapeli {} määritetty {} kertaa
 Cable {} ends at {}: its cores to {} are not laid. Strip its sheath at this end	Kaapeli {} päättyy kohteeseen {}: sen johtimia kohteeseen {} ei ole reititetty. Kuori sen vaippa tässä päässä
+Cable {} has no shield: add one first	Kaapelissa {} ei ole suojaa: lisää ensin suoja
+Cable {} has several shields: give the id of one	Kaapelissa {} on useita suojia: anna yhden ID
 Cable {} is a {} cable on a {} connection	Kaapeli {} on {}-kaapeli {}-yhteydessä
 Cable {} is used for {} bus connections	Kaapelia {} käytetään {} väyläyhteydelle
 Cable {} is {} mm thick, the slots of the cable duct it runs through are {} mm wide: strip its sheath in the duct, or break fingers out.	Kaapeli {} on {} mm paksu, ja sen kulkeman johtokourun raot ovat {} mm leveitä: kuori sen vaippa kourussa tai taita kourun sakaroita pois.
@@ -2771,6 +2775,7 @@ Routing rule {}: the {} does not admit them, step {} is skipped for {}	Reitityss
 Routing rule {}: the {} is closed, step {} is skipped	Reitityssääntö {}: {} on suljettu, vaihe {} ohitetaan
 Routing rule {}: what has control points or follows another route is not led by it: {}	Reitityssääntö {}: se ei ohjaa kohteita, joilla on ohjauspisteitä tai jotka seuraavat toista reittiä: {}
 Routing rule {}: {} is no longer in the panel layout, its control points are kept	Reitityssääntö {}: {} ei ole enää kaappiasennuksessa, sen ohjauspisteet säilytetään
+Row without a key not taken: {}	Riviä ilman avainta ei otettu: {}
 Row {} not found	Riviä {} ei löytynyt
 Row {}: no job	Rivi {}: ei työtä
 Row {}: unknown status {}	Rivi {}: tuntematon tila {}
@@ -3119,6 +3124,7 @@ Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
 Symbol {} belongs to no device: it is no placement of a function	Symboli {} ei kuulu mihinkään laitteeseen: se ei ole toiminnon sijoitus
 Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symboli {} piirretään standardin {} mukaisesti, joka on symboliluettelossa standardin {} jälkeen tai ei ole siinä lainkaan
+Symbol {} is no cable shield	Symboli {} ei ole kaapelin suoja
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolilla {} standardissa {} on eri toiminto kuin mukana toimitetulla symbolilla, jonka se korvaa: sen sivujen verkot voivat poiketa
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Symbolilla {} standardissa {} on eri liitäntäpisteet kuin mukana toimitetulla symbolilla, jonka se korvaa: johtimet eivät ehkä enää ulotu siihen
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Symboli {} standardissa {} yhdistää liitäntäpisteensä eri tavalla kuin mukana toimitettu symboli, jonka se korvaa: sen sivujen verkot voivat poiketa
@@ -3561,6 +3567,7 @@ The pattern of a property cannot use the flag x: {}	Ominaisuuden mallissa ei voi
 The pattern {} is not valid	Malli {} ei ole kelvollinen
 The phases reach U, V and W of the motor in the order of anticlockwise rotation, and no contactor exchanges them. Fix: exchange two of the wires if they are swapped; if the motor is to turn that way, leave them as they are.	Vaiheet tulevat moottorin liittimiin U, V ja W vastapäivään pyörimisen järjestyksessä, eikä yksikään kontaktori vaihda niitä keskenään. Korjaus: vaihda kaksi johtoa keskenään, jos ne ovat ristissä; jos moottorin on tarkoitus pyöriä näin päin, jätä ne ennalleen.
 The picture is too large	Kuva on liian suuri
+The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Kaavio piirtää suojan muihin päihin kuin kaapeli ilmoittaa; johdotusluettelo noudattaa kaaviota. Korjaus: sijoita kaapelin suojan symboli jokaiseen päähän, jossa suoja on liitetty, tai muuta kaapelin suojan päitä.
 The planning and the schematic, or two places of the planning, say different things about one device. Fix: decide which is right and change the other.	Suunnittelu ja kytkentäkaavio, tai kaksi suunnittelun kohtaa, antavat ristiriitaisia tietoja samasta laitteesta. Korjaus: päätä kumpi on oikein ja muuta toista.
 The plant layout cannot carry its cables as planned: a cable finds no way or a device has no place, a tray is too full or carries power beside signals, a gland or drag chain does not fit its cable, or an item is not bonded. Fix: place the device, complete or enlarge the segments of the way, choose a fitting accessory, or add the bonding conductor.	Laitosasettelu ei pysty kuljettamaan kaapeleitaan suunnitellusti: kaapeli ei löydä reittiä tai laitteella ei ole paikkaa, hylly on liian täynnä tai kuljettaa tehoa signaalien vieressä, läpivientiholkki tai energiaketju ei sovi kaapelilleen, tai kohdetta ei ole potentiaalintasattu. Korjaus: sijoita laite, täydennä tai suurenna reitin osia, valitse sopiva lisävaruste tai lisää potentiaalintasausjohdin.
 The plant of level 15 with an office building: the office on the ground level and the attic under a gable roof whose slopes cut its ceiling down to the knee wall, a stair turned at a quarter landing, roof windows in the front slope; Gira socket outlets, a network outlet and a switch, an MDT KNX push button and room temperature controller, a TV outlet at their mounting heights, a COSMO heating circuit manifold and a single-room control box.	Tason 15 laitos toimistorakennuksella: toimisto pohjakerroksessa ja ullakko harjakaton alla, jonka lappeet viistävät katon polviseinään asti, porras käännettynä välitasanteella ja kattoikkunat etulappeessa; Gira-pistorasiat, verkkorasia ja kytkin, MDT KNX -painike ja huonelämpötilasäädin, TV-rasia asennuskorkeuksillaan sekä COSMO-lämmityspiirijakotukki ja huonekohtainen säätölaatikko.
@@ -3695,6 +3702,7 @@ The subproject needs a name	Aliprojekti tarvitsee nimen
 The supply is {}, the grid operator provides a {} ({})	Syöttö on {}, verkkoyhtiö tarjoaa järjestelmän {} ({})
 The supply of {} A needs transformer-rated metering above {} A ({})	Syöttö {} A vaatii virtamuuntajamittauksen yli {} A:n virralla ({})
 The surge arrester of the main supply is not of type 1 ({})	Pääsyötön ylijännitesuoja ei ole tyyppiä 1 ({})
+The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symboli liittää kaapelin suojan, mutta kaapelia ei ole valittu tai suoja on poistettu. Korjaus: valitse kaapeli ja sen suoja symbolin ominaisuuksissa tai poista symboli.
 The symbol definitions of the export could not be read, so devices are not drawn: {}	Viennin symbolimäärittelyjä ei voitu lukea, joten laitteita ei piirretä: {}
 The symbol has no connection points.	Symbolilla ei ole liitäntäpisteitä.
 The symbol has no inputs	Symbolilla ei ole syötteitä
@@ -4696,6 +4704,7 @@ yellow	keltainen
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
 {}: a roof window of roof {} lies across a ridge, a hip or the edge of the roof	{}: katon {} kattoikkuna ylittää harjan, taitteen tai katon reunan
 {}: a roof window of roof {} lies outside the roof	{}: katon {} kattoikkuna sijaitsee katon ulkopuolella
+{}: a shield is drawn, but the cable is set to have none	{}: suoja on piirretty, mutta kaapeli on asetettu suojaamattomaksi
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: kerroksellisen riviliitinnumeron asettaa set_terminal, riviliitintaulukko tai editorin ominaisuudet
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: {} mm²:n johto on paksumpi kuin liitäntäpiste ottaa (enintään {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: {} mm²:n johto on ohuempi kuin liitäntäpiste ottaa (vähintään {} mm²)
@@ -4939,6 +4948,7 @@ yellow	keltainen
 {}: shaft {} has no valid levels or size	{}: kuilulla {} ei ole kelvollisia kerroksia tai mittoja
 {}: shaft {} joins no two rooms	{}: kuilu {} ei yhdistä kahta tilaa
 {}: shield {} covers a core the cable does not have	{}: suojavaippa {} peittää johtimen, jota kaapelissa ei ole
+{}: shield {} is drawn at {} points, but its ends are set to: {}	{}: suoja {} on piirretty {} pisteeseen, mutta sen päiden asetus on: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: oikosulkuvirta {} kA kiskojärjestelmässä {} yli sen nimellisen lyhytaikaisen kestovirran {} kA
 {}: short-circuit current {} kA at the incoming terminals above the rated conditional short-circuit current of the assembly {} kA	{}: oikosulkuvirta {} kA syöttöliittimissä ylittää kojeiston ehdollisen mitoitusoikosulkuvirran {} kA
 {}: short-circuit current {} kA at the incoming terminals above the rated short-time withstand current of the assembly {} kA	{}: oikosulkuvirta {} kA syöttöliittimissä ylittää kojeiston lyhytaikaisen mitoituskestovirran {} kA
@@ -5024,6 +5034,7 @@ yellow	keltainen
 {}: the result rests on the statement at the device that the motors behind it do not all run together	{}: tulos perustuu laitteella annettuun tietoon, etteivät kaikki sen takana olevat moottorit käy samanaikaisesti
 {}: the result rests on the statement at the device that the motors behind it run together	{}: tulos perustuu laitteella annettuun tietoon, että sen takana olevat moottorit käyvät samanaikaisesti
 {}: the result rests on the statement for the project that the motors behind a protective device run together	{}: tulos perustuu projektille annettuun tietoon, että suojalaitteen takana olevat moottorit käyvät samanaikaisesti
+{}: the shield of this symbol is no longer there	{}: tämän symbolin suojaa ei enää ole
 {}: the station has no port {}	{}: asemalla ei ole porttia {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: aurinkopaneelikentän {} paneeliketjut kytkevät {} moduulia, kentässä on {}
 {}: the supply delivers {} A, above the rated current of the assembly {} A, and no protective device limits it	{}: syöttö antaa {} A, mikä ylittää kojeiston mitoitusvirran {} A, eikä mikään suojalaite rajoita sitä

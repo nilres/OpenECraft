@@ -1053,7 +1053,7 @@ couvre, `external` ou `none` pour un câble sans blindage) et `remove_shield` mo
 blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités. Le
 blindage sur tous les conducteurs, ou un d'étendue `none`, dit si le câble est blindé et où son
 blindage est raccordé (`set_cable_shield` l'écrit) ; sans lui, le type et le bus du câble le
-disent. `add_shield` avec le contraire de ce blindage le change au lieu d'en ajouter un autre. `shielded` et `shield_ends` d'un fichier plus ancien deviennent ce blindage. Un câble collé ne porte aucune liaison. La vérification
+disent. `add_shield` avec le contraire de ce blindage le change au lieu d'en ajouter un autre. `set_shield_point` (`id`, `cable`, `shield` facultatif) lie un symbole `cable_shield` placé à un blindage, dont il dessine alors le raccordement. `shielded` et `shield_ends` d'un fichier plus ancien deviennent ce blindage. Un câble collé ne porte aucune liaison. La vérification
 `cable_cores` signale un conducteur dont la liaison n'est pas dessinée, une liaison portée par
 deux conducteurs, et des données ou un blindage de groupe sur un conducteur que le câble n'a
 pas. Les fils gardent `cable` et `core` jusqu'à ce que les conducteurs soient lus à leur place.
