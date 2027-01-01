@@ -1711,6 +1711,36 @@ fn clamp_name(def: &openecraft_core::symbols::SymbolDef, pin: usize) -> String {
     }
 }
 
+/// The drawing that stands for the clamp at `end` where it is a connection point of a piece of a terminal (roadmap F08.9),
+/// else `end`: a clamp is one, on however many pages wires are drawn to it. A point with a designation is that of the
+/// terminal or of the first piece that shows it, one without is that of the terminal at its place.
+fn at_terminal(prj: &Project, end: PinRef) -> PinRef {
+    let s = &prj.pages[end.page].symbols[end.sym];
+    if !s.is_piece() {
+        return end;
+    }
+    let own = || {
+        let (page, f) = prj.function_place(s)?;
+        let sym = prj.pages[page].symbols.iter().position(|x| x.id == f.id)?;
+        let Some(name) = s.pins.get(end.pin).filter(|n| !n.is_empty()) else {
+            // As the netlist joins them ([`openecraft_core::model::Project::pieces`]).
+            return Some(PinRef { page, sym, pin: end.pin.min(f.pins.len().checked_sub(1)?) });
+        };
+        let pieces = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().enumerate().map(move |(si, x)| (pi, si, x))).filter(|(.., x)| x.is_piece() && x.function == f.id);
+        std::iter::once((page, sym, f)).chain(pieces).find_map(|(page, sym, x)| Some(PinRef { page, sym, pin: x.pins.iter().position(|n| n == name)? }))
+    };
+    own().unwrap_or(end)
+}
+
+/// The clamp of connection point `pin` of the terminal drawn as `s`, as messages name it: a piece shows further points of the
+/// part, named by their designation, the terminal itself has sides ([`clamp_name`]).
+fn terminal_clamp_name(s: &openecraft_core::model::SymbolInst, def: &openecraft_core::symbols::SymbolDef, pin: usize) -> String {
+    match s.pins.get(pin).filter(|n| s.is_piece() && !n.is_empty()) {
+        Some(name) => name.clone(),
+        None => clamp_name(def, pin),
+    }
+}
+
 /// The connection point of a part at end `end` of a connection, if the part tells the
 /// wires its clamp takes: where it is (`-A1:X80.1`, `X1:5 (2)` for the second side of
 /// terminal 5) and the point.
@@ -1723,12 +1753,14 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
     let (parts, pin, at) = match def.func {
         Func::Potential | Func::Interruption => return None,
         Func::Terminal => {
-            let side = terminal_side(&def, end.pin).to_string();
+            // A side of the terminal itself is none of a piece that shows points of its own.
+            let named = s.pins.get(end.pin).filter(|n| s.is_piece() && !n.is_empty()).cloned();
+            let side = named.unwrap_or_else(|| terminal_side(&def, end.pin).to_string());
             // A terminal on an upper level has the part of the block it stands on.
             let function = prj.function_of(s);
             let base = function.own_level().and_then(|_| openecraft_core::model::terminal_blocks::base(prj, function)).unwrap_or(function);
             let part = openecraft_core::strips::part_of_terminal(prj, base)?;
-            let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
+            let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), terminal_clamp_name(s, &def, end.pin));
             (vec![part], side, at)
         }
         _ => {
@@ -1750,7 +1782,7 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
     let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut points: BTreeMap<String, Clamp> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
-        for end in [c.a, c.b] {
+        for end in [c.a, c.b].map(|end| at_terminal(prj, end)) {
             if let Some((at, point)) = clamp_at(prj, end) {
                 let target = (end.page, prj.pages[end.page].symbols[end.sym].id);
                 points.entry(at).or_insert_with(|| (point, target, Vec::new())).2.push(c.cross_section.clone());
@@ -1793,8 +1825,11 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
     let mut wires: BTreeMap<(usize, usize, usize), Vec<String>> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         for (end, far) in [(c.a, c.b), (c.b, c.a)] {
+            let end = at_terminal(prj, end);
             let s = &prj.pages[end.page].symbols[end.sym];
-            if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| s.func(&d)) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
+            // A piece draws no function of its own.
+            let terminal = s.is_piece() || prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal);
+            if s.tag.is_empty() || !terminal || clamp_at(prj, end).is_some() {
                 continue;
             }
             wires.entry((end.page, end.sym, end.pin)).or_default().push(pin_designation(prj, far));
@@ -1811,7 +1846,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
             continue;
         }
         let s = &prj.pages[page].symbols[sym];
-        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&d, pin))).unwrap_or_default();
+        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, prj.terminal_key(s), terminal_clamp_name(s, &d, pin))).unwrap_or_default();
         v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "{}: {} wires at one clamp of the terminal; use a terminal with more connection points, a jumper or a twin ferrule", at, n).discriminated(format!("{pin}|{n}")));
     }
     v

@@ -4,7 +4,7 @@ use super::diagrams::{terminal_extras, ByPin, Phases, Wired};
 use super::kept::State;
 use super::Table;
 use openecraft_core::frame;
-use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::model::{natural_cmp, Project, SymbolInst};
 use openecraft_core::netlist::{Connection, Netlist, PinRef};
 use openecraft_core::report_queries::Reader;
 use openecraft_core::strips::{self, ElementKind};
@@ -66,6 +66,10 @@ impl Diagram {
             return true;
         }
         let State { prj, netlist, open, connections, .. } = &self.state;
+        // A piece of a terminal brings the nets of another place, which the rows know nothing of.
+        if prj.pages.iter().any(|p| p.symbols.iter().any(SymbolInst::is_piece)) {
+            return false;
+        }
         let (nets, fed) = (changed.nets(open), self.phases.follow(prj, netlist, &changed));
         self.strips.retain(|s| !changed.tags.contains(&s.strip));
         let shows = |s: &StripRows| !s.nets.is_disjoint(&nets) || !s.fed.is_disjoint(&fed) || !s.ends.is_disjoint(&changed.named);
