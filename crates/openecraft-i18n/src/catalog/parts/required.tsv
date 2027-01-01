@@ -228,6 +228,7 @@ Fluid power components	Fluidtechnik-Komponenten	Composants fluidiques	Componente
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Für ein Benutzerkonto speichert der Server den Benutzernamen, die Rolle, die Gruppen und das Passwort nur als Hash. Bei einem Konto eines Verzeichnisses prüft das Verzeichnis das Passwort und nennt die Gruppen.	Pour un compte utilisateur, le serveur enregistre le nom d'utilisateur, le rôle, les groupes et le mot de passe uniquement sous forme de hachage. Pour un compte d'annuaire, l'annuaire vérifie le mot de passe et indique les groupes.	Para una cuenta de usuario, el servidor guarda el nombre de usuario, el rol, los grupos y la contraseña solo como hash. Con una cuenta de un directorio, el directorio comprueba la contraseña e indica los grupos.
 Former	Formgeber	Formeuse	Moldeadora
 Front view (2D)	Frontansicht (2D)	Vue de face (2D)	Vista frontal (2D)
+Full name	Vollständiger Name	Nom complet	Nombre completo
 Function templates: {}	Funktionsvorlagen: {}	Modèles de fonction : {}	Plantillas de función: {}
 Funnel	Trichter	Trémie	Embudo
 Furnace	Ofen	Four	Horno
@@ -528,6 +529,7 @@ Signal device, optical	Meldeeinrichtung, optisch	Unité d'alarme, optique	Dispos
 Signed in	Angemeldet	Connectés	Con sesión abierta
 Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Mit Cloudflare Access angemeldet. Sie können dieses Fenster schließen und zu OpenECraft zurückkehren.	Connecté avec Cloudflare Access. Vous pouvez fermer cette fenêtre et revenir à OpenECraft.	Sesión iniciada con Cloudflare Access. Puede cerrar esta ventana y volver a OpenECraft.
 Signed-in users may ask for a part to be removed; an administrator decides	Angemeldete Benutzer dürfen das Entfernen eines Artikels verlangen; ein Administrator entscheidet	Les utilisateurs connectés peuvent demander le retrait d'un article ; un administrateur décide	Los usuarios con sesión iniciada pueden pedir que se elimine un artículo; un administrador decide
+Signed-in users who work on the same project see these values, so that they can ask for a locked page	Angemeldete Benutzer, die am selben Projekt arbeiten, sehen diese Angaben, damit sie nach einer gesperrten Seite fragen können	Les utilisateurs connectés qui travaillent sur le même projet voient ces valeurs, pour pouvoir demander une page verrouillée	Los usuarios con sesión iniciada que trabajan en el mismo proyecto ven estos datos, para poder pedir una página bloqueada
 Silencers	Schalldämpfer	Amortisseurs	Silenciadores
 Silo	Silo	Silo	Silo
 Single-phase motor	Wechselstrommotor	Moteur monophasé	Motor monofásico
@@ -603,6 +605,7 @@ The manufacturer's download pages, online catalog and EPLAN data of the catalog'
 The part number is not allowed	Die Artikelnummer ist nicht erlaubt	Le numéro d'article n'est pas autorisé	El número de artículo no está permitido
 The password needs at least {} characters	Das Passwort braucht mindestens {} Zeichen	Le mot de passe doit comporter au moins {} caractères	La contraseña necesita al menos {} caracteres
 The passwords do not match	Die Passwörter stimmen nicht überein	Les mots de passe ne correspondent pas	Las contraseñas no coinciden
+The profile of an account (full name, code, phone, email), as an administrator entered it, is shown to the signed-in users who work on the same project.	Das Profil eines Kontos (vollständiger Name, Kurzzeichen, Telefon, E-Mail), wie es ein Administrator eingetragen hat, sehen die angemeldeten Benutzer, die am selben Projekt arbeiten.	Le profil d'un compte (nom complet, code, téléphone, e-mail), tel qu'un administrateur l'a saisi, est montré aux utilisateurs connectés qui travaillent sur le même projet.	El perfil de una cuenta (nombre completo, código, teléfono, correo electrónico), tal como lo introdujo un administrador, se muestra a los usuarios con sesión iniciada que trabajan en el mismo proyecto.
 The project changed while loading. Its changes will be loaded again.	Das Projekt wurde während des Ladens geändert. Die Änderungen werden erneut geladen.	Le projet a changé pendant le chargement. Ses modifications seront rechargées.	El proyecto cambió durante la carga. Se volverán a cargar sus cambios.
 The project has no devices	Das Projekt hat keine Betriebsmittel	Le projet n'a aucun appareil	El proyecto no tiene dispositivos
 The project has no pages	Das Projekt hat keine Seiten	Le projet n'a aucune page	El proyecto no tiene páginas

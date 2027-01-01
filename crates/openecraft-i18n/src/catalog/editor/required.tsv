@@ -372,6 +372,7 @@ Allow until the editor closes	Erlauben, bis der Editor schließt	Autoriser jusqu
 Along:	Dazu:	Avec :	Con:
 Also copy revisions, checkpoints and review records	Auch Revisionen, Zwischenstände und Prüfvermerke kopieren	Copier aussi les révisions, les points de contrôle et les notes de révision	Copiar también revisiones, puntos de control y notas de revisión
 Also for other devices with auxiliary contacts	Auch für andere Geräte mit Hilfskontakten	Aussi pour les autres appareils à contacts auxiliaires	También para otros dispositivos con contactos auxiliares
+Also in this project	Auch in diesem Projekt	Aussi dans ce projet	También en este proyecto
 Also taken back, as they were made after it: {}	Ebenfalls zurückgenommen, da danach gemacht: {}	Également annulées, car faites après : {}	También se retiraron, porque se hicieron después: {}
 Also the groups that do not fit the function definition	Auch die Gruppen, die nicht zur Funktionsdefinition passen	Aussi les groupes qui ne correspondent pas à la définition de fonction	También los grupos que no corresponden a la definición de función
 Alt+click follows this value in the timing diagram	Alt+Klick verfolgt diesen Wert im Zeitdiagramm	Alt+clic suit cette valeur dans le chronogramme	Alt+clic sigue este valor en el cronograma
@@ -2910,6 +2911,7 @@ No upstream branch	Kein Upstream-Branch	Aucune branche amont	Sin rama upstream
 No user symbols yet. Create one or copy a built-in symbol.	Noch keine Benutzersymbole. Erstellen Sie eines oder kopieren Sie ein eingebautes Symbol.	Aucun symbole utilisateur pour l'instant. Créez-en un ou copiez un symbole intégré.	Aún no hay símbolos de usuario. Crea uno o copia un símbolo incorporado.
 No value	Kein Wert	Aucune valeur	Sin valor
 No voltage: no source reaches this wire	Keine Spannung: Keine Quelle erreicht diesen Draht	Pas de tension : aucune source n'atteint ce fil	Sin tensión: ninguna fuente llega a este cable
+Nobody	Niemand	Personne	Nadie
 Node	Knoten	Nœud	Nodo
 Nodes	Knoten	Nœuds	Nodos
 None – draw it with the redline / greenline tools of the toolbar.	Keine – mit den Redline- / Greenline-Werkzeugen der Werkzeugleiste zeichnen.	Aucune – à dessiner avec les outils redline / greenline de la barre d'outils.	Ninguna – dibújelas con las herramientas redline / greenline de la barra de herramientas.
