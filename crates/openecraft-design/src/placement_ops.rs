@@ -11,7 +11,7 @@ use crate::model::{Project, SymbolInst};
 use crate::placements::{self, can_be_placement, draws_main, main_candidates, may_be_main};
 use crate::properties::{self, find_symbol};
 use crate::representation;
-use crate::symbols::{Func, SymbolRef};
+use crate::symbols::{Func, SymbolDef, SymbolRef};
 use crate::panel::{self, Face};
 use crate::{ops, routing};
 use openecraft_i18n::tr_fmt;
