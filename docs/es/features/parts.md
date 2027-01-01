@@ -407,6 +407,14 @@ artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositi
 nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
 se convierte allí en un dispositivo. Comandos: `list_parts_without_device`, `place_part`.
 
+**Artículos supervisados** (pestaña *Dispositivos*, un panel): los artículos que el proyecto debe usar, introducidos antes
+o durante el dibujo del esquema, cada uno con la cantidad permitida, la parte de la instalación y una descripción. Un
+artículo puede tener varias entradas; sus cantidades se suman. El panel muestra cuántos se usan y cuántos quedan, contados
+como en la lista de materiales, y muestra los artículos usados que no están en la lista. La comprobación
+`monitored_parts` avisa de un artículo usado más veces de lo permitido y señala lo que queda por usar. La lista no cambia
+ni los dispositivos ni la lista de materiales. Comandos: `list_monitored_parts`, `set_monitored_part`,
+`remove_monitored_part`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y

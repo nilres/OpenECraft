@@ -397,6 +397,14 @@ Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Be
 nichts im Schaltschrankaufbau verwendet. An seiner Nummer auf eine Schaltplanseite gezogen wird
 ein Artikel dort zum Betriebsmittel. Befehle: `list_parts_without_device`, `place_part`.
 
+**Überwachte Artikel** (Register *Betriebsmittel*, ein Bereich): die Artikel, die das Projekt verwenden soll, eingetragen
+bevor oder während der Schaltplan entsteht, jeder mit erlaubter Anzahl, Anlagenteil und Beschreibung. Ein Artikel kann
+mehrere Einträge haben; ihre Anzahlen werden addiert. Der Bereich zeigt, wie viele verwendet und wie viele übrig sind,
+gezählt wie in der Stückliste, und listet verwendete Artikel, die nicht auf der Liste stehen. Die Prüfung
+`monitored_parts` warnt bei einem Artikel, der öfter als erlaubt verwendet wird, und weist auf das hin, was noch zu
+verwenden ist. Die Liste ändert weder Betriebsmittel noch Stückliste. Befehle: `list_monitored_parts`,
+`set_monitored_part`, `remove_monitored_part`.
+
 ## Import und Export
 
 - **CSV** (durch `;` getrennt, Kopfzeilennamen) und **JSON**, Import und Export.

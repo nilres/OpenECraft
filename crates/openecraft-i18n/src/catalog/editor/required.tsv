@@ -366,6 +366,7 @@ All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle 
 All devices fit	Alle Betriebsmittel passen	Tous les appareils conviennent	Todos los dispositivos encajan
 All devices with mounting data are placed.	Alle Geräte mit Montagedaten sind platziert.	Tous les appareils avec données de montage sont placés.	Todos los dispositivos con datos de montaje están colocados.
 All enclosures	Alle Gehäuse	Toutes les armoires	Todos los armarios
+All entries of the part together	Alle Einträge des Artikels zusammen	Toutes les entrées de l'article ensemble	Todas las entradas del artículo juntas
 All groups	Alle Gruppen	Tous les groupes	Todos los grupos
 All harness wires in processing order for cutting, stripping and crimping machines	Alle Kabelbaumleitungen in Fertigungsreihenfolge für Schneide-, Abisolier- und Crimpautomaten	Tous les fils des faisceaux dans l'ordre de fabrication pour les machines de coupe, de dénudage et de sertissage	Todos los cables de los mazos en orden de procesado para máquinas de corte, pelado y crimpado
 All installed plugins are up to date	Alle installierten Plugins sind aktuell	Tous les plugins installés sont à jour	Todos los plugins instalados están actualizados
@@ -395,6 +396,7 @@ Allow in this chat	In diesem Chat erlauben	Autoriser dans cette discussion	Permi
 Allow it only if you trust who wrote it. It then runs from the next change on; this computer remembers it until the script is changed.	Erlauben Sie es nur, wenn Sie dem Verfasser vertrauen. Es läuft dann ab der nächsten Änderung; dieser Computer merkt es sich, bis das Skript geändert wird.	Ne l'autorisez que si vous faites confiance à son auteur. Il s'exécute alors à partir de la prochaine modification ; cet ordinateur s'en souvient jusqu'à ce que le script soit modifié.	Permítalo solo si confía en quien lo escribió. Se ejecuta entonces a partir del próximo cambio; este ordenador lo recuerda hasta que se modifique el script.
 Allow these programs	Diese Programme erlauben	Autoriser ces programmes	Permitir estos programas
 Allow until the editor closes	Erlauben, bis der Editor schließt	Autoriser jusqu'à la fermeture de l'éditeur	Permitir hasta que se cierre el editor
+Allowed	Erlaubt	Autorisé	Permitido
 Along:	Dazu:	Avec :	Con:
 Also called: {}	Auch genannt: {}	Aussi appelé : {}	También llamado: {}
 Also copy revisions, checkpoints and review records	Auch Revisionen, Zwischenstände und Prüfvermerke kopieren	Copier aussi les révisions, les points de contrôle et les notes de révision	Copiar también revisiones, puntos de control y notas de revisión
@@ -1692,6 +1694,7 @@ Enter a user name and a valid HTTP or HTTPS server address to remember this sign
 Enter a user name: other users see it on your locks.	Geben Sie einen Benutzernamen ein: andere Benutzer sehen ihn an Ihren Sperren.	Saisissez un nom d'utilisateur : les autres utilisateurs le voient sur vos verrous.	Introduzca un nombre de usuario: los demás usuarios lo ven en sus bloqueos.
 Enter coordinates	Koordinaten eingeben	Saisir des coordonnées	Introducir coordenadas
 Enter coordinates…	Koordinaten eingeben…	Saisir des coordonnées…	Introducir coordenadas…
+Enter the parts the project is meant to use. The list then shows how many of each are used and how many are left.	Tragen Sie die Artikel ein, die das Projekt verwenden soll. Die Liste zeigt dann, wie viele davon verwendet und wie viele übrig sind.	Saisissez les articles que le projet doit utiliser. La liste montre alors combien de chacun sont utilisés et combien il en reste.	Introduzca los artículos que el proyecto debe usar. La lista muestra entonces cuántos de cada uno se usan y cuántos quedan.
 Enter the structure whose devices are to be numbered.	Die Struktur eingeben, deren Betriebsmittel nummeriert werden sollen.	Saisissez la structure dont les appareils doivent être numérotés.	Introduzca la estructura cuyos dispositivos se van a numerar.
 Entries of a list	Einträge einer Liste	Entrées d'une liste	Entradas de una lista
 Entry	Eintrag	Entrée	Entrada
@@ -2701,6 +2704,8 @@ Module part; its size comes from the part	Modulartikel; seine Größe kommt vom 
 Module spaces to keep free	Frei zu haltende Teilungseinheiten	Modules à garder libres	Módulos que deben quedar libres
 Modules on top of each other on a table	Module übereinander auf einem Modultisch	Modules superposés sur une table	Módulos uno encima de otro en una mesa
 Moment	Zeitpunkt	Moment	Momento
+Monitor	Überwachen	Surveiller	Supervisar
+Monitor this part	Diesen Artikel überwachen	Surveiller cet article	Supervisar este artículo
 Monospace	Festbreitenschrift	Chasse fixe	Monoespaciada
 Month	Monat	Mois	Mes
 Month/day/year	Monat/Tag/Jahr	Mois/jour/année	Mes/día/año
@@ -3425,6 +3430,7 @@ Parent section	Übergeordneter Abschnitt	Section parente	Sección superior
 Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer der Abstandsbolzen für die Stückliste; leer: der Abstandsbolzen aus dem Katalog in der Länge des Abstands	Numéro d'article des entretoises pour la nomenclature ; vide : l'entretoise du catalogue de la longueur de la distance	Número de artículo de los separadores para la lista de materiales; vacío: el separador del catálogo con la longitud de la distancia
 Part of the device by position	Artikel des Betriebsmittels nach Position	Article du matériel selon sa position	Artículo del equipo por posición
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Nur Teil der Seitenkennzeichnung (=A1+CAB1&EFS/3): Betriebsmittel erben sie nicht. Ausschalten entfernt ihre Codes	Seulement partie de la désignation de page (=A1+CAB1&EFS/3) : les appareils n'en héritent pas. Le désactiver supprime ses codes	Solo parte de la designación de página (=A1+CAB1&EFS/3): los dispositivos no lo heredan. Desactivarlo elimina sus códigos
+Part of the plant	Anlagenteil	Partie de l'installation	Parte de la instalación
 Part of the profile: generic types or parts from the parts store	Artikel des Profils: generische Typen oder Artikel aus dem Artikelstamm	Article du profilé : types génériques ou articles de la base d'articles	Artículo del perfil: tipos genéricos o artículos de la base de artículos
 Part of this function	Artikel dieser Funktion	Article de cette fonction	Artículo de esta función
 Part prices	Artikelpreise	Prix des articles	Precios de los artículos
@@ -3746,6 +3752,7 @@ Puts the files and the branch back as they were before the pull. The commits tha
 Puts the page back into the main window	Legt die Seite zurück ins Hauptfenster	Remet la page dans la fenêtre principale	Devuelve la página a la ventana principal
 Puts the pages and objects of the option back into the project	Holt die Seiten und Objekte der Option in das Projekt zurück	Remet les pages et les objets de l'option dans le projet	Devuelve al proyecto las páginas y los objetos de la opción
 Puts the panes of this workspace back at their default places and closes its floating panes	Setzt die Fenster dieses Arbeitsbereichs an ihre Standardplätze zurück und schließt seine schwebenden Fenster	Remet les panneaux de cet espace de travail à leur place par défaut et ferme ses panneaux flottants	Devuelve los paneles de este espacio de trabajo a su lugar predeterminado y cierra sus paneles flotantes
+Puts the part on the list with the number used	Setzt den Artikel mit der verwendeten Anzahl auf die Liste	Met l'article sur la liste avec le nombre utilisé	Pone el artículo en la lista con la cantidad usada
 Puts the project into the folder it was opened from	Legt das Projekt in dem Ordner ab, aus dem es geöffnet wurde	Place le projet dans le dossier d'où il a été ouvert	Coloca el proyecto en la carpeta desde la que se abrió
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Setzt das kleinste regelmäßige Feld dieser Leuchte, das die geforderte Beleuchtungsstärke erreicht, an die Decke des Raums	Place au plafond de la salle le plus petit champ régulier de ce luminaire qui atteint l'éclairement requis	Coloca en el techo de la sala el campo regular más pequeño de esta luminaria que alcanza la iluminancia requerida
 Puts the title, the description and the box of the current cover sheet on the page as texts and a rectangle to move, change or delete; their values stay special texts that follow the project	Legt Titel, Beschreibung und Rahmen des aktuellen Deckblatts als Texte und ein Rechteck auf die Seite, zum Verschieben, Ändern oder Löschen; ihre Werte bleiben Sondertexte, die dem Projekt folgen	Place le titre, la description et le cadre de la page de garde actuelle sur la page sous forme de textes et d'un rectangle à déplacer, modifier ou supprimer ; leurs valeurs restent des textes spéciaux qui suivent le projet	Coloca el título, la descripción y el recuadro de la portada actual en la página como textos y un rectángulo para mover, cambiar o eliminar; sus valores siguen siendo textos especiales que siguen al proyecto
@@ -3853,6 +3860,7 @@ Releasing…	Freigeben…	Libération…	Liberando…
 Reload	Neu laden	Recharger	Recargar
 Reload from…	Neu laden aus…	Recharger depuis…	Recargar desde…
 Reload reference drawings	Referenzzeichnungen neu laden	Recharger les dessins de référence	Recargar los dibujos de referencia
+Remaining	Übrig	Restant	Restante
 Remembering this sign-in is not available on this device.	Das Speichern dieser Anmeldung ist auf diesem Gerät nicht verfügbar.	L'enregistrement de cette connexion n'est pas disponible sur cet appareil.	No se puede guardar esta sesión en este dispositivo.
 Remembers the ID {}	Merkt sich die ID {}	Mémorise l'ID {}	Recuerda el ID {}
 Remove all control points	Alle Stützpunkte entfernen	Supprimer tous les points de passage	Eliminar todos los puntos de paso
@@ -4789,6 +4797,7 @@ Take the branch's changes into the project as one undo step	Die Änderungen des 
 Take the master library away (the items stay)	Die Stammbibliothek wegnehmen (die Elemente bleiben)	Retirer la bibliothèque maître (les éléments restent)	Quitar la biblioteca maestra (los elementos se quedan)
 Take the merge back	Merge zurücknehmen	Annuler la fusion	Deshacer la fusión
 Take the panel layout from the open mounting layout	Schaltschrankaufbau aus dem offenen Montageplan übernehmen	Reprendre l'implantation d'armoire de l'implantation ouverte	Tomar el diseño del armario de la distribución de montaje abierta
+Take the part off the list	Artikel von der Liste nehmen	Retirer l'article de la liste	Quitar el artículo de la lista
 Take the room out of the building; it stays where it stands	Raum aus dem Gebäude nehmen; er bleibt, wo er steht	Retirer la pièce du bâtiment ; elle reste où elle est	Sacar la sala del edificio; queda donde está
 Take the selection	Auswahl übernehmen	Prendre la sélection	Tomar la selección
 Take the selection into the macro box; an update of the box replaces it	Die Auswahl in den Makrokasten aufnehmen; eine Aktualisierung des Kastens ersetzt sie	Prendre la sélection dans la boîte de macro ; une mise à jour de la boîte la remplace	Incluir la selección en la caja de macro; una actualización de la caja la sustituye
@@ -5184,6 +5193,7 @@ The parts folder could not be switched.	Zum Artikelordner konnte nicht gewechsel
 The parts folder is being read.	Der Artikelordner wird gelesen.	Le dossier d'articles est en cours de lecture.	Se está leyendo la carpeta de artículos.
 The parts folders the parts database is kept in: switch, add a folder, start a new database	Die Artikelordner, in denen die Artikeldatenbank liegt: wechseln, einen Ordner hinzufügen, eine neue Datenbank beginnen	Les dossiers d'articles où la base d'articles est conservée : changer, ajouter un dossier, commencer une nouvelle base	Las carpetas de artículos donde se guarda la base de datos de artículos: cambiar, añadir una carpeta, empezar una base nueva
 The parts take the project symbols their functions name along, for projects that lack them	Die Artikel nehmen die Projektsymbole, die ihre Funktionen nennen, für Projekte mit, denen sie fehlen	Les articles emportent les symboles de projet que leurs fonctions nomment, pour les projets qui ne les ont pas	Los artículos llevan los símbolos de proyecto que nombran sus funciones, para los proyectos que no los tienen
+The parts the project is meant to use, with how many of each are allowed, used and left	Die Artikel, die das Projekt verwenden soll, mit erlaubter, verwendeter und übriger Anzahl	Les articles que le projet doit utiliser, avec le nombre autorisé, utilisé et restant	Los artículos que el proyecto debe usar, con la cantidad permitida, usada y restante
 The picture cannot be read	Das Bild kann nicht gelesen werden	L'image ne peut pas être lue	No se puede leer la imagen
 The place of a related symbol, by its page, column and row. A double-click jumps there.	Die Stelle eines zugehörigen Symbols, mit Seite, Spalte und Zeile. Ein Doppelklick springt dorthin.	L'endroit d'un symbole associé, par sa page, sa colonne et sa ligne. Un double-clic y mène.	El lugar de un símbolo relacionado, por su página, columna y fila. Un doble clic lleva allí.
 The plane C0 of its light distribution turns with it	Die Ebene C0 ihrer Lichtverteilung dreht sich mit	Le plan C0 de sa distribution lumineuse tourne avec lui	El plano C0 de su distribución luminosa gira con ella
@@ -5622,6 +5632,7 @@ Use the project's list	Liste des Projekts verwenden	Utiliser la liste du projet	
 Use the title bar of the system	Titelleiste des Systems verwenden	Utiliser la barre de titre du système	Usar la barra de título del sistema
 Used by {} pages	Von {} Seiten verwendet	Utilisé par {} pages	Usado por {} páginas
 Used on {} of {} pages	Auf {} von {} Seiten verwendet	Utilisé sur {} pages sur {}	Usado en {} de {} páginas
+Used, but not on the list	Verwendet, aber nicht auf der Liste	Utilisés, mais absents de la liste	Usados, pero no en la lista
 User / group	Benutzer / Gruppe	Utilisateur / groupe	Usuario / grupo
 User defined property	Benutzerdefinierte Eigenschaft	Propriété utilisateur	Propiedad de usuario
 User names, separated by commas	Benutzernamen, durch Kommas getrennt	Noms d'utilisateur, séparés par des virgules	Nombres de usuario, separados por comas

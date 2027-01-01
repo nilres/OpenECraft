@@ -409,6 +409,13 @@ projet qu'aucun appareil, câble, faisceau ou appareil planifié ni rien dans l'
 n'utilise. Glissé par son numéro sur une page de schéma, un article y devient un appareil.
 Commandes : `list_parts_without_device`, `place_part`.
 
+**Articles surveillés** (onglet *Appareils*, un volet) : les articles que le projet doit utiliser, saisis avant ou pendant
+le dessin du schéma, chacun avec le nombre autorisé, la partie de l'installation et une description. Un article peut avoir
+plusieurs entrées ; leurs nombres s'additionnent. Le volet montre combien sont utilisés et combien il en reste, comptés
+comme dans la nomenclature, et liste les articles utilisés absents de la liste. Le contrôle `monitored_parts` avertit
+d'un article utilisé plus souvent qu'autorisé et signale ce qui reste à utiliser. La liste ne modifie ni les appareils ni
+la nomenclature. Commandes : `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`.
+
 ## Import et export
 
 - **CSV** (séparé par `;`, noms d'en-tête) et **JSON**, import et export.

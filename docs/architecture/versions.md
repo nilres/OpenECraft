@@ -128,6 +128,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The texts of a part per language, its prices per currency and the rule of a variant (`Part::descriptions`, `notes`, `prices`, `variant_rule`, roadmap 4.4).
 - The mounting points and the macro of a part (`MountingData::points`, `Part::native_macro`, roadmap 4.5).
+- The monitored parts of the project (`Project::monitored_parts`, F04.13).
 - The default and the removed symbol variants of a part (`Part::eplan_choices`).
 - The symbol of a function of a part and the mark of its default function (`FunctionTemplate::symbol`, `default`).
 - The copies of symbols a part carries (`Part::symbols`).

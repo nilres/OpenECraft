@@ -488,6 +488,11 @@ impl App {
                     self.goto(page, id);
                 }
             }
+            T::MonitoredParts => {
+                if let Some(e) = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &mut self.monitored_ui, ui) {
+                    self.notify_error(&ui.ctx().clone(), e);
+                }
+            }
             T::Plugs => {
                 let sections = self.sections();
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.shell.pane_views, &mut self.plugs_ui, &sections, ui);
