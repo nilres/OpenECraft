@@ -607,7 +607,11 @@ parameter (`path`, `output`, `folder`, `target`, `base`, `template`, …), so de
 only called like one. A host before it ignores `file`.
 
 A number beyond the range of a 32-bit float (about ±3.4e38) is refused, at any depth of a
-parameter: most fields of a project could not hold it.
+parameter: most fields of a project could not hold it. So is an absurd number under a name that
+tells what it measures, at any depth too: over 1,000,000 for `count`, `columns` and `rows`, over
+1,000,000,000 for `start` and `step`, beyond ±10,000,000 for sizes and distances (`width`,
+`length`, `distance`, …) and beyond ±10,000,000,000 for places (`x`, `y`, `z`, `points`, …). A
+number parameter that declares a `maximum` has only that one.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,
@@ -725,6 +729,7 @@ description of the command): when the change would edit released pages, the host
 those pages and runs the command again, in the same undo step; without it the command fails with an error that names the
 pages and the parameter. A command refuses released pages with `openecraft_core::model::released::Refusal` (its `refuse()`
 is the error text); a plugin in Rust or an external plugin gets the parameter only when it declares it itself.
+The host refuses the step of any command, also of a plugin, that changes a released page and leaves it released.
 
 Scoped check runs (a page, the selection, a structure node, a device, only the accepted
 messages; tool `check`) run a local check with an entry for some pages only on the pages of the
@@ -1724,6 +1729,8 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 ### Item numbers of the project
 
 The symbols and function definitions of the project keep an item number of their own (roadmap 3.7), by the numbering scheme of their kind (`list_numbering_schemes`): `number` of a symbol and of a function definition in the project file, left out when empty (a project that holds one is written in format 2026.12.27). `set_item_number` (plugin `numbering`; `kind` `symbol` or `function_definition`, `key`, `number`, empty takes it back) gives it in one undo step and refuses a number that does not fit the scheme, that another item of the kind has (for a function definition also a shipped one), or whose connection points segment (the fifth; `n` for any number) differs from the item's connection points; `set_numbering_scheme` (`kind`, `segments`: objects with `key`, `name` and `step`, or `remove`) gives the project a scheme of its own for one of the two kinds (`numbering_schemes` in the project file, left out when empty; the library kind `numbering_scheme`, which a standard can hold too), changes no number and answers with the items whose number does not fit (`misfits`), and the segment `points` of such a scheme is the one compared; `list_numbering_schemes` gives the schemes that apply in the open project with the standard they come from (`standard`; `null`: shipped); `list_item_numbers` (`kind`, optional) lists the items with their `number` (`null`: none). `list_function_definitions` and `define_function` show `number` (a shipped definition its derived one); a copy under another key (`from`) does not take the number of its base. The check `item_numbers` reports such numbers written into the files by hand. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+Hosts advertising `item_numbers` in `project_features` keep these numbers, the schemes and the order below in the project. The order of the symbol tree of the Insert center (roadmap 3.7) is `order` of the project's numbering scheme of the kind `symbol`: the number of a symbol, or the one a group stands for, and its sort key; left out when empty, and a scheme without `segments` has the shipped ones. `move_symbol_tree_entry` (plugin `numbering`; `number`, and `before`, `after` or `reset`) moves an entry among those of its group in one undo step, changes only sort keys and answers with the numbers of the group in their `order`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 The command `edit_routing_path` (plugin `routing`; `enclosure`, `id`, and optionally `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) changes a routing path in one undo step (roadmap 2.27); what is not given stays, empty `classes` allow all. `closed` and `length` are new fields of a path in the project file, left out when they say nothing (they need format 2026.12.27, in which every project is written). The additions are backwards compatible; `API_VERSION` is unchanged.
 

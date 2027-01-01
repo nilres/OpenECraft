@@ -1293,7 +1293,10 @@ fn apply_symbol_params(s: &mut SymbolInst, a: &Args) -> Result<(), String> {
         s.mirror = m;
     }
     if let Some(pins) = a.str("pins") {
+        // Names for the first points only leave those of the others; an empty list gives back those of the symbol.
+        let kept = if pins.trim().is_empty() { Vec::new() } else { std::mem::take(&mut s.pins) };
         s.pins = pin_list(pins);
+        s.pins.extend(kept.into_iter().skip(s.pins.len()));
     }
     Ok(())
 }
@@ -2034,7 +2037,7 @@ fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Resu
             variant = chosen;
         }
     }
-    let m = MacroLibrary { macros: vec![whole] }.pick(None, &variant)?;
+    let m = MacroLibrary { macros: vec![whole], ..Default::default() }.pick(None, &variant)?;
     let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
     let page = match (a.str("page").filter(|s| !s.trim().is_empty()), a.str("segment").filter(|s| !s.trim().is_empty())) {
         (Some(_), Some(_)) | (None, None) => return Err(tr("Give either a page or a segment").into()),

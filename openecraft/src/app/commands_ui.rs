@@ -11,6 +11,7 @@ use openecraft_core::symlib;
 pub(crate) use openecraft_panes::app::commands_ui::*;
 use super::plugins_ui::run_named;
 use serde_json::json;
+use std::sync::Arc;
 
 /// Changes the open project by `f` as one undo step named `command` ([`edit_copy`]) and gives what `f` gave. When `f`
 /// fails nothing changes and no step is made.
@@ -546,12 +547,28 @@ impl App {
         if sel.is_empty() {
             return;
         }
-        let svg = |i: usize| drawings_read(|| (openecraft_core::svg::page_svg_with(prj, an, i), openecraft_core::frame::of_page(prj, i).size()));
-        let pdf = || drawings_read(|| openecraft_pdf::pdf::document_pages_with(prj, an, &sel, Default::default()).into_bytes());
-        let html = || drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
         let current = sel.iter().position(|&i| Some(i) == page).unwrap_or(0);
         let title = if prj.info.name.is_empty() { "OpenECraft".to_string() } else { prj.info.name.clone() };
-        let job = openecraft_ui::io::PrintJob { title, pages: sel.clone(), current, svg: &svg, pdf: &pdf, html: &html };
+        // The pages are drawn on the thread that prints, from the project and the analysis as they are now.
+        let (from, pages) = (Arc::new((self.session.prj.clone(), an.copy(), openecraft_i18n::lang())), sel.clone());
+        let (svg_from, pdf_from, html_from, pdf_sel) = (from.clone(), from.clone(), from, sel.clone());
+        let job = openecraft_ui::io::PrintJob {
+            title,
+            pages,
+            current,
+            svg: Arc::new(move |i| {
+                let (prj, an, lang) = &*svg_from;
+                openecraft_i18n::with_lang(*lang, || drawings_read(|| (openecraft_core::svg::page_svg_with(prj, an, i), openecraft_core::frame::of_page(prj, i).size())))
+            }),
+            pdf: Arc::new(move |()| {
+                let (prj, an, lang) = &*pdf_from;
+                openecraft_i18n::with_lang(*lang, || drawings_read(|| openecraft_pdf::pdf::document_pages_with(prj, an, &pdf_sel, Default::default()).into_bytes()))
+            }),
+            html: Arc::new(move |()| {
+                let (prj, an, lang) = &*html_from;
+                openecraft_i18n::with_lang(*lang, || drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default())))
+            }),
+        };
         if let Err(e) = self.io.print(ctx, &job) {
             self.notify_error(ctx, tr_fmt!("Printing failed: {}", e));
         }
@@ -570,6 +587,7 @@ impl App {
         if !self.cmd_enabled(cmd) {
             return;
         }
+        self.ribbon.ran = true;
         // The mark goes on the window whose ribbon or keys ran it, also while it is drawn.
         if cmd == Cmd::MainWorkingWindow {
             let id = self.window_in_use();

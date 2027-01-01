@@ -88,11 +88,11 @@ fn the_grid_commands_make_typed_steps_that_undo() {
 fn answers_of_the_wizard_that_are_no_finite_number_are_refused() {
     let mut s = demo_session();
     let before = s.project().unwrap().clone();
-    for (key, bad) in [("pv_kwp", json!(1e39)), ("heat_pump_kw", json!(-1e39)), ("reserve", json!(1e300))] {
+    for (key, bad, most) in [("pv_kwp", json!(1e39), ""), ("heat_pump_kw", json!(-1e39), ""), ("reserve", json!(1e300), " (at most 10000000)")] {
         let answers = json!({ "building": "single_family", "operator": "de-bs-netz", key: bad });
         for name in ["plan_meter_cabinet", "generate_meter_cabinet"] {
             let e = run(&mut s, name, json!({ "wizard": answers })).unwrap_err();
-            assert_eq!(e, format!("{key}: {bad} is too large"), "{name}");
+            assert_eq!(e, format!("{key}: {bad} is too large{most}"), "{name}");
         }
     }
     assert_eq!(s.project().unwrap(), &before);

@@ -1240,11 +1240,14 @@ fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let defaults = PageNumbering::default();
     let start = a.int("start").unwrap_or(defaults.start.into());
     let step = a.int("step").unwrap_or(defaults.step.into());
-    if !(0..=u32::MAX as i64).contains(&start) {
+    if start < 0 {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The first page number must not be negative").to_string()));
     }
-    if !(1..=u32::MAX as i64).contains(&step) {
+    if step < 1 {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The counting step must be at least 1").to_string()));
+    }
+    for name in ["start", "step"] {
+        int_in(a, name, 0, u32::MAX.into())?;
     }
     let opts = PageNumbering {
         start: start as u32,
@@ -1291,7 +1294,10 @@ fn move_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn duplicate_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
-    let pages = crate::builtin::devices::page_list(prj, a.str("pages"))?;
+    let mut pages = crate::builtin::devices::page_list(prj, a.str("pages"))?;
+    // A page named twice is copied once.
+    let mut seen = std::collections::BTreeSet::new();
+    pages.retain(|i| seen.insert(*i));
     let at = a.str("after").map(str::trim).filter(|s| !s.is_empty()).map(|after| page_index(prj, after).map(|i| i + 1)).transpose()?;
     let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages(p, &pages, at))?;
     let prj = ctx.project();

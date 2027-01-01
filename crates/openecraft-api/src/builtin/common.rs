@@ -406,7 +406,7 @@ pub fn too_large(name: &str, value: Option<&Value>) -> String {
 /// upper bound worth naming).
 pub fn int_in(a: &Args, name: &str, min: i64, max: i64) -> Result<Option<i64>, String> {
     match a.int(name) {
-        Some(v) if !(min..=max).contains(&v) => Err(range_error(name, min as f64, max as f64, max >= i64::from(u32::MAX))),
+        Some(v) if !(min..=max).contains(&v) => Err(range_error(name, min as f64, max as f64, v < min && max >= i64::from(u32::MAX))),
         v => Ok(v),
     }
 }

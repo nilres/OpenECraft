@@ -156,7 +156,7 @@ pub fn add_to_device(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
     ensure_in_project(prj, db, number);
     let dev = prj.devices.entry(tag.to_string()).or_default();
     match dev.parts.iter_mut().find(|r| r.number == number && !r.total && r.of_device()) {
-        Some(r) => r.count += count,
+        Some(r) => r.count = r.count.saturating_add(count),
         None => {
             dev.add_part(PartRef { number: number.into(), count, total:false, ..Default::default() });
         }
@@ -234,7 +234,7 @@ fn replace_rows(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, part: &Pa
         }
         match rows.iter_mut().find(|x| x.number == r.number && x.total == r.total && x.of_device() && r.of_device()) {
             Some(x) => {
-                x.count += r.count;
+                x.count = x.count.saturating_add(r.count);
                 if r.id != 0 {
                     joined.insert(r.id, x.id);
                 }
@@ -292,6 +292,33 @@ pub fn assign_placed_part(prj: &mut Project, db: &PartsDb, sym: &str, tag: &str,
         return;
     }
     add_to_device(prj, db, tag, number, 1);
+}
+
+/// Refuses `part` as the part of a terminal when it is none: an accessory, a part with other functions only, and one
+/// without function templates that its product group or a terminal part names as something else (an end bracket, an end
+/// plate, a jumper). Other parts without templates are taken: many imported terminals have none.
+pub fn refuse_no_terminal(prj: &Project, part: &Part) -> Result<(), String> {
+    let other = if part.functions.is_empty() { !group_may_hold_terminals(part) || goes_with_terminals(prj, &part.number) } else { !part.functions.iter().any(|f| f.kind == FnKind::Terminal) };
+    match part.accessory || other {
+        true => Err(openecraft_i18n::tr_fmt!("{} is not a terminal part", part.number)),
+        false => Ok(()),
+    }
+}
+
+/// Whether the product groups of `part` leave open that it is a terminal: a group that is unknown, general or that of
+/// terminals, plugs or connections, and no subgroup of what goes with terminals.
+fn group_may_hold_terminals(part: &Part) -> bool {
+    let c = productgroups::classify(part);
+    let own = ["End bracket", "Jumper", "Terminal busbar"].iter().any(|n| part.subgroup.trim().eq_ignore_ascii_case(n));
+    // Rails, end clamps, labels, cross-connectors, covers, partitions, tools and accessories.
+    let beside = matches!(c.subgroup, 5..=14 | 16..=18 | 136 | 140..=142 | 219);
+    matches!(c.group, 0 | 1 | 3 | 4 | 16 | 17 | 37 | 100 | 113 | 121 | 129 | 130) && !own && !beside
+}
+
+/// Whether the tech data of a terminal part names `number` as what is mounted with it.
+fn goes_with_terminals(prj: &Project, number: &str) -> bool {
+    let names = |p: &Part| ["End bracket", "End plate", "Jumper", "Saddle jumper", "Busbar"].iter().filter_map(|k| p.tech_value(k)).any(|v| v.split(',').any(|n| n.trim() == number));
+    prj.parts.iter().chain(catalog()).any(names)
 }
 
 /// The row of device `tag` that is a part `number` of its own, no accessory of another.
@@ -699,8 +726,11 @@ fn all_placed_functions<'a>(prj:&'a Project,tag:Option<&str>,on:Option<&'a [usiz
     v
 }
 
-/// Functions available from the parts of a device (templates × count); contacts on pins of a plug
-/// bring none.
+/// The most functions [`available_functions`] lists: a file may hold any count of parts.
+const MAX_FUNCTIONS: usize = 100_000;
+
+/// Functions available from the parts of a device (templates × count, at most [`MAX_FUNCTIONS`]); contacts on pins of a
+/// plug bring none.
 pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<FunctionTemplate> {
     let Some(dev) = prj.devices.get(tag) else { return Vec::new() };
     let mut v = Vec::new();
@@ -708,9 +738,8 @@ pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Ve
         // A variant fills the functions of its base (roadmap 2.22); the parts read stay those of
         // the project and the database, so the numbers of kept templates do not shift.
         if let Some(p) = lookup(prj, db, &r.number).map(|p| variant::resolve(p, &|n| stored_part(prj, db, n))) {
-            for _ in 0..r.quantity() {
-                v.extend(p.functions.iter().cloned());
-            }
+            let pieces = if p.functions.is_empty() { 0 } else { r.quantity() };
+            v.extend((0..pieces).flat_map(|_| p.functions.iter().cloned()).take(MAX_FUNCTIONS - v.len()));
         }
     }
     v

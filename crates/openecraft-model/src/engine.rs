@@ -125,7 +125,7 @@ impl Engine {
             return Ok(None);
         }
         self.check_typed(&txn);
-        refuse_not_finite(&txn.ops, &self.prj.pages)?;
+        refuse_odd(&txn.ops, &self.prj.pages)?;
         self.run(&txn)?;
         Ok(Some(self.record(txn)))
     }
@@ -144,7 +144,7 @@ impl Engine {
     /// compares the whole project.
     pub fn apply_over_in(&mut self, mut txn: Txn, working: &Project, pages: Option<&[u64]>) -> Result<Option<u64>, EngineError> {
         self.check_typed(&txn);
-        refuse_not_finite(&txn.ops, &working.pages)?;
+        refuse_odd(&txn.ops, &working.pages)?;
         // Ops on what pages hold change the devices of those pages only: their tags before the ops (a tag an op took away
         // may lose its id in `working`) and after them are the rows compared. Other ops compare the device tables whole.
         let held = pages.filter(|_| txn.ops.iter().all(op::on_page));
@@ -163,7 +163,7 @@ impl Engine {
         let beyond: Vec<Op> = beyond.into_iter().map(Op::Typed).collect();
         // `diff` checked its ops against the engine's own project, so they fit. Should they not, the step is refused and the
         // ops that ran are taken back.
-        let done = refuse_not_finite(&beyond, &working.pages).and_then(|()| match held {
+        let done = refuse_odd(&beyond, &working.pages).and_then(|()| match held {
             Some(pages) => self.prj.apply_step_to(&beyond, working, pages, &mut self.ids),
             None => self.prj.apply_step(&beyond),
         });
@@ -210,6 +210,14 @@ impl Engine {
             let into = stack.last_mut().expect("one step");
             into.ops.extend(last.ops);
             into.overwritten.extend(last.overwritten);
+            into.released.extend(last.released);
+        }
+    }
+
+    /// Notes that the newest undo step of `client` changed the released `pages` when it was made ([`Txn::released`]).
+    pub fn note_released(&mut self, client: ClientId, pages: Vec<u64>) {
+        if let Some(t) = self.undo.get_mut(&client).and_then(|s| s.last_mut()) {
+            t.released = pages;
         }
     }
 
@@ -498,8 +506,8 @@ fn cap<T>(stack: &mut Vec<T>, steps: usize) {
     stack.drain(..over);
 }
 
-/// No file holds a number that is not finite: a step may keep or remove one, not bring one.
-fn refuse_not_finite(ops: &[Op], pages: &crate::model::PageList) -> Result<(), EngineError> {
+/// No file holds a number that is not finite: a step may keep or remove one, not bring one, nor one beyond its limit ([`crate::limits`]).
+fn refuse_odd(ops: &[Op], pages: &crate::model::PageList) -> Result<(), EngineError> {
     let typed = ops.iter().filter_map(|op| if let Op::Typed(t) = op { Some(t) } else { None });
-    ctx::not_finite(typed).map_or(Ok(()), |odd| Err(EngineError::NotFinite(ctx::not_finite_message(pages, &odd))))
+    ctx::refused(typed).map_or(Ok(()), |odd| Err(EngineError::NotFinite(ctx::refused_message(pages, &odd))))
 }

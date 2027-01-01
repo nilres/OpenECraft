@@ -1157,3 +1157,12 @@ fn the_project_value_is_offered_only_where_it_can_be_set() {
     define(&mut prj, narrowed).unwrap();
     assert!(set_project_default(&mut prj, "custom.zone", "D").is_err());
 }
+
+#[test]
+fn a_device_without_parts_costs_and_weighs_nothing() {
+    // Issue #2810: `-0`, the sum of no numbers.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.devices.get_mut("-K1").unwrap().parts.clear();
+    let device = Object::Device("-K1".into());
+    assert_eq!(["device.price", "device.total_weight"].map(|key| computed(&prj, &device, key).unwrap()), ["0", "0"]);
+}

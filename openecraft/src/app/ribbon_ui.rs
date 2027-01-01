@@ -53,6 +53,7 @@ impl App {
         let rect = egui::Rect::from_x_y_ranges(ui.max_rect().x_range(), top..=ui.min_rect().bottom()).expand2(egui::vec2(8.0, 0.0)).with_min_y(top - 2.0);
         ui.painter().set(band, egui::Shape::rect_filled(rect, 0.0, crate::style::tones(ui.visuals()).header));
         let peek = matches!(self.ribbon.tips, Some(Tips::Commands(_)));
+        self.ribbon.peek = None;
         if (!self.shell.ribbon_minimized || peek) && self.backstage.is_none() {
             ui.add_space(2.0);
             // Every tab is as high as three small buttons and the group titles; groups
@@ -62,6 +63,7 @@ impl App {
             let mut groups = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::left_to_right(egui::Align::Min)));
             groups.set_clip_rect(rect.intersect(ui.clip_rect()));
             self.ribbon_groups(&mut groups, rect.width());
+            self.ribbon.peek = Some(rect);
         }
         ui.add_space(2.0);
     }
@@ -600,8 +602,23 @@ impl App {
         }
         let toggle = (!alt && self.ribbon.alt_down && !self.ribbon.alt_used) || f10;
         self.ribbon.alt_down = alt;
-        if clicked && !alt {
+        let menu_open = egui::Popup::is_any_open(ctx);
+        // A press on the commands shown, or on a menu of them, has to reach them: the ribbon goes with a press elsewhere
+        // and after a command.
+        let on_ribbon = matches!(self.ribbon.tips, Some(Tips::Commands(_)))
+            && ctx.input(|i| i.pointer.interact_pos()).is_some_and(|pos| match ctx.layer_id_at(pos) {
+                Some(layer) if layer.order == egui::Order::Foreground => menu_open,
+                Some(layer) if layer.order != egui::Order::Background => false,
+                _ => self.ribbon.peek.is_some_and(|rect| rect.contains(pos)),
+            });
+        if clicked && !alt && !on_ribbon {
             self.ribbon.tips = None;
+        }
+        if self.ribbon.ran && !menu_open {
+            self.ribbon.ran = false;
+            if matches!(self.ribbon.tips, Some(Tips::Commands(_))) {
+                self.ribbon.tips = None;
+            }
         }
         if toggle && !ctx.egui_wants_keyboard_input() {
             self.ribbon.tips = if self.ribbon.tips.is_some() { None } else { Some(Tips::Tabs) };

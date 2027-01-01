@@ -34,7 +34,7 @@ pub enum EngineError {
     Missing(u64),
     /// The op cannot be applied to this project whatever it holds (a clash of ids, a place that is not there, a value of the wrong type).
     Invalid(String),
-    /// The step would bring a number that is not finite, which no file can hold: the message names its place (translated).
+    /// The step would bring a number that is not finite, which no file can hold, or one beyond its limit ([`crate::limits`]): the message names its place (translated).
     NotFinite(String),
 }
 

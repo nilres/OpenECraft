@@ -931,6 +931,47 @@ fn a_route_stays_in_the_slot_of_a_control_point() {
 }
 
 #[test]
+fn the_cells_along_a_way_to_an_absurd_place_are_those_up_to_the_edge() {
+    let s = space(&project(single()));
+    let from = s.centre(s.index([3, 3, 3]));
+    let along = |y: f32| s.cells_along(&[from, [from[0], y, from[2]]]);
+    let edge = along(s.origin[1] + s.n[1] as f32 * s.cell + 5000.0);
+    assert_eq!(edge.len(), s.n[1] - 3);
+    for y in [1e10, 1e30, f32::MAX] {
+        assert_eq!(along(y), edge, "{y}");
+    }
+}
+
+#[test]
+fn a_grid_of_an_absurd_size_has_no_more_cells() {
+    for size in [1e9, 1e30] {
+        assert!(Space::empty([0.0; 3], [size; 3], 25.0).block.len() <= MAX_CELLS, "{size}");
+    }
+}
+
+#[test]
+fn boxes_of_an_absurd_size_are_listed_by_larger_cells() {
+    let item = |size: f32| ([0.0; 3], [size, 100.0, 50.0]);
+    assert_eq!(box_edge(100.0, vec![item(20_000.0); 1000].into_iter()), 100.0, "a large plant keeps its cells");
+    for boxes in [vec![([-1e30; 3], [1e30; 3])], vec![([f32::MIN; 3], [f32::MAX; 3])], vec![item(1e9); 100]] {
+        assert!(box_edge(100.0, boxes.into_iter()) > 100.0);
+    }
+    let mut e = with_block();
+    (e.items[0].w, e.items[0].h) = (1e30, 1e30);
+    let prj = project(e);
+    assert!(space(&prj).solid_cells.values().map(Vec::len).sum::<usize>() as f64 <= 2.0 * MAX_LISTED);
+}
+
+#[test]
+fn a_stretch_of_an_absurd_length_is_looked_at_in_longer_pieces() {
+    assert_eq!([0.0, 12.0, 12.5, 1_000_000.0].map(|l| pieces(l, 12.5)), [1, 1, 1, 80_000], "a kilometre in the pieces asked for");
+    for length in [1e10, 1e30, f32::INFINITY] {
+        assert_eq!(pieces(length, 12.5), MAX_PIECES, "{length}");
+        assert!(crate::routing3d::bundles::tie_points(&[[0.0; 3], [length.min(1e30), 0.0, 0.0]], 0.0, 150.0).len() <= MAX_PIECES + 1);
+    }
+}
+
+#[test]
 fn a_search_ends_where_its_goal_is_cut_off() {
     let mut e = single();
     // A niche with a gap at its side, too narrow for a wide bend into it.
