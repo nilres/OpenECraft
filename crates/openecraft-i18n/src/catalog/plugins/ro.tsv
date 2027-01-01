@@ -700,7 +700,7 @@ Length in mm (action length)	Lungime în mm (acțiunea length)
 Length inside an enclosure per end in metres	Lungime în interiorul unei carcase pe capăt în metri
 Length of a shield pigtail in mm	Lungimea unui pigtail de ecran în mm
 Letter-code class (list_letter_codes), e.g. relay	Clasa codului de litere (list_letter_codes), de ex. relay
-Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Nivelurile unui bloc: designation (nivelurile care au aceeași denumire o păstrează în comun; implicit), block (un număr pentru bloc, astfel că 3, 4+, 5- cu letters=keep devin 1, 1+, 1-) sau each (un număr pentru fiecare nivel)
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Nivelurile unui bloc: designation (nivelurile care au aceeași denumire o păstrează în comun; implicit), block (un număr pentru bloc, astfel că 7, 8a, 9b cu letters=keep devin 1, 1a, 1b) sau each (un număr pentru fiecare nivel)
 Library id or customer rule set name to no longer verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care nu se mai verifică
 Library id or customer rule set name to verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care se verifică
 Library the symbols are listed under (default: KiCad)	Biblioteca sub care sunt listate simbolurile (implicit: KiCad)
