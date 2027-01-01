@@ -3084,3 +3084,7 @@ yellow	노랑
 {}{} has to be reworked: {}	{}{}을(를) 재작업해야 합니다: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
+T fitting	T 피팅
+Cross fitting	십자 피팅
+Straight fitting	직선 피팅
+Elbow fitting	엘보 피팅

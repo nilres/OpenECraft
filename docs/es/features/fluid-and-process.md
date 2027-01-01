@@ -10,6 +10,10 @@ conexión de fluido en una red eléctrica es un error), numeradas aparte de los 
 (`H1`, `H2` …), con medio, diámetro nominal, color y longitud, y enumeradas en la *Lista
 de mangueras*.
 
+- *Racores*: los símbolos *Racor en T*, *Racor en cruz*, *Racor recto* y *Racor acodado* unen líneas como aparatos con
+  una identificación y un artículo: en cada brazo termina una manguera, y el artículo figura en la lista de materiales. Una simple derivación de las líneas dibujadas
+  sigue siendo una T sin artículo.
+
 - *Lista de redes de fluidos*: cada conexión recibe su función a partir de su designación
   ISO 1219 / ISO 5599 (alimentación, presión P/1, trabajo A/B/2/4, escape R/S/3/5,
   retorno T, pilotaje X/Y/Z/12/14, fuga L, en línea) y cada línea de manguera su tipo

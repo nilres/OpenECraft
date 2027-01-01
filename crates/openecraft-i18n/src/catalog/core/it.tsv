@@ -3240,3 +3240,7 @@ yellow	giallo
 {}{} has to be reworked: {}	{}{} deve essere rilavorato: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
+T fitting	Raccordo a T
+Cross fitting	Raccordo a croce
+Straight fitting	Raccordo diritto
+Elbow fitting	Raccordo a gomito

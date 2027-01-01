@@ -10,6 +10,10 @@ Fluidanschluss an einem elektrischen Netz ist ein Fehler), getrennt von den Drä
 nummeriert (`H1`, `H2` …), mit Medium, Nennweite, Farbe und Länge, aufgelistet in der
 *Schlauchliste*.
 
+- *Verschraubungen*: Die Symbole *T-Verschraubung*, *Kreuzverschraubung*, *Gerade Verschraubung* und
+  *Winkelverschraubung* verbinden Leitungen als Betriebsmittel mit Kennzeichen und Artikel: An jedem Arm endet ein
+  Schlauch, und der Artikel steht in der Stückliste. Eine einfache Abzweigung der gezeichneten Leitungen bleibt ein T-Stück ohne Artikel.
+
 - *Fluid-Netzliste*: Jeder Anschluss erhält seine Funktion aus seiner Bezeichnung nach
   ISO 1219 / ISO 5599 (Versorgung, Druck P/1, Arbeitsanschluss A/B/2/4, Entlüftung
   R/S/3/5, Rücklauf T, Steueranschluss X/Y/Z/12/14, Leckage L, durchgehend) und jede

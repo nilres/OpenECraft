@@ -3261,3 +3261,7 @@ yellow	żółty
 {}{} has to be reworked: {}	{}{} wymaga poprawki: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
+T fitting	Złączka trójnikowa
+Cross fitting	Złączka krzyżowa
+Straight fitting	Złączka prosta
+Elbow fitting	Złączka kolankowa

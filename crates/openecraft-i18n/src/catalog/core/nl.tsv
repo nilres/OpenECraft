@@ -3241,3 +3241,7 @@ yellow	geel
 {}{} has to be reworked: {}	{}{} moet worden nabewerkt: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
+T fitting	T-fitting
+Cross fitting	Kruisfitting
+Straight fitting	Rechte fitting
+Elbow fitting	Haakse fitting

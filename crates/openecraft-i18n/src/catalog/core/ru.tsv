@@ -3230,3 +3230,7 @@ yellow	жёлтый
 {}{} has to be reworked: {}	{}{} требует доработки: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
+T fitting	Тройник
+Cross fitting	Крестовина
+Straight fitting	Прямой фитинг
+Elbow fitting	Угловой фитинг

@@ -3234,3 +3234,7 @@ yellow	žlutá
 {}{} has to be reworked: {}	{}{} je nutné přepracovat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
+T fitting	Šroubení T
+Cross fitting	Křížové šroubení
+Straight fitting	Přímé šroubení
+Elbow fitting	Úhlové šroubení

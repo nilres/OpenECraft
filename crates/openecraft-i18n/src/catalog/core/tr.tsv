@@ -3250,3 +3250,7 @@ yellow	sarı
 {}{} has to be reworked: {}	{}{} yeniden işlenmeli: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
+T fitting	T rakor
+Cross fitting	Haç rakor
+Straight fitting	Düz rakor
+Elbow fitting	Dirsek rakor

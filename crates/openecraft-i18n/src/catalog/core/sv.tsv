@@ -3236,3 +3236,7 @@ yellow	gul
 {}{} has to be reworked: {}	{}{} måste omarbetas: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
+T fitting	T-koppling
+Cross fitting	Korskoppling
+Straight fitting	Rak koppling
+Elbow fitting	Vinkelkoppling
