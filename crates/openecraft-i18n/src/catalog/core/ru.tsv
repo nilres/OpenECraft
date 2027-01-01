@@ -50,9 +50,11 @@ A page needs a name	Странице нужно имя
 A page of the PDF file has no size or is too large	Страница файла PDF не имеет размера или слишком велика
 A pair the current passes through joins connection point {} to itself	Пара, через которую проходит ток, соединяет точку подключения {} саму с собой
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
+A place, a size or the feed is no usable number	Положение, размер или подача не является пригодным числом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Вспомогательное средство проектирования, а не проверка по стандарту: поддерживаемая освещённость помещения по светораспределениям его светильников и свету, отражаемому его поверхностями и мебелью, без дневного света
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Имя программы может содержать, кроме подстановок, буквы от A до Z, цифры, - и _
 A reflectance lies between 0 and 1	Коэффициент отражения лежит между 0 и 1
 A region cannot belong to a model option	Область не может принадлежать опции модели
 A region has at most {} corners	У области не более {} углов
@@ -68,6 +70,7 @@ A segment of the operation journal cannot be read and stays: {}	Сегмент �
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Идёт squash-слияние, revert или есть ещё не слитые файлы: сначала отмените это (git reset --merge или git revert --abort), затем выполните resolve_client_clash
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
+A template writes programs of sheets, not of copper bars	Шаблон записывает программы для листов, а не для медных шин
 A text of {} is closer than {} mm to a text of {}	Текст {} находится ближе {} мм к тексту {}
 A text of {} is {} mm high, less than the least height of {} mm	Высота текста {} равна {} мм, меньше наименьшей высоты {} мм
 A text of {} is {} mm high, less than {} mm	Высота текста {} равна {} мм, меньше {} мм
@@ -128,6 +131,7 @@ Ampere-hour meter	Счётчик ампер-часов
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клиента {}, у которого нет файла {} (число ID этого клиента в файлах: {})
 An accessory list needs a name	Списку принадлежностей нужно имя
 An address expected instead of {}	Вместо {} ожидается адрес
+An enclosure cannot be its own template	Корпус не может быть собственным шаблоном
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An escape route has at least two points	У эвакуационного пути должно быть не менее двух точек
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Ширина эвакуационного пути от {} до {} mm; более широкий путь — это открытая зона или несколько путей
@@ -773,7 +777,6 @@ Flow switch NO (NFPA)	Реле протока, замыкающий контак
 Fluid	Гидропневматика
 Fluid component	Компонент гидропневматики
 Fluid port connected to an electrical connection point: {}	Порт гидропневматики соединён с электрической точкой подключения: {}
-Fluid power	Гидропневматика
 Fluid power (ISO 1219)	Гидропневматика (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Гидропневматика и электрика в одном проекте: пневмосхема с блоком подготовки воздуха, пневмоостровом, распределителями 5/2, дросселями с обратным клапаном и цилиндрами; катушки и концевые выключатели связаны с распределителями и цилиндрами.
 Fluid power and process	Гидропневматика и технологические процессы
@@ -815,6 +818,7 @@ Functional assignment (==)	Функциональная принадлежнос
 Functional bonding	Функциональное уравнивание потенциалов
 Furniture is at least 10 mm wide, deep and high	Мебель имеет ширину, глубину и высоту не менее 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Мебель стоит между полом и потолком на {} mm
+Further part	Другое изделие
 Further placement of	Дополнительное размещение
 Further reference designations	Другие референсные обозначения
 Fuse (NFPA)	Предохранитель (NFPA)
@@ -1055,6 +1059,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Ном�
 Item number {} of symbol {} names {} connection points, the symbol has {}	Номер элемента {} символа {} указывает {} точек подключения, у символа их {}
 Item numbers of the project's symbols and function definitions	Номера элементов символов и определений функций проекта
 Items from standards further down the list	Элементы из стандартов ниже по списку
+Items that no longer fit on their face: {}	Элементы, которые больше не помещаются на своей поверхности: {}
+Items without a counterpart in {}: {}	Элементы без соответствия в {}: {}
+Its material	Их материал
+Its part and its material	Их изделие и их материал
+Its part, without one its material	Их изделие, без него их материал
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
@@ -1162,6 +1171,8 @@ Machine frame	Станина машины
 Machine number	Номер машины
 Macro {} comes from standard {}, further down the list than {}	Макрос {} взят из стандарта {}, ниже по списку, чем {}
 Macro {} has no variant {}	У макроса {} нет варианта {}
+Macro {} has version {} and version {} (page {})	Макрос {} имеет версию {} и версию {} (страница {})
+Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос изменился после размещения этой рамки. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
 Macros {} and {} have the same item number {}	Макросы {} и {} имеют одинаковый номер элемента {}
@@ -1298,6 +1309,8 @@ Mounting diameter	Монтажный диаметр
 Mounting layout pages	Листы монтажного плана
 Mounting marks	Отметки монтажа
 Mounting plane	Монтажная плоскость
+Mounting plane {} does not fit into {}	Монтажная плоскость {} не помещается в {}
+Mounting plane {} has another size than in {}: choose its part	Монтажная плоскость {} имеет другой размер, чем в {}: выберите её изделие
 Mounting position	Монтажное положение
 Mounting rails go on the walls and the ceiling	Монтажные рейки крепятся на стены и потолок
 Mounting site	Место монтажа
@@ -1360,6 +1373,7 @@ No enclosure in the panel layout yet.	В компоновке шкафа ещё 
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
 No furniture and no task area {}	Нет мебели и рабочей зоны {}
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
+No item with id {} on page {}	Нет элемента с id {} на странице {}
 No known column in the header row	В строке заголовка нет известных столбцов
 No level {}	Нет уровня {}
 No light	Нет света
@@ -1432,6 +1446,7 @@ Nothing required	Ничего не требуется
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Ничего не отправлено: другая программа тем временем изменила {} в основной библиотеке. Повторите попытку
 Nothing was sent: {} cannot be written ({})	Ничего не отправлено: не удаётся записать {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Ничего не отправлено: {} сейчас отправляет элементы в эту основную библиотеку ({}). Повторите попытку чуть позже
+Nothing would be left in the macro box of {}: remove the box instead	В рамке макроса {} ничего не осталось бы: вместо этого удалите рамку
 Number of NC contacts	Число размыкающих контактов
 Number of NO contacts	Число замыкающих контактов
 Number of auxiliary functions	Число вспомогательных функций
@@ -1486,6 +1501,8 @@ Operator desk	Пульт оператора
 Operator panel	Пульт оператора
 Option content {} is kept without a page: its page {} no longer exists	Содержимое опции {} сохранено без страницы: его страница {} больше не существует
 Option content {} is kept without a page: the project holds another state of it	Содержимое опции {} сохранено без страницы: в проекте есть другое его состояние
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Группа опций {}: {} активны одновременно, но в группе может быть активна только одна опция. Включите одну из них ещё раз, чтобы отключить остальные
+Option {} has no section {}	У опции {} нет раздела {}
 Option {} is inactive: its content is hidden	Опция {} неактивна: её содержимое скрыто
 Option {}: {}	Опция {}: {}
 Option {}: {} assigned objects no longer exist	Опция {}: назначенных объектов больше не существует: {}
@@ -1574,6 +1591,10 @@ PLC variables for Schneider Control Expert (XSY)	Переменные ПЛК д�
 PLM	PLM
 PLM engineering BOM (JSON)	Конструкторская спецификация PLM (JSON)
 PV strings	Фотоэлектрические цепочки
+Pack downwards	Сдвинуть вниз
+Pack to the left	Сдвинуть влево
+Pack to the right	Сдвинуть вправо
+Pack upwards	Сдвинуть вверх
 Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
@@ -2225,6 +2246,7 @@ Surge protective device	Устройство защиты от импульсн�
 Surge suppressor	Ограничитель перенапряжений
 Surroundings (lx)	Окружение (lx)
 Swing frame {}	Поворотная рама {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	Сначала отключите опцию {}: вместе с опцией удаляется только содержимое отключённой опции
 Switch, 1-pole (installation)	Выключатель однополюсный (электроустановочный)
 Switch-disconnector (single-line)	Выключатель-разъединитель (однолинейный)
 Switch-disconnector 1-pole	Выключатель-разъединитель 1-полюсный
@@ -2271,6 +2293,7 @@ Temperature sensor	Датчик температуры
 Temperature switch	Реле температуры
 Temperature switch NC	Термовыключатель, размыкающий
 Temperature switch NO (NFPA)	Реле температуры, замыкающий контакт (NFPA)
+Template, line {}: {}	Шаблон, строка {}: {}
 Terminal XT (GB)	Клемма XT (GB)
 Terminal XT (GOST)	Клемма XT (ГОСТ)
 Terminal block TB (JIS)	Клеммная колодка TB (JIS)
@@ -2325,6 +2348,7 @@ The comment does not end	Комментарий не закрыт
 The comparison scheme {} has more than one rule for the kind {}	В схеме сравнения {} больше одного правила для вида {}
 The comparison scheme {} has no usable matching key for the kind {}	В схеме сравнения {} нет пригодного ключа сопоставления для вида {}
 The computer ID does not belong to project {}	ID компьютера не относится к проекту {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Условия опций {} и {} выполнены одновременно, но в группе {} может быть активна только одна опция
 The configuration is not a JSON object	Конфигурация не является объектом JSON
 The connection point at {} has no name.	У точки подключения в {} нет имени.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвейер после первого выпуска: выпущенная и заблокированная ревизия, отмеченные с тех пор изменения, комментарии проверки с красными пометками, запрос на изменение, ревизия B в процессе согласования и базовая версия для сравнения.
@@ -2352,6 +2376,8 @@ The file is damaged or not a project of Elektroplanung	Файл повреждё
 The file is empty	Файл пуст
 The file is named after client {}, which has no file {}	Файл назван по клиенту {}, у которого нет файла {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Файл не является файлом погоды (EPW): его первая строка не начинается с LOCATION
+The file of the machine is too large	Файл станка слишком большой
+The file of the machine lacks the setting {}	В файле станка нет настройки {}
 The file {} is outside the folder that may be used	Файл {} находится вне разрешённой папки
 The first column must be Key	Первый столбец должен быть Key
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
@@ -2368,6 +2394,7 @@ The function shown by {} is in an inactive option or outside this subproject	Ф�
 The function shown by {} is not in the project	Функции, показанной символом {}, нет в проекте
 The glare from the windows at the seat with the most: DGP {}, {}	Блескость от окон на месте с наибольшим значением: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Точка захвата {} не подходит к точке монтажа {}
+The hole of the thread is not made on the machine	Отверстие под резьбу не выполняется на станке
 The illuminance outside is above 0	Освещённость снаружи больше 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема импорта {} взята из стандарта {}: чтобы изменить схему проекта, удалите её из стандарта или уберите стандарт из списка
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
@@ -2391,6 +2418,7 @@ The limit diameter is not a length	Предельный диаметр не яв
 The lock {} was left by a program that stopped and was taken over	Блокировка {}, оставленная остановленной программой, была перехвачена
 The loop does not end within a cycle	Оператор цикла не завершается за один цикл ПЛК
 The luminaire can hang 0 to {} mm below the ceiling	Светильник может висеть на расстоянии от 0 до {} mm ниже потолка
+The machine cannot be read: {}	Не удаётся прочитать станок: {}
 The macro box has no items left	В рамке макроса не осталось элементов
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} изделия называется так же, как другой макрос в стандарте {}: обновление рамок макросов заменит его чертёж
@@ -2402,6 +2430,7 @@ The middle of the furniture has to lie in the floor plan of {}	Середина 
 The middle of the item would not be on its support	Середина элемента оказалась бы вне его опоры
 The middle of the task area has to lie in the floor plan of {}	Середина рабочей зоны должна лежать в плане {}
 The missing history of {} library items was added to the master library	Недостающая история элементов библиотеки ({}) добавлена в главную библиотеку
+The mounting plate of {} does not fit into {}	Монтажная панель из {} не помещается в {}
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
@@ -2433,8 +2462,12 @@ The plot boundary encloses no area	Граница участка не охват
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка листа {} взята из стандарта {}: чтобы изменить рамку проекта, удалите её из стандарта или уберите стандарт из списка
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблица стилей печати взята из стандарта {}: чтобы изменить таблицу проекта, удалите её из стандарта или уберите стандарт из списка
+The program name is longer than {} characters	Имя программы длиннее {} символов
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Имя программы {} не является номером, как имя первой программы: задайте цифры в качестве его конца (rework_suffix)
+The program name {} is taken, reserved or too long: the program is called {}	Имя программы {} занято, зарезервировано или слишком длинное: программа называется {}
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
 The project cannot send its library items to its own folder	Проект не может отправить свои элементы библиотеки в собственную папку
+The project does not have the macro {}: its macro library is needed to change the values	В проекте нет макроса {}: для изменения значений нужна его библиотека макросов
 The project does not open: {}	Проект не открывается: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
@@ -2470,6 +2503,9 @@ The revision is not in review	Ревизия не находится на рец
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранного стиля ревизий больше нет ни в одном стандарте проекта, и он не действует: выберите другой или восстановите его файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
 The scale must be greater than 0	Масштаб должен быть больше 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Раздел [mill_lift] должен поднять инструмент в строке перед {x} и {y} и опустить его в строке после них
+The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
+The section needs a name	Разделу нужно имя
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The sides of the outline cross or touch each other	Стороны контура пересекаются или касаются друг друга
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляция остановилась на {} с в шаге {}: схеме и программе ПЛК нужно слишком много вычислений. Задайте меньшее ожидание или более длинный цикл ПЛК
@@ -2481,6 +2517,9 @@ The symbol has no inputs	У символа нет входов
 The symbol has no name.	У символа нет имени.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Символ {} взят из стандарта {}: чтобы изменить символ проекта, удалите его из стандарта или уберите стандарт из списка
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	У символа {} были бы другие точки подключения, чем у заменяемого: отсутствуют {}; новые {}. Задайте обоим одинаковые обозначения и положения
+The template has no section	В шаблоне нет ни одного раздела
+The template is longer than {} characters	Шаблон длиннее {} символов
+The template of {} has no section [{}]	В шаблоне станка {} нет раздела [{}]
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основная надпись {} взята из стандарта {}: чтобы изменить надпись проекта, удалите её из стандарта или уберите стандарт из списка
@@ -2489,6 +2528,7 @@ The view {} has no input named {}	В представлении {} нет пол
 The wall zone and the distance of the points cannot be negative	Зона у стен и расстояние между точками не могут быть отрицательными
 The weather file has {} of the 8760 hours of a year	В файле погоды {} из 8760 часов года
 The weather file states no latitude and longitude	В файле погоды не указаны широта и долгота
+The wire {} – {} is locked: unlock it first	Провод {} – {} заблокирован: сначала разблокируйте его
 The workbook has no sheet	В книге нет листа
 The working plane has to lie between the floor and the ceiling at {} mm	Рабочая плоскость должна лежать между полом и потолком на {} mm
 The year of weather does not hold the 8760 hours of a year	Год погоды не содержит 8760 часов года
@@ -2513,7 +2553,9 @@ This computer has no ID in the project	У этого компьютера нет
 This computer is registered in the client table of neither side	Этот компьютер не зарегистрирован в таблице клиентов ни одной из сторон
 This computer keeps no record of its working copies	Этот компьютер не ведёт записи своих рабочих копий
 This format needs a page	Для этого формата нужен лист
+This is no file of a CNC machine	Это не файл станка с ЧПУ
 This is subproject {} of {}	Это подпроект {} проекта {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Эта программа срезает удерживающие перемычки: деталь, которая ещё находится в листе, отделится. Сначала выломайте или закрепите детали
 This project is not a subproject	Этот проект не является подпроектом
 Thousand circular mils	Тысяча круговых милов
 Threads	Резьбы
@@ -2548,6 +2590,8 @@ Title block {} comes from standard {}, further down the list than {}	Основ�
 Title blocks and report forms	Основные надписи и формы отчётов
 To order	Заказать
 Tonne	Тонна
+Tool number {} is used twice	Номер инструмента {} используется дважды
+Tool {} has no usable size	У инструмента {} нет пригодного размера
 Total length (m)	Общая длина (м)
 Total length (mm)	Общая длина (мм)
 Total price	Общая стоимость
@@ -2600,8 +2644,10 @@ Twin ferrules	Двойные наконечники-гильзы
 Two connection points are named {}.	Две точки подключения называются {}.
 Two connection symbols on page {} lie on the same point	Два символа соединений на странице {} лежат в одной точке
 Two devices of this run would get the tag {}	Два устройства этой нумерации получили бы обозначение {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номера рядом нельзя различить: задайте одному ширину, как в {number:3}
 Two pages would get the same name	Два листа получили бы одно и то же имя
 Two points of an escape route lie on each other	Две точки эвакуационного пути лежат друг на друге
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Две программы получили бы одно имя: нужно {enclosure} или {enclosure_number}, а также {sheet} или {number}
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
 Type designation (%)	Обозначение типа (%)
 Type numbers	Номера типов
@@ -2713,6 +2759,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Цвет прово�
 Wire colours and cross-sections	Цвета проводов и сечения
 Wire crossings and connections	Пересечения и соединения проводов
 Wire defaults	Параметры проводов по умолчанию
+Wire end terminal	Наконечник провода
 Wire jumper	Проволочная перемычка
 Wire list (panel routing)	Список проводов (прокладка в шкафу)
 Wire marker	Маркировка провода
@@ -2720,6 +2767,7 @@ Wire no.	№ провода
 Wire number {} is used for {} different potentials	Номер провода {} используется для разных потенциалов ({})
 Wire refers to unknown connection class {}	Соединение ссылается на неизвестный класс соединения {}
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
+Wire {} – {} changed after one end of it was connected	Провод {} – {} изменён после подключения одного конца
 Wires at connection points	Провода в точках подключения
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Провода, символы кабелей, определения соединений, определения кабелей, шинные соединения и полевые кабели привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки
@@ -2743,8 +2791,12 @@ Wrong number of values for {}	Неверное количество значен
 XLPE / EPR (90 °C)	СПЭ / EPR (90 °C)
 Year of construction	Год выпуска
 Zener diode	Стабилитрон
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" не может быть концом имени программы: допускается от 1 до {} букв от A до Z, цифр, - и _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	«{}» не является исключением: нужны диаметр и инструмент, например 4.1 T4
+\"{}\" is no setting	\"{}\" не является настройкой
+\"{}\" is no value of {}	\"{}\" не является значением {}
 \"{}\" is not a file name	«{}» не является именем файла
+a brace has no counterpart	у фигурной скобки нет пары
 above	сверху
 accepted	принят
 added	добавлено
@@ -2852,7 +2904,11 @@ supply	питание
 terminals {} – {}	клеммы {} – {}
 the definition of the library symbol has other connection points	в определении библиотечного символа другие точки подключения
 the library symbol is not in the file	библиотечного символа нет в файле
+the line has a control character	строка содержит управляющий символ
 the macro names no library symbol for it	макрос не указывает для него библиотечный символ
+the section [{}] has no placeholder \"{}\"	в разделе [{}] нет подстановки \"{}\"
+the section [{}] is there twice	раздел [{}] указан дважды
+there is no section [{}]	раздела [{}] не существует
 this version cannot read the object	эта версия не может прочитать объект
 through cable passages into the neighbouring enclosure	через кабельные проходы в соседний шкаф
 turquoise	бирюзовый
@@ -3026,6 +3082,7 @@ yellow	жёлтый
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} идёт к двери: его нельзя провести через его опорные точки. Удалите их.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: изгибы меньше радиуса изгиба ({} мм)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: опорные точки не оставляют места для изгиба с радиусом {} мм. Прокладывается без опорных точек; раздвиньте их.
+{} – nothing is made on it	{} – на нём ничего не изготавливается
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: соединены на однолинейной схеме, но не на схеме
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-трекер {}: его цепочки различаются по напряжению ({} В и {} В)
@@ -3062,6 +3119,7 @@ yellow	жёлтый
 {}: category 4 needs a high DCavg and MTTFd	{}: для категории 4 нужны высокие DCavg и MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: для категории {} нужен DCavg не менее 60 %
 {}: category {} needs measures against common cause failure	{}: для категории {} нужны меры против отказов по общей причине
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: символы этого имени, которые могли бы завершить комментарий или строку, записаны в программе как _
 {}: column {} holds a formula without a value: {}	{}: столбец {} содержит формулу без значения: {}
 {}: compression method not supported	{}: метод сжатия не поддерживается
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки подключения {} символа подключены; парной перекрёстной ссылкой может быть только изображение без проводов
@@ -3114,6 +3172,8 @@ yellow	жёлтый
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
 {}: no light	{}: нет света
 {}: no part assigned	{}: изделие не назначено
+{}: no second program can cut the holding tabs, its program format names no path	{}: никакая вторая программа не может срезать удерживающие перемычки, формат программы не задаёт пути
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: никакая вторая программа не может срезать удерживающие перемычки, в шаблоне нет раздела [rework] со строкой, которая останавливает станок
 {}: no service space of {} mm in front of {} (the door is too close)	{}: нет зоны обслуживания {} мм перед {} (дверь слишком близко)
 {}: none for this cross-section	{}: нет для этого сечения
 {}: not in the single-line diagram	{}: нет на однолинейной схеме
@@ -3233,6 +3293,7 @@ yellow	жёлтый
 {}: {} is higher than the ceiling	{}: {} выше потолка
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} находится в зазоре ЭМС {} ({} мм)
 {}: {} is inside the ventilation clearance of {}	{}: {} находится в зазоре для вентиляции {}
+{}: {} is left to the hand: {}	{}: {} остаётся для ручной работы: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} предназначен для монтажной рейки, но установлен непосредственно на панель
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} рассчитан на системы сборных шин с межосевым расстоянием {} мм, шины, на которых он установлен, расположены через {} мм
 {}: {} is not a number	{}: {} не является числом
