@@ -3826,7 +3826,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	試験用接続端子付き引下げ導線 {} 本、導体 {} m
 {} entries in {}	{1} 内のエントリ {0} 件
 {} errors	{} 件のエラー
-{} errors, {} warnings	エラー {} 件、警告 {} 件
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	プロジェクトデータ: エラー {} 件、警告 {} 件、注記 {} 件。エンジニアリングチェック: エラー {} 件、警告 {} 件
 {} example catalog parts refreshed	{} 個のサンプルカタログ部品を更新しました
 {} favorites added	お気に入りを {} 件追加しました

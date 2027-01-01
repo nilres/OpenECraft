@@ -647,6 +647,7 @@ Part data is maintained in the parts management	Parça verileri parça yönetimi
 Part number	Parça numarası
 Part number already exists	Parça numarası zaten var
 Part number of the luminaire	Armatürün parça numarası
+Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part picture	Parça resmi
 Part {}	Parça {}
 Partition	Ayırma plakası
@@ -1108,6 +1109,7 @@ yes	evet
 {} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} circuits	{} devre
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin
+{} errors, {} warnings	{} hata, {} uyarı
 {} exists already	{} zaten var
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is missing at this revision	{} bu revizyonda yok

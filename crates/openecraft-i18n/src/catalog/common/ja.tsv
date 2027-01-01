@@ -638,6 +638,7 @@ Part data is maintained in the parts management	部品データは部品管理�
 Part number	部品番号
 Part number already exists	部品番号は既に存在します
 Part number of the luminaire	照明器具の部品番号
+Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part picture	部品画像
 Part {}	部品 {}
 Partition	仕切り板
@@ -1084,6 +1085,7 @@ yes	はい
 {} cannot be operated by hand	{} は手動で操作できません
 {} circuits	{} 回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} は床置きではありません: 床置きとしてマークされた部品を選択してください
+{} errors, {} warnings	エラー {} 件、警告 {} 件
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません

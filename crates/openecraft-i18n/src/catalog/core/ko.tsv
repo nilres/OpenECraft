@@ -1537,7 +1537,6 @@ Part description	부품 설명
 Part differs	부품이 다름
 Part note	부품 메모
 Part numbers	부품 번호
-Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
 Partition {}	격벽 {}

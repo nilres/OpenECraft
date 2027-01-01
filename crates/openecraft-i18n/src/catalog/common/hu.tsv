@@ -649,6 +649,7 @@ Part data is maintained in the parts management	Az alkatrészadatok karbantartá
 Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part number of the luminaire	A lámpatest cikkszáma
+Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
 Partition	Válaszfal
@@ -1108,6 +1109,7 @@ yes	igen
 {} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
+{} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} exists already	{} már létezik
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is missing at this revision	{} hiányzik ebből a revízióból

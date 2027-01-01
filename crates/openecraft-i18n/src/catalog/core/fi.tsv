@@ -739,7 +739,6 @@ Cover sheet, table of contents, schematic pages with function and location, devi
 Create projects	Luo projekteja
 Creation date	Luontipäivä
 Cross fitting	Ristiliitin
-Cross reference	Ristiviittaus
 Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
 Cross-section of the motor circuit	Moottoripiirin poikkipinta-ala
@@ -952,7 +951,6 @@ EMC environment	EMC-ympäristö
 EPLAN project export (.epj)	EPLAN-projektivienti (.epj)
 EPLAN symbol library (.esl, .epj)	EPLAN-symbolikirjasto (.esl, .epj)
 ERP	ERP
-ERP and PDM numbers of several parts	Useiden osien ERP- ja PDM-numerot
 ERP item master and bill of materials (CSV)	ERP-nimikerekisteri ja osaluettelo (CSV)
 ETIM class	ETIM-luokka
 Each connection point of a device by its designation, with everything it is wired to	Laitteen jokainen liitäntäpiste merkintänsä mukaan ja kaikki, mihin se on johdotettu
@@ -2310,8 +2308,6 @@ Part description	Osan kuvaus
 Part differs	Osa poikkeaa
 Part note	Osan huomautus
 Part numbers	Osanumerot
-Part numbers given twice	Kahdesti annetut osanumerot
-Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part variants that are their own base	Osamuunnelmat, jotka ovat oma kantansa
 Part {} contains itself: {}	Osa {} sisältää itsensä: {}
 Part {} is a variant of itself: {}	Osa {} on oman itsensä muunnelma: {}

@@ -3949,7 +3949,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} descidas com conexões de medição, {} m de condutores
 {} entries in {}	{} entradas em {}
 {} errors	{} erros
-{} errors, {} warnings	{} erros, {} avisos
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} erros, {} avisos, {} observações nos dados do projeto; verificação de engenharia: {} erros, {} avisos
 {} example catalog parts refreshed	{} peças do catálogo de exemplo atualizadas
 {} favorites added	{} favoritos adicionados

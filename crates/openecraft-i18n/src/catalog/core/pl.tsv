@@ -1632,7 +1632,6 @@ Part description	Opis artykułu
 Part differs	Inny artykuł
 Part note	Uwaga do artykułu
 Part numbers	Numery artykułów
-Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
 Partial	Częściowa

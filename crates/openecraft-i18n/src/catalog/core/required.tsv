@@ -739,7 +739,6 @@ Cover sheet, table of contents, schematic pages with function and location, devi
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación
 Cross fitting	Kreuzverschraubung	Raccord en croix	Racor en cruz
-Cross reference	Querverweis	Renvoi	Referencia cruzada
 Cross reference display	Querverweisanzeige	Affichage des renvois	Visualización de referencias cruzadas
 Cross-section and cut length	Querschnitt und Zuschnittlänge	Section et longueur de coupe	Sección y longitud de corte
 Cross-section of the motor circuit	Querschnitt des Motorstromkreises	Section du circuit moteur	Sección del circuito del motor
@@ -954,7 +953,6 @@ EMC environment	EMV-Umgebung	Environnement CEM	Entorno CEM
 EPLAN project export (.epj)	EPLAN-Projektexport (.epj)	Export de projet EPLAN (.epj)	Exportación de proyecto EPLAN (.epj)
 EPLAN symbol library (.esl, .epj)	EPLAN-Symbolbibliothek (.esl, .epj)	Bibliothèque de symboles EPLAN (.esl, .epj)	Biblioteca de símbolos de EPLAN (.esl, .epj)
 ERP	ERP	ERP	ERP
-ERP and PDM numbers of several parts	ERP- und PDM-Nummern mehrerer Artikel	Numéros ERP et PDM de plusieurs articles	Números ERP y PDM de varios artículos
 ERP item master and bill of materials (CSV)	ERP-Artikelstamm und Stückliste (CSV)	Données articles ERP et nomenclature (CSV)	Maestro de artículos ERP y lista de materiales (CSV)
 ETIM class	ETIM-Klasse	Classe ETIM	Clase ETIM
 Each connection point of a device by its designation, with everything it is wired to	Jeder Anschlusspunkt eines Betriebsmittels nach seiner Bezeichnung, mit allem, womit er verdrahtet ist	Chaque point de connexion d'un appareil par sa désignation, avec tout ce à quoi il est câblé	Cada punto de conexión de un aparato por su designación, con todo a lo que está cableado
@@ -2319,8 +2317,6 @@ Part description	Artikelbeschreibung	Description de l'article	Descripción del a
 Part differs	Artikel abweichend	Article différent	Artículo distinto
 Part note	Artikelbemerkung	Remarque sur l'article	Nota del artículo
 Part numbers	Artikelnummern	Références d'article	Números de artículo
-Part numbers given twice	Doppelt vergebene Artikelnummern	Numéros d'article attribués deux fois	Números de artículo asignados dos veces
-Part numbers that differ only in case	Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden	Numéros d'article qui ne diffèrent que par la casse	Números de artículo que solo difieren en mayúsculas y minúsculas
 Part variants that are their own base	Artikelvarianten, die ihre eigene Basis sind	Variantes d'articles qui sont leur propre base	Variantes de artículos que son su propia base
 Part {} contains itself: {}	Artikel {} enthält sich selbst: {}	L'article {} se contient lui-même : {}	El artículo {} se contiene a sí mismo: {}
 Part {} is a variant of itself: {}	Artikel {} ist eine Variante seiner selbst: {}	L'article {} est une variante de lui-même : {}	El artículo {} es una variante de sí mismo: {}

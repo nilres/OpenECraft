@@ -4,7 +4,8 @@
 //! selection: what they name may stand elsewhere, so they are not checked this way.
 
 use super::{check_parts_with, Finding, Severity};
-use crate::{variant, Lifecycle, Manufacturers, Part};
+use crate::portal::Lifecycle;
+use crate::{variant, Manufacturers, Part};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 

@@ -40,6 +40,10 @@ fn text(finding: &Finding) -> String {
 }
 
 impl Check {
+    pub fn new(without: BTreeSet<String>) -> Check {
+        Check { without, ..Default::default() }
+    }
+
     /// Checks the parts, or forgets what was found once the window is closed.
     pub fn run(&mut self, parts: &[Part], makers: &Manufacturers) {
         self.found.clear();

@@ -135,7 +135,7 @@ impl ManagerApp {
             require_encryption,
             view: View::Parts,
             makers: Default::default(),
-            check: Check { without: cc.storage.and_then(|s| eframe::get_value(s, WITHOUT_KEY)).unwrap_or_default(), ..Default::default() },
+            check: Check::new(cc.storage.and_then(|s| eframe::get_value(s, WITHOUT_KEY)).unwrap_or_default()),
             attach_kind: None,
             user_name: String::new(),
             password: String::new(),

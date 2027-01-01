@@ -1620,7 +1620,6 @@ Part description	Popis artiklu
 Part differs	Artikl se liší
 Part note	Poznámka k artiklu
 Part numbers	Čísla artiklů
-Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part {} contains itself: {}	Díl {} obsahuje sám sebe: {}
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
 Partial	Částečně

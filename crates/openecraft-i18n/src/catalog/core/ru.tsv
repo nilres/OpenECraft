@@ -1619,7 +1619,6 @@ Part description	Описание изделия
 Part differs	Изделие отличается
 Part note	Примечание к изделию
 Part numbers	Номера изделий
-Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
 Partial	Частично
 Partition {}	Перегородка {}
