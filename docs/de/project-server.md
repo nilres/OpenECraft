@@ -36,7 +36,7 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   Zugriffseinstellungen), die Sitzungen (die offenen mit ihrem Benutzer, Projekt,
   Beginn, letzter Aktivität, Speicherungen und gesperrten Seiten, und den Verlauf der
   beendeten mit ihrer Dauer und wie sie endeten: geschlossen, abgelaufen, abgemeldet
-  oder Benutzer gelöscht), die Benutzer (Rolle, Projekte, Gruppen, Passwort), die
+  oder Benutzer gelöscht), die Benutzer (Rolle, Projekte, Gruppen, Profil, Passwort), die
   Zugriffsrechte (Zugriff ohne Anmeldung, definierte Rollen, Zuweisungen) und die
   Verzeichnisdienste (Active Directory, LDAP, mit einem Test der Verbindung und einer
   Anmeldung). *Prüfprotokoll* eines Projekts zeigt dessen Protokoll für die Prüfung vor
@@ -196,7 +196,11 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   Projekts dürfen Verweigerungen dafür hinzufügen, aber nur Administratoren heben sie
   auf. Benutzernamen haben höchstens 64 Zeichen und keine Steuerzeichen; ein neuer
   Benutzer braucht eine Rolle, Verzeichnisgruppen oder eine Zuweisung in den
-  Zugriffseinstellungen. Das Abmelden schließt die mit dieser Anmeldung geöffneten
+  Zugriffseinstellungen. Administratoren können einem Konto ein **Profil** geben
+  (vollständiger Name, Kurzzeichen, Telefon, E-Mail): Wer am selben Projekt arbeitet,
+  sieht es im Fenster *Projektserver* (*Auch in diesem Projekt*) und in der Meldung einer
+  abgelehnten Sperre oder Änderung, die alle nennt, die etwas davon gesperrt haben.
+  Anonyme Aufrufer erhalten nur die Benutzernamen. Das Abmelden schließt die mit dieser Anmeldung geöffneten
   Projekte und gibt ihre Sperren frei; das Löschen eines Benutzers schließt alle
   seine. Eine fehlgeschlagene Anmeldung antwortet `wrong user name or password`,
   welches von beiden auch falsch war.

@@ -344,6 +344,7 @@ function privacy() {
   return [
     t("The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions."),
     t("A project names who changed it last."),
+    t("The profile of an account (full name, code, phone, email), as an administrator entered it, is shown to the signed-in users who work on the same project."),
   ];
 }
 

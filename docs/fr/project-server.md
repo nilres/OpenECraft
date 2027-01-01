@@ -37,7 +37,7 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   verrouillées, et l'historique de celles qui sont terminées avec leur durée et la façon
   dont elles ont pris fin : fermée, expirée, déconnectée ou utilisateur supprimé), les
   utilisateurs (rôle, projets, groupes,
-  mot de passe), les droits d'accès (accès sans connexion, rôles définis, attributions) et
+  profil, mot de passe), les droits d'accès (accès sans connexion, rôles définis, attributions) et
   les annuaires (Active Directory, LDAP, avec un test de la connexion et d'une ouverture de
   session). *Rapport de vérification* d'un projet montre son rapport pour la vérification
   sur site, conçu pour une tablette ou un téléphone : les réviseurs et les éditeurs y
@@ -192,7 +192,11 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   peuvent pas utiliser le nom d'un compte. Les responsables d'un projet peuvent y ajouter
   des refus, mais seuls les administrateurs les lèvent. Les noms d'utilisateur ont au plus
   64 caractères et aucun caractère de contrôle ; un nouvel utilisateur a besoin d'un rôle,
-  de groupes d'annuaire ou d'une attribution dans les paramètres d'accès. Se déconnecter
+  de groupes d'annuaire ou d'une attribution dans les paramètres d'accès. Les administrateurs peuvent donner un **profil** à un compte
+  (nom complet, code, téléphone, e-mail) : qui travaille sur le même projet le voit dans le
+  volet *Serveur de projets* (*Aussi dans ce projet*) et dans le message d'un verrou ou d'une
+  modification refusés, qui nomme tous ceux qui en détiennent une partie. Les appelants
+  anonymes ne reçoivent que les noms d'utilisateur. Se déconnecter
   ferme les projets ouverts avec cette connexion et libère leurs verrous ; supprimer un
   utilisateur ferme tous les siens. Une connexion échouée répond
   `wrong user name or password`, quel que soit celui des deux qui était faux.

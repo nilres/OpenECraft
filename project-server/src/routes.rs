@@ -16,9 +16,9 @@ use axum::{Json, Router};
 use openecraft_auth::admin::{self, DirectoryEntry, DirectoryTestRequest};
 use openecraft_auth::{AccessFile, ClientIp, Directory, SignInError, Throttle};
 use openecraft_core::collab::{
-    changes, check_section_grants, copy_of, merge, save_plan, SavePlan, section_scope, valid_name, with_tied, Access, CopyRequest, CopySource, CreateRequest, CurrentAccount, FolderList, FolderRename, FolderRequest, Grant, Lock, LockRequest,
+    changes, check_section_grants, copy_of, merge, named, save_plan, SavePlan, section_scope, valid_name, with_tied, Access, CopyRequest, CopySource, CreateRequest, CurrentAccount, FolderList, FolderRename, FolderRequest, Grant, Lock, LockRequest,
     LoginRequest, LoginResponse, ProjectMove,
-    InspectionSheet, InspectionUpdate, OpenRequest, Opened, Owned, Policy, ProjectAccess, ProjectProperties, ProjectRight, ProjectRole, ProjectSummary, ProjectUser, PropertiesUpdate, Right, SaveRequest, SectionRights, ServerInfo, Session, SessionList, Settings, Snapshot, Status, Subject,
+    InspectionSheet, InspectionUpdate, OpenRequest, Opened, Owned, Policy, Present, Profile, ProjectAccess, ProjectProperties, ProjectRight, ProjectRole, ProjectSummary, ProjectUser, PropertiesUpdate, Right, SaveRequest, SectionRights, ServerInfo, Session, SessionList, Settings, Snapshot, Status, Subject,
     Target, UserUpdate, API_PREFIX, SERVER,
 };
 use openecraft_core::finite::first_not_finite;
@@ -263,15 +263,21 @@ impl From<LockError> for AppError {
     fn from(e: LockError) -> Self {
         match e {
             LockError::Expired => AppError::new(StatusCode::GONE, "the session has expired, open the project again".into()),
-            LockError::Held(l) => AppError::new(StatusCode::CONFLICT, format!("{} is locked by {}", describe(l.target, None), l.user)).code(error_codes::LOCKED),
+            LockError::Held(held) => held_error(&held, None, &[]),
         }
     }
 }
 
-/// A lock error naming the page as the users see it.
-fn lock_error(e: LockError, project: Option<&Project>) -> AppError {
+/// Names everything `held` and who holds it, with what `people` tells about them.
+fn held_error(held: &[Lock], project: Option<&Project>, people: &[Present]) -> AppError {
+    let held: Vec<String> = held.iter().map(|l| format!("{} is locked by {}", describe(l.target, project), named(people, &l.user))).collect();
+    AppError::new(StatusCode::CONFLICT, held.join("; ")).code(error_codes::LOCKED)
+}
+
+/// A lock error naming the page as the users see it and every holder with their profile.
+fn lock_error(e: LockError, project: &Project, people: &[Present]) -> AppError {
     match e {
-        LockError::Held(l) => AppError::new(StatusCode::CONFLICT, format!("{} is locked by {}", describe(l.target, project), l.user)).code(error_codes::LOCKED),
+        LockError::Held(held) => held_error(&held, Some(project), people),
         e => e.into(),
     }
 }
@@ -562,9 +568,18 @@ impl Server {
         Ok(Snapshot { revision: entry.revision, project: entry.project.clone(), locks: redact(self.sessions.locks(name), own), ignored: Vec::new(), saves: entry.saves.clone() })
     }
 
-    fn status(&self, name: &str, own: Option<&str>) -> Result<Status> {
+    fn status(&self, name: &str, own: Option<&str>, caller: &Caller) -> Result<Status> {
         let entry = self.store.get(name).ok_or_else(|| not_found(name))?;
-        Ok(Status { revision: entry.revision, locks: redact(self.sessions.locks(name), own) })
+        Ok(Status { revision: entry.revision, locks: redact(self.sessions.locks(name), own), people: self.people(name, caller) })
+    }
+
+    /// Who has the project open, as `caller` may see it: anonymous callers get no profiles.
+    fn people(&self, name: &str, caller: &Caller) -> Vec<Present> {
+        let profile = |user: &str| {
+            let account = self.users.accounts.iter().filter(|_| caller.kind != CallerKind::Anonymous).find(|a| a.user.name.eq_ignore_ascii_case(user));
+            account.map(|a| a.user.profile.clone()).unwrap_or_default()
+        };
+        self.sessions.users(name).into_iter().map(|user| Present { profile: profile(&user), user }).collect()
     }
 
     fn exists(&self, name: &str) -> Result<()> {
@@ -582,7 +597,7 @@ impl Server {
         }
         log::info!("{user} opened {name}");
         let snapshot = self.snapshot(name, Some(&session.session))?;
-        Ok(Opened { session, first_id, snapshot, rights: caller.offered(name).into_iter().collect(), sections: caller.sections(name) })
+        Ok(Opened { session, first_id, snapshot, rights: caller.offered(name).into_iter().collect(), sections: caller.sections(name), people: self.people(name, caller) })
     }
 
     /// The grants on a project and the roles `caller` may give.
@@ -824,7 +839,7 @@ async fn save_properties(State(state): State<AppState>, headers: HeaderMap, Path
             let user = caller.name(&req.user, &server.users)?;
             let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
             if let Some(l) = server.sessions.locks(&name).into_iter().find(|l| l.target == Target::Project) {
-                return Err(AppError::new(StatusCode::CONFLICT, format!("the project data is locked by {}", l.user)).code(error_codes::LOCKED));
+                return Err(held_error(&[l], None, &server.people(&name, &caller)));
             }
             if server.store.at(&name, req.revision).is_none_or(|base| base.info != entry.project.info) {
                 return Err(changed(&name, entry.revision));
@@ -985,7 +1000,7 @@ fn planned(req: &SaveRequest, name: &str, caller: &Caller, stored: &Project, bas
 
 /// `mine` merged into `stored` with what the session `own` has locked but for `ignored`. The inner error: the grants on
 /// working sections do not allow it.
-fn merged(mine: &Project, name: &str, caller: &Caller, stored: &Project, locks: &[Lock], own: &str, ignored: &[Target]) -> Result<Result<Project>> {
+fn merged(mine: &Project, name: &str, caller: &Caller, stored: &Project, (locks, people): (&[Lock], &[Present]), own: &str, ignored: &[Target]) -> Result<Result<Project>> {
     let mut owned = Owned::of(locks, own);
     for t in ignored {
         owned.remove(*t);
@@ -997,7 +1012,7 @@ fn merged(mine: &Project, name: &str, caller: &Caller, stored: &Project, locks: 
             Target::Project => false,
         });
         if let Some(l) = removed {
-            return Err(AppError::new(StatusCode::CONFLICT, format!("{} cannot be deleted, it is locked by {}", describe(l.target, Some(stored)), l.user)).code(error_codes::LOCKED));
+            return Err(AppError::new(StatusCode::CONFLICT, format!("{} cannot be deleted, it is locked by {}", describe(l.target, Some(stored)), named(people, &l.user))).code(error_codes::LOCKED));
         }
     }
     if !owned.pages.is_empty() {
@@ -1057,20 +1072,20 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         let (req, entry, SavePlan { ignored, lock: locked, .. }, changed) = planned.await??;
         #[cfg(test)]
         compared(&state).await;
-        let locks = {
+        let (locks, people) = {
             let mut server = lock_server(&state);
             // The session may have ended while the projects were compared, and its locks with it.
             server.sessions.touch(&name, &session, Instant::now())?;
             if !locked.is_empty() {
-                server.sessions.lock(&name, &session, &locked, Instant::now()).map_err(|e| lock_error(e, Some(&entry.project)))?;
+                server.sessions.lock(&name, &session, &locked, Instant::now()).map_err(|e| lock_error(e, &entry.project, &server.people(&name, &caller)))?;
             }
-            server.sessions.locks(&name)
+            (server.sessions.locks(&name), server.people(&name, &caller))
         };
         let (of, own, without) = (name.clone(), session.session.clone(), ignored.clone());
         let merged = blocking(move || -> Result<_> {
             let (mine, old) = (&req.project, &entry.project);
             // One the rights on working sections do not allow frees what was locked for this save alone.
-            let merged = merged(mine, &of, &caller, old, &locks, &own, &without)?;
+            let merged = merged(mine, &of, &caller, old, (&locks, &people), &own, &without)?;
             let prepared = match merged.and_then(|project| Ok(Prepared::save(&of, &entry, project, &user, openecraft_auth::unix_now())?)) {
                 Ok(prepared) => prepared,
                 refused => return Ok(refused),
@@ -1114,7 +1129,7 @@ async fn status(State(state): State<AppState>, headers: HeaderMap, Path(name): P
     caller.owns(&session)?;
     server.exists(&name)?;
     server.sessions.touch(&name, &session, Instant::now())?;
-    Ok(Json(server.status(&name, Some(&session.session))?))
+    Ok(Json(server.status(&name, Some(&session.session), &caller)?))
 }
 
 async fn session_snapshot(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(session): Json<Session>) -> Result<Json<Snapshot>> {
@@ -1148,8 +1163,8 @@ async fn lock(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         if let Some(sections) = caller.sections(&name) {
             req.targets.iter().try_for_each(|t| sections.may_lock(&project, *t)).map_err(|reason| AppError::new(StatusCode::FORBIDDEN, reason))?;
         }
-        server.sessions.lock(&name, &req.session, &req.targets, Instant::now()).map_err(|e| lock_error(e, Some(&project)))?;
-        Ok(Json(server.status(&name, Some(&req.session.session))?))
+        server.sessions.lock(&name, &req.session, &req.targets, Instant::now()).map_err(|e| lock_error(e, &project, &server.people(&name, &caller)))?;
+        Ok(Json(server.status(&name, Some(&req.session.session), &caller)?))
     })
     .await
 }
@@ -1163,7 +1178,7 @@ async fn release(State(state): State<AppState>, headers: HeaderMap, Path(name): 
         caller.owns(&req.session)?;
         server.exists(&name)?;
         server.sessions.release(&name, &req.session, &req.targets, Instant::now())?;
-        Ok(Json(server.status(&name, Some(&req.session.session))?))
+        Ok(Json(server.status(&name, Some(&req.session.session), &caller)?))
     })
     .await
 }
@@ -1178,7 +1193,7 @@ async fn close(State(state): State<AppState>, headers: HeaderMap, Path(name): Pa
         server.exists(&name)?;
         server.sessions.close(&name, &session)?;
         log::info!("{} closed {name}", session.user);
-        Ok(Json(server.status(&name, None)?))
+        Ok(Json(server.status(&name, None, &caller)?))
     })
     .await
 }
@@ -1532,6 +1547,7 @@ async fn save_user(State(state): State<AppState>, ClientIp(client): ClientIp, he
         }
         None => None,
     };
+    let profile = req.profile.map(Profile::checked).transpose().map_err(bad)?;
     let groups = req.groups.map(|g| g.into_iter().map(|g| g.trim().to_string()).filter(|g| !g.is_empty()).collect::<Vec<_>>());
     // The account as it will be: administrators by role, grant or group count.
     let mut after = server.user_list();
@@ -1554,6 +1570,9 @@ async fn save_user(State(state): State<AppState>, ClientIp(client): ClientIp, he
             if let Some(g) = groups.filter(|_| a.user.provider.is_empty()) {
                 a.user.groups = g;
             }
+            if let Some(p) = profile {
+                a.user.profile = p;
+            }
             if let Some(h) = hash {
                 a.password = h;
                 a.sessions.clear();
@@ -1567,7 +1586,7 @@ async fn save_user(State(state): State<AppState>, ClientIp(client): ClientIp, he
             if req.role.is_none() && groups.as_ref().is_none_or(Vec::is_empty) && !granted {
                 return Err(bad("a new user needs a role (viewer, reviewer, editor, manager or admin), groups or grants in the access settings"));
             }
-            let user = ProjectUser { name: name.clone(), role: req.role, projects: req.projects, groups: groups.unwrap_or_default(), ..Default::default() };
+            let user = ProjectUser { name: name.clone(), role: req.role, projects: req.projects, groups: groups.unwrap_or_default(), profile: profile.unwrap_or_default(), ..Default::default() };
             server.users.accounts.push(Account { user: user.clone(), password, sessions: Vec::new() });
             user
         }

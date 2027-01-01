@@ -109,7 +109,10 @@ async function adminUsers() {
   html += '<div class="table-wrap"><table class="plain"><thead><tr><th>' + esc(t("User name")) + "</th><th>" + esc(t("Role")) + '</th><th class="hide-narrow">' + esc(t("Projects")) + "</th><th>" + esc(t("Groups")) +
     '</th><th class="hide-narrow">' + esc(t("Directory")) + "</th><th></th></tr></thead><tbody>";
   users.forEach((u, i) => {
-    html += "<tr><td><strong>" + esc(u.name) + "</strong>" + (u.name.toLowerCase() === me ? ' <span class="muted">(' + esc(t("you")) + ")</span>" : "") + "</td><td>" + esc(userRole(u) || "–") +
+    const p = u.profile || {};
+    const profile = [p.full_name, p.code, p.phone, p.email].filter(Boolean).join(", ");
+    html += "<tr><td><strong>" + esc(u.name) + "</strong>" + (u.name.toLowerCase() === me ? ' <span class="muted">(' + esc(t("you")) + ")</span>" : "") +
+      (profile ? '<div class="muted">' + esc(profile) + "</div>" : "") + "</td><td>" + esc(userRole(u) || "–") +
       '</td><td class="hide-narrow">' + esc((u.projects || []).join(", ") || (u.role ? t("All projects") : "")) + "</td><td>" + esc((u.groups || []).join(", ")) + '</td><td class="hide-narrow">' + esc(u.provider || t("Local")) +
       '</td><td class="actions"><button class="small" data-edit="' + i + '">' + esc(t("Edit")) + '</button><button class="small danger" data-del="' + i + '">' + esc(t("Delete")) + "</button></td></tr>";
   });
@@ -136,6 +139,12 @@ function userForm(u, users) {
   html += field("Projects", '<input id="uf-projects" autocomplete="off" value="' + esc(u ? (u.projects || []).join(", ") : "") + '" placeholder="' + esc(t("All projects")) + '">', t("The projects the role applies to (* and ? as wildcards), separated by commas; empty: all"));
   html += field("Groups", '<input id="uf-groups" autocomplete="off" value="' + esc(u ? (u.groups || []).join(", ") : "") + '" placeholder="' + esc(t("separated by commas")) + '"' + (directory ? " disabled" : "") + ">",
     directory ? t("The directory checks the password and sets the groups at every sign-in") : t("Grants of the server's access settings can refer to them"));
+  const profile = (u && u.profile) || {};
+  const value = (id, key) => '<input id="' + id + '" maxlength="200" autocomplete="off" value="' + esc(profile[key] || "") + '">';
+  html += field("Full name", value("uf-full", "full_name"), t("Signed-in users who work on the same project see these values, so that they can ask for a locked page"));
+  html += field("Code", value("uf-code", "code"));
+  html += field("Phone", value("uf-phone", "phone"));
+  html += field("Email", value("uf-email", "email"));
   if (!directory) {
     html += field(u ? "New password" : "Password", '<input id="uf-pw" type="password" autocomplete="new-password"' + (u ? ' placeholder="' + esc(t("unchanged if empty")) + '"' : " required") + ">", tf("At least {} characters", 8));
     html += field("Repeat password", '<input id="uf-pw2" type="password" autocomplete="new-password">');
@@ -155,7 +164,8 @@ function userForm(u, users) {
     if (!directory && password !== el("uf-pw2").value) { message("uf-msg", t("The passwords do not match")); return; }
     if (password && password.length < 8) { message("uf-msg", tp("The password needs at least {} characters", 8)); return; }
     if (!u && users.some(x => x.name.toLowerCase() === name.toLowerCase()) && !confirm(tp("User {} exists already. Change it?", name))) return;
-    const update = { role: el("uf-role").value || null, projects: list(el("uf-projects").value) };
+    const update = { role: el("uf-role").value || null, projects: list(el("uf-projects").value),
+      profile: { full_name: el("uf-full").value, code: el("uf-code").value, phone: el("uf-phone").value, email: el("uf-email").value } };
     if (!directory) update.groups = list(el("uf-groups").value);
     if (password) update.password = password;
     try {

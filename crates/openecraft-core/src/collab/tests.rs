@@ -821,3 +821,15 @@ fn changes_of_property_rows_are_those_of_the_rows_grouped_whole() {
     assert_eq!(changes(&base, &singles[1]), [Target::Page(base.pages[0].id)].into());
     assert_eq!(changes(&base, &singles[7]), [Target::Project].into());
 }
+
+#[test]
+fn a_status_brings_who_else_has_the_project_open() {
+    let (mut sh, _) = shared(Vec::new());
+    assert_eq!((sh.others().count(), sh.named("anna")), (0, "anna".to_string()), "an older server tells nobody");
+    let anna = Present { user: "anna".into(), profile: Profile { full_name: "Anna Berg".into(), code: "AB".into(), ..Default::default() } };
+    sh.status(Status { revision: 3, people: vec![anna, Present { user: "me".into(), ..Default::default() }], ..Default::default() }, &[]);
+    assert_eq!(sh.others().map(|p| p.user.as_str()).collect::<Vec<_>>(), ["anna"]);
+    assert_eq!(sh.named("anna"), "anna (Anna Berg, AB)");
+    sh.status(Status { revision: 3, ..Default::default() }, &[]);
+    assert_eq!(sh.others().count(), 0);
+}
