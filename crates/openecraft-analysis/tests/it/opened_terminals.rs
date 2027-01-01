@@ -36,7 +36,7 @@ fn points(prj: &Project, an: &Analysis) -> [BTreeSet<(String, String, String)>; 
     });
     let row = |card: &String, address: &String, connected: &String| (card.clone(), address.clone(), connected.clone());
     let table = tables::rows(prj, &an.netlist, &an.open, TableKind::Plc).into_iter().map(|r| row(&r.cells[0], &r.cells[1], &r.cells[4]));
-    let report = an.report(prj, ReportKind::PlcAssignment).unwrap().rows.into_iter().map(|r| row(&r[0], &r[1], &r[4]));
+    let report = an.report(prj, ReportKind::PlcAssignment).unwrap().rows.clone().into_iter().map(|r| row(&r[0], &r[1], &r[4]));
     [pane.collect(), table.collect(), report.collect()]
 }
 
@@ -44,7 +44,7 @@ fn points(prj: &Project, an: &Analysis) -> [BTreeSet<(String, String, String)>; 
 fn pins(prj: &Project, an: &Analysis) -> [BTreeSet<(String, String, String)>; 2] {
     let table = tables::rows(prj, &an.netlist, &an.open, TableKind::Plugs).into_iter().map(|r| (r.cells[0].clone(), r.cells[1].clone(), r.cells[5].clone()));
     // The report lists the pins without a symbol too.
-    let report = an.report(prj, ReportKind::PlugDiagram).unwrap().rows.into_iter().map(|r| (r[0].clone(), r[1].clone(), r[4].clone()));
+    let report = an.report(prj, ReportKind::PlugDiagram).unwrap().rows.clone().into_iter().map(|r| (r[0].clone(), r[1].clone(), r[4].clone()));
     let table: BTreeSet<_> = table.collect();
     let report = report.filter(|r| table.iter().any(|t| (&t.0, &t.1) == (&r.0, &r.1))).collect();
     [table, report]
