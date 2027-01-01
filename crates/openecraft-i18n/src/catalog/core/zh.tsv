@@ -116,6 +116,7 @@ Ampere	安
 Ampere-hour meter	安时计
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	客户端 {} 的 ID，但该客户端没有文件 {}（文件中该客户端的 ID 数：{}）
 An address expected instead of {}	此处应为地址，而不是 {}
+An enclosure cannot be its own template	机柜不能作为自己的模板
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An escape route has at least two points	疏散路线至少有两个点
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	疏散路线宽 {} 至 {} mm；更宽的是开放区域或多条路线
@@ -1003,6 +1004,8 @@ It is not known whether {} was sent: the folder does not answer ({}). The next s
 Item	元素
 Item ID	物料 ID
 Items from standards further down the list	来自列表中靠后标准的项
+Items that no longer fit on their face: {}	在其面上放不下的元素：{}
+Items without a counterpart in {}: {}	在 {} 中没有对应的元素：{}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
@@ -1222,6 +1225,8 @@ Mounting diameter	安装直径
 Mounting layout pages	安装布局页
 Mounting marks	安装标记
 Mounting plane	安装平面
+Mounting plane {} does not fit into {}	安装平面 {} 放不进 {}
+Mounting plane {} has another size than in {}: choose its part	安装平面 {} 的尺寸与 {} 中的不同：请选择其部件
 Mounting position	安装方向
 Mounting rails go on the walls and the ceiling	安装导轨只能装在墙面和顶部上
 Mounting site	安装场所
@@ -2282,6 +2287,7 @@ The middle of the furniture has to lie in the floor plan of {}	家具的中心�
 The middle of the item would not be on its support	元件的中心将不在其支承上
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
 The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
+The mounting plate of {} does not fit into {}	{} 的安装板放不进 {}
 The next free id is already in use	下一个空闲 ID 已被占用
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件

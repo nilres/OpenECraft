@@ -493,6 +493,7 @@ Give x and y or a symbol	x と y、またはシンボルを指定してくださ
 Give x and z together	x と z を一緒に指定してください
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	x と z を、1点の番号とともに指定してください: 移動する点、または新しい点を追加する点の後ろ
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
+Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	別のエンクロージャーにあり、このエンクロージャーにない取付面、取付板の範囲、要素の設定 (固定方法、穴あけパターン、干渉クラス、閉止と優先のダクト) を追加します。要素は追加されず、手動で行うことは open に表示されます
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	ページに、その種類の組み込みタイプに基づくタイプを設定します。機能を含むページにはグラフィックタイプを設定できません
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルのテキストからメーカーの配光を与えるか、取り除きます。照明計算は、この部品を持つすべての照明器具にそれを使います
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	壁の窓または天窓(または部屋のすべての窓)に、ある時刻の昼光計算用のブラインドを付けるか、付いているものを変更します: 光を通す割合と開口部の割合を持つ生地、または幅、間隔、傾き、反射率を持つスラット、そしてどこまで下ろすか。新しいブラインドはいっぱいまで下ろされます。ブラインドが覆う窓の部分は、ブラインドを通した分だけ太陽と空の光を通し、ブラインドを通った光の残りは部屋に散乱します。昼光率はブラインドなしで計算されます
@@ -741,6 +742,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	構造管理を一覧表示します: ページのアスペクト、定義済みおよび使用中の識別子、作業領域
 Lists the subprojects taken out of the project, or the project it was taken from	プロジェクトから切り出されたサブプロジェクト、または切り出し元のプロジェクトを一覧表示します
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	配置可能なシンボルを、挿入点からの相対位置で表した接続ポイントと共に一覧表示します。使用停止のシンボルは、検索がそのキーまたは名前の場合だけ表示します
+Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	プロジェクトの中で指定したものに最も近い 10 個のエンクロージャーを、サイズと要素の数、サイズ、位置、部品による割合とともに一覧表示します: take_over_enclosure のテンプレート
 Lists the terminal strips with their number of terminals and length on the rail	端子台を端子数とレール上の長さとともに一覧表示します
 Lists the terminations chosen for wire ends and the kinds there are	電線端末に選んだ端末処理と使用できる種類を一覧表示します
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	ページのシンボル、電線、ケーブル定義線のテキストをテキストモードの表示どおりに一覧表示します。空のものも含みます: フィールド名、テキスト、mm 単位の領域、設定
@@ -1512,6 +1514,7 @@ Text while a revision is in review or was rejected	リビジョンがレビュ�
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	テキスト。{page} や {prop:Name} などのプレースホルダーは描画時に埋め込まれます
 The archive has no {}	アーカイブに {} がありません
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	コーナーの側は縦方向と横方向の各1つです（例：down left）。{} は無効です
+The cabinet to take over from: its name, or its id from similar_enclosures	適用元のエンクロージャー: 名前、または similar_enclosures の id
 The cable definition line crosses no wire	ケーブル定義線がどの電線とも交差していません
 The cable definition line has no length	ケーブル定義線に長さがありません
 The cable has an overall shield	ケーブルに一括シールドがある

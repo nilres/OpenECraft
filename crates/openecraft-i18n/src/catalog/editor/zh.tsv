@@ -188,6 +188,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	在本地部件数据库中添加新部件并更新现有部件
 Adds parts that only exist in the project to the database	将仅存在于项目中的部件添加到数据库
 Adds the identifiers used on pages and in device tags	添加页和设备标识符中使用的标识符
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	添加此机柜缺少的安装平面、安装板区域和元素设置；不添加任何元素，机柜自己的设置保持不变
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	将宏的计划设备添加到区段；区段已有的标识符将被省略
 Adds the project files and archives of a folder and its subfolders	添加文件夹及其子文件夹中的项目文件和归档
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	添加在本机或其他计算机上导出的文件中的工作区；已使用的名称会加上编号
@@ -608,6 +609,7 @@ Compare	比较
 Compare and checkpoints	比较和检查点
 Compare with	比较对象
 Compare with a revision, a checkpoint or another project file and take differences over	与修订、检查点或其他项目文件进行比较，并采用差异
+Compares the size of the cabinets and the number, size, place and parts of their items	比较机柜的尺寸以及其元素的数量、尺寸、位置和部件
 Comparison scheme {}	比较方案 {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完整标识符：{}\n此处缺少的结构部分取自页 (=功能 +位置) 或符号所在的结构框。
 Completed planning data ({})	已完成的规划数据 ({})
@@ -1111,6 +1113,7 @@ Find a command ({})	查找命令 ({})
 Find a command…	查找命令…
 Find and replace in the whole project	在整个项目中查找和替换
 Find results	查找结果
+Find similar enclosures	查找相近的机柜
 Find unused library items	查找未使用的库项目
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	按项编号或 Part Number 属性查找项目部件对应的 Vault 项，并显示物料 ID、修订和生命周期状态的更改以供审阅
 Find…	查找…
@@ -1857,6 +1860,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
 No numbers for	不编号
+No other cabinet in the project	项目中没有其他机柜
 No panel items: place the devices in the panel layout.	没有布局元件：请在安装板布局中放置设备。
 No part matches.	没有匹配的部件。
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	尚无标记为落地安装的部件。请在部件管理中标记：部件编辑器 › 安装数据 › 落地安装。
@@ -1928,6 +1932,7 @@ Nothing to send: the target has every library item of the project as it is.	没�
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
 Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
+Nothing was taken over	没有接受任何内容
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
 Number devices	为设备编号
@@ -2705,6 +2710,7 @@ Selection ({})	选择（{}）
 Selection: {}	选择：{}
 Selective up to (kA)	选择性至 (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	经制造商测试的设备对选择性和后备保护，按部件编号。它们将替代根据时间-电流曲线所作的估算。
+Selects the items	选择这些元素
 Semicircle	半圆
 Semicolon	分号
 Send	发送
@@ -2826,6 +2832,7 @@ Signed in to {} as {}	已作为 {1} 登录到 {0}
 Signed out of Vault	已从 Vault 注销
 Signed with a key that nobody here confirmed: {}	使用此处无人确认的密钥签名：{}
 Signed with a trusted key: {}	已用受信任的密钥签名：{}
+Similar enclosures	相近的机柜
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	仿真项目的电路：操作页上的按钮和开关，观察导线、指示灯和继电器
 Simulation control	仿真控制
 Simulation speed	仿真速度
@@ -2980,6 +2987,7 @@ Take out a subproject	移出子项目
 Take out of the building	移出建筑物
 Take out of the list (its items stay)	从列表中移除（其项保留）
 Take out {} pages…	移出 {} 页…
+Take over	接受
 Take over again	重新接受
 Take over cut lengths	采用下料长度
 Take over selected ({})	采用所选项（{}）
@@ -2992,6 +3000,7 @@ Take the acceptance back	撤销接受
 Take the panel layout from the open mounting layout	从打开的安装布局获取柜体布局
 Take the room out of the building; it stays where it stands	将房间移出建筑物，位置不变
 Taken into the drawing: drawn faded	已采用到图纸中：淡化显示
+Taken over: {} mounting plates and planes, {} items changed	已接受：{} 个安装板和安装平面，已更改 {} 个元素
 Takes over the layers of a settings scheme, e.g. exported from another project	采用设置方案中的图层，例如从其他项目导出的方案
 Takes the comments as function texts (matched by address)	将注释作为功能文本采用（按地址匹配）
 Takes the connection point designations of all functions of this device from the function templates of its parts	从部件的功能模板中采用此设备所有功能的连接点标识
@@ -3345,6 +3354,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	标题栏和报表方案 (
 Title blocks, plot frames and page templates	标题栏、图框和页模板
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	零件服务器上所有项目共享的标题栏、报表方案和图框（零件 › 零件服务器）
 Title or standard, e.g. VDE 0100-600	标题或标准，例如 VDE 0100-600
+To be set by hand:	需要手动设置：
 To do	待完成
 To the element selected first	以最先选择的元素为准
 Toggle corner direction while drawing wires	绘制导线时切换拐角方向
@@ -3998,6 +4008,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}：剥线 {} mm，{}
 {}: the daylight of every hour of the year	{}：全年每小时的日光
 {}: the year of {}	{}：{} 的一年
+{}: {} %, {} of {} items alike	{}：{} %，相近元素 {} / {}
 {}: {} addresses changed	{}：已更改 {} 个地址
 {}: {} changes in the open project (not saved yet)	{}：已打开的项目中有 {} 处更改（尚未保存）
 {}: {} changes saved	{}：已保存 {} 处更改

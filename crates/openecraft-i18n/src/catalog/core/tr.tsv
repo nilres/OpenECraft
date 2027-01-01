@@ -128,6 +128,7 @@ Ampere-hour meter	Amper-saat sayacı
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	{1} dosyası olmayan {0} istemcisinin bir kimliği (dosyalarda bu istemcinin {2} kimliği var)
 An accessory list needs a name	Aksesuar listesinin bir adı olmalıdır
 An address expected instead of {}	{} yerine bir adres bekleniyor
+An enclosure cannot be its own template	Bir pano kendi şablonu olamaz
 An enclosure needs a name	Panonun bir adı olmalı
 An enclosure or panel item shows a tag other than the name of its device	Bir pano veya pano öğesi cihazının adından farklı bir etiket gösteriyor
 An escape route has at least two points	Bir kaçış yolunun en az iki noktası vardır
@@ -1060,6 +1061,8 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	{1} sem
 Item number {} of symbol {} names {} connection points, the symbol has {}	{1} sembolünün {0} öğe numarası {2} bağlantı noktası belirtiyor, sembolün {3} noktası var
 Item numbers of the project's symbols and function definitions	Projenin sembollerinin ve fonksiyon tanımlarının öğe numaraları
 Items from standards further down the list	Listede daha aşağıdaki standartlardan öğeler
+Items that no longer fit on their face: {}	Artık yüzeyine sığmayan öğeler: {}
+Items without a counterpart in {}: {}	{} içinde karşılığı olmayan öğeler: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Köprüler
@@ -1303,6 +1306,8 @@ Mounting diameter	Montaj çapı
 Mounting layout pages	Montaj yerleşimi sayfaları
 Mounting marks	Montaj işaretleri
 Mounting plane	Montaj düzlemi
+Mounting plane {} does not fit into {}	{} montaj düzlemi {} içine sığmıyor
+Mounting plane {} has another size than in {}: choose its part	{} montaj düzleminin boyutu {} içindekinden farklı: parçasını seçin
 Mounting position	Montaj konumu
 Mounting rails go on the walls and the ceiling	Montaj rayları duvarlara ve tavana takılır
 Mounting site	Montaj alanı
@@ -2412,6 +2417,7 @@ The middle of the furniture has to lie in the floor plan of {}	Mobilyanın ortas
 The middle of the item would not be on its support	Öğenin ortası desteğinin üzerinde olmazdı
 The middle of the task area has to lie in the floor plan of {}	Görev alanının ortası {} kat planı içinde olmalıdır
 The missing history of {} library items was added to the master library	{} kitaplık öğesinin eksik geçmişi ana kitaplığa eklendi
+The mounting plate of {} does not fit into {}	{} panosunun montaj plakası {} içine sığmıyor
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda

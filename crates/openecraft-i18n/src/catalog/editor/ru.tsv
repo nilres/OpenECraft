@@ -191,6 +191,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Добавляет новые изделия и обновляет существующие в локальной базе данных изделий
 Adds parts that only exist in the project to the database	Добавляет в базу данных изделия, которые есть только в проекте
 Adds the identifiers used on pages and in device tags	Добавляет идентификаторы, используемые на листах и в обозначениях устройств
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Добавляет монтажные плоскости, площадь монтажной панели и настройки элементов, которых нет у этого корпуса; элементы не добавляются, а то, что указано у него самого, остаётся
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Добавляет запланированные устройства макроса в сегмент; обозначение, которое уже есть в сегменте, пропускается
 Adds the project files and archives of a folder and its subfolders	Добавляет файлы проектов и архивы папки и её вложенных папок
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Добавляет рабочие пространства из файла, экспортированного на этом или другом компьютере; занятое имя получает номер
@@ -625,6 +626,7 @@ Compare	Сравнить
 Compare and checkpoints	Сравнение и контрольные точки
 Compare with	Сравнить с
 Compare with a revision, a checkpoint or another project file and take differences over	Сравнить с ревизией, контрольной точкой или другим файлом проекта и принять различия
+Compares the size of the cabinets and the number, size, place and parts of their items	Сравнивает размер шкафов, а также количество, размер, место и изделия их элементов
 Comparison scheme {}	Схема сравнения {}
 Compartments: {}	Отсеки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Полное обозначение: {}\nНедостающие аспекты берутся из листа (=функц. назначение +место установки) или из рамки структуры, в которой лежит символ.
@@ -1143,6 +1145,7 @@ Find a command ({})	Найти команду ({})
 Find a command…	Найти команду…
 Find and replace in the whole project	Найти и заменить во всём проекте
 Find results	Результаты поиска
+Find similar enclosures	Найти похожие корпуса
 Find unused library items	Найти неиспользуемые элементы библиотеки
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Ищет элементы Vault для изделий проекта по номеру элемента или свойству Part Number и показывает изменения ID позиции, ревизии и состояния жизненного цикла для проверки
 Find…	Найти…
@@ -1911,6 +1914,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Макросов пока нет. Выберите элементы на схеме и сохраните их как макрос.
 No modules: plug in PLC cards of the schematic.	Модулей нет: установите платы ПЛК со схемы.
 No numbers for	Без номеров для
+No other cabinet in the project	В проекте нет другого шкафа
 No other symbol fits these placements	Ни один другой символ не подходит для этих размещений
 No panel items: place the devices in the panel layout.	Нет элементов компоновки: разместите устройства в компоновке шкафа.
 No part matches.	Нет подходящих изделий.
@@ -1989,6 +1993,7 @@ Nothing to send: the target has every library item of the project as it is.	Не
 Nothing to show	Нет данных для отображения
 Nothing to show.	Нечего показать.
 Nothing to show: the other sections are hidden.	Нечего показать: остальные разделы скрыты.
+Nothing was taken over	Ничего не перенято
 Number contacts automatically (13/14, 21/22 …)	Нумеровать контакты автоматически (13/14, 21/22 …)
 Number cores	Нумеровать жилы
 Number devices	Пронумеровать устройства
@@ -2797,6 +2802,7 @@ Selection ({})	Выделение ({})
 Selection: {}	Выделение: {}
 Selective up to (kA)	Селективно до (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Селективность и резервная защита пар устройств, проверенные производителем, по номеру изделия. Они заменяют оценку по время-токовым характеристикам.
+Selects the items	Выбирает элементы
 Semicircle	Полуокружность
 Semicolon	Точка с запятой
 Send	Отправить
@@ -2922,6 +2928,7 @@ Signed out of Vault	Выход из Vault выполнен
 Signed with a key that nobody here confirmed: {}	Подписано ключом, который здесь никто не подтвердил: {}
 Signed with a trusted key: {}	Подписано доверенным ключом: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Выполняет вход через Cloudflare Access в браузере и сохраняет вход для этого пользователя компьютера; выход удаляет его.
+Similar enclosures	Похожие корпуса
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Симулировать цепи проекта: приводить в действие кнопки и выключатели на листе и наблюдать за проводами, лампами и реле
 Simulation control	Управление симуляцией
 Simulation speed	Скорость симуляции
@@ -3081,6 +3088,7 @@ Take out a subproject	Вынести подпроект
 Take out of the building	Вывести из здания
 Take out of the list (its items stay)	Убрать из списка (его элементы остаются)
 Take out {} pages…	Вынести листы ({})…
+Take over	Перенять
 Take over again	Перенять снова
 Take over cut lengths	Принять длины отрезков
 Take over selected ({})	Перенести выбранные ({})
@@ -3093,6 +3101,7 @@ Take the acceptance back	Отменить принятие
 Take the panel layout from the open mounting layout	Взять компоновку шкафа с открытого монтажного плана
 Take the room out of the building; it stays where it stands	Вывести помещение из здания; оно остаётся на своём месте
 Taken into the drawing: drawn faded	Перенесено в чертёж: отображается бледно
+Taken over: {} mounting plates and planes, {} items changed	Перенято монтажных панелей и плоскостей: {}, изменено элементов: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Принимает слои из схемы настроек, например экспортированной из другого проекта
 Takes the comments as function texts (matched by address)	Принимает комментарии как тексты функций (сопоставление по адресу)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Принимает обозначения точек подключения всех функций этого устройства из шаблонов функций его изделий
@@ -3459,6 +3468,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основные надп�
 Title blocks, plot frames and page templates	Основные надписи, рамки листов и шаблоны листов
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Основные надписи, схемы отчётов и рамки, общие для всех проектов на сервере изделий (Изделия › Сервер изделий)
 Title or standard, e.g. VDE 0100-600	Название или стандарт, например VDE 0100-600
+To be set by hand:	Настроить вручную:
 To do	Осталось
 To the element selected first	По элементу, выбранному первым
 Toggle corner direction while drawing wires	Переключать направление угла при рисовании проводов
@@ -4134,6 +4144,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: зачистить {} мм, {}
 {}: the daylight of every hour of the year	{}: дневной свет каждого часа года
 {}: the year of {}	{}: год {}
+{}: {} %, {} of {} items alike	{}: {} %, похожих элементов: {} из {}
 {}: {} addresses changed	{}: изменено адресов: {}
 {}: {} changes in the open project (not saved yet)	{}: изменений в открытом проекте: {} (ещё не сохранены)
 {}: {} changes saved	{}: сохранено изменений: {}

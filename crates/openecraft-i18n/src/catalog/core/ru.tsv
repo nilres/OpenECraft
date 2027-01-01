@@ -128,6 +128,7 @@ Ampere-hour meter	Счётчик ампер-часов
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клиента {}, у которого нет файла {} (число ID этого клиента в файлах: {})
 An accessory list needs a name	Списку принадлежностей нужно имя
 An address expected instead of {}	Вместо {} ожидается адрес
+An enclosure cannot be its own template	Корпус не может быть собственным шаблоном
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An escape route has at least two points	У эвакуационного пути должно быть не менее двух точек
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Ширина эвакуационного пути от {} до {} mm; более широкий путь — это открытая зона или несколько путей
@@ -1055,6 +1056,8 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Ном�
 Item number {} of symbol {} names {} connection points, the symbol has {}	Номер элемента {} символа {} указывает {} точек подключения, у символа их {}
 Item numbers of the project's symbols and function definitions	Номера элементов символов и определений функций проекта
 Items from standards further down the list	Элементы из стандартов ниже по списку
+Items that no longer fit on their face: {}	Элементы, которые больше не помещаются на своей поверхности: {}
+Items without a counterpart in {}: {}	Элементы без соответствия в {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
@@ -1298,6 +1301,8 @@ Mounting diameter	Монтажный диаметр
 Mounting layout pages	Листы монтажного плана
 Mounting marks	Отметки монтажа
 Mounting plane	Монтажная плоскость
+Mounting plane {} does not fit into {}	Монтажная плоскость {} не помещается в {}
+Mounting plane {} has another size than in {}: choose its part	Монтажная плоскость {} имеет другой размер, чем в {}: выберите её изделие
 Mounting position	Монтажное положение
 Mounting rails go on the walls and the ceiling	Монтажные рейки крепятся на стены и потолок
 Mounting site	Место монтажа
@@ -2402,6 +2407,7 @@ The middle of the furniture has to lie in the floor plan of {}	Середина 
 The middle of the item would not be on its support	Середина элемента оказалась бы вне его опоры
 The middle of the task area has to lie in the floor plan of {}	Середина рабочей зоны должна лежать в плане {}
 The missing history of {} library items was added to the master library	Недостающая история элементов библиотеки ({}) добавлена в главную библиотеку
+The mounting plate of {} does not fit into {}	Монтажная панель из {} не помещается в {}
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят

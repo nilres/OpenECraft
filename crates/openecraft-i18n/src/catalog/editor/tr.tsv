@@ -194,6 +194,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Yerel parça veritabanına yeni parçalar ekler ve mevcut olanları günceller
 Adds parts that only exist in the project to the database	Yalnızca projede bulunan parçaları veritabanına ekler
 Adds the identifiers used on pages and in device tags	Sayfalarda ve cihaz etiketlerinde kullanılan tanımlayıcıları ekler
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Bu panoda eksik olan montaj düzlemlerini, montaj plakası alanını ve öğe ayarlarını ekler; hiçbir öğe eklenmez ve panonun kendi belirttikleri kalır
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Makronun planlanan cihazlarını segmente ekler; segmentte zaten olan bir etiket atlanır
 Adds the project files and archives of a folder and its subfolders	Bir klasörün ve alt klasörlerinin proje dosyalarını ve arşivlerini ekler
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Bu veya başka bir bilgisayarda dışa aktarılan bir dosyanın çalışma alanlarını ekler; kullanılan bir ad numara alır
@@ -641,6 +642,7 @@ Compare	Karşılaştır
 Compare and checkpoints	Karşılaştırma ve kontrol noktaları
 Compare with	Karşılaştır
 Compare with a revision, a checkpoint or another project file and take differences over	Bir revizyonla, bir kontrol noktasıyla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
+Compares the size of the cabinets and the number, size, place and parts of their items	Panoların boyutunu ve öğelerinin sayısını, boyutunu, yerini ve parçalarını karşılaştırır
 Comparison scheme {}	Karşılaştırma şeması {}
 Compartments: {}	Bölmeler: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Tam etiket: {}\nBurada eksik olan yönler sayfadan (=fonksiyon +konum) veya sembolün bulunduğu yapı kutusundan alınır.
@@ -1189,6 +1191,7 @@ Find a command ({})	Komut bul ({})
 Find a command…	Komut bul…
 Find and replace in the whole project	Tüm projede bul ve değiştir
 Find results	Arama sonuçları
+Find similar enclosures	Benzer panoları bul
 Find unused library items	Kullanılmayan kitaplık öğelerini bul
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Proje parçalarının Vault öğelerini öğe numarasına veya Part Number özelliğine göre bulur ve öğe kimliği, revizyon ve yaşam döngüsü durumundaki değişiklikleri inceleme için gösterir
 Find…	Bul…
@@ -1975,6 +1978,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
 No modules: plug in PLC cards of the schematic.	Modül yok: şemadaki PLC kartlarını takın.
 No numbers for	Numara verilmeyecekler
+No other cabinet in the project	Projede başka pano yok
 No other symbol fits these placements	Bu yerleşimlere başka bir sembol uymuyor
 No panel items: place the devices in the panel layout.	Pano öğesi yok: cihazları pano yerleşimine yerleştirin.
 No part matches.	Eşleşen parça yok.
@@ -2055,6 +2059,7 @@ Nothing to send: the target has every library item of the project as it is.	Gön
 Nothing to show	Gösterilecek bir şey yok
 Nothing to show.	Gösterilecek bir şey yok.
 Nothing to show: the other sections are hidden.	Gösterilecek bir şey yok: diğer bölümler gizli.
+Nothing was taken over	Hiçbir şey devralınmadı
 Number contacts automatically (13/14, 21/22 …)	Kontakları otomatik numaralandır (13/14, 21/22 …)
 Number cores	Damarları numaralandır
 Number devices	Cihazları numaralandır
@@ -2877,6 +2882,7 @@ Selection ({})	Seçim ({})
 Selection: {}	Seçim: {}
 Selective up to (kA)	Seçicilik sınırı (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Üretici tarafından test edildiği şekliyle cihaz çiftlerinin seçicilik ve yedek koruması, parça numarasına göre. Bunlar zaman-akım eğrilerinden yapılan tahminin yerini alır.
+Selects the items	Öğeleri seçer
 Semicircle	Yarım daire
 Semicolon	Noktalı virgül
 Send	Gönder
@@ -3008,6 +3014,7 @@ Signed out of Vault	Vault oturumu kapatıldı
 Signed with a key that nobody here confirmed: {}	Burada kimsenin onaylamadığı bir anahtarla imzalandı: {}
 Signed with a trusted key: {}	Güvenilen bir anahtarla imzalandı: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Web tarayıcısında Cloudflare Access ile oturum açar ve oturumu bilgisayarın bu kullanıcısı için kaydeder; oturumu kapatmak onu siler.
+Similar enclosures	Benzer panolar
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Projenin devrelerini simüle et: sayfadaki butonlara ve şalterlere kumanda et, telleri, lambaları ve röleleri izle
 Simulation control	Simülasyon kumandası
 Simulation speed	Simülasyon hızı
@@ -3171,6 +3178,7 @@ Take out a subproject	Alt proje dışarı al
 Take out of the building	Binadan çıkar
 Take out of the list (its items stay)	Listeden çıkar (öğeleri kalır)
 Take out {} pages…	{} sayfayı dışarı al…
+Take over	Devral
 Take over again	Yeniden al
 Take over cut lengths	Kesim uzunluklarını devral
 Take over selected ({})	Seçilenleri aktar ({})
@@ -3183,6 +3191,7 @@ Take the acceptance back	Kabulü geri al
 Take the panel layout from the open mounting layout	Pano yerleşimini açık montaj planından al
 Take the room out of the building; it stays where it stands	Odayı binadan çıkar; olduğu yerde kalır
 Taken into the drawing: drawn faded	Çizime aktarıldı: soluk çizilir
+Taken over: {} mounting plates and planes, {} items changed	Devralınan montaj plakaları ve düzlemleri: {}, değişen öğeler: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Bir ayar şemasının katmanlarını alır, ör. başka bir projeden dışa aktarılmış
 Takes the comments as function texts (matched by address)	Açıklamaları fonksiyon metni olarak alır (adrese göre eşleştirilir)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Bu cihazın tüm fonksiyonlarının bağlantı noktası tanımlarını parçalarının fonksiyon şablonlarından alır
@@ -3575,6 +3584,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Antetler ve rapor şemalar
 Title blocks, plot frames and page templates	Antetler, çizim çerçeveleri ve sayfa şablonları
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Parça sunucusunda tüm projelerin paylaştığı antetler, rapor şemaları ve çizim çerçeveleri (Parçalar › Parça sunucusu)
 Title or standard, e.g. VDE 0100-600	Başlık veya standart, ör. VDE 0100-600
+To be set by hand:	Elle ayarlanacaklar:
 To do	Yapılacak
 To the element selected first	İlk seçilen öğeye göre
 Toggle corner direction while drawing wires	Tel çizerken köşe yönünü değiştir
@@ -4264,6 +4274,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: soyma {} mm, {}
 {}: the daylight of every hour of the year	{}: yılın her saatinin gün ışığı
 {}: the year of {}	{}: {} yılı
+{}: {} %, {} of {} items alike	{}: {} %, benzer öğeler: {} / {}
 {}: {} addresses changed	{}: {} adres değiştirildi
 {}: {} changes in the open project (not saved yet)	{}: açık projede {} değişiklik (henüz kaydedilmedi)
 {}: {} changes saved	{}: {} değişiklik kaydedildi

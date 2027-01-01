@@ -128,6 +128,7 @@ Ampere-hour meter	Ampère-uurmeter
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Een ID van client {}, die geen bestand {} heeft ({} ID's van deze client in de bestanden)
 An accessory list needs a name	Een accessoirelijst heeft een naam nodig
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
+An enclosure cannot be its own template	Een behuizing kan niet haar eigen sjabloon zijn
 An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An escape route has at least two points	Een vluchtroute heeft minstens twee punten
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Een vluchtroute is {} tot {} mm breed; een bredere is een open ruimte of meerdere routes
@@ -1057,6 +1058,8 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Itemnum
 Item number {} of symbol {} names {} connection points, the symbol has {}	Itemnummer {} van symbool {} noemt {} aansluitpunten, het symbool heeft er {}
 Item numbers of the project's symbols and function definitions	Itemnummers van de symbolen en functiedefinities van het project
 Items from standards further down the list	Items uit normen verder omlaag in de lijst
+Items that no longer fit on their face: {}	Elementen die niet meer op hun vlak passen: {}
+Items without a counterpart in {}: {}	Elementen zonder tegenhanger in {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
@@ -1300,6 +1303,8 @@ Mounting diameter	Inbouwdiameter
 Mounting layout pages	Pagina's van de montagelay-out
 Mounting marks	Montagemarkeringen
 Mounting plane	Montagevlak
+Mounting plane {} does not fit into {}	Montagevlak {} past niet in {}
+Mounting plane {} has another size than in {}: choose its part	Montagevlak {} heeft een andere grootte dan in {}: kies het onderdeel ervan
 Mounting position	Inbouwpositie
 Mounting rails go on the walls and the ceiling	Montagerails horen op de wanden en het plafond
 Mounting site	Montageplaats
@@ -2410,6 +2415,7 @@ The middle of the furniture has to lie in the floor plan of {}	Het midden van he
 The middle of the item would not be on its support	Het midden van het element zou niet op de drager liggen
 The middle of the task area has to lie in the floor plan of {}	Het midden van het taakgebied moet in de plattegrond van {} liggen
 The missing history of {} library items was added to the master library	De ontbrekende geschiedenis van {} bibliotheekitems is aan de hoofdbibliotheek toegevoegd
+The mounting plate of {} does not fit into {}	De montageplaat van {} past niet in {}
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik

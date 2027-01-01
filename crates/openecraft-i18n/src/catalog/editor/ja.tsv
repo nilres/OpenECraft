@@ -188,6 +188,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	新しい部品を追加し、ローカル部品データベースの既存の部品を更新します
 Adds parts that only exist in the project to the database	プロジェクトにのみ存在する部品をデータベースに追加します
 Adds the identifiers used on pages and in device tags	ページとデバイスタグで使用されている識別子を追加します
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	このエンクロージャーにない取付面、取付板の範囲、要素の設定を追加します。要素は追加されず、自身の設定はそのまま残ります
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	マクロの計画デバイスをセグメントに追加します。セグメントに既にある識別子は省略されます
 Adds the project files and archives of a folder and its subfolders	フォルダーとそのサブフォルダーのプロジェクトファイルとアーカイブを追加します
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	このコンピューターまたは別のコンピューターでエクスポートしたファイルのワークスペースを追加します。使用中の名前には番号が付きます
@@ -611,6 +612,7 @@ Compare	比較
 Compare and checkpoints	比較とチェックポイント
 Compare with	比較対象
 Compare with a revision, a checkpoint or another project file and take differences over	リビジョン、チェックポイント、または別のプロジェクトファイルと比較して、相違点を反映します
+Compares the size of the cabinets and the number, size, place and parts of their items	エンクロージャーのサイズと、その要素の数、サイズ、位置、部品を比較します
 Comparison scheme {}	比較スキーム {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完全なタグ: {}\nここで不足しているアスペクトは、ページ (=機能 +取付場所) またはシンボルがある構造ボックスから取得されます。
 Completed planning data ({})	完了した計画データ ({})
@@ -1114,6 +1116,7 @@ Find a command ({})	コマンドを検索 ({})
 Find a command…	コマンドを検索…
 Find and replace in the whole project	プロジェクト全体で検索と置換
 Find results	検索結果
+Find similar enclosures	近いエンクロージャーを検索
 Find unused library items	未使用のライブラリ項目を検索
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	プロジェクト部品の Vault アイテムをアイテム番号または Part Number プロパティで検索し、アイテム ID、リビジョン、ライフサイクル状態の変更を確認用に表示します
 Find…	検索…
@@ -1861,6 +1864,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	マクロはまだありません。回路図で要素を選択し、マクロとして保存してください。
 No modules: plug in PLC cards of the schematic.	モジュールがありません: 回路図の PLC カードを装着してください。
 No numbers for	番号を付けない対象
+No other cabinet in the project	プロジェクトに他のエンクロージャーはありません
 No panel items: place the devices in the panel layout.	盤アイテムがありません。盤レイアウトにデバイスを配置してください。
 No part matches.	一致する部品はありません。
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	床置きとしてマークされた部品はまだありません。部品管理でマークしてください: 部品エディター › 取付データ › 床置き。
@@ -1932,6 +1936,7 @@ Nothing to send: the target has every library item of the project as it is.	送�
 Nothing to show	表示する項目がありません
 Nothing to show.	表示する内容がありません。
 Nothing to show: the other sections are hidden.	表示するものがありません。他のセクションは非表示です。
+Nothing was taken over	何も適用されませんでした
 Number contacts automatically (13/14, 21/22 …)	接点に自動的に番号を付ける (13/14、21/22 …)
 Number cores	心線に番号を付ける
 Number devices	デバイスに番号を付ける
@@ -2711,6 +2716,7 @@ Selection ({})	選択 ({})
 Selection: {}	選択: {}
 Selective up to (kA)	選択遮断の上限 (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	メーカーが試験したデバイスペアの選択遮断とバックアップ保護 (部品番号ごと)。時間-電流特性曲線からの推定に代わって使用されます。
+Selects the items	要素を選択します
 Semicircle	半円
 Semicolon	セミコロン
 Send	送信
@@ -2832,6 +2838,7 @@ Signed in to {} as {}	{} に {} としてサインインしました
 Signed out of Vault	Vault からサインアウトしました
 Signed with a key that nobody here confirmed: {}	ここで誰も確認していないキーでサインされています: {}
 Signed with a trusted key: {}	信頼できるキーでサインされています: {}
+Similar enclosures	近いエンクロージャー
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	プロジェクトの回路をシミュレーションします: ページ上の押しボタンやスイッチを操作し、電線、ランプ、リレーの状態を確認します
 Simulation control	シミュレーション制御
 Simulation speed	シミュレーション速度
@@ -2986,6 +2993,7 @@ Take out a subproject	サブプロジェクトを切り出し
 Take out of the building	建物から外す
 Take out of the list (its items stay)	リストから外す（項目は残ります）
 Take out {} pages…	{} ページを切り出し…
+Take over	適用
 Take over again	再び取り込む
 Take over cut lengths	切断長を反映
 Take over selected ({})	選択した項目を反映 ({})
@@ -2998,6 +3006,7 @@ Take the acceptance back	承認を取り消す
 Take the panel layout from the open mounting layout	開いている取付レイアウトから盤レイアウトを取得
 Take the room out of the building; it stays where it stands	部屋を建物から外します。位置はそのままです
 Taken into the drawing: drawn faded	図面に反映済み: 薄く表示
+Taken over: {} mounting plates and planes, {} items changed	適用した取付板と取付面: {}、変更した要素: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	設定スキームのレイヤーを取り込みます (例: 別のプロジェクトからエクスポートしたもの)
 Takes the comments as function texts (matched by address)	コメントを機能テキストとして取り込みます (アドレスで照合)
 Takes the connection point designations of all functions of this device from the function templates of its parts	このデバイスのすべての機能の接続ポイント名称を、部品の機能テンプレートから取り込みます
@@ -3351,6 +3360,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	表題欄とレポート�
 Title blocks, plot frames and page templates	表題欄、図枠、ページテンプレート
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	部品サーバー上ですべてのプロジェクトが共有する表題欄、レポートスキーム、図枠（部品 › 部品サーバー）
 Title or standard, e.g. VDE 0100-600	タイトルまたは規格 (例: VDE 0100-600)
+To be set by hand:	手動で設定:
 To do	未完了
 To the element selected first	最初に選択した要素を基準
 Toggle corner direction while drawing wires	電線描画中にコーナーの向きを切り替え
@@ -4005,6 +4015,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}：被覆除去 {} mm、{}
 {}: the daylight of every hour of the year	{}: 1年の各時間の昼光
 {}: the year of {}	{}: {} の年
+{}: {} %, {} of {} items alike	{}: {} %、近い要素 {} / {}
 {}: {} addresses changed	{}: {} 個のアドレスを変更しました
 {}: {} changes in the open project (not saved yet)	{}: 開いているプロジェクトで {} 件の変更 (未保存)
 {}: {} changes saved	{}: {} 件の変更を保存しました

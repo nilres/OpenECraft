@@ -493,6 +493,7 @@ Give x and y or a symbol	请给出 x 和 y 或一个符号
 Give x and z together	请同时给出 x 和 z
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	请给出 x 和 z 以及某个点的编号：被移动的点，或在其后添加新点的点
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	为建筑物设置或更改防雷系统：类别、引下线数量和导体部件；屋脊和斜脊上的接闪导体（平屋顶上为网格），带测试接头通往接地极的引下线；或将其删除
+Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	为机柜添加另一个机柜有而它没有的安装平面、安装板区域和元素设置（紧固、钻孔图、碰撞类别、关闭和优先的线槽）；不添加任何元素，需要手动完成的内容列在 open 中
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	为页指定基于其类型的内置类型的页类型；含有功能的页不接受图形类型
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	为项目的部件指定其制造商的配光，来自 EULUMDAT (.ldt) 或 IES (.ies) 文件的文本，或将其移除；照明计算对使用该部件的每个灯具采用该配光
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	为墙上的窗或屋顶窗（或房间的每个窗）添加某一时刻日光用的遮阳帘，或更改其已有的遮阳帘：织物，含透光占比和开孔占比；或叶片，含其宽度、间距、倾角和反射率，以及降下的程度。新的遮阳帘一直降到底。窗上被遮阳帘覆盖的部分只按遮阳帘的方式让阳光和天空光通过，并将遮阳帘透过的其余光线散射入房间；计算采光系数时不含遮阳帘
@@ -741,6 +742,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	列出结构标识符管理：页的方面、已定义和已使用的标识符、工作区
 Lists the subprojects taken out of the project, or the project it was taken from	列出从项目中移出的子项目，或其来源项目
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	列出可放置的符号及其相对于插入点的连接点；已停用的符号仅在查询为其键或名称时列出
+Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	列出项目中与某个机柜最相近的十个机柜，并给出由机柜尺寸以及其元素的数量、尺寸、位置和部件得出的百分比：take_over_enclosure 的模板
 Lists the terminal strips with their number of terminals and length on the rail	列出端子排及其端子数量和在导轨上的长度
 Lists the terminations chosen for wire ends and the kinds there are	列出为导线端头选择的端接方式及可用类型
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	按文本模式的显示列出页面上符号、导线和电缆定义线的文本，包括空文本：字段名称、文本、以 mm 为单位的区域及其设置
@@ -1512,6 +1514,7 @@ Text while a revision is in review or was rejected	修订审阅中或被拒绝�
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	文本；绘制时将填入占位符，例如 {page} 或 {prop:Name}
 The archive has no {}	存档中没有 {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	拐角的分支是一个垂直方向和一个水平方向，例如 down left，而不是 {}
+The cabinet to take over from: its name, or its id from similar_enclosures	要从中接受的机柜：其名称，或 similar_enclosures 给出的 id
 The cable definition line crosses no wire	电缆定义线未穿过任何导线
 The cable definition line has no length	电缆定义线没有长度
 The cable has an overall shield	电缆有总屏蔽

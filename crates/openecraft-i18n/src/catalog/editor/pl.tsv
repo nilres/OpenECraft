@@ -191,6 +191,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Dodaje nowe artykuły i aktualizuje istniejące w lokalnej bazie danych artykułów
 Adds parts that only exist in the project to the database	Dodaje do bazy danych artykuły, które istnieją tylko w projekcie
 Adds the identifiers used on pages and in device tags	Dodaje identyfikatory używane na stronach i w oznaczeniach urządzeń
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Dodaje płaszczyzny montażowe, obszar płyty montażowej i ustawienia elementów, których brakuje tej obudowie; żaden element nie jest dodawany, a to, co obudowa sama podaje, pozostaje
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Dodaje do segmentu planowane urządzenia makra; oznaczenie, które segment już ma, jest pomijane
 Adds the project files and archives of a folder and its subfolders	Dodaje pliki projektów i archiwa z folderu i jego podfolderów
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Dodaje obszary robocze z pliku wyeksportowanego na tym lub innym komputerze; zajęta nazwa otrzymuje numer
@@ -626,6 +627,7 @@ Compare	Porównaj
 Compare and checkpoints	Porównanie i punkty kontrolne
 Compare with	Porównaj z
 Compare with a revision, a checkpoint or another project file and take differences over	Porównaj z rewizją, punktem kontrolnym lub innym plikiem projektu i przejmij różnice
+Compares the size of the cabinets and the number, size, place and parts of their items	Porównuje rozmiar szaf oraz liczbę, rozmiar, położenie i części ich elementów
 Comparison scheme {}	Schemat porównania {}
 Compartments: {}	Przedziały: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Pełne oznaczenie: {}\nBrakujące tu aspekty są przejmowane ze strony (=funkcja +miejsce montażu) lub z ramki struktury, w której leży symbol.
@@ -1144,6 +1146,7 @@ Find a command ({})	Znajdź polecenie ({})
 Find a command…	Znajdź polecenie…
 Find and replace in the whole project	Znajdź i zamień w całym projekcie
 Find results	Wyniki wyszukiwania
+Find similar enclosures	Szukaj podobnych obudów
 Find unused library items	Znajdź nieużywane elementy biblioteki
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Znajduje elementy Vault artykułów projektu według numeru elementu lub właściwości Part Number i wyświetla zmiany identyfikatora pozycji, rewizji i stanu cyklu życia do przejrzenia
 Find…	Znajdź…
@@ -1913,6 +1916,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Brak makr. Zaznacz elementy na schemacie i zapisz je jako makro.
 No modules: plug in PLC cards of the schematic.	Brak modułów: wstaw karty PLC ze schematu.
 No numbers for	Bez numerów dla
+No other cabinet in the project	Brak innej szafy w projekcie
 No other symbol fits these placements	Żaden inny symbol nie pasuje do tych umieszczeń
 No panel items: place the devices in the panel layout.	Brak elementów zabudowy: umieść urządzenia w zabudowie szafy.
 No part matches.	Żadna część nie pasuje.
@@ -1991,6 +1995,7 @@ Nothing to send: the target has every library item of the project as it is.	Nie 
 Nothing to show	Brak danych do wyświetlenia
 Nothing to show.	Brak danych do wyświetlenia.
 Nothing to show: the other sections are hidden.	Nie ma nic do pokazania: pozostałe sekcje są ukryte.
+Nothing was taken over	Nic nie przejęto
 Number contacts automatically (13/14, 21/22 …)	Numeruj styki automatycznie (13/14, 21/22 …)
 Number cores	Numeruj żyły
 Number devices	Numeruj urządzenia
@@ -2799,6 +2804,7 @@ Selection ({})	Zaznaczenie ({})
 Selection: {}	Zaznaczenie: {}
 Selective up to (kA)	Selektywny do (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektywność i ochrona wsteczna par urządzeń zgodnie z badaniami producenta, według numeru artykułu. Zastępują one oszacowanie na podstawie charakterystyk czasowo-prądowych.
+Selects the items	Zaznacza elementy
 Semicircle	Półokrąg
 Semicolon	Średnik
 Send	Wyślij
@@ -2924,6 +2930,7 @@ Signed out of Vault	Wylogowano z Vault
 Signed with a key that nobody here confirmed: {}	Podpisano kluczem, którego nikt tutaj nie potwierdził: {}
 Signed with a trusted key: {}	Podpisano zaufanym kluczem: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Loguje przez Cloudflare Access w przeglądarce i zapisuje logowanie dla tego użytkownika komputera; wylogowanie je usuwa.
+Similar enclosures	Podobne obudowy
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Symuluj obwody projektu: przełączaj przyciski i łączniki na stronie i obserwuj przewody, lampki i przekaźniki
 Simulation control	Sterowanie symulacją
 Simulation speed	Prędkość symulacji
@@ -3083,6 +3090,7 @@ Take out a subproject	Wydziel podprojekt
 Take out of the building	Wyjmij z budynku
 Take out of the list (its items stay)	Usuń z listy (jej elementy pozostają)
 Take out {} pages…	Wydziel strony ({})…
+Take over	Przejmij
 Take over again	Przejmij ponownie
 Take over cut lengths	Przejmij długości cięcia
 Take over selected ({})	Przejmij zaznaczone ({})
@@ -3095,6 +3103,7 @@ Take the acceptance back	Cofnij akceptację
 Take the panel layout from the open mounting layout	Pobierz układ szafy z otwartego planu montażowego
 Take the room out of the building; it stays where it stands	Wyjmij pomieszczenie z budynku; zostaje tam, gdzie stoi
 Taken into the drawing: drawn faded	Przejęte do rysunku: rysowane jaśniej
+Taken over: {} mounting plates and planes, {} items changed	Przejęto płyty i płaszczyzny montażowe: {}, zmienione elementy: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Przejmuje warstwy ze schematu ustawień, np. wyeksportowanego z innego projektu
 Takes the comments as function texts (matched by address)	Przejmuje komentarze jako teksty funkcji (przyporządkowane według adresu)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Przejmuje oznaczenia punktów połączeń wszystkich funkcji tego urządzenia z szablonów funkcji jego artykułów
@@ -3462,6 +3471,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tabliczki rysunkowe i sche
 Title blocks, plot frames and page templates	Tabliczki rysunkowe, ramki rysunku i szablony stron
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Tabliczki, schematy raportów i ramki wspólne dla wszystkich projektów na serwerze części (Części › Serwer części)
 Title or standard, e.g. VDE 0100-600	Tytuł lub norma, np. VDE 0100-600
+To be set by hand:	Do ustawienia ręcznie:
 To do	Do zrobienia
 To the element selected first	Względem elementu wybranego jako pierwszy
 Toggle corner direction while drawing wires	Przełącz kierunek narożnika podczas rysowania przewodów
@@ -4140,6 +4150,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: odizolować {} mm, {}
 {}: the daylight of every hour of the year	{}: światło dzienne każdej godziny roku
 {}: the year of {}	{}: rok z {}
+{}: {} %, {} of {} items alike	{}: {} %, podobne elementy: {} z {}
 {}: {} addresses changed	{}: zmienione adresy: {}
 {}: {} changes in the open project (not saved yet)	{}: {} zmian w otwartym projekcie (jeszcze niezapisanych)
 {}: {} changes saved	{}: zapisano zmiany: {}

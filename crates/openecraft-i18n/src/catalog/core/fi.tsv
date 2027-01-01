@@ -268,6 +268,7 @@ Ampere-hour meter	Ampeerituntimittari
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Asiakkaan {} tunnus, jolla ei ole tiedostoa {} (tämän asiakkaan tunnuksia tiedostoissa: {} kpl)
 An accessory list needs a name	Lisävarusteluettelo tarvitsee nimen
 An address expected instead of {}	Odotetaan osoitetta eikä {}
+An enclosure cannot be its own template	Kotelo ei voi olla oma mallinsa
 An enclosure needs a name	Kotelo tarvitsee nimen
 An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An escape route has at least two points	Poistumisreitillä on vähintään kaksi pistettä
@@ -739,7 +740,6 @@ Cover sheet, table of contents, schematic pages with function and location, devi
 Create projects	Luo projekteja
 Creation date	Luontipäivä
 Cross fitting	Ristiliitin
-Cross reference	Ristiviittaus
 Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
 Cross-section of the motor circuit	Moottoripiirin poikkipinta-ala
@@ -1504,6 +1504,8 @@ Item number {} of symbol {} names {} connection points, the symbol has {}	Symbol
 Item numbers of the project's symbols and function definitions	Projektin symbolien ja toimintomääritysten nimikenumerot
 Item {} is no symbol or text: decide for page {} as a whole	Kohde {} ei ole symboli eikä teksti: päätä sivun {} osalta kokonaisuutena
 Items from standards further down the list	Kohteet listassa alempana olevista standardeista
+Items that no longer fit on their face: {}	Kohteet, jotka eivät enää mahdu pinnalleen: {}
+Items without a counterpart in {}: {}	Kohteet ilman vastinetta kotelossa {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japani)
 JPG picture (one page)	JPG-kuva (yksi sivu)
@@ -1817,6 +1819,8 @@ Mounting diameter	Asennushalkaisija
 Mounting layout pages	Asennuskuvan sivut
 Mounting marks	Asennusmerkinnät
 Mounting plane	Asennustaso
+Mounting plane {} does not fit into {}	Asennustaso {} ei mahdu kohteeseen {}
+Mounting plane {} has another size than in {}: choose its part	Asennustason {} koko on eri kuin kohteessa {}: valitse sen osa
 Mounting plates, rails, ducts and busbars	Asennuslevyt, asennuskiskot, kourut ja virtakiskot
 Mounting position	Asennusasento
 Mounting rails go on the walls and the ceiling	Asennuskiskot kuuluvat seiniin ja kattoon
@@ -3527,6 +3531,7 @@ The middle of the task area has to lie in the floor plan of {}	Tehtäväalueen k
 The missing history of {} library items was added to the master library	{} kirjastokohteen puuttuva historia lisättiin pääkirjastoon
 The motors behind a protective device run together	Suojalaitteen takana olevat moottorit käyvät samanaikaisesti
 The motors behind it run together	Sen takana olevat moottorit käyvät samanaikaisesti
+The mounting plate of {} does not fit into {}	Kohteen {} asennuslevy ei mahdu kohteeseen {}
 The name of a replacement table must not be empty or start or end with a blank	Korvaustaulukon nimi ei saa olla tyhjä eikä alkaa tai päättyä välilyöntiin
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät

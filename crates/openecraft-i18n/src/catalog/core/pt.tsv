@@ -128,6 +128,7 @@ Ampere-hour meter	Medidor de ampère-hora
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Um ID do cliente {}, que não tem o arquivo {} ({} IDs deste cliente nos arquivos)
 An accessory list needs a name	Uma lista de acessórios precisa de um nome
 An address expected instead of {}	Um endereço é esperado em vez de {}
+An enclosure cannot be its own template	Um gabinete não pode ser o seu próprio modelo
 An enclosure or panel item shows a tag other than the name of its device	Um gabinete ou item do painel mostra um identificador diferente do nome do seu dispositivo
 An escape route has at least two points	Uma rota de fuga tem pelo menos dois pontos
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Uma rota de fuga tem de {} a {} mm de largura; uma mais larga é uma área aberta ou várias rotas
@@ -1057,6 +1058,8 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	O núme
 Item number {} of symbol {} names {} connection points, the symbol has {}	O número de item {} do símbolo {} indica {} pontos de conexão, o símbolo tem {}
 Item numbers of the project's symbols and function definitions	Números de item dos símbolos e definições de função do projeto
 Items from standards further down the list	Itens de normas mais abaixo na lista
+Items that no longer fit on their face: {}	Itens que não cabem mais na sua face: {}
+Items without a counterpart in {}: {}	Itens sem correspondente em {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Pontes
@@ -1301,6 +1304,8 @@ Mounting diameter	Diâmetro de montagem
 Mounting layout pages	Páginas de layout de montagem
 Mounting marks	Marcas de montagem
 Mounting plane	Plano de montagem
+Mounting plane {} does not fit into {}	O plano de montagem {} não cabe em {}
+Mounting plane {} has another size than in {}: choose its part	O plano de montagem {} tem outro tamanho que em {}: escolha a sua peça
 Mounting position	Posição de montagem
 Mounting rails go on the walls and the ceiling	Trilhos de montagem vão nas paredes e no teto
 Mounting site	Ponto de montagem
@@ -2409,6 +2414,7 @@ The middle of the furniture has to lie in the floor plan of {}	O centro da mobí
 The middle of the item would not be on its support	O meio do elemento não ficaria sobre o seu suporte
 The middle of the task area has to lie in the floor plan of {}	O centro da área de tarefa precisa ficar na planta baixa de {}
 The missing history of {} library items was added to the master library	O histórico que faltava de {} itens de biblioteca foi adicionado à biblioteca mestre
+The mounting plate of {} does not fit into {}	A placa de montagem de {} não cabe em {}
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso

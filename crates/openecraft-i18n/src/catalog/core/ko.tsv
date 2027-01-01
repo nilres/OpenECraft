@@ -117,6 +117,7 @@ Ampere	암페어
 Ampere-hour meter	암페어시 계량기
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	클라이언트 {}의 ID이지만 파일 {}이(가) 없습니다 (파일에 있는 이 클라이언트의 ID 수: {})
 An address expected instead of {}	{} 대신 주소가 필요합니다
+An enclosure cannot be its own template	외함은 자신의 템플릿이 될 수 없음
 An enclosure or panel item shows a tag other than the name of its device	외함 또는 패널 항목이 장치 이름과 다른 태그를 표시합니다
 An escape route has at least two points	피난 경로에는 점이 두 개 이상 있어야 합니다
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	피난 경로의 너비는 {}~{} mm입니다. 더 넓으면 개방 영역이거나 여러 경로입니다
@@ -1006,6 +1007,8 @@ It is not known whether {} was sent: the folder does not answer ({}). The next s
 Item	항목
 Item ID	품목 ID
 Items from standards further down the list	목록 아래쪽 표준의 항목
+Items that no longer fit on their face: {}	더 이상 면에 맞지 않는 항목: {}
+Items without a counterpart in {}: {}	{}에 대응 항목이 없는 항목: {}
 JIS (JIS C 0617)	JIS(JIS C 0617)
 Joule	줄
 Jumpers	점퍼
@@ -1230,6 +1233,8 @@ Mounting diameter	장착 직경
 Mounting layout pages	패널 레이아웃 페이지
 Mounting marks	장착 표시
 Mounting plane	장착면
+Mounting plane {} does not fit into {}	장착면 {}이(가) {}에 맞지 않음
+Mounting plane {} has another size than in {}: choose its part	장착면 {}의 크기가 {}에서와 다름: 부품을 선택하십시오
 Mounting position	장착 위치
 Mounting rails go on the walls and the ceiling	장착 레일은 벽과 천장에 설치합니다
 Mounting site	장착 장소
@@ -2289,6 +2294,7 @@ The middle of the furniture has to lie in the floor plan of {}	가구의 중심�
 The middle of the item would not be on its support	항목의 중심이 지지물 위에 있지 않게 됩니다
 The middle of the task area has to lie in the floor plan of {}	작업 영역의 중심은 {}의 평면도 안에 있어야 합니다
 The missing history of {} library items was added to the master library	라이브러리 항목 {}개의 누락된 기록이 마스터 라이브러리에 추가되었습니다
+The mounting plate of {} does not fit into {}	{}의 장착 플레이트가 {}에 맞지 않음
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
 The number of the simulation step is too large: {}	시뮬레이션 단계의 숫자가 너무 큽니다: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	개정 인덱스에 선택한 번호 매기기 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오

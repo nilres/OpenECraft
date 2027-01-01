@@ -191,6 +191,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Adiciona novas peças e atualiza as existentes no banco de dados de peças local
 Adds parts that only exist in the project to the database	Adiciona ao banco de dados as peças que existem apenas no projeto
 Adds the identifiers used on pages and in device tags	Adiciona os identificadores usados nas páginas e nos identificadores de dispositivo
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Adiciona os planos de montagem, a área da placa de montagem e as configurações de itens que faltam a este gabinete; nenhum item é adicionado, e o que ele próprio indica permanece
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Adiciona os dispositivos planejados da macro ao segmento; uma identificação que o segmento já tem é omitida
 Adds the project files and archives of a folder and its subfolders	Adiciona os arquivos de projeto e arquivos compactados de uma pasta e de suas subpastas
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Adiciona os espaços de trabalho de um arquivo exportado neste ou em outro computador; um nome em uso recebe um número
@@ -626,6 +627,7 @@ Compare	Comparar
 Compare and checkpoints	Comparação e pontos de verificação
 Compare with	Comparar com
 Compare with a revision, a checkpoint or another project file and take differences over	Comparar com uma revisão, um ponto de verificação ou outro arquivo de projeto e aplicar as diferenças
+Compares the size of the cabinets and the number, size, place and parts of their items	Compara o tamanho dos armários e o número, o tamanho, o lugar e as peças dos seus itens
 Comparison scheme {}	Esquema de comparação {}
 Compartments: {}	Compartimentos: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Identificador completo: {}\nOs aspectos ausentes aqui são obtidos da página (=função +localização) ou da caixa de estrutura em que o símbolo está.
@@ -1144,6 +1146,7 @@ Find a command ({})	Localizar um comando ({})
 Find a command…	Localizar um comando…
 Find and replace in the whole project	Localizar e substituir em todo o projeto
 Find results	Resultados da pesquisa
+Find similar enclosures	Procurar gabinetes semelhantes
 Find unused library items	Localizar itens de biblioteca não usados
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Localiza os itens do Vault das peças do projeto pelo número do item ou pela propriedade Part Number e mostra as alterações de ID do item, revisão e estado do ciclo de vida para revisão
 Find…	Localizar…
@@ -1912,6 +1915,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Ainda não há macros. Selecione itens em um esquema elétrico e salve-os como macro.
 No modules: plug in PLC cards of the schematic.	Nenhum módulo: insira cartões de CLP do esquema elétrico.
 No numbers for	Sem números para
+No other cabinet in the project	Nenhum outro armário no projeto
 No other symbol fits these placements	Nenhum outro símbolo se ajusta a estas colocações
 No panel items: place the devices in the panel layout.	Nenhum item do painel: posicione os dispositivos no layout do painel.
 No part matches.	Nenhuma peça corresponde.
@@ -1990,6 +1994,7 @@ Nothing to send: the target has every library item of the project as it is.	Nada
 Nothing to show	Nada a exibir
 Nothing to show.	Nada a mostrar.
 Nothing to show: the other sections are hidden.	Nada a mostrar: as outras seções estão ocultas.
+Nothing was taken over	Nada foi adotado
 Number contacts automatically (13/14, 21/22 …)	Numerar contatos automaticamente (13/14, 21/22 …)
 Number cores	Numerar veias
 Number devices	Numerar dispositivos
@@ -2798,6 +2803,7 @@ Selection ({})	Seleção ({})
 Selection: {}	Seleção: {}
 Selective up to (kA)	Seletivo até (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Seletividade e proteção back-up de pares de dispositivos conforme testado pelo fabricante, por número de peça. Elas substituem a estimativa a partir das curvas tempo-corrente.
+Selects the items	Seleciona os itens
 Semicircle	Semicírculo
 Semicolon	Ponto e vírgula
 Send	Enviar
@@ -2923,6 +2929,7 @@ Signed out of Vault	Desconectado do Vault
 Signed with a key that nobody here confirmed: {}	Assinado com uma chave que ninguém aqui confirmou: {}
 Signed with a trusted key: {}	Assinado com uma chave confiável: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Faz login com o Cloudflare Access no navegador e salva o login para este usuário do computador; sair o remove.
+Similar enclosures	Gabinetes semelhantes
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Simular os circuitos do projeto: acionar os botões e as chaves na página e observar os fios, as lâmpadas e os relés
 Simulation control	Controle da simulação
 Simulation speed	Velocidade da simulação
@@ -3082,6 +3089,7 @@ Take out a subproject	Retirar um subprojeto
 Take out of the building	Retirar do edifício
 Take out of the list (its items stay)	Tirar da lista (seus itens ficam)
 Take out {} pages…	Retirar {} páginas…
+Take over	Adotar
 Take over again	Adotar novamente
 Take over cut lengths	Adotar comprimentos de corte
 Take over selected ({})	Aplicar selecionados ({})
@@ -3094,6 +3102,7 @@ Take the acceptance back	Desfazer a aceitação
 Take the panel layout from the open mounting layout	Usar o layout do painel do leiaute de montagem aberto
 Take the room out of the building; it stays where it stands	Retirar a sala do edifício; ela fica onde está
 Taken into the drawing: drawn faded	Aplicado no desenho: exibido esmaecido
+Taken over: {} mounting plates and planes, {} items changed	Adotados: {} placas e planos de montagem, {} itens alterados
 Takes over the layers of a settings scheme, e.g. exported from another project	Adota as camadas de um esquema de configurações, por exemplo, exportado de outro projeto
 Takes the comments as function texts (matched by address)	Aplica os comentários como textos de função (associados pelo endereço)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Aplica as designações dos pontos de conexão de todas as funções deste dispositivo a partir dos modelos de função de suas peças
@@ -3460,6 +3469,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Legendas e esquemas de rel
 Title blocks, plot frames and page templates	Selos, molduras de plotagem e modelos de página
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Selos, esquemas de relatório e molduras compartilhados por todos os projetos no servidor de peças (Peças › Servidor de peças)
 Title or standard, e.g. VDE 0100-600	Título ou norma, p. ex. VDE 0100-600
+To be set by hand:	A ajustar à mão:
 To do	A fazer
 To the element selected first	Pelo primeiro elemento selecionado
 Toggle corner direction while drawing wires	Alternar a direção do canto ao desenhar fios
@@ -4135,6 +4145,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: desencapar {} mm, {}
 {}: the daylight of every hour of the year	{}: a luz do dia de cada hora do ano
 {}: the year of {}	{}: o ano de {}
+{}: {} %, {} of {} items alike	{}: {} %, {} de {} itens semelhantes
 {}: {} addresses changed	{}: {} endereços alterados
 {}: {} changes in the open project (not saved yet)	{}: {} alterações no projeto aberto (ainda não salvas)
 {}: {} changes saved	{}: {} alterações salvas

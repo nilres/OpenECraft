@@ -128,6 +128,7 @@ Ampere-hour meter	Licznik amperogodzin
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID klienta {}, który nie ma pliku {} (ID tego klienta w plikach: {})
 An accessory list needs a name	Lista akcesoriów musi mieć nazwę
 An address expected instead of {}	Oczekiwano adresu zamiast {}
+An enclosure cannot be its own template	Obudowa nie może być swoim własnym szablonem
 An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An escape route has at least two points	Droga ewakuacyjna ma co najmniej dwa punkty
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Droga ewakuacyjna ma szerokość od {} do {} mm; szersza to strefa antypaniczna lub kilka dróg
@@ -1066,6 +1067,8 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Numer e
 Item number {} of symbol {} names {} connection points, the symbol has {}	Numer elementu {} symbolu {} podaje {} punktów przyłączeniowych, symbol ma {}
 Item numbers of the project's symbols and function definitions	Numery elementów symboli i definicji funkcji projektu
 Items from standards further down the list	Elementy z norm niżej na liście
+Items that no longer fit on their face: {}	Elementy, które nie mieszczą się już na swojej ścianie: {}
+Items without a counterpart in {}: {}	Elementy bez odpowiednika w {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
@@ -1309,6 +1312,8 @@ Mounting diameter	Średnica montażowa
 Mounting layout pages	Strony planu montażowego
 Mounting marks	Znaczniki montażu
 Mounting plane	Płaszczyzna montażowa
+Mounting plane {} does not fit into {}	Płaszczyzna montażowa {} nie mieści się w {}
+Mounting plane {} has another size than in {}: choose its part	Płaszczyzna montażowa {} ma inny rozmiar niż w {}: wybierz jej część
 Mounting position	Położenie montażowe
 Mounting rails go on the walls and the ceiling	Szyny montażowe montuje się na ścianach i suficie
 Mounting site	Miejsce zamocowania
@@ -2421,6 +2426,7 @@ The middle of the furniture has to lie in the floor plan of {}	Środek mebla mus
 The middle of the item would not be on its support	Środek elementu nie leżałby na jego podporze
 The middle of the task area has to lie in the floor plan of {}	Środek obszaru zadania wzrokowego musi leżeć na rzucie {}
 The missing history of {} library items was added to the master library	Brakującą historię {} elementów biblioteki dodano do biblioteki głównej
+The mounting plate of {} does not fit into {}	Płyta montażowa z {} nie mieści się w {}
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty

@@ -192,6 +192,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Új alkatrészeket ad hozzá, és frissíti a meglévőket a helyi alkatrész-adatbázisban
 Adds parts that only exist in the project to the database	A csak a projektben létező alkatrészeket hozzáadja az adatbázishoz
 Adds the identifiers used on pages and in device tags	Hozzáadja az oldalakon és a készülékazonosítókban használt azonosítókat
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Hozzáadja azokat a szerelősíkokat, a szerelőlap területét és az elemek beállításait, amelyek ebből a szekrényből hiányoznak; új elem nem kerül bele, és amit maga a szekrény megad, az megmarad
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Hozzáadja a makró tervezett eszközeit a szegmenshez; a szegmensben már meglévő jelölés kimarad
 Adds the project files and archives of a folder and its subfolders	Hozzáadja egy mappa és almappái projektfájljait és archívumait
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Hozzáadja egy ezen vagy másik számítógépen exportált fájl munkaterületeit; a foglalt név számot kap
@@ -627,6 +628,7 @@ Compare	Összehasonlítás
 Compare and checkpoints	Összehasonlítás és ellenőrzőpontok
 Compare with	Összehasonlítás ezzel
 Compare with a revision, a checkpoint or another project file and take differences over	Összehasonlítás egy revízióval, ellenőrzőponttal vagy másik projektfájllal, és a különbségek átvétele
+Compares the size of the cabinets and the number, size, place and parts of their items	Összehasonlítja a szekrények méretét, valamint elemeik számát, méretét, helyét és alkatrészeit
 Comparison scheme {}	Összehasonlítási séma: {}
 Compartments: {}	Rekeszek: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Teljes azonosító: {}\nAz itt hiányzó aspektusok az oldalról (=funkció +szerelési hely) vagy abból a struktúrakeretből származnak, amelyben a szimbólum van.
@@ -1146,6 +1148,7 @@ Find a command ({})	Parancs keresése ({})
 Find a command…	Parancs keresése…
 Find and replace in the whole project	Keresés és csere a teljes projektben
 Find results	Találatok
+Find similar enclosures	Hasonló szekrények keresése
 Find unused library items	Nem használt könyvtári elemek keresése
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Megkeresi a projektalkatrészek Vault-elemeit elemszám vagy Part Number tulajdonság alapján, és áttekintésre megjeleníti a tételazonosító, a revízió és az életciklus-állapot változásait
 Find…	Keresés…
@@ -1915,6 +1918,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
 No modules: plug in PLC cards of the schematic.	Nincsenek modulok: helyezze be a kapcsolási rajz PLC-kártyáit.
 No numbers for	Nincs szám ezekhez:
+No other cabinet in the project	Nincs másik szekrény a projektben
 No other symbol fits these placements	Ezekhez az elhelyezésekhez nem illik más szimbólum
 No panel items: place the devices in the panel layout.	Nincsenek elrendezési elemek: helyezze el a készülékeket a szekrényelrendezésben.
 No part matches.	Nincs egyező alkatrész.
@@ -1994,6 +1998,7 @@ Nothing to send: the target has every library item of the project as it is.	Ninc
 Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
 Nothing to show: the other sections are hidden.	Nincs mit megjeleníteni: a többi szakasz rejtett.
+Nothing was taken over	Semmi sem lett átvéve
 Number contacts automatically (13/14, 21/22 …)	Érintkezők automatikus számozása (13/14, 21/22 …)
 Number cores	Erek számozása
 Number devices	Készülékek számozása
@@ -2802,6 +2807,7 @@ Selection ({})	Kijelölés ({})
 Selection: {}	Kijelölés: {}
 Selective up to (kA)	Szelektív eddig (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Készülékpárok szelektivitása és tartalékvédelme a gyártó vizsgálatai szerint, cikkszám alapján. Ezek felváltják az idő-áram jelleggörbékből készült becslést.
+Selects the items	Kijelöli az elemeket
 Semicircle	Félkör
 Semicolon	Pontosvessző
 Send	Küldés
@@ -2927,6 +2933,7 @@ Signed out of Vault	Kijelentkezve a Vaultból
 Signed with a key that nobody here confirmed: {}	Olyan kulccsal aláírva, amelyet itt senki sem erősített meg: {}
 Signed with a trusted key: {}	Megbízható kulccsal aláírva: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Bejelentkezik a Cloudflare Accessszel a webböngészőben, és menti a bejelentkezést a számítógép e felhasználójához; a kijelentkezés törli.
+Similar enclosures	Hasonló szekrények
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	A projekt áramköreinek szimulálása: az oldalon lévő nyomógombok és kapcsolók működtetése, a vezetékek, jelzőlámpák és relék megfigyelése
 Simulation control	Szimulációvezérlés
 Simulation speed	Szimulációs sebesség
@@ -3086,6 +3093,7 @@ Take out a subproject	Alprojekt kiemelése
 Take out of the building	Kivétel az épületből
 Take out of the list (its items stay)	Kivétel a listából (az elemei maradnak)
 Take out {} pages…	{} oldal kiemelése…
+Take over	Átvétel
 Take over again	Újra átvétel
 Take over cut lengths	Vágási hosszak átvétele
 Take over selected ({})	Kijelöltek átvétele ({})
@@ -3098,6 +3106,7 @@ Take the acceptance back	Az elfogadás visszavonása
 Take the panel layout from the open mounting layout	Szekrényelrendezés átvétele a megnyitott szerelési rajzról
 Take the room out of the building; it stays where it stands	A helyiség kivétele az épületből; ott marad, ahol áll
 Taken into the drawing: drawn faded	Átvéve a rajzba: halványan megjelenítve
+Taken over: {} mounting plates and planes, {} items changed	Átvett szerelőlapok és szerelősíkok: {}, módosított elemek: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)
 Takes the connection point designations of all functions of this device from the function templates of its parts	A készülék összes funkciójának csatlakozásmegnevezéseit az alkatrészei funkciósablonjaiból veszi át
@@ -3464,6 +3473,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Szövegmezők és jelenté
 Title blocks, plot frames and page templates	Szövegmezők, rajzkeretek és oldalsablonok
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Az összes projekt által megosztott szövegmezők, jelentéssémák és rajzkeretek az alkatrészkiszolgálón (Alkatrészek › Alkatrészkiszolgáló)
 Title or standard, e.g. VDE 0100-600	Cím vagy szabvány, pl. VDE 0100-600
+To be set by hand:	Kézzel beállítandó:
 To do	Teendő
 To the element selected first	Az elsőként kijelölt elemhez
 Toggle corner direction while drawing wires	Sarokirány váltása vezetékrajzolás közben
@@ -4140,6 +4150,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: csupaszítás {} mm, {}
 {}: the daylight of every hour of the year	{}: a nappali fény az év minden órájára
 {}: the year of {}	{}: {} éve
+{}: {} %, {} of {} items alike	{}: {} %, hasonló elemek: {} / {}
 {}: {} addresses changed	{}: {} cím módosítva
 {}: {} changes in the open project (not saved yet)	{}: {} módosítás a megnyitott projektben (még nincs mentve)
 {}: {} changes saved	{}: {} módosítás mentve

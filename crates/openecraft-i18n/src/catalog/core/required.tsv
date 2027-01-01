@@ -268,6 +268,7 @@ Ampere-hour meter	Amperestundenzähler	Compteur d'ampères-heures	Contador de am
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Eine ID des Clients {}, der keine Datei {} hat ({} IDs dieses Clients in den Dateien)	Un ID du client {}, qui n'a pas de fichier {} ({} ID de ce client dans les fichiers)	Un ID del cliente {}, que no tiene archivo {} ({} ID de este cliente en los archivos)
 An accessory list needs a name	Eine Zubehörliste braucht einen Namen	Une liste d'accessoires doit avoir un nom	Una lista de accesorios necesita un nombre
 An address expected instead of {}	Statt {} wird eine Adresse erwartet	Une adresse est attendue à la place de {}	Se espera una dirección en lugar de {}
+An enclosure cannot be its own template	Ein Gehäuse kann nicht seine eigene Vorlage sein	Une armoire ne peut pas être son propre modèle	Un armario no puede ser su propia plantilla
 An enclosure needs a name	Ein Schaltschrank braucht einen Namen	Une armoire a besoin d'un nom	Un armario necesita un nombre
 An enclosure or panel item shows a tag other than the name of its device	Ein Gehäuse oder Aufbauelement zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Une enveloppe ou un élément d'implantation affiche un repère autre que le nom de son appareil	Una envolvente o un elemento de montaje muestra una designación distinta del nombre de su aparato
 An escape route has at least two points	Ein Rettungsweg hat mindestens zwei Punkte	Un chemin d'évacuation a au moins deux points	Una ruta de evacuación tiene al menos dos puntos
@@ -739,7 +740,6 @@ Cover sheet, table of contents, schematic pages with function and location, devi
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación
 Cross fitting	Kreuzverschraubung	Raccord en croix	Racor en cruz
-Cross reference	Querverweis	Renvoi	Referencia cruzada
 Cross reference display	Querverweisanzeige	Affichage des renvois	Visualización de referencias cruzadas
 Cross-section and cut length	Querschnitt und Zuschnittlänge	Section et longueur de coupe	Sección y longitud de corte
 Cross-section of the motor circuit	Querschnitt des Motorstromkreises	Section du circuit moteur	Sección del circuito del motor
@@ -1508,6 +1508,8 @@ Item number {} of symbol {} names {} connection points, the symbol has {}	Die El
 Item numbers of the project's symbols and function definitions	Elementnummern der Symbole und Funktionsdefinitionen des Projekts	Numéros d'élément des symboles et définitions de fonction du projet	Números de elemento de los símbolos y definiciones de función del proyecto
 Item {} is no symbol or text: decide for page {} as a whole	Element {} ist weder Symbol noch Text: Entscheiden Sie für Seite {} als Ganzes	L'élément {} n'est ni un symbole ni un texte : décidez pour la page {} entière	El elemento {} no es un símbolo ni un texto: decida para la página {} entera
 Items from standards further down the list	Elemente aus Normen weiter unten in der Liste	Éléments de normes plus bas dans la liste	Elementos de normas más abajo en la lista
+Items that no longer fit on their face: {}	Elemente, die nicht mehr auf ihre Fläche passen: {}	Éléments qui ne tiennent plus sur leur face : {}	Elementos que ya no caben en su cara: {}
+Items without a counterpart in {}: {}	Elemente ohne Gegenstück in {}: {}	Éléments sans équivalent dans {} : {}	Elementos sin equivalente en {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japan)	JIS C 0401 (Japon)	JIS C 0401 (Japón)
 JPG picture (one page)	JPG-Bild (eine Seite)	Image JPG (une page)	Imagen JPG (una página)
@@ -1822,6 +1824,8 @@ Mounting diameter	Einbaudurchmesser	Diamètre de montage	Diámetro de montaje
 Mounting layout pages	Montageplan-Seiten	Pages de plan d'implantation	Páginas de plano de montaje
 Mounting marks	Montagemarkierungen	Marques de montage	Marcas de montaje
 Mounting plane	Montageebene	Plan de montage	Plano de montaje
+Mounting plane {} does not fit into {}	Die Montageebene {} passt nicht in {}	Le plan de montage {} ne tient pas dans {}	El plano de montaje {} no cabe en {}
+Mounting plane {} has another size than in {}: choose its part	Die Montageebene {} hat eine andere Größe als in {}: ihren Artikel wählen	Le plan de montage {} n'a pas la même taille que dans {} : choisir son article	El plano de montaje {} tiene otro tamaño que en {}: elija su artículo
 Mounting plates, rails, ducts and busbars	Montageplatten, Schienen, Kanäle und Sammelschienen	Platines de montage, rails, goulottes et jeux de barres	Placas de montaje, carriles, canaletas y barras colectoras
 Mounting position	Einbaulage	Position de montage	Posición de montaje
 Mounting rails go on the walls and the ceiling	Tragschienen kommen an die Wände und die Decke	Les rails de montage vont sur les murs et le plafond	Los carriles de montaje van en las paredes y el techo
@@ -3548,6 +3552,7 @@ The middle of the task area has to lie in the floor plan of {}	Die Mitte des Ber
 The missing history of {} library items was added to the master library	Die fehlende Historie von {} Bibliothekselementen wurde in der Stammbibliothek ergänzt	L'historique manquant de {} éléments de bibliothèque a été ajouté à la bibliothèque maître	El historial que faltaba de {} elementos de biblioteca se añadió a la biblioteca maestra
 The motors behind a protective device run together	Die Motoren hinter einer Schutzeinrichtung laufen zusammen	Les moteurs en aval d'un dispositif de protection fonctionnent ensemble	Los motores tras un dispositivo de protección funcionan a la vez
 The motors behind it run together	Die Motoren dahinter laufen zusammen	Les moteurs en aval fonctionnent ensemble	Los motores que alimenta funcionan a la vez
+The mounting plate of {} does not fit into {}	Die Montageplatte von {} passt nicht in {}	La plaque de montage de {} ne tient pas dans {}	La placa de montaje de {} no cabe en {}
 The name of a replacement table must not be empty or start or end with a blank	Der Name einer Ersetzungstabelle darf nicht leer sein und nicht mit einem Leerzeichen beginnen oder enden	Le nom d'une table de remplacement ne doit pas être vide ni commencer ou finir par un espace	El nombre de una tabla de sustitución no debe estar vacío ni empezar o terminar con un espacio
 The netlist has no component {} with connected pins	Die Netzliste hat kein Bauteil {} mit angeschlossenen Pins	La liste d'équipotentielles n'a pas de composant {} avec des broches connectées	La lista de redes no tiene ningún componente {} con pines conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Die Netzliste hat keine Steckverbinder (Referenzen J, P, X, CN, TB): die Bauteile angeben, deren Pins die Anschlüsse der Platine sind	La liste d'équipotentielles n'a pas de connecteurs (références J, P, X, CN, TB) : indiquez les composants dont les broches sont les connexions de la carte	La lista de redes no tiene conectores (referencias J, P, X, CN, TB): indique los componentes cuyos pines son las conexiones de la placa

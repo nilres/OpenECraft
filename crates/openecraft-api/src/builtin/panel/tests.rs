@@ -554,6 +554,8 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     let profile = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.last().unwrap().id;
     c.step("delete_panel_items", json!({ "enclosure": "+CAB1", "ids": [profile] }));
     c.step("rename_enclosure", json!({ "enclosure": "+CAB2", "new_name": "+CAB9" }));
+    c.step("add_mounting_plane", json!({ "enclosure": "+CAB1", "name": "Template sheet" }));
+    c.step("take_over_enclosure", json!({ "enclosure": "+CAB9", "template": "+CAB1" }));
     let reads = [
         ("get_panel_points", json!({ "enclosure": "+CAB1" })),
         ("list_enclosures", json!({})),
@@ -561,6 +563,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         ("list_compartments", json!({ "enclosure": "+CAB1" })),
         ("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })),
         ("list_panel_macros", json!({})),
+        ("similar_enclosures", json!({ "enclosure": "+CAB1" })),
         ("list_mounting_planes", json!({})),
         ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
         ("list_constraints", json!({ "enclosure": "+CAB1" })),
@@ -1003,6 +1006,31 @@ fn a_cutout_takes_the_outline_of_corners_or_of_a_drawing() {
     let before = s.project().unwrap().clone();
     for bad in [json!({ "outline": "0,0; 80" }), json!({ "outline": "0,0; 80,0" }), json!({ "outline": "0,0; 20,20; 20,0; 0,20" }), json!({ "outline": "0,0; 80,0; 80,30", "dxf": "0" }), json!({ "outline": "0,0; 80,0; 80,30", "width": 5 }), json!({ "dxf": "no drawing" }), json!({ "shape": "outline", "width": 20, "height": 20 })] {
         assert!(place(&mut s, bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(*s.project().unwrap(), before);
+}
+
+#[test]
+fn a_cabinet_takes_over_from_the_most_similar_one() {
+    let mut prj = Project::default();
+    let item = |id: u64, x: f32| PanelItem { id, kind: panel::ItemKind::Accessory, x, y: 100.0, w: 60.0, h: 80.0, d: 70.0, ..Default::default() };
+    let cabinet = |id: u64, name: &str, items| Enclosure { id, name: name.into(), width: 600.0, height: 800.0, depth: 300.0, items, ..Default::default() };
+    let riveted = PanelItem { fastening: panel::Fastening::RivetNut, ..item(921, 100.0) };
+    prj.layout.enclosures = vec![cabinet(900, "+C1", vec![item(901, 100.0), item(902, 300.0)]), cabinet(910, "+C2", vec![]), cabinet(920, "+C3", vec![riveted]), cabinet(930, "+C3", vec![])].into();
+    let sheet = panel::MountingPlane { id: 931, name: "Sheet".into(), w: 200.0, h: 200.0, distance: 50.0, thickness: 2.0, ..Default::default() };
+    prj.layout.enclosures[3].planes.push(sheet);
+    let mut s = with_project(prj);
+    let list = run(&mut s, "similar_enclosures", json!({ "enclosure": "+C1" })).unwrap();
+    let got: Vec<_> = list.as_array().unwrap().iter().map(|x| (x["enclosure"].as_str().unwrap(), x["percent"].as_u64().unwrap(), x["pairs"].as_u64().unwrap())).collect();
+    assert_eq!(got, [("+C3", 62, 1), ("+C2", 25, 0), ("+C3", 25, 0)]);
+    let done = run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": "+C3" })).unwrap();
+    assert_eq!((&done["items_changed"], &done["open"][0]["items"], &done["plate"]), (&json!([901]), &json!([902]), &json!(false)));
+    // Of two cabinets with one name the ID says which.
+    let done = run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": list[2]["id"].to_string() })).unwrap();
+    assert_eq!((&done["planes"][0]["name"], &done["items_changed"]), (&json!("Sheet"), &json!([])));
+    let before = s.project().unwrap().clone();
+    for template in ["+C1", "+C7", "0"] {
+        assert!(run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": template })).is_err(), "{template}");
     }
     assert_eq!(*s.project().unwrap(), before);
 }

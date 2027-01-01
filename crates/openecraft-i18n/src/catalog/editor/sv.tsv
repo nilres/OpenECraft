@@ -191,6 +191,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Lägger till nya artiklar och uppdaterar befintliga i den lokala artikeldatabasen
 Adds parts that only exist in the project to the database	Lägger till artiklar som bara finns i projektet i databasen
 Adds the identifiers used on pages and in device tags	Lägger till de beteckningar som används på sidor och i apparatbeteckningar
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Lägger till monteringsplanen, monteringsplåtens yta och de inställningar för objekt som den här kapslingen saknar; inget objekt läggs till och det den själv anger står kvar
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lägger till makrots planerade enheter i segmentet; en beteckning som segmentet redan har utelämnas
 Adds the project files and archives of a folder and its subfolders	Lägger till projektfilerna och arkiven i en mapp och dess undermappar
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Lägger till arbetsytorna i en fil som exporterats på den här eller en annan dator; ett upptaget namn får ett nummer
@@ -626,6 +627,7 @@ Compare	Jämför
 Compare and checkpoints	Jämför och kontrollpunkter
 Compare with	Jämför med
 Compare with a revision, a checkpoint or another project file and take differences over	Jämför med en revision, en kontrollpunkt eller en annan projektfil och överför skillnader
+Compares the size of the cabinets and the number, size, place and parts of their items	Jämför skåpens storlek och antal, storlek, plats och delar för deras objekt
 Comparison scheme {}	Jämförelseschema {}
 Compartments: {}	Fack: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fullständig beteckning: {}\nAspekter som saknas här hämtas från sidan (=funktion +placering) eller från strukturrutan som symbolen ligger i.
@@ -1144,6 +1146,7 @@ Find a command ({})	Sök ett kommando ({})
 Find a command…	Sök ett kommando…
 Find and replace in the whole project	Sök och ersätt i hela projektet
 Find results	Sökresultat
+Find similar enclosures	Sök liknande kapslingar
 Find unused library items	Sök oanvända biblioteksobjekt
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Söker Vault-objekten för projektartiklarna via objektnummer eller egenskapen Part Number och visar ändringarna av artikel-ID, revision och livscykelstatus för granskning
 Find…	Sök…
@@ -1912,6 +1915,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Inga makron ännu. Markera objekt i ett schema och spara dem som ett makro.
 No modules: plug in PLC cards of the schematic.	Inga moduler: sätt i PLC-kort från schemat.
 No numbers for	Inga nummer för
+No other cabinet in the project	Inget annat skåp i projektet
 No other symbol fits these placements	Ingen annan symbol passar dessa placeringar
 No panel items: place the devices in the panel layout.	Inga layoutobjekt: placera apparaterna i skåplayouten.
 No part matches.	Ingen artikel matchar.
@@ -1990,6 +1994,7 @@ Nothing to send: the target has every library item of the project as it is.	Inge
 Nothing to show	Inget att visa
 Nothing to show.	Inget att visa.
 Nothing to show: the other sections are hidden.	Inget att visa: de andra avsnitten är dolda.
+Nothing was taken over	Inget togs över
 Number contacts automatically (13/14, 21/22 …)	Numrera kontakter automatiskt (13/14, 21/22 …)
 Number cores	Numrera ledare
 Number devices	Numrera apparater
@@ -2798,6 +2803,7 @@ Selection ({})	Markering ({})
 Selection: {}	Markering: {}
 Selective up to (kA)	Selektiv upp till (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivitet och back-up-skydd för apparatpar enligt tillverkarens provning, efter artikelnummer. De ersätter uppskattningen från tid-strömkurvorna.
+Selects the items	Markerar objekten
 Semicircle	Halvcirkel
 Semicolon	Semikolon
 Send	Skicka
@@ -2923,6 +2929,7 @@ Signed out of Vault	Utloggad från Vault
 Signed with a key that nobody here confirmed: {}	Signerat med en nyckel som ingen här har bekräftat: {}
 Signed with a trusted key: {}	Signerat med en betrodd nyckel: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Loggar in med Cloudflare Access i webbläsaren och sparar inloggningen för den här användaren av datorn; utloggning tar bort den.
+Similar enclosures	Liknande kapslingar
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Simulera projektets kretsar: manövrera tryckknapparna och brytarna på sidan och följ ledningarna, lamporna och reläerna
 Simulation control	Simuleringsstyrning
 Simulation speed	Simuleringshastighet
@@ -3082,6 +3089,7 @@ Take out a subproject	Lyft ut ett delprojekt
 Take out of the building	Ta ut ur byggnaden
 Take out of the list (its items stay)	Ta ur listan (dess objekt finns kvar)
 Take out {} pages…	Lyft ut {} sidor…
+Take over	Ta över
 Take over again	Ta över igen
 Take over cut lengths	Överför kaplängder
 Take over selected ({})	Överför markerade ({})
@@ -3094,6 +3102,7 @@ Take the acceptance back	Ta tillbaka godkännandet
 Take the panel layout from the open mounting layout	Ta skåplayouten från den öppna monteringsplanen
 Take the room out of the building; it stays where it stands	Ta ut rummet ur byggnaden; det står kvar där det står
 Taken into the drawing: drawn faded	Överförd till ritningen: ritas blekt
+Taken over: {} mounting plates and planes, {} items changed	Övertaget: {} monteringsplåtar och monteringsplan, {} objekt ändrade
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
 Takes the comments as function texts (matched by address)	Hämtar kommentarerna som funktionstexter (matchas via adress)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Hämtar anslutningspunktsbeteckningarna för alla funktioner i den här apparaten från dess artiklars funktionsmallar
@@ -3460,6 +3469,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Ritningshuvuden och rappor
 Title blocks, plot frames and page templates	Namnrutor, ritningsramar och sidmallar
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Namnrutor, rapportscheman och ritningsramar som alla projekt delar på artikelservern (Artiklar › Artikelserver)
 Title or standard, e.g. VDE 0100-600	Titel eller standard, t.ex. VDE 0100-600
+To be set by hand:	Att ställa in för hand:
 To do	Att göra
 To the element selected first	Efter det först valda elementet
 Toggle corner direction while drawing wires	Växla hörnriktning när ledningar ritas
@@ -4135,6 +4145,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: skala {} mm, {}
 {}: the daylight of every hour of the year	{}: dagsljuset för varje timme under året
 {}: the year of {}	{}: året för {}
+{}: {} %, {} of {} items alike	{}: {} %, {} av {} objekt liknar varandra
 {}: {} addresses changed	{}: {} adresser ändrade
 {}: {} changes in the open project (not saved yet)	{}: {} ändringar i det öppna projektet (inte sparade ännu)
 {}: {} changes saved	{}: {} ändringar sparade

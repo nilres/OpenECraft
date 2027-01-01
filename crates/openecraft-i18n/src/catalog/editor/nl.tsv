@@ -191,6 +191,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Voegt nieuwe artikelen toe en werkt bestaande bij in de lokale artikeldatabase
 Adds parts that only exist in the project to the database	Voegt artikelen die alleen in het project bestaan toe aan de database
 Adds the identifiers used on pages and in device tags	Voegt de aanduidingen toe die op pagina's en in apparaataanduidingen worden gebruikt
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Voegt de montagevlakken, het oppervlak van de montageplaat en de instellingen van elementen toe die deze behuizing mist; er komt geen element bij en wat zij zelf opgeeft, blijft
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Voegt de geplande apparaten van de macro toe aan het segment; een code die het segment al heeft wordt weggelaten
 Adds the project files and archives of a folder and its subfolders	Voegt de projectbestanden en archieven van een map en de submappen ervan toe
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Voegt de werkruimten toe van een bestand dat op deze of een andere computer is geëxporteerd; een bezette naam krijgt een nummer
@@ -626,6 +627,7 @@ Compare	Vergelijken
 Compare and checkpoints	Vergelijken en controlepunten
 Compare with	Vergelijken met
 Compare with a revision, a checkpoint or another project file and take differences over	Vergelijken met een revisie, een controlepunt of een ander projectbestand en verschillen overnemen
+Compares the size of the cabinets and the number, size, place and parts of their items	Vergelijkt de grootte van de kasten en het aantal, de grootte, de plaats en de onderdelen van hun elementen
 Comparison scheme {}	Vergelijkingsschema {}
 Compartments: {}	Compartimenten: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Volledige aanduiding: {}\nAspecten die hier ontbreken, worden overgenomen van de pagina (=functie +locatie) of van het structuurkader waarin het symbool ligt.
@@ -1144,6 +1146,7 @@ Find a command ({})	Een opdracht zoeken ({})
 Find a command…	Een opdracht zoeken…
 Find and replace in the whole project	Zoeken en vervangen in het hele project
 Find results	Zoekresultaten
+Find similar enclosures	Vergelijkbare behuizingen zoeken
 Find unused library items	Ongebruikte bibliotheekitems zoeken
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Zoekt de Vault-items van de projectartikelen op itemnummer of de eigenschap Part Number en toont de wijzigingen van item-ID, revisie en levenscyclusstatus ter beoordeling
 Find…	Zoeken…
@@ -1912,6 +1915,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Nog geen macro's. Selecteer elementen in een schema en sla ze op als macro.
 No modules: plug in PLC cards of the schematic.	Geen modules: plaats PLC-kaarten uit het schema.
 No numbers for	Geen nummers voor
+No other cabinet in the project	Geen andere kast in het project
 No other symbol fits these placements	Geen ander symbool past bij deze plaatsingen
 No panel items: place the devices in the panel layout.	Geen elementen: plaats de apparaten in de kastlay-out.
 No part matches.	Geen artikel komt overeen.
@@ -1990,6 +1994,7 @@ Nothing to send: the target has every library item of the project as it is.	Niet
 Nothing to show	Niets weer te geven
 Nothing to show.	Niets om weer te geven.
 Nothing to show: the other sections are hidden.	Niets om te tonen: de andere secties zijn verborgen.
+Nothing was taken over	Er is niets overgenomen
 Number contacts automatically (13/14, 21/22 …)	Contacten automatisch nummeren (13/14, 21/22 …)
 Number cores	Aders nummeren
 Number devices	Apparaten nummeren
@@ -2798,6 +2803,7 @@ Selection ({})	Selectie ({})
 Selection: {}	Selectie: {}
 Selective up to (kA)	Selectief tot (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectiviteit en back-upbeveiliging van apparaatparen zoals getest door de fabrikant, op artikelnummer. Ze vervangen de schatting uit de tijd-stroomkarakteristieken.
+Selects the items	Selecteert de elementen
 Semicircle	Halve cirkel
 Semicolon	Puntkomma
 Send	Verzenden
@@ -2923,6 +2929,7 @@ Signed out of Vault	Afgemeld bij Vault
 Signed with a key that nobody here confirmed: {}	Ondertekend met een sleutel die niemand hier heeft bevestigd: {}
 Signed with a trusted key: {}	Ondertekend met een vertrouwde sleutel: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Meldt aan met Cloudflare Access in de webbrowser en bewaart de aanmelding voor deze gebruiker van de computer; afmelden verwijdert haar.
+Similar enclosures	Vergelijkbare behuizingen
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	De stroomkringen van het project simuleren: de drukknoppen en schakelaars op de pagina bedienen en de draden, lampen en relais volgen
 Simulation control	Simulatiebesturing
 Simulation speed	Simulatiesnelheid
@@ -3082,6 +3089,7 @@ Take out a subproject	Deelproject afsplitsen
 Take out of the building	Uit het gebouw halen
 Take out of the list (its items stay)	Uit de lijst halen (de items blijven)
 Take out {} pages…	{} pagina's afsplitsen…
+Take over	Overnemen
 Take over again	Opnieuw overnemen
 Take over cut lengths	Snijlengten overnemen
 Take over selected ({})	Geselecteerde overnemen ({})
@@ -3094,6 +3102,7 @@ Take the acceptance back	Acceptatie intrekken
 Take the panel layout from the open mounting layout	De kastindeling overnemen van de open montageplaat
 Take the room out of the building; it stays where it stands	De ruimte uit het gebouw halen; ze blijft staan waar ze staat
 Taken into the drawing: drawn faded	Overgenomen in de tekening: vervaagd weergegeven
+Taken over: {} mounting plates and planes, {} items changed	Overgenomen: {} montageplaten en -vlakken, {} elementen gewijzigd
 Takes over the layers of a settings scheme, e.g. exported from another project	Neemt de lagen van een instellingenschema over, bijv. geëxporteerd uit een ander project
 Takes the comments as function texts (matched by address)	Neemt de commentaren over als functieteksten (gekoppeld via het adres)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Neemt de aansluitbenamingen van alle functies van dit apparaat over uit de functiesjablonen van de artikelen ervan
@@ -3460,6 +3469,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Titelblokken en rapportsch
 Title blocks, plot frames and page templates	Titelblokken, plotkaders en paginasjablonen
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Titelblokken, rapportschema's en plotkaders die alle projecten op de onderdelenserver delen (Onderdelen › Onderdelenserver)
 Title or standard, e.g. VDE 0100-600	Titel of norm, bijv. VDE 0100-600
+To be set by hand:	Met de hand in te stellen:
 To do	Te doen
 To the element selected first	Ten opzichte van het eerst gekozen element
 Toggle corner direction while drawing wires	Hoekrichting wisselen bij het tekenen van draden
@@ -4135,6 +4145,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: strippen {} mm, {}
 {}: the daylight of every hour of the year	{}: het daglicht van elk uur van het jaar
 {}: the year of {}	{}: het jaar van {}
+{}: {} %, {} of {} items alike	{}: {} %, {} van {} elementen vergelijkbaar
 {}: {} addresses changed	{}: {} adressen gewijzigd
 {}: {} changes in the open project (not saved yet)	{}: {} wijzigingen in het geopende project (nog niet opgeslagen)
 {}: {} changes saved	{}: {} wijzigingen opgeslagen

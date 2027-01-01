@@ -313,6 +313,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Fügt neue Artikel hinzu und aktualisiert vorhandene in der lokalen Artikeldatenbank	Ajoute de nouveaux articles et met à jour ceux qui existent dans la base d'articles locale	Añade artículos nuevos y actualiza los existentes en la base de datos de artículos local
 Adds parts that only exist in the project to the database	Fügt Artikel, die nur im Projekt vorhanden sind, zur Datenbank hinzu	Ajoute à la base les articles qui n'existent que dans le projet	Añade a la base de datos los artículos que solo existen en el proyecto
 Adds the identifiers used on pages and in device tags	Fügt die auf Seiten und in Betriebsmittelkennzeichen verwendeten Kennzeichen hinzu	Ajoute les identificateurs utilisés sur les pages et dans les repères d'appareils	Añade los identificadores usados en páginas y en las referencias de dispositivos
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Ergänzt die Montageebenen, die Fläche der Montageplatte und die Einstellungen von Elementen, die diesem Gehäuse fehlen; kein Element kommt hinzu, und was es selbst angibt, bleibt	Ajoute les plans de montage, la surface de la plaque de montage et les réglages d'éléments qui manquent à cette armoire ; aucun élément n'est ajouté, et ce qu'elle indique elle-même reste	Añade los planos de montaje, el área de la placa de montaje y los ajustes de elementos que faltan a este armario; no se añade ningún elemento, y lo que el armario indica se queda
 Adds the pins of the function definitions of the housing that the plug lacks	Fügt die Pins der Funktionsdefinitionen des Gehäuses hinzu, die dem Stecker fehlen	Ajoute les broches des définitions de fonction du boîtier qui manquent au connecteur	Añade los pines de las definiciones de función de la carcasa que le faltan al conector
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Fügt die geplanten Betriebsmittel des Makros zum Segment hinzu; ein Kennzeichen, das das Segment hat, wird ausgelassen	Ajoute les appareils planifiés de la macro au segment ; un repère que le segment a déjà est omis	Añade los equipos planificados de la macro al segmento; se omite una identificación que el segmento ya tiene
 Adds the project files and archives of a folder and its subfolders	Fügt die Projektdateien und Archive eines Ordners und seiner Unterordner hinzu	Ajoute les fichiers de projet et les archives d'un dossier et de ses sous-dossiers	Añade los archivos de proyecto y los archivos comprimidos de una carpeta y sus subcarpetas
@@ -1003,6 +1004,7 @@ Compare its key with the one its program shows: {}	Vergleichen Sie seinen Schlü
 Compare with	Vergleichen mit	Comparer avec	Comparar con
 Compare with a revision, a checkpoint or another project file and take differences over	Mit einer Revision, einem Zwischenstand oder einer anderen Projektdatei vergleichen und Unterschiede übernehmen	Comparer avec une révision, un point de contrôle ou un autre fichier de projet et reprendre les différences	Comparar con una revisión, un punto de control u otro archivo de proyecto y adoptar diferencias
 Compare with the last commit	Mit dem letzten Commit vergleichen	Comparer avec le dernier commit	Comparar con el último commit
+Compares the size of the cabinets and the number, size, place and parts of their items	Vergleicht die Größe der Schränke und Anzahl, Größe, Lage und Artikel ihrer Elemente	Compare la taille des armoires et le nombre, la taille, la place et les articles de leurs éléments	Compara el tamaño de los armarios y el número, tamaño, lugar y artículos de sus elementos
 Comparing the pages	Die Seiten werden verglichen	Comparaison des pages	Comparando las páginas
 Comparing the project	Projekt wird verglichen	Comparaison du projet	Comparando el proyecto
 Comparison scheme {}	Vergleichsschema {}	Schéma de comparaison {}	Esquema de comparación {}
@@ -1776,6 +1778,7 @@ Find in the manual	Im Handbuch suchen	Chercher dans le manuel	Buscar en el manua
 Find linked files	Verlinkte Dateien suchen	Rechercher les fichiers liés	Buscar archivos enlazados
 Find results	Suchergebnisse	Résultats de recherche	Resultados de búsqueda
 Find rooms	Räume erkennen	Détecter les pièces	Detectar salas
+Find similar enclosures	Ähnliche Gehäuse suchen	Chercher les armoires semblables	Buscar armarios parecidos
 Find unused library items	Nicht verwendete Bibliothekselemente suchen	Rechercher les éléments de bibliothèque inutilisés	Buscar elementos de biblioteca sin usar
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Sucht die Vault-Elemente der Projektartikel über die Elementnummer oder die Eigenschaft Part Number und zeigt die Änderungen von Teile-ID, Revision und Lebenszyklusstatus zur Prüfung	Trouve les éléments Vault des articles du projet par numéro d'élément ou propriété Part Number et affiche les modifications de l'ID d'article, de la révision et de l'état du cycle de vie pour vérification	Busca los elementos de Vault de los artículos del proyecto por número de elemento o propiedad Part Number y muestra los cambios de ID de artículo, revisión y estado del ciclo de vida para revisarlos
 Finds the walls, doors, windows and rooms in the floor plan and shows them in the site plan	Erkennt Wände, Türen, Fenster und Räume im Grundriss und zeigt sie im Lageplan	Détecte les murs, portes, fenêtres et pièces dans le plan et les affiche dans le plan de masse	Detecta muros, puertas, ventanas y salas en el plano y los muestra en el plano de situación
@@ -2888,6 +2891,7 @@ No macros yet. Select items in a schematic and save them as a macro.	Noch keine 
 No modules: plug in PLC cards of the schematic.	Keine Baugruppen: Stecken Sie SPS-Karten des Schaltplans.	Aucun module : insérez des cartes automate du schéma.	No hay módulos: inserte tarjetas PLC del esquema.
 No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
 No object of this project gives a text for it	Kein Objekt dieses Projekts ergibt dafür einen Text	Aucun objet de ce projet ne donne de texte pour elle	Ningún objeto de este proyecto da un texto para ella
+No other cabinet in the project	Kein anderer Schrank im Projekt	Aucune autre armoire dans le projet	Ningún otro armario en el proyecto
 No other symbol fits the selected symbols	Kein anderes Symbol passt zu den ausgewählten Symbolen	Aucun autre symbole ne convient aux symboles sélectionnés	Ningún otro símbolo se ajusta a los símbolos seleccionados
 No other symbol fits these placements	Kein anderes Symbol passt zu diesen Platzierungen	Aucun autre symbole ne convient à ces placements	Ningún otro símbolo se ajusta a estas colocaciones
 No page has all these words.	Keine Seite enthält alle diese Wörter.	Aucune page ne contient tous ces mots.	Ninguna página contiene todas estas palabras.
@@ -3015,6 +3019,7 @@ Nothing to synchronize: the library of the project is up to date.	Nichts abzugle
 Nothing was committed	Es wurde nichts committet	Aucun commit n'a été fait	No se hizo ningún commit
 Nothing was committed in {}: open the project to see why	In {} wurde nichts committet: Öffnen Sie das Projekt, um den Grund zu sehen	Aucun commit n'a été fait dans {} : ouvrez le projet pour voir pourquoi	No se hizo ningún commit en {}: abra el proyecto para ver por qué
 Nothing was pushed to the remote or fetched from it yet: a wrong address can still be changed	Zum Remote wurde noch nichts gepusht und von dort nichts geholt: Eine falsche Adresse lässt sich noch ändern	Rien n’a encore été envoyé au dépôt distant ni récupéré de celui-ci : une adresse erronée peut encore être modifiée	Todavía no se ha enviado nada al remoto ni se ha obtenido nada de él: una dirección errónea aún se puede cambiar
+Nothing was taken over	Nichts wurde übernommen	Rien n'a été repris	No se ha adoptado nada
 Number contacts automatically (13/14, 21/22 …)	Kontakte automatisch nummerieren (13/14, 21/22 …)	Numéroter les contacts automatiquement (13/14, 21/22 …)	Numerar los contactos automáticamente (13/14, 21/22 …)
 Number cores	Adern nummerieren	Numéroter les conducteurs	Numerar conductores
 Number devices	Betriebsmittel nummerieren	Numéroter les appareils	Numerar dispositivos
@@ -4170,6 +4175,7 @@ Selection: {}	Auswahl: {}	Sélection : {}	Selección: {}
 Selective main circuit breakers	Selektive Hauptleitungsschutzschalter	Disjoncteurs de branchement sélectifs	Interruptores automáticos selectivos de acometida
 Selective up to (kA)	Selektiv bis (kA)	Sélectif jusqu'à (kA)	Selectivo hasta (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivität und Back-up-Schutz von Gerätepaaren, wie vom Hersteller geprüft, nach Artikelnummer. Sie ersetzen die Abschätzung aus den Zeit-Strom-Kennlinien.	Sélectivité et protection d'accompagnement de paires d'appareils telles que testées par le fabricant, par référence. Elles remplacent l'estimation tirée des courbes temps-courant.	Selectividad y protección de respaldo de pares de aparatos según los ensayos del fabricante, por referencia. Sustituyen la estimación a partir de las curvas tiempo-corriente.
+Selects the items	Wählt die Elemente aus	Sélectionne les éléments	Selecciona los elementos
 Semicircle	Halbkreis	Demi-cercle	Semicírculo
 Semicolon	Semikolon	Point-virgule	Punto y coma
 Send	Senden	Envoyer	Enviar
@@ -4377,6 +4383,7 @@ Signed out on this device. The server sign-in could not be ended; check the conn
 Signed with a key that nobody here confirmed: {}	Mit einem Schlüssel signiert, den hier niemand bestätigt hat: {}	Signé avec une clé que personne ici n'a confirmée : {}	Firmado con una clave que nadie aquí ha confirmado: {}
 Signed with a trusted key: {}	Mit einem vertrauenswürdigen Schlüssel signiert: {}	Signé avec une clé de confiance : {}	Firmado con una clave de confianza: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Meldet im Webbrowser mit Cloudflare Access an und speichert die Anmeldung für diesen Benutzer des Computers; Abmelden entfernt sie.	Se connecte avec Cloudflare Access dans le navigateur web et enregistre la connexion pour cet utilisateur de l'ordinateur ; la déconnexion la supprime.	Inicia sesión con Cloudflare Access en el navegador web y guarda el inicio de sesión para este usuario del equipo; al cerrar sesión se elimina.
+Similar enclosures	Ähnliche Gehäuse	Armoires semblables	Armarios parecidos
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Die Stromkreise des Projekts simulieren: Taster und Schalter auf der Seite betätigen und Leitungen, Leuchten und Relais beobachten	Simuler les circuits du projet : actionner les boutons et les interrupteurs sur la page et observer les fils, les voyants et les relais	Simular los circuitos del proyecto: accionar los pulsadores e interruptores en la página y observar los hilos, los pilotos y los relés
 Simulation control	Simulationssteuerung	Commande de la simulation	Control de la simulación
 Simulation speed	Simulationsgeschwindigkeit	Vitesse de la simulation	Velocidad de la simulación
@@ -4636,6 +4643,7 @@ Take what the project changed since into the branch as one undo step; the branch
 Take with these sides	Mit diesen Seiten übernehmen	Reprendre avec ces côtés	Tomar con estos lados
 Take {} files into the project ({})	{} Dateien ins Projekt übernehmen ({})	Reprendre {} fichiers dans le projet ({})	Incorporar {} archivos al proyecto ({})
 Taken into the drawing: drawn faded	In die Zeichnung übernommen: blass dargestellt	Reprise dans le dessin : affichée en pâle	Adoptada en el dibujo: se muestra atenuada
+Taken over: {} mounting plates and planes, {} items changed	Übernommen: {} Montageplatten und -ebenen, {} Elemente geändert	Repris : {} plaques et plans de montage, {} éléments modifiés	Adoptado: {} placas y planos de montaje, {} elementos cambiados
 Takes over the layers of a settings scheme, e.g. exported from another project	Übernimmt die Ebenen eines Einstellungsschemas, z. B. aus einem anderen Projekt exportiert	Reprend les calques d'un schéma de paramètres, p. ex. exporté d'un autre projet	Adopta las capas de un esquema de ajustes, p. ej. exportado de otro proyecto
 Takes the comments as function texts (matched by address)	Übernimmt die Kommentare als Funktionstexte (zugeordnet über die Adresse)	Reprend les commentaires comme textes de fonction (associés par l'adresse)	Toma los comentarios como textos de función (asignados por la dirección)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Übernimmt die Anschlussbezeichnungen aller Funktionen dieses Betriebsmittels aus den Funktionsvorlagen seiner Artikel	Reprend les désignations de connexion de toutes les fonctions de cet appareil à partir des modèles de fonction de ses articles	Toma las designaciones de conexión de todas las funciones de este dispositivo de las plantillas de función de sus artículos
@@ -5313,6 +5321,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Schriftfelder und Berichts
 Title blocks, plot frames and page templates	Schriftfelder, Plotrahmen und Seitenvorlagen	Cartouches, cadres et modèles de page	Cajetines, marcos y plantillas de página
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Schriftfelder, Auswertungsschemata und Zeichnungsrahmen, die alle Projekte auf dem Artikelserver teilen (Artikel › Artikelserver)	Cartouches, schémas d'évaluation et cadres de dessin partagés par tous les projets sur le serveur d'articles (Articles › Serveur d'articles)	Cajetines, esquemas de informe y marcos de dibujo compartidos por todos los proyectos en el servidor de artículos (Artículos › Servidor de artículos)
 Title or standard, e.g. VDE 0100-600	Titel oder Norm, z. B. VDE 0100-600	Titre ou norme, p. ex. VDE 0100-600	Título o norma, p. ej. VDE 0100-600
+To be set by hand:	Von Hand einzustellen:	À régler à la main :	Por ajustar a mano:
 To do	Offen	À faire	Pendiente
 To the bottom	Ganz nach unten	Tout en bas	Abajo del todo
 To the element selected first	Am zuerst gewählten Element	Sur l'élément sélectionné en premier	Respecto al primer elemento seleccionado
@@ -6288,6 +6297,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: the daylight of every hour of the year	{}: das Tageslicht jeder Stunde des Jahres	{} : la lumière du jour de chaque heure de l'année	{}: la luz diurna de cada hora del año
 {}: the fields of this item cannot be compared, its kind keeps it in a record of the project	{}: Die Felder dieses Elements können nicht verglichen werden, seine Art hält es in einem Datensatz des Projekts	{} : les champs de cet élément ne peuvent pas être comparés, son type le garde dans un enregistrement du projet	{}: los campos de este elemento no se pueden comparar, su tipo lo guarda en un registro del proyecto
 {}: the year of {}	{}: das Jahr aus {}	{} : l'année de {}	{}: el año de {}
+{}: {} %, {} of {} items alike	{}: {} %, {} von {} Elementen ähnlich	{} : {} %, {} éléments sur {} semblables	{}: {} %, {} de {} elementos parecidos
 {}: {} addresses changed	{}: {} Adressen geändert	{} : {} adresses modifiées	{}: {} direcciones cambiadas
 {}: {} becomes {}	{}: {} wird zu {}	{} : {} devient {}	{}: {} pasa a ser {}
 {}: {} changes in the open project (not saved yet)	{}: {} Änderungen im geöffneten Projekt (noch nicht gespeichert)	{} : {} modifications dans le projet ouvert (pas encore enregistrées)	{}: {} cambios en el proyecto abierto (aún sin guardar)

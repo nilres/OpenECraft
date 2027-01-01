@@ -301,6 +301,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Lisää uudet osat ja päivittää olemassa olevat paikallisessa osatietokannassa
 Adds parts that only exist in the project to the database	Lisää vain projektissa olevat osat tietokantaan
 Adds the identifiers used on pages and in device tags	Lisää sivuilla ja laitetunnuksissa käytetyt tunnukset
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Lisää asennustasot, asennuslevyn alueen ja kohteiden asetukset, jotka tältä kotelolta puuttuvat; yhtään kohdetta ei lisätä, ja kotelon omat tiedot säilyvät
 Adds the pins of the function definitions of the housing that the plug lacks	Lisää kotelon toimintomääritysten nastat, jotka puuttuvat pistokkeesta
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lisää makron suunnitellut laitteet segmenttiin; tunnus, joka segmentillä jo on, jätetään pois
 Adds the project files and archives of a folder and its subfolders	Lisää kansion ja sen alikansioiden projektitiedostot ja arkistot
@@ -969,6 +970,7 @@ Compare its key with the one its program shows: {}	Vertaa sen avainta avaimeen, 
 Compare with	Vertaa kohteeseen
 Compare with a revision, a checkpoint or another project file and take differences over	Vertaa revisioon, tarkistuspisteeseen tai toiseen projektitiedostoon ja ota erot käyttöön
 Compare with the last commit	Vertaa viimeisimpään committiin
+Compares the size of the cabinets and the number, size, place and parts of their items	Vertaa kaappien kokoa sekä niiden kohteiden määrää, kokoa, paikkaa ja osia
 Comparing the pages	Verrataan sivuja
 Comparing the project	Verrataan projektia
 Comparison scheme {}	Vertailukaavio {}
@@ -1703,6 +1705,7 @@ Find and replace in the whole project	Etsi ja korvaa koko projektissa
 Find linked files	Etsi linkitetyt tiedostot
 Find results	Hakutulokset
 Find rooms	Tunnista tilat
+Find similar enclosures	Etsi samankaltaisia koteloita
 Find unused library items	Etsi käyttämättömät kirjaston kohteet
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Etsii projektin osien Vault-nimikkeet nimikenumeron tai ominaisuuden Part Number perusteella ja näyttää nimikkeen ID:n, revision ja elinkaaren tilan muutokset tarkistettaviksi
 Finds the walls, doors, windows and rooms in the floor plan and shows them in the site plan	Tunnistaa seinät, ovet, ikkunat ja tilat pohjapiirroksesta ja näyttää ne asemapiirroksessa
@@ -2784,6 +2787,7 @@ No macros yet. Select items in a schematic and save them as a macro.	Ei vielä m
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
 No numbers for	Ei numeroita kohteille
 No object of this project gives a text for it	Mikään tämän projektin objekti ei tuota sille tekstiä
+No other cabinet in the project	Projektissa ei ole muuta kaappia
 No other symbol fits the selected symbols	Mikään muu symboli ei sovi valittuihin symboleihin
 No other symbol fits these placements	Mikään muu symboli ei sovi näihin sijoituksiin
 No page looks different	Mikään sivu ei näytä erilaiselta
@@ -2906,6 +2910,7 @@ Nothing to synchronize: the library of the project is up to date.	Ei synkronoita
 Nothing was committed	Mitään ei commitoitu
 Nothing was committed in {}: open the project to see why	Kohteessa {} ei commitoitu mitään: avaa projekti nähdäksesi syyn
 Nothing was pushed to the remote or fetched from it yet: a wrong address can still be changed	Etävarastoon ei ole vielä lähetetty eikä sieltä noudettu mitään: virheellisen osoitteen voi vielä muuttaa
+Nothing was taken over	Mitään ei otettu käyttöön
 Number contacts automatically (13/14, 21/22 …)	Numeroi koskettimet automaattisesti (13/14, 21/22 …)
 Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
@@ -4035,6 +4040,7 @@ Selection: {}	Valinta: {}
 Selective main circuit breakers	Selektiiviset pääjohdonsuojakatkaisijat
 Selective up to (kA)	Selektiivinen asti (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Laiteparien selektiivisyys ja varasuojaus valmistajan testaamina osanumeron mukaan. Ne korvaavat aika-virtakäyristä tehdyn arvion.
+Selects the items	Valitsee kohteet
 Semicircle	Puoliympyrä
 Semicolon	Puolipiste
 Send	Lähetä
@@ -4234,6 +4240,7 @@ Signed out on this device. The server sign-in could not be ended; check the conn
 Signed with a key that nobody here confirmed: {}	Allekirjoitettu avaimella, jota kukaan täällä ei ole vahvistanut: {}
 Signed with a trusted key: {}	Allekirjoitettu luotetulla avaimella: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Kirjautuu Cloudflare Accessilla verkkoselaimessa ja tallentaa kirjautumisen tälle tietokoneen käyttäjälle; uloskirjautuminen poistaa sen.
+Similar enclosures	Samankaltaiset kotelot
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Simuloi projektin virtapiirit: käytä sivun painikkeita ja kytkimiä ja seuraa johtoja, merkkivaloja ja releitä
 Simulation control	Simulaation ohjaus
 Simulation speed	Simulaation nopeus
@@ -4488,6 +4495,7 @@ Take what the project changed since into the branch as one undo step; the branch
 Take with these sides	Ota näillä puolilla
 Take {} files into the project ({})	Ota {} tiedostoa projektiin ({})
 Taken into the drawing: drawn faded	Viety piirustukseen: piirretään haaleana
+Taken over: {} mounting plates and planes, {} items changed	Käyttöön otettuja asennuslevyjä ja -tasoja: {}, muutettuja kohteita: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Ottaa käyttöön asetusskeeman tasot, esim. toisesta projektista viedyn
 Takes the comments as function texts (matched by address)	Ottaa kommentit toimintoteksteiksi (kohdistetaan osoitteen mukaan)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Ottaa tämän laitteen kaikkien toimintojen liitäntäpisteiden merkinnät sen osien toimintomalleista
@@ -5127,6 +5135,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Otsikkotaulut ja raporttik
 Title blocks, plot frames and page templates	Nimiöt, piirustuskehykset ja sivumallit
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Kaikkien projektien jakamat nimiöt, raporttimallit ja piirustuskehykset osapalvelimella (Osat › Osapalvelin)
 Title or standard, e.g. VDE 0100-600	Otsikko tai standardi, esim. VDE 0100-600
+To be set by hand:	Asetettava käsin:
 To do	Tekemättä
 To the bottom	Alimmaiseksi
 To the element selected first	Ensin valitun elementin mukaan
@@ -6068,6 +6077,7 @@ x {}, z {}	x {}, z {}
 {}: the daylight of every hour of the year	{}: päivänvalo vuoden jokaiselta tunnilta
 {}: the fields of this item cannot be compared, its kind keeps it in a record of the project	{}: tämän kohteen kenttiä ei voida verrata, sen laji säilyttää sen projektin tietueessa
 {}: the year of {}	{}: vuosi {}
+{}: {} %, {} of {} items alike	{}: {} %, samankaltaisia kohteita: {} / {}
 {}: {} addresses changed	{}: {} osoitetta muutettu
 {}: {} becomes {}	{}: {} muuttuu arvoon {}
 {}: {} changes in the open project (not saved yet)	{}: {} muutosta avoimessa projektissa (ei vielä tallennettu)
