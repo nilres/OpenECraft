@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Un contorno è la forma e la 
 An outline needs {} points at least	Un contorno richiede almeno {} punti
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoraggio lungo l'asse: free, start:<mm>, center:<mm>, end:<mm> o stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Angolo in gradi, in senso antiorario
+Another machine id (snake_case) than the one of the file, to have both	Un altro id della macchina (snake_case) rispetto a quello del file, per avere entrambe
 Aspects separated by commas, e.g. function,location	Aspetti separati da virgole, ad es. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspetti separati da virgole, ad es. function,location,document (document: il tipo di documento & della designazione della pagina; ometterlo rimuove i suoi codici)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspetti separati da virgole, ad es. function,location,document; vuoto: un livello per designazione di pagina
@@ -132,6 +133,7 @@ Bus system name	Nome del sistema bus
 Bus system name, e.g. PN/IE_1	Nome del sistema bus, ad es. PN/IE_1
 Bus system {} exists already	Il sistema bus {} esiste già
 Busbar machine program (CSV)	Programma della macchina per la lavorazione delle barre (CSV)
+CNC machine with its tools (JSON)	Macchina CNC con i suoi utensili (JSON)
 CNC operations	Operazioni CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programmi CNC per macchine di foratura, fresatura e punzonatura, piegatura di barre di rame, configuratore di armadi, consegna alla produzione e riscontro della produzione
 Cable tag (default: the next free -W)	Sigla del cavo (predefinita: il prossimo -W libero)
@@ -204,7 +206,7 @@ Column {} is listed twice	La colonna {} è elencata due volte
 Columns of the pattern	Colonne della matrice
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Colonne per pagina (page), proseguite sul progetto (project) o sulle pagine della stessa struttura (la chiave di un aspetto: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Colonne, separate da virgola: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Schema di confronto per un progetto senza storia comune: gli oggetti si abbinano tramite le sue chiavi di abbinamento, non per ID (standard: lo schema fornito)
+Comparison scheme	Schema di confronto
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Dati di pianificazione completati: dispositivi pianificati perfezionati in un dispositivo che ha i loro valori, e i contenitori e segmenti che non contengono altro; vengono eliminate anche la loro potenza e tensione pianificate (predefinito: false)
 Conductive frame that needs equipotential bonding	Telaio conduttivo che deve essere incluso nel collegamento equipotenziale
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Configurazione di un armadio per il configuratore del produttore dell'armadio: sistema, grandezza, componenti, accessori e lavorazione
@@ -548,6 +550,7 @@ How far below the middle of the line the shield is drawn, in mm	Distanza sotto i
 How far it hangs below the ceiling in mm (0: on the ceiling)	Distanza di sospensione sotto il soffitto in mm (0: a soffitto)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Di quanto è abbassata dal bordo superiore della finestra, da 0 (alzata) a 1 (completamente abbassata)
 How far right of the middle of the line the shield is drawn, in mm	Distanza a destra dal centro della linea a cui è disegnato lo schermo, in mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Come si chiamano i programmi, senza estensione, con i segnaposto {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} e {number}; {number:4} ha quattro cifre; vuoto: {enclosure}_{sheet}
 Hyperlink (URL)	Collegamento ipertestuale (URL)
 ID of the routing path	ID del percorso di instradamento
 IP address or bus address	Indirizzo IP o indirizzo bus
@@ -791,6 +794,7 @@ Luminaire: its item as list_lighting shows it	Apparecchio di illuminazione: il s
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Flusso luminoso in lm fornito da un modulo di emergenza di questo apparecchio di illuminazione in funzionamento di emergenza, indipendentemente da ciò che dice il suo articolo; 0: come dice il suo articolo
 Machine id (default: the busbar machine)	ID macchina (predefinito: la macchina per la lavorazione delle barre)
 Machine id (default: the machine of the face)	ID macchina (predefinito: la macchina della faccia)
+Machine id (default: the machine of the sheets)	Id della macchina (predefinito: la macchina delle lamiere)
 Machine id (snake_case)	ID macchina (snake_case)
 Machine id {} is not snake_case	L'ID macchina {} non è in snake_case
 Machine of that face (empty: the sheet machine)	Macchina di quella faccia (vuoto: la macchina per lamiere)
@@ -1284,6 +1288,7 @@ Repair the repairable findings	Ripara i risultati riparabili
 Replacement	Testo sostitutivo
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Sostituisce testo in testi liberi, testi di funzione, descrizioni di pagine, dispositivi e cavi dell'intero progetto; le pagine rilasciate restano invariate
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Sostituisce il disegno di un disegno di riferimento con una nuova revisione fornita come testo DXF: posizionamento e livelli commutati restano (lo strumento reload_reference_drawings legge i file collegati)
+Replaces the machine of the same id, which is refused otherwise	Sostituisce la macchina con lo stesso id, cosa altrimenti rifiutata
 Report blocks and report schemes	Blocchi di report e schemi di report
 Report name as shown by list_reports	Nome del report come mostrato da list_reports
 Report scheme: its filter, sort order and columns	Schema di report: filtro, ordinamento e colonne
@@ -1500,6 +1505,7 @@ Take the blind away	Rimuovi la schermatura solare
 Take the cut lengths over as cable lengths	Applica le lunghezze di taglio come lunghezze dei cavi
 Take the light distribution away	Rimuovi la distribuzione luminosa
 Take the year of weather away	Rimuovi l'anno meteorologico
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Porta nel progetto una macchina con i suoi utensili, le eccezioni e il formato del programma dal file dell'esportazione cnc_machine; le impostazioni del file che questa versione non conosce sono indicate in unknown
 Takes a piece of furniture out of its room	Rimuove un arredo dal suo locale
 Takes a task area out of its room	Rimuove un'area del compito visivo dal suo locale
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Riporta un testo di un simbolo, di un conduttore o di una linea di definizione cavo alla posizione e alle impostazioni automatiche; senza campo solo le posizioni della sigla, della designazione o del nome, del riferimento incrociato e dei testi della grafica di un simbolo
@@ -1544,6 +1550,7 @@ The classes may overlap (no collision)	Le classi possono sovrapporsi (nessuna co
 The clocks run in the time zone of the longitude of the plot again	Gli orologi seguono di nuovo il fuso orario della longitudine del lotto
 The configuration (JSON)	La configurazione (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	I punti di connessione del simbolo {} ({}) non sono quelli di una funzione dell'articolo {} ({})
+The content of the file (JSON)	Il contenuto del file (JSON)
 The copies would leave the page	Le copie uscirebbero dalla pagina
 The counters this computer kept for the project, by client number	I contatori che questo computer ha conservato per il progetto, per numero client
 The counting step must be at least 1	Il passo di conteggio deve essere almeno 1
@@ -1594,6 +1601,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Il potenziale prosegue attraverso i poli (da 1 a 2, da 3 a 4, da N a N'): i conduttori successivi ne prendono colore e sezione; senza indicazione, come prevede il modello di funzione
 The program as Structured Text	Il programma come testo strutturato
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Il modello del formato del programma: impostazioni, poi sezioni di righe come [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] e [footer] con segnaposto tra parentesi graffe; vuoto: il formato ISO per cominciare
+The project does not have these schemes: {}	Il progetto non ha questi schemi: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	La cartella di progetto (o il suo manifesto) o di libreria a cui inviare; predefinita: la libreria principale del progetto (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Il progetto non ha lo schema di verifica {}, e non può essere letto come file: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Il progetto non ha codici letterali: scegliere uno schema o impostare i codici delle classi
@@ -1643,6 +1651,7 @@ The width factor must be from 0.1 to 10	Il fattore di larghezza deve essere da 0
 The wire has no length	Il collegamento non ha lunghezza
 The wire that jumps: vertical or horizontal	Il filo che salta: vertical o horizontal
 The wrap width must not be negative	La larghezza di a capo non deve essere negativa
+There is another machine {} already: replace it, or give the new one another id	Esiste già un'altra macchina {}: la sostituisca o dia un altro id alla nuova
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulazione termica della piastra di montaggio: temperature dell'aria, punto caldo, sorgenti di calore e temperatura su ogni dispositivo
 Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Spessore delle pareti esterne in mm, da 0 a 2000 (predefinito 300): le aperture delle finestre hanno questa profondità

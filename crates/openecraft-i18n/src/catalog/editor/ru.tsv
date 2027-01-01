@@ -15,6 +15,7 @@
 (set, type to replace)	(задан, введите для замены)
 (standard columns)	(стандартные столбцы)
 (top level)	(верхний уровень)
+(unchanged)	(без изменений)
 (whole project)	(весь проект)
 (your grid size)	(ваш шаг сетки)
 * (all)	* (все)
@@ -1525,7 +1526,6 @@ KiCad netlist	Список цепей KiCad
 LM Studio (on this computer)	LM Studio (на этом компьютере)
 Label (grey)	Надпись (серая)
 Label field	Поле надписи
-Labeling scheme	Схема маркировки
 Ladder rungs	Ступени лестничной схемы
 Landscape	Альбомная
 Large dot	Крупная точка
@@ -2607,7 +2607,6 @@ Review	Рецензирование
 Review ({})	Рецензирование ({})
 Revision marks	Отметки ревизий
 Revision overview	Обзор ревизий
-Revision style	Стиль ревизии
 Revision {} approved by {}	Ревизия {} утверждена пользователем {}
 Revision {} created	Ревизия {} создана
 Revision {} rejected by {}	Ревизия {} отклонена пользователем {}
@@ -3351,6 +3350,7 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится
 The project server has confirmed no save of this session yet	Сервер проектов ещё не подтвердил ни одного сохранения в этом сеансе
 The project server {} could not open {}.	Сервер проектов {} не смог открыть {}.
+The project uses the schemes of {}	Проект использует схемы из {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проект будет сохранён как {}. Там уже есть проект, он будет заменён.
 The project's list; a change here gives the kind a list of its own.	Список проекта; изменение здесь даёт виду собственный список.
 The project's own page templates as a file	Собственные шаблоны листов проекта в виде файла
@@ -3563,6 +3563,7 @@ Use as my default	Использовать как моё значение по �
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
 Use key	Использовать ключ
+Use schemes	Использовать схемы
 Use the project's list	Использовать список проекта
 Use the title bar of the system	Использовать заголовок окна системы
 Used by {} pages	Используется листами: {}
@@ -3889,6 +3890,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фиксированная страница из другого проекта)
 {} (in development)	{} (в разработке)
 {} (locked by {})	{} (заблокировано пользователем {})
+{} (missing)	{} (отсутствует)
 {} (no such device)	{} (нет такого устройства)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (own list)	{} (собственный список)
