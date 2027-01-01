@@ -206,7 +206,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
 /// 0.1.8 would drop on a save.
 /// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), left out
-/// where it has none, which 0.1.8 cannot read.
+/// where it has none, which 0.1.8 cannot read, and names of its programs ([`manufacturing::Machine::program_name`],
+/// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to

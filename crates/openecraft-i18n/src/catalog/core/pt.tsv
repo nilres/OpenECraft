@@ -54,6 +54,7 @@ A place, a size or the feed is no usable number	Uma posição, uma medida ou o a
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Um auxílio de planejamento, não uma verificação conforme uma norma: a iluminância mantida da sala a partir das distribuições luminosas de suas luminárias e da luz que suas superfícies e sua mobília refletem, sem luz do dia
 A plot boundary has at least three corners	Um limite de terreno tem pelo menos três vértices
 A port cannot be connected to itself	Uma porta não pode ser conectada a si mesma
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Um nome de programa aceita, além dos marcadores, letras de A a Z, dígitos, - e _
 A reflectance lies between 0 and 1	Uma refletância fica entre 0 e 1
 A region cannot belong to a model option	Uma região não pode pertencer a uma opção de modelo
 A region has at most {} corners	Uma região tem no máximo {} cantos
@@ -1579,6 +1580,10 @@ PLC variables for Schneider Control Expert (XSY)	Variáveis do CLP para Schneide
 PLM	PLM
 PLM engineering BOM (JSON)	BOM de engenharia do PLM (JSON)
 PV strings	Strings fotovoltaicas
+Pack downwards	Juntar para baixo
+Pack to the left	Juntar à esquerda
+Pack to the right	Juntar à direita
+Pack upwards	Juntar para cima
 Page / column (3.4.1)	Página / coluna (3.4.1)
 Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
@@ -2362,6 +2367,8 @@ The file is damaged or not a project of Elektroplanung	O arquivo está danificad
 The file is empty	O arquivo está vazio
 The file is named after client {}, which has no file {}	O arquivo tem o nome do cliente {}, que não tem o arquivo {}
 The file is no weather file (EPW): its first line does not start with LOCATION	O arquivo não é um arquivo de clima (EPW): sua primeira linha não começa com LOCATION
+The file of the machine is too large	O arquivo da máquina é grande demais
+The file of the machine lacks the setting {}	Falta a configuração {} no arquivo da máquina
 The file {} is outside the folder that may be used	O arquivo {} está fora da pasta permitida
 The first column must be Key	A primeira coluna deve ser Key
 The first value of a variable has to be a constant	O valor inicial de uma variável deve ser uma constante
@@ -2402,6 +2409,7 @@ The limit diameter is not a length	O diâmetro limite não é um comprimento
 The lock {} was left by a program that stopped and was taken over	O bloqueio {} foi deixado por um programa que parou e foi assumido
 The loop does not end within a cycle	O laço não termina dentro de um ciclo
 The luminaire can hang 0 to {} mm below the ceiling	A luminária pode ficar suspensa de 0 a {} mm abaixo do teto
+The machine cannot be read: {}	A máquina não pode ser lida: {}
 The macro box has no items left	A caixa de macro não tem mais itens
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	A macro {} do artigo tem o nome de outra na norma {}: atualizar as caixas de macro substituiria o seu desenho
@@ -2444,6 +2452,8 @@ The plot boundary encloses no area	O limite do terreno não delimita nenhuma ár
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The program name is longer than {} characters	O nome do programa tem mais de {} caracteres
+The program name {} is taken, reserved or too long: the program is called {}	O nome de programa {} está ocupado, reservado ou é longo demais: o programa chama-se {}
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
 The project cannot send its library items to its own folder	O projeto não pode enviar seus itens de biblioteca para a própria pasta
 The project does not open: {}	O projeto não abre: {}
@@ -2529,6 +2539,7 @@ This computer has no ID in the project	Este computador não tem ID no projeto
 This computer is registered in the client table of neither side	Este computador não está registrado na tabela de clientes de nenhum dos lados
 This computer keeps no record of its working copies	Este computador não guarda registro das suas cópias de trabalho
 This format needs a page	Este formato requer uma página
+This is no file of a CNC machine	Este não é um arquivo de uma máquina CNC
 This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
 Thousand circular mils	Mil circular mils
@@ -2564,6 +2575,8 @@ Title block {} comes from standard {}, further down the list than {}	O selo {} v
 Title blocks and report forms	Selos e formulários de relatório
 To order	A pedir
 Tonne	Tonelada
+Tool number {} is used twice	O número de ferramenta {} é usado duas vezes
+Tool {} has no usable size	A ferramenta {} não tem um tamanho utilizável
 Total length (m)	Comprimento total (m)
 Total length (mm)	Comprimento total (mm)
 Total price	Preço total
@@ -2616,8 +2629,10 @@ Twin ferrules	Terminais tubulares duplos
 Two connection points are named {}.	Dois pontos de conexão se chamam {}.
 Two connection symbols on page {} lie on the same point	Dois símbolos de conexão na página {} estão no mesmo ponto
 Two devices of this run would get the tag {}	Dois dispositivos desta numeração receberiam o identificador {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Dois números lado a lado não se distinguem: dê uma largura a um deles, como em {number:3}
 Two pages would get the same name	Duas páginas teriam o mesmo nome
 Two points of an escape route lie on each other	Dois pontos de uma rota de fuga estão um sobre o outro
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Dois programas teriam o mesmo nome: é preciso {enclosure} ou {enclosure_number}, e {sheet} ou {number}
 Two-way switch (installation)	Interruptor paralelo (instalação)
 Type designation (%)	Designação de tipo (%)
 Type numbers	Números de tipo
