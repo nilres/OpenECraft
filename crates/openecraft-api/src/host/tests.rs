@@ -696,6 +696,50 @@ mod released_pages {
         assert_eq!(prj, after);
     }
 
+    /// What the commands write on the symbols of terminals, plug pins and PLC points is part of their released page too.
+    #[test]
+    fn terminals_pins_and_addresses_of_released_pages_change_only_in_the_next_revision() {
+        let p = Plugins::new(Vec::<String>::new());
+        let released = |mut prj: Project, before: &[(&str, Value)]| {
+            for (name, a) in before {
+                p.run(p.command(name).unwrap(), &mut prj, &args(a.clone())).unwrap_or_else(|e| panic!("{name}: {e}"));
+            }
+            revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+            prj
+        };
+        let strip = [("set_terminal", json!({ "strip": "-X1", "terminal": "1", "level": 1 })), ("move_terminal", json!({ "strip": "-X1", "terminal": "3", "before": "1" }))];
+        let terminals = released(demo_project(), &strip);
+        let pins = released(openecraft_core::sample::example("connector_handling").unwrap(), &[]);
+        let plug = openecraft_core::plugs::plug_tags(&pins).into_iter().max_by_key(|t| openecraft_core::plugs::designations(&pins, t).len()).unwrap();
+        let pin = openecraft_core::plugs::designations(&pins, &plug).last().unwrap().clone();
+        let first = openecraft_core::plugs::designations(&pins, &plug)[0].clone();
+        for (project, name, a) in [
+            (&terminals, "renumber_strip", json!({ "strip": "-X1" })),
+            (&terminals, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "level": 2 })),
+            (&terminals, "set_terminal_part", json!({ "strip": "-X1", "terminals": "2", "part": "GEN.TB-35" })),
+            (&terminals, "move_terminal", json!({ "strip": "-X1", "terminal": "2", "before": "3" })),
+            (&terminals, "set_strip", json!({ "strip": "-X1", "order": "2,1,3,PE" })),
+            (&terminals, "set_plc_card", json!({ "card": "-A1", "start_byte": 42, "readdress": true })),
+            (&pins, "move_plug_pin", json!({ "plug": plug, "pin": pin, "before": first })),
+        ] {
+            let before = project.clone();
+            let mut prj = before.clone();
+            let mut h = History::new(&prj);
+            let run = |prj: &mut Project, h: &mut History, start: bool| {
+                let mut a = args(a.clone());
+                a.insert("start_revision".into(), json!(start));
+                p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, true, &a).map(|_| ())
+            };
+            let e = run(&mut prj, &mut h, false).expect_err(name);
+            assert!(e.contains("start_revision") && crate::kind_of(&e) == crate::ErrorKind::Locked, "{name}: {e}");
+            assert!(prj == before && h.undo_steps() == 0, "{name}");
+            run(&mut prj, &mut h, true).unwrap_or_else(|e| panic!("{name}: {e}"));
+            assert!(prj != before && prj.pages.iter().any(|pg| !pg.locked), "{name}");
+            assert_eq!(h.undo(&mut prj), None, "{name}");
+            assert!(prj == before, "{name}");
+        }
+    }
+
     #[test]
     fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
         let (p, mut prj, tag, on) = released();
