@@ -199,8 +199,10 @@ fn the_strips_pane_makes_jumpers_of_drawn_lines() {
         let id = prj.new_id();
         prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: "-X1".into(), label: label.into(), pos: p(x, 100.0), ..Default::default() });
     }
-    let id = prj.new_id();
-    prj.pages[0].wires.push(Wire { id, pts: vec![p(100.0, 96.0), p(100.0, 88.0), p(120.0, 88.0), p(120.0, 96.0)], ..Default::default() });
+    for (a, b) in [(p(100.0, 96.0), p(100.0, 88.0)), (p(100.0, 88.0), p(120.0, 88.0)), (p(120.0, 88.0), p(120.0, 96.0))] {
+        let id = prj.new_id();
+        prj.pages[0].wires.push(Wire { id, a, b, ..Default::default() });
+    }
     let ctx = egui::Context::default();
     let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
     let mut session = crate::session::Session::new(prj, None);

@@ -945,7 +945,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                             }
                         });
                         let fits = drawn.iter().any(|d| d.why.is_none());
-                        let off = if settings { tr("No line can become a jumper") } else { why(&shut.data) };
+                        let off = if settings { tr("No line can become a jumper").to_string() } else { why(&shut.data) };
                         if ui.add_enabled(settings && fits, egui::Button::new(tr("Make jumpers of the lines"))).on_disabled_hover_text(off).clicked() {
                             out.steps.push(Step::DrawnJumpers { strip: strip.clone(), kind: *kind });
                         }
