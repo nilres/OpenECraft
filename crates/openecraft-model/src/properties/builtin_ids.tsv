@@ -550,3 +550,6 @@
 550	project.motors_together
 551	cable.function_text
 552	cable.size
+553	project.dimension_ends
+554	project.dimension_decimals
+555	project.dimension_spacing

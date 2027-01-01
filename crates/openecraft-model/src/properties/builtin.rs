@@ -618,9 +618,6 @@ pub(super) const ROWS: &[Row] = &[
     r("page.cover_layout", tr_const!("Cover sheet layout"), Page, General, Choice, "").of(&["built_in", "own"]),
     r("device.parts_power_loss", tr_const!("Power loss of the parts"), Device, Electrical, Real, "W").ro(),
     // Where the connection point designations placed automatically stand (#1544).
-    r("project.dimension_ends", tr_const!("Line ends of new dimensions"), Project, General, Choice, "").of(&crate::model::DimEnd::KEYS).setting(),
-    r("project.dimension_decimals", tr_const!("Decimal places of new dimensions"), Project, General, Integer, "").setting(),
-    r("project.dimension_spacing", tr_const!("Distance between the lines of a baseline dimension"), Project, General, Real, "mm").setting(),
     r("project.pin_label_side", tr_const!("Side of the connection point designations"), Project, General, Choice, "").of(PIN_LABEL_SIDES).setting(),
     r("project.pin_label_offset_x", tr_const!("Rightward shift of the connection point designations"), Project, General, Real, "mm").setting(),
     r("project.pin_label_offset_y", tr_const!("Downward shift of the connection point designations"), Project, General, Real, "mm").setting(),
@@ -663,4 +660,8 @@ pub(super) const ROWS: &[Row] = &[
     r("project.motors_together", tr_const!("The motors behind a protective device run together"), Project, Electrical, Bool, ""),
     r("cable.function_text", tr_const!("Function text"), Cable, General, MultiLine, ""),
     r("cable.size", tr_const!("Cores and cross-section"), Cable, General, Text, "").ro(),
+    // What a new dimension takes (F02.11).
+    r("project.dimension_ends", tr_const!("Line ends of new dimensions"), Project, General, Choice, "").of(&crate::model::DimEnd::KEYS).setting(),
+    r("project.dimension_decimals", tr_const!("Decimal places of new dimensions"), Project, General, Integer, "").setting(),
+    r("project.dimension_spacing", tr_const!("Distance between the lines of a baseline dimension"), Project, General, Real, "mm").setting(),
 ];
