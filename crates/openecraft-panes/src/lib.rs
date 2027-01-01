@@ -13,6 +13,7 @@ pub mod io;
 pub mod manual;
 pub mod mounting_ui;
 pub mod wiring_ui;
+pub mod code_field;
 pub mod parts_ui;
 pub mod insert_center;
 pub mod plugin_commands;
