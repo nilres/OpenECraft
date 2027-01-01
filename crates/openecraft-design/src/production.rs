@@ -1483,9 +1483,8 @@ pub struct Twin {
 pub struct Ends {
     /// Connection point → (far end, cross-section) of each wire ending there.
     at: HashMap<String, Vec<(String, String)>>,
-    /// Depth of the openings of the connection points where known, mm
-    /// ([`crate::panel::opening_depths`]).
-    depths: HashMap<String, f32>,
+    /// The clamps of the connection points where their parts tell something about them ([`crate::panel::clamps`]).
+    clamps: HashMap<String, crate::panel::Clamp>,
 }
 
 impl Ends {
@@ -1502,23 +1501,30 @@ impl Ends {
         for v in at.values_mut() {
             v.sort_by(|a, b| natural_cmp(&a.0, &b.0));
         }
-        Ends { at, depths: HashMap::new() }
+        Ends { at, clamps: HashMap::new() }
     }
 
     /// The ends of the connections of a project, cable cores included.
     pub fn new(prj: &Project, conns: &[crate::netlist::Connection]) -> Ends {
         let ends = Ends::of(conns.iter().filter(|c| c.joint.is_empty()).map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.cross_section.clone())));
-        ends.with_depths(crate::panel::opening_depths(prj, conns))
+        ends.with_clamps(crate::panel::clamps(prj, conns))
     }
 
-    /// These ends with the depths of the openings of their connection points ([`crate::panel::opening_depths`]).
-    pub fn with_depths(self, depths: HashMap<String, f32>) -> Ends {
-        Ends { depths, ..self }
+    /// These ends with the clamps of their connection points ([`crate::panel::clamps`]).
+    pub fn with_clamps(self, clamps: HashMap<String, crate::panel::Clamp>) -> Ends {
+        Ends { clamps, ..self }
     }
 
-    /// Depth of the opening of the connection point `at`, mm (0: not known).
+    /// What is known of the clamp of the connection point `at`.
+    pub fn clamp(&self, at: &str) -> crate::panel::Clamp {
+        self.clamps.get(at).copied().unwrap_or_default()
+    }
+
+    /// Depth of the opening of the connection point `at`, mm (0: not known): where its part only tells how far a
+    /// conductor is stripped for it, that goes in.
     pub fn depth(&self, at: &str) -> f32 {
-        self.depths.get(at).copied().unwrap_or(0.0)
+        let clamp = self.clamp(at);
+        if clamp.depth > 0.0 { clamp.depth } else { clamp.strip }
     }
 
     /// The far ends and cross-sections of the wires at the connection point `at`.
@@ -1570,7 +1576,14 @@ impl Ends {
         let kind = self.kind(prj, at, to);
         let twin = if kind == Termination::TwinFerrule { self.twin(prj, at, to) } else { None };
         let code = prj.layout.ferrule_code;
-        let fitted = |e: EndTreatment| e.for_opening(self.depth(at), chosen_for(prj, at, to));
+        let clamp = self.clamp(at).strip;
+        let fitted = |e: EndTreatment| {
+            // A bare conductor is stripped as its clamp wants it, a ferrule or terminal says it itself.
+            if clamp > 0.0 && e.kind == Termination::Bare {
+                return EndTreatment { strip: clamp, ..e };
+            }
+            e.for_opening(self.depth(at), chosen_for(prj, at, to))
+        };
         let Some(t) = twin else { return treatment(cross_section, kind, code).map(fitted) };
         let mm2 = |cs: &str| cross_section_mm2(cs).unwrap_or(0.0);
         let larger = if mm2(&t.cross_section) > mm2(cross_section) { t.cross_section.as_str() } else { cross_section };

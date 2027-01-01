@@ -3458,6 +3458,7 @@ This window shows panes of several projects: drop the project onto the main wind
 Three fingers	Trei degete
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aici trebuie să se întâlnească trei fire: unul în direcția ei și două transversal. Până atunci conexiunea este înlănțuită în ordinea din schemă.
 Three-phase short-circuit current at the supply point	Curent de scurtcircuit trifazat în punctul de alimentare
+Tighten with {} Nm	Strângeți cu {} Nm
 Tilt	Înclinare
 Time for the way	Timpul cursei
 Time span	Interval de timp
@@ -4148,6 +4149,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: dezizolare {} mm, {}
 {}: the daylight of every hour of the year	{}: lumina naturală a fiecărei ore din an
 {}: the year of {}	{}: anul lui {}
+{}: tighten with {} Nm	{}: strângeți cu {} Nm
 {}: {} addresses changed	{}: {} adrese modificate
 {}: {} changes in the open project (not saved yet)	{}: {} modificări în proiectul deschis (încă nesalvate)
 {}: {} changes saved	{}: {} modificări salvate

@@ -495,7 +495,11 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
         .filter(|st| filter.as_deref().is_none_or(|f| status_code(st.status) == f))
         .map(|st| {
             let w = &an.wiring[st.wire];
-            let ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
+            let mut ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
+            for (end, at) in ends.iter_mut().zip([&w.from, &w.to]) {
+                let [min, max] = an.ends.clamp(at).torque.map(super::panel::known);
+                (end["min_torque_nm"], end["max_torque_nm"]) = (json!(min), json!(max));
+            }
             json!({
                 "enclosure": w.enclosure_names(&prj.layout),
                 "from": w.from,

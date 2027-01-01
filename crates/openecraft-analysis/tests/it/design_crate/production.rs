@@ -739,6 +739,31 @@ fn a_ferrule_is_chosen_for_the_opening_it_goes_into() {
     assert!(prj.layout.terminations.is_empty(), "{:?}", prj.layout.terminations);
 }
 
+/// F06.15: a part tells how far a conductor is stripped for its clamp and how the clamp is tightened. A bare conductor is
+/// stripped as it says, a ferrule as long as it fits in.
+#[test]
+fn a_clamp_says_how_far_a_conductor_is_stripped() {
+    use openecraft_core::production::choose_termination;
+    let mut prj = demo_project();
+    prj.layout.ferrules = false;
+    let w = Analysis::build(&prj).wiring.iter().find(|w| w.from.starts_with("-K1:")).unwrap().clone();
+    let mut p = openecraft_core::panel::part_by_number(&prj, &prj.layout.enclosures[0].items.iter().find(|i| i.tag == "-K1").unwrap().part.clone()).unwrap().into_owned();
+    p.connection_points = openecraft_core::parts::default_connection_points(&p);
+    p.connection_points.iter_mut().for_each(|c| (c.strip, c.min_torque, c.max_torque) = (10.0, 0.8, 1.2));
+    prj.parts.retain(|x| x.number != p.number);
+    prj.parts.push(p);
+    let end = |prj: &openecraft_core::model::Project| Analysis::build(prj).ends.end(prj, &w.from, &w.to, "1.5 mm²").unwrap();
+    let ends = Analysis::build(&prj).ends;
+    assert_eq!((ends.clamp(&w.from).torque_text(), ends.clamp(&w.to).torque_text()), ("0.8 – 1.2".to_string(), String::new()));
+    assert_eq!((end(&prj).kind, end(&prj).strip), (Termination::Bare, 10.0));
+    assert_eq!(ends.end(&prj, &w.to, &w.from, "1.5 mm²").unwrap().strip, 8.0, "nothing is known of the other end");
+    // The ferrule that goes in as far.
+    choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Ferrule));
+    assert_eq!((end(&prj).part(), end(&prj).strip), ("GEN.FER-1.5-10".to_string(), 10.0));
+    choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Bare));
+    assert_eq!(end(&prj).strip, 10.0);
+}
+
 #[test]
 fn the_cutout_of_a_resized_accessory_follows_its_size() {
     let fan = |w, h| PanelItem { id: 1, kind: ItemKind::Accessory, part: "GEN.FAN-OUTLET-120".into(), face: Face::Door, x: 100.0, y: 100.0, w, h, ..Default::default() };

@@ -3458,6 +3458,7 @@ This window shows panes of several projects: drop the project onto the main wind
 Three fingers	Три пальці
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Тут мають сходитися три проводи: один у його напрямку і два впоперек. До того з'єднання вибудовується в порядку схеми.
 Three-phase short-circuit current at the supply point	Трифазний струм короткого замикання в точці живлення
+Tighten with {} Nm	Затягнути моментом {} Н·м
 Tilt	Нахил
 Time for the way	Час проходження шляху
 Time span	Проміжок часу
@@ -4148,6 +4149,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: зачистити {} мм, {}
 {}: the daylight of every hour of the year	{}: денне світло кожної години року
 {}: the year of {}	{}: рік із {}
+{}: tighten with {} Nm	{}: затягнути моментом {} Н·м
 {}: {} addresses changed	{}: змінено адрес: {}
 {}: {} changes in the open project (not saved yet)	{}: змін у відкритому проєкті (ще не збережено): {}
 {}: {} changes saved	{}: збережено змін: {}

@@ -260,6 +260,10 @@ rápido.
   la puerta. *Abertura* es la profundidad a la que entra el conductor: la longitud de las
   punteras la sigue. En la columna CSV están detrás de los límites de los hilos:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  La *Longitud de pelado* es la del conductor para el borne: un extremo desnudo se pela así, y donde
+  no se conoce la abertura una puntera es como mucho igual de larga. El *Par de apriete* mínimo y máximo de su
+  tornillo, en Nm, se muestra en el asistente de cableado. En la columna CSV
+  están al final: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Gráficos y modelos 3D
 

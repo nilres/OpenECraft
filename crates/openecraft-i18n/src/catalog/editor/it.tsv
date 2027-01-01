@@ -3459,6 +3459,7 @@ This window shows panes of several projects: drop the project onto the main wind
 Three fingers	Tre dita
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Qui devono incontrarsi tre conduttori: uno nella sua direzione e due trasversali. Fino ad allora il collegamento è concatenato nell'ordine dello schema.
 Three-phase short-circuit current at the supply point	Corrente di cortocircuito trifase nel punto di alimentazione
+Tighten with {} Nm	Serrare a {} Nm
 Tilt	Inclinazione
 Time for the way	Tempo della corsa
 Time span	Intervallo di tempo
@@ -4149,6 +4150,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: spelare {} mm, {}
 {}: the daylight of every hour of the year	{}: la luce diurna di ogni ora dell'anno
 {}: the year of {}	{}: l'anno di {}
+{}: tighten with {} Nm	{}: serrare a {} Nm
 {}: {} addresses changed	{}: {} indirizzi modificati
 {}: {} changes in the open project (not saved yet)	{}: {} modifiche nel progetto aperto (non ancora salvate)
 {}: {} changes saved	{}: {} modifiche salvate

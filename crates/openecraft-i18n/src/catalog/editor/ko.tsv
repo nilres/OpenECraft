@@ -3346,6 +3346,7 @@ This window shows panes of several projects: drop the project onto the main wind
 Three fingers	세 손가락
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	여기에서 세 연결선이 만나야 합니다: 하나는 그 방향으로, 둘은 가로로. 그때까지 연결은 회로도 순서로 연결됩니다.
 Three-phase short-circuit current at the supply point	전원 공급점의 3상 단락 전류
+Tighten with {} Nm	{} Nm로 조이기
 Tilt	기울기
 Time for the way	이동 시간
 Time span	시간 범위
@@ -4014,6 +4015,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: 피복 제거 {} mm, {}
 {}: the daylight of every hour of the year	{}: 연간 모든 시간의 주광
 {}: the year of {}	{}: {}의 한 해
+{}: tighten with {} Nm	{}: {} Nm로 조이기
 {}: {} addresses changed	{}: 주소 {}개 변경됨
 {}: {} changes in the open project (not saved yet)	{}: 열린 프로젝트에서 {}개 변경됨(아직 저장 안 됨)
 {}: {} changes saved	{}: {}개 변경 내용 저장됨

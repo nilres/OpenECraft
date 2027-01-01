@@ -49,7 +49,8 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open, Area::Routing],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
-        Some(DerivedKind::Connection | DerivedKind::Terminal | DerivedKind::PlugPin | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        Some(DerivedKind::Connection) => &[Area::Connections, Area::Ends],
+        Some(DerivedKind::Terminal | DerivedKind::PlugPin | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
         Some(DerivedKind::TerminalStrip) => &[Area::Netlist, Area::Open],
         Some(DerivedKind::StripElement | DerivedKind::Safety | DerivedKind::InspectionSource) => &[],
         Some(DerivedKind::RuleCheck) => &[Area::Connections],
@@ -503,7 +504,7 @@ impl DerivedRows {
             DerivedKind::Tubing => Self::tubing(prj, rd.open(), rd.routing()),
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
-            DerivedKind::Connection => Self::connections(prj, rd.connections()),
+            DerivedKind::Connection => Self::connections(prj, rd.connections(), rd.ends()),
             DerivedKind::Terminal => points::terminals(prj, rd.connections()),
             DerivedKind::PlugPin => points::plug_pins(prj, rd.connections()),
             DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
@@ -706,9 +707,9 @@ impl DerivedRows {
     }
 
     /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
-    /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness and
-    /// whether its wires are drawn from end to end.
-    fn connections(prj: &Project, conns: &[Connection]) -> Self {
+    /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness,
+    /// whether its wires are drawn from end to end and the tightening torques of the clamps at its ends.
+    fn connections(prj: &Project, conns: &[Connection], ends: &openecraft_core::production::Ends) -> Self {
         let rows = conns
             .iter()
             .map(|c| {
@@ -721,6 +722,8 @@ impl DerivedRows {
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
                 ]);
+                let torque = |p| if c.joint.is_empty() { ends.clamp(&openecraft_core::netlist::pin_designation(prj, p)).torque_text() } else { String::new() };
+                values.extend([c.a, c.b].map(|p| text_value(&torque(p))));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();

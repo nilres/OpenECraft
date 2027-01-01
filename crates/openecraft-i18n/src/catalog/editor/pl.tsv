@@ -3460,6 +3460,7 @@ This window shows panes of several projects: drop the project onto the main wind
 Three fingers	Trzy palce
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tutaj muszą spotkać się trzy przewody: jeden w jego kierunku i dwa poprzeczne. Do tego czasu połączenie jest łączone w kolejności na schemacie.
 Three-phase short-circuit current at the supply point	Trójfazowy prąd zwarciowy w punkcie zasilania
+Tighten with {} Nm	Dokręcić momentem {} Nm
 Tilt	Nachylenie
 Time for the way	Czas przebycia drogi
 Time span	Przedział czasu
@@ -4154,6 +4155,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: odizolować {} mm, {}
 {}: the daylight of every hour of the year	{}: światło dzienne każdej godziny roku
 {}: the year of {}	{}: rok z {}
+{}: tighten with {} Nm	{}: dokręcić momentem {} Nm
 {}: {} addresses changed	{}: zmienione adresy: {}
 {}: {} changes in the open project (not saved yet)	{}: {} zmian w otwartym projekcie (jeszcze niezapisanych)
 {}: {} changes saved	{}: zapisano zmiany: {}
