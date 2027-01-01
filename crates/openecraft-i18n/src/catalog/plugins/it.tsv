@@ -490,6 +490,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Indicare una sigla del dispositivo o un codice articolo
 Give a macro or the name of one the project has	Indica una macro o il nome di una macro del progetto
 Give either a page or a building and a level	Indica una pagina oppure un edificio e un piano
+Give either before or steps	Indicare before oppure steps
 Give either view or definition	Indicare view oppure definition
 Give only one of {}	Indicare solo uno tra {}
 Give the corners of the outline or a drawing, not both	Indicare i vertici del contorno o un disegno, non entrambi
@@ -563,6 +564,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id del cavo, per cavi che condividono la sigla (file vecchi)
 Id of the door or window (as listed by list_rooms)	Id della porta o della finestra (come elencato da list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID dell'elemento su cui è montato, 0 per la faccia; per impostazione predefinita la guida o, per un punto di presa del retro, ciò su cui si trova già
+Id of the one to put them before, together; without it and without steps: at the end	Id dell'elemento prima del quale metterli insieme; senza di esso e senza steps: alla fine
 Id of the panel item (from mounting_list)	ID dell'elemento del layout (da mounting_list)
 Id of the path or reservation	ID del percorso o dello spazio riservato
 Id of the region	Id della regione
@@ -577,7 +579,9 @@ Ids of page items	ID degli elementi di pagina
 Ids of symbols and connection symbols (default: all symbols of the page)	Id di simboli e simboli di collegamento (predefinito: tutti i simboli della pagina)
 Ids of the kept content (default: all of it)	Id del contenuto conservato (predefinito: tutto)
 Ids of the pages to move, instead of or beside their names	ID delle pagine da spostare, al posto dei nomi o in aggiunta
+Ids of the symbols of the pins to move (see get_plug)	Id dei simboli dei pin da spostare (vedi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id dei simboli dei pin da numerare (vedi get_plug); senza di essi, tutti
+Ids of the terminals to move (see get_strip)	Id dei morsetti da spostare (vedi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id dei morsetti da numerare (vedi get_strip); senza di essi, tutti
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Illuminamento sul piano di lavoro che il campo deve raggiungere, in lx; senza: quanto richiede il locale
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Illuminamento esterno raggiunto da metà delle ore diurne di un anno, in lx; 0: non noto
@@ -593,6 +597,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Luogo di installazione (++) dato dalla regione; vuoto = ereditato
 Installation site aspect (++) of the page; the devices on the page move along	Aspetto sito di installazione (++) della pagina; i dispositivi della pagina lo seguono
 Installation site filter (++)	Filtro sito di installazione (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	Invece di before: ciascuno avanza di questo numero di posti, negativo verso l'inizio, così gli spazi tra loro restano
 Integration profiles and status	Profili e stato dell'integrazione
 Interruption point {} is not vertical: its texts already run along the conductor	Il punto di interruzione {} non è verticale: i suoi testi seguono già il conduttore
 Interruption points refer to: all (default), star, pairs or chain	I punti di interruzione rimandano a: all (predefinito), star, pairs o chain
@@ -856,6 +861,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Sposta un'estremità di un conduttore: lascia ciò a cui è collegata e si collega a ciò che incontra; il conduttore resta ortogonale
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Sposta o ruota un osservatore di un locale, oppure ne cambia il nome o l'altezza degli occhi
 Moves pages to another structure, e.g. another function or location, in one step	Sposta pagine in un'altra struttura, ad es. un'altra funzione o ubicazione, in un solo passo
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Sposta più pin di un connettore in un solo passo: insieme prima di un altro, o ciascuno di alcuni posti; nulla viene rinumerato
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Sposta più morsetti di una morsettiera in un solo passo: insieme prima di un altro, o ciascuno di alcuni posti; i blocchi si spostano interi e nulla viene rinumerato
 Moves symbols, wires and texts; connected wire ends follow	Sposta simboli, conduttori e testi; le estremità dei conduttori collegati li seguono
 Moves the page before this page of its section (or of the section given)	Sposta la pagina prima di questa pagina della sua sezione (o della sezione indicata)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Sposta la sezione prima di questa sezione del suo padre (o del padre indicato); mantiene il suo numero, a meno che lì non sia già occupato (rinumerare con renumber_pages sections)
@@ -1465,6 +1472,8 @@ Smallest web at cutouts	Nervatura minima alle forature
 Smallest web between holes	Nervatura minima tra i fori
 Sort by the new designations; without it everything keeps its place	Ordina secondo le nuove designazioni; senza, tutto mantiene il suo posto
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Ordina le pagine per designazione all'interno delle sezioni: per i livelli dell'albero delle pagine (senza di essi per tutti gli aspetti), per i codici di un aspetto di pagina nell'ordine della loro definizione, poi per numero di pagina
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Ordina una volta i pin di un connettore secondo un criterio; senza criterio per designazione, e l'ordine fatto a mano viene dimenticato
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Ordina una volta i morsetti di una morsettiera secondo un criterio; i livelli di un blocco restano insieme
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Fonte di una connessione: placement (l'estremità posizionata per prima) o tag_order (l'estremità la cui sigla viene prima)
 Spare terminals at the end of the strip	Morsetti di riserva alla fine della morsettiera
 Springback in percent of the angle	Ritorno elastico in percentuale dell'angolo
@@ -1852,6 +1861,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (un numero per tutti i conduttori di un collegamento) o wire (ogni conduttore tra due punti di connessione un proprio numero)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi o other
 copper or aluminium	copper o aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation (predefinito), numeric (secondo il primo numero), alphanumeric (carattere per carattere: 10 prima di 2), page (pagina per pagina, da sinistra a destra) o cable (secondo i cavi e le loro anime)
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation (dimentica l'ordine fatto a mano), numeric (secondo il primo numero), alphanumeric (carattere per carattere: 10 prima di 2), page (pagina per pagina, da sinistra a destra), cable (secondo i cavi esterni e le loro anime) o jumper (i morsetti di un ponticello uno accanto all'altro)
 device (default), position, cross_section or number	device (predefinito), position, cross_section o number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection o inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off o default per annullare la modifica

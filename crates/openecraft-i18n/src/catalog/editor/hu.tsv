@@ -1684,6 +1684,8 @@ Mark as not wirable; describe the problem in the note	Megjelölés nem beköthet
 Mark as open	Megjelölés nyitottként
 Mark as wired	Megjelölés bekötöttként
 Mark the row; with Shift all rows from the one marked last	Sor kijelölése; Shift billentyűvel az utoljára kijelölttől minden sor
+Marked rows to the end	Megjelölt sorok a végére
+Marked rows to the start	Megjelölt sorok az elejére
 Marked rows: {}	Kijelölt sorok: {}
 Marker material	Jelölőanyag
 Marking…	Jelölés…

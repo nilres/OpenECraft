@@ -489,6 +489,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Со�
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
 Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
+Give either before or steps	Укажите либо before, либо steps
 Give either view or definition	Укажите либо view, либо definition
 Give only one of {}	Укажите только одно из {}
 Give the corners of the outline or a drawing, not both	Укажите углы контура или чертёж, но не оба
@@ -562,6 +563,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id кабеля для кабелей с одинаковым обозначением (старые файлы)
 Id of the door or window (as listed by list_rooms)	Id двери или окна (как в list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID элемента, на который он монтируется, 0 для поверхности; по умолчанию рейка, а для точки захвата задней стороны то, на чём он уже находится
+Id of the one to put them before, together; without it and without steps: at the end	Id элемента, перед которым поставить их вместе; без него и без steps: в конец
 Id of the panel item (from mounting_list)	Идентификатор элемента компоновки (из mounting_list)
 Id of the path or reservation	ID пути или резервирования
 Id of the region	Id области
@@ -576,7 +578,9 @@ Ids of page items	Идентификаторы элементов листов
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символов и символов соединений (по умолчанию: все символы страницы)
 Ids of the kept content (default: all of it)	Id сохранённого содержимого (по умолчанию: всё)
 Ids of the pages to move, instead of or beside their names	ID перемещаемых страниц, вместо имён или вместе с ними
+Ids of the symbols of the pins to move (see get_plug)	Id символов перемещаемых контактов (см. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символов нумеруемых контактов (см. get_plug); без них — все
+Ids of the terminals to move (see get_strip)	Id перемещаемых клемм (см. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id нумеруемых клемм (см. get_strip); без них — все
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освещённость на рабочей плоскости, которой должно достигать поле, в lx; без указания: требуемая помещению
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Освещённость снаружи, которой достигает половина светлых часов года, в lx; 0: неизвестна
@@ -592,6 +596,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Место установки (++), задаваемое областью; пусто = наследуется
 Installation site aspect (++) of the page; the devices on the page move along	Аспект объекта установки (++) листа; устройства на листе перемещаются вместе с ним
 Installation site filter (++)	Фильтр объекта установки (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	Вместо before: каждый элемент сдвигается на столько мест, отрицательное число — к началу, так что промежутки между ними сохраняются
 Integration profiles and status	Профили и состояние интеграции
 Interruption point {} is not vertical: its texts already run along the conductor	Точка разрыва {} не вертикальна: её тексты уже идут вдоль проводника
 Interruption points refer to: all (default), star, pairs or chain	Точки разрыва ссылаются на: all (по умолчанию), star, pairs или chain
@@ -855,6 +860,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Перемещает один конец провода: он отсоединяется от того, к чему подключён, и подключается к тому, чего касается; провод остаётся прямоугольным
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Перемещает или поворачивает наблюдателя помещения или изменяет его имя или высоту глаз
 Moves pages to another structure, e.g. another function or location, in one step	Перемещает страницы в другую структуру, например в другую функцию или место, за один шаг
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Перемещает несколько контактов разъёма за один шаг: вместе перед другим или каждый на несколько мест; ничего не перенумеровывается
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Перемещает несколько клемм колодки за один шаг: вместе перед другой или каждую на несколько мест; блоки перемещаются целиком, и ничего не перенумеровывается
 Moves symbols, wires and texts; connected wire ends follow	Перемещает символы, провода и тексты; подключённые концы проводов следуют за ними
 Moves the page before this page of its section (or of the section given)	Перемещает лист перед этим листом его раздела (или указанного раздела)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Перемещает раздел перед этим разделом его родительского раздела (или указанного); раздел сохраняет свой номер, если он там не занят (перенумерация: renumber_pages sections)
@@ -1464,6 +1471,8 @@ Smallest web at cutouts	Минимальная перемычка у вырез�
 Smallest web between holes	Минимальная перемычка между отверстиями
 Sort by the new designations; without it everything keeps its place	Сортировать по новым обозначениям; без этого всё остаётся на своих местах
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортирует листы внутри разделов по их обозначению: по уровням дерева листов (без них по всем аспектам), по кодам аспекта листа в порядке их определения, затем по номеру листа
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Однократно сортирует контакты разъёма по критерию; без него — по обозначениям, а порядок, заданный вручную, забывается
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Однократно сортирует клеммы колодки по критерию; ярусы блока остаются вместе
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Источник соединения: placement (конец, размещённый первым) или tag_order (конец, обозначение устройства которого идёт первым)
 Spare terminals at the end of the strip	Резервные клеммы в конце колодки
 Springback in percent of the angle	Пружинение в процентах от угла
@@ -1851,6 +1860,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (один номер для всех проводов соединения) или wire (у каждого провода между двумя точками подключения свой номер)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi или other
 copper or aluminium	copper или aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation (по умолчанию), numeric (по первому числу), alphanumeric (посимвольно: 10 перед 2), page (лист за листом, слева направо) или cable (по кабелям и их жилам)
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation (забывает порядок, заданный вручную), numeric (по первому числу), alphanumeric (посимвольно: 10 перед 2), page (лист за листом, слева направо), cable (по внешним кабелям и их жилам) или jumper (клеммы одной перемычки рядом друг с другом)
 device (default), position, cross_section or number	device (по умолчанию), position, cross_section или number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection или inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off или default, чтобы отменить изменение

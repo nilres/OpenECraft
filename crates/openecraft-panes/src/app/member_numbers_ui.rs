@@ -6,6 +6,7 @@ use egui::RichText;
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::model::Project;
 use openecraft_core::member_numbers::{Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
+use openecraft_core::member_order::{Move, SortBy};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -72,6 +73,50 @@ pub fn args(of: &str, tag: &str, ids: &[u64], rule: &Numbering) -> Value {
         args["ids"] = json!(ids);
     }
     args
+}
+
+/// The parameters of the commands that move the marked symbols `ids` of `tag`, given as the
+/// parameter `of` (`strip`, `plug`).
+pub fn move_marked_args(of: &str, tag: &str, ids: &[u64], to: Move) -> Value {
+    let mut args = json!({ "ids": ids });
+    args[of] = json!(tag);
+    match to {
+        Move::Before(Some(id)) => args["before"] = json!(id),
+        Move::Before(None) => {}
+        Move::Steps(steps) => args["steps"] = json!(steps),
+    }
+    args
+}
+
+/// The menu of the criteria to sort by; the one chosen. `kept`: why the order by one of them may not be made.
+pub fn sort_menu<'a>(ui: &mut egui::Ui, all: &[SortBy], enabled: bool, kept: impl Fn(SortBy) -> Option<&'a str>) -> Option<SortBy> {
+    let mut by = None;
+    openecraft_ui::ui_kit::menu_button_if(ui, enabled, tr("Sort"), |ui| {
+        for b in all {
+            let why = kept(*b);
+            if ui.add_enabled(why.is_none(), egui::Button::new(b.title())).on_disabled_hover_text(why.unwrap_or_default()).clicked() {
+                by = Some(*b);
+                ui.close();
+            }
+        }
+    });
+    by
+}
+
+/// The buttons that put the marked rows at the start or the end of `rows`; `off`: why they may not go there.
+pub fn ends_buttons(ui: &mut egui::Ui, st: &NumberingUi, rows: &[u64], off: Option<&str>) -> Option<Move> {
+    if st.marked.is_empty() {
+        return None;
+    }
+    let mut to = None;
+    let button = |ui: &mut egui::Ui, text: &str| ui.add_enabled(off.is_none(), egui::Button::new(text)).on_disabled_hover_text(off.unwrap_or_default()).clicked();
+    if button(ui, tr("Marked rows to the start")) {
+        to = rows.first().map(|id| Move::Before(Some(*id)));
+    }
+    if button(ui, tr("Marked rows to the end")) {
+        to = Some(Move::Before(None));
+    }
+    to
 }
 
 /// The `changes` of a rule, or why working sections keep one of the designations.

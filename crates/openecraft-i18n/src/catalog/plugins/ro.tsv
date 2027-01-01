@@ -489,6 +489,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
 Give a macro or the name of one the project has	Indicați un macro sau numele unui macro al proiectului
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
+Give either before or steps	Indicați fie before, fie steps
 Give either view or definition	Indicați fie view, fie definition
 Give only one of {}	Indicați doar unul dintre {}
 Give the corners of the outline or a drawing, not both	Indicați colțurile conturului sau un desen, nu ambele
@@ -562,6 +563,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id-ul cablului, pentru cabluri cu același marcaj (fișiere vechi)
 Id of the door or window (as listed by list_rooms)	Id-ul ușii sau ferestrei (așa cum îl listează list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID-ul elementului pe care este montat, 0 pentru față; implicit șina sau, pentru un punct de prindere al spatelui, cel pe care se află deja
+Id of the one to put them before, together; without it and without steps: at the end	Id-ul elementului înaintea căruia să fie puse împreună; fără el și fără steps: la sfârșit
 Id of the panel item (from mounting_list)	ID-ul elementului de tablou (din mounting_list)
 Id of the path or reservation	ID-ul căii sau al rezervării
 Id of the region	Id-ul regiunii
@@ -576,7 +578,9 @@ Ids of page items	ID-uri ale elementelor de pagină
 Ids of symbols and connection symbols (default: all symbols of the page)	Id-urile simbolurilor și ale simbolurilor de conexiune (implicit: toate simbolurile paginii)
 Ids of the kept content (default: all of it)	Id-urile conținutului păstrat (implicit: tot)
 Ids of the pages to move, instead of or beside their names	ID-urile paginilor de mutat, în locul numelor sau pe lângă ele
+Ids of the symbols of the pins to move (see get_plug)	Id-urile simbolurilor pinilor de mutat (vezi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id-urile simbolurilor pinilor de numerotat (vezi get_plug); fără ele, toți
+Ids of the terminals to move (see get_strip)	Id-urile bornelor de mutat (vezi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id-urile bornelor de numerotat (vezi get_strip); fără ele, toate
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminarea pe planul util pe care trebuie să o atingă câmpul, în lx; fără: ce cere încăperea
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an, în lx; 0: necunoscută
@@ -592,6 +596,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Locul de instalare (++) dat de regiune; gol = moștenit
 Installation site aspect (++) of the page; the devices on the page move along	Aspectul de amplasament (++) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Installation site filter (++)	Filtru de amplasament (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	În loc de before: fiecare avansează cu atâtea poziții, negativ spre început, astfel încât golurile dintre ele rămân
 Integration profiles and status	Profiluri de integrare și stare
 Interruption point {} is not vertical: its texts already run along the conductor	Punctul de întrerupere {} nu este vertical: textele lui merg deja de-a lungul conductorului
 Interruption points refer to: all (default), star, pairs or chain	Punctele de întrerupere fac referire la: all (implicit), star, pairs sau chain
@@ -855,6 +860,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Mută un capăt al unui conductor: acesta părăsește ceea ce era conectat și se conectează la ceea ce întâlnește; conductorul rămâne ortogonal
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Mută sau rotește un observator al unei încăperi sau îi schimbă numele ori înălțimea ochilor
 Moves pages to another structure, e.g. another function or location, in one step	Mută pagini în altă structură, de ex. altă funcție sau locație, într-un singur pas
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Mută mai mulți pini ai unui conector într-un singur pas: împreună înaintea altuia sau fiecare cu câteva poziții; nimic nu se renumerotează
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Mută mai multe borne ale unui șir într-un singur pas: împreună înaintea alteia sau fiecare cu câteva poziții; blocurile se mută întregi și nimic nu se renumerotează
 Moves symbols, wires and texts; connected wire ends follow	Mută simboluri, conductoare și texte; capetele conductoarelor conectate le urmează
 Moves the page before this page of its section (or of the section given)	Mută pagina înaintea acestei pagini din secțiunea ei (sau din secțiunea dată)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Mută secțiunea înaintea acestei secțiuni a părintelui ei (sau a părintelui dat); își păstrează numărul, cu excepția cazului în care acesta este ocupat acolo (renumerotare cu renumber_pages sections)
@@ -1464,6 +1471,8 @@ Smallest web at cutouts	Cea mai mică punte de material la decupaje
 Smallest web between holes	Cea mai mică punte de material între găuri
 Sort by the new designations; without it everything keeps its place	Sortează după noile denumiri; fără aceasta, totul își păstrează locul
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortează paginile după denumirea lor în cadrul secțiunilor: după nivelurile arborelui paginilor (fără ele, după toate aspectele), după codurile unui aspect de pagină în ordinea definirii lor, apoi după numărul paginii
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Sortează o singură dată pinii unui conector după un criteriu; fără criteriu după denumirile lor, iar ordinea făcută manual este uitată
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sortează o singură dată bornele unui șir după un criteriu; nivelurile unui bloc rămân împreună
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Sursa unei conexiuni: placement (capătul plasat primul) sau tag_order (capătul al cărui marcaj de echipament vine primul)
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
 Springback in percent of the angle	Revenirea elastică în procente din unghi
@@ -1851,6 +1860,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (un număr pentru toate conductoarele unei conexiuni) sau wire (fiecare conductor dintre două puncte de conexiune are propriul număr)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi sau other
 copper or aluminium	copper sau aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation (implicit), numeric (după primul număr), alphanumeric (caracter cu caracter: 10 înainte de 2), page (pagină cu pagină, de la stânga la dreapta) sau cable (după cabluri și firele lor)
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation (uită ordinea făcută manual), numeric (după primul număr), alphanumeric (caracter cu caracter: 10 înainte de 2), page (pagină cu pagină, de la stânga la dreapta), cable (după cablurile externe și firele lor) sau jumper (bornele unei punți una lângă alta)
 device (default), position, cross_section or number	device (implicit), position, cross_section sau number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off sau default pentru a anula modificarea

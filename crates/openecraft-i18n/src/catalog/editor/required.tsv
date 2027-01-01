@@ -2560,6 +2560,8 @@ Mark as not wirable; describe the problem in the note	Als nicht verdrahtbar mark
 Mark as open	Als offen markieren	Marquer comme ouvert	Marcar como pendiente
 Mark as wired	Als verdrahtet markieren	Marquer comme câblé	Marcar como cableado
 Mark the row; with Shift all rows from the one marked last	Zeile markieren; mit Umschalt alle Zeilen ab der zuletzt markierten	Marquer la ligne ; avec Maj, toutes les lignes depuis la dernière marquée	Marcar la fila; con Mayús, todas las filas desde la última marcada
+Marked rows to the end	Markierte Zeilen ans Ende	Lignes marquées à la fin	Filas marcadas al final
+Marked rows to the start	Markierte Zeilen an den Anfang	Lignes marquées au début	Filas marcadas al principio
 Marked rows: {}	Markierte Zeilen: {}	Lignes marquées : {}	Filas marcadas: {}
 Marker material	Markierungsmaterial	Matériel de repérage	Material de marcado
 Marking…	Beschriftung…	Marquage…	Marcado…

@@ -32,6 +32,7 @@ pub mod macros;
 pub mod part_macros;
 pub mod manufacturing;
 pub mod member_numbers;
+pub mod member_order;
 pub mod netlist;
 pub mod ops;
 pub mod panel;

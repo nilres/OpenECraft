@@ -1634,6 +1634,8 @@ Mark as not wirable; describe the problem in the note	배선 불가로 표시. �
 Mark as open	미완료로 표시
 Mark as wired	배선 완료로 표시
 Mark the row; with Shift all rows from the one marked last	행을 표시합니다. Shift를 누르면 마지막으로 표시한 행부터 모든 행을 표시합니다
+Marked rows to the end	표시한 행을 끝으로
+Marked rows to the start	표시한 행을 처음으로
 Marked rows: {}	표시한 행: {}
 Marker material	마커 재질
 Marking…	마킹…

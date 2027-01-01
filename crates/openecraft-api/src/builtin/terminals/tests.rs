@@ -593,3 +593,56 @@ fn terminals_are_numbered_by_their_cables() {
         assert_eq!(t["terminal"], (n + 1).to_string());
     }
 }
+
+/// Roadmap F08.12: marked terminals move as one step, with their gaps or together, and blocks as a whole.
+#[test]
+fn several_terminals_move_in_one_step() {
+    let mut s = demo_session();
+    let strip = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap();
+    let id = |n: usize| strip["terminals"][n]["id"].as_u64().unwrap();
+    let moved = run(&mut s, "move_terminals", json!({ "strip": "-X1", "ids": [id(1), id(3)], "steps": -1 })).unwrap();
+    assert_eq!(labels(&moved), ["2", "1", "PE", "3"]);
+    let moved = run(&mut s, "move_terminals", json!({ "strip": "-X1", "ids": [id(1), id(2)] })).unwrap();
+    assert_eq!(labels(&moved), ["1", "PE", "2", "3"]);
+    let moved = run(&mut s, "move_terminals", json!({ "strip": "-X1", "ids": [id(3), id(2)], "before": id(0) })).unwrap();
+    assert_eq!(labels(&moved), ["PE", "3", "1", "2"]);
+    assert!(run(&mut s, "move_terminals", json!({ "strip": "-X1", "ids": [id(3)], "before": id(0), "steps": 1 })).is_err());
+    assert!(run(&mut s, "move_terminals", json!({ "strip": "-X1", "ids": [999_999] })).is_err());
+    // A block goes with all its levels.
+    let mut s = with_project(openecraft_core::sample::example("connector_handling").unwrap());
+    let strip = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap();
+    let moved = run(&mut s, "move_terminals", json!({ "strip": "-X1", "ids": [strip["terminals"][1]["id"]], "steps": 1 })).unwrap();
+    assert_eq!(moved["blocks"], json!([["2", "2+", "2-"], ["1", "1+", "1-"]]));
+    assert!(moved["level_problems"].as_array().unwrap().is_empty());
+}
+
+#[test]
+fn a_strip_is_sorted_by_the_criterion_given() {
+    let mut s = demo_session();
+    for label in ["10", "2+"] {
+        add_terminal(&mut s, label);
+    }
+    let by = |s: &mut Session, by: &str| labels(&run(s, "sort_strip", json!({ "strip": "-X1", "by": by })).unwrap());
+    assert_eq!(by(&mut s, "alphanumeric"), ["1", "10", "2", "2+", "3", "PE"]);
+    assert_eq!(by(&mut s, "numeric"), ["1", "2", "2+", "3", "10", "PE"]);
+    // The terminals of a jumper side by side.
+    for key in ["1", "3"] {
+        run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": key, "jumper": 5 })).unwrap();
+    }
+    assert_eq!(by(&mut s, "jumper"), ["1", "3", "2", "2+", "10", "PE"]);
+    // Sorted by designation the strip has no order of its own any more.
+    assert_eq!(by(&mut s, "designation"), ["1", "2", "2+", "3", "10", "PE"]);
+    let prj = s.project().unwrap();
+    assert!(prj.pages.iter().flat_map(|p| &p.symbols).filter(|x| x.tag == "-X1").all(|x| x.sort_key.is_empty()));
+}
+
+#[test]
+fn moving_and_sorting_terminals_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::step;
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.normalize();
+    let id = strips::terminals(&prj, "-X1")[0].id;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    step(&p, &prj, "move_terminals", json!({ "strip": "-X1", "ids": [id] }), true, &[]);
+    step(&p, &prj, "sort_strip", json!({ "strip": "-X1", "by": "cable" }), true, &[]);
+}

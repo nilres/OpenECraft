@@ -1633,6 +1633,8 @@ Mark as not wirable; describe the problem in the note	标记为无法接线；�
 Mark as open	标记为待完成
 Mark as wired	标记为已接线
 Mark the row; with Shift all rows from the one marked last	标记该行；按住 Shift 可标记从上次标记行起的所有行
+Marked rows to the end	已标记的行移到末尾
+Marked rows to the start	已标记的行移到开头
 Marked rows: {}	已标记的行：{}
 Marker material	标记材料
 Marking…	标记…

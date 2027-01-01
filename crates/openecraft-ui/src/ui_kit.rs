@@ -350,6 +350,12 @@ pub fn field_width(ui: &Ui, text: &str, min: f32) -> f32 {
     wanted.clamp(min, max)
 }
 
+/// A button with a menu that is grey while not `enabled`. In a wrapped row it goes to the next line where it does not
+/// fit; a menu button within `add_enabled_ui` is squeezed into what is left of the line.
+pub fn menu_button_if(ui: &mut Ui, enabled: bool, text: &str, menu: impl FnOnce(&mut Ui)) -> egui::Response {
+    if enabled { ui.menu_button(text, menu).response } else { ui.add_enabled(false, egui::Button::new(text)) }
+}
+
 /// A single-line text field at least `min` wide that grows with its text ([`field_width`]).
 pub fn text_field<'t>(ui: &Ui, text: &'t mut String, min: f32) -> egui::TextEdit<'t> {
     let width = field_width(ui, text, min);

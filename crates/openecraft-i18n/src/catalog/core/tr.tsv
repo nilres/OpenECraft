@@ -124,6 +124,7 @@ Align top	Üste hizala
 All aspects (with product)	Tüm yönler (ürünle birlikte)
 All devices of page {} are in the schematic already	{} sayfasının tüm cihazları zaten şemada
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
+Alphanumerically (10 before 2)	Alfasayısal (10, 2'den önce)
 American wire gauge	Amerikan tel ölçüsü (AWG)
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
@@ -241,8 +242,11 @@ Busbar systems	Bara sistemleri
 Buzzer	Buzzer
 Buzzer BZ (JIS)	Buzzer BZ (JIS)
 By cross-section (thickest first)	Kesite göre (önce en kalın)
+By designation	Tanıma göre
 By device	Cihaza göre
 By external cables	Dış kablolara göre
+By jumpers	Köprülere göre
+By number	Numaraya göre
 By position (top left first)	Konuma göre (önce sol üst)
 By wire number	Tel numarasına göre
 CH (Switzerland)	CH (İsviçre)
@@ -2468,9 +2472,9 @@ The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The prefix and the suffix cannot contain @, ? or a comma	Ön ek ve son ek @, ? veya virgül içeremez
 The program name is longer than {} characters	Program adı {} karakterden uzun
 The program name {} is taken, reserved or too long: the program is called {}	{} program adı kullanılıyor, ayrılmış veya çok uzun: programın adı {}
-The prefix and the suffix cannot contain @, ? or a comma	Ön ek ve son ek @, ? veya virgül içeremez
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
 The project cannot send its library items to its own folder	Proje, kütüphane öğelerini kendi klasörüne gönderemez
 The project does not open: {}	Proje açılmıyor: {}

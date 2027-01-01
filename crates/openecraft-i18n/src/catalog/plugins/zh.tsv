@@ -485,6 +485,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	生�
 Give a device tag or a part number	请给出设备标识或部件号
 Give a macro or the name of one the project has	请给出宏，或项目中某个宏的名称
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
+Give either before or steps	请指定 before 或 steps 之一
 Give either view or definition	请指定 view 或 definition 之一
 Give only one of {}	仅提供 {} 中的一个
 Give the corners of the outline or a drawing, not both	请给出轮廓的角或图纸，不要同时给出两者
@@ -557,6 +558,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	电缆的 ID，用于共用标识的电缆（旧文件）
 Id of the door or window (as listed by list_rooms)	门或窗的 Id（如 list_rooms 所列）
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	安装所在元件的 ID，面为 0；默认为导轨，对于背面的固定点则为元件已在其上的元件
+Id of the one to put them before, together; without it and without steps: at the end	将它们一起放在其前面的那一项的 ID；不指定它且不指定 steps 时：放到末尾
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
 Id of the region	区域的 id
@@ -571,7 +573,9 @@ Ids of page items	页元素的 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	符号和连接符号的 id（默认：页面上的所有符号）
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
 Ids of the pages to move, instead of or beside their names	要移动的页面的 ID，代替名称或与名称并用
+Ids of the symbols of the pins to move (see get_plug)	要移动的插针的符号 ID（见 get_plug）
 Ids of the symbols of the pins to number (see get_plug); without them all	要编号的引脚的符号 ID（见 get_plug）；不指定则为全部
+Ids of the terminals to move (see get_strip)	要移动的端子的 ID（见 get_strip）
 Ids of the terminals to number (see get_strip); without them all	要编号的端子的 ID（见 get_strip）；不指定则为全部
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知
@@ -587,6 +591,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	区域给出的安装地点 (++)；空 = 继承
 Installation site aspect (++) of the page; the devices on the page move along	页的安装地点方面 (++)；页上的设备随之移动
 Installation site filter (++)	安装地点筛选 (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	代替 before：每个向后移动这么多位置，负数表示向开头移动，使它们之间的空位保持不变
 Integration profiles and status	集成配置文件和状态
 Interruption point {} is not vertical: its texts already run along the conductor	中断点 {} 不是垂直的：其文本已沿导线排列
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
@@ -844,6 +849,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	移动导线的一端：该端离开原来连接的对象，并连接到所接触的对象；导线保持直角
 Moves or turns an observer of a room, or changes its name or the height of its eyes	移动或旋转房间的观察者，或更改其名称或眼睛高度
 Moves pages to another structure, e.g. another function or location, in one step	一步将页面移动到另一结构，例如另一功能或位置
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	一步移动插头的多个插针：一起移到另一个之前，或各移动若干位置；不会重新编号
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	一步移动端子排的多个端子：一起移到另一个之前，或各移动若干位置；端子块整体移动，不会重新编号
 Moves symbols, wires and texts; connected wire ends follow	移动符号、导线和文本；所连接的导线端会跟随移动
 Moves the page before this page of its section (or of the section given)	将页移到其分节（或指定分节）中此页之前
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	将分节移到其上级分节（或指定上级）中此分节之前；分节保留其编号，除非该编号在那里已被占用（重新编号用 renumber_pages sections）
@@ -1445,6 +1452,8 @@ Smallest web at cutouts	开孔处最小筋宽
 Smallest web between holes	孔间最小筋宽
 Sort by the new designations; without it everything keeps its place	按新标识排序；否则一切保持原位
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	在分节内按标识对页排序：按页树的层级（无层级时按所有方面）、按页方面代码的定义顺序，然后按页码
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	按一个条件对插头的插针排序一次；未指定条件时按代号排序，并丢弃手动排定的顺序
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	按一个条件对端子排的端子排序一次；端子块的各层保持在一起
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	连接的来源：placement（先放置的一端）或 tag_order（设备标识在前的一端）
 Spare terminals at the end of the strip	端子排末端的备用端子
 Springback in percent of the angle	回弹量，以角度的百分比表示
@@ -1826,6 +1835,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection（一个连接的所有导线使用一个编号）或 wire（两个连接点之间的每根导线都有自己的编号）
 controller, io_device, drive, hmi or other	controller、io_device、drive、hmi 或 other
 copper or aluminium	copper 或 aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation（默认）、numeric（按第一个数字）、alphanumeric（逐个字符：10 在 2 之前）、page（逐页，从左到右）或 cable（按电缆及其芯线）
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation（丢弃手动排定的顺序）、numeric（按第一个数字）、alphanumeric（逐个字符：10 在 2 之前）、page（逐页，从左到右）、cable（按外部电缆及其芯线）或 jumper（同一跳线的端子并排放置）
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off，或 default 以撤销更改

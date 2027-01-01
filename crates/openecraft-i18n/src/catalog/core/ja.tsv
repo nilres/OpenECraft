@@ -114,6 +114,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+Alphanumerically (10 before 2)	英数字順 (10 は 2 より前)
 American wire gauge	米国ワイヤゲージ (AWG)
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
@@ -222,8 +223,11 @@ Busbar system	ブスバーシステム
 Buzzer	ブザー
 Buzzer BZ (JIS)	ブザー BZ (JIS)
 By cross-section (thickest first)	断面積順 (太いものから)
+By designation	名称順
 By device	デバイス順
 By external cables	外部ケーブル順
+By jumpers	ジャンパー順
+By number	番号順
 By position (top left first)	位置順 (左上から)
 By wire number	電線番号順
 CH (Switzerland)	CH (スイス)
@@ -2362,9 +2366,9 @@ The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The prefix and the suffix cannot contain @, ? or a comma	プレフィックスとサフィックスに @、?、コンマは使用できません
 The program name is longer than {} characters	プログラム名が {} 文字を超えています
 The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
-The prefix and the suffix cannot contain @, ? or a comma	プレフィックスとサフィックスに @、?、コンマは使用できません
 The project cannot send its library items to its own folder	プロジェクトは自分のフォルダにライブラリ項目を送信できません
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}

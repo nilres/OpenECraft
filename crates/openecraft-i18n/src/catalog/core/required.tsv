@@ -265,6 +265,7 @@ All aspects (with product)	Alle Aspekte (mit Produkt)	Tous les aspects (avec pro
 All devices of page {} are in the schematic already	Alle Geräte der Seite {} sind bereits im Stromlaufplan	Tous les appareils de la page {} sont déjà dans le schéma développé	Todos los equipos de la página {} ya están en el esquema desarrollado
 All harnesses as KBL files (ZIP)	Alle Kabelbäume als KBL-Dateien (ZIP)	Tous les faisceaux en fichiers KBL (ZIP)	Todos los mazos como archivos KBL (ZIP)
 All symbols of the library instead of those the project uses	Alle Symbole der Bibliothek statt der im Projekt verwendeten	Tous les symboles de la bibliothèque au lieu de ceux utilisés par le projet	Todos los símbolos de la biblioteca en lugar de los que usa el proyecto
+Alphanumerically (10 before 2)	Alphanumerisch (10 vor 2)	Alphanumériquement (10 avant 2)	Alfanuméricamente (10 antes de 2)
 American wire gauge	Amerikanische Drahtstärke (AWG)	Calibre américain des fils (AWG)	Calibre de alambre estadounidense (AWG)
 Ammeter	Strommesser	Ampèremètre	Amperímetro
 Ammeter, reactive current	Strommesser, Blindstrom	Ampèremètre, courant réactif	Amperímetro, corriente reactiva
@@ -447,9 +448,12 @@ Busbars separated from the functional units; terminals separated from the busbar
 Buzzer	Summer	Ronfleur	Zumbador
 Buzzer BZ (JIS)	Summer BZ (JIS)	Ronfleur BZ (JIS)	Zumbador BZ (JIS)
 By cross-section (thickest first)	Nach Querschnitt (dickste zuerst)	Par section (la plus forte d'abord)	Por sección (la mayor primero)
+By designation	Nach Bezeichnung	Par désignation	Por designación
 By device	Nach Betriebsmittel	Par appareil	Por equipo
 By device tag	Nach Betriebsmittelkennzeichen	Par repère d'appareil	Por identificador de aparato
 By external cables	Nach externen Kabeln	Par câbles externes	Por cables externos
+By jumpers	Nach Brücken	Par ponts	Por puentes
+By number	Nach Nummer	Par numéro	Por número
 By position (top left first)	Nach Position (oben links zuerst)	Par position (en haut à gauche d'abord)	Por posición (arriba a la izquierda primero)
 By wire number	Nach Drahtnummer	Par numéro de fil	Por número de cable
 B{}: {}° down, R {} mm, at {} mm	B{}: {}° nach unten, R {} mm, bei {} mm	B{} : {}° vers le bas, R {} mm, à {} mm	B{}: {}° hacia abajo, R {} mm, a {} mm

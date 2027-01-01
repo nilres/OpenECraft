@@ -8,12 +8,14 @@ use openecraft_api::Plugins;
 use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
 use openecraft_core::macros::MacroLibrary;
 use openecraft_core::marking::{Scheme, Settings, WireText};
+use openecraft_core::member_order::{Move, SortBy};
 use openecraft_core::model::*;
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::{macro_boxes, panel, plc, strips};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 
+use super::super::member_numbers_ui::move_marked_args;
 use super::super::plugins_ui::{move_args, run_named};
 use super::super::{edit_copy, stale_list};
 use super::super::replace_symbol::Outside;
@@ -72,8 +74,10 @@ pub enum Step {
     RenumberJumpers(String),
     /// A terminal (by its designation) moved before another one (none: to the end).
     Move { strip: String, terminal: String, before: Option<String> },
-    /// The terminals in the order of their designations.
-    Sort(String),
+    /// Several terminals (by their ids) moved in one step.
+    MoveMarked { strip: String, ids: Vec<u64>, to: Move },
+    /// The terminals sorted by a criterion.
+    Sort { strip: String, by: SortBy },
     /// The terminals numbered by a rule: the parameters of the command `number_terminals`.
     Number { strip: String, args: Value },
     /// The terminals numbered 1 … n.
@@ -105,7 +109,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "move_terminal", "number_terminals", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "move_terminal", "move_terminals", "sort_strip", "number_terminals", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.
@@ -308,9 +312,13 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             // The designations as they are; no `before` for the end.
             run_named(session, plugins, "move_terminal", move_args(json!({ "strip": strip, "terminal": terminal }), before)).map(|_| None)
         }
-        Step::Sort(strip) => {
+        Step::MoveMarked { strip, ids, to } => {
             terminals(plugins)?;
-            run_named(session, plugins, "set_strip", json!({ "strip": strip, "order": "" })).map(|_| None)
+            run_named(session, plugins, "move_terminals", move_marked_args("strip", &strip, &ids, to)).map(|_| None)
+        }
+        Step::Sort { strip, by } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "sort_strip", json!({ "strip": strip, "by": by.key() })).map(|_| None)
         }
         Step::Number { strip, args } => {
             terminals(plugins)?;

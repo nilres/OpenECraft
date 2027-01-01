@@ -114,6 +114,7 @@ Align right	오른쪽 맞춤
 Align top	위쪽 맞춤
 All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
+Alphanumerically (10 before 2)	영숫자순(10이 2보다 앞)
 American wire gauge	미국 전선 규격(AWG)
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
@@ -223,8 +224,11 @@ Busbar system	부스바 시스템
 Buzzer	부저
 Buzzer BZ (JIS)	부저 BZ(JIS)
 By cross-section (thickest first)	단면적별(굵은 것부터)
+By designation	명칭순
 By device	장치별
 By external cables	외부 케이블순
+By jumpers	점퍼순
+By number	번호순
 By position (top left first)	위치별(왼쪽 위부터)
 By wire number	전선 번호별
 CH (Switzerland)	CH(스위스)
@@ -2343,9 +2347,9 @@ The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않�
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The prefix and the suffix cannot contain @, ? or a comma	접두사와 접미사에는 @, ? 또는 쉼표를 쓸 수 없습니다
 The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
 The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
-The prefix and the suffix cannot contain @, ? or a comma	접두사와 접미사에는 @, ? 또는 쉼표를 쓸 수 없습니다
 The project cannot send its library items to its own folder	프로젝트는 자신의 폴더로 라이브러리 항목을 보낼 수 없습니다
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}

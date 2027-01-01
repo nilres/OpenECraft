@@ -485,6 +485,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	부�
 Give a device tag or a part number	장치 태그 또는 부품 번호를 입력하십시오
 Give a macro or the name of one the project has	매크로 또는 프로젝트에 있는 매크로의 이름을 지정하십시오
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
+Give either before or steps	before 또는 steps 중 하나를 지정하세요
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give only one of {}	{} 중 하나만 지정하십시오
 Give the corners of the outline or a drawing, not both	외곽선의 모서리 또는 도면 중 하나만 지정하십시오
@@ -557,6 +558,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	같은 식별자를 쓰는 케이블을 위한 케이블 ID (이전 파일)
 Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_rooms에 나열된 대로)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	장착할 항목의 ID, 면은 0. 기본값은 레일이며 후면의 기준점은 이미 놓인 항목
+Id of the one to put them before, together; without it and without steps: at the end	함께 그 앞에 놓을 항목의 ID. 이 값과 steps가 모두 없으면 끝으로
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
 Id of the path or reservation	경로 또는 예약의 ID
 Id of the region	영역의 id
@@ -571,7 +573,9 @@ Ids of page items	페이지 항목의 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	기호와 연결 기호의 id (기본: 페이지의 모든 기호)
 Ids of the kept content (default: all of it)	보관된 내용의 id(기본값: 전체)
 Ids of the pages to move, instead of or beside their names	이동할 페이지의 ID(이름 대신 또는 함께)
+Ids of the symbols of the pins to move (see get_plug)	이동할 핀의 기호 ID(get_plug 참조)
 Ids of the symbols of the pins to number (see get_plug); without them all	번호를 지정할 핀의 기호 ID(get_plug 참조). 없으면 전부
+Ids of the terminals to move (see get_strip)	이동할 단자의 ID(get_strip 참조)
 Ids of the terminals to number (see get_strip); without them all	번호를 지정할 단자의 ID(get_strip 참조). 없으면 전부
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	필드가 도달해야 하는 작업면의 조도(lx); 없으면: 방이 요구하는 값
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	한 해 주광 시간의 절반이 도달하는 바깥 조도(lx); 0: 알 수 없음
@@ -587,6 +591,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	영역이 주는 설치 장소(++). 비우면 상속
 Installation site aspect (++) of the page; the devices on the page move along	페이지의 설치 장소 측면(++). 페이지의 장치가 함께 이동합니다
 Installation site filter (++)	설치 장소 필터(++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	before 대신: 각각 이 수만큼 뒤로 이동하며 음수는 처음 쪽입니다. 그 사이의 간격은 유지됩니다
 Integration profiles and status	통합 프로필 및 상태
 Interruption point {} is not vertical: its texts already run along the conductor	중단점 {}은(는) 수직이 아닙니다. 해당 텍스트는 이미 도체를 따라갑니다
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
@@ -844,6 +849,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	전선의 한쪽 끝을 이동합니다. 끝은 연결된 대상에서 떨어지고 만나는 대상에 연결됩니다. 전선은 직각을 유지합니다
 Moves or turns an observer of a room, or changes its name or the height of its eyes	방의 관찰자를 이동하거나 회전하거나, 이름 또는 눈의 높이를 변경합니다
 Moves pages to another structure, e.g. another function or location, in one step	페이지를 다른 구조(예: 다른 기능 또는 위치)로 한 번에 이동합니다
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	플러그의 여러 핀을 한 번에 이동합니다. 함께 다른 핀 앞으로, 또는 각각 몇 자리 이동하며 번호는 다시 매기지 않습니다
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	단자대의 여러 단자를 한 번에 이동합니다. 함께 다른 단자 앞으로, 또는 각각 몇 자리 이동합니다. 블록은 통째로 이동하며 번호는 다시 매기지 않습니다
 Moves symbols, wires and texts; connected wire ends follow	심볼, 전선 및 텍스트를 이동합니다. 연결된 전선 끝이 따라갑니다
 Moves the page before this page of its section (or of the section given)	페이지를 해당 구역(또는 지정한 구역)의 이 페이지 앞으로 이동합니다
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	구역을 상위 구역(또는 지정한 상위 구역)의 이 구역 앞으로 이동합니다. 번호는 그곳에서 이미 사용 중이 아니면 그대로 유지됩니다(번호 다시 매기기: renumber_pages sections)
@@ -1445,6 +1452,8 @@ Smallest web at cutouts	컷아웃의 최소 웹
 Smallest web between holes	구멍 사이 최소 웹
 Sort by the new designations; without it everything keeps its place	새 명칭순으로 정렬합니다. 지정하지 않으면 모두 제자리를 유지합니다
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨순(레벨이 없으면 모든 측면순), 페이지 측면 코드의 정의 순서, 그다음 페이지 번호순
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	플러그의 핀을 기준에 따라 한 번 정렬합니다. 기준이 없으면 명칭순이며 직접 정한 순서는 버립니다
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	단자대의 단자를 기준에 따라 한 번 정렬합니다. 블록의 단은 함께 유지됩니다
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	연결의 원본: placement(먼저 배치된 끝) 또는 tag_order(장치 태그가 먼저 오는 끝)
 Spare terminals at the end of the strip	단자대 끝의 예비 단자
 Springback in percent of the angle	각도 대비 스프링백(%)
@@ -1826,6 +1835,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection(연결의 모든 전선에 번호 하나) 또는 wire(두 연결 지점 사이의 각 전선에 고유 번호)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi 또는 other
 copper or aluminium	copper 또는 aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation(기본값), numeric(첫 번째 숫자순), alphanumeric(문자 단위: 10이 2보다 앞), page(페이지별, 왼쪽에서 오른쪽) 또는 cable(케이블과 그 심선순)
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation(직접 정한 순서를 버림), numeric(첫 번째 숫자순), alphanumeric(문자 단위: 10이 2보다 앞), page(페이지별, 왼쪽에서 오른쪽), cable(외부 케이블과 그 심선순) 또는 jumper(점퍼의 단자를 나란히 배치)
 device (default), position, cross_section or number	device(기본값), position, cross_section 또는 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 또는 inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off 또는 변경을 되돌리려면 default

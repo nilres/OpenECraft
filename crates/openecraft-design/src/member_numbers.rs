@@ -345,7 +345,7 @@ impl Cables {
 }
 
 /// The indices of the members at `places` (page, symbol, level) in the sequence `of`.
-fn sequence(prj: &Project, conns: &[Connection], places: &[(usize, usize, u8)], of: Sequence) -> Vec<usize> {
+pub(crate) fn sequence(prj: &Project, conns: &[Connection], places: &[(usize, usize, u8)], of: Sequence) -> Vec<usize> {
     let mut order: Vec<usize> = (0..places.len()).collect();
     match of {
         Sequence::Order => {}

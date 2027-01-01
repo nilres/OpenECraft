@@ -264,6 +264,7 @@ All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
 All symbols of the library instead of those the project uses	Kaikki kirjaston symbolit projektin käyttämien sijaan
+Alphanumerically (10 before 2)	Aakkosnumeerisesti (10 ennen 2)
 American wire gauge	Amerikkalainen lankamitta (AWG)
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
@@ -446,8 +447,11 @@ Busbars separated from the functional units; terminals separated from the busbar
 Buzzer	Summeri
 Buzzer BZ (JIS)	Summeri BZ (JIS)
 By cross-section (thickest first)	Poikkipinta-alan mukaan (paksuin ensin)
+By designation	Nimityksen mukaan
 By device	Laitteen mukaan
 By external cables	Ulkoisten kaapelien mukaan
+By jumpers	Siltojen mukaan
+By number	Numeron mukaan
 By position (top left first)	Paikan mukaan (vasen ylä ensin)
 By wire number	Johtonumeron mukaan
 B{}: {}° down, R {} mm, at {} mm	B{}: {}° alas, R {} mm, kohdassa {} mm

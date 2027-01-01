@@ -490,6 +490,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Ange en enhetsbeteckning eller ett artikelnummer
 Give a macro or the name of one the project has	Ange ett makro eller namnet på ett av projektets makron
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
+Give either before or steps	Ange antingen before eller steps
 Give either view or definition	Ange antingen view eller definition
 Give only one of {}	Ange endast en av {}
 Give the corners of the outline or a drawing, not both	Ange konturens hörn eller en ritning, inte båda
@@ -563,6 +564,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Kabelns id, för kablar med samma beteckning (gamla filer)
 Id of the door or window (as listed by list_rooms)	Id för dörren eller fönstret (som list_rooms listar)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Id för elementet det monteras på, 0 för ytan; som standard skenan, eller för en greppunkt på baksidan det som det redan sitter på
+Id of the one to put them before, together; without it and without steps: at the end	Id för den som de tillsammans ska placeras före; utan det och utan steps: sist
 Id of the panel item (from mounting_list)	Layoutobjektets ID (från mounting_list)
 Id of the path or reservation	ID för vägen eller reservationen
 Id of the region	Områdets id
@@ -577,7 +579,9 @@ Ids of page items	ID:n för sidobjekt
 Ids of symbols and connection symbols (default: all symbols of the page)	Id för symboler och förbindelsesymboler (standard: alla symboler på sidan)
 Ids of the kept content (default: all of it)	Id:n för det bevarade innehållet (standard: allt)
 Ids of the pages to move, instead of or beside their names	ID för sidorna som ska flyttas, i stället för eller utöver namnen
+Ids of the symbols of the pins to move (see get_plug)	Id för symbolerna för stiften som ska flyttas (se get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id för symbolerna för de stift som ska numreras (se get_plug); utan dem alla
+Ids of the terminals to move (see get_strip)	Id för plintarna som ska flyttas (se get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id för de plintar som ska numreras (se get_strip); utan dem alla
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrka på arbetsplanet som fältet ska nå, i lx; utan: vad rummet kräver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrka utomhus som hälften av årets dagsljustimmar når, i lx; 0: okänd
@@ -593,6 +597,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Installationsplats (++) som området ger; tomt = ärvs
 Installation site aspect (++) of the page; the devices on the page move along	Sidans uppställningsplatsaspekt (++); apparaterna på sidan följer med
 Installation site filter (++)	Filter för uppställningsplats (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	I stället för before: var och en flyttas så många platser framåt, negativt mot början, så att luckorna mellan dem blir kvar
 Integration profiles and status	Integrationsprofiler och status
 Interruption point {} is not vertical: its texts already run along the conductor	Avbrottspunkt {} är inte lodrät: dess texter löper redan längs ledaren
 Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkter hänvisar till: all (standard), star, pairs eller chain
@@ -856,6 +861,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Flyttar en ände av en ledning: den lämnar det den är ansluten till och ansluts till det den möter; ledningen förblir vinkelrät
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Flyttar eller vrider en observatör i ett rum, eller ändrar dess namn eller ögonhöjd
 Moves pages to another structure, e.g. another function or location, in one step	Flyttar sidor till en annan struktur, t.ex. en annan funktion eller plats, i ett steg
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Flyttar flera stift på ett kontaktdon i ett steg: tillsammans före ett annat, eller vart och ett några platser; inget numreras om
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Flyttar flera plintar i en plintrad i ett steg: tillsammans före en annan, eller var och en några platser; block flyttas som helhet och inget numreras om
 Moves symbols, wires and texts; connected wire ends follow	Flyttar symboler, ledningar och texter; anslutna ledningsändar följer med
 Moves the page before this page of its section (or of the section given)	Flyttar sidan före denna sida i dess avsnitt (eller i det angivna avsnittet)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Flyttar avsnittet före detta avsnitt i dess överordnade avsnitt (eller i det angivna); det behåller sitt nummer om inte numret redan är upptaget där (numrera om med renumber_pages sections)
@@ -1465,6 +1472,8 @@ Smallest web at cutouts	Minsta material vid urtag
 Smallest web between holes	Minsta material mellan hål
 Sort by the new designations; without it everything keeps its place	Sortera efter de nya beteckningarna; utan detta behåller allt sin plats
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterar sidorna efter deras beteckning inom avsnitten: efter sidträdets nivåer (utan dem efter alla aspekter), efter koderna för en sidaspekt i den ordning de definierades, sedan efter sidnummer
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Sorterar stiften på ett kontaktdon en gång efter ett kriterium; utan kriterium efter deras beteckningar, och den för hand gjorda ordningen glöms
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sorterar plintarna i en plintrad en gång efter ett kriterium; våningarna i ett block hålls ihop
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Källa för en förbindelse: placement (änden som placerades först) eller tag_order (änden vars apparatbeteckning kommer först)
 Spare terminals at the end of the strip	Reservplintar i slutet av plintraden
 Springback in percent of the angle	Återfjädring i procent av vinkeln
@@ -1852,6 +1861,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (ett nummer för alla ledningar i en förbindelse) eller wire (varje ledning mellan två anslutningspunkter ett eget nummer)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi eller other
 copper or aluminium	copper eller aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation (standard), numeric (efter första numret), alphanumeric (tecken för tecken: 10 före 2), page (sida för sida, från vänster till höger) eller cable (efter kablarna och deras ledare)
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation (glömmer den för hand gjorda ordningen), numeric (efter första numret), alphanumeric (tecken för tecken: 10 före 2), page (sida för sida, från vänster till höger), cable (efter de externa kablarna och deras ledare) eller jumper (plintarna i en bygel intill varandra)
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default för att ta tillbaka ändringen
