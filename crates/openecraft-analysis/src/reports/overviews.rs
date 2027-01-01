@@ -11,7 +11,7 @@ use openecraft_core::production::Ends;
 use openecraft_core::table::Table;
 use openecraft_core::{forms, frame, options, plugs};
 use openecraft_i18n::{tr, tr_const};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// A line of the parts list: a part where it is used.
 struct Used {
@@ -63,9 +63,12 @@ pub(super) fn parts_list(prj: &Project, idx: &Index, an: &dyn Wired, ends: &Ends
     ]);
     t.device_link_columns = vec![0];
     let missing = Part { description: tr("(part not in project – synchronize parts)").into(), ..Default::default() };
-    for u in used_parts(prj, idx, an, ends) {
-        let found = openecraft_core::parts::find_part(prj, None, &u.part);
-        let p = found.as_deref().unwrap_or(&missing);
+    let used = used_parts(prj, idx, an, ends);
+    // Each part is looked up once, however many devices have it.
+    let numbers: BTreeSet<String> = used.iter().map(|u| u.part.clone()).collect();
+    let parts: BTreeMap<&str, _> = numbers.iter().filter_map(|n| Some((n.as_str(), openecraft_core::parts::shown_part(prj, n)?))).collect();
+    for u in used {
+        let p = parts.get(u.part.as_str()).map_or(&missing, |p| p.as_ref());
         // Metered cable or a sleeve without a length: its quantity is not known.
         let number = if u.quantity.fract() == 0.0 { format!("{:.0}", u.quantity) } else { format!("{:.2}", u.quantity) };
         let qty = if u.quantity == 0.0 { "?".into() } else if u.open { format!("{number} + ?") } else { number };
@@ -265,11 +268,23 @@ pub(super) fn options_overview(prj: &Project) -> Table {
         (tr_const!("Pages"), 0.5),
         (tr_const!("Elements"), 0.6),
     ]);
+    if prj.model_options.options.is_empty() {
+        return t;
+    }
+    // Read once for all options: the pages, and where each object is, a page itself before what is on it.
+    let whole: BTreeSet<u64> = prj.whole_pages().map(|pg| pg.id).collect();
+    let mut at: HashMap<u64, (usize, u64)> = HashMap::new();
+    for (i, pg) in prj.pages.iter().enumerate() {
+        at.entry(pg.id).or_insert((i, 0));
+        for id in options::item_ids(pg) {
+            at.entry(id).or_insert((i, id));
+        }
+    }
     for o in &prj.model_options.options {
-        let pages = options::page_count(prj, o);
+        let pages = o.members.iter().filter(|id| whole.contains(id)).count();
         let active = if o.active { tr("Yes") } else { tr("No") };
-        // Its first page, else the page of its first element; none while it is switched off.
-        let target = prj.pages.iter().enumerate().find_map(|(i, pg)| if o.members.contains(&pg.id) { Some((i, 0)) } else { options::item_ids(pg).into_iter().find(|id| o.members.contains(id)).map(|id| (i, id)) });
+        // The first page with something of it, at the page itself where that belongs to it; none while it is switched off.
+        let target = o.members.iter().filter_map(|id| at.get(id)).min().copied();
         t.push(vec![o.name.clone(), o.description.clone(), o.condition.clone(), active.into(), pages.to_string(), (o.members.len() - pages).to_string()], target);
     }
     t
