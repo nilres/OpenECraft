@@ -207,7 +207,7 @@ Column {} is listed twice	Kolonnen {} er angivet to gange
 Columns of the pattern	Mønstrets kolonner
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolonner pr. side (page), fortsat over projektet (project) eller over siderne i samme struktur (nøglen for et aspekt: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolonner, kommasepareret: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Sammenligningsskema til et projekt uden fælles historik: objekter parres efter dets tilordningsnøgler, ikke efter id (standard: det medfølgende skema)
+Comparison scheme	Sammenligningsskema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Afsluttede planlægningsdata: planlagte enheder, der er forfinet til en enhed med deres værdier, og de containere og segmenter, som ikke indeholder andet; deres planlagte effekt og spænding forsvinder også (standard: false)
 Conductive frame that needs equipotential bonding	Ledende ramme, der kræver potentialudligning
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Konfiguration af en kapsling til kapslingsproducentens konfigurator: system, størrelse, komponenter, tilbehør og bearbejdning
@@ -1603,6 +1603,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	Programmet som struktureret tekst
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Skabelonen for programformatet: indstillinger, derefter sektioner med linjer som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] og [footer] med pladsholdere i krøllede parenteser; tom: ISO-formatet at starte med
 The program of this sheet leaves no holding tabs	Programmet for denne plade efterlader ingen holdetapper
+The project does not have these schemes: {}	Projektet har ikke disse skemaer: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dens manifest) eller biblioteksmappen, der sendes til; standard: projektets hovedbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har intet kontrolskema {}, og det kan ikke læses som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
