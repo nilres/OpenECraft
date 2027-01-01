@@ -341,6 +341,6 @@ fn a_layer_is_given_to_the_connections_by_command() {
     assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "nope" })).is_err());
     run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "" })).unwrap();
     assert_eq!(given(&s), [""]);
-    run(&mut s, "place_definition_point", json!({ "page": "1", "x": 48, "y": 40, "line_layer": "Power" })).unwrap();
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "t": 0.2, "line_layer": "Power" })).unwrap();
     assert_eq!(given(&s), ["", "Power"]);
 }
