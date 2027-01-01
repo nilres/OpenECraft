@@ -122,6 +122,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: rename_symbol_device,
     },
     CtxSpec {
+        name: "adopt_device_tag",
+        help: tr_const!("Lets a placed terminal, contact, plug pin or other function without a device of its own adopt the tag of its neighbour in the search direction, in place of its own tag. It adopts again when it is moved, until a tag is typed"),
+        params: &[param("id", Kind::Int, tr_const!("Symbol id"))],
+        run: adopt_device_tag,
+    },
+    CtxSpec {
         name: "add_accessory",
         help: tr_const!("Adds an accessory to a device, or all accessories of an accessory list; it must fit one of the device's parts"),
         params: &[
@@ -1233,6 +1239,18 @@ fn rename_symbol_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let id=a.int("id").unwrap_or_default() as u64;let new=a.req("new_tag").trim();
     let changed=ops::rename_symbol_device(prj,id,new)?;
     Ok(json!({"id":id,"new_tag":new,"changed":changed}))
+    })
+}
+
+fn adopt_device_tag(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = a.int("id").unwrap_or_default() as u64;
+        let changed = openecraft_core::adoption::adopt_tag(prj, id)?;
+        let symbols = prj.symbol_table();
+        let s = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+        let mut out = super::common::symbol_json(prj, &symbols, s);
+        out["changed"] = changed.into();
+        Ok(out)
     })
 }
 

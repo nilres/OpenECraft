@@ -562,7 +562,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
     ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "symbols", "symlib"]),
-    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "part_macros", "placements", "properties", "representation", "routing", "shield_point", "symbols", "symlib"]),
+    ("adoption", &["device_boxes", "model", "ops", "placement_ops", "strips", "symbols"]),
+    ("placement_ops", &["adoption", "device_boxes", "geom", "model", "ops", "panel", "part_macros", "placements", "properties", "representation", "routing", "shield_point", "symbols", "symlib"]),
     ("shield_point", &["issue", "model"]),
     ("engine", &["finite", "geom", "limits", "model", "objectid", "options"]),
     ("page_tree", &["model", "sections", "structure"]),
@@ -573,7 +574,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // settings: which path function text a kind of function takes (F02.13)
     ("text", &["frame", "geom", "model", "settings", "symbols", "text_height"]),
     ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
-    ("arrange", &["geom", "model", "ops", "routing", "symlib"]),
+    ("arrange", &["adoption", "geom", "model", "ops", "routing", "symlib"]),
     ("search", &["model", "properties", "schema", "symbols"]),
     ("unplaced", &["model", "parts", "plc", "plc_hw", "plugs", "symbols"]),
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),

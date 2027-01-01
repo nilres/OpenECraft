@@ -5780,3 +5780,24 @@ fn a_moved_shield_is_dragged_by_its_grip_and_clicked_at_its_outline() {
     assert_eq!(ed.hit(&prj, 0, at), Some(def.id));
     assert_ne!(ed.hit(&before, 0, at), Some(def.id));
 }
+
+/// F04.4: only the place of the drop counts, not the rows passed on the way.
+#[test]
+fn a_dragged_terminal_adopts_the_strip_where_it_is_dropped() {
+    let mut prj = Project::default();
+    for (id, tag, x, y) in [(1, "-X1", 40.0, 40.0), (2, "-X2", 40.0, 80.0), (3, "-X3", 40.0, 120.0), (7, "-X1", 100.0, 40.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: id.to_string(), pos: p(x, y), adopted: id == 7, ..Default::default() });
+    }
+    prj.fix_next_id();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let to_row = |ed: &mut Editor, prj: &mut Project, from: f32, to: f32| {
+        drag(ed, &ctx, prj, 0, p(100.0, from), p(100.0, to));
+        let s = prj.pages[0].symbols.iter().find(|s| s.id == 7).unwrap();
+        (s.pos.y, s.tag.clone())
+    };
+    assert_eq!(to_row(&mut ed, &mut prj, 40.0, 160.0), (160.0, "-X1".into()), "no strip there: it keeps its own");
+    assert_eq!(to_row(&mut ed, &mut prj, 160.0, 120.0), (120.0, "-X3".into()));
+}

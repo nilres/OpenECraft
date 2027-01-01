@@ -199,6 +199,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 /// A free text can number the rungs of a ladder ([`TextItem::rungs`], #2766), left out when it does not.
+/// A symbol can say that its tag was adopted from a neighbour ([`SymbolInst::adopted`], roadmap F04.4), left out when it was
+/// not, which 0.1.8 would drop on a save: the tag counts as typed then.
 /// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
@@ -2546,6 +2548,10 @@ pub struct SymbolInst {
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub auxiliary: bool,
+    /// The tag was adopted from the neighbour in the search direction (roadmap F04.4) and is
+    /// derived again when the symbol is moved; a tag set by hand ([`SymbolInst::set_tag`]) is its own.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub adopted: bool,
     /// Function, terminal and PLC connection point property values.
     #[serde(skip_serializing_if = "properties::SymbolValues::is_empty")]
     pub values: properties::SymbolValues,
@@ -2622,6 +2628,7 @@ impl SymbolInst {
     /// every commit runs) looks the tag up: a tag that exists joins that device.
     pub fn set_tag(&mut self, tag: impl Into<String>) {
         self.tag = tag.into();
+        self.adopted = false;
         self.device = Default::default();
         self.cable_ref = Default::default();
     }
@@ -2836,6 +2843,7 @@ impl Default for SymbolInst {
             function_def: String::new(),
             function: 0,
             auxiliary: false,
+            adopted: false,
             values: Default::default(),
             plc_bindings: BTreeMap::new(),
             size: None,

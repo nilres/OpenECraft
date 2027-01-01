@@ -133,6 +133,21 @@ fn next_plug_pin(prj: &Project, plug: &str, kind: PinKind) -> String {
     (max + 1).to_string()
 }
 
+/// The designation and the connection point designations of the function `s` in the strip, plug or
+/// device `tag`: its own, or the next free ones where `tag` has them already.
+pub fn designation_for(prj: &Project, def: &SymbolDef, s: &SymbolInst, tag: &str) -> (String, Vec<String>) {
+    let same = |o: &SymbolInst, func: fn(Func) -> bool| o.id != s.id && prj.symbol(&o.sym).is_some_and(|d| func(o.func(&d)));
+    let others = |func: fn(Func) -> bool| symbols_with_tag(prj, tag).filter(move |o| same(o, func));
+    let (mut label, mut pins) = (s.label.clone(), s.pins.clone());
+    match def.func {
+        Func::Terminal if others(|f| f == Func::Terminal).any(|o| o.label == label) => label = next_terminal(prj, tag),
+        Func::Plug(kind) if others(|f| matches!(f, Func::Plug(_))).any(|o| o.label == label) => label = next_plug_pin(prj, tag, kind),
+        Func::Aux(kind) if def.auto_number && others(|_| true).any(|o| o.pins.iter().any(|x| !x.is_empty() && pins.contains(x))) => pins = next_contact_pins(prj, tag, kind, Some(s.id)),
+        _ => {}
+    }
+    (label, pins)
+}
+
 /// Name for a new page inserted at `at`: one more than the highest page number of the
 /// section it comes into (see [`insert_page`]).
 pub fn next_page_name(prj: &Project, at: usize) -> String {
@@ -414,6 +429,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         }
         Func::Potential | Func::Interruption | Func::Junction | Func::Graphic => {}
     }
+    s.adopted = !s.tag.is_empty() && def.func != Func::Plc && adopted.flatten().as_ref() == Some(&s.tag);
     if ctx.tag_given {
         prj.numbering.given.truncate(marks);
     }

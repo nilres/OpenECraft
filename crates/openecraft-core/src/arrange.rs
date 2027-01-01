@@ -73,6 +73,7 @@ pub fn align(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, how: Align) ->
     let before = routing::Before::of(&prj.pages[page], sel);
     let moved = align_items(&prj.symbol_table(), &mut prj.pages[page], sel, how);
     routing::square_wires(prj, page, &before);
+    crate::adoption::after_move(prj, page, sel);
     moved
 }
 
@@ -113,6 +114,7 @@ pub fn distribute(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, horizonta
     let before = routing::Before::of(&prj.pages[page], sel);
     let moved = distribute_items(&prj.symbol_table(), &mut prj.pages[page], sel, horizontal);
     routing::square_wires(prj, page, &before);
+    crate::adoption::after_move(prj, page, sel);
     moved
 }
 
