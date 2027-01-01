@@ -1973,6 +1973,8 @@ Row without a key not taken: {}	Rij zonder sleutel niet overgenomen: {}
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
+Row {}: {}	Rij {}: {}
+Rows {} and {} have the same identifier {}	De rijen {} en {} hebben dezelfde aanduiding {}
 Rule check {}	Regelcontrole {}
 Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
@@ -2065,6 +2067,7 @@ Setting range	Instelbereik
 Setting range of the motor protection switch	Instelbereik van de motorbeveiligingsschakelaar
 Setting {} takes a single value, not a list or an object: its value is left out	Instelling {} neemt één waarde, geen lijst of object: de waarde wordt weggelaten
 Setting {} takes a whole number from {} to {}: {} is read as {}	Instelling {} neemt een geheel getal van {} tot {}: {} wordt gelezen als {}
+Several pages would have the same full name: {}. Rename or renumber them first	Meerdere pagina's zouden dezelfde volledige naam krijgen: {}. Hernoem of hernummer ze eerst
 Sheath colour	Kleur mantel
 Sheath material	Materiaal mantel
 Shed roof	Lessenaarsdak
@@ -2508,6 +2511,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Het sjabloon heeft geen sectie
 The template is longer than {} characters	Het sjabloon is langer dan {} tekens
 The template of {} has no section [{}]	Het sjabloon van {} heeft geen sectie [{}]
+The text to find must not be empty	De te zoeken tekst mag niet leeg zijn
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Titelblok {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst

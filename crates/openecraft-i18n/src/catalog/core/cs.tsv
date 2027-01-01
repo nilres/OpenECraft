@@ -1970,6 +1970,8 @@ Row without a key not taken: {}	Řádek bez klíče nebyl převzat: {}
 Row {} not found	Řádek {} nenalezen
 Row {}: no job	Řádek {}: žádná zakázka
 Row {}: unknown status {}	Řádek {}: neznámý stav {}
+Row {}: {}	Řádek {}: {}
+Rows {} and {} have the same identifier {}	Řádky {} a {} mají stejný identifikátor {}
 Rule check {}	Kontrola pravidla {}
 Rule checks	Kontroly pravidel
 Rule set verification	Ověření podle sad pravidel
@@ -2062,6 +2064,7 @@ Setting range	Rozsah nastavení
 Setting range of the motor protection switch	Rozsah nastavení motorového spouštěče
 Setting {} takes a single value, not a list or an object: its value is left out	Nastavení {} přijímá jedinou hodnotu, ne seznam ani objekt: jeho hodnota se vynechává
 Setting {} takes a whole number from {} to {}: {} is read as {}	Nastavení {} přijímá celé číslo od {} do {}: {} se čte jako {}
+Several pages would have the same full name: {}. Rename or renumber them first	Několik stránek by mělo stejný úplný název: {}. Nejprve je přejmenujte nebo přečíslujte
 Sheath colour	Barva pláště
 Sheath material	Materiál pláště
 Shed roof	Pultová střecha
@@ -2502,6 +2505,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Šablona nemá žádnou sekci
 The template is longer than {} characters	Šablona je delší než {} znaků
 The template of {} has no section [{}]	Šablona stroje {} nemá sekci [{}]
+The text to find must not be empty	Hledaný text nesmí být prázdný
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu

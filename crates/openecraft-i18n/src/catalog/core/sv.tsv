@@ -1971,6 +1971,8 @@ Row without a key not taken: {}	Rad utan nyckel togs inte med: {}
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}
+Row {}: {}	Rad {}: {}
+Rows {} and {} have the same identifier {}	Raderna {} och {} har samma beteckning {}
 Rule check {}	Regelkontroll {}
 Rule checks	Regelkontroller
 Rule set verification	Kontroll mot regelverk
@@ -2063,6 +2065,7 @@ Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
 Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
 Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
+Several pages would have the same full name: {}. Rename or renumber them first	Flera sidor skulle få samma fullständiga namn: {}. Byt namn på dem eller numrera om dem först
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -2503,6 +2506,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Mallen har inget avsnitt
 The template is longer than {} characters	Mallen är längre än {} tecken
 The template of {} has no section [{}]	Mallen för {} har inget avsnitt [{}]
+The text to find must not be empty	Söktexten får inte vara tom
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Namnrutan {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan

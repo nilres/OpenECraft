@@ -2794,8 +2794,10 @@ Row without a key not taken: {}	Riviä ilman avainta ei otettu: {}
 Row {} not found	Riviä {} ei löytynyt
 Row {}: no job	Rivi {}: ei työtä
 Row {}: unknown status {}	Rivi {}: tuntematon tila {}
+Row {}: {}	Rivi {}: {}
 Rows of the device tables are not kept under the ids of their device names	Laitetaulukoiden rivejä ei säilytetä niiden laitenimien ID:iden alla
 Rows of the device tables moved under the ids of their device names	Laitetaulukoiden rivit siirretty niiden laitenimien ID:iden alle
+Rows {} and {} have the same identifier {}	Riveillä {} ja {} on sama tunnus {}
 Rule check {}	Sääntötarkastus {}
 Rule checks	Sääntötarkastukset
 Rule set verification	Sääntökokoelmien validointi
@@ -2911,6 +2913,7 @@ Several cables have the same tag, so the lists cannot tell which one a wire belo
 Several combinations fit: give a value for {}	Usea yhdistelmä sopii: anna arvo kohteelle {}
 Several pages are named {}, give the full name: {}	Usean sivun nimi on {}, anna koko nimi: {}
 Several pages are named {}, rename one of them	Usean sivun nimi on {}, nimeä yksi niistä uudelleen
+Several pages would have the same full name: {}. Rename or renumber them first	Usealla sivulla olisi sama koko nimi: {}. Nimeä tai numeroi ne ensin uudelleen
 Several parts have the same number in the ERP or the PDM system, so an exchange with that system takes them for one part. Fix: correct the number of the part that does not belong to it.	Usealla osalla on sama numero ERP- tai PDM-järjestelmässä, joten tiedonsiirto kyseisen järjestelmän kanssa tulkitsee ne yhdeksi osaksi. Korjaus: korjaa numero osalta, jolle se ei kuulu.
 Several routes laid before it are in its way, the first is {} at {} mm in {}.	Useita aiemmin reititettyjä reittejä on tiellä, ensimmäinen on {} kohdassa {} mm kohteessa {}.
 Share of the calculated loop impedance the measured one may reach	Osuus lasketusta silmukkaimpedanssista, jonka mitattu arvo saa saavuttaa
@@ -3759,6 +3762,7 @@ The text is gone	Tekstiä ei enää ole
 The text is on the list of the texts that are not translated	Teksti on kääntämättä jätettävien tekstien luettelossa
 The text is smaller than the height set for the project, so it cannot be read on a printed sheet. Fix: make the text larger, or change the least height in the project settings.	Teksti on pienempi kuin projektille asetettu korkeus, joten sitä ei voi lukea tulostetulta arkilta. Korjaus: suurenna tekstiä tai muuta vähimmäiskorkeutta projektin asetuksissa.
 The text reaches out of the space of the drawing and is covered or cut off in print. Fix: move it inwards, shorten it or break it into lines.	Teksti ulottuu piirustusalueen ulkopuolelle ja peittyy tai leikkautuu tulosteessa. Korjaus: siirrä sitä sisäänpäin, lyhennä sitä tai jaa se riveille.
+The text to find must not be empty	Etsittävä teksti ei saa olla tyhjä
 The time of day is 0 to 24 hours	Kellonaika on 0–24 tuntia
 The time zone is -12 to 14 hours from UTC	Aikavyöhyke on -12–14 tuntia UTC:stä
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nimiö {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta

@@ -291,6 +291,7 @@ Defines a reusable project function definition or changes it	Definuje opakovaně
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definuje identifikátor struktury nebo kód aspektu stránky (druh dokumentu) nebo změní jeho popis
 Defines a user property or changes it	Definuje uživatelskou vlastnost nebo ji změní
 Defines all identifiers in use and / or removes the definitions nobody uses	Definuje všechny použité identifikátory a / nebo odebere definice, které nikdo nepoužívá
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	Definuje identifikátory struktury z řádků zkopírovaných z tabulkového procesoru: identifikátor, tabulátor, popis
 Definition to start from	Výchozí definice
 Deletes a PCT loop of the pre-planning	Odstraní smyčku MaR předběžného návrhu
 Deletes a cable; its wires stay and lose cable and core	Odstraní kabel; jeho vodiče zůstanou a ztratí kabel i žílu
@@ -919,6 +920,7 @@ New page name	Nový název stránky
 New pages for every value of the group column (default true)	Nové stránky pro každou hodnotu sloupce seskupení (výchozí true)
 New parent segment (empty: top level)	Nový nadřazený segment (prázdné: nejvyšší úroveň)
 New report block {} needs a kind	Nový blok výkazů {} vyžaduje druh výkazu (kind)
+New text; empty: the text found is removed	Nový text; prázdné: nalezený text se odstraní
 New value	Nová hodnota
 No PCT loop {}	Žádná smyčka MaR {}
 No air-termination rod {} on building {}	Žádná jímací tyč {} na budově {}
@@ -1026,6 +1028,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Jen řádky bez překladu do tohoto jazyka
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only list what would be sent (default true); false sends it	Jen vypsat, co by se odeslalo (výchozí true); false to odešle
+Only list what would change	Jen vypsat, co by se změnilo
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Pouze měřicí přístroje, obecné funkce a funkce, které předávají potenciál, deklarují páry přípojných bodů
 Only schematic, overview and graphics pages keep a grid size	Velikost mřížky si ponechávají jen stránky schématu, přehledu a grafiky
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
@@ -1048,6 +1051,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Pouze tyto druhy, oddělené čárkami: page, function_text, text, description
 Only these objects (ids of page items)	Jen tyto objekty (ID prvků stránky)
 Only these pages (names separated by commas)	Pouze tyto stránky (názvy oddělené čárkami)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Jen tento aspekt: assignment (==), function (=), installation (++), location (+), other (#) nebo product (-); výchozí: všechny
 Only this block	Jen tento blok
 Only this part number	Pouze toto číslo artiklu
 Only those of this page	Pouze ty z této stránky
@@ -1277,6 +1281,7 @@ Removes the mounting marks of panel items that no longer exist	Odebere značky m
 Removes the project's value, so the setting resolves from the level above	Odstraní hodnotu projektu, takže nastavení vyplývá z úrovně nad ním
 Removes the rule	Odebere pravidlo
 Removes the wiring marks of wires that no longer exist	Odebere značky zapojení vodičů, které již neexistují
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	Přejmenovat i nižší úrovně (A1.1 s A1), výchozí; false: zůstanou
 Renames a device with all its functions	Přejmenuje přístroj se všemi jeho funkcemi
 Renames a layer together with the layer of its items	Přejmenuje vrstvu i vrstvu jejích objektů
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Přejmenuje typ čáry v tabulce typů čar; tvary, vrstvy, šablony stránek, makra a styly revizí, které jej používají, si jej ponechají
@@ -1286,6 +1291,7 @@ Renames the bus system	Přejmenuje sběrnicový systém
 Renames the station	Přejmenuje stanici
 Repair the repairable findings	Opravit opravitelné nálezy
 Replacement	Náhrada
+Replaces a text in the structure identifiers and their descriptions, in the whole project	Nahradí text v identifikátorech struktury a jejich popisech, v celém projektu
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Nahradí text ve volných textech, textech funkcí, popisech stránek, přístrojů a kabelů celého projektu; uvolněné stránky zůstanou beze změny
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Nahradí výkres referenčního výkresu novou revizí zadanou jako text DXF: umístění a přepnuté vrstvy zůstanou (nástroj reload_reference_drawings načte propojené soubory)
 Replaces the machine of the same id, which is refused otherwise	Nahradí stroj se stejným id, což je jinak odmítnuto
@@ -1534,6 +1540,7 @@ Text in the line or a translation	Text v řádku nebo v překladu
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Text výkresu DXF, jehož největší uzavřený obrys je výřez (čáry, oblouky, křivky a kružnice, v jednotce výkresu)
 Text of the file	Text souboru
 Text to find; empty: fill	Hledaný text; prázdné: vyplnit
+Text to find; of an identifier only the text of its own level is searched	Hledaný text; u identifikátoru se prohledává jen text jeho vlastní úrovně
 Text when everything is released, e.g. AS BUILT	Text, když je vše uvolněno, např. SKUTEČNÉ PROVEDENÍ
 Text when the revision is approved but not released	Text, když je revize schválena, ale neuvolněna
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Text, dokud je revize návrhem nebo ještě nic není uvolněno (zástupné symboly povoleny; prázdné: žádný)
@@ -1617,6 +1624,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Schéma výkazu {} používají {}: po této změně by je neměla žádná norma projektu
 The report {} has no column with device tags	Sestava {} nemá žádný sloupec s označením přístrojů
 The rotation must be 0, 90, 180 or 270	Otočení musí být 0, 90, 180 nebo 270
+The rows, one identifier per line; without a second column a known description stays	Řádky, jeden identifikátor na řádek; bez druhého sloupce zůstane známý popis
 The rung numbers start with the page name (page 20: 2001)	Čísla příček začínají názvem stránky (stránka 20: 2001)
 The scanned or typed code	Naskenovaný nebo zadaný kód
 The scheme names columns the report does not have: {}	Schéma uvádí sloupce, které výkaz nemá: {}
@@ -1678,6 +1686,7 @@ Turn about the vertical in degrees, clockwise on the plan	Otočení kolem svisli
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Otočení kolem svislé osy ve stupních, proti směru hodinových ručiček při pohledu shora (90: čela směřují doprava)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Otočení kolem svislice ve stupních: 0, 90, 180 nebo 270
 Turn of a cutout about its middle in degrees, counter-clockwise	Otočení výřezu kolem jeho středu ve stupních, proti směru hodinových ručiček
+Turns the structure identifiers into upper case, in the whole project	Převede identifikátory struktury na velká písmena, v celém projektu
 Two wires at a connection point share a twin ferrule	Dva vodiče v přípojném bodu sdílejí dvojitou dutinku
 Undoes the last change	Vrátí zpět poslední změnu
 Unit, e.g. A	Jednotka, např. A
@@ -1847,6 +1856,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (držák tyče na střeše) nebo concrete_base (na plochých střechách)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical nebo aligned (přímo mezi body, výchozí)
 hose, tube or pipe	hose, tube nebo pipe
+identifiers, descriptions or both (default)	identifiers, descriptions nebo both (výchozí)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (stroje, fázové vodiče BK) nebo iec60445 (fázové vodiče BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (výchozí), csv nebo xlsx (Excel, vyžaduje path)
 keepout (default), power, control, signal or fluid	keepout (výchozí), power, control, signal nebo fluid

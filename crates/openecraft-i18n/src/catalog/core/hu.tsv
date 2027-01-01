@@ -1967,6 +1967,8 @@ Row without a key not taken: {}	Kulcs nélküli sor kihagyva: {}
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}
+Row {}: {}	{}. sor: {}
+Rows {} and {} have the same identifier {}	A(z) {}. és {}. sornak ugyanaz az azonosítója: {}
 Rule check {}	{}. szabályellenőrzés
 Rule checks	Szabályellenőrzések
 Rule set verification	Ellenőrzés szabálykészletek alapján
@@ -2059,6 +2061,7 @@ Setting range	Beállítási tartomány
 Setting range of the motor protection switch	A motorvédő kapcsoló beállítási tartománya
 Setting {} takes a single value, not a list or an object: its value is left out	A(z) {} beállítás egyetlen értéket fogad, nem listát vagy objektumot: az értéke kimarad
 Setting {} takes a whole number from {} to {}: {} is read as {}	A(z) {} beállítás {} és {} közötti egész számot fogad: a(z) {} értékből {} lesz
+Several pages would have the same full name: {}. Rename or renumber them first	Több oldalnak ugyanaz lenne a teljes neve: {}. Előbb nevezze vagy számozza át őket
 Sheath colour	Köpeny színe
 Sheath material	Köpeny anyaga
 Shed roof	Félnyeregtető
@@ -2499,6 +2502,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	A sablonnak nincs szakasza
 The template is longer than {} characters	A sablon hosszabb {} karakternél
 The template of {} has no section [{}]	A(z) {} sablonjának nincs [{}] szakasza
+The text to find must not be empty	A keresett szöveg nem lehet üres
 The time of day is 0 to 24 hours	A napszak 0–24 óra
 The time zone is -12 to 14 hours from UTC	Az időzóna -12–14 órával tér el az UTC-től
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szövegmező a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából

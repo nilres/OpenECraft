@@ -287,6 +287,7 @@ Defines a reusable project function definition or changes it	再利用可能な�
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	構造識別子またはページアスペクトのコード (文書種別) を定義するか、その説明を変更します
 Defines a user property or changes it	ユーザープロパティを定義または変更します
 Defines all identifiers in use and / or removes the definitions nobody uses	使用中のすべての識別子を定義するか、どこでも使用されていない定義を削除します (または両方)
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	表計算ソフトからコピーした行で構造識別子を定義します: 識別子、タブ、説明
 Definition to start from	元にする定義
 Deletes a PCT loop of the pre-planning	事前計画の計装ループを削除します
 Deletes a configurator option	コンフィギュレーターオプションを削除します
@@ -905,6 +906,7 @@ New page name	新しいページ名
 New pages for every value of the group column (default true)	グループ列の値ごとに新しいページ (既定値 true)
 New parent segment (empty: top level)	新しい親セグメント (空欄: 最上位)
 New report block {} needs a kind	新しいレポートブロック {} には kind が必要です
+New text; empty: the text found is removed	新しいテキスト。空欄: 見つかったテキストを削除します
 New value	新しい値
 No PCT loop {}	計装ループ {} はありません
 No air-termination rod {} on building {}	建物 {1} に突針 {0} はありません
@@ -1010,6 +1012,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	この言語への翻訳がない行のみ
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
+Only list what would change	変更される内容の一覧表示のみ
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	接続ポイントのペアを指定できるのは計測器、汎用機能、電位を引き継ぐ機能のみです
 Only schematic, overview and graphics pages keep a grid size	グリッドサイズを保持するのは回路図ページ、概要ページ、図形ページのみです
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
@@ -1032,6 +1035,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	これらの種類のみ (カンマ区切り): page、function_text、text、description
 Only these objects (ids of page items)	これらのオブジェクトのみ (ページアイテムの ID)
 Only these pages (names separated by commas)	これらのページのみ (名前をカンマ区切りで指定)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	このアスペクトのみ: assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-)。既定: すべて
 Only this block	このブロックのみ
 Only this part number	この部品番号のみ
 Only those of this page	このページのものだけ
@@ -1258,6 +1262,7 @@ Removes the mounting marks of panel items that no longer exist	存在しなく�
 Removes the project's value, so the setting resolves from the level above	プロジェクトの値を削除し、設定が上のレベルから決まるようにします
 Removes the rule	ルールを削除します
 Removes the wiring marks of wires that no longer exist	存在しなくなった電線の配線マークを削除します
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	下位の階層の名前も変更します (A1 と一緒に A1.1)。既定の動作です。false: そのまま残ります
 Renames a device with all its functions	デバイスの名前をすべての機能と共に変更します
 Renames a layer together with the layer of its items	レイヤーの名前を変更し、そのアイテムのレイヤーも変更します
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	線種テーブルの線種の名前を変更します。その線種を使用する図形、レイヤー、ページテンプレート、マクロ、リビジョンスタイルはそのまま使用します
@@ -1267,6 +1272,7 @@ Renames the bus system	バスシステムの名前を変更します
 Renames the station	ステーションの名前を変更します
 Repair the repairable findings	修復可能な検出事項を修復
 Replacement	置換テキスト
+Replaces a text in the structure identifiers and their descriptions, in the whole project	プロジェクト全体で、構造識別子とその説明の中のテキストを置換します
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	プロジェクト全体のフリーテキスト、機能テキスト、ページ・デバイス・ケーブルの説明でテキストを置換します。リリース済みのページは変更されません
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	参照図面の図面を、DXF テキストで渡した新しい版に置き換えます：配置と切り替えたレイヤーは維持されます（ツール reload_reference_drawings はリンクされたファイルを読み込みます）
 Replaces the machine of the same id, which is refused otherwise	同じ ID の機械を置き換えます。指定しない場合は拒否されます
@@ -1514,6 +1520,7 @@ Text in the line or a translation	行または翻訳内のテキスト
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	最大の閉じた輪郭が切り欠きになる DXF 図面のテキスト (線、円弧、ポリライン、円、図面の単位)
 Text of the file	ファイルのテキスト
 Text to find; empty: fill	検索するテキスト。空: 入力
+Text to find; of an identifier only the text of its own level is searched	検索するテキスト。識別子では自身の階層のテキストだけを検索します
 Text when everything is released, e.g. AS BUILT	すべてリリースされたときの文字（例: 完成）
 Text when the revision is approved but not released	リビジョンが承認済みでリリース前のときの文字
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	リビジョンがドラフトのとき、またはまだ何もリリースされていないときの文字（プレースホルダー可、空 = なし）
@@ -1591,6 +1598,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	レポートスキーム {} は {} で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
 The report {} has no column with device tags	レポート {} にはデバイスタグの列がありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
+The rows, one identifier per line; without a second column a known description stays	行 (1 行に識別子 1 つ)。2 列目がない場合、既存の説明はそのまま残ります
 The rung numbers start with the page name (page 20: 2001)	ラング番号はページ名で始まります (ページ 20: 2001)
 The scanned or typed code	入力されたコード
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
@@ -1652,6 +1660,7 @@ Turn about the vertical in degrees, clockwise on the plan	鉛直軸まわりの�
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	鉛直軸まわりの回転角度 (度、上から見て反時計回り、90: 正面が右向き)
 Turn about the vertical in degrees: 0, 90, 180 or 270	鉛直軸まわりの回転(度): 0、90、180 または 270
 Turn of a cutout about its middle in degrees, counter-clockwise	切り欠きの中心を軸にした回転（度）、反時計回り
+Turns the structure identifiers into upper case, in the whole project	プロジェクト全体で構造識別子を大文字に変換します
 Two wires at a connection point share a twin ferrule	接続ポイントの2本の電線がツインフェルールを共有する
 Undoes the last change	最後の変更を元に戻します
 Unit, e.g. A	単位 (例: A)
@@ -1821,6 +1830,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (屋根の突針支持金具) または concrete_base (陸屋根)
 horizontal, vertical or aligned (straight between the points, default)	horizontal、vertical または aligned（点の間の直線、既定）
 hose, tube or pipe	hose、tube、または pipe
+identifiers, descriptions or both (default)	identifiers、descriptions、both (既定)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (機械、相導体 BK) または iec60445 (相導体 BN、BK、GY)
 json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xlsx (Excel、path が必要)
 keepout (default), power, control, signal or fluid	keepout (既定)、power、control、signal、または fluid

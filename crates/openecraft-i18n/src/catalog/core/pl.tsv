@@ -1982,6 +1982,8 @@ Row without a key not taken: {}	Nie przejęto wiersza bez klucza: {}
 Row {} not found	Nie znaleziono wiersza {}
 Row {}: no job	Wiersz {}: brak zlecenia
 Row {}: unknown status {}	Wiersz {}: nieznany status {}
+Row {}: {}	Wiersz {}: {}
+Rows {} and {} have the same identifier {}	Wiersze {} i {} mają ten sam identyfikator {}
 Rule check {}	Kontrola reguły {}
 Rule checks	Kontrole reguł
 Rule set verification	Weryfikacja zgodności z zestawami reguł
@@ -2076,6 +2078,7 @@ Setting {} takes a single value, not a list or an object: its value is left out	
 Setting {} takes a whole number from {} to {}: {} is read as {}	Ustawienie {} przyjmuje liczbę całkowitą od {} do {}: {} jest odczytywane jako {}
 Several pages are named {}, give the full name: {}	Kilka stron ma nazwę {}, podaj pełną nazwę: {}
 Several pages are named {}, rename one of them	Kilka stron ma nazwę {}, zmień nazwę jednej z nich
+Several pages would have the same full name: {}. Rename or renumber them first	Kilka stron miałoby tę samą pełną nazwę: {}. Najpierw zmień ich nazwy lub numery
 Sheath colour	Kolor powłoki
 Sheath material	Materiał powłoki
 Shed roof	Dach jednospadowy
@@ -2519,6 +2522,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Szablon nie ma żadnej sekcji
 The template is longer than {} characters	Szablon jest dłuższy niż {} znaków
 The template of {} has no section [{}]	Szablon maszyny {} nie ma sekcji [{}]
+The text to find must not be empty	Szukany tekst nie może być pusty
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabliczka rysunkowa {} pochodzi z normy {}: aby zmienić tabliczkę projektu, usuń ją z normy lub usuń normę z listy

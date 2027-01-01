@@ -291,6 +291,7 @@ Defines a reusable project function definition or changes it	Definieert een herb
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definieert een structuuraanduiding of een code van een pagina-aspect (documentsoort) of wijzigt de beschrijving ervan
 Defines a user property or changes it	Definieert een gebruikerseigenschap of wijzigt deze
 Defines all identifiers in use and / or removes the definitions nobody uses	Definieert alle gebruikte aanduidingen en / of verwijdert de definities die niemand gebruikt
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	Definieert structuuraanduidingen uit rijen die uit een spreadsheet zijn gekopieerd: aanduiding, tab, beschrijving
 Definition to start from	Uitgangsdefinitie
 Deletes a PCT loop of the pre-planning	Verwijdert een PCT-lus van de voorplanning
 Deletes a cable; its wires stay and lose cable and core	Verwijdert een kabel; de draden blijven en verliezen kabel en ader
@@ -919,6 +920,7 @@ New page name	Nieuwe paginanaam
 New pages for every value of the group column (default true)	Nieuwe pagina's voor elke waarde van de groeperingskolom (standaard true)
 New parent segment (empty: top level)	Nieuw bovenliggend segment (leeg: hoogste niveau)
 New report block {} needs a kind	Nieuw rapportblok {} heeft een kind nodig
+New text; empty: the text found is removed	Nieuwe tekst; leeg: de gevonden tekst wordt verwijderd
 New value	Nieuwe waarde
 No PCT loop {}	Geen PCT-lus {}
 No air-termination rod {} on building {}	Geen opvangstaaf {} op gebouw {}
@@ -1026,6 +1028,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Alleen regels zonder vertaling in deze taal
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
 Only list what would be sent (default true); false sends it	Alleen tonen wat zou worden verzonden (standaard true); false verzendt het
+Only list what would change	Alleen weergeven wat zou veranderen
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Alleen meters, generieke functies en functies die het potentiaal doorgeven geven paren aansluitpunten op
 Only schematic, overview and graphics pages keep a grid size	Alleen schema-, overzichts- en grafische pagina's bewaren een rastergrootte
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
@@ -1048,6 +1051,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Alleen deze soorten, gescheiden door komma's: page, function_text, text, description
 Only these objects (ids of page items)	Alleen deze objecten (ID's van pagina-elementen)
 Only these pages (names separated by commas)	Alleen deze pagina's (namen gescheiden door komma's)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Alleen dit aspect: assignment (==), function (=), installation (++), location (+), other (#) of product (-); standaard: alle
 Only this block	Alleen dit blok
 Only this part number	Alleen dit artikelnummer
 Only those of this page	Alleen die van deze pagina
@@ -1277,6 +1281,7 @@ Removes the mounting marks of panel items that no longer exist	Verwijdert de mon
 Removes the project's value, so the setting resolves from the level above	Verwijdert de waarde van het project, zodat de instelling uit het niveau erboven volgt
 Removes the rule	Verwijdert de regel
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	Ook de onderliggende niveaus hernoemen (A1.1 met A1), de standaard; false: ze blijven
 Renames a device with all its functions	Hernoemt een apparaat met al zijn functies
 Renames a layer together with the layer of its items	Hernoemt een laag samen met de laag van de elementen ervan
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Hernoemt een lijntype van de lijntypetabel; de vormen, lagen, paginasjablonen, macro's en revisiestijlen die het gebruiken, behouden het
@@ -1286,6 +1291,7 @@ Renames the bus system	Hernoemt het bussysteem
 Renames the station	Hernoemt het station
 Repair the repairable findings	Herstelbare bevindingen herstellen
 Replacement	Vervanging
+Replaces a text in the structure identifiers and their descriptions, in the whole project	Vervangt een tekst in de structuuraanduidingen en hun beschrijvingen, in het hele project
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Vervangt tekst in vrije teksten, functieteksten, pagina-, apparaat- en kabelbeschrijvingen van het hele project; vrijgegeven pagina's blijven ongewijzigd
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Vervangt de tekening van een referentietekening door een nieuwe revisie als DXF-tekst: plaatsing en geschakelde lagen blijven behouden (het hulpmiddel reload_reference_drawings leest de gekoppelde bestanden)
 Replaces the machine of the same id, which is refused otherwise	Vervangt de machine met hetzelfde id, wat anders wordt geweigerd
@@ -1534,6 +1540,7 @@ Text in the line or a translation	Tekst in de regel of een vertaling
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Tekst van een DXF-tekening waarvan de grootste gesloten contour de uitsparing is (lijnen, bogen, polylijnen en cirkels, in de eenheid van de tekening)
 Text of the file	Tekst van het bestand
 Text to find; empty: fill	Te zoeken tekst; leeg: vullen
+Text to find; of an identifier only the text of its own level is searched	Te zoeken tekst; van een aanduiding wordt alleen de tekst van het eigen niveau doorzocht
 Text when everything is released, e.g. AS BUILT	Tekst als alles is vrijgegeven, bijv. ZOALS GEBOUWD
 Text when the revision is approved but not released	Tekst als de revisie is goedgekeurd maar niet vrijgegeven
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Tekst zolang een revisie een concept is of nog niets is vrijgegeven (plaatshouders toegestaan; leeg: geen)
@@ -1617,6 +1624,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Het rapportschema {} wordt gebruikt door {}: na deze wijziging zou geen norm van het project het hebben
 The report {} has no column with device tags	Het rapport {} heeft geen kolom met apparaataanduidingen
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
+The rows, one identifier per line; without a second column a known description stays	De rijen, één aanduiding per regel; zonder tweede kolom blijft een bekende beschrijving staan
 The rung numbers start with the page name (page 20: 2001)	De rungnummers beginnen met de paginanaam (pagina 20: 2001)
 The scanned or typed code	De gescande of getypte code
 The scheme names columns the report does not have: {}	Het schema noemt kolommen die het rapport niet heeft: {}
@@ -1678,6 +1686,7 @@ Turn about the vertical in degrees, clockwise on the plan	Draaiing om de vertica
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Draaiing om de verticale as in graden, van boven gezien linksom (90: de fronten wijzen naar rechts)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Draaiing om de verticaal in graden: 0, 90, 180 of 270
 Turn of a cutout about its middle in degrees, counter-clockwise	Draaiing van een uitsparing om haar midden in graden, tegen de klok in
+Turns the structure identifiers into upper case, in the whole project	Zet de structuuraanduidingen om in hoofdletters, in het hele project
 Two wires at a connection point share a twin ferrule	Twee draden op een aansluitpunt delen een dubbele adereindhuls
 Undoes the last change	Maakt de laatste wijziging ongedaan
 Unit, e.g. A	Eenheid, bijv. A
@@ -1847,6 +1856,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (een staafhouder op het dak) of concrete_base (op platte daken)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical of aligned (recht tussen de punten, standaard)
 hose, tube or pipe	hose, tube of pipe
+identifiers, descriptions or both (default)	identifiers, descriptions of both (standaard)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (machines, fasegeleiders BK) of iec60445 (fasegeleiders BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (standaard), csv of xlsx (Excel, vereist path)
 keepout (default), power, control, signal or fluid	keepout (standaard), power, control, signal of fluid

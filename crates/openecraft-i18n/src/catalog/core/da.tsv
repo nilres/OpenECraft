@@ -1971,6 +1971,8 @@ Row without a key not taken: {}	Række uden nøgle er ikke overtaget: {}
 Row {} not found	Rækken {} blev ikke fundet
 Row {}: no job	Række {}: ingen ordre
 Row {}: unknown status {}	Række {}: ukendt status {}
+Row {}: {}	Række {}: {}
+Rows {} and {} have the same identifier {}	Rækkerne {} og {} har samme betegnelse {}
 Rule check {}	Regelkontrol {}
 Rule checks	Regelkontroller
 Rule set verification	Verifikation af regelsæt
@@ -2063,6 +2065,7 @@ Setting range	Indstillingsområde
 Setting range of the motor protection switch	Motorværnets indstillingsområde
 Setting {} takes a single value, not a list or an object: its value is left out	Indstillingen {} tager én værdi, ikke en liste eller et objekt: dens værdi udelades
 Setting {} takes a whole number from {} to {}: {} is read as {}	Indstillingen {} tager et heltal fra {} til {}: {} læses som {}
+Several pages would have the same full name: {}. Rename or renumber them first	Flere sider ville få samme fulde navn: {}. Omdøb eller omnummerér dem først
 Sheath colour	Kappefarve
 Sheath material	Kappemateriale
 Shed roof	Ensidigt tag
@@ -2503,6 +2506,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Skabelonen har ingen sektion
 The template is longer than {} characters	Skabelonen er længere end {} tegn
 The template of {} has no section [{}]	Skabelonen for {} har ingen sektion [{}]
+The text to find must not be empty	Søgeteksten må ikke være tom
 The time of day is 0 to 24 hours	Klokkeslættet er 0 til 24 timer
 The time zone is -12 to 14 hours from UTC	Tidszonen er -12 til 14 timer fra UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tegningshovedet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen

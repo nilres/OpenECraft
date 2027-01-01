@@ -188,6 +188,17 @@ die diese Aspekte oder Kennbuchstaben verwenden, werden im Dateiformat 3 geschri
 verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
 oder eines Gebäudes mit Beispielkennzeichen.
 
+**Mehrere Kennzeichen auf einmal.** `rename_structure --levels_below false` benennt ein
+Kennzeichen um und lässt die Ebenen darunter. `replace_in_structure` ersetzt einen Text
+in den Kennzeichen und ihren Beschreibungen, `upper_case_structure` wandelt Kennzeichen
+in Großbuchstaben um, und `paste_structure` definiert kopierte Zeilen einer
+Tabellenkalkulation (Kennzeichen, Beschreibung); `--dry_run` listet die Änderungen nur
+auf. Seiten, Strukturkästen, Betriebsmittel, Kabel, Arbeitsbereiche und Auswertungsblöcke
+folgen, in einem Rückgängig-Schritt. Ein nicht
+erlaubtes Zeichen wird abgelehnt, und Kennzeichen mit gleichem neuen Text werden nur mit
+`--merge` eins. Eine Umbenennung, nach der mehrere Seiten denselben vollständigen Namen
+hätten, wird abgelehnt und nennt sie.
+
 **Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
 Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
 Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC

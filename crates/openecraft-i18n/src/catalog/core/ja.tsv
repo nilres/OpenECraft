@@ -1898,6 +1898,8 @@ Row without a key not taken: {}	キーのない行は取り込まれません: {
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}
+Row {}: {}	行 {}: {}
+Rows {} and {} have the same identifier {}	行 {} と行 {} の識別子が同じです: {}
 Rule check {}	ルールチェック {}
 Rule checks	ルールチェック
 Rule set verification	ルールセットの検証
@@ -1988,6 +1990,7 @@ Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
 Setting {} takes a single value, not a list or an object: its value is left out	設定 {} は単一の値を取り、リストやオブジェクトは取りません: 値は省略されます
 Setting {} takes a whole number from {} to {}: {} is read as {}	設定 {} は {} から {} の整数を取ります: {} は {} として読み込まれます
+Several pages would have the same full name: {}. Rename or renumber them first	複数のページの完全な名前が同じになります: {}。先にページの名前または番号を変更してください
 Sheath colour	シースの色
 Sheath material	シースの材質
 Shed roof	片流れ屋根
@@ -2399,6 +2402,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	テンプレートにセクションがありません
 The template is longer than {} characters	テンプレートが {} 文字を超えています
 The template of {} has no section [{}]	{} のテンプレートにセクション [{}] がありません
+The text to find must not be empty	検索するテキストを空にすることはできません
 The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	表題欄 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください

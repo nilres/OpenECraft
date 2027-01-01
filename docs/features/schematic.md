@@ -164,6 +164,15 @@ nothing is renumbered, and an identifier added later to a reordered level goes t
 use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.
 
+**Several identifiers at once.** `rename_structure --levels_below false` renames an
+identifier and leaves the levels below it. `replace_in_structure` replaces a text in
+the identifiers and their descriptions, `upper_case_structure` turns identifiers into
+upper case, and `paste_structure` defines rows copied from a spreadsheet (identifier,
+description); `--dry_run` only lists the changes. Pages, structure boxes, devices, cables,
+work areas and report blocks follow, in one undo step. A character that is not allowed is refused, and identifiers
+that get the same text become one only with `--merge`. A rename that would give several
+pages the same full name is refused and names them.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or

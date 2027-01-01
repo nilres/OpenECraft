@@ -1975,6 +1975,8 @@ Row without a key not taken: {}	Anahtarsız satır alınmadı: {}
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}
+Row {}: {}	Satır {}: {}
+Rows {} and {} have the same identifier {}	{} ve {} satırları aynı tanımlayıcıya sahip: {}
 Rule check {}	Kural denetimi {}
 Rule checks	Kural denetimleri
 Rule set verification	Kural seti doğrulaması
@@ -2067,6 +2069,7 @@ Setting range	Ayar aralığı
 Setting range of the motor protection switch	Motor koruma şalterinin ayar aralığı
 Setting {} takes a single value, not a list or an object: its value is left out	{} ayarı tek bir değer alır, liste veya nesne almaz: değeri atlanır
 Setting {} takes a whole number from {} to {}: {} is read as {}	{} ayarı {} ile {} arasında bir tam sayı alır: {}, {} olarak okunur
+Several pages would have the same full name: {}. Rename or renumber them first	Birkaç sayfanın tam adı aynı olurdu: {}. Önce onları yeniden adlandırın veya numaralandırın
 Several routes laid before it are in its way, the first is {} at {} mm in {}.	Önce döşenen birden çok hat yolunu kapatıyor, ilki {}, {} mm konumunda, {} içinde.
 Sheath colour	Kılıf rengi
 Sheath material	Kılıf malzemesi
@@ -2510,6 +2513,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Şablonda hiç bölüm yok
 The template is longer than {} characters	Şablon {} karakterden uzun
 The template of {} has no section [{}]	{} şablonunda [{}] bölümü yok
+The text to find must not be empty	Aranacak metin boş olmamalıdır
 The time of day is 0 to 24 hours	Günün saati 0 ila 24 saattir
 The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat farklıdır
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Antet {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın

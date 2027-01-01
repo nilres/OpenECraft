@@ -543,6 +543,7 @@ Defines a reusable project function definition or changes it	Määrittää uudel
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Määrittää rakennetunnuksen tai sivuaspektin koodin (dokumenttilaji) tai muuttaa sen kuvausta
 Defines a user property or changes it	Määrittää käyttäjän ominaisuuden tai muuttaa sitä
 Defines all identifiers in use and / or removes the definitions nobody uses	Määrittää kaikki käytössä olevat tunnukset ja / tai poistaa määritykset, joita kukaan ei käytä
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	Määrittää rakennetunnuksia taulukkolaskennasta kopioiduista riveistä: tunnus, sarkain, kuvaus
 Definition to start from	Lähtömäärittely
 Degree of protection, e.g. IP54	Kotelointiluokka, esim. IP54
 Deletes a PCT loop of the pre-planning	Poistaa esisuunnittelun instrumentointipiirin
@@ -1711,6 +1712,7 @@ New pin designation	Uusi nastamerkintä
 New place in the list, from 1	Uusi paikka luettelossa alkaen 1:stä
 New report block {} needs a kind	Uusi raporttilohko {} tarvitsee raportin (kind)
 New tag	Uusi tunnus
+New text; empty: the text found is removed	Uusi teksti; tyhjä: löydetty teksti poistetaan
 New value	Uusi arvo
 No PCT loop {}	Ei instrumentointipiiriä {}
 No PV array {} on roof {}	Katolla {1} ei ole aurinkopaneelikenttää {0}
@@ -1923,6 +1925,7 @@ Only list what the sync would take and keep; nothing is changed	Luettele vain, m
 Only list what the update would change	Luettelee vain, mitä päivitys muuttaisi
 Only list what would be removed (default: true)	Luettele vain, mitä poistettaisiin (oletus: true)
 Only list what would be sent (default true); false sends it	Luettele vain, mitä lähetettäisiin (oletus true); false lähettää
+Only list what would change	Luettele vain, mikä muuttuisi
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Vain mittarit, yleiset toiminnot ja potentiaalin eteenpäin välittävät toiminnot ilmoittavat liitäntäpistepareja
 Only name the part, change nothing	Nimeää vain osan eikä muuta mitään
 Only pages, functions and devices can be protected: {}	Vain sivuja, toimintoja ja laitteita voidaan suojata: {}
@@ -1975,6 +1978,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Vain nämä lajit pilkuilla erotettuina: page, function_text, text, description
 Only these objects (ids of page items)	Vain nämä kohteet (sivun kohteiden tunnukset)
 Only these pages (names separated by commas)	Vain nämä sivut (nimet pilkuilla erotettuina)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Vain tämä aspekti: assignment (==), function (=), installation (++), location (+), other (#) tai product (-); oletus: kaikki
 Only this block	Vain tämä lohko
 Only this part number	Vain tämä osanumero
 Only those laid by hand or following another route	Vain käsin vedetyt tai toista reittiä seuraavat
@@ -2400,6 +2404,7 @@ Removes the value of an object so that the inherited one shows again	Poistaa koh
 Removes the view (not the first one)	Poistaa näkymän (ei ensimmäistä)
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole
 Removes what the project no longer uses: parts nothing names, unused structure identifiers, translations, property arrangements and unknown property values; what a revision shows stays. Only lists them unless dry_run is false	Poistaa kohteet, joita projekti ei enää käytä: osat joihin mikään ei viittaa, käyttämättömät rakennetunnukset, käännökset, ominaisuusasettelut ja tuntemattomat ominaisuusarvot; revisiossa näkyvät kohteet säilyvät. Vain luettelee ne, ellei dry_run ole false
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	Nimeä myös alemmat tasot uudelleen (A1.1 tunnuksen A1 mukana), oletus; false: ne säilyvät
 Renames a cable and updates its references throughout the project	Nimeää kaapelin uudelleen ja päivittää sen viittaukset koko projektissa
 Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toimintoineen
 Renames a layer together with the layer of its items	Nimeää tason uudelleen yhdessä sen kohteiden tason kanssa
@@ -2419,6 +2424,7 @@ Repair the repairable findings	Korjaa korjattavissa olevat havainnot
 Replace line breaks with blanks	Korvaa rivinvaihdot välilyönneillä
 Replacement	Korvaava teksti
 Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay	Korvaa laitteelle määritetyn osan toisella osalla: se säilyttää sijainnin, määrän ja korvattuun osaan sidotut toiminnot; liitäntäpisteiden tunnukset säilyvät
+Replaces a text in the structure identifiers and their descriptions, in the whole project	Korvaa tekstin rakennetunnuksissa ja niiden kuvauksissa koko projektissa
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Korvaa tekstiä koko projektin vapaissa teksteissä, toimintoteksteissä sekä sivujen, laitteiden ja kaapelien kuvauksissa; vapautetut sivut säilyvät ennallaan
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Korvaa viitepiirustuksen piirustuksen uudella versiolla, joka annetaan DXF-tekstinä: sijoitus ja vaihdetut tasot säilyvät (työkalu reload_reference_drawings lukee linkitetyt tiedostot)
 Replaces the machine of the same id, which is refused otherwise	Korvaa koneen, jolla on sama tunnus; muuten se hylätään
@@ -2829,6 +2835,7 @@ Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, p
 Text of the file	Tiedoston teksti
 Text to find (not needed with compare)	Etsittävä teksti (ei tarvita parametrin compare kanssa)
 Text to find; empty: fill	Etsittävä teksti; tyhjä: täytä
+Text to find; of an identifier only the text of its own level is searched	Etsittävä teksti; tunnuksesta haetaan vain sen oman tason tekstistä
 Text when everything is released, e.g. AS BUILT	Teksti, kun kaikki on julkaistu, esim. TOTEUTUNUT
 Text when the revision is approved but not released	Teksti, kun revisio on hyväksytty mutta ei julkaistu
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Teksti, kun revisio on luonnos tai mitään ei ole vielä julkaistu (paikkamerkit sallittu; tyhjä: ei mitään)
@@ -3039,6 +3046,7 @@ The rotation must be 0, 90, 180 or 270	Kierron on oltava 0, 90, 180 tai 270
 The routing rule names {} twice	Reitityssääntö nimeää kohteen {} kahdesti
 The row runs down the page instead of to the right	Rivi kulkee sivua alaspäin oikealle kulkemisen sijaan
 The rows are numbered rungs of a ladder diagram, one ladder per column (NFPA 79): cross references and device numbers name the rung	Rivit ovat tikapuukaavion numeroituja askelmia, yksi tikapuukaavio saraketta kohden (NFPA 79): ristiviittaukset ja laitenumerot ilmoittavat askelman
+The rows, one identifier per line; without a second column a known description stays	Rivit, yksi tunnus riviä kohden; ilman toista saraketta tunnettu kuvaus säilyy
 The rung numbers start with the page name (page 20: 2001)	Askelmanumerot alkavat sivun nimellä (sivu 20: 2001)
 The scanned or typed code	Skannattu tai kirjoitettu koodi
 The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); convert is an expression of the format language over value, the text of the column, e.g. upper(trim(value))	Kaavio JSON-muodossa: name, system, key ja id (kukin column ja convert), fields (kukin field description tai part, column ja convert), missing (leave, mark tai delete); convert on muotokielen lauseke arvosta value, sarakkeen tekstistä, esim. upper(trim(value))
@@ -3150,6 +3158,7 @@ Turn about the vertical in degrees, counter-clockwise seen from above	Kääntö 
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Kierto pystyakselin ympäri asteina, ylhäältä katsottuna vastapäivään (90: etupuolet osoittavat oikealle)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Kierto pystyakselin ympäri asteina: 0, 90, 180 tai 270
 Turn of a cutout about its middle in degrees, counter-clockwise	Aukon kierto keskipisteensä ympäri asteina, vastapäivään
+Turns the structure identifiers into upper case, in the whole project	Muuttaa rakennetunnukset isoiksi kirjaimiksi koko projektissa
 Turns the value a property's format computes into the object's own value (one undo step); reset_property lets the format apply again	Muuttaa ominaisuuden muotoilun laskeman arvon kohteen omaksi arvoksi (yksi kumousaskel); reset_property palauttaa muotoilun jälleen käyttöön
 Two Bézier handle offsets from the wire ends in mm; empty to straighten	Kaksi Bezier-kahvasiirtymää johdinpäistä millimetreinä; tyhjä suoristaa
 Two points needed: the ends or the corners	Tarvitaan kaksi pistettä: päät tai kulmat
@@ -3466,6 +3475,7 @@ graphic, table or auto (as the report form says)	graphic, table tai auto (raport
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (tangon pidike katolla) tai concrete_base (tasakatoilla)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical tai aligned (suoraan pisteiden välillä, oletus)
 hose, tube or pipe	hose, tube tai pipe
+identifiers, descriptions or both (default)	identifiers, descriptions tai both (oletus)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (koneet, vaiheet BK) tai iec60445 (vaiheet BN, BK, GY)
 incoming, outgoing, or arrow: without a type, as the arrow points	incoming, outgoing tai arrow: ilman tyyppiä nuolen suunnan mukaan
 inner1, inner2, … (as listed by list_rooms)	inner1, inner2, … (komennon list_rooms luettelemina)

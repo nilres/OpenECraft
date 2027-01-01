@@ -291,6 +291,7 @@ Defines a reusable project function definition or changes it	Definește o defini
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definește un identificator de structură sau un cod al unui aspect de pagină (tip de document) ori îi modifică descrierea
 Defines a user property or changes it	Definește o proprietate de utilizator sau o modifică
 Defines all identifiers in use and / or removes the definitions nobody uses	Definește toți identificatorii utilizați și / sau elimină definițiile pe care nu le folosește nimeni
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	Definește identificatori de structură din rânduri copiate dintr-o foaie de calcul: identificator, tabulator, descriere
 Definition to start from	Definiția de pornire
 Deletes a PCT loop of the pre-planning	Șterge o buclă AMC a preplanificării
 Deletes a configurator option	Șterge o opțiune de configurator
@@ -918,6 +919,7 @@ New page name	Nume de pagină nou
 New pages for every value of the group column (default true)	Pagini noi pentru fiecare valoare a coloanei de grupare (implicit true)
 New parent segment (empty: top level)	Segment părinte nou (gol: nivelul superior)
 New report block {} needs a kind	Blocul de raport nou {} necesită un tip (kind)
+New text; empty: the text found is removed	Text nou; gol: textul găsit este eliminat
 New value	Valoare nouă
 No PCT loop {}	Nicio buclă AMC {}
 No air-termination rod {} on building {}	Nicio tijă de captare {} pe clădirea {}
@@ -1025,6 +1027,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Doar rândurile fără traducere în această limbă
 Only list the new tags, change nothing	Numai listează noii identificatori, nu modifică nimic
 Only list what would be sent (default true); false sends it	Doar listează ce s-ar trimite (implicit true); false trimite
+Only list what would change	Doar listează ce s-ar schimba
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Doar aparatele de măsură, funcțiile generice și funcțiile care transmit potențialul declară perechi de puncte de conexiune
 Only schematic, overview and graphics pages keep a grid size	Doar paginile de schemă, de ansamblu și grafice păstrează o dimensiune a grilei
 Only shows the package, no job is recorded	Afișează numai pachetul, nu se înregistrează nicio comandă de lucru
@@ -1047,6 +1050,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Numai aceste tipuri, separate prin virgule: page, function_text, text, description
 Only these objects (ids of page items)	Doar aceste obiecte (ID-uri ale elementelor de pagină)
 Only these pages (names separated by commas)	Numai aceste pagini (nume separate prin virgule)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Doar acest aspect: assignment (==), function (=), installation (++), location (+), other (#) sau product (-); implicit: toate
 Only this block	Doar acest bloc
 Only this part number	Numai acest număr de articol
 Only those of this page	Doar cele ale acestei pagini
@@ -1276,6 +1280,7 @@ Removes the mounting marks of panel items that no longer exist	Elimină marcajel
 Removes the project's value, so the setting resolves from the level above	Elimină valoarea proiectului, astfel încât setarea provine de la nivelul de deasupra
 Removes the rule	Elimină regula
 Removes the wiring marks of wires that no longer exist	Elimină marcajele de cablare ale conductoarelor care nu mai există
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	Redenumește și nivelurile de sub el (A1.1 odată cu A1), implicit; false: rămân
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
 Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Redenumește un tip de linie din tabelul tipurilor de linie; formele, straturile, șabloanele de pagină, macrourile și stilurile de revizie care îl folosesc îl păstrează
@@ -1285,6 +1290,7 @@ Renames the bus system	Redenumește sistemul de magistrală
 Renames the station	Redenumește stația
 Repair the repairable findings	Repararea constatărilor reparabile
 Replacement	Înlocuitor
+Replaces a text in the structure identifiers and their descriptions, in the whole project	Înlocuiește un text în identificatorii de structură și în descrierile lor, în tot proiectul
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Înlocuiește textul în textele libere, textele de funcție, descrierile paginilor, dispozitivelor și cablurilor din întregul proiect; paginile aprobate rămân neschimbate
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Înlocuiește desenul unui desen de referință cu o revizie nouă dată ca text DXF: plasarea și straturile comutate rămân (instrumentul reload_reference_drawings citește fișierele legate)
 Replaces the machine of the same id, which is refused otherwise	Înlocuiește mașina cu același id, ceea ce altfel este refuzat
@@ -1533,6 +1539,7 @@ Text in the line or a translation	Text în rând sau într-o traducere
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Textul unui desen DXF al cărui cel mai mare contur închis este decupajul (linii, arce, polilinii și cercuri, în unitatea desenului)
 Text of the file	Textul fișierului
 Text to find; empty: fill	Text de căutat; gol: completare
+Text to find; of an identifier only the text of its own level is searched	Text de căutat; dintr-un identificator se caută doar în textul propriului nivel
 Text when everything is released, e.g. AS BUILT	Text când totul este eliberat, de ex. CONFORM EXECUȚIEI
 Text when the revision is approved but not released	Text când revizia este aprobată, dar neeliberată
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Text cât timp o revizie este ciornă sau nimic nu este încă eliberat (substituenți permiși; gol: niciunul)
@@ -1616,6 +1623,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Schema de raport {} este folosită de {}: după această modificare niciun standard al proiectului nu ar mai avea-o
 The report {} has no column with device tags	Raportul {} nu are nicio coloană cu identificatori de dispozitiv
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
+The rows, one identifier per line; without a second column a known description stays	Rândurile, câte un identificator pe linie; fără a doua coloană, descrierea cunoscută rămâne
 The rung numbers start with the page name (page 20: 2001)	Numerele treptelor încep cu numele paginii (pagina 20: 2001)
 The scanned or typed code	Codul scanat sau introdus
 The scheme names columns the report does not have: {}	Schema numește coloane pe care raportul nu le are: {}
@@ -1677,6 +1685,7 @@ Turn about the vertical in degrees, clockwise on the plan	Rotire în jurul verti
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Rotire în jurul verticalei în grade, în sens antiorar văzut de sus (90: fețele frontale sunt orientate spre dreapta)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Rotire în jurul verticalei în grade: 0, 90, 180 sau 270
 Turn of a cutout about its middle in degrees, counter-clockwise	Rotirea unui decupaj în jurul centrului său în grade, în sens antiorar
+Turns the structure identifiers into upper case, in the whole project	Transformă identificatorii de structură în majuscule, în tot proiectul
 Two wires at a connection point share a twin ferrule	Două conductoare la un punct de conexiune împart un manșon dublu
 Undoes the last change	Anulează ultima modificare
 Unit, e.g. A	Unitate, de ex. A
@@ -1846,6 +1855,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (un suport de tijă pe acoperiș) sau concrete_base (pe acoperișuri plate)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical sau aligned (drept între puncte, implicit)
 hose, tube or pipe	hose, tube sau pipe
+identifiers, descriptions or both (default)	identifiers, descriptions sau both (implicit)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (mașini, faze BK) sau iec60445 (faze BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (implicit), csv sau xlsx (Excel, necesită path)
 keepout (default), power, control, signal or fluid	keepout (implicit), power, control, signal sau fluid

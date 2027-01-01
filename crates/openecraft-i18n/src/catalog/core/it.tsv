@@ -1972,6 +1972,8 @@ Row without a key not taken: {}	Riga senza chiave non acquisita: {}
 Row {} not found	Riga {} non trovata
 Row {}: no job	Riga {}: nessuna commessa
 Row {}: unknown status {}	Riga {}: stato sconosciuto {}
+Row {}: {}	Riga {}: {}
+Rows {} and {} have the same identifier {}	Le righe {} e {} hanno lo stesso identificatore {}
 Rule check {}	Controllo della regola {}
 Rule checks	Controlli delle regole
 Rule set verification	Verifica rispetto ai set di regole
@@ -2064,6 +2066,7 @@ Setting range	Campo di regolazione
 Setting range of the motor protection switch	Campo di regolazione del salvamotore
 Setting {} takes a single value, not a list or an object: its value is left out	L'impostazione {} accetta un solo valore, non un elenco né un oggetto: il valore viene omesso
 Setting {} takes a whole number from {} to {}: {} is read as {}	L'impostazione {} accetta un numero intero da {} a {}: {} viene letto come {}
+Several pages would have the same full name: {}. Rename or renumber them first	Più pagine avrebbero lo stesso nome completo: {}. Prima rinominarle o rinumerarle
 Sheath colour	Colore della guaina
 Sheath material	Materiale della guaina
 Shed roof	Tetto a una falda
@@ -2507,6 +2510,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Il modello non ha nessuna sezione
 The template is longer than {} characters	Il modello supera i {} caratteri
 The template of {} has no section [{}]	Il modello di {} non ha la sezione [{}]
+The text to find must not be empty	Il testo da trovare non deve essere vuoto
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il cartiglio {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco

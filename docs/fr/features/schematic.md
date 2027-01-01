@@ -189,6 +189,17 @@ commencent la structure d'une machine, d'une installation de procédé, d'une li
 fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
 identifiants d'exemple.
 
+**Plusieurs identificateurs à la fois.** `rename_structure --levels_below false` renomme
+un identificateur et laisse les niveaux en dessous. `replace_in_structure` remplace un
+texte dans les identificateurs et leurs descriptions, `upper_case_structure` met les
+identificateurs en majuscules, et `paste_structure` définit des lignes copiées d'un
+tableur (identificateur, description) ; `--dry_run` liste seulement les changements. Les
+pages, les cadres de structure, les appareils, les câbles, les zones de travail et les blocs
+de rapport suivent, en une seule étape d'annulation. Un caractère non
+autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus
+qu'un seulement avec `--merge`. Un renommage qui donnerait à plusieurs pages le même nom
+complet est refusé et les nomme.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC

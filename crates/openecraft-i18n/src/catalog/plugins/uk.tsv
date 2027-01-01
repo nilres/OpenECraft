@@ -291,6 +291,7 @@ Defines a reusable project function definition or changes it	Задає визн
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Визначає структурне позначення або код аспекту сторінки (вид документа) чи змінює його опис
 Defines a user property or changes it	Задає властивість користувача або змінює її
 Defines all identifiers in use and / or removes the definitions nobody uses	Визначає всі використані позначення та / або вилучає визначення, які ніхто не використовує
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	Визначає структурні позначення з рядків, скопійованих з електронної таблиці: позначення, табуляція, опис
 Definition to start from	Вихідне визначення
 Deletes a PCT loop of the pre-planning	Видаляє контур КВПіА попереднього планування
 Deletes a configurator option	Видаляє параметр конфігуратора
@@ -918,6 +919,7 @@ New page name	Нова назва сторінки
 New pages for every value of the group column (default true)	Нові сторінки для кожного значення стовпця групування (за замовчуванням true)
 New parent segment (empty: top level)	Новий батьківський сегмент (порожньо: верхній рівень)
 New report block {} needs a kind	Новий блок звітів {} потребує звіту (kind)
+New text; empty: the text found is removed	Новий текст; порожньо: знайдений текст видаляється
 New value	Нове значення
 No PCT loop {}	Немає контуру КВПіА {}
 No air-termination rod {} on building {}	Немає блискавкоприймального стрижня {} на будівлі {}
@@ -1025,6 +1027,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
+Only list what would change	Лише перелічити, що змінилося б
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Лише вимірювальні прилади, загальні функції та функції, що передають потенціал, задають пари точок підключення
 Only schematic, overview and graphics pages keep a grid size	Крок сітки зберігають лише сторінки схем, оглядові та графічні сторінки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
@@ -1047,6 +1050,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Лише ці типи через кому: page, function_text, text, description
 Only these objects (ids of page items)	Лише ці об'єкти (ідентифікатори елементів сторінок)
 Only these pages (names separated by commas)	Лише ці сторінки (назви через кому)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Лише цей аспект: assignment (==), function (=), installation (++), location (+), other (#) або product (-); типово: усі
 Only this block	Лише цей блок
 Only this part number	Лише цей номер виробу
 Only those of this page	Лише з цієї сторінки
@@ -1276,6 +1280,7 @@ Removes the mounting marks of panel items that no longer exist	Вилучає п
 Removes the project's value, so the setting resolves from the level above	Видаляє значення проєкту, і налаштування береться з рівня вище
 Removes the rule	Вилучає правило
 Removes the wiring marks of wires that no longer exist	Вилучає позначки монтажу проводів, яких більше не існує
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	Перейменувати й рівні під ним (A1.1 разом з A1), типово; false: вони залишаються
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
 Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Перейменовує тип лінії з таблиці типів ліній; фігури, шари, шаблони сторінок, макроси та стилі ревізій, які його використовують, зберігають його
@@ -1285,6 +1290,7 @@ Renames the bus system	Перейменовує шинну систему
 Renames the station	Перейменовує станцію
 Repair the repairable findings	Виправити виправні результати
 Replacement	Заміна
+Replaces a text in the structure identifiers and their descriptions, in the whole project	Замінює текст у структурних позначеннях та їхніх описах, в усьому проєкті
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Замінює текст у вільних текстах, текстах функцій, описах сторінок, пристроїв і кабелів усього проєкту; затверджені сторінки не змінюються
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Замінює креслення опорного креслення новою ревізією, поданою як текст DXF: розміщення та перемкнені шари зберігаються (інструмент reload_reference_drawings читає пов’язані файли)
 Replaces the machine of the same id, which is refused otherwise	Замінює верстат із тим самим ідентифікатором, інакше це відхиляється
@@ -1533,6 +1539,7 @@ Text in the line or a translation	Текст у рядку або перекла
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Текст креслення DXF, найбільший замкнений контур якого є вирізом (лінії, дуги, полілінії та кола, в одиницях креслення)
 Text of the file	Текст файлу
 Text to find; empty: fill	Текст для пошуку; порожньо: заповнити
+Text to find; of an identifier only the text of its own level is searched	Шуканий текст; у позначенні пошук ведеться лише в тексті його власного рівня
 Text when everything is released, e.g. AS BUILT	Текст, коли все випущено, наприклад ВИКОНАВЧИЙ
 Text when the revision is approved but not released	Текст, коли зміну затверджено, але не випущено
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Текст, поки зміна — чернетка або ще нічого не випущено (заповнювачі дозволені; порожньо: немає)
@@ -1616,6 +1623,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Схему звіту {} використовують {}: після цієї зміни її не матиме жоден стандарт проєкту
 The report {} has no column with device tags	У звіті {} немає стовпця з позначеннями пристроїв
 The rotation must be 0, 90, 180 or 270	Поворот має бути 0, 90, 180 або 270
+The rows, one identifier per line; without a second column a known description stays	Рядки, по одному позначенню в рядку; без другого стовпця відомий опис залишається
 The rung numbers start with the page name (page 20: 2001)	Номери щаблів починаються з назви сторінки (сторінка 20: 2001)
 The scanned or typed code	Відсканований або введений код
 The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
@@ -1677,6 +1685,7 @@ Turn about the vertical in degrees, clockwise on the plan	Поворот нав�
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Поворот навколо вертикалі в градусах проти годинникової стрілки, якщо дивитися згори (90: фронти повернуті праворуч)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Поворот навколо вертикалі в градусах: 0, 90, 180 або 270
 Turn of a cutout about its middle in degrees, counter-clockwise	Поворот вирізу навколо його центра в градусах, проти годинникової стрілки
+Turns the structure identifiers into upper case, in the whole project	Переводить структурні позначення у верхній регістр, в усьому проєкті
 Two wires at a connection point share a twin ferrule	Два проводи в точці підключення отримують спільний подвійний наконечник
 Undoes the last change	Скасовує останню зміну
 Unit, e.g. A	Одиниця, наприклад A
@@ -1846,6 +1855,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (тримач стрижня на даху) або concrete_base (на плоских дахах)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical або aligned (по прямій між точками, типово)
 hose, tube or pipe	hose, tube або pipe
+identifiers, descriptions or both (default)	identifiers, descriptions або both (типово)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (машини, фази BK) або iec60445 (фази BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (за замовчуванням), csv або xlsx (Excel, потрібен path)
 keepout (default), power, control, signal or fluid	keepout (за замовчуванням), power, control, signal або fluid

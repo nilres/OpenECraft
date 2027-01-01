@@ -287,6 +287,7 @@ Defines a reusable project function definition or changes it	재사용 가능한
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	구조 식별자 또는 페이지 측면의 코드(문서 종류)를 정의하거나 설명을 변경합니다
 Defines a user property or changes it	사용자 속성을 정의하거나 변경합니다
 Defines all identifiers in use and / or removes the definitions nobody uses	사용 중인 모든 식별자를 정의하거나 아무도 사용하지 않는 정의를 제거합니다
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	스프레드시트에서 복사한 행으로 구조 식별자를 정의합니다: 식별자, 탭, 설명
 Definition to start from	시작 정의
 Deletes a PCT loop of the pre-planning	사전 계획의 PCT 루프를 삭제합니다
 Deletes a configurator option	컨피규레이터 옵션을 삭제합니다
@@ -905,6 +906,7 @@ New page name	새 페이지 이름
 New pages for every value of the group column (default true)	그룹 열의 각 값마다 새 페이지(기본값 true)
 New parent segment (empty: top level)	새 상위 세그먼트(비워 두면 최상위 수준)
 New report block {} needs a kind	새 보고서 블록 {}에는 kind가 필요합니다
+New text; empty: the text found is removed	새 텍스트. 비워 두면 찾은 텍스트가 제거됩니다
 New value	새 값
 No PCT loop {}	PCT 루프 {} 없음
 No air-termination rod {} on building {}	건물 {1}에 피뢰침 {0}이(가) 없습니다
@@ -1010,6 +1012,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
+Only list what would change	변경될 내용만 나열
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	연결 지점 쌍은 계측기, 일반 기능, 전위를 이어받는 기능만 선언할 수 있습니다
 Only schematic, overview and graphics pages keep a grid size	회로도, 개요 및 그래픽 페이지만 그리드 크기를 유지합니다
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
@@ -1032,6 +1035,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these objects (ids of page items)	이 개체만(페이지 항목의 ID)
 Only these pages (names separated by commas)	이 페이지만(이름은 쉼표로 구분)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	이 측면만: assignment (==), function (=), installation (++), location (+), other (#) 또는 product (-). 기본값: 모두
 Only this block	이 블록만
 Only this part number	이 부품 번호만
 Only those of this page	이 페이지의 것만
@@ -1258,6 +1262,7 @@ Removes the mounting marks of panel items that no longer exist	더 이상 없는
 Removes the project's value, so the setting resolves from the level above	프로젝트의 값을 제거하여 설정이 위 수준에서 정해지게 합니다
 Removes the rule	규칙을 제거합니다
 Removes the wiring marks of wires that no longer exist	더 이상 없는 전선의 배선 작업 표시를 제거합니다
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	하위 레벨의 이름도 바꿉니다(A1과 함께 A1.1). 기본값입니다. false: 그대로 둡니다
 Renames a device with all its functions	장치의 이름을 모든 기능과 함께 변경합니다
 Renames a layer together with the layer of its items	레이어 이름을 바꾸고 그 항목의 레이어도 바꿉니다
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	선 종류 표의 선 종류 이름을 바꿉니다. 이를 사용하는 도형, 레이어, 페이지 템플릿, 매크로, 개정 스타일은 그대로 유지합니다
@@ -1267,6 +1272,7 @@ Renames the bus system	버스 시스템 이름을 바꿉니다
 Renames the station	스테이션 이름을 바꿉니다
 Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용
+Replaces a text in the structure identifiers and their descriptions, in the whole project	전체 프로젝트에서 구조 식별자와 그 설명의 텍스트를 바꿉니다
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	프로젝트 전체의 자유 텍스트, 기능 텍스트, 페이지, 장치 및 케이블 설명에서 텍스트를 바꿉니다. 릴리스된 페이지는 그대로 유지됩니다
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	참조 도면의 도면을 DXF 텍스트로 주어진 새 판으로 교체합니다: 배치와 전환한 레이어는 유지됩니다(reload_reference_drawings 도구는 연결된 파일을 읽습니다)
 Replaces the machine of the same id, which is refused otherwise	ID가 같은 기계를 바꿉니다. 지정하지 않으면 거부됩니다
@@ -1514,6 +1520,7 @@ Text in the line or a translation	줄 또는 번역의 텍스트
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	가장 큰 닫힌 외곽선이 컷아웃인 DXF 도면의 텍스트(선, 호, 폴리라인, 원, 도면 단위)
 Text of the file	파일의 텍스트
 Text to find; empty: fill	찾을 텍스트(비우면 채우기)
+Text to find; of an identifier only the text of its own level is searched	찾을 텍스트. 식별자에서는 해당 레벨의 텍스트만 검색합니다
 Text when everything is released, e.g. AS BUILT	모두 릴리스된 경우의 텍스트(예: 준공)
 Text when the revision is approved but not released	개정이 승인되었으나 릴리스되지 않은 경우의 텍스트
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	개정이 초안이거나 아직 아무것도 릴리스되지 않은 경우의 텍스트(자리 표시자 가능, 비어 있음 = 없음)
@@ -1591,6 +1598,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	보고서 스키마 {}은(는) {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
 The report {} has no column with device tags	보고서 {}에 장치 태그 열이 없습니다
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
+The rows, one identifier per line; without a second column a known description stays	행, 한 줄에 식별자 하나. 두 번째 열이 없으면 기존 설명이 유지됩니다
 The rung numbers start with the page name (page 20: 2001)	가로줄 번호가 페이지 이름으로 시작합니다(페이지 20: 2001)
 The scanned or typed code	읽거나 입력한 코드
 The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
@@ -1652,6 +1660,7 @@ Turn about the vertical in degrees, clockwise on the plan	수직축을 기준으
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	수직축 기준 회전 각도(도), 위에서 볼 때 시계 반대 방향(90: 전면이 오른쪽을 향함)
 Turn about the vertical in degrees: 0, 90, 180 or 270	수직축을 기준으로 한 회전(도): 0, 90, 180 또는 270
 Turn of a cutout about its middle in degrees, counter-clockwise	컷아웃 중심을 기준으로 한 회전 각도, 반시계 방향
+Turns the structure identifiers into upper case, in the whole project	전체 프로젝트에서 구조 식별자를 대문자로 바꿉니다
 Two wires at a connection point share a twin ferrule	연결 지점의 두 전선이 이중 페룰 하나를 공유합니다
 Undoes the last change	마지막 변경을 실행 취소합니다
 Unit, e.g. A	단위(예: A)
@@ -1821,6 +1830,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (지붕 위 피뢰침 지지대) 또는 concrete_base (평지붕)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical 또는 aligned(점 사이의 직선, 기본값)
 hose, tube or pipe	hose, tube 또는 pipe
+identifiers, descriptions or both (default)	identifiers, descriptions 또는 both(기본값)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204(기계, 선도체 BK) 또는 iec60445(선도체 BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json(기본값), csv 또는 xlsx(Excel, path 필요)
 keepout (default), power, control, signal or fluid	keepout(기본값), power, control, signal 또는 fluid

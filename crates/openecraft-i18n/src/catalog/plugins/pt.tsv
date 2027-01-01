@@ -291,6 +291,7 @@ Defines a reusable project function definition or changes it	Define uma definiç
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Define um identificador de estrutura ou um código de um aspecto de página (tipo de documento) ou altera sua descrição
 Defines a user property or changes it	Define uma propriedade do usuário ou a altera
 Defines all identifiers in use and / or removes the definitions nobody uses	Define todos os identificadores em uso e / ou remove as definições que ninguém usa
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	Define identificadores de estrutura a partir de linhas copiadas de uma planilha: identificador, tabulação, descrição
 Definition to start from	Definição de partida
 Deletes a PCT loop of the pre-planning	Exclui uma malha de instrumentação do pré-planejamento
 Deletes a cable; its wires stay and lose cable and core	Exclui um cabo; seus fios permanecem e perdem cabo e condutor
@@ -919,6 +920,7 @@ New page name	Novo nome de página
 New pages for every value of the group column (default true)	Novas páginas para cada valor da coluna de agrupamento (padrão true)
 New parent segment (empty: top level)	Novo segmento pai (vazio: nível superior)
 New report block {} needs a kind	O novo bloco de relatório {} requer um kind
+New text; empty: the text found is removed	Novo texto; vazio: o texto encontrado é removido
 New value	Novo valor
 No PCT loop {}	Nenhuma malha de instrumentação {}
 No air-termination rod {} on building {}	Nenhum captor tipo haste {} no edifício {}
@@ -1026,6 +1028,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Apenas linhas sem tradução para este idioma
 Only list the new tags, change nothing	Somente listar os novos identificadores, não alterar nada
 Only list what would be sent (default true); false sends it	Somente listar o que seria enviado (padrão true); false envia
+Only list what would change	Apenas listar o que mudaria
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Somente medidores, funções genéricas e funções que transmitem o potencial declaram pares de pontos de conexão
 Only schematic, overview and graphics pages keep a grid size	Somente páginas de esquema, de visão geral e gráficas mantêm um tamanho de grade
 Only shows the package, no job is recorded	Somente mostra o pacote, nenhuma ordem é registrada
@@ -1048,6 +1051,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Somente estes tipos, separados por vírgulas: page, function_text, text, description
 Only these objects (ids of page items)	Somente estes objetos (IDs de itens de página)
 Only these pages (names separated by commas)	Somente estas páginas (nomes separados por vírgulas)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Somente este aspecto: assignment (==), function (=), installation (++), location (+), other (#) ou product (-); padrão: todos
 Only this block	Apenas este bloco
 Only this part number	Somente este número de peça
 Only those of this page	Somente os desta página
@@ -1277,6 +1281,7 @@ Removes the mounting marks of panel items that no longer exist	Remove as marcas 
 Removes the project's value, so the setting resolves from the level above	Remove o valor do projeto, de modo que a configuração vem do nível acima
 Removes the rule	Remove a regra
 Removes the wiring marks of wires that no longer exist	Remove as marcas de fiação de fios que não existem mais
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	Renomear também os níveis abaixo dele (A1.1 com A1), o padrão; false: eles ficam
 Renames a device with all its functions	Renomeia um dispositivo com todas as suas funções
 Renames a layer together with the layer of its items	Renomeia uma camada junto com a camada de seus itens
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Renomeia um tipo de linha da tabela de tipos de linha; as formas, camadas, modelos de página, macros e estilos de revisão que o usam o mantêm
@@ -1286,6 +1291,7 @@ Renames the bus system	Renomeia o sistema de barramento
 Renames the station	Renomeia a estação
 Repair the repairable findings	Reparar as constatações reparáveis
 Replacement	Substituição
+Replaces a text in the structure identifiers and their descriptions, in the whole project	Substitui um texto nos identificadores de estrutura e em suas descrições, em todo o projeto
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Substitui texto em textos livres, textos de função, descrições de páginas, dispositivos e cabos de todo o projeto; páginas liberadas permanecem
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Substitui o desenho de um desenho de referência por uma nova revisão dada como texto DXF: o posicionamento e as camadas alternadas permanecem (a ferramenta reload_reference_drawings lê os arquivos vinculados)
 Replaces the machine of the same id, which is refused otherwise	Substitui a máquina do mesmo id, o que de outro modo é recusado
@@ -1534,6 +1540,7 @@ Text in the line or a translation	Texto na linha ou em uma tradução
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Texto de um desenho DXF cujo maior contorno fechado é o recorte (linhas, arcos, polilinhas e círculos, na unidade do desenho)
 Text of the file	Texto do arquivo
 Text to find; empty: fill	Texto a localizar; vazio: preencher
+Text to find; of an identifier only the text of its own level is searched	Texto a localizar; de um identificador só se pesquisa o texto do próprio nível
 Text when everything is released, e.g. AS BUILT	Texto quando tudo está liberado, p. ex. CONFORME CONSTRUÍDO
 Text when the revision is approved but not released	Texto quando a revisão está aprovada mas não liberada
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Texto enquanto uma revisão é rascunho ou nada foi liberado ainda (marcadores permitidos; vazio: nenhum)
@@ -1617,6 +1624,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	O esquema de relatório {} é usado por {}: após esta alteração nenhuma norma do projeto o teria
 The report {} has no column with device tags	O relatório {} não tem coluna com identificadores de dispositivos
 The rotation must be 0, 90, 180 or 270	A rotação deve ser 0, 90, 180 ou 270
+The rows, one identifier per line; without a second column a known description stays	As linhas, um identificador por linha; sem segunda coluna, uma descrição conhecida é mantida
 The rung numbers start with the page name (page 20: 2001)	Os números dos degraus começam pelo nome da página (página 20: 2001)
 The scanned or typed code	O código lido ou digitado
 The scheme names columns the report does not have: {}	O esquema cita colunas que o relatório não tem: {}
@@ -1678,6 +1686,7 @@ Turn about the vertical in degrees, clockwise on the plan	Giro em torno da verti
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Rotação em torno da vertical em graus, no sentido anti-horário visto de cima (90: as frentes ficam voltadas para a direita)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Giro em torno da vertical em graus: 0, 90, 180 ou 270
 Turn of a cutout about its middle in degrees, counter-clockwise	Rotação de um recorte em torno do seu centro em graus, no sentido anti-horário
+Turns the structure identifiers into upper case, in the whole project	Converte os identificadores de estrutura em maiúsculas, em todo o projeto
 Two wires at a connection point share a twin ferrule	Dois fios num ponto de conexão compartilham um terminal tubular duplo
 Undoes the last change	Desfaz a última alteração
 Unit, e.g. A	Unidade, p. ex. A
@@ -1847,6 +1856,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (um suporte de haste no telhado) ou concrete_base (em telhados planos)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical ou aligned (reta entre os pontos, padrão)
 hose, tube or pipe	hose, tube ou pipe
+identifiers, descriptions or both (default)	identifiers, descriptions ou both (padrão)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (máquinas, fases BK) ou iec60445 (fases BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (padrão), csv ou xlsx (Excel, precisa de path)
 keepout (default), power, control, signal or fluid	keepout (padrão), power, control, signal ou fluid

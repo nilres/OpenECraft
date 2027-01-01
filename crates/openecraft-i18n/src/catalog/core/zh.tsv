@@ -1873,6 +1873,8 @@ Row without a key not taken: {}	未导入没有键的行: {}
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}
+Row {}: {}	第 {} 行：{}
+Rows {} and {} have the same identifier {}	第 {} 行和第 {} 行的标识符相同：{}
 Rule check {}	规则检查 {}
 Rule checks	规则检查
 Rule set verification	规则集验证
@@ -1963,6 +1965,7 @@ Setting range	设定范围
 Setting range of the motor protection switch	电机保护开关的设定范围
 Setting {} takes a single value, not a list or an object: its value is left out	设置 {} 只接受单个值，不接受列表或对象：其值不被读取
 Setting {} takes a whole number from {} to {}: {} is read as {}	设置 {} 接受 {} 到 {} 的整数：{} 读作 {}
+Several pages would have the same full name: {}. Rename or renumber them first	多个页的完整名称将相同：{}。请先重命名这些页或重新编号
 Sheath colour	护套颜色
 Sheath material	护套材料
 Shed roof	单坡屋顶
@@ -2373,6 +2376,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	模板没有任何段
 The template is longer than {} characters	模板超过 {} 个字符
 The template of {} has no section [{}]	{} 的模板没有段 [{}]
+The text to find must not be empty	要查找的文本不能为空
 The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	标题栏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表

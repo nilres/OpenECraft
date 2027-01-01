@@ -186,6 +186,17 @@ códigos de letras se escriben en el formato de archivo 3. Las plantillas empiez
 una línea de fabricación, un sistema de suministro eléctrico o un edificio con
 identificadores de ejemplo.
 
+**Varios identificadores a la vez.** `rename_structure --levels_below false` cambia el
+nombre de un identificador y deja los niveles inferiores. `replace_in_structure` reemplaza
+un texto en los identificadores y sus descripciones, `upper_case_structure` pasa los
+identificadores a mayúsculas y `paste_structure` define filas copiadas de una hoja de
+cálculo (identificador, descripción); `--dry_run` solo lista los cambios. Las
+páginas, los cuadros de estructura, los dispositivos, los cables, las áreas de trabajo y los
+bloques de informe lo siguen, en un solo paso de deshacer. Un carácter no permitido se
+rechaza, y los identificadores que reciben el mismo texto pasan a ser uno solo únicamente
+con `--merge`. Un cambio de nombre que daría a varias páginas el mismo nombre completo se
+rechaza y las nombra.
+
 **Códigos de letras.** *Gestión de identificadores de estructura › Códigos de letras*
 elige cómo se escriben las letras de los identificadores de dispositivo: IEC
 81346-2:2009 con una letra (`-K1` relé, `-Q1` contactor) o dos letras (`-KF1`, `-QA1`),

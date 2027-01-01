@@ -287,6 +287,7 @@ Defines a reusable project function definition or changes it	定义或更改可�
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	定义结构标识符或页方面的代码（文档类型），或更改其描述
 Defines a user property or changes it	定义或更改用户属性
 Defines all identifiers in use and / or removes the definitions nobody uses	定义所有已使用的标识符和 / 或移除无人使用的定义
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	根据从电子表格复制的行定义结构标识符：标识符、制表符、描述
 Definition to start from	起始定义
 Deletes a PCT loop of the pre-planning	删除预规划的 PCT 回路
 Deletes a configurator option	删除配置器选项
@@ -905,6 +906,7 @@ New page name	新页名
 New pages for every value of the group column (default true)	为分组列的每个值新建页（默认 true）
 New parent segment (empty: top level)	新的上级规划段（留空：顶层）
 New report block {} needs a kind	新报表块 {} 需要指定报表 (kind)
+New text; empty: the text found is removed	新文本；留空：删除找到的文本
 New value	新值
 No PCT loop {}	没有 PCT 回路 {}
 No air-termination rod {} on building {}	建筑物 {1} 上没有接闪杆 {0}
@@ -1010,6 +1012,7 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	仅限未翻译为此语言的行
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
+Only list what would change	仅列出将更改的内容
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	只有测量仪表、通用功能和采用之前的电位的功能可以声明连接点对
 Only schematic, overview and graphics pages keep a grid size	只有原理图页、概览页和图形页保留栅格大小
 Only shows the package, no job is recorded	仅显示包，不记录作业
@@ -1032,6 +1035,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
 Only these objects (ids of page items)	仅这些对象（页元素的 ID）
 Only these pages (names separated by commas)	仅限这些页（名称以逗号分隔）
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	仅此方面：assignment (==)、function (=)、installation (++)、location (+)、other (#) 或 product (-)；默认：全部
 Only this block	仅此块
 Only this part number	仅限此部件编号
 Only those of this page	仅此页的
@@ -1258,6 +1262,7 @@ Removes the mounting marks of panel items that no longer exist	移除已不存�
 Removes the project's value, so the setting resolves from the level above	删除项目的值，使设置来自上一级别
 Removes the rule	删除该规则
 Removes the wiring marks of wires that no longer exist	移除已不存在的导线的接线标记
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	同时重命名其下级层级（A1.1 随 A1 一起），默认；false：保持不变
 Renames a device with all its functions	重命名设备及其所有功能
 Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	重命名线型表中的线型；使用该线型的图形、图层、页模板、宏和修订样式保持不变
@@ -1267,6 +1272,7 @@ Renames the bus system	重命名总线系统
 Renames the station	重命名站
 Repair the repairable findings	修复可修复的问题
 Replacement	替换内容
+Replaces a text in the structure identifiers and their descriptions, in the whole project	在整个项目中替换结构标识符及其描述中的文本
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	在整个项目的自由文本、功能文本、页描述、设备描述和电缆描述中替换文本；已发布页保持不变
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	用以 DXF 文本给出的新版本替换参考图纸的图纸：放置和已切换的图层保持不变（工具 reload_reference_drawings 读取关联文件）
 Replaces the machine of the same id, which is refused otherwise	替换具有相同 ID 的机器，否则会被拒绝
@@ -1514,6 +1520,7 @@ Text in the line or a translation	行或翻译中的文本
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	DXF 图纸的文本，其最大的封闭轮廓为开孔（直线、圆弧、多段线和圆，使用图纸的单位）
 Text of the file	文件文本
 Text to find; empty: fill	要查找的文本；空：填充
+Text to find; of an identifier only the text of its own level is searched	要查找的文本；对于标识符，仅搜索其自身层级的文本
 Text when everything is released, e.g. AS BUILT	全部发布后的文字，例如“完成”
 Text when the revision is approved but not released	修订已批准但未发布时的文字
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	修订为草稿或尚未发布任何内容时的文字（可用占位符；空 = 无）
@@ -1591,6 +1598,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	报表方案 {} 被 {} 使用：此更改后项目的任何标准都不再有它
 The report {} has no column with device tags	报表 {} 没有包含设备标识的列
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
+The rows, one identifier per line; without a second column a known description stays	各行，每行一个标识符；没有第二列时保留已知描述
 The rung numbers start with the page name (page 20: 2001)	梯级编号以页名开头（第 20 页：2001）
 The scanned or typed code	读取或输入的代码
 The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
@@ -1652,6 +1660,7 @@ Turn about the vertical in degrees, clockwise on the plan	绕垂直轴旋转的�
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	绕垂直轴旋转的角度（度），从上方看为逆时针（90：正面朝右）
 Turn about the vertical in degrees: 0, 90, 180 or 270	绕垂直轴旋转的角度，单位为度：0、90、180 或 270
 Turn of a cutout about its middle in degrees, counter-clockwise	开孔绕其中心的旋转角度，逆时针
+Turns the structure identifiers into upper case, in the whole project	将整个项目中的结构标识符转换为大写
 Two wires at a connection point share a twin ferrule	同一连接点的两根导线共用一个双线管型端子
 Undoes the last change	撤消上次更改
 Unit, e.g. A	单位，例如 A
@@ -1821,6 +1830,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder（屋顶上的接闪杆支架）或 concrete_base（平屋顶上）
 horizontal, vertical or aligned (straight between the points, default)	horizontal、vertical 或 aligned（两点间直线，默认）
 hose, tube or pipe	hose、tube 或 pipe
+identifiers, descriptions or both (default)	identifiers、descriptions 或 both（默认）
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204（机械，相线 BK）或 iec60445（相线 BN、BK、GY）
 json (default), csv or xlsx (Excel, needs path)	json（默认）、csv 或 xlsx（Excel，需要 path）
 keepout (default), power, control, signal or fluid	keepout（默认）、power、control、signal 或 fluid
