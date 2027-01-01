@@ -571,10 +571,12 @@ Identifier, e.g. A1 or CAB1	식별자(예: A1 또는 CAB1)
 Ids of interruption points	중단점 ID
 Ids of page items	페이지 항목의 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	기호와 연결 기호의 id (기본: 페이지의 모든 기호)
+Ids of terminals of the blocks to split (see get_strip)	분리할 블록의 단자 ID(get_strip 참조)
 Ids of the kept content (default: all of it)	보관된 내용의 id(기본값: 전체)
 Ids of the pages to move, instead of or beside their names	이동할 페이지의 ID(이름 대신 또는 함께)
 Ids of the symbols of the pins to move (see get_plug)	이동할 핀의 기호 ID(get_plug 참조)
 Ids of the symbols of the pins to number (see get_plug); without them all	번호를 지정할 핀의 기호 ID(get_plug 참조). 없으면 전부
+Ids of the terminals to join (see get_strip); a block joins with all its levels	결합할 단자의 ID(get_strip 참조). 블록은 모든 단과 함께 결합됩니다
 Ids of the terminals to move (see get_strip)	이동할 단자의 ID(get_strip 참조)
 Ids of the terminals to number (see get_strip); without them all	번호를 지정할 단자의 ID(get_strip 참조). 없으면 전부
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	필드가 도달해야 하는 작업면의 조도(lx); 없으면: 방이 요구하는 값
@@ -622,6 +624,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	그 색상(AutoCAD 색상 번호, 1~255)
 Its name	이름
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	새 이름의 장치가 있으면 결합합니다: 기능, 부품 및 데이터가 그 장치로 이동합니다(기본값 꺼짐)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	단자대의 단자를 단자대 순서대로 다단 단자로 결합합니다. 모두 하나로, 또는 지정한 단 수의 그룹으로 결합합니다(단자 8개를 3개 단위로 묶으면 블록 2개와 단일 단자 2개). 명칭과 점퍼는 유지됩니다
 Jumper number	점퍼 번호
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	연결 유지(기본값): 연결된 전선은 늘어나고, 이동한 전선은 끝이 있는 연결 지점과 전선에 남습니다. false이면 연결을 해제합니다
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	보호 등급 유지: 필터 팬 대신 열교환기 또는 냉각 장치
@@ -686,6 +689,7 @@ Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
 Length of a shield pigtail in mm	차폐 피그테일 길이(mm)
 Letter-code class (list_letter_codes), e.g. relay	문자 코드 클래스(list_letter_codes), 예: relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	블록의 단: designation(명칭을 공유하는 단은 계속 공유, 기본값), block(블록에 번호 하나. letters=keep이면 3, 4+, 5-가 1, 1+, 1-가 됨) 또는 each(단마다 번호 하나)
+Levels of each block; without it all terminals form one	블록당 단 수. 지정하지 않으면 모든 단자가 하나가 됩니다
 Library id or customer rule set name to no longer verify against	더 이상 검증 기준으로 사용하지 않을 라이브러리 ID 또는 고객 규칙 세트 이름
 Library id or customer rule set name to verify against	검증 기준으로 사용할 라이브러리 ID 또는 고객 규칙 세트 이름
 Light transmittance of the glass, above 0 up to 1	유리의 빛 투과율, 0 초과 1 이하
@@ -1456,6 +1460,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	단자대의 단자를 기준에 따라 한 번 정렬합니다. 블록의 단은 함께 유지됩니다
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	연결의 원본: placement(먼저 배치된 끝) 또는 tag_order(장치 태그가 먼저 오는 끝)
 Spare terminals at the end of the strip	단자대 끝의 예비 단자
+Splits multi-level terminals of a strip into single terminals side by side	단자대의 다단 단자를 나란히 놓인 단일 단자로 분리합니다
 Springback in percent of the angle	각도 대비 스프링백(%)
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	쉼표로 구분한 표준, 먼저 일치하는 것이 우선 (예: acme, nfpa). 비우면 General만. 이름은 소문자로 쓰며 문자, 숫자, _ - .만 포함합니다
 Start again on every page whose designation (structure and document kind) differs from the page before	식별자(구조 및 문서 종류)가 이전 페이지와 다른 페이지마다 다시 시작
@@ -1569,6 +1574,7 @@ The end: from or to	끝: from 또는 to
 The feedback (CSV with header or JSON)	피드백(머리글이 있는 CSV 또는 JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	새 판을 읽은 파일, 대신 연결할 파일(기본값: 연결된 파일 유지)
 The first page number must not be negative	첫 페이지 번호는 음수일 수 없습니다
+The first terminal of a block is on its top level instead of the bottom	블록의 첫 번째 단자가 가장 아래 단이 아닌 가장 위 단에 놓입니다
 The format xlsx needs a path	xlsx 형식에는 경로가 필요합니다
 The group to show: its path from an earlier answer (default: the outermost groups)	표시할 그룹: 이전 결과의 path (기본값: 최상위 그룹)
 The items of General are the project's own: edit them where they are	General의 항목은 프로젝트 자체의 것입니다. 있는 곳에서 편집하십시오

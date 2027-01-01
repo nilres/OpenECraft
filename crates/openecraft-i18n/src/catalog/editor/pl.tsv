@@ -1159,6 +1159,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Pierwsza z listy
 First row	Pierwszy wiersz
 First rung	Pierwszy szczebel
+First terminal on the top level	Pierwszy zacisk na najwyższym piętrze
 First value	Pierwsza wartość
 Fit all plastic covers	Załóż wszystkie osłony z tworzywa
 Fit in	Dopasuj pomiędzy
@@ -1492,6 +1493,8 @@ Its pages and subsections go to the section above	Jej strony i podsekcje przecho
 Its pages replace the pages taken out	Jego strony zastępują wydzielone strony
 Its wires take their values from the potential or the project default again	Jej przewody ponownie przejmują wartości z potencjału lub z wartości domyślnej projektu
 Join collinear wires	Scal współliniowe przewody
+Join the marked rows in groups of {}	Połącz zaznaczone wiersze w grupy po {}
+Join the marked rows into one terminal	Połącz zaznaczone wiersze w jeden zacisk
 Joins	Łączy
 Joins wire pieces in a line where nothing else connects (current page)	Scala odcinki przewodów leżące w jednej linii, do których nic innego nie jest podłączone (bieżąca strona)
 Jumper {}	Mostek {}
@@ -3004,6 +3007,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Prędkość obrotowa: {} %
 Spline	Splajn
 Split down	Podziel w dół
+Split into single terminals	Rozdziel na pojedyncze zaciski
 Split project	Projekt podzielony
 Split right	Podziel w prawo
 Stamp	Stempel

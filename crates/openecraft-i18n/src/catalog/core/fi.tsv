@@ -182,6 +182,7 @@ A symbol was moved and one of its lines could not follow, so a connection point 
 A task area is at least 100 mm wide and deep	Tehtäväalue on vähintään 100 mm leveä ja syvä
 A task area lies between the floor and the ceiling at {} mm	Tehtäväalue on lattian ja katon välissä korkeudella {} mm
 A template writes programs of sheets, not of copper bars	Malli kirjoittaa ohjelmia levyille, ei kuparikiskoille
+A terminal has at most {} levels	Riviliittimellä on enintään {} kerrosta
 A terminal on a jumper has a connection point without a wire. The jumper connects the terminal, so the open point is often intended. Fix: connect the point if a wire is missing; otherwise nothing has to be done.	Sillassa olevalla riviliittimellä on liitäntäpiste ilman johtoa. Silta yhdistää riviliittimen, joten avoin piste on usein tarkoituksellinen. Korjaus: kytke piste, jos johto puuttuu; muuten mitään ei tarvitse tehdä.
 A text is hard to read in print: it overlaps another text, a symbol or a wire, runs into the title block or out of the drawing area, or is smaller than the least height set. Fix: move or turn the text, shorten it, or make it larger.	Tekstiä on vaikea lukea tulosteessa: se menee toisen tekstin, symbolin tai johdon päälle, ulottuu nimiöön tai piirustusalueen ulkopuolelle tai on asetettua vähimmäiskorkeutta pienempi. Korjaus: siirrä tai käännä tekstiä, lyhennä sitä tai suurenna sitä.
 A text of {} is closer than {} mm to a text of {}	Kohteen {} teksti on lähempänä kuin {} mm kohteen {} tekstiä
@@ -1714,6 +1715,8 @@ Manual switch NO, latching	Käsikytkin, sulkeutuva, lukittuva
 Manufacturer's table	Valmistajan taulukko
 Manufacturing line (stations as levels)	Tuotantolinja (asemat tasoina)
 Margin around the page in mm, with paper (default: 10)	Sivun reunus millimetreinä paper-valinnan kanssa (oletus: 10)
+Mark at least two terminals to join	Merkitse vähintään kaksi yhdistettävää riviliitintä
+Mark at least {} terminals for {} levels	Merkitse vähintään {} riviliitintä {} kerrosta varten
 Marker {}	Merkintä {}
 Marking (CSV)	Merkinnät (CSV)
 Marking (Excel)	Merkinnät (Excel)
@@ -1980,6 +1983,7 @@ No working section named {}	Työosiota nimeltä {} ei ole
 No {} replacement table {}	Korvaustaulukkoa {1} ei ole tasolla {0}
 Nominal discharge current	Nimellispurkausvirta
 Non-return valve	Takaiskuventtiili
+None of the marked terminals has several levels	Millään merkityistä riviliittimistä ei ole useita kerroksia
 None of the pages to export is in the working section	Mikään vietävistä sivuista ei kuulu työosioon
 None of the schematic pages of the export could be read	Yhtään viennin piirikaaviosivua ei voitu lukea
 Not a DWG file	Ei DWG-tiedosto
@@ -5133,6 +5137,7 @@ yellow	keltainen
 {}: the {} outgoing circuits take {} A with the diversity factor {}, above the rated current of the assembly {} A	{}: {} lähtevää piiriä ottaa {} A samanaikaisuuskertoimella {}, mikä ylittää kojeiston mitoitusvirran {} A
 {}: there is no letter-code class {}	{}: kirjaintunnuksen luokkaa {} ei ole
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: tämä on päätoiminnon ainoa sijoitus; siirrä rooli komennolla set_main_function tai poista laite komennolla delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: kahden riviliittimen nimitys olisi {}; numeroi ne ensin, jotta jokainen nimitys esiintyy vain kerran
 {}: unknown, said by {}	{}: tuntematon, ilmoittaja {}
 {}: value {} of an input of its symbol: {}	{}: sen symbolin syötteen arvo {}: {}
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: jännitehäviö tarkistettu virralla {} A, joka on suurin virta kohteiden {} ja edeltävän suojalaitteen nimellisvirtojen mukaan

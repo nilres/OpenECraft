@@ -1158,6 +1158,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Первый из списка
 First row	Первая строка
 First rung	Первая ступень
+First terminal on the top level	Первая клемма на верхнем ярусе
 First value	Первое значение
 Fit all plastic covers	Установить все пластиковые крышки
 Fit in	Вписать между
@@ -1490,6 +1491,8 @@ Its pages and subsections go to the section above	Его листы и подр�
 Its pages replace the pages taken out	Его листы заменяют вынесенные
 Its wires take their values from the potential or the project default again	Его провода снова получают значения от потенциала или значения проекта по умолчанию
 Join collinear wires	Объединить коллинеарные провода
+Join the marked rows in groups of {}	Объединить отмеченные строки в группы по {}
+Join the marked rows into one terminal	Объединить отмеченные строки в одну клемму
 Joins	Соединяет
 Joins wire pieces in a line where nothing else connects (current page)	Объединяет отрезки проводов на одной линии, к которым больше ничего не подключено (текущий лист)
 Jumper {}	Перемычка {}
@@ -3002,6 +3005,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Частота вращения: {} %
 Spline	Сплайн
 Split down	Разделить вниз
+Split into single terminals	Разделить на одиночные клеммы
 Split project	Разделённый проект
 Split right	Разделить вправо
 Stamp	Штамп

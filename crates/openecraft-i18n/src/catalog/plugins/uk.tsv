@@ -576,10 +576,12 @@ Identifier, e.g. A1 or CAB1	Позначення, напр. A1 або CAB1
 Ids of interruption points	ID точок розриву
 Ids of page items	Ідентифікатори елементів сторінок
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символів і символів з'єднань (типово: усі символи сторінки)
+Ids of terminals of the blocks to split (see get_strip)	Id клем із блоків, що розділяються (див. get_strip)
 Ids of the kept content (default: all of it)	Id збереженого вмісту (типово: увесь)
 Ids of the pages to move, instead of or beside their names	ID сторінок для переміщення, замість імен або разом з ними
 Ids of the symbols of the pins to move (see get_plug)	Id символів контактів, що переміщуються (див. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символів контактів для нумерації (див. get_plug); без них — усі
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id клем для об'єднання (див. get_strip); блок об'єднується з усіма своїми ярусами
 Ids of the terminals to move (see get_strip)	Id клем, що переміщуються (див. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id клем для нумерації (див. get_strip); без них — усі
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освітленість на робочій площині, яку має досягати поле, в lx; без: що вимагає приміщення
@@ -628,6 +630,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Його колір (індекс кольору AutoCAD, від 1 до 255)
 Its name	Його назва
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Об'єднати з пристроєм нового позначення, якщо він існує: функції, вироби й дані переходять до нього (типово вимкнено)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Об'єднує клеми колодки в багатоярусні клеми в порядку колодки: усі в одну або в групи із заданою кількістю ярусів (вісім клем по три дають два блоки та дві одиночні); позначення та перемички зберігаються
 Jumper number	Номер перемички
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Зберігати з'єднання (за замовчуванням): приєднані проводи розтягуються, переміщувані проводи залишаються на точках підключення та проводах, де вони закінчуються; false від'єднує їх
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Зберігати ступінь захисту: теплообмінник або холодильний агрегат замість фільтрувальних вентиляторів
@@ -696,6 +699,7 @@ Length inside an enclosure per end in metres	Довжина всередині �
 Length of a shield pigtail in mm	Довжина косички екрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Клас літерного коду (list_letter_codes), напр. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Яруси блока: designation (яруси зі спільним позначенням і далі мають спільне; типово), block (один номер на блок: 3, 4+, 5- з letters=keep стають 1, 1+, 1-) або each (номер для кожного ярусу)
+Levels of each block; without it all terminals form one	Кількість ярусів кожного блока; без неї всі клеми утворюють один
 Library id or customer rule set name to no longer verify against	Ідентифікатор бібліотеки або назва набору правил замовника, за яким більше не виконується перевірка
 Library id or customer rule set name to verify against	Ідентифікатор бібліотеки або назва набору правил замовника, за яким виконується перевірка
 Library the symbols are listed under (default: KiCad)	Бібліотека, у якій перелічуються символи (за замовчуванням: KiCad)
@@ -1475,6 +1479,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Одноразово сортує клеми колодки за критерієм; яруси блока залишаються разом
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Джерело з'єднання: placement (кінець, розміщений першим) або tag_order (кінець, позначення пристрою якого йде першим)
 Spare terminals at the end of the strip	Резервні клеми в кінці колодки
+Splits multi-level terminals of a strip into single terminals side by side	Розділяє багатоярусні клеми колодки на одиночні клеми, розташовані поруч
 Springback in percent of the angle	Пружинення у відсотках від кута
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Стандарти через кому, перемагає перший збіг, напр. acme, nfpa; порожньо: лише General; назви пишуться малими літерами й містять лише літери, цифри, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Починати знову на кожній сторінці, позначення якої (структура і вид документа) відрізняється від попередньої
@@ -1590,6 +1595,7 @@ The end: from or to	Кінець: from або to
 The feedback (CSV with header or JSON)	Зворотний зв’язок (CSV із заголовком або JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, з якого прочитано нову ревізію, щоб зв’язати його замість попереднього (типово: пов’язаний файл залишається)
 The first page number must not be negative	Перший номер сторінки не може бути від'ємним
+The first terminal of a block is on its top level instead of the bottom	Перша клема блока розташована на верхньому ярусі, а не на нижньому
 The format xlsx needs a path	Для формату xlsx потрібен шлях
 The group to show: its path from an earlier answer (default: the outermost groups)	Група для показу: її path з попередньої відповіді (типово: найбільш зовнішні групи)
 The items of General are the project's own: edit them where they are	Елементи General належать самому проєкту: редагуйте їх там, де вони є

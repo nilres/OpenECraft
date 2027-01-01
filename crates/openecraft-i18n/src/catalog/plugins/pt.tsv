@@ -577,10 +577,12 @@ Identifier, e.g. A1 or CAB1	Identificador, por exemplo, A1 ou CAB1
 Ids of interruption points	IDs dos pontos de interrupção
 Ids of page items	IDs de itens de página
 Ids of symbols and connection symbols (default: all symbols of the page)	Ids de símbolos e símbolos de conexão (padrão: todos os símbolos da página)
+Ids of terminals of the blocks to split (see get_strip)	Ids de bornes dos blocos a separar (ver get_strip)
 Ids of the kept content (default: all of it)	Ids do conteúdo mantido (padrão: todo)
 Ids of the pages to move, instead of or beside their names	IDs das páginas a mover, em vez dos nomes ou além deles
 Ids of the symbols of the pins to move (see get_plug)	Ids dos símbolos dos pinos a mover (ver get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Ids dos símbolos dos pinos a numerar (ver get_plug); sem eles, todos
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Ids dos bornes a unir (ver get_strip); um bloco é unido com todos os seus níveis
 Ids of the terminals to move (see get_strip)	Ids dos bornes a mover (ver get_strip)
 Ids of the terminals to number (see get_strip); without them all	Ids dos bornes a numerar (ver get_strip); sem eles, todos
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminância no plano de trabalho que o campo deve atingir, em lx; sem: o que a sala exige
@@ -629,6 +631,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Sua cor (índice de cor do AutoCAD, 1 a 255)
 Its name	Seu nome
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Unir ao dispositivo da nova identificação, se existir: funções, peças e dados passam para ele (padrão: desligado)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Une bornes de uma régua em bornes de vários níveis, na ordem da régua: todos num só ou em grupos com o número de níveis indicado (oito bornes de três em três dão dois blocos e dois simples); as designações e as pontes permanecem
 Jumper number	Número da ponte
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Manter as conexões (padrão): fios conectados se esticam, fios movidos permanecem nos pontos de conexão e fios onde terminam; false os solta
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Manter o grau de proteção: trocador de calor ou unidade de resfriamento em vez de ventiladores com filtro
@@ -697,6 +700,7 @@ Length inside an enclosure per end in metres	Comprimento dentro de um gabinete p
 Length of a shield pigtail in mm	Comprimento de um rabicho da blindagem em mm
 Letter-code class (list_letter_codes), e.g. relay	Classe do código de letras (list_letter_codes), p. ex. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Níveis de um bloco: designation (níveis que compartilham uma designação continuam compartilhando uma; padrão), block (um número para o bloco, de modo que 3, 4+, 5- com letters=keep viram 1, 1+, 1-) ou each (um número para cada nível)
+Levels of each block; without it all terminals form one	Níveis de cada bloco; sem isso, todos os bornes formam um só
 Library id or customer rule set name to no longer verify against	ID da biblioteca ou nome do conjunto de regras do cliente com base no qual não verificar mais
 Library id or customer rule set name to verify against	ID da biblioteca ou nome do conjunto de regras do cliente com base no qual verificar
 Library the symbols are listed under (default: KiCad)	Biblioteca na qual os símbolos são listados (padrão: KiCad)
@@ -1476,6 +1480,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Ordena uma vez os bornes de uma régua por um critério; os níveis de um bloco permanecem juntos
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Origem de uma conexão: placement (a extremidade posicionada primeiro) ou tag_order (a extremidade cuja identificação vem primeiro)
 Spare terminals at the end of the strip	Bornes de reserva no fim da régua
+Splits multi-level terminals of a strip into single terminals side by side	Separa os bornes de vários níveis de uma régua em bornes simples lado a lado
 Springback in percent of the angle	Retorno elástico em porcentagem do ângulo
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normas separadas por vírgulas, a primeira correspondência vence, p. ex. acme, nfpa; vazio: só General; os nomes são escritos em minúsculas e só contêm letras, dígitos, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Recomeçar em cada página cuja designação (estrutura e tipo de documento) difere da página anterior
@@ -1591,6 +1596,7 @@ The end: from or to	A extremidade: from ou to
 The feedback (CSV with header or JSON)	O retorno (CSV com cabeçalho ou JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	O arquivo do qual a nova revisão foi lida, para vinculá-lo no lugar (padrão: o arquivo vinculado permanece)
 The first page number must not be negative	O primeiro número de página não pode ser negativo
+The first terminal of a block is on its top level instead of the bottom	O primeiro borne de um bloco fica no nível superior em vez do inferior
 The format xlsx needs a path	O formato xlsx precisa de um caminho
 The group to show: its path from an earlier answer (default: the outermost groups)	O grupo a mostrar: o seu path de uma resposta anterior (padrão: os grupos mais externos)
 The items of General are the project's own: edit them where they are	Os itens de General são os do próprio projeto: edite-os onde estão

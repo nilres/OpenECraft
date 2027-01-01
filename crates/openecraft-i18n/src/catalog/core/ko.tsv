@@ -64,6 +64,7 @@ A section number must not be empty or contain a dot	구역 번호는 비어 있�
 A task area is at least 100 mm wide and deep	작업 영역의 너비와 깊이는 최소 100 mm입니다
 A task area lies between the floor and the ceiling at {} mm	작업 영역은 바닥과 천장 사이 {} mm에 있습니다
 A template writes programs of sheets, not of copper bars	템플릿은 판의 프로그램을 작성하며 구리 바에는 사용할 수 없습니다
+A terminal has at most {} levels	단자의 단은 최대 {}개입니다
 A text of {} is closer than {} mm to a text of {}	{}의 텍스트가 {} mm보다 가깝습니다: {}의 텍스트
 A text of {} is {} mm high, less than the least height of {} mm	{}의 텍스트 높이가 {} mm로 하한 높이 {} mm보다 작습니다
 A text of {} is {} mm high, less than {} mm	{}의 텍스트 높이가 {} mm로 {} mm보다 작습니다
@@ -1150,6 +1151,8 @@ Manual switch NO	수동 스위치 a접점
 Manual switch NO, latching	수동 스위치 a접점, 래칭
 Manufacturer's table	제조업체 표
 Manufacturing line (stations as levels)	제조 라인(스테이션을 레벨로)
+Mark at least two terminals to join	결합할 단자를 두 개 이상 표시하세요
+Mark at least {} terminals for {} levels	단자를 {}개 이상 표시하세요({}단의 경우)
 Marker {}	마커 {}
 Marking (CSV)	마킹(CSV)
 Marking (Excel)	마킹(Excel)
@@ -1334,6 +1337,7 @@ No window {}	창문 {} 없음
 No wires at the pins of {}	{}의 핀에 전선이 없습니다
 Nominal discharge current	공칭 방전 전류
 Non-return valve	논리턴 밸브
+None of the marked terminals has several levels	표시한 단자 중에 다단 단자가 없습니다
 Not a DWG file	DWG 파일이 아닙니다
 Not a DXF file	DXF 파일이 아님
 Not a DXF file (binary DXF is not supported)	DXF 파일이 아님(바이너리 DXF는 지원되지 않음)
@@ -3117,6 +3121,7 @@ yellow	노랑
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {}의 두께는 {} mm이며, {}은(는) 최대 {} mm까지 가공합니다
 {}: there is no letter-code class {}	{}: 문자 코드 클래스 {}이(가) 없습니다
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 주 기능의 유일한 배치입니다. set_main_function으로 역할을 옮기거나 delete_device로 장치를 삭제하십시오
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: 두 단자가 {}이(가) 됩니다. 각 명칭이 한 번만 있도록 먼저 번호를 매기세요
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: 전압 강하를 {} A로 확인했습니다. 이는 {} 및 상위 보호 장치의 정격 전류에 따른 최대 전류입니다
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 전원에서 {1}까지의 전압 강하가 확인되지 않음: 최대 전류에서 {2} %로 {3} %를 초과함
 {}: voltage drop {} V ({} %) above {} %	{0}: 전압 강하 {1} V({2} %)가 {3} %를 초과함

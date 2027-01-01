@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	A látási feladat területe legalább 100 mm széles és mély
 A task area lies between the floor and the ceiling at {} mm	A látási feladat területe a padló és a mennyezet között van, {} mm magasságban
 A template writes programs of sheets, not of copper bars	A sablon lemezek programjait írja, nem rézsínekét
+A terminal has at most {} levels	Egy sorkapocsnak legfeljebb {} szintje lehet
 A text of {} is closer than {} mm to a text of {}	{} egyik szövege {} mm-nél közelebb van {} egyik szövegéhez
 A text of {} is {} mm high, less than the least height of {} mm	{} egyik szövege {} mm magas, kevesebb mint a {} mm-es alsó magassághatár
 A text of {} is {} mm high, less than {} mm	{} egyik szövege {} mm magas, kevesebb mint {} mm
@@ -1216,6 +1217,8 @@ Manual switch NO	Kézi kapcsoló, záróérintkező
 Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manufacturer's table	Gyártói táblázat
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
+Mark at least two terminals to join	Jelöljön meg legalább két egyesítendő sorkapcsot
+Mark at least {} terminals for {} levels	Jelöljön meg legalább {} sorkapcsot {} szinthez
 Marker {}	{}. felirat
 Marking (CSV)	Feliratozás (CSV)
 Marking (Excel)	Feliratozás (Excel)
@@ -1404,6 +1407,7 @@ No window {}	Nincs ilyen ablak: {}
 No wires at the pins of {}	Nincs vezeték a(z) {} lábain
 Nominal discharge current	Névleges levezetési áram
 Non-return valve	Visszacsapó szelep
+None of the marked terminals has several levels	A megjelölt sorkapcsok egyikének sincs több szintje
 Not a DWG file	Nem DWG-fájl
 Not a DXF file	Nem DXF-fájl
 Not a DXF file (binary DXF is not supported)	Nem DXF-fájl (a bináris DXF nem támogatott)
@@ -3258,6 +3262,7 @@ yellow	sárga
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: a(z) {} {} mm vastag, {} legfeljebb {} mm-t fogad
 {}: there is no letter-code class {}	{}: nincs {} betűkód-osztály
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: ez a főfunkció egyetlen elhelyezése; helyezze át a szerepet a set_main_function paranccsal, vagy törölje a készüléket a delete_device paranccsal
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: két sorkapocs is {} lenne; először számozza meg őket, hogy minden megnevezés csak egyszer szerepeljen
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: feszültségesés ellenőrizve {} A árammal, a legnagyobbal a(z) {} és az előtte lévő védelmi készülék névleges árama szerint
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: a feszültségesés a betáplálástól eddig: {} nincs igazolva: {} %, ha a fogyasztók a legnagyobb áramukat veszik fel, több mint {} %
 {}: voltage drop {} V ({} %) above {} %	{}: feszültségesés {} V ({} %), több mint {} %

@@ -1159,6 +1159,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Primul din listă
 First row	Primul rând
 First rung	Prima treaptă
+First terminal on the top level	Prima bornă pe nivelul de sus
 First value	Prima valoare
 Fit all plastic covers	Montează toate capacele din plastic
 Fit in	Încadrare între
@@ -1491,6 +1492,8 @@ Its pages and subsections go to the section above	Paginile și subsecțiunile ei
 Its pages replace the pages taken out	Paginile sale înlocuiesc paginile extrase
 Its wires take their values from the potential or the project default again	Conductoarele ei preiau din nou valorile de la potențial sau de la valoarea implicită a proiectului
 Join collinear wires	Unire conductoare coliniare
+Join the marked rows in groups of {}	Unește rândurile marcate în grupuri de câte {}
+Join the marked rows into one terminal	Unește rândurile marcate într-o singură bornă
 Joins	Leagă
 Joins wire pieces in a line where nothing else connects (current page)	Unește segmentele de conductor aflate pe o linie unde nu se conectează nimic altceva (pagina curentă)
 Jumper {}	Puntea {}
@@ -3003,6 +3006,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Turație: {} %
 Spline	Spline
 Split down	Împarte în jos
+Split into single terminals	Separare în borne simple
 Split project	Proiect divizat
 Split right	Împarte la dreapta
 Stamp	Ștampilă

@@ -1159,6 +1159,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Första i listan
 First row	Första raden
 First rung	Första stegpinnen
+First terminal on the top level	Första plinten på den översta våningen
 First value	Första värde
 Fit all plastic covers	Montera alla plastkåpor
 Fit in	Passa in emellan
@@ -1491,6 +1492,8 @@ Its pages and subsections go to the section above	Dess sidor och underavsnitt fl
 Its pages replace the pages taken out	Dess sidor ersätter de utlyfta sidorna
 Its wires take their values from the potential or the project default again	Dess ledningar får åter sina värden från potentialen eller projektets standard
 Join collinear wires	Slå ihop kolinjära ledningar
+Join the marked rows in groups of {}	Förena de markerade raderna i grupper om {}
+Join the marked rows into one terminal	Förena de markerade raderna till en plint
 Joins	Förbinder
 Joins wire pieces in a line where nothing else connects (current page)	Slår ihop ledningsdelar i en linje där inget annat ansluter (aktuell sida)
 Jumper {}	Bygel {}
@@ -3003,6 +3006,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Varvtal: {} %
 Spline	Spline
 Split down	Dela nedåt
+Split into single terminals	Dela upp i enkla plintar
 Split project	Delat projekt
 Split right	Dela åt höger
 Stamp	Stämpel

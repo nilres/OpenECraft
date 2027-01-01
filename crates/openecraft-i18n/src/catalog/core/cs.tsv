@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Oblast zrakového úkolu je široká a hluboká alespoň 100 mm
 A task area lies between the floor and the ceiling at {} mm	Oblast zrakového úkolu leží mezi podlahou a stropem ve výšce {} mm
 A template writes programs of sheets, not of copper bars	Šablona zapisuje programy pro plechy, ne pro měděné přípojnice
+A terminal has at most {} levels	Svorka má nejvýše {} pater
 A text of {} is closer than {} mm to a text of {}	Text prvku {} je blíže než {} mm k textu prvku {}
 A text of {} is {} mm high, less than the least height of {} mm	Text prvku {} je vysoký {} mm, méně než nejmenší výška {} mm
 A text of {} is {} mm high, less than {} mm	Text prvku {} je vysoký {} mm, méně než {} mm
@@ -1218,6 +1219,8 @@ Manual switch NO	Ruční spínač, spínací
 Manual switch NO, latching	Ruční spínač, spínací, s aretací
 Manufacturer's table	Tabulka výrobce
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
+Mark at least two terminals to join	Označte alespoň dvě svorky ke spojení
+Mark at least {} terminals for {} levels	Označte alespoň {} svorek pro {} pater
 Marker {}	Popis {}
 Marking (CSV)	Popisování (CSV)
 Marking (Excel)	Popisování (Excel)
@@ -1406,6 +1409,7 @@ No window {}	Žádné okno {}
 No wires at the pins of {}	Žádné vodiče na pinech {}
 Nominal discharge current	Jmenovitý výbojový proud
 Non-return valve	Zpětný ventil
+None of the marked terminals has several levels	Žádná z označených svorek nemá více pater
 Not a DWG file	Není soubor DWG
 Not a DXF file	Nejde o soubor DXF
 Not a DXF file (binary DXF is not supported)	Nejde o soubor DXF (binární DXF není podporováno)
@@ -3263,6 +3267,7 @@ yellow	žlutá
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} má tloušťku {} mm, {} zpracuje nejvýše {} mm
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: toto je jediné umístění hlavní funkce; přesuňte roli pomocí set_main_function nebo odstraňte přístroj pomocí delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: dvě svorky by byly {}; nejprve je očíslujte, aby se každé označení vyskytovalo jen jednou
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: úbytek napětí ověřen s {} A, největším proudem podle jmenovitých proudů {} a předřazeného jisticího přístroje
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: úbytek napětí od napájení k {} neověřen: {} %, když spotřebiče odebírají největší proud, nad {} %
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %

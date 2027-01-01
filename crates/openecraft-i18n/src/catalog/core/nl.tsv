@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
 A template writes programs of sheets, not of copper bars	Een sjabloon schrijft programma's voor platen, niet voor koperrails
+A terminal has at most {} levels	Een klem heeft hoogstens {} etages
 A text of {} is closer than {} mm to a text of {}	Een tekst van {} staat dichter dan {} mm bij een tekst van {}
 A text of {} is {} mm high, less than the least height of {} mm	Een tekst van {} is {} mm hoog, minder dan de kleinste hoogte van {} mm
 A text of {} is {} mm high, less than {} mm	Een tekst van {} is {} mm hoog, minder dan {} mm
@@ -1219,6 +1220,8 @@ Manual switch NO	Handschakelaar maakcontact
 Manual switch NO, latching	Handschakelaar maakcontact, vergrendelend
 Manufacturer's table	Fabrikanttabel
 Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
+Mark at least two terminals to join	Markeer minstens twee klemmen om samen te voegen
+Mark at least {} terminals for {} levels	Markeer minstens {} klemmen voor {} etages
 Marker {}	Markering {}
 Marking (CSV)	Markering (CSV)
 Marking (Excel)	Markering (Excel)
@@ -1406,6 +1409,7 @@ No window {}	Geen raam {}
 No wires at the pins of {}	Geen draden aan de pinnen van {}
 Nominal discharge current	Nominale ontladingsstroom
 Non-return valve	Terugslagventiel
+None of the marked terminals has several levels	Geen van de gemarkeerde klemmen heeft meerdere etages
 Not a DWG file	Geen DWG-bestand
 Not a DXF file	Geen DXF-bestand
 Not a DXF file (binary DXF is not supported)	Geen DXF-bestand (binaire DXF wordt niet ondersteund)
@@ -3270,6 +3274,7 @@ yellow	geel
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} is {} mm dik, {} verwerkt maximaal {} mm
 {}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dit is de enige plaatsing van de hoofdfunctie; draag de rol over met set_main_function of verwijder het apparaat met delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: twee klemmen zouden {} zijn; nummer ze eerst, zodat elke benaming maar één keer voorkomt
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spanningsval gecontroleerd met {} A, de hoogste stroom volgens de nominale stromen van {} en van de beveiliging ervoor
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spanningsval van de voeding tot {} niet geverifieerd: {} % als de belastingen hun hoogste stroom opnemen, boven {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spanningsval {} V ({} %) boven {} %

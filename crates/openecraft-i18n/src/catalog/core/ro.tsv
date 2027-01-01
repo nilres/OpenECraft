@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	O zonă de lucru are cel puțin 100 mm lățime și adâncime
 A task area lies between the floor and the ceiling at {} mm	O zonă de lucru se află între podea și tavan, la {} mm
 A template writes programs of sheets, not of copper bars	Un șablon scrie programe pentru table, nu pentru bare de cupru
+A terminal has at most {} levels	O bornă are cel mult {} niveluri
 A text of {} is closer than {} mm to a text of {}	Un text al {} este la mai puțin de {} mm de un text al {}
 A text of {} is {} mm high, less than the least height of {} mm	Un text al {} are înălțimea de {} mm, mai mică decât înălțimea cea mai mică de {} mm
 A text of {} is {} mm high, less than {} mm	Un text al {} are înălțimea de {} mm, mai mică de {} mm
@@ -1217,6 +1218,8 @@ Manual switch NO	Comutator manual ND
 Manual switch NO, latching	Comutator manual ND, cu reținere
 Manufacturer's table	Tabelul producătorului
 Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
+Mark at least two terminals to join	Marcați cel puțin două borne de unit
+Mark at least {} terminals for {} levels	Marcați cel puțin {} borne pentru {} niveluri
 Marker {}	Marcajul {}
 Marking (CSV)	Marcare (CSV)
 Marking (Excel)	Marcare (Excel)
@@ -1405,6 +1408,7 @@ No window {}	Nicio fereastră {}
 No wires at the pins of {}	Niciun fir la pinii lui {}
 Nominal discharge current	Curent nominal de descărcare
 Non-return valve	Supapă de reținere
+None of the marked terminals has several levels	Niciuna dintre bornele marcate nu are mai multe niveluri
 Not a DWG file	Nu este un fișier DWG
 Not a DXF file	Nu este un fișier DXF
 Not a DXF file (binary DXF is not supported)	Nu este un fișier DXF (DXF binar nu este acceptat)
@@ -3260,6 +3264,7 @@ yellow	galben
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: aceasta este singura plasare a funcției principale; mutați rolul cu set_main_function sau ștergeți dispozitivul cu delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: două borne ar fi {}; numerotați-le mai întâi, pentru ca fiecare denumire să apară o singură dată
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: căderea de tensiune verificată cu {} A, curentul maxim conform curenților nominali ai {} și ai dispozitivului de protecție din amonte
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: căderea de tensiune de la alimentare până la {} neverificată: {} % dacă sarcinile absorb curentul maxim, peste {} %
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %

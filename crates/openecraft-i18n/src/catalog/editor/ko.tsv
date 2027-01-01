@@ -1126,6 +1126,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	목록의 첫 번째
 First row	첫 행
 First rung	첫 번째 가로줄
+First terminal on the top level	첫 번째 단자를 가장 위 단에 배치
 First value	첫 번째 값
 Fit all plastic covers	모든 플라스틱 커버 장착
 Fit in	사이에 맞추기
@@ -1451,6 +1452,8 @@ Its pages and subsections go to the section above	페이지와 하위 구역은 
 Its pages replace the pages taken out	해당 페이지가 반출된 페이지를 대체합니다
 Its wires take their values from the potential or the project default again	해당 전선은 다시 전위 또는 프로젝트 기본값에서 값을 받습니다
 Join collinear wires	동일 선상의 전선 결합
+Join the marked rows in groups of {}	표시한 행을 {}개 단위로 결합
+Join the marked rows into one terminal	표시한 행을 하나의 단자로 결합
 Joins wire pieces in a line where nothing else connects (current page)	다른 연결이 없는 곳에서 일직선상의 전선 조각을 결합합니다(현재 페이지)
 Jumper {}	점퍼 {}
 Jumps over the other:	다른 전선을 넘음:
@@ -2909,6 +2912,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	속도: {} %
 Spline	스플라인
 Split down	아래로 분할
+Split into single terminals	단일 단자로 분리
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할
 Stamp	도장

@@ -1158,6 +1158,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Перший зі списку
 First row	Перший рядок
 First rung	Перший щабель
+First terminal on the top level	Перша клема на верхньому ярусі
 First value	Перше значення
 Fit all plastic covers	Встановити всі пластикові кришки
 Fit in	Вписати між
@@ -1490,6 +1491,8 @@ Its pages and subsections go to the section above	Його сторінки та
 Its pages replace the pages taken out	Його сторінки замінюють винесені сторінки
 Its wires take their values from the potential or the project default again	Його проводи знову беруть значення від потенціалу або значення проєкту за замовчуванням
 Join collinear wires	Об’єднати колінеарні проводи
+Join the marked rows in groups of {}	Об'єднати позначені рядки в групи по {}
+Join the marked rows into one terminal	Об'єднати позначені рядки в одну клему
 Joins	З'єднує
 Joins wire pieces in a line where nothing else connects (current page)	Об’єднує відрізки проводів на одній лінії, де більше нічого не підключено (поточна сторінка)
 Jumper {}	Перемичка {}
@@ -3002,6 +3005,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Швидкість обертання: {} %
 Spline	Сплайн
 Split down	Розділити донизу
+Split into single terminals	Розділити на одиночні клеми
 Split project	Розділений проєкт
 Split right	Розділити праворуч
 Stamp	Штамп

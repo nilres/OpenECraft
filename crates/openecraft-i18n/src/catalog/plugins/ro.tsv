@@ -576,10 +576,12 @@ Identifier, e.g. A1 or CAB1	Identificator, de ex. A1 sau CAB1
 Ids of interruption points	ID-urile punctelor de întrerupere
 Ids of page items	ID-uri ale elementelor de pagină
 Ids of symbols and connection symbols (default: all symbols of the page)	Id-urile simbolurilor și ale simbolurilor de conexiune (implicit: toate simbolurile paginii)
+Ids of terminals of the blocks to split (see get_strip)	Id-urile bornelor din blocurile de separat (vezi get_strip)
 Ids of the kept content (default: all of it)	Id-urile conținutului păstrat (implicit: tot)
 Ids of the pages to move, instead of or beside their names	ID-urile paginilor de mutat, în locul numelor sau pe lângă ele
 Ids of the symbols of the pins to move (see get_plug)	Id-urile simbolurilor pinilor de mutat (vezi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id-urile simbolurilor pinilor de numerotat (vezi get_plug); fără ele, toți
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id-urile bornelor de unit (vezi get_strip); un bloc se unește cu toate nivelurile sale
 Ids of the terminals to move (see get_strip)	Id-urile bornelor de mutat (vezi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id-urile bornelor de numerotat (vezi get_strip); fără ele, toate
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminarea pe planul util pe care trebuie să o atingă câmpul, în lx; fără: ce cere încăperea
@@ -628,6 +630,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Culoarea lui (indice de culoare AutoCAD, 1 până la 255)
 Its name	Numele său
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Unește cu dispozitivul noii etichete dacă există: funcțiile, articolele și datele trec la el (implicit dezactivat)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Unește bornele unui șir în borne multinivel, în ordinea șirului: toate într-una sau în grupuri cu numărul de niveluri indicat (opt borne câte trei dau două blocuri și două borne simple); denumirile și punțile rămân
 Jumper number	Număr de punte
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Păstrează conexiunile (implicit): conductoarele conectate se întind, conductoarele mutate rămân pe punctele de conexiune și conductoarele unde se termină; false le deconectează
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Menținerea gradului de protecție: schimbător de căldură sau agregat de răcire în locul ventilatoarelor cu filtru
@@ -696,6 +699,7 @@ Length inside an enclosure per end in metres	Lungime în interiorul unei carcase
 Length of a shield pigtail in mm	Lungimea unui pigtail de ecran în mm
 Letter-code class (list_letter_codes), e.g. relay	Clasa codului de litere (list_letter_codes), de ex. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Nivelurile unui bloc: designation (nivelurile care au aceeași denumire o păstrează în comun; implicit), block (un număr pentru bloc, astfel că 3, 4+, 5- cu letters=keep devin 1, 1+, 1-) sau each (un număr pentru fiecare nivel)
+Levels of each block; without it all terminals form one	Niveluri pentru fiecare bloc; fără acesta toate bornele formează unul singur
 Library id or customer rule set name to no longer verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care nu se mai verifică
 Library id or customer rule set name to verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care se verifică
 Library the symbols are listed under (default: KiCad)	Biblioteca sub care sunt listate simbolurile (implicit: KiCad)
@@ -1475,6 +1479,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sortează o singură dată bornele unui șir după un criteriu; nivelurile unui bloc rămân împreună
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Sursa unei conexiuni: placement (capătul plasat primul) sau tag_order (capătul al cărui marcaj de echipament vine primul)
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
+Splits multi-level terminals of a strip into single terminals side by side	Separă bornele multinivel ale unui șir în borne simple una lângă alta
 Springback in percent of the angle	Revenirea elastică în procente din unghi
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarde separate prin virgule, prima potrivire câștigă, de ex. acme, nfpa; gol: doar General; numele se scriu cu litere mici și conțin doar litere, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Reîncepe la fiecare pagină a cărei denumire (structură și tip de document) diferă de pagina anterioară
@@ -1590,6 +1595,7 @@ The end: from or to	Capătul: from sau to
 The feedback (CSV with header or JSON)	Confirmarea (CSV cu antet sau JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	Fișierul din care s-a citit revizia nouă, de legat în loc (implicit: fișierul legat rămâne)
 The first page number must not be negative	Primul număr de pagină nu trebuie să fie negativ
+The first terminal of a block is on its top level instead of the bottom	Prima bornă a unui bloc este pe nivelul de sus în loc de cel de jos
 The format xlsx needs a path	Formatul xlsx necesită o cale
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupul de afișat: valoarea path dintr-un răspuns anterior (implicit: grupurile exterioare)
 The items of General are the project's own: edit them where they are	Elementele din General sunt ale proiectului: editați-le acolo unde sunt

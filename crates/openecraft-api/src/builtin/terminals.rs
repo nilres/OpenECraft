@@ -13,6 +13,7 @@ use openecraft_core::model::{JumperKind, Project};
 use openecraft_core::panel;
 use openecraft_core::strips::{self, ElementKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::terminal_join;
 use serde_json::{json, Value};
 
 pub struct Terminals;
@@ -170,6 +171,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sorts the terminals of a strip once by a criterion; the levels of a block stay together"),
         params: &[STRIP, param_values("by", tr_const!("designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)"), &SortBy::KEYS)],
         run: sort_strip,
+    },
+    CtxSpec {
+        name: "join_terminals",
+        help: tr_const!("Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay"),
+        params: &[
+            STRIP,
+            param("ids", Kind::Ids, tr_const!("Ids of the terminals to join (see get_strip); a block joins with all its levels")),
+            optional("levels", Kind::Int, tr_const!("Levels of each block; without it all terminals form one")).range(2, 9),
+            optional("falling", Kind::Bool, tr_const!("The first terminal of a block is on its top level instead of the bottom")),
+        ],
+        run: join_terminals,
+    },
+    CtxSpec {
+        name: "split_terminals",
+        help: tr_const!("Splits multi-level terminals of a strip into single terminals side by side"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of terminals of the blocks to split (see get_strip)"))],
+        run: split_terminals,
     },
     CtxSpec {
         name: "renumber_strip",
@@ -447,6 +465,29 @@ fn sort_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let conns = if by == SortBy::Cable { Analysis::build(prj).connections } else { Default::default() };
         panel::refitting(prj, &strip, |prj| member_order::sort_strip(prj, &conns, &strip, by));
         get_strip(prj, a)
+    })
+}
+
+fn join_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let levels = int_in(a, "levels", 2, 9)?.map(|n| n as u8);
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let n = panel::refitting(prj, &strip, |prj| terminal_join::join(prj, &strip, &a.ids("ids"), levels, a.flag("falling")))?;
+        let mut out = get_strip(prj, a)?;
+        out["joined"] = json!(n);
+        Ok(out)
+    })
+}
+
+fn split_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let n = panel::refitting(prj, &strip, |prj| terminal_join::split(prj, &strip, &a.ids("ids")))?;
+        let mut out = get_strip(prj, a)?;
+        out["split"] = json!(n);
+        Ok(out)
     })
 }
 

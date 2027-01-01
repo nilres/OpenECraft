@@ -577,10 +577,12 @@ Identifier, e.g. A1 or CAB1	Betegnelse, f.eks. A1 eller CAB1
 Ids of interruption points	Id'er for afbrydelsespunkter
 Ids of page items	Id'er for sideelementer
 Ids of symbols and connection symbols (default: all symbols of the page)	Id'er for symboler og forbindelsessymboler (standard: alle symboler på siden)
+Ids of terminals of the blocks to split (see get_strip)	Id'er for klemmer i de blokke, der skal opdeles (se get_strip)
 Ids of the kept content (default: all of it)	Id'er for det bevarede indhold (standard: det hele)
 Ids of the pages to move, instead of or beside their names	ID'er for siderne, der skal flyttes, i stedet for eller ud over navnene
 Ids of the symbols of the pins to move (see get_plug)	Id'er for symbolerne for de ben, der skal flyttes (se get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id'er for symbolerne for de ben, der skal nummereres (se get_plug); uden dem alle
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id'er for de klemmer, der skal samles (se get_strip); en blok samles med alle sine etager
 Ids of the terminals to move (see get_strip)	Id'er for de klemmer, der skal flyttes (se get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id'er for de klemmer, der skal nummereres (se get_strip); uden dem alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrke på arbejdsplanet, som feltet skal nå, i lx; uden: det, rummet kræver
@@ -629,6 +631,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Dets farve (AutoCAD-farveindeks, 1 til 255)
 Its name	Dets navn
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Sammenlæg med enheden med den nye betegnelse, hvis den findes: funktioner, varer og data går til den (standard fra)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Samler klemmer i en klemrække til etageklemmer i klemrækkens rækkefølge: alle til én eller i grupper med det angivne antal etager (otte klemmer tre ad gangen giver to blokke og to enkelte); betegnelser og broer bevares
 Jumper number	Bronummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bevar forbindelserne (standard): tilsluttede ledninger strækkes, flyttede ledninger bliver på de tilslutningspunkter og ledninger, hvor de ender; false kobler dem fra
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
@@ -697,6 +700,7 @@ Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Etager i en blok: designation (etager med fælles betegnelse beholder en fælles; standard), block (ét nummer til blokken, så 3, 4+, 5- med letters=keep bliver til 1, 1+, 1-) eller each (et nummer til hver etage)
+Levels of each block; without it all terminals form one	Etager i hver blok; uden angivelse danner alle klemmer én
 Library id or customer rule set name to no longer verify against	Biblioteks-id eller navn på kunderegelsæt, der ikke længere skal verificeres op imod
 Library id or customer rule set name to verify against	Biblioteks-id eller navn på kunderegelsæt, der skal verificeres op imod
 Library the symbols are listed under (default: KiCad)	Bibliotek, som symbolerne vises under (standard: KiCad)
@@ -1476,6 +1480,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sorterer klemmerne i en klemrække én gang efter et kriterium; etagerne i en blok bliver sammen
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Kilde for en forbindelse: placement (den ende, der blev placeret først) eller tag_order (den ende, hvis apparatbetegnelse kommer først)
 Spare terminals at the end of the strip	Reserveklemmer i enden af klemrækken
+Splits multi-level terminals of a strip into single terminals side by side	Opdeler etageklemmer i en klemrække i enkelte klemmer ved siden af hinanden
 Springback in percent of the angle	Tilbagefjedring i procent af vinklen
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarder adskilt med kommaer, første match vinder, f.eks. acme, nfpa; tom: kun General; navne skrives med små bogstaver og indeholder kun bogstaver, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Start forfra på hver side, hvis betegnelse (struktur og dokumenttype) afviger fra den forrige side
@@ -1591,6 +1596,7 @@ The end: from or to	Enden: from eller to
 The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsrække eller JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen, den nye revision blev læst fra, som skal knyttes i stedet (standard: den tilknyttede fil bevares)
 The first page number must not be negative	Første sidenummer må ikke være negativt
+The first terminal of a block is on its top level instead of the bottom	Den første klemme i en blok sidder på den øverste etage i stedet for den nederste
 The format xlsx needs a path	Formatet xlsx kræver en sti
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen, der vises: dens path fra et tidligere svar (standard: de yderste grupper)
 The items of General are the project's own: edit them where they are	Elementerne i General er projektets egne: redigér dem, hvor de er

@@ -1159,6 +1159,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	První ze seznamu
 First row	První řádek
 First rung	První příčka
+First terminal on the top level	První svorka na horním patře
 First value	První hodnota
 Fit all plastic covers	Nasadit všechny plastové kryty
 Fit in	Vsadit mezi
@@ -1491,6 +1492,8 @@ Its pages and subsections go to the section above	Jeho stránky a pododdíly př
 Its pages replace the pages taken out	Jeho stránky nahradí vyčleněné stránky
 Its wires take their values from the potential or the project default again	Její vodiče převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
 Join collinear wires	Sloučit souosé vodiče
+Join the marked rows in groups of {}	Spojit označené řádky do skupin po {}
+Join the marked rows into one terminal	Spojit označené řádky do jedné svorky
 Joins	Spojuje
 Joins wire pieces in a line where nothing else connects (current page)	Sloučí úseky vodičů v přímce, kde se nic jiného nepřipojuje (aktuální stránka)
 Jumper {}	Propojka {}
@@ -3003,6 +3006,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Otáčky: {} %
 Spline	Spline
 Split down	Rozdělit dolů
+Split into single terminals	Rozdělit na jednotlivé svorky
 Split project	Rozdělený projekt
 Split right	Rozdělit vpravo
 Stamp	Razítko

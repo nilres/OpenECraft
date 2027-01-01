@@ -571,10 +571,12 @@ Identifier, e.g. A1 or CAB1	識別子 (例: A1 または CAB1)
 Ids of interruption points	中断ポイントの ID
 Ids of page items	ページアイテムの ID
 Ids of symbols and connection symbols (default: all symbols of the page)	シンボルおよび接続シンボルの id（既定：ページのすべてのシンボル）
+Ids of terminals of the blocks to split (see get_strip)	分割するブロックの端子の ID (get_strip を参照)
 Ids of the kept content (default: all of it)	保持されている内容の id (既定: すべて)
 Ids of the pages to move, instead of or beside their names	移動するページの ID（名前の代わり、または名前に加えて）
 Ids of the symbols of the pins to move (see get_plug)	移動するピンの記号の ID (get_plug を参照)
 Ids of the symbols of the pins to number (see get_plug); without them all	番号を付けるピンのシンボル ID (get_plug を参照)。指定しない場合はすべて
+Ids of the terminals to join (see get_strip); a block joins with all its levels	結合する端子の ID (get_strip を参照)。ブロックはすべての段とともに結合されます
 Ids of the terminals to move (see get_strip)	移動する端子の ID (get_strip を参照)
 Ids of the terminals to number (see get_strip); without them all	番号を付ける端子の ID (get_strip を参照)。指定しない場合はすべて
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	フィールドが達するべき作業面の照度(lx)。省略時: 部屋が求める値
@@ -622,6 +624,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	その色 (AutoCAD の色番号、1 から 255)
 Its name	その名前
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	新しい名前のデバイスが存在する場合は結合します：機能、部品、データはそのデバイスに移ります（既定はオフ）
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	端子台の端子を端子台の順に多段端子へ結合します: すべてを 1 つに、または指定した段数ごとのグループにします (8 個の端子を 3 個ずつにすると 2 つのブロックと 2 つの単段端子になります)。名称とジャンパーは変わりません
 Jumper number	ジャンパー番号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
@@ -686,6 +689,7 @@ Length inside an enclosure per end in metres	端ごとのエンクロージャ�
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	ブロックの段: designation (名称を共有する段は引き続き共有する。既定)、block (ブロックに 1 つの番号。letters=keep では 3, 4+, 5- が 1, 1+, 1- になります)、each (段ごとに 1 つの番号)
+Levels of each block; without it all terminals form one	各ブロックの段数。指定しない場合はすべての端子で 1 つになります
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
 Light transmittance of the glass, above 0 up to 1	ガラスの光透過率、0より大きく1まで
@@ -1456,6 +1460,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	端子台の端子を条件に従って一度だけ並べ替えます。ブロックの各段はまとまったままです
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	接続のソース：placement（先に配置された端）または tag_order（機器タグが先に来る端）
 Spare terminals at the end of the strip	端子台の末尾の予備端子
+Splits multi-level terminals of a strip into single terminals side by side	端子台の多段端子を、横に並ぶ単段端子に分割します
 Springback in percent of the angle	角度に対するスプリングバック (%)
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	カンマ区切りの規格。最初に一致したものが優先 (例: acme, nfpa)。空: General のみ。名前は小文字で書かれ、英字、数字、_ - . のみを含みます
 Start again on every page whose designation (structure and document kind) differs from the page before	識別子 (構造と文書種別) が前のページと異なるページごとに番号をリセットする
@@ -1569,6 +1574,7 @@ The end: from or to	端: from または to
 The feedback (CSV with header or JSON)	フィードバック (ヘッダー付き CSV または JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	新しい版の読み込み元のファイル、代わりにリンクする場合（既定：リンクされたファイルのまま）
 The first page number must not be negative	最初のページ番号に負の値は指定できません
+The first terminal of a block is on its top level instead of the bottom	ブロックの最初の端子は最下段ではなく最上段になります
 The format xlsx needs a path	形式 xlsx にはパスが必要です
 The group to show: its path from an earlier answer (default: the outermost groups)	表示するグループ: 以前の結果の path (既定: 最上位のグループ)
 The items of General are the project's own: edit them where they are	General の項目はプロジェクト自身のものです。その場所で編集してください

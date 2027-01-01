@@ -646,3 +646,43 @@ fn moving_and_sorting_terminals_are_typed_steps_that_undo() {
     step(&p, &prj, "move_terminals", json!({ "strip": "-X1", "ids": [id] }), true, &[]);
     step(&p, &prj, "sort_strip", json!({ "strip": "-X1", "by": "cable" }), true, &[]);
 }
+
+/// Roadmap F08.6: eight terminals joined in threes give two three-level terminals and two singles.
+#[test]
+fn eight_terminals_joined_in_threes_give_two_blocks_and_two_singles() {
+    let mut s = demo_session();
+    for label in ["4", "5", "6", "7", "8"] {
+        add_terminal(&mut s, label);
+    }
+    let strip = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap();
+    let ids = ["1", "2", "3", "4", "5", "6", "7", "8"].map(|n| strip["terminals"].as_array().unwrap().iter().find(|t| t["terminal"] == n).unwrap()["id"].as_u64().unwrap());
+    let joined = run(&mut s, "join_terminals", json!({ "strip": "-X1", "ids": ids, "levels": 3 })).unwrap();
+    assert_eq!(joined["joined"], 2);
+    assert_eq!(joined["blocks"], json!([["1", "2", "3"], ["4", "5", "6"], ["7"], ["8"], ["PE"]]));
+    // Blocks join with all their levels: 1, 2, 3 and 7 are four levels, the first on top.
+    let four = run(&mut s, "join_terminals", json!({ "strip": "-X1", "ids": [ids[1], ids[6]], "falling": true })).unwrap();
+    assert_eq!(four["blocks"], json!([["7", "3", "2", "1"], ["4", "5", "6"], ["8"], ["PE"]]));
+    assert!(four["level_problems"].as_array().unwrap().iter().all(|p| !p.as_str().unwrap().contains("stand next")), "{}", four["level_problems"]);
+    let split = run(&mut s, "split_terminals", json!({ "strip": "-X1", "ids": [ids[4]] })).unwrap();
+    assert_eq!((split["split"].clone(), split["blocks"].clone()), (json!(1), json!([["7", "3", "2", "1"], ["4"], ["5"], ["6"], ["8"], ["PE"]])));
+    // One terminal alone, no levels to split, no such terminal.
+    for (command, id) in [("join_terminals", ids[7]), ("split_terminals", ids[7]), ("join_terminals", 999_999)] {
+        assert!(run(&mut s, command, json!({ "strip": "-X1", "ids": [id] })).is_err());
+    }
+}
+
+/// The levels of a block that share a designation cannot stand side by side: they would be one terminal.
+#[test]
+fn levels_of_one_designation_are_not_split_into_one_terminal() {
+    let mut s = with_project(openecraft_core::sample::example("connector_handling").unwrap());
+    let ids = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap()["terminals"].as_array().unwrap().iter().map(|t| t["id"].as_u64().unwrap()).collect::<Vec<_>>();
+    run(&mut s, "number_terminals", json!({ "strip": "-X1", "levels": "block", "letters": "replace" })).unwrap();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    assert!(run(&mut s, "split_terminals", json!({ "strip": "-X1", "ids": [ids[0]] })).unwrap_err().contains("number them first"));
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+    // The jumpers stay on their terminals.
+    run(&mut s, "number_terminals", json!({ "strip": "-X1", "levels": "each" })).unwrap();
+    let split = run(&mut s, "split_terminals", json!({ "strip": "-X1", "ids": ids })).unwrap();
+    assert_eq!(split["blocks"], json!([["1"], ["2"], ["3"], ["4"], ["5"], ["6"]]));
+    assert_eq!(split["jumper_links"], json!([{ "a": "1", "b": "4", "kind": "plug_in" }, { "a": "3", "b": "6", "kind": "wire" }]));
+}

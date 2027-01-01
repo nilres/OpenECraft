@@ -1725,6 +1725,7 @@ First of the list	Luettelon ensimmäinen
 First row	Ensimmäinen rivi
 First rung	Ensimmäinen askelma
 First slot	Ensimmäinen paikka
+First terminal on the top level	Ensimmäinen riviliitin ylimpään kerrokseen
 First value	Ensimmäinen arvo
 Fit all plastic covers	Asenna kaikki muovisuojukset
 Fit in	Sovita väliin
@@ -2193,6 +2194,8 @@ Its rule decides again	Sen sääntö päättää taas
 Its wires take their values from the potential or the project default again	Sen johdot saavat arvonsa jälleen potentiaalista tai projektin oletuksesta
 Join	Liity
 Join collinear wires	Yhdistä samalla suoralla olevat johdot
+Join the marked rows in groups of {}	Yhdistä merkityt rivit {} ryhmiin
+Join the marked rows into one terminal	Yhdistä merkityt rivit yhdeksi riviliittimeksi
 Joins	Yhdistää
 Joins wire pieces in a line where nothing else connects (current page)	Yhdistää johdonpalat linjassa, jossa mitään muuta ei liity (nykyinen sivu)
 Journal not written	Toimintolokia ei kirjoitettu
@@ -4335,6 +4338,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Pyörimisnopeus: {} %
 Spline	Splini
 Split down	Jaa alas
+Split into single terminals	Jaa yksittäisiksi riviliittimiksi
 Split project	Jaettu projekti
 Split right	Jaa oikealle
 Stacked	Allekkain
