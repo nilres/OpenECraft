@@ -144,6 +144,7 @@ Accepted messages ({})	已接受的消息 ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	不再找到的已接受消息会消失；其他消息保持不变
 Across flats	对边宽度
 Active	激活
+Active: a filter that is not active stays in the form and keeps every row	激活: 未激活的筛选保留在表单中，并显示所有行
 Actuators on the door	柜门上的操作元件
 Add I/O point texts	添加 I/O 点文本
 Add a command	添加命令
@@ -1485,6 +1486,7 @@ Keep the numbers given	保留已分配的编号
 Keep the values	保留数值
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
+Keeps the rows that do not match the filter	显示与筛选不匹配的行
 Kept changes	保留的更改
 Kept in the settings file of the user and used by every project.	保存在用户的设置文件中，所有项目都使用。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	保存在用户的设置文件中。项目可以设置自己的撤销步数；名称和最近项目是这台计算机的设置。
@@ -1775,6 +1777,7 @@ Names as its author	自称的作者
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名称：letter（标识字母）、n（计数器）、page、column 和 row（设备放置的位置），用 & 连接；pad_digits(page, 2) 将第 9 页写为 09。没有 n 时，同一位置的第二个设备得到 .2。
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Navigators	导航器
+Negated	取反
 Neutral exchange file…	中性交换文件…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	始终不计：紧固件、导轨支架、母线支架、软管和管
 New block	新建块
@@ -2790,7 +2793,6 @@ Shade every second row	隔行加底色
 Share of the capacity kept free for later additions	为日后扩展保留的容量比例
 Share of the working plane that has it	具备该值的工作面占比
 Shared project {} – revision {}, user {}	共享项目 {} – 修订 {}，用户 {}
-Shield	屏蔽
 Shield pigtail	屏蔽辫线
 Shielded	带屏蔽
 Shielded analogue cables	屏蔽的模拟量电缆

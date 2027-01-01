@@ -384,12 +384,14 @@ Conduit	Installatiebuis
 Connected	Aangesloten
 Connection definition point on page {} is not on a wire	Verbindingsdefinitiepunt op pagina {} ligt niet op een draad
 Connection list	Verbindingslijst
+Connection path	Verbindingsweg
 Connection point descriptions	Beschrijvingen van aansluitpunten
 Connection point {} is in more than one pair the current passes through	Aansluitpunt {} staat in meer dan één paar waar de stroom doorheen gaat
 Connection point {} is not on the {} mm grid.	Aansluitpunt {} ligt niet op het raster van {} mm.
 Connection point {} lies on another one.	Aansluitpunt {} ligt op een ander aansluitpunt.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Het verbindingssymbool op pagina {} bedraadt zijn verbinding in een lus: de symbolen van de verbinding geven haar meer draden dan haar apparaten nodig hebben
 Connection symbols	Verbindingssymbolen
+Connection tracking	Verbindingen volgen
 Connection type	Aansluittype
 Connection {}	Verbinding {}
 Connection {} has contradicting connection definition points	Verbinding {} heeft tegenstrijdige verbindingsdefinitiepunten
@@ -820,6 +822,7 @@ Functional assignment (==)	Functionele toewijzing (==)
 Functional bonding	Functionele potentiaalvereffening
 Furniture is at least 10 mm wide, deep and high	Meubilair is minstens 10 mm breed, diep en hoog
 Furniture stands between the floor and the ceiling at {} mm	Meubilair staat op {} mm tussen de vloer en het plafond
+Further part	Overig artikel
 Further placement of	Verdere plaatsing van
 Further reference designations	Verdere referentieaanduidingen
 Fuse (NFPA)	Zekering (NFPA)
@@ -1062,6 +1065,9 @@ Item numbers of the project's symbols and function definitions	Itemnummers van d
 Items from standards further down the list	Items uit normen verder omlaag in de lijst
 Items that no longer fit on their face: {}	Elementen die niet meer op hun vlak passen: {}
 Items without a counterpart in {}: {}	Elementen zonder tegenhanger in {}: {}
+Its material	Hun materiaal
+Its part and its material	Hun artikel en hun materiaal
+Its part, without one its material	Hun artikel, zonder artikel hun materiaal
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
@@ -1384,6 +1390,7 @@ No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No pin {} on plug {}	Geen pin {} op stekker {}
 No plugs	Geen connectoren
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Geen eigenschap van het bestand heeft de naam van een eigenschap van het project: definieer er een met die naam of wijs ze toe met map
 No reference drawing {} on the page	Geen referentietekening {} op de pagina
 No report block at or below {}	Geen rapportblok op of onder {}
 No revision style with the ID {}	Geen revisiestijl met ID {}
@@ -1795,6 +1802,7 @@ Project property of the property database (by key)	Projecteigenschap van de eige
 Project revision	Projectrevisie
 Project symbols	Projectsymbolen
 Proof test interval	Interval proeftest
+Properties of an IFC file (.ifc)	Eigenschappen van een IFC-bestand (.ifc)
 Prospective short-circuit current	Prospectieve kortsluitstroom
 Protection against electric shock: the measures and their components	Bescherming tegen elektrische schok: de maatregelen en hun onderdelen
 Protection class	Beschermingsklasse
@@ -2068,6 +2076,7 @@ Semiconductor contactor 3-pole	Halfgeleidermagneetschakelaar 3-polig
 Sending stopped and the master library was changed: {} cannot be written ({})	Het verzenden is gestopt en de hoofdbibliotheek is gewijzigd: {} kan niet worden geschreven ({})
 Sensing distance	Schakelafstand
 Sensing principle	Detectieprincipe
+Sensor	Sensor
 Sensor and measurement	Sensoren en meting
 Sensor, measuring transducer	Sensor, meetomvormer
 Sensors	Sensoren
@@ -2194,6 +2203,7 @@ Station {} is not connected to bus {}	Station {} is niet verbonden met bus {}
 Station {}: bus system {} does not exist	Station {}: bussysteem {} bestaat niet
 Steam	Stoom
 Steel, hot-dip galvanised	Staal, thermisch verzinkt
+Step no.	Stapnr.
 Stock	Voorraad
 Stock length (mm)	Voorraadlengte (mm)
 Stop category	Stopcategorie
@@ -2482,6 +2492,7 @@ The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
+The project has no device of this tag	Het project heeft geen apparaat met deze code
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
@@ -2493,6 +2504,7 @@ The project name must not end in a dot or a space	De projectnaam mag niet eindig
 The project name must not start with a dot	De projectnaam mag niet met een punt beginnen
 The project was written by a newer version (file layout {})	Het project is geschreven door een nieuwere versie (bestandsindeling {})
 The property needs a name	De eigenschap heeft een naam nodig
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	De eigenschap van het bestand met de apparaatcode, als Set.Naam (standaard: die van een export van OpenECraft, anders de code of de naam van het element)
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Het pompstation ingebouwd in twee aaneengeschakelde vloerkasten: railsysteem, montagerails en kabelgoten, deurapparaten en grepen, filterventilator, verlichting, aardrail, kabelwartels, een kabeldoorvoer, klimaatberekening, gootvulling en 3D-routing.
 The record of the key {} has the ID {}	Het record van de sleutel {} heeft het ID {}
@@ -2760,6 +2772,7 @@ Wetted material	Materiaal in contact met medium
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Wat vuil van het daglicht op het glas overlaat is boven 0 en hoogstens 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Wat de plattegrondbladen naast hun ruimtes tekenen, zoals legenda's en opmerkingen
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Waar {} draden die op een verwijzing eindigen verdergaan: geen verwijzing van het andere blad wijst terug
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Welke eigenschap van het bestand welke eigenschap van het project vult: Set.Naam=sleutel van de eigenschap, gescheiden door puntkomma's (standaard: de eigenschappen met dezelfde naam in het project)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Welke verwijzing een draad op het andere blad voortzet: {} paren verwijzingen zijn in hun volgorde verbonden
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wie de laatste revisie goedkeurde (beoordeling); {rev.2.approved_by}: die daarvoor
 Whole drawing	Hele tekening
@@ -2770,6 +2783,7 @@ Wire colour GNYE is reserved for protective conductors ({})	De draadkleur GNYE i
 Wire colours and cross-sections	Draadkleuren en doorsneden
 Wire crossings and connections	Draadkruisingen en -verbindingen
 Wire defaults	Standaardwaarden voor draden
+Wire end terminal	Draadeindcontact
 Wire jumper	Draadbrug
 Wire list (panel routing)	Draadlijst (routering in de kast)
 Wire marker	Draadmarkering
@@ -2913,6 +2927,7 @@ suction	zuig
 supply	voeding
 terminals {} – {}	klemmen {} – {}
 the definition of the library symbol has other connection points	de definitie van het bibliotheeksymbool heeft andere aansluitpunten
+the file does not state its unit, or one that is not read	het bestand vermeldt geen eenheid, of een die niet wordt gelezen
 the library symbol is not in the file	het bibliotheeksymbool zit niet in het bestand
 the line has a control character	de regel bevat een besturingsteken
 the macro names no library symbol for it	de macro noemt er geen bibliotheeksymbool voor
@@ -2956,6 +2971,7 @@ yellow	geel
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet
 {} duplicate ids renumbered	{} dubbele ID's opnieuw genummerd
+{} elements have such properties and neither an ID nor a tag of a device	{} elementen hebben zulke eigenschappen, maar geen ID of code van een apparaat
 {} exists already: nothing was written over	{} bestaat al: er is niets overschreven
 {} expected at the end of the program	Aan het einde van het programma wordt {} verwacht
 {} expected instead of {}	{} verwacht in plaats van {}
@@ -2969,6 +2985,7 @@ yellow	geel
 {} from the right	{} van rechts
 {} frozen routes changed their length	{} bevroren routes hebben hun lengte gewijzigd
 {} further placements repaired	{} extra plaatsingen hersteld
+{} further values could not be taken	{} verdere waarden konden niet worden overgenomen
 {} has an unknown placeholder. Known are: {}	{} heeft een onbekende plaatshouder. Bekend zijn: {}
 {} has neither a light distribution nor a luminous flux	{} heeft noch een lichtverdeling noch een lichtstroom
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
@@ -3007,6 +3024,7 @@ yellow	geel
 {} is joined with {}: the supply is grounded	{} is verbonden met {}: de voeding is geaard
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
 {} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
+{} is no assignment of the form Set.Name=property	{} is geen toewijzing van de vorm Set.Naam=eigenschap
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no input of the symbol	{} is geen invoer van het symbool
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} is er niet meer, een ander programma heeft het hernoemd, verplaatst of verwijderd: er is niets geschreven
@@ -3057,6 +3075,7 @@ yellow	geel
 {} placed properties converted to property keys	{} geplaatste eigenschappen omgezet in eigenschapssleutels
 {} planned devices are not in the schematic yet	{} geplande apparaten staan nog niet in het schema
 {} poles	{} polen
+{} properties are lists, tables or other kinds that are not read	{} eigenschappen zijn lijsten, tabellen of andere soorten die niet worden gelezen
 {} regions were left out: a region cannot belong to a model option	{} gebieden zijn weggelaten: een gebied kan niet bij een modeloptie horen
 {} report references converted to report names	{} rapportverwijzingen omgezet in rapportnamen
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} revisieregels van bibliotheekitems konden niet naar de geschiedenis van de projectmap worden geschreven en zijn opgegeven
