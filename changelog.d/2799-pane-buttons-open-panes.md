@@ -1,0 +1,1 @@
+- **Buttons that open a pane:** a button in a docked pane that opens another pane, such as *Cables…* in the cables pane, works; before, it did so only from a floating window (#2799).
