@@ -2,6 +2,7 @@
 (any)	(willekeurig)
 (missing main function)	(hoofdfunctie ontbreekt)
 (no part)	(geen artikel)
+- - closes a loop, not to scale	- - sluit een lus, niet op schaal
 // branch not to scale	// aftakking niet op schaal
 1 · First circuit: push buttons and lamps	1 · Eerste stroomkring: drukknoppen en signaallampen
 10 · Pump room	10 · Pompruimte
@@ -2735,6 +2736,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Binnen een rij, vrijstaand
 Within a suite, wall mounted	Binnen een rij, wandmontage
 Within a suite, wall mounted, roof covered	Binnen een rij, wandmontage, dak afgedekt
+Without a node: {}	Zonder knooppunt: {}
 Word document	Word-document
 Working line	Werkleiding
 Workshop, fine work	Werkplaats, fijn werk

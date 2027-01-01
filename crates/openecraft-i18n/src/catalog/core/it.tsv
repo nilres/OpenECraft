@@ -2,6 +2,7 @@
 (any)	(qualsiasi)
 (missing main function)	(funzione principale mancante)
 (no part)	(nessun articolo)
+- - closes a loop, not to scale	- - chiude un anello, non in scala
 // branch not to scale	// diramazione non in scala
 1 · First circuit: push buttons and lamps	1 · Primo circuito: pulsanti e spie
 10 · Pump room	10 · Locale pompe
@@ -2734,6 +2735,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	All'interno di una fila, autoportante
 Within a suite, wall mounted	All'interno di una fila, montaggio a parete
 Within a suite, wall mounted, roof covered	All'interno di una fila, montaggio a parete, tetto coperto
+Without a node: {}	Senza nodo: {}
 Word document	Documento Word
 Working line	Linea di lavoro
 Workshop, fine work	Officina, lavori di precisione

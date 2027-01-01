@@ -198,4 +198,4 @@ the `Specified_…` occurrences of assembly parts.
 | `set_harness_end` | terminal, seal, cavity plug, stripping length and KBL usage of a connector or pin |
 | `set_harness_part` | accessories, co-pack parts, assemblies, components |
 | `set_harness_line` | a line (cable, conduit, hose …) as a member of the harness: the connections its cores carry are its wires |
-| `harness_nailboard` | the nailboard layout (plugin `wiring`) |
+| `harness_nailboard` | the nailboard layout (plugin `wiring`): the connectors with their pins; of a stored topology also its `segments` with length, diameter, protections and fixings, and the `node` of each connector |

@@ -2,6 +2,7 @@
 (any)	(valfri)
 (missing main function)	(huvudfunktion saknas)
 (no part)	(ingen artikel)
+- - closes a loop, not to scale	- - sluter en slinga, ej skalenlig
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
 10 · Pump room	10 · Pumprum
@@ -2730,6 +2731,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Inom en skåprad, fristående
 Within a suite, wall mounted	Inom en skåprad, väggmonterad
 Within a suite, wall mounted, roof covered	Inom en skåprad, väggmonterad, täckt tak
+Without a node: {}	Utan nod: {}
 Word document	Word-dokument
 Working line	Arbetsledning
 Workshop, fine work	Verkstad, finarbete

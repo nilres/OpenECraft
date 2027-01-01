@@ -2,6 +2,7 @@
 (any)	(qualquer)
 (missing main function)	(função principal ausente)
 (no part)	(sem peça)
+- - closes a loop, not to scale	- - fecha um laço, fora de escala
 // branch not to scale	// derivação fora de escala
 1 · First circuit: push buttons and lamps	1 · Primeiro circuito: botões e sinaleiros
 10 · Pump room	10 · Sala de bombas
@@ -2734,6 +2735,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Dentro de uma fileira, autoportante
 Within a suite, wall mounted	Dentro de uma fileira, montado na parede
 Within a suite, wall mounted, roof covered	Dentro de uma fileira, montado na parede, teto coberto
+Without a node: {}	Sem nó: {}
 Word document	Documento do Word
 Working line	Linha de trabalho
 Workshop, fine work	Oficina, trabalho fino

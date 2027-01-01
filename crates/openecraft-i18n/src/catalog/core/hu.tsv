@@ -2,6 +2,7 @@
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
 (no part)	(nincs alkatrész)
+- - closes a loop, not to scale	- - hurkot zár, nem méretarányos
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
 10 · Pump room	10 · Szivattyúhelyiség
@@ -2726,6 +2727,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Sor belsejében, szabadon álló
 Within a suite, wall mounted	Sor belsejében, falra szerelt
 Within a suite, wall mounted, roof covered	Sor belsejében, falra szerelt, tetővel fedett
+Without a node: {}	Csomópont nélkül: {}
 Word document	Word-dokumentum
 Working line	Munkavezeték
 Workshop, fine work	Műhely, finom munka

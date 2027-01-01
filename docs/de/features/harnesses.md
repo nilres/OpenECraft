@@ -54,3 +54,12 @@ Steckverbindern, jeder so lang, wie es die Leitungslängen erfordern, und so dic
 sein Bündel, mit Nägeln, Astlängen und der Pintabelle jedes Steckverbinders, auf A3 im
 kleinsten Normmaßstab, der passt (Kabelbaumfenster › *Nagelbrett (SVG)…*, Exporter
 `nailboard`, Befehl `harness_nailboard`).
+
+Ein Kabelbaum mit gespeicherter Topologie wird mit dieser Topologie gezeichnet: jedes
+Segment in seiner eingestellten Länge und so dick wie die Leitungen darin, die Abzweige
+dort, wo sie das Bündel verlassen, ein Nagel an jedem Knoten, Schutzelemente und
+Befestigungen an ihrer Stelle und darunter mit ihren Teilen aufgelistet. Die Abzweige
+halten Abstand, die Richtungen sind also die des Bretts und nicht die im Schrank. Ein
+Segment, das eine Schleife schließt, ist eine gestrichelte Linie, eines, das für den
+Maßstab zu kurz ist, hat ein Bruchzeichen. Ein großes Bündel bekommt ein größeres Blatt,
+bis A0.

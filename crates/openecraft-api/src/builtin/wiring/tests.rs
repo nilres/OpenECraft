@@ -163,6 +163,15 @@ fn nailboard_of_the_demo_harness() {
     assert!(nb["branches"].as_array().unwrap().len() >= 2);
     assert!(nb["scale"].as_str().unwrap().starts_with("1:"));
     assert!(run(&mut s, "harness_nailboard", json!({ "harness": "-WH7" })).is_err());
+    assert!(nb.get("segments").is_none(), "a star");
+    // Changing a segment stores the topology, which the board follows then.
+    let data = run(&mut s, "harness_data", json!({ "harness": "-WH1" })).unwrap();
+    let segment = data["topology"]["segments"][0]["id"].as_str().unwrap().to_string();
+    run(&mut s, "set_harness_segment", json!({ "harness": "-WH1", "id": segment, "length": 777.0 })).unwrap();
+    let nb = run(&mut s, "harness_nailboard", json!({ "harness": "-WH1" })).unwrap();
+    let segments = nb["segments"].as_array().unwrap();
+    assert!(segments.iter().any(|x| x["segment"] == segment.as_str() && x["length"] == 777.0), "{nb}");
+    assert!(nb["branches"].as_array().unwrap().iter().all(|b| b["node"].as_str().is_some_and(|n| !n.is_empty())), "{nb}");
 }
 
 #[test]
