@@ -206,7 +206,7 @@ Column {} is listed twice	Стовпець {} указано двічі
 Columns of the pattern	Стовпці масиву
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Стовпці на сторінку (page), продовжені по проєкту (project) або сторінками тієї самої структури (ключ аспекту: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Стовпці через кому: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Схема порівняння для проєкту без спільної історії: об'єкти зіставляються за її ключами зіставлення, а не за ID (standard: схема з постачання)
+Comparison scheme	Схема порівняння
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Завершені дані планування: заплановані пристрої, уточнені до пристрою з їхніми значеннями, а також контейнери й сегменти, у яких більше нічого немає; їхні заплановані потужність і напруга також видаляються (типово: false)
 Conductive frame that needs equipotential bonding	Струмопровідна рама, яку потрібно включити у вирівнювання потенціалів
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Конфігурація корпусу для конфігуратора виробника корпусів: система, розмір, компоненти, аксесуари й обробка
@@ -1610,6 +1610,7 @@ The position number; left out it is removed	Номер позиції; якщо 
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The program as Structured Text	Програма у вигляді структурованого тексту
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Шаблон формату програми: налаштування, потім розділи з рядками, як-от [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] і [footer], з підстановками у фігурних дужках; порожньо: формат ISO для початку
+The project does not have these schemes: {}	У проєкті немає цих схем: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проєкту (або її маніфест) чи папка бібліотеки, до якої надіслати; типово: основна бібліотека проєкту (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	У проєкті немає схеми перевірки {}, і її не можна прочитати як файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів

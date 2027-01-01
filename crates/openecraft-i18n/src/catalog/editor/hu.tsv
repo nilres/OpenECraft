@@ -15,6 +15,7 @@
 (set, type to replace)	(beállítva, írjon be a cseréhez)
 (standard columns)	(szabványos oszlopok)
 (top level)	(legfelső szint)
+(unchanged)	(változatlan)
 (whole project)	(teljes projekt)
 (your grid size)	(az Ön rácsmérete)
 * (all)	* (mind)
@@ -1535,7 +1536,6 @@ KiCad netlist	KiCad hálózati lista
 LM Studio (on this computer)	LM Studio (ezen a számítógépen)
 Label (grey)	Felirat (szürke)
 Label field	Feliratmező
-Labeling scheme	Feliratozási séma
 Ladder rungs	Létrafokok
 Landscape	Fekvő
 Large dot	Nagy pont
@@ -2620,7 +2620,6 @@ Review	Véleményezés
 Review ({})	Véleményezés ({})
 Revision marks	Revíziójelölések
 Revision overview	Revízió-áttekintés
-Revision style	Revízióstílus
 Revision {} approved by {}	A(z) {} revíziót jóváhagyta: {}
 Revision {} created	A(z) {} revízió létrehozva
 Revision {} rejected by {}	A(z) {} revíziót elutasította: {}
@@ -3365,6 +3364,7 @@ The project of the last session is now kept in the browser's file system.	Az uto
 The project server does not answer: changes are not saved on it until the connection is back	A projektkiszolgáló nem válaszol: a módosítások nem kerülnek oda mentésre, amíg a kapcsolat helyre nem áll
 The project server has confirmed no save of this session yet	A projektszerver még nem erősítette meg ennek a munkamenetnek egyetlen mentését sem
 The project server {} could not open {}.	A(z) {} projektkiszolgáló nem tudta megnyitni ezt: {}.
+The project uses the schemes of {}	A projekt ennek a sémáit használja: {}
 The project would be saved as {}. There is a project already, which would be replaced.	A projekt ide kerülne mentésre: {}. Ott már van egy projekt, amely felül lenne írva.
 The project's list; a change here gives the kind a list of its own.	A projekt listája; egy itteni módosítás saját listát ad a fajtának.
 The project's own page templates as a file	A projekt saját oldalsablonjai fájlként
@@ -3572,6 +3572,7 @@ Use as my default	Használat saját alapértékként
 Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
 Use key	Kulcs használata
+Use schemes	Sémák használata
 Use the project's list	A projekt listájának használata
 Use the title bar of the system	A rendszer címsorának használata
 Used by {} pages	{} oldal használja
@@ -3898,6 +3899,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (rögzített oldal egy másik projektből)
 {} (in development)	{} (fejlesztés alatt)
 {} (locked by {})	{} (zárolta: {})
+{} (missing)	{} (hiányzik)
 {} (no such device)	{} (nincs ilyen eszköz)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
 {} (own list)	{} (saját lista)

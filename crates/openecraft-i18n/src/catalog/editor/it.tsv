@@ -15,6 +15,7 @@
 (set, type to replace)	(impostata, digita per sostituirla)
 (standard columns)	(colonne standard)
 (top level)	(livello superiore)
+(unchanged)	(invariato)
 (whole project)	(intero progetto)
 (your grid size)	(la tua dimensione della griglia)
 * (all)	* (tutti)
@@ -1533,7 +1534,6 @@ KiCad netlist	Netlist KiCad
 LM Studio (on this computer)	LM Studio (su questo computer)
 Label (grey)	Etichetta (grigia)
 Label field	Campo etichetta
-Labeling scheme	Schema di marcatura
 Ladder rungs	Pioli della scala
 Landscape	Orizzontale
 Large dot	Punto grande
@@ -2616,7 +2616,6 @@ Review	Riesame
 Review ({})	Riesame ({})
 Revision marks	Contrassegni di revisione
 Revision overview	Panoramica revisioni
-Revision style	Stile di revisione
 Revision {} approved by {}	Revisione {} approvata da {}
 Revision {} created	Revisione {} creata
 Revision {} rejected by {}	Revisione {} rifiutata da {}
@@ -3361,6 +3360,7 @@ The project of the last session is now kept in the browser's file system.	Il pro
 The project server does not answer: changes are not saved on it until the connection is back	Il server dei progetti non risponde: le modifiche non vengono salvate lì finché la connessione non torna
 The project server has confirmed no save of this session yet	Il server di progetto non ha ancora confermato alcun salvataggio di questa sessione
 The project server {} could not open {}.	Il server dei progetti {} non ha potuto aprire {}.
+The project uses the schemes of {}	Il progetto usa gli schemi di {}
 The project would be saved as {}. There is a project already, which would be replaced.	Il progetto verrebbe salvato come {}. Lì c'è già un progetto, che verrebbe sostituito.
 The project's list; a change here gives the kind a list of its own.	L'elenco del progetto; una modifica qui dà al tipo un elenco proprio.
 The project's own page templates as a file	I modelli di pagina propri del progetto come file
@@ -3568,6 +3568,7 @@ Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
+Use schemes	Usa schemi
 Use the project's list	Usa l'elenco del progetto
 Use the title bar of the system	Usa la barra del titolo del sistema
 Used by {} pages	Utilizzata da {} pagine
@@ -3894,6 +3895,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagina fissa di un altro progetto)
 {} (in development)	{} (in sviluppo)
 {} (locked by {})	{} (bloccato da {})
+{} (missing)	{} (mancante)
 {} (no such device)	{} (apparecchio inesistente)
 {} (not placed in the layout)	{} (non posizionato nel layout)
 {} (own list)	{} (elenco proprio)
