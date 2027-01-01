@@ -6,7 +6,7 @@
 //! pilot …) and the lines they form; tubes between placed devices are as long as their
 //! 3D route, without one as their way through the ducts, like wires.
 
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 use openecraft_parts::port_size;
 use crate::model::*;
 use crate::netlist::{chained_pins, pin_designation, Net, Netlist, PinRef};
