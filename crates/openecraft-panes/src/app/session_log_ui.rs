@@ -143,7 +143,14 @@ pub fn session_log_pane(log: &mut SessionLog, ui: &mut egui::Ui) -> Option<Strin
                 ui.label(RichText::new(title(e.level)).color(e.level.color(dark, ui.visuals().text_color())));
                 ui.vertical(|ui| {
                     let text = if e.count > 1 { format!("{} ({}×)", e.text, e.count) } else { e.text.clone() };
-                    ui.label(text);
+                    let row = ui.add(egui::Label::new(text).sense(egui::Sense::click()));
+                    row.context_menu(|ui| {
+                        if ui.button(tr("Copy")).clicked() {
+                            let lines = [e.text.as_str(), e.detail.as_str()];
+                            ui.ctx().copy_text(lines.into_iter().filter(|l| !l.is_empty()).collect::<Vec<_>>().join("\n"));
+                            ui.close();
+                        }
+                    });
                     if !e.detail.is_empty() {
                         ui.weak(&e.detail);
                     }

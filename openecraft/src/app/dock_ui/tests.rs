@@ -783,6 +783,7 @@ fn app_with_rows(pane: Pane) -> (egui::Context, App) {
         Pane::Tool(T::Integration) => app.integration_ui.tab = integration_ui::Tab::Profiles,
         Pane::Tool(T::Projects) => app.projects_ui.db.entries.push(openecraft_core::projects::Entry { path: "plant.oecproj".into(), name: name(), ..Default::default() }),
         Pane::Tool(T::Forms) => app.forms_ui.form = name(),
+        Pane::Tool(T::SessionLog) => app.session_log.add(0, &Message { text: name(), detail: String::new(), level: crate::style::Level::Info }),
         Pane::Tool(T::BulkReplace) => app.bulk_replace.source = symbols.iter().find(|s| !s.tag.is_empty()).map(|s| s.sym.to_string()),
         Pane::Tool(T::Parts) => app.parts_ui.filter.text = "contactor".into(),
         Pane::Tool(T::PluginCommands) => app.plugin_cmds.query = "statistics".into(),
