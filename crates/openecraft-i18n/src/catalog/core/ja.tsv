@@ -744,7 +744,6 @@ Flow switch NO (NFPA)	フロースイッチ a接点 (NFPA)
 Fluid	流体
 Fluid component	流体コンポーネント
 Fluid port connected to an electrical connection point: {}	流体ポートが電気接続ポイントに接続されています: {}
-Fluid power	流体技術
 Fluid power (ISO 1219)	流体動力 (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	流体と電気を1つのプロジェクトで：エアサービスユニット、バルブターミナル、5/2 弁、流量制御弁、シリンダを含む空圧回路。ソレノイドコイルと位置スイッチは弁とシリンダに関連付けられています。
 Fluid power and process	流体技術とプロセス
@@ -1114,6 +1113,8 @@ Machine frame	機械フレーム
 Machine number	機械番号
 Macro {} comes from standard {}, further down the list than {}	マクロ {} は規格 {} からのもので、リストで {} より下にあります
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
+Macro {} has version {} and version {} (page {})	マクロ {} にバージョン {} とバージョン {} があります (ページ {})
+Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
 Macros {} and {} have the same item number {}	マクロ {} と {} の項目番号が同じです: {}
@@ -1307,6 +1308,7 @@ No enclosure in the panel layout yet.	盤レイアウトにエンクロージャ
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	ケーブルが出られる面にケーブルグランドの空きがありません：場所を空けるか、ケーブル引込みフランジを追加してください
 No furniture and no task area {}	家具も作業領域 {} もありません
 No identifying letter for the device tag.	デバイスタグの識別文字がありません。
+No item with id {} on page {}	ページ {1} に id {0} のアイテムはありません
 No known column in the header row	ヘッダー行に既知の列がありません
 No level {}	レベル {} はありません
 No light	光なし
@@ -1371,6 +1373,7 @@ Nothing required	必要値なし
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	何も送信されませんでした: その間に別のプログラムがマスターライブラリの {} を変更しました。もう一度実行してください
 Nothing was sent: {} cannot be written ({})	何も送信されませんでした: {} に書き込めません ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	何も送信されませんでした: {} が現在このマスターライブラリにライブラリ項目を送信しています ({})。しばらくしてからもう一度実行してください
+Nothing would be left in the macro box of {}: remove the box instead	{} のマクロボックスに何も残りません：代わりにボックスを削除してください
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数
 Number of auxiliary functions	補助機能の数
@@ -1424,6 +1427,7 @@ Operator desk	操作卓
 Operator panel	操作パネル
 Option content {} is kept without a page: its page {} no longer exists	オプションの内容 {} はページなしで保持されています：そのページ {} はもう存在しません
 Option content {} is kept without a page: the project holds another state of it	オプションの内容 {} はページなしで保持されています：プロジェクトには別の状態があります
+Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	オプショングループ {}: {} が同時に有効ですが、グループで有効にできるオプションは 1 つだけです。いずれかをもう一度有効にすると、他は無効になります
 Option {} is inactive: its content is hidden	オプション {} は無効です。その内容は非表示になっています
 Option {}: {}	オプション {}: {}
 Option {}: {} assigned objects no longer exist	オプション {}: 割り当てられたオブジェクト {} 件が存在しなくなりました
@@ -2158,6 +2162,7 @@ Surge protective device	サージ防護デバイス
 Surge suppressor	サージサプレッサー
 Surroundings (lx)	周囲 (lx)
 Swing frame {}	スイングフレーム {}
+Switch the option {} off first: only the content of a switched-off option is deleted with it	先にオプション {} を無効にしてください。一緒に削除されるのは、無効なオプションの内容だけです
 Switch, 1-pole (installation)	片切スイッチ (屋内配線)
 Switch-disconnector (single-line)	負荷開閉器 (単線)
 Switch-disconnector 1-pole	負荷開閉器 1 極
@@ -2250,6 +2255,7 @@ The comment does not end	コメントが閉じられていません
 The comparison scheme {} has more than one rule for the kind {}	比較スキーム {} には種類 {} の規則が複数あります
 The comparison scheme {} has no usable matching key for the kind {}	比較スキーム {} には種類 {} に使える照合キーがありません
 The condition of the report block {} fails: {}	レポートブロック {} の条件でエラー: {}
+The conditions of the options {} and {} both hold, but only one option of the group {} can be active	オプション {} と {} の条件がどちらも成立していますが、グループ {} で有効にできるオプションは 1 つだけです
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
 The connection point at {} has no name.	{} の接続ポイントに名前がありません。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
@@ -2353,6 +2359,7 @@ The plot style table comes from the standard {}: to change the project's own, re
 The program name is longer than {} characters	プログラム名が {} 文字を超えています
 The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
 The project cannot send its library items to its own folder	プロジェクトは自分のフォルダにライブラリ項目を送信できません
+The project does not have the macro {}: its macro library is needed to change the values	プロジェクトにマクロ {} がありません：値の変更にはそのマクロライブラリが必要です
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）

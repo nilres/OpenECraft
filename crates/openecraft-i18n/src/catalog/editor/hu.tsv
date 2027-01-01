@@ -15,6 +15,7 @@
 (set, type to replace)	(beállítva, írjon be a cseréhez)
 (standard columns)	(szabványos oszlopok)
 (top level)	(legfelső szint)
+(unchanged)	(változatlan)
 (whole project)	(teljes projekt)
 (your grid size)	(az Ön rácsmérete)
 * (all)	* (mind)
@@ -167,6 +168,7 @@ Add point	Pont hozzáadása
 Add profile for this connector	Profil hozzáadása ehhez az összekötőhöz
 Add property	Tulajdonság hozzáadása
 Add rule	Szabály hozzáadása
+Add selection	Kijelölés hozzáadása
 Add sort key	Rendezési kulcs hozzáadása
 Add task area	Látási feladat területének hozzáadása
 Add the facing cutout in {}	A szemközti kivágás hozzáadása ehhez: {}
@@ -230,6 +232,7 @@ All own title blocks as library file	Az összes saját szövegmező könyvtárf�
 All pages	Összes oldal
 All pages in the simulated state (PDF)	Összes oldal szimulált állapotban (PDF)
 All report pages	Összes kimutatásoldal
+All states	Minden állapot
 All the way down	Teljesen lent
 All user symbols as library file	Az összes felhasználói szimbólum könyvtárfájlként
 All wires of this potential are highlighted.	A potenciál összes vezetéke ki van emelve.
@@ -398,6 +401,8 @@ Bus system	Buszrendszer
 Bus systems	Buszrendszerek
 Bus topology	Busztopológia
 Busbar systems in the duct and rail totals	Gyűjtősínrendszerek a csatornák és sínek összesítőjében
+By macro	Makró szerint
+By page	Oldal szerint
 By placement: the end placed first	Elhelyezés szerint: az elsőként elhelyezett vég
 By tag order: the end whose device tag comes first	Jelölési sorrend szerint: az a vég, amelynek eszközjelölése előbb következik
 Byte order mark	Bájtsorrendjel (BOM)
@@ -761,6 +766,7 @@ Dark grey	Sötétszürke
 Dark grid	Sötét rács
 Dash-dot	Pontvonalas
 Dashed	Szaggatott
+Data entered by hand was replaced in {} macro boxes	Kézzel megadott adatok lecserélve {} makródobozban
 Data of the project: {}	A projekt adatai: {}
 Day	Nap
 Daylight	Nappali fény
@@ -791,6 +797,7 @@ Delete enclosure	Szekrény törlése
 Delete enclosure {} with everything placed in it?	Törli a(z) {} szekrényt mindennel, ami benne van?
 Delete group	Csoport törlése
 Delete harness (its wires are removed from it)	Kábelköteg törlése (a vezetékei lekerülnek róla)
+Delete its content too	A tartalmát is törli
 Delete link	Kapcsolat törlése
 Delete loop	Kör törlése
 Delete macro	Makró törlése
@@ -820,6 +827,7 @@ Deleted by {} on {}	Törölte: {}, {}
 Deleted completely: {} items of the layout, {} functions on the pages	Teljesen törölve: az elrendezés {} eleme, az oldalak {} funkciója
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Teljesen törölve: az elrendezés {} eleme, az oldalak {} funkciója; {} funkció marad a nem szerkeszthető oldalakon
 Deleted on {}	Törölve: {}
+Deletes the pages and objects of the option from the project	Törli az opció oldalait és objektumait a projektből
 Deletes the report blocks at and below this level with the pages they generated	Törli a kimutatásblokkokat ezen a szinten és alatta az általuk létrehozott oldalakkal együtt
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Törli a kijelölt eszközöket az egész projektből: funkcióikat minden oldalon, helyüket a szekrényelrendezésben és a 3D nézetben, eszközadataikat; egy kijelölt sorkapocs egyedül törlődik
 Deletes this copy of your changes for good	Véglegesen törli a módosításai e másolatát
@@ -1077,6 +1085,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Everything	Minden
+Everything solid	Minden átlátszatlan
 Example projects	Mintaprojektek
 Example: {}	Példa: {}
 Exchange log	Csereprotokoll
@@ -1330,6 +1339,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
 Highlight device	Készülék kiemelése
 Hinge	Zsanér
+Hold the view	Nézet megtartása
 Holder distance	Tartótávolság
 Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
@@ -1497,6 +1507,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kö
 K, Q, MM …	K, Q, MM …
 Keep	Megtartás
 Keep connections	Kapcsolatok megtartása
+Keep its content	A tartalmát megtartja
 Keep on this page	Megtartás ezen az oldalon
 Keep sub-pages (3.a, 3.1) with the page before	Az aloldalak (3.a, 3.1) az előző oldalnál maradnak
 Keep the degree of protection	A védettségi fokozat megtartása
@@ -1527,7 +1538,6 @@ KiCad netlist	KiCad hálózati lista
 LM Studio (on this computer)	LM Studio (ezen a számítógépen)
 Label (grey)	Felirat (szürke)
 Label field	Feliratmező
-Labeling scheme	Feliratozási séma
 Ladder rungs	Létrafokok
 Landscape	Fekvő
 Large dot	Nagy pont
@@ -1654,6 +1664,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makró mentve a könyvtárba
 Macro {} inserted as page {}	A(z) {} makró beszúrva {}. oldalként
 Macro {} saved	A(z) {} makró mentve
+Macro, page or state	Makró, oldal vagy állapot
 Macros ({})	Makrók ({})
 Macros inserted from now on are recorded as macro boxes.	A mostantól beszúrt makrók makródobozként kerülnek rögzítésre.
 Macros not read ({})	Be nem olvasott makrók ({})
@@ -1917,6 +1928,7 @@ No jump: plain crossing, connections have dots	Nincs átugrás: egyszerű keresz
 No local recovery copy of these changes has been written yet	Ezekről a módosításokról még nem készült helyi helyreállítási másolat
 No longer reported	Már nem jelentett
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nem ismert mennyezeti lámpatest fényeloszlással vagy fényárammal
+No macro box fits the filter.	Egyetlen makródoboz sem felel meg a szűrőnek.
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
 No modules: plug in PLC cards of the schematic.	Nincsenek modulok: helyezze be a kapcsolási rajz PLC-kártyáit.
 No numbers for	Nincs szám ezekhez:
@@ -2047,6 +2059,7 @@ Only in the project	Csak a projektben
 Only messages of the current page	Csak az aktuális oldal üzenetei
 Only of the same function category	Csak ugyanabból a funkciókategóriából
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
+Only one option of a group is active	Egy csoportból csak egy opció aktív
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
 Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
@@ -2422,6 +2435,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	A szimuláció minden készülékét nyugalmi állapotba, az idejét pedig nullára állítja vissza
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Egy más szakág DXF- / DWG-rajzát az oldal alá helyezi, a fájljához kapcsolva és az eredeténél fogva, az oldal léptékében elhelyezve; az elemei nem szerkeszthetők
 Puts the page back into the main window	Visszateszi az oldalt a főablakba
+Puts the pages and objects of the option back into the project	Visszateszi az opció oldalait és objektumait a projektbe
 Puts the project into the folder it was opened from	A projektet abba a mappába helyezi, amelyből megnyitották
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ennek a lámpatestnek a legkisebb szabályos mezőjét, amely eléri az előírt megvilágítást, a helyiség mennyezetére teszi
 Quick fix: one undo step	Gyorsjavítás: egy visszavonási lépés
@@ -2508,6 +2522,7 @@ Remove the folder from the database	A mappa eltávolítása az adatbázisból
 Remove the language (its translations stay in the dictionary)	A nyelv eltávolítása (a fordításai a szótárban maradnak)
 Remove the macro box (its items stay)	A makródoboz eltávolítása (az elemei megmaradnak)
 Remove the mounting plane with everything mounted on it	A szerelősík eltávolítása mindennel, ami rá van szerelve
+Remove the switched-off option {}? It has {} objects, {} of them pages.	Eltávolítja a kikapcsolt {} opciót? {} objektuma van, ebből {} oldal.
 Remove the value	Érték eltávolítása
 Remove the {} messages no longer reported	A {} már nem jelentett üzenet eltávolítása
 Remove unused	Nem használtak eltávolítása
@@ -2608,7 +2623,6 @@ Review	Véleményezés
 Review ({})	Véleményezés ({})
 Revision marks	Revíziójelölések
 Revision overview	Revízió-áttekintés
-Revision style	Revízióstílus
 Revision {} approved by {}	A(z) {} revíziót jóváhagyta: {}
 Revision {} created	A(z) {} revízió létrehozva
 Revision {} rejected by {}	A(z) {} revíziót elutasította: {}
@@ -2978,6 +2992,7 @@ Source and target	Forrás és cél
 Source and target of connections	Kapcsolatok forrása és célja
 Source language	Forrásnyelv
 Source or target	Forrás vagy cél
+Source project	Forrásprojekt
 Space	Szóköz
 Space behind the door that devices must keep free (door-mounted devices, handles)	Az ajtó mögötti tér, amelyet a készülékeknek szabadon kell hagyniuk (ajtóba szerelt készülékek, fogantyúk)
 Space kept free of routes, or for one class only: click two corners	Nyomvonalaktól mentesen tartott vagy egyetlen osztály számára fenntartott tér: kattintson két sarokra
@@ -3071,6 +3086,7 @@ Switched-off option	Kikapcsolt opció
 Switched-off options	Kikapcsolt opciók
 Switches	Kapcsolók
 Switches the options with a condition by the configurator options	A feltétellel rendelkező opciókat a konfigurátoropciók szerint kapcsolja
+Switches the other options of its group off	Kikapcsolja a csoportja többi opcióját
 Switches to this workspace with its panes at their default places	Átvált erre a munkaterületre, a panelek az alapértelmezett helyükön
 Switches, push buttons and room thermostats	Kapcsolók, nyomógombok és szobatermosztátok
 Symbol editor	Szimbólumszerkesztő
@@ -3105,11 +3121,14 @@ Take over selected ({})	Kijelöltek átvétele ({})
 Take over {} changes	{} változás átvétele
 Take page out of its option	Oldal kivétele az opciójából
 Take pre-planning from the selected segment	Előtervezés átvétele a kijelölt szegmensből
+Take selection out	Kijelölés kivétele
 Take selection out of its option	Kijelölés kivétele az opciójából
 Take single-line from the open page	Egyvonalas átvétele a megnyitott oldalról
 Take the acceptance back	Az elfogadás visszavonása
 Take the panel layout from the open mounting layout	Szekrényelrendezés átvétele a megnyitott szerelési rajzról
 Take the room out of the building; it stays where it stands	A helyiség kivétele az épületből; ott marad, ahol áll
+Take the selection into the macro box; an update of the box replaces it	A kijelölés felvétele a makródobozba; a doboz frissítése lecseréli
+Take the selection out of the macro box; its items stay on the page	A kijelölés kivétele a makródobozból; elemei az oldalon maradnak
 Taken into the drawing: drawn faded	Átvéve a rajzba: halványan megjelenítve
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)
@@ -3351,6 +3370,7 @@ The project of the last session is now kept in the browser's file system.	Az uto
 The project server does not answer: changes are not saved on it until the connection is back	A projektkiszolgáló nem válaszol: a módosítások nem kerülnek oda mentésre, amíg a kapcsolat helyre nem áll
 The project server has confirmed no save of this session yet	A projektszerver még nem erősítette meg ennek a munkamenetnek egyetlen mentését sem
 The project server {} could not open {}.	A(z) {} projektkiszolgáló nem tudta megnyitni ezt: {}.
+The project uses the schemes of {}	A projekt ennek a sémáit használja: {}
 The project would be saved as {}. There is a project already, which would be replaced.	A projekt ide kerülne mentésre: {}. Ott már van egy projekt, amely felül lenne írva.
 The project's list; a change here gives the kind a list of its own.	A projekt listája; egy itteni módosítás saját listát ad a fajtának.
 The project's own page templates as a file	A projekt saját oldalsablonjai fájlként
@@ -3367,6 +3387,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	A jegyzőkönyv táblázatként és kimutatásoldalakként
 The report block has changed	A kimutatásblokk megváltozott
 The report definition comes from the standard {}: give it another name to store it as the project's own	A kimutatásdefiníció a(z) {} szabványból származik: adjon neki másik nevet, hogy a projekt sajátjaként tárolja
+The rest hidden	A többi rejtve
+The rest see-through	A többi átlátszó
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A Fájl lappal rendelkező menüszalag felváltja a menüket; a Ctrl+Shift+P bármely parancsot megtalál.
 The room has no window to the sky	A helyiségnek nincs égre néző ablaka
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	A világítási nézetben kiválasztott helyiség vagy lámpatest: egy helyiség használata, előírt megvilágítása, munkasíkja és reflexiós tényezői; egy lámpatest helye, felfüggesztése, elforgatása és fénye
@@ -3423,6 +3445,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	A meg
 The update failed	A frissítés nem sikerült
 The values are texts in the source language: the dictionary translates them and the missing words list them	Az értékek forrásnyelvű szövegek: a szótár lefordítja őket, a hiányzó szavak listája megjeleníti őket
 The vertical wire	A függőleges vezeték
+The view keeps its angle, zoom and place while you go from one to the next	A nézet megtartja a szögét, a nagyítását és a helyét, miközben egyikről a következőre lép
 The web version is updated on its server.	A webes verzió a saját szerverén frissül.
 The wire tool routes around symbols and other wires	A vezetékeszköz kikerüli a szimbólumokat és más vezetékeket
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	A pólusai utáni vezetékek (1-ből 2, 3-ból 4, N-ből N') az előttük lévő potenciált kapják a színével és keresztmetszetével: a kismegszakító utáni vezeték továbbra is L1
@@ -3557,6 +3580,7 @@ Use as my default	Használat saját alapértékként
 Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
 Use key	Kulcs használata
+Use schemes	Sémák használata
 Use the project's list	A projekt listájának használata
 Use the title bar of the system	A rendszer címsorának használata
 Used by {} pages	{} oldal használja
@@ -3589,6 +3613,7 @@ Verify the project against it	A projekt ellenőrzése ez alapján
 Verify while reading	Ellenőrzés beolvasás közben
 Version history	Verziótörténet
 Version {}	Verzió {}
+Version, source and description of the macro	A makró verziója, forrása és leírása
 Vertical	Függőleges
 Vertical (mm, downwards)	Függőleges (mm, lefelé)
 Vertical centres	Függőleges középvonalak
@@ -3883,6 +3908,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (rögzített oldal egy másik projektből)
 {} (in development)	{} (fejlesztés alatt)
 {} (locked by {})	{} (zárolta: {})
+{} (missing)	{} (hiányzik)
 {} (no such device)	{} (nincs ilyen eszköz)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
 {} (own list)	{} (saját lista)
@@ -3963,6 +3989,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} készülék elhelyezve, {} vezeték fektetve ({} m)
 {} devices renamed	{} készülék átnevezve
 {} differences to {}	{0} különbség ehhez képest: {1}
+{} do not fit	{} nem illik
 {} doors	{} ajtó
 {} down conductors with test joints, {} m of conductors	{} levezető mérési csatlakozókkal, {} m vezető
 {} entries in {}	{} bejegyzés itt: {}
