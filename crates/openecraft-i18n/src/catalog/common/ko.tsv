@@ -926,6 +926,7 @@ The freestanding PV array {} stands outside the plot boundary	지상형 태양�
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	눈부심은 가정한 좌석에서 평가됩니다: 그리드상에서 앉은 자세로 방의 두 축을 바라봅니다
 The glare rating UGR {} is above its limit of {}	눈부심 등급 UGR {}이(가) 한계 {}을(를) 넘습니다
 The identifier must not be empty	식별자는 비워 둘 수 없습니다
+The line crosses no wire	선이 전선과 교차하지 않습니다
 The long side of the modules along the rows	모듈의 긴 변을 열 방향으로
 The macro needs a name	매크로에 이름이 필요합니다
 The month is 1 to 12 and the day one of that month	월은 1~12이고 일은 그 달의 날짜여야 합니다

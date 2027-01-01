@@ -997,6 +997,9 @@ is reported by `orphan_definition_point`. Planning the same connection again
 changes its point; a planned point whose connection is drawn is reported by
 `conflicting_definition_points`. Automatic numbering does not give its number to
 another connection.
+`place_definition_points` (`page`, a line of two `points`, not snapped to the grid) places a point on every wire
+the line crosses and answers `ids`, `points` (`id`, `line`, `x`, `y`) and `wires_changed`; a point
+already there is used again. `update_definition_points` (`page`, `ids`) changes only the values given.
 The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`cable`, `core`,
 `connection` as the `key` of `list_connections`; without it the core is freed) refuses a
 connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`

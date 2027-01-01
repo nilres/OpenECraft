@@ -221,6 +221,12 @@ comprobación notifica las líneas de cables desconocidos; la
 comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
 puntos situados junto a los hilos.
 
+Arrastrar la herramienta *Punto de definición de conexión* a través de varios hilos coloca un
+punto en cada uno. Los puntos quedan seleccionados: el color, la sección y la clase de conexión
+escritos en las propiedades van a todos, y *Alinear* y *Distribuir* deslizan los puntos
+por sus hilos. Los comandos `place_definition_points` (una línea de dos `points`) y
+`update_definition_points` (`ids` y los valores) hacen lo mismo.
+
 ## Símbolos de conexión: piezas en T, esquinas, cruces y puentes
 
 Tres dispositivos en un mismo potencial se pueden cablear como A–B y A–C o como A–B y

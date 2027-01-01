@@ -199,6 +199,12 @@ the planned point, which it no longer reads. The check reports
 lines of unknown cables; the check *Definition points on no line*
 (`orphan_definition_point`) reports points beside wires.
 
+Drag the tool *Connection definition point* across several wires to place a point on each of
+them. The points are selected then: colour, cross-section and connection class
+typed in the properties go onto all of them, and *Align* and *Distribute* slide the points along their wires.
+The commands `place_definition_points` (a line of two `points`) and
+`update_definition_points` (`ids` and the values) do the same.
+
 ## Connection symbols: T-junctions, corners, crossings and bridges
 
 Three devices on one potential can be wired as A–B and A–C or as A–B and B–C; the

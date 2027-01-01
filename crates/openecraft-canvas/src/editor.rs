@@ -1465,7 +1465,7 @@ impl Editor {
             Tool::Dimension(DimKind::Radius | DimKind::Diameter) => tr("Click the centre, a point on the circle, then the position of the text · Esc or right click to finish").to_string(),
             Tool::Dimension(DimKind::Angle) => tr("Click the corner, a point on each leg, then the position of the arc · Esc or right click to finish").to_string(),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
-            Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
+            Tool::ConnDef => tr("Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
                 "Click where three wires meet: the T-junction names the device the wires start from and the order of their targets · {} turns it where no wires meet yet · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
@@ -2873,7 +2873,14 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
-                if let Some(q) = self.wire_point(page, world, sn) {
+                let places: Vec<P> = match self.pts.first() {
+                    Some(&a) => {
+                        g.line(a, sn, render::SYMBOL_W, Ink::Ghost, false);
+                        conndef::crossings(page, &an.open, a, sn).into_iter().map(|c| c.1).collect()
+                    }
+                    None => self.wire_point(page, world, sn).into_iter().collect(),
+                };
+                for q in places {
                     let r = 0.9;
                     g.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, render::SYMBOL_W, Ink::Ghost, true);
                 }
@@ -3656,6 +3663,29 @@ impl Editor {
         }
     }
 
+    /// The line of a drag that ended now, its ends on the grid; the start is kept in `pts` until then.
+    fn dragged_line(&mut self, ui: &egui::Ui, resp: &egui::Response, rect: Rect, snapped: Option<P>) -> Option<(P, P)> {
+        if resp.drag_started_by(PointerButton::Primary) {
+            let pressed = ui.input(|i| i.pointer.press_origin()).map(|s| self.s2w(rect, s).snap(self.grid));
+            self.pts = pressed.into_iter().collect();
+        }
+        if !resp.drag_stopped_by(PointerButton::Primary) {
+            return None;
+        }
+        std::mem::take(&mut self.pts).pop().zip(snapped)
+    }
+
+    /// Places a connection definition point on every wire the line `a`–`b` crosses and selects them.
+    fn define_across(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, a: P, b: P, an: &Analysis, out: &mut CanvasOutput) {
+        if conndef::crossings(&prj.pages[page_i], &an.open, a, b).is_empty() {
+            out.message = Some(tr("The line crosses no wire").to_string());
+            return;
+        }
+        let (ids, _) = conndef::place_across(prj.write(), &an.open, page_i, a, b, &conndef::Change::default());
+        self.selection = ids.into_iter().collect();
+        out.open_properties = true;
+    }
+
     /// Places a connection symbol at `sn` and, with Auto-connect on, the wires to the
     /// connection points facing its arms; the message says what is still missing.
     fn place_junction(&mut self, prj: &mut Project, page_i: usize, sn: P, kind: JunctionKind, out: &mut CanvasOutput) {
@@ -3828,6 +3858,9 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
+                if let Some((a, b)) = self.dragged_line(ui, resp, rect, snapped) {
+                    self.define_across(prj, page_i, a, b, an, out);
+                }
                 let target = match resp.clicked_by(PointerButton::Primary) {
                     true => world.zip(snapped),
                     false => click.map(|q| (q, q)),

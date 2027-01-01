@@ -594,3 +594,44 @@ fn a_plan_to_a_parked_symbol_is_no_orphan_and_is_not_selected_with_the_drawing()
     prj.pages[0].symbols.retain(|s| s.id != lamp);
     assert_eq!(conndef::orphans(&prj).len(), 1);
 }
+
+/// Three horizontal wires, 10 mm apart, each between two coils' worth of nothing: three connections.
+fn three_wires() -> Project {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 50.0, 60.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(20.0, y), b: p(100.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    prj
+}
+
+/// F06.5: a line over three wires places three points, in order from its start.
+#[test]
+fn a_line_across_wires_places_a_point_on_each() {
+    let mut prj = three_wires();
+    let open = Netlist::build(&prj, false);
+    let change = conndef::Change { color: Some("BU".into()), ..Default::default() };
+    let (ids, wires) = conndef::place_across(&mut prj, &open, 0, p(48.0, 64.0), p(48.0, 36.0), &change);
+    let points = |prj: &Project| -> Vec<(u64, P, String)> { ids.iter().map(|id| prj.pages[0].conn_defs.iter().find(|c| c.id == *id).unwrap()).map(|c| (c.line, c.pos, c.color.clone())).collect() };
+    assert_eq!(points(&prj), [(3, p(48.0, 60.0), "BU".into()), (2, p(48.0, 50.0), "BU".into()), (1, p(48.0, 40.0), "BU".into())]);
+    assert_eq!(wires, 3);
+    assert!(prj.pages[0].wires.iter().all(|w| w.color == "BU"));
+    // Across the same places again: the points there take the values, none is added.
+    let red = conndef::Change { color: Some("RD".into()), ..Default::default() };
+    assert_eq!(conndef::place_across(&mut prj, &open, 0, p(48.0, 36.0), p(48.0, 54.0), &red), (vec![ids[2], ids[1]], 2));
+    assert_eq!(prj.pages[0].conn_defs.len(), 3);
+    assert_eq!(prj.pages[0].wires.iter().map(|w| w.color.as_str()).collect::<Vec<_>>(), ["RD", "RD", "BU"]);
+    // Beside the wires: nothing.
+    assert_eq!(conndef::place_across(&mut prj, &open, 0, p(120.0, 36.0), p(120.0, 64.0), &red), (vec![], 0));
+}
+
+/// A line through the joint of two wires of one connection meets that connection once.
+#[test]
+fn a_line_through_a_joint_places_one_point() {
+    let mut prj = three_wires();
+    prj.pages[0].wires.push(Wire { id: 4, a: p(100.0, 40.0), b: p(100.0, 45.0), ..Default::default() });
+    let open = Netlist::build(&prj, false);
+    let found = conndef::crossings(&prj.pages[0], &open, p(96.0, 36.0), p(104.0, 44.0));
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(found[0].1, p(100.0, 40.0));
+}

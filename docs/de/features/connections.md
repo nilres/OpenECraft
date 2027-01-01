@@ -232,6 +232,12 @@ Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
 (`orphan_definition_point`) meldet Punkte neben
 Leitungen.
 
+Mit dem Werkzeug *Verbindungsdefinitionspunkt* über mehrere Leitungen ziehen setzt einen Punkt
+auf jede davon. Die Punkte sind danach ausgewählt: Farbe, Querschnitt und Verbindungsklasse,
+die in den Eigenschaften eingegeben werden, gelten für alle, und *Ausrichten* und *Verteilen* schieben die
+Punkte auf ihren Leitungen. Die Befehle `place_definition_points` (eine Linie aus zwei
+`points`) und `update_definition_points` (`ids` und die Werte) tun dasselbe.
+
 ## Verbindungssymbole: T-Stücke, Ecken, Kreuzungen und Brücken
 
 Drei Betriebsmittel auf einem Potenzial können als A–B und A–C oder als A–B und B–C

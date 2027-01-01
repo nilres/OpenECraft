@@ -939,6 +939,7 @@ The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti
 The glare rating UGR {} is above its limit of {}	Hodnocení oslnění UGR {} je nad svou mezní hodnotou {}
 The identifier must not be empty	Identifikátor nesmí být prázdný
+The line crosses no wire	Čára nekříží žádný vodič
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce

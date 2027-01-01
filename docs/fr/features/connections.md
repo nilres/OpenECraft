@@ -224,6 +224,12 @@ vérification signale les lignes de câbles inconnus ; la
 vérification *Points de définition sur aucun fil* (`orphan_definition_point`) signale
 les points à côté des fils.
 
+Glisser l'outil *Point de définition de liaison* à travers plusieurs fils place un point sur
+chacun d'eux. Les points sont alors sélectionnés : la couleur, la section et la classe de liaison
+saisies dans les propriétés vont sur tous, et *Aligner* et *Répartir* font glisser les
+points le long de leurs fils. Les commandes `place_definition_points` (une ligne de deux
+`points`) et `update_definition_points` (`ids` et les valeurs) font de même.
+
 ## Symboles de liaison : pièces en T, coins, croisements et ponts
 
 Trois appareils sur un même potentiel peuvent être câblés A–B et A–C ou A–B et B–C ; la

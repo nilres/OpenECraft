@@ -233,6 +233,7 @@ withdraw_revision	gap	revision workflow	crates/openecraft-panes/src/app/revision
 write_cable_lengths	command	write_circuit_cables
 
 # Edits left open without a name
+crates/openecraft-canvas/src/editor.rs::define_across	command	place_definition_points
 crates/openecraft-canvas/src/editor.rs::drag_step	gap	not certain for turning shapes, bending wires and the width of text fields
 crates/openecraft-canvas/src/editor.rs::finish_poly	command	add_shape add_region
 crates/openecraft-canvas/src/editor.rs::keyboard	gap	as cut, delete, paste, rotate and mirror

@@ -1122,6 +1122,28 @@ fn typed_points_place_connection_definitions() {
     assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next point");
 }
 
+/// F06.5: the tool dragged across wires places a point on each and selects them.
+#[test]
+fn a_drag_across_wires_places_a_definition_point_on_each() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::ConnDef);
+    drag(&mut ed, &ctx, &mut prj, 0, p(80.0, 30.0), p(80.0, 90.0));
+    let points = &prj.pages[0].conn_defs;
+    assert_eq!(points.iter().map(|c| (c.line, c.pos)).collect::<Vec<_>>(), [(1, p(80.0, 40.0)), (2, p(80.0, 60.0)), (3, p(80.0, 80.0))]);
+    assert_eq!(ed.selection, points.iter().map(|c| c.id).collect());
+    assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next line");
+    // Beside the wires nothing is placed.
+    drag(&mut ed, &ctx, &mut prj, 0, p(140.0, 30.0), p(140.0, 90.0));
+    assert_eq!(prj.pages[0].conn_defs.len(), 3);
+}
+
 #[test]
 fn texts_are_placed_one_after_the_other() {
     let mut prj = Project::default();
