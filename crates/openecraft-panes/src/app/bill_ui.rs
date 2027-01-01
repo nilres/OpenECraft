@@ -51,6 +51,9 @@ struct Made {
     spare: Vec<Row>,
 }
 
+/// The key of the table: the grouping, and whether it has the column of the position numbers.
+type TableKey = (&'static str, Option<usize>, bool);
+
 /// The bill of one project.
 #[derive(Default)]
 struct Bill {
@@ -223,7 +226,7 @@ impl Bill {
     }
 
     /// The columns of what is shown and the key of its table, with the rows filtered and sorted for it.
-    fn arrange(&mut self, ui: &egui::Ui) -> (Vec<Col>, Vec<Column>, (&'static str, Option<usize>, bool)) {
+    fn arrange(&mut self, ui: &egui::Ui) -> (Vec<Col>, Vec<Column>, TableKey) {
         let cols = if self.unplaced { Col::SPARE.to_vec() } else { Col::of(self.grouped, self.numbered) };
         let columns: Vec<Column> = cols.iter().map(|c| c.column(self.grouped)).collect();
         let by = GroupBy::ALL.iter().position(|b| *b == self.grouped).filter(|_| !self.unplaced);
