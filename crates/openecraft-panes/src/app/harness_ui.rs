@@ -15,6 +15,7 @@ use openecraft_core::harness::topology::{self, Source, Topology};
 use openecraft_core::harness::{self, FixingKind, Harness, Place, ProtectionKind, Wired};
 use openecraft_core::model::harness::End;
 use openecraft_core::model::Project;
+use openecraft_core::settings::{self, HarnessMaterial};
 use openecraft_core::structure;
 use egui::{Color32, RichText};
 use serde_json::json;
@@ -73,6 +74,8 @@ pub enum Step {
     AddFixing(usize, u64, String),
     /// Removes the fixing of the index and the name.
     RemoveFixing(usize, u64, usize, String),
+    /// What the bill of materials has of the harnesses of the project.
+    Bill(HarnessMaterial),
 }
 
 /// The harness a section draws: its row and id for the steps, and whether the commands of the plugin are there.
@@ -251,6 +254,8 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
                 });
                 if session.prj.harnesses.is_empty() {
                     ui.weak(tr("No harnesses defined."));
+                } else {
+                    bill_choice(ui, &session.prj, plugins.command("set_setting").is_some(), &mut steps);
                 }
             });
             // Connectors of the selected harness
@@ -320,6 +325,7 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
                     });
                     ui.collapsing(tr_fmt!("Protections and fixings ({})", h.protections.len() + h.fixings.len()), |ui| protections_section(ui, h, &t, at, &mut steps));
                     ui.collapsing(tr("End treatment of the connectors"), |ui| ends_section(ui, h, &devices));
+                    ui.collapsing(tr("Material"), |ui| material_section(ui, &session.prj, an, hi));
                     openecraft_ui::ui_kit::hairline(ui);
                     ui.horizontal_wrapped(|ui| {
                         for c in harness::connectors(&ws) {
@@ -509,6 +515,7 @@ pub fn harness_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::Clear(row, id) => command(session, "clear_harness_topology", row, id, json!({})),
         Step::Place(row, id, Some(enclosure)) => command(session, "place_harness", row, id, json!({ "enclosure": enclosure })),
         Step::Place(row, id, None) => command(session, "release_harness", row, id, json!({})),
+        Step::Bill(choice) => super::plugins_ui::run_named(session, plugins, "set_setting", json!({ "key": settings::HARNESS_MATERIAL, "value": choice.key() })).map(|_| None),
         Step::AddProtection(row, id) => {
             let new = session.prj.harnesses.get(row).map_or_else(String::new, |h| next_id("P", &h.protections.iter().map(|p| p.name.as_str()).collect::<Vec<_>>()));
             command(session, "set_harness_protection", row, id, json!({ "id": new }))
@@ -554,6 +561,48 @@ pub fn source_text(s: Source) -> &'static str {
         Source::Layout => tr("Derived from the routes of the panel layout"),
         Source::Generated => tr("Generated around a common node (no connector in the panel layout)"),
     }
+}
+
+/// What the bill of materials has of the harnesses, a setting of the project.
+fn bill_choice(ui: &mut egui::Ui, prj: &Project, command: bool, steps: &mut Vec<Step>) {
+    let now = settings::harness_material(prj);
+    ui.horizontal(|ui| {
+        ui.label(tr("Harnesses in the bill of materials"));
+        ui.add_enabled_ui(command, |ui| {
+            egui::ComboBox::from_id_salt("harness_bill").selected_text(now.title()).show_ui(ui, |ui| {
+                for m in HarnessMaterial::ALL {
+                    if ui.selectable_label(m == now, m.title()).clicked() && m != now {
+                        steps.push(Step::Bill(m));
+                    }
+                }
+            });
+        });
+    });
+}
+
+/// The material of the harness in the row, as the bill of materials counts it.
+pub fn material_section(ui: &mut egui::Ui, prj: &Project, an: &openecraft_core::analysis::Analysis, row: usize) {
+    let lines = openecraft_core::harness::material::lines_of(prj, an, &an.ends, row);
+    if lines.is_empty() {
+        ui.weak(tr("No parts: choose those of the ends, protections and fixings."));
+        return;
+    }
+    egui::Grid::new("hmaterial").striped(true).num_columns(5).show(ui, |ui| {
+        for head in [tr("Kind"), tr("Part number"), tr("Description"), tr("Quantity"), tr("Unit")] {
+            ui.label(RichText::new(head).strong());
+        }
+        ui.end_row();
+        for l in &lines {
+            let part = openecraft_core::parts::shown_part(prj, &l.part);
+            let quantity = if l.quantity.fract() == 0.0 { format!("{:.0}", l.quantity) } else { format!("{:.2}", l.quantity) };
+            ui.label(l.kind.title());
+            ui.monospace(&l.part);
+            ui.label(part.as_ref().map_or("", |p| p.description.as_str()));
+            ui.label(if l.unknown { format!("{quantity} + ?") } else { quantity });
+            ui.label(part.as_ref().map_or("", |p| p.quantity_unit.as_str()));
+            ui.end_row();
+        }
+    });
 }
 
 /// The enclosure the harness is laid out in.
