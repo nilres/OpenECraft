@@ -108,3 +108,22 @@ fn an_archive_of_a_part_says_so_and_has_a_project_id_of_its_own() {
     let plan = plan_in(&fs, &whole, Path::new("/work/part")).unwrap();
     assert!(plan.manifest.scope.is_empty() && plan.notes.is_empty(), "{:?}", plan.notes);
 }
+
+#[test]
+fn a_project_set_aside_comes_back_whether_or_not_the_restore_wrote_something() {
+    let fs = memory();
+    let dir = Path::new("/work/plant");
+    folder(&fs, dir, &project("Plant"));
+    let before = names(&fs, dir);
+    for wrote in [false, true] {
+        let (whole, kept) = set_aside(&*fs, dir).unwrap();
+        assert!(!fs.exists(dir) && fs.exists(&kept));
+        if wrote {
+            fs.create_dir_all(&dir.join("pages")).unwrap();
+            fs.write(&dir.join("pages/half.json"), b"{").unwrap();
+        }
+        put_back(&*fs, &kept, &whole).unwrap();
+        assert_eq!(names(&fs, dir), before);
+        assert!(!fs.exists(&kept));
+    }
+}

@@ -132,14 +132,17 @@ pub fn restore_in(fs: &Fs, bytes: &[u8], dir: &Path, replace: bool) -> Result<Re
     if let (Some(there), false) = (&plan.there, replace) {
         return Err(tr_fmt!("The folder {} holds the project {}: it is only replaced when that is asked for", dir.display(), file_name(there)));
     }
-    let kept = plan.there.is_some().then(|| set_aside(&**fs, dir)).transpose()?;
-    ProjectFolderStore::unpack_in(fs, bytes, dir).map_err(|e| match &kept {
+    let aside = plan.there.is_some().then(|| set_aside(&**fs, dir)).transpose()?;
+    // Behind a link the project is written where the one before was, so that the link leads to it again.
+    let to = aside.as_ref().map_or(dir, |(whole, _)| whole.as_path());
+    ProjectFolderStore::unpack_in(fs, bytes, to).map_err(|e| match &aside {
         None => e,
-        Some(kept) => match fsys::remove_tree(&**fs, dir).and_then(|()| fs.rename(kept, dir)) {
+        Some((whole, kept)) => match put_back(&**fs, kept, whole) {
             Ok(()) => e,
             Err(back) => tr_fmt!("{}. The project that was in the folder is kept as {}: {}", e, kept.display(), io_error(&back)),
         },
     })?;
+    let kept = aside.map(|(_, kept)| kept);
     let count = |change: Change| plan.count(change);
     let path = project_in(&**fs, dir).unwrap_or_else(|| dir.to_path_buf());
     let mut messages = vec![tr_fmt!("{} files restored into {}", plan.items.len() - count(Change::Removed), dir.display())];
@@ -208,10 +211,10 @@ fn refusal(fs: &dyn FileSystem, dir: &Path, there: Option<&Path>) -> Option<Stri
     (local::is_hosted(fs, dir) || local::is_leased(fs, dir)).then(|| tr_fmt!("{} is open in another program: close it there or choose another place", there.display()))
 }
 
-/// Moves the folder `dir` beside itself. Returns where it is now.
-fn set_aside(fs: &dyn FileSystem, dir: &Path) -> Result<PathBuf, String> {
+/// Moves the folder `dir` beside itself. Returns where it was, behind links, and where it is now.
+fn set_aside(fs: &dyn FileSystem, dir: &Path) -> Result<(PathBuf, PathBuf), String> {
     let cannot = |e: &std::io::Error| tr_fmt!("The project in {} cannot be moved aside: {}", dir.display(), io_error(e));
-    let whole = fs.canonicalize(dir).map_err(|e| cannot(&e))?;
+    let whole = PathBuf::from(fsys::display_path(&fs.canonicalize(dir).map_err(|e| cannot(&e))?));
     let Some(name) = whole.file_name().map(|n| n.to_string_lossy().into_owned()) else {
         return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", dir.display()));
     };
@@ -220,7 +223,15 @@ fn set_aside(fs: &dyn FileSystem, dir: &Path) -> Result<PathBuf, String> {
     let base = format!("{name}.before-restore-{today}");
     let kept = (1..).map(|n| whole.with_file_name(if n == 1 { format!("{base}.bak") } else { format!("{base}-{n}.bak") })).find(|k| !fs.exists(k)).unwrap_or_default();
     fs.rename(&whole, &kept).map_err(|e| cannot(&e))?;
-    Ok(kept)
+    Ok((whole, kept))
+}
+
+/// Moves the folder `kept` back to `whole`, in place of what a restore that failed left there, if anything.
+fn put_back(fs: &dyn FileSystem, kept: &Path, whole: &Path) -> std::io::Result<()> {
+    if fs.exists(whole) {
+        fsys::remove_tree(fs, whole)?;
+    }
+    fs.rename(kept, whole)
 }
 
 #[cfg(test)]
