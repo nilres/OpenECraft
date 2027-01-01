@@ -445,6 +445,7 @@ First byte of the inputs (and outputs)	A bemenetek (és kimenetek) első bájtja
 First byte of the outputs if it differs; -1 removes it	A kimenetek első bájtja, ha eltér; a -1 eltávolítja
 First counter value (default 1)	Első számlálóérték (alapértelmezés: 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Először adja meg azoknak az eszközöknek, amelyek betűi nem illenek a projekt betűkódjaihoz, az osztályuk kódját (-K3-ból -QA3, minden funkciójukkal)
+First number (default 1)	Első szám (alapértelmezés: 1)
 First page number (default 1)	Első oldalszám (alapértelmezés: 1)
 First row with the column names	Első sor az oszlopnevekkel
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Felhelyezi egy szekrény vagy minden szekrény mezőrácsa összes mezőjének műanyag burkolatát, vagy mindet leveszi
@@ -594,6 +595,7 @@ Ids of the symbols of the pins to number (see get_plug); without them all	A szá
 Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	Az optimalizálandó sorkapcsok vagy részek azonosítói (lásd get_strip), az egyszer megrajzolt sorkapcsoké is; nélkülük a léc összes részekben megrajzolt sorkapcsa
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Az egyesítendő sorkapcsok azonosítói (lásd get_strip); egy blokk az összes szintjével együtt kerül be
 Ids of the terminals to move (see get_strip)	Az áthelyezendő sorkapcsok azonosítói (lásd get_strip)
+Ids of the terminals (see get_strip)	A kapcsok azonosítói (lásd: get_strip)
 Ids of the terminals to number (see get_strip); without them all	A számozandó sorkapcsok azonosítói (lásd get_strip); nélkülük mind
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér, lx-ben; 0: nem ismert

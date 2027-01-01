@@ -446,6 +446,7 @@ First byte of the inputs (and outputs)	První bajt vstupů (a výstupů)
 First byte of the outputs if it differs; -1 removes it	První bajt výstupů, pokud se liší; -1 jej odebere
 First counter value (default 1)	První hodnota čítače (výchozí 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Nejprve dát přístrojům, jejichž písmena neodpovídají písmenným kódům projektu, kód jejich třídy (-K3 na -QA3, se všemi jejich funkcemi)
+First number (default 1)	První číslo (výchozí 1)
 First page number (default 1)	Číslo první stránky (výchozí 1)
 First row with the column names	První řádek s názvy sloupců
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Nasadí plastové kryty všech polí mřížky polí skříně nebo každé skříně, nebo je všechny sejme
@@ -595,6 +596,7 @@ Ids of the symbols of the pins to number (see get_plug); without them all	Id sym
 Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID svorek nebo částí k optimalizaci (viz get_strip), i svorek nakreslených jednou; bez nich všechny svorky svorkovnice nakreslené po částech
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id svorek ke spojení (viz get_strip); blok se spojuje se všemi svými patry
 Ids of the terminals to move (see get_strip)	Id svorek k přesunutí (viz get_strip)
+Ids of the terminals (see get_strip)	Id svorek (viz get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id svorek k očíslování (viz get_strip); bez nich všechny
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Osvětlenost na pracovní rovině, kterou má pole dosáhnout, v lx; bez zadání: co místnost požaduje
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Venkovní osvětlenost, kterou dosáhne polovina denních hodin roku, v lx; 0: neznámá
