@@ -208,6 +208,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// A terminal strip can be left out of reports ([`StripData::left_out`], roadmap F08.1), left out where it is in all of
+/// them, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -3454,6 +3456,40 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The reports the strip is left out of.
+    #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    pub left_out: std::collections::BTreeSet<StripReport>,
+}
+
+/// A report on terminal strips one can be left out of ([`StripData::left_out`], roadmap F08.1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StripReport {
+    TerminalDiagram,
+    TerminalConnections,
+    TerminalStripOverview,
+    TerminalLineup,
+}
+
+impl StripReport {
+    pub const ALL: [StripReport; 4] = [StripReport::TerminalDiagram, StripReport::TerminalConnections, StripReport::TerminalStripOverview, StripReport::TerminalLineup];
+
+    /// The built-in report it is; its name is the one of the switch in files and commands.
+    pub fn report(self) -> ReportKind {
+        match self {
+            StripReport::TerminalDiagram => ReportKind::TerminalDiagram,
+            StripReport::TerminalConnections => ReportKind::TerminalConnections,
+            StripReport::TerminalStripOverview => ReportKind::TerminalStripOverview,
+            StripReport::TerminalLineup => ReportKind::TerminalLineup,
+        }
+    }
+}
+
+impl Project {
+    /// Whether the report `report` shows the terminal strip `strip`.
+    pub fn strip_listed(&self, strip: &str, report: StripReport) -> bool {
+        !self.strips.get(strip).is_some_and(|d| d.left_out.contains(&report))
+    }
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed

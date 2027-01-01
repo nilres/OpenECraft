@@ -518,3 +518,36 @@ fn a_part_that_is_no_terminal_is_refused_for_a_terminal() {
     }
     assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
 }
+
+/// Roadmap F08.1: a strip left out of a report stays out of that one, and only there.
+#[test]
+fn a_strip_is_left_out_of_the_reports_named() {
+    use openecraft_core::model::StripReport;
+    let mut s = demo_session();
+    run(&mut s, "add_strip", json!({ "strip": "-X90" })).unwrap();
+    run(&mut s, "add_spare_terminal", json!({ "strip": "-X90" })).unwrap();
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let shows = |s: &Session, report: StripReport, strip: &str| {
+        let prj = s.project().unwrap();
+        let an = openecraft_analysis::builtin_analysis(prj);
+        let table = (p.report(report.report().name()).unwrap().run)(prj, &an).unwrap();
+        table.rows.iter().any(|r| r[0] == strip)
+    };
+    // A strip of spares has no connections to show: the wired one is the example there.
+    for left_out in StripReport::ALL {
+        let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": left_out.report().name() })).unwrap();
+        assert_eq!(strip["left_out_of"], json!([left_out.report().name()]));
+        for report in StripReport::ALL {
+            assert_eq!(shows(&s, report, "-X1"), report != left_out, "{report:?} without {left_out:?}");
+        }
+        assert!(shows(&s, StripReport::TerminalDiagram, "-X90"), "the other strip stays");
+    }
+    // It is still a strip with its parts, and saved with the project.
+    assert!(run(&mut s, "list_strips", json!({})).unwrap().as_array().unwrap().iter().any(|x| x["strip"] == "-X1"));
+    let (saved, _) = openecraft_core::storage::join(&openecraft_core::storage::split(s.project().unwrap()).unwrap()).unwrap();
+    assert_eq!(saved.strips["-X1"].left_out, std::collections::BTreeSet::from([StripReport::TerminalLineup]));
+    assert!(run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": "device_list" })).is_err());
+    let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": "" })).unwrap();
+    assert_eq!(strip["left_out_of"], json!([]));
+    assert!(StripReport::ALL.into_iter().all(|r| shows(&s, r, "-X1")));
+}

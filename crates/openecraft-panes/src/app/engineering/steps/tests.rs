@@ -57,6 +57,9 @@ fn the_strip_clicks_run_the_commands_of_the_terminal_strips() {
     assert!(session.prj.strips["-X1"].same_number);
     one_step(&mut session, "set_strip", |s| step(s, Step::ExternalBelow { strip: "-X1".into(), on: true })).unwrap();
     assert!(session.prj.strips["-X1"].external_below);
+    let reports = std::collections::BTreeSet::from([StripReport::TerminalDiagram, StripReport::TerminalLineup]);
+    one_step(&mut session, "set_strip", |s| step(s, Step::LeftOut { strip: "-X1".into(), reports: reports.clone() })).unwrap();
+    assert_eq!(session.prj.strips["-X1"].left_out, reports);
     for key in ["1", "2"] {
         strips::set_jumper(&mut session.prj.test_edit(), "-X1", key, 3);
     }
