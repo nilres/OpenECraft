@@ -2479,9 +2479,9 @@ The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierz
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
+The prefix and the suffix cannot contain @, ? or a comma	Prefiks i sufiks nie mogą zawierać @, ? ani przecinka
 The program name is longer than {} characters	Nazwa programu jest dłuższa niż {} znaków
 The program name {} is taken, reserved or too long: the program is called {}	Nazwa programu {} jest zajęta, zastrzeżona lub za długa: program nazywa się {}
-The prefix and the suffix cannot contain @, ? or a comma	Prefiks i sufiks nie mogą zawierać @, ? ani przecinka
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
 The project cannot send its library items to its own folder	Projekt nie może wysłać swoich elementów biblioteki do własnego folderu
 The project does not open: {}	Projekt się nie otwiera: {}

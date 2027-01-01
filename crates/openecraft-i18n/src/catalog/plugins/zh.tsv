@@ -574,6 +574,7 @@ Ids of symbols and connection symbols (default: all symbols of the page)	符号�
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
 Ids of the pages to move, instead of or beside their names	要移动的页面的 ID，代替名称或与名称并用
 Ids of the symbols of the pins to number (see get_plug); without them all	要编号的引脚的符号 ID（见 get_plug）；不指定则为全部
+Ids of the terminals (see get_strip)	端子的 ID（参见 get_strip）
 Ids of the terminals to number (see get_strip); without them all	要编号的端子的 ID（见 get_strip）；不指定则为全部
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知
