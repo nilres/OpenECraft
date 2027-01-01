@@ -145,6 +145,7 @@ Accepted messages ({})	Прийняті повідомлення ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Прийняті повідомлення, які більше не знайдено, зникають; решта повідомлень лишається як є
 Across flats	Розмір під ключ
 Active	Активна
+Active: a filter that is not active stays in the form and keeps every row	Активний: неактивний фільтр залишається у формі та зберігає всі рядки
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
 Add a command	Додати команду
@@ -1518,6 +1519,7 @@ Keep the luminaires on the ceiling	Залишити світильники на 
 Keep the values	Залишити значення
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
+Keeps the rows that do not match the filter	Зберігає рядки, які не відповідають фільтру
 Kept changes	Збережені зміни
 Kept in the settings file of the user and used by every project.	Зберігається у файлі налаштувань користувача й використовується всіма проєктами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Зберігаються у файлі налаштувань користувача. Проєкт може задати власну кількість кроків скасування; ім’я та нещодавні проєкти є налаштуваннями цього комп’ютера.
@@ -1815,6 +1817,7 @@ Names as its author	Вказує автором
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Імена: letter (літерний код), n (лічильник), page, column і row (місце розміщення пристрою), з'єднані знаком &; pad_digits(page, 2) записує сторінку 9 як 09. Без n другий пристрій у тому самому місці отримує .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Імена: letter (літерний код), n (лічильник), page, column і row (місце головної функції), з'єднані знаком &
 Navigators	Навігатори
+Negated	Інвертовано
 Nested in {}	Вкладено в {}
 Neutral exchange file…	Нейтральний файл обміну…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Ніколи не враховуються: кріплення, проставки рейок, тримачі збірних шин, шланги й трубки
@@ -2874,7 +2877,6 @@ Shafts	Шахти
 Share of the capacity kept free for later additions	Частка місткості, що залишається вільною для подальших доповнень
 Share of the working plane that has it	Частка робочої площини, яка його має
 Shared project {} – revision {}, user {}	Спільний проєкт {} – ревізія {}, користувач {}
-Shield	Екран
 Shield pigtail	Косичка екрана
 Shielded	Екранований
 Shielded analogue cables	Екрановані кабелі аналогових сигналів
