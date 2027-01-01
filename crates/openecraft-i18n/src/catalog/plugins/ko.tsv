@@ -986,7 +986,7 @@ Only the texts of this symbol, wire or cable definition line	이 심볼, 전선 
 Only these devices (tags separated by commas)	이 장치만 (쉼표로 구분한 태그)
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	이 항목만, <kind>:<key> 형식으로 쉼표로 구분 (응답이 나열하는 이름). uncertain으로 표시된 항목은 여기에 지정한 경우에만 전송됩니다. 해당 상태가 마스터 라이브러리의 상태에서 만든 것임을 기록이 보여 주지 않으며, 전송하면 모든 사용자의 상태를 덮어씁니다
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these objects (ids of page items)	이 개체만(페이지 항목의 ID)
 Only these pages (names separated by commas)	이 페이지만(이름은 쉼표로 구분)

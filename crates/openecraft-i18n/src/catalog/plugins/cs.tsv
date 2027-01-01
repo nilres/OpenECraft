@@ -1002,7 +1002,7 @@ Only the texts of this symbol, wire or cable definition line	Pouze texty tohoto 
 Only these devices (tags separated by commas)	Pouze tyto přístroje (označení oddělená čárkami)
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Jen tyto položky, jako <kind>:<key> oddělené čárkami (názvy, které vypisuje odpověď). Položka označená uncertain se odešle jen tehdy, je-li zde uvedena: historie neukazuje, že její stav vznikl ze stavu v hlavní knihovně, který odeslání všem přepíše
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Pouze tyto druhy, oddělené čárkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Pouze tyto druhy, oddělené čárkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Pouze tyto druhy, oddělené čárkami: page, function_text, text, description
 Only these objects (ids of page items)	Jen tyto objekty (ID prvků stránky)
 Only these pages (names separated by commas)	Pouze tyto stránky (názvy oddělené čárkami)

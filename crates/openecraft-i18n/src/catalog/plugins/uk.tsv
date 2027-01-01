@@ -1001,7 +1001,7 @@ Only the texts of this symbol, wire or cable definition line	Лише текст
 Only these devices (tags separated by commas)	Лише ці пристрої (позначення через кому)
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Лише ці елементи, у вигляді <kind>:<key> через кому (імена, які перелічує відповідь). Елемент із позначкою uncertain надсилається, лише якщо названий тут: історія не показує, що його стан отримано зі стану в головній бібліотеці, який надсилання перезапише для всіх
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Лише ці типи через кому: page, function_text, text, description
 Only these objects (ids of page items)	Лише ці об'єкти (ідентифікатори елементів сторінок)
 Only these pages (names separated by commas)	Лише ці сторінки (назви через кому)

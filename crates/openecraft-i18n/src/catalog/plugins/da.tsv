@@ -1002,7 +1002,7 @@ Only the texts of this symbol, wire or cable definition line	Kun teksterne for d
 Only these devices (tags separated by commas)	Kun disse enheder (betegnelser adskilt af kommaer)
 Only these identifying letters (separated by commas, e.g. K,Q)	Kun disse kendebogstaver (adskilt af kommaer, f.eks. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Kun disse elementer, som <kind>:<key> adskilt af kommaer (de navne, svaret viser). Et element markeret uncertain sendes kun, når det nævnes her: historikken viser ikke, at dets tilstand er lavet ud fra den i masterbiblioteket, som afsendelsen overskriver for alle
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Kun disse typer, adskilt af kommaer: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Kun disse typer, adskilt af kommaer: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Kun disse typer, adskilt af kommaer: page, function_text, text, description
 Only these objects (ids of page items)	Kun disse objekter (id'er for sideelementer)
 Only these pages (names separated by commas)	Kun disse sider (navne adskilt af kommaer)

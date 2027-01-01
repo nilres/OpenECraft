@@ -1002,7 +1002,7 @@ Only the texts of this symbol, wire or cable definition line	Solo i testi di que
 Only these devices (tags separated by commas)	Solo questi dispositivi (sigle separate da virgole)
 Only these identifying letters (separated by commas, e.g. K,Q)	Solo queste lettere identificative (separate da virgole, ad es. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Solo questi elementi, come <kind>:<key> separati da virgole (i nomi elencati dalla risposta). Un elemento contrassegnato uncertain viene inviato solo se indicato qui: la cronologia non mostra che il suo stato derivi da quello della libreria master, che l'invio sovrascrive per tutti
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Solo questi tipi, separati da virgole: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Solo questi tipi, separati da virgole: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Solo questi tipi, separati da virgole: page, function_text, text, description
 Only these objects (ids of page items)	Solo questi oggetti (ID degli elementi di pagina)
 Only these pages (names separated by commas)	Solo queste pagine (nomi separati da virgole)

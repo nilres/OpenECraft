@@ -1984,6 +1984,7 @@ Not a property path: {}	Kein Eigenschaftspfad: {}	Pas un chemin de propriété :
 Not a readable PNG image: {}	Kein lesbares PNG-Bild: {}	Image PNG illisible : {}	No es una imagen PNG legible: {}
 Not a settings scheme: {}	Kein Einstellungsschema: {}	Ce n'est pas un schéma de paramètres : {}	No es un esquema de ajustes: {}
 Not a structure template: {}	Keine Strukturvorlage: {}	Pas un modèle de structure : {}	No es una plantilla de estructura: {}
+Not a structure: {} (e.g. =A1+L1)	Keine Struktur: {} (z. B. =A1+L1)	Pas une structure : {} (p. ex. =A1+L1)	No es una estructura: {} (p. ej. =A1+L1)
 Not a terminal key: {} (the level after @ is 2 to 9)	Kein Klemmenschlüssel: {} (die Etage nach @ ist 2 bis 9)	Pas une clé de borne : {} (l'étage après @ va de 2 à 9)	No es una clave de borne: {} (el nivel tras @ va de 2 a 9)
 Not a valid JSON file: {}	Keine gültige JSON-Datei: {}	Fichier JSON non valide : {}	Archivo JSON no válido: {}
 Not a valid KiCad file (line {})	Keine gültige KiCad-Datei (Zeile {})	Fichier KiCad non valide (ligne {})	No es un archivo de KiCad válido (línea {})
