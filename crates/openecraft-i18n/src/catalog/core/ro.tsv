@@ -3084,6 +3084,7 @@ yellow	galben
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: curentul de defect {} A la {} nu deconectează în {} s (necesită {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: definiția de funcție {} nu declară perechi care se potrivesc cu punctele de conexiune, potențialul se oprește acolo
 {}: function texts differ in the single-line diagram and the schematic	{}: textele de funcție diferă între schema monofilară și schemă
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: punțile de fixare de {} mm nu pot ține piesa acestui decupaj, ea se desprinde
 {}: hole of {} is too close to the cutout of {} on the {}	{}: gaura {} este prea aproape de decupajul {} pe {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: gaura {} pe {} se află într-o zonă interzisă decupajelor
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: gaura Ø{} a {} pe {} este la {} mm de margine, sunt necesari cel puțin {} mm

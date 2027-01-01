@@ -672,6 +672,9 @@ Left side bayed (no side panel)	Ліва сторона приєднана (бе
 Length added at each cable end in metres	Запас на кожному кінці кабелю в метрах
 Length added to each cable end in mm	Довжина, що додається до кожного кінця кабелю, у мм
 Length from the node to the device in metres	Довжина від вузла до пристрою в метрах
+Length from which an edge of a cutout gets one holding tab, mm	Довжина, починаючи з якої кромка вирізу отримує одну утримувальну перемичку, мм
+Length from which an edge of a cutout gets three holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує три утримувальні перемички, мм
+Length from which an edge of a cutout gets two holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує дві утримувальні перемички, мм
 Length in metres	Довжина в метрах
 Length in metres (default from the node positions)	Довжина в метрах (за замовчуванням – за позиціями вузлів)
 Length inside an enclosure per end in metres	Довжина всередині шафи на кожен кінець у метрах
@@ -1561,6 +1564,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Вид елемента, наприклад part, symbol або title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Схему маркування {} вибрано для експорту маркування: після цієї зміни її не матиме жоден стандарт проєкту
 The length must not be negative	Довжина не може бути від'ємною
+The lengths for one, two and three holding tabs must not fall	Довжини для однієї, двох і трьох утримувальних перемичок не повинні зменшуватися
 The library items of the project with their IDs and content hashes	Елементи бібліотеки проєкту з їхніми ID та хешами вмісту
 The line of a crossing is vertical or horizontal, not {}	Лінія перехрестя – vertical або horizontal, а не {}
 The linked file, relative to the project folder or absolute	Пов’язаний файл, відносно теки проєкту або абсолютний
@@ -1774,6 +1778,7 @@ Which line the position is on: top (first), middle or bottom (last)	На яко�
 Who accepted it	Хто його прийняв
 Whole words only	Лише цілі слова
 Width in mm	Ширина в мм
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Ширина утримувальних перемичок, які тримають деталь фрезерованого вирізу в листі, мм; 0: немає
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Ширина літер відносно їхньої звичайної ширини, 0,1 … 10 (0,8: вузький шрифт; за замовчуванням 1)
 Width of the path in mm (default 50)	Ширина траси в мм (за замовчуванням 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Ширина шляху в mm, від 500 до 2000 (типово 1000)

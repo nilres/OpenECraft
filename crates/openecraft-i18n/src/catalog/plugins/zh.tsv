@@ -662,6 +662,9 @@ Left side bayed (no side panel)	左侧并柜（无侧板）
 Length added at each cable end in metres	每个电缆端的附加长度，单位为米
 Length added to each cable end in mm	加到每个电缆端的长度 (mm)
 Length from the node to the device in metres	节点到设备的长度，单位为米
+Length from which an edge of a cutout gets one holding tab, mm	开孔的边达到此长度时有一个连接点，mm
+Length from which an edge of a cutout gets three holding tabs, mm	开孔的边达到此长度时有三个连接点，mm
+Length from which an edge of a cutout gets two holding tabs, mm	开孔的边达到此长度时有两个连接点，mm
 Length in metres	长度，单位为米
 Length in metres (default from the node positions)	长度，单位为米（默认根据节点位置计算）
 Length inside an enclosure per end in metres	每端在机柜内的长度，单位为米
@@ -1539,6 +1542,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The kind of the item, e.g. part, symbol or title_block	项的类型，例如 part、symbol 或 title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	标记方案 {} 已选用于导出标记：此更改后项目的任何标准都不再有它
 The length must not be negative	长度不能为负数
+The lengths for one, two and three holding tabs must not fall	一个、两个和三个连接点的长度不能依次减小
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
@@ -1749,6 +1753,7 @@ Which line the position is on: top (first), middle or bottom (last)	位置所在
 Who accepted it	接受者
 Whole words only	仅全字匹配
 Width in mm	宽度 (mm)
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	将铣削开孔的工件固定在板材中的连接点宽度，mm；0：无
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	字母宽度与常规宽度之比，0.1 … 10（0.8：紧凑字体；默认 1）
 Width of the path in mm (default 50)	路径宽度 (mm)（默认 50）
 Width of the route in mm, 500 to 2000 (default 1000)	路线宽度，单位 mm，500 到 2000（默认 1000）

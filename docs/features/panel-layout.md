@@ -421,6 +421,16 @@ thickest tool that gets into the corners; a punching machine nibbles them with a
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the
 corner radius, the plan and the check say which radius the corners get.
 
+A milled cutout comes loose at the end of its cut and can catch the tool. The strategy can keep the
+piece in the sheet with holding tabs: give their width, and the lengths from which an edge gets one,
+two or three (`machining_strategy tab_width=2 one_tab_from=100`). The tool is lifted over each tab,
+which stays as thick as the sheet and has to be removed by hand. A quarter of a circle counts as an
+edge. Where less than three tabs would hold a piece, each of these edges gets one more, so that the
+piece does not tilt. The plan counts the tabs (`tabs`) and names a cutout whose piece they cannot
+hold, because it is too narrow, falls into parts or has tabs on one edge only: it is cut without
+tabs. Programs for punching machines have none, and the CSV list only counts them: a machine that
+reads it has to leave the tabs itself.
+
 For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
 sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
 the colour of the outline, the holes, the threads, the weld studs and the cutouts

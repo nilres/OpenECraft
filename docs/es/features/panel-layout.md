@@ -471,6 +471,17 @@ herramienta más gruesa que entra en las esquinas; una punzonadora los mordisque
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
 gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
 
+La pieza de un recorte fresado se suelta al final del corte y puede atascar la herramienta. La
+estrategia puede mantenerla en la chapa con puentes de sujeción: indique su anchura y las longitudes
+a partir de las cuales un borde recibe uno, dos o tres
+(`machining_strategy tab_width=2 one_tab_from=100`). La herramienta se levanta sobre cada puente, que
+conserva el grosor de la chapa y se quita a mano. Un cuarto de círculo cuenta como un borde. Si menos
+de tres puentes sujetaran una pieza, cada uno de esos bordes recibe uno más, para que no se incline.
+El plan cuenta los puentes (`tabs`) y nombra un recorte cuya pieza no pueden sujetar, porque es
+demasiado estrecha, se divide en partes o solo tendría puentes en un borde: se corta sin puentes. Los
+programas de las punzonadoras no tienen ninguno, y la lista CSV solo los cuenta: una máquina que la
+lee debe dejar los puentes por sí misma.
+
 Para una máquina que lee un dibujo, el comando `nc_dxf_settings` fija cómo se escriben los
 datos CN de las chapas en DXF y DWG (en el editor: *Plugins › Comandos de plugin*): la capa y
 el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes
