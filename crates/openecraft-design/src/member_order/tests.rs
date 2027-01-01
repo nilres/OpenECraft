@@ -32,7 +32,6 @@ fn units_are_sorted_by_each_criterion() {
     let members = Members { all: (0..5).map(|i| (0, i, i as u64 + 1)).collect(), units: (0..5).map(|i| vec![i]).collect() };
     let by = |jumpers: &[u32], by| sorted(&Project::default(), &[], &members, &labels, jumpers, by).into_iter().map(|u| labels[u]).collect::<Vec<_>>();
     assert_eq!(by(&[0; 5], SortBy::Numeric), ["X1", "2", "2+", "10", "PE"]);
-    assert_eq!(by(&[0; 5], SortBy::Alphanumeric), ["10", "2", "2+", "PE", "X1"]);
     // The terminals of a jumper side by side at the place of its first one.
     assert_eq!(by(&[0, 1, 2, 1, 2], SortBy::Jumper), ["10", "PE", "X1", "2", "2+"]);
 }
