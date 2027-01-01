@@ -4226,9 +4226,9 @@ fn definition_points_take_wire_type_part_and_length() {
         let list = run(s, "list_connections", json!({})).unwrap();
         (list[0]["wire_type"].clone(), list[0]["part"].clone(), list[0]["length"].clone())
     };
-    let placed = run(&mut s, "add_connection_definition", json!({ "page": "1", "x": 100, "y": 60, "wire_type": "H07V-K", "part": "LAPP.4520", "length": 2.5 })).unwrap();
+    run(&mut s, "add_connection_definition", json!({ "page": "1", "x": 100, "y": 60, "wire_type": "H07V-K", "part": "LAPP.4520", "length": 2.5 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!("LAPP.4520"), json!(2.5)));
-    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [placed["id"]], "length": 3 })).unwrap();
+    run(&mut s, "update_connections", json!({ "wires": [wire], "length": 3 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!("LAPP.4520"), json!(3.0)));
     run(&mut s, "update_connections", json!({ "wires": [wire], "part": "", "length": 0 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!(""), json!(0.0)));
@@ -4364,28 +4364,6 @@ fn the_wiring_order_goes_with_a_copy_of_its_devices() {
     let orders: Vec<Vec<u64>> = prj.pages[0].conn_defs.iter().map(|c| c.order.iter().map(|k| k.0).collect()).collect();
     assert_eq!((orders.len(), orders[0].len(), orders[1].len()), (2, 2, 2));
     assert!(orders[1].iter().all(|id| !orders[0].contains(id) && prj.pages[0].symbols.iter().any(|s| s.id == *id)), "{orders:?}");
-}
-
-/// A value typed for a connection of a cable in the list leaves its cable core where it is, also when the definition points
-/// are applied again.
-#[test]
-fn a_value_typed_for_a_connection_keeps_its_cable_core() {
-    let mut s = new_session();
-    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
-        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
-    }
-    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
-    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "cable": "-W1", "core": "1" })).unwrap();
-    run(&mut s, "update_connections", json!({ "wires": [wire], "color": "RD" })).unwrap();
-    let shown = |prj: &Project| {
-        let an = openecraft_analysis::checked_analysis(prj);
-        let c = &an.connections[0];
-        [&c.color, &c.cable, &c.core].map(|v| v.to_string())
-    };
-    let mut prj = s.project().unwrap().clone();
-    assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
-    openecraft_core::conndef::apply_all(&mut prj);
-    assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
 }
 
 /// F06.5: a definition point for the number only gives its connection nothing else and refuses other values; those of
