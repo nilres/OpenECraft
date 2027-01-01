@@ -30,6 +30,17 @@ another part after they were mounted are flagged by the check. Commands
 A wire or item clicked in the 2D or 3D view is scrolled into view in its checklist;
 Settings › Appearance › *Scroll to the selected wire or component* turns this off.
 
+## The 3D view of the assistants
+
+The view turns to every wire or item that becomes the current one. *Hold the view* keeps its angle,
+zoom and place instead; only for another enclosure, or when nothing of the enclosure is in sight, it
+shows the whole enclosure from the same side. *Fit* shows the whole enclosure from the usual side. The
+equipment is solid, see-through or hidden: the current item, or the devices at both ends of the current
+wire, always stay solid, and while nothing is the current one everything is solid. A click picks
+see-through equipment, not hidden equipment; in the wiring assistant also a wire behind see-through
+equipment. The current wire is drawn in the colour of the selection along its whole way, whatever its
+own colour is. These settings are not part of the project.
+
 ## Find by a scanned code
 
 Both assistants have a field for a **scanned or typed code**. Click into it once. A barcode or QR
