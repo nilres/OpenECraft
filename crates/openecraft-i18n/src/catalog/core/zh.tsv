@@ -1260,6 +1260,7 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	每个文件的名称，使用标题栏的占位符，文件夹之间用 /，例如 {page.function}/{page.name} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名）
 Name written as creator and editor	作为创建者和编辑者写入的名称
 Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
 Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
@@ -1514,6 +1515,7 @@ Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
 Page {}: pages of the panel layout and of buildings stay in their project	页 {}：安装板布局页和建筑页保留在其项目中
 Page {}: unknown symbol {}	页 {}：未知符号 {}
+Pages as PDF documents (ZIP)	页面作为 PDF 文档 (ZIP)
 Pages of subproject {} cannot be taken out again	子项目 {} 的页不能再次移出
 Panel 1	机柜 1
 Panel 2	机柜 2
@@ -2519,6 +2521,7 @@ Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
+Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”

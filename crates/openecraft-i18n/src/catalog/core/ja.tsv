@@ -1282,6 +1282,7 @@ NO contact, on-delay KT (GOST)	a接点 (オンディレー) KT (GOST)
 NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	各ファイルの名前。表題欄のプレースホルダーを使用、フォルダーの区切りは /、例: {page.function}/{page.name} {page.description}；{prop:…} はページまたはプロジェクトの任意のプロパティ（既定: 完全なページ名）
 Name written as creator and editor	作成者と編集者として書き込む名前
 Names building level {}, which the files do not have	ファイルにない階 {} を参照しています
 Names enclosure {}, which the files do not have	ファイルにないエンクロージャー {} を参照しています
@@ -1536,6 +1537,7 @@ Page {}: its enclosure no longer exists	ページ {}: エンクロージャー�
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
 Page {}: pages of the panel layout and of buildings stay in their project	ページ {}: 盤レイアウトと建物のページはそのプロジェクトに残ります
 Page {}: unknown symbol {}	ページ {}: 不明なシンボル {}
+Pages as PDF documents (ZIP)	ページを PDF 文書として (ZIP)
 Pages of subproject {} cannot be taken out again	サブプロジェクト {} のページを再度切り出すことはできません
 Panel 1	盤 1
 Panel 2	盤 2
@@ -2547,6 +2549,7 @@ Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
+Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'

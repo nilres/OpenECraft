@@ -1338,6 +1338,7 @@ NO contact, on-delay KT (GOST)	Maakcontact, opkomvertraagd KT (GOST)
 NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Naam van elk bestand met de plaatshouders van titelblokken, / tussen mappen, bijv. {page.function}/{page.name} {page.description}; {prop:…} voor elke eigenschap van de pagina of het project (standaard: de volledige paginanaam)
 Name written as creator and editor	Naam die als maker en bewerker wordt geschreven
 Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
 Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
@@ -1607,6 +1608,7 @@ Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat ni
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: pagina's van de kastlay-out en van gebouwen blijven in hun project
 Page {}: unknown symbol {}	Pagina {}: onbekend symbool {}
+Pages as PDF documents (ZIP)	Pagina's als PDF-documenten (ZIP)
 Pages of subproject {} cannot be taken out again	Pagina's van deelproject {} kunnen niet opnieuw worden afgesplitst
 Panel 1	Kast 1
 Panel 2	Kast 2
@@ -2660,6 +2662,7 @@ Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown object: {}	Onbekend object: {}
+Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
 Unknown revision	Onbekende revisie
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown symbol '{}'	Onbekend symbool '{}'

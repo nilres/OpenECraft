@@ -1336,6 +1336,7 @@ NO contact, on-delay KT (GOST)	Замикальний контакт, із за�
 NO contact, on-delay TLR (JIS)	Замикальний контакт, із затримкою ввімкнення TLR (JIS)
 NO contact, timed closing (NFPA)	Замикальний контакт із затримкою замикання (NFPA)
 Nailboard {}	Шаблон джгута {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Ім'я кожного файлу із заповнювачами основних написів, / між папками, напр. {page.function}/{page.name} {page.description}; {prop:…} для будь-якої властивості сторінки або проєкту (типово: повна назва сторінки)
 Name written as creator and editor	Ім’я, що записується як автор і редактор
 Names building level {}, which the files do not have	Посилається на поверх {}, якого немає у файлах
 Names enclosure {}, which the files do not have	Посилається на корпус {}, якого немає у файлах
@@ -1602,6 +1603,7 @@ Page {}: its enclosure no longer exists	Сторінка {}: її корпус �
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
 Page {}: pages of the panel layout and of buildings stay in their project	Сторінка {}: сторінки компонування шафи та будівель залишаються у своєму проєкті
 Page {}: unknown symbol {}	Сторінка {}: невідомий символ {}
+Pages as PDF documents (ZIP)	Сторінки як документи PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Сторінки підпроєкту {} не можна винести повторно
 Panel 1	Шафа 1
 Panel 2	Шафа 2
@@ -2651,6 +2653,7 @@ Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown object: {}	Невідомий об’єкт: {}
+Unknown placeholder {} in the file name	Невідомий заповнювач {} в імені файлу
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'

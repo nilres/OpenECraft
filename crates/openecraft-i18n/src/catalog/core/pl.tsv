@@ -1347,6 +1347,7 @@ NO contact, on-delay KT (GOST)	Styk zwierny, opóźnione zadziałanie KT (GOST)
 NO contact, on-delay TLR (JIS)	Styk zwierny, opóźnione zadziałanie TLR (JIS)
 NO contact, timed closing (NFPA)	Styk zwierny, zamykanie z opóźnieniem (NFPA)
 Nailboard {}	Deska montażowa {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Nazwa każdego pliku z symbolami zastępczymi tabliczek rysunkowych, / między folderami, np. {page.function}/{page.name} {page.description}; {prop:…} dla dowolnej właściwości strony lub projektu (domyślnie: pełna nazwa strony)
 Name written as creator and editor	Nazwa zapisywana jako twórca i edytor
 Names building level {}, which the files do not have	Wskazuje kondygnację {}, której nie ma w plikach
 Names enclosure {}, which the files do not have	Wskazuje obudowę {}, której nie ma w plikach
@@ -1616,6 +1617,7 @@ Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
 Page {}: mounting layout pages stay in the main project	Strona {}: strony zabudowy szafy pozostają w projekcie głównym
 Page {}: pages of the panel layout and of buildings stay in their project	Strona {}: strony zabudowy szafy i budynków pozostają w swoim projekcie
 Page {}: unknown symbol {}	Strona {}: nieznany symbol {}
+Pages as PDF documents (ZIP)	Strony jako dokumenty PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Stron podprojektu {} nie można ponownie wydzielić
 Panel 1	Szafa 1
 Panel 2	Szafa 2
@@ -2672,6 +2674,7 @@ Unknown kind of furniture: {}	Nieznany rodzaj mebla: {}
 Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown object: {}	Nieznany obiekt: {}
+Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown symbol '{}'	Nieznany symbol '{}'

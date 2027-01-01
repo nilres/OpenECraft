@@ -16,10 +16,12 @@ gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
 Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004, oder die gewählten Seiten als je eine Datei in
 einem ZIP-Archiv (`dxf_zip`, `dwg_zip`), nach der Seite benannt, auf Wunsch in einem Ordner
-je Strukturkennzeichen des Seitenbaums (`folders`); jedes Symbol
+je Strukturkennzeichen des Seitenbaums (`folders`) oder mit eigenen Namen
+(`file_name`, in jedem Archiv von Seiten: die Platzhalter der Schriftfelder, `/` zwischen Ordnern, z. B.
+`{page.function}/{page.name} {page.description}`); jedes Symbol
 ist eine Blockreferenz mit Betriebsmittelkennzeichen, Funktionstext und
 Anschlussbezeichnungen als Attributen (Exportoption *Explode*, `explode`: einzelne
-Linien und Texte stattdessen), SVG je Seite (`svg_zip`: die gewählten Seiten als je eine Datei in einem ZIP-Archiv), Seiten als Bilder (**PNG**, **JPG**, **BMP**, **GIF** oder **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen, vom Dateityp `type`; 100 bis 10000
+Linien und Texte stattdessen), SVG oder PDF je Seite (`svg_zip`, `pdf_zip`: die gewählten Seiten als je eine Datei in einem ZIP-Archiv), Seiten als Bilder (**PNG**, **JPG**, **BMP**, **GIF** oder **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen, vom Dateityp `type`; 100 bis 10000
 Pixel breit, in Farbe, Grau oder Schwarzweiß; `depth`: 24 Bit Farbe, 8 Bit Grau oder 1 Bit, `quality` eines JPG), die Seiten als **Visio**-Zeichnung (`vsdx`, ein Zeichenblatt je Seite, jedes Symbol eine Gruppe mit dem Namen seines Geräts, wiederholte aus einem gemeinsamen Master; `explode`: einzelne Formen; *Datei › Import* liest `.vsdx`- und `.vdx`-Zeichnungen mit ihren Mastern (Schablonen) als Stromlaufplanseiten, `visio`), druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
 Enden, Farbe, Querschnitt, verlegter Länge, Abisolierlänge und Anschlussart beider
 Enden (Aderendhülse nach DIN 46228-4, Zwillingsaderendhülse, Ring-, Gabel-,

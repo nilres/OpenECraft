@@ -1336,6 +1336,7 @@ NO contact, on-delay KT (GOST)	Záróérintkező, meghúzáskésleltetett KT (GO
 NO contact, on-delay TLR (JIS)	Záróérintkező, meghúzáskésleltetett TLR (JIS)
 NO contact, timed closing (NFPA)	Záróérintkező, késleltetett zárás (NFPA)
 Nailboard {}	Szögestábla: {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Minden fájl neve a szövegmezők helyőrzőivel, / a mappák között, pl. {page.function}/{page.name} {page.description}; {prop:…} az oldal vagy a projekt bármely tulajdonságához (alapértelmezés: az oldal teljes neve)
 Name written as creator and editor	Létrehozóként és szerkesztőként írt név
 Names building level {}, which the files do not have	A fájlokban nem szereplő {} szintre hivatkozik
 Names enclosure {}, which the files do not have	A fájlokban nem szereplő {} szekrényre hivatkozik
@@ -1602,6 +1603,7 @@ Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezi
 Page {}: mounting layout pages stay in the main project	{} oldal: a szerelési terv oldalai a főprojektben maradnak
 Page {}: pages of the panel layout and of buildings stay in their project	{} oldal: a szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Page {}: unknown symbol {}	{} oldal: ismeretlen szimbólum: {}
+Pages as PDF documents (ZIP)	Oldalak PDF-dokumentumként (ZIP)
 Pages of subproject {} cannot be taken out again	A(z) {} alprojekt oldalai nem emelhetők ki újra
 Panel 1	1. kapcsolószekrény
 Panel 2	2. kapcsolószekrény
@@ -2651,6 +2653,7 @@ Unknown kind of furniture: {}	A bútor ismeretlen fajtája: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown object: {}	Ismeretlen objektum: {}
+Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'

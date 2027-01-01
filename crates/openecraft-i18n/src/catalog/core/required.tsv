@@ -1865,6 +1865,7 @@ NO contact, timed closing (NFPA)	Schließer, verzögert schließend (NFPA)	Conta
 NO contact, timed opening (NFPA)	Schließer, verzögert öffnend (NFPA)	Contact NO, ouverture temporisée (NFPA)	Contacto NA, apertura temporizada (NFPA)
 Nailboard {}	Nagelbrett {}	Plan de clouage {}	Plano de clavos {}
 Name already used	Name bereits vergeben	Nom déjà utilisé	Nombre ya utilizado
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Name jeder Datei mit den Platzhaltern der Schriftfelder, / zwischen Ordnern, z. B. {page.function}/{page.name} {page.description}; {prop:…} für jede Eigenschaft der Seite oder des Projekts (Standard: der vollständige Seitenname)	Nom de chaque fichier avec les espaces réservés des cartouches, / entre les dossiers, p. ex. {page.function}/{page.name} {page.description} ; {prop:…} pour toute propriété de la page ou du projet (par défaut : le nom complet de la page)	Nombre de cada archivo con los marcadores de los cajetines, / entre carpetas, p. ej. {page.function}/{page.name} {page.description}; {prop:…} para cualquier propiedad de la página o del proyecto (por defecto: el nombre completo de la página)
 Name of the system the IDs of the file belong to, e.g. erp (default: csv)	Name des Systems, zu dem die IDs der Datei gehören, z. B. erp (Standard: csv)	Nom du système auquel appartiennent les ID du fichier, p. ex. erp (par défaut : csv)	Nombre del sistema al que pertenecen los ID del archivo, p. ej. erp (por defecto: csv)
 Name written as creator and editor	Als Ersteller und Bearbeiter geschriebener Name	Nom inscrit comme créateur et éditeur	Nombre escrito como creador y editor
 Names building level {}, which the files do not have	Nennt die Gebäudeebene {}, die die Dateien nicht haben	Nomme le niveau du bâtiment {}, que les fichiers n'ont pas	Nombra el nivel del edificio {}, que los archivos no tienen
@@ -2291,6 +2292,7 @@ Page {}: pages of the panel layout and of buildings stay in their project	Seite 
 Page {}: unknown symbol {}	Seite {}: unbekanntes Symbol {}	Page {} : symbole inconnu {}	Página {}: símbolo desconocido {}
 Pages as DWG drawings (ZIP)	Seiten als DWG-Zeichnungen (ZIP)	Pages en dessins DWG (ZIP)	Páginas como dibujos DWG (ZIP)
 Pages as DXF drawings (ZIP)	Seiten als DXF-Zeichnungen (ZIP)	Pages en dessins DXF (ZIP)	Páginas como dibujos DXF (ZIP)
+Pages as PDF documents (ZIP)	Seiten als PDF-Dokumente (ZIP)	Pages en documents PDF (ZIP)	Páginas como documentos PDF (ZIP)
 Pages as SVG images (ZIP)	Seiten als SVG-Bilder (ZIP)	Pages en images SVG (ZIP)	Páginas como imágenes SVG (ZIP)
 Pages as pictures (ZIP)	Seiten als Bilder (ZIP)	Pages en images (ZIP)	Páginas como imágenes (ZIP)
 Pages by section	Seiten nach Abschnitt	Pages par section	Páginas por sección
@@ -4018,6 +4020,7 @@ Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
 Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
 Unknown picture type {}, use {}	Unbekannter Bildtyp {}, möglich sind {}	Type d'image inconnu {}, utiliser {}	Tipo de imagen desconocido {}, use {}
+Unknown placeholder {} in the file name	Unbekannter Platzhalter {} im Dateinamen	Espace réservé {} inconnu dans le nom du fichier	Marcador {} desconocido en el nombre del archivo
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
 Unknown revision	Unbekannte Revision	Révision inconnue	Revisión desconocida

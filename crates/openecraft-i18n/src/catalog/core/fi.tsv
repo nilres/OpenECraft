@@ -1860,6 +1860,7 @@ NO contact, timed closing (NFPA)	Sulkeutuva kosketin, hidastettu sulkeutuminen (
 NO contact, timed opening (NFPA)	Sulkeutuva kosketin, hidastettu avautuminen (NFPA)
 Nailboard {}	Naulalauta {}
 Name already used	Nimi on jo käytössä
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Jokaisen tiedoston nimi otsikkotaulujen paikkamerkeillä, / kansioiden välissä, esim. {page.function}/{page.name} {page.description}; {prop:…} mille tahansa sivun tai projektin ominaisuudelle (oletus: sivun koko nimi)
 Name of the system the IDs of the file belong to, e.g. erp (default: csv)	Järjestelmän nimi, johon tiedoston ID:t kuuluvat, esim. erp (oletus: csv)
 Name written as creator and editor	Luojana ja muokkaajana kirjoitettava nimi
 Names building level {}, which the files do not have	Viittaa kerrokseen {}, jota tiedostoissa ei ole
@@ -2282,6 +2283,7 @@ Page {}: pages of the panel layout and of buildings stay in their project	Sivu {
 Page {}: unknown symbol {}	Sivu {}: tuntematon symboli {}
 Pages as DWG drawings (ZIP)	Sivut DWG-piirustuksina (ZIP)
 Pages as DXF drawings (ZIP)	Sivut DXF-piirustuksina (ZIP)
+Pages as PDF documents (ZIP)	Sivut PDF-asiakirjoina (ZIP)
 Pages as SVG images (ZIP)	Sivut SVG-kuvina (ZIP)
 Pages as pictures (ZIP)	Sivut kuvina (ZIP)
 Pages by section	Sivut osioittain
@@ -3995,6 +3997,7 @@ Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käyt
 Unknown override level: {}	Tuntematon ohitustaso: {}
 Unknown paper format {}	Tuntematon paperikoko {}
 Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
+Unknown placeholder {} in the file name	Tuntematon paikkamerkki {} tiedoston nimessä
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio

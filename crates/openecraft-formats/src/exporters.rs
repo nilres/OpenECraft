@@ -18,6 +18,7 @@ const FILE: Param = optional("file", Kind::Str, tr_const!("File name written int
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
 const SHEETS: Param = optional("sheets", Kind::Bool, tr_const!("A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space"));
 const EXPLODE: Param = optional("explode", Kind::Bool, tr_const!("Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes"));
+const FILE_NAME: Param = optional("file_name", Kind::Str, tr_const!("Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)"));
 const FOLDERS: Param = optional("folders", Kind::Bool, tr_const!("A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it"));
 const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: the only harness of the project)"));
 const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
@@ -34,6 +35,11 @@ const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer 
 
 /// What writes a wire machine list with the names and markings in the characters given.
 type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Option<&str>, Option<&Charset>) -> Result<(String, Vec<Changed>), String>;
+
+/// The names of the files of an export with a file per page.
+fn naming<'a>(a: &'a Args) -> page_files::Naming<'a> {
+    page_files::Naming { folders: a.flag("folders"), pattern: a.str("file_name").unwrap_or_default().trim() }
+}
 
 /// A wire machine list with the names and markings in the characters of the argument `charset`
 /// (an export profile), else as the project has them; and those that changed.
@@ -131,7 +137,8 @@ const PLACES: &[(&str, &str)] = &[
     ("png_zip", "tiff"),
     ("svg_zip", "png_zip"),
     ("pdf", "html"),
-    ("dxf", "pdf"),
+    ("pdf_zip", "pdf"),
+    ("dxf", "pdf_zip"),
     ("dxf_zip", "dxf"),
     ("dwg", "dxf_zip"),
     ("dwg_zip", "dwg"),
@@ -181,22 +188,27 @@ fn entries() -> Vec<Exporter> {
     .exporter_with("bmp", tr_const!("BMP picture (one page)"), "bmp", true, vec![PAGE, WIDTH, DEPTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], picture(Format::Bmp))
     .exporter_with("gif", tr_const!("GIF picture (one page)"), "gif", true, vec![PAGE, WIDTH, DEPTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], picture(Format::Gif))
     .exporter_with("tiff", tr_const!("TIFF picture (one page)"), "tiff", true, vec![PAGE, WIDTH, DEPTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], picture(Format::Tiff))
-    .exporter_with("png_zip", tr_const!("Pages as pictures (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, TYPE, WIDTH, DEPTH, QUALITY, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+    .exporter_with("png_zip", tr_const!("Pages as pictures (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, TYPE, WIDTH, DEPTH, QUALITY, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let pages = selected_pages(prj, a)?;
         let key = a.str("type").filter(|t| !t.trim().is_empty()).unwrap_or(Format::Png.key());
         let format = Format::from_key(key).ok_or_else(|| tr_fmt!("Unknown picture type {}, use {}", key, Format::KEYS.join(", ")))?;
         let style = picture_style(a, format)?;
-        marked(prj, an, a, |prj, an| page_image::pictures_zip(prj, an, &pages, style).map(Export::Binary))
+        marked(prj, an, a, |prj, an| page_image::pictures_zip(prj, an, &pages, style, naming(a)).map(Export::Binary))
     })
-    .exporter_with("svg_zip", tr_const!("Pages as SVG images (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+    .exporter_with("svg_zip", tr_const!("Pages as SVG images (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
-        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", false, |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
     .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)? };
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
     }))
+    .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)? };
+        let pages = selected_pages(prj, a)?;
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| Ok(crate::pdf::document_pages_with(prj, an, &[page], options).into_bytes())).map(Export::Binary))
+    })
     .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, with_dxf_style(vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE]), text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
         let reference = in_reference(prj, a)?;
@@ -207,9 +219,9 @@ fn entries() -> Vec<Exporter> {
             dxf(prj, an, &pages, a)
         })
     }))
-    .exporter_with("dxf_zip", tr_const!("Pages as DXF drawings (ZIP)"), "zip", true, with_dxf_style(vec![PAGES, WORKING_SECTION, FOLDERS, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE]), |prj, an, a| {
+    .exporter_with("dxf_zip", tr_const!("Pages as DXF drawings (ZIP)"), "zip", true, with_dxf_style(vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE]), |prj, an, a| {
         let pages = selected_pages(prj, a)?;
-        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "dxf", a.flag("folders"), |page| dxf(prj, an, &[page], a).map(String::into_bytes)).map(Export::Binary))
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "dxf", naming(a), |page| dxf(prj, an, &[page], a).map(String::into_bytes)).map(Export::Binary))
     })
     .exporter_with("dwg", tr_const!("DWG drawing"), "dwg", true, vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
@@ -221,9 +233,9 @@ fn entries() -> Vec<Exporter> {
             dwg(prj, an, &pages, a).map(Export::Binary)
         })
     })
-    .exporter_with("dwg_zip", tr_const!("Pages as DWG drawings (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+    .exporter_with("dwg_zip", tr_const!("Pages as DWG drawings (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let pages = selected_pages(prj, a)?;
-        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "dwg", a.flag("folders"), |page| dwg(prj, an, &[page], a)).map(Export::Binary))
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "dwg", naming(a), |page| dwg(prj, an, &[page], a)).map(Export::Binary))
     })
     .exporter_with("vsdx", tr_const!("Visio drawing (.vsdx)"), "vsdx", true, vec![PAGES, WORKING_SECTION, EXPLODE, OUTPUT, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let mode = output(a)?;

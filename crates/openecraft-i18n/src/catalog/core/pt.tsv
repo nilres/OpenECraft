@@ -1339,6 +1339,7 @@ NO contact, on-delay KT (GOST)	Contato NA, retardo na energização KT (GOST)
 NO contact, on-delay TLR (JIS)	Contato NA, retardo na energização TLR (JIS)
 NO contact, timed closing (NFPA)	Contato NA, fechamento temporizado (NFPA)
 Nailboard {}	Gabarito de montagem {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Nome de cada arquivo com os marcadores das legendas, / entre pastas, p. ex. {page.function}/{page.name} {page.description}; {prop:…} para qualquer propriedade da página ou do projeto (padrão: o nome completo da página)
 Name written as creator and editor	Nome escrito como criador e editor
 Names building level {}, which the files do not have	Nomeia o pavimento {}, que os arquivos não têm
 Names enclosure {}, which the files do not have	Nomeia o gabinete {}, que os arquivos não têm
@@ -1606,6 +1607,7 @@ Page {}: its enclosure no longer exists	Página {}: seu gabinete não existe mai
 Page {}: mounting layout pages stay in the main project	Página {}: as páginas de layout de montagem permanecem no projeto principal
 Page {}: pages of the panel layout and of buildings stay in their project	Página {}: as páginas do layout do painel e de edifícios permanecem em seu projeto
 Page {}: unknown symbol {}	Página {}: símbolo desconhecido {}
+Pages as PDF documents (ZIP)	Páginas como documentos PDF (ZIP)
 Pages of subproject {} cannot be taken out again	As páginas do subprojeto {} não podem ser retiradas novamente
 Panel 1	Painel 1
 Panel 2	Painel 2
@@ -2659,6 +2661,7 @@ Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown object: {}	Objeto desconhecido: {}
+Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'
