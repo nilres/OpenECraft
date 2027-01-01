@@ -124,3 +124,21 @@ fn a_cable_whose_cores_part_is_left_to_the_panel() {
     conns[2].key = connection_key(&prj, conns[2].a, conns[2].b);
     assert!(all(&prj, &conns).keys().eq([&conns[0].key]));
 }
+
+#[test]
+fn a_cable_with_a_core_outside_the_harness_is_left_to_the_panel() {
+    let (prj, mut conns) = cable();
+    conns[2].harness.clear();
+    assert!(all(&prj, &conns).keys().eq([&conns[0].key]));
+}
+
+#[test]
+fn the_cores_of_a_cable_take_the_same_of_two_equal_ways() {
+    let (mut prj, conns) = cable();
+    let twin = Segment { id: 44, name: "S44".into(), ..prj.harnesses[0].segments[2].clone() };
+    prj.harnesses[0].segments.push(twin);
+    let wires = crate::harness::listed(&prj, conns.iter(), &|_, _| None);
+    let t = topology::stored(&prj.harnesses[0], &wires, &[]);
+    let of = |n: usize| t.routes[wires.iter().position(|w| w.key == conns[n].key).unwrap()].clone().unwrap();
+    assert_eq!(of(1), of(2).into_iter().rev().collect::<Vec<_>>());
+}

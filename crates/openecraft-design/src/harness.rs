@@ -379,17 +379,17 @@ pub fn outer_diameter(cross_section: &str) -> f32 {
 /// Diameter of the bundle (wires packed round, 15 % gaps). A cable counts once, with its own outer diameter.
 pub fn bundle_diameter(wires: &[HarnessWire]) -> f32 {
     let mut cables: HashSet<&str> = HashSet::new();
-    let of = |w: &HarnessWire| if w.cable_diameter > 0.0 { w.cable_diameter } else { outer_diameter(&w.cross_section) };
-    let counted = |w: &&HarnessWire| w.cable_diameter <= 0.0 || cables.insert(&w.cable);
-    let (mut sum, mut things) = (0.0, 0);
-    for w in wires.iter().filter(counted) {
-        sum += of(w).powi(2);
+    let (mut sum, mut things) = (0.0f32, 0);
+    for w in wires {
+        let cable = w.cable_diameter > 0.0;
+        if cable && !cables.insert(&w.cable) {
+            continue;
+        }
+        sum += if cable { w.cable_diameter } else { outer_diameter(&w.cross_section) }.powi(2);
         things += 1;
     }
-    if things == 1 && !cables.is_empty() {
-        return sum.sqrt();
-    }
-    sum.sqrt() * 1.15
+    // A cable alone is round already.
+    sum.sqrt() * if things == 1 && !cables.is_empty() { 1.0 } else { 1.15 }
 }
 
 #[cfg(test)]

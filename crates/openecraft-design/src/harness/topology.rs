@@ -14,7 +14,7 @@ use crate::panel::network::Steps;
 use crate::panel::route_rules::{follow, Ruled, Step};
 use crate::shortest::{reach, Edge, Reached};
 use openecraft_parts::vec3::{add, dist, norm, sub, V3};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// Branch length used when no wire of a connector has a length, mm.
 pub const DEFAULT_BRANCH: f32 = 300.0;
@@ -352,9 +352,19 @@ pub(super) fn stored(h: &Harness, wires: &[HarnessWire], steps: &[WireSteps]) ->
     let node_of = |dev: &str| nodes.iter().position(|n| n.connectors.iter().any(|c| c == dev));
     let bundle = Bundle::new(nodes.len(), &segments);
     let (mut routes, mut skipped) = (Vec::new(), Vec::new());
+    // The cores of a cable that run between the same nodes take the way of the first of them.
+    let mut cables: HashMap<(&str, usize, usize), (usize, Option<Vec<usize>>, Ruled)> = HashMap::new();
     for (i, w) in wires.iter().enumerate() {
         let (route, ruled) = match (node_of(&w.from.0), node_of(&w.to.0)) {
-            (Some(a), Some(b)) => bundle.led(a, b, steps.get(i)),
+            (Some(a), Some(b)) if w.cable.is_empty() => bundle.led(a, b, steps.get(i)),
+            (Some(a), Some(b)) => {
+                let (from, route, ruled) = cables.entry((&w.cable, a.min(b), a.max(b))).or_insert_with(|| {
+                    let (route, ruled) = bundle.led(a, b, steps.get(i));
+                    (a, route, ruled)
+                });
+                let turned = |r: &Vec<usize>| if *from == a { r.clone() } else { r.iter().rev().copied().collect() };
+                (route.as_ref().map(turned), ruled.clone())
+            }
             _ => (None, Ruled::default()),
         };
         routes.push(route);
@@ -814,7 +824,13 @@ pub fn problems_in(prj: &Project, h: &Harness, ws: &[HarnessWire], t: &Topology)
                     let key = if w.cable.is_empty() { format!("{a}|{b}") } else { w.cable.clone() };
                     prj.layout.control(&key).is_some_and(|c| c.leads()) || prj.layout.frozen.iter().any(|f| f.key == *key)
                 };
-                v.extend(ws.iter().filter(|w| w.bundled).filter(by_hand).map(|w| Problem::ByHand(super::joined(&w.from), super::joined(&w.to))));
+                // Of a cable its first core: it is laid as a whole.
+                let mut told: BTreeSet<&str> = BTreeSet::new();
+                for w in ws.iter().filter(|w| w.bundled).filter(by_hand) {
+                    if w.cable.is_empty() || told.insert(&w.cable) {
+                        v.push(Problem::ByHand(super::joined(&w.from), super::joined(&w.to)));
+                    }
+                }
             }
             None if h.space != 0 => v.push(Problem::SpaceGone),
             None => {}

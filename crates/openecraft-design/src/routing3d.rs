@@ -869,6 +869,8 @@ pub struct Job {
     wire: Option<usize>,
     /// Route already known (wires through the cable ducts).
     fixed: Option<Vec<V3>>,
+    /// Of a cable in the bundle of a harness: its length there, without the reserve ([`crate::harness::routes`]).
+    bundled: Option<f32>,
     /// Length to add (wires: from the connection points to the plate).
     extra: f32,
     /// Smallest bend radius in mm; 0: from the rules.
@@ -1328,6 +1330,7 @@ fn core_jobs(prj: &Project, pos: &[V3], c: &Cable, cores: &[&Connection], tags: 
                 shielded: false,
                 wire: None,
                 fixed: None,
+                bundled: None,
                 extra: prj.layout.wire_reserve,
                 bend: 0.0,
                 straight: [0.0; 2],
@@ -1409,23 +1412,39 @@ fn cable_jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], pos: &
     for x in conns {
         cores_of.entry(x.cable.as_str()).or_default().push(x);
     }
+    // The first core of each cable that runs in the bundle of a harness, with its way.
+    let mut in_bundle: HashMap<&str, (&RoutedWire, &crate::harness::routes::Bundled)> = HashMap::new();
+    for (w, way) in wiring.iter().filter(|w| !w.cable.is_empty()).filter_map(|w| Some((w, w.bundled.as_ref()?))) {
+        in_bundle.entry(&w.cable).or_insert((w, way));
+    }
     let mut cables: Vec<&Cable> = prj.cables.iter().collect();
     cables.sort_by(|a, b| cable_diameter(b).total_cmp(&cable_diameter(a)).then(a.tag.cmp(&b.tag)));
     for c in cables {
         let cores = cores_of.get(c.tag.as_str()).cloned().unwrap_or_default();
         let Some((a, b)) = cable_end_tags(prj, c, &cores) else { continue };
-        if let Some((w, way)) = in_bundle(wiring, &c.tag) {
-            let tag_at = |name: &str| cores.iter().flat_map(|x| [x.a, x.b]).find(|p| crate::netlist::pin_designation(prj, *p) == name).map(|p| prj.pages[p.page].symbols[p.sym].tag.clone()).unwrap_or_default();
-            let job = bundled_job(w, 0, way, class_of_cable(prj, c, &cores), cores.first().map(|x| (x.a.page, prj.pages[x.a.page].symbols[x.a.sym].id)));
-            let [from, to] = job.ends.clone();
+        if let Some(&(w, way)) = in_bundle.get(c.tag.as_str()) {
+            let first = cores.iter().find(|x| crate::netlist::pin_designation(prj, x.a) == w.from && crate::netlist::pin_designation(prj, x.b) == w.to);
+            let job = bundled_job(w, None, way, class_of_cable(prj, c, &cores), cores.first().map(|x| (x.a.page, prj.pages[x.a.page].symbols[x.a.sym].id)));
+            let (mut ends, mut points) = (job.ends, way.points.clone());
+            if let Some(x) = first {
+                for (end, p) in ends.iter_mut().zip([x.a, x.b]) {
+                    end.tag.clone_from(&prj.pages[p.page].symbols[p.sym].tag);
+                }
+            }
+            // From its first end to its second, which its shield is connected by.
+            if ends[0].tag == b || ends[1].tag == a {
+                ends.reverse();
+                points.reverse();
+            }
             jobs.push(Job {
                 kind: RouteKind::Cable,
                 key: c.tag.clone(),
                 label: c.tag.clone(),
-                ends: [End { tag: tag_at(&w.from), ..from }, End { tag: tag_at(&w.to), ..to }],
+                ends,
                 diameter: cable_diameter(c),
                 shielded: is_shielded(c),
-                wire: None,
+                fixed: Some(points),
+                bundled: Some(way.length),
                 extra: 2.0 * prj.layout.routing.cable_reserve,
                 ..job
             });
@@ -1453,6 +1472,7 @@ fn cable_jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], pos: &
             shielded,
             wire: None,
             fixed: None,
+            bundled: None,
             // Where it is stripped its cores are as long as they are laid.
             extra: whole as f32 * prj.layout.routing.cable_reserve,
             bend: 0.0,
@@ -1475,13 +1495,8 @@ fn device_of(designation: &str) -> &str {
     designation.split(':').next().unwrap_or_default()
 }
 
-/// The first core of the cable `tag` in the wiring, with its way where the cable runs in the bundle of a harness.
-fn in_bundle<'a>(wiring: &'a [RoutedWire], tag: &str) -> Option<(&'a RoutedWire, &'a crate::harness::routes::Bundled)> {
-    wiring.iter().find(|w| w.cable == tag).and_then(|w| Some((w, w.bundled.as_ref()?)))
-}
-
-/// The job of the wire `wire` of the wiring in the bundle of its harness: that leads it, nothing is searched.
-fn bundled_job(w: &RoutedWire, wire: usize, b: &crate::harness::routes::Bundled, class: Class, target: Option<(usize, u64)>) -> Job {
+/// The job of the wire `w` (`wire`: its index in the wiring) in the bundle of its harness: that leads it, nothing is searched.
+fn bundled_job(w: &RoutedWire, wire: Option<usize>, b: &crate::harness::routes::Bundled, class: Class, target: Option<(usize, u64)>) -> Job {
     let end = |tag: &str, item: u64, q: Option<&V3>| End { tag: tag.into(), enclosure: Some(b.space), point: q.copied(), item: Some(item), ..Default::default() };
     Job {
         kind: RouteKind::Wire,
@@ -1491,8 +1506,9 @@ fn bundled_job(w: &RoutedWire, wire: usize, b: &crate::harness::routes::Bundled,
         ends: [end(&w.from, w.items.0, b.points.first()), end(&w.to, w.items.1, b.points.last())],
         diameter: crate::harness::outer_diameter(&w.cross_section),
         shielded: false,
-        wire: Some(wire),
+        wire,
         fixed: Some(b.points.clone()),
+        bundled: None,
         extra: 0.0,
         bend: 0.0,
         straight: [0.0; 2],
@@ -1548,6 +1564,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             shielded: false,
             wire: None,
             fixed: None,
+            bundled: None,
             extra: 2.0 * prj.fluid.allowance,
             // Pipes are bent with elbows, the others with the bend radius of the rules.
             bend: if h.config.bend_radius > 0.0 { h.config.bend_radius } else if h.config.line == crate::model::fluid::LineType::Pipe { PIPE_ELBOW * diameter } else { 0.0 },
@@ -1582,7 +1599,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         }
         let class = class_of_net(prj, &w.net);
         if let Some(b) = &w.bundled {
-            jobs.push(bundled_job(w, i, b, class, conn.map(|c| target(&c.a))));
+            jobs.push(bundled_job(w, Some(i), b, class, conn.map(|c| target(&c.a))));
             continue;
         }
         let end = |tag: &str, ei: usize, item: u64, q: Option<&crate::geom::P>| End {
@@ -1643,6 +1660,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             shielded: false,
             wire: Some(i),
             fixed,
+            bundled: None,
             // Laid from connection point to connection point it needs its reserve only,
             // along the plate also the ways from the connection points down to it.
             extra: door_side.unwrap_or(if direct { prj.layout.wire_reserve } else { w.length - w.plate_length() }),
@@ -2668,7 +2686,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         }
         // One led by a routing rule keeps to its ducts: the check of the rules says that its points are not used.
         // The check of the harnesses says it of one in a bundle.
-        let ruled = job.wire.is_some_and(|wi| wiring[wi].ruled.led || wiring[wi].bundled.is_some()) || job.kind == RouteKind::Cable && in_bundle(wiring, &job.key).is_some();
+        let ruled = job.wire.is_some_and(|wi| wiring[wi].ruled.led || wiring[wi].bundled.is_some()) || job.bundled.is_some();
         if known && !ruled && controls.get(job.key.as_str()).is_some_and(|c| !c.is_empty()) {
             let message = tr_fmt!("{} {} runs to the door: it cannot be led through its control points. Remove them.", job.kind.title(), job.label);
             item.control_error.get_or_insert_with(|| message.clone());
@@ -2746,8 +2764,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         item.partial = outside.contains(&job.key);
         item.length = match (known, job.wire) {
             (true, Some(wi)) => wiring[wi].length,
-            (true, None) if job.kind == RouteKind::Cable => in_bundle(wiring, &job.key).map_or(length, |(_, b)| b.length) + job.extra,
-            _ => length + job.extra,
+            _ => job.bundled.unwrap_or(length) + job.extra,
         };
         // Stretches between bends need room for the arcs of both (the bend radius each);
         // the ways out of the nozzles count, the lane changes are left out.

@@ -3,7 +3,8 @@
 //! point. The panel wiring takes these ways and lengths ([`crate::panel::RoutedWire::bundled`]). They are worked out from the
 //! harness, the connections, the placements and the routing rules, never from the wiring. A wire without such a way (an end at
 //! no node or out of reach, no way through the segments) is laid by the panel. A cable runs as a whole: its cores take the same
-//! segments and have one length, that of the longest; one whose cores end at different nodes is laid by the panel.
+//! segments and have one length, that of the longest; one whose cores end at
+//! different nodes or are not all in the harness is laid by the panel.
 
 use super::space::{self, Places};
 use super::{listed, rules, topology, Harness};
@@ -11,7 +12,7 @@ use crate::model::Project;
 use crate::netlist::{Connection, ConnectionKey};
 use crate::panel::{self, doors::leaf_index, DuctRun, Face, Layout};
 use openecraft_parts::vec3::{dist, sub, V3};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// The way of a wire along the bundle of its harness.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -58,11 +59,14 @@ pub fn designed(h: &Harness) -> bool {
     h.space != 0 && !h.nodes.is_empty() && !h.tag.is_empty()
 }
 
-/// The ways of the wires of the harness `h` along its bundle; `conns`: the connections of the project.
+/// The ways of the wires of the harness `h` along its bundle; `conns`: the connections of the project, or those of the
+/// harness and of the cables in it.
 pub fn of(prj: &Project, conns: &[Connection], h: &Harness) -> Routes {
     let layout = &prj.layout;
     let Some(space) = space::space_of(layout, h).filter(|_| designed(h)) else { return Routes::new() };
     let own: Vec<&Connection> = conns.iter().filter(|c| c.harness == h.tag && c.joint.is_empty()).collect();
+    // Cables with a core that is not in the harness do not run in it.
+    let parted: HashSet<&str> = conns.iter().filter(|c| c.harness != h.tag && !c.cable.is_empty()).map(|c| c.cable.as_str()).collect();
     let ends: HashMap<ConnectionKey, &Connection> = own.iter().map(|c| (c.key, *c)).collect();
     let places = Places::new(prj, conns, &h.tag, space);
     let laid = places.laid(h);
@@ -113,8 +117,8 @@ pub fn of(prj: &Project, conns: &[Connection], h: &Harness) -> Routes {
         points.dedup_by(|a, b| dist(*a, *b) < 1e-3);
         out.insert(w.key, Bundled { harness: h.tag.clone(), space, points, length, runs });
     }
-    for cores in cables.values() {
-        let together = cores.iter().all(|(k, nodes)| nodes.is_some() && *nodes == cores[0].1 && out.contains_key(k));
+    for (cable, cores) in &cables {
+        let together = !parted.contains(cable) && cores.iter().all(|(k, nodes)| nodes.is_some() && *nodes == cores[0].1 && out.contains_key(k));
         let length = cores.iter().filter_map(|(k, _)| out.get(k)).map(|b| b.length).fold(0.0, f32::max);
         for (k, _) in cores {
             match out.get_mut(k).filter(|_| together) {

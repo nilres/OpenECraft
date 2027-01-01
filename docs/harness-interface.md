@@ -45,7 +45,7 @@ check *Harnesses* reports an enclosure or device that is gone and a connector in
 cannot reach. The single wires of such a harness take their way and length from its segments (`length_source`:
 `topology`), also in the panel wiring; without a way they are laid by the panel. A cable runs in the bundle as a
 whole: it counts once, with its own outer diameter, and its cores have one length. One whose cores end at
-different nodes is laid by the panel. A harness in no enclosure is not changed by any of this.
+different nodes or are not all in the harness is laid by the panel. A harness in no enclosure is not changed by any of this.
 
 Wires that are not routed in the panel layout get their length from a
 stored topology (the sum of the formboard lengths of their segments).

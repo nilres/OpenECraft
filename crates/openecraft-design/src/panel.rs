@@ -2638,7 +2638,10 @@ pub(crate) fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &
 /// A duct is filled above the limit by `routed`.
 pub fn overfull(prj: &Project, routed: &[RoutedWire]) -> bool {
     let limit = prj.layout.duct_fill_limit;
-    duct_fill(prj, routed, &[]).iter().any(|f| f.percent > limit)
+    // The cables are not laid yet: here those in bundles count by their cores too, as the others do.
+    let cores = routed.iter().filter(|w| !w.cable.is_empty()).filter_map(|w| w.bundled.as_ref().map(|b| (b, crate::harness::outer_diameter(&w.cross_section))));
+    let cores: Vec<DuctContent> = cores.flat_map(|(b, diameter)| b.runs.iter().map(move |(enclosure, r)| DuctContent { enclosure: *enclosure, runs: vec![*r], diameter })).collect();
+    duct_fill(prj, routed, &cores).iter().any(|f| f.percent > limit)
 }
 
 /// The second pass of [`virtual_wiring`], whether or not a duct is overfull.
@@ -2655,7 +2658,7 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
             loads.add(r, *area);
         }
     }
-    for (w, area) in routed.iter().zip(&areas).filter(|(w, _)| w.cable.is_empty()) {
+    for (w, area) in routed.iter().zip(&areas) {
         loads.add_runs(w.bundled.iter().flat_map(|b| &b.runs).map(|(_, r)| r), *area);
     }
     order.retain(|&i| routed[i].bundled.is_none() && !routed[i].on_door() && routed[i].legs.is_empty() && (!routed[i].link || routed[i].route.via_ducts));
