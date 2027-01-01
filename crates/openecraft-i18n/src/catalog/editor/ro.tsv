@@ -15,6 +15,7 @@
 (set, type to replace)	(setată, tastați pentru a înlocui)
 (standard columns)	(coloane standard)
 (top level)	(nivelul superior)
+(unchanged)	(neschimbat)
 (whole project)	(tot proiectul)
 (your grid size)	(dimensiunea grilei dumneavoastră)
 * (all)	* (toate)
@@ -166,6 +167,7 @@ Add point	Adăugare punct
 Add profile for this connector	Adăugare profil pentru acest conector
 Add property	Adăugare proprietate
 Add rule	Adăugare regulă
+Add selection	Adaugă selecția
 Add sort key	Adăugare cheie de sortare
 Add task area	Adăugare zonă de lucru
 Add the facing cutout in {}	Adăugare decupaj corespondent în {}
@@ -229,6 +231,7 @@ All own title blocks as library file	Toate indicatoarele proprii ca fișier de b
 All pages	Toate paginile
 All pages in the simulated state (PDF)	Toate paginile în starea simulată (PDF)
 All report pages	Toate paginile de raport
+All states	Toate stările
 All the way down	Complet coborâtă
 All user symbols as library file	Toate simbolurile utilizatorului ca fișier de bibliotecă
 All wires of this potential are highlighted.	Toate conductoarele acestui potențial sunt evidențiate.
@@ -397,6 +400,8 @@ Bus system	Sistem de magistrală
 Bus systems	Sisteme de magistrală
 Bus topology	Topologie de magistrală
 Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalurile canalelor și șinelor
+By macro	După macro
+By page	După pagină
 By placement: the end placed first	După plasare: capătul plasat primul
 By tag order: the end whose device tag comes first	După ordinea marcajelor: capătul al cărui marcaj de echipament vine primul
 Byte order mark	Marcaj de ordine a octeților (BOM)
@@ -760,6 +765,7 @@ Dark grey	Gri închis
 Dark grid	Grilă închisă
 Dash-dot	Linie-punct
 Dashed	Întrerupt
+Data entered by hand was replaced in {} macro boxes	Datele introduse manual au fost înlocuite în {} casete macro
 Data of the project: {}	Datele proiectului: {}
 Day	Zi
 Daylight	Lumină naturală
@@ -1041,7 +1047,7 @@ Emergency unit	Modul de siguranță
 Enclosure system	Sistem de carcase
 Enclosure {} added	Carcasa {} a fost adăugată
 Enclosure {} added in room {}	Carcasa {} a fost adăugată în încăperea {}
-Enclosure {} kg, mounted parts {} kg	Carcasă {} kg, piese montate {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Carcasă {} kg, piese montate {} kg, bare de cupru {} kg, cabluri {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Carcase (+CAB1), dispozitive (-M1) și locuri ale mașinilor (+M1) la noduri
 Enclosures and rooms	Carcase și încăperi
 Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat și dispozitive plasate
@@ -1075,6 +1081,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Everything	Tot
+Everything solid	Totul opac
 Example projects	Proiecte exemplu
 Example: {}	Exemplu: {}
 Exchange log	Jurnal de schimb
@@ -1157,6 +1164,7 @@ First row	Primul rând
 First rung	Prima treaptă
 First value	Prima valoare
 Fit all plastic covers	Montează toate capacele din plastic
+Fit in	Încadrare între
 Fit into the drawing area	Încadrare în zona de desen
 Fit level	Ajustare nivel
 Fit page	Încadrare pagină
@@ -1327,6 +1335,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Cea mai ridicată: tensiunea cea mai mică
 Highlight device	Evidențiere dispozitiv
 Hinge	Balama
+Hold the view	Păstrează vederea
 Holder distance	Distanța suporturilor
 Holders on the roof	Suporturi pe acoperiș
 Holders on the walls	Suporturi pe pereți
@@ -1524,7 +1533,6 @@ KiCad netlist	Listă de conexiuni KiCad
 LM Studio (on this computer)	LM Studio (pe acest computer)
 Label (grey)	Etichetă (gri)
 Label field	Câmp de etichetă
-Labeling scheme	Schemă de marcare
 Ladder rungs	Trepte de scară
 Landscape	Vedere
 Large dot	Punct mare
@@ -1554,6 +1562,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omite modulele câmpurilor PV în vizualizarea 3D: se văd șinele, cârligele de acoperiș, suporturile, împământarea și cablarea
 Leave repeated values of the first column blank	Lăsare necompletate a valorilor repetate din prima coloană
 Left / top edge	Marginea stângă / de sus
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lăsate neschimbate ({}): nu este loc, un canal de cablu le traversează sau ceva montat pe ele ar fi dincolo de capăt
 Left button	Butonul stâng
 Left edges	Marginile din stânga
 Left leaf	Canatul stâng
@@ -1567,6 +1576,7 @@ Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
 Length {}	Lungime {}
 Length {} mm	Lungime {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Lungește sau scurtează șinele, canalele și barele colectoare selectate până la cel mai apropiat canal de cablu sau până la margine, la ambele capete
 Let AI agents use the open project	Permite agenților IA să folosească proiectul deschis
 Let go	Eliberare
 Lets 10 ms of the simulation pass while it is paused	Lasă să treacă 10 ms din simulare cât timp este în pauză
@@ -1649,6 +1659,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Macro salvat în bibliotecă
 Macro {} inserted as page {}	Macro-ul {} a fost inserat ca pagina {}
 Macro {} saved	Macro-ul {} a fost salvat
+Macro, page or state	Macro, pagină sau stare
 Macros ({})	Macro-uri ({})
 Macros inserted from now on are recorded as macro boxes.	Macro-urile inserate de acum înainte sunt înregistrate ca casete macro.
 Macros not read ({})	Macro-uri necitite ({})
@@ -1797,6 +1808,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatoare
 Nested in {}	Imbricat în {}
 Neutral exchange file…	Fișier de schimb neutru…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nu se socotesc niciodată: materialul de fixare, distanțierele șinelor, suporturile pentru bare colectoare, furtunurile și tuburile
 New barrier	Barieră nouă
 New block	Bloc nou
 New building	Clădire nouă
@@ -1910,6 +1922,7 @@ No jump: plain crossing, connections have dots	Fără salt: încrucișare simpl�
 No local recovery copy of these changes has been written yet	Nu a fost scrisă încă nicio copie locală de recuperare a acestor modificări
 No longer reported	Nu mai este raportat
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nu se cunoaște niciun corp de iluminat de tavan cu distribuție luminoasă sau flux luminos
+No macro box fits the filter.	Nicio casetă macro nu corespunde filtrului.
 No macros yet. Select items in a schematic and save them as a macro.	Încă nu există macro-uri. Selectați elemente într-o schemă și salvați-le ca macro.
 No modules: plug in PLC cards of the schematic.	Nu există module: inserați carduri PLC din schemă.
 No neighbour to adopt the tag from; it keeps the one it had	Niciun vecin de la care să se preia eticheta; rămâne cea anterioară
@@ -1962,6 +1975,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nemodificat: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nemodificat: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Încă neconectat: niciun aparat, niciun cablu. Alegeți dispozitivul de protecție al circuitului său.
+Not counted, cables without a weight or a route: {}	Nesocotite, cabluri fără greutate sau fără traseu: {}
+Not counted, single wires: {} ({} m routed)	Nesocotite, fire individuale: {} ({} m trasați)
 Not declared	Nedeclarată
 Not every setting of the settings files of this computer could be read	Nu toate setările din fișierele de setări ale acestui computer au putut fi citite
 Not found: {}	Negăsit: {}
@@ -2026,6 +2041,7 @@ One category a line, shown first in this order	O categorie pe linie, afișate pr
 One counter for different identifying letters (-K1, -KT2, -KA3)	Un singur contor pentru litere de identificare diferite (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Un format pe linie: obiectele egale în toate împart un rând
 One leaf	Un canat
+One length for the rails, ducts and busbars selected	O singură lungime pentru șinele, canalele și barele colectoare selectate
 One level down	Un nivel mai jos
 One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
@@ -2164,6 +2180,7 @@ PV array {} lies outside the protection of the air-termination system	Câmpul PV
 PV array {} of building {}: {} modules	Câmpul PV {} al clădirii {}: {} module
 PV array {} of building {}: {} modules, {} kWp	Câmpul PV {} al clădirii {}: {} module, {} kWp
 PV arrays	Câmpuri fotovoltaice
+Pack	Alipire
 Page back to main window	Pagina înapoi în fereastra principală
 Page beside the 3D view	Pagina lângă vederea 3D
 Page conditions	Condiții de pagină
@@ -2597,7 +2614,6 @@ Review	Comentarii
 Review ({})	Comentarii ({})
 Revision marks	Marcaje de revizie
 Revision overview	Prezentare revizii
-Revision style	Stil de revizie
 Revision {} approved by {}	Revizia {} a fost avizată de {}
 Revision {} created	Revizia {} a fost creată
 Revision {} rejected by {}	Revizia {} a fost respinsă de {}
@@ -2967,6 +2983,7 @@ Source and target	Sursă și destinație
 Source and target of connections	Sursa și destinația conexiunilor
 Source language	Limbă sursă
 Source or target	Sursă sau destinație
+Source project	Proiect sursă
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
 Space kept free of routes, or for one class only: click two corners	Spațiu păstrat liber de trasee sau rezervat unei singure clase: faceți clic pe două colțuri
@@ -3094,11 +3111,14 @@ Take over selected ({})	Preluare selecție ({})
 Take over {} changes	Preluare {} modificări
 Take page out of its option	Scoaterea paginii din opțiunea sa
 Take pre-planning from the selected segment	Preia preplanificarea din segmentul selectat
+Take selection out	Scoate selecția
 Take selection out of its option	Scoaterea selecției din opțiunea sa
 Take single-line from the open page	Preia monofilarul din pagina deschisă
 Take the acceptance back	Anulare acceptare
 Take the panel layout from the open mounting layout	Preia aranjamentul dulapului din planul de montaj deschis
 Take the room out of the building; it stays where it stands	Scoateți încăperea din clădire; rămâne unde se află
+Take the selection into the macro box; an update of the box replaces it	Include selecția în caseta macro; o actualizare a casetei o înlocuiește
+Take the selection out of the macro box; its items stay on the page	Scoate selecția din caseta macro; elementele ei rămân pe pagină
 Taken into the drawing: drawn faded	Preluat în desen: afișat estompat
 Takes over the layers of a settings scheme, e.g. exported from another project	Preia straturile dintr-o schemă de setări, de ex. exportată din alt proiect
 Takes the comments as function texts (matched by address)	Preia comentariile ca texte de funcție (asociate după adresă)
@@ -3152,6 +3172,7 @@ The browser keeps no settings file: the environment keeps the program default.	B
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
 The cable whose shield this symbol connects	Cablul al cărui ecran este conectat de acest simbol
+The cables are still being routed: their weight may change	Cablurile sunt încă în curs de trasare: greutatea lor se poate schimba
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check failed: {}	Verificarea a eșuat: {}
@@ -3338,6 +3359,7 @@ The project of the last session is now kept in the browser's file system.	Proiec
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
 The project server has confirmed no save of this session yet	Serverul de proiecte nu a confirmat încă nicio salvare a acestei sesiuni
 The project server {} could not open {}.	Serverul de proiecte {} nu a putut deschide {}.
+The project uses the schemes of {}	Proiectul folosește schemele din {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proiectul ar fi salvat ca {}. Acolo există deja un proiect, care ar fi înlocuit.
 The project's list; a change here gives the kind a list of its own.	Lista proiectului; o modificare aici dă tipului o listă proprie.
 The project's own page templates as a file	Șabloanele de pagină proprii ale proiectului ca fișier
@@ -3354,6 +3376,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Raportul ca tabele și pagini de raport
 The report block has changed	Blocul de raport s-a schimbat
 The report definition comes from the standard {}: give it another name to store it as the project's own	Definiția de raport provine din standardul {}: dați-i alt nume pentru a o salva ca proprie proiectului
+The rest hidden	Restul ascuns
+The rest see-through	Restul transparent
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Panglica cu fila Fișier înlocuiește meniurile; Ctrl+Shift+P găsește orice comandă.
 The room has no window to the sky	Încăperea nu are nicio fereastră către cer
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Încăperea sau corpul de iluminat ales în vizualizarea iluminatului: utilizarea, iluminarea necesară, planul util și factorii de reflexie ai unei încăperi; locul, suspendarea, rotirea și lumina unui corp de iluminat
@@ -3410,6 +3434,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Indic
 The update failed	Actualizarea a eșuat
 The values are texts in the source language: the dictionary translates them and the missing words list them	Valorile sunt texte în limba sursă: dicționarul le traduce și lista cuvintelor lipsă le afișează
 The vertical wire	Firul vertical
+The view keeps its angle, zoom and place while you go from one to the next	Vederea își păstrează unghiul, zoomul și locul când treceți de la unul la următorul
 The web version is updated on its server.	Versiunea web este actualizată pe serverul ei.
 The wire tool routes around symbols and other wires	Instrumentul de conductor ocolește simbolurile și alte conductoare
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Conductoarele de după polii săi (1 la 2, 3 la 4, N la N') preiau potențialul dinaintea lor, cu culoarea și secțiunea lui: conductorul de după un întrerupător automat rămâne L1
@@ -3544,6 +3569,7 @@ Use as my default	Folosește ca implicit al meu
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
+Use schemes	Folosește schemele
 Use the project's list	Folosește lista proiectului
 Use the title bar of the system	Folosește bara de titlu a sistemului
 Used by {} pages	Utilizat de {} pagini
@@ -3576,6 +3602,7 @@ Verify the project against it	Verificare proiect față de acesta
 Verify while reading	Validare la citire
 Version history	Istoricul versiunilor
 Version {}	Versiune {}
+Version, source and description of the macro	Versiunea, sursa și descrierea macro-ului
 Vertical	Vertical
 Vertical (mm, downwards)	Vertical (mm, în jos)
 Vertical centres	Centrele verticale
@@ -3870,6 +3897,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagină fixă dintr-un alt proiect)
 {} (in development)	{} (în dezvoltare)
 {} (locked by {})	{} (blocat de {})
+{} (missing)	{} (lipsește)
 {} (no such device)	{} (aparat inexistent)
 {} (not placed in the layout)	{} (neplasat în amplasare)
 {} (own list)	{} (listă proprie)
@@ -3950,6 +3978,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} dispozitive plasate, {} conductoare pozate ({} m)
 {} devices renamed	{} dispozitive redenumite
 {} differences to {}	{} diferențe față de {}
+{} do not fit	{} nu se potrivesc
 {} doors	{} uși
 {} down conductors with test joints, {} m of conductors	{} conductoare de coborâre cu piese de separație, {} m de conductoare
 {} entries in {}	{} intrări în {}
@@ -4001,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Elemente șterse: {}
 {} items selected	{} elemente selectate
 {} items, {} %	{} elemente, {} %
+{} kg, incomplete	{} kg, incomplet
 {} library items removed	{} elemente de bibliotecă eliminate
 {} library items sent	{} elemente de bibliotecă trimise
 {} links created, {} function texts copied	{} legături create, {} texte de funcție copiate

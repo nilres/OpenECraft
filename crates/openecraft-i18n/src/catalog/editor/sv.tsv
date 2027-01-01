@@ -15,6 +15,7 @@
 (set, type to replace)	(angiven, skriv för att ersätta)
 (standard columns)	(standardkolumner)
 (top level)	(översta nivån)
+(unchanged)	(oförändrat)
 (whole project)	(hela projektet)
 (your grid size)	(din rutnätsstorlek)
 * (all)	* (alla)
@@ -166,6 +167,7 @@ Add point	Lägg till punkt
 Add profile for this connector	Lägg till profil för den här anslutningen
 Add property	Lägg till egenskap
 Add rule	Lägg till regel
+Add selection	Lägg till markering
 Add sort key	Lägg till sorteringsnyckel
 Add task area	Lägg till synuppgiftsområde
 Add the facing cutout in {}	Lägg till motstående urtag i {}
@@ -229,6 +231,7 @@ All own title blocks as library file	Alla egna ritningshuvuden som biblioteksfil
 All pages	Alla sidor
 All pages in the simulated state (PDF)	Alla sidor i simulerat tillstånd (PDF)
 All report pages	Alla rapportsidor
+All states	Alla tillstånd
 All the way down	Helt nere
 All user symbols as library file	Alla användarsymboler som biblioteksfil
 All wires of this potential are highlighted.	Alla ledningar med den här potentialen är markerade.
@@ -397,6 +400,8 @@ Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
+By macro	Efter makro
+By page	Efter sida
 By placement: the end placed first	Efter placering: änden som placerades först
 By tag order: the end whose device tag comes first	Efter beteckningsordning: änden vars apparatbeteckning kommer först
 Byte order mark	Byteordningsmarkering (BOM)
@@ -760,6 +765,7 @@ Dark grey	Mörkgrå
 Dark grid	Mörkt rutnät
 Dash-dot	Streckprickad
 Dashed	Streckad
+Data entered by hand was replaced in {} macro boxes	Data som angetts för hand ersattes i {} makrorutor
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagsljus
@@ -1041,7 +1047,7 @@ Emergency unit	Nödljusenhet
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tillagd
 Enclosure {} added in room {}	Kapsling {} tillagd i rum {}
-Enclosure {} kg, mounted parts {} kg	Kapsling {} kg, monterade delar {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Kapsling {} kg, monterade delar {} kg, kopparskenor {} kg, kablar {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapslingar (+CAB1), apparater (-M1) och maskinplaceringar (+M1) vid noderna
 Enclosures and rooms	Kapslingar och rum
 Enclosures, devices to place and placed devices	Skåp, apparater att placera och placerade apparater
@@ -1075,6 +1081,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt
+Everything solid	Allt ogenomskinligt
 Example projects	Exempelprojekt
 Example: {}	Exempel: {}
 Exchange log	Utbyteslogg
@@ -1157,6 +1164,7 @@ First row	Första raden
 First rung	Första stegpinnen
 First value	Första värde
 Fit all plastic covers	Montera alla plastkåpor
+Fit in	Passa in emellan
 Fit into the drawing area	Anpassa till ritområdet
 Fit level	Anpassa nivå
 Fit page	Anpassa sida
@@ -1327,6 +1335,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Högsta: den lägsta spänningen
 Highlight device	Markera apparat
 Hinge	Gångjärn
+Hold the view	Håll kvar vyn
 Holder distance	Hållaravstånd
 Holders on the roof	Hållare på taket
 Holders on the walls	Hållare på väggarna
@@ -1524,7 +1533,6 @@ KiCad netlist	KiCad-nätlista
 LM Studio (on this computer)	LM Studio (på den här datorn)
 Label (grey)	Etikett (grå)
 Label field	Etikettfält
-Labeling scheme	Märkningsschema
 Ladder rungs	Stegpinnar
 Landscape	Liggande
 Large dot	Stor punkt
@@ -1554,6 +1562,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
 Left / top edge	Vänster / övre kant
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lämnade som de är ({}): ingen plats, en kabelkanal tvärs över, eller något monterat på dem skulle hamna utanför änden
 Left button	Vänster knapp
 Left edges	Vänsterkanter
 Left leaf	Vänster blad
@@ -1567,6 +1576,7 @@ Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
 Length {}	Längd {}
 Length {} mm	Längd {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Förlänger eller förkortar de markerade skenorna, kanalerna och samlingsskenorna till närmaste kabelkanal eller kanten i båda ändar
 Let AI agents use the open project	Låt AI-agenter använda det öppna projektet
 Let go	Frigör
 Lets 10 ms of the simulation pass while it is paused	Låter 10 ms av simuleringen gå medan den är pausad
@@ -1649,6 +1659,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makrot sparat i biblioteket
 Macro {} inserted as page {}	Makro {} infogat som sida {}
 Macro {} saved	Makro {} sparat
+Macro, page or state	Makro, sida eller tillstånd
 Macros ({})	Makron ({})
 Macros inserted from now on are recorded as macro boxes.	Makron som infogas från och med nu registreras som makrorutor.
 Macros not read ({})	Ej lästa makron ({})
@@ -1797,6 +1808,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatorer
 Nested in {}	Kapslad i {}
 Neutral exchange file…	Neutral utbytesfil…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Räknas aldrig: fästmaterial, distanser för skenor, samlingsskenhållare, slangar och rör
 New barrier	Nytt skydd
 New block	Nytt block
 New building	Ny byggnad
@@ -1910,6 +1922,7 @@ No jump: plain crossing, connections have dots	Inget hopp: enkel korsning, förb
 No local recovery copy of these changes has been written yet	Ingen lokal återställningskopia av dessa ändringar har skrivits ännu
 No longer reported	Rapporteras inte längre
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Ingen takarmatur med ljusfördelning eller ljusflöde är känd
+No macro box fits the filter.	Ingen makroruta passar filtret.
 No macros yet. Select items in a schematic and save them as a macro.	Inga makron ännu. Markera objekt i ett schema och spara dem som ett makro.
 No modules: plug in PLC cards of the schematic.	Inga moduler: sätt i PLC-kort från schemat.
 No neighbour to adopt the tag from; it keeps the one it had	Ingen granne att överta beteckningen från; den tidigare behålls
@@ -1962,6 +1975,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Inte ändrad: {}
 Not changed: {}. Your version is kept in the Project server pane.	Inte ändrad: {}. Din version sparas i fönstret Projektserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Inte ansluten ännu: ingen apparat, ingen kabel. Välj skyddsdonet för dess grupp.
+Not counted, cables without a weight or a route: {}	Räknas inte, kablar utan vikt eller utan väg: {}
+Not counted, single wires: {} ({} m routed)	Räknas inte, enskilda ledare: {} ({} m dragna)
 Not declared	Ej angiven
 Not every setting of the settings files of this computer could be read	Alla inställningar i den här datorns inställningsfiler kunde inte läsas
 Not found: {}	Hittades inte: {}
@@ -2026,6 +2041,7 @@ One category a line, shown first in this order	En kategori per rad, visas först
 One counter for different identifying letters (-K1, -KT2, -KA3)	En räknare för olika kodbokstäver (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ett format per rad: objekt som är lika i alla delar en rad
 One leaf	Ett blad
+One length for the rails, ducts and busbars selected	En längd för de markerade skenorna, kanalerna och samlingsskenorna
 One level down	En nivå ned
 One level up	En nivå upp
 One row per label	En rad per etikett
@@ -2164,6 +2180,7 @@ PV array {} lies outside the protection of the air-termination system	Solcellsf�
 PV array {} of building {}: {} modules	Solcellsfält {} i byggnad {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellsfält {} i byggnad {}: {} moduler, {} kWp
 PV arrays	Solcellsfält
+Pack	Skjut ihop
 Page back to main window	Sidan tillbaka till huvudfönstret
 Page beside the 3D view	Sidan bredvid 3D-vyn
 Page conditions	Sidvillkor
@@ -2597,7 +2614,6 @@ Review	Granskning
 Review ({})	Granskning ({})
 Revision marks	Revisionsmarkeringar
 Revision overview	Revisionsöversikt
-Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} godkänd av {}
 Revision {} created	Revision {} skapad
 Revision {} rejected by {}	Revision {} avvisad av {}
@@ -2967,6 +2983,7 @@ Source and target	Källa och mål
 Source and target of connections	Källa och mål för förbindelser
 Source language	Källspråk
 Source or target	Källa eller mål
+Source project	Källprojekt
 Space	Blanksteg
 Space behind the door that devices must keep free (door-mounted devices, handles)	Utrymme bakom dörren som apparater måste hålla fritt (dörrmonterade apparater, handtag)
 Space kept free of routes, or for one class only: click two corners	Utrymme som hålls fritt från dragningar, eller endast för en klass: klicka på två hörn
@@ -3094,11 +3111,14 @@ Take over selected ({})	Överför markerade ({})
 Take over {} changes	Överför {} ändringar
 Take page out of its option	Ta ut sidan ur dess alternativ
 Take pre-planning from the selected segment	Ta förplanering från det valda segmentet
+Take selection out	Ta ut markering
 Take selection out of its option	Ta ut markeringen ur dess alternativ
 Take single-line from the open page	Ta enpolig från den öppna sidan
 Take the acceptance back	Ta tillbaka godkännandet
 Take the panel layout from the open mounting layout	Ta skåplayouten från den öppna monteringsplanen
 Take the room out of the building; it stays where it stands	Ta ut rummet ur byggnaden; det står kvar där det står
+Take the selection into the macro box; an update of the box replaces it	Ta in markeringen i makrorutan; en uppdatering av rutan ersätter den
+Take the selection out of the macro box; its items stay on the page	Ta ut markeringen ur makrorutan; dess objekt stannar på sidan
 Taken into the drawing: drawn faded	Överförd till ritningen: ritas blekt
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
 Takes the comments as function texts (matched by address)	Hämtar kommentarerna som funktionstexter (matchas via adress)
@@ -3152,6 +3172,7 @@ The browser keeps no settings file: the environment keeps the program default.	W
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
 The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
 The cable whose shield this symbol connects	Kabeln vars skärm denna symbol ansluter
+The cables are still being routed: their weight may change	Kablarna dras fortfarande: deras vikt kan ändras
 The change request is gone	Ändringsbegäran finns inte längre
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check failed: {}	Kontrollen misslyckades: {}
@@ -3339,6 +3360,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
+The project uses the schemes of {}	Projektet använder scheman från {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet skulle sparas som {}. Där finns redan ett projekt, som skulle ersättas.
 The project's list; a change here gives the kind a list of its own.	Projektets lista; en ändring här ger slaget en egen lista.
 The project's own page templates as a file	Projektets egna sidmallar som en fil
@@ -3355,6 +3377,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Rapporten som tabeller och rapportsidor
 The report block has changed	Rapportblocket har ändrats
 The report definition comes from the standard {}: give it another name to store it as the project's own	Rapportdefinitionen kommer från standarden {}: ge den ett annat namn för att spara den som projektets egen
+The rest hidden	Resten dold
+The rest see-through	Resten genomskinlig
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Menyfliksområdet med fliken Arkiv ersätter menyerna; Ctrl+Shift+P hittar alla kommandon.
 The room has no window to the sky	Rummet har inget fönster mot himlen
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Rummet eller armaturen som valts i belysningsvyn: användning, krävd belysningsstyrka, arbetsplan och reflektanser för ett rum; plats, upphängning, vridning och ljus för en armatur
@@ -3411,6 +3435,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Enhet
 The update failed	Uppdateringen misslyckades
 The values are texts in the source language: the dictionary translates them and the missing words list them	Värdena är texter på källspråket: ordlistan översätter dem och listan över saknade ord visar dem
 The vertical wire	Den lodräta ledningen
+The view keeps its angle, zoom and place while you go from one to the next	Vyn behåller vinkel, zoom och plats när du går från den ena till nästa
 The web version is updated on its server.	Webbversionen uppdateras på sin server.
 The wire tool routes around symbols and other wires	Ledningsverktyget drar runt symboler och andra ledningar
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Ledningarna efter dess poler (1 till 2, 3 till 4, N till N') får potentialen före dem, med dess färg och tvärsnitt: ledningen efter en dvärgbrytare är fortfarande L1
@@ -3545,6 +3570,7 @@ Use as my default	Använd som min standard
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
+Use schemes	Använd scheman
 Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
 Used by {} pages	Används av {} sidor
@@ -3577,6 +3603,7 @@ Verify the project against it	Kontrollera projektet mot det
 Verify while reading	Verifiera vid inläsning
 Version history	Versionshistorik
 Version {}	Version {}
+Version, source and description of the macro	Makrots version, källa och beskrivning
 Vertical	Vertikal
 Vertical (mm, downwards)	Lodrätt (mm, nedåt)
 Vertical centres	Lodräta mittlinjer
@@ -3871,6 +3898,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast sida från ett annat projekt)
 {} (in development)	{} (under utveckling)
 {} (locked by {})	{} (låst av {})
+{} (missing)	{} (saknas)
 {} (no such device)	{} (ingen sådan apparat)
 {} (not placed in the layout)	{} (inte placerad i layouten)
 {} (own list)	{} (egen lista)
@@ -3951,6 +3979,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} apparater placerade, {} ledningar dragna ({} m)
 {} devices renamed	{} apparater har bytt namn
 {} differences to {}	{} skillnader mot {}
+{} do not fit	{} passar inte
 {} doors	{} dörrar
 {} down conductors with test joints, {} m of conductors	{} nedledare med provklämmor, {} m ledare
 {} entries in {}	{} poster i {}
@@ -4002,6 +4031,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} objekt borttagna
 {} items selected	{} objekt markerade
 {} items, {} %	{} objekt, {} %
+{} kg, incomplete	{} kg, ofullständig
 {} library items removed	{} biblioteksobjekt borttagna
 {} library items sent	{} biblioteksobjekt skickade
 {} links created, {} function texts copied	{} länkar skapade, {} funktionstexter kopierade

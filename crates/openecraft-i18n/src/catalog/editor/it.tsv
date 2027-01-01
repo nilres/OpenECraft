@@ -15,6 +15,7 @@
 (set, type to replace)	(impostata, digita per sostituirla)
 (standard columns)	(colonne standard)
 (top level)	(livello superiore)
+(unchanged)	(invariato)
 (whole project)	(intero progetto)
 (your grid size)	(la tua dimensione della griglia)
 * (all)	* (tutti)
@@ -166,6 +167,7 @@ Add point	Aggiungi punto
 Add profile for this connector	Aggiungi profilo per questo connettore
 Add property	Aggiungi proprietà
 Add rule	Aggiungi regola
+Add selection	Aggiungi selezione
 Add sort key	Aggiungi criterio di ordinamento
 Add task area	Aggiungi area del compito visivo
 Add the facing cutout in {}	Aggiungi l'apertura affacciata in {}
@@ -229,6 +231,7 @@ All own title blocks as library file	Tutti i cartigli propri come file di librer
 All pages	Tutte le pagine
 All pages in the simulated state (PDF)	Tutte le pagine nello stato simulato (PDF)
 All report pages	Tutte le pagine di report
+All states	Tutti gli stati
 All the way down	Completamente abbassata
 All user symbols as library file	Tutti i simboli utente come file di libreria
 All wires of this potential are highlighted.	Tutti i conduttori di questo potenziale sono evidenziati.
@@ -397,6 +400,8 @@ Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
+By macro	Per macro
+By page	Per pagina
 By placement: the end placed first	Per posizionamento: l'estremità posizionata per prima
 By tag order: the end whose device tag comes first	Per ordine delle sigle: l'estremità la cui sigla viene prima
 Byte order mark	Byte order mark
@@ -760,6 +765,7 @@ Dark grey	Grigio scuro
 Dark grid	Griglia scura
 Dash-dot	Tratto-punto
 Dashed	Tratteggiato
+Data entered by hand was replaced in {} macro boxes	Dati inseriti a mano sostituiti in {} riquadri macro
 Data of the project: {}	Dati del progetto: {}
 Day	Giorno
 Daylight	Luce diurna
@@ -1041,7 +1047,7 @@ Emergency unit	Modulo di emergenza
 Enclosure system	Sistema di armadi
 Enclosure {} added	Armadio {} aggiunto
 Enclosure {} added in room {}	Armadio {} aggiunto nel locale {}
-Enclosure {} kg, mounted parts {} kg	Armadio {} kg, parti montate {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Armadio {} kg, parti montate {} kg, barre di rame {} kg, cavi {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Armadi (+CAB1), dispositivi (-M1) e luoghi macchina (+M1) sui nodi
 Enclosures and rooms	Armadi e locali
 Enclosures, devices to place and placed devices	Armadi, dispositivi da posizionare e posizionati
@@ -1075,6 +1081,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
 Everything	Tutto
+Everything solid	Tutto opaco
 Example projects	Progetti di esempio
 Example: {}	Esempio: {}
 Exchange log	Registro di scambio
@@ -1157,6 +1164,7 @@ First row	Prima riga
 First rung	Primo piolo
 First value	Primo valore
 Fit all plastic covers	Monta tutte le coperture in plastica
+Fit in	Inserisci tra
 Fit into the drawing area	Adatta all'area di disegno
 Fit level	Adatta livello
 Fit page	Adatta pagina
@@ -1327,6 +1335,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Più alta: la tensione più bassa
 Highlight device	Evidenzia dispositivo
 Hinge	Cerniera
+Hold the view	Mantieni la vista
 Holder distance	Distanza dei supporti
 Holders on the roof	Supporti sul tetto
 Holders on the walls	Supporti sui muri
@@ -1524,7 +1533,6 @@ KiCad netlist	Netlist KiCad
 LM Studio (on this computer)	LM Studio (su questo computer)
 Label (grey)	Etichetta (grigia)
 Label field	Campo etichetta
-Labeling scheme	Schema di marcatura
 Ladder rungs	Pioli della scala
 Landscape	Orizzontale
 Large dot	Punto grande
@@ -1554,6 +1562,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omettere i moduli dei campi FV nella vista 3D: si vedono binari, ganci da tetto, supporti, messa a terra e cablaggio
 Leave repeated values of the first column blank	Lascia vuoti i valori ripetuti della prima colonna
 Left / top edge	Bordo sinistro / superiore
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lasciati invariati ({}): manca lo spazio, una canalina li attraversa o qualcosa montato su di essi sarebbe oltre l'estremità
 Left button	Tasto sinistro
 Left edges	Bordi sinistri
 Left leaf	Anta sinistra
@@ -1567,6 +1576,7 @@ Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
 Length {}	Lunghezza {}
 Length {} mm	Lunghezza {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Allunga o accorcia le guide, le canaline e le sbarre selezionate fino alla canalina più vicina o al bordo a entrambe le estremità
 Let AI agents use the open project	Consenti agli agenti IA di usare il progetto aperto
 Let go	Rilascia
 Lets 10 ms of the simulation pass while it is paused	Lascia passare 10 ms della simulazione mentre è in pausa
@@ -1649,6 +1659,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Macro salvata nella libreria
 Macro {} inserted as page {}	Macro {} inserita come pagina {}
 Macro {} saved	Macro {} salvata
+Macro, page or state	Macro, pagina o stato
 Macros ({})	Macro ({})
 Macros inserted from now on are recorded as macro boxes.	Le macro inserite d'ora in poi vengono registrate come riquadri macro.
 Macros not read ({})	Macro non lette ({})
@@ -1797,6 +1808,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatori
 Nested in {}	Annidato in {}
 Neutral exchange file…	File di scambio neutro…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Mai contati: materiale di fissaggio, distanziali delle guide, supporti per sbarre, tubi flessibili e tubi
 New barrier	Nuova barriera
 New block	Nuovo blocco
 New building	Nuovo edificio
@@ -1910,6 +1922,7 @@ No jump: plain crossing, connections have dots	Nessun salto: incrocio semplice, 
 No local recovery copy of these changes has been written yet	Non è ancora stata scritta alcuna copia di ripristino locale di queste modifiche
 No longer reported	Non più segnalato
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Non è noto alcun apparecchio di illuminazione per soffitto con una distribuzione luminosa o un flusso luminoso
+No macro box fits the filter.	Nessun riquadro macro corrisponde al filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ancora nessuna macro. Seleziona elementi in uno schema e salvali come macro.
 No modules: plug in PLC cards of the schematic.	Nessun modulo: inserisci le schede PLC dello schema.
 No neighbour to adopt the tag from; it keeps the one it had	Nessun vicino da cui riprendere la sigla; resta quella precedente
@@ -1962,6 +1975,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Non modificato: {}
 Not changed: {}. Your version is kept in the Project server pane.	Non modificato: {}. La tua versione resta nel pannello Server di progetto.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Non ancora collegato: nessun apparecchio, nessun cavo. Scegliere il dispositivo di protezione del suo circuito.
+Not counted, cables without a weight or a route: {}	Non contati, cavi senza peso o senza percorso: {}
+Not counted, single wires: {} ({} m routed)	Non contati, fili singoli: {} ({} m tracciati)
 Not declared	Non dichiarata
 Not every setting of the settings files of this computer could be read	Non è stato possibile leggere tutte le impostazioni dei file di impostazioni di questo computer
 Not found: {}	Non trovato: {}
@@ -2026,6 +2041,7 @@ One category a line, shown first in this order	Una categoria per riga, mostrate 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Un solo contatore per lettere identificative diverse (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Un formato per riga: gli oggetti uguali in tutti condividono una riga
 One leaf	Un'anta
+One length for the rails, ducts and busbars selected	Una sola lunghezza per le guide, le canaline e le sbarre selezionate
 One level down	Un livello più in basso
 One level up	Un livello più in alto
 One row per label	Una riga per etichetta
@@ -2164,6 +2180,7 @@ PV array {} lies outside the protection of the air-termination system	Il campo F
 PV array {} of building {}: {} modules	Campo FV {} dell'edificio {}: {} moduli
 PV array {} of building {}: {} modules, {} kWp	Campo FV {} dell'edificio {}: {} moduli, {} kWp
 PV arrays	Campi fotovoltaici
+Pack	Accosta
 Page back to main window	Pagina nella finestra principale
 Page beside the 3D view	Pagina accanto alla vista 3D
 Page conditions	Condizioni di pagina
@@ -2597,7 +2614,6 @@ Review	Riesame
 Review ({})	Riesame ({})
 Revision marks	Contrassegni di revisione
 Revision overview	Panoramica revisioni
-Revision style	Stile di revisione
 Revision {} approved by {}	Revisione {} approvata da {}
 Revision {} created	Revisione {} creata
 Revision {} rejected by {}	Revisione {} rifiutata da {}
@@ -2967,6 +2983,7 @@ Source and target	Fonte e destinazione
 Source and target of connections	Fonte e destinazione delle connessioni
 Source language	Lingua di origine
 Source or target	Fonte o destinazione
+Source project	Progetto di origine
 Space	Barra spaziatrice
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spazio dietro la porta che i dispositivi devono lasciare libero (dispositivi montati sulla porta, maniglie)
 Space kept free of routes, or for one class only: click two corners	Spazio lasciato libero da percorsi o riservato a una sola classe: fai clic su due angoli
@@ -3094,11 +3111,14 @@ Take over selected ({})	Acquisisci selezionati ({})
 Take over {} changes	Applica {} modifiche
 Take page out of its option	Togli la pagina dalla sua opzione
 Take pre-planning from the selected segment	Prendi la pre-pianificazione dal segmento selezionato
+Take selection out	Togli selezione
 Take selection out of its option	Togli la selezione dalla sua opzione
 Take single-line from the open page	Prendi l'unifilare dalla pagina aperta
 Take the acceptance back	Annulla l'accettazione
 Take the panel layout from the open mounting layout	Prendi il layout del quadro dal layout di montaggio aperto
 Take the room out of the building; it stays where it stands	Togli il locale dall'edificio; resta dove si trova
+Take the selection into the macro box; an update of the box replaces it	Includere la selezione nel riquadro macro; un aggiornamento del riquadro la sostituisce
+Take the selection out of the macro box; its items stay on the page	Togliere la selezione dal riquadro macro; i suoi elementi restano nella pagina
 Taken into the drawing: drawn faded	Acquisito nel disegno: disegnato sbiadito
 Takes over the layers of a settings scheme, e.g. exported from another project	Riprende i livelli di uno schema delle impostazioni, ad es. esportato da un altro progetto
 Takes the comments as function texts (matched by address)	Usa i commenti come testi funzione (associati tramite l'indirizzo)
@@ -3152,6 +3172,7 @@ The browser keeps no settings file: the environment keeps the program default.	I
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
 The browser's file system cannot be used	Il file system del browser non può essere utilizzato
 The cable whose shield this symbol connects	Il cavo il cui schermo è collegato da questo simbolo
+The cables are still being routed: their weight may change	I cavi sono ancora in fase di tracciamento: il loro peso può cambiare
 The change request is gone	La richiesta di modifica non esiste più
 The changes are written in English.	Le modifiche sono scritte in inglese.
 The check failed: {}	Il controllo non è riuscito: {}
@@ -3339,6 +3360,7 @@ The project of the last session is now kept in the browser's file system.	Il pro
 The project server does not answer: changes are not saved on it until the connection is back	Il server dei progetti non risponde: le modifiche non vengono salvate lì finché la connessione non torna
 The project server has confirmed no save of this session yet	Il server di progetto non ha ancora confermato alcun salvataggio di questa sessione
 The project server {} could not open {}.	Il server dei progetti {} non ha potuto aprire {}.
+The project uses the schemes of {}	Il progetto usa gli schemi di {}
 The project would be saved as {}. There is a project already, which would be replaced.	Il progetto verrebbe salvato come {}. Lì c'è già un progetto, che verrebbe sostituito.
 The project's list; a change here gives the kind a list of its own.	L'elenco del progetto; una modifica qui dà al tipo un elenco proprio.
 The project's own page templates as a file	I modelli di pagina propri del progetto come file
@@ -3355,6 +3377,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Il rapporto come tabelle e pagine di report
 The report block has changed	Il blocco di report è cambiato
 The report definition comes from the standard {}: give it another name to store it as the project's own	La definizione di report viene dalla norma {}: assegnale un altro nome per salvarla come propria del progetto
+The rest hidden	Il resto nascosto
+The rest see-through	Il resto trasparente
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	La barra multifunzione con la scheda File sostituisce i menu; Ctrl+Shift+P trova qualsiasi comando.
 The room has no window to the sky	Il locale non ha finestre verso il cielo
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Il locale o l'apparecchio di illuminazione scelto nella vista illuminazione: uso, illuminamento richiesto, piano di lavoro e fattori di riflessione di un locale; posizione, sospensione, rotazione e luce di un apparecchio di illuminazione
@@ -3411,6 +3435,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	L'ind
 The update failed	L'aggiornamento non è riuscito
 The values are texts in the source language: the dictionary translates them and the missing words list them	I valori sono testi nella lingua di origine: il dizionario li traduce e l'elenco delle parole mancanti li mostra
 The vertical wire	Il filo verticale
+The view keeps its angle, zoom and place while you go from one to the next	La vista mantiene angolo, zoom e posizione mentre si passa da uno al successivo
 The web version is updated on its server.	La versione web viene aggiornata sul suo server.
 The wire tool routes around symbols and other wires	Lo strumento conduttore instrada attorno ai simboli e agli altri conduttori
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	I conduttori dopo i suoi poli (da 1 a 2, da 3 a 4, da N a N') prendono il potenziale precedente, con il suo colore e la sua sezione: il conduttore dopo un interruttore automatico resta L1
@@ -3545,6 +3570,7 @@ Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
+Use schemes	Usa schemi
 Use the project's list	Usa l'elenco del progetto
 Use the title bar of the system	Usa la barra del titolo del sistema
 Used by {} pages	Utilizzata da {} pagine
@@ -3577,6 +3603,7 @@ Verify the project against it	Verifica il progetto rispetto a esso
 Verify while reading	Verifica durante la lettura
 Version history	Cronologia delle versioni
 Version {}	Versione {}
+Version, source and description of the macro	Versione, fonte e descrizione della macro
 Vertical	Verticale
 Vertical (mm, downwards)	Verticale (mm, verso il basso)
 Vertical centres	Centri verticali
@@ -3871,6 +3898,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagina fissa di un altro progetto)
 {} (in development)	{} (in sviluppo)
 {} (locked by {})	{} (bloccato da {})
+{} (missing)	{} (mancante)
 {} (no such device)	{} (apparecchio inesistente)
 {} (not placed in the layout)	{} (non posizionato nel layout)
 {} (own list)	{} (elenco proprio)
@@ -3951,6 +3979,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} dispositivi posizionati, {} conduttori instradati ({} m)
 {} devices renamed	{} dispositivi rinominati
 {} differences to {}	{} differenze rispetto a {}
+{} do not fit	{} non adatti
 {} doors	{} porte
 {} down conductors with test joints, {} m of conductors	{} calate con giunti di misura, {} m di conduttori
 {} entries in {}	{} voci in {}
@@ -4002,6 +4031,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elementi eliminati
 {} items selected	{} elementi selezionati
 {} items, {} %	{} elementi, {} %
+{} kg, incomplete	{} kg, incompleto
 {} library items removed	{} elementi di libreria rimossi
 {} library items sent	{} elementi di libreria inviati
 {} links created, {} function texts copied	{} collegamenti creati, {} testi funzione copiati

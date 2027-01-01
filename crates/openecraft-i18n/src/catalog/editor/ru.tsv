@@ -15,6 +15,7 @@
 (set, type to replace)	(задан, введите для замены)
 (standard columns)	(стандартные столбцы)
 (top level)	(верхний уровень)
+(unchanged)	(без изменений)
 (whole project)	(весь проект)
 (your grid size)	(ваш шаг сетки)
 * (all)	* (все)
@@ -166,6 +167,7 @@ Add point	Добавить точку
 Add profile for this connector	Добавить профиль для этого коннектора
 Add property	Добавить свойство
 Add rule	Добавить правило
+Add selection	Добавить выделение
 Add sort key	Добавить ключ сортировки
 Add task area	Добавить рабочую зону
 Add the facing cutout in {}	Добавить ответный вырез в {}
@@ -229,6 +231,7 @@ All own title blocks as library file	Все собственные основн�
 All pages	Все листы
 All pages in the simulated state (PDF)	Все листы с состоянием симуляции (PDF)
 All report pages	Все листы отчётов
+All states	Все состояния
 All the way down	Полностью вниз
 All user symbols as library file	Все пользовательские символы как файл библиотеки
 All wires of this potential are highlighted.	Все провода этого потенциала выделены.
@@ -397,6 +400,8 @@ Bus system	Шинная система
 Bus systems	Шинные системы
 Bus topology	Топология шины
 Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
+By macro	По макросам
+By page	По листам
 By placement: the end placed first	По размещению: конец, размещённый первым
 By tag order: the end whose device tag comes first	По порядку обозначений: конец, обозначение устройства которого идёт первым
 Byte order mark	Метка порядка байтов (BOM)
@@ -759,6 +764,7 @@ Dark grey	Тёмно-серый
 Dark grid	Тёмная сетка
 Dash-dot	Штрихпунктирная
 Dashed	Штриховая
+Data entered by hand was replaced in {} macro boxes	Введённые вручную данные заменены в рамках макросов: {}
 Data of the project: {}	Данные проекта: {}
 Day	День
 Daylight	Дневной свет
@@ -1040,7 +1046,7 @@ Emergency unit	Аварийный блок
 Enclosure system	Система корпусов
 Enclosure {} added	Корпус {} добавлен
 Enclosure {} added in room {}	Корпус {} добавлен в помещение {}
-Enclosure {} kg, mounted parts {} kg	Корпус {} кг, установленные изделия {} кг
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Корпус {} кг, установленные изделия {} кг, медные шины {} кг, кабели {} кг
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Корпуса (+CAB1), устройства (-M1) и места на машине (+M1) в узлах
 Enclosures and rooms	Шкафы и помещения
 Enclosures, devices to place and placed devices	Шкафы, устройства для размещения и размещённые устройства
@@ -1074,6 +1080,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
 Everything	Всё
+Everything solid	Всё непрозрачное
 Example projects	Примеры проектов
 Example: {}	Пример: {}
 Exchange log	Журнал обмена
@@ -1156,6 +1163,7 @@ First row	Первая строка
 First rung	Первая ступень
 First value	Первое значение
 Fit all plastic covers	Установить все пластиковые крышки
+Fit in	Вписать между
 Fit into the drawing area	Вписать в область чертежа
 Fit level	Вписать по уровню
 Fit page	По размеру листа
@@ -1326,6 +1334,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Наивысшая: наименьшее напряжение
 Highlight device	Выделить устройство
 Hinge	Петля
+Hold the view	Удерживать вид
 Holder distance	Шаг держателей
 Holders on the roof	Держатели на крыше
 Holders on the walls	Держатели на стенах
@@ -1523,7 +1532,6 @@ KiCad netlist	Список цепей KiCad
 LM Studio (on this computer)	LM Studio (на этом компьютере)
 Label (grey)	Надпись (серая)
 Label field	Поле надписи
-Labeling scheme	Схема маркировки
 Ladder rungs	Ступени лестничной схемы
 Landscape	Альбомная
 Large dot	Крупная точка
@@ -1553,6 +1561,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
 Leave repeated values of the first column blank	Не повторять одинаковые значения первого столбца
 Left / top edge	Левый / верхний край
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Оставлено без изменений ({}): нет места, поперёк проходит кабельный канал или установленное на них оказалось бы за концом
 Left button	Левая кнопка
 Left edges	По левому краю
 Left leaf	Левая створка
@@ -1566,6 +1575,7 @@ Length of the rod	Длина заземлителя
 Length of wires that are not routed in the panel layout	Длина проводов, не проложенных в компоновке шкафа
 Length {}	Длина {}
 Length {} mm	Длина {} мм
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Удлиняет или укорачивает выбранные рейки, каналы и шины с обоих концов до ближайшего кабельного канала или края
 Let AI agents use the open project	Разрешить ИИ-агентам использовать открытый проект
 Let go	Освободить
 Lets 10 ms of the simulation pass while it is paused	Продвигает симуляцию на 10 ms, пока она на паузе
@@ -1648,6 +1658,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Макрос сохранён в библиотеке
 Macro {} inserted as page {}	Макрос {} вставлен как лист {}
 Macro {} saved	Макрос {} сохранён
+Macro, page or state	Макрос, страница или состояние
 Macros ({})	Макросы ({})
 Macros inserted from now on are recorded as macro boxes.	Макросы, вставленные с этого момента, записываются как рамки макросов.
 Macros not read ({})	Непрочитанные макросы ({})
@@ -1796,6 +1807,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Навигаторы
 Nested in {}	Вложено в {}
 Neutral exchange file…	Нейтральный файл обмена…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Никогда не учитываются: крепёж, проставки реек, держатели сборных шин, шланги и трубки
 New barrier	Новое ограждение
 New block	Новый блок
 New building	Новое здание
@@ -1909,6 +1921,7 @@ No jump: plain crossing, connections have dots	Без перескока: про
 No local recovery copy of these changes has been written yet	Локальная копия восстановления этих изменений ещё не записана
 No longer reported	Больше не выдаётся
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Не известен ни один светильник для потолка со светораспределением или световым потоком
+No macro box fits the filter.	Нет рамок макросов, подходящих под фильтр.
 No macros yet. Select items in a schematic and save them as a macro.	Макросов пока нет. Выберите элементы на схеме и сохраните их как макрос.
 No modules: plug in PLC cards of the schematic.	Модулей нет: установите платы ПЛК со схемы.
 No neighbour to adopt the tag from; it keeps the one it had	Нет соседа, у которого можно перенять обозначение; остаётся прежнее
@@ -1961,6 +1974,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Не изменено: {}
 Not changed: {}. Your version is kept in the Project server pane.	Не изменено: {}. Ваша версия сохранена на панели «Сервер проектов».
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ещё не подключено: нет устройства, нет кабеля. Выберите защитное устройство его цепи.
+Not counted, cables without a weight or a route: {}	Не учтены, кабели без массы или без трассы: {}
+Not counted, single wires: {} ({} m routed)	Не учтены, одиночные провода: {} ({} м проложено)
 Not declared	Не указана
 Not every setting of the settings files of this computer could be read	Не все настройки из файлов настроек этого компьютера удалось прочитать
 Not found: {}	Не найдено: {}
@@ -2025,6 +2040,7 @@ One category a line, shown first in this order	Одна категория на 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один счётчик для разных буквенных кодов (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на строку: объекты, равные во всех, делят строку
 One leaf	Одна створка
+One length for the rails, ducts and busbars selected	Одна длина для выбранных реек, каналов и шин
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
@@ -2163,6 +2179,7 @@ PV array {} lies outside the protection of the air-termination system	Фотоэ
 PV array {} of building {}: {} modules	Фотоэлектрическое поле {} здания {}: {} модулей
 PV array {} of building {}: {} modules, {} kWp	Фотоэлектрическое поле {} здания {}: {} модулей, {} кВт пик
 PV arrays	Фотоэлектрические поля
+Pack	Сдвинуть вместе
 Page back to main window	Лист обратно в главное окно
 Page beside the 3D view	Страница рядом с 3D-видом
 Page conditions	Условия листов
@@ -2596,7 +2613,6 @@ Review	Рецензирование
 Review ({})	Рецензирование ({})
 Revision marks	Отметки ревизий
 Revision overview	Обзор ревизий
-Revision style	Стиль ревизии
 Revision {} approved by {}	Ревизия {} утверждена пользователем {}
 Revision {} created	Ревизия {} создана
 Revision {} rejected by {}	Ревизия {} отклонена пользователем {}
@@ -2966,6 +2982,7 @@ Source and target	Источник и цель
 Source and target of connections	Источник и цель соединений
 Source language	Исходный язык
 Source or target	Источник или цель
+Source project	Исходный проект
 Space	Пробел
 Space behind the door that devices must keep free (door-mounted devices, handles)	Пространство за дверью, которое устройства должны оставлять свободным (устройства на двери, ручки)
 Space kept free of routes, or for one class only: click two corners	Пространство, свободное от трасс или только для одного класса: щёлкните два угла
@@ -3093,11 +3110,14 @@ Take over selected ({})	Перенести выбранные ({})
 Take over {} changes	Принять изменения ({})
 Take page out of its option	Исключить лист из опции
 Take pre-planning from the selected segment	Взять предварительное планирование из выбранного сегмента
+Take selection out	Убрать выделение
 Take selection out of its option	Исключить выделенное из опции
 Take single-line from the open page	Взять однолинейную с открытой страницы
 Take the acceptance back	Отменить принятие
 Take the panel layout from the open mounting layout	Взять компоновку шкафа с открытого монтажного плана
 Take the room out of the building; it stays where it stands	Вывести помещение из здания; оно остаётся на своём месте
+Take the selection into the macro box; an update of the box replaces it	Включить выделение в рамку макроса; обновление рамки заменит его
+Take the selection out of the macro box; its items stay on the page	Убрать выделение из рамки макроса; его элементы остаются на странице
 Taken into the drawing: drawn faded	Перенесено в чертёж: отображается бледно
 Takes over the layers of a settings scheme, e.g. exported from another project	Принимает слои из схемы настроек, например экспортированной из другого проекта
 Takes the comments as function texts (matched by address)	Принимает комментарии как тексты функций (сопоставление по адресу)
@@ -3151,6 +3171,7 @@ The browser keeps no settings file: the environment keeps the program default.	�
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не хранит файл настроек: имя и последние проекты сохраняют значение программы по умолчанию; число шагов отмены берётся из проекта или из значения программы по умолчанию.
 The browser's file system cannot be used	Файловую систему браузера нельзя использовать
 The cable whose shield this symbol connects	Кабель, экран которого подключает этот символ
+The cables are still being routed: their weight may change	Кабели ещё прокладываются: их масса может измениться
 The change request is gone	Запроса на изменение больше нет
 The changes are written in English.	Изменения описаны на английском языке.
 The check failed: {}	Проверка не удалась: {}
@@ -3338,6 +3359,7 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится
 The project server has confirmed no save of this session yet	Сервер проектов ещё не подтвердил ни одного сохранения в этом сеансе
 The project server {} could not open {}.	Сервер проектов {} не смог открыть {}.
+The project uses the schemes of {}	Проект использует схемы из {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проект будет сохранён как {}. Там уже есть проект, он будет заменён.
 The project's list; a change here gives the kind a list of its own.	Список проекта; изменение здесь даёт виду собственный список.
 The project's own page templates as a file	Собственные шаблоны листов проекта в виде файла
@@ -3354,6 +3376,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Протокол в виде таблиц и страниц отчётов
 The report block has changed	Блок отчёта изменился
 The report definition comes from the standard {}: give it another name to store it as the project's own	Определение отчёта взято из стандарта {}: дайте ему другое имя, чтобы сохранить его как собственное определение проекта
+The rest hidden	Остальное скрыто
+The rest see-through	Остальное прозрачное
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Лента с вкладкой Файл заменяет меню; Ctrl+Shift+P находит любую команду.
 The room has no window to the sky	У помещения нет окна на небо
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Помещение или светильник, выбранные на виде освещения: назначение, требуемая освещённость, рабочая плоскость и коэффициенты отражения помещения; место, подвес, поворот и свет светильника
@@ -3410,6 +3434,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Ун�
 The update failed	Не удалось выполнить обновление
 The values are texts in the source language: the dictionary translates them and the missing words list them	Значения — тексты на исходном языке: словарь переводит их, а список недостающих слов показывает их
 The vertical wire	Вертикальный провод
+The view keeps its angle, zoom and place while you go from one to the next	Вид сохраняет угол, масштаб и место при переходе от одного к следующему
 The web version is updated on its server.	Веб-версия обновляется на своём сервере.
 The wire tool routes around symbols and other wires	Инструмент «Провод» обходит символы и другие провода
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Провода после его полюсов (1 к 2, 3 к 4, N к N') получают потенциал перед ними, с его цветом и сечением: провод после автоматического выключателя остаётся L1
@@ -3544,6 +3569,7 @@ Use as my default	Использовать как моё значение по �
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
 Use key	Использовать ключ
+Use schemes	Использовать схемы
 Use the project's list	Использовать список проекта
 Use the title bar of the system	Использовать заголовок окна системы
 Used by {} pages	Используется листами: {}
@@ -3576,6 +3602,7 @@ Verify the project against it	Проверить проект по нему
 Verify while reading	Проверять при считывании
 Version history	История версий
 Version {}	Версия {}
+Version, source and description of the macro	Версия, источник и описание макроса
 Vertical	Вертикальный
 Vertical (mm, downwards)	По вертикали (мм, вниз)
 Vertical centres	По центру вертикально
@@ -3870,6 +3897,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фиксированная страница из другого проекта)
 {} (in development)	{} (в разработке)
 {} (locked by {})	{} (заблокировано пользователем {})
+{} (missing)	{} (отсутствует)
 {} (no such device)	{} (нет такого устройства)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (own list)	{} (собственный список)
@@ -3950,6 +3978,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	Размещено устройств: {}, проложено проводов: {} ({} м)
 {} devices renamed	Переименовано устройств: {}
 {} differences to {}	Различий с {1}: {0}
+{} do not fit	Не подходят: {}
 {} doors	Двери: {}
 {} down conductors with test joints, {} m of conductors	{} токоотводов с контрольными соединениями, {} м проводников
 {} entries in {}	Записей в {1}: {0}
@@ -4001,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Удалено элементов: {}
 {} items selected	Выбрано элементов: {}
 {} items, {} %	Элементов: {}, {} %
+{} kg, incomplete	{} кг, неполная
 {} library items removed	Удалено элементов библиотеки: {}
 {} library items sent	Отправлено элементов библиотеки: {}
 {} links created, {} function texts copied	Создано связей: {}, скопировано текстов функций: {}

@@ -407,6 +407,12 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
 pub trait Workspace {
     fn project(&self) -> &Project;
 
+    /// What a command that only reads takes from the analysis of the application while the result lives
+    /// ([`openecraft_core::analysis::given`]).
+    fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        None
+    }
+
     /// Runs a tool that only reads.
     fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
 
@@ -741,6 +747,7 @@ impl Host for ProjectHost<'_> {
         }
         let command = &plugins.command_of(self.work.project(), name).ok_or_else(|| format!("unknown tool: {name}"))?;
         if command.effect == Effect::Read {
+            let _given = self.work.give_weights();
             return plugins.run_read(command, self.work.project(), args);
         }
         let result = self.work.run_command(plugins, command, args);

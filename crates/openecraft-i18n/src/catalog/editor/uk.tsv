@@ -15,6 +15,7 @@
 (set, type to replace)	(задано, введіть для заміни)
 (standard columns)	(стандартні стовпці)
 (top level)	(верхній рівень)
+(unchanged)	(без змін)
 (whole project)	(увесь проєкт)
 (your grid size)	(ваш крок сітки)
 * (all)	* (усі)
@@ -166,6 +167,7 @@ Add point	Додати точку
 Add profile for this connector	Додати профіль для цього конектора
 Add property	Додати властивість
 Add rule	Додати правило
+Add selection	Додати виділення
 Add sort key	Додати ключ сортування
 Add task area	Додати зону зорової задачі
 Add the facing cutout in {}	Додати протилежний виріз у {}
@@ -229,6 +231,7 @@ All own title blocks as library file	Усі власні основні напи
 All pages	Усі сторінки
 All pages in the simulated state (PDF)	Усі сторінки зі станом симуляції (PDF)
 All report pages	Усі сторінки звітів
+All states	Усі стани
 All the way down	Повністю опущено
 All user symbols as library file	Усі символи користувача як файл бібліотеки
 All wires of this potential are highlighted.	Усі проводи цього потенціалу виділено.
@@ -397,6 +400,8 @@ Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
+By macro	За макросами
+By page	За сторінками
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
 By tag order: the end whose device tag comes first	За порядком позначень: кінець, позначення пристрою якого йде першим
 Byte order mark	Мітка порядку байтів (BOM)
@@ -759,6 +764,7 @@ Dark grey	Темно-сірий
 Dark grid	Темна сітка
 Dash-dot	Штрихпунктирна
 Dashed	Штрихова
+Data entered by hand was replaced in {} macro boxes	Введені вручну дані замінено в рамках макросів: {}
 Data of the project: {}	Дані проєкту: {}
 Day	День
 Daylight	Денне світло
@@ -1040,7 +1046,7 @@ Emergency unit	Аварійний модуль
 Enclosure system	Система корпусів
 Enclosure {} added	Корпус {} додано
 Enclosure {} added in room {}	Корпус {} додано до приміщення {}
-Enclosure {} kg, mounted parts {} kg	Корпус {} кг, встановлені вироби {} кг
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Корпус {} кг, встановлені вироби {} кг, мідні шини {} кг, кабелі {} кг
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Шафи (+CAB1), пристрої (-M1) і місця на машині (+M1) у вузлах
 Enclosures and rooms	Шафи та приміщення
 Enclosures, devices to place and placed devices	Шафи, пристрої для розміщення та розміщені пристрої
@@ -1074,6 +1080,7 @@ Every start begins without a project: recent projects, the demo and example proj
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Кожен провід між двома точками підключення отримує власний номер, наприклад для заздалегідь нарізаних проводів: з’єднання від A через B до C отримує два.
 Everything	Усе
+Everything solid	Усе непрозоре
 Example projects	Приклади проєктів
 Example: {}	Приклад: {}
 Exchange log	Журнал обміну
@@ -1156,6 +1163,7 @@ First row	Перший рядок
 First rung	Перший щабель
 First value	Перше значення
 Fit all plastic covers	Встановити всі пластикові кришки
+Fit in	Вписати між
 Fit into the drawing area	Вписати в область креслення
 Fit level	Підігнати рівень
 Fit page	Умістити сторінку
@@ -1326,6 +1334,7 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	Найвища: найменша напруга
 Highlight device	Виділити пристрій
 Hinge	Петля
+Hold the view	Утримувати вигляд
 Holder distance	Крок тримачів
 Holders on the roof	Тримачі на даху
 Holders on the walls	Тримачі на стінах
@@ -1523,7 +1532,6 @@ KiCad netlist	Список з’єднань KiCad
 LM Studio (on this computer)	LM Studio (на цьому комп'ютері)
 Label (grey)	Мітка (сіра)
 Label field	Поле мітки
-Labeling scheme	Схема маркування
 Ladder rungs	Щаблі драбинної схеми
 Landscape	Альбомна
 Large dot	Велика крапка
@@ -1553,6 +1561,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показувати модулі фотоелектричних полів у 3D-виді: видно рейки, покрівельні гаки, опори, заземлення й кабелі
 Leave repeated values of the first column blank	Залишати повторювані значення першого стовпця порожніми
 Left / top edge	Лівий / верхній край
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Залишено без змін ({}): немає місця, упоперек проходить кабельний канал або встановлене на них опинилося б за кінцем
 Left button	Ліва кнопка
 Left edges	Ліві краї
 Left leaf	Ліва стулка
@@ -1566,6 +1575,7 @@ Length of the rod	Довжина заземлювача
 Length of wires that are not routed in the panel layout	Довжина проводів, не прокладених у компонуванні шафи
 Length {}	Довжина {}
 Length {} mm	Довжина {} мм
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Подовжує або вкорочує вибрані рейки, канали та збірні шини з обох кінців до найближчого кабельного каналу або краю
 Let AI agents use the open project	Дозволити ШІ-агентам використовувати відкритий проєкт
 Let go	Звільнити
 Lets 10 ms of the simulation pass while it is paused	Просуває симуляцію на 10 ms, поки її призупинено
@@ -1648,6 +1658,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Макрос збережено в бібліотеці
 Macro {} inserted as page {}	Макрос {} вставлено як сторінку {}
 Macro {} saved	Макрос {} збережено
+Macro, page or state	Макрос, сторінка або стан
 Macros ({})	Макроси ({})
 Macros inserted from now on are recorded as macro boxes.	Макроси, вставлені відтепер, записуються як рамки макросів.
 Macros not read ({})	Непрочитані макроси ({})
@@ -1796,6 +1807,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Навігатори
 Nested in {}	Вкладено в {}
 Neutral exchange file…	Нейтральний файл обміну…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Ніколи не враховуються: кріплення, проставки рейок, тримачі збірних шин, шланги й трубки
 New barrier	Нове огородження
 New block	Новий блок
 New building	Нова будівля
@@ -1909,6 +1921,7 @@ No jump: plain crossing, connections have dots	Без перескоку: про
 No local recovery copy of these changes has been written yet	Локальну копію відновлення цих змін ще не записано
 No longer reported	Більше не повідомляється
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Невідомо жодного стельового світильника зі світлорозподілом або світловим потоком
+No macro box fits the filter.	Немає рамок макросів, що відповідають фільтру.
 No macros yet. Select items in a schematic and save them as a macro.	Макросів ще немає. Виберіть елементи на схемі та збережіть їх як макрос.
 No modules: plug in PLC cards of the schematic.	Немає модулів: встановіть плати ПЛК зі схеми.
 No neighbour to adopt the tag from; it keeps the one it had	Немає сусіда, у якого можна перейняти позначення; лишається попереднє
@@ -1961,6 +1974,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Не змінено: {}
 Not changed: {}. Your version is kept in the Project server pane.	Не змінено: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ще не підключено: немає пристрою, немає кабелю. Виберіть захисний пристрій його кола.
+Not counted, cables without a weight or a route: {}	Не враховано, кабелі без маси або без траси: {}
+Not counted, single wires: {} ({} m routed)	Не враховано, одиночні проводи: {} ({} м прокладено)
 Not declared	Не вказано
 Not every setting of the settings files of this computer could be read	Не всі налаштування з файлів налаштувань цього комп’ютера вдалося прочитати
 Not found: {}	Не знайдено: {}
@@ -2025,6 +2040,7 @@ One category a line, shown first in this order	Одна категорія на 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один лічильник для різних літерних кодів (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на рядок: об'єкти, однакові в усіх, ділять рядок
 One leaf	Одна стулка
+One length for the rails, ducts and busbars selected	Одна довжина для вибраних рейок, каналів і збірних шин
 One level down	На рівень нижче
 One level up	На рівень вище
 One row per label	Один рядок на кожну мітку
@@ -2163,6 +2179,7 @@ PV array {} lies outside the protection of the air-termination system	Фотое
 PV array {} of building {}: {} modules	Фотоелектричне поле {} будівлі {}: {} модулів
 PV array {} of building {}: {} modules, {} kWp	Фотоелектричне поле {} будівлі {}: {} модулів, {} кВт пік
 PV arrays	Фотоелектричні поля
+Pack	Зсунути разом
 Page back to main window	Сторінка назад у головне вікно
 Page beside the 3D view	Сторінка поруч із 3D-виглядом
 Page conditions	Умови сторінок
@@ -2596,7 +2613,6 @@ Review	Коментарі
 Review ({})	Коментарі ({})
 Revision marks	Позначки ревізій
 Revision overview	Огляд ревізій
-Revision style	Стиль ревізії
 Revision {} approved by {}	Ревізію {} погоджено користувачем {}
 Revision {} created	Ревізію {} створено
 Revision {} rejected by {}	Ревізію {} відхилено користувачем {}
@@ -2966,6 +2982,7 @@ Source and target	Джерело і ціль
 Source and target of connections	Джерело і ціль з'єднань
 Source language	Мова оригіналу
 Source or target	Джерело або ціль
+Source project	Вихідний проєкт
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
 Space kept free of routes, or for one class only: click two corners	Простір, вільний від трас або лише для одного класу: клацніть два кути
@@ -3093,11 +3110,14 @@ Take over selected ({})	Перенести вибрані ({})
 Take over {} changes	Перенести зміни ({})
 Take page out of its option	Вилучити сторінку з її опції
 Take pre-planning from the selected segment	Взяти попереднє планування з вибраного сегмента
+Take selection out	Вилучити виділення
 Take selection out of its option	Вилучити вибране з його опції
 Take single-line from the open page	Взяти однолінійну з відкритої сторінки
 Take the acceptance back	Скасувати прийняття
 Take the panel layout from the open mounting layout	Взяти компонування шафи з відкритого монтажного плану
 Take the room out of the building; it stays where it stands	Вивести приміщення з будівлі; воно залишається на своєму місці
+Take the selection into the macro box; an update of the box replaces it	Включити виділення до рамки макросу; оновлення рамки замінить його
+Take the selection out of the macro box; its items stay on the page	Вилучити виділення з рамки макросу; його елементи залишаються на сторінці
 Taken into the drawing: drawn faded	Перенесено в креслення: відображається блідо
 Takes over the layers of a settings scheme, e.g. exported from another project	Переймає шари зі схеми параметрів, напр. експортованої з іншого проєкту
 Takes the comments as function texts (matched by address)	Бере коментарі як тексти функцій (зіставлення за адресою)
@@ -3151,6 +3171,7 @@ The browser keeps no settings file: the environment keeps the program default.	�
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не зберігає файл налаштувань: ім’я та нещодавні проєкти зберігають значення програми за замовчуванням; кількість кроків скасування береться з проєкту або зі значення програми за замовчуванням.
 The browser's file system cannot be used	Файлову систему браузера не можна використати
 The cable whose shield this symbol connects	Кабель, екран якого під'єднує цей символ
+The cables are still being routed: their weight may change	Кабелі ще прокладаються: їхня маса може змінитися
 The change request is gone	Запиту на зміни більше немає
 The changes are written in English.	Зміни описано англійською мовою.
 The check failed: {}	Перевірка не вдалася: {}
@@ -3338,6 +3359,7 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі
 The project server {} could not open {}.	Сервер проєктів {} не зміг відкрити {}.
+The project uses the schemes of {}	Проєкт використовує схеми з {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проєкт буде збережено як {}. Там уже є проєкт, його буде замінено.
 The project's list; a change here gives the kind a list of its own.	Список проєкту; зміна тут дає виду власний список.
 The project's own page templates as a file	Власні шаблони сторінок проєкту як файл
@@ -3354,6 +3376,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Протокол у вигляді таблиць і сторінок звітів
 The report block has changed	Блок звітів змінився
 The report definition comes from the standard {}: give it another name to store it as the project's own	Визначення звіту походить зі стандарту {}: дайте йому іншу назву, щоб зберегти його як власне визначення проєкту
+The rest hidden	Решта прихована
+The rest see-through	Решта прозора
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Стрічка з вкладкою Файл замінює меню; Ctrl+Shift+P знаходить будь-яку команду.
 The room has no window to the sky	Приміщення не має вікна, що виходить на небо
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	Приміщення або світильник, вибрані у вигляді освітлення: призначення, потрібна освітленість, робоча площина та коефіцієнти відбиття приміщення; місце, підвіс, поворот і світло світильника
@@ -3410,6 +3434,7 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	Ун�
 The update failed	Не вдалося виконати оновлення
 The values are texts in the source language: the dictionary translates them and the missing words list them	Значення — тексти мовою оригіналу: словник перекладає їх, а список відсутніх слів показує їх
 The vertical wire	Вертикальний провід
+The view keeps its angle, zoom and place while you go from one to the next	Вигляд зберігає кут, масштаб і місце під час переходу від одного до наступного
 The web version is updated on its server.	Вебверсія оновлюється на своєму сервері.
 The wire tool routes around symbols and other wires	Інструмент «Провід» прокладає проводи в обхід символів та інших проводів
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Проводи після його полюсів (1 до 2, 3 до 4, N до N') отримують потенціал перед ними, з його кольором і перерізом: провід після автоматичного вимикача залишається L1
@@ -3544,6 +3569,7 @@ Use as my default	Використати як моє типове значенн
 Use as project default	Використовувати як стандарт проєкту
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
+Use schemes	Використати схеми
 Use the project's list	Використати список проєкту
 Use the title bar of the system	Використовувати заголовок вікна системи
 Used by {} pages	Використовується на {} сторінках
@@ -3576,6 +3602,7 @@ Verify the project against it	Перевірити проєкт за ним
 Verify while reading	Перевіряти під час зчитування
 Version history	Історія версій
 Version {}	Версія {}
+Version, source and description of the macro	Версія, джерело та опис макросу
 Vertical	Вертикальний
 Vertical (mm, downwards)	По вертикалі (мм, донизу)
 Vertical centres	Вертикальні центри
@@ -3870,6 +3897,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фіксована сторінка з іншого проєкту)
 {} (in development)	{} (у розробці)
 {} (locked by {})	{} (заблоковано користувачем {})
+{} (missing)	{} (відсутня)
 {} (no such device)	{} (немає такого пристрою)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
 {} (own list)	{} (власний список)
@@ -3950,6 +3978,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	Розміщено пристроїв: {}, прокладено проводів: {} ({} м)
 {} devices renamed	Перейменовано пристроїв: {}
 {} differences to {}	Відмінностей від {}: {}
+{} do not fit	Не підходять: {}
 {} doors	Двері: {}
 {} down conductors with test joints, {} m of conductors	{} струмовідводів з контрольними з'єднаннями, {} м провідників
 {} entries in {}	Записів у {1}: {0}
@@ -4001,6 +4030,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Видалено елементів: {}
 {} items selected	Вибрано елементів: {}
 {} items, {} %	Елементів: {}, {} %
+{} kg, incomplete	{} кг, неповна
 {} library items removed	Вилучено елементів бібліотеки: {}
 {} library items sent	Надіслано елементів бібліотеки: {}
 {} links created, {} function texts copied	Створено зв’язків: {}, скопійовано текстів функцій: {}

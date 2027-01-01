@@ -55,6 +55,7 @@ A place, a size or the feed is no usable number	Położenie, wymiar lub posuw ni
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Pomoc w planowaniu, a nie dowód zgodności z normą: utrzymywane natężenie oświetlenia pomieszczenia z rozsyłów światła jego opraw oraz ze światła odbitego od jego powierzchni i mebli, bez światła dziennego
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Nazwa programu może zawierać oprócz symboli zastępczych litery od A do Z, cyfry, - i _
 A reflectance lies between 0 and 1	Współczynnik odbicia mieści się między 0 a 1
 A region cannot belong to a model option	Obszar nie może należeć do opcji modelu
 A region has at most {} corners	Obszar ma co najwyżej {} narożników
@@ -788,7 +789,6 @@ Flow switch NO (NFPA)	Czujnik przepływu, zwierny (NFPA)
 Fluid	Płyn
 Fluid component	Element płynowy
 Fluid port connected to an electrical connection point: {}	Przyłącze płynowe połączone z elektrycznym punktem połączenia: {}
-Fluid power	Technika płynowa
 Fluid power (ISO 1219)	Napędy płynowe (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Technika płynowa i elektryka w jednym projekcie: schemat pneumatyczny z zespołem przygotowania powietrza, wyspą zaworową, zaworami 5/2, zaworami dławiąco-zwrotnymi i siłownikami; cewki elektrozaworów i wyłączniki krańcowe są powiązane z zaworami i siłownikami.
 Fluid power and process	Technika płynowa i procesowa
@@ -1179,6 +1179,8 @@ Machine frame	Rama maszyny
 Machine number	Numer maszyny
 Macro {} comes from standard {}, further down the list than {}	Makro {} pochodzi z normy {}, niżej na liście niż {}
 Macro {} has no variant {}	Makro {} nie ma wariantu {}
+Macro {} has version {} and version {} (page {})	Makro {} ma wersję {} i wersję {} (strona {})
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro zmieniło się od wstawienia tej ramki. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
 Macros {} and {} have the same item number {}	Makra {} i {} mają ten sam numer elementu {}
@@ -1378,6 +1380,7 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Brak mebla ani obszaru zadania wzrokowego {}
 No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
 No identifying letter for the device tag.	Brak litery kodu dla oznaczenia urządzenia.
+No item with id {} on page {}	Brak elementu o id {} na stronie {}
 No known column in the header row	Brak znanej kolumny w wierszu nagłówka
 No level {}	Brak poziomu {}
 No light	Brak światła
@@ -1450,6 +1453,7 @@ Nothing required	Nic nie jest wymagane
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nic nie wysłano: inny program zmienił w międzyczasie {} w bibliotece głównej. Spróbuj ponownie
 Nothing was sent: {} cannot be written ({})	Nic nie wysłano: nie można zapisać {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nic nie wysłano: {} właśnie wysyła elementy do tej biblioteki głównej ({}). Spróbuj ponownie za chwilę
+Nothing would be left in the macro box of {}: remove the box instead	W ramce makra {} nic by nie zostało: zamiast tego usuń ramkę
 Number of NC contacts	Liczba styków rozwiernych
 Number of NO contacts	Liczba styków zwiernych
 Number of auxiliary functions	Liczba funkcji pomocniczych
@@ -1592,6 +1596,10 @@ PLC variables for Schneider Control Expert (XSY)	Zmienne PLC dla Schneider Contr
 PLM	PLM
 PLM engineering BOM (JSON)	Konstrukcyjne zestawienie materiałów PLM (JSON)
 PV strings	Łańcuchy PV
+Pack downwards	Dosuń w dół
+Pack to the left	Dosuń w lewo
+Pack to the right	Dosuń w prawo
+Pack upwards	Dosuń w górę
 Page / column (3.4.1)	Strona / kolumna (3.4.1)
 Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
@@ -2379,6 +2387,8 @@ The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub 
 The file is empty	Plik jest pusty
 The file is named after client {}, which has no file {}	Plik nosi nazwę klienta {}, który nie ma pliku {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Plik nie jest plikiem pogodowym (EPW): jego pierwszy wiersz nie zaczyna się od LOCATION
+The file of the machine is too large	Plik maszyny jest za duży
+The file of the machine lacks the setting {}	W pliku maszyny brakuje ustawienia {}
 The file {} is outside the folder that may be used	Plik {} znajduje się poza dozwolonym folderem
 The first column must be Key	Pierwsza kolumna musi być Key
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
@@ -2419,6 +2429,7 @@ The limit diameter is not a length	Średnica graniczna nie jest długością
 The lock {} was left by a program that stopped and was taken over	Blokada {} pozostawiona przez zatrzymany program została przejęta
 The loop does not end within a cycle	Pętla nie kończy się w ciągu jednego cyklu
 The luminaire can hang 0 to {} mm below the ceiling	Oprawa może wisieć od 0 do {} mm pod sufitem
+The machine cannot be read: {}	Nie można odczytać maszyny: {}
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Makro {} artykułu ma nazwę innego makra w normie {}: aktualizacja ramek makr zastąpiłaby jego rysunek
@@ -2461,8 +2472,11 @@ The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierz
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
+The program name is longer than {} characters	Nazwa programu jest dłuższa niż {} znaków
+The program name {} is taken, reserved or too long: the program is called {}	Nazwa programu {} jest zajęta, zastrzeżona lub za długa: program nazywa się {}
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
 The project cannot send its library items to its own folder	Projekt nie może wysłać swoich elementów biblioteki do własnego folderu
+The project does not have the macro {}: its macro library is needed to change the values	Projekt nie ma makra {}: do zmiany wartości potrzebna jest jego biblioteka makr
 The project does not open: {}	Projekt się nie otwiera: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
@@ -2546,6 +2560,7 @@ This computer has no ID in the project	Ten komputer nie ma identyfikatora w proj
 This computer is registered in the client table of neither side	Ten komputer nie jest zarejestrowany w tabeli klientów żadnej ze stron
 This computer keeps no record of its working copies	Ten komputer nie prowadzi rejestru swoich kopii roboczych
 This format needs a page	Ten format wymaga strony
+This is no file of a CNC machine	To nie jest plik maszyny CNC
 This is subproject {} of {}	To jest podprojekt {} projektu {}
 This project is not a subproject	Ten projekt nie jest podprojektem
 Thousand circular mils	Tysiąc circular mil
@@ -2582,6 +2597,8 @@ Title block {} comes from standard {}, further down the list than {}	Tabliczka r
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
 To order	Do zamówienia
 Tonne	Tona
+Tool number {} is used twice	Numer narzędzia {} jest użyty dwa razy
+Tool {} has no usable size	Narzędzie {} nie ma użytecznego wymiaru
 Total length (m)	Długość całkowita (m)
 Total length (mm)	Długość całkowita (mm)
 Total price	Cena całkowita
@@ -2634,8 +2651,10 @@ Twin ferrules	Tulejki podwójne
 Two connection points are named {}.	Dwa punkty połączenia mają nazwę {}.
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
 Two devices of this run would get the tag {}	Dwa urządzenia tej numeracji otrzymałyby oznaczenie {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Dwóch numerów obok siebie nie da się rozróżnić: podaj szerokość jednego, jak w {number:3}
 Two pages would get the same name	Dwie strony miałyby tę samą nazwę
 Two points of an escape route lie on each other	Dwa punkty drogi ewakuacyjnej leżą na sobie
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Dwa programy miałyby tę samą nazwę: potrzebne jest {enclosure} lub {enclosure_number} oraz {sheet} lub {number}
 Two-way switch (installation)	Łącznik schodowy (instalacyjny)
 Type designation (%)	Oznaczenie typu (%)
 Type numbers	Numery typów

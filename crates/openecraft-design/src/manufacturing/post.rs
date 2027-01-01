@@ -24,9 +24,9 @@ pub fn thread_pitch(thread: &str) -> f32 {
     }
 }
 
-/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`.
+/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`, or as the machine names its programs.
 pub fn file_name(plan: &Plan, m: &Machine) -> String {
-    format!("{}_{}.{}", plan.stem, plan.sheet, extension(m))
+    format!("{}.{}", plan.program, extension(m))
 }
 
 /// The extension of the programs of a machine.
@@ -164,7 +164,8 @@ fn heidenhain(plan: &Plan, m: &Machine) -> String {
     let mut lines: Vec<String> = Vec::new();
     // The name of the enclosure as it is where it is not changed: released programs are compared.
     let of = if plan.stem == super::file_stem(&plan.enclosure) { &plan.enclosure } else { &plan.stem };
-    let pgm = super::file_stem(&format!("{of}_{}", plan.sheet)).to_uppercase();
+    let default = plan.program == format!("{}_{}", plan.stem, plan.sheet);
+    let pgm = if default { super::file_stem(&format!("{of}_{}", plan.sheet)) } else { plan.program.clone() }.to_uppercase();
     lines.push(format!("BEGIN PGM {pgm} MM"));
     lines.push(format!("BLK FORM 0.1 Z X+0 Y+0 Z-{}", num(plan.thickness)));
     lines.push(format!("BLK FORM 0.2 X+{} Y+{} Z+0", num(plan.width), num(plan.height)));

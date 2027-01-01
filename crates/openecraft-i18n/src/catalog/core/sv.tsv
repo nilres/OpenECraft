@@ -55,6 +55,7 @@ A place, a size or the feed is no usable number	En plats, ett mått eller matnin
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Ett planeringsstöd, inget verifikat enligt en standard: rummets underhållsvärde för belysningsstyrkan utifrån armaturernas ljusfördelningar och det ljus som dess ytor och möbler reflekterar, utan dagsljus
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Ett programnamn får utöver sina platshållare innehålla bokstäver från A till Z, siffror, - och _
 A reflectance lies between 0 and 1	En reflektans ligger mellan 0 och 1
 A region cannot belong to a model option	Ett område kan inte höra till ett modellalternativ
 A region has at most {} corners	Ett område har högst {} hörn
@@ -781,7 +782,6 @@ Flow switch NO (NFPA)	Flödesvakt, slutande (NFPA)
 Fluid	Fluid
 Fluid component	Fluidkomponent
 Fluid port connected to an electrical connection point: {}	Fluidport ansluten till en elektrisk anslutningspunkt: {}
-Fluid power	Fluidteknik
 Fluid power (ISO 1219)	Fluidteknik (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidteknik och elteknik i ett projekt: pneumatikschema med luftberedningsenhet, ventilterminal, 5/2-ventiler, strypbackventiler och cylindrar; magnetspolar och lägesbrytare är kopplade till ventilerna och cylindrarna.
 Fluid power and process	Fluidteknik och process
@@ -1171,6 +1171,8 @@ Machine frame	Maskinstativ
 Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makrot {} kommer från standarden {}, längre ner i listan än {}
 Macro {} has no variant {}	Makro {} har ingen variant {}
+Macro {} has version {} and version {} (page {})	Makrot {} har version {} och version {} (sida {})
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
 Macros {} and {} have the same item number {}	Makrona {} och {} har samma objektnummer {}
@@ -1369,6 +1371,7 @@ No enclosure in the panel layout yet.	Det finns ännu ingen kapsling i skåplayo
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plats för en kabelförskruvning på de sidor kabeln kan gå ut genom: gör plats eller lägg till en kabelinföringsfläns
 No furniture and no task area {}	Ingen möbel och inget synuppgiftsområde {}
 No identifying letter for the device tag.	Ingen kodbokstav för apparatbeteckningen.
+No item with id {} on page {}	Inget objekt med id {} på sidan {}
 No known column in the header row	Ingen känd kolumn i rubrikraden
 No level {}	Ingen nivå {}
 No light	Inget ljus
@@ -1440,6 +1443,7 @@ Nothing required	Inget krävs
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Inget skickades: ett annat program har under tiden ändrat {} i huvudbiblioteket. Försök igen
 Nothing was sent: {} cannot be written ({})	Inget skickades: det går inte att skriva {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Inget skickades: {} skickar biblioteksobjekt till detta huvudbibliotek just nu ({}). Försök igen om en stund
+Nothing would be left in the macro box of {}: remove the box instead	Inget skulle bli kvar i makrorutan för {}: ta bort rutan i stället
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
 Number of auxiliary functions	Antal hjälpfunktioner
@@ -1582,6 +1586,10 @@ PLC variables for Schneider Control Expert (XSY)	PLC-variabler för Schneider Co
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-konstruktionsstycklista (JSON)
 PV strings	Solcellssträngar
+Pack downwards	Skjut ihop nedåt
+Pack to the left	Skjut ihop åt vänster
+Pack to the right	Skjut ihop åt höger
+Pack upwards	Skjut ihop uppåt
 Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
@@ -2363,6 +2371,8 @@ The file is damaged or not a project of Elektroplanung	Filen är skadad eller in
 The file is empty	Filen är tom
 The file is named after client {}, which has no file {}	Filen är namngiven efter klient {}, som saknar filen {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Filen är ingen väderfil (EPW): dess första rad börjar inte med LOCATION
+The file of the machine is too large	Maskinens fil är för stor
+The file of the machine lacks the setting {}	Maskinens fil saknar inställningen {}
 The file {} is outside the folder that may be used	Filen {} ligger utanför den mapp som får användas
 The first column must be Key	Den första kolumnen måste vara Key
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant
@@ -2403,6 +2413,7 @@ The limit diameter is not a length	Gränsdiametern är ingen längd
 The lock {} was left by a program that stopped and was taken over	Låset {} lämnades av ett program som stoppades och har tagits över
 The loop does not end within a cycle	Slingan avslutas inte inom en cykel
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hänga 0 till {} mm under taket
+The machine cannot be read: {}	Maskinen kan inte läsas: {}
 The macro box has no items left	Makrorutan har inga objekt kvar
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artikelns makro {} har samma namn som ett annat i standarden {}: en uppdatering av makrorutorna skulle ersätta dess ritning
@@ -2445,8 +2456,11 @@ The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The program name is longer than {} characters	Programnamnet är längre än {} tecken
+The program name {} is taken, reserved or too long: the program is called {}	Programnamnet {} är upptaget, reserverat eller för långt: programmet heter {}
 The project cannot be written as files: {}	Projektet kan inte skrivas som filer: {}
 The project cannot send its library items to its own folder	Projektet kan inte skicka sina biblioteksobjekt till sin egen mapp
+The project does not have the macro {}: its macro library is needed to change the values	Projektet har inte makrot {}: dess makrobibliotek behövs för att ändra värdena
 The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
@@ -2530,6 +2544,7 @@ This computer has no ID in the project	Den här datorn har inget ID i projektet
 This computer is registered in the client table of neither side	Den här datorn är inte registrerad i klienttabellen på någon av sidorna
 This computer keeps no record of its working copies	Den här datorn för inget register över sina arbetskopior
 This format needs a page	Det här formatet kräver en sida
+This is no file of a CNC machine	Det här är ingen fil för en CNC-maskin
 This is subproject {} of {}	Det här är delprojekt {} av {}
 This project is not a subproject	Det här projektet är inte ett delprojekt
 Thousand circular mils	Tusen circular mils
@@ -2565,6 +2580,8 @@ Title block {} comes from standard {}, further down the list than {}	Namnrutan {
 Title blocks and report forms	Namnrutor och rapportformulär
 To order	Att beställa
 Tonne	Ton
+Tool number {} is used twice	Verktygsnummer {} används två gånger
+Tool {} has no usable size	Verktyg {} har ingen användbar storlek
 Total length (m)	Total längd (m)
 Total length (mm)	Total längd (mm)
 Total price	Totalpris
@@ -2617,8 +2634,10 @@ Twin ferrules	Dubbla ändhylsor
 Two connection points are named {}.	Två anslutningspunkter heter {}.
 Two connection symbols on page {} lie on the same point	Två förbindelsesymboler på sida {} ligger i samma punkt
 Two devices of this run would get the tag {}	Två apparater i den här numreringen skulle få beteckningen {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Två nummer intill varandra går inte att skilja åt: ge det ena en bredd, som i {number:3}
 Two pages would get the same name	Två sidor skulle få samma namn
 Two points of an escape route lie on each other	Två punkter på en utrymningsväg ligger på varandra
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Två program skulle få samma namn: det behövs {enclosure} eller {enclosure_number}, och {sheet} eller {number}
 Two-way switch (installation)	Trappströmställare (installation)
 Type designation (%)	Typbeteckning (%)
 Type numbers	Typnummer

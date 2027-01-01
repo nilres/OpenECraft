@@ -51,6 +51,7 @@ A place, a size or the feed is no usable number	位置、寸法または送り�
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	規格に基づく検証ではなく計画の補助です。昼光なしで、照明器具の配光と、その表面や家具が反射する光から求めた部屋の維持照度
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	プログラム名にはプレースホルダーのほかに A から Z の文字、数字、- と _ を使えます
 A reflectance lies between 0 and 1	反射率は0～1です
 A region cannot belong to a model option	領域はモデル オプションに属することができません
 A region has at most {} corners	領域の角は最大 {} 個です
@@ -747,7 +748,6 @@ Flow switch NO (NFPA)	フロースイッチ a接点 (NFPA)
 Fluid	流体
 Fluid component	流体コンポーネント
 Fluid port connected to an electrical connection point: {}	流体ポートが電気接続ポイントに接続されています: {}
-Fluid power	流体技術
 Fluid power (ISO 1219)	流体動力 (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	流体と電気を1つのプロジェクトで：エアサービスユニット、バルブターミナル、5/2 弁、流量制御弁、シリンダを含む空圧回路。ソレノイドコイルと位置スイッチは弁とシリンダに関連付けられています。
 Fluid power and process	流体技術とプロセス
@@ -1117,6 +1117,8 @@ Machine frame	機械フレーム
 Machine number	機械番号
 Macro {} comes from standard {}, further down the list than {}	マクロ {} は規格 {} からのもので、リストで {} より下にあります
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
+Macro {} has version {} and version {} (page {})	マクロ {} にバージョン {} とバージョン {} があります (ページ {})
+Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
 Macros {} and {} have the same item number {}	マクロ {} と {} の項目番号が同じです: {}
@@ -1310,6 +1312,7 @@ No enclosure in the panel layout yet.	盤レイアウトにエンクロージャ
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	ケーブルが出られる面にケーブルグランドの空きがありません：場所を空けるか、ケーブル引込みフランジを追加してください
 No furniture and no task area {}	家具も作業領域 {} もありません
 No identifying letter for the device tag.	デバイスタグの識別文字がありません。
+No item with id {} on page {}	ページ {1} に id {0} のアイテムはありません
 No known column in the header row	ヘッダー行に既知の列がありません
 No level {}	レベル {} はありません
 No light	光なし
@@ -1374,6 +1377,7 @@ Nothing required	必要値なし
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	何も送信されませんでした: その間に別のプログラムがマスターライブラリの {} を変更しました。もう一度実行してください
 Nothing was sent: {} cannot be written ({})	何も送信されませんでした: {} に書き込めません ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	何も送信されませんでした: {} が現在このマスターライブラリにライブラリ項目を送信しています ({})。しばらくしてからもう一度実行してください
+Nothing would be left in the macro box of {}: remove the box instead	{} のマクロボックスに何も残りません：代わりにボックスを削除してください
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数
 Number of auxiliary functions	補助機能の数
@@ -1513,6 +1517,10 @@ PLC variables for Schneider Control Expert (XSY)	Schneider Control Expert 用 PL
 PLM	PLM
 PLM engineering BOM (JSON)	PLM 設計部品表 (JSON)
 PV strings	PVストリング
+Pack downwards	下に寄せる
+Pack to the left	左に寄せる
+Pack to the right	右に寄せる
+Pack upwards	上に寄せる
 Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
@@ -2271,6 +2279,8 @@ The file is damaged or not a project of Elektroplanung	ファイルが破損し�
 The file is empty	ファイルが空です
 The file is named after client {}, which has no file {}	ファイルはクライアント {} にちなんで命名されていますが、ファイル {} がありません
 The file is no weather file (EPW): its first line does not start with LOCATION	このファイルは気象ファイル(EPW)ではありません: 最初の行が LOCATION で始まっていません
+The file of the machine is too large	機械のファイルが大きすぎます
+The file of the machine lacks the setting {}	機械のファイルに設定 {} がありません
 The file {} is outside the folder that may be used	ファイル {} は使用できるフォルダーの外にあります
 The first column must be Key	最初の列は Key である必要があります
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
@@ -2306,6 +2316,7 @@ The limit diameter is not a length	限界直径が長さではありません
 The lock {} was left by a program that stopped and was taken over	ロック {} は停止したプログラムが残したもので、引き継がれました
 The loop does not end within a cycle	ループが 1 サイクル内に終了しません
 The luminaire can hang 0 to {} mm below the ceiling	照明器具は天井から 0 ～ {} mm 下に吊り下げられます
+The machine cannot be read: {}	機械を読み取れません: {}
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部品のマクロ {} は規格 {} の別のマクロと同じ名前です。マクロ枠を更新すると、その図面が置き換えられます
@@ -2346,7 +2357,10 @@ The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The program name is longer than {} characters	プログラム名が {} 文字を超えています
+The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
 The project cannot send its library items to its own folder	プロジェクトは自分のフォルダにライブラリ項目を送信できません
+The project does not have the macro {}: its macro library is needed to change the values	プロジェクトにマクロ {} がありません：値の変更にはそのマクロライブラリが必要です
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
@@ -2423,6 +2437,7 @@ Thermistor NTC	サーミスター (NTC)
 Thermistor PTC	サーミスター PTC
 Thermometer / pyrometer	温度計 / 高温計
 This format needs a page	この形式にはページが必要です
+This is no file of a CNC machine	これは CNC 機械のファイルではありません
 This is subproject {} of {}	これは {1} のサブプロジェクト {0} です
 This project is not a subproject	このプロジェクトはサブプロジェクトではありません
 Thousand circular mils	1000サーキュラーミル
@@ -2458,6 +2473,8 @@ Title block {} comes from standard {}, further down the list than {}	表題欄 {
 Title blocks and report forms	表題欄とレポートフォーム
 To order	発注数
 Tonne	トン
+Tool number {} is used twice	工具番号 {} が 2 回使われています
+Tool {} has no usable size	工具 {} に使用できる寸法がありません
 Total length (m)	全長 (m)
 Total length (mm)	全長 (mm)
 Total price	合計価格
@@ -2510,8 +2527,10 @@ Twin ferrules	ツインフェルール
 Two connection points are named {}.	2 つの接続ポイントの名前が {} です。
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
 Two devices of this run would get the tag {}	この番号付けでは 2 つのデバイスがタグ {} になります
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	隣り合う 2 つの番号は区別できません。{number:3} のように一方に幅を指定してください
 Two pages would get the same name	2 つのページが同じ名前になります
 Two points of an escape route lie on each other	避難経路の2点が重なっています
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	2 つのプログラムが同じ名前になります。{enclosure} または {enclosure_number} と、{sheet} または {number} が必要です
 Two-way switch (installation)	3 路スイッチ (屋内配線)
 Type designation (%)	タイプ指定 (%)
 Type numbers	型番

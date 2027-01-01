@@ -55,6 +55,7 @@ A place, a size or the feed is no usable number	Положення, розмір
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Допоміжний засіб проєктування, а не підтвердження за нормою: підтримувана освітленість приміщення за світлорозподілами його світильників і світлом, яке відбивають його поверхні та меблі, без денного світла
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Назва програми може містити, крім підстановок, літери від A до Z, цифри, - і _
 A reflectance lies between 0 and 1	Коефіцієнт відбиття лежить між 0 і 1
 A region cannot belong to a model option	Область не може належати до опції моделі
 A region has at most {} corners	Область має щонайбільше {} кутів
@@ -779,7 +780,6 @@ Flow switch NO (NFPA)	Реле потоку, замикальне (NFPA)
 Fluid	Гідропневматика
 Fluid component	Компонент гідро-/пневмотехніки
 Fluid port connected to an electrical connection point: {}	Порт гідро-/пневмотехніки підключено до електричної точки підключення: {}
-Fluid power	Гідропневматика
 Fluid power (ISO 1219)	Гідро- та пневмотехніка (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Гідропневматика та електрика в одному проєкті: пневмосхема з блоком підготовки повітря, пневмоострівцем, розподільниками 5/2, дроселями зі зворотним клапаном і циліндрами; котушки та кінцеві вимикачі пов'язані з розподільниками та циліндрами.
 Fluid power and process	Гідропневматика і технологія процесів
@@ -1168,6 +1168,8 @@ Machine frame	Рама машини
 Machine number	Номер машини
 Macro {} comes from standard {}, further down the list than {}	Макрос {} походить зі стандарту {}, нижче у списку, ніж {}
 Macro {} has no variant {}	Макрос {} не має варіанта {}
+Macro {} has version {} and version {} (page {})	Макрос {} має версію {} і версію {} (сторінка {})
+Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос змінився після розміщення цієї рамки. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
 Macros {} and {} have the same item number {}	Макроси {} і {} мають однаковий номер елемента {}
@@ -1366,6 +1368,7 @@ No enclosure in the panel layout yet.	У компонуванні шафи ще 
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Немає вільного місця для кабельного вводу на сторонах, через які може вийти кабель: звільніть місце або додайте фланець кабельного вводу
 No furniture and no task area {}	Немає ні меблів, ні зони зорової задачі {}
 No identifying letter for the device tag.	Немає літерного коду для позначення пристрою.
+No item with id {} on page {}	Немає елемента з id {} на сторінці {}
 No known column in the header row	У рядку заголовка немає відомих стовпців
 No level {}	Немає рівня {}
 No light	Немає світла
@@ -1437,6 +1440,7 @@ Nothing required	Нічого не потрібно
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Нічого не надіслано: інша програма тим часом змінила {} в основній бібліотеці. Спробуйте ще раз
 Nothing was sent: {} cannot be written ({})	Нічого не надіслано: не вдалося записати {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Нічого не надіслано: {} саме зараз надсилає елементи до цієї основної бібліотеки ({}). Спробуйте ще раз трохи згодом
+Nothing would be left in the macro box of {}: remove the box instead	У рамці макросу {} нічого не залишилося б: натомість видаліть рамку
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
 Number of auxiliary functions	Кількість допоміжних функцій
@@ -1579,6 +1583,10 @@ PLC variables for Schneider Control Expert (XSY)	Змінні ПЛК для Schn
 PLM	PLM
 PLM engineering BOM (JSON)	Конструкторська специфікація PLM (JSON)
 PV strings	Фотоелектричні ланцюжки
+Pack downwards	Зсунути вниз
+Pack to the left	Зсунути ліворуч
+Pack to the right	Зсунути праворуч
+Pack upwards	Зсунути вгору
 Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
 Page designation	Позначення сторінки
 Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)
@@ -2359,6 +2367,8 @@ The file is damaged or not a project of Elektroplanung	Файл пошкодже
 The file is empty	Файл порожній
 The file is named after client {}, which has no file {}	Файл названо за клієнтом {}, у якого немає файлу {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Файл не є файлом погоди (EPW): його перший рядок не починається з LOCATION
+The file of the machine is too large	Файл верстата завеликий
+The file of the machine lacks the setting {}	У файлі верстата немає налаштування {}
 The file {} is outside the folder that may be used	Файл {} розташований поза дозволеною папкою
 The first column must be Key	Перший стовпець має бути Key
 The first value of a variable has to be a constant	Початкове значення змінної має бути константою
@@ -2399,6 +2409,7 @@ The limit diameter is not a length	Граничний діаметр не є д�
 The lock {} was left by a program that stopped and was taken over	Блокування {}, залишене зупиненою програмою, перехоплено
 The loop does not end within a cycle	Оператор циклу не завершується за один цикл ПЛК
 The luminaire can hang 0 to {} mm below the ceiling	Світильник може висіти на 0–{} mm під стелею
+The machine cannot be read: {}	Не вдається прочитати верстат: {}
 The macro box has no items left	У рамці макросу не залишилося елементів
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} виробу має назву іншого макросу у стандарті {}: оновлення рамок макросів замінило б його креслення
@@ -2441,8 +2452,11 @@ The plot boundary encloses no area	Межа ділянки не охоплює �
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The program name is longer than {} characters	Назва програми довша за {} символів
+The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project cannot send its library items to its own folder	Проєкт не може надіслати свої елементи бібліотеки до власної папки
+The project does not have the macro {}: its macro library is needed to change the values	Проєкт не має макросу {}: для зміни значень потрібна його бібліотека макросів
 The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}
@@ -2526,6 +2540,7 @@ This computer has no ID in the project	Цей комп'ютер не має ID �
 This computer is registered in the client table of neither side	Цей комп'ютер не зареєстровано в таблиці клієнтів жодної зі сторін
 This computer keeps no record of its working copies	Цей комп'ютер не веде запису своїх робочих копій
 This format needs a page	Цей формат потребує сторінки
+This is no file of a CNC machine	Це не файл верстата з ЧПК
 This is subproject {} of {}	Це підпроєкт {} проєкту {}
 This project is not a subproject	Цей проєкт не є підпроєктом
 Thousand circular mils	Тисяча кругових мілів
@@ -2561,6 +2576,8 @@ Title block {} comes from standard {}, further down the list than {}	Основ�
 Title blocks and report forms	Основні написи та форми звітів
 To order	Замовити
 Tonne	Тонна
+Tool number {} is used twice	Номер інструмента {} використано двічі
+Tool {} has no usable size	Інструмент {} не має придатного розміру
 Total length (m)	Загальна довжина (м)
 Total length (mm)	Загальна довжина (мм)
 Total price	Загальна ціна
@@ -2613,8 +2630,10 @@ Twin ferrules	Подвійні наконечники-гільзи
 Two connection points are named {}.	Дві точки підключення називаються {}.
 Two connection symbols on page {} lie on the same point	Два символи з'єднань на сторінці {} лежать в одній точці
 Two devices of this run would get the tag {}	Два пристрої цієї нумерації отримали б позначення {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номери поруч не можна розрізнити: задайте одному ширину, як у {number:3}
 Two pages would get the same name	Дві сторінки отримали б однакове ім'я
 Two points of an escape route lie on each other	Дві точки евакуаційного шляху збігаються
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Дві програми отримали б однакову назву: потрібно {enclosure} або {enclosure_number}, а також {sheet} або {number}
 Two-way switch (installation)	Прохідний вимикач (електроустановка)
 Type designation (%)	Позначення типу (%)
 Type numbers	Номери типів

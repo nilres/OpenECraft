@@ -34,6 +34,17 @@ Un hilo o elemento pulsado en la vista 2D o 3D se hace visible en su lista de
 comprobación; Ajustes › Apariencia › *Desplazarse hasta el hilo o componente seleccionado*
 lo desactiva.
 
+## La vista 3D de los asistentes
+
+La vista se gira hacia cada hilo o elemento que pasa a ser el actual. *Mantener la vista* conserva en su
+lugar el ángulo, el zoom y el sitio; solo con otro armario, o cuando no se ve nada del armario, muestra
+todo el armario desde el mismo lado. *Ajustar* muestra todo el armario desde el lado habitual. El
+equipamiento es opaco, translúcido u oculto: el elemento actual, o los dispositivos en ambos extremos del
+hilo actual, permanecen siempre opacos, y mientras nada es el actual, todo es opaco. Un clic elige el
+equipamiento translúcido, no el oculto; en el asistente de cableado también un hilo detrás del
+equipamiento translúcido. El hilo actual se dibuja en el color de la selección en todo su recorrido, sea
+cual sea su propio color. Estos ajustes no forman parte del proyecto.
+
 ## Encontrar por un código escaneado
 
 Ambos asistentes tienen un campo para un **código escaneado o escrito**. Haga clic en él una vez. Un lector de
