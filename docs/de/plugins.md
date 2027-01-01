@@ -1062,7 +1062,9 @@ Querschnitt des Kabels). `unused_cores` listet die Adern eines Kabels, die keine
 Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels, der nächstliegende
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
 für die benutzten Adern und `spares`; eine Ader, deren Bezeichnung der Artikel nicht hat, nimmt
-eine freie. `generate_lines` erzeugt für jedes Gerätepaar, dessen Verbindungen kein Kabel haben,
+eine freie. `reassign_cores` legt die Verbindungen eines Kabels auf Adern ihrer Art, Farbe und ihres Querschnitts
+(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `generate_lines` erzeugt für jedes
+Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
