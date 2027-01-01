@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	Boven {} V: geen SELV of PELV
 Access token	Toegangstoken
 Accessories	Toebehoren
 Accessory	Toebehoren
+Active	Actief
 Actuated	Bediend
 Add	Toevoegen
 Add a PDF of all pages	Een PDF van alle pagina's toevoegen
@@ -61,6 +62,7 @@ Breaking capacity of {} below the fault current at the origin	Uitschakelvermogen
 Bridge	Brug
 Building	Gebouw
 Buildings	Gebouwen
+Built-in	Ingebouwd
 Built-in scheme: copy it to change it.	Ingebouwd schema: kopieer het om het te wijzigen.
 Bundles	Bundels
 Bus coupler	Buskoppelaar
@@ -121,6 +123,8 @@ Coil voltage	Spoelspanning
 Collision class	Botsingsklasse
 Colour	Kleur
 Column	Kolom
+Column numbering	Kolomnummering
+Columns	Kolommen
 Comment	Commentaar
 Commercial data	Commerciële gegevens
 Compacting the database…	Database wordt gecomprimeerd…
@@ -400,6 +404,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Lengte in mm die telt
 Letter-code class	Lettercodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letters A tot en met Z, verdere toegestane codes na | (QA|FC); leeg: de letters van de symbolen
 Level	Niveau
+Library	Bibliotheek
 Library items	Bibliotheekitems
 Lifecycle	Levenscyclus
 Light	Licht
@@ -596,6 +601,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
 Opening	Opening
 Operating pressure	Werkdruk
+Option	Optie
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
 Orientation	Oriëntatie
@@ -812,6 +818,7 @@ Route	Routeren
 Routing	Routering
 Routing rules	Routeringsregels
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rij voor rij (van links naar rechts, dan omlaag) in plaats van kolom voor kolom (van boven naar beneden, dan naar rechts)
+Rows	Rijen
 Rows of modules (east-west: rows of pairs)	Rijen modules (oost-west: rijen van paren)
 Rule	Regel
 Rule set	Regelset
@@ -977,6 +984,7 @@ Thermal	Thermisch
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Schroefdraden of buitendiameters van de poorten van een fluïdumartikel, bijv. G1/4 of 8 mm: één voor alle aansluitpunten, of één voor elk in hun volgorde, gescheiden door puntkomma's
 Time	Tijd
+Title	Titel
 Title block	Titelblok
 Title blocks	Titelblokken
 To	Naar

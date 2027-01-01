@@ -145,7 +145,6 @@ Accept as checked	Kontrol edildi olarak kabul et
 Accepted messages ({})	Kabul edilen mesajlar ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Artık bulunmayan kabul edilmiş mesajlar kaybolur; diğer mesajlar olduğu gibi kalır
 Across flats	Anahtar ağzı
-Active	Etkin
 Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
 Add a command	Komut ekle
@@ -630,9 +629,7 @@ Colours	Renkler
 Colours of the colour index only	Yalnızca renk indeksinin renkleri
 Column / row strips	Sütun / satır şeritleri
 Column labels	Sütun yazıları
-Column numbering	Sütun numaralandırması
 Column {}  Row {}	Sütun {}  Satır {}
-Columns	Sütunlar
 Columns / rows	Sütunlar / satırlar
 Columns × rows	Sütun × satır
 Columns, filter, sort order and rows of the report pages	Rapor sayfalarının sütunları, filtresi, sıralaması ve satırları
@@ -1660,7 +1657,6 @@ Level on top	Üste kat
 Level {} added to building {}; new rooms go onto it	{1} binasına {0} katı eklendi; yeni odalar bu kata gelir
 Level {} of building {}	{1} binasının {0} katı
 Levels	Katlar
-Library	Kütüphane
 Library files changed by another program were applied ({}): {}	Başka bir program tarafından değiştirilen kütüphane dosyaları uygulandı ({}): {}
 Light grey	Açık gri
 Light grid	Açık ızgara
@@ -2216,7 +2212,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Aç…
 Operate	Kumanda et
 Operations / year	Çalışma / yıl
-Option	Seçenek
 Option {}	Seçenek {}
 Optional	İsteğe bağlı
 Options	Seçenekler
@@ -2768,7 +2763,6 @@ Row distance	Sıra aralığı
 Row drawing	Satır çizimi
 Row labels	Satır yazıları
 Row separator	Satır ayırıcı
-Rows	Sıralar
 Rows of tables behind each other	Arka arkaya masa sıraları
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Tesiste duranların önünde, direkler üzerinde öne bakan eğimli masa sıraları; yerine taşıyın
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Yayımlanmış sayfalardaki satırlar değiştirilemez. Metindeki satır sonu \\n olarak yazılır.
@@ -3637,7 +3631,6 @@ Time zone	Saat dilimi
 Time: {} s	Zaman: {} s
 Timing diagram	Zaman diyagramı
 Timing diagram (SVG)	Zaman diyagramı (SVG)
-Title	Başlık
 Title block by page type	Sayfa türüne göre antet
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Bu çerçeveye sahip ve antet seçmeyen sayfaların antedi, ör. A4 dikey için daha dar bir antet
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Antetler ve rapor şemaları (JSON, DXF, DWG, SVG)
@@ -3704,7 +3697,6 @@ Unlock	Kilidi aç
 Unlock all	Tümünün kilidini aç
 Unpin from the top of the list	Listenin en üstünden sabitlemeyi kaldır
 Unplaced ({})	Yerleştirilmemiş ({})
-Unused	Kullanılmayan
 Update all	Tümünü güncelle
 Update part links from Vault items	Parça bağlantılarını Vault öğelerinden güncelle
 Update report blocks	Rapor bloklarını güncelle

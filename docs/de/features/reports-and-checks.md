@@ -42,6 +42,17 @@ Stück, das länger als eine Stange ist, nimmt ganze Stangen. Mit der Aufbaurege
 sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 `cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
 
+**Artikelstückliste, Stecker-, Firmen-, Symbol-, Formular-, Rahmen- und Optionenübersicht**:
+Die *Artikelstückliste (je Betriebsmittel)* (`device_parts_list`) hat eine Zeile für jeden Artikel
+bei dem Betriebsmittel, das ihn verwendet, darunter die Bestandteile einer Baugruppe: die
+Zeilen, die die Stückliste summiert. Die *Steckerübersicht* (`plug_overview`) listet die
+Stecker mit ihren Pins, den angeschlossenen und unbenutzten, Gegenstück und Artikeln.
+*Hersteller und Lieferanten* (`part_companies`) nennt die Firmen der verwendeten Artikel mit
+ihren Artikelnummern; Artikel ohne Firma stehen zuletzt mit leerem Namen.
+*Symbolübersicht* (`symbol_overview`), *Formulardokumentation* (`forms_overview`),
+*Plotrahmendokumentation* (`frame_overview`) und *Projektoptionenübersicht*
+(`options_overview`) listen, womit das Projekt gezeichnet ist und auf welchen Seiten.
+
 **Kupferschienen**: Die Auswertung *Kupferschienen* (`copper_bars`) listet die gebogenen
 und gebohrten Kupferschienen des Aufbaus (`add_copper_bar`) mit Profil, Anzahl,
 gestreckter Länge, der Zahl der Biegungen, Bohrungen und Langlöcher und ihren Problemen.

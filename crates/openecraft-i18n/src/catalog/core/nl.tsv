@@ -2,6 +2,7 @@
 (any)	(willekeurig)
 (missing main function)	(hoofdfunctie ontbreekt)
 (no part)	(geen artikel)
+(part not in project – synchronize parts)	(artikel niet in project – artikelen synchroniseren)
 // branch not to scale	// aftakking niet op schaal
 1 · First circuit: push buttons and lamps	1 · Eerste stroomkring: drukknoppen en signaallampen
 10 · Pump room	10 · Pompruimte
@@ -612,6 +613,7 @@ Downstream	Nageschakeld
 Downward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
+Drawn	Getekend
 Drill	Boor
 Drilling	Boren
 Drilling and milling centre	Boor- en freescentrum
@@ -792,6 +794,7 @@ Force	Kracht
 Fork terminal	Vorkkabelschoen
 Form {}	Vorm {}
 Format (placeholders)	Indeling (tijdelijke aanduidingen)
+Forms documentation	Documentatie formulieren
 Foundation earth electrode	Funderingsaarde
 Frame size	Bouwgrootte
 Free	Vrij
@@ -1210,6 +1213,7 @@ Manual switch NC, latching	Handschakelaar verbreekcontact, vergrendelend
 Manual switch NO	Handschakelaar maakcontact
 Manual switch NO, latching	Handschakelaar maakcontact, vergrendelend
 Manufacturer's table	Fabrikanttabel
+Manufacturers and suppliers	Fabrikanten en leveranciers
 Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
 Marker {}	Markering {}
 Marking (CSV)	Markering (CSV)
@@ -1646,6 +1650,7 @@ Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
 Partly cloudy sky	Half bewolkte hemel
+Parts list (per device)	Artikellijst (per apparaat)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikelen hebben gegevens over vermogensverlies nodig voor de verificatie van de temperatuurstijging (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Impulsmaakcontact, in beide richtingen
@@ -1674,6 +1679,7 @@ Pin side	Penzijde
 Pin side (male)	Pinzijde (mannelijk)
 Pin terminal	Penkabelschoen
 Pin {} of plug {} has only the other side	Pin {} van stekker {} heeft alleen de andere zijde
+Pins	Pinnen
 Pipe	Pijpleiding
 Piston diameter	Zuigerdiameter
 Piston rod diameter	Zuigerstangdiameter
@@ -1685,12 +1691,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Kunststof
 Plastic enclosure	Kunststof behuizing
 Plate {}	Plaat {}
+Plot frame documentation	Documentatie plotkaders
 Plot frame of the page	Plotkader van de pagina
 Plot frame {} comes from standard {}, further down the list than {}	Plotkader {} komt uit norm {}, verder omlaag in de lijst dan {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connectoren met hun artikelen: een sensor op M12 en een ventiel op M8, een ventilator en zijn thermostaat op GX16- en GX12-luchtvaartconnectoren, een zoemer op een D-sub 9 en een bedienpaneel op een lintkabel tussen twee IDC-connectoren; het connectorvenster toont de pinbezetting van elke connector op de steekzijden met de kleuren van draden en aders.
 Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
 Plug male pin	Stekkerpen
+Plug overview	Overzicht stekkers
 Plug pin and socket	Stekkerpen en -bus
 Plug pin {}	Stekkerpen {}
 Plug pins	Stekkerpennen
@@ -1785,6 +1793,7 @@ Program default	Programmastandaard
 Project description	Projectbeschrijving
 Project description on one line	Projectbeschrijving op één regel
 Project number	Projectnummer
+Project options overview	Overzicht projectopties
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projecteigenschappen, instellingen, formulieren, symbolen en artikelen; één lege pagina, geen apparaten of kabels
 Project property of the property database (by key)	Projecteigenschap van de eigenschappendatabase (via de sleutel)
 Project revision	Projectrevisie
@@ -1902,11 +1911,13 @@ Replacement part number	Artikelnummer vervangend artikel
 Replacement table {} comes from standard {}, further down the list than {}	Vervangingstabel {} komt uit norm {}, verder omlaag in de lijst dan {}
 Replacement tables	Vervangingstabellen
 Report block {} stays out of date: {}	Rapportblok {} blijft verouderd: {}
+Report definition	Rapportdefinitie
 Report definition {} comes from standard {}, further down the list than {}	Rapportdefinitie {} komt uit norm {}, verder omlaag in de lijst dan {}
 Report definitions	Rapportdefinities
 Report form	Rapportformulier
 Report kind	Rapportsoort
 Report pages	Rapportpagina's
+Report scheme	Rapportschema
 Report scheme {} comes from standard {}, further down the list than {}	Rapportschema {} komt uit norm {}, verder omlaag in de lijst dan {}
 Report schemes	Rapportschema's
 Report {} is not available: the plugin that provides it is not loaded	Rapport {} is niet beschikbaar: de plug-in die het levert is niet geladen
@@ -2267,6 +2278,7 @@ Switches, pushbuttons	Schakelaars, drukknoppen
 Switchgear assembly {}	Schakel- en verdeelinrichting {}
 Switching frequency	Schakelfrequentie
 Switching output	Schakeluitgang
+Symbol overview	Overzicht symbolen
 Symbol {} belongs to no device: it is no placement of a function	Symbool {} hoort bij geen apparaat: het is geen plaatsing van een functie
 Symbol {} is no cable shield	Symbool {} is geen kabelafscherming
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbool {} van de norm {} heeft een andere functie dan het meegeleverde symbool dat het vervangt: de netten van zijn pagina's kunnen anders zijn

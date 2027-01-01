@@ -144,7 +144,6 @@ Accept as checked	Accepter som kontrolleret
 Accepted messages ({})	Accepterede meddelelser ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Accepterede meddelelser, der ikke længere findes, forsvinder; de andre meddelelser forbliver, som de er
 Across flats	Nøglevidde
-Active	Aktiv
 Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
 Add a command	Tilføj en kommando
@@ -612,9 +611,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Farver
 Column / row strips	Kolonne- / rækkelister
 Column labels	Kolonneetiketter
-Column numbering	Kolonnenummerering
 Column {}  Row {}	Kolonne {}  Række {}
-Columns	Kolonner
 Columns / rows	Kolonner / rækker
 Columns × rows	Kolonner × rækker
 Columns, filter, sort order and rows of the report pages	Kolonner, filter, sorteringsrækkefølge og rækker på rapportsiderne
@@ -1597,7 +1594,6 @@ Level on top	Etage øverst
 Level {} added to building {}; new rooms go onto it	Etage {} tilføjet til bygning {}; nye rum kommer på den
 Level {} of building {}	Etage {} i bygning {}
 Levels	Etager
-Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler ændret af et andet program blev anvendt ({}): {}
 Light grey	Lysegrå
 Light grid	Lyst gitter
@@ -2144,7 +2140,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Åbn…
 Operate	Betjen
 Operations / year	Koblinger / år
-Option	Indstilling
 Option {}	Indstilling {}
 Optional	Valgfri
 Options	Indstillinger
@@ -2683,7 +2678,6 @@ Row	Række
 Row distance	Rækkeafstand
 Row drawing	Rækketegning
 Row labels	Rækkeetiketter
-Rows	Rækker
 Rows of tables behind each other	Rækker af borde bag hinanden
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rækker af skrå borde på stolper foran det, der står i anlægget, vendt fremad; flyt det på plads
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Rækker på frigivne sider kan ikke ændres. Et linjeskift i en tekst skrives som \\n.
@@ -3512,7 +3506,6 @@ Time zone	Tidszone
 Time: {} s	Tid: {} s
 Timing diagram	Tidsdiagram
 Timing diagram (SVG)	Tidsdiagram (SVG)
-Title	Titel
 Title block by page type	Tegningshoved pr. sidetype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tegningshoved for sider med denne ramme, der ikke vælger et, f.eks. et smallere til A4 stående
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG, SVG)

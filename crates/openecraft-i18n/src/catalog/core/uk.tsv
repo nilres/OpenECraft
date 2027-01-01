@@ -2,6 +2,7 @@
 (any)	(будь-який)
 (missing main function)	(відсутня головна функція)
 (no part)	(без виробу)
+(part not in project – synchronize parts)	(виробу немає в проєкті – синхронізуйте вироби)
 // branch not to scale	// відгалуження не в масштабі
 1 · First circuit: push buttons and lamps	1 · Перше коло: кнопки та лампи
 10 · Pump room	10 · Насосна
@@ -610,6 +611,7 @@ Downstream	Нижче за схемою
 Downward shift of the connection point designations	Зсув позначень точок підключення вниз
 Drag chain	Кабельний ланцюг
 Drawing number	Номер креслення
+Drawn	Креслення
 Drill	Свердло
 Drilling	Свердління
 Drilling and milling centre	Свердлильно-фрезерний центр
@@ -790,6 +792,7 @@ Force	Сила
 Fork terminal	Вилковий наконечник
 Form {}	Форма {}
 Format (placeholders)	Формат (заповнювачі)
+Forms documentation	Документація форм
 Foundation earth electrode	Фундаментний заземлювач
 Frame size	Типорозмір
 Free	Вільно
@@ -1207,6 +1210,7 @@ Manual switch NC, latching	Ручний вимикач, розмикальний
 Manual switch NO	Ручний вимикач, замикальний
 Manual switch NO, latching	Ручний вимикач, замикальний, з фіксацією
 Manufacturer's table	Таблиця виробника
+Manufacturers and suppliers	Виробники та постачальники
 Manufacturing line (stations as levels)	Виробнича лінія (станції як рівні)
 Marker {}	Маркер {}
 Marking (CSV)	Маркування (CSV)
@@ -1640,6 +1644,7 @@ Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM
 Partial	Часткова
 Partition {}	Перегородка {}
 Partly cloudy sky	Частково хмарне небо
+Parts list (per device)	Перелік виробів (за пристроями)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Вироби потребують даних про втрати потужності для перевірки перевищення температури (IEC 61439-1, 10.10)
 Pascal	Паскаль
 Passing NO contact, both directions	Імпульсний замикальний контакт, в обох напрямках
@@ -1668,6 +1673,7 @@ Pin side	Сторона штирів
 Pin side (male)	Бік штирів (вилка)
 Pin terminal	Штировий наконечник
 Pin {} of plug {} has only the other side	Штир {} штекера {} має лише інший бік
+Pins	Контакти
 Pipe	Трубопровід
 Piston diameter	Діаметр поршня
 Piston rod diameter	Діаметр штока
@@ -1679,12 +1685,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Пластик
 Plastic enclosure	Пластиковий корпус
 Plate {}	Панель {}
+Plot frame documentation	Документація рамок аркуша
 Plot frame of the page	Рамка сторінки
 Plot frame {} comes from standard {}, further down the list than {}	Рамка аркуша {} походить зі стандарту {}, нижче у списку, ніж {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Роз'єми з їхніми виробами: датчик на M12 і клапан на M8, вентилятор і його термостат на авіаційних роз'ємах GX16 і GX12, зумер на D-sub 9 і пульт оператора на плоскому шлейфі між двома роз'ємами IDC; вікно роз'ємів показує розпіновку кожного роз'єму на його боках з'єднання з кольорами проводів і жил.
 Plug data of {} without pins	Дані штекера {} без штирів
 Plug female socket	Гніздо штекера
 Plug male pin	Штир штекера
+Plug overview	Огляд штекерів
 Plug pin and socket	Штир і гніздо штекера
 Plug pin {}	Штир штекера {}
 Plug pins	Штирі штекерів
@@ -1779,6 +1787,7 @@ Program default	Типове значення програми
 Project description	Опис проєкту
 Project description on one line	Опис проєкту в один рядок
 Project number	Номер проєкту
+Project options overview	Огляд параметрів проєкту
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Властивості проєкту, параметри, форми, символи та вироби; одна порожня сторінка, без пристроїв і кабелів
 Project property of the property database (by key)	Властивість проєкту з бази даних властивостей (за ключем)
 Project revision	Ревізія проєкту
@@ -1896,11 +1905,13 @@ Replacement part number	Номер замінного виробу
 Replacement table {} comes from standard {}, further down the list than {}	Таблиця замін {} походить зі стандарту {}, нижче у списку, ніж {}
 Replacement tables	Таблиці замін
 Report block {} stays out of date: {}	Блок звітів {} залишається застарілим: {}
+Report definition	Визначення звіту
 Report definition {} comes from standard {}, further down the list than {}	Визначення звіту {} походить зі стандарту {}, нижче у списку, ніж {}
 Report definitions	Визначення звітів
 Report form	Форма звіту
 Report kind	Вид звіту
 Report pages	Сторінки звітів
+Report scheme	Схема звіту
 Report scheme {} comes from standard {}, further down the list than {}	Схема звіту {} походить зі стандарту {}, нижче у списку, ніж {}
 Report schemes	Схеми звітів
 Report {} is not available: the plugin that provides it is not loaded	Звіт {} недоступний: плагін, який його надає, не завантажено
@@ -2261,6 +2272,7 @@ Switches, pushbuttons	Перемикачі, кнопки
 Switchgear assembly {}	НКП {}
 Switching frequency	Частота комутацій
 Switching output	Комутаційний вихід
+Symbol overview	Огляд символів
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не належить жодному пристрою: він не є розміщенням функції
 Symbol {} is no cable shield	Символ {} не є екраном кабелю
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Символ {} стандарту {} має іншу функцію, ніж постачений, який він замінює: кола його сторінок можуть відрізнятися

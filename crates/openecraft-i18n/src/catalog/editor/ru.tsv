@@ -144,7 +144,6 @@ Accept as checked	Принять как проверенное
 Accepted messages ({})	Принятые сообщения ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Принятые сообщения, которые больше не найдены, исчезают; остальные сообщения остаются как есть
 Across flats	Размер под ключ
-Active	Активна
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
 Add a command	Добавить команду
@@ -612,8 +611,6 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Цвета
 Column / row strips	Полосы столбцов / строк
 Column labels	Подписи столбцов
-Column numbering	Нумерация столбцов
-Columns	Столбцы
 Columns / rows	Столбцы / строки
 Columns × rows	Столбцы × строки
 Columns, filter, sort order and rows of the report pages	Столбцы, фильтр, порядок сортировки и строки листов отчётов
@@ -1596,7 +1593,6 @@ Level on top	Уровень сверху
 Level {} added to building {}; new rooms go onto it	Этаж {} добавлен в здание {}; новые помещения размещаются на нём
 Level {} of building {}	Этаж {} здания {}
 Levels	Уровни
-Library	Библиотека
 Library files changed by another program were applied ({}): {}	Применены файлы библиотеки, изменённые другой программой ({}): {}
 Light grey	Светло-серый
 Light grid	Светлая сетка
@@ -2143,7 +2139,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Открыть…
 Operate	Привести в действие
 Operations / year	Срабатываний / год
-Option	Параметр
 Option {}	Параметр {}
 Optional	Необязательный
 Options	Параметры
@@ -2682,7 +2677,6 @@ Row	Строка
 Row distance	Расстояние между рядами
 Row drawing	Чертёж строки
 Row labels	Подписи строк
-Rows	Ряды
 Rows of tables behind each other	Ряды столов друг за другом
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряды наклонных столов на стойках перед тем, что стоит в установке, обращённые вперёд; переместите поле на его место
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Строки на выпущенных листах нельзя изменять. Разрыв строки в тексте записывается как \\n.
@@ -3511,7 +3505,6 @@ Time zone	Часовой пояс
 Time: {} s	Время: {} s
 Timing diagram	Временная диаграмма
 Timing diagram (SVG)	Временная диаграмма (SVG)
-Title	Заголовок
 Title block by page type	Основная надпись по типу листа
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Основная надпись листов с этой рамкой, которые не выбирают свою, например более узкая для A4 книжной
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основные надписи и схемы отчётов (JSON, DXF, DWG, SVG)

@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	Powyżej {} V: ani SELV, ani PELV
 Access token	Token dostępu
 Accessories	Akcesoria
 Accessory	Akcesorium
+Active	Aktywna
 Actuated	Przełączony
 Add	Dodaj
 Add a PDF of all pages	Dodaj PDF wszystkich stron
@@ -61,6 +62,7 @@ Breaking capacity of {} below the fault current at the origin	Zdolność wyłąc
 Bridge	Mostek
 Building	Budynek
 Buildings	Budynki
+Built-in	Wbudowana
 Built-in scheme: copy it to change it.	Schemat wbudowany: skopiuj go, aby go zmienić.
 Bundles	Wiązki
 Bus coupler	Sprzęgło magistrali
@@ -121,6 +123,8 @@ Coil voltage	Napięcie cewki
 Collision class	Klasa kolizji
 Colour	Kolor
 Column	Kolumna
+Column numbering	Numeracja kolumn
+Columns	Kolumny
 Comment	Komentarz
 Commercial data	Dane handlowe
 Compacting the database…	Kompaktowanie bazy danych…
@@ -404,6 +408,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Długość w mm liczo
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
+Library	Biblioteka
 Library items	Elementy biblioteki
 Lifecycle	Cykl życia
 Light	Jasny
@@ -600,6 +605,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
 Opening	Otwór
 Operating pressure	Ciśnienie robocze
+Option	Opcja
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
 Orientation	Orientacja
@@ -816,6 +822,7 @@ Route	Prowadź
 Routing	Prowadzenie
 Routing rules	Reguły prowadzenia
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Wierszami (od lewej do prawej, potem w dół) zamiast kolumnami (od góry do dołu, potem w prawo)
+Rows	Rzędy
 Rows of modules (east-west: rows of pairs)	Rzędy modułów (wschód-zachód: rzędy par)
 Rule	Reguła
 Rule set	Zestaw reguł
@@ -982,6 +989,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
 Time	Czas
+Title	Tytuł
 Title block	Tabliczka rysunkowa
 Title blocks	Tabliczki rysunkowe
 To	Do

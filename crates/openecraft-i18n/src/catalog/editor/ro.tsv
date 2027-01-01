@@ -144,7 +144,6 @@ Accept as checked	Acceptare ca verificat
 Accepted messages ({})	Mesaje acceptate ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Mesajele acceptate care nu mai sunt găsite dispar; celelalte mesaje rămân cum sunt
 Across flats	Deschidere cheie
-Active	Activă
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
 Add a command	Adăugare comandă
@@ -612,9 +611,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Culori
 Column / row strips	Benzi de coloane / rânduri
 Column labels	Etichete de coloane
-Column numbering	Numerotarea coloanelor
 Column {}  Row {}	Coloana {}  Rândul {}
-Columns	Coloane
 Columns / rows	Coloane / rânduri
 Columns × rows	Coloane × rânduri
 Columns, filter, sort order and rows of the report pages	Coloanele, filtrul, ordinea de sortare și rândurile paginilor de raport
@@ -1597,7 +1594,6 @@ Level on top	Nivel deasupra
 Level {} added to building {}; new rooms go onto it	Nivelul {} adăugat la clădirea {}; încăperile noi merg pe el
 Level {} of building {}	Nivelul {} al clădirii {}
 Levels	Niveluri
-Library	Bibliotecă
 Library files changed by another program were applied ({}): {}	Au fost aplicate fișiere de bibliotecă modificate de alt program ({}): {}
 Light grey	Gri deschis
 Light grid	Grilă deschisă
@@ -2144,7 +2140,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Deschidere…
 Operate	Acționare
 Operations / year	Manevre / an
-Option	Opțiune
 Option {}	Opțiune {}
 Optional	Opțională
 Options	Opțiuni
@@ -2683,7 +2678,6 @@ Row	Rând
 Row distance	Distanța dintre rânduri
 Row drawing	Desen de rând
 Row labels	Etichete de rânduri
-Rows	Rânduri
 Rows of tables behind each other	Rânduri de mese una în spatele alteia
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rânduri de mese înclinate pe stâlpi în fața a ceea ce se află în instalație, orientate în față; mutați-l la locul lui
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Rândurile de pe paginile aprobate nu pot fi modificate. Un salt de rând într-un text se scrie ca \\n.
@@ -3511,7 +3505,6 @@ Time zone	Fus orar
 Time: {} s	Timp: {} s
 Timing diagram	Diagramă de timp
 Timing diagram (SVG)	Diagramă de timp (SVG)
-Title	Titlu
 Title block by page type	Cartuș după tipul paginii
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Cartușul paginilor cu acest chenar care nu aleg unul, de ex. unul mai îngust pentru A4 portret
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Indicatoare și scheme de rapoarte (JSON, DXF, DWG, SVG)

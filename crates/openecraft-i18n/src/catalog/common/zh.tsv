@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	超过 {} V：不是 SELV 或 PELV
 Access token	访问令牌
 Accessories	附件
 Accessory	附件
+Active	激活
 Actuated	已动作
 Add	添加
 Add a PDF of all pages	添加所有页的 PDF
@@ -59,6 +60,7 @@ Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
 Buildings	建筑
+Built-in	内置
 Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Bundles	线缆束
 Bus coupler	总线耦合器
@@ -116,6 +118,8 @@ Coil voltage	线圈电压
 Collision class	碰撞类别
 Colour	颜色
 Column	列
+Column numbering	列编号
+Columns	列
 Comment	注释
 Commercial data	商务数据
 Compacting the database…	正在压缩数据库…
@@ -157,6 +161,7 @@ Corner	角
 Corner radius	圆角半径
 Cost of running closer than the segregation distance	布线距离小于隔离距离时的成本
 Count	数量
+Counterpart	对应插头
 Cover sheet	封面
 Created by	创建者
 Cross reference text	交叉引用文本
@@ -392,6 +397,7 @@ Length counted for what runs along it, in mm (0: as drawn)	沿此路径布设的
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
+Library	库
 Library items	库条目
 Lifecycle	生命周期
 Light	浅色
@@ -587,6 +593,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
 Opening	开口
 Operating pressure	工作压力
+Option	选项
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Orientation	方向
@@ -801,6 +808,7 @@ Route	布线
 Routing	布线
 Routing rules	布线规则
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	逐行（从左到右，再向下），而不是逐列（从上到下，再向右）
+Rows	排
 Rows of modules (east-west: rows of pairs)	组件行数（东西向：成对的行）
 Rule	规则
 Rule set	规则集
@@ -962,6 +970,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
+Title	标题
 Title block	标题栏
 Title blocks	标题栏
 To	到

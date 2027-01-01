@@ -144,7 +144,6 @@ Accept as checked	Přijmout jako zkontrolované
 Accepted messages ({})	Přijatá hlášení ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Přijatá hlášení, která již nejsou nalezena, zmizí; ostatní hlášení zůstanou beze změny
 Across flats	Rozměr klíče
-Active	Aktivní
 Actuators on the door	Ovládací prvky na dveřích
 Add I/O point texts	Přidat texty bodu V/V
 Add a command	Přidat příkaz
@@ -612,9 +611,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Barvy
 Column / row strips	Pruhy sloupců / řádků
 Column labels	Popisky sloupců
-Column numbering	Číslování sloupců
 Column {}  Row {}	Sloupec {}  Řádek {}
-Columns	Sloupce
 Columns / rows	Sloupce / řádky
 Columns × rows	Sloupce × řádky
 Columns, filter, sort order and rows of the report pages	Sloupce, filtr, řazení a řádky stránek výkazů
@@ -1597,7 +1594,6 @@ Level on top	Podlaží nahoře
 Level {} added to building {}; new rooms go onto it	Podlaží {} přidáno do budovy {}; nové místnosti půjdou na něj
 Level {} of building {}	Podlaží {} budovy {}
 Levels	Podlaží
-Library	Knihovna
 Library files changed by another program were applied ({}): {}	Byly použity soubory knihovny změněné jiným programem ({}): {}
 Light grey	Světle šedá
 Light grid	Světlý rastr
@@ -2144,7 +2140,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Otevřít…
 Operate	Ovládat
 Operations / year	Operace / rok
-Option	Volba
 Option {}	Volba {}
 Optional	Volitelný
 Options	Volby
@@ -2683,7 +2678,6 @@ Row	Řádek
 Row distance	Vzdálenost řad
 Row drawing	Kresba řádku
 Row labels	Popisky řádků
-Rows	Řady
 Rows of tables behind each other	Řady stolů za sebou
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Řady skloněných stolů na sloupcích před tím, co stojí v zařízení, natočené dopředu; přesuňte je na místo
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Řádky na uvolněných stránkách nelze měnit. Zalomení řádku v textu se zapisuje jako \\n.
@@ -3512,7 +3506,6 @@ Time zone	Časové pásmo
 Time: {} s	Čas: {} s
 Timing diagram	Časový diagram
 Timing diagram (SVG)	Časový diagram (SVG)
-Title	Název
 Title block by page type	Razítko podle typu stránky
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Razítko stránek s tímto rámečkem, které žádné nevybírají, např. užší pro A4 na výšku
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Razítka a schémata sestav (JSON, DXF, DWG, SVG)

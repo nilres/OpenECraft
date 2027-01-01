@@ -30,6 +30,7 @@ Access token	Zugriffstoken	Jeton d'accès	Token de acceso
 Accessories	Zubehör	Accessoires	Accesorios
 Accessories several parts share: the parts refer to the list, it is edited once	Zubehör, das mehrere Artikel teilen: die Artikel verweisen auf die Liste, sie wird einmal bearbeitet	Accessoires partagés par plusieurs articles : les articles renvoient à la liste, modifiée une seule fois	Accesorios que comparten varios artículos: los artículos remiten a la lista, que se edita una sola vez
 Accessory	Zubehör	Accessoire	Accesorio
+Active	Aktiv	Active	Activa
 Actuated	Betätigt	Actionné	Accionado
 Actuator	Stellantrieb	Actionneur	Actuador
 Add	Hinzufügen	Ajouter	Añadir
@@ -84,6 +85,7 @@ Building	Gebäude	Bâtiment	Edificio
 Building (location, e.g. +B1)	Gebäude (Ort, z. B. +B1)	Bâtiment (emplacement, p. ex. +B1)	Edificio (ubicación, p. ej. +B1)
 Building entry	Hauseinführung	Entrée de bâtiment	Entrada al edificio
 Buildings	Gebäude	Bâtiments	Edificios
+Built-in	Eingebaut	Intégré	Integrado
 Built-in scheme: copy it to change it.	Mitgeliefertes Schema: zum Ändern kopieren.	Schéma intégré : copiez-le pour le modifier.	Esquema integrado: cópielo para cambiarlo.
 Bundles	Bündel	Faisceaux	Haces
 Bus coupler	Buskoppler	Coupleur de bus	Acoplador de bus
@@ -152,6 +154,8 @@ Coil voltage	Spulenspannung	Tension de bobine	Tensión de bobina
 Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
 Colour	Farbe	Couleur	Color
 Column	Spalte	Colonne	Columna
+Column numbering	Spaltennummerierung	Numérotation des colonnes	Numeración de columnas
+Columns	Spalten	Colonnes	Columnas
 Comment	Kommentar	Commentaire	Comentario
 Commercial data	Kaufmännische Daten	Données commerciales	Datos comerciales
 Compacting the database…	Datenbank wird komprimiert…	Compactage de la base de données…	Compactando la base de datos…
@@ -475,6 +479,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Etage	Niveau	Nivel
 Level {} has no floor plan	Ebene {} hat keinen Grundriss	Le niveau {} n'a pas de plan	El nivel {} no tiene plano
 Level: its name or number (1 = the lowest)	Ebene: ihr Name oder ihre Nummer (1 = die unterste)	Niveau : son nom ou son numéro (1 = le plus bas)	Nivel: su nombre o número (1 = el más bajo)
+Library	Bibliothek	Bibliothèque	Biblioteca
 Library items	Bibliothekselemente	Éléments de bibliothèque	Elementos de biblioteca
 Lifecycle	Lebenszyklus	Cycle de vie	Ciclo de vida
 Light	Hell	Clair	Claro
@@ -708,6 +713,7 @@ OpenECraft	OpenECraft	OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wird ohne Gewährleistung bereitgestellt. Seine Berechnungen und Prüfungen unterstützen die Planung; eine Fachkraft muss die Ergebnisse anhand der geltenden Normen und Vorschriften prüfen.	OpenECraft est fourni sans garantie. Ses calculs et ses contrôles assistent l'étude ; une personne qualifiée doit vérifier les résultats au regard des normes et des règlements applicables.	OpenECraft se ofrece sin garantía. Sus cálculos y comprobaciones ayudan en el diseño; una persona cualificada debe verificar los resultados conforme a las normas y los reglamentos aplicables.
 Opening	Öffnung	Ouverture	Abertura
 Operating pressure	Betriebsdruck	Pression de service	Presión de servicio
+Option	Option	Option	Opción
 Option {}: {} is not one of its choices	Option {}: {} ist keiner ihrer Auswahlwerte	Option {} : {} ne fait pas partie de ses choix	Opción {}: {} no es una de sus opciones
 Order number	Bestellnummer	Référence de commande	Número de pedido
 Orientation	Ausrichtung	Orientation	Orientación
@@ -942,6 +948,7 @@ Routing	Verlegung	Cheminement	Tendido
 Routing rule {}: step {} is overruled by routing rule {}	Verlegeregel {}: Schritt {} wird von Verlegeregel {} überstimmt	Règle de routage {0} : la règle de routage {2} l'emporte sur l'étape {1}	Regla de tendido {}: el paso {} queda anulado por la regla de tendido {}
 Routing rules	Verlegeregeln	Règles de routage	Reglas de tendido
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Zeile für Zeile (von links nach rechts, dann nach unten) statt Spalte für Spalte (von oben nach unten, dann nach rechts)	Rangée par rangée (de gauche à droite, puis vers le bas) au lieu de colonne par colonne (de haut en bas, puis vers la droite)	Fila por fila (de izquierda a derecha, luego hacia abajo) en lugar de columna por columna (de arriba abajo, luego a la derecha)
+Rows	Reihen	Rangées	Filas
 Rows of modules (east-west: rows of pairs)	Modulreihen (Ost-West: Reihen von Paaren)	Rangées de modules (est-ouest : rangées de paires)	Filas de módulos (este-oeste: filas de pares)
 Rule	Regel	Règle	Regla
 Rule set	Regelwerk	Jeu de règles	Conjunto de reglas
@@ -1150,6 +1157,7 @@ This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce t
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gewinde oder Außendurchmesser der Anschlüsse eines Fluidartikels, z. B. G1/4 oder 8 mm: einer für alle Anschlusspunkte oder je einer in ihrer Reihenfolge, durch Semikolons getrennt	Filetages ou diamètres extérieurs des orifices d'un article fluidique, p. ex. G1/4 ou 8 mm : un pour tous les points de connexion, ou un pour chacun dans leur ordre, séparés par des points-virgules	Roscas o diámetros exteriores de las conexiones de un artículo de fluidos, p. ej. G1/4 u 8 mm: uno para todos los puntos de conexión, o uno para cada uno en su orden, separados por punto y coma
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Zeit	Temps	Tiempo
+Title	Titel	Titre	Título
 Title block	Schriftfeld	Cartouche	Cajetín
 Title blocks	Schriftfelder	Cartouches	Cajetines
 To	Nach	Vers	A
@@ -1209,6 +1217,7 @@ Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur incon
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unplaced	Nicht platziert	Non placés	No colocados
 Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
+Unused	Unbenutzt	Inutilisés	Sin usar
 Update	Aktualisieren	Mettre à jour	Actualizar
 Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…

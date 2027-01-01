@@ -143,7 +143,6 @@ Accept as checked	확인됨으로 승인
 Accepted messages ({})	승인된 메시지({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	더 이상 발견되지 않는 승인된 메시지는 사라지고 다른 메시지는 그대로 남습니다
 Across flats	맞변 거리
-Active	활성
 Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
 Add a command	명령 추가
@@ -595,9 +594,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	색상
 Column / row strips	열 / 행 눈금
 Column labels	열 레이블
-Column numbering	열 번호 매기기
 Column {}  Row {}	열 {}  행 {}
-Columns	열
 Columns / rows	열 / 행
 Columns × rows	열 × 행
 Columns, filter, sort order and rows of the report pages	보고서 페이지의 열, 필터, 정렬 순서 및 행
@@ -1551,7 +1548,6 @@ Level of a multi-level terminal: upper levels sit on the block of the terminal b
 Level of this kind of message	이 메시지 종류의 수준
 Level {} added to building {}; new rooms go onto it	건물 {1}에 층 {0}을(를) 추가했습니다. 새 실은 이 층에 놓입니다
 Level {} of building {}	건물 {1}의 {0}층
-Library	라이브러리
 Light grey	밝은 회색
 Light grid	밝은 그리드
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	조명 계산: 레벨의 방과 그 조명기구, 계산된 조도를 지도로 표시
@@ -2080,7 +2076,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	열기…
 Operate	조작
 Operations / year	동작 횟수 / 년
-Option	옵션
 Option {}	옵션 {}
 Optional	선택 사항
 Options	옵션
@@ -2598,7 +2593,6 @@ Row	행
 Row distance	열 간격
 Row drawing	행 도면
 Row labels	행 레이블
-Rows	단
 Rows of tables behind each other	앞뒤로 놓인 가대 열
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	설비에 있는 것의 앞에, 말뚝 위에 기울어진 가대 열을 앞쪽을 향해 놓습니다; 제자리로 옮기십시오
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	릴리스된 페이지의 행은 변경할 수 없습니다. 텍스트의 줄 바꿈은 \\n으로 씁니다.
@@ -3399,7 +3393,6 @@ Time zone	시간대
 Time: {} s	시간: {} s
 Timing diagram	타임 차트
 Timing diagram (SVG)	타임 차트(SVG)
-Title	제목
 Title block by page type	페이지 유형별 표제란
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	이 프레임을 쓰고 표제란을 선택하지 않은 페이지의 표제란(예: A4 세로용 좁은 표제란)
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	표제란 및 보고서 구성 (JSON, DXF, DWG, SVG)

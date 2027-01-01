@@ -143,7 +143,6 @@ Accept as checked	接受为已检查
 Accepted messages ({})	已接受的消息 ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	不再找到的已接受消息会消失；其他消息保持不变
 Across flats	对边宽度
-Active	激活
 Actuators on the door	柜门上的操作元件
 Add I/O point texts	添加 I/O 点文本
 Add a command	添加命令
@@ -594,9 +593,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	颜色
 Column / row strips	列 / 行条
 Column labels	列标签
-Column numbering	列编号
 Column {}  Row {}	列 {}  行 {}
-Columns	列
 Columns / rows	列 / 行
 Columns × rows	列 × 行
 Columns, filter, sort order and rows of the report pages	报表页的列、筛选、排序顺序和行
@@ -1550,7 +1547,6 @@ Level of a multi-level terminal: upper levels sit on the block of the terminal b
 Level of this kind of message	此类消息的级别
 Level {} added to building {}; new rooms go onto it	已向建筑物 {1} 添加楼层 {0}；新房间将放在该层
 Level {} of building {}	建筑 {1} 的楼层 {0}
-Library	库
 Light grey	浅灰
 Light grid	浅色栅格
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	照明计算：楼层的房间及其灯具，以及作为分布图的计算照度
@@ -2077,7 +2073,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	打开…
 Operate	操作
 Operations / year	操作次数 / 年
-Option	选项
 Option {}	选项 {}
 Optional	可选
 Options	选项
@@ -2596,7 +2591,6 @@ Row	行
 Row distance	行距
 Row drawing	行图形
 Row labels	行标签
-Rows	排
 Rows of tables behind each other	前后排列的支架排
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	设施中已有对象前方立柱上的倾斜支架排，朝向前方；请将其移到所需位置
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	已发布页上的行无法更改。文本中的换行写作 \\n。
@@ -3397,7 +3391,6 @@ Time zone	时区
 Time: {} s	时间：{} s
 Timing diagram	时序图
 Timing diagram (SVG)	时序图 (SVG)
-Title	标题
 Title block by page type	按页类型的标题栏
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	使用此图框且未选择标题栏的页的标题栏，例如 A4 纵向用较小的标题栏
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	标题栏和报表方案 (JSON, DXF, DWG, SVG)

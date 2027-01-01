@@ -2,6 +2,7 @@
 (any)	（任意）
 (missing main function)	(缺失主功能)
 (no part)	（无部件）
+(part not in project – synchronize parts)	（部件不在项目中 – 请同步部件）
 // branch not to scale	// 分支未按比例
 1 · First circuit: push buttons and lamps	1 · 第一个电路：按钮和指示灯
 10 · Pump room	10 · 泵房
@@ -576,6 +577,7 @@ Downstream	下级
 Downward shift of the connection point designations	连接点标识向下偏移
 Drag chain	拖链
 Drawing number	图号
+Drawn	绘制
 Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
@@ -752,6 +754,7 @@ Foot switch NO (NFPA)	脚踏开关，常开 (NFPA)
 Force	力
 Fork terminal	叉形端子
 Format (placeholders)	格式（占位符）
+Forms documentation	表单文档
 Foundation earth electrode	基础接地极
 Frame size	机座号
 Free	自由
@@ -1138,6 +1141,7 @@ Manual switch NC, latching	手动开关，常闭，自锁
 Manual switch NO	手动开关，常开
 Manual switch NO, latching	手动开关，常开，自锁
 Manufacturer's table	制造商表
+Manufacturers and suppliers	制造商和供应商
 Manufacturing line (stations as levels)	生产线（工位作为层级）
 Marker {}	标记 {}
 Marking (CSV)	标记 (CSV)
@@ -1551,6 +1555,7 @@ Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}�
 Partial	部分
 Partition {}	隔板 {}
 Partly cloudy sky	多云天空
+Parts list (per device)	部件列表（按设备）
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	部件需要功率损耗数据以进行温升验证 (IEC 61439-1, 10.10)
 Passing NO contact, both directions	瞬时常开触点，双向
 Passing NO contact, on actuation	瞬时常开触点，动作时
@@ -1578,6 +1583,7 @@ Pin side	插针侧
 Pin side (male)	插针侧（公）
 Pin terminal	针形端子
 Pin {} of plug {} has only the other side	插头 {1} 的插针 {0} 只有另一侧
+Pins	引脚
 Pipe	管道
 Piston diameter	活塞直径
 Piston rod diameter	活塞杆直径
@@ -1589,12 +1595,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	塑料
 Plastic enclosure	塑料机柜
 Plate {}	板 {}
+Plot frame documentation	图框文档
 Plot frame of the page	页面的图框
 Plot frame {} comes from standard {}, further down the list than {}	图框 {} 来自标准 {}，在列表中位于 {} 之后
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	带部件的插接连接器：M12 上的传感器和 M8 上的阀，GX16 和 GX12 航空插头上的风扇及其温控器，D-sub 9 上的蜂鸣器，以及两个 IDC 插座之间排线上的操作面板；插头窗口在插合面上显示每个插头的引脚分配及导线和芯线颜色。
 Plug data of {} without pins	{} 的插头数据没有插针
 Plug female socket	插头插孔
 Plug male pin	插头插针
+Plug overview	插头概览
 Plug pin and socket	插头插针和插孔
 Plug pin {}	插头插针 {}
 Plug pins	插头插针
@@ -1686,6 +1694,7 @@ Program default	程序默认值
 Project description	项目描述
 Project description on one line	单行项目描述
 Project number	项目编号
+Project options overview	项目选项概览
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	项目属性、设置、表单、符号和部件；一个空白页，无设备或电缆
 Project property of the property database (by key)	属性数据库中的项目属性（按键）
 Project revision	项目修订
@@ -1803,11 +1812,13 @@ Replacement part number	替换部件编号
 Replacement table {} comes from standard {}, further down the list than {}	替换表 {} 来自标准 {}，在列表中位于 {} 之后
 Replacement tables	替换表
 Report block {} stays out of date: {}	报表块 {} 仍为过期状态：{}
+Report definition	报表定义
 Report definition {} comes from standard {}, further down the list than {}	报表定义 {} 来自标准 {}，在列表中位于 {} 之后
 Report definitions	报表定义
 Report form	报表表单
 Report kind	报表类型
 Report pages	报表页
+Report scheme	报表方案
 Report scheme {} comes from standard {}, further down the list than {}	报表方案 {} 来自标准 {}，在列表中位于 {} 之后
 Report schemes	报表方案
 Report {} is not available: the plugin that provides it is not loaded	报表 {} 不可用：提供它的插件未加载
@@ -2162,6 +2173,7 @@ Switches, pushbuttons	开关、按钮
 Switchgear assembly {}	成套开关设备 {}
 Switching frequency	开关频率
 Switching output	开关输出
+Symbol overview	符号概览
 Symbol {} belongs to no device: it is no placement of a function	符号 {} 不属于任何设备：它不是功能的放置
 Symbol {} is no cable shield	符号 {} 不是电缆屏蔽
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	符号 {}（标准 {}）的功能与它所替换的自带符号不同：其所在页面的网络可能不同

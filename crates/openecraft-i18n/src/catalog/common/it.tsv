@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	Oltre {} V: né SELV né PELV
 Access token	Token di accesso
 Accessories	Accessori
 Accessory	Accessorio
+Active	Attiva
 Actuated	Azionato
 Add	Aggiungi
 Add a PDF of all pages	Aggiungi un PDF di tutte le pagine
@@ -61,6 +62,7 @@ Breaking capacity of {} below the fault current at the origin	Potere di interruz
 Bridge	Ponte
 Building	Edificio
 Buildings	Edifici
+Built-in	Predefinito
 Built-in scheme: copy it to change it.	Schema predefinito: copialo per modificarlo.
 Bundles	Fasci
 Bus coupler	Accoppiatore bus
@@ -121,6 +123,8 @@ Coil voltage	Tensione della bobina
 Collision class	Classe di collisione
 Colour	Colore
 Column	Colonna
+Column numbering	Numerazione delle colonne
+Columns	Colonne
 Comment	Commento
 Commercial data	Dati commerciali
 Compacting the database…	Compattazione del database…
@@ -400,6 +404,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Lunghezza in mm conta
 Letter-code class	Classe del codice letterale
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Lettere dalla A alla Z, altri codici ammessi dopo | (QA|FC); vuoto: le lettere dei simboli
 Level	Livello
+Library	Libreria
 Library items	Elementi di libreria
 Lifecycle	Ciclo di vita
 Light	Chiaro
@@ -596,6 +601,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft è fornito senza garanzia. I suoi calcoli e le sue verifiche supportano la progettazione; una persona qualificata deve verificare i risultati rispetto alle norme e ai regolamenti applicabili.
 Opening	Apertura
 Operating pressure	Pressione di esercizio
+Option	Opzione
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
 Orientation	Orientamento
@@ -812,6 +818,7 @@ Route	Instrada
 Routing	Instradamento
 Routing rules	Regole di instradamento
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Riga per riga (da sinistra a destra, poi verso il basso) anziché colonna per colonna (dall'alto verso il basso, poi a destra)
+Rows	File
 Rows of modules (east-west: rows of pairs)	File di moduli (est-ovest: file di coppie)
 Rule	Regola
 Rule set	Set di regole
@@ -978,6 +985,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filettature o diametri esterni degli attacchi di un articolo per fluidi, ad es. G1/4 o 8 mm: uno per tutti i punti di connessione, oppure uno per ciascuno nel loro ordine, separati da punto e virgola
 Thyristor, triac, transistor	Tiristore, triac, transistor
 Time	Tempo
+Title	Titolo
 Title block	Cartiglio
 Title blocks	Cartigli
 To	A

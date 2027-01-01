@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	{} V 초과: SELV 또는 PELV 아님
 Access token	액세스 토큰
 Accessories	부속품
 Accessory	부속품
+Active	활성
 Actuated	작동됨
 Add	추가
 Add a PDF of all pages	모든 페이지의 PDF 추가
@@ -59,6 +60,7 @@ Breaking capacity	차단 용량
 Breaking capacity of {} below the fault current at the origin	{}의 차단 용량이 인입점의 고장 전류보다 낮음
 Bridge	브리지
 Buildings	건물
+Built-in	기본 제공
 Built-in scheme: copy it to change it.	기본 제공 스키마: 변경하려면 복사하세요.
 Bundles	번들
 Bus coupler	버스 커플러
@@ -116,6 +118,8 @@ Coil voltage	코일 전압
 Collision class	충돌 클래스
 Colour	색상
 Column	열
+Column numbering	열 번호 매기기
+Columns	열
 Comment	주석
 Commercial data	상업 데이터
 Compacting the database…	데이터베이스를 압축하는 중…
@@ -157,6 +161,7 @@ Corner	모서리
 Corner radius	모서리 반경
 Cost of running closer than the segregation distance	분리 거리보다 가깝게 지나는 경우의 비용
 Count	개수
+Counterpart	상대 플러그
 Cover sheet	표지
 Created by	작성자
 Cross reference text	상호 참조 텍스트
@@ -392,6 +397,7 @@ Length counted for what runs along it, in mm (0: as drawn)	이 경로를 지나�
 Letter-code class	문자 코드 클래스
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A부터 Z까지의 문자, 추가로 허용되는 코드는 | 뒤에(QA|FC). 비우면: 기호의 문자
 Level	레벨
+Library	라이브러리
 Library items	라이브러리 항목
 Lifecycle	수명 주기
 Light	밝게
@@ -587,6 +593,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft는 보증 없이 제공됩니다. 계산과 검사는 설계를 지원하는 것이며, 자격을 갖춘 사람이 적용되는 표준과 규정에 따라 결과를 확인해야 합니다.
 Opening	개구부
 Operating pressure	작동 압력
+Option	옵션
 Option {}: {} is not one of its choices	옵션 {0}: {1}은(는) 선택 항목에 없습니다
 Order number	주문 번호
 Orientation	방향
@@ -801,6 +808,7 @@ Route	경로 설정
 Routing	배선 경로
 Routing rules	배선 경로 규칙
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	열 단위(위에서 아래, 그다음 오른쪽) 대신 행 단위(왼쪽에서 오른쪽, 그다음 아래)
+Rows	단
 Rows of modules (east-west: rows of pairs)	모듈 열 (동서 방향: 쌍의 열)
 Rule	규칙
 Rule set	규칙 세트
@@ -962,6 +970,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	유체 부품 포트의 나사 또는 외경, 예: G1/4 또는 8 mm. 모든 연결점에 하나 또는 순서대로 각각 하나, 세미콜론으로 구분
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
 Time	시간
+Title	제목
 Title block	표제란
 Title blocks	표제란
 To	끝

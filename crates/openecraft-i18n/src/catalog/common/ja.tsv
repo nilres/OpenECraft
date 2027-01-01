@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	{} V を超える：SELV でも PELV でもない
 Access token	アクセストークン
 Accessories	付属品
 Accessory	付属品
+Active	有効
 Actuated	操作中
 Add	追加
 Add a PDF of all pages	全ページの PDF を追加
@@ -59,6 +60,7 @@ Breaking capacity	遮断容量
 Breaking capacity of {} below the fault current at the origin	{} の遮断容量が引込口の故障電流を下回る
 Bridge	ブリッジ
 Buildings	建物
+Built-in	組み込み
 Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
 Bundles	束
 Bus coupler	バスカプラー
@@ -117,6 +119,8 @@ Coil voltage	コイル電圧
 Collision class	干渉クラス
 Colour	色
 Column	列
+Column numbering	列の番号付け
+Columns	列
 Comment	コメント
 Commercial data	商用データ
 Compacting the database…	データベースを圧縮しています…
@@ -158,6 +162,7 @@ Corner	コーナー
 Corner radius	角の半径
 Cost of running closer than the segregation distance	離隔距離より近くを通る場合のコスト
 Count	個数
+Counterpart	相手側
 Cover sheet	表紙
 Created by	作成者
 Cross reference text	相互参照テキスト
@@ -393,6 +398,7 @@ Length counted for what runs along it, in mm (0: as drawn)	ここを通るすべ
 Letter-code class	英字コードのクラス
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
+Library	ライブラリ
 Library items	ライブラリ項目
 Lifecycle	ライフサイクル
 Light	ライト
@@ -588,6 +594,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
 Opening	開口部
 Operating pressure	使用圧力
+Option	オプション
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
 Orientation	向き
@@ -802,6 +809,7 @@ Route	ルート
 Routing	配線ルート
 Routing rules	配線ルール
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	列ごと (上から下、次に右) ではなく行ごと (左から右、次に下)
+Rows	段
 Rows of modules (east-west: rows of pairs)	モジュールの列（東西向き：ペアの列）
 Rule	ルール
 Rule set	ルールセット
@@ -963,6 +971,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部品のポートのねじまたは外径、例: G1/4 または 8 mm。すべての接続点に 1 つ、または順番に 1 つずつセミコロンで区切って指定します
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
 Time	時間
+Title	タイトル
 Title block	表題欄
 Title blocks	表題欄
 To	接続先

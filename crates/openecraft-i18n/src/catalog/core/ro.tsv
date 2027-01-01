@@ -2,6 +2,7 @@
 (any)	(oricare)
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
+(part not in project – synchronize parts)	(articolul nu este în proiect – sincronizați articolele)
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
 10 · Pump room	10 · Cameră de pompe
@@ -611,6 +612,7 @@ Downstream	Aval
 Downward shift of the connection point designations	Deplasarea denumirilor punctelor de conexiune în jos
 Drag chain	Lanț portcablu
 Drawing number	Număr desen
+Drawn	Desenat
 Drill	Burghiu
 Drilling	Găurire
 Drilling and milling centre	Centru de găurire și frezare
@@ -791,6 +793,7 @@ Force	Forță
 Fork terminal	Papuc furcă
 Form {}	Forma {}
 Format (placeholders)	Format (substituenți)
+Forms documentation	Documentația formularelor
 Foundation earth electrode	Priză de pământ de fundație
 Frame size	Mărime constructivă
 Free	Liber
@@ -1208,6 +1211,7 @@ Manual switch NC, latching	Comutator manual NÎ, cu reținere
 Manual switch NO	Comutator manual ND
 Manual switch NO, latching	Comutator manual ND, cu reținere
 Manufacturer's table	Tabelul producătorului
+Manufacturers and suppliers	Producători și furnizori
 Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
 Marker {}	Marcajul {}
 Marking (CSV)	Marcare (CSV)
@@ -1642,6 +1646,7 @@ Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul P
 Partial	Parțial
 Partition {}	Perete despărțitor {}
 Partly cloudy sky	Cer parțial noros
+Parts list (per device)	Listă de articole (pe aparat)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Articolele necesită date de putere disipată pentru verificarea încălzirii (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
@@ -1670,6 +1675,7 @@ Pin side	Partea pinului
 Pin side (male)	Partea pinilor (tată)
 Pin terminal	Papuc pin
 Pin {} of plug {} has only the other side	Pinul {} al conectorului {} are doar cealaltă parte
+Pins	Pini
 Pipe	Conductă
 Piston diameter	Diametrul pistonului
 Piston rod diameter	Diametrul tijei pistonului
@@ -1681,12 +1687,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plastic
 Plastic enclosure	Carcasă din plastic
 Plate {}	Placă {}
+Plot frame documentation	Documentația chenarelor
 Plot frame of the page	Chenarul paginii
 Plot frame {} comes from standard {}, further down the list than {}	Chenarul {} provine din standardul {}, mai jos în listă decât {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectori cu piesele lor: un senzor pe M12 și o supapă pe M8, un ventilator și termostatul său pe conectori GX16 și GX12, un buzzer pe un D-sub 9 și un panou de operare pe un cablu panglică între două mufe IDC; fereastra conectorilor arată configurația pinilor fiecărui conector pe fețele de cuplare cu culorile firelor și conductorilor.
 Plug data of {} without pins	Date de conector pentru {} fără pini
 Plug female socket	Mufă mamă de conector
 Plug male pin	Pin tată de conector
+Plug overview	Prezentare conectoare
 Plug pin and socket	Pin de conector și mufă
 Plug pin {}	Pin de conector {}
 Plug pins	Pini de conector
@@ -1781,6 +1789,7 @@ Program default	Implicit al programului
 Project description	Descrierea proiectului
 Project description on one line	Descrierea proiectului pe un singur rând
 Project number	Număr proiect
+Project options overview	Prezentare opțiuni proiect
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Proprietăți proiect, setări, formulare, simboluri și articole; o pagină goală, fără dispozitive sau cabluri
 Project property of the property database (by key)	Proprietate de proiect din baza de date de proprietăți (după cheie)
 Project revision	Revizia proiectului
@@ -1898,11 +1907,13 @@ Replacement part number	Număr articol de înlocuire
 Replacement table {} comes from standard {}, further down the list than {}	Tabelul de înlocuire {} provine din standardul {}, mai jos în listă decât {}
 Replacement tables	Tabele de înlocuire
 Report block {} stays out of date: {}	Blocul de raport {} rămâne neactualizat: {}
+Report definition	Definiție de raport
 Report definition {} comes from standard {}, further down the list than {}	Definiția de raport {} provine din standardul {}, mai jos în listă decât {}
 Report definitions	Definiții de raport
 Report form	Formular de raport
 Report kind	Tip de raport
 Report pages	Pagini de raport
+Report scheme	Schemă de raport
 Report scheme {} comes from standard {}, further down the list than {}	Schema de raport {} provine din standardul {}, mai jos în listă decât {}
 Report schemes	Scheme de raport
 Report {} is not available: the plugin that provides it is not loaded	Raportul {} nu este disponibil: pluginul care îl furnizează nu este încărcat
@@ -2263,6 +2274,7 @@ Switches, pushbuttons	Comutatoare, butoane
 Switchgear assembly {}	Tablou electric {}
 Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
+Symbol overview	Prezentare simboluri
 Symbol {} belongs to no device: it is no placement of a function	Simbolul {} nu aparține niciunui dispozitiv: nu este o plasare a unei funcții
 Symbol {} is no cable shield	Simbolul {} nu este un ecran de cablu
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Simbolul {} al standardului {} are altă funcție decât cel livrat pe care îl înlocuiește: rețelele paginilor sale pot fi diferite

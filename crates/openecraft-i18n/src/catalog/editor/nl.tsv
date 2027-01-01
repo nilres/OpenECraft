@@ -144,7 +144,6 @@ Accept as checked	Accepteren als gecontroleerd
 Accepted messages ({})	Geaccepteerde meldingen ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Geaccepteerde meldingen die niet meer gevonden worden verdwijnen; de andere meldingen blijven zoals ze zijn
 Across flats	Sleutelwijdte
-Active	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
 Add a command	Een opdracht toevoegen
@@ -612,9 +611,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Kleuren
 Column / row strips	Kolom- / rijstroken
 Column labels	Kolomlabels
-Column numbering	Kolomnummering
 Column {}  Row {}	Kolom {}  Rij {}
-Columns	Kolommen
 Columns / rows	Kolommen / rijen
 Columns × rows	Kolommen × rijen
 Columns, filter, sort order and rows of the report pages	Kolommen, filter, sorteervolgorde en rijen van de rapportpagina's
@@ -1597,7 +1594,6 @@ Level on top	Verdieping erbovenop
 Level {} added to building {}; new rooms go onto it	Verdieping {} toegevoegd aan gebouw {}; nieuwe ruimten komen erop
 Level {} of building {}	Verdieping {} van gebouw {}
 Levels	Verdiepingen
-Library	Bibliotheek
 Library files changed by another program were applied ({}): {}	Door een ander programma gewijzigde bibliotheekbestanden zijn toegepast ({}): {}
 Light grey	Lichtgrijs
 Light grid	Licht raster
@@ -2144,7 +2140,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Openen…
 Operate	Bedienen
 Operations / year	Schakelcycli / jaar
-Option	Optie
 Option {}	Optie {}
 Optional	Optioneel
 Options	Opties
@@ -2683,7 +2678,6 @@ Row	Rij
 Row distance	Rijafstand
 Row drawing	Rijtekening
 Row labels	Rijlabels
-Rows	Rijen
 Rows of tables behind each other	Rijen tafels achter elkaar
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rijen schuine tafels op palen vóór wat er in de installatie staat, naar voren gericht; verplaats het naar zijn plek
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Rijen op vrijgegeven pagina's kunnen niet worden gewijzigd. Een regeleinde in een tekst wordt geschreven als \\n.
@@ -3512,7 +3506,6 @@ Time zone	Tijdzone
 Time: {} s	Tijd: {} s
 Timing diagram	Tijddiagram
 Timing diagram (SVG)	Tijddiagram (SVG)
-Title	Titel
 Title block by page type	Titelblok per paginatype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Titelblok van de pagina's met dit kader die er geen kiezen, bijv. een smaller voor A4 staand
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Titelblokken en rapportschema's (JSON, DXF, DWG, SVG)

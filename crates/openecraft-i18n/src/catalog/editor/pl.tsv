@@ -144,7 +144,6 @@ Accept as checked	Zaakceptuj jako sprawdzone
 Accepted messages ({})	Zaakceptowane komunikaty ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Zaakceptowane komunikaty, których już nie znaleziono, znikają; pozostałe komunikaty zostają bez zmian
 Across flats	Rozmiar klucza
-Active	Aktywna
 Actuators on the door	Elementy sterownicze na drzwiach
 Add I/O point texts	Dodaj teksty punktu we/wy
 Add a command	Dodaj polecenie
@@ -612,9 +611,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Kolory
 Column / row strips	Paski kolumn / wierszy
 Column labels	Etykiety kolumn
-Column numbering	Numeracja kolumn
 Column {}  Row {}	Kolumna {}  Wiersz {}
-Columns	Kolumny
 Columns / rows	Kolumny / wiersze
 Columns × rows	Kolumny × wiersze
 Columns, filter, sort order and rows of the report pages	Kolumny, filtr, kolejność sortowania i wiersze stron raportów
@@ -1598,7 +1595,6 @@ Level on top	Kondygnacja na górze
 Level {} added to building {}; new rooms go onto it	Dodano kondygnację {} do budynku {}; nowe pomieszczenia trafią na nią
 Level {} of building {}	Kondygnacja {} budynku {}
 Levels	Kondygnacje
-Library	Biblioteka
 Library files changed by another program were applied ({}): {}	Zastosowano pliki biblioteki zmienione przez inny program ({}): {}
 Light grey	Jasnoszary
 Light grid	Jasna siatka
@@ -2145,7 +2141,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Otwórz…
 Operate	Przełącz
 Operations / year	Cykle łączeniowe / rok
-Option	Opcja
 Option {}	Opcja {}
 Optional	Opcjonalna
 Options	Opcje
@@ -2684,7 +2679,6 @@ Row	Wiersz
 Row distance	Odstęp rzędów
 Row drawing	Rysunek wiersza
 Row labels	Etykiety wierszy
-Rows	Rzędy
 Rows of tables behind each other	Rzędy stołów jeden za drugim
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rzędy pochylonych stołów na słupach przed tym, co stoi w instalacji, zwrócone do przodu; przesuń je na miejsce
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Nie można zmieniać wierszy na wydanych stronach. Podział wiersza w tekście zapisuje się jako \\n.
@@ -3513,7 +3507,6 @@ Time zone	Strefa czasowa
 Time: {} s	Czas: {} s
 Timing diagram	Wykres czasowy
 Timing diagram (SVG)	Wykres czasowy (SVG)
-Title	Tytuł
 Title block by page type	Tabliczka według typu strony
 Title block height (mm)	Wysokość tabliczki (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tabliczka stron z tą ramką, które żadnej nie wybierają, np. węższa dla A4 pionowo

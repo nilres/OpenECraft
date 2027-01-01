@@ -38,6 +38,16 @@ with the panel rule *Busbar systems in the duct and rail totals*
 column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` on the command line).
 
+**Parts list, plug, company, symbol, form, frame and option overviews**: *Parts list
+(per device)* (`device_parts_list`) has a row for every part at the device that uses it, the
+components of an assembly below it: the lines the bill of materials sums. *Plug overview*
+(`plug_overview`) lists the plugs with their pins, connected and unused ones, counterpart
+and parts. *Manufacturers and suppliers* (`part_companies`) names the companies of the parts
+used with their part numbers; parts without a company come last with an empty name.
+*Symbol overview* (`symbol_overview`), *Forms documentation* (`forms_overview`), *Plot
+frame documentation* (`frame_overview`) and *Project options overview*
+(`options_overview`) list what the project is drawn with and the pages that use it.
+
 **Copper bars**: the report *Copper bars* (`copper_bars`) lists the bent and drilled
 copper bars of the layout (`add_copper_bar`) with profile, count, developed length, the
 number of bends, holes and slotted holes, and their problems. On a report page it is a

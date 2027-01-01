@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	Понад {} В: не БННН і не ЗННН
 Access token	Токен доступу
 Accessories	Аксесуари
 Accessory	Аксесуар
+Active	Активна
 Actuated	Задіяно
 Add	Додати
 Add a PDF of all pages	Додати PDF усіх сторінок
@@ -61,6 +62,7 @@ Breaking capacity of {} below the fault current at the origin	Комутацій
 Bridge	Міст
 Building	Будівля
 Buildings	Будівлі
+Built-in	Вбудована
 Built-in scheme: copy it to change it.	Вбудована схема: скопіюйте її, щоб змінити.
 Bundles	Пучки
 Bus coupler	Шинний з’єднувач
@@ -121,6 +123,8 @@ Coil voltage	Напруга котушки
 Collision class	Клас колізій
 Colour	Колір
 Column	Стовпець
+Column numbering	Нумерація стовпців
+Columns	Стовпці
 Comment	Коментар
 Commercial data	Комерційні дані
 Compacting the database…	Стискання бази даних…
@@ -400,6 +404,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Довжина в м�
 Letter-code class	Клас літерного коду
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Літери від A до Z, інші допустимі коди після | (QA|FC); порожньо: літери символів
 Level	Рівень
+Library	Бібліотека
 Library items	Елементи бібліотеки
 Lifecycle	Життєвий цикл
 Light	Світла
@@ -596,6 +601,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
 Opening	Проріз
 Operating pressure	Робочий тиск
+Option	Параметр
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
 Orientation	Орієнтація
@@ -812,6 +818,7 @@ Route	Обхід
 Routing	Прокладання
 Routing rules	Правила прокладання
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	По рядках (зліва направо, потім униз), а не по стовпцях (згори вниз, потім праворуч)
+Rows	Ряди
 Rows of modules (east-west: rows of pairs)	Ряди модулів (схід-захід: ряди пар)
 Rule	Правило
 Rule set	Набір правил
@@ -978,6 +985,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою
 Thyristor, triac, transistor	Тиристор, симістор, транзистор
 Time	Час
+Title	Заголовок
 Title block	Основний напис
 Title blocks	Основні написи
 To	До

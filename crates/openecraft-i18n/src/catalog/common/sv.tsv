@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	Över {} V: varken SELV eller PELV
 Access token	Åtkomsttoken
 Accessories	Tillbehör
 Accessory	Tillbehör
+Active	Aktiv
 Actuated	Påverkad
 Add	Lägg till
 Add a PDF of all pages	Lägg till en PDF med alla sidor
@@ -61,6 +62,7 @@ Breaking capacity of {} below the fault current at the origin	Brytförmåga för
 Bridge	Brygga
 Building	Byggnad
 Buildings	Byggnader
+Built-in	Inbyggd
 Built-in scheme: copy it to change it.	Inbyggt schema: kopiera det för att ändra det.
 Bundles	Knippen
 Bus coupler	Busskopplare
@@ -121,6 +123,8 @@ Coil voltage	Spolspänning
 Collision class	Kollisionsklass
 Colour	Färg
 Column	Kolumn
+Column numbering	Kolumnnumrering
+Columns	Kolumner
 Comment	Kommentar
 Commercial data	Kommersiella data
 Compacting the database…	Komprimerar databasen…
@@ -400,6 +404,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Längd i mm som räkn
 Letter-code class	Bokstavskodsklass
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bokstäverna A till Z, fler godtagna koder efter | (QA|FC); tomt: symbolernas bokstäver
 Level	Nivå
+Library	Bibliotek
 Library items	Biblioteksobjekt
 Lifecycle	Livscykel
 Light	Ljust
@@ -596,6 +601,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft levereras utan garanti. Dess beräkningar och kontroller stöder projekteringen; en kvalificerad person måste kontrollera resultaten mot gällande standarder och föreskrifter.
 Opening	Öppning
 Operating pressure	Drifttryck
+Option	Alternativ
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer
 Orientation	Orientering
@@ -812,6 +818,7 @@ Route	Dra runt
 Routing	Dragning
 Routing rules	Dragningsregler
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rad för rad (från vänster till höger, sedan nedåt) i stället för kolumn för kolumn (uppifrån och ned, sedan åt höger)
+Rows	Rader
 Rows of modules (east-west: rows of pairs)	Modulrader (öst-väst: rader av par)
 Rule	Regel
 Rule set	Regelverk
@@ -978,6 +985,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gängor eller ytterdiametrar för portarna på en fluidartikel, t.ex. G1/4 eller 8 mm: en för alla anslutningspunkter, eller en för var och en i deras ordning, åtskilda med semikolon
 Thyristor, triac, transistor	Tyristor, triac, transistor
 Time	Tid
+Title	Rubrik
 Title block	Namnruta
 Title blocks	Namnrutor
 To	Till

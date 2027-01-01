@@ -144,7 +144,6 @@ Accept as checked	Accetta come verificato
 Accepted messages ({})	Messaggi accettati ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	I messaggi accettati che non vengono più trovati scompaiono; gli altri messaggi restano come sono
 Across flats	Larghezza chiave
-Active	Attiva
 Actuators on the door	Attuatori sulla porta
 Add I/O point texts	Aggiungi i testi di un punto I/O
 Add a command	Aggiungi un comando
@@ -612,9 +611,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Colori
 Column / row strips	Bande colonne / righe
 Column labels	Etichette colonne
-Column numbering	Numerazione delle colonne
 Column {}  Row {}	Colonna {}  Riga {}
-Columns	Colonne
 Columns / rows	Colonne / righe
 Columns × rows	Colonne × righe
 Columns, filter, sort order and rows of the report pages	Colonne, filtro, ordinamento e righe delle pagine di report
@@ -1597,7 +1594,6 @@ Level on top	Piano sopra
 Level {} added to building {}; new rooms go onto it	Piano {} aggiunto all'edificio {}; i nuovi locali vanno su di esso
 Level {} of building {}	Piano {} dell'edificio {}
 Levels	Piani
-Library	Libreria
 Library files changed by another program were applied ({}): {}	Sono stati applicati file di libreria modificati da un altro programma ({}): {}
 Light grey	Grigio chiaro
 Light grid	Griglia chiara
@@ -2144,7 +2140,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Apri…
 Operate	Aziona
 Operations / year	Manovre / anno
-Option	Opzione
 Option {}	Opzione {}
 Optional	Facoltativa
 Options	Opzioni
@@ -2683,7 +2678,6 @@ Row	Riga
 Row distance	Distanza tra le file
 Row drawing	Disegno di riga
 Row labels	Etichette righe
-Rows	File
 Rows of tables behind each other	File di tavoli una dietro l'altra
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	File di tavoli inclinati su pali davanti a ciò che si trova nell'impianto, rivolte in avanti; spostarlo al suo posto
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Le righe sulle pagine rilasciate non possono essere modificate. Un'interruzione di riga in un testo si scrive come \\n.
@@ -3512,7 +3506,6 @@ Time zone	Fuso orario
 Time: {} s	Tempo: {} s
 Timing diagram	Diagramma temporale
 Timing diagram (SVG)	Diagramma temporale (SVG)
-Title	Titolo
 Title block by page type	Cartiglio per tipo di pagina
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Cartiglio delle pagine con questa cornice che non ne scelgono uno, ad es. uno più stretto per A4 verticale
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Cartigli e schemi di report (JSON, DXF, DWG, SVG)

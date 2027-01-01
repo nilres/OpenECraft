@@ -2,6 +2,7 @@
 (any)	(herhangi)
 (missing main function)	(ana fonksiyon eksik)
 (no part)	(parça yok)
+(part not in project – synchronize parts)	(parça projede yok – parçaları eşitleyin)
 // branch not to scale	// dal ölçekli değil
 1 · First circuit: push buttons and lamps	1 · İlk devre: butonlar ve lambalar
 10 · Pump room	10 · Pompa odası
@@ -615,6 +616,7 @@ Downstream	Alt kademe
 Downward shift of the connection point designations	Bağlantı noktası tanımlarının aşağı kaydırılması
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
+Drawn	Çizilmiş
 Drill	Matkap
 Drilling	Delme
 Drilling and milling centre	Delme ve frezeleme merkezi
@@ -795,6 +797,7 @@ Force	Kuvvet
 Fork terminal	Çatal kablo pabucu
 Form {}	Form {}
 Format (placeholders)	Format (yer tutucular)
+Forms documentation	Form dokümantasyonu
 Foundation earth electrode	Temel topraklaması
 Frame size	Yapı boyutu
 Free	Serbest
@@ -1212,6 +1215,7 @@ Manual switch NC, latching	El şalteri NK, kalıcı
 Manual switch NO	El şalteri NA
 Manual switch NO, latching	El şalteri NA, kalıcı
 Manufacturer's table	Üretici tablosu
+Manufacturers and suppliers	Üreticiler ve tedarikçiler
 Manufacturing line (stations as levels)	Üretim hattı (seviye olarak istasyonlar)
 Marker {}	İşaretleyici {}
 Marking (CSV)	Etiketleme (CSV)
@@ -1648,6 +1652,7 @@ Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} du
 Partial	Kısmi
 Partition {}	Bölme {}
 Partly cloudy sky	Parçalı bulutlu gökyüzü
+Parts list (per device)	Parça listesi (cihaz bazında)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Parçalar sıcaklık artışı doğrulaması için güç kaybı verisine ihtiyaç duyar (IEC 61439-1, 10.10)
 Pascal	Paskal
 Passing NO contact, both directions	Darbeli NA kontak, her iki yönde
@@ -1676,6 +1681,7 @@ Pin side	Pin tarafı
 Pin side (male)	Pin tarafı (erkek)
 Pin terminal	Pin kablo pabucu
 Pin {} of plug {} has only the other side	{1} fişinin {0} pininin yalnızca diğer tarafı var
+Pins	Pinler
 Pipe	Boru
 Piston diameter	Piston çapı
 Piston rod diameter	Piston kolu çapı
@@ -1687,12 +1693,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plastik
 Plastic enclosure	Plastik pano
 Plate {}	Plaka {}
+Plot frame documentation	Çizim çerçevesi dokümantasyonu
 Plot frame of the page	Sayfanın çizim çerçevesi
 Plot frame {} comes from standard {}, further down the list than {}	Çizim çerçevesi {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Parçalarıyla konnektörler: M12 üzerinde bir sensör ve M8 üzerinde bir valf, GX16 ve GX12 havacılık konnektörlerinde bir fan ve termostatı, D-sub 9 üzerinde bir buzzer ve iki IDC soket arasındaki şerit kablo üzerinde bir operatör paneli; konnektör penceresi her konnektörün pin dizilimini eşleşme yüzlerinde tel ve damar renkleriyle gösterir.
 Plug data of {} without pins	Pini olmayan {} fiş verileri
 Plug female socket	Fiş dişi soketi
 Plug male pin	Fiş erkek pini
+Plug overview	Fiş genel bakışı
 Plug pin and socket	Fiş pini ve soketi
 Plug pin {}	Fiş pini {}
 Plug pins	Fiş pinleri
@@ -1787,6 +1795,7 @@ Program default	Program varsayılanı
 Project description	Proje açıklaması
 Project description on one line	Tek satırda proje açıklaması
 Project number	Proje numarası
+Project options overview	Proje seçenekleri genel bakışı
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Proje özellikleri, ayarlar, formlar, semboller ve parçalar; bir boş sayfa, cihaz veya kablo yok
 Project property of the property database (by key)	Özellik veritabanının proje özelliği (anahtara göre)
 Project revision	Proje revizyonu
@@ -1904,11 +1913,13 @@ Replacement part number	Yedek parça numarası
 Replacement table {} comes from standard {}, further down the list than {}	Değiştirme tablosu {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Replacement tables	Değiştirme tabloları
 Report block {} stays out of date: {}	Rapor bloğu {} güncel değil olarak kalıyor: {}
+Report definition	Rapor tanımı
 Report definition {} comes from standard {}, further down the list than {}	Rapor tanımı {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Report definitions	Rapor tanımları
 Report form	Rapor formu
 Report kind	Rapor türü
 Report pages	Rapor sayfaları
+Report scheme	Rapor şeması
 Report scheme {} comes from standard {}, further down the list than {}	Rapor düzeni {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Report schemes	Rapor şemaları
 Report {} is not available: the plugin that provides it is not loaded	{} raporu kullanılamıyor: onu sağlayan eklenti yüklü değil
@@ -2269,6 +2280,7 @@ Switches, pushbuttons	Şalterler, butonlar
 Switchgear assembly {}	Pano {}
 Switching frequency	Anahtarlama frekansı
 Switching output	Anahtarlama çıkışı
+Symbol overview	Sembol genel bakışı
 Symbol {} belongs to no device: it is no placement of a function	{} sembolü hiçbir cihaza ait değil: bir fonksiyonun yerleştirmesi değildir
 Symbol {} is no cable shield	{} sembolü bir kablo ekranı değil
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	{} sembolünün ({} standardı) fonksiyonu, yerine geçtiği hazır sembolünkinden farklı: sayfalarının ağları farklı olabilir

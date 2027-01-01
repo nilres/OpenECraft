@@ -42,6 +42,18 @@ formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un as
 (`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
 de commande).
 
+**Nomenclature et vues d'ensemble des connecteurs, fabricants, symboles, formulaires, cadres
+et options** : la *Nomenclature (par appareil)* (`device_parts_list`) a une ligne pour chaque
+article auprès de l'appareil qui l'utilise, les composants d'un ensemble en dessous : les
+lignes que la nomenclature additionne. La *Vue d'ensemble des connecteurs*
+(`plug_overview`) liste les connecteurs avec leurs broches, celles raccordées et inutilisées,
+la contrepartie et les articles. *Fabricants et fournisseurs* (`part_companies`) nomme les
+sociétés des articles utilisés avec leurs numéros d'article ; les articles sans société
+viennent en dernier avec un nom vide. La *Vue d'ensemble des symboles*
+(`symbol_overview`), la *Documentation des formulaires* (`forms_overview`), la
+*Documentation des cadres* (`frame_overview`) et la *Vue d'ensemble des options du projet*
+(`options_overview`) listent ce avec quoi le projet est dessiné et les pages concernées.
+
 **Barres de cuivre** : le rapport *Barres de cuivre* (`copper_bars`) liste les barres de
 cuivre pliées et percées de l'implantation (`add_copper_bar`) avec leur profil, leur
 nombre, leur longueur développée, le nombre de pliages, de trous et de trous oblongs, et

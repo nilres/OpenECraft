@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	Over {} V: hverken SELV eller PELV
 Access token	Adgangstoken
 Accessories	Tilbehør
 Accessory	Tilbehør
+Active	Aktiv
 Actuated	Aktiveret
 Add	Tilføj
 Add a PDF of all pages	Tilføj en PDF med alle sider
@@ -61,6 +62,7 @@ Breaking capacity of {} below the fault current at the origin	Brydeevne for {} u
 Bridge	Bro
 Building	Bygning
 Buildings	Bygninger
+Built-in	Indbygget
 Built-in scheme: copy it to change it.	Indbygget skema: kopiér det for at ændre det.
 Bundles	Bundter
 Bus coupler	Buskobler
@@ -121,6 +123,8 @@ Coil voltage	Spolespænding
 Collision class	Kollisionsklasse
 Colour	Farve
 Column	Kolonne
+Column numbering	Kolonnenummerering
+Columns	Kolonner
 Comment	Kommentar
 Commercial data	Kommercielle data
 Compacting the database…	Komprimerer databasen…
@@ -400,6 +404,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Længde i mm, der reg
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
+Library	Bibliotek
 Library items	Bibliotekselementer
 Lifecycle	Livscyklus
 Light	Lys
@@ -596,6 +601,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
 Opening	Åbning
 Operating pressure	Driftstryk
+Option	Indstilling
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
 Orientation	Retning
@@ -812,6 +818,7 @@ Route	Før
 Routing	Føring
 Routing rules	Føringsregler
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Række for række (fra venstre mod højre, derefter ned) i stedet for kolonne for kolonne (oppefra og ned, derefter mod højre)
+Rows	Rækker
 Rows of modules (east-west: rows of pairs)	Modulrækker (øst-vest: rækker af par)
 Rule	Regel
 Rule set	Regelsæt
@@ -977,6 +984,7 @@ Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gevind eller udvendige diametre for portene på en fluidkomponent, f.eks. G1/4 eller 8 mm: én for alle tilslutningspunkter eller én for hvert i deres rækkefølge, adskilt af semikolon
 Time	Tid
+Title	Titel
 Title block	Tegningshoved
 Title blocks	Tegningshoveder
 To	Til

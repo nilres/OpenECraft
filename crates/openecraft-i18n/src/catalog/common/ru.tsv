@@ -22,6 +22,7 @@ Above {} V: no SELV or PELV	Выше {} В: не БСНН и не ЗСНН
 Access token	Маркер доступа
 Accessories	Принадлежности
 Accessory	Принадлежность
+Active	Активна
 Actuated	Задействовано
 Add	Добавить
 Add a PDF of all pages	Добавить PDF всех листов
@@ -61,6 +62,7 @@ Breaking capacity of {} below the fault current at the origin	Отключающ
 Bridge	Мост
 Building	Здание
 Buildings	Здания
+Built-in	Встроенная
 Built-in scheme: copy it to change it.	Встроенная схема: чтобы изменить, скопируйте её.
 Bundles	Пучки
 Bus coupler	Шинный соединитель
@@ -121,6 +123,8 @@ Coil voltage	Напряжение катушки
 Collision class	Класс коллизий
 Colour	Цвет
 Column	Столбец
+Column numbering	Нумерация столбцов
+Columns	Столбцы
 Comment	Комментарий
 Commercial data	Коммерческие данные
 Compacting the database…	Сжатие базы данных…
@@ -400,6 +404,7 @@ Length counted for what runs along it, in mm (0: as drawn)	Длина в мм, �
 Letter-code class	Класс буквенного кода
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
 Level	Уровень
+Library	Библиотека
 Library items	Элементы библиотеки
 Lifecycle	Жизненный цикл
 Light	Светлая
@@ -596,6 +601,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
 Opening	Проём
 Operating pressure	Рабочее давление
+Option	Параметр
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
 Orientation	Ориентация
@@ -812,6 +818,7 @@ Route	Обход
 Routing	Прокладка
 Routing rules	Правила прокладки
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	По строкам (слева направо, затем вниз), а не по столбцам (сверху вниз, затем вправо)
+Rows	Ряды
 Rows of modules (east-west: rows of pairs)	Ряды модулей (восток-запад: ряды пар)
 Rule	Правило
 Rule set	Набор правил
@@ -978,6 +985,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Резьбы или наружные диаметры портов гидравлического или пневматического изделия, например G1/4 или 8 mm: один для всех точек подключения или по одному для каждой в их порядке, через точку с запятой
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
 Time	Время
+Title	Заголовок
 Title block	Основная надпись
 Title blocks	Основные надписи
 To	К

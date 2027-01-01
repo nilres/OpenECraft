@@ -2,6 +2,7 @@
 (any)	(qualsiasi)
 (missing main function)	(funzione principale mancante)
 (no part)	(nessun articolo)
+(part not in project – synchronize parts)	(articolo non nel progetto – sincronizzare gli articoli)
 // branch not to scale	// diramazione non in scala
 1 · First circuit: push buttons and lamps	1 · Primo circuito: pulsanti e spie
 10 · Pump room	10 · Locale pompe
@@ -612,6 +613,7 @@ Downstream	A valle
 Downward shift of the connection point designations	Spostamento delle designazioni dei punti di connessione verso il basso
 Drag chain	Catena portacavi
 Drawing number	Numero disegno
+Drawn	Disegnato
 Drill	Punta
 Drilling	Foratura
 Drilling and milling centre	Centro di foratura e fresatura
@@ -792,6 +794,7 @@ Force	Forza
 Fork terminal	Capocorda a forcella
 Form {}	Forma {}
 Format (placeholders)	Formato (segnaposto)
+Forms documentation	Documentazione dei moduli
 Foundation earth electrode	Dispersore di fondazione
 Frame size	Grandezza costruttiva
 Free	Libero
@@ -1210,6 +1213,7 @@ Manual switch NC, latching	Interruttore manuale NC, con ritenuta
 Manual switch NO	Interruttore manuale NA
 Manual switch NO, latching	Interruttore manuale NA, con ritenuta
 Manufacturer's table	Tabella del produttore
+Manufacturers and suppliers	Produttori e fornitori
 Manufacturing line (stations as levels)	Linea di produzione (stazioni come livelli)
 Marker {}	Marcatore {}
 Marking (CSV)	Marcatura (CSV)
@@ -1645,6 +1649,7 @@ Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM
 Partial	Parziale
 Partition {}	Divisorio {}
 Partly cloudy sky	Cielo parzialmente nuvoloso
+Parts list (per device)	Elenco articoli (per apparecchio)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Gli articoli richiedono dati di potenza dissipata per la verifica della sovratemperatura (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzioni
@@ -1673,6 +1678,7 @@ Pin side	Lato maschio
 Pin side (male)	Lato pin (maschio)
 Pin terminal	Capocorda a puntale
 Pin {} of plug {} has only the other side	Il pin {} del connettore {} ha solo l'altro lato
+Pins	Pin
 Pipe	Tubazione
 Piston diameter	Diametro del pistone
 Piston rod diameter	Diametro dello stelo
@@ -1684,12 +1690,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plastica
 Plastic enclosure	Custodia in plastica
 Plate {}	Piastra {}
+Plot frame documentation	Documentazione delle cornici di stampa
 Plot frame of the page	Cornice della pagina
 Plot frame {} comes from standard {}, further down the list than {}	La cornice di stampa {} viene dalla norma {}, più in basso nell'elenco di {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connettori con i loro articoli: un sensore su M12 e una valvola su M8, un ventilatore e il suo termostato su connettori aviazione GX16 e GX12, un cicalino su un D-sub 9 e un pannello operatore su un cavo piatto tra due connettori IDC; la finestra dei connettori mostra la piedinatura di ogni connettore sulle sue facce di accoppiamento con i colori dei fili e dei conduttori.
 Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
 Plug male pin	Pin connettore maschio
+Plug overview	Panoramica connettori
 Plug pin and socket	Pin connettore maschio e femmina
 Plug pin {}	Pin del connettore {}
 Plug pins	Pin dei connettori
@@ -1784,6 +1792,7 @@ Program default	Predefinito del programma
 Project description	Descrizione progetto
 Project description on one line	Descrizione progetto su una riga
 Project number	Numero di progetto
+Project options overview	Panoramica opzioni di progetto
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Proprietà del progetto, impostazioni, moduli, simboli e articoli; una pagina vuota, nessun dispositivo né cavo
 Project property of the property database (by key)	Proprietà di progetto del database delle proprietà (tramite la chiave)
 Project revision	Revisione progetto
@@ -1901,11 +1910,13 @@ Replacement part number	Codice articolo sostitutivo
 Replacement table {} comes from standard {}, further down the list than {}	La tabella di sostituzione {} viene dalla norma {}, più in basso nell'elenco di {}
 Replacement tables	Tabelle di sostituzione
 Report block {} stays out of date: {}	Il blocco di report {} resta non aggiornato: {}
+Report definition	Definizione di report
 Report definition {} comes from standard {}, further down the list than {}	La definizione di report {} viene dalla norma {}, più in basso nell'elenco di {}
 Report definitions	Definizioni di report
 Report form	Modulo di report
 Report kind	Tipo di report
 Report pages	Pagine di report
+Report scheme	Schema di report
 Report scheme {} comes from standard {}, further down the list than {}	Lo schema di report {} viene dalla norma {}, più in basso nell'elenco di {}
 Report schemes	Schemi di report
 Report {} is not available: the plugin that provides it is not loaded	Il report {} non è disponibile: il plugin che lo fornisce non è caricato
@@ -2266,6 +2277,7 @@ Switches, pushbuttons	Interruttori, pulsanti
 Switchgear assembly {}	Quadro {}
 Switching frequency	Frequenza di manovra
 Switching output	Uscita di commutazione
+Symbol overview	Panoramica simboli
 Symbol {} belongs to no device: it is no placement of a function	Il simbolo {} non appartiene a nessun dispositivo: non è un posizionamento di una funzione
 Symbol {} is no cable shield	Il simbolo {} non è uno schermo del cavo
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Il simbolo {} della norma {} ha una funzione diversa da quello fornito che sostituisce: le reti delle sue pagine possono essere diverse

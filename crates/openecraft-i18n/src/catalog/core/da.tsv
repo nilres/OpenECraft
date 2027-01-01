@@ -2,6 +2,7 @@
 (any)	(vilkårlig)
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
+(part not in project – synchronize parts)	(artiklen er ikke i projektet – synkroniser artikler)
 // branch not to scale	// gren ikke i målestok
 1 · First circuit: push buttons and lamps	1 · Første kreds: trykknapper og lamper
 10 · Pump room	10 · Pumperum
@@ -612,6 +613,7 @@ Downstream	Efterfølgende
 Downward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne nedad
 Drag chain	Slæbekæde
 Drawing number	Tegningsnummer
+Drawn	Tegnet
 Drill	Bor
 Drilling	Boring
 Drilling and milling centre	Bore- og fræsecenter
@@ -792,6 +794,7 @@ Force	Kraft
 Fork terminal	Gaffelkabelsko
 Form {}	Form {}
 Format (placeholders)	Format (pladsholdere)
+Forms documentation	Formulardokumentation
 Foundation earth electrode	Fundamentjord
 Frame size	Byggestørrelse
 Free	Fri
@@ -1210,6 +1213,7 @@ Manual switch NC, latching	Manuel afbryder, bryde, låsende
 Manual switch NO	Manuel afbryder, slutte
 Manual switch NO, latching	Manuel afbryder, slutte, låsende
 Manufacturer's table	Producenttabel
+Manufacturers and suppliers	Producenter og leverandører
 Manufacturing line (stations as levels)	Produktionslinje (stationer som niveauer)
 Marker {}	Mærkat {}
 Marking (CSV)	Mærkater (CSV)
@@ -1644,6 +1648,7 @@ Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (br
 Partial	Delvis
 Partition {}	Skillevæg {}
 Partly cloudy sky	Delvist skyet himmel
+Parts list (per device)	Artikelliste (pr. apparat)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikler kræver data for effekttab til verifikation af temperaturstigning (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Impulssluttekontakt, begge retninger
@@ -1672,6 +1677,7 @@ Pin side	Benside
 Pin side (male)	Benside (han)
 Pin terminal	Stiftkabelsko
 Pin {} of plug {} has only the other side	Ben {} på stikket {} har kun den anden side
+Pins	Ben
 Pipe	Rørledning
 Piston diameter	Stempeldiameter
 Piston rod diameter	Stempelstangsdiameter
@@ -1683,12 +1689,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastkapsling
 Plate {}	Plade {}
+Plot frame documentation	Plotrammedokumentation
 Plot frame of the page	Sidens plotramme
 Plot frame {} comes from standard {}, further down the list than {}	Plotrammen {} kommer fra standarden {}, længere nede i listen end {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
 Plug male pin	Stik hanben
+Plug overview	Stikoversigt
 Plug pin and socket	Stikben og bøsning
 Plug pin {}	Stikben {}
 Plug pins	Stikben
@@ -1783,6 +1791,7 @@ Program default	Programmets standard
 Project description	Projektbeskrivelse
 Project description on one line	Projektbeskrivelse på én linje
 Project number	Projektnummer
+Project options overview	Oversigt over projektindstillinger
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaber, indstillinger, formularer, symboler og artikler; én tom side, ingen enheder eller kabler
 Project property of the property database (by key)	Projektegenskab i egenskabsdatabasen (via nøgle)
 Project revision	Projektrevision
@@ -1900,11 +1909,13 @@ Replacement part number	Erstatningsartikelnummer
 Replacement table {} comes from standard {}, further down the list than {}	Erstatningstabellen {} kommer fra standarden {}, længere nede i listen end {}
 Replacement tables	Erstatningstabeller
 Report block {} stays out of date: {}	Rapportblok {} forbliver forældet: {}
+Report definition	Rapportdefinition
 Report definition {} comes from standard {}, further down the list than {}	Rapportdefinitionen {} kommer fra standarden {}, længere nede i listen end {}
 Report definitions	Rapportdefinitioner
 Report form	Rapportformular
 Report kind	Rapporttype
 Report pages	Rapportsider
+Report scheme	Rapportskema
 Report scheme {} comes from standard {}, further down the list than {}	Rapportskemaet {} kommer fra standarden {}, længere nede i listen end {}
 Report schemes	Rapportskemaer
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} er ikke tilgængelig: plugin'et, der leverer den, er ikke indlæst
@@ -2265,6 +2276,7 @@ Switches, pushbuttons	Afbrydere, trykknapper
 Switchgear assembly {}	Tavle {}
 Switching frequency	Koblingshyppighed
 Switching output	Koblingsudgang
+Symbol overview	Symboloversigt
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hører ikke til nogen enhed: det er ikke en placering af en funktion
 Symbol {} is no cable shield	Symbol {} er ikke en kabelskærm
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolet {} i standarden {} har en anden funktion end det medfølgende, som det erstatter: nettene på dets sider kan være anderledes

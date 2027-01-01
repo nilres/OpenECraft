@@ -42,6 +42,18 @@ también los sistemas de pletinas. Los formularios de informe los filtran por
 cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` en la línea de comandos).
 
+**Lista de artículos y vistas generales de conectores, fabricantes, símbolos, formularios,
+marcos y opciones**: la *Lista de artículos (por aparato)* (`device_parts_list`) tiene una fila por
+cada artículo en el aparato que lo usa, con los componentes de un conjunto debajo: las
+líneas que suma la lista de materiales. La *Vista general de conectores* (`plug_overview`)
+muestra los conectores con sus pines, los conectados y los no usados, la contraparte y los
+artículos. *Fabricantes y proveedores* (`part_companies`) nombra las empresas de los artículos
+usados con sus números de artículo; los artículos sin empresa van al final con el nombre
+vacío. La *Vista general de símbolos* (`symbol_overview`), la *Documentación de formularios*
+(`forms_overview`), la *Documentación de marcos* (`frame_overview`) y la *Vista general de
+opciones del proyecto* (`options_overview`) muestran con qué está dibujado el proyecto y en
+qué páginas.
+
 **Pletinas de cobre**: el informe *Pletinas de cobre* (`copper_bars`) lista las pletinas
 de cobre dobladas y taladradas de la distribución (`add_copper_bar`) con su perfil, su
 número, su longitud desarrollada, el número de pliegues, taladros y agujeros rasgados, y
