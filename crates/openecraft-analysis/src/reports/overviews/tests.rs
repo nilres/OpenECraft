@@ -80,3 +80,13 @@ fn the_title_page_has_the_data_of_the_project_and_no_settings() {
     let shown = ["Company", "Created by", "Date", "Number of cables", "Number of devices", "Number of pages", "Project description", "Project name", "Project revision"];
     assert_eq!(names.iter().map(String::as_str).collect::<Vec<_>>(), shown);
 }
+
+/// The points of all cards are counted in one pass over the pages, with the result of counting them card by card.
+#[test]
+fn the_modules_of_all_cards_are_those_of_each_card() {
+    for prj in std::iter::once(demo_project()).chain(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)())) {
+        let cards = plc::cards(&prj);
+        let each: Vec<_> = cards.iter().map(|c| plc_hw::card_module(&prj, c)).collect();
+        assert_eq!(plc_hw::card_modules(&prj, &cards), each);
+    }
+}
