@@ -3144,6 +3144,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Browserul nu păstrează un fișier de setări: mediul păstrează valoarea implicită a programului.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
+The cable whose shield this symbol connects	Cablul al cărui ecran este conectat de acest simbol
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check failed: {}	Verificarea a eșuat: {}

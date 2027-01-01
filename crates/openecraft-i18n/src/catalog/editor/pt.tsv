@@ -3144,6 +3144,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	O navegador não guarda arquivo de configurações: o ambiente mantém o padrão do programa.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The browser's file system cannot be used	O sistema de arquivos do navegador não pode ser usado
+The cable whose shield this symbol connects	O cabo cuja blindagem este símbolo conecta
 The change request is gone	A solicitação de alteração não existe mais
 The changes are written in English.	As alterações estão escritas em inglês.
 The check failed: {}	A verificação falhou: {}
