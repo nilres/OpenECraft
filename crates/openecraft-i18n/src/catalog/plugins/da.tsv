@@ -115,6 +115,7 @@ Bend radius of tubes as a multiple of the diameter	Bøjningsradius for slanger s
 Bend radius of wires as a multiple of the diameter	Bøjningsradius for ledninger som et multiplum af diameteren
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Bukninger mellem afsnittene: vinkel, e for på højkant, r<radius>, f.eks. 90; -90 e; 45 r10
 Between page and column (default .)	Mellem side og kolonne (standard .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Binder et kabelskærmsymbol til en skærm i et kabel: dets forbindelser er skærmens
 Black on white, as printed in black and white	Sort på hvidt, som udskrevet i sort-hvid
 Bonding point	Udligningspunkt
 Border around the text	Kant omkring teksten
@@ -542,6 +543,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
 Id of the path or reservation	Id for vejen eller reservationen
 Id of the region	Områdets id
+Id of the shield (without it the overall shield, else the only one)	Skærmens ID (uden det den samlede skærm, ellers den eneste)
 Id of the symbol, wire or cable definition line the text belongs to	Id for symbolet, ledningen eller kabeldefinitionslinjen, som teksten hører til
 Id of the text	Tekstens id
 Id of the wire	Ledningens ID

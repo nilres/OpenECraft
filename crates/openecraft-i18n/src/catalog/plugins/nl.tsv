@@ -115,6 +115,7 @@ Bend radius of tubes as a multiple of the diameter	Buigradius van slangen als ve
 Bend radius of wires as a multiple of the diameter	Buigradius van draden als veelvoud van de diameter
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Buigingen tussen de segmenten: hoek, e voor op kant, r<radius>, bijv. 90; -90 e; 45 r10
 Between page and column (default .)	Tussen pagina en kolom (standaard .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Koppelt een symbool kabelafscherming aan een afscherming van een kabel: de verbindingen zijn die van de afscherming
 Black on white, as printed in black and white	Zwart op wit, zoals zwart-wit afgedrukt
 Bonding point	Aansluitpunt van de potentiaalvereffening
 Border around the text	Rand rond de tekst
@@ -542,6 +543,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	ID van het element (uit mounting_list)
 Id of the path or reservation	Id van het pad of de reservering
 Id of the region	Id van het gebied
+Id of the shield (without it the overall shield, else the only one)	ID van de afscherming (zonder ID de totale afscherming, anders de enige)
 Id of the symbol, wire or cable definition line the text belongs to	Id van het symbool, de draad of de kabeldefinitielijn waar de tekst bij hoort
 Id of the text	ID van de tekst
 Id of the wire	ID van de draad

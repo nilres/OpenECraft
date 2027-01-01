@@ -3484,7 +3484,7 @@ impl Editor {
             (ctx.last_strip, ctx.last_plug) = (Some(tag.clone()), Some(tag.clone()));
         }
         let mut s = ops::new_symbol(prj, page_i, &ctx, &def, inst.pos, inst.rot, inst.mirror);
-        if let (Some(tag), true) = (&self.place_tag, def.func.has_tag()) {
+        if let (Some(tag), true) = (&self.place_tag, def.func.has_tag() && !s.is_shield_point()) {
             if def.func == Func::Connection && s.tag != *tag {
                 s.pins = vec![device_boxes::next_designation(prj, tag)];
             }
