@@ -436,7 +436,10 @@ pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes
-con su número.
+con su número. El informe *Leyenda de recortes* (`cutout_legend`) lista solo los recortes, cada
+uno con su letra en esa página, su forma, su centro desde la esquina inferior izquierda de la
+cara, su ancho y su alto antes del giro, su radio de esquina, su giro y el elemento para el que
+es.
 
 Una puerta doble (ver [Puerta del armario](#puerta-del-armario)) se taladra hoja por
 hoja: el informe, la página y los *Datos CN* toman cada hoja como una chapa propia,
@@ -499,7 +502,8 @@ manual. La estrategia puede tomar en su lugar la herramienta menor o mayor sigui
 rosca ni para los recortes. Las excepciones de una máquina dicen qué broca o punzón redondo hace
 los taladros y recortes redondos de un diámetro
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), también un taladro previo. El plan
-nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`).
+nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`
+y de cada programa del paquete de fabricación).
 
 Una máquina cuyo control quiere otra cosa recibe un formato de programa propio
 (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo. La

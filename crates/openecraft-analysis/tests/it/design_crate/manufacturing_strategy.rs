@@ -194,6 +194,12 @@ fn the_next_tool_makes_a_hole_that_has_none_of_its_size() {
     assert_eq!(made(&prj, &m, &rule(NextTool::None), 1), (vec![], vec![], 1));
     assert_eq!(made(&prj, &m, &rule(NextTool::Smaller), 1), (vec![4.2], vec!["-A1: Ø4.35 with D4.2".to_string()], 0));
     assert_eq!(made(&prj, &m, &rule(NextTool::Bigger), 1), (vec![4.5], vec!["-A1: Ø4.35 with D4.5".to_string()], 0));
+    // The package for the workshop names it too.
+    let mut handed = prj.clone();
+    let named = |prj: &Project| openecraft_core::manufacturing::handoff::package_all(prj).unwrap()["programs"][0]["other_size"].clone();
+    assert_eq!(named(&handed), serde_json::json!([]));
+    handed.layout.manufacturing.strategy = rule(NextTool::Bigger);
+    assert_eq!(named(&handed), serde_json::json!(["-A1: Ø4.35 with D4.5"]));
     // Not farther off than the limit.
     assert_eq!(made(&prj, &m, &Strategy { next_limit: 0.1, ..rule(NextTool::Smaller) }, 1), (vec![], vec![], 1));
     // A thread keeps its tap drill: without it the rule takes no other.

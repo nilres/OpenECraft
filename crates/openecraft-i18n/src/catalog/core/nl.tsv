@@ -445,6 +445,7 @@ Cores and cross-section	Aders en doorsnede
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	De hoek op pagina {} past niet bij zijn draden: hij heeft één draad in elk van zijn twee richtingen en geen aansluitpunt daar nodig
+Corner radius (mm)	Hoekradius (mm)
 Corridor	Gang
 Counter contact NC	Tellercontact verbreekcontact
 Counter contact NC, cam operated	Tellercontact verbreekcontact, nokbediend
@@ -459,6 +460,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Voorblad, inhoudsopgave, schemapagina's met functie en plaats, apparatenlijst, stuklijst, klem- en kabelschema's
 Create projects	Projecten maken
 Creation date	Aanmaakdatum
+Cross fitting	Kruisfitting
 Cross reference display	Weergave van kruisverwijzingen
 Cross-section of the motor circuit	Doorsnede van de motorstroomkring
 Cross-section {} carries {} A, less than the {} A of {}	Doorsnede {} voert {} A, minder dan de {} A van {}
@@ -486,6 +488,7 @@ Customer phone	Telefoon van de klant
 Customs tariff number	Douanetariefnummer
 Cut length (m)	Snijlengte (m)
 Cut length (mm)	Snijlengte (mm)
+Cutout legend	Legenda van uitsparingen
 Cylinder	Cilinder
 Cylinder, double-acting	Cilinder, dubbelwerkend
 Cylinder, single-acting	Cilinder, enkelwerkend
@@ -637,6 +640,7 @@ Edit project data	Projectgegevens bewerken
 Edit the library	Bibliotheek bewerken
 Efficiency	Rendement
 Efficiency class	Efficiëntieklasse
+Elbow fitting	Haakse fitting
 Electrical data	Elektrische gegevens
 Electrical device	Elektrisch apparaat
 Electrical endurance (operating cycles)	Elektrische levensduur (schakelcycli)
@@ -725,7 +729,6 @@ Fan 3-phase	Ventilator 3-fasig
 Fan 3-phase, 6 terminals	Ventilator 3-fasig, 6 aansluitingen
 Feeder 1	Uitgaand veld 1
 Feeder 2	Uitgaand veld 2
-Ferrule	Adereindhuls
 Ferrule from	Adereindhuls van
 Ferrule to	Adereindhuls naar
 Ferrule {} mm² {}	Adereindhuls {} mm² {}
@@ -902,6 +905,7 @@ Heating (W)	Verwarming (W)
 Heating element	Verwarmingselement
 Heating element three-phase	Verwarmingselement driefasig
 Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
+Height (mm)	Hoogte (mm)
 Height of the room	Hoogte van de ruimte
 Hertz	Hertz
 Hexagon	Zeshoek
@@ -1177,7 +1181,6 @@ Main contacts 3-pole NC	Hoofdcontacten 3-polig verbreekcontact
 Main contacts 3-pole, automatic tripping	Hoofdcontacten 3-polig, automatische uitschakeling
 Main contacts 4-pole	Hoofdcontacten 4-polig
 Main distribution board	Hoofdverdeelinrichting
-Main function	Hoofdfunctie
 Main function with contact image	Hoofdfunctie met contactbeeld
 Main functions	Hoofdfuncties
 Main switch	Hoofdschakelaar
@@ -1197,7 +1200,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Ma
 Maker's enclosure models	Behuizingsmodellen van de fabrikant
 Manage project access	Projecttoegang beheren
 Manifold	Verdeelblok
-Manual	Handleiding
 Manual switch NC	Handschakelaar verbreekcontact
 Manual switch NC, latching	Handschakelaar verbreekcontact, vergrendelend
 Manual switch NO	Handschakelaar maakcontact
@@ -2178,6 +2180,7 @@ Stop category	Stopcategorie
 Storage temperature range	Opslagtemperatuurbereik
 Storeroom	Opslagruimte
 Straight	Recht
+Straight fitting	Rechte fitting
 Straight through from {} to {}, across from {} to {} and from {} to {}	Rechtdoor van {} naar {}, dwars van {} naar {} en van {} naar {}
 Strain relief	Trekontlasting
 Stretched	Uitgerekt
@@ -2256,6 +2259,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolen als losse lijnen en teksten in plaats van blokken met hun apparaataanduidingen en aansluitpunten als attributen
 Symbols {} and {} have the same item number {}	Symbolen {} en {} hebben hetzelfde itemnummer {}
 Syntax error in the formula at {}	Syntaxisfout in de formule bij {}
+T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
 Tabloid landscape	Tabloid liggend
 Tachometer	Toerenteller
@@ -2599,6 +2603,7 @@ Tubes	Slangen
 Tubing	Buizen
 Tubing / piping list	Buis- / leidinglijst
 Tubing {}	Buis {}
+Turn (°)	Draaiing (°)
 Turned once (quarter landing)	Eenmaal gedraaid (kwartbordes)
 Turned twice (two quarter landings)	Tweemaal gedraaid (twee kwartbordessen)
 Twin ferrule	Dubbele adereindhuls

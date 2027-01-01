@@ -445,6 +445,7 @@ Cores and cross-section	Ledere og tværsnit
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der
+Corner radius (mm)	Hjørneradius (mm)
 Corridor	Korridor
 Counter contact NC	Tællerkontakt, bryde
 Counter contact NC, cam operated	Tællerkontakt, bryde, kamaktiveret
@@ -459,6 +460,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Forside, indholdsfortegnelse, diagramsider med funktion og placering, enhedsliste, stykliste, klemme- og kabeldiagrammer
 Create projects	Opret projekter
 Creation date	Oprettelsesdato
+Cross fitting	Krydsfitting
 Cross reference display	Visning af krydsreferencer
 Cross-section of the motor circuit	Motorkredsens tværsnit
 Cross-section {} carries {} A, less than the {} A of {}	Tværsnittet {} kan bære {} A, mindre end de {} A for {}
@@ -486,6 +488,7 @@ Customer phone	Kundens telefon
 Customs tariff number	Toldtarifnummer
 Cut length (m)	Skærelængde (m)
 Cut length (mm)	Afkortningslængde (mm)
+Cutout legend	Udskæringsoversigt
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dobbeltvirkende
 Cylinder, single-acting	Cylinder, enkeltvirkende
@@ -637,6 +640,7 @@ Edit project data	Redigér projektdata
 Edit the library	Redigér biblioteket
 Efficiency	Virkningsgrad
 Efficiency class	Effektivitetsklasse
+Elbow fitting	Vinkelfitting
 Electrical data	Elektriske data
 Electrical device	Elektrisk enhed
 Electrical endurance (operating cycles)	Elektrisk levetid (koblingscyklusser)
@@ -725,7 +729,6 @@ Fan 3-phase	Ventilator 3-faset
 Fan 3-phase, 6 terminals	Ventilator 3-faset, 6 tilslutninger
 Feeder 1	Afgang 1
 Feeder 2	Afgang 2
-Ferrule	Terminalrør
 Ferrule from	Terminalrør fra
 Ferrule to	Terminalrør til
 Ferrule {} mm² {}	Terminalrør {} mm² {}
@@ -902,6 +905,7 @@ Heating (W)	Opvarmning (W)
 Heating element	Varmelegeme
 Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
+Height (mm)	Højde (mm)
 Height of the room	Rumhøjde
 Hertz	Hertz
 Hexagon	Sekskant
@@ -1177,7 +1181,6 @@ Main contacts 3-pole NC	Hovedkontakter 3-polet, bryde
 Main contacts 3-pole, automatic tripping	Hovedkontakter 3-polet, automatisk udløsning
 Main contacts 4-pole	Hovedkontakter 4-polet
 Main distribution board	Hovedtavle
-Main function	Hovedfunktion
 Main function with contact image	Hovedfunktion med kontaktbillede
 Main functions	Hovedfunktioner
 Main switch	Hovedafbryder
@@ -1197,7 +1200,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	G�
 Maker's enclosure models	Producentens kapslingsmodeller
 Manage project access	Administrer projektadgang
 Manifold	Fordelerblok
-Manual	Manual
 Manual switch NC	Manuel afbryder, bryde
 Manual switch NC, latching	Manuel afbryder, bryde, låsende
 Manual switch NO	Manuel afbryder, slutte
@@ -2176,6 +2178,7 @@ Stop category	Stopkategori
 Storage temperature range	Opbevaringstemperaturområde
 Storeroom	Lagerrum
 Straight	Lige
+Straight fitting	Lige fitting
 Straight through from {} to {}, across from {} to {} and from {} to {}	Ligeud fra {} til {}, på tværs fra {} til {} og fra {} til {}
 Strain relief	Trækaflastning
 Stretched	Strakt
@@ -2254,6 +2257,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enkelte linjer og tekster i stedet for blokke med enhedsbetegnelser og tilslutningspunkter som attributter
 Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme elementnummer {}
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
+T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
 Tabloid landscape	Tabloid liggende
 Tachometer	Omdrejningstæller
@@ -2593,6 +2597,7 @@ Tubes	Slanger
 Tubing	Rør
 Tubing / piping list	Rør- / slangeliste
 Tubing {}	Rør {}
+Turn (°)	Drejning (°)
 Turned once (quarter landing)	Drejet én gang (kvartreposen)
 Turned twice (two quarter landings)	Drejet to gange (to kvartreposer)
 Twin ferrule	Dobbelt terminalrør

@@ -387,7 +387,10 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the
+bottom left corner of the face, its width and height before it is turned, its corner radius,
+its turn and the item it is for.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned
@@ -446,7 +449,8 @@ strategy can take the next smaller or the next bigger tool instead
 (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
 not for cutouts. The exceptions of a machine say which drill or round punch makes round holes and
 cutouts of a diameter (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), a tap drill too.
-The plan names every hole made with another size (`other_size` of `machining_plan`).
+The plan names every hole made with another size (`other_size` of `machining_plan`
+and of each program in the manufacturing package).
 
 A machine whose control wants something else gets a program format of its own
 (`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an example. The

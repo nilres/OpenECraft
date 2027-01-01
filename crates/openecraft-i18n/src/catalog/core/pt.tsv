@@ -445,6 +445,7 @@ Cores and cross-section	Veias e seção
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	O canto na página {} não corresponde aos seus fios: precisa de um fio em cada uma das suas duas direções e nenhum ponto de conexão ali
+Corner radius (mm)	Raio do canto (mm)
 Corridor	Corredor
 Counter contact NC	Contato NF do contador
 Counter contact NC, cam operated	Contato NF do contador, acionado por came
@@ -459,6 +460,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Folha de rosto, sumário, páginas de esquema elétrico com função e localização, lista de dispositivos, lista de materiais, diagramas de bornes e de cabos
 Create projects	Criar projetos
 Creation date	Data de criação
+Cross fitting	Engate em cruz
 Cross reference display	Exibição de referências cruzadas
 Cross-section of the motor circuit	Seção transversal do circuito do motor
 Cross-section {} carries {} A, less than the {} A of {}	A seção transversal {} conduz {} A, menos que os {} A de {}
@@ -486,6 +488,7 @@ Customer phone	Telefone do cliente
 Customs tariff number	Número da tarifa aduaneira
 Cut length (m)	Comprimento de corte (m)
 Cut length (mm)	Comprimento de corte (mm)
+Cutout legend	Legenda de recortes
 Cylinder	Cilindro
 Cylinder, double-acting	Cilindro de dupla ação
 Cylinder, single-acting	Cilindro de simples ação
@@ -637,6 +640,7 @@ Edit project data	Editar dados do projeto
 Edit the library	Editar biblioteca
 Efficiency	Rendimento
 Efficiency class	Classe de eficiência
+Elbow fitting	Engate em cotovelo
 Electrical data	Dados elétricos
 Electrical device	Dispositivo elétrico
 Electrical endurance (operating cycles)	Vida útil elétrica (ciclos de manobra)
@@ -725,7 +729,6 @@ Fan 3-phase	Ventilador trifásico
 Fan 3-phase, 6 terminals	Ventilador trifásico, 6 terminais
 Feeder 1	Alimentador 1
 Feeder 2	Alimentador 2
-Ferrule	Ponteira
 Ferrule from	Ponteira de
 Ferrule to	Ponteira para
 Ferrule {} mm² {}	Terminal tubular {} mm² {}
@@ -902,6 +905,7 @@ Heating (W)	Aquecimento (W)
 Heating element	Elemento de aquecimento
 Heating element three-phase	Elemento de aquecimento trifásico
 Heating, ventilation and air conditioning	Aquecimento, ventilação e ar-condicionado
+Height (mm)	Altura (mm)
 Height of the room	Altura da sala
 Hertz	Hertz
 Hexagon	Hexágono
@@ -1177,7 +1181,6 @@ Main contacts 3-pole NC	Contatos principais tripolares NF
 Main contacts 3-pole, automatic tripping	Contatos principais tripolares, disparo automático
 Main contacts 4-pole	Contatos principais 4 polos
 Main distribution board	Quadro de distribuição principal
-Main function	Função principal
 Main function with contact image	Função principal com imagem de contatos
 Main functions	Funções principais
 Main switch	Chave geral
@@ -1197,7 +1200,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	To
 Maker's enclosure models	Modelos de gabinetes do fabricante
 Manage project access	Gerenciar acesso ao projeto
 Manifold	Bloco distribuidor
-Manual	Manual
 Manual switch NC	Chave manual NF
 Manual switch NC, latching	Chave manual NF, com retenção
 Manual switch NO	Chave manual NA
@@ -2177,6 +2179,7 @@ Stop category	Categoria de parada
 Storage temperature range	Faixa de temperatura de armazenamento
 Storeroom	Depósito
 Straight	Reta
+Straight fitting	Engate reto
 Straight through from {} to {}, across from {} to {} and from {} to {}	Em linha reta de {} a {}, transversalmente de {} a {} e de {} a {}
 Strain relief	Alívio de tração
 Stretched	Esticado
@@ -2255,6 +2258,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Símbolos como linhas e textos soltos em vez de blocos com as identificações dos dispositivos e os pontos de conexão como atributos
 Symbols {} and {} have the same item number {}	Os símbolos {} e {} têm o mesmo número de item {}
 Syntax error in the formula at {}	Erro de sintaxe na fórmula em {}
+T fitting	Engate em T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A peça em T na página {} não corresponde aos seus fios: precisa de um fio na sua direção, dois transversais e nenhum ponto de conexão ali
 Tabloid landscape	Tabloid paisagem
 Tachometer	Tacômetro
@@ -2598,6 +2602,7 @@ Tubes	Tubos
 Tubing	Tubos
 Tubing / piping list	Lista de tubos / tubulações
 Tubing {}	Tubo {}
+Turn (°)	Rotação (°)
 Turned once (quarter landing)	Com um giro (patamar de canto)
 Turned twice (two quarter landings)	Com dois giros (dois patamares de canto)
 Twin ferrule	Terminal tubular duplo
