@@ -233,6 +233,7 @@ All pages	Všechny stránky
 All pages in the simulated state (PDF)	Všechny stránky v simulovaném stavu (PDF)
 All report pages	Všechny stránky výkazů
 All rows are numbered; mark rows to number only these.	Číslují se všechny řádky; chcete-li číslovat jen některé, označte je.
+All terminals of {} that are drawn in pieces	Všechny svorky {} nakreslené po částech
 All the way down	Zcela dole
 All user symbols as library file	Všechny uživatelské symboly jako soubor knihovny
 All wires of this potential are highlighted.	Všechny vodiče tohoto potenciálu jsou zvýrazněny.
@@ -243,6 +244,7 @@ Along:	Spolu s:
 Also copy revisions, checkpoints and review records	Kopírovat také revize, kontrolní body a záznamy z revizí
 Also for other devices with auxiliary contacts	Také pro další zařízení s pomocnými kontakty
 Also taken back, as they were made after it: {}	Také vzato zpět, protože to bylo provedeno poté: {}
+Also the PE terminals	Také svorky PE
 Also the groups that do not fit the function definition	I skupiny, které neodpovídají definici funkce
 Alt+click follows this value in the timing diagram	Alt+kliknutí sleduje tuto hodnotu v časovém diagramu
 Altitude	Nadmořská výška
@@ -606,6 +608,7 @@ Codes of the classes	Kódy tříd
 Codes of the structure management	Kódy správy struktury
 Collaboration	Spolupráce
 Collect texts from the project	Shromáždit texty z projektu
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Sloučí zobrazení svorek nakreslených po částech do úplných svorek; označené řádky nebo všechny ze svorkovnice
 Collision classes	Třídy kolizí
 Colour / cross-section	Barva / průřez
 Colour codes of the project	Barevné kódy projektu
@@ -1513,10 +1516,13 @@ Keep	Ponechat
 Keep connections	Zachovat propojení
 Keep on this page	Ponechat na této stránce
 Keep sub-pages (3.a, 3.1) with the page before	Ponechat podstránky (3.a, 3.1) u předchozí stránky
+Keep the connection point designations	Zachovat označení přípojných bodů
 Keep the degree of protection	Zachovat stupeň krytí
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Uchovat klíč ve správci pověření systému; jinak platí do zavření editoru
 Keep the luminaires on the ceiling	Ponechat svítidla na stropě
+Keep the terminal designations	Zachovat označení svorek
 Keep the values	Ponechat hodnoty
+Keep their part	Zachovat jejich artikl
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Kept changes	Uchované změny
@@ -1804,6 +1810,7 @@ Multiple copy…	Vícenásobná kopie…
 Must be connected to the equipotential bonding	Musí být připojeno k ochrannému pospojování
 My locks	Moje zámky
 My page	Moje stránka
+N terminals	Svorky N
 NC data	Data NC
 NC data (DWG)	Data NC (DWG)
 NC data (DXF)	Data NC (DXF)
@@ -1844,6 +1851,7 @@ New errors: open the session log	Nové chyby: otevřít protokol relace
 New graphics page	Nová stránka grafiky
 New harness	Nový kabelový svazek
 New items go onto this layer	Nové objekty se umístí do této vrstvy
+New jumpers: {}	Nové propojky: {}
 New motion	Nový pohyb
 New mounting layout page	Nová stránka montážního plánu
 New option	Nová volba
@@ -2003,6 +2011,7 @@ Not in the project parts – synchronize in parts management	Není mezi artikly 
 Not known until the project is checked again	Není známo, dokud nebude projekt znovu zkontrolován
 Not led through its control points: see the messages	Nevede přes své průchozí body: viz zprávy
 Not on a wire	Neleží na vodiči
+Not optimized: {}	Neoptimalizováno: {}
 Not paired, the matching key is not unique ({})	Nespárováno, párovací klíč není jednoznačný ({})
 Not saved yet	Ještě neuloženo
 Not saved, locked or changed by another user	Neuloženo, uzamčeno nebo změněno jiným uživatelem
@@ -2012,6 +2021,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	Tentokrát ne
 Not working	Nepracuje
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Do složky projektu nelze nic zapsat: změny jsou jen v paměti tohoto programu. Nechte jej otevřený a uvolněte místo na jednotce, povolte zápis do složky nebo obnovte připojení k ní: program to zkouší znovu sám. Nebo uložte projekt na jiné místo pomocí Uložit jako; pokud k tomu nelze načíst některý výkres, nechte program otevřený, dokud nebude složka opět dostupná.
+Nothing changes	Nic se nemění
 Nothing exchanged yet.	Zatím nebylo nic vyměněno.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Zatím se nic nezměnilo. Ovládejte přístroj nebo klikněte s klávesou Alt na vodič či symbol na stránce a sledujte jeho napětí nebo proud.
 Nothing has the code {}	Kód {} nic nemá
@@ -2039,6 +2049,7 @@ Numbering	Číslování
 Numbers removed from {} wires	Čísla odebrána z {} vodičů
 Numeric	Číselný
 Observer	Pozorovatel
+Of a terminal whose part names none; 0: not given	U svorky, jejíž artikl žádné neuvádí; 0: nezadáno
 Of the outer diameter, as laid fixed	Vnějšího průměru, pevně uloženo
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vnějšího průměru; trubky se ohýbají oblouky o jeden a půl průměru
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Vypnuto: během meteorologického roku je stínění v hodinách, kdy slunce svítí na pracovní rovinu, podle nastavení a v ostatních zvednuté. Zapnuto: zůstává celý rok podle nastavení
@@ -2065,6 +2076,7 @@ One level up	O úroveň výš
 One row per label	Jeden řádek na štítek
 Only a join has separators	Oddělovače má jen join
 Only a project folder (.oecproj) has a project ID	ID projektu má jen složka projektu (.oecproj)
+Only connected points without a designation get one; otherwise all are given anew	Označení dostanou jen připojené body, které žádné nemají; jinak se všechna přidělí znovu
 Only designations with ?	Jen označení se znakem ?
 Only devices on the current page	Pouze přístroje na aktuální stránce
 Only frames no page uses can be deleted	Odstranit lze jen rámečky, které nepoužívá žádná stránka
@@ -2076,6 +2088,7 @@ Only parts whose function template provides the device's main function	Jen artik
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
 Only tags with a question mark (pasted to number later)	Pouze označení s otazníkem (vložená k pozdějšímu očíslování)
 Only terminal parts whose function templates fit the terminals of the area	Jen artikly svorek, jejichž šablony funkce odpovídají svorkám oblasti
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Slučují se jen svorky se stejným označením; jinak se všechny propojené znovu sloučí a očíslují
 Only the devices of a structure	Pouze přístroje jedné struktury
 Only the largest body	Jen největší těleso
 Only the selected devices ({})	Pouze vybrané přístroje ({})
@@ -2151,6 +2164,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Otevřít…
 Operate	Ovládat
 Operations / year	Operace / rok
+Optimize	Optimalizovat
+Optimize pieces…	Optimalizovat části…
+Optimize terminals drawn in pieces	Optimalizovat svorky nakreslené po částech
 Option	Volba
 Option {}	Volba {}
 Optional	Volitelný
@@ -2193,6 +2209,7 @@ Own place	Vlastní místo
 PCT loops (pre-planning)	Smyčky MaR (předběžný návrh)
 PDF with comments	PDF s komentáři
 PDF {}	PDF {}
+PE terminals	Svorky PE
 PLC hardware and bus topology	Hardware PLC a topologie sběrnice
 PLC overview	Přehled PLC
 PLC program	Program PLC
@@ -2440,6 +2457,7 @@ Property removed with {} values	Vlastnost odebrána s {} hodnotami
 Protective conductor (PE)	Ochranný vodič (PE)
 Publish	Publikovat
 Put a room here	Umístit sem místnost
+Put connected terminals side by side	Umístit propojené svorky vedle sebe
 Put in	Vložit
 Put into the schematic	Vložit do schématu
 Put into the vault	Uložit do trezoru Vault
@@ -2880,6 +2898,7 @@ Share of the capacity kept free for later additions	Podíl kapacity ponechaný v
 Share of the working plane that has it	Podíl pracovní roviny, který ho má
 Shared project {} – revision {}, user {}	Sdílený projekt {} – revize {}, uživatel {}
 Shield pigtail	Pigtail stínění
+Shield terminals	Svorky stínění
 Shielded	Stíněný
 Shielded analogue cables	Stíněné analogové kabely
 Shielded drive cables	Stíněné kabely pohonů
@@ -3326,6 +3345,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Otevřený projekt má vlastní počet kroků zpět: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Otevřený symbol obsahuje objekty: importovat výkres jako nový symbol, nebo jej připojit k otevřenému symbolu?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Deník operací projektu nelze zapsat a soubory projektu čekají: na vaši odpověď o nejnovějším formátu souboru nebo na konec úlohy či sloučení ve složce. Do té doby jsou změny jen v paměti tohoto programu. Nechte jej otevřený; Uložit řekne, na co soubory čekají.
+The order of the terminals on the strip changes	Pořadí svorek na svorkovnici se mění
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Seřazené normy, ve kterých se hledají položky knihovny projektu, seznamy jednotlivých druhů a každá položka se svou normou a připnutím
 The page belongs to a switched-off option – read only	Stránka patří k vypnuté volbě – pouze pro čtení
 The page has changed	Stránka se změnila
@@ -3476,6 +3496,7 @@ The workspace file holds no workspace	Soubor pracovních prostorů neobsahuje ž
 The workspace of the command line could not be opened: {}	Pracovní prostor z příkazového řádku nelze otevřít: {}
 The year of the room is calculated sky patch by sky patch	Rok místnosti se počítá pole oblohy po poli oblohy
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Meteorologický rok pozemku: načtený ze souboru počasí (EPW), sestavený z typických dnů pro jeho místo, nebo opět odebraný
+The {} marked terminals of {}	Označené svorky ({}) z {}
 Their places, sizes and busbars are set in the Buildings pane.	Jejich místa, rozměry a přípojnice se nastavují v panelu Budovy.
 Theme	Motiv
 There are several planned devices {} in the segment: change the tag of one of them	V segmentu je několik plánovaných přístrojů {}: změňte označení jednoho z nich
@@ -4191,6 +4212,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} (stránky: {})
 {} – {} ({} pages, {} frozen)	{} – {} (stránek: {}, zmrazených: {})
 {} – {} here (Esc cancels)	{} – {} zde (Esc ruší)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: zobrazení {}, přípojné body {}, artikl {}
 {}, freestanding	{}, pozemní
 {}, {} (copy of {}, revision {})	{}, {} (kopie {}, revize {})
 {}: a year made up of typical days	{}: rok sestavený z typických dnů

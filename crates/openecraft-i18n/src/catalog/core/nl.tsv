@@ -1657,6 +1657,8 @@ Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
+Part {} names no connection points of a single terminal	Artikel {} noemt geen aansluitpunten van één enkele klem
+Part {} names the designation of its terminal; all terminals that get it would be one	Artikel {} noemt de aanduiding van zijn klem; alle klemmen die het krijgen, zouden er één zijn
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
 Partly cloudy sky	Half bewolkte hemel
@@ -2879,6 +2881,12 @@ is none of	is geen van
 is not	is niet
 is not empty	is niet leeg
 is one of	is een van
+it has the part of its area	ze heeft het artikel van haar gebied
+it is a level of a multi-level terminal	ze is een etage van een etageklem
+it is open	ze is open
+it is placed by itself in the panel layout	ze is afzonderlijk in de kastlay-out geplaatst
+its page is not evaluated	haar pagina wordt niet geëvalueerd
+its part names no connection points; give a part or their number	haar artikel noemt geen aansluitpunten; geef een artikel of het aantal ervan op
 leakage	lek
 low	laag
 measuring	meet
@@ -2898,6 +2906,7 @@ on page {}	op pagina {}
 on the door	op de deur
 on the left	links
 on the right	rechts
+one drawing has {} connected connection points, the part has {}	één weergave heeft {} verbonden aansluitpunten, het artikel heeft er {}
 orange	oranje
 over the door hinge, direct	over het deurscharnier, direct
 over the door hinge, via cable ducts	over het deurscharnier, via kabelgoten
@@ -2962,6 +2971,7 @@ yellow	geel
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} wijzigingen van het bewerkingsjournaal zijn in strijd met wijzigingen die intussen in de bestanden zijn gemaakt: de bestanden behouden hun waarden
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast op de bestanden die een ander programma intussen heeft gewijzigd
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} wijzigingen van hele velden in het bewerkingsjournaal kunnen niet opnieuw worden toegepast: het journaal bevat hun waarden niet
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} aansluitpunten zijn verbonden, het artikel heeft er {}; ze wordt alleen opgedeeld als de aanduidingen opnieuw worden toegekend
 {} differences taken over	{} verschillen overgenomen
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet
@@ -3201,6 +3211,8 @@ yellow	geel
 {}: no service space of {} mm in front of {} (the door is too close)	{}: geen serviceruimte van {} mm voor {} (de deur is te dichtbij)
 {}: none for this cross-section	{}: geen voor deze doorsnede
 {}: not in the single-line diagram	{}: niet in het eenlijnschema
+{}: not optimized, nothing is changed: a potential would be parted	{}: niet geoptimaliseerd, er is niets gewijzigd: een potentiaal zou worden gescheiden
+{}: not optimized, nothing is changed: two potentials would be connected	{}: niet geoptimaliseerd, er is niets gewijzigd: twee potentialen zouden worden verbonden
 {}: not placed in the panel layout	{}: niet in de kastlay-out geplaatst
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niet aangetoond, in de artikelgegevens van de stroomrail {} erachter ontbreekt de nominale stroom of de railafmeting
 {}: only a single-line or overview symbol can be a further placement	{}: alleen een eenlijnig symbool of een overzichtssymbool kan een extra plaatsing zijn

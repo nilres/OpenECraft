@@ -233,6 +233,7 @@ All pages	Alle sider
 All pages in the simulated state (PDF)	Alle sider i simuleret tilstand (PDF)
 All report pages	Alle rapportsider
 All rows are numbered; mark rows to number only these.	Alle rækker nummereres; markér rækker for kun at nummerere dem.
+All terminals of {} that are drawn in pieces	Alle klemmer i {}, der er tegnet i dele
 All the way down	Helt nede
 All user symbols as library file	Alle brugersymboler som biblioteksfil
 All wires of this potential are highlighted.	Alle ledninger med dette potentiale er fremhævet.
@@ -243,6 +244,7 @@ Along:	Med:
 Also copy revisions, checkpoints and review records	Kopiér også revisioner, kontrolpunkter og reviewposter
 Also for other devices with auxiliary contacts	Også for andre enheder med hjælpekontakter
 Also taken back, as they were made after it: {}	Også taget tilbage, fordi de blev lavet derefter: {}
+Also the PE terminals	Også PE-klemmerne
 Also the groups that do not fit the function definition	Også de grupper, der ikke passer til funktionsdefinitionen
 Alt+click follows this value in the timing diagram	Alt+klik følger denne værdi i tidsdiagrammet
 Altitude	Opstillingshøjde
@@ -606,6 +608,7 @@ Codes of the classes	Klassernes koder
 Codes of the structure management	Strukturstyringens koder
 Collaboration	Samarbejde
 Collect texts from the project	Indsaml tekster fra projektet
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Samler de tegnede dele af klemmer til komplette klemmer; de markerede rækker eller alle i klemrækken
 Collision classes	Kollisionsklasser
 Colour / cross-section	Farve / tværsnit
 Colour codes of the project	Projektets farvekoder
@@ -1513,10 +1516,13 @@ Keep	Behold
 Keep connections	Bevar forbindelser
 Keep on this page	Behold på denne side
 Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen med den forrige side
+Keep the connection point designations	Behold tilslutningspunkternes betegnelser
 Keep the degree of protection	Bevar kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
 Keep the luminaires on the ceiling	Behold armaturerne på loftet
+Keep the terminal designations	Behold klemmebetegnelserne
 Keep the values	Behold værdierne
+Keep their part	Behold deres artikel
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Kept changes	Gemte ændringer
@@ -1804,6 +1810,7 @@ Multiple copy…	Kopiér flere gange…
 Must be connected to the equipotential bonding	Skal tilsluttes potentialudligningen
 My locks	Mine låse
 My page	Min side
+N terminals	N-klemmer
 NC data	NC-data
 NC data (DWG)	NC-data (DWG)
 NC data (DXF)	NC-data (DXF)
@@ -1844,6 +1851,7 @@ New errors: open the session log	Nye fejl: åbn sessionsloggen
 New graphics page	Ny grafikside
 New harness	Nyt ledningsnet
 New items go onto this layer	Nye elementer placeres på dette lag
+New jumpers: {}	Nye broer: {}
 New motion	Ny bevægelse
 New mounting layout page	Ny monteringslayoutside
 New option	Ny option
@@ -2003,6 +2011,7 @@ Not in the project parts – synchronize in parts management	Ikke i projektets a
 Not known until the project is checked again	Ikke kendt, før projektet kontrolleres igen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
 Not on a wire	Ikke på en ledning
+Not optimized: {}	Ikke optimeret: {}
 Not paired, the matching key is not unique ({})	Ikke parret, nøglen er ikke entydig ({})
 Not saved yet	Ikke gemt endnu
 Not saved, locked or changed by another user	Ikke gemt, låst eller ændret af en anden bruger
@@ -2012,6 +2021,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	Ikke denne gang
 Not working	Ikke i drift
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Der kan ikke skrives noget i projektmappen: ændringerne findes kun i dette programs hukommelse. Lad det være åbent, og frigør plads på drevet, tillad skrivning i mappen, eller genopret forbindelsen til den: programmet prøver igen af sig selv. Eller gem projektet et andet sted med Gem som; hvis en tegning ikke kan læses til det, så lad programmet være åbent, indtil mappen er tilbage.
+Nothing changes	Intet ændres
 Nothing exchanged yet.	Der er endnu ikke udvekslet noget.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Intet har ændret sig endnu. Betjen en enhed, eller Alt+klik på en ledning eller et symbol på siden for at følge dens spænding eller strøm.
 Nothing has the code {}	Intet har koden {}
@@ -2039,6 +2049,7 @@ Numbering	Nummerering
 Numbers removed from {} wires	Numre fjernet fra {} ledninger
 Numeric	Tal
 Observer	Observatør
+Of a terminal whose part names none; 0: not given	For en klemme, hvis artikel ikke angiver nogen; 0: ikke angivet
 Of the outer diameter, as laid fixed	Af den ydre diameter, fast forlagt
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Af den ydre diameter; rør bøjes med bøjninger på halvanden diameter
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Fra: over et vejrår er solafskærmningen som indstillet i de timer, hvor solen skinner på arbejdsplanet, og hævet i de øvrige. Til: den forbliver som indstillet hele året
@@ -2065,6 +2076,7 @@ One level up	Ét niveau op
 One row per label	Én række pr. mærkat
 Only a join has separators	Kun en join har skilletegn
 Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID
+Only connected points without a designation get one; otherwise all are given anew	Kun tilsluttede punkter uden betegnelse får en; ellers gives alle på ny
 Only designations with ?	Kun betegnelser med ?
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
@@ -2076,6 +2088,7 @@ Only parts whose function template provides the device's main function	Kun artik
 Only rows that pass all filters are shown	Kun rækker, der opfylder alle filtre, vises
 Only tags with a question mark (pasted to number later)	Kun betegnelser med spørgsmålstegn (indsat til senere nummerering)
 Only terminal parts whose function templates fit the terminals of the area	Kun klemmeartikler, hvis funktionsskabeloner passer til klemmerne i området
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Kun klemmer med samme betegnelse samles; ellers samles alle, der er forbundet, på ny og nummereres
 Only the devices of a structure	Kun enhederne i en struktur
 Only the largest body	Kun det største legeme
 Only the selected devices ({})	Kun de valgte enheder ({})
@@ -2151,6 +2164,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Åbn…
 Operate	Betjen
 Operations / year	Koblinger / år
+Optimize	Optimer
+Optimize pieces…	Optimer dele…
+Optimize terminals drawn in pieces	Optimer klemmer tegnet i dele
 Option	Indstilling
 Option {}	Indstilling {}
 Optional	Valgfri
@@ -2193,6 +2209,7 @@ Own place	Egen plads
 PCT loops (pre-planning)	PCT-sløjfer (forplanlægning)
 PDF with comments	PDF med kommentarer
 PDF {}	PDF {}
+PE terminals	PE-klemmer
 PLC hardware and bus topology	PLC-hardware og bustopologi
 PLC overview	PLC-oversigt
 PLC program	PLC-program
@@ -2440,6 +2457,7 @@ Property removed with {} values	Egenskab fjernet med {} værdier
 Protective conductor (PE)	Beskyttelsesleder (PE)
 Publish	Udgiv
 Put a room here	Placer et rum her
+Put connected terminals side by side	Stil forbundne klemmer side om side
 Put in	Indsæt
 Put into the schematic	Sæt i diagrammet
 Put into the vault	Læg i vaulten
@@ -2880,6 +2898,7 @@ Share of the capacity kept free for later additions	Andel af kapaciteten, der ho
 Share of the working plane that has it	Andel af arbejdsplanet, der har den
 Shared project {} – revision {}, user {}	Delt projekt {} – revision {}, bruger {}
 Shield pigtail	Skærmpigtail
+Shield terminals	Klemmer til skærmen
 Shielded	Skærmet
 Shielded analogue cables	Skærmede analogkabler
 Shielded drive cables	Skærmede drevkabler
@@ -3326,6 +3345,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Det åbne projekt har sit eget antal fortryd-trin: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Det åbne symbol indeholder objekter: importér tegningen som et nyt symbol, eller føj den til det åbne symbol?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Projektets operationsjournal kan ikke skrives, og projektets filer venter: på dit svar om det nyeste filformat eller på, at en opgave eller en fletning i mappen er færdig. Indtil da findes ændringerne kun i dette programs hukommelse. Lad det være åbent; Gem fortæller, hvad filerne venter på.
+The order of the terminals on the strip changes	Rækkefølgen af klemmerne på klemrækken ændres
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De ordnede standarder, som projektets bibliotekselementer søges i, listerne for enkelte typer og hvert element med sin standard og fastgørelse
 The page belongs to a switched-off option – read only	Siden hører til en slukket option – skrivebeskyttet
 The page has changed	Siden er ændret
@@ -3476,6 +3496,7 @@ The workspace file holds no workspace	Filen med arbejdsområder indeholder intet
 The workspace of the command line could not be opened: {}	Arbejdsområdet fra kommandolinjen kunne ikke åbnes: {}
 The year of the room is calculated sky patch by sky patch	Rummets år beregnes himmelfelt for himmelfelt
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Grundens vejrår: læst fra en vejrfil (EPW), sammensat af typiske dage for dens sted eller fjernet igen
+The {} marked terminals of {}	De {} markerede klemmer i {}
 Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer, mål og skinner indstilles i ruden Bygninger.
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
@@ -4191,6 +4212,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} sider)
 {} – {} ({} pages, {} frozen)	{} – {} ({} sider, {} frosne)
 {} – {} here (Esc cancels)	{} – {} her (Esc annullerer)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: tegnede dele {}, tilslutningspunkter {}, artikel {}
 {}, freestanding	{}, jordmonteret
 {}, {} (copy of {}, revision {})	{}, {} (kopi af {}, revision {})
 {}: a year made up of typical days	{}: et år sammensat af typiske dage

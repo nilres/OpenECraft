@@ -228,6 +228,7 @@ All pages	모든 페이지
 All pages in the simulated state (PDF)	시뮬레이션 상태의 모든 페이지(PDF)
 All report pages	모든 보고서 페이지
 All rows are numbered; mark rows to number only these.	모든 행에 번호를 지정합니다. 행을 표시하면 해당 행에만 번호를 지정합니다.
+All terminals of {} that are drawn in pieces	{}에서 여러 조각으로 그려진 모든 단자
 All the way down	끝까지 내림
 All user symbols as library file	모든 사용자 심볼(라이브러리 파일)
 All wires of this potential are highlighted.	이 전위의 모든 전선이 강조 표시됩니다.
@@ -238,6 +239,7 @@ Along:	함께 보냄:
 Also copy revisions, checkpoints and review records	개정, 체크포인트 및 검토 기록도 복사
 Also for other devices with auxiliary contacts	보조 접점이 있는 다른 장치에도
 Also taken back, as they were made after it: {}	그 후에 만든 변경이므로 다음도 취소됨: {}
+Also the PE terminals	PE 단자도 포함
 Also the groups that do not fit the function definition	기능 정의에 맞지 않는 그룹도 포함
 Alt+click follows this value in the timing diagram	Alt+클릭하면 타임 차트에서 이 값을 추적합니다
 Altitude	고도
@@ -589,6 +591,7 @@ Codes of the classes	클래스의 코드
 Codes of the structure management	구조 관리의 코드
 Collaboration	협업
 Collect texts from the project	프로젝트에서 텍스트 수집
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	여러 조각으로 그려진 단자의 도형을 완전한 단자로 합칩니다. 표시한 행 또는 단자대 전체가 대상입니다
 Collision classes	충돌 클래스
 Colour / cross-section	색상 / 단면적
 Colour codes of the project	프로젝트의 색상 코드
@@ -1472,10 +1475,13 @@ Keep	유지
 Keep connections	연결 유지
 Keep on this page	이 페이지에 유지
 Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이전 페이지와 함께 유지
+Keep the connection point designations	연결 지점 명칭 유지
 Keep the degree of protection	보호 등급 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
 Keep the luminaires on the ceiling	천장의 조명기구를 유지
+Keep the terminal designations	단자 명칭 유지
 Keep the values	값 유지
+Keep their part	해당 부품 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Kept changes	보관된 변경 내용
@@ -1756,6 +1762,7 @@ Multiple copy…	다중 복사…
 Must be connected to the equipotential bonding	등전위 본딩에 연결해야 함
 My locks	내 잠금
 My page	내 페이지
+N terminals	N 단자
 NC data	NC 데이터
 NC data (DWG)	NC 데이터(DWG)
 NC data (DXF)	NC 데이터(DXF)
@@ -1793,6 +1800,7 @@ New errors: open the session log	새 오류: 세션 로그 열기
 New graphics page	새 그래픽 페이지
 New harness	새 하네스
 New items go onto this layer	새 항목이 이 레이어에 추가됩니다
+New jumpers: {}	새 점퍼: {}
 New motion	새 모션
 New mounting layout page	새 장착 레이아웃 페이지
 New option	새 옵션
@@ -1943,6 +1951,7 @@ Not in the project parts – synchronize in parts management	프로젝트 부품
 Not known until the project is checked again	프로젝트를 다시 검사할 때까지 알 수 없음
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
 Not on a wire	전선 위에 없음
+Not optimized: {}	최적화되지 않음: {}
 Not paired, the matching key is not unique ({})	연결되지 않음, 키가 고유하지 않음 ({})
 Not saved yet	아직 저장되지 않음
 Not saved, locked or changed by another user	다른 사용자가 잠그거나 변경하여 저장되지 않음
@@ -1952,6 +1961,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	이번에는 안 함
 Not working	동작 안 함
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	프로젝트 폴더에 아무것도 쓸 수 없습니다. 변경 내용은 이 프로그램의 메모리에만 있습니다. 프로그램을 열어 두고 드라이브의 공간을 확보하거나 폴더에 쓰기를 허용하거나 연결을 복원하십시오. 프로그램이 자동으로 다시 시도합니다. 또는 다른 이름으로 저장을 사용하여 프로젝트를 다른 위치에 저장하십시오. 이때 도면을 읽을 수 없으면 폴더를 다시 사용할 수 있을 때까지 프로그램을 열어 두십시오.
+Nothing changes	변경 사항 없음
 Nothing exchanged yet.	아직 교환된 내용이 없습니다.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	아직 변경된 것이 없습니다. 장치를 조작하거나, 페이지의 전선 또는 심볼을 Alt+클릭하여 전압이나 전류를 추적하세요.
 Nothing has the code {}	코드 {}에 해당하는 항목이 없습니다
@@ -1978,6 +1988,7 @@ Numbering	번호 지정
 Numbers removed from {} wires	전선 {}개에서 번호 제거됨
 Numeric	숫자
 Observer	관찰자
+Of a terminal whose part names none; 0: not given	부품에 연결 지점이 지정되어 있지 않은 단자용. 0: 지정 안 함
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
@@ -2003,6 +2014,7 @@ One level up	한 레벨 위로
 One row per label	라벨당 한 행
 Only a join has separators	구분자는 join에만 있습니다
 Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다
+Only connected points without a designation get one; otherwise all are given anew	명칭이 없는 연결된 지점에만 명칭을 지정합니다. 그렇지 않으면 모두 새로 지정합니다
 Only designations with ?	?가 있는 명칭만
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
@@ -2013,6 +2025,7 @@ Only parts whose function template provides the device's main function	기능 �
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
 Only tags with a question mark (pasted to number later)	물음표가 있는 태그만 (나중에 번호를 매기려고 붙여넣은 것)
 Only terminal parts whose function templates fit the terminals of the area	기능 템플릿이 영역의 단자에 맞는 단자 부품만
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	명칭이 같은 단자만 합칩니다. 그렇지 않으면 연결된 모든 단자를 새로 모아 번호를 지정합니다
 Only the devices of a structure	한 구조의 장치만
 Only the selected devices ({})	선택한 장치만 ({})
 Only when filled	채워진 경우에만
@@ -2087,6 +2100,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	열기…
 Operate	조작
 Operations / year	동작 횟수 / 년
+Optimize	최적화
+Optimize pieces…	조각 최적화…
+Optimize terminals drawn in pieces	여러 조각으로 그려진 단자 최적화
 Option	옵션
 Option {}	옵션 {}
 Optional	선택 사항
@@ -2129,6 +2145,7 @@ Own place	자체 위치
 PCT loops (pre-planning)	PCT 루프(사전 계획)
 PDF with comments	주석이 있는 PDF
 PDF {}	PDF {}
+PE terminals	PE 단자
 PLC hardware and bus topology	PLC 하드웨어 및 버스 토폴로지
 PLC overview	PLC 개요
 PLC program	PLC 프로그램
@@ -2365,6 +2382,7 @@ Property placement	속성 배치
 Property removed with {} values	값 {}개와 함께 속성을 제거했습니다
 Protective conductor (PE)	보호 도체(PE)
 Publish	게시
+Put connected terminals side by side	연결된 단자를 나란히 배치
 Put into the schematic	회로도에 넣기
 Put into the vault	Vault에 넣기
 Put the pane back into the main window	창을 기본 창으로 되돌립니다
@@ -2789,6 +2807,7 @@ Share of the capacity kept free for later additions	나중에 추가할 수 있�
 Share of the working plane that has it	이를 만족하는 작업면의 비율
 Shared project {} – revision {}, user {}	공유 프로젝트 {} – 개정 {}, 사용자 {}
 Shield pigtail	차폐 피그테일
+Shield terminals	차폐 단자
 Shielded	차폐됨
 Shielded analogue cables	차폐된 아날로그 케이블
 Shielded drive cables	차폐된 드라이브 케이블
@@ -3221,6 +3240,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	열린 프로젝트는 로컬 복구 사본입니다. 변경 사항은 프로젝트 서버에 저장되지 않았습니다. 공유 프로젝트를 열기 전에 로컬에 저장할지 버릴지 결정합니다.
 The open project keeps its own number of undo steps: {}	열린 프로젝트에는 자체 실행 취소 단계 수가 있습니다: {}
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	프로젝트의 작업 저널을 쓸 수 없으며 프로젝트 파일은 대기 중입니다. 최신 파일 형식에 대한 답변을 기다리거나 폴더에서 작업 또는 병합이 끝나기를 기다립니다. 그때까지 변경 내용은 이 프로그램의 메모리에만 있습니다. 프로그램을 열어 두십시오. 저장을 사용하면 파일이 무엇을 기다리는지 표시됩니다.
+The order of the terminals on the strip changes	단자대의 단자 순서가 변경됩니다
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	프로젝트의 라이브러리 항목을 찾는 순서 있는 표준, 종류별 목록, 그리고 각 항목의 표준과 고정
 The page belongs to a switched-off option – read only	이 페이지는 비활성 옵션에 속합니다 – 읽기 전용
 The page has changed	페이지가 변경되었습니다
@@ -3363,6 +3383,7 @@ The workspace file holds no workspace	작업 공간 파일에 작업 공간이 �
 The workspace of the command line could not be opened: {}	명령줄의 작업 공간을 열 수 없습니다: {}
 The year of the room is calculated sky patch by sky patch	방의 연간 주광은 하늘 패치별로 계산됩니다
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	부지의 연간 기상: 기상 파일(EPW)에서 읽거나, 그 장소의 전형적인 날로 구성하거나, 다시 제거합니다
+The {} marked terminals of {}	{1}의 표시한 단자 {0}개
 Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 및 부스바는 건물 창에서 설정합니다.
 Theme	테마
 There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
@@ -4056,6 +4077,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {}(페이지 {}개)
 {} – {} ({} pages, {} frozen)	{} – {} ({}페이지, 동결 {})
 {} – {} here (Esc cancels)	{} – 여기에서 {}(Esc는 취소)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: 도형 {}, 연결 지점 {}, 부품 {}
 {}, freestanding	{}, 지상형
 {}, {} (copy of {}, revision {})	{}, {}({}의 사본, 개정 {})
 {}: a year made up of typical days	{}: 전형적인 날로 구성한 한 해

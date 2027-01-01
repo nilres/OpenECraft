@@ -185,6 +185,7 @@ Also remove entries the project no longer uses	Poista myös merkinnät, joita pr
 Also renumber terminal strips, plugs and PLC cards	Numeroi uudelleen myös riviliitinrimat, pistoliittimet ja PLC-kortit
 Also renumber wires with a fixed number	Numeroi uudelleen myös johdot, joilla on kiinteä numero
 Also send every item the master library does not have	Lähetä myös jokainen kohde, jota pääkirjastossa ei ole
+Also the PE terminals (default: they stay where they are)	Myös PE-riviliittimet (oletus: ne pysyvät paikoillaan)
 Also the bundled profiles	Myös mukana toimitetut profiilit
 Also the items of layers that are not printed	Myös tulostumattomien tasojen kohteet
 Also the terminal parts that do not fit, with the reason	Myös sopimattomat riviliitinosat ja syy
@@ -424,6 +425,7 @@ Connection point, e.g. -K1:13	Liitäntäpiste, esim. -K1:13
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Liitäntäpiste, esim. -K1:13, tai laite, esim. -K1 (kaikki sen liitäntäpisteet)
 Connection point: its designation, or #id for its stable id	Liitäntäpiste: sen tunnus tai #id sen pysyvälle tunnisteelle
 Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards	Liitäntäpisteet muodossa nimi:x,y puolipistein erotettuina, mm vasemmasta yläkulmasta, y alaspäin
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Liitäntäpisteet säilyttävät tunnuksensa, ja vain kytketyt pisteet, joilla ei ole tunnusta, saavat sellaisen (oletus); false: kaikki annetaan uudelleen, ja kytkemättömien pisteiden tunnukset tyhjennetään
 Connection {} is already carried by core {} of cable {}	Yhteys {0} kulkee jo kaapelin {2} johtimessa {1}
 Connections separated by semicolons, each by its two ends (-S1:13|-K1:A1) or by the key of list_connections	Kytkennät puolipisteellä erotettuina, kukin molemmilla päillään (-S1:13|-K1:A1) tai list_connections-avaimella
 Connector id (required unless removing)	Konnektorin ID (pakollinen, paitsi poistettaessa)
@@ -1064,6 +1066,7 @@ Ids of the symbols of the pins to move (see get_plug)	Siirrettävien nastojen sy
 Ids of the symbols of the pins to number (see get_plug); without them all	Numeroitavien nastojen symbolien id:t (katso get_plug); ilman niitä kaikki
 Ids of the symbols that take its settings	Niiden symbolien tunnukset (ID), jotka ottavat sen asetukset
 Ids of the terminal symbols (see get_strip), in place of or beside their designations	Riviliitinsymbolien tunnukset (katso get_strip) niiden merkintöjen sijaan tai ohella
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	Optimoitavien riviliittimien tai palojen tunnukset (katso get_strip), myös kerran piirrettyjen riviliittimien; ilman niitä kaikki riman paloina piirretyt
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Yhdistettävien riviliittimien tunnukset (katso get_strip); lohko liittyy mukaan kaikkine kerroksineen
 Ids of the terminals to move (see get_strip)	Siirrettävien riviliittimien tunnukset (katso get_strip)
 Ids of the terminals to number (see get_strip); without them all	Numeroitavien riviliittimien id:t (katso get_strip); ilman niitä kaikki
@@ -1875,6 +1878,7 @@ Note; empty removes that of the language	Huomautus; tyhjä poistaa kyseisen kiel
 Nothing to copy: devices are placed once	Ei kopioitavaa: laitteet sijoitetaan vain kerran
 Nothing to remove: {} {}	Ei poistettavaa: {} {}
 Number of columns	Sarakkeiden määrä
+Number of connection points of a terminal whose part names none	Liitäntäpisteiden määrä riviliittimelle, jonka osa ei nimeä yhtään
 Number of copies (default 1)	Kopioiden määrä (oletus 1)
 Number of cores of the cable (default: 3, three-phase 5)	Kaapelin johdinten määrä (oletus: 3, kolmivaiheinen 5)
 Number of cores to leave free	Vapaaksi jätettävien johtimien määrä
@@ -1957,6 +1961,7 @@ Only list what the sync would take and keep; nothing is changed	Luettele vain, m
 Only list what the update would change	Luettelee vain, mitä päivitys muuttaisi
 Only list what would be removed (default: true)	Luettele vain, mitä poistettaisiin (oletus: true)
 Only list what would be sent (default true); false sends it	Luettele vain, mitä lähetettäisiin (oletus true); false lähettää
+Only lists what would change, nothing is changed	Luettelee vain, mikä muuttuisi; mitään ei muuteta
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Vain mittarit, yleiset toiminnot ja potentiaalin eteenpäin välittävät toiminnot ilmoittavat liitäntäpistepareja
 Only name the part, change nothing	Nimeää vain osan eikä muuta mitään
 Only pages, functions and devices can be protected: {}	Vain sivuja, toimintoja ja laitteita voidaan suojata: {}
@@ -1965,6 +1970,7 @@ Only rows containing this text, or rows whose property satisfies a comparison su
 Only schematic, overview and graphics pages keep a grid size	Vain piirikaavio-, yleiskatsaus- ja grafiikkasivut säilyttävät ruudukon koon
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Vain samannimiset riviliittimet yhdistetään eikä yhtäkään jaeta (oletus); false: kaikki toisiinsa kytketyt kootaan uudelleen ja numeroidaan, parametrin scheme mukaan, jos se on annettu
 Only the area around the items, in the middle	Vain kohteita ympäröivä alue, keskellä
 Only the blocks that are out of date, without those that have a locked or protected page (named in the answer); as the last step of a batch it brings the reports up to date with it	Vain vanhentuneet lohkot ilman niitä, joilla on lukittu tai suojattu sivu (nimetään vastauksessa); eräajon viimeisenä vaiheena tämä päivittää raportit ajan tasalle
 Only the changes from this time on (UTC, e.g. 2026-12-03 or 2026-12-03T14:05)	Vain muutokset tästä ajankohdasta alkaen (UTC, esim. 2026-12-03 tai 2026-12-03T14:05)
@@ -2026,6 +2032,7 @@ Opens or closes disconnect, switching and fuse terminals of a strip: the sides o
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
 Operations	Työvaiheet
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Optimoi riman paloina piirretyt riviliittimet: toisiinsa kytketyt piirrokset kootaan kokonaisiksi riviliittimiksi, kunnes kytkettyjä liitäntäpisteitä on yhtä monta kuin osassa, ja ne saavat osan tunnukset. Yhtään potentiaalia ei katkaista: jaettu riviliitin saa sillan. Se, mikä ei voi olla mukana, pysyy ennallaan ja luetellaan syineen kohdassa left_out
 Option name	Vaihtoehdon nimi
 Option name, e.g. STARTER	Vaihtoehdon nimi, esim. STARTER
 Option {} needs the form name=value	Valitsin {} vaatii muodon nimi=arvo
@@ -2316,6 +2323,7 @@ Puts content of project options that is kept without a page (check_project_data 
 Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)	Lisää kansilehden sisäänrakennetun asettelun sivulle teksteinä ja kehyksenä, joita voi muokata, siirtää ja poistaa kuten muitakin (niiden arvot projektia seuraavina erikoisteksteinä), ja kytkee sisäänrakennetun asettelun pois päältä (sivun ominaisuus page.cover_layout)
 Puts the display languages of a text on one line with this text between them, e.g. \" / \"; empty: one below the other	Asettaa tekstin näyttökielet samalle riville tämä teksti välissään, esim. \" / \"; tyhjä: allekkain
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Sijoittaa tilan katolle osan pienimmän säännöllisen valaisinkentän, joka saavuttaa vaaditun valaistusvoimakkuuden (katso estimate_luminaires), siellä roikkuvien valaisimien tilalle; antaa kentän ja sijoitetut nimikkeet
+Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	Asettaa toisiinsa kytketyt riviliittimet rimassa vierekkäin (oletus); ei rimassa, jonka alueilla on osia
 Quantity (default 1)	Määrä (oletus 1)
 Quantity per end (default 1)	Määrä päätä kohden (oletus 1)
 R/X ratio of the supply impedance	Syöttöimpedanssin R/X-suhde
@@ -2859,6 +2867,10 @@ Terminal designations in strip order, separated by commas	Riviliittimien nimityk
 Terminal designations separated by commas, or the keys of terminals on a level set on their symbols (3@2)	Riviliitinmerkinnät pilkuilla erotettuina tai niiden symboleihin asetetulla tasolla olevien riviliittimien avaimet (3@2)
 Terminal diagram: only the devices wired directly to each terminal, with cable and core (the default); false: every device of its potential	Riviliitinkaavio: vain suoraan kuhunkin riviliittimeen johdotetut laitteet kaapeleineen ja johtimineen (oletus); false: kaikki sen potentiaalin laitteet
 Terminal order, levels, jumpers, spare terminals and accessories	Riviliittimien järjestys, kerrokset, sillat, varariviliittimet ja tarvikkeet
+Terminal part for the N terminals	Riviliitinosa N-riviliittimille
+Terminal part for the PE terminals	Riviliitinosa PE-riviliittimille
+Terminal part for the shield terminals	Riviliitinosa suojavaipan riviliittimille
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Riviliitinosa riviliittimille, jotka eivät ole N-, PE- tai suojavaipan riviliittimiä; ilman sitä ne säilyttävät omansa
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Nollajohtimen riviliittimet tai nastat: number (oletus), count (ne säilyvät, ja kutakin kohti jätetään yksi numero väliin) tai skip (ne säilyvät eivätkä vie numeroa)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Suojajohtimen riviliittimet tai nastat: number (oletus), count tai skip, kuten n
 Text after the number	Teksti numeron jälkeen

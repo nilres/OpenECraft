@@ -228,6 +228,7 @@ All pages	すべてのページ
 All pages in the simulated state (PDF)	シミュレーション状態のすべてのページ (PDF)
 All report pages	すべてのレポートページ
 All rows are numbered; mark rows to number only these.	すべての行に番号を付けます。行をマークすると、その行だけに番号を付けます。
+All terminals of {} that are drawn in pieces	{} の、複数の部分に分けて描画されたすべての端子
 All the way down	いっぱいまで下げる
 All user symbols as library file	すべてのユーザーシンボル (ライブラリファイル)
 All wires of this potential are highlighted.	この電位のすべての電線が強調表示されています。
@@ -238,6 +239,7 @@ Along:	添付:
 Also copy revisions, checkpoints and review records	リビジョン、チェックポイント、レビュー記録もコピー
 Also for other devices with auxiliary contacts	補助接点を持つほかの機器にも
 Also taken back, as they were made after it: {}	その後に行われたため、次も取り消されました: {}
+Also the PE terminals	PE 端子も含める
 Also the groups that do not fit the function definition	機能定義に適合しないグループも含める
 Alt+click follows this value in the timing diagram	Alt+クリックでこの値をタイムチャートで追跡します
 Altitude	標高
@@ -591,6 +593,7 @@ Codes of the classes	クラスのコード
 Codes of the structure management	構造管理のコード
 Collaboration	共同作業
 Collect texts from the project	プロジェクトからテキストを収集
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	複数の部分に分けて描画された端子の図形を完全な端子にまとめます。対象はマークした行、または端子台のすべてです
 Collision classes	干渉クラス
 Colour / cross-section	色 / 断面積
 Colour codes of the project	プロジェクトの色コード
@@ -1474,10 +1477,13 @@ Keep	保持
 Keep connections	接続を保持
 Keep on this page	このページに保持
 Keep sub-pages (3.a, 3.1) with the page before	サブページ (3.a、3.1) を前のページと一緒に維持
+Keep the connection point designations	接続ポイントの名称を維持
 Keep the degree of protection	保護等級を維持
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	キーをシステムの資格情報ストアに保存 (保存しない場合はエディターを閉じるまで有効)
 Keep the luminaires on the ceiling	照明器具を天井に残す
+Keep the terminal designations	端子の名称を維持
 Keep the values	値を保持
+Keep their part	部品を維持
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Kept changes	保管された変更
@@ -1758,6 +1764,7 @@ Multiple copy…	複数コピー…
 Must be connected to the equipotential bonding	等電位ボンディングへの接続が必要です
 My locks	自分のロック
 My page	マイページ
+N terminals	N 端子
 NC data	NC データ
 NC data (DWG)	NC データ (DWG)
 NC data (DXF)	NC データ (DXF)
@@ -1795,6 +1802,7 @@ New errors: open the session log	新しいエラー: セッションログを開
 New graphics page	新しい図形ページ
 New harness	新しいハーネス
 New items go onto this layer	新しいアイテムはこのレイヤーに配置されます
+New jumpers: {}	新しいジャンパー: {}
 New motion	新しいモーション
 New mounting layout page	新しい取付図ページ
 New option	新しいオプション
@@ -1945,6 +1953,7 @@ Not in the project parts – synchronize in parts management	プロジェクト�
 Not known until the project is checked again	プロジェクトを再度チェックするまで不明
 Not led through its control points: see the messages	経由点を通っていません: メッセージを確認してください
 Not on a wire	電線上にありません
+Not optimized: {}	最適化されません: {}
 Not paired, the matching key is not unique ({})	対応付けなし、キーが一意ではありません ({})
 Not saved yet	未保存
 Not saved, locked or changed by another user	他のユーザーがロックまたは変更しているため保存されていません
@@ -1954,6 +1963,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	今回はしない
 Not working	非動作
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	プロジェクトフォルダーに何も書き込めません。変更はこのプログラムのメモリにのみあります。プログラムを開いたままにして、ドライブの空き容量を増やすか、フォルダーへの書き込みを許可するか、接続を回復してください。プログラムは自動的に再試行します。または「名前を付けて保存」でプロジェクトを別の場所に保存してください。そのための図面を読み込めない場合は、フォルダーが使えるようになるまでプログラムを開いたままにしてください。
+Nothing changes	変更はありません
 Nothing exchanged yet.	まだ何も交換されていません。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	まだ何も変化していません。デバイスを操作するか、ページ上の電線またはシンボルを Alt+クリックして電圧や電流を追跡してください。
 Nothing has the code {}	コード {} に一致するものはありません
@@ -1980,6 +1990,7 @@ Numbering	番号付け
 Numbers removed from {} wires	{} 本の電線から番号を削除しました
 Numeric	数値
 Observer	観測者
+Of a terminal whose part names none; 0: not given	部品に接続ポイントの指定がない端子用。0: 指定なし
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	オフ: 年間気象では、太陽が作業面に当たる時間はブラインドは設定どおりで、それ以外は上げられます。オン: 年間を通して設定どおり
@@ -2005,6 +2016,7 @@ One level up	1 レベル上へ
 One row per label	ラベルごとに 1 行
 Only a join has separators	区切りがあるのは join だけです
 Only a project folder (.oecproj) has a project ID	プロジェクト ID を持つのはプロジェクトフォルダー（.oecproj）だけです
+Only connected points without a designation get one; otherwise all are given anew	名称のない接続済みの接続ポイントにのみ名称を付けます。それ以外の場合はすべて新しく付けます
 Only designations with ?	? を含む名称のみ
 Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
@@ -2015,6 +2027,7 @@ Only parts whose function template provides the device's main function	機能テ
 Only rows that pass all filters are shown	すべてのフィルターを満たす行のみが表示されます
 Only tags with a question mark (pasted to number later)	「?」の付いたタグのみ (後で番号を付けるために貼り付けたもの)
 Only terminal parts whose function templates fit the terminals of the area	機能テンプレートが領域の端子に合う端子部品のみ
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	同じ名称の端子のみをまとめます。それ以外の場合は、接続されているすべての端子を新しくまとめて番号を付けます
 Only the devices of a structure	構造のデバイスのみ
 Only the selected devices ({})	選択したデバイスのみ ({})
 Only when filled	入力時のみ
@@ -2089,6 +2102,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	開く…
 Operate	操作
 Operations / year	動作回数 / 年
+Optimize	最適化
+Optimize pieces…	部分を最適化…
+Optimize terminals drawn in pieces	複数の部分に分けて描画された端子を最適化
 Option	オプション
 Option {}	オプション {}
 Optional	任意
@@ -2131,6 +2147,7 @@ Own place	独自の位置
 PCT loops (pre-planning)	計装ループ (事前計画)
 PDF with comments	コメント付き PDF
 PDF {}	PDF {}
+PE terminals	PE 端子
 PLC hardware and bus topology	PLC ハードウェアとバストポロジー
 PLC overview	PLC 概要
 PLC program	PLC プログラム
@@ -2368,6 +2385,7 @@ Property placement	プロパティの配置
 Property removed with {} values	プロパティを削除しました (値 {} 件)
 Protective conductor (PE)	保護導体 (PE)
 Publish	公開
+Put connected terminals side by side	接続された端子を並べて配置
 Put into the schematic	回路図に入れる
 Put into the vault	Vault に格納
 Put the pane back into the main window	ペインをメインウィンドウに戻します
@@ -2792,6 +2810,7 @@ Share of the capacity kept free for later additions	将来の追加用に空け�
 Share of the working plane that has it	それを満たす作業面の割合
 Shared project {} – revision {}, user {}	共有プロジェクト {} – リビジョン {}、ユーザー {}
 Shield pigtail	シールドピグテール
+Shield terminals	シールド端子
 Shielded	シールド付き
 Shielded analogue cables	シールド付きアナログケーブル
 Shielded drive cables	シールド付きドライブケーブル
@@ -3224,6 +3243,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	開いているプロジェクトはローカル復元コピーです。その変更はプロジェクトサーバーに保存されていません。共有プロジェクトを開く前に、ローカルに保存するか破棄するかを決めます。
 The open project keeps its own number of undo steps: {}	開いているプロジェクトは独自の元に戻す回数を持っています: {}
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	プロジェクトの操作ジャーナルを書き込めません。プロジェクトのファイルは、最新のファイル形式についての回答、またはフォルダー内のジョブかマージの終了を待っています。それまで変更はこのプログラムのメモリにのみあります。プログラムを開いたままにしてください。「保存」を使用すると、ファイルが何を待っているかが表示されます。
+The order of the terminals on the strip changes	端子台の端子の順序が変わります
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	プロジェクトのライブラリ項目を探す順序付き規格、種類ごとのリスト、および各項目の規格と固定
 The page belongs to a switched-off option – read only	このページは無効なオプションに属しています – 読み取り専用
 The page has changed	ページが変更されました
@@ -3367,6 +3387,7 @@ The workspace file holds no workspace	ワークスペースのファイルにワ
 The workspace of the command line could not be opened: {}	コマンドラインのワークスペースを開けませんでした: {}
 The year of the room is calculated sky patch by sky patch	部屋の年は天空パッチごとに計算されます
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	敷地の年間気象: 気象ファイル(EPW)から読み込むか、その場所の典型的な日で作るか、再び取り除きます
+The {} marked terminals of {}	{1} のマークした端子 {0} 個
 Their places, sizes and busbars are set in the Buildings pane.	位置、寸法、ブスバーは建物ペインで設定します。
 Theme	テーマ
 There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
@@ -4061,6 +4082,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} ページ)
 {} – {} ({} pages, {} frozen)	{} – {}（{} ページ、固定 {}）
 {} – {} here (Esc cancels)	{} – ここで{}（Esc でキャンセル）
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: 図形 {}、接続ポイント {}、部品 {}
 {}, freestanding	{}、野立て
 {}, {} (copy of {}, revision {})	{}、{} ({} のコピー、リビジョン {})
 {}: a year made up of typical days	{}: 典型的な日で作った年

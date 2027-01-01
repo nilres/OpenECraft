@@ -79,6 +79,7 @@ Also remove entries the project no longer uses	프로젝트에서 더 이상 사
 Also renumber terminal strips, plugs and PLC cards	단자대, 플러그 및 PLC 카드의 번호도 다시 매기기
 Also renumber wires with a fixed number	고정 번호가 있는 전선도 번호 다시 지정
 Also send every item the master library does not have	마스터 라이브러리에 없는 모든 항목도 보내기
+Also the PE terminals (default: they stay where they are)	PE 단자도 포함(기본값: 현재 위치에 유지)
 Also the items of layers that are not printed	인쇄되지 않는 레이어의 항목도
 Also the terminal parts that do not fit, with the reason	맞지 않는 단자 부품도 이유와 함께 표시
 Also what inactive project options switch off; these hits name their option	비활성 프로젝트 옵션이 끈 내용도 포함합니다. 이러한 결과에는 해당 옵션이 표시됩니다
@@ -216,6 +217,7 @@ Connection point designation or number (1, 2, …)	연결 지점 명칭 또는 �
 Connection point designations separated by commas or blanks	쉼표나 공백으로 구분된 연결 지점 명칭
 Connection point designations, comma separated, e.g. 13,14	쉼표로 구분된 연결 지점 명칭(예: 13,14)
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	연결점(예: -K1:13) 또는 장치(예: -K1, 모든 연결점)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	연결 지점은 명칭을 유지하고 명칭이 없는 연결된 지점에만 명칭을 지정합니다(기본값). false: 모두 새로 지정하고, 아무것도 연결되지 않은 지점의 명칭은 지웁니다
 Connector id (required unless removing)	커넥터 ID(제거하는 경우 외에는 필수)
 Connects two connection points with wires routed around symbols and other wires	심볼과 다른 전선을 우회하는 경로의 전선으로 두 연결 지점을 연결합니다
 Constraints of the panel layout	패널 배치의 구속
@@ -584,6 +586,7 @@ Ids of the kept content (default: all of it)	보관된 내용의 id(기본값: �
 Ids of the pages to move, instead of or beside their names	이동할 페이지의 ID(이름 대신 또는 함께)
 Ids of the symbols of the pins to move (see get_plug)	이동할 핀의 기호 ID(get_plug 참조)
 Ids of the symbols of the pins to number (see get_plug); without them all	번호를 지정할 핀의 기호 ID(get_plug 참조). 없으면 전부
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	최적화할 단자 또는 조각의 ID(get_strip 참조). 한 번만 그려진 단자도 가능합니다. 없으면 단자대에서 여러 조각으로 그려진 모든 단자
 Ids of the terminals to join (see get_strip); a block joins with all its levels	결합할 단자의 ID(get_strip 참조). 블록은 모든 단과 함께 결합됩니다
 Ids of the terminals to move (see get_strip)	이동할 단자의 ID(get_strip 참조)
 Ids of the terminals to number (see get_strip); without them all	번호를 지정할 단자의 ID(get_strip 참조). 없으면 전부
@@ -1002,6 +1005,7 @@ Note, e.g. what the problem is	메모(예: 문제 내용)
 Nothing to copy: devices are placed once	복사할 항목이 없습니다: 장치는 한 번만 배치됩니다
 Nothing to remove: {} {}	제거할 항목이 없습니다: {} {}
 Number of columns	열 수
+Number of connection points of a terminal whose part names none	부품에 연결 지점이 지정되어 있지 않은 단자의 연결 지점 수
 Number of copies (default 1)	복사본 수(기본값 1)
 Number of cores of the cable (default: 3, three-phase 5)	케이블의 심선 수(기본값: 3, 3상 5)
 Number of equal bars	동일한 바의 수
@@ -1044,10 +1048,12 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
+Only lists what would change, nothing is changed	변경될 내용만 나열하며 아무것도 변경하지 않습니다
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	연결 지점 쌍은 계측기, 일반 기능, 전위를 이어받는 기능만 선언할 수 있습니다
 Only schematic, overview and graphics pages keep a grid size	회로도, 개요 및 그래픽 페이지만 그리드 크기를 유지합니다
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
 Only shows what would change	변경될 내용만 표시
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	명칭이 같은 단자만 합치고 어떤 단자도 분리하지 않습니다(기본값). false: 연결된 모든 단자를 새로 모아 번호를 지정하며, scheme이 지정되어 있으면 그에 따릅니다
 Only the area around the items, in the middle	항목 주변 영역만, 가운데에
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	이 구조와 그 아래에 있는 장치만, 예: =A1, +L1 또는 =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	나중에 번호를 매기려고 붙여넣은 장치만 (-K1?); 다른 장치는 모두 태그를 유지합니다
@@ -1078,6 +1084,7 @@ Openings: auto (punch of the size, else contour) or contour	개구부: auto(크�
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	단자대의 단로 단자, 개폐 단자, 퓨즈 단자를 열거나 닫습니다. 열린 단자의 양쪽은 도면, 목록, 단자 보고서에서 별도의 네트입니다. 보호, 케이블 사이징, 부하, 단락은 단자를 닫은 상태로 계산합니다
 Operating pressure in bar (0 = hose ratings are not checked)	작동 압력(bar, 0 = 호스 정격을 검사하지 않음)
 Operations	작업
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	단자대에서 여러 조각으로 그려진 단자를 최적화합니다. 서로 연결된 도형을 연결된 연결 지점 수가 부품의 연결 지점 수와 같아질 때까지 완전한 단자로 모으고, 이 연결 지점에 부품의 명칭을 지정합니다. 전위는 분리되지 않습니다: 분리된 단자에는 점퍼가 추가됩니다. 포함될 수 없는 것은 그대로 유지되며 이유와 함께 left_out에 나열됩니다
 Option name	옵션 이름
 Option name, e.g. STARTER	옵션 이름(예: STARTER)
 Option {} needs the form name=value	옵션 {}에는 name=value 형식이 필요합니다
@@ -1239,6 +1246,7 @@ Puts a socket outlet, switch, light, heating element, junction box or device con
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	관찰자를 방에 놓습니다: 조명기구의 눈부심(UGR)을 평가하는 사람으로, 위치, 눈의 높이, 시선 방향을 가집니다. 관찰자가 없는 방은 방의 두 축을 바라보는 그리드상의 가정한 좌석에서 평가됩니다
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	페이지 없이 보관된 프로젝트 옵션 내용(check_project_data가 표시)을 페이지에 배치하고, 보관된 페이지는 그 다음에 배치합니다. 비활성 옵션의 내용은 그곳에서도 꺼진 상태로 유지됩니다
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	요구 조도에 도달하는 부품의 가장 작은 규칙적 조명기구 배열(estimate_luminaires 참조)을 방 천장에, 그곳에 매달린 조명기구를 대신해 놓습니다. 배열과 배치된 항목을 제공합니다
+Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	서로 연결된 단자를 단자대에 나란히 배치합니다(기본값). 영역에 부품이 있는 단자대에는 적용되지 않습니다
 Quantity (default 1)	수량(기본값 1)
 Quantity per end (default 1)	끝당 수량(기본값 1)
 R/X ratio of the supply impedance	전원 임피던스의 R/X 비
@@ -1549,6 +1557,10 @@ Terminal designation to put it before; without it: at the end	그 앞에 둘 단
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	단자 명칭 또는 기호에 단이 있는 단자의 키 (3@2)
 Terminal designations in strip order, separated by commas	단자대 순서에 따른 단자 명칭(쉼표로 구분)
 Terminal order, levels, jumpers, spare terminals and accessories	단자 순서, 단, 점퍼, 예비 단자 및 부속품
+Terminal part for the N terminals	N 단자용 단자 부품
+Terminal part for the PE terminals	PE 단자용 단자 부품
+Terminal part for the shield terminals	차폐 단자용 단자 부품
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	N, PE 또는 차폐 단자가 아닌 단자용 단자 부품. 없으면 기존 부품을 유지합니다
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	중성선의 단자 또는 핀: number(기본값), count(그대로 두고 하나마다 번호 하나를 건너뜀) 또는 skip(그대로 두고 번호를 사용하지 않음)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	보호 도체의 단자 또는 핀: number(기본값), count 또는 skip. n과 같습니다
 Text after the number	번호 뒤의 텍스트

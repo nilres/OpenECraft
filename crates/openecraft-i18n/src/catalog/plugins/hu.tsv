@@ -82,6 +82,7 @@ Also remove entries the project no longer uses	A projekt által már nem haszná
 Also renumber terminal strips, plugs and PLC cards	A sorkapocslécek, csatlakozódugók és PLC-kártyák újraszámozása is
 Also renumber wires with a fixed number	A rögzített számú vezetékek újraszámozása is
 Also send every item the master library does not have	Minden olyan elem küldése is, amely a törzskönyvtárban nincs meg
+Also the PE terminals (default: they stay where they are)	A PE-sorkapcsok is (alapértelmezés: a helyükön maradnak)
 Also the items of layers that are not printed	A nem nyomtatott rétegek elemei is
 Also the terminal parts that do not fit, with the reason	A nem illő sorkapocs-alkatrészek is, az indokkal
 Also what inactive project options switch off; these hits name their option	Az is, amit az inaktív projektopciók kikapcsolnak; ezek a találatok megnevezik az opciójukat
@@ -220,6 +221,7 @@ Connection point designation or number (1, 2, …)	Csatlakozásmegnevezés vagy 
 Connection point designations separated by commas or blanks	Csatlakozásmegnevezések vesszővel vagy szóközzel elválasztva
 Connection point designations, comma separated, e.g. 13,14	Csatlakozásmegnevezések vesszővel elválasztva, pl. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Csatlakozási pont, pl. -K1:13, vagy eszköz, pl. -K1 (minden csatlakozási pontja)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	A csatlakozási pontok megtartják megnevezésüket, és csak a megnevezés nélküli bekötöttek kapnak újat (alapértelmezett); false: mindegyik új megnevezést kap, azoké a pontoké pedig, amelyekhez semmi sem csatlakozik, törlődik
 Connector id (required unless removing)	Összekötő azonosítója (kötelező, kivéve eltávolításkor)
 Connects two connection points with wires routed around symbols and other wires	Két csatlakozási pontot köt össze szimbólumokat és más vezetékeket kikerülő vezetékekkel
 Constraints of the panel layout	A szekrényelrendezés kényszerei
@@ -589,6 +591,7 @@ Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói
 Ids of the pages to move, instead of or beside their names	Az áthelyezendő oldalak azonosítói, a nevek helyett vagy mellett
 Ids of the symbols of the pins to move (see get_plug)	Az áthelyezendő érintkezőtűk szimbólumainak azonosítói (lásd get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	A számozandó érintkezőtűk szimbólumainak azonosítói (lásd get_plug); nélkülük mind
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	Az optimalizálandó sorkapcsok vagy részek azonosítói (lásd get_strip), az egyszer megrajzolt sorkapcsoké is; nélkülük a léc összes részekben megrajzolt sorkapcsa
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Az egyesítendő sorkapcsok azonosítói (lásd get_strip); egy blokk az összes szintjével együtt kerül be
 Ids of the terminals to move (see get_strip)	Az áthelyezendő sorkapcsok azonosítói (lásd get_strip)
 Ids of the terminals to number (see get_strip); without them all	A számozandó sorkapcsok azonosítói (lásd get_strip); nélkülük mind
@@ -1017,6 +1020,7 @@ Note, e.g. what the problem is	Megjegyzés, pl. mi a probléma
 Nothing to copy: devices are placed once	Nincs mit másolni: a készülékeket csak egyszer lehet elhelyezni
 Nothing to remove: {} {}	Nincs mit eltávolítani: {} {}
 Number of columns	Oszlopok száma
+Number of connection points of a terminal whose part names none	Olyan sorkapocs csatlakozási pontjainak száma, amelynek alkatrésze nem ad meg ilyet
 Number of copies (default 1)	Másolatok száma (alapértelmezés: 1)
 Number of cores of the cable (default: 3, three-phase 5)	A kábel ereinek száma (alapértelmezett: 3, háromfázisú 5)
 Number of equal bars	Azonos sínek száma
@@ -1059,10 +1063,12 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Csak az erre a nyelvre le nem fordított sorok
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
 Only list what would be sent (default true); false sends it	Csak listázza, mi kerülne elküldésre (alapértelmezés true); a false elküldi
+Only lists what would change, nothing is changed	Csak felsorolja, mi változna, semmit sem módosít
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Csak a mérőműszerek, az általános funkciók és a potenciált továbbadó funkciók adhatnak meg csatlakozási pontpárokat
 Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási rajz-, áttekintő és grafikus oldalak tartanak meg rácsméretet
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Csak az azonos megnevezésű sorkapcsok lesznek összevonva, és egyik sem lesz szétbontva (alapértelmezett); false: az összes összekötött sorkapocs újból össze lesz gyűjtve és meg lesz számozva, a scheme szerint, ha meg van adva
 Only the area around the items, in the middle	Csak az elemek körüli terület, középen
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúrának és az alatta lévőknek a készülékei, pl. =A1, +L1 vagy =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Csak a későbbi számozásra beillesztett készülékek (-K1?); az összes többi megtartja az azonosítóját
@@ -1093,6 +1099,7 @@ Openings: auto (punch of the size, else contour) or contour	Nyílások: auto (m�
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Egy léc bontható, kapcsoló- és biztosítós sorkapcsait nyitja vagy zárja: a nyitottak oldalai a rajzban, a listákban és a sorkapocsjelentésekben külön hálózatok; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-ban (0 = a tömlők névleges nyomása nincs ellenőrizve)
 Operations	Műveletek
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Optimalizálja egy léc részekben megrajzolt sorkapcsait: az egymással összekötött ábrázolásokat teljes sorkapcsokká gyűjti össze, amíg annyi csatlakozási pont nincs bekötve, amennyivel az alkatrész rendelkezik, és ezek az alkatrész megnevezéseit kapják. Egyetlen potenciál sem válik szét: a szétbontott sorkapocs áthidalást kap. Ami nem vehet részt, változatlan marad, és az okkal együtt a left_out alatt szerepel
 Option name	Opció neve
 Option name, e.g. STARTER	Opció neve, pl. STARTER
 Option {} needs the form name=value	A(z) {} opcióhoz név=érték forma szükséges
@@ -1256,6 +1263,7 @@ Puts a socket outlet, switch, light, heating element, junction box or device con
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Megfigyelőt tesz egy helyiségbe: valakit, akinek a lámpatestek okozta káprázását értékelik (UGR), egy helyen, szemmagassággal és látásiránnyal; a megfigyelő nélküli helyiséget a rácson lévő feltételezett üléseknél értékelik, amelyek a helyiség mindkét tengelye mentén néznek
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	A projektopciók oldal nélkül megőrzött tartalmát (a check_project_data nevezi meg) egy oldalra helyezi, a megőrzött oldalt pedig mögé; az inaktív opció tartalma ott is kikapcsolva marad
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Egy alkatrész lámpatesteinek legkisebb szabályos mezőjét, amely eléri az előírt megvilágítást (lásd estimate_luminaires), egy helyiség mennyezetére teszi az ott lógó lámpatestek helyett; megadja a mezőt és az elhelyezett elemeket
+Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	Az egymással összekötött sorkapcsokat egymás mellé helyezi a lécen (alapértelmezett); nem olyan lécen, amelynek tartományai alkatrészekkel rendelkeznek
 Quantity (default 1)	Mennyiség (alapértelmezés: 1)
 Quantity per end (default 1)	Mennyiség végenként (alapértelmezés: 1)
 R/X ratio of the supply impedance	A betáplálás impedanciájának R/X aránya
@@ -1568,6 +1576,10 @@ Terminal designation to put it before; without it: at the end	Annak a sorkapocsn
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Sorkapocs megnevezése, vagy a szimbólumon megadott szinten lévő sorkapocs kulcsa (3@2)
 Terminal designations in strip order, separated by commas	Sorkapocs-megnevezések lécsorrendben, vesszővel elválasztva
 Terminal order, levels, jumpers, spare terminals and accessories	Sorkapocssorrend, szintek, áthidalások, tartalék sorkapcsok és tartozékok
+Terminal part for the N terminals	Sorkapocs-alkatrész az N-sorkapcsokhoz
+Terminal part for the PE terminals	Sorkapocs-alkatrész a PE-sorkapcsokhoz
+Terminal part for the shield terminals	Sorkapocs-alkatrész az árnyékolás sorkapcsaihoz
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Sorkapocs-alkatrész azokhoz a sorkapcsokhoz, amelyek nem N-, PE- vagy árnyékolási sorkapcsok; nélküle megtartják a sajátjukat
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Nullavezető sorkapcsai vagy érintkezőtűi: number (alapértelmezett), count (megmaradnak, és mindegyikért kimarad egy szám) vagy skip (megmaradnak, és nem foglalnak számot)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Védővezető sorkapcsai vagy érintkezőtűi: number (alapértelmezett), count vagy skip, mint az n esetén
 Text after the number	A szám utáni szöveg

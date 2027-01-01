@@ -236,6 +236,7 @@ All pages	Tüm sayfalar
 All pages in the simulated state (PDF)	Simüle edilen durumdaki tüm sayfalar (PDF)
 All report pages	Tüm rapor sayfaları
 All rows are numbered; mark rows to number only these.	Tüm satırlar numaralandırılır; yalnızca belirli satırları numaralandırmak için onları işaretleyin.
+All terminals of {} that are drawn in pieces	{} şeridinin bölümler halinde çizilmiş tüm klemensleri
 All the way down	Tamamen aşağıda
 All user symbols as library file	Kütüphane dosyası olarak tüm kullanıcı sembolleri
 All wires of this potential are highlighted.	Bu potansiyelin tüm telleri vurgulanır.
@@ -246,6 +247,7 @@ Along:	Birlikte:
 Also copy revisions, checkpoints and review records	Revizyonları, kontrol noktalarını ve inceleme kayıtlarını da kopyala
 Also for other devices with auxiliary contacts	Yardımcı kontakları olan diğer cihazlar için de
 Also taken back, as they were made after it: {}	Sonrasında yapıldıkları için bunlar da geri alındı: {}
+Also the PE terminals	PE klemensleri de
 Also the groups that do not fit the function definition	Fonksiyon tanımına uymayan gruplar da
 Alt+click follows this value in the timing diagram	Alt+tıklama bu değeri zaman diyagramında izler
 Altitude	Rakım
@@ -620,6 +622,7 @@ Codes of the classes	Sınıfların kodları
 Codes of the structure management	Yapı yönetiminin kodları
 Collaboration	İş birliği
 Collect texts from the project	Projeden metinleri topla
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Bölümler halinde çizilmiş klemenslerin çizimlerini tam klemenslerde toplar; işaretli satırlar veya şeridin tümü
 Collision classes	Çakışma sınıfları
 Colour / cross-section	Renk / kesit
 Colour codes of the project	Projenin renk kodları
@@ -1566,10 +1569,13 @@ Keep	Koru
 Keep connections	Bağlantıları koru
 Keep on this page	Bu sayfada tut
 Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki sayfayla birlikte tut
+Keep the connection point designations	Bağlantı noktası tanımlarını koru
 Keep the degree of protection	Koruma derecesini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
 Keep the luminaires on the ceiling	Armatürleri tavanda tut
+Keep the terminal designations	Klemens tanımlarını koru
 Keep the values	Değerleri koru
+Keep their part	Parçalarını koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Kept changes	Saklanan değişiklikler
@@ -1865,6 +1871,7 @@ Multiple copy…	Çoklu kopyala…
 Must be connected to the equipotential bonding	Eş potansiyel kuşaklamaya bağlanmalıdır
 My locks	Kilitlerim
 My page	Sayfam
+N terminals	N klemensleri
 NC data	NC verileri
 NC data (DWG)	NC verileri (DWG)
 NC data (DXF)	NC verileri (DXF)
@@ -1906,6 +1913,7 @@ New errors: open the session log	Yeni hatalar: oturum günlüğünü aç
 New graphics page	Yeni grafik sayfası
 New harness	Yeni kablo demeti
 New items go onto this layer	Yeni öğeler bu katmana eklenir
+New jumpers: {}	Yeni köprüler: {}
 New motion	Yeni hareket
 New mounting layout page	Yeni montaj planı sayfası
 New mounting layout pages get these defaults; pages that exist keep theirs, so that a project is drawn the same on every computer.	Yeni montaj planı sayfaları bu varsayılanları alır; var olan sayfalar kendilerininkini korur, böylece proje her bilgisayarda aynı çizilir.
@@ -2068,6 +2076,7 @@ Not in the project parts – synchronize in parts management	Proje parçalarınd
 Not known until the project is checked again	Proje yeniden kontrol edilene kadar bilinmiyor
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın
 Not on a wire	Bir tel üzerinde değil
+Not optimized: {}	Optimize edilmedi: {}
 Not paired, the matching key is not unique ({})	Eşleştirilmedi, anahtar benzersiz değil ({})
 Not saved yet	Henüz kaydedilmedi
 Not saved, locked or changed by another user	Kaydedilmedi, başka bir kullanıcı tarafından kilitlendi veya değiştirildi
@@ -2077,6 +2086,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	Bu sefer değil
 Not working	Çalışmıyor
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Proje klasörüne hiçbir şey yazılamıyor: değişiklikler yalnızca bu programın belleğinde. Programı açık tutun ve sürücüde yer açın, klasöre yazmaya izin verin ya da bağlantıyı yeniden kurun: program kendiliğinden yeniden dener. Veya projeyi Farklı kaydet ile başka bir yere kaydedin; bunun için bir çizim okunamıyorsa klasör yeniden kullanılabilir olana kadar programı açık tutun.
+Nothing changes	Hiçbir şey değişmiyor
 Nothing exchanged yet.	Henüz hiçbir şey değiş tokuş edilmedi.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Henüz hiçbir şey değişmedi. Bir cihaza kumanda edin veya gerilimini ya da akımını izlemek için sayfadaki bir tele veya sembole Alt+tıklayın.
 Nothing has the code {}	{} koduna sahip bir şey yok
@@ -2105,6 +2115,7 @@ Numbers removed from {} wires	{} telden numaralar kaldırıldı
 Numeric	Sayısal
 Oblique stroke	Eğik çizgi
 Observer	Gözlemci
+Of a terminal whose part names none; 0: not given	Parçası bağlantı noktası belirtmeyen bir klemens için; 0: verilmedi
 Of the outer diameter, as laid fixed	Dış çapın katı, sabit döşemede
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Dış çapın katı; borular bir buçuk çaplık dirseklerle bükülür
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Kapalı: bir hava durumu yılı boyunca güneşlikler, güneşin çalışma düzlemine vurduğu saatlerde ayarlandığı gibi, diğerlerinde kaldırılmış olur. Açık: tüm yıl ayarlandığı gibi kalırlar
@@ -2131,6 +2142,7 @@ One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
 Only a join has separators	Yalnızca join ayırıcı içerir
 Only a project folder (.oecproj) has a project ID	Yalnızca bir proje klasörünün (.oecproj) proje kimliği vardır
+Only connected points without a designation get one; otherwise all are given anew	Yalnızca tanımı olmayan bağlı noktalar tanım alır; aksi halde tümü yeniden verilir
 Only designations with ?	Yalnızca ? içeren tanımlar
 Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
 Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadığı çerçeveler silinebilir
@@ -2142,6 +2154,7 @@ Only parts whose function template provides the device's main function	Yalnızca
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
 Only terminal parts whose function templates fit the terminals of the area	Yalnızca fonksiyon şablonları alanın klemenslerine uyan klemens parçaları
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Yalnızca aynı tanıma sahip klemensler birleştirilir; aksi halde bağlı olanların tümü yeniden toplanır ve numaralandırılır
 Only the devices of a structure	Yalnızca bir yapının cihazları
 Only the largest body	Yalnızca en büyük gövde
 Only the selected devices ({})	Yalnızca seçili cihazlar ({})
@@ -2217,6 +2230,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Aç…
 Operate	Kumanda et
 Operations / year	Çalışma / yıl
+Optimize	Optimize et
+Optimize pieces…	Bölümleri optimize et…
+Optimize terminals drawn in pieces	Bölümler halinde çizilmiş klemensleri optimize et
 Option	Seçenek
 Option {}	Seçenek {}
 Optional	İsteğe bağlı
@@ -2262,6 +2278,7 @@ Own place	Kendi yeri
 PCT loops (pre-planning)	PCT döngüleri (ön planlama)
 PDF with comments	Yorumlu PDF
 PDF {}	PDF {}
+PE terminals	PE klemensleri
 PLC hardware and bus topology	PLC donanımı ve bus topolojisi
 PLC overview	PLC genel bakışı
 PLC program	PLC programı
@@ -2514,6 +2531,7 @@ Property removed with {} values	Özellik {} değeriyle birlikte kaldırıldı
 Protective conductor (PE)	Koruma iletkeni (PE)
 Publish	Yayımla
 Put a room here	Buraya oda koy
+Put connected terminals side by side	Bağlı klemensleri yan yana yerleştir
 Put in	Ekle
 Put into the schematic	Şemaya ekle
 Put into the vault	Kasaya koy
@@ -2960,6 +2978,7 @@ Share of the capacity kept free for later additions	Sonraki eklemeler için boş
 Share of the working plane that has it	Bunu sağlayan çalışma düzlemi payı
 Shared project {} – revision {}, user {}	Paylaşılan proje {} – revizyon {}, kullanıcı {}
 Shield pigtail	Ekran pigtail
+Shield terminals	Ekran klemensleri
 Shielded	Ekranlı
 Shielded analogue cables	Ekranlı analog kabloları
 Shielded drive cables	Ekranlı sürücü kabloları
@@ -3433,6 +3452,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Açık proje kendi geri alma adımı sayısını tutar: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Açık sembolde nesneler var: çizim yeni bir sembol olarak mı içe aktarılsın, yoksa açık sembole mi eklensin?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Projenin işlem günlüğü yazılamıyor ve projenin dosyaları bekliyor: en yeni dosya biçimiyle ilgili yanıtınızı ya da klasördeki bir işin veya birleştirmenin bitmesini. O zamana kadar değişiklikler yalnızca bu programın belleğinde. Programı açık tutun; Kaydet, dosyaların neyi beklediğini söyler.
+The order of the terminals on the strip changes	Şeritteki klemenslerin sırası değişiyor
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Projenin kütüphane öğelerinin arandığı sıralı standartlar, tek tek türlerin listeleri ve standardı ile sabitlemesiyle her öğe
 The page belongs to a switched-off option – read only	Sayfa kapalı bir seçeneğe ait – salt okunur
 The page has changed	Sayfa değişti
@@ -3591,6 +3611,7 @@ The workspace file holds no workspace	Çalışma alanı dosyasında çalışma a
 The workspace of the command line could not be opened: {}	Komut satırının çalışma alanı açılamadı: {}
 The year of the room is calculated sky patch by sky patch	Odanın yılı gökyüzü parçası parçası hesaplanır
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Arsanın hava durumu yılı: bir hava durumu dosyasından (EPW) okunur, yeri için tipik günlerden oluşturulur veya yeniden kaldırılır
+The {} marked terminals of {}	{1} şeridinin işaretli {0} klemensi
 Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçüleri ve baraları Binalar bölmesinde ayarlanır.
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
@@ -4320,6 +4341,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} sayfa)
 {} – {} ({} pages, {} frozen)	{} – {} ({} sayfa, {} dondurulmuş)
 {} – {} here (Esc cancels)	{} – burada {} (Esc iptal eder)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: çizimler {}, bağlantı noktaları {}, parça {}
 {}, freestanding	{}, arazi tipi
 {}, {} (copy of {}, revision {})	{}, {} ({} kopyası, revizyon {})
 {}: a year made up of typical days	{}: tipik günlerden oluşan bir yıl

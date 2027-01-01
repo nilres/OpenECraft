@@ -82,6 +82,7 @@ Also remove entries the project no longer uses	Usuń także wpisy, których proj
 Also renumber terminal strips, plugs and PLC cards	Przenumeruj również listwy zaciskowe, wtyki i karty PLC
 Also renumber wires with a fixed number	Przenumeruj także przewody ze stałym numerem
 Also send every item the master library does not have	Wyślij także każdy element, którego nie ma biblioteka główna
+Also the PE terminals (default: they stay where they are)	Także zaciski PE (domyślnie: pozostają na swoim miejscu)
 Also the items of layers that are not printed	Także elementy warstw, które nie są drukowane
 Also the terminal parts that do not fit, with the reason	Także artykuły zacisków, które nie pasują, z podaniem powodu
 Also what inactive project options switch off; these hits name their option	Także to, co wyłączają nieaktywne opcje projektu; te trafienia podają swoją opcję
@@ -220,6 +221,7 @@ Connection point designation or number (1, 2, …)	Oznaczenie punktu połączeni
 Connection point designations separated by commas or blanks	Oznaczenia punktów połączeń oddzielone przecinkami lub spacjami
 Connection point designations, comma separated, e.g. 13,14	Oznaczenia punktów połączeń, oddzielone przecinkami, np. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punkt przyłączenia, np. -K1:13, lub urządzenie, np. -K1 (wszystkie jego punkty przyłączenia)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Punkty połączeń zachowują swoje oznaczenia i tylko połączone bez oznaczenia je otrzymują (domyślnie); false: wszystkie są nadawane od nowa, a oznaczenia punktów, do których nic nie jest podłączone, są usuwane
 Connector id (required unless removing)	Identyfikator konektora (wymagany, chyba że profil jest usuwany)
 Connects two connection points with wires routed around symbols and other wires	Łączy dwa punkty połączeń przewodami prowadzonymi wokół symboli i innych przewodów
 Constraints of the panel layout	Wiązania zabudowy szafy
@@ -591,6 +593,7 @@ Ids of the kept content (default: all of it)	Identyfikatory zachowanej zawartoś
 Ids of the pages to move, instead of or beside their names	Identyfikatory stron do przeniesienia, zamiast nazw lub obok nich
 Ids of the symbols of the pins to move (see get_plug)	Id symboli pinów do przesunięcia (zob. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id symboli pinów do ponumerowania (zob. get_plug); bez nich wszystkie
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID zacisków lub części do optymalizacji (zobacz get_strip), także zacisków narysowanych raz; bez nich wszystkie zaciski listwy narysowane w częściach
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id zacisków do połączenia (zob. get_strip); blok łączy się ze wszystkimi swoimi piętrami
 Ids of the terminals to move (see get_strip)	Id zacisków do przesunięcia (zob. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id zacisków do ponumerowania (zob. get_strip); bez nich wszystkie
@@ -1019,6 +1022,7 @@ Note, e.g. what the problem is	Notatka, np. na czym polega problem
 Nothing to copy: devices are placed once	Nic do skopiowania: urządzenia umieszcza się tylko raz
 Nothing to remove: {} {}	Nic do usunięcia: {} {}
 Number of columns	Liczba kolumn
+Number of connection points of a terminal whose part names none	Liczba punktów połączeń zacisku, którego artykuł ich nie podaje
 Number of copies (default 1)	Liczba kopii (domyślnie 1)
 Number of cores of the cable (default: 3, three-phase 5)	Liczba żył kabla (domyślnie: 3, trójfazowy 5)
 Number of equal bars	Liczba jednakowych szyn
@@ -1061,10 +1065,12 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Tylko wiersze bez tłumaczenia na ten język
 Only list the new tags, change nothing	Tylko wyświetl nowe oznaczenia, niczego nie zmieniaj
 Only list what would be sent (default true); false sends it	Tylko wypisz, co zostałoby wysłane (domyślnie true); false wysyła
+Only lists what would change, nothing is changed	Tylko wypisuje, co by się zmieniło, nic nie jest zmieniane
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Tylko mierniki, funkcje ogólne i funkcje przekazujące potencjał deklarują pary punktów połączeń
 Only schematic, overview and graphics pages keep a grid size	Tylko strony schematu, przeglądowe i graficzne zachowują rozmiar siatki
 Only shows the package, no job is recorded	Tylko pokazuje pakiet, zlecenie nie jest rejestrowane
 Only shows what would change	Tylko pokazuje, co zostałoby zmienione
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Łączone są tylko zaciski o tym samym oznaczeniu i żaden nie jest dzielony (domyślnie); false: wszystkie połączone są zbierane od nowa i numerowane, według scheme, jeśli jest podany
 Only the area around the items, in the middle	Tylko obszar wokół elementów, pośrodku
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Tylko urządzenia tej struktury i tego, co leży poniżej, np. =A1, +L1 lub =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Tylko urządzenia wklejone do późniejszej numeracji (-K1?); wszystkie inne zachowują swoje oznaczenia
@@ -1095,6 +1101,7 @@ Openings: auto (punch of the size, else contour) or contour	Otwory: auto (stempe
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Otwiera lub zamyka zaciski rozłączalne, przełączane i bezpiecznikowe listwy: strony otwartego zacisku to osobne sieci na rysunku, na listach i w raportach zacisków; zabezpieczenia, dobór kabli, obciążenia i zwarcia są obliczane przy zamkniętym zacisku
 Operating pressure in bar (0 = hose ratings are not checked)	Ciśnienie robocze w bar (0 = klasy ciśnienia węży nie są sprawdzane)
 Operations	Operacje
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Optymalizuje zaciski listwy narysowane w częściach: połączone ze sobą rysunki są zbierane w kompletne zaciski, aż połączonych jest tyle punktów połączeń, ile ma artykuł, a te otrzymują oznaczenia z artykułu. Żaden potencjał nie jest rozdzielany: podzielony zacisk otrzymuje mostek. To, co nie może wziąć udziału, pozostaje bez zmian i jest wymienione w left_out z podaniem przyczyny
 Option name	Nazwa opcji
 Option name, e.g. STARTER	Nazwa opcji, np. STARTER
 Option {} needs the form name=value	Opcja {} wymaga postaci nazwa=wartość
@@ -1258,6 +1265,7 @@ Puts a socket outlet, switch, light, heating element, junction box or device con
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Wstawia obserwatora do pomieszczenia: osobę, której olśnienie od opraw jest oceniane (UGR), w danym miejscu, z wysokością oczu i kierunkiem patrzenia; pomieszczenie bez obserwatorów jest oceniane na przyjętych miejscach siedzących w siatce, które patrzą wzdłuż obu osi pomieszczenia
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Umieszcza zawartość opcji projektu zachowaną bez strony (podaje ją check_project_data) na stronie, a zachowaną stronę za nią; zawartość nieaktywnej opcji pozostaje tam wyłączona
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Umieszcza na suficie pomieszczenia najmniejsze regularne pole opraw danego artykułu, które osiąga wymagane natężenie oświetlenia (zob. estimate_luminaires), w miejsce wiszących tam opraw; podaje pole i umieszczone elementy
+Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	Umieszcza połączone ze sobą zaciski obok siebie na listwie (domyślnie); nie na listwie, której obszary mają artykuły
 Quantity (default 1)	Ilość (domyślnie 1)
 Quantity per end (default 1)	Ilość na koniec (domyślnie 1)
 R/X ratio of the supply impedance	Stosunek R/X impedancji sieci zasilającej
@@ -1570,6 +1578,10 @@ Terminal designation to put it before; without it: at the end	Oznaczenie zacisku
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Oznaczenie zacisku albo klucz zacisku na piętrze ustawionym na symbolu (3@2)
 Terminal designations in strip order, separated by commas	Oznaczenia zacisków w kolejności listwy, rozdzielone przecinkami
 Terminal order, levels, jumpers, spare terminals and accessories	Kolejność zacisków, piętra, mostki, zaciski rezerwowe i akcesoria
+Terminal part for the N terminals	Artykuł zacisku dla zacisków N
+Terminal part for the PE terminals	Artykuł zacisku dla zacisków PE
+Terminal part for the shield terminals	Artykuł zacisku dla zacisków ekranu
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Artykuł zacisku dla zacisków, które nie są zaciskami N, PE ani ekranu; bez niego zachowują swój
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Zaciski lub piny przewodu neutralnego: number (domyślnie), count (pozostają, a na każdy pomijany jest numer) lub skip (pozostają i nie zajmują numeru)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Zaciski lub piny przewodu ochronnego: number (domyślnie), count lub skip, jak dla n
 Text after the number	Tekst po numerze

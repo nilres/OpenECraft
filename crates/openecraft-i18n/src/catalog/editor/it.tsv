@@ -233,6 +233,7 @@ All pages	Tutte le pagine
 All pages in the simulated state (PDF)	Tutte le pagine nello stato simulato (PDF)
 All report pages	Tutte le pagine di report
 All rows are numbered; mark rows to number only these.	Vengono numerate tutte le righe; contrassegna le righe per numerare solo quelle.
+All terminals of {} that are drawn in pieces	Tutti i morsetti di {} disegnati in parti
 All the way down	Completamente abbassata
 All user symbols as library file	Tutti i simboli utente come file di libreria
 All wires of this potential are highlighted.	Tutti i conduttori di questo potenziale sono evidenziati.
@@ -243,6 +244,7 @@ Along:	Con:
 Also copy revisions, checkpoints and review records	Copia anche revisioni, punti di controllo e note di revisione
 Also for other devices with auxiliary contacts	Anche per altri dispositivi con contatti ausiliari
 Also taken back, as they were made after it: {}	Annullati anche questi, perché eseguiti dopo: {}
+Also the PE terminals	Anche i morsetti PE
 Also the groups that do not fit the function definition	Anche i gruppi che non corrispondono alla definizione di funzione
 Alt+click follows this value in the timing diagram	Alt+clic segue questo valore nel diagramma temporale
 Altitude	Altitudine
@@ -606,6 +608,7 @@ Codes of the classes	Codici delle classi
 Codes of the structure management	Codici della gestione strutture
 Collaboration	Collaborazione
 Collect texts from the project	Raccogli testi dal progetto
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Raccoglie le rappresentazioni dei morsetti disegnati in parti in morsetti completi; le righe selezionate, o tutte quelle della morsettiera
 Collision classes	Classi di collisione
 Colour / cross-section	Colore / sezione
 Colour codes of the project	Codici colore del progetto
@@ -1513,10 +1516,13 @@ Keep	Mantieni
 Keep connections	Mantieni collegamenti
 Keep on this page	Mantieni su questa pagina
 Keep sub-pages (3.a, 3.1) with the page before	Mantieni le sottopagine (3.a, 3.1) con la pagina precedente
+Keep the connection point designations	Mantieni le designazioni dei punti di connessione
 Keep the degree of protection	Mantieni il grado di protezione
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Conserva la chiave nell'archivio credenziali del sistema; altrimenti vale fino alla chiusura dell'editor
 Keep the luminaires on the ceiling	Mantieni gli apparecchi di illuminazione a soffitto
+Keep the terminal designations	Mantieni le designazioni dei morsetti
 Keep the values	Mantieni i valori
+Keep their part	Mantieni il loro articolo
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Kept changes	Modifiche conservate
@@ -1804,6 +1810,7 @@ Multiple copy…	Copia multipla…
 Must be connected to the equipotential bonding	Deve essere collegato al collegamento equipotenziale
 My locks	I miei blocchi
 My page	La mia pagina
+N terminals	Morsetti N
 NC data	Dati CN
 NC data (DWG)	Dati NC (DWG)
 NC data (DXF)	Dati NC (DXF)
@@ -1844,6 +1851,7 @@ New errors: open the session log	Nuovi errori: apri il registro della sessione
 New graphics page	Nuova pagina di grafica
 New harness	Nuovo cablaggio
 New items go onto this layer	I nuovi elementi vengono inseriti in questo livello
+New jumpers: {}	Nuovi ponticelli: {}
 New motion	Nuovo movimento
 New mounting layout page	Nuova pagina layout di montaggio
 New option	Nuova opzione
@@ -2003,6 +2011,7 @@ Not in the project parts – synchronize in parts management	Non presente negli 
 Not known until the project is checked again	Non noto finché il progetto non viene verificato di nuovo
 Not led through its control points: see the messages	Non passa per i suoi punti di passaggio: vedere i messaggi
 Not on a wire	Non su un conduttore
+Not optimized: {}	Non ottimizzati: {}
 Not paired, the matching key is not unique ({})	Non abbinati, la chiave non è univoca ({})
 Not saved yet	Non ancora salvato
 Not saved, locked or changed by another user	Non salvato, bloccato o modificato da un altro utente
@@ -2012,6 +2021,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	Non questa volta
 Not working	Non in funzione
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Non è possibile scrivere nulla nella cartella del progetto: le modifiche sono solo nella memoria di questo programma. Lasciarlo aperto e liberare spazio sull'unità, consentire la scrittura nella cartella o ripristinare la connessione: il programma riprova da solo. Oppure salvare il progetto in un altro posto con Salva con nome; se per questo un disegno non può essere letto, lasciare aperto il programma finché la cartella non torna disponibile.
+Nothing changes	Non cambia nulla
 Nothing exchanged yet.	Ancora nessuno scambio.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Non è ancora cambiato nulla. Aziona un dispositivo, oppure fai Alt+clic su un conduttore o un simbolo della pagina per seguirne la tensione o la corrente.
 Nothing has the code {}	Nessun elemento ha il codice {}
@@ -2039,6 +2049,7 @@ Numbering	Numerazione
 Numbers removed from {} wires	Numeri rimossi da {} conduttori
 Numeric	Numerico
 Observer	Osservatore
+Of a terminal whose part names none; 0: not given	Di un morsetto il cui articolo non ne indica; 0: non indicato
 Of the outer diameter, as laid fixed	Del diametro esterno, in posa fissa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Del diametro esterno; le tubazioni sono curvate con curve di un diametro e mezzo
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Disattivato: nell'arco di un anno meteorologico le schermature solari sono come impostate nelle ore in cui il sole illumina il piano di lavoro e alzate nelle altre. Attivato: restano come impostate tutto l'anno
@@ -2065,6 +2076,7 @@ One level up	Un livello più in alto
 One row per label	Una riga per etichetta
 Only a join has separators	Solo un join ha separatori
 Only a project folder (.oecproj) has a project ID	Solo una cartella di progetto (.oecproj) ha un ID progetto
+Only connected points without a designation get one; otherwise all are given anew	Solo i punti collegati senza designazione ne ricevono una; altrimenti tutte sono assegnate di nuovo
 Only designations with ?	Solo designazioni con ?
 Only devices on the current page	Solo i dispositivi sulla pagina corrente
 Only frames no page uses can be deleted	Possono essere eliminate solo le cornici non utilizzate da alcuna pagina
@@ -2076,6 +2088,7 @@ Only parts whose function template provides the device's main function	Solo arti
 Only rows that pass all filters are shown	Vengono mostrate solo le righe che soddisfano tutti i filtri
 Only tags with a question mark (pasted to number later)	Solo sigle con un punto interrogativo (incollate per numerarle dopo)
 Only terminal parts whose function templates fit the terminals of the area	Solo articoli morsetto i cui modelli di funzione si adattano ai morsetti dell'area
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Solo i morsetti con la stessa designazione vengono riuniti; altrimenti tutti quelli collegati vengono raccolti di nuovo e numerati
 Only the devices of a structure	Solo i dispositivi di una struttura
 Only the largest body	Solo il corpo più grande
 Only the selected devices ({})	Solo i dispositivi selezionati ({})
@@ -2151,6 +2164,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Apri…
 Operate	Aziona
 Operations / year	Manovre / anno
+Optimize	Ottimizza
+Optimize pieces…	Ottimizza parti…
+Optimize terminals drawn in pieces	Ottimizza i morsetti disegnati in parti
 Option	Opzione
 Option {}	Opzione {}
 Optional	Facoltativa
@@ -2193,6 +2209,7 @@ Own place	Posizione propria
 PCT loops (pre-planning)	Loop PCT (preprogettazione)
 PDF with comments	PDF con commenti
 PDF {}	PDF {}
+PE terminals	Morsetti PE
 PLC hardware and bus topology	Hardware PLC e topologia bus
 PLC overview	Panoramica PLC
 PLC program	Programma PLC
@@ -2440,6 +2457,7 @@ Property removed with {} values	Proprietà rimossa con {} valori
 Protective conductor (PE)	Conduttore di protezione (PE)
 Publish	Pubblica
 Put a room here	Metti qui un locale
+Put connected terminals side by side	Metti affiancati i morsetti collegati
 Put in	Inserisci
 Put into the schematic	Metti nello schema
 Put into the vault	Inserisci nel vault
@@ -2880,6 +2898,7 @@ Share of the capacity kept free for later additions	Quota della capacità lascia
 Share of the working plane that has it	Quota del piano di lavoro che lo raggiunge
 Shared project {} – revision {}, user {}	Progetto condiviso {} – revisione {}, utente {}
 Shield pigtail	Pigtail schermo
+Shield terminals	Morsetti per lo schermo
 Shielded	Schermato
 Shielded analogue cables	Cavi analogici schermati
 Shielded drive cables	Cavi degli azionamenti schermati
@@ -3326,6 +3345,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Il progetto aperto ha un proprio numero di passi di annullamento: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Il simbolo aperto contiene oggetti: importare il disegno come nuovo simbolo o aggiungerlo al simbolo aperto?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Il giornale delle operazioni del progetto non può essere scritto e i file del progetto attendono: la risposta sul formato di file più recente, oppure la fine di un'attività o di un'unione nella cartella. Fino ad allora le modifiche sono solo nella memoria di questo programma. Lasciarlo aperto; Salva dice che cosa attendono i file.
+The order of the terminals on the strip changes	L'ordine dei morsetti sulla morsettiera cambia
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Le norme ordinate in cui si cercano gli elementi di libreria del progetto, gli elenchi dei singoli tipi e ogni elemento con la sua norma e il suo blocco
 The page belongs to a switched-off option – read only	La pagina appartiene a un'opzione disattivata – sola lettura
 The page has changed	La pagina è cambiata
@@ -3476,6 +3496,7 @@ The workspace file holds no workspace	Il file di aree di lavoro non contiene alc
 The workspace of the command line could not be opened: {}	Impossibile aprire l'area di lavoro della riga di comando: {}
 The year of the room is calculated sky patch by sky patch	L'anno del locale viene calcolato porzione di cielo per porzione di cielo
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	L'anno meteorologico del lotto: letto da un file meteo (EPW), composto da giorni tipici per il suo luogo oppure rimosso di nuovo
+The {} marked terminals of {}	I {} morsetti selezionati di {}
 Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure e barre si impostano nel pannello Edifici.
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
@@ -4191,6 +4212,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} pagine)
 {} – {} ({} pages, {} frozen)	{} – {} ({} pagine, {} congelate)
 {} – {} here (Esc cancels)	{} – {} qui (Esc annulla)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: rappresentazioni {}, punti di connessione {}, articolo {}
 {}, freestanding	{}, a terra
 {}, {} (copy of {}, revision {})	{}, {} (copia di {}, revisione {})
 {}: a year made up of typical days	{}: un anno composto da giorni tipici

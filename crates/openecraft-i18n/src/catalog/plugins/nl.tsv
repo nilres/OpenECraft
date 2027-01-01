@@ -82,6 +82,7 @@ Also remove entries the project no longer uses	Ook items verwijderen die het pro
 Also renumber terminal strips, plugs and PLC cards	Ook klemmenstroken, stekkers en PLC-kaarten opnieuw nummeren
 Also renumber wires with a fixed number	Ook draden met een vast nummer opnieuw nummeren
 Also send every item the master library does not have	Ook elk item verzenden dat de hoofdbibliotheek niet heeft
+Also the PE terminals (default: they stay where they are)	Ook de PE-klemmen (standaard: ze blijven waar ze zijn)
 Also the items of layers that are not printed	Ook de elementen van lagen die niet worden afgedrukt
 Also the terminal parts that do not fit, with the reason	Ook de klemartikelen die niet passen, met de reden
 Also what inactive project options switch off; these hits name their option	Ook wat inactieve projectopties uitschakelen; deze treffers noemen hun optie
@@ -220,6 +221,7 @@ Connection point designation or number (1, 2, …)	Aansluitbenaming of nummer (1
 Connection point designations separated by commas or blanks	Aansluitbenamingen gescheiden door komma's of spaties
 Connection point designations, comma separated, e.g. 13,14	Aansluitbenamingen, gescheiden door komma's, bijv. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Aansluitpunt, bijv. -K1:13, of een apparaat, bijv. -K1 (al zijn aansluitpunten)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Aansluitpunten behouden hun benamingen en alleen verbonden aansluitpunten zonder benaming krijgen er een (standaard); false: alle worden opnieuw toegekend, die van aansluitpunten waarop niets is aangesloten worden gewist
 Connector id (required unless removing)	Connector-ID (vereist, behalve bij verwijderen)
 Connects two connection points with wires routed around symbols and other wires	Verbindt twee aansluitpunten met draden die om symbolen en andere draden heen worden gerouteerd
 Constraints of the panel layout	Voorwaarden van de kastindeling
@@ -590,6 +592,7 @@ Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standa
 Ids of the pages to move, instead of or beside their names	ID's van de te verplaatsen pagina's, in plaats van of naast hun namen
 Ids of the symbols of the pins to move (see get_plug)	Id's van de symbolen van de te verplaatsen pennen (zie get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id's van de symbolen van de te nummeren pennen (zie get_plug); zonder deze alle
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	Id's van de te optimaliseren klemmen of delen (zie get_strip), ook van klemmen die één keer zijn getekend; zonder deze alle van de strook die in delen zijn getekend
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id's van de samen te voegen klemmen (zie get_strip); een blok doet met al zijn etages mee
 Ids of the terminals to move (see get_strip)	Id's van de te verplaatsen klemmen (zie get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id's van de te nummeren klemmen (zie get_strip); zonder deze alle
@@ -1018,6 +1021,7 @@ Note, e.g. what the problem is	Notitie, bijv. wat het probleem is
 Nothing to copy: devices are placed once	Niets te kopiëren: apparaten worden maar één keer geplaatst
 Nothing to remove: {} {}	Niets te verwijderen: {} {}
 Number of columns	Aantal kolommen
+Number of connection points of a terminal whose part names none	Aantal aansluitpunten van een klem waarvan het artikel er geen noemt
 Number of copies (default 1)	Aantal kopieën (standaard 1)
 Number of cores of the cable (default: 3, three-phase 5)	Aantal aders van de kabel (standaard: 3, driefasig 5)
 Number of equal bars	Aantal gelijke rails
@@ -1060,10 +1064,12 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Alleen regels zonder vertaling in deze taal
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
 Only list what would be sent (default true); false sends it	Alleen tonen wat zou worden verzonden (standaard true); false verzendt het
+Only lists what would change, nothing is changed	Toont alleen wat er zou veranderen, er wordt niets gewijzigd
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Alleen meters, generieke functies en functies die het potentiaal doorgeven geven paren aansluitpunten op
 Only schematic, overview and graphics pages keep a grid size	Alleen schema-, overzichts- en grafische pagina's bewaren een rastergrootte
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
 Only shows what would change	Toont alleen wat er zou veranderen
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Alleen klemmen met dezelfde aanduiding worden samengevoegd en geen enkele wordt opgedeeld (standaard); false: alle verbonden klemmen worden opnieuw verzameld en genummerd, volgens scheme als dat is opgegeven
 Only the area around the items, in the middle	Alleen het gebied rond de elementen, in het midden
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Alleen de apparaten van deze structuur en van wat eronder ligt, bijv. =A1, +L1 of =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Alleen de apparaten die zijn geplakt om later te nummeren (-K1?); alle andere behouden hun aanduidingen
@@ -1094,6 +1100,7 @@ Openings: auto (punch of the size, else contour) or contour	Uitsparingen: auto (
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Opent of sluit scheidings-, schakel- en zekeringklemmen van een strook: de zijden van een open klem zijn gescheiden netten in de tekening, de lijsten en de klemmenrapporten; beveiliging, kabeldimensionering, belastingen en kortsluiting worden met gesloten klem berekend
 Operating pressure in bar (0 = hose ratings are not checked)	Werkdruk in bar (0 = drukklassen van de slangen worden niet gecontroleerd)
 Operations	Bewerkingen
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Optimaliseert de klemmen van een strook die in delen zijn getekend: met elkaar verbonden weergaven worden tot volledige klemmen verzameld, tot er zoveel aansluitpunten zijn verbonden als het artikel heeft, en deze krijgen de benamingen van het artikel. Geen potentiaal wordt gescheiden: een opgedeelde klem krijgt een brug. Wat niet kan meedoen, blijft zoals het is en staat met de reden onder left_out
 Option name	Optienaam
 Option name, e.g. STARTER	Optienaam, bijv. STARTER
 Option {} needs the form name=value	Optie {} vereist de vorm naam=waarde
@@ -1257,6 +1264,7 @@ Puts a socket outlet, switch, light, heating element, junction box or device con
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Zet een waarnemer in een ruimte: iemand van wie de verblinding door de armaturen wordt beoordeeld (UGR), op een plaats, met de hoogte van de ogen en een kijkrichting; een ruimte zonder waarnemers wordt beoordeeld op aangenomen zitplaatsen op een raster die langs beide assen van de ruimte kijken
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Zet inhoud van projectopties die zonder pagina is bewaard (check_project_data noemt die) op een pagina, een bewaarde pagina erachter; inhoud van een inactieve optie blijft daar uitgeschakeld
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Zet het kleinste regelmatige veld armaturen van een artikel dat de gevraagde verlichtingssterkte haalt (zie estimate_luminaires) op het plafond van een ruimte, in plaats van de armaturen die daar hangen; geeft het veld en de geplaatste posities
+Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	Zet de klemmen die met elkaar zijn verbonden naast elkaar op de strook (standaard); niet op een strook waarvan de gebieden artikelen hebben
 Quantity (default 1)	Aantal (standaard 1)
 Quantity per end (default 1)	Aantal per einde (standaard 1)
 R/X ratio of the supply impedance	R/X-verhouding van de netimpedantie
@@ -1569,6 +1577,10 @@ Terminal designation to put it before; without it: at the end	Aanduiding van de 
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Klemaanduiding, of de sleutel van een klem op een etage op het symbool (3@2)
 Terminal designations in strip order, separated by commas	Klemaanduidingen in strookvolgorde, gescheiden door komma's
 Terminal order, levels, jumpers, spare terminals and accessories	Klemvolgorde, etages, bruggen, reserveklemmen en toebehoren
+Terminal part for the N terminals	Klemartikel voor de N-klemmen
+Terminal part for the PE terminals	Klemartikel voor de PE-klemmen
+Terminal part for the shield terminals	Klemartikel voor de klemmen van de afscherming
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Klemartikel voor de klemmen die geen N-, PE- of afschermingsklemmen zijn; zonder dit behouden ze het hunne
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Klemmen of pennen van een neutrale geleider: number (standaard), count (ze blijven en voor elk wordt een nummer overgeslagen) of skip (ze blijven en krijgen geen nummer)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Klemmen of pennen van een beschermingsgeleider: number (standaard), count of skip, zoals bij n
 Text after the number	Tekst na het nummer

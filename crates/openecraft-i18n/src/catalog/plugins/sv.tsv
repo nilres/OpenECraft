@@ -82,6 +82,7 @@ Also remove entries the project no longer uses	Ta även bort poster som projekte
 Also renumber terminal strips, plugs and PLC cards	Numrera även om plintrader, kontaktdon och PLC-kort
 Also renumber wires with a fixed number	Numrera även om ledningar med fast nummer
 Also send every item the master library does not have	Skicka även varje objekt som huvudbiblioteket inte har
+Also the PE terminals (default: they stay where they are)	Även PE-plintarna (standard: de stannar där de är)
 Also the items of layers that are not printed	Även objekten på lager som inte skrivs ut
 Also the terminal parts that do not fit, with the reason	Även de plintartiklar som inte passar, med orsaken
 Also what inactive project options switch off; these hits name their option	Även det som inaktiva projektalternativ stänger av; dessa träffar anger sitt alternativ
@@ -220,6 +221,7 @@ Connection point designation or number (1, 2, …)	Anslutningspunktsbeteckning e
 Connection point designations separated by commas or blanks	Anslutningspunktsbeteckningar åtskilda med kommatecken eller blanksteg
 Connection point designations, comma separated, e.g. 13,14	Anslutningspunktsbeteckningar, kommaseparerade, t.ex. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Anslutningspunkt, t.ex. -K1:13, eller en enhet, t.ex. -K1 (alla dess anslutningspunkter)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Anslutningspunkterna behåller sina beteckningar och bara anslutna utan beteckning får en (standard); false: alla ges på nytt, och de för punkter som inget är anslutet till töms
 Connector id (required unless removing)	Anslutnings-ID (krävs utom vid borttagning)
 Connects two connection points with wires routed around symbols and other wires	Ansluter två anslutningspunkter med ledningar som dras runt symboler och andra ledningar
 Constraints of the panel layout	Villkor för skåplayouten
@@ -590,6 +592,7 @@ Ids of the kept content (default: all of it)	Id:n för det bevarade innehållet 
 Ids of the pages to move, instead of or beside their names	ID för sidorna som ska flyttas, i stället för eller utöver namnen
 Ids of the symbols of the pins to move (see get_plug)	Id för symbolerna för stiften som ska flyttas (se get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id för symbolerna för de stift som ska numreras (se get_plug); utan dem alla
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID för de plintar eller delar som ska optimeras (se get_strip), även för plintar som är ritade en gång; utan dem alla i plintraden som är ritade i delar
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id för plintarna som ska förenas (se get_strip); ett block förenas med alla sina våningar
 Ids of the terminals to move (see get_strip)	Id för plintarna som ska flyttas (se get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id för de plintar som ska numreras (se get_strip); utan dem alla
@@ -1018,6 +1021,7 @@ Note, e.g. what the problem is	Anteckning, t.ex. vad problemet är
 Nothing to copy: devices are placed once	Inget att kopiera: apparater placeras bara en gång
 Nothing to remove: {} {}	Inget att ta bort: {} {}
 Number of columns	Antal kolumner
+Number of connection points of a terminal whose part names none	Antal anslutningspunkter på en plint vars artikel inte anger några
 Number of copies (default 1)	Antal kopior (standard 1)
 Number of cores of the cable (default: 3, three-phase 5)	Antal ledare i kabeln (standard: 3, trefas 5)
 Number of equal bars	Antal likadana skenor
@@ -1060,10 +1064,12 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Endast rader utan översättning till det här språket
 Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändra ingenting
 Only list what would be sent (default true); false sends it	Lista bara vad som skulle skickas (standard true); false skickar det
+Only lists what would change, nothing is changed	Listar bara vad som skulle ändras, inget ändras
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Endast mätare, generiska funktioner och funktioner som för potentialen vidare anger par av anslutningspunkter
 Only schematic, overview and graphics pages keep a grid size	Endast kretsschema-, översikts- och grafiksidor behåller en rutnätsstorlek
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
 Only shows what would change	Visar bara vad som skulle ändras
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Bara plintar med samma beteckning slås ihop och ingen delas upp (standard); false: alla som är förbundna samlas på nytt och numreras, enligt scheme om det anges
 Only the area around the items, in the middle	Bara området runt objekten, i mitten
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Endast apparaterna i denna struktur och det som ligger under den, t.ex. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Endast apparater inklistrade för senare numrering (-K1?); alla andra behåller sina beteckningar
@@ -1094,6 +1100,7 @@ Openings: auto (punch of the size, else contour) or contour	Öppningar: auto (st
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Öppnar eller sluter frånskiljnings-, brytar- och säkringsplintar i en plintrad: sidorna på en öppen är separata nät i ritningen, listorna och plintrapporterna; skydd, kabeldimensionering, laster och kortslutning beräknas med den sluten
 Operating pressure in bar (0 = hose ratings are not checked)	Drifttryck i bar (0 = slangarnas tryckklassning kontrolleras inte)
 Operations	Operationer
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Optimerar de plintar i en plintrad som är ritade i delar: ritade delar som är förbundna med varandra samlas till fullständiga plintar, tills så många anslutningspunkter är anslutna som artikeln har, och dessa får artikelns beteckningar. Ingen potential delas: en plint som delas upp får en bygel. Det som inte kan vara med förblir som det är och listas under left_out med orsaken
 Option name	Alternativnamn
 Option name, e.g. STARTER	Alternativnamn, t.ex. STARTER
 Option {} needs the form name=value	Alternativet {} kräver formen namn=värde
@@ -1257,6 +1264,7 @@ Puts a socket outlet, switch, light, heating element, junction box or device con
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Placerar en observatör i ett rum: någon vars bländning från armaturerna värderas (UGR), på en plats, med ögonhöjd och blickriktning; ett rum utan observatörer värderas vid antagna sittplatser i ett rutnät som tittar längs rummets båda axlar
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Placerar innehåll från projektalternativ som är bevarat utan sida (check_project_data anger det) på en sida, en bevarad sida efter den; innehåll från ett inaktivt alternativ förblir avstängt där
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Placerar det minsta regelbundna fältet av armaturer av en artikel som når den krävda belysningsstyrkan (se estimate_luminaires) i ett rums tak, i stället för de armaturer som hänger där; ger fältet och de placerade posterna
+Puts the terminals that are connected with one another side by side on the strip (default); not on a strip whose areas have parts	Ställer plintar som är förbundna med varandra sida vid sida på plintraden (standard); inte på en plintrad vars områden har artiklar
 Quantity (default 1)	Antal (standard 1)
 Quantity per end (default 1)	Antal per ände (standard 1)
 R/X ratio of the supply impedance	R/X-förhållande för nätimpedansen
@@ -1569,6 +1577,10 @@ Terminal designation to put it before; without it: at the end	Beteckning på pli
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Plintbeteckning, eller nyckeln för en plint på en våning satt på symbolen (3@2)
 Terminal designations in strip order, separated by commas	Plintbeteckningar i plintradsordning, åtskilda med kommatecken
 Terminal order, levels, jumpers, spare terminals and accessories	Plintordning, våningar, byglar, reservplintar och tillbehör
+Terminal part for the N terminals	Plintartikel för N-plintarna
+Terminal part for the PE terminals	Plintartikel för PE-plintarna
+Terminal part for the shield terminals	Plintartikel för skärmplintarna
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Plintartikel för de plintar som inte är N-, PE- eller skärmplintar; utan den behåller de sin
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Plintar eller stift för en neutralledare: number (standard), count (de behålls och ett nummer hoppas över för var och en) eller skip (de behålls och tar inget nummer)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Plintar eller stift för en skyddsledare: number (standard), count eller skip, som för n
 Text after the number	Text efter numret

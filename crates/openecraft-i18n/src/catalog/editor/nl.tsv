@@ -233,6 +233,7 @@ All pages	Alle pagina's
 All pages in the simulated state (PDF)	Alle pagina's in de gesimuleerde toestand (PDF)
 All report pages	Alle rapportpagina's
 All rows are numbered; mark rows to number only these.	Alle rijen worden genummerd; markeer rijen om alleen deze te nummeren.
+All terminals of {} that are drawn in pieces	Alle klemmen van {} die in delen zijn getekend
 All the way down	Helemaal omlaag
 All user symbols as library file	Alle gebruikerssymbolen als bibliotheekbestand
 All wires of this potential are highlighted.	Alle draden van deze potentiaal zijn gemarkeerd.
@@ -243,6 +244,7 @@ Along:	Mee:
 Also copy revisions, checkpoints and review records	Ook revisies, controlepunten en reviewgegevens kopiëren
 Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
 Also taken back, as they were made after it: {}	Ook teruggenomen, omdat ze daarna zijn gemaakt: {}
+Also the PE terminals	Ook de PE-klemmen
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Alt+click follows this value in the timing diagram	Alt+klik volgt deze waarde in het tijddiagram
 Altitude	Opstellingshoogte
@@ -606,6 +608,7 @@ Codes of the classes	Codes van de klassen
 Codes of the structure management	Codes van het structuurbeheer
 Collaboration	Samenwerking
 Collect texts from the project	Teksten uit het project verzamelen
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Verzamelt de weergaven van in delen getekende klemmen tot volledige klemmen; de gemarkeerde rijen, of alle van de strook
 Collision classes	Botsingsklassen
 Colour / cross-section	Kleur / doorsnede
 Colour codes of the project	Kleurcodes van het project
@@ -1513,10 +1516,13 @@ Keep	Behouden
 Keep connections	Verbindingen behouden
 Keep on this page	Op deze pagina bewaren
 Keep sub-pages (3.a, 3.1) with the page before	Subpagina's (3.a, 3.1) bij de vorige pagina houden
+Keep the connection point designations	Aansluitbenamingen behouden
 Keep the degree of protection	Beschermingsgraad behouden
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Sleutel bewaren in de referentieopslag van het systeem; anders geldt hij tot de editor sluit
 Keep the luminaires on the ceiling	De armaturen op het plafond houden
+Keep the terminal designations	Klemaanduidingen behouden
 Keep the values	De waarden behouden
+Keep their part	Hun artikel behouden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
@@ -1804,6 +1810,7 @@ Multiple copy…	Meervoudig kopiëren…
 Must be connected to the equipotential bonding	Moet worden aangesloten op de potentiaalvereffening
 My locks	Mijn vergrendelingen
 My page	Mijn pagina
+N terminals	N-klemmen
 NC data	NC-gegevens
 NC data (DWG)	NC-gegevens (DWG)
 NC data (DXF)	NC-gegevens (DXF)
@@ -1844,6 +1851,7 @@ New errors: open the session log	Nieuwe fouten: sessielogboek openen
 New graphics page	Nieuwe grafiekpagina
 New harness	Nieuwe kabelboom
 New items go onto this layer	Nieuwe elementen komen op deze laag
+New jumpers: {}	Nieuwe bruggen: {}
 New motion	Nieuwe beweging
 New mounting layout page	Nieuwe montageplanpagina
 New option	Nieuwe optie
@@ -2003,6 +2011,7 @@ Not in the project parts – synchronize in parts management	Niet in de projecta
 Not known until the project is checked again	Onbekend tot het project opnieuw wordt gecontroleerd
 Not led through its control points: see the messages	Niet via zijn steunpunten gelegd: zie de meldingen
 Not on a wire	Niet op een draad
+Not optimized: {}	Niet geoptimaliseerd: {}
 Not paired, the matching key is not unique ({})	Niet gekoppeld, de sleutel is niet uniek ({})
 Not saved yet	Nog niet opgeslagen
 Not saved, locked or changed by another user	Niet opgeslagen, vergrendeld of gewijzigd door een andere gebruiker
@@ -2012,6 +2021,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	Deze keer niet
 Not working	Niet in bedrijf
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Er kan niets in de projectmap worden geschreven: de wijzigingen staan alleen in het geheugen van dit programma. Houd het open en maak ruimte vrij op het station, sta schrijven in de map toe of herstel de verbinding ermee: het programma probeert het vanzelf opnieuw. Of sla het project op een andere plaats op met Opslaan als; kan een tekening daarvoor niet worden gelezen, houd het programma dan open tot de map er weer is.
+Nothing changes	Er verandert niets
 Nothing exchanged yet.	Nog niets uitgewisseld.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Er is nog niets veranderd. Bedien een apparaat, of Alt+klik op een draad of een symbool op de pagina om de spanning of stroom ervan te volgen.
 Nothing has the code {}	Niets heeft de code {}
@@ -2039,6 +2049,7 @@ Numbering	Nummering
 Numbers removed from {} wires	Nummers van {} draden verwijderd
 Numeric	Numeriek
 Observer	Waarnemer
+Of a terminal whose part names none; 0: not given	Van een klem waarvan het artikel er geen noemt; 0: niet opgegeven
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Uit: over een weerjaar is de zonwering zoals ingesteld in de uren waarin de zon op het werkvlak schijnt, en omhoog in de andere. Aan: ze blijft het hele jaar zoals ingesteld
@@ -2065,6 +2076,7 @@ One level up	Eén niveau omhoog
 One row per label	Eén rij per label
 Only a join has separators	Alleen een join heeft scheidingstekens
 Only a project folder (.oecproj) has a project ID	Alleen een projectmap (.oecproj) heeft een project-ID
+Only connected points without a designation get one; otherwise all are given anew	Alleen verbonden aansluitpunten zonder benaming krijgen er een; anders worden alle opnieuw toegekend
 Only designations with ?	Alleen benamingen met ?
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
@@ -2076,6 +2088,7 @@ Only parts whose function template provides the device's main function	Alleen ar
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
 Only tags with a question mark (pasted to number later)	Alleen aanduidingen met een vraagteken (geplakt om later te nummeren)
 Only terminal parts whose function templates fit the terminals of the area	Alleen klemartikelen waarvan de functiesjablonen bij de klemmen van het gebied passen
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Alleen klemmen met dezelfde aanduiding worden samengevoegd; anders worden alle verbonden klemmen opnieuw verzameld en genummerd
 Only the devices of a structure	Alleen de apparaten van een structuur
 Only the largest body	Alleen het grootste lichaam
 Only the selected devices ({})	Alleen de geselecteerde apparaten ({})
@@ -2151,6 +2164,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Openen…
 Operate	Bedienen
 Operations / year	Schakelcycli / jaar
+Optimize	Optimaliseren
+Optimize pieces…	Delen optimaliseren…
+Optimize terminals drawn in pieces	In delen getekende klemmen optimaliseren
 Option	Optie
 Option {}	Optie {}
 Optional	Optioneel
@@ -2193,6 +2209,7 @@ Own place	Eigen plaats
 PCT loops (pre-planning)	PCT-lussen (voorplanning)
 PDF with comments	PDF met opmerkingen
 PDF {}	PDF {}
+PE terminals	PE-klemmen
 PLC hardware and bus topology	PLC-hardware en bustopologie
 PLC overview	PLC-overzicht
 PLC program	PLC-programma
@@ -2440,6 +2457,7 @@ Property removed with {} values	Eigenschap met {} waarden verwijderd
 Protective conductor (PE)	Beschermingsgeleider (PE)
 Publish	Publiceren
 Put a room here	Ruimte hier plaatsen
+Put connected terminals side by side	Verbonden klemmen naast elkaar zetten
 Put in	Plaatsen
 Put into the schematic	In het schema zetten
 Put into the vault	In de vault plaatsen
@@ -2880,6 +2898,7 @@ Share of the capacity kept free for later additions	Deel van de capaciteit dat v
 Share of the working plane that has it	Aandeel van het werkvlak dat het haalt
 Shared project {} – revision {}, user {}	Gedeeld project {} – revisie {}, gebruiker {}
 Shield pigtail	Afschermingspigtail
+Shield terminals	Klemmen voor de afscherming
 Shielded	Afgeschermd
 Shielded analogue cables	Afgeschermde analoge kabels
 Shielded drive cables	Afgeschermde aandrijfkabels
@@ -3326,6 +3345,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Het geopende project heeft een eigen aantal ongedaanmaakstappen: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Het geopende symbool bevat objecten: de tekening als nieuw symbool importeren of aan het geopende symbool toevoegen?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Het bewerkingsjournaal van het project kan niet worden geschreven en de bestanden van het project wachten: op uw antwoord over de nieuwste bestandsindeling, of op het einde van een taak of een samenvoeging in de map. Tot dan staan de wijzigingen alleen in het geheugen van dit programma. Houd het open; Opslaan zegt waarop de bestanden wachten.
+The order of the terminals on the strip changes	De volgorde van de klemmen op de strook verandert
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De geordende normen waarin de bibliotheekitems van het project worden gezocht, de lijsten van afzonderlijke soorten en elk item met zijn norm en vastzetting
 The page belongs to a switched-off option – read only	De pagina hoort bij een uitgeschakelde optie – alleen-lezen
 The page has changed	De pagina is gewijzigd
@@ -3476,6 +3496,7 @@ The workspace file holds no workspace	Het werkruimtebestand bevat geen werkruimt
 The workspace of the command line could not be opened: {}	De werkruimte van de opdrachtregel kon niet worden geopend: {}
 The year of the room is calculated sky patch by sky patch	Het jaar van de ruimte wordt hemelvlak voor hemelvlak berekend
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Het weerjaar van het perceel: gelezen uit een weerbestand (EPW), samengesteld uit typische dagen voor zijn plaats, of weer weggehaald
+The {} marked terminals of {}	De {} gemarkeerde klemmen van {}
 Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, maten en rails worden in het deelvenster Gebouwen ingesteld.
 Theme	Thema
 There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
@@ -4191,6 +4212,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} pagina's)
 {} – {} ({} pages, {} frozen)	{} – {} ({} pagina's, {} bevroren)
 {} – {} here (Esc cancels)	{} – hier {} (Esc annuleert)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: weergaven {}, aansluitpunten {}, artikel {}
 {}, freestanding	{}, vrijstaand
 {}, {} (copy of {}, revision {})	{}, {} (kopie van {}, revisie {})
 {}: a year made up of typical days	{}: een jaar samengesteld uit typische dagen

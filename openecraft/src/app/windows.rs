@@ -905,6 +905,7 @@ impl App {
         self.git_clone_window(ctx);
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
+        self.optimize_terminals_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.poles_dialog(ctx);
         self.save_template_window(ctx);

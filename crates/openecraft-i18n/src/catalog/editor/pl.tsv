@@ -233,6 +233,7 @@ All pages	Wszystkie strony
 All pages in the simulated state (PDF)	Wszystkie strony w stanie symulowanym (PDF)
 All report pages	Wszystkie strony raportów
 All rows are numbered; mark rows to number only these.	Numerowane są wszystkie wiersze; zaznacz wiersze, aby ponumerować tylko je.
+All terminals of {} that are drawn in pieces	Wszystkie zaciski {} narysowane w częściach
 All the way down	Całkowicie opuszczona
 All user symbols as library file	Wszystkie symbole użytkownika jako plik biblioteki
 All wires of this potential are highlighted.	Wszystkie przewody tego potencjału są wyróżnione.
@@ -243,6 +244,7 @@ Along:	Razem z:
 Also copy revisions, checkpoints and review records	Kopiuj także rewizje, punkty kontrolne i zapisy przeglądów
 Also for other devices with auxiliary contacts	Także dla innych urządzeń ze stykami pomocniczymi
 Also taken back, as they were made after it: {}	Cofnięto także, ponieważ wykonano je później: {}
+Also the PE terminals	Także zaciski PE
 Also the groups that do not fit the function definition	Także grupy, które nie pasują do definicji funkcji
 Alt+click follows this value in the timing diagram	Alt+kliknięcie śledzi tę wartość na wykresie czasowym
 Altitude	Wysokość n.p.m.
@@ -606,6 +608,7 @@ Codes of the classes	Kody klas
 Codes of the structure management	Kody zarządzania strukturą
 Collaboration	Współpraca
 Collect texts from the project	Zbierz teksty z projektu
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Zbiera rysunki zacisków narysowanych w częściach w kompletne zaciski; zaznaczone wiersze lub wszystkie z listwy
 Collision classes	Klasy kolizji
 Colour / cross-section	Kolor / przekrój
 Colour codes of the project	Kody kolorów projektu
@@ -1514,10 +1517,13 @@ Keep	Zachowaj
 Keep connections	Zachowaj połączenia
 Keep on this page	Zachowaj na tej stronie
 Keep sub-pages (3.a, 3.1) with the page before	Zachowaj podstrony (3.a, 3.1) przy poprzedniej stronie
+Keep the connection point designations	Zachowaj oznaczenia punktów połączeń
 Keep the degree of protection	Zachowaj stopień ochrony
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Przechowuj klucz w magazynie poświadczeń systemu; w przeciwnym razie obowiązuje do zamknięcia edytora
 Keep the luminaires on the ceiling	Zachowaj oprawy na suficie
+Keep the terminal designations	Zachowaj oznaczenia zacisków
 Keep the values	Zachowaj wartości
+Keep their part	Zachowaj ich artykuł
 Keep this route when recalculating, as long as it is still possible	Zachowaj tę trasę przy ponownym obliczaniu, dopóki jest to możliwe
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pozostawia stronę na miejscu: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
 Kept changes	Zachowane zmiany
@@ -1805,6 +1811,7 @@ Multiple copy…	Kopiuj wielokrotnie…
 Must be connected to the equipotential bonding	Musi być przyłączona do połączeń wyrównawczych
 My locks	Moje blokady
 My page	Moja strona
+N terminals	Zaciski N
 NC data	Dane NC
 NC data (DWG)	Dane NC (DWG)
 NC data (DXF)	Dane NC (DXF)
@@ -1845,6 +1852,7 @@ New errors: open the session log	Nowe błędy: otwórz dziennik sesji
 New graphics page	Nowa strona grafiki
 New harness	Nowa wiązka
 New items go onto this layer	Nowe elementy trafiają na tę warstwę
+New jumpers: {}	Nowe mostki: {}
 New motion	Nowy ruch
 New mounting layout page	Nowa strona planu montażu
 New option	Nowa opcja
@@ -2004,6 +2012,7 @@ Not in the project parts – synchronize in parts management	Brak wśród artyku
 Not known until the project is checked again	Nieznane, dopóki projekt nie zostanie ponownie sprawdzony
 Not led through its control points: see the messages	Nie przechodzi przez swoje punkty pośrednie: zobacz komunikaty
 Not on a wire	Nie na przewodzie
+Not optimized: {}	Nie zoptymalizowano: {}
 Not paired, the matching key is not unique ({})	Niepołączone, klucz nie jest jednoznaczny ({})
 Not saved yet	Jeszcze nie zapisano
 Not saved, locked or changed by another user	Nie zapisano, zablokowane lub zmienione przez innego użytkownika
@@ -2013,6 +2022,7 @@ Not the shared project: changes are saved locally until it is opened on the proj
 Not this time	Nie tym razem
 Not working	Nie pracuje
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	W folderze projektu nie można nic zapisać: zmiany są tylko w pamięci tego programu. Pozostaw go otwarty i zwolnij miejsce na dysku, zezwól na zapis w folderze albo przywróć połączenie z nim: program sam ponawia próby. Możesz też zapisać projekt w innym miejscu poleceniem Zapisz jako; jeśli nie można do tego odczytać rysunku, pozostaw program otwarty, aż folder będzie znów dostępny.
+Nothing changes	Nic się nie zmienia
 Nothing exchanged yet.	Jeszcze niczego nie wymieniono.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Nic się jeszcze nie zmieniło. Przełącz urządzenie albo kliknij z klawiszem Alt przewód lub symbol na stronie, aby śledzić jego napięcie lub prąd.
 Nothing has the code {}	Nic nie ma kodu {}
@@ -2040,6 +2050,7 @@ Numbering	Numeracja
 Numbers removed from {} wires	Usunięto numery z przewodów: {}
 Numeric	Liczbowy
 Observer	Obserwator
+Of a terminal whose part names none; 0: not given	Dla zacisku, którego artykuł ich nie podaje; 0: nie podano
 Of the outer diameter, as laid fixed	Średnicy zewnętrznej, ułożone na stałe
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Średnicy zewnętrznej; rury są gięte kolanami o promieniu półtorej średnicy
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Wył.: w ciągu roku pogodowego osłony są tak, jak ustawiono, w godzinach, w których słońce świeci na płaszczyznę roboczą, a w pozostałych podniesione. Wł.: pozostają tak, jak ustawiono, przez cały rok
@@ -2066,6 +2077,7 @@ One level up	Poziom wyżej
 One row per label	Jeden wiersz na etykietę
 Only a join has separators	Tylko join ma separatory
 Only a project folder (.oecproj) has a project ID	Tylko folder projektu (.oecproj) ma identyfikator projektu
+Only connected points without a designation get one; otherwise all are given anew	Tylko połączone punkty bez oznaczenia je otrzymują; w przeciwnym razie wszystkie są nadawane od nowa
 Only designations with ?	Tylko oznaczenia z ?
 Only devices on the current page	Tylko urządzenia na bieżącej stronie
 Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie używa żadna strona
@@ -2077,6 +2089,7 @@ Only parts whose function template provides the device's main function	Tylko art
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
 Only tags with a question mark (pasted to number later)	Tylko oznaczenia ze znakiem zapytania (wklejone do późniejszej numeracji)
 Only terminal parts whose function templates fit the terminals of the area	Tylko artykuły zacisków, których szablony funkcji pasują do zacisków obszaru
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Łączone są tylko zaciski o tym samym oznaczeniu; w przeciwnym razie wszystkie połączone są zbierane od nowa i numerowane
 Only the devices of a structure	Tylko urządzenia struktury
 Only the largest body	Tylko największa bryła
 Only the selected devices ({})	Tylko wybrane urządzenia ({})
@@ -2152,6 +2165,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Otwórz…
 Operate	Przełącz
 Operations / year	Cykle łączeniowe / rok
+Optimize	Optymalizuj
+Optimize pieces…	Optymalizuj części…
+Optimize terminals drawn in pieces	Optymalizacja zacisków narysowanych w częściach
 Option	Opcja
 Option {}	Opcja {}
 Optional	Opcjonalna
@@ -2194,6 +2210,7 @@ Own place	Własne miejsce
 PCT loops (pre-planning)	Pętle AKPiA (planowanie wstępne)
 PDF with comments	PDF z komentarzami
 PDF {}	PDF {}
+PE terminals	Zaciski PE
 PLC hardware and bus topology	Sprzęt PLC i topologia magistrali
 PLC overview	Przegląd PLC
 PLC program	Program PLC
@@ -2441,6 +2458,7 @@ Property removed with {} values	Usunięto właściwość z {} wartościami
 Protective conductor (PE)	Przewód ochronny (PE)
 Publish	Opublikuj
 Put a room here	Umieść tu pomieszczenie
+Put connected terminals side by side	Umieść połączone zaciski obok siebie
 Put in	Wstaw
 Put into the schematic	Dodaj do schematu
 Put into the vault	Umieść w magazynie Vault
@@ -2881,6 +2899,7 @@ Share of the capacity kept free for later additions	Część pojemności pozosta
 Share of the working plane that has it	Udział płaszczyzny roboczej, który je ma
 Shared project {} – revision {}, user {}	Projekt współdzielony {} – rewizja {}, użytkownik {}
 Shield pigtail	Pigtail ekranu
+Shield terminals	Zaciski ekranu
 Shielded	Ekranowany
 Shielded analogue cables	Ekranowane kable analogowe
 Shielded drive cables	Ekranowane kable napędów
@@ -3327,6 +3346,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Otwarty projekt ma własną liczbę kroków cofania: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Otwarty symbol zawiera obiekty: zaimportować rysunek jako nowy symbol czy dołączyć go do otwartego symbolu?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Nie można zapisać dziennika operacji projektu, a pliki projektu czekają: na odpowiedź w sprawie najnowszego formatu pliku albo na koniec zadania lub scalania w folderze. Do tego czasu zmiany są tylko w pamięci tego programu. Pozostaw go otwarty; polecenie Zapisz podaje, na co czekają pliki.
+The order of the terminals on the strip changes	Kolejność zacisków na listwie się zmienia
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Uporządkowane normy, w których szuka się elementów biblioteki projektu, listy pojedynczych rodzajów oraz każdy element z jego normą i przypięciem
 The page belongs to a switched-off option – read only	Strona należy do wyłączonej opcji – tylko do odczytu
 The page has changed	Strona uległa zmianie
@@ -3477,6 +3497,7 @@ The workspace file holds no workspace	Plik obszarów roboczych nie zawiera żadn
 The workspace of the command line could not be opened: {}	Nie można otworzyć obszaru roboczego z wiersza poleceń: {}
 The year of the room is calculated sky patch by sky patch	Rok pomieszczenia jest obliczany pole nieba po polu nieba
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Rok pogodowy działki: odczytany z pliku pogodowego (EPW), złożony z typowych dni dla jej miejsca lub ponownie usunięty
+The {} marked terminals of {}	Zaznaczone zaciski ({}) z {}
 Their places, sizes and busbars are set in the Buildings pane.	Ich miejsca, wymiary i szyny ustawia się w panelu Budynki.
 Theme	Motyw
 There are several planned devices {} in the segment: change the tag of one of them	W segmencie jest kilka zaplanowanych urządzeń {}: zmień oznaczenie jednego z nich
@@ -4196,6 +4217,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} (strony: {})
 {} – {} ({} pages, {} frozen)	{} – {} (stron: {}, zamrożonych: {})
 {} – {} here (Esc cancels)	{} – {} tutaj (Esc anuluje)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: rysunki {}, punkty połączeń {}, artykuł {}
 {}, freestanding	{}, naziemne
 {}, {} (copy of {}, revision {})	{}, {} (kopia {}, rewizja {})
 {}: a year made up of typical days	{}: rok złożony z typowych dni
