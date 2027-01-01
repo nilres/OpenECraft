@@ -1,7 +1,7 @@
 //! The standards of a project (roadmap 3.6, ADR 0006): an ordered list, first match wins
 //! down to General. The project's own fields (`forms.frames`, `forms.title_blocks`, `forms.reports`,
 //! `forms.schemes`, `forms.report_defs`, `layout.macros`, `page_templates`, `plot_table`, `property_db.replacements`,
-//! `marking.schemes`, `integration.import_schemes`, `integration.export_profiles`, `numbering_schemes`, `comparison_schemes`,
+//! `marking.schemes`, `integration.import_schemes`, `integration.export_profiles`, `numbering_schemes`, `comparison_schemes`, `scheme_bundles.bundles`,
 //! `component_classes`, `member_numberings`) are the items of General;
 //! [`Standards::libraries`] holds
 //! those of the other standards. Every lookup of an item of a kind a standard can hold
@@ -34,6 +34,7 @@ use super::props::Scheme as PropertyScheme;
 use super::revision_index::IndexScheme;
 use super::symlib::{SymbolList, UserSymbol};
 use super::revision_style::RevisionStyle;
+use super::workflow_bundle::WorkflowBundle;
 use super::extra::Extra;
 use super::{Page, Project, ReportId, SymbolInst};
 use crate::symlib::SymbolStandards;
@@ -82,6 +83,7 @@ pub const KINDS: [&str; 31] = [
     "numbering_scheme",
     "comparison_scheme",
     "component_class",
+    "workflow_bundle",
     "member_numbering",
 ];
 
@@ -391,6 +393,12 @@ impl Item for UserSymbol {
 }
 
 impl Item for Shared<Macro> {
+    fn key(&self) -> Cow<'_, str> {
+        Cow::Borrowed(&self.name)
+    }
+}
+
+impl Item for WorkflowBundle {
     fn key(&self) -> Cow<'_, str> {
         Cow::Borrowed(&self.name)
     }
@@ -709,6 +717,7 @@ held_kinds! {
     "revision_index_scheme" revision_index_scheme: Vec<IndexScheme> = |p| &p.revision_marking.index_schemes;
     "symbol" symbol: SymbolList = |p| &p.symbols;
     "component_class" component_class: Vec<Shared<Macro>> = |p| &p.component_classes;
+    "workflow_bundle" workflow_bundle: Vec<WorkflowBundle> = |p| &p.scheme_bundles.bundles;
     "member_numbering" member_numbering: Vec<MemberNumbering> = |p| &p.member_numberings;
 }
 
@@ -827,6 +836,7 @@ impl Project {
             "export_profile" => tr_fmt!("The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "numbering_scheme" => tr_fmt!("The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "comparison_scheme" => tr_fmt!("The comparison scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
+            "workflow_bundle" => tr_fmt!("The workflow bundle {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "property_scheme" => tr_fmt!("The property arrangement {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "check_scheme" => tr_fmt!("The check scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "symbol" => tr_fmt!("The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
