@@ -119,6 +119,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   mène à un fichier que la copie prend de toute façon dans ces dossiers : un lien vers un
   dossier, hors du dossier de projet ou vers rien est laissé de côté, et la réponse le
   nomme dans `left_out`. Il en va de même pour une archive.
+- **Archiver et restaurer** : `archive_project --path <fichier>.oecz` accepte un `--scope` comme une copie (`full`, `without_reports`,
+  `header`, `interactive`) ; l'archive d'une partie le dit et est un projet à part entière. `archive_info --path <fichier>.oecz
+  --folder <dossier>` liste, sans rien écrire, les fichiers que la restauration y remplacerait, supprimerait,
+  ajouterait ou laisserait tels quels. `restore_archive --path <fichier>.oecz --folder <dossier>` la restaure comme dossier de projet dans un dossier
+  nouveau ou vide ; sur un projet seulement avec `--replace`, qui déplace d'abord ce projet à côté du dossier sous
+  `<dossier>.before-restore-<date>.bak`. Un dossier avec d'autres fichiers, un dépôt git ou un projet ouvert est refusé, et un
+  agent IA ne remplace aucun projet. La réponse contient chaque message de l'exécution. Dans l'éditeur : *Gestion de projets › Archive et version › Restaurer une archive…*.
 - **Secourir un projet** : `rescue_project` enregistre une copie d'un projet qui ne peut
   pas être enregistré ou ouvert parce qu'il contient des nombres qu'aucun fichier ne peut
   contenir (NaN, infini, trop grand pour le champ). `--path <fichier>` désigne un fichier

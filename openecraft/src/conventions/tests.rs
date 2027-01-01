@@ -760,6 +760,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // a batch over a project folder is a step of its history, made by a registered working copy
     ("projects", &["archive", "engine", "error_kind", "fsys", "index", "issue", "model", "properties", "revision", "signoff", "storage", "store", "uuid", "verify", "working_copy"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
+    ("restore", &["archive", "fsys", "project_copy", "store"]),
     // a copy made by a program is judged by the gate of the sign-offs, and takes the journal along
     ("rescue", &["archive", "engine", "error_kind", "fsys", "model", "projects", "signoff", "storage", "store"]),
     ("numbers", &["issue", "model"]),

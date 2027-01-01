@@ -2274,6 +2274,7 @@ impl ProjectFolder {
             comment: opts.comment.clone(),
             pages: prj.pages.len(),
             files,
+            scope: opts.scope.clone(),
             keep_until: String::new(),
         };
         zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&info).unwrap_or_default().as_bytes());
@@ -2544,7 +2545,7 @@ fn is_beside_project(rel: &str, history: bool, named: &library::Named) -> bool {
 
 /// Files that are no part of a project: locks, files of a save in progress, journals and
 /// caches of the folder.
-fn volatile(rel: &str) -> bool {
+pub(crate) fn volatile(rel: &str) -> bool {
     let file = rel.rsplit('/').next().unwrap_or(rel);
     rel.split('/').next().is_some_and(|c| NON_PROJECT_DIRS.contains(&c)) || rel == NON_PROJECT_FILE || [".tmp", ".lock", ".journal", "-journal", "-wal", "-shm"].iter().any(|e| file.ends_with(e))
 }
@@ -3014,7 +3015,7 @@ fn walk(fs: &dyn FileSystem, dir: &Path) -> Vec<PathBuf> {
 }
 
 /// [`walk`] with the files as the listings give them.
-pub(super) fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
+pub(crate) fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
     let mut found = Vec::new();
     for entry in fs.list(dir).unwrap_or_default() {
         if entry.stat.is_dir {

@@ -48,6 +48,7 @@ pub mod pinout;
 pub mod plotstyle;
 pub mod process;
 pub mod project_copy;
+pub mod restore;
 pub mod project_templates;
 pub mod project_wizard;
 pub mod projects;

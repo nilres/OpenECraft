@@ -274,7 +274,6 @@ Settings scheme file (JSON)	Inställningsschemafil (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Visar en fil i en projektmapp eller ett delat projekt med namnet efter varje objekt-ID (apparat- och kabelbeteckning, sidnamn, ledningsnummer, strukturbeteckning)
 Shows the changes of a part on the parts server, or the part as of one change	Visar ändringarna av en artikel på artikelservern, eller artikeln som den var vid en ändring
 Shows the favorites of the signed in user, optionally adding or removing a part	Visar den inloggade användarens favoriter och lägger valfritt till eller tar bort en artikel
-Shows the manifest of a project archive	Visar manifestet för ett projektarkiv
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Visar artikelserverns roller, tilldelningar och katalogtjänster och anger valfritt rollen för anonyma begäranden (endast administratörer)
 Shows the system dictionary that all projects share: its file, number of entries and languages	Visar systemordlistan som alla projekt delar: dess fil, antal poster och språk
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Visar om användare får registrera sig själva på artikelservern (som läsare) och öppnar eller stänger valfritt registreringen (endast administratörer)
