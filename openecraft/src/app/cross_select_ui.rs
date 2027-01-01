@@ -158,7 +158,7 @@ impl App {
             self.parts_ui.replace_for(&tag, &part);
         }
         let Some(tag) = out.show else { return };
-        self.session.probe = Probe { tag: Some(tag.clone()), function: None };
+        self.session.probe = cross_select::probe::Probe { tag: Some(tag.clone()), function: None };
         let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, self.session.page, &[], &[]);
         if !shown.schematic.is_empty() {
             self.show_probe();
