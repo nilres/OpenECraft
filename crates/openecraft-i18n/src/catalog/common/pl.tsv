@@ -292,6 +292,7 @@ Floor plan	Rzut
 Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
+Fluid power	Technika płynowa
 Format	Format
 Forms and frames	Formularze i ramki
 Frame	Ramka
@@ -722,6 +723,7 @@ Project management	Zarządzanie projektami
 Project manager	Kierownik projektu
 Project name	Nazwa projektu
 Project properties	Właściwości projektu
+Project the macro was made in	Projekt, w którym powstało makro
 Properties	Właściwości
 Property	Właściwość
 Prospective fault current at the origin (kA)	Spodziewany prąd zwarciowy w złączu (kA)
@@ -834,6 +836,7 @@ Search	Wyszukaj
 Search parts	Wyszukaj artykuły
 Searching…	Wyszukiwanie…
 Section	Sekcja
+Section of the option	Sekcja opcji
 Segment	Odcinek
 Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz
@@ -881,6 +884,7 @@ Smallest illuminance	Najmniejsze natężenie oświetlenia
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
 Source	Źródło
+Source of the macro, e.g. a drawing number	Źródło makra, np. numer rysunku
 Spare	Rezerwa
 Stairs	Schody
 Stand-offs	Kołki dystansowe
@@ -1042,6 +1046,7 @@ Value	Wartość
 Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja
+Version of the macro, e.g. 1.2	Wersja makra, np. 1.2
 View	Widok
 Viewer	Przeglądający
 Visual inspection	Oględziny

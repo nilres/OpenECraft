@@ -1617,6 +1617,27 @@ format de fichier le plus récent, que les versions antérieures ne peuvent pas 
 L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
 plaque devant la plaque de montage, avec les fils entre les deux niveaux.
 
+## Reprendre d'une armoire semblable
+
+*Armoires semblables* dans les propriétés d'une armoire la compare aux autres armoires du projet et
+liste les dix plus semblables, la meilleure d'abord, avec un pourcentage. Un quart en est la taille de
+l'armoire, le reste ses éléments : un élément compte avec sa taille, sa place sur sa face et son
+article, ou les mots de la description de l'article quand c'en est un autre. Un élément sans
+équivalent ne compte pas.
+
+*Reprendre* donne à l'armoire ce que l'autre a et qui lui manque : plans de montage, surface de la
+plaque de montage, ainsi que la fixation, le plan de perçage, la classe de collision et les réglages de
+goulotte (bloquée, préférée) des éléments qui ont un équivalent. Un plan garde ses distances aux bords
+de la face à laquelle il est parallèle, une séparation ou une barrière celles aux parois, un cadre
+pivotant celle à la porte ; une tôle qui change de taille perd son article. Ce que l'armoire ou
+l'article d'un élément indique reste. Aucun élément n'est ajouté, et un élément garde sa place sur sa
+face, sauf s'il est ancré à un bord qui s'est déplacé. La porte et la juxtaposition restent telles
+quelles.
+
+*À régler à la main* liste ce qui ne tient pas, les tôles auxquelles il faut un article et les
+éléments sans équivalent ; un clic sélectionne les éléments. C'est une seule étape d'annulation.
+Commandes : `similar_enclosures`, `take_over_enclosure`.
+
 ## Séparation interne (IEC 61439-2)
 
 Les séparations et les barrières d'une armoire divisent son intérieur en

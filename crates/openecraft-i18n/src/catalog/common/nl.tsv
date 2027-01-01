@@ -288,6 +288,7 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
+Fluid power	Fluïdtechniek
 Format	Indeling
 Forms and frames	Formulieren en kaders
 Frame	Kader
@@ -718,6 +719,7 @@ Project management	Projectbeheer
 Project manager	Projectleider
 Project name	Projectnaam
 Project properties	Projecteigenschappen
+Project the macro was made in	Project waarin de macro is gemaakt
 Properties	Eigenschappen
 Property	Eigenschap
 Prospective fault current at the origin (kA)	Prospectieve foutstroom bij de oorsprong (kA)
@@ -830,6 +832,7 @@ Search	Zoeken
 Search parts	Artikelen zoeken
 Searching…	Zoeken…
 Section	Sectie
+Section of the option	Sectie van de optie
 Segment	Segment
 Segment {} already exists	Segment {} bestaat al
 Select	Selecteren
@@ -877,6 +880,7 @@ Smallest illuminance	Kleinste verlichtingssterkte
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
 Source	Bron
+Source of the macro, e.g. a drawing number	Bron van de macro, bijv. een tekeningnummer
 Spare	Reserve
 Stairs	Trappen
 Stand-offs	Afstandsbouten
@@ -1037,6 +1041,7 @@ Value	Waarde
 Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
+Version of the macro, e.g. 1.2	Versie van de macro, bijv. 1.2
 View	Beeld
 Viewer	Kijker
 Visual inspection	Visuele inspectie

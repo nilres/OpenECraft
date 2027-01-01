@@ -288,6 +288,7 @@ Floor plan	План помещения
 Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
+Fluid power	Гидропневматика
 Format	Формат
 Forms and frames	Формы и рамки
 Frame	Рамка
@@ -718,6 +719,7 @@ Project management	Управление проектами
 Project manager	Руководитель проекта
 Project name	Имя проекта
 Project properties	Свойства проекта
+Project the macro was made in	Проект, в котором создан макрос
 Properties	Свойства
 Property	Свойство
 Prospective fault current at the origin (kA)	Ожидаемый ток КЗ на вводе (кА)
@@ -830,6 +832,7 @@ Search	Поиск
 Search parts	Поиск изделий
 Searching…	Поиск…
 Section	Раздел
+Section of the option	Раздел опции
 Segment	Участок
 Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать
@@ -877,6 +880,7 @@ Smallest illuminance	Наименьшая освещённость
 Solenoid not linked	Катушка не связана
 Sort by	Сортировать по
 Source	Источник
+Source of the macro, e.g. a drawing number	Источник макроса, напр. номер чертежа
 Spare	Резерв
 Stairs	Лестницы
 Stand-offs	Дистанционные стойки
@@ -1038,6 +1042,7 @@ Value	Значение
 Variant	Вариант
 Variant of the macro (default: its first)	Вариант макроса (по умолчанию: первый)
 Version	Версия
+Version of the macro, e.g. 1.2	Версия макроса, напр. 1.2
 View	Вид
 Viewer	Наблюдатель
 Visual inspection	Визуальный осмотр

@@ -53,6 +53,7 @@ mod routing_ui;
 mod rules_ui;
 mod scene3d;
 mod section3d;
+mod similar_ui;
 pub mod site_plan;
 mod site_tools;
 mod terminations;
@@ -890,6 +891,8 @@ pub struct PanelUi {
     handles_3d: Vec<(Pos2, routing_ui::Handle, [f32; 3], f32)>,
     /// The mounting plane selected in the 3D view (its id): it shows its grips there.
     selected_plane: Option<u64>,
+    /// The cabinets found as templates of the one shown.
+    templates: similar_ui::Templates,
     /// A grip of the selected plane dragged in the 3D view.
     plane_drag: Option<planes_ui::PlaneDrag>,
     /// Where the grips of the selected plane were drawn in the 3D view (on the screen,
@@ -1152,6 +1155,7 @@ impl Default for PanelUi {
             control_watch: None,
             handles_3d: Vec::new(),
             selected_plane: None,
+            templates: similar_ui::Templates::default(),
             plane_drag: None,
             plane_grips_3d: Vec::new(),
             selected_object: None,
@@ -1873,8 +1877,12 @@ impl PanelUi {
     /// cabinet or room, a device on the floor of a room in the floor plan; in the 3D
     /// view with the camera close to it.
     pub fn focus_device(&mut self, prj: &Project, tag: &str, three_d: bool) -> bool {
-        let Some((ei, it)) = panel::locate(prj, tag) else { return false };
-        let e = &prj.layout.enclosures[ei];
+        panel::locate(prj, tag).is_some_and(|(ei, it)| self.show_item(prj, ei, it.id, three_d))
+    }
+
+    /// [`PanelUi::focus_device`] for the item `id` of the enclosure `ei`; false when it is not there.
+    pub fn show_item(&mut self, prj: &Project, ei: usize, id: u64, three_d: bool) -> bool {
+        let Some((e, it)) = prj.layout.enclosures.get(ei).and_then(|e| Some((e, e.item(id)?))) else { return false };
         if self.enclosure != ei {
             self.cam = None;
         }
@@ -2826,6 +2834,7 @@ impl PanelUi {
             });
         });
         self.planes_section(ui, prj, ei);
+        self.similar_section(ui, prj, ei);
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
         self.rules_section(ui, prj, an, ei);
