@@ -4226,9 +4226,9 @@ fn definition_points_take_wire_type_part_and_length() {
         let list = run(s, "list_connections", json!({})).unwrap();
         (list[0]["wire_type"].clone(), list[0]["part"].clone(), list[0]["length"].clone())
     };
-    let placed = run(&mut s, "add_connection_definition", json!({ "page": "1", "x": 100, "y": 60, "wire_type": "H07V-K", "part": "LAPP.4520", "length": 2.5 })).unwrap();
+    run(&mut s, "add_connection_definition", json!({ "page": "1", "x": 100, "y": 60, "wire_type": "H07V-K", "part": "LAPP.4520", "length": 2.5 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!("LAPP.4520"), json!(2.5)));
-    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [placed["id"]], "length": 3 })).unwrap();
+    run(&mut s, "update_connections", json!({ "wires": [wire], "length": 3 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!("LAPP.4520"), json!(3.0)));
     run(&mut s, "update_connections", json!({ "wires": [wire], "part": "", "length": 0 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!(""), json!(0.0)));
