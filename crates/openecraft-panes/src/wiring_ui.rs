@@ -339,6 +339,14 @@ impl WiringUi {
                 self.select(prj, panel, &an.wiring[steps[i].wire]);
             }
         }
+        // Back from the mounting assistant, or after a click on nothing.
+        if let Some(w) = self.current_index(an).map(|i| &an.wiring[i]).filter(|_| panel.selected_wire.is_none() && panel.selected_route.is_none()) {
+            if panel.enclosure == w.enclosure {
+                panel.select_wire(w.key());
+            } else {
+                panel.focus_wire(prj, w);
+            }
+        }
         self.enclosure = self.enclosure.filter(|e| *e < prj.layout.enclosures.len());
         panel.done_wires = an.wiring.iter().filter(|w| matches!(wiring::status(prj, w), Status::Done | Status::Changed)).map(|w| w.key()).collect();
     }
@@ -606,7 +614,7 @@ impl WiringUi {
     /// The 3D view of the current enclosure; it is drawn on a copy of the project, whose
     /// changes it gives as [`Action::View`].
     fn view(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Action> {
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.checkbox(&mut self.show_others, tr("Show the other wires"));
             panel.door_button(ui);
             view_options(ui, panel);
