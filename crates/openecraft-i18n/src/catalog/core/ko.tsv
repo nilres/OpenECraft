@@ -2906,6 +2906,7 @@ yellow	노랑
 {} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
 {} is no assignment of the form Set.Name=property	{}은(는) Set.Name=속성 형식의 할당이 아닙니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
+{} is no function of {}	{}은(는) {}의 기능이 아닙니다
 {} is no luminaire for the ceiling	{}은(는) 천장용 조명기구가 아닙니다
 {} is no structure: enter it as =A1+CAB1	{}은(는) 구조가 아닙니다. =A1+CAB1 형식으로 입력하십시오
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다

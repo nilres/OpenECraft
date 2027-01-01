@@ -127,6 +127,7 @@ Bonding point	Aansluitpunt van de potentiaalvereffening
 Border around the text	Rand rond de tekst
 Both classes are needed	Beide klassen zijn vereist
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Brengt symbolen, teksten, afbeeldingen en vormen naar voren, voor de andere van hun soort
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Brengt de functieteksten van een apparaat op één lijn: geeft al zijn functies op de pagina's één tekst, of afzonderlijke functies elk een eigen tekst. De vertalingen volgen de tekst
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Gebouw (locatie, bijv. +B1); zonder gebouw en dak: een vrijstaand veld op het perceel
 Building (location, e.g. +B1); without it: all buildings	Gebouw (locatie, bijv. +B1); zonder: alle gebouwen
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Gebouwen van de installatie met niveaus, schachten, trappen en daken met PV-velden, aardelektroden en bliksembeveiliging, ruimten op de niveaus en verbindingen tussen gebouwen
@@ -497,6 +498,7 @@ Give a device tag or a part number	Geef een apparaataanduiding of een artikelnum
 Give a macro box, the name of a macro or all	Geef een macrokader, de naam van een macro of alle op
 Give a macro or the name of one the project has	Geef een macro of de naam van een macro van het project op
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
+Give either text or texts	Geef text of texts op
 Give either view or definition	Geef view of definition op, niet beide
 Give items to add or to release	Geef elementen op om toe te voegen of vrij te geven
 Give only one of {}	Geef slechts een van {} op
@@ -735,6 +737,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Geeft een lijst van de vloeistoftechnische apparaten met magneetspoelen of koppelingen en de daaraan gekoppelde elektrische apparaten
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Geeft de fluïdumnetlijst weer: elke slangleiding met het leidingtype (druk, werk, retour, stuur …), medium, diameter en de poorten met hun functie
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Toont de functiedefinities met categorie, soort functiesjabloon, kenletter, standaardsymbool en gebruik
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Toont de functies van een apparaat op de pagina's met hun functieteksten: definitie, weergavetype, aanduiding, aansluitpunten en positie; inherited is de padfunctietekst die zonder eigen tekst wordt getoond, released geeft aan dat een vrijgegeven pagina de tekst vasthoudt
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Geeft een lijst van de slangen en buizen (verbindingen tussen fluïdumpoorten) met medium, nominale diameter, kleur en lengte
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Toont de elementen van de kastlay-out in montagevolgorde met plaats, afmeting, artikel en montagestatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Toont de markeringsschema's voor markeringsprogramma's (ingebouwd en van het project) en het geselecteerde schema
@@ -1597,6 +1600,9 @@ The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	Het bestand waaruit de nieuwe revisie is gelezen, om in plaats daarvan te koppelen (standaard: het gekoppelde bestand blijft)
 The first page number must not be negative	Het eerste paginanummer mag niet negatief zijn
 The format xlsx needs a path	De indeling xlsx vereist een pad
+The function text of all functions of the device; those on released pages keep theirs	De functietekst van alle functies van het apparaat; die op vrijgegeven pagina's behouden de hunne
+The function texts are objects with id and text	De functieteksten zijn objecten met id en text
+The function texts of single functions: objects with id (list_function_texts) and text	De functieteksten van afzonderlijke functies: objecten met id (list_function_texts) en text
 The group to show: its path from an earlier answer (default: the outermost groups)	De te tonen groep: haar path uit een eerder antwoord (standaard: de buitenste groepen)
 The items of General are the project's own: edit them where they are	De items van General zijn die van het project zelf: bewerk ze waar ze staan
 The items would leave the page	De elementen zouden buiten de pagina komen

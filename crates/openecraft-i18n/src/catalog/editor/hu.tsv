@@ -452,6 +452,7 @@ Calling {}…	{} hívása…
 Cancel / select tool / clear selection	Mégse / eszköz kiválasztása / kijelölés megszüntetése
 Cannot be recovered	Nem állítható helyre
 Cards without station: {}	Állomás nélküli kártyák: {}
+Carries this function text over to all other functions of the device	Átviszi ezt a funkciószöveget a készülék összes többi funkciójára
 Cell temperatures of the strings	A stringek cellahőmérsékletei
 Centre	Közép
 Centre on horizontal axis	Középre igazítás a vízszintes tengelyhez
@@ -1278,6 +1279,8 @@ Fullest stretch	Legtelibb szakasz
 Function properties	Funkciótulajdonságok
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Az ebben az oszlopban lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege (készüléklista, sorkapocs-, csatlakozódugó- és PLC-tervek)
 Function texts	Funkciószövegek
+Function texts of the device…	A készülék funkciószövegei…
+Function texts of {}	Funkciószövegek: {}
 Function {}	{}. funkció
 Functions of the parts	Az alkatrészek funkciói
 Functions of the project data not placed yet	A projektadatok még el nem helyezett funkciói
@@ -1671,6 +1674,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista ehhez:
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Felsorolja a kijelölt készülék oldalakon lévő összes funkciójának szövegét, és egyet átvisz a többire
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek
@@ -2683,6 +2687,7 @@ Report designer	Kimutatástervező
 Report name (page heading)	A kimutatás neve (oldalcímsor)
 Report with all harness wires	Kimutatás a kábelköteg összes vezetékével
 Representation	Ábrázolás
+Representation type	Ábrázolás típusa
 Representation type {}	Ábrázolástípus {}
 Representation {} added to macro {}	A(z) {} ábrázolás hozzáadva a(z) {} makróhoz
 Representation {} of macro {} replaced	A(z) {1} makró {0} ábrázolása lecserélve
@@ -3353,6 +3358,7 @@ The folder holds several project folders: choose the folder of one of them.	A ma
 The form comes from the standard {}: make a new scheme of it to change it	Az űrlap a(z) {} szabványból származik: a módosításához készítsen belőle új sémát
 The format changed while this dialog was open. Reopen it to edit the format.	A formátum megváltozott, amíg ez az ablak nyitva volt. Nyissa meg újra a formátum szerkesztéséhez.
 The format is empty: add its first part.	A formátum üres: adja hozzá az első részét.
+The function is on a released page and keeps its text	A funkció kiadott oldalon van, és megtartja a szövegét
 The glare rating of the luminaires at the seat where they glare most	A lámpatestek káprázási értéke azon az ülésen, ahol a legjobban kápráztatnak
 The history could not be read: {}	Az előzmények nem olvashatók: {}
 The horizontal wire	A vízszintes vezeték
@@ -3706,6 +3712,7 @@ Upper case	Nagybetűk
 Upstream part	Előtét alkatrész
 Use as my default	Használat saját alapértékként
 Use as project default	Használat projekt-alapértelmezésként
+Use for all	Használat mindhez
 Use for all pages	Használat az összes oldalhoz
 Use key	Kulcs használata
 Use schemes	Sémák használata

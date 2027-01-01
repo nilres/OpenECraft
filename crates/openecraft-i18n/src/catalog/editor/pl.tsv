@@ -452,6 +452,7 @@ Calling {}…	Wywoływanie {}…
 Cancel / select tool / clear selection	Anuluj / wybierz narzędzie / wyczyść zaznaczenie
 Cannot be recovered	Nie można odzyskać
 Cards without station: {}	Karty bez stacji: {}
+Carries this function text over to all other functions of the device	Przenosi ten tekst funkcji na wszystkie inne funkcje urządzenia
 Cell temperatures of the strings	Temperatury ogniw łańcuchów
 Centre	Środek
 Centre on horizontal axis	Wyśrodkuj na osi poziomej
@@ -1277,6 +1278,8 @@ Fullest stretch	Najbardziej wypełniony odcinek
 Function properties	Właściwości funkcji
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Tekst funkcji dla funkcji w tej kolumnie, które nie mają własnego (lista urządzeń, schematy zacisków, wtyków i PLC)
 Function texts	Teksty funkcji
+Function texts of the device…	Teksty funkcji urządzenia…
+Function texts of {}	Teksty funkcji: {}
 Function {}	Funkcja {}
 Functions of the parts	Funkcje artykułów
 Functions of the project data not placed yet	Funkcje danych projektu jeszcze nieumieszczone
@@ -1671,6 +1674,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista dla
 List projects	Wyświetl projekty
 Listening on {}	Nasłuchuje na {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Wyświetla teksty wszystkich funkcji wybranego urządzenia na stronach i przenosi jeden na pozostałe
 Live	Pod napięciem
 Load WASM plugin…	Wczytaj wtyczkę WASM…
 Load losses	Straty obciążeniowe
@@ -2681,6 +2685,7 @@ Report designer	Projektant raportów
 Report name (page heading)	Nazwa raportu (nagłówek strony)
 Report with all harness wires	Raport ze wszystkimi przewodami wiązki
 Representation	Przedstawienie
+Representation type	Rodzaj przedstawienia
 Representation type {}	Typ reprezentacji {}
 Representation {} added to macro {}	Dodano reprezentację {} do makra {}
 Representation {} of macro {} replaced	Zastąpiono reprezentację {} makra {}
@@ -3353,6 +3358,7 @@ The folder holds several project folders: choose the folder of one of them.	Fold
 The form comes from the standard {}: make a new scheme of it to change it	Formularz pochodzi z normy {}: utwórz z niego nowy wzorzec, aby go zmienić
 The format changed while this dialog was open. Reopen it to edit the format.	Format zmienił się, gdy to okno było otwarte. Otwórz je ponownie, aby edytować format.
 The format is empty: add its first part.	Format jest pusty: dodaj jego pierwszą część.
+The function is on a released page and keeps its text	Funkcja jest na wydanej stronie i zachowuje swój tekst
 The glare rating of the luminaires at the seat where they glare most	Wskaźnik olśnienia opraw na miejscu, na którym olśniewają najbardziej
 The history could not be read: {}	Nie można odczytać historii: {}
 The horizontal wire	Przewód poziomy
@@ -3708,6 +3714,7 @@ Upper case	Wielkie litery
 Upstream part	Artykuł nadrzędny
 Use as my default	Użyj jako mojego domyślnego
 Use as project default	Użyj jako domyślnej projektu
+Use for all	Użyj dla wszystkich
 Use for all pages	Użyj dla wszystkich stron
 Use key	Użyj klucza
 Use schemes	Użyj schematów

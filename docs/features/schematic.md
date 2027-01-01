@@ -516,6 +516,11 @@ rotated selection; DXF / DWG import keeps text rotation, alignment and width fac
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.
 
+*Function texts of the device…* (*Devices*, or the menu of a selected symbol) lists all functions of a device on the
+pages with their function texts. *Use for all* carries one text over to the others, translations included; *Apply*
+enters what was edited as one step. A function on a released page keeps its text. Command line / MCP:
+`list_function_texts`, `set_function_texts`.
+
 ## Schematic graphics
 
 Lines, rectangles, circles, ellipses, arcs, sectors (*Insert › Graphics › Sector*:

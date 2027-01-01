@@ -582,6 +582,11 @@ l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eu
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
 MCP : `add_text`, `update_text`.
 
+*Textes de fonction de l'appareil…* (*Appareils*, ou le menu d'un symbole sélectionné) liste toutes les fonctions d'un
+appareil sur les pages avec leurs textes de fonction. *Utiliser pour toutes* reporte un texte sur les autres,
+traductions comprises ; *Appliquer* inscrit les modifications en une étape. Une fonction d'une page libérée garde son
+texte. Ligne de commande / MCP : `list_function_texts`, `set_function_texts`.
+
 ## Graphiques de schéma
 
 Lignes, rectangles, cercles, ellipses, arcs, secteurs (*Insertion › Graphiques › Secteur* :

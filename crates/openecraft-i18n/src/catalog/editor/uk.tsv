@@ -451,6 +451,7 @@ Calling {}…	Виклик {}…
 Cancel / select tool / clear selection	Скасувати / вибрати інструмент / зняти виділення
 Cannot be recovered	Неможливо відновити
 Cards without station: {}	Плати без станції: {}
+Carries this function text over to all other functions of the device	Переносить цей текст функції на всі інші функції пристрою
 Cell temperatures of the strings	Температури елементів ланцюжків
 Centre	Центр
 Centre on horizontal axis	Центрувати на горизонтальній осі
@@ -1275,6 +1276,8 @@ Fullest stretch	Найбільш заповнена ділянка
 Function properties	Властивості функції
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функції для функцій у цьому стовпці, які не мають власного (перелік пристроїв, схеми клем, штекерів і ПЛК)
 Function texts	Тексти функцій
+Function texts of the device…	Тексти функцій пристрою…
+Function texts of {}	Тексти функцій: {}
 Function {}	Функція {}
 Functions of the parts	Функції виробів
 Functions of the project data not placed yet	Ще не розміщені функції даних проєкту
@@ -1668,6 +1671,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Список для
 List projects	Показати проєкти
 Listening on {}	Прослуховування {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Показує тексти всіх функцій вибраного пристрою на сторінках і переносить один на інші
 Live	Під напругою
 Load WASM plugin…	Завантажити плагін WASM…
 Load losses	Втрати короткого замикання
@@ -2678,6 +2682,7 @@ Report designer	Конструктор звітів
 Report name (page heading)	Назва звіту (заголовок сторінки)
 Report with all harness wires	Звіт з усіма проводами джгута
 Representation	Зображення
+Representation type	Вид подання
 Representation type {}	Тип подання {}
 Representation {} added to macro {}	Подання {} додано до макросу {}
 Representation {} of macro {} replaced	Подання {} макросу {} замінено
@@ -3347,6 +3352,7 @@ The folder holds several project folders: choose the folder of one of them.	У �
 The form comes from the standard {}: make a new scheme of it to change it	Форма походить зі стандарту {}: щоб змінити її, створіть з неї нову схему
 The format changed while this dialog was open. Reopen it to edit the format.	Формат змінився, поки це вікно було відкрите. Відкрийте його знову, щоб змінити формат.
 The format is empty: add its first part.	Формат порожній: додайте його першу частину.
+The function is on a released page and keeps its text	Функція розташована на затвердженій сторінці й зберігає свій текст
 The glare rating of the luminaires at the seat where they glare most	Оцінка засліплення від світильників на місці, де вони засліплюють найбільше
 The history could not be read: {}	Не вдалося прочитати історію: {}
 The horizontal wire	Горизонтальний провід
@@ -3701,6 +3707,7 @@ Upper case	Великі літери
 Upstream part	Попередній виріб
 Use as my default	Використати як моє типове значення
 Use as project default	Використовувати як стандарт проєкту
+Use for all	Застосувати до всіх
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
 Use schemes	Використати схеми

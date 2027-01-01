@@ -3036,6 +3036,7 @@ yellow	жовтий
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no assignment of the form Set.Name=property	{} не є призначенням вигляду Набір.Назва=властивість
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
+{} is no function of {}	{} не є функцією пристрою {}
 {} is no input of the symbol	{} не є входом символу
 {} is no luminaire for the ceiling	{} не є стельовим світильником
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не є назвою входу: малі латинські літери, цифри та _, не слово мови форматів

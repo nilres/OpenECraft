@@ -1537,6 +1537,10 @@ main functions are left to the checks. Two terminal strips, plugs, PLC cards or 
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
 
+`list_function_texts` lists the functions of a device (`tag`) on the pages with their function texts;
+`set_function_texts` gives all of them one `text`, or single ones the `texts` (`[{id, text}]`), in one step. With `text`
+the functions on released pages keep theirs and are named in `released`; in `texts` such a function is refused.
+
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages
 that cannot be edited keep their functions (`kept`). Delete completely in the editor

@@ -452,6 +452,7 @@ Calling {}…	{} wordt aangeroepen…
 Cancel / select tool / clear selection	Annuleren / gereedschap kiezen / selectie opheffen
 Cannot be recovered	Kan niet worden hersteld
 Cards without station: {}	Kaarten zonder station: {}
+Carries this function text over to all other functions of the device	Neemt deze functietekst over voor alle andere functies van het apparaat
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
 Centre on horizontal axis	Centreren op horizontale as
@@ -1277,6 +1278,8 @@ Fullest stretch	Volste gedeelte
 Function properties	Functie-eigenschappen
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Functietekst van de functies in deze kolom die geen eigen functietekst hebben (apparatenlijst, klem-, stekker- en PLC-schema's)
 Function texts	Functieteksten
+Function texts of the device…	Functieteksten van het apparaat…
+Function texts of {}	Functieteksten van {}
 Function {}	Functie {}
 Functions of the parts	Functies van de artikelen
 Functions of the project data not placed yet	Functies van de projectgegevens die nog niet geplaatst zijn
@@ -1670,6 +1673,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lijst voor
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Toont de functieteksten van alle functies van het geselecteerde apparaat op de pagina's en neemt er één over voor de andere
 Live	Onder spanning
 Load WASM plugin…	WASM-plugin laden…
 Load losses	Kortsluitverliezen
@@ -2680,6 +2684,7 @@ Report designer	Rapportontwerper
 Report name (page heading)	Rapportnaam (paginakop)
 Report with all harness wires	Rapport met alle draden van de kabelboom
 Representation	Weergave
+Representation type	Weergavetype
 Representation type {}	Weergavetype {}
 Representation {} added to macro {}	Weergave {} toegevoegd aan macro {}
 Representation {} of macro {} replaced	Weergave {} van macro {} vervangen
@@ -3352,6 +3357,7 @@ The folder holds several project folders: choose the folder of one of them.	De m
 The form comes from the standard {}: make a new scheme of it to change it	Het formulier komt uit norm {}: maak er een nieuw schema van om het te wijzigen
 The format changed while this dialog was open. Reopen it to edit the format.	De indeling is gewijzigd terwijl dit venster open was. Open het opnieuw om de indeling te bewerken.
 The format is empty: add its first part.	De indeling is leeg: voeg het eerste deel toe.
+The function is on a released page and keeps its text	De functie staat op een vrijgegeven pagina en behoudt haar tekst
 The glare rating of the luminaires at the seat where they glare most	De verblindingswaarde van de armaturen op de zitplaats waar ze het meest verblinden
 The history could not be read: {}	De geschiedenis kon niet worden gelezen: {}
 The horizontal wire	De horizontale draad
@@ -3706,6 +3712,7 @@ Upper case	Hoofdletters
 Upstream part	Voorgeschakeld artikel
 Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
+Use for all	Voor alle gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
 Use schemes	Schema's gebruiken

@@ -583,6 +583,11 @@ Texte. Auch die Texte eines Symbols haben einen Breitenfaktor, einzustellen in d
 Eigenschaften des Symboleditors. Befehlszeile /
 MCP: `add_text`, `update_text`.
 
+*Funktionstexte des Betriebsmittels…* (*Betriebsmittel* oder das Menü eines gewählten Symbols) listet alle Funktionen eines
+Betriebsmittels auf den Seiten mit ihren Funktionstexten. *Für alle übernehmen* überträgt einen Text samt
+Übersetzungen auf die anderen; *Übernehmen* trägt das Bearbeitete in einem Schritt ein. Eine Funktion auf einer
+freigegebenen Seite behält ihren Text. Kommandozeile / MCP: `list_function_texts`, `set_function_texts`.
+
 ## Schaltplangrafik
 
 Linien, Rechtecke, Kreise, Ellipsen, Bögen, Kreissektoren (*Einfügen › Grafik › Kreissektor*:

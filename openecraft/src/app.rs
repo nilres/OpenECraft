@@ -49,6 +49,7 @@ mod pane_windows_ui;
 mod project_windows_ui;
 mod files;
 mod find_ui;
+mod function_texts_ui;
 mod help_pane;
 mod insert_center_ui;
 mod layout_panes;
@@ -204,6 +205,8 @@ pub struct App {
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
+    /// The dialog with the function texts of a device.
+    function_texts: Option<function_texts_ui::Draft>,
     rename_cable: Option<cable_rename::Draft>,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
@@ -779,6 +782,7 @@ impl App {
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
+            function_texts: None,
             rename_cable: None,
             replace_symbol: None,
             bulk_replace: Default::default(),
@@ -1726,6 +1730,7 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.function_texts = None;
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
@@ -1766,6 +1771,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.function_texts = None;
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);

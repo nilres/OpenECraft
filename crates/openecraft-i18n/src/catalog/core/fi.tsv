@@ -4591,6 +4591,7 @@ yellow	keltainen
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no cable: only cables have a sheath	{} ei ole kaapeli: vain kaapeleilla on vaippa
 {} is no color, like #c00000	{} ei ole väri, kuten #c00000
+{} is no function of {}	{} ei ole laitteen {} toiminto
 {} is no input of the symbol	{} ei ole symbolin syöte
 {} is no key of a shipped symbol: lowercase letters, digits and _	{} ei ole mukana toimitetun symbolin avain: vain pienet kirjaimet, numerot ja _
 {} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)	{} ei ole synkronoinnin kirjastokohde, joka voidaan ottaa käyttöön (nimet ovat muodossa <kind>:<key>, kuten kuiva-ajo ne luettelee)

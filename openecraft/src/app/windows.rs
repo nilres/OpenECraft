@@ -887,6 +887,7 @@ impl App {
                 }
             }
         }
+        self.function_texts_window(ctx);
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
         self.replace_symbol_window(ctx);

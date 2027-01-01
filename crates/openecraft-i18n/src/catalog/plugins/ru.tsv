@@ -127,6 +127,7 @@ Bonding point	Точка подключения уравнивания поте�
 Border around the text	Граница вокруг текста
 Both classes are needed	Требуются оба класса
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Перемещает символы, тексты, изображения и фигуры на передний план относительно других того же вида
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Приводит тексты функций устройства к единому виду: даёт всем его функциям на листах один текст или отдельным функциям по одному. Переводы следуют за текстом
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Здание (место, напр. +B1); без здания и крыши: наземное поле на участке
 Building (location, e.g. +B1); without it: all buildings	Здание (место, например +B1); без него: все здания
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Здания установки с уровнями, шахтами, лестницами и крышами с фотоэлектрическими полями, заземлителями и молниезащитой, помещениями на уровнях и связями между зданиями
@@ -496,6 +497,7 @@ Give a device tag or a part number	Укажите обозначение уст�
 Give a macro box, the name of a macro or all	Укажите рамку макроса, имя макроса или все
 Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
+Give either text or texts	Укажите либо text, либо texts
 Give either view or definition	Укажите либо view, либо definition
 Give items to add or to release	Укажите элементы, которые нужно добавить или освободить
 Give only one of {}	Укажите только одно из {}
@@ -734,6 +736,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Выводит список устройств гидропневматики с катушками или связями и связанных с ними электрических устройств
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Выводит список цепей гидропневматики: каждую линию шланга с её видом (давление, рабочая, возврат, управление …), средой, размером и портами с их функцией
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Выводит список определений функций с категорией, видом шаблона функции, буквенным кодом, символом по умолчанию и использованием
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Выводит функции устройства на листах с их текстами: определение, вид представления, обозначение, точки подключения и положение; inherited — текст функции пути, показываемый без собственного, released означает, что выпущенный лист сохраняет текст
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Выводит список шлангов и труб (соединений между портами гидропневматики) со средой, условным проходом, цветом и длиной
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Выводит список элементов компоновки шкафа в порядке монтажа с местом, размером, изделием и состоянием монтажа
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Выводит список схем маркировки для программ маркировки (встроенных и проекта) и выбранную схему
@@ -1596,6 +1599,9 @@ The feedback (CSV with header or JSON)	Обратная связь (CSV со с�
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, из которого прочитана новая ревизия, для связывания вместо прежнего (по умолчанию: связанный файл остаётся)
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The format xlsx needs a path	Для формата xlsx требуется путь
+The function text of all functions of the device; those on released pages keep theirs	Текст всех функций устройства; функции на выпущенных листах сохраняют свой
+The function texts are objects with id and text	Тексты функций — это объекты с id и text
+The function texts of single functions: objects with id (list_function_texts) and text	Тексты отдельных функций: объекты с id (list_function_texts) и text
 The group to show: its path from an earlier answer (default: the outermost groups)	Показываемая группа: её path из предыдущего ответа (по умолчанию: самые внешние группы)
 The items of General are the project's own: edit them where they are	Элементы General принадлежат самому проекту: редактируйте их там, где они находятся
 The items would leave the page	Элементы вышли бы за пределы листа

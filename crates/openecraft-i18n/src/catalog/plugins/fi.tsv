@@ -258,6 +258,7 @@ Bonding point	Potentiaalintasauksen liitäntäpiste
 Border around the text	Reunus tekstin ympärillä
 Both classes are needed	Molemmat luokat tarvitaan
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Tuo symbolit, tekstit, kuvat ja muodot muiden samanlaisten eteen
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Yhdenmukaistaa laitteen toimintotekstit: antaa kaikille sen sivuilla oleville toiminnoille yhden tekstin tai yksittäisille toiminnoille omansa. Käännökset seuraavat tekstiä
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Rakennus (sijainti, esim. +B1); ilman rakennusta ja kattoa: maa-asennettu kenttä tontilla
 Building (location, e.g. +B1); without it: all buildings	Rakennus (sijainti, esim. +B1); ilman: kaikki rakennukset
 Building of an installation plan page	Asennussuunnitelmasivun rakennus
@@ -887,6 +888,7 @@ Give at least one setting: size, bold, italic, align, angle, layer or box_width	
 Give either a page or a building and a level	Anna joko sivu tai rakennus ja kerros
 Give either a page or a segment	Anna joko sivu tai segmentti
 Give either instance or macro, name and values	Anna joko instance tai macro, name ja values
+Give either text or texts	Anna joko text tai texts
 Give either view or definition	Anna joko view tai definition
 Give either {} or {}	Anna joko {} tai {}
 Give items to add or to release	Anna lisättävät tai vapautettavat kohteet
@@ -1357,6 +1359,7 @@ Lists the fluid devices with solenoids or links and the electrical devices linke
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Luettelee fluidiverkkoluettelon: jokainen letkulinja linjatyyppeineen (paine, työ, paluu, ohjaus …), väliaineineen, kokoineen ja portteineen toimintoineen
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Luettelee toimintomäärittelyt sekä niiden luokan, toimintomallin lajin, tunnuskirjaimen, oletussymbolin ja käytön
 Lists the function templates of a device's parts that no placed function fills, each with its number among the templates of the parts	Luettelee laitteen osien toimintomallit, joita mikään sijoitettu toiminto ei täytä, kunkin järjestyksellään osien mallien joukossa
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Luettelee laitteen sivuilla olevat toiminnot teksteineen: määrittely, esitystyyppi, merkintä, liitäntäpisteet ja sijainti; inherited on polun toimintoteksti, joka näytetään ilman omaa tekstiä, released kertoo, että vapautettu sivu säilyttää tekstin
 Lists the functions of a part of the project in their order: number, kind, connection points, description, the symbol each names and which one is marked as the default; and the copies of project symbols the part carries, with their origin	Listaa projektin osan toiminnot järjestyksessä: numero, laji, liitäntäpisteet, kuvaus, kunkin nimeämä symboli ja mikä niistä on merkitty oletukseksi; sekä projektin symbolien kopiot, jotka osa sisältää, ja niiden alkuperä
 Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from	Luettelee johtosarjat johtimineen, liittimineen, johdinpituuksineen, nipun halkaisijoineen ja 3D-topologian lähteineen
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Luettelee letkut ja putket (fluidiporttien väliset yhteydet) väliaineineen, nimelliskokoineen, väreineen ja pituuksineen
@@ -2939,6 +2942,9 @@ The folder {} was not made by an installation and is not replaced	Kansiota {} ei
 The format xlsx needs a path	Muoto xlsx vaatii polun
 The format, e.g. join(\" / \", name, device.rated_voltage)	Muotoilu, esim. join(\" / \", name, device.rated_voltage)
 The frame has no ladder rungs: give ladder true	Kehyksessä ei ole tikapuukaavion askelmia: anna ladder true
+The function text of all functions of the device; those on released pages keep theirs	Laitteen kaikkien toimintojen teksti; vapautetuilla sivuilla olevat säilyttävät omansa
+The function texts are objects with id and text	Toimintotekstit ovat objekteja, joissa on id ja text
+The function texts of single functions: objects with id (list_function_texts) and text	Yksittäisten toimintojen tekstit: objektit, joissa on id (list_function_texts) ja text
 The gallery has no property {}	Galleriassa ei ole ominaisuutta {}
 The graphic draws the conductors in the colours of IEC 60445; without, black as printed	Grafiikka piirtää johtimet IEC 60445 -väreillä; ilman tätä mustana tulosteen mukaisesti
 The grid operator profiles the project brings along as JSON, or all of them	Projektin mukana tulevat verkkoyhtiöprofiilit JSON-muodossa tai kaikki profiilit

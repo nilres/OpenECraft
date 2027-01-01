@@ -440,6 +440,7 @@ Calling {}…	{} を呼び出し中…
 Cancel / select tool / clear selection	キャンセル / ツールの選択 / 選択の解除
 Cannot be recovered	復元できません
 Cards without station: {}	ステーションのないカード: {}
+Carries this function text over to all other functions of the device	この機能テキストをデバイスのほかのすべての機能に適用します
 Cell temperatures of the strings	ストリングのセル温度
 Centre	中央
 Centre on horizontal axis	中心を水平軸に合わせます
@@ -1243,6 +1244,8 @@ Fullest stretch	最大充填区間
 Function properties	機能のプロパティ
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	この列にある、独自の機能テキストを持たない機能の機能テキスト (デバイスリスト、端子図、プラグ図、PLC 図)
 Function texts	機能テキスト
+Function texts of the device…	デバイスの機能テキスト…
+Function texts of {}	{} の機能テキスト
 Function {}	機能 {}
 Functions of the parts	部品の機能
 Functions of the project data not placed yet	まだ配置されていないプロジェクトデータの機能
@@ -1623,6 +1626,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	リスト：
 List projects	プロジェクトを一覧表示
 Listening on {}	{} で待機中
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	選択したデバイスのページ上のすべての機能の機能テキストを一覧表示し、1 つをほかの機能に適用します
 Live	通電中
 Load WASM plugin…	WASM プラグインを読み込む…
 Load losses	負荷損
@@ -2599,6 +2603,7 @@ Report designer	レポートデザイナー
 Report name (page heading)	レポート名 (ページ見出し)
 Report with all harness wires	すべてのハーネス電線を含むレポート
 Representation	表示
+Representation type	表現タイプ
 Representation type {}	表現タイプ {}
 Representation {} added to macro {}	表現 {} をマクロ {} に追加しました
 Representation {} of macro {} replaced	マクロ {1} の表現 {0} を置き換えました
@@ -3247,6 +3252,7 @@ The first main function and device box, not a list of all; the auxiliary contact
 The form comes from the standard {}: make a new scheme of it to change it	フォームは規格 {} からのものです。変更するには、新しいスキームを作成してください
 The format changed while this dialog was open. Reopen it to edit the format.	このダイアログを開いている間に書式が変更されました。書式を編集するには開き直してください。
 The format is empty: add its first part.	書式は空です。最初の部分を追加してください。
+The function is on a released page and keeps its text	機能はリリース済みのページにあり、テキストはそのまま残ります
 The glare rating of the luminaires at the seat where they glare most	照明器具が最もまぶしい席でのグレア評価
 The history could not be read: {}	履歴を読み込めませんでした: {}
 The horizontal wire	水平の配線
@@ -3592,6 +3598,7 @@ Upper case	大文字
 Upstream part	上位部品
 Use as my default	自分の既定値として使用
 Use as project default	プロジェクトの既定値として使用
+Use for all	すべてに使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用
 Use schemes	スキームを使用

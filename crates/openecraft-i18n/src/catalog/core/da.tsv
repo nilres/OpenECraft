@@ -3043,6 +3043,7 @@ yellow	gul
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no assignment of the form Set.Name=property	{} er ingen tildeling af formen Sæt.Navn=egenskab
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
+{} is no function of {}	{} er ikke en funktion i {}
 {} is no input of the symbol	{} er ikke en indgang i symbolet
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} er der ikke længere, et andet program har omdøbt, flyttet eller fjernet det: intet blev skrevet
 {} is no luminaire for the ceiling	{} er ikke en loftarmatur

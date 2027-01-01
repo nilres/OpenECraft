@@ -452,6 +452,7 @@ Calling {}…	Chiamata di {}…
 Cancel / select tool / clear selection	Annulla / seleziona strumento / cancella selezione
 Cannot be recovered	Non recuperabile
 Cards without station: {}	Schede senza stazione: {}
+Carries this function text over to all other functions of the device	Riporta questo testo funzione su tutte le altre funzioni del dispositivo
 Cell temperatures of the strings	Temperature di cella delle stringhe
 Centre	Centro
 Centre on horizontal axis	Centra sull'asse orizzontale
@@ -1277,6 +1278,8 @@ Fullest stretch	Tratto più pieno
 Function properties	Proprietà della funzione
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Testo di funzione delle funzioni in questa colonna che non ne hanno uno proprio (elenco dispositivi, schemi di morsettiere, connettori e PLC)
 Function texts	Testi di funzione
+Function texts of the device…	Testi di funzione del dispositivo…
+Function texts of {}	Testi di funzione di {}
 Function {}	Funzione {}
 Functions of the parts	Funzioni degli articoli
 Functions of the project data not placed yet	Funzioni dei dati di progetto non ancora posizionate
@@ -1670,6 +1673,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Elenco per
 List projects	Elenca progetti
 Listening on {}	In ascolto su {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Elenca i testi di tutte le funzioni del dispositivo selezionato sulle pagine e ne riporta uno sulle altre
 Live	In tensione
 Load WASM plugin…	Carica plugin WASM…
 Load losses	Perdite a carico
@@ -2680,6 +2684,7 @@ Report designer	Designer di report
 Report name (page heading)	Nome del report (intestazione della pagina)
 Report with all harness wires	Report con tutti i conduttori del cablaggio
 Representation	Rappresentazione
+Representation type	Tipo di rappresentazione
 Representation type {}	Tipo di rappresentazione {}
 Representation {} added to macro {}	Rappresentazione {} aggiunta alla macro {}
 Representation {} of macro {} replaced	Rappresentazione {} della macro {} sostituita
@@ -3352,6 +3357,7 @@ The folder holds several project folders: choose the folder of one of them.	La c
 The form comes from the standard {}: make a new scheme of it to change it	Il modulo viene dalla norma {}: creane un nuovo schema per modificarlo
 The format changed while this dialog was open. Reopen it to edit the format.	Il formato è cambiato mentre questa finestra era aperta. Riaprila per modificarlo.
 The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima parte.
+The function is on a released page and keeps its text	La funzione si trova su una pagina rilasciata e mantiene il suo testo
 The glare rating of the luminaires at the seat where they glare most	L'indice di abbagliamento degli apparecchi di illuminazione nel posto in cui abbagliano di più
 The history could not be read: {}	Impossibile leggere la cronologia: {}
 The horizontal wire	Il filo orizzontale
@@ -3706,6 +3712,7 @@ Upper case	Maiuscole
 Upstream part	Articolo a monte
 Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
+Use for all	Usa per tutte
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
 Use schemes	Usa schemi

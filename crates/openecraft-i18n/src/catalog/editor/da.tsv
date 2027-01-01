@@ -452,6 +452,7 @@ Calling {}…	Kalder {}…
 Cancel / select tool / clear selection	Annuller / vælg værktøj / ryd markering
 Cannot be recovered	Kan ikke gendannes
 Cards without station: {}	Kort uden station: {}
+Carries this function text over to all other functions of the device	Overfører denne funktionstekst til alle andre funktioner i enheden
 Cell temperatures of the strings	Celletemperaturer for strengene
 Centre	Midte
 Centre on horizontal axis	Centrér på vandret akse
@@ -1277,6 +1278,8 @@ Fullest stretch	Fyldeste strækning
 Function properties	Funktionsegenskaber
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstekst for de funktioner i denne kolonne, der ikke har deres egen (enhedsliste, klemme-, stik- og PLC-diagrammer)
 Function texts	Funktionstekster
+Function texts of the device…	Enhedens funktionstekster…
+Function texts of {}	Funktionstekster for {}
 Function {}	Funktion {}
 Functions of the parts	Artiklernes funktioner
 Functions of the project data not placed yet	Funktioner i projektdata, der endnu ikke er placeret
@@ -1670,6 +1673,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Liste for
 List projects	Vis projekter
 Listening on {}	Lytter på {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Viser funktionsteksterne for alle funktioner i den valgte enhed på siderne og overfører én til de andre
 Live	Spændingsførende
 Load WASM plugin…	Indlæs WASM-plugin…
 Load losses	Belastningstab
@@ -2680,6 +2684,7 @@ Report designer	Rapportdesigner
 Report name (page heading)	Rapportnavn (sideoverskrift)
 Report with all harness wires	Rapport med alle ledninger i ledningsnettet
 Representation	Fremstilling
+Representation type	Repræsentationstype
 Representation type {}	Repræsentationstype {}
 Representation {} added to macro {}	Repræsentation {} tilføjet til makro {}
 Representation {} of macro {} replaced	Repræsentation {} af makro {} erstattet
@@ -3352,6 +3357,7 @@ The folder holds several project folders: choose the folder of one of them.	Mapp
 The form comes from the standard {}: make a new scheme of it to change it	Formularen kommer fra standarden {}: lav et nyt skema ud fra den for at ændre den
 The format changed while this dialog was open. Reopen it to edit the format.	Formatet blev ændret, mens dialogen var åben. Åbn den igen for at redigere formatet.
 The format is empty: add its first part.	Formatet er tomt: tilføj dets første del.
+The function is on a released page and keeps its text	Funktionen er på en frigivet side og beholder sin tekst
 The glare rating of the luminaires at the seat where they glare most	Armaturernes blændingsvurdering på den plads, hvor de blænder mest
 The history could not be read: {}	Historikken kunne ikke læses: {}
 The horizontal wire	Den vandrette ledning
@@ -3706,6 +3712,7 @@ Upper case	Store bogstaver
 Upstream part	Forankoblet artikel
 Use as my default	Brug som min standard
 Use as project default	Brug som projektstandard
+Use for all	Brug til alle
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
 Use schemes	Brug skemaer

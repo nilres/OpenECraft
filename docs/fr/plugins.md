@@ -1641,6 +1641,11 @@ principales sont signalées par les contrôles. Deux borniers, connecteurs, cart
 station API ne sont pas fusionnés, ni deux appareils qui ont tous deux des résultats dans le
 rapport de vérification. Sans `merge`, un repère existant est refusé.
 
+`list_function_texts` liste les fonctions d'un appareil (`tag`) sur les pages avec leurs textes de fonction ;
+`set_function_texts` donne à toutes un même `text`, ou à certaines les `texts` (`[{id, text}]`), en une étape. Avec
+`text`, les fonctions des pages libérées gardent le leur et figurent dans `released` ; dans `texts`, une telle fonction
+est refusée.
+
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données
 d'appareil. Les pages qui ne peuvent pas être modifiées gardent leurs fonctions (`kept`).

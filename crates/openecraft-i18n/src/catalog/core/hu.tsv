@@ -3036,6 +3036,7 @@ yellow	sárga
 {} is no ID: an ID is a whole number of a client and a counter	{} nem azonosító: az azonosító egy kliensből és egy számlálóból álló egész szám
 {} is no assignment of the form Set.Name=property	{} nem Készlet.Név=tulajdonság alakú hozzárendelés
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
+{} is no function of {}	{} nem funkciója ennek: {}
 {} is no input of the symbol	{} nem bemenete a szimbólumnak
 {} is no luminaire for the ceiling	A(z) {} nem mennyezeti lámpatest
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nem bemenetnév: kisbetűk, számjegyek és _, nem a formátumnyelv szava

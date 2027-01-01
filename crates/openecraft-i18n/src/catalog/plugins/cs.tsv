@@ -127,6 +127,7 @@ Bonding point	Bod pospojování
 Border around the text	Ohraničení kolem textu
 Both classes are needed	Jsou potřeba obě třídy
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Přenese symboly, texty, obrázky a tvary před ostatní stejného druhu
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Sjednotí texty funkcí přístroje: dá všem jeho funkcím na stránkách jeden text, nebo jednotlivým funkcím každé jeden. Překlady se řídí textem
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budova (místo, např. +B1); bez budovy a střechy: pozemní pole na pozemku
 Building (location, e.g. +B1); without it: all buildings	Budova (umístění, např. +B1); bez ní: všechny budovy
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budovy zařízení s podlažími, šachtami, schodišti a střechami s FV poli, zemniči a ochranou před bleskem, místnostmi v podlažích a spojeními mezi budovami
@@ -497,6 +498,7 @@ Give a device tag or a part number	Zadejte označení přístroje nebo číslo d
 Give a macro box, the name of a macro or all	Zadejte rámeček makra, název makra nebo všechny
 Give a macro or the name of one the project has	Zadejte makro nebo název makra projektu
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
+Give either text or texts	Zadejte buď text, nebo texts
 Give either view or definition	Zadejte buď view, nebo definition
 Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
 Give only one of {}	Zadejte jen jedno z {}
@@ -735,6 +737,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Vypíše tekutinové přístroje s cívkami nebo propojeními a elektrické přístroje s nimi propojené
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Vypíše seznam sítí tekutin: každé hadicové vedení s druhem vedení (tlakové, pracovní, zpětné, řídicí …), médiem, světlostí a přípoji s jejich funkcí
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Vypíše definice funkcí s kategorií, druhem šablony funkce, písmenem, výchozím symbolem a použitím
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Vypíše funkce přístroje na stránkách s jejich texty: definice, druh zobrazení, označení, připojovací body a pozice; inherited je text funkce cesty zobrazený bez vlastního, released říká, že uvolněná stránka text drží
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Vypíše hadice a potrubí (spojení mezi přípoji tekutin) s médiem, jmenovitou světlostí, barvou a délkou
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Vypíše prvky rozvržení rozváděče v pořadí montáže s místem, velikostí, artiklem a stavem montáže
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Vypíše schémata popisování pro programy pro popisování (vestavěná a projektová) a vybrané schéma
@@ -1597,6 +1600,9 @@ The feedback (CSV with header or JSON)	Zpětné hlášení (CSV se záhlavím ne
 The file the new revision was read from, to link instead (default: the linked file stays)	Soubor, ze kterého byla načtena nová revize, který se má propojit místo původního (výchozí: propojený soubor zůstane)
 The first page number must not be negative	První číslo stránky nesmí být záporné
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
+The function text of all functions of the device; those on released pages keep theirs	Text všech funkcí přístroje; funkce na uvolněných stránkách si ponechají svůj
+The function texts are objects with id and text	Texty funkcí jsou objekty s id a text
+The function texts of single functions: objects with id (list_function_texts) and text	Texty jednotlivých funkcí: objekty s id (list_function_texts) a text
 The group to show: its path from an earlier answer (default: the outermost groups)	Zobrazená skupina: její path z dřívější odpovědi (výchozí: nejvyšší skupiny)
 The items of General are the project's own: edit them where they are	Položky General patří projektu: upravte je tam, kde jsou
 The items would leave the page	Prvky by opustily stránku

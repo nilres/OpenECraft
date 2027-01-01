@@ -439,6 +439,7 @@ Calling {}…	{} 호출 중…
 Cancel / select tool / clear selection	취소 / 도구 선택 / 선택 해제
 Cannot be recovered	복원할 수 없음
 Cards without station: {}	스테이션 없는 카드: {}
+Carries this function text over to all other functions of the device	이 기능 텍스트를 장치의 다른 모든 기능에 적용합니다
 Cell temperatures of the strings	스트링의 셀 온도
 Centre	중앙
 Centre on horizontal axis	수평축 중심 맞추기
@@ -1241,6 +1242,8 @@ Fullest stretch	가장 많이 찬 구간
 Function properties	기능 속성
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	이 열에서 자체 기능 텍스트가 없는 기능의 기능 텍스트(장치 목록, 단자, 플러그 및 PLC 다이어그램)
 Function texts	기능 텍스트
+Function texts of the device…	장치의 기능 텍스트…
+Function texts of {}	{}의 기능 텍스트
 Function {}	기능 {}
 Functions of the parts	부품의 기능
 Functions of the project data not placed yet	아직 배치되지 않은 프로젝트 데이터의 기능
@@ -1621,6 +1624,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	목록:
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	선택한 장치의 페이지에 있는 모든 기능의 기능 텍스트를 나열하고 하나를 다른 기능에 적용합니다
 Live	통전 중
 Load WASM plugin…	WASM 플러그인 불러오기…
 Load losses	부하 손실
@@ -2596,6 +2600,7 @@ Report designer	보고서 디자이너
 Report name (page heading)	보고서 이름(페이지 제목)
 Report with all harness wires	모든 하네스 전선이 포함된 보고서
 Representation	표시
+Representation type	표현 유형
 Representation type {}	표현 유형 {}
 Representation {} added to macro {}	표현 {}이(가) 매크로 {}에 추가됨
 Representation {} of macro {} replaced	매크로 {1}의 표현 {0}을(를) 교체했습니다
@@ -3244,6 +3249,7 @@ The first main function and device box, not a list of all; the auxiliary contact
 The form comes from the standard {}: make a new scheme of it to change it	양식은 표준 {}에서 왔습니다. 변경하려면 새 스키마를 만드십시오
 The format changed while this dialog was open. Reopen it to edit the format.	이 대화 상자가 열려 있는 동안 형식이 변경되었습니다. 형식을 편집하려면 다시 여십시오.
 The format is empty: add its first part.	형식이 비어 있습니다. 첫 부분을 추가하십시오.
+The function is on a released page and keeps its text	기능이 릴리스된 페이지에 있어 텍스트가 유지됩니다
 The glare rating of the luminaires at the seat where they glare most	조명기구가 가장 눈부신 좌석의 눈부심 등급
 The history could not be read: {}	기록을 읽을 수 없습니다: {}
 The horizontal wire	가로 전선
@@ -3588,6 +3594,7 @@ Upper case	대문자
 Upstream part	상위 부품
 Use as my default	내 기본값으로 사용
 Use as project default	프로젝트 기본값으로 사용
+Use for all	모두에 사용
 Use for all pages	모든 페이지에 사용
 Use key	키 사용
 Use schemes	스키마 사용

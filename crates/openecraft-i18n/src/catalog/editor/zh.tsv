@@ -438,6 +438,7 @@ Calling {}…	正在调用 {}…
 Cancel / select tool / clear selection	取消 / 选择工具 / 清除所选内容
 Cannot be recovered	无法恢复
 Cards without station: {}	没有站的卡件：{}
+Carries this function text over to all other functions of the device	将此功能文本应用到该设备的所有其他功能
 Cell temperatures of the strings	组串的电池温度
 Centre	中心
 Centre on horizontal axis	在水平轴上居中
@@ -1240,6 +1241,8 @@ Fullest stretch	最满段
 Function properties	功能属性
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	此列中没有自身功能文本的功能所使用的功能文本（设备列表、端子图、插头图和 PLC 图）
 Function texts	功能文本
+Function texts of the device…	设备的功能文本…
+Function texts of {}	{} 的功能文本
 Function {}	功能 {}
 Functions of the parts	部件的功能
 Functions of the project data not placed yet	项目数据中尚未放置的功能
@@ -1620,6 +1623,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	列表：
 List projects	列出项目
 Listening on {}	运行于 {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	列出所选设备在页面上所有功能的功能文本，并可将其中一个应用到其他功能
 Live	带电
 Load WASM plugin…	加载 WASM 插件…
 Load losses	负载损耗
@@ -2594,6 +2598,7 @@ Report designer	报表设计器
 Report name (page heading)	报表名称（页标题）
 Report with all harness wires	包含所有线束导线的报表
 Representation	表示方式
+Representation type	表示类型
 Representation type {}	表示类型 {}
 Representation {} added to macro {}	已将表示 {} 添加到宏 {}
 Representation {} of macro {} replaced	已替换宏 {1} 的表示 {0}
@@ -3241,6 +3246,7 @@ The first main function and device box, not a list of all; the auxiliary contact
 The form comes from the standard {}: make a new scheme of it to change it	表单来自标准 {}：要更改它，请用它新建方案
 The format changed while this dialog was open. Reopen it to edit the format.	此对话框打开期间格式已更改。请重新打开以编辑格式。
 The format is empty: add its first part.	格式为空：请添加第一部分。
+The function is on a released page and keeps its text	该功能位于已发布页上，保留其文本
 The glare rating of the luminaires at the seat where they glare most	灯具在眩光最强的座位处的眩光评级
 The history could not be read: {}	无法读取历史记录：{}
 The horizontal wire	水平导线
@@ -3586,6 +3592,7 @@ Upper case	大写
 Upstream part	上级部件
 Use as my default	用作我的默认值
 Use as project default	用作项目默认值
+Use for all	用于全部
 Use for all pages	用于所有页
 Use key	使用密钥
 Use schemes	使用方案

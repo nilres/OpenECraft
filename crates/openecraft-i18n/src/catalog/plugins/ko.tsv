@@ -123,6 +123,7 @@ Bonding point	본딩 지점
 Border around the text	텍스트 주위 테두리
 Both classes are needed	두 클래스가 모두 필요합니다
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 앞으로 가져옵니다
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	장치의 기능 텍스트를 맞춥니다: 페이지에 있는 모든 기능에 같은 텍스트를 지정하거나 개별 기능에 각각 지정합니다. 번역은 텍스트를 따릅니다
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	건물 (위치, 예: +B1); 건물과 지붕이 없으면: 부지의 지상형 어레이
 Building (location, e.g. +B1); without it: all buildings	건물(위치, 예: +B1). 지정하지 않으면 모든 건물
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	설비의 건물: 층, 샤프트, 계단, 태양광 어레이가 있는 지붕, 접지극과 피뢰, 층의 방, 건물 간 연결
@@ -492,6 +493,7 @@ Give a device tag or a part number	장치 태그 또는 부품 번호를 입력�
 Give a macro box, the name of a macro or all	매크로 박스, 매크로 이름 또는 전체를 지정하세요
 Give a macro or the name of one the project has	매크로 또는 프로젝트에 있는 매크로의 이름을 지정하십시오
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
+Give either text or texts	text 또는 texts 중 하나를 지정하세요
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give items to add or to release	추가하거나 해제할 항목을 지정하세요
 Give only one of {}	{} 중 하나만 지정하십시오
@@ -723,6 +725,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	솔레노이드 또는 연결이 있는 유체 장치와 이에 연결된 전기 장치를 나열합니다
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	유체 네트 목록을 나열합니다: 각 호스 라인과 라인 종류(압력, 작동, 리턴, 파일럿 …), 매체, 크기 및 포트와 그 기능
 Lists the function definitions with category, function template kind, letter, default symbol and usage	범주, 기능 템플릿 종류, 문자, 기본 심볼 및 사용 현황과 함께 기능 정의를 나열합니다
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	장치의 페이지에 있는 기능을 기능 텍스트와 함께 나열합니다: 정의, 표현 유형, 이름, 연결점, 위치. inherited는 자체 텍스트가 없을 때 표시되는 경로 기능 텍스트이고, released는 릴리스된 페이지가 텍스트를 유지함을 나타냅니다
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	매체, 호칭경, 색상 및 길이와 함께 호스와 배관(유체 포트 간 연결)을 나열합니다
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	패널 레이아웃의 항목을 장착 순서대로 위치, 크기, 부품 및 장착 상태와 함께 나열합니다
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	마킹 프로그램용 라벨링 스키마(기본 제공 및 프로젝트)와 선택한 스키마를 나열합니다
@@ -1575,6 +1578,9 @@ The feedback (CSV with header or JSON)	피드백(머리글이 있는 CSV 또는 
 The file the new revision was read from, to link instead (default: the linked file stays)	새 판을 읽은 파일, 대신 연결할 파일(기본값: 연결된 파일 유지)
 The first page number must not be negative	첫 페이지 번호는 음수일 수 없습니다
 The format xlsx needs a path	xlsx 형식에는 경로가 필요합니다
+The function text of all functions of the device; those on released pages keep theirs	장치의 모든 기능의 기능 텍스트. 릴리스된 페이지의 기능은 자체 텍스트를 유지합니다
+The function texts are objects with id and text	기능 텍스트는 id와 text가 있는 객체입니다
+The function texts of single functions: objects with id (list_function_texts) and text	개별 기능의 기능 텍스트: id(list_function_texts)와 text가 있는 객체
 The group to show: its path from an earlier answer (default: the outermost groups)	표시할 그룹: 이전 결과의 path (기본값: 최상위 그룹)
 The items of General are the project's own: edit them where they are	General의 항목은 프로젝트 자체의 것입니다. 있는 곳에서 편집하십시오
 The items would leave the page	항목이 페이지 밖으로 나갑니다

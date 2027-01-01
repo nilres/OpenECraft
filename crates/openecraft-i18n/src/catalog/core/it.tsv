@@ -3048,6 +3048,7 @@ yellow	giallo
 {} is no ID: an ID is a whole number of a client and a counter	{} non è un ID: un ID è un numero intero formato da un client e un contatore
 {} is no assignment of the form Set.Name=property	{} non è un'assegnazione della forma Set.Nome=proprietà
 {} is no cabinet: only cabinets have mounting planes	{} non è un armadio: solo gli armadi hanno piani di montaggio
+{} is no function of {}	{} non è una funzione di {}
 {} is no input of the symbol	{} non è un ingresso del simbolo
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} non c'è più, un altro programma l'ha rinominato, spostato o rimosso: non è stato scritto nulla
 {} is no luminaire for the ceiling	{} non è un apparecchio di illuminazione per soffitto

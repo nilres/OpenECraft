@@ -451,6 +451,7 @@ Calling {}…	Chamando {}…
 Cancel / select tool / clear selection	Cancelar / selecionar ferramenta / limpar seleção
 Cannot be recovered	Não pode ser recuperado
 Cards without station: {}	Cartões sem estação: {}
+Carries this function text over to all other functions of the device	Leva este texto de função para todas as outras funções do dispositivo
 Cell temperatures of the strings	Temperaturas de célula das strings
 Centre	Centro
 Centre on horizontal axis	Centralizar no eixo horizontal
@@ -1276,6 +1277,8 @@ Fullest stretch	Trecho mais cheio
 Function properties	Propriedades da função
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Texto de função das funções nesta coluna que não têm um próprio (lista de dispositivos, diagramas de bornes, plugues e CLP)
 Function texts	Textos de função
+Function texts of the device…	Textos de função do dispositivo…
+Function texts of {}	Textos de função de {}
 Function {}	Função {}
 Functions of the parts	Funções das peças
 Functions of the project data not placed yet	Funções dos dados do projeto ainda não posicionadas
@@ -1669,6 +1672,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista para
 List projects	Listar projetos
 Listening on {}	Escutando em {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Lista os textos de todas as funções do dispositivo selecionado nas páginas e leva um para as outras
 Live	Energizado
 Load WASM plugin…	Carregar plug-in WASM…
 Load losses	Perdas em carga
@@ -2679,6 +2683,7 @@ Report designer	Designer de relatórios
 Report name (page heading)	Nome do relatório (título da página)
 Report with all harness wires	Relatório com todos os fios do chicote
 Representation	Representação
+Representation type	Tipo de representação
 Representation type {}	Tipo de representação {}
 Representation {} added to macro {}	Representação {} adicionada à macro {}
 Representation {} of macro {} replaced	Representação {} da macro {} substituída
@@ -3348,6 +3353,7 @@ The folder holds several project folders: choose the folder of one of them.	A pa
 The form comes from the standard {}: make a new scheme of it to change it	O formulário vem da norma {}: crie um novo esquema a partir dele para alterá-lo
 The format changed while this dialog was open. Reopen it to edit the format.	O formato mudou enquanto esta caixa de diálogo estava aberta. Abra-a novamente para editá-lo.
 The format is empty: add its first part.	O formato está vazio: adicione a primeira parte.
+The function is on a released page and keeps its text	A função está em uma página liberada e mantém seu texto
 The glare rating of the luminaires at the seat where they glare most	O índice de ofuscamento das luminárias no assento onde mais ofuscam
 The history could not be read: {}	Não foi possível ler o histórico: {}
 The horizontal wire	O fio horizontal
@@ -3702,6 +3708,7 @@ Upper case	Maiúsculas
 Upstream part	Peça a montante
 Use as my default	Usar como meu padrão
 Use as project default	Usar como padrão do projeto
+Use for all	Usar para todas
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave
 Use schemes	Usar esquemas

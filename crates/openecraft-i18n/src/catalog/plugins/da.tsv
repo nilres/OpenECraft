@@ -127,6 +127,7 @@ Bonding point	Udligningspunkt
 Border around the text	Kant omkring teksten
 Both classes are needed	Begge klasser er påkrævet
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Flytter symboler, tekster, billeder og figurer foran de andre af samme slags
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Bringer en enheds funktionstekster på linje: giver alle dens funktioner på siderne én tekst eller enkelte funktioner hver sin. Oversættelserne følger teksten
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Bygning (placering, f.eks. +B1); uden bygning og tag: et jordmonteret felt på grunden
 Building (location, e.g. +B1); without it: all buildings	Bygning (sted, f.eks. +B1); uden: alle bygninger
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Anlæggets bygninger med niveauer, skakte, trapper og tage med solcellefelter, jordelektroder og lynbeskyttelse, rum på niveauerne og forbindelser mellem bygninger
@@ -497,6 +498,7 @@ Give a device tag or a part number	Angiv en enhedsbetegnelse eller et artikelnum
 Give a macro box, the name of a macro or all	Angiv en makroboks, navnet på en makro eller alle
 Give a macro or the name of one the project has	Angiv en makro eller navnet på en af projektets makroer
 Give either a page or a building and a level	Angiv enten en side eller en bygning og en etage
+Give either text or texts	Angiv enten text eller texts
 Give either view or definition	Angiv enten view eller definition
 Give items to add or to release	Angiv elementer, der skal tilføjes eller frigives
 Give only one of {}	Angiv kun én af {}
@@ -735,6 +737,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Viser fluidenhederne med magnetspoler eller tilknytninger og de elektriske enheder, der er tilknyttet dem
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Viser fluidnetlisten: hver slangeledning med dens ledningstype (tryk, arbejds, retur, styre …), medie, størrelse og portene med deres funktion
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Viser funktionsdefinitionerne med kategori, type af funktionsskabelon, kendebogstav, standardsymbol og anvendelse
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Viser en enheds funktioner på siderne med deres funktionstekster: definition, repræsentationstype, betegnelse, tilslutningspunkter og position; inherited er den stifunktionstekst, der vises uden egen tekst, released angiver, at en frigivet side beholder teksten
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Viser slanger og rør (forbindelser mellem fluidporte) med medie, nominel størrelse, farve og længde
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Viser elementerne i tavlelayoutet i monteringsrækkefølge med plads, størrelse, artikel og monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Viser mærkningsskemaerne til mærkningsprogrammer (indbyggede og projektets) og det valgte
@@ -1597,6 +1600,9 @@ The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsræk
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen, den nye revision blev læst fra, som skal knyttes i stedet (standard: den tilknyttede fil bevares)
 The first page number must not be negative	Første sidenummer må ikke være negativt
 The format xlsx needs a path	Formatet xlsx kræver en sti
+The function text of all functions of the device; those on released pages keep theirs	Funktionsteksten for alle funktioner i enheden; dem på frigivne sider beholder deres
+The function texts are objects with id and text	Funktionsteksterne er objekter med id og text
+The function texts of single functions: objects with id (list_function_texts) and text	Funktionsteksterne for enkelte funktioner: objekter med id (list_function_texts) og text
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen, der vises: dens path fra et tidligere svar (standard: de yderste grupper)
 The items of General are the project's own: edit them where they are	Elementerne i General er projektets egne: redigér dem, hvor de er
 The items would leave the page	Elementerne ville komme uden for siden

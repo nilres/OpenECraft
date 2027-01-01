@@ -451,6 +451,7 @@ Calling {}…	Volání {}…
 Cancel / select tool / clear selection	Zrušit / vybrat nástroj / zrušit výběr
 Cannot be recovered	Nelze obnovit
 Cards without station: {}	Karty bez stanice: {}
+Carries this function text over to all other functions of the device	Přenese tento text funkce na všechny ostatní funkce přístroje
 Cell temperatures of the strings	Teploty článků stringů
 Centre	Střed
 Centre on horizontal axis	Zarovnat středy na vodorovnou osu
@@ -1276,6 +1277,8 @@ Fullest stretch	Nejplnější úsek
 Function properties	Vlastnosti funkce
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Text funkce pro funkce v tomto sloupci, které nemají vlastní (seznam přístrojů, schémata svorek, konektorů a PLC)
 Function texts	Texty funkcí
+Function texts of the device…	Texty funkcí přístroje…
+Function texts of {}	Texty funkcí: {}
 Function {}	Funkce {}
 Functions of the parts	Funkce artiklů
 Functions of the project data not placed yet	Funkce dat projektu, které ještě nejsou umístěny
@@ -1669,6 +1672,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Seznam pro
 List projects	Vypsat projekty
 Listening on {}	Naslouchá na {}
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Zobrazí texty všech funkcí vybraného přístroje na stránkách a přenese jeden na ostatní
 Live	Pod napětím
 Load WASM plugin…	Načíst plugin WASM…
 Load losses	Ztráty nakrátko
@@ -2679,6 +2683,7 @@ Report designer	Návrhář výkazů
 Report name (page heading)	Název výkazu (nadpis stránky)
 Report with all harness wires	Výkaz se všemi vodiči kabelového svazku
 Representation	Zobrazení
+Representation type	Druh zobrazení
 Representation type {}	Typ zobrazení {}
 Representation {} added to macro {}	Reprezentace {} přidána do makra {}
 Representation {} of macro {} replaced	Reprezentace {} makra {} nahrazena
@@ -3348,6 +3353,7 @@ The folder holds several project folders: choose the folder of one of them.	Slo�
 The form comes from the standard {}: make a new scheme of it to change it	Formulář pochází z normy {}: pro změnu z něj vytvořte nové schéma
 The format changed while this dialog was open. Reopen it to edit the format.	Formát se změnil, když byl tento dialog otevřený. Otevřete ho znovu a upravte formát.
 The format is empty: add its first part.	Formát je prázdný: přidejte jeho první část.
+The function is on a released page and keeps its text	Funkce je na uvolněné stránce a ponechá si svůj text
 The glare rating of the luminaires at the seat where they glare most	Hodnocení oslnění od svítidel na místě, kde oslňují nejvíce
 The history could not be read: {}	Historii nelze načíst: {}
 The horizontal wire	Vodorovný vodič
@@ -3702,6 +3708,7 @@ Upper case	Velká písmena
 Upstream part	Předřazený artikl
 Use as my default	Použít jako mé výchozí
 Use as project default	Použít jako výchozí nastavení projektu
+Use for all	Použít pro všechny
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
 Use schemes	Použít schémata

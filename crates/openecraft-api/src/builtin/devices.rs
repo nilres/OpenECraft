@@ -153,6 +153,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: rename_device,
     },
     CtxSpec {
+        name: "list_function_texts",
+        help: tr_const!("Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: |c, a| list_function_texts(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_function_texts",
+        help: tr_const!("Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            optional("text", Kind::Str, tr_const!("The function text of all functions of the device; those on released pages keep theirs")),
+            optional("texts", Kind::List, tr_const!("The function texts of single functions: objects with id (list_function_texts) and text")),
+        ],
+        run: set_function_texts,
+    },
+    CtxSpec {
         name: "delete_device",
         help: tr_const!("Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data"),
         params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
@@ -1335,6 +1351,39 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     // By tag order a renamed end may come first now: its route turns round with it.
     openecraft_core::netlist::ends::align_routes(prj);
     Ok(json!({ "old": old, "new": new }))
+    })
+}
+
+fn function_text_rows(prj: &Project, tag: &str) -> Result<Vec<openecraft_core::function_texts::FunctionText>, String> {
+    let rows = openecraft_core::function_texts::of_device(prj, tag);
+    if rows.is_empty() && !prj.all_tags().iter().any(|t| t == tag) && !prj.unplaced_tags().any(|t| t == tag) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)));
+    }
+    Ok(rows)
+}
+
+fn list_function_texts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let rows = function_text_rows(prj, a.req("tag").trim())?;
+    let row = |r: &openecraft_core::function_texts::FunctionText| {
+        json!({ "id": r.id, "definition": r.definition, "representation": r.representation, "label": r.label, "pins": r.pins, "position": r.position, "text": r.text, "inherited": r.inherited, "released": r.released })
+    };
+    Ok(rows.iter().map(row).collect())
+}
+
+fn set_function_texts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::function_texts::{set, set_all};
+    let malformed = || tr("The function texts are objects with id and text").to_string();
+    let one = |v: &Value| Some((v["id"].as_u64()?, v["text"].as_str()?.to_string()));
+    let texts = a.value("texts").map(|v| v.as_array().and_then(|l| l.iter().map(one).collect::<Option<Vec<_>>>()).ok_or_else(malformed)).transpose()?;
+    ctx.edit(|prj| {
+        let tag = a.req("tag").trim();
+        function_text_rows(prj, tag)?;
+        let (changed, kept) = match (a.str("text"), &texts) {
+            (Some(text), None) => set_all(prj, tag, text.trim_end())?,
+            (None, Some(texts)) => (set(prj, tag, texts)?, Vec::new()),
+            _ => return Err(tr("Give either text or texts").to_string()),
+        };
+        Ok(json!({ "tag": tag, "changed": changed, "released": kept }))
     })
 }
 

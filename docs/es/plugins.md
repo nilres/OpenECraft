@@ -1640,6 +1640,10 @@ regleteros, conectores, tarjetas PLC o cabezas de estación PLC, ni dos equipos 
 resultados en el informe de inspección y ensayo. Sin `merge` se rechaza un identificador
 existente.
 
+`list_function_texts` muestra las funciones de un dispositivo (`tag`) en las páginas con sus textos de función;
+`set_function_texts` da a todas un mismo `text`, o a algunas los `texts` (`[{id, text}]`), en un paso. Con `text`, las
+funciones de páginas liberadas conservan el suyo y figuran en `released`; en `texts` se rechaza una función así.
+
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario
 y sus datos de dispositivo. Las páginas que no se pueden editar conservan sus funciones

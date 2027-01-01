@@ -468,6 +468,7 @@ Calling {}…	{} çağrılıyor…
 Cancel / select tool / clear selection	İptal / araç seç / seçimi temizle
 Cannot be recovered	Kurtarılamıyor
 Cards without station: {}	İstasyonsuz kartlar: {}
+Carries this function text over to all other functions of the device	Bu fonksiyon metnini cihazın diğer tüm fonksiyonlarına aktarır
 Cell temperatures of the strings	Dizilerin hücre sıcaklıkları
 Centre	Merkez
 Centre on horizontal axis	Yatay eksende ortala
@@ -1327,6 +1328,8 @@ Fullest stretch	En dolu bölüm
 Function properties	Fonksiyon özellikleri
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Bu sütunda kendi fonksiyon metni olmayan fonksiyonların fonksiyon metni (cihaz listesi, klemens, fiş ve PLC şemaları)
 Function texts	Fonksiyon metinleri
+Function texts of the device…	Cihazın fonksiyon metinleri…
+Function texts of {}	Fonksiyon metinleri: {}
 Function {}	İşlev {}
 Functions of the parts	Parçaların fonksiyonları
 Functions of the project data not placed yet	Proje verilerinin henüz yerleştirilmemiş fonksiyonları
@@ -1734,6 +1737,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Liste:
 List projects	Projeleri listele
 Listening on {}	{} üzerinde dinleniyor
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Seçili cihazın sayfalardaki tüm fonksiyonlarının metinlerini listeler ve birini diğerlerine aktarır
 Live	Gerilim altında
 Load WASM plugin…	WASM eklentisi yükle…
 Load losses	Yük kayıpları
@@ -2761,6 +2765,7 @@ Report designer	Rapor tasarımcısı
 Report name (page heading)	Rapor adı (sayfa başlığı)
 Report with all harness wires	Tüm kablo demeti tellerini içeren rapor
 Representation	Gösterim
+Representation type	Gösterim türü
 Representation type {}	Gösterim türü {}
 Representation {} added to macro {}	{} gösterimi {} makrosuna eklendi
 Representation {} of macro {} replaced	{1} makrosunun {0} gösterimi değiştirildi
@@ -3459,6 +3464,7 @@ The form comes from the standard {}: make a new scheme of it to change it	Form {
 The format changed while this dialog was open. Reopen it to edit the format.	Bu pencere açıkken biçim değişti. Biçimi düzenlemek için pencereyi yeniden açın.
 The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places	Solda ön görünüş, yanında üst görünüş alt görünüşün üstünde; elle yerleştirilen görünüşler otomatik yerlerine döner
+The function is on a released page and keeps its text	Fonksiyon yayımlanmış bir sayfada ve metnini korur
 The glare rating of the luminaires at the seat where they glare most	Armatürlerin en çok kamaştırdığı oturma yerindeki kamaşma değerlendirmesi
 The history could not be read: {}	Geçmiş okunamadı: {}
 The horizontal wire	Yatay tel
@@ -3829,6 +3835,7 @@ Upstream part	Üst taraftaki parça
 Use as my default	Varsayılanım olarak kullan
 Use as page default	Sayfa varsayılanı yap
 Use as project default	Proje varsayılanı olarak kullan
+Use for all	Tümü için kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
 Use schemes	Şemaları kullan

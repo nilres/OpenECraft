@@ -127,6 +127,7 @@ Bonding point	Punkt połączenia wyrównawczego
 Border around the text	Obramowanie wokół tekstu
 Both classes are needed	Wymagane są obie klasy
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Przenosi symbole, teksty, obrazy i kształty na wierzch innych tego samego rodzaju
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Ujednolica teksty funkcji urządzenia: nadaje wszystkim jego funkcjom na stronach jeden tekst albo poszczególnym funkcjom po jednym. Tłumaczenia podążają za tekstem
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budynek (miejsce, np. +B1); bez budynku i dachu: naziemne pole na działce
 Building (location, e.g. +B1); without it: all buildings	Budynek (lokalizacja, np. +B1); bez niego: wszystkie budynki
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budynki instalacji z poziomami, szachtami, schodami i dachami z polami PV, uziomami i ochroną odgromową, pomieszczeniami na poziomach i połączeniami między budynkami
@@ -497,6 +498,7 @@ Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer częś
 Give a macro box, the name of a macro or all	Podaj ramkę makra, nazwę makra lub wszystkie
 Give a macro or the name of one the project has	Podaj makro lub nazwę makra projektu
 Give either a page or a building and a level	Podaj stronę albo budynek i poziom
+Give either text or texts	Podaj albo text, albo texts
 Give either view or definition	Podaj albo view, albo definition
 Give items to add or to release	Podaj elementy do dodania lub zwolnienia
 Give only one of {}	Podaj tylko jedno z {}
@@ -736,6 +738,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Wyświetla listę urządzeń płynowych z cewkami elektromagnetycznymi lub powiązaniami oraz powiązanych z nimi urządzeń elektrycznych
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Wyświetla listę sieci płynowych: każdy przewód węża z rodzajem przewodu (ciśnieniowy, roboczy, powrotny, sterujący …), medium, średnicą i przyłączami z ich funkcją
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Wyświetla listę definicji funkcji z kategorią, rodzajem szablonu funkcji, literą kodu, symbolem domyślnym i użyciem
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Wyświetla funkcje urządzenia na stronach z ich tekstami: definicja, rodzaj przedstawienia, oznaczenie, punkty przyłączeniowe i pozycja; inherited to tekst funkcji ścieżki pokazywany przy braku własnego, released oznacza, że wydana strona zachowuje tekst
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Wyświetla listę węży i rur (połączeń między przyłączami płynowymi) z medium, średnicą nominalną, kolorem i długością
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Wyświetla listę elementów zabudowy szafy w kolejności montażu z miejscem, rozmiarem, artykułem i stanem montażu
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Wyświetla listę schematów oznaczania dla programów do oznaczania (wbudowanych i projektu) oraz wybrany schemat
@@ -1598,6 +1601,9 @@ The feedback (CSV with header or JSON)	Informacja zwrotna (CSV z nagłówkiem lu
 The file the new revision was read from, to link instead (default: the linked file stays)	Plik, z którego wczytano nową wersję, do powiązania w jego miejsce (domyślnie: powiązany plik pozostaje)
 The first page number must not be negative	Pierwszy numer strony nie może być ujemny
 The format xlsx needs a path	Format xlsx wymaga ścieżki
+The function text of all functions of the device; those on released pages keep theirs	Tekst wszystkich funkcji urządzenia; funkcje na wydanych stronach zachowują swój
+The function texts are objects with id and text	Teksty funkcji to obiekty z id i text
+The function texts of single functions: objects with id (list_function_texts) and text	Teksty poszczególnych funkcji: obiekty z id (list_function_texts) i text
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupa do pokazania: jej path z wcześniejszej odpowiedzi (domyślnie: grupy najbardziej zewnętrzne)
 The items of General are the project's own: edit them where they are	Elementy General należą do projektu: edytuj je tam, gdzie są
 The items would leave the page	Elementy wyszłyby poza stronę

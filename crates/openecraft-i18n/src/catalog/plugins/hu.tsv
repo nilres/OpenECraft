@@ -127,6 +127,7 @@ Bonding point	Potenciálkiegyenlítési pont
 Border around the text	Szegély a szöveg körül
 Both classes are needed	Mindkét osztály szükséges
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	A szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú elé hozza
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Összehangolja egy készülék funkciószövegeit: az oldalakon lévő összes funkciójának egy szöveget ad, vagy az egyes funkcióknak egyet-egyet. A fordítások követik a szöveget
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Épület (hely, pl. +B1); épület és tető nélkül: szabadföldi mező a telken
 Building (location, e.g. +B1); without it: all buildings	Épület (hely, pl. +B1); nélküle: minden épület
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	A létesítmény épületei szintekkel, aknákkal, lépcsőkkel és PV mezős tetőkkel, földelőkkel és villámvédelemmel, a szinteken lévő helyiségekkel és az épületek közötti kapcsolatokkal
@@ -496,6 +497,7 @@ Give a device tag or a part number	Adjon meg készülékjelet vagy cikkszámot
 Give a macro box, the name of a macro or all	Adjon meg egy makródobozt, egy makró nevét vagy az összeset
 Give a macro or the name of one the project has	Adjon meg egy makrót vagy a projekt egyik makrójának nevét
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
+Give either text or texts	Adja meg a text vagy a texts értéket
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
 Give items to add or to release	Adja meg a felveendő vagy elengedendő elemeket
 Give only one of {}	Csak egyet adjon meg ezek közül: {}
@@ -734,6 +736,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Felsorolja a mágnestekercses vagy kapcsolt fluidkészülékeket és a hozzájuk kapcsolt villamos készülékeket
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Felsorolja a fluid-hálózatlistát: minden tömlővezetéket a vezetékfajtájával (nyomó, munka, visszafolyó, vezérlő …), közeggel, mérettel és a csatlakozásokkal azok funkciójával
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Felsorolja a funkciódefiníciókat kategóriával, funkciósablon-típussal, kódbetűvel, alapértelmezett szimbólummal és használattal
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Felsorolja egy készülék oldalakon lévő funkcióit a funkciószövegeikkel: definíció, ábrázolástípus, jelölés, csatlakozási pontok és pozíció; az inherited a saját szöveg nélkül megjelenő útvonal-funkciószöveg, a released jelzi, hogy egy kiadott oldal megtartja a szöveget
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Felsorolja a tömlőket és csöveket (fluidcsatlakozások közötti összeköttetések) közeggel, névleges mérettel, színnel és hosszal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Felsorolja a szekrényelrendezés elemeit szerelési sorrendben, hellyel, mérettel, alkatrésszel és szerelési állapottal
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Felsorolja a feliratozóprogramokhoz való feliratozási sémákat (beépítetteket és a projekt sémáit), valamint a kiválasztottat
@@ -1596,6 +1599,9 @@ The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON
 The file the new revision was read from, to link instead (default: the linked file stays)	A fájl, amelyből az új változatot beolvasták, hogy ezt kapcsolja helyette (alapértelmezés: a kapcsolt fájl marad)
 The first page number must not be negative	Az első oldalszám nem lehet negatív
 The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
+The function text of all functions of the device; those on released pages keep theirs	A készülék összes funkciójának szövege; a kiadott oldalakon lévők megtartják a sajátjukat
+The function texts are objects with id and text	A funkciószövegek id és text mezőjű objektumok
+The function texts of single functions: objects with id (list_function_texts) and text	Az egyes funkciók szövegei: id (list_function_texts) és text mezőjű objektumok
 The group to show: its path from an earlier answer (default: the outermost groups)	A megjelenítendő csoport: a path értéke egy korábbi válaszból (alapértelmezés: a legkülső csoportok)
 The items of General are the project's own: edit them where they are	A General elemei a projekt sajátjai: ott szerkessze őket, ahol vannak
 The items would leave the page	Az elemek kikerülnének az oldalról

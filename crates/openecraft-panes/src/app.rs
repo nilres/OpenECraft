@@ -51,6 +51,7 @@ pub mod pane_windows_ui;
 pub mod project_windows_ui;
 pub mod files;
 pub mod find_ui;
+pub mod function_texts_ui;
 pub mod go_to_ui;
 pub mod help_pane;
 pub mod layout_panes;
