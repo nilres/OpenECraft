@@ -1491,7 +1491,10 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         let place = ids.first().and_then(|id| prj.pages.iter().enumerate().find(|(_, p)| p.symbols.iter().any(|s| s.id == *id)).map(|(page, _)| (page, *id)));
         Issue::plain(severity, message, place).about(ids)
     };
-    for strip in prj.strips.keys() {
+    // Also a strip without data of its own that has a terminal on a level.
+    let levelled = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| (s.level.is_some() || s.block != 0) && !s.tag.is_empty()).map(|s| -> &str { &s.tag });
+    let tags: BTreeSet<&str> = prj.strips.keys().map(|t| -> &str { t }).chain(levelled).collect();
+    for strip in tags {
         let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
             v.push(match p {
