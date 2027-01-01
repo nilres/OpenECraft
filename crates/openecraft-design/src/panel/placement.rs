@@ -234,6 +234,9 @@ fn overlap(a: (f32, f32), b: (f32, f32)) -> bool {
 /// What each item is mounted on, by id.
 type Supports = HashMap<u64, u64>;
 
+/// Where an item is packed: its support, its face and the leaf of the door.
+type Place = (Option<u64>, Face, usize);
+
 fn supports(e: &Enclosure) -> Supports {
     e.items.iter().filter_map(|i| Some((i.id, support(e, i)?.id))).collect()
 }
@@ -283,7 +286,7 @@ pub fn pack(e: &mut Enclosure, ids: &[u64], to: End, gap: f32) -> bool {
     let mut sel: Vec<&PanelItem> = before.items.iter().filter(|i| ids.contains(&i.id)).collect();
     // What carries others goes first.
     sel.sort_by_key(|i| carriers(&on, i.id).len());
-    let mut sets: Vec<((Option<u64>, Face, usize), Vec<u64>)> = Vec::new();
+    let mut sets: Vec<(Place, Vec<u64>)> = Vec::new();
     for it in sel {
         let leaf = if it.face == Face::Door { doors::leaf_of(&before, it) } else { 0 };
         let key = (on.get(&it.id).copied(), it.face, leaf);
