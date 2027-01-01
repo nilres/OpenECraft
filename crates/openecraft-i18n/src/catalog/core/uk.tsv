@@ -50,9 +50,11 @@ A page needs a name	Сторінці потрібна назва
 A page of the PDF file has no size or is too large	Сторінка файлу PDF не має розміру або завелика
 A pair the current passes through joins connection point {} to itself	Пара, через яку проходить струм, з'єднує точку підключення {} саму з собою
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
+A place, a size or the feed is no usable number	Положення, розмір або подача не є придатним числом
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Допоміжний засіб проєктування, а не підтвердження за нормою: підтримувана освітленість приміщення за світлорозподілами його світильників і світлом, яке відбивають його поверхні та меблі, без денного світла
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Назва програми може містити, крім підстановок, літери від A до Z, цифри, - і _
 A reflectance lies between 0 and 1	Коефіцієнт відбиття лежить між 0 і 1
 A region cannot belong to a model option	Область не може належати до опції моделі
 A region has at most {} corners	Область має щонайбільше {} кутів
@@ -68,6 +70,7 @@ A segment of the operation journal cannot be read and stays: {}	Сегмент �
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Триває squash-злиття, revert або є ще не злиті файли: спершу скасуйте це (git reset --merge або git revert --abort), потім виконайте resolve_client_clash
 A task area is at least 100 mm wide and deep	Зона зорової задачі має ширину та глибину щонайменше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Зона зорової задачі лежить між підлогою та стелею на висоті {} mm
+A template writes programs of sheets, not of copper bars	Шаблон записує програми для листів, а не для мідних шин
 A text of {} is closer than {} mm to a text of {}	Текст {} розташований ближче {} мм до тексту {}
 A text of {} is {} mm high, less than the least height of {} mm	Висота тексту {} дорівнює {} мм, менше найменшої висоти {} мм
 A text of {} is {} mm high, less than {} mm	Висота тексту {} дорівнює {} мм, менше {} мм
@@ -1577,6 +1580,10 @@ PLC variables for Schneider Control Expert (XSY)	Змінні ПЛК для Schn
 PLM	PLM
 PLM engineering BOM (JSON)	Конструкторська специфікація PLM (JSON)
 PV strings	Фотоелектричні ланцюжки
+Pack downwards	Зсунути вниз
+Pack to the left	Зсунути ліворуч
+Pack to the right	Зсунути праворуч
+Pack upwards	Зсунути вгору
 Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
 Page designation	Позначення сторінки
 Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)
@@ -2274,6 +2281,7 @@ Temperature sensor	Датчик температури
 Temperature switch	Реле температури
 Temperature switch NC	Термовимикач, розмикальний
 Temperature switch NO (NFPA)	Реле температури, замикальне (NFPA)
+Template, line {}: {}	Шаблон, рядок {}: {}
 Terminal XT (GB)	Клема XT (GB)
 Terminal XT (GOST)	Клема XT (ГОСТ)
 Terminal block TB (JIS)	Клемна колодка TB (JIS)
@@ -2355,6 +2363,8 @@ The file is damaged or not a project of Elektroplanung	Файл пошкодже
 The file is empty	Файл порожній
 The file is named after client {}, which has no file {}	Файл названо за клієнтом {}, у якого немає файлу {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Файл не є файлом погоди (EPW): його перший рядок не починається з LOCATION
+The file of the machine is too large	Файл верстата завеликий
+The file of the machine lacks the setting {}	У файлі верстата немає налаштування {}
 The file {} is outside the folder that may be used	Файл {} розташований поза дозволеною папкою
 The first column must be Key	Перший стовпець має бути Key
 The first value of a variable has to be a constant	Початкове значення змінної має бути константою
@@ -2371,6 +2381,7 @@ The function shown by {} is in an inactive option or outside this subproject	Ф�
 The function shown by {} is not in the project	Функції, показаної символом {}, немає в проєкті
 The glare from the windows at the seat with the most: DGP {}, {}	Засліплення від вікон на місці з найбільшим значенням: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Точка захоплення {} не підходить до точки монтажу {}
+The hole of the thread is not made on the machine	Отвір під різьбу не виконується на верстаті
 The illuminance outside is above 0	Зовнішня освітленість більша за 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема імпорту {} походить зі стандарту {}: щоб змінити схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
@@ -2394,6 +2405,7 @@ The limit diameter is not a length	Граничний діаметр не є д�
 The lock {} was left by a program that stopped and was taken over	Блокування {}, залишене зупиненою програмою, перехоплено
 The loop does not end within a cycle	Оператор циклу не завершується за один цикл ПЛК
 The luminaire can hang 0 to {} mm below the ceiling	Світильник може висіти на 0–{} mm під стелею
+The machine cannot be read: {}	Не вдається прочитати верстат: {}
 The macro box has no items left	У рамці макросу не залишилося елементів
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} виробу має назву іншого макросу у стандарті {}: оновлення рамок макросів замінило б його креслення
@@ -2436,6 +2448,8 @@ The plot boundary encloses no area	Межа ділянки не охоплює �
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The program name is longer than {} characters	Назва програми довша за {} символів
+The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project cannot send its library items to its own folder	Проєкт не може надіслати свої елементи бібліотеки до власної папки
 The project does not have the macro {}: its macro library is needed to change the values	Проєкт не має макросу {}: для зміни значень потрібна його бібліотека макросів
@@ -2474,6 +2488,8 @@ The revision is not in review	Ревізія не на рецензуванні
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраного стилю ревізій більше немає в жодному стандарті проєкту, і він не діє: виберіть інший або відновіть його файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The scale must be greater than 0	Масштаб має бути більшим за 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Розділ [mill_lift] має підняти інструмент у рядку перед {x} і {y} та опустити його в рядку після них
+The section [{}] needs the placeholders {}	Розділу [{}] потрібні підстановки {}
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The sides of the outline cross or touch each other	Сторони контуру перетинаються або торкаються одна одної
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК
@@ -2485,6 +2501,9 @@ The symbol has no inputs	Символ не має входів
 The symbol has no name.	Символ не має назви.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Символ {} походить зі стандарту {}: щоб змінити символ проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Символ {} мав би інші точки підключення, ніж той, який він замінює: бракує {}; нові {}. Задайте обом однакові позначення та положення
+The template has no section	У шаблоні немає жодного розділу
+The template is longer than {} characters	Шаблон довший за {} символів
+The template of {} has no section [{}]	У шаблоні верстата {} немає розділу [{}]
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основний напис {} походить зі стандарту {}: щоб змінити напис проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
@@ -2517,6 +2536,7 @@ This computer has no ID in the project	Цей комп'ютер не має ID �
 This computer is registered in the client table of neither side	Цей комп'ютер не зареєстровано в таблиці клієнтів жодної зі сторін
 This computer keeps no record of its working copies	Цей комп'ютер не веде запису своїх робочих копій
 This format needs a page	Цей формат потребує сторінки
+This is no file of a CNC machine	Це не файл верстата з ЧПК
 This is subproject {} of {}	Це підпроєкт {} проєкту {}
 This project is not a subproject	Цей проєкт не є підпроєктом
 Thousand circular mils	Тисяча кругових мілів
@@ -2552,6 +2572,8 @@ Title block {} comes from standard {}, further down the list than {}	Основ�
 Title blocks and report forms	Основні написи та форми звітів
 To order	Замовити
 Tonne	Тонна
+Tool number {} is used twice	Номер інструмента {} використано двічі
+Tool {} has no usable size	Інструмент {} не має придатного розміру
 Total length (m)	Загальна довжина (м)
 Total length (mm)	Загальна довжина (мм)
 Total price	Загальна ціна
@@ -2604,8 +2626,10 @@ Twin ferrules	Подвійні наконечники-гільзи
 Two connection points are named {}.	Дві точки підключення називаються {}.
 Two connection symbols on page {} lie on the same point	Два символи з'єднань на сторінці {} лежать в одній точці
 Two devices of this run would get the tag {}	Два пристрої цієї нумерації отримали б позначення {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номери поруч не можна розрізнити: задайте одному ширину, як у {number:3}
 Two pages would get the same name	Дві сторінки отримали б однакове ім'я
 Two points of an escape route lie on each other	Дві точки евакуаційного шляху збігаються
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Дві програми отримали б однакову назву: потрібно {enclosure} або {enclosure_number}, а також {sheet} або {number}
 Two-way switch (installation)	Прохідний вимикач (електроустановка)
 Type designation (%)	Позначення типу (%)
 Type numbers	Номери типів
@@ -2748,7 +2772,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
 Zener diode	Стабілітрон
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	«{}» не є винятком: потрібні діаметр та інструмент, напр. 4.1 T4
+\"{}\" is no setting	\"{}\" не є налаштуванням
+\"{}\" is no value of {}	\"{}\" не є значенням {}
 \"{}\" is not a file name	«{}» не є назвою файлу
+a brace has no counterpart	фігурна дужка не має пари
 above	зверху
 accepted	прийнято
 added	додано
@@ -2856,7 +2883,11 @@ supply	живлення
 terminals {} – {}	клеми {} – {}
 the definition of the library symbol has other connection points	визначення бібліотечного символу має інші точки підключення
 the library symbol is not in the file	бібліотечного символу немає у файлі
+the line has a control character	рядок містить керівний символ
 the macro names no library symbol for it	макрос не вказує для нього бібліотечного символу
+the section [{}] has no placeholder \"{}\"	у розділі [{}] немає підстановки \"{}\"
+the section [{}] is there twice	розділ [{}] вказано двічі
+there is no section [{}]	розділу [{}] не існує
 this version cannot read the object	ця версія не може прочитати об'єкт
 through cable passages into the neighbouring enclosure	через кабельні проходи в сусідній корпус
 turquoise	бірюзовий
@@ -3030,6 +3061,7 @@ yellow	жовтий
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} іде до дверей: його не можна провести через його опорні точки. Видаліть їх.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: згини менші за радіус згину ({} мм)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: опорні точки не залишають місця для згину з радіусом {} мм. Прокладається без опорних точок; розсуньте їх.
+{} – nothing is made on it	{} – на ньому нічого не виготовляється
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: з’єднано в однолінійній схемі, але не на схемі
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-трекер {}: його ланцюжки відрізняються напругою ({} В і {} В)
@@ -3066,6 +3098,7 @@ yellow	жовтий
 {}: category 4 needs a high DCavg and MTTFd	{}: категорія 4 потребує високих DCavg і MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: категорія {} потребує DCavg щонайменше 60 %
 {}: category {} needs measures against common cause failure	{}: категорія {} потребує заходів проти відмов зі спільної причини
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: символи цієї назви, які могли б завершити коментар або рядок, записано в програмі як _
 {}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
@@ -3237,6 +3270,7 @@ yellow	жовтий
 {}: {} is higher than the ceiling	{}: {} вищий за стелю
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} знаходиться у відстані ЕМС {} ({} мм)
 {}: {} is inside the ventilation clearance of {}	{}: {} знаходиться у відстані для вентиляції {}
+{}: {} is left to the hand: {}	{}: {} залишається для ручної роботи: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} призначено для монтажної рейки, але встановлено безпосередньо на панель
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} розрахований на системи збірних шин з міжосьовою відстанню {} мм, шини, на яких він встановлений, розташовані через {} мм
 {}: {} is not a number	{}: {} не є числом
