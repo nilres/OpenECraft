@@ -422,6 +422,7 @@ Cable passage to {}	Кабельный проход к {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабели и трубы прокладываются заново в фоновом режиме; до этого 3D-вид показывает их прежние трассы.
 Cables and tubes	Кабели и трубки
 Cables between the same devices one after another	Кабели между одними и теми же устройствами подряд
+Cables lead to the superior device	Кабели ведут к вышестоящему устройству
 Cables made by hand before the generated ones	Кабели, созданные вручную, перед созданными автоматически
 Cables…	Кабели…
 Calculate in the Lighting tab starts the calculation again	Расчёт на вкладке «Освещение» запускает расчёт заново
@@ -3524,6 +3525,7 @@ Title blocks, plot frames and page templates	Основные надписи, р
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Основные надписи, схемы отчётов и рамки, общие для всех проектов на сервере изделий (Изделия › Сервер изделий)
 Title or standard, e.g. VDE 0100-600	Название или стандарт, например VDE 0100-600
 To do	Осталось
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	К коробке -E5 вместо её колодки -E5-XD4: при создании кабелей, нумерации по концам и в отчётах по кабелям
 To the element selected first	По элементу, выбранному первым
 Toggle corner direction while drawing wires	Переключать направление угла при рисовании проводов
 Toggle routing around symbols (wire tool)	Обход символов вкл. / выкл. (инструмент «Соединение»)

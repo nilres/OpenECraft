@@ -436,6 +436,7 @@ Cable passage to {}	{} ile kablo geçişi
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kablolar ve borular arka planda yeniden yönlendiriliyor; o zamana kadar 3D görünüm önceki güzergâhlarını gösterir.
 Cables and tubes	Kablolar ve tüpler
 Cables between the same devices one after another	Aynı cihazlar arasındaki kablolar art arda
+Cables lead to the superior device	Kablolar üst cihaza gider
 Cables made by hand before the generated ones	Elle oluşturulan kablolar otomatik oluşturulanlardan önce
 Cables…	Kablolar…
 Calculate in the Lighting tab starts the calculation again	Aydınlatma sekmesinde Hesapla, hesaplamayı yeniden başlatır
@@ -3640,6 +3641,7 @@ Title blocks, plot frames and page templates	Antetler, çizim çerçeveleri ve s
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Parça sunucusunda tüm projelerin paylaştığı antetler, rapor şemaları ve çizim çerçeveleri (Parçalar › Parça sunucusu)
 Title or standard, e.g. VDE 0100-600	Başlık veya standart, ör. VDE 0100-600
 To do	Yapılacak
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	-E5-XD4 şeridi yerine -E5 kutusuna: kablolar oluşturulurken, uçlarına göre numaralandırılırken ve kablo raporlarında
 To the element selected first	İlk seçilen öğeye göre
 Toggle corner direction while drawing wires	Tel çizerken köşe yönünü değiştir
 Toggle routing around symbols (wire tool)	Sembollerin etrafından yönlendirmeyi aç / kapat (tel aracı)

@@ -1031,6 +1031,7 @@ parts of the generated cables from it (`cables`, `manual`: those made by hand to
 `cable_end_rules` shows and sets the rules that say which end of a cable is its source (`rules`: objects with
 `by`, one of `terminal`, `structure`, `letters` and `tag`, `letters` and `end`; `default`); `set_cable` with
 `exchange_ends` turns one cable round, and `list_cables` gives the devices at its `source` and `target`.
+`superior_devices` of `cable_end_rules` takes the outermost device an end is nested in (`-E5` for `-E5-XD4`), also for `generate_lines`.
 `generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or

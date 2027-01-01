@@ -422,6 +422,7 @@ Cable passage to {}	Przepust kablowy do {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kable i rury są prowadzone ponownie w tle; do tego czasu widok 3D pokazuje ich wcześniejsze trasy.
 Cables and tubes	Kable i węże
 Cables between the same devices one after another	Kable między tymi samymi urządzeniami jeden po drugim
+Cables lead to the superior device	Kable prowadzą do urządzenia nadrzędnego
 Cables made by hand before the generated ones	Kable utworzone ręcznie przed wygenerowanymi
 Cables…	Kable…
 Calculate in the Lighting tab starts the calculation again	Oblicz na karcie Oświetlenie uruchamia obliczenia ponownie
@@ -3527,6 +3528,7 @@ Title blocks, plot frames and page templates	Tabliczki rysunkowe, ramki rysunku 
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Tabliczki, schematy raportów i ramki wspólne dla wszystkich projektów na serwerze części (Części › Serwer części)
 Title or standard, e.g. VDE 0100-600	Tytuł lub norma, np. VDE 0100-600
 To do	Do zrobienia
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	Do skrzynki -E5 zamiast do jej listwy -E5-XD4: przy generowaniu kabli, numerowaniu według końców i w raportach kabli
 To the element selected first	Względem elementu wybranego jako pierwszy
 Toggle corner direction while drawing wires	Przełącz kierunek narożnika podczas rysowania przewodów
 Toggle routing around symbols (wire tool)	Włącz / wyłącz prowadzenie wokół symboli (narzędzie przewodu)

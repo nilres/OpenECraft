@@ -1658,4 +1658,8 @@ fn the_ends_of_a_cable_follow_the_rules() {
         run(&mut s, "cable_end_rules", json!({ "rules": [rule] })).unwrap_err();
     }
     assert_eq!(run(&mut s, "cable_end_rules", json!({ "default": true })).unwrap()["rules"].as_array().unwrap().len(), 4);
+    // The superior devices are set on their own and leave the rules.
+    let set = run(&mut s, "cable_end_rules", json!({ "superior_devices": true })).unwrap();
+    assert_eq!((set["superior_devices"].as_bool(), set["rules"].as_array().unwrap().len()), (Some(true), 4));
+    assert_eq!(run(&mut s, "cable_end_rules", json!({})).unwrap(), set);
 }

@@ -1078,6 +1078,7 @@ artículos de los cables generados (`cables`, `manual`: también los creados a m
 `cable_end_rules` muestra y establece las reglas que dicen qué extremo de un cable es su origen (`rules`: objetos con
 `by`, uno de `terminal`, `structure`, `letters` y `tag`, `letters` y `end`; `default`); `set_cable` con
 `exchange_ends` da la vuelta a un cable, y `list_cables` indica los aparatos en su `source` y `target`.
+`superior_devices` de `cable_end_rules` toma el aparato más exterior en el que está anidado un extremo (`-E5` para `-E5-XD4`), también para `generate_lines`.
 `generate_lines` numera y elige en el mismo paso con `number` y `select`. La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o

@@ -642,3 +642,28 @@ fn terminal_diagram_knows_copied_n_and_pe_terminals() {
     let conductors: Vec<(&str, &str)> = t.rows.iter().map(|r| (r[0].as_str(), r[10].as_str())).collect();
     assert_eq!(conductors, [("-X2", ""), ("-XN", "N"), ("-XPE", "PE")]);
 }
+
+/// F09.10: the overview names the boxes at the ends of a cable, the diagram the connection points as before.
+#[test]
+fn the_cable_overview_names_the_superior_devices() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    for (x, core, top, bottom) in [(60.0, "1", "-E5-XD4", "-E7-XD1"), (90.0, "2", "-E5-XD9", "-E7-XD6")] {
+        let (a, b) = (k.sym("term", x, 60.0, top, "1"), k.sym("term", x, 150.0, bottom, "1"));
+        let pin = |k: &openecraft_core::testkit::Kit, id: u64, i: usize| k.prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins[i].clone();
+        let (p, q) = (pin(&k, a, 1), pin(&k, b, 0));
+        let w = k.wire((a, &p), (b, &q));
+        let wire = k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap();
+        wire.set_cable("-W1");
+        wire.core = core.into();
+    }
+    let read = |prj: &Project| {
+        let an = crate::checked_analysis(prj);
+        let row = |kind| rows(&an.report(prj, kind).unwrap(), "-W1")[0].clone();
+        (row(ReportKind::CableOverview)[5..7].to_vec(), row(ReportKind::CableDiagram)[2..4].to_vec())
+    };
+    let cells = |a: &str, b: &str| vec![a.to_string(), b.to_string()];
+    assert_eq!(read(&k.prj), (cells("-E5-XD4, -E5-XD9", "-E7-XD1, -E7-XD6"), cells("-E5-XD4:1", "-E7-XD1:1")));
+    k.prj.wire_settings.superior_ends = true;
+    assert_eq!(read(&k.prj), (cells("-E5", "-E7"), cells("-E5-XD4:1", "-E7-XD1:1")));
+}

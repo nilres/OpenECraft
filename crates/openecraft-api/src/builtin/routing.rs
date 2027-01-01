@@ -522,6 +522,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("rules", Kind::List, tr_const!("The rules in their order: objects with by (terminal: the end at a terminal or plug; structure: the end whose structure identifiers come first; letters: the end whose device has one of the letters; tag: the end whose device tag comes first), letters (identifying letters separated by blanks) and end (source or target: what that end is)")),
             optional("default", Kind::Bool, tr_const!("Takes the rules of a new project")),
+            optional("superior_devices", Kind::Bool, tr_const!("Cables lead to the outermost device their ends are nested in: to the box -E5 instead of its strip -E5-XD4. Holds for generated cables, their numbering by ends and the reports of cables")),
         ],
         run: cable_end_rules,
     },
@@ -2146,7 +2147,7 @@ fn generation(prj: &Project, conns: &[openecraft_core::netlist::Connection], a: 
         (None, Some(pages), None) => cablegen::Scope::Pages(list(pages).iter().map(|n| Ok(prj.pages[crate::builtin::common::page_index(prj, n)?].id)).collect::<Result<_, String>>()?),
         (None, None, Some(devices)) => {
             let tags: BTreeSet<String> = list(devices).into_iter().collect();
-            let known = |t: &String| prj.pages.iter().flat_map(|p| &p.symbols).any(|s| &s.tag == t);
+            let known = |t: &String| prj.pages.iter().flat_map(|p| &p.symbols).any(|s| &s.tag == t || cable_ends::target(prj, &s.tag) == t);
             if let Some(tag) = tags.iter().find(|t| !known(t)) {
                 return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)));
             }
@@ -2242,7 +2243,8 @@ fn selection_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let now = &ctx.project().wire_settings.cable_ends;
+    let settings = &ctx.project().wire_settings;
+    let (now, superior) = (&settings.cable_ends, a.value("superior_devices").and_then(Value::as_bool).unwrap_or(settings.superior_ends));
     let mut rules = if a.flag("default") { EndRules::standard() } else { now.clone() };
     if let Some(list) = a.value("rules").and_then(Value::as_array) {
         rules.0 = list.iter().map(|v| {
@@ -2264,12 +2266,12 @@ fn cable_end_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         out
     });
-    let answer = json!({ "rules": list.collect::<Vec<_>>() });
-    if rules == *now {
+    let answer = json!({ "rules": list.collect::<Vec<_>>(), "superior_devices": superior });
+    if rules == *now && superior == settings.superior_ends {
         return Ok(answer);
     }
     ctx.edit(|prj| {
-        prj.wire_settings.cable_ends = rules;
+        (prj.wire_settings.cable_ends, prj.wire_settings.superior_ends) = (rules, superior);
         Ok(answer)
     })
 }

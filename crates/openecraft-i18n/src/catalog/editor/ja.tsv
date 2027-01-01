@@ -411,6 +411,7 @@ Cable markers	ケーブルマーカー
 Cable passage to {}	{} へのケーブル貫通口
 Cables and tubes	ケーブルとチューブ
 Cables between the same devices one after another	同じ機器間のケーブルを続けて番号付け
+Cables lead to the superior device	ケーブルは上位の機器につながる
 Cables made by hand before the generated ones	手動で作成したケーブルを生成したケーブルより先に
 Cables…	ケーブル…
 Calculate in the Lighting tab starts the calculation again	照明タブの「計算」で計算をやり直します
@@ -3416,6 +3417,7 @@ Title blocks, plot frames and page templates	表題欄、図枠、ページテ�
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	部品サーバー上ですべてのプロジェクトが共有する表題欄、レポートスキーム、図枠（部品 › 部品サーバー）
 Title or standard, e.g. VDE 0100-600	タイトルまたは規格 (例: VDE 0100-600)
 To do	未完了
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	端子台 -E5-XD4 ではなくボックス -E5 へ: ケーブルの生成、端による番号付け、ケーブルのレポートで
 To the element selected first	最初に選択した要素を基準
 Toggle corner direction while drawing wires	電線描画中にコーナーの向きを切り替え
 Toggle routing around symbols (wire tool)	シンボル回避ルーティングの切り替え (電線ツール)

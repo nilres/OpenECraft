@@ -422,6 +422,7 @@ Cable passage to {}	Kabelová průchodka do {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabely a potrubí se v pozadí vedou znovu; do té doby 3D pohled ukazuje jejich dřívější trasy.
 Cables and tubes	Kabely a hadice
 Cables between the same devices one after another	Kabely mezi stejnými přístroji za sebou
+Cables lead to the superior device	Kabely vedou k nadřazenému přístroji
 Cables made by hand before the generated ones	Ručně vytvořené kabely před automaticky vytvořenými
 Cables…	Kabely…
 Calculate in the Lighting tab starts the calculation again	Vypočítat na kartě Osvětlení spustí výpočet znovu
@@ -3525,6 +3526,7 @@ Title blocks, plot frames and page templates	Rohová razítka, rámečky výkres
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Razítka, schémata sestav a rámečky sdílené všemi projekty na serveru dílů (Díly › Server dílů)
 Title or standard, e.g. VDE 0100-600	Název nebo norma, např. VDE 0100-600
 To do	K provedení
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	Ke skříňce -E5 místo k její svorkovnici -E5-XD4: při vytváření kabelů, číslování podle konců a v sestavách kabelů
 To the element selected first	Podle prvku vybraného jako první
 Toggle corner direction while drawing wires	Přepnout směr rohu při kreslení vodičů
 Toggle routing around symbols (wire tool)	Přepnout vedení kolem symbolů (nástroj pro vodiče)

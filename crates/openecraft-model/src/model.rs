@@ -3974,6 +3974,9 @@ pub struct WireSettings {
     /// without one the source of its first connection.
     #[serde(skip_serializing_if = "cable_ends::EndRules::is_empty")]
     pub cable_ends: cable_ends::EndRules,
+    /// A cable leads to the outermost device its end is nested in (`-E5` for the strip `-E5-XD4`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub superior_ends: bool,
 }
 
 /// How the source of a connection is chosen.

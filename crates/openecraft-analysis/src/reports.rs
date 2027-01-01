@@ -2,7 +2,7 @@
 //! entries. The derived data they read is [`openecraft_core::analysis::Analysis`], the project
 //! checks are in [`crate::checks`].
 
-use openecraft_core::cable_ends::connections_of;
+use openecraft_core::cable_ends::{connections_of, target};
 use openecraft_core::production::SheetExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -1107,7 +1107,7 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
     for cable in sorted_cables(prj) {
         let used = connections_of(prj, conns, &cable.tag);
         let ends = |f: fn(&Connection) -> PinRef| {
-            let mut v: Vec<String> = used.iter().map(|c| device_of(prj, f(c))).collect();
+            let mut v: Vec<String> = used.iter().map(|c| target(prj, &device_of(prj, f(c))).to_string()).collect();
             v.sort_by(|a, b| natural_cmp(a, b));
             v.dedup();
             v.join(", ")

@@ -377,6 +377,11 @@ conexión. Un proyecto anterior a estas reglas no tiene ninguna, así que sus in
 *Intercambiar origen y destino* en el menú contextual de un cable en el navegador de cables
 (`set_cable --exchange_ends true`) da la vuelta a un solo cable. Las conexiones mismas conservan su origen.
 
+*Los cables llevan al aparato superior* debajo de la tabla (`cable_end_rules --superior_devices true`) toma el aparato más
+exterior en el que está anidado un extremo: dos conexiones entre regleteros de las cajas `-E5` y `-E7` dan un solo cable
+generado de `-E5` a `-E7` en lugar de uno por par de regleteros. La numeración por extremos y los extremos del resumen de
+cables lo siguen; los conductores conservan sus puntos de conexión.
+
 ## Números de hilo
 
 Un número por conexión (todos sus segmentos de hilo; los dos lados de un

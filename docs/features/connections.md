@@ -343,6 +343,11 @@ first connection counts. A project from before these rules has none, so its repo
 *Exchange source and target* in the context menu of a cable in the cable navigator
 (`set_cable --exchange_ends true`) turns one cable round. The connections themselves keep their source.
 
+*Cables lead to the superior device* below the table (`cable_end_rules --superior_devices true`) takes the outermost
+device an end is nested in: two connections between strips in the boxes `-E5` and `-E7` give one generated cable from `-E5`
+to `-E7` instead of one per pair of strips. Numbering by ends and the ends in the cable overview follow; the cores keep
+their connection points.
+
 ## Wire numbers
 
 One number per connection (all its wire segments; the two sides of a

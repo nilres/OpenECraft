@@ -630,6 +630,7 @@ Cable passage to {}	Kaapelin läpivientiaukko kohteeseen {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kaapelit ja putket reititetään uudelleen taustalla; siihen asti 3D-näkymä näyttää niiden aiemmat reitit.
 Cables and tubes	Kaapelit ja putket
 Cables between the same devices one after another	Samojen laitteiden väliset kaapelit peräkkäin
+Cables lead to the superior device	Kaapelit johtavat ylempään laitteeseen
 Cables made by hand before the generated ones	Käsin tehdyt kaapelit ennen luotuja
 Cables, tubes and pipes are routed through it from one building to the other	Kaapelit, letkut ja putket reititetään sen kautta rakennuksesta toiseen
 Cables…	Kaapelit…
@@ -5193,6 +5194,7 @@ Title blocks, report schemes and plot frames shared by all projects on the parts
 Title or standard, e.g. VDE 0100-600	Otsikko tai standardi, esim. VDE 0100-600
 To do	Tekemättä
 To the bottom	Alimmaiseksi
+To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables	Koteloon -E5 sen rivin -E5-XD4 sijaan: kun kaapeleita luodaan tai numeroidaan päiden mukaan, sekä kaapeliraporteissa
 To the element selected first	Ensin valitun elementin mukaan
 To the top	Ylimmäiseksi
 Today	Tänään
