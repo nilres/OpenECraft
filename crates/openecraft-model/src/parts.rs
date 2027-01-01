@@ -294,6 +294,33 @@ pub fn assign_placed_part(prj: &mut Project, db: &PartsDb, sym: &str, tag: &str,
     add_to_device(prj, db, tag, number, 1);
 }
 
+/// Refuses `part` as the part of a terminal when it is none: an accessory, a part with other functions only, and one
+/// without function templates that its product group or a terminal part names as something else (an end bracket, an end
+/// plate, a jumper). Other parts without templates are taken: many imported terminals have none.
+pub fn refuse_no_terminal(prj: &Project, part: &Part) -> Result<(), String> {
+    let other = if part.functions.is_empty() { !group_may_hold_terminals(part) || goes_with_terminals(prj, &part.number) } else { !part.functions.iter().any(|f| f.kind == FnKind::Terminal) };
+    match part.accessory || other {
+        true => Err(openecraft_i18n::tr_fmt!("{} is not a terminal part", part.number)),
+        false => Ok(()),
+    }
+}
+
+/// Whether the product groups of `part` leave open that it is a terminal: a group that is unknown, general or that of
+/// terminals, plugs or connections, and no subgroup of what goes with terminals.
+fn group_may_hold_terminals(part: &Part) -> bool {
+    let c = productgroups::classify(part);
+    let own = ["End bracket", "Jumper", "Terminal busbar"].iter().any(|n| part.subgroup.trim().eq_ignore_ascii_case(n));
+    // Rails, end clamps, labels, cross-connectors, covers, partitions, tools and accessories.
+    let beside = matches!(c.subgroup, 5..=14 | 16..=18 | 136 | 140..=142 | 219);
+    matches!(c.group, 0 | 1 | 3 | 4 | 16 | 17 | 37 | 100 | 113 | 121 | 129 | 130) && !own && !beside
+}
+
+/// Whether the tech data of a terminal part names `number` as what is mounted with it.
+fn goes_with_terminals(prj: &Project, number: &str) -> bool {
+    let names = |p: &Part| ["End bracket", "End plate", "Jumper", "Saddle jumper", "Busbar"].iter().filter_map(|k| p.tech_value(k)).any(|v| v.split(',').any(|n| n.trim() == number));
+    prj.parts.iter().chain(catalog()).any(names)
+}
+
 /// The row of device `tag` that is a part `number` of its own, no accessory of another.
 pub fn main_row(prj: &Project, tag: &str, number: &str) -> Option<u64> {
     prj.devices.get(tag)?.parts.iter().find(|r| r.number == number && !r.total && r.role != PartRole::Accessory).map(|r| r.id)

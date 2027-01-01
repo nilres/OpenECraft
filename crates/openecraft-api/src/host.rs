@@ -237,6 +237,7 @@ impl<'a> DynamicBatch<'a> {
             }
         };
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), self.prj, name)
+            .or_else(|| openecraft_core::release_guard::refused(self.history.committed(), self.prj, name, &[]))
             .or_else(|| openecraft_core::placements::refused(self.history.committed(), self.prj))
             .or_else(|| openecraft_core::collab::held::refused(self.history.committed(), self.prj, name))
             .or_else(|| plugins.rights.refused(self.history.committed(), self.prj))
@@ -1142,12 +1143,22 @@ impl Plugins {
         openecraft_core::model::released::clear();
         let mut run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, None);
         // An edit of released pages: with `start_revision` the next revision is started in the same step and the command runs again.
-        if let (Err(e), true, Some(before)) = (&run.0, again, &before) {
-            if let Some(refusal) = openecraft_core::model::released::take(e).filter(|r| r.can_start_revision()) {
-                *prj = before.clone();
-                let date = self.today.map(|f| f()).unwrap_or_default();
-                run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, Some((&refusal.pages, &date)));
+        // The command may refuse some pages and its step others: until no further ones are named.
+        let mut unlocked = openecraft_core::model::released::Refusal::default();
+        while let (Err(e), true, Some(before)) = (&run.0, again, &before) {
+            let Some(refusal) = openecraft_core::model::released::take(e) else { break };
+            let known = unlocked.pages.len();
+            if !refusal.can_start_revision() {
+                run.0 = Err(refusal.refuse());
+                break;
             }
+            unlocked.merge(refusal);
+            if unlocked.pages.len() == known {
+                break;
+            }
+            *prj = before.clone();
+            let date = self.today.map(|f| f()).unwrap_or_default();
+            run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, Some((&unlocked.pages, &date)));
         }
         let (result, mut ops, fixups) = run;
         // A step that changes a protected object or device is taken back (roadmap 2.36).
@@ -1225,7 +1236,7 @@ impl Plugins {
             }
         }
         // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
-        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| openecraft_core::collab::held::refused(history.committed(), prj, &command.name)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::release_guard::refused(history.committed(), prj, &command.name, &unlocked.pages)).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| openecraft_core::collab::held::refused(history.committed(), prj, &command.name)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
         if let Some(reason) = command.ctx.is_none().then(|| refused().or_else(|| ask(prj, history))).flatten() {
             if let Some(before) = before {
                 *prj = before;
@@ -1440,6 +1451,10 @@ impl Plugins {
                         fixups = done;
                     }
                 }
+                // A released page stays as it is, whatever the command or its fixups did.
+                if let (true, Some(reason)) = (result.is_ok(), openecraft_core::release_guard::refused(history.committed(), ctx.project(), &command.name, start.map_or(&[], |(pages, _)| pages))) {
+                    result = Err(reason);
+                }
                 // A command that failed takes its ops back, so that the project is as it was.
                 if result.is_err() {
                     ctx.rollback();
@@ -1455,10 +1470,13 @@ impl Plugins {
                     }
                     None => Ok(()),
                 };
-                let result = started.and_then(|()| (command.run)(prj, &Args(args)));
+                let mut result = started.and_then(|()| (command.run)(prj, &Args(args)));
                 if result.is_ok() {
                     let before = history.committed();
                     openecraft_core::placements::changes(prj, before).apply(prj, before);
+                    if let Some(reason) = openecraft_core::release_guard::refused(before, prj, &command.name, start.map_or(&[], |(pages, _)| pages)) {
+                        result = Err(reason);
+                    }
                 }
                 (result, None)
             }

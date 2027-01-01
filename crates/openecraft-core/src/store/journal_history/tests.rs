@@ -312,7 +312,7 @@ fn the_past_of_undo_is_the_history_then_the_journal_it_lacks() {
     let past = past(&fs, dir(), 12, me);
     let who = |author: &str, ms: u64| Who { author: author.into(), time: crate::engine::journal::utc_time(1_796_256_000_000 + ms) };
     let step = |client, name: &str| Txn { client, ..txn(name) };
-    assert_eq!(past, [Past::Do(step(me, "P1"), who("", 0)), Past::Do(step(ClientId(14), "P2"), who("Bob", 1)), Past::Do(step(me, "P3"), who("", 2)), Past::Undo(me, step(me, "P4").ops)]);
+    assert_eq!(past, [Past::Do(step(me, "P1").into(), who("", 0)), Past::Do(step(ClientId(14), "P2").into(), who("Bob", 1)), Past::Do(step(me, "P3").into(), who("", 2)), Past::Undo(me, step(me, "P4").ops)]);
 }
 
 /// A step of a line of a newer format (devices named by id) is not put on the undo stack as it
