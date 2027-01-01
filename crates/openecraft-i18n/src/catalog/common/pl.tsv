@@ -292,6 +292,7 @@ Floor plan	Rzut
 Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
+Fluid power	Technika płynowa
 Format	Format
 Forms and frames	Formularze i ramki
 Frame	Ramka
@@ -326,6 +327,7 @@ Harness data	Dane wiązki
 Harness tag, e.g. -WH1	Oznaczenie wiązki, np. -WH1
 Harness {} has no wires	Wiązka {} nie ma przewodów
 Harnesses	Wiązki przewodów
+Harnesses in the bill of materials	Wiązki przewodów w zestawieniu materiałów
 Heating	Ogrzewanie
 Height	Wysokość
 Height above floor	Wysokość nad podłogą
@@ -592,6 +594,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
+Only {} connected	Podłączono tylko {}
 Open	Otwarte
 Open link	Otwórz łącze
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
@@ -722,6 +725,7 @@ Project management	Zarządzanie projektami
 Project manager	Kierownik projektu
 Project name	Nazwa projektu
 Project properties	Właściwości projektu
+Project the macro was made in	Projekt, w którym powstało makro
 Properties	Właściwości
 Property	Właściwość
 Prospective fault current at the origin (kA)	Spodziewany prąd zwarciowy w złączu (kA)
@@ -834,12 +838,12 @@ Search	Wyszukaj
 Search parts	Wyszukaj artykuły
 Searching…	Wyszukiwanie…
 Section	Sekcja
+Section of the option	Sekcja opcji
 Segment	Odcinek
 Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz
 Select a part in the tree or create a new one.	Wybierz artykuł w drzewie lub utwórz nowy.
 Selection list	Lista wyboru
-Sensor	Czujnik
 Sensors, switches, pushbuttons	Czujniki, łączniki, przyciski
 Separator text	Tekst separatora
 Server	Serwer
@@ -847,6 +851,7 @@ Service space	Przestrzeń serwisowa
 Settings	Ustawienia
 Shape	Kształt
 Sheets	Arkusze
+Shield	Ekran
 Short-circuit current	Prąd zwarciowy
 Short-circuit voltage	Napięcie zwarcia
 Show history	Pokaż historię
@@ -881,6 +886,7 @@ Smallest illuminance	Najmniejsze natężenie oświetlenia
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
 Source	Źródło
+Source of the macro, e.g. a drawing number	Źródło makra, np. numer rysunku
 Spare	Rezerwa
 Stairs	Schody
 Stand-offs	Kołki dystansowe
@@ -1042,6 +1048,7 @@ Value	Wartość
 Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja
+Version of the macro, e.g. 1.2	Wersja makra, np. 1.2
 View	Widok
 Viewer	Przeglądający
 Visual inspection	Oględziny

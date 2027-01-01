@@ -289,6 +289,7 @@ Floor plan	Kat planı
 Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
+Fluid power	Akışkan gücü
 Format	Format
 Forms and frames	Formlar ve çerçeveler
 Frame	Çerçeve
@@ -323,6 +324,7 @@ Harness data	Kablo demeti verileri
 Harness tag, e.g. -WH1	Kablo demeti etiketi, ör. -WH1
 Harness {} has no wires	Kablo demeti {} içinde tel yok
 Harnesses	Kablo demetleri
+Harnesses in the bill of materials	Malzeme listesindeki kablo demetleri
 Heating	Isıtma
 Height	Yükseklik
 Height above floor	Zeminden yükseklik
@@ -589,6 +591,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
+Only {} connected	Yalnızca {} bağlı
 Open	Açık
 Open link	Bağlantıyı aç
 Open the dialogs again that were open at exit in the reopened project	Yeniden açılan projede çıkışta açık olan iletişim kutularını yeniden aç
@@ -719,6 +722,7 @@ Project management	Proje yönetimi
 Project manager	Proje yöneticisi
 Project name	Proje adı
 Project properties	Proje özellikleri
+Project the macro was made in	Makronun oluşturulduğu proje
 Properties	Özellikler
 Property	Özellik
 Prospective fault current at the origin (kA)	Besleme noktasında beklenen arıza akımı (kA)
@@ -831,12 +835,12 @@ Search	Ara
 Search parts	Parça ara
 Searching…	Aranıyor…
 Section	Bölüm
+Section of the option	Seçeneğin bölümü
 Segment	Segment
 Segment {} already exists	{} segmenti zaten var
 Select	Seç
 Select a part in the tree or create a new one.	Ağaçta bir parça seçin veya yeni bir parça oluşturun.
 Selection list	Seçim listesi
-Sensor	Sensör
 Sensors, switches, pushbuttons	Sensörler, şalterler, butonlar
 Separator text	Ayırıcı metin
 Server	Sunucu
@@ -844,6 +848,7 @@ Service space	Servis alanı
 Settings	Ayarlar
 Shape	Şekil
 Sheets	Paftalar
+Shield	Ekran
 Short-circuit current	Kısa devre akımı
 Short-circuit voltage	Kısa devre gerilimi
 Show history	Geçmişi göster
@@ -879,6 +884,7 @@ Smallest illuminance	En küçük aydınlık şiddeti
 Solenoid not linked	Solenoid ilişkilendirilmemiş
 Sort by	Sıralama ölçütü
 Source	Kaynak
+Source of the macro, e.g. a drawing number	Makronun kaynağı, örn. bir çizim numarası
 Spare	Yedek
 Stairs	Merdivenler
 Stand-offs	Mesafe parçaları
@@ -1042,6 +1048,7 @@ Value	Değer
 Variant	Varyant
 Variant of the macro (default: its first)	Makronun varyantı (varsayılan: ilki)
 Version	Sürüm
+Version of the macro, e.g. 1.2	Makronun sürümü, örn. 1.2
 View	Görünüm
 Viewer	Görüntüleyici
 Visual inspection	Gözle muayene
