@@ -511,6 +511,7 @@ fn the_page_of_an_export_of_several_pages_counts() {
     let one = export("1").unwrap();
     assert!(one >= 1 && export("1, 2").unwrap() == 2 * one, "{one}");
     assert!(export("no such page").unwrap_err().contains("no such page"));
+}
 
 /// Roadmap F08.11: a check of one strip finds its jumpers and levels that do not fit, and none of another strip.
 #[test]
