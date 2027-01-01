@@ -42,11 +42,13 @@
 //! | POST | `/api/v1/folders/delete` | [`FolderRequest`] → [`FolderList`] (deletes a folder without projects) |
 //! | POST | `/api/v1/login` | [`LoginRequest`] → [`LoginResponse`] |
 //! | GET | `/api/v1/session` | [`CurrentAccount`] (signed-in user sessions only) |
+//! | PUT | `/api/v1/session/contact` | [`Contact`] → [`ProjectUser`] (the own one of a signed-in user) |
 //! | POST | `/api/v1/logout` | ends the session of the bearer token |
 //! | GET | `/api/v1/users` | [`ProjectUser`] list (administrators) |
 //! | POST | `/api/v1/users` | [`UserImport`] → [`UserImportResult`] (accounts from a table, all or none; administrators) |
 //! | PUT | `/api/v1/users/{name}` | [`UserUpdate`] → [`ProjectUser`] (administrators) |
 //! | DELETE | `/api/v1/users/{name}` | (administrators) |
+//! | GET | `/api/v1/users/{name}/projects` | [`UserProject`] list: what the user may see (administrators) |
 //! | GET | `/api/v1/access` | `Settings` of [`ProjectRight`] (administrators) |
 //! | PUT | `/api/v1/access` | `Policy` of [`ProjectRight`] (administrators) |
 //!
@@ -884,6 +886,22 @@ pub struct LoginResponse {
 pub struct CurrentAccount {
     pub user: ProjectUser,
     pub access: Access<ProjectRight>,
+}
+
+/// How to reach a user: the part of their [`Profile`] they change themselves.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Contact {
+    pub phone: String,
+    pub email: String,
+}
+
+/// A project a user may see and what they may do there.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UserProject {
+    pub name: String,
+    pub rights: Vec<ProjectRight>,
 }
 
 /// Creates or changes a user; a new local user needs a password (users of a

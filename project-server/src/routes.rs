@@ -18,10 +18,10 @@ use axum::{Json, Router};
 use openecraft_auth::admin::{self, DirectoryEntry, DirectoryTestRequest};
 use openecraft_auth::{AccessFile, ClientIp, Directory, SignInError, Throttle};
 use openecraft_core::collab::{
-    changes, check_section_grants, copy_of, merge, named, save_plan, SavePlan, section_scope, valid_name, with_tied, Access, CopyRequest, CopySource, CreateRequest, CurrentAccount, FolderList, FolderRename, FolderRequest, Grant, Lock, LockRequest,
+    changes, check_section_grants, copy_of, merge, named, save_plan, SavePlan, section_scope, valid_name, with_tied, Access, CopyRequest, CopySource, Contact, CreateRequest, CurrentAccount, FolderList, FolderRename, FolderRequest, Grant, Lock, LockRequest,
     LoginRequest, LoginResponse, ProjectMove,
     InspectionSheet, InspectionUpdate, OpenRequest, Opened, Owned, Policy, Present, Profile, ProjectAccess, ProjectProperties, ProjectRight, ProjectRole, ProjectSummary, ProjectUser, PropertiesUpdate, Right, SaveRequest, SectionRights, ServerInfo, Session, SessionList, Settings, Snapshot, Status, Subject,
-    Target, UserUpdate, API_PREFIX, SERVER,
+    Target, UserProject, UserUpdate, API_PREFIX, SERVER,
 };
 use openecraft_core::finite::first_not_finite;
 use openecraft_core::inspection;
@@ -337,8 +337,10 @@ pub fn router(state: AppState) -> Router {
         .route(&format!("{API_PREFIX}/login"), post(login).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&format!("{API_PREFIX}/logout"), post(logout))
         .route(&format!("{API_PREFIX}/session"), get(current_account))
+        .route(&format!("{API_PREFIX}/session/contact"), put(save_contact))
         .route(&format!("{API_PREFIX}/users"), get(list_users).post(user_import::import_users))
         .route(&format!("{API_PREFIX}/users/{{name}}"), put(save_user).delete(delete_user))
+        .route(&format!("{API_PREFIX}/users/{{name}}/projects"), get(user_projects))
         .route(&format!("{API_PREFIX}/access"), get(access).put(save_access))
         .route(&format!("{API_PREFIX}/sessions"), get(sessions))
         .route(&format!("{API_PREFIX}/directories"), get(directories))
@@ -1514,6 +1516,16 @@ async fn current_account(State(state): State<AppState>, headers: HeaderMap) -> R
     Ok(([(header::CACHE_CONTROL, "no-store")], Json(CurrentAccount { user, access })).into_response())
 }
 
+/// A signed-in user changes their phone number and e-mail address; name and code stay as an administrator entered them.
+async fn save_contact(State(state): State<AppState>, headers: HeaderMap, Json(req): Json<Contact>) -> Result<Json<ProjectUser>> {
+    let (mut server, caller) = server(&state, &headers)?;
+    let account = caller.user.as_ref().and_then(|name| server.users.find_mut(name)).ok_or_else(|| AppError::new(StatusCode::UNAUTHORIZED, "a signed-in user session is required".into()))?;
+    account.user.profile = Profile { phone: req.phone, email: req.email, ..account.user.profile.clone() }.checked().map_err(bad)?;
+    let user = account.user.clone();
+    server.users.save()?;
+    Ok(Json(user))
+}
+
 async fn logout(State(state): State<AppState>, headers: HeaderMap) -> Result<StatusCode> {
     let Some(token) = presented(&headers).map(str::to_string) else { return Ok(StatusCode::NO_CONTENT) };
     let mut server = lock_server(&state);
@@ -1657,6 +1669,16 @@ async fn delete_user(State(state): State<AppState>, ClientIp(client): ClientIp, 
     let closed = server.sessions.close_user(&name);
     log::info!("user {} deleted ({closed} project sessions closed)", name.trim());
     Ok(StatusCode::NO_CONTENT)
+}
+
+/// The projects a user may see, with their rights on each, as their next request finds them.
+async fn user_projects(State(state): State<AppState>, ClientIp(client): ClientIp, headers: HeaderMap, Path(name): Path<String>) -> Result<Json<Vec<UserProject>>> {
+    let (mut server, caller) = server(&state, &headers)?;
+    caller.admin(client)?;
+    let user = server.users.find_mut(name.trim()).map(|a| a.user.clone()).ok_or_else(|| AppError::new(StatusCode::NOT_FOUND, format!("user '{name}' not found")))?;
+    let access = server.access_of(&user);
+    let of = |name: &String| UserProject { name: name.clone(), rights: access.rights(name).into_iter().collect() };
+    Ok(Json(server.store.projects.keys().map(of).filter(|p| p.rights.contains(&ProjectRight::View)).collect()))
 }
 
 async fn access(State(state): State<AppState>, ClientIp(client): ClientIp, headers: HeaderMap) -> Result<Json<Settings<ProjectRight>>> {

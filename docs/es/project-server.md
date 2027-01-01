@@ -190,7 +190,9 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   teléfono, correo electrónico): quien trabaja en el mismo proyecto lo ve en el panel
   *Servidor de proyectos* (*También en este proyecto*) y en el aviso de un bloqueo o cambio
   rechazado, que nombra a todos los que tienen bloqueada una parte. Los llamantes anónimos
-  solo reciben los nombres de usuario. *Importar usuarios…* en la
+  solo reciben los nombres de usuario. Los usuarios cambian
+  ellos mismos su teléfono y su correo con *Mis datos de contacto…* sobre la lista de proyectos. *Proyectos…* de un usuario
+  en la administración enumera los proyectos que puede ver, con sus derechos. *Importar usuarios…* en la
   administración añade y modifica cuentas a partir de un archivo CSV (un encabezado y un usuario por línea: name,
   role, projects, groups, full_name, code, phone, email, password, provider): primero muestra qué hace cada fila y
   las toma todas o ninguna. Una celda vacía conserva lo que tiene la cuenta, una cuenta existente conserva su
@@ -369,7 +371,7 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   `GET /projects/{name}/inspection.xlsx?lang=de` (el informe como libro de Excel: un
   resumen, los circuitos y las fuentes),
   `POST /login` (`user` y `password`; `name` se acepta por `user`, como en el servidor de
-  artículos), `POST /logout`, `GET|POST /users` (`POST`: cuentas a partir de una tabla, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET|PUT /access`,
+  artículos), `POST /logout`, `GET|POST /users` (`POST`: cuentas a partir de una tabla, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET /users/{name}/projects`, `PUT /session/contact`, `GET|PUT /access`,
   `GET /directories`, `PUT|DELETE /directories/{id}`, `POST /directories/{id}/test`
   (administradores; las contraseñas de las cuentas de servicio nunca se devuelven),
   `GET /sessions?limit=` (administradores: las sesiones abiertas y las últimas terminadas,

@@ -63,7 +63,7 @@ Diese Dienste haben eigene Datenschutzerklärungen. Einige verarbeiten Daten au�
 
 Ein Server speichert, was seine Benutzer darauf speichern, damit ein Team zusammenarbeiten kann:
 
-- **Konten:** Benutzername, Rolle, Gruppen, das von einem Administrator eingetragene Profil (vollständiger Name,
+- **Konten:** Benutzername, Rolle, Gruppen, das von einem Administrator oder dem Benutzer eingetragene Profil (vollständiger Name,
   Kurzzeichen, Telefon, E-Mail) und bei lokalen Konten das Passwort als Argon2-Hash. Mit einem
   Firmenverzeichnis oder Cloudflare Access kommen der Name (der eine E-Mail-Adresse sein kann) und die Gruppen von
   dort. Eine Anmeldung endet nach 30 Tagen.
