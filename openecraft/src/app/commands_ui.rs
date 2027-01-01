@@ -113,6 +113,7 @@ impl App {
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
             Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
+            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.one_function().is_some(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
@@ -525,6 +526,18 @@ impl App {
         }
     }
 
+    /// Places an unplaced function with its data as the canvas asks, through the command `place_unplaced_function`.
+    pub(super) fn place_stored(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
+        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let args = json!({ "id": req.function, "page": page, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror, "exact": true });
+        if let Some(id) = self.named_step(ctx, "place_unplaced_function", args).and_then(|v| v["id"].as_u64()) {
+            // The next one of a sequence is at the pointer already.
+            if self.editor.tool == Tool::Select {
+                self.editor.selection = [id].into();
+            }
+        }
+    }
+
     /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn
     /// only in single-line passes to its multi-line symbol, which changes its other symbols too.
     fn function_held_by(&self, req: &crate::editor::PlaceFunction) -> Option<String> {
@@ -552,6 +565,14 @@ impl App {
         let own = prj.symbol(&s.sym)?;
         let other = openecraft_core::singleline::single_of(&s.sym).or_else(|| openecraft_core::singleline::multi_of(&s.sym));
         Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
+    }
+
+    /// The one selected symbol, if it is the function of a device.
+    fn one_function(&self) -> Option<u64> {
+        let mut ids = self.editor.selection.iter();
+        let (Some(id), None) = (ids.next(), ids.next()) else { return None };
+        let page = self.session.prj.pages.get(self.session.page)?;
+        page.symbols.iter().find(|s| s.id == *id && !s.tag.is_empty() && !s.is_placement()).map(|s| s.id)
     }
 
     /// The user symbol of the project the selection is placed with, if any: its
@@ -1113,6 +1134,13 @@ impl App {
                 if let Some((id, key)) = self.another_representation() {
                     self.set_tool(Tool::Place(key));
                     self.editor.place_function = Some(id);
+                }
+            }
+            Cmd::UnplaceFunction => {
+                if let Some(id) = self.one_function() {
+                    if self.named_step(ctx, "unplace_function", json!({ "id": id })).is_some() {
+                        self.editor.selection.clear();
+                    }
                 }
             }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
