@@ -3163,7 +3163,10 @@ yellow	gul
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spændingsfald kontrolleret med {} A, den højeste strøm efter mærkestrømmene for {} og beskyttelsesudstyret foran
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spændingsfald fra forsyningen til {} ikke eftervist: {} %, hvis belastningerne trækker deres højeste strøm, over {} %
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: spændingsfald {} V ({} %) fra forsyningen til {}, over de {} %, som NFPA 70 anbefaler i alt (anbefaling, ikke krav): {} % i dette kabel, {} % i {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: spændingsfald {} V ({} %) fra forsyningen til {}, over {} %: {} % i dette kabel, {} % i {}
 {}: wire colour {} differs from the potential definition ({})	{}: Ledningsfarven {} afviger fra potentialedefinitionen ({})
 {}: wire without core designation	{}: ledning uden lederbetegnelse
 {}: {} ({})	{}: {} ({})

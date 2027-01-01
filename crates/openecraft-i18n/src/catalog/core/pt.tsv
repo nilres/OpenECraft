@@ -3168,7 +3168,10 @@ yellow	amarelo
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: este é o único posicionamento da função principal; transfira o papel com set_main_function ou exclua o dispositivo com delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: queda de tensão verificada com {} A, a corrente máxima conforme as correntes nominais de {} e do dispositivo de proteção a montante
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: queda de tensão da alimentação até {} não verificada: {} % se as cargas consumirem a corrente máxima, acima de {} %
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: queda de tensão {} V ({} %) da alimentação até {}, acima dos {} % que a NFPA 70 recomenda no total (recomendação, não requisito): {} % neste cabo, {} % em {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: queda de tensão {} V ({} %) da alimentação até {}, acima de {} %: {} % neste cabo, {} % em {}
 {}: wire colour {} differs from the potential definition ({})	{}: a cor de fio {} difere da definição do potencial ({})
 {}: wire without core designation	{}: fio sem designação de veia
 {}: {} ({})	{}: {} ({})
