@@ -916,6 +916,7 @@ Hip roof	Valmtag
 Hold-up time	Netudfaldsbrokobling
 Holding power	Holdeeffekt
 Holds both sides of a merge conflict of git	Indeholder begge sider af en flettekonflikt i git
+Holes	Huller
 Horizontal, above the floor	Vandret, over gulvet
 Horizontal, below the ceiling	Vandret, under loftet
 Horn (NFPA)	Horn (NFPA)
@@ -1355,6 +1356,8 @@ No client number is left for this working copy	Der er intet klientnummer tilbage
 No connection between {} and {}	Ingen forbindelse mellem {} og {}
 No devices to add to the single-line diagram	Ingen enheder at føje til enstregsdiagrammet
 No document embedded - choose a file in the page properties	Intet dokument integreret - vælg en fil i sideegenskaberne
+No enclosure has a hole or a cutout	Ingen kapsling har et hul eller en udskæring
+No enclosure in the panel layout yet.	Der er endnu ingen kapsling i tavlelayoutet.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plads til en kabelforskruning på de flader, kablet kan gå ud gennem: skab plads eller tilføj en kabelindføringsflange
 No furniture and no task area {}	Intet møbel og intet synsopgaveområde {}
 No identifying letter for the device tag.	Intet kendebogstav til enhedsmærkningen.
@@ -2376,12 +2379,14 @@ The key {} is written more than once	Nøglen {} er skrevet mere end én gang
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen af de apparater, der er tegnet som {} i plantegninger: de står i deres rum som apparattilslutningsdåser
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Mærkningsskemaet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The last page cannot be deleted	Den sidste side kan ikke slettes
+The layer {} has two colours	Laget {} har to farver
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
 The library files could not be applied: {}	Biblioteksfilerne kunne ikke anvendes: {}
 The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
 The light transmittance of a glass is above 0 and at most 1	Et glas' lystransmittans er over 0 og højst 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Belysningen af en kontoretage: et storrumskontor, en korridor og et mødelokale med deres anvendelser, LED-paneler med egen lysfordeling og downlights som de felter, området Belysning arrangerer til den belysningsstyrke, hver anvendelse kræver; niveauets luxkort, rapporten over rummene med det, de kræver og når, armaturerne på installationsplanen.
+The limit diameter is not a length	Grænsediameteren er ikke en længde
 The lock {} was left by a program that stopped and was taken over	Låsen {} blev efterladt af et program, der stoppede, og er overtaget
 The loop does not end within a cycle	Løkken slutter ikke inden for en cyklus
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {} mm under loftet
@@ -2434,6 +2439,7 @@ The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhe
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
 The project has no panel layout	Projektet har intet tavlelayout
 The project has no report blocks	Projektet har ingen rapportblokke
+The project has several enclosures: name one	Projektet har flere kapslinger: angiv en
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
 The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
 The project name must not contain these characters: {}	Projektnavnet må ikke indeholde disse tegn: {}
@@ -2507,6 +2513,7 @@ This format needs a page	Dette format kræver en side
 This is subproject {} of {}	Dette er delprojekt {} af {}
 This project is not a subproject	Dette projekt er ikke et delprojekt
 Thousand circular mils	Tusind circular mils
+Threads	Gevind
 Through hole	Gennemgående hul
 Through hole with nut	Gennemgående hul med møtrik
 Through-beam receiver, 3-wire	Gennemstrålingsmodtager, 3-leder
@@ -2686,6 +2693,7 @@ Wattmeter, recording	Wattmeter, registrerende
 Wavemeter	Bølgelængdemåler
 Wearing part	Sliddel
 Weld stud	Svejsebolt
+Weld studs	Svejsebolte
 Wetted material	Medieberørt materiale
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Det, snavs efterlader af dagslyset på glasset, er over 0 og højst 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Det, som plantegningsarkene tegner ved siden af deres rum, f.eks. signaturforklaringer og bemærkninger
@@ -2730,6 +2738,7 @@ Wrong number of values for {}	Forkert antal værdier for {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår
 Zener diode	Zenerdiode
+\"{}\" is not a file name	\"{}\" er ikke et filnavn
 above	oven
 accepted	accepteret
 added	tilføjet
@@ -2888,6 +2897,7 @@ yellow	gul
 {} from the right	{} fra højre
 {} frozen routes changed their length	{} fastlåste føringer har ændret længde
 {} further placements repaired	{} yderligere placeringer repareret
+{} has an unknown placeholder. Known are: {}	{} har en ukendt pladsholder. Kendte er: {}
 {} has neither a light distribution nor a luminous flux	{} har hverken lysfordeling eller lysstrøm
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
 {} has no door or window {}	{} har ingen dør eller vindue {}
@@ -3030,6 +3040,8 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcelleanlæg {} og {} ligger over hinanden
 {}: \"{}\" is not one of {}	{}: \"{}\" er ikke en af {}
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
+{}: a layer name has at most {} characters	{}: et lagnavn har højst {} tegn
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: et lagnavn har kun bogstaverne A til Z, cifre og tegnene _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: en skærm er tegnet, men kablet er indstillet til ingen skærm
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: et klemnummer med etage sættes med set_terminal, klemtabellen eller editorens egenskaber
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: en ledning på {} mm² er tykkere, end tilslutningspunktet tager (højst {} mm²)
@@ -3150,6 +3162,7 @@ yellow	gul
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skinnesystemet med {} skinner forbinder {} ledere ({}): kortslutning
 {}: the busbar {} of earth electrode {} does not exist	{}: skinnen {} til jordelektrode {} findes ikke
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bogstavkoden {} i {}
+{}: the colour is a number from 1 to 255	{}: farven er et tal fra 1 til 255
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: betingelsen {} ({}) nævner et element eller et punkt, der ikke findes
 {}: the constraint {} ({}) of {} is off by {}	{}: betingelsen {} ({}) for {} afviger med {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: udskæringen til {} går hen over fugen mellem dørfløjene og skæres i hånden
@@ -3172,6 +3185,7 @@ yellow	gul
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: historikken viser ikke, at projektets tilstand er lavet ud fra den i masterbiblioteket ({}). Afsendelsen overskriver den tilstand for alle
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projektets historik kan ikke læses helt, og projektet kan have fjernet elementet. Det tages kun, når du vælger det
 {}: the labels of the two symbols differ	{}: de to symbolers etiketter er forskellige
+{}: the layer has no name	{}: laget har intet navn
 {}: the lightning protection has no earth electrode	{}: lynbeskyttelsen har ingen jordelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data

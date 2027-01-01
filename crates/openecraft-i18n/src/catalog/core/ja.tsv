@@ -876,6 +876,7 @@ Hip roof	寄棟屋根
 Hold-up time	停電保持時間
 Holding power	保持電力
 Holds both sides of a merge conflict of git	git のマージ競合の両側を含んでいます
+Holes	穴
 Horizontal, above the floor	水平、床上
 Horizontal, below the ceiling	水平、天井下
 Horn (NFPA)	ホーン (NFPA)
@@ -1296,6 +1297,8 @@ No blind is \"{}\": {}	ブラインド \"{}\" はありません: {}
 No connection between {} and {}	{} と {} の間に接続がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
 No document embedded - choose a file in the page properties	ドキュメントが埋め込まれていません - ページプロパティでファイルを選択してください
+No enclosure has a hole or a cutout	穴や切り欠きのあるエンクロージャーがありません
+No enclosure in the panel layout yet.	盤レイアウトにエンクロージャーがまだありません。
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	ケーブルが出られる面にケーブルグランドの空きがありません：場所を空けるか、ケーブル引込みフランジを追加してください
 No furniture and no task area {}	家具も作業領域 {} もありません
 No identifying letter for the device tag.	デバイスタグの識別文字がありません。
@@ -2280,11 +2283,13 @@ The key {} is written more than once	キー {} が複数回書かれています
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面図で {} として描かれた機器の種類: 部屋では機器接続ボックスとして配置されます
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	ラベリングスキーム {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The last page cannot be deleted	最後のページは削除できません
+The layer {} has two colours	レイヤー {} に色が 2 つあります
 The letter code scheme needs a name	英字コードのスキームには名前が必要です
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多段端子の段: 同じ番号の端子は順番に段に配置されました
 The library holds {} macros; name one	ライブラリには {} 個のマクロがあります。1 つを指定してください
 The light transmittance of a glass is above 0 and at most 1	ガラスの光透過率は0より大きく1以下です
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	オフィスフロアの照明: 用途付きのオープンプランのオフィス、廊下、会議室、独自の配光を持つ LED パネル、各用途が求める照度のために照明エリアが配置するフィールドとしてのダウンライト。レベルの照度マップ、部屋が求める値と達成した値のレポート、設備図の照明器具。
+The limit diameter is not a length	限界直径が長さではありません
 The lock {} was left by a program that stopped and was taken over	ロック {} は停止したプログラムが残したもので、引き継がれました
 The loop does not end within a cycle	ループが 1 サイクル内に終了しません
 The luminaire can hang 0 to {} mm below the ceiling	照明器具は天井から 0 ～ {} mm 下に吊り下げられます
@@ -2333,6 +2338,7 @@ The project folder holds a backup of {}: {}	プロジェクト フォルダー�
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
+The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
 The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
 The project name must not contain these characters: {}	プロジェクト名に次の文字は使用できません: {}
@@ -2400,6 +2406,7 @@ This format needs a page	この形式にはページが必要です
 This is subproject {} of {}	これは {1} のサブプロジェクト {0} です
 This project is not a subproject	このプロジェクトはサブプロジェクトではありません
 Thousand circular mils	1000サーキュラーミル
+Threads	ねじ
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -2579,6 +2586,7 @@ Wattmeter, recording	記録電力計
 Wavemeter	波長計
 Wearing part	消耗部品
 Weld stud	溶接スタッド
+Weld studs	溶接スタッド
 Wetted material	接液部材質
 What dirt leaves of the daylight on the glass is above 0 and at most 1	ガラスの汚れが残す昼光は0より大きく1以下です
 What the floor plan sheets draw beside their rooms, such as legends and notes	平面図シートが部屋の横に描いているもの (凡例や注記など)
@@ -2623,6 +2631,7 @@ Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年
 Zener diode	ツェナーダイオード
+\"{}\" is not a file name	\"{}\" はファイル名ではありません
 above	上
 accepted	受理
 added	追加
@@ -2777,6 +2786,7 @@ yellow	黄
 {} from the right	{} (右から)
 {} frozen routes changed their length	{} 件の固定されたルートの長さが変わりました
 {} further placements repaired	{} 件の追加の配置を修復しました
+{} has an unknown placeholder. Known are: {}	{} に不明なプレースホルダーがあります。使えるもの: {}
 {} has neither a light distribution nor a luminous flux	{} には配光も光束もありません
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
@@ -2907,6 +2917,8 @@ yellow	黄
 {}: PV arrays {} and {} lie over each other	{}：PVアレイ {} と {} が重なっています
 {}: \"{}\" is not one of {}	{}: 「{}」は {} のいずれでもありません
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
+{}: a layer name has at most {} characters	{}: レイヤー名は最大 {} 文字です
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: レイヤー名に使えるのは A から Z の文字、数字、記号 _ - $ . だけです
 {}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 段付きの端子番号は set_terminal、端子の表、またはエディターのプロパティで設定します
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}：{} mm² の電線は太すぎます（接続ポイントは最大 {} mm²）
@@ -3023,6 +3035,7 @@ yellow	黄
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません
 {}: the class {} has the letter code {} in {}	{}: クラス {} の英字コードは {} です ({})
+{}: the colour is a number from 1 to 255	{}: 色は 1 から 255 の数です
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: 制約 {} ({}) は存在しない要素または点を指しています
 {}: the constraint {} ({}) of {} is off by {}	{}: 制約 {} ({})、{}: ずれ {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} の切り欠きが扉の左右の合わせ目にまたがっているため、手作業で加工します
@@ -3044,6 +3057,7 @@ yellow	黄
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: プロジェクトの状態がマスターライブラリの状態 ({}) から作成されたことを履歴が示していません。送信するとすべてのユーザーのその状態が上書きされます
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: プロジェクトの履歴をすべて読み取ることができず、プロジェクトがこの項目を削除した可能性があります。選択した場合のみ取り込まれます
 {}: the labels of the two symbols differ	{}: 2 つのシンボルのラベルが異なります
+{}: the layer has no name	{}: レイヤーに名前がありません
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません
