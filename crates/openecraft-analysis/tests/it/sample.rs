@@ -42,14 +42,6 @@ fn the_demo_and_the_examples_lack_only_data_their_parts_do_not_state() {
             "building_services: =ESS+TR-F1: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
             "building_services: =ESS+TR-F2: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
             "building_services: =ESS+TR-F3: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
-            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 240 mm² behind it",
-            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
-            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
-            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 240 mm² behind it",
-            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
-            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
-            "industrial_main_distribution: =GRID-W1: not verified, no current-carrying capacity known for its cross-section 240 mm²",
-            "industrial_main_distribution: =GRID-W2: not verified, no current-carrying capacity known for its cross-section 240 mm²",
         ]
     );
 }
