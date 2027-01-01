@@ -22,7 +22,7 @@ fn scene(ui: &mut PanelUi, prj: &Project, an: &Analysis) -> (Arc<Scene3d>, Vec<(
 
 /// The names of the segments drawn, each with its way.
 fn bundles(s: &Scene3d) -> Vec<(String, Vec<V3>)> {
-    s.tube_paths.iter().filter_map(|(p, _, t)| matches!(t, RouteRef::Segment(_)).then(|| (if let RouteRef::Segment((_, n)) = t { n.clone() } else { String::new() }, p.clone()))).collect()
+    s.tube_paths.iter().filter_map(|(p, _, t)| if let RouteRef::Segment((_, n)) = t { Some((n.clone(), p.clone())) } else { None }).collect()
 }
 
 #[test]
