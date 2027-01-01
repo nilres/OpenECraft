@@ -54,6 +54,7 @@ A place, a size or the feed is no usable number	Положение, размер
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Вспомогательное средство проектирования, а не проверка по стандарту: поддерживаемая освещённость помещения по светораспределениям его светильников и свету, отражаемому его поверхностями и мебелью, без дневного света
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Имя программы может содержать, кроме подстановок, буквы от A до Z, цифры, - и _
 A reflectance lies between 0 and 1	Коэффициент отражения лежит между 0 и 1
 A region cannot belong to a model option	Область не может принадлежать опции модели
 A region has at most {} corners	У области не более {} углов
@@ -2359,6 +2360,8 @@ The file is damaged or not a project of Elektroplanung	Файл повреждё
 The file is empty	Файл пуст
 The file is named after client {}, which has no file {}	Файл назван по клиенту {}, у которого нет файла {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Файл не является файлом погоды (EPW): его первая строка не начинается с LOCATION
+The file of the machine is too large	Файл станка слишком большой
+The file of the machine lacks the setting {}	В файле станка нет настройки {}
 The file {} is outside the folder that may be used	Файл {} находится вне разрешённой папки
 The first column must be Key	Первый столбец должен быть Key
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
@@ -2399,6 +2402,7 @@ The limit diameter is not a length	Предельный диаметр не яв
 The lock {} was left by a program that stopped and was taken over	Блокировка {}, оставленная остановленной программой, была перехвачена
 The loop does not end within a cycle	Оператор цикла не завершается за один цикл ПЛК
 The luminaire can hang 0 to {} mm below the ceiling	Светильник может висеть на расстоянии от 0 до {} mm ниже потолка
+The machine cannot be read: {}	Не удаётся прочитать станок: {}
 The macro box has no items left	В рамке макроса не осталось элементов
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} изделия называется так же, как другой макрос в стандарте {}: обновление рамок макросов заменит его чертёж
@@ -2441,6 +2445,8 @@ The plot boundary encloses no area	Граница участка не охват
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка листа {} взята из стандарта {}: чтобы изменить рамку проекта, удалите её из стандарта или уберите стандарт из списка
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблица стилей печати взята из стандарта {}: чтобы изменить таблицу проекта, удалите её из стандарта или уберите стандарт из списка
+The program name is longer than {} characters	Имя программы длиннее {} символов
+The program name {} is taken, reserved or too long: the program is called {}	Имя программы {} занято, зарезервировано или слишком длинное: программа называется {}
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
 The project cannot send its library items to its own folder	Проект не может отправить свои элементы библиотеки в собственную папку
 The project does not open: {}	Проект не открывается: {}
@@ -2526,6 +2532,7 @@ This computer has no ID in the project	У этого компьютера нет
 This computer is registered in the client table of neither side	Этот компьютер не зарегистрирован в таблице клиентов ни одной из сторон
 This computer keeps no record of its working copies	Этот компьютер не ведёт записи своих рабочих копий
 This format needs a page	Для этого формата нужен лист
+This is no file of a CNC machine	Это не файл станка с ЧПУ
 This is subproject {} of {}	Это подпроект {} проекта {}
 This project is not a subproject	Этот проект не является подпроектом
 Thousand circular mils	Тысяча круговых милов
@@ -2561,6 +2568,8 @@ Title block {} comes from standard {}, further down the list than {}	Основ�
 Title blocks and report forms	Основные надписи и формы отчётов
 To order	Заказать
 Tonne	Тонна
+Tool number {} is used twice	Номер инструмента {} используется дважды
+Tool {} has no usable size	У инструмента {} нет пригодного размера
 Total length (m)	Общая длина (м)
 Total length (mm)	Общая длина (мм)
 Total price	Общая стоимость
@@ -2613,8 +2622,10 @@ Twin ferrules	Двойные наконечники-гильзы
 Two connection points are named {}.	Две точки подключения называются {}.
 Two connection symbols on page {} lie on the same point	Два символа соединений на странице {} лежат в одной точке
 Two devices of this run would get the tag {}	Два устройства этой нумерации получили бы обозначение {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номера рядом нельзя различить: задайте одному ширину, как в {number:3}
 Two pages would get the same name	Два листа получили бы одно и то же имя
 Two points of an escape route lie on each other	Две точки эвакуационного пути лежат друг на друге
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Две программы получили бы одно имя: нужно {enclosure} или {enclosure_number}, а также {sheet} или {number}
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
 Type designation (%)	Обозначение типа (%)
 Type numbers	Номера типов

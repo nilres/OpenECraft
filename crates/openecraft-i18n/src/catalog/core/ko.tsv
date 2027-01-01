@@ -50,6 +50,7 @@ A place, a size or the feed is no usable number	위치, 크기 또는 이송이 
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	계획 보조 도구이며 규격에 따른 검증이 아닙니다: 주광 없이, 조명기구의 배광과 표면 및 가구가 반사하는 빛으로 구한 방의 유지 조도
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	프로그램 이름에는 자리 표시자 외에 A부터 Z까지의 문자, 숫자, - 및 _만 사용할 수 있습니다
 A reflectance lies between 0 and 1	반사율은 0~1 사이입니다
 A region cannot belong to a model option	영역은 모델 옵션에 속할 수 없습니다
 A region has at most {} corners	영역의 꼭짓점은 최대 {}개입니다
@@ -2251,6 +2252,8 @@ The file is damaged or not a project of Elektroplanung	파일이 손상되었거
 The file is empty	파일이 비어 있습니다
 The file is named after client {}, which has no file {}	파일 이름은 클라이언트 {}을(를) 따르지만 파일 {}이(가) 없습니다
 The file is no weather file (EPW): its first line does not start with LOCATION	파일이 기상 파일(EPW)이 아닙니다: 첫 줄이 LOCATION으로 시작하지 않습니다
+The file of the machine is too large	기계 파일이 너무 큽니다
+The file of the machine lacks the setting {}	기계 파일에 설정 {}이(가) 없습니다
 The file {} is outside the folder that may be used	파일 {}은(는) 사용할 수 있는 폴더 밖에 있습니다
 The first column must be Key	첫 번째 열은 Key여야 합니다
 The first value of a variable has to be a constant	변수의 초기값은 상수여야 합니다
@@ -2286,6 +2289,7 @@ The limit diameter is not a length	한계 직경이 길이가 아닙니다
 The lock {} was left by a program that stopped and was taken over	잠금 {}은(는) 중지된 프로그램이 남긴 것으로, 인계되었습니다
 The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 않습니다
 The luminaire can hang 0 to {} mm below the ceiling	조명기구는 천장 아래 0~{} mm에 매달 수 있습니다
+The machine cannot be read: {}	기계를 읽을 수 없습니다: {}
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	매크로 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	부품의 매크로 {}은(는) 표준 {}의 다른 매크로와 이름이 같습니다. 매크로 상자를 업데이트하면 해당 도면이 바뀝니다
@@ -2326,6 +2330,8 @@ The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않�
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
+The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
 The project cannot send its library items to its own folder	프로젝트는 자신의 폴더로 라이브러리 항목을 보낼 수 없습니다
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
@@ -2403,6 +2409,7 @@ Thermistor NTC	서미스터 NTC
 Thermistor PTC	서미스터 PTC
 Thermometer / pyrometer	온도계 / 고온계
 This format needs a page	이 형식에는 페이지가 필요합니다
+This is no file of a CNC machine	CNC 기계의 파일이 아닙니다
 This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
 Thousand circular mils	1000 원형 밀
@@ -2438,6 +2445,8 @@ Title block {} comes from standard {}, further down the list than {}	표제란 {
 Title blocks and report forms	표제란 및 보고서 양식
 To order	주문 필요
 Tonne	톤
+Tool number {} is used twice	공구 번호 {}이(가) 두 번 사용되었습니다
+Tool {} has no usable size	공구 {}에 사용할 수 있는 크기가 없습니다
 Total length (m)	총 길이(m)
 Total length (mm)	총 길이(mm)
 Total price	총 가격
@@ -2490,8 +2499,10 @@ Twin ferrules	이중 페룰
 Two connection points are named {}.	두 연결 지점의 이름이 {}입니다.
 Two connection symbols on page {} lie on the same point	페이지 {}의 두 연결 기호가 같은 지점에 있습니다
 Two devices of this run would get the tag {}	이 번호 지정에서 두 장치가 태그 {}을(를) 받게 됩니다
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	나란히 있는 두 번호는 구분할 수 없습니다. {number:3}처럼 하나에 너비를 지정하십시오
 Two pages would get the same name	두 페이지가 같은 이름을 갖게 됩니다
 Two points of an escape route lie on each other	피난 경로의 두 점이 겹칩니다
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	두 프로그램이 같은 이름을 갖게 됩니다. {enclosure} 또는 {enclosure_number}, 그리고 {sheet} 또는 {number}이(가) 필요합니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
 Type designation (%)	유형 지정(%)
 Type numbers	유형 번호

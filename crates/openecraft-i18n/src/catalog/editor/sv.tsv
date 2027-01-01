@@ -15,6 +15,7 @@
 (set, type to replace)	(angiven, skriv för att ersätta)
 (standard columns)	(standardkolumner)
 (top level)	(översta nivån)
+(unchanged)	(oförändrat)
 (whole project)	(hela projektet)
 (your grid size)	(din rutnätsstorlek)
 * (all)	* (alla)
@@ -1524,7 +1525,6 @@ KiCad netlist	KiCad-nätlista
 LM Studio (on this computer)	LM Studio (på den här datorn)
 Label (grey)	Etikett (grå)
 Label field	Etikettfält
-Labeling scheme	Märkningsschema
 Ladder rungs	Stegpinnar
 Landscape	Liggande
 Large dot	Stor punkt
@@ -2603,7 +2603,6 @@ Review	Granskning
 Review ({})	Granskning ({})
 Revision marks	Revisionsmarkeringar
 Revision overview	Revisionsöversikt
-Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} godkänd av {}
 Revision {} created	Revision {} skapad
 Revision {} rejected by {}	Revision {} avvisad av {}
@@ -3346,6 +3345,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
+The project uses the schemes of {}	Projektet använder scheman från {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet skulle sparas som {}. Där finns redan ett projekt, som skulle ersättas.
 The project's list; a change here gives the kind a list of its own.	Projektets lista; en ändring här ger slaget en egen lista.
 The project's own page templates as a file	Projektets egna sidmallar som en fil
@@ -3552,6 +3552,7 @@ Use as my default	Använd som min standard
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
+Use schemes	Använd scheman
 Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
 Used by {} pages	Används av {} sidor
@@ -3878,6 +3879,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast sida från ett annat projekt)
 {} (in development)	{} (under utveckling)
 {} (locked by {})	{} (låst av {})
+{} (missing)	{} (saknas)
 {} (no such device)	{} (ingen sådan apparat)
 {} (not placed in the layout)	{} (inte placerad i layouten)
 {} (own list)	{} (egen lista)

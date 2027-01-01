@@ -96,6 +96,7 @@ An outline needs {} points at least	Bir dış hat için en az {} nokta gerekli
 An overall dimension measures the whole view: it has no points and no direction	Genel ölçü görünümün tamamını ölçer: noktası ve yönü yoktur
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Eksen boyunca ankraj: free, start:<mm>, center:<mm>, end:<mm> veya stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Derece cinsinden açı, saat yönünün tersine
+Another machine id (snake_case) than the one of the file, to have both	İkisine de sahip olmak için dosyadakinden farklı bir makine kimliği (snake_case)
 Aspects separated by commas, e.g. function,location	Virgülle ayrılmış yönler, ör. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Virgülle ayrılmış yönler, ör. function,location,document (document: sayfa tanımındaki & belge türü; çıkarılırsa kodları kaldırılır)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Virgülle ayrılmış yönler, ör. function,location,document; boş: sayfa tanımı başına bir seviye
@@ -140,6 +141,7 @@ Bus system name	Bus sistemi adı
 Bus system name, e.g. PN/IE_1	Bus sistemi adı, ör. PN/IE_1
 Bus system {} exists already	{} bus sistemi zaten var
 Busbar machine program (CSV)	Bara işleme makinesi programı (CSV)
+CNC machine with its tools (JSON)	CNC makinesi, takımlarıyla (JSON)
 CNC operations	CNC işlemleri
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Delme, frezeleme ve zımbalama makineleri için CNC programları, bakır bara bükme, pano yapılandırıcısı, üretime teslim ve üretim geri bildirimi
 Cable tag (default: the next free -W)	Kablo kodu (varsayılan: bir sonraki boş -W)
@@ -218,7 +220,7 @@ Column {} is listed twice	{} sütunu iki kez listelenmiş
 Columns of the pattern	Desenin sütunları
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Sayfa başına sütunlar (page), proje boyunca (project) veya aynı yapının sayfaları boyunca devam eden (bir yönün anahtarı: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sütunlar, virgülle ayrılmış: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Ortak geçmişi olmayan bir proje için karşılaştırma şeması: nesneler kimliğe göre değil, şemanın eşleştirme anahtarlarına göre eşleşir (standard: birlikte gelen şema)
+Comparison scheme	Karşılaştırma şeması
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Tamamlanan planlama verileri: değerlerini taşıyan bir cihaza dönüştürülmüş planlanan cihazlar ile içinde başka bir şey olmayan kapsayıcılar ve bölümler; planlanan güç ve gerilimleri de silinir (varsayılan: false)
 Conductive frame that needs equipotential bonding	Eş potansiyel kuşaklama gerektiren iletken şasi
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Pano üreticisinin yapılandırıcısı için bir pano yapılandırması: sistem, boyut, bileşenler, aksesuarlar ve işleme
@@ -574,6 +576,7 @@ How far below the middle of the line the shield is drawn, in mm	Ekranın çizgin
 How far it hangs below the ceiling in mm (0: on the ceiling)	Tavanın mm cinsinden ne kadar altında asılı olduğu (0: tavanda)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Pencerenin üst kenarından ne kadar indirildiği, 0 (yukarıda) ila 1 (tamamen aşağıda)
 How far right of the middle of the line the shield is drawn, in mm	Ekranın çizginin ortasından ne kadar sağda çizileceği, mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Programların uzantısız adı, şu yer tutucularla: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} ve {number}; {number:4} dört basamaklıdır; boş: {enclosure}_{sheet}
 Hyperlink (URL)	Köprü (URL)
 ID of the routing path	Yönlendirme yolunun kimliği
 IP address or bus address	IP adresi veya bus adresi
@@ -821,6 +824,7 @@ Luminaire: its item as list_lighting shows it	Armatür: list_lighting'in göster
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Bu armatürün bir acil durum ünitesinin acil durum işletiminde verdiği lm cinsinden ışık akısı, parçası ne diyorsa desin; 0: parçasının dediği gibi
 Machine id (default: the busbar machine)	Makine kimliği (varsayılan: bara işleme makinesi)
 Machine id (default: the machine of the face)	Makine kimliği (varsayılan: yüzeyin makinesi)
+Machine id (default: the machine of the sheets)	Makine kimliği (varsayılan: sacların makinesi)
 Machine id (snake_case)	Makine kimliği (snake_case)
 Machine id {} is not snake_case	{} makine kimliği snake_case değil
 Machine of that face (empty: the sheet machine)	Bu yüzeyin makinesi (boş: sac makinesi)
@@ -1348,6 +1352,7 @@ Repair the repairable findings	Onarılabilir bulguları onar
 Replacement	Yeni değer
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Tüm projenin serbest metinlerinde, fonksiyon metinlerinde, sayfa, cihaz ve kablo açıklamalarında metni değiştirir; yayımlanmış sayfalar olduğu gibi kalır
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Bir referans çiziminin çizimini DXF metni olarak verilen yeni bir revizyonla değiştirir: yerleşim ve değiştirilen katmanlar kalır (reload_reference_drawings aracı ilişkilendirilmiş dosyaları okur)
+Replaces the machine of the same id, which is refused otherwise	Aynı kimlikli makineyi değiştirir; aksi halde bu reddedilir
 Report blocks and report schemes	Rapor blokları ve rapor düzenleri
 Report name as shown by list_reports	list_reports tarafından gösterilen rapor adı
 Report scheme: its filter, sort order and columns	Rapor düzeni: filtresi, sıralaması ve sütunları
@@ -1570,6 +1575,7 @@ Take the blind away	Güneşliği kaldır
 Take the cut lengths over as cable lengths	Kesim uzunluklarını kablo uzunlukları olarak devral
 Take the light distribution away	Işık dağılımını kaldır
 Take the year of weather away	Hava durumu yılını kaldır
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	cnc_machine dışa aktarımının dosyasındaki makineyi takımları, istisnaları ve program formatıyla projeye alır; dosyanın bu sürümün bilmediği ayarları unknown içinde belirtilir
 Takes a piece of furniture out of its room	Bir mobilya parçasını odasından çıkarır
 Takes a task area out of its room	Bir görev alanını odasından çıkarır
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Bir sembolün, telin veya kablo tanımı çizgisinin metnini otomatik yerine ve ayarlarına döndürür; alan verilmezse yalnızca bir sembolün etiketinin, adının, çapraz referansının ve grafik metinlerinin yerlerini
@@ -1619,6 +1625,7 @@ The classes may overlap (no collision)	Sınıflar üst üste binebilir (çakış
 The clocks run in the time zone of the longitude of the plot again	Saatler yeniden arsanın boylamının saat diliminde işler
 The configuration (JSON)	Yapılandırma (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	{} sembolünün bağlantı noktaları ({}), {} parçasının hiçbir işlevinin bağlantı noktaları değil ({})
+The content of the file (JSON)	Dosyanın içeriği (JSON)
 The copies would leave the page	Kopyalar sayfanın dışına çıkar
 The counters this computer kept for the project, by client number	Bu bilgisayarın proje için tuttuğu sayaçlar, istemci numarasına göre
 The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
@@ -1672,6 +1679,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The program as Structured Text	Yapılandırılmış Metin olarak program
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Program formatının şablonu: ayarlar, ardından [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] ve [footer] gibi satır bölümleri, süslü parantez içinde yer tutucularla; boş: başlangıç için ISO formatı
+The project does not have these schemes: {}	Projede bu şemalar yok: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Gönderilecek proje klasörü (veya bildirimi) ya da kütüphane klasörü; varsayılan: projenin ana kütüphanesi (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projede {} kontrol şeması yok ve dosya olarak okunamıyor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
@@ -1724,6 +1732,7 @@ The width factor must be from 0.1 to 10	Genişlik faktörü 0,1 ile 10 arasında
 The wire has no length	Bağlantının uzunluğu yok
 The wire that jumps: vertical or horizontal	Atlayan tel: vertical veya horizontal
 The wrap width must not be negative	Kaydırma genişliği negatif olamaz
+There is another machine {} already: replace it, or give the new one another id	Zaten başka bir {} makinesi var: onu değiştirin veya yenisine başka bir kimlik verin
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Montaj plakasının termik simülasyonu: hava sıcaklıkları, sıcak nokta, ısı kaynakları ve her cihazdaki sıcaklık
 Thickest sheet or bar, mm	En kalın sac veya bara, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dış duvarların mm cinsinden kalınlığı, 0 ila 2000 (varsayılan 300): pencerelerin açıklıkları o kadar derindir

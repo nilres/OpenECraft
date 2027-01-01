@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Een contour is de vorm en de 
 An outline needs {} points at least	Een contour heeft minimaal {} punten nodig
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Verankering langs de as: free, start:<mm>, center:<mm>, end:<mm> of stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Hoek in graden, tegen de klok in
+Another machine id (snake_case) than the one of the file, to have both	Een ander machine-id (snake_case) dan dat van het bestand, om beide te hebben
 Aspects separated by commas, e.g. function,location	Aspecten gescheiden door komma's, bijv. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecten gescheiden door komma's, bijv. function,location,document (document: de documentsoort & van de pagina-aanduiding; weglaten verwijdert de codes ervan)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecten gescheiden door komma's, bijv. function,location,document; leeg: één niveau per pagina-aanduiding
@@ -132,6 +133,7 @@ Bus system name	Naam van het bussysteem
 Bus system name, e.g. PN/IE_1	Naam van het bussysteem, bijv. PN/IE_1
 Bus system {} exists already	Bussysteem {} bestaat al
 Busbar machine program (CSV)	Programma van de railbewerkingsmachine (CSV)
+CNC machine with its tools (JSON)	CNC-machine met haar gereedschappen (JSON)
 CNC operations	CNC-bewerkingen
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programma's voor boor-, frees- en ponsmachines, koperrail buigen, behuizingsconfigurator, overdracht aan de productie en productieterugmelding
 Cable tag (default: the next free -W)	Kabelcode (standaard: de volgende vrije -W)
@@ -204,7 +206,7 @@ Column {} is listed twice	Kolom {} staat er twee keer in
 Columns of the pattern	Kolommen van het patroon
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolommen per pagina (page), doorlopend over het project (project) of over de pagina's van dezelfde structuur (de sleutel van een aspect: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolommen, gescheiden door komma's: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Vergelijkingsschema voor een project zonder gemeenschappelijke geschiedenis: objecten worden gekoppeld via zijn koppelsleutels, niet via ID (standard: het meegeleverde schema)
+Comparison scheme	Vergelijkingsschema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Voltooide planningsgegevens: geplande apparaten die zijn verfijnd tot een apparaat met hun waarden, en de containers en segmenten waar verder niets in zit; ook hun geplande vermogen en spanning verdwijnen (standaard: false)
 Conductive frame that needs equipotential bonding	Geleidend frame dat in de potentiaalvereffening moet worden opgenomen
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Configuratie van een behuizing voor de configurator van de behuizingsfabrikant: systeem, maat, componenten, toebehoren en bewerking
@@ -548,6 +550,7 @@ How far below the middle of the line the shield is drawn, in mm	Hoe ver onder he
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hoe ver het onder het plafond hangt in mm (0: op het plafond)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hoe ver het is neergelaten vanaf de bovenkant van het raam, 0 (omhoog) tot 1 (helemaal omlaag)
 How far right of the middle of the line the shield is drawn, in mm	Hoe ver rechts van het midden van de lijn de afscherming wordt getekend, in mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hoe de programma's heten, zonder extensie, met de plaatsaanduidingen {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} en {number}; {number:4} heeft vier cijfers; leeg: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID van het routeringspad
 IP address or bus address	IP-adres of busadres
@@ -791,6 +794,7 @@ Luminaire: its item as list_lighting shows it	Armatuur: zijn positie zoals list_
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Lichtstroom in lm die een noodunit van dit armatuur in noodbedrijf geeft, wat zijn artikel ook zegt; 0: zoals zijn artikel zegt
 Machine id (default: the busbar machine)	Machine-ID (standaard: de railbewerkingsmachine)
 Machine id (default: the machine of the face)	Machine-ID (standaard: de machine van het vlak)
+Machine id (default: the machine of the sheets)	Machine-id (standaard: de machine van de platen)
 Machine id (snake_case)	Machine-ID (snake_case)
 Machine id {} is not snake_case	Machine-ID {} is geen snake_case
 Machine of that face (empty: the sheet machine)	Machine van dat vlak (leeg: de plaatmachine)
@@ -1284,6 +1288,7 @@ Repair the repairable findings	Herstelbare bevindingen herstellen
 Replacement	Vervanging
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Vervangt tekst in vrije teksten, functieteksten, pagina-, apparaat- en kabelbeschrijvingen van het hele project; vrijgegeven pagina's blijven ongewijzigd
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Vervangt de tekening van een referentietekening door een nieuwe revisie als DXF-tekst: plaatsing en geschakelde lagen blijven behouden (het hulpmiddel reload_reference_drawings leest de gekoppelde bestanden)
+Replaces the machine of the same id, which is refused otherwise	Vervangt de machine met hetzelfde id, wat anders wordt geweigerd
 Report blocks and report schemes	Rapportblokken en rapportschema's
 Report name as shown by list_reports	Rapportnaam zoals weergegeven door list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: het filter, de sorteervolgorde en de kolommen ervan
@@ -1500,6 +1505,7 @@ Take the blind away	Zonwering weghalen
 Take the cut lengths over as cable lengths	Snijlengten overnemen als kabellengten
 Take the light distribution away	Lichtverdeling weghalen
 Take the year of weather away	Weerjaar weghalen
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Neemt een machine met haar gereedschappen, uitzonderingen en programma-indeling uit het bestand van de export cnc_machine over in het project; instellingen van het bestand die deze versie niet kent, staan in unknown
 Takes a piece of furniture out of its room	Haalt een meubel uit zijn ruimte
 Takes a task area out of its room	Haalt een taakgebied uit zijn ruimte
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Zet een tekst van een symbool, draad of kabeldefinitielijn terug op de automatische plaats en instellingen; zonder veld alleen de plaatsen van de codering, de aanduiding of naam, de kruisverwijzing en de teksten van de grafiek van een symbool
@@ -1544,6 +1550,7 @@ The classes may overlap (no collision)	De klassen mogen overlappen (geen botsing
 The clocks run in the time zone of the longitude of the plot again	De klokken lopen weer in de tijdzone van de lengtegraad van het perceel
 The configuration (JSON)	De configuratie (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	De aansluitpunten van symbool {} ({}) zijn niet die van een functie van artikel {} ({})
+The content of the file (JSON)	De inhoud van het bestand (JSON)
 The copies would leave the page	De kopieën zouden buiten de pagina komen
 The counters this computer kept for the project, by client number	De tellers die deze computer voor het project bijhield, per clientnummer
 The counting step must be at least 1	De telstap moet minstens 1 zijn
@@ -1594,6 +1601,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Het sjabloon van de programma-indeling: instellingen, daarna secties met regels zoals [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] en [footer] met plaatsaanduidingen tussen accolades; leeg: de ISO-indeling als begin
+The project does not have these schemes: {}	Het project heeft deze schema's niet: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	De projectmap (of haar manifest) of bibliotheekmap waarnaar wordt verzonden; standaard: de hoofdbibliotheek van het project (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Het project heeft geen controleschema {}, en het kan niet als bestand worden gelezen: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
@@ -1643,6 +1651,7 @@ The width factor must be from 0.1 to 10	De breedtefactor moet tussen 0,1 en 10 l
 The wire has no length	De verbinding heeft geen lengte
 The wire that jumps: vertical or horizontal	De draad die springt: vertical of horizontal
 The wrap width must not be negative	De terugloopbreedte mag niet negatief zijn
+There is another machine {} already: replace it, or give the new one another id	Er is al een andere machine {}: vervang die of geef de nieuwe een ander id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Thermische simulatie van de montageplaat: luchttemperaturen, hotspot, warmtebronnen en de temperatuur bij elk apparaat
 Thickest sheet or bar, mm	Dikste plaat of rail, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dikte van de buitenwanden in mm, 0 tot 2000 (standaard 300): de openingen van de ramen zijn even diep

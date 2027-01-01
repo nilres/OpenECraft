@@ -11,7 +11,7 @@ fn read(text: &str) -> Template {
 /// A plan of one operation with the mill of 6 mm on a sheet of 100 x 100 x 2 mm.
 fn plan(kind: OpKind, tabs: Vec<[f32; 2]>) -> Plan {
     let ops = vec![Operation { seq: 1, item: 7, tool: Some(31), pos: p(50.0, 50.0), kind, tabs }];
-    Plan { enclosure: "+C1".into(), stem: "C1".into(), face: Face::Plate, leaf: None, sheet: "plate".into(), machine: String::new(), width: 100.0, height: 100.0, thickness: 2.0, ops, travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), other_size: Vec::new() }
+    Plan { enclosure: "+C1".into(), stem: "C1".into(), face: Face::Plate, leaf: None, sheet: "plate".into(), program: "C1_plate".into(), machine: String::new(), width: 100.0, height: 100.0, thickness: 2.0, ops, travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), other_size: Vec::new() }
 }
 
 fn written(template: &str, plan: &Plan) -> String {
@@ -130,6 +130,7 @@ fn texts_of_the_project_end_no_comment_and_no_line() {
 fn lines_are_numbered_and_ended_as_the_settings_say() {
     let mut plan = plan(OpKind::Punch { turned: false }, Vec::new());
     plan.ops.clear();
+    assert_eq!(written("[header]\nO {program} {PROGRAM}", &plan), "O C1_plate C1_PLATE\n");
     let text = "line_numbers = 10\nline_end = crlf\n[header]\n%\nA {{{SHEET}}} {enclosure}\n\nB\n\n[footer]\nM30\n%\n";
     assert_eq!(written(text, &plan), "%\r\nN10 A {PLATE} +C1\r\n\r\nN20 B\r\nN30 M30\r\n%\r\n");
 }
