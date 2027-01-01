@@ -654,6 +654,7 @@ Layer of the outline of the sheet (placeholder {face})	판 외곽선의 레이�
 Layer of the threads (placeholders {face}, {diameter}, {thread})	나사산의 레이어(자리 표시자 {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	용접 스터드의 레이어(자리 표시자 {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	그 앞에 둘 레이어, 생략 시: 끝에
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	연결을 그리는 색상, 선 종류, 선 두께의 레이어(비어 있음 = 없음)
 Layers not to print, separated by commas (* for all)	인쇄하지 않을 레이어, 쉼표로 구분(* 는 모두)
 Layers to hide, separated by commas (* for all)	숨길 레이어, 쉼표로 구분(* 는 모두)
 Layers to print, separated by commas (* for all)	인쇄할 레이어, 쉼표로 구분(* 는 모두)

@@ -40,6 +40,11 @@ Farben wie `WH/LBU`), und Verbindungslisten, Verbindungsbeschriftungen und Marki
 zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenziale
 verwenden, kann nicht gelöscht werden.
 
+Ein Potenzial und ein Verbindungsdefinitionspunkt können eine **Ebene** nennen (*Ebene* im Bereich Potenziale und in den Eigenschaften
+des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunkte): Die Verbindungen werden mit Linienart und Linienstärke
+der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
+vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

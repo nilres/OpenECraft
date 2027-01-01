@@ -3173,6 +3173,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Коментаря або позначки більше немає в проєкті
 The comparison scheme {} is not there any more	Схеми порівняння {} більше немає
 The connection runs from {} to {} now	З'єднання тепер іде від {} до {}
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	З’єднання малюються типом і товщиною лінії шару, а його кольором — там, де не показано колір проводу; приховування шару їх не приховує
 The coordinates start from the page origin again	Координати знову відраховуються від початку сторінки
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копія створюється зі стану, збереженого на сервері проєктів. Зміни, які інші користувачі ще не зберегли, до неї не входять. Сеанси, блокування та права доступу не копіюються; оригінал лишається як є.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Копія останнього сеансу може містити зміни, яких немає у виправленій папці: вона залишається відкритою, а виправлений проєкт відкриється в окремому вікні.

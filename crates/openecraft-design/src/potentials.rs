@@ -142,6 +142,37 @@ pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist, page: Option<usi
     values.into_iter().filter(|(_, p)| !p.color.is_empty()).map(|(id, p)| (id, p.color)).collect()
 }
 
+/// The layer each wire of the page `page` is drawn as, by wire id: the one a connection definition point gives its
+/// connection ([`runs`]), else that of its potential. Empty where neither names one.
+pub fn wire_layers(prj: &Project, nl: &Netlist, open: &Netlist, page: usize) -> HashMap<u64, String> {
+    let given: HashSet<u64> = prj.pages.iter().flat_map(|p| &p.conn_defs).filter(|c| !c.layer.is_empty()).map(|c| c.line).collect();
+    let mut out = HashMap::new();
+    if given.is_empty() && prj.potentials.iter().all(|d| d.layer.is_empty()) {
+        return out;
+    }
+    let mut passed = HashMap::new();
+    for (net, on) in open.runs_on(page) {
+        let name = potential_and_passed(prj, nl, net, &mut passed).0;
+        if let Some(d) = prj.potential(&name).filter(|d| !d.layer.is_empty()) {
+            let shown = on.iter().filter(|(on, _)| *on == page).flat_map(|(_, at)| &net.wires[at.clone()]);
+            out.extend(shown.map(|w| (w.1, d.layer.clone())));
+        }
+        if given.is_empty() || !net.wires.iter().any(|w| given.contains(&w.1)) {
+            continue;
+        }
+        let index = crate::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+        let runs = runs(prj, net);
+        // The whole net keeps its connection points, which tell the point nearer the source.
+        for run in if runs.len() == 1 { std::slice::from_ref(net) } else { &runs } {
+            let layer = crate::model::connection::values_of(&crate::wirenum::points_in(prj, &index, run)).layer.text;
+            if !layer.is_empty() {
+                out.extend(run.wires.iter().filter(|w| w.0 == page).map(|w| (w.1, layer.clone())));
+            }
+        }
+    }
+    out
+}
+
 /// The colour and cross-section of every wire of the connection `net` (an `open` net), the one
 /// answer the page, the properties, the connection and wire lists, the reports and MCP give
 /// (#1059). Strongest first: what is set on the wire; for a cable core the colour its core

@@ -1226,6 +1226,7 @@ Layer of the outline of the sheet (placeholder {face})	Levyn ääriviivan taso (
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Kierteiden taso (paikkamerkit {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Hitsauspulttien taso (paikkamerkit {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Taso, jonka eteen se sijoitetaan; ilman: loppuun
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Taso, jonka värillä, viivatyypillä ja viivanpaksuudella yhteydet piirretään (tyhjä = ei mitään)
 Layers not to print, separated by commas (* for all)	Tasot, joita ei tulosteta, pilkuilla erotettuina (* kaikille)
 Layers to hide, separated by commas (* for all)	Piilotettavat tasot, pilkuilla erotettuina (* kaikille)
 Layers to print, separated by commas (* for all)	Tulostettavat tasot, pilkuilla erotettuina (* kaikille)

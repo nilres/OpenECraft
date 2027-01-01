@@ -1109,6 +1109,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            LINE_LAYER,
         ],
         run: |c, a| c.edit(|p| add_connection_definition(p, a)),
     },
@@ -1125,6 +1126,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            LINE_LAYER,
         ],
         run: |c, a| c.edit(|p| place_definition_point(p, a)),
     },
@@ -1137,6 +1139,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            LINE_LAYER,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| place_definition_points(p, a)),
@@ -1151,6 +1154,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            LINE_LAYER,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| update_definition_points(p, a)),
@@ -3816,6 +3820,7 @@ fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
         color: a.str("color").map(|v| wire_color(prj, v)).transpose()?,
         cross_section: a.str("cross_section").map(cross_section).transpose()?,
         class: class_arg(prj, a)?,
+        layer: line_layer_arg(prj, a)?,
         description: a.str("description").map(str::to_string),
     })
 }
@@ -3878,6 +3883,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?.unwrap_or_default();
+    let layer = line_layer_arg(prj, a)?;
     let text = |name: &str| a.str(name).unwrap_or_default().to_string();
     let fixed = a.str("number").is_some_and(|n| !n.is_empty());
     let key = connection::ConnectionKey::new(from.into(), to.into());
@@ -3898,10 +3904,13 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
         if a.str("class").is_some() {
             cd.class = class;
         }
+        if let Some(l) = layer {
+            cd.layer = l;
+        }
         return Ok(json!({ "id": cd.id, "wires_changed": 0 }));
     }
     let id = prj.new_id();
-    prj.pages[i].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), class, ..Default::default() });
+    prj.pages[i].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), class, layer: layer.unwrap_or_default(), ..Default::default() });
     Ok(json!({ "id": id, "wires_changed": 0 }))
 }
 
@@ -3911,11 +3920,14 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
 fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Result<Value, String> {
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
-    let class = class_arg(prj, a)?;
+    let (class, layer) = (class_arg(prj, a)?, line_layer_arg(prj, a)?);
     let open = openecraft_core::netlist::Netlist::build(prj, false);
     let mut cd = conndef::adopt_on(prj, &open, i, line, pos);
     if let Some(c) = class {
         cd.class = c;
+    }
+    if let Some(l) = layer {
+        cd.layer = l;
     }
     for (field, name) in [(&mut cd.number, "number"), (&mut cd.color, "color"), (&mut cd.cross_section, "cross_section")] {
         if let Some(v) = a.str(name) {

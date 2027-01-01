@@ -654,6 +654,7 @@ Layer of the outline of the sheet (placeholder {face})	板の輪郭のレイヤ�
 Layer of the threads (placeholders {face}, {diameter}, {thread})	ねじのレイヤー (プレースホルダー {face}、{diameter}、{thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	溶接スタッドのレイヤー (プレースホルダー {face}、{diameter}、{thread})
 Layer to put it before; without it: at the end	その前に置くレイヤー。省略時: 末尾
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	接続を描く色、線種、線の太さを持つレイヤー (空 = なし)
 Layers not to print, separated by commas (* for all)	印刷しないレイヤー、カンマ区切り（* ですべて）
 Layers to hide, separated by commas (* for all)	非表示にするレイヤー、カンマ区切り（* ですべて）
 Layers to print, separated by commas (* for all)	印刷するレイヤー、カンマ区切り（* ですべて）

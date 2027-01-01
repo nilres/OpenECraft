@@ -1306,6 +1306,7 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             &own
         }
     };
+    let layers = if page.kind == PageKind::Schematic { crate::potentials::wire_layers(prj, nets, open, page_i) } else { Default::default() };
     let palette = crate::potentials::Palette::of(prj);
     let style = &prj.wire_settings;
     let jumps = jumps::jumps(page, dots, style.jump, style.jump_wire);
@@ -1320,17 +1321,30 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
         } else {
             opts.wire_inks.get(&w.id).copied().unwrap_or(Ink::Wire)
         };
-        let parts = colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default();
+        let look = layers.get(&w.id).map_or(graphics::Look::NONE, |l| graphics::Look::of(prj, l));
+        let mut parts = colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default();
+        // The colour of the layer where the wire shows none of its own.
+        if parts.is_empty() && !opts.plain_wires {
+            parts.extend(look.color());
+        }
+        parts.iter_mut().for_each(|c| *c = look.blend(*c));
         let solid = parts.first().filter(|_| ink == Ink::Wire).map_or(ink, |c| Ink::Color(*c));
         let mut strokes = split_at_branches(jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump), &branches);
         for s in &mut strokes {
             bend_into_branches(s, &branches, solid, &mut bent);
         }
+        let width = Some(look.weight(0.0)).filter(|w| *w > 0.0).unwrap_or(WIRE_W);
+        if let Some((period, marks)) = line_pattern(look.line_type(), width) {
+            for path in &strokes {
+                patterned(d, path, false, width, solid, period, &marks);
+            }
+            continue;
+        }
         if w.bend.is_some() {
             for path in &strokes {
-                d.poly(path, false, WIRE_W, solid, false);
+                d.poly(path, false, width, solid, false);
                 if let [_, second] = parts.as_slice() {
-                    if ink == Ink::Wire { dashed_wire_path(d, path, Ink::Color(*second)); }
+                    if ink == Ink::Wire { dashed_wire_path(d, path, width, Ink::Color(*second)); }
                 }
             }
             continue;
@@ -1338,17 +1352,27 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
         for (a, b) in strokes.iter().flat_map(|s| s.windows(2)).map(|s| (s[0], s[1])) {
             match parts.as_slice() {
                 // Black too: the canvas shows it in its line colour when it is dark.
-                [c] if ink == Ink::Wire => d.line(a, b, WIRE_W, Ink::Color(*c), false),
+                [c] if ink == Ink::Wire => d.line(a, b, width, Ink::Color(*c), false),
                 // Two-colour wires: the second colour dashed over the first.
                 [c1, c2] if ink == Ink::Wire => {
-                    d.line(a, b, WIRE_W, Ink::Color(*c1), false);
-                    d.line(a, b, WIRE_W, Ink::Color(*c2), true);
+                    d.line(a, b, width, Ink::Color(*c1), false);
+                    d.line(a, b, width, Ink::Color(*c2), true);
                 }
-                _ => d.line(a, b, WIRE_W, ink, false),
+                _ => d.line(a, b, width, ink, false),
             }
         }
     }
     bent
+}
+
+/// The strokes of a line type for a line of the weight `width`: the period and the marks of [`patterned`]; none for a
+/// solid line.
+fn line_pattern(lt: &graphics::LineTypeDef, width: f32) -> Option<(f64, Vec<(f64, f64)>)> {
+    match lt.name.as_str() {
+        "dashed" => Some((2.5, vec![(0.0, 1.5)])),
+        "dash_dot" => Some((8.8, vec![(0.0, 6.0), (7.2, 0.4)])),
+        _ => lt.dashes(0.0, width).map(|p| (p.period, p.marks)),
+    }
 }
 
 /// A diagonal of a directed T-junction that fits its wires: junction index, link
@@ -1486,7 +1510,7 @@ fn bend_into_branches(s: &mut Vec<P>, branches: &[Branch], ink: Ink, out: &mut V
 }
 
 /// Carry dash phase across every segment of one sheet wire (millimetres).
-fn dashed_wire_path(d: &mut dyn Draw, points: &[P], ink: Ink) {
+fn dashed_wire_path(d: &mut dyn Draw, points: &[P], width: f32, ink: Ink) {
     let mut draw = true;
     let mut left: f32 = 1.5;
     let mut dash = Vec::new();
@@ -1500,13 +1524,13 @@ fn dashed_wire_path(d: &mut dyn Draw, points: &[P], ink: Ink) {
             if draw { dash.push(s[0] + (s[1] - s[0]) * (along / length)); }
             left -= step;
             if left <= 0.0001 {
-                if draw { d.poly(&dash, false, WIRE_W, ink, false); dash.clear(); }
+                if draw { d.poly(&dash, false, width, ink, false); dash.clear(); }
                 draw = !draw;
                 left = if draw { 1.5 } else { 1.0 };
             }
         }
     }
-    if dash.len() > 1 { d.poly(&dash, false, WIRE_W, ink, false); }
+    if dash.len() > 1 { d.poly(&dash, false, width, ink, false); }
 }
 
 /// Length of a wire taken by the cable tag and core beside the cable stroke (mm).

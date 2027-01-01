@@ -3073,6 +3073,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
 The comparison scheme {} is not there any more	비교 스키마 {}이(가) 더 이상 없습니다
 The connection runs from {} to {} now	이제 연결이 {}에서 {}(으)로 갑니다
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	연결은 레이어의 선 종류와 선 두께로 그려지고, 전선 색상을 표시하지 않는 곳에서는 레이어의 색상으로 그려집니다. 레이어를 숨겨도 연결은 숨겨지지 않습니다
 The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	마지막 세션의 사본에는 복구된 폴더에 없는 변경 사항이 있을 수 있습니다. 사본은 열린 상태로 유지되고 복구된 프로젝트는 별도의 창에서 열립니다.

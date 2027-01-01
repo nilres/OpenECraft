@@ -665,6 +665,7 @@ Layer of the outline of the sheet (placeholder {face})	Laag van de contour van d
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Laag van de schroefdraden (plaatshouders {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Laag van de lasbouten (plaatshouders {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Laag waarvóór hij komt; zonder: aan het einde
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Laag met de kleur, het lijntype en de lijndikte waarmee de verbindingen worden getekend (leeg = geen)
 Layers not to print, separated by commas (* for all)	Lagen die niet worden afgedrukt, gescheiden door komma's (* voor alle)
 Layers to hide, separated by commas (* for all)	Lagen die worden verborgen, gescheiden door komma's (* voor alle)
 Layers to print, separated by commas (* for all)	Lagen die worden afgedrukt, gescheiden door komma's (* voor alle)

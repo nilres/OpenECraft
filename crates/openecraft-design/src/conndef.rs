@@ -122,6 +122,7 @@ pub struct Change {
     pub color: Option<String>,
     pub cross_section: Option<String>,
     pub class: Option<String>,
+    pub layer: Option<String>,
     pub description: Option<String>,
 }
 
@@ -137,6 +138,7 @@ impl Change {
             (&mut cd.color, &self.color),
             (&mut cd.cross_section, &self.cross_section),
             (&mut cd.class, &self.class),
+            (&mut cd.layer, &self.layer),
             (&mut cd.description, &self.description),
         ] {
             if let Some(v) = value {
@@ -233,7 +235,7 @@ pub fn label(cd: &ConnDef) -> String {
 }
 
 /// Connections whose points placed by hand give different numbers, colours,
-/// cross-sections, connection classes or, on one wire, cable cores (check
+/// cross-sections, connection classes, layers or, on one wire, cable cores (check
 /// `conflicting_definition_points`): the point nearer the source wins
 /// ([`crate::wirenum::points_in`]), the number per part that carries one
 /// ([`crate::wirenum::units_of`]); one issue per connection, on the first point that loses.
@@ -261,6 +263,7 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
                 || differs(&c.color, &win.color.text)
                 || differs(&c.cross_section, &win.cross_section.text)
                 || differs(&c.class, &win.class.text)
+                || differs(&c.layer, &win.layer.text)
                 || differs(&c.cable, &line.cable.text)
                 || differs(&c.core, &line.core.text)
         };

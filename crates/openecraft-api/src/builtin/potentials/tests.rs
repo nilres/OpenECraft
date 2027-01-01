@@ -325,3 +325,22 @@ fn the_connection_list_and_the_page_show_the_same_passed_potential() {
     let c = listed.as_array().unwrap().iter().find(|c| c["wires"].as_array().unwrap().iter().any(|w| w["id"] == behind)).unwrap();
     assert_eq!((wire["potential"].as_str(), c["potential"].as_str()), (Some("L1"), Some("L1")));
 }
+
+/// F06.6: a potential and a definition point take a layer of the project, and no other name.
+#[test]
+fn a_layer_is_given_to_the_connections_by_command() {
+    let mut s = new_session();
+    s.project_mut().unwrap().layers.push(openecraft_core::graphics::Layer::new("Power"));
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "Power" })).unwrap()["line_layer"], "Power");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "nope" })).unwrap_err(), "No layer nope");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "" })).unwrap()["line_layer"], "");
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap();
+    let given = |s: &Session| s.project().unwrap().pages[0].conn_defs.iter().map(|c| c.layer.clone()).collect::<Vec<_>>();
+    let ids = run(&mut s, "place_definition_points", json!({ "page": "1", "points": [[60, 30], [60, 50]], "line_layer": "Power" })).unwrap()["ids"].clone();
+    assert_eq!(given(&s), ["Power"]);
+    assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "nope" })).is_err());
+    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "" })).unwrap();
+    assert_eq!(given(&s), [""]);
+    run(&mut s, "place_definition_point", json!({ "page": "1", "x": 48, "y": 40, "line_layer": "Power" })).unwrap();
+    assert_eq!(given(&s), ["", "Power"]);
+}

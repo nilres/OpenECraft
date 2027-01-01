@@ -39,6 +39,11 @@ valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, le
 repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
 par des fils ou des potentiels ne peut pas être supprimé.
 
+Un potentiel et un point de définition de liaison peuvent nommer un **calque** (*Calque* dans le volet Potentiels et dans les propriétés du
+point, `line_layer` de `set_potential` et des commandes des points de définition) : les liaisons sont dessinées avec le type et l'épaisseur
+de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil, à l'écran, à l'impression et dans les exports. Le point passe avant
+le potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils

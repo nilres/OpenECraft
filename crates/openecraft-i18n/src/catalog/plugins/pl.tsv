@@ -666,6 +666,7 @@ Layer of the outline of the sheet (placeholder {face})	Warstwa obrysu blachy (sy
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Warstwa gwintów (symbole zastępcze {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Warstwa kołków do przyspawania (symbole zastępcze {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Warstwa, przed którą ją umieścić; bez niej: na końcu
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Warstwa, której kolorem, typem i grubością linii rysowane są połączenia (puste = brak)
 Layers not to print, separated by commas (* for all)	Warstwy, które nie są drukowane, rozdzielone przecinkami (* dla wszystkich)
 Layers to hide, separated by commas (* for all)	Warstwy do ukrycia, rozdzielone przecinkami (* dla wszystkich)
 Layers to print, separated by commas (* for all)	Warstwy do drukowania, rozdzielone przecinkami (* dla wszystkich)

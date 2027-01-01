@@ -665,6 +665,7 @@ Layer of the outline of the sheet (placeholder {face})	Camada do contorno da cha
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Camada das roscas (marcadores {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Camada dos pinos soldados (marcadores {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Camada antes da qual colocá-la; sem ela: no final
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Camada com cuja cor, tipo e espessura de linha as conexões são desenhadas (vazio = nenhuma)
 Layers not to print, separated by commas (* for all)	Camadas a não imprimir, separadas por vírgulas (* para todas)
 Layers to hide, separated by commas (* for all)	Camadas a ocultar, separadas por vírgulas (* para todas)
 Layers to print, separated by commas (* for all)	Camadas a imprimir, separadas por vírgulas (* para todas)

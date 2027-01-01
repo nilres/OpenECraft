@@ -42,6 +42,10 @@ pub struct PotentialDef {
     /// e.g. "2.5 mm²".
     pub cross_section: String,
     pub description: String,
+    /// Layer whose colour, line type and line weight its connections are drawn with
+    /// (`openecraft_model::graphics::Look`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub layer: String,
 }
 
 /// A connection class (`Control 24 V`, `Safety` …): the colour, cross-section and wire type
@@ -137,6 +141,7 @@ impl Preset {
             color: color.into(),
             cross_section: cs.into(),
             description: String::new(),
+            layer: String::new(),
         };
         vec![
             def("L1", PotentialKind::L, "400 V AC", phases[0], "2.5 mm²"),
@@ -216,7 +221,8 @@ impl Project {
     pub fn apply_preset(&mut self, preset: Preset) {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
-                Some(p) => *p = d,
+                // It names no layer: that stays.
+                Some(p) => *p = PotentialDef { layer: std::mem::take(&mut p.layer), ..d },
                 None => self.potentials.push(d),
             }
         }

@@ -249,6 +249,7 @@ pub struct Values {
     pub color: Value,
     pub cross_section: Value,
     pub class: Value,
+    pub layer: Value,
     pub cable: Value,
     pub core: Value,
 }
@@ -264,6 +265,7 @@ pub fn values_of(points: &[&ConnDef]) -> Values {
         color: first(|c| &c.color),
         cross_section: first(|c| &c.cross_section),
         class: first(|c| &c.class),
+        layer: first(|c| &c.layer),
         cable: first(|c| &c.cable),
         core: first(|c| &c.core),
     }
