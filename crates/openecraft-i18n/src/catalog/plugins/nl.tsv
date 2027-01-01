@@ -491,6 +491,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Geef een apparaataanduiding of een artikelnummer op
 Give a macro or the name of one the project has	Geef een macro of de naam van een macro van het project op
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
+Give either before or steps	Geef before of steps op
 Give either view or definition	Geef view of definition op, niet beide
 Give only one of {}	Geef slechts een van {} op
 Give the corners of the outline or a drawing, not both	Geef de hoeken van de contour of een tekening op, niet beide
@@ -566,6 +567,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id van de kabel, voor kabels met dezelfde aanduiding (oude bestanden)
 Id of the door or window (as listed by list_rooms)	Id van de deur of het raam (zoals vermeld door list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID van het element waarop het wordt gemonteerd, 0 voor het vlak; standaard de rail, of bij een grijppunt van de achterkant waar het al op zit
+Id of the one to put them before, together; without it and without steps: at the end	Id van het element waarvoor ze samen worden geplaatst; zonder dit en zonder steps: aan het einde
 Id of the main terminal (see get_strip)	Id van de hoofdklem (zie get_strip)
 Id of the panel item (from mounting_list)	ID van het element (uit mounting_list)
 Id of the path or reservation	Id van het pad of de reservering
@@ -579,9 +581,13 @@ Identifier, e.g. A1 or CAB1	Aanduiding, bijv. A1 of CAB1
 Ids of interruption points	Id's van onderbrekingspunten
 Ids of page items	ID's van pagina-elementen
 Ids of symbols and connection symbols (default: all symbols of the page)	Ids van symbolen en verbindingssymbolen (standaard: alle symbolen van de pagina)
+Ids of terminals of the blocks to split (see get_strip)	Id's van klemmen van de te splitsen blokken (zie get_strip)
 Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standaard: alles)
 Ids of the pages to move, instead of or beside their names	ID's van de te verplaatsen pagina's, in plaats van of naast hun namen
+Ids of the symbols of the pins to move (see get_plug)	Id's van de symbolen van de te verplaatsen pennen (zie get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id's van de symbolen van de te nummeren pennen (zie get_plug); zonder deze alle
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id's van de samen te voegen klemmen (zie get_strip); een blok doet met al zijn etages mee
+Ids of the terminals to move (see get_strip)	Id's van de te verplaatsen klemmen (zie get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id's van de te nummeren klemmen (zie get_strip); zonder deze alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Verlichtingssterkte buiten die de helft van de daglichturen van een jaar haalt, in lx; 0: niet bekend
@@ -597,6 +603,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Installatieplaats (++) die het gebied geeft; leeg = geërfd
 Installation site aspect (++) of the page; the devices on the page move along	Aspect installatieplaats (++) van de pagina; de apparaten op de pagina gaan mee
 Installation site filter (++)	Filter installatieplaats (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	In plaats van before: elk schuift dit aantal plaatsen op, negatief richting het begin, zodat de tussenruimten blijven
 Integration profiles and status	Integratieprofielen en -status
 Interruption point {} is not vertical: its texts already run along the conductor	Onderbrekingspunt {} is niet verticaal: de teksten lopen al langs de geleider
 Interruption points refer to: all (default), star, pairs or chain	Onderbrekingspunten verwijzen naar: all (standaard), star, pairs of chain
@@ -628,6 +635,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	De kleur ervan (AutoCAD-kleurindex, 1 tot 255)
 Its name	Zijn naam
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Samenvoegen met het apparaat van de nieuwe codering als dat bestaat: functies, artikelen en gegevens gaan daarheen (standaard uit)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Voegt klemmen van een strook samen tot etageklemmen, in de volgorde van de strook: allemaal tot één of in groepen met het opgegeven aantal etages (acht klemmen per drie geven twee blokken en twee enkele); benamingen en bruggen blijven
 Jumper number	Brugnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
@@ -696,6 +704,7 @@ Length inside an enclosure per end in metres	Lengte in de behuizing per einde in
 Length of a shield pigtail in mm	Lengte van een afschermingspigtail in mm
 Letter-code class (list_letter_codes), e.g. relay	Lettercodeklasse (list_letter_codes), bijv. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Etages van een blok: designation (etages met een gezamenlijke benaming blijven er een delen; standaard), block (één nummer voor het blok, zodat 3, 4+, 5- met letters=keep 1, 1+, 1- worden) of each (een nummer voor elke etage)
+Levels of each block; without it all terminals form one	Etages van elk blok; zonder opgave vormen alle klemmen er één
 Library id or customer rule set name to no longer verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen niet meer moet worden geverifieerd
 Library id or customer rule set name to verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen moet worden geverifieerd
 Library the symbols are listed under (default: KiCad)	Bibliotheek waaronder de symbolen worden vermeld (standaard: KiCad)
@@ -863,6 +872,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Verplaatst één uiteinde van een draad: het laat los waar het op aangesloten is en verbindt met wat het raakt; de draad blijft haaks
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Verplaatst of draait een waarnemer van een ruimte, of wijzigt zijn naam of de hoogte van zijn ogen
 Moves pages to another structure, e.g. another function or location, in one step	Verplaatst pagina's in één stap naar een andere structuur, bijv. een andere functie of locatie
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Verplaatst meerdere pennen van een stekker in één stap: samen vóór een andere, of elk enkele plaatsen; er wordt niets hernummerd
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Verplaatst meerdere klemmen van een strook in één stap: samen vóór een andere, of elk enkele plaatsen; blokken verplaatsen als geheel en er wordt niets hernummerd
 Moves symbols, wires and texts; connected wire ends follow	Verplaatst symbolen, draden en teksten; aangesloten draadeinden volgen
 Moves the page before this page of its section (or of the section given)	Verplaatst de pagina vóór deze pagina van haar sectie (of van de opgegeven sectie)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Verplaatst de sectie vóór deze sectie van de bovenliggende sectie (of van de opgegeven); de sectie houdt haar nummer, tenzij dat daar al bezet is (hernummeren met renumber_pages sections)
@@ -1473,8 +1484,11 @@ Smallest web at cutouts	Kleinste brug bij uitsparingen
 Smallest web between holes	Kleinste brug tussen boringen
 Sort by the new designations; without it everything keeps its place	Sorteren op de nieuwe benamingen; zonder dit behoudt alles zijn plaats
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorteert de pagina's binnen de secties op hun aanduiding: op de niveaus van de paginaboom (zonder niveaus op alle aspecten), op de codes van een pagina-aspect in de volgorde van hun definitie, daarna op paginanummer
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Sorteert de pennen van een stekker eenmalig op een criterium; zonder criterium op hun benamingen, en de handmatig gemaakte volgorde wordt vergeten
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sorteert de klemmen van een strook eenmalig op een criterium; de etages van een blok blijven bij elkaar
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Bron van een verbinding: placement (het eerst geplaatste uiteinde) of tag_order (het uiteinde waarvan de apparaatcode eerst komt)
 Spare terminals at the end of the strip	Reserveklemmen aan het einde van de strook
+Splits multi-level terminals of a strip into single terminals side by side	Splitst etageklemmen van een strook in enkele klemmen naast elkaar
 Springback in percent of the angle	Terugvering in procent van de hoek
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normen gescheiden door komma's, de eerste treffer wint, bijv. acme, nfpa; leeg: alleen General; namen worden in kleine letters geschreven en bevatten alleen letters, cijfers, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Opnieuw beginnen bij elke pagina waarvan de aanduiding (structuur en documentsoort) verschilt van de vorige pagina
@@ -1590,6 +1604,7 @@ The end: from or to	Het uiteinde: from of to
 The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	Het bestand waaruit de nieuwe revisie is gelezen, om in plaats daarvan te koppelen (standaard: het gekoppelde bestand blijft)
 The first page number must not be negative	Het eerste paginanummer mag niet negatief zijn
+The first terminal of a block is on its top level instead of the bottom	De eerste klem van een blok zit op de bovenste in plaats van de onderste etage
 The format xlsx needs a path	De indeling xlsx vereist een pad
 The group to show: its path from an earlier answer (default: the outermost groups)	De te tonen groep: haar path uit een eerder antwoord (standaard: de buitenste groepen)
 The items of General are the project's own: edit them where they are	De items van General zijn die van het project zelf: bewerk ze waar ze staan
@@ -1861,6 +1876,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (één nummer voor alle draden van een verbinding) of wire (elke draad tussen twee aansluitpunten een eigen nummer)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi of other
 copper or aluminium	copper of aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation (standaard), numeric (op het eerste nummer), alphanumeric (teken voor teken: 10 voor 2), page (pagina voor pagina, van links naar rechts) of cable (op de kabels en hun aders)
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation (vergeet de handmatig gemaakte volgorde), numeric (op het eerste nummer), alphanumeric (teken voor teken: 10 voor 2), page (pagina voor pagina, van links naar rechts), cable (op de externe kabels en hun aders) of jumper (de klemmen van een brug naast elkaar)
 device (default), position, cross_section or number	device (standaard), position, cross_section of number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection of inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off, of default om de wijziging ongedaan te maken

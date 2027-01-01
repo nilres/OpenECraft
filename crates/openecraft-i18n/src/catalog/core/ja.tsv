@@ -64,6 +64,7 @@ A section number must not be empty or contain a dot	セクション番号は空�
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
 A task area lies between the floor and the ceiling at {} mm	作業領域は床と天井の間、{} mm の高さにあります
 A template writes programs of sheets, not of copper bars	テンプレートは板のプログラムを書き出します。銅バーには使えません
+A terminal has at most {} levels	1 つの端子の段は最大 {} です
 A text of {} is closer than {} mm to a text of {}	{} のテキストが {} mm より近くにあります: {} のテキスト
 A text of {} is {} mm high, less than the least height of {} mm	{} のテキストの高さは {} mm で、下限の高さ {} mm 未満です
 A text of {} is {} mm high, less than {} mm	{} のテキストの高さは {} mm で、{} mm 未満です
@@ -114,6 +115,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+Alphanumerically (10 before 2)	英数字順 (10 は 2 より前)
 American wire gauge	米国ワイヤゲージ (AWG)
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
@@ -222,8 +224,11 @@ Busbar system	ブスバーシステム
 Buzzer	ブザー
 Buzzer BZ (JIS)	ブザー BZ (JIS)
 By cross-section (thickest first)	断面積順 (太いものから)
+By designation	名称順
 By device	デバイス順
 By external cables	外部ケーブル順
+By jumpers	ジャンパー順
+By number	番号順
 By position (top left first)	位置順 (左上から)
 By wire number	電線番号順
 CH (Switzerland)	CH (スイス)
@@ -1160,6 +1165,8 @@ Manual switch NO	手動スイッチ a接点
 Manual switch NO, latching	手動スイッチ a接点 (保持形)
 Manufacturer's table	メーカーの表
 Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
+Mark at least two terminals to join	結合する端子を 2 つ以上マークしてください
+Mark at least {} terminals for {} levels	端子を {} 個以上マークしてください ({} 段の場合)
 Marker {}	マーカー {}
 Marking (CSV)	マーキング (CSV)
 Marking (Excel)	マーキング (Excel)
@@ -1344,6 +1351,7 @@ No window {}	窓 {} はありません
 No wires at the pins of {}	{} のピンに電線がありません
 Nominal discharge current	公称放電電流
 Non-return valve	逆止弁
+None of the marked terminals has several levels	マークした端子に多段のものはありません
 Not a DWG file	DWG ファイルではありません
 Not a DXF file	DXF ファイルではありません
 Not a DXF file (binary DXF is not supported)	DXF ファイルではありません (バイナリ DXF はサポートされていません)
@@ -3142,6 +3150,7 @@ yellow	黄
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 主機能の配置はこれだけです。set_main_function で主機能を別の機能に移すか、delete_device でデバイスを削除してください
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: 2 つの端子が {} になります。名称がそれぞれ 1 つだけになるように、先に番号を付けてください
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：電圧降下を {} A で確認しました。これは {} と上流の保護機器の定格電流による最大電流です
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 電源から {1} までの電圧降下は確認されていません: 最大電流では {2} % で、{3} % を超えています
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています

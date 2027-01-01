@@ -1164,6 +1164,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Prima dell'elenco
 First row	Prima riga
 First rung	Primo piolo
+First terminal on the top level	Primo morsetto sul livello superiore
 First value	Primo valore
 Fit all plastic covers	Monta tutte le coperture in plastica
 Fit in	Inserisci tra
@@ -1496,6 +1497,8 @@ Its pages and subsections go to the section above	Le sue pagine e sottosezioni p
 Its pages replace the pages taken out	Le sue pagine sostituiscono le pagine estratte
 Its wires take their values from the potential or the project default again	I suoi conduttori riprendono i valori dal potenziale o dal valore predefinito del progetto
 Join collinear wires	Unisci conduttori allineati
+Join the marked rows in groups of {}	Unisci le righe selezionate in gruppi di {}
+Join the marked rows into one terminal	Unisci le righe selezionate in un morsetto
 Joins	Collega
 Joins wire pieces in a line where nothing else connects (current page)	Unisce i tratti di conduttore in linea dove non è collegato nient'altro (pagina corrente)
 Jumper {}	Ponticello {}
@@ -1689,6 +1692,8 @@ Mark as not wirable; describe the problem in the note	Segna come non cablabile; 
 Mark as open	Segna come aperto
 Mark as wired	Segna come cablato
 Mark the row; with Shift all rows from the one marked last	Contrassegna la riga; con Maiusc tutte le righe a partire dall’ultima contrassegnata
+Marked rows to the end	Righe selezionate alla fine
+Marked rows to the start	Righe selezionate all'inizio
 Marked rows: {}	Righe contrassegnate: {}
 Marker material	Materiale di marcatura
 Marking…	Marcatura…
@@ -3011,6 +3016,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Velocità: {} %
 Spline	Spline
 Split down	Dividi in basso
+Split into single terminals	Separa in morsetti singoli
 Split project	Progetto suddiviso
 Split right	Dividi a destra
 Stamp	Timbro

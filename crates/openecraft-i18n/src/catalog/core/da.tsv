@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Et synsopgaveområde er mindst 100 mm bredt og dybt
 A task area lies between the floor and the ceiling at {} mm	Et synsopgaveområde ligger mellem gulvet og loftet i {} mm højde
 A template writes programs of sheets, not of copper bars	En skabelon skriver programmer til plader, ikke til kobberskinner
+A terminal has at most {} levels	En klemme har højst {} etager
 A text of {} is closer than {} mm to a text of {}	En tekst fra {} er tættere end {} mm på en tekst fra {}
 A text of {} is {} mm high, less than the least height of {} mm	En tekst fra {} er {} mm høj, mindre end den laveste højde på {} mm
 A text of {} is {} mm high, less than {} mm	En tekst fra {} er {} mm høj, mindre end {} mm
@@ -124,6 +125,7 @@ Align top	Juster øverst
 All aspects (with product)	Alle aspekter (med produkt)
 All devices of page {} are in the schematic already	Alle enheder på side {} er allerede i diagrammet
 All symbols of the library instead of those the project uses	Alle bibliotekets symboler i stedet for dem, projektet bruger
+Alphanumerically (10 before 2)	Alfanumerisk (10 før 2)
 American wire gauge	Amerikansk trådmål (AWG)
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv strøm
@@ -242,8 +244,11 @@ Busbar systems	Skinnesystemer
 Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tværsnit (tykkeste først)
+By designation	Efter betegnelse
 By device	Efter enhed
 By external cables	Efter eksterne kabler
+By jumpers	Efter broer
+By number	Efter nummer
 By position (top left first)	Efter position (øverst til venstre først)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -1215,6 +1220,8 @@ Manual switch NO	Manuel afbryder, slutte
 Manual switch NO, latching	Manuel afbryder, slutte, låsende
 Manufacturer's table	Producenttabel
 Manufacturing line (stations as levels)	Produktionslinje (stationer som niveauer)
+Mark at least two terminals to join	Markér mindst to klemmer, der skal samles
+Mark at least {} terminals for {} levels	Markér mindst {} klemmer til {} etager
 Marker {}	Mærkat {}
 Marking (CSV)	Mærkater (CSV)
 Marking (Excel)	Mærkater (Excel)
@@ -1403,6 +1410,7 @@ No window {}	Intet vindue {}
 No wires at the pins of {}	Ingen ledere ved benene på {}
 Nominal discharge current	Nominel afledningsstrøm
 Non-return valve	Kontraventil
+None of the marked terminals has several levels	Ingen af de markerede klemmer har flere etager
 Not a DWG file	Ikke en DWG-fil
 Not a DXF file	Ikke en DXF-fil
 Not a DXF file (binary DXF is not supported)	Ikke en DXF-fil (binær DXF understøttes ikke)
@@ -3270,6 +3278,7 @@ yellow	gul
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: to klemmer ville være {}; nummerér dem først, så hver betegnelse kun findes én gang
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spændingsfald kontrolleret med {} A, den højeste strøm efter mærkestrømmene for {} og beskyttelsesudstyret foran
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spændingsfald fra forsyningen til {} ikke eftervist: {} %, hvis belastningerne trækker deres højeste strøm, over {} %
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %

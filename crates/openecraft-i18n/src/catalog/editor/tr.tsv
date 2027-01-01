@@ -1209,6 +1209,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Listenin ilki
 First row	İlk satır
 First rung	İlk basamak
+First terminal on the top level	İlk klemens en üst katta
 First value	İlk değer
 Fit all plastic covers	Tüm plastik kapakları tak
 Fit in	Arasına sığdır
@@ -1549,6 +1550,8 @@ Its pages and subsections go to the section above	Sayfaları ve alt bölümleri 
 Its pages replace the pages taken out	Sayfaları dışarı alınan sayfaların yerini alır
 Its wires take their values from the potential or the project default again	Telleri değerlerini yeniden potansiyelden veya proje varsayılanından alır
 Join collinear wires	Doğrusal telleri birleştir
+Join the marked rows in groups of {}	İşaretli satırları grup başına {} olacak şekilde birleştir
+Join the marked rows into one terminal	İşaretli satırları tek klemenste birleştir
 Joins	Bağlar
 Joins wire pieces in a line where nothing else connects (current page)	Başka hiçbir şeyin bağlanmadığı yerlerde bir hat üzerindeki tel parçalarını birleştirir (geçerli sayfa)
 Jumper {}	Köprü {}
@@ -1748,6 +1751,8 @@ Mark as not wirable; describe the problem in the note	Kablolanamaz olarak işare
 Mark as open	Açık olarak işaretle
 Mark as wired	Kablolandı olarak işaretle
 Mark the row; with Shift all rows from the one marked last	Satırı işaretle; Shift ile son işaretlenenden itibaren tüm satırları
+Marked rows to the end	İşaretli satırlar sona
+Marked rows to the start	İşaretli satırlar başa
 Marked rows: {}	İşaretli satırlar: {}
 Marker material	İşaret malzemesi
 Marking…	İşaretleme…
@@ -3097,6 +3102,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Hız: {} %
 Spline	Spline
 Split down	Aşağı böl
+Split into single terminals	Tekli klemenslere ayır
 Split project	Bölünmüş proje
 Split right	Sağa böl
 Stamp	Damga

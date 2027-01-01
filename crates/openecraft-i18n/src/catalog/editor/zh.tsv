@@ -1130,6 +1130,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	列表中的第一个
 First row	第一行
 First rung	第一个梯级
+First terminal on the top level	第一个端子位于最上层
 First value	第一个值
 Fit all plastic covers	安装所有塑料盖板
 Fit in	适配到之间
@@ -1455,6 +1456,8 @@ Its pages and subsections go to the section above	其页和子分节移到上级
 Its pages replace the pages taken out	其页替换已移出的页
 Its wires take their values from the potential or the project default again	其导线重新从电位或项目默认值中获取其值
 Join collinear wires	合并共线导线
+Join the marked rows in groups of {}	将已标记的行按每组 {} 个合并
+Join the marked rows into one terminal	将已标记的行合并为一个端子
 Joins wire pieces in a line where nothing else connects (current page)	合并一条直线上没有其他连接的导线段（当前页）
 Jumper {}	跳线 {}
 Jumps over the other:	跳过另一条：
@@ -1640,6 +1643,8 @@ Mark as not wirable; describe the problem in the note	标记为无法接线；�
 Mark as open	标记为待完成
 Mark as wired	标记为已接线
 Mark the row; with Shift all rows from the one marked last	标记该行；按住 Shift 可标记从上次标记行起的所有行
+Marked rows to the end	已标记的行移到末尾
+Marked rows to the start	已标记的行移到开头
 Marked rows: {}	已标记的行：{}
 Marker material	标记材料
 Marking…	标记…
@@ -2914,6 +2919,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	转速：{} %
 Spline	样条曲线
 Split down	向下拆分
+Split into single terminals	拆分为单层端子
 Split project	拆分项目
 Split right	向右拆分
 Stamp	水印

@@ -1166,6 +1166,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	A lista első eleme
 First row	Első sor
 First rung	Első létrafok
+First terminal on the top level	Az első sorkapocs a legfelső szinten
 First value	Első érték
 Fit all plastic covers	Az összes műanyag burkolat felhelyezése
 Fit in	Beillesztés közé
@@ -1498,6 +1499,8 @@ Its pages and subsections go to the section above	Oldalai és alszakaszai a föl
 Its pages replace the pages taken out	Oldalai felváltják a kiemelt oldalakat
 Its wires take their values from the potential or the project default again	Vezetékei értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Join collinear wires	Egy vonalba eső vezetékek egyesítése
+Join the marked rows in groups of {}	Megjelölt sorok egyesítése {} elemű csoportokban
+Join the marked rows into one terminal	Megjelölt sorok egyesítése egy sorkapoccsá
 Joins	Összeköt
 Joins wire pieces in a line where nothing else connects (current page)	Egyesíti az egy vonalba eső vezetékdarabokat ott, ahol semmi más nem csatlakozik (aktuális oldal)
 Jumper {}	{} áthidalás
@@ -1691,6 +1694,8 @@ Mark as not wirable; describe the problem in the note	Megjelölés nem beköthet
 Mark as open	Megjelölés nyitottként
 Mark as wired	Megjelölés bekötöttként
 Mark the row; with Shift all rows from the one marked last	Sor kijelölése; Shift billentyűvel az utoljára kijelölttől minden sor
+Marked rows to the end	Megjelölt sorok a végére
+Marked rows to the start	Megjelölt sorok az elejére
 Marked rows: {}	Kijelölt sorok: {}
 Marker material	Jelölőanyag
 Marking…	Jelölés…
@@ -3015,6 +3020,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Fordulatszám: {} %
 Spline	Spline
 Split down	Felosztás lefelé
+Split into single terminals	Szétválasztás egyszerű sorkapcsokra
 Split project	Felosztott projekt
 Split right	Felosztás jobbra
 Stamp	Bélyegző

@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Obszar zadania wzrokowego ma co najmniej 100 mm szerokości i głębokości
 A task area lies between the floor and the ceiling at {} mm	Obszar zadania wzrokowego leży między podłogą a sufitem na wysokości {} mm
 A template writes programs of sheets, not of copper bars	Szablon zapisuje programy dla blach, a nie dla szyn miedzianych
+A terminal has at most {} levels	Zacisk ma najwyżej {} pięter
 A text of {} is closer than {} mm to a text of {}	Tekst elementu {} jest bliżej niż {} mm od tekstu elementu {}
 A text of {} is {} mm high, less than the least height of {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż najmniejsza wysokość {} mm
 A text of {} is {} mm high, less than {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż {} mm
@@ -124,6 +125,7 @@ Align top	Wyrównaj do góry
 All aspects (with product)	Wszystkie aspekty (z produktem)
 All devices of page {} are in the schematic already	Wszystkie urządzenia strony {} są już na schemacie elektrycznym
 All symbols of the library instead of those the project uses	Wszystkie symbole biblioteki zamiast tych, których używa projekt
+Alphanumerically (10 before 2)	Alfanumerycznie (10 przed 2)
 American wire gauge	Amerykańska miara przewodów (AWG)
 Ammeter	Amperomierz
 Ammeter, reactive current	Amperomierz, prąd bierny
@@ -244,8 +246,11 @@ Busbar systems	Systemy szyn zbiorczych
 Buzzer	Brzęczyk
 Buzzer BZ (JIS)	Brzęczyk BZ (JIS)
 By cross-section (thickest first)	Według przekroju (od najgrubszego)
+By designation	Według oznaczenia
 By device	Według urządzenia
 By external cables	Według kabli zewnętrznych
+By jumpers	Według mostków
+By number	Według numeru
 By position (top left first)	Według położenia (od lewego górnego)
 By wire number	Według numeru przewodu
 CH (Switzerland)	CH (Szwajcaria)
@@ -1223,6 +1228,8 @@ Manual switch NO	Łącznik ręczny, zwierny
 Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
 Manufacturer's table	Tabela producenta
 Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
+Mark at least two terminals to join	Zaznacz co najmniej dwa zaciski do połączenia
+Mark at least {} terminals for {} levels	Zaznacz co najmniej {} zacisków dla {} pięter
 Marker {}	Oznacznik {}
 Marking (CSV)	Oznaczenia (CSV)
 Marking (Excel)	Oznaczenia (Excel)
@@ -1412,6 +1419,7 @@ No window {}	Brak okna {}
 No wires at the pins of {}	Brak przewodów na pinach {}
 Nominal discharge current	Znamionowy prąd wyładowczy
 Non-return valve	Zawór zwrotny
+None of the marked terminals has several levels	Żaden z zaznaczonych zacisków nie ma kilku pięter
 Not a DWG file	To nie jest plik DWG
 Not a DXF file	To nie jest plik DXF
 Not a DXF file (binary DXF is not supported)	To nie jest plik DXF (binarny DXF nie jest obsługiwany)
@@ -3295,6 +3303,7 @@ yellow	żółty
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ma grubość {} mm, {} przyjmuje maks. {} mm
 {}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: to jedyne umieszczenie funkcji głównej; przenieś rolę za pomocą set_main_function lub usuń urządzenie za pomocą delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: dwa zaciski miałyby oznaczenie {}; najpierw je ponumeruj, aby każde oznaczenie występowało tylko raz
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spadek napięcia sprawdzono dla {} A, największego prądu według prądów znamionowych {} i poprzedzającego zabezpieczenia
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spadek napięcia od zasilania do {} niezweryfikowany: {} %, gdy odbiorniki pobierają największy prąd, powyżej {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %

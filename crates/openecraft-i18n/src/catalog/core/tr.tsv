@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Bir görev alanı en az 100 mm genişlik ve derinliktedir
 A task area lies between the floor and the ceiling at {} mm	Bir görev alanı tabanla tavan arasında {} mm yükseklikte bulunur
 A template writes programs of sheets, not of copper bars	Bir şablon saclar için program yazar, bakır baralar için değil
+A terminal has at most {} levels	Bir klemensin en fazla {} katı olur
 A text of {} is closer than {} mm to a text of {}	{} öğesinin bir metni {} mm'den daha yakın: {} öğesinin bir metni
 A text of {} is {} mm high, less than the least height of {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm olan alt sınır yüksekliğinden az
 A text of {} is {} mm high, less than {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm'den az
@@ -124,6 +125,7 @@ Align top	Üste hizala
 All aspects (with product)	Tüm yönler (ürünle birlikte)
 All devices of page {} are in the schematic already	{} sayfasının tüm cihazları zaten şemada
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
+Alphanumerically (10 before 2)	Alfasayısal (10, 2'den önce)
 American wire gauge	Amerikan tel ölçüsü (AWG)
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
@@ -241,8 +243,11 @@ Busbar systems	Bara sistemleri
 Buzzer	Buzzer
 Buzzer BZ (JIS)	Buzzer BZ (JIS)
 By cross-section (thickest first)	Kesite göre (önce en kalın)
+By designation	Tanıma göre
 By device	Cihaza göre
 By external cables	Dış kablolara göre
+By jumpers	Köprülere göre
+By number	Numaraya göre
 By position (top left first)	Konuma göre (önce sol üst)
 By wire number	Tel numarasına göre
 CH (Switzerland)	CH (İsviçre)
@@ -1217,6 +1222,8 @@ Manual switch NO	El şalteri NA
 Manual switch NO, latching	El şalteri NA, kalıcı
 Manufacturer's table	Üretici tablosu
 Manufacturing line (stations as levels)	Üretim hattı (seviye olarak istasyonlar)
+Mark at least two terminals to join	Birleştirmek için en az iki klemens işaretleyin
+Mark at least {} terminals for {} levels	En az {} klemens işaretleyin ({} kat için)
 Marker {}	İşaretleyici {}
 Marking (CSV)	Etiketleme (CSV)
 Marking (Excel)	Etiketleme (Excel)
@@ -1405,6 +1412,7 @@ No window {}	Pencere {} yok
 No wires at the pins of {}	{} pinlerinde tel yok
 Nominal discharge current	Nominal deşarj akımı
 Non-return valve	Çek valf
+None of the marked terminals has several levels	İşaretli klemenslerin hiçbirinde birden çok kat yok
 Not a DWG file	DWG dosyası değil
 Not a DXF file	DXF dosyası değil
 Not a DXF file (binary DXF is not supported)	DXF dosyası değil (ikili DXF desteklenmez)
@@ -3285,6 +3293,7 @@ yellow	sarı
 {}: the {} is {} mm thick, {} takes at most {} mm	{0}: {1} {2} mm kalınlığında, {3} en fazla {4} mm alır
 {}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: bu, ana fonksiyonun tek yerleştirmesi; rolü set_main_function ile taşıyın veya cihazı delete_device ile silin
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: iki klemens {} olurdu; her tanım yalnızca bir kez bulunsun diye önce numaralandırın
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: gerilim düşümü {} A ile kontrol edildi; bu, {} ve öndeki koruma cihazının anma akımlarına göre en yüksek akımdır
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: beslemeden {1} yüküne kadar gerilim düşümü doğrulanmadı: yükler en yüksek akımlarını çektiğinde %{2}, %{3} sınırının üzerinde
 {}: voltage drop {} V ({} %) above {} %	{}: gerilim düşümü {} V (%{}), %{} sınırının üzerinde

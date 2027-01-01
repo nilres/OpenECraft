@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Un'area del compito visivo è larga e profonda almeno 100 mm
 A task area lies between the floor and the ceiling at {} mm	Un'area del compito visivo si trova tra il pavimento e il soffitto a {} mm
 A template writes programs of sheets, not of copper bars	Un modello scrive programmi per le lamiere, non per le barre di rame
+A terminal has at most {} levels	Un morsetto ha al massimo {} livelli
 A text of {} is closer than {} mm to a text of {}	Un testo di {} è a meno di {} mm da un testo di {}
 A text of {} is {} mm high, less than the least height of {} mm	Un testo di {} è alto {} mm, meno dell'altezza più piccola di {} mm
 A text of {} is {} mm high, less than {} mm	Un testo di {} è alto {} mm, meno di {} mm
@@ -124,6 +125,7 @@ Align top	Allinea in alto
 All aspects (with product)	Tutti gli aspetti (con prodotto)
 All devices of page {} are in the schematic already	Tutti i dispositivi della pagina {} sono già nello schema
 All symbols of the library instead of those the project uses	Tutti i simboli della libreria invece di quelli usati dal progetto
+Alphanumerically (10 before 2)	Alfanumericamente (10 prima di 2)
 American wire gauge	Calibro americano dei fili (AWG)
 Ammeter	Amperometro
 Ammeter, reactive current	Amperometro, corrente reattiva
@@ -242,8 +244,11 @@ Busbar systems	Sistemi di sbarre
 Buzzer	Cicalino
 Buzzer BZ (JIS)	Cicalino BZ (JIS)
 By cross-section (thickest first)	Per sezione (prima la più grande)
+By designation	Per designazione
 By device	Per dispositivo
 By external cables	Per cavi esterni
+By jumpers	Per ponticelli
+By number	Per numero
 By position (top left first)	Per posizione (prima in alto a sinistra)
 By wire number	Per numero conduttore
 CH (Switzerland)	CH (Svizzera)
@@ -1215,6 +1220,8 @@ Manual switch NO	Interruttore manuale NA
 Manual switch NO, latching	Interruttore manuale NA, con ritenuta
 Manufacturer's table	Tabella del produttore
 Manufacturing line (stations as levels)	Linea di produzione (stazioni come livelli)
+Mark at least two terminals to join	Selezionare almeno due morsetti da unire
+Mark at least {} terminals for {} levels	Selezionare almeno {} morsetti per {} livelli
 Marker {}	Marcatore {}
 Marking (CSV)	Marcatura (CSV)
 Marking (Excel)	Marcatura (Excel)
@@ -1403,6 +1410,7 @@ No window {}	Nessuna finestra {}
 No wires at the pins of {}	Nessun filo ai pin di {}
 Nominal discharge current	Corrente nominale di scarica
 Non-return valve	Valvola di non ritorno
+None of the marked terminals has several levels	Nessuno dei morsetti selezionati ha più livelli
 Not a DWG file	Non è un file DWG
 Not a DXF file	Non è un file DXF
 Not a DXF file (binary DXF is not supported)	Non è un file DXF (il DXF binario non è supportato)
@@ -3275,6 +3283,7 @@ yellow	giallo
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ha uno spessore di {} mm, {} accetta al massimo {} mm
 {}: there is no letter-code class {}	{}: non esiste la classe di codice letterale {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: questo è l'unico posizionamento della funzione principale; trasferire il ruolo con set_main_function o eliminare il dispositivo con delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: due morsetti sarebbero {}; numerarli prima, in modo che ogni designazione esista una sola volta
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: caduta di tensione verificata con {} A, la corrente massima secondo le correnti nominali di {} e del dispositivo di protezione a monte
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: caduta di tensione dall'alimentazione a {} non verificata: {} % se i carichi assorbono la corrente massima, superiore al {} %
 {}: voltage drop {} V ({} %) above {} %	{}: caduta di tensione {} V ({} %) superiore al {} %

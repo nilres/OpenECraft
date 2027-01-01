@@ -72,6 +72,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
 A template writes programs of sheets, not of copper bars	En mall skriver program för plåtar, inte för kopparskenor
+A terminal has at most {} levels	En plint har högst {} våningar
 A text of {} is closer than {} mm to a text of {}	En text från {} är närmare än {} mm från en text från {}
 A text of {} is {} mm high, less than the least height of {} mm	En text från {} är {} mm hög, mindre än den lägsta höjden {} mm
 A text of {} is {} mm high, less than {} mm	En text från {} är {} mm hög, mindre än {} mm
@@ -124,6 +125,7 @@ Align top	Justera överkant
 All aspects (with product)	Alla aspekter (med produkt)
 All devices of page {} are in the schematic already	Alla apparater på sidan {} finns redan i kretsschemat
 All symbols of the library instead of those the project uses	Alla symboler i biblioteket i stället för dem som projektet använder
+Alphanumerically (10 before 2)	Alfanumeriskt (10 före 2)
 American wire gauge	Amerikanskt trådmått (AWG)
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
@@ -242,8 +244,11 @@ Busbar systems	Skensystem
 Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tvärsnitt (grövsta först)
+By designation	Efter beteckning
 By device	Efter apparat
 By external cables	Efter externa kablar
+By jumpers	Efter byglar
+By number	Efter nummer
 By position (top left first)	Efter position (överst till vänster först)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -1215,6 +1220,8 @@ Manual switch NO	Manuell brytare, slutande
 Manual switch NO, latching	Manuell brytare, slutande, låsande
 Manufacturer's table	Tillverkarens tabell
 Manufacturing line (stations as levels)	Tillverkningslinje (stationer som nivåer)
+Mark at least two terminals to join	Markera minst två plintar att förena
+Mark at least {} terminals for {} levels	Markera minst {} plintar för {} våningar
 Marker {}	Märkning {}
 Marking (CSV)	Märkning (CSV)
 Marking (Excel)	Märkning (Excel)
@@ -1403,6 +1410,7 @@ No window {}	Inget fönster {}
 No wires at the pins of {}	Inga ledare vid stiften på {}
 Nominal discharge current	Nominell avledningsström
 Non-return valve	Backventil
+None of the marked terminals has several levels	Ingen av de markerade plintarna har flera våningar
 Not a DWG file	Inte en DWG-fil
 Not a DXF file	Inte en DXF-fil
 Not a DXF file (binary DXF is not supported)	Inte en DXF-fil (binär DXF stöds inte)
@@ -3271,6 +3279,7 @@ yellow	gul
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} är {} mm tjock, {} klarar högst {} mm
 {}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: detta är den enda placeringen av huvudfunktionen; flytta rollen med set_main_function eller ta bort apparaten med delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: två plintar skulle heta {}; numrera dem först, så att varje beteckning finns bara en gång
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spänningsfallet kontrollerat med {} A, den högsta strömmen enligt märkströmmarna för {} och skyddsapparaten före
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spänningsfall från matningen till {} inte verifierat: {} % om lasterna drar sin högsta ström, över {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %

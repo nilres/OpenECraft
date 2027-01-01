@@ -1164,6 +1164,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Eerste van de lijst
 First row	Eerste rij
 First rung	Eerste rung
+First terminal on the top level	Eerste klem op de bovenste etage
 First value	Eerste waarde
 Fit all plastic covers	Alle kunststof afdekkingen aanbrengen
 Fit in	Ertussen passen
@@ -1496,6 +1497,8 @@ Its pages and subsections go to the section above	De pagina's en subsecties gaan
 Its pages replace the pages taken out	De pagina's ervan vervangen de afgesplitste pagina's
 Its wires take their values from the potential or the project default again	De draden ervan nemen hun waarden weer over van de potentiaal of de projectstandaard
 Join collinear wires	Draden op één lijn samenvoegen
+Join the marked rows in groups of {}	Gemarkeerde rijen in groepen van {} samenvoegen
+Join the marked rows into one terminal	Gemarkeerde rijen samenvoegen tot één klem
 Joins	Verbindt
 Joins wire pieces in a line where nothing else connects (current page)	Voegt draadstukken op één lijn samen waar verder niets op aansluit (huidige pagina)
 Jumper {}	Brug {}
@@ -1689,6 +1692,8 @@ Mark as not wirable; describe the problem in the note	Markeren als niet bedraadb
 Mark as open	Markeren als open
 Mark as wired	Markeren als bedraad
 Mark the row; with Shift all rows from the one marked last	De rij markeren; met Shift alle rijen vanaf de laatst gemarkeerde
+Marked rows to the end	Gemarkeerde rijen naar het einde
+Marked rows to the start	Gemarkeerde rijen naar het begin
 Marked rows: {}	Gemarkeerde rijen: {}
 Marker material	Markeringsmateriaal
 Marking…	Markering…
@@ -3011,6 +3016,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Toerental: {} %
 Spline	Spline
 Split down	Onder splitsen
+Split into single terminals	Splitsen in enkele klemmen
 Split project	Gesplitst project
 Split right	Rechts splitsen
 Stamp	Stempel

@@ -491,6 +491,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Vygen
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
 Give a macro or the name of one the project has	Zadejte makro nebo název makra projektu
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
+Give either before or steps	Zadejte buď before, nebo steps
 Give either view or definition	Zadejte buď view, nebo definition
 Give only one of {}	Zadejte jen jedno z {}
 Give the corners of the outline or a drawing, not both	Zadejte rohy obrysu, nebo výkres, ne obojí
@@ -566,6 +567,7 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id kabelu pro kabely se stejným označením (staré soubory)
 Id of the door or window (as listed by list_rooms)	Id dveří nebo okna (jak je uvádí list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID prvku, na který se montuje, 0 pro plochu; výchozí je lišta, u úchopového bodu zadní strany to, na čem prvek již je
+Id of the one to put them before, together; without it and without steps: at the end	Id prvku, před který je společně umístit; bez něj a bez steps: na konec
 Id of the main terminal (see get_strip)	Id hlavní svorky (viz get_strip)
 Id of the panel item (from mounting_list)	ID prvku rozváděče (z mounting_list)
 Id of the path or reservation	ID trasy nebo rezervace
@@ -579,9 +581,13 @@ Identifier, e.g. A1 or CAB1	Identifikátor, např. A1 nebo CAB1
 Ids of interruption points	ID bodů přerušení
 Ids of page items	ID prvků stránky
 Ids of symbols and connection symbols (default: all symbols of the page)	Id symbolů a symbolů spojení (výchozí: všechny symboly strany)
+Ids of terminals of the blocks to split (see get_strip)	Id svorek z bloků k rozdělení (viz get_strip)
 Ids of the kept content (default: all of it)	Id uchovaného obsahu (výchozí: veškerý)
 Ids of the pages to move, instead of or beside their names	ID stránek k přesunutí, místo jejich názvů nebo vedle nich
+Ids of the symbols of the pins to move (see get_plug)	Id symbolů kolíků k přesunutí (viz get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id symbolů pinů k očíslování (viz get_plug); bez nich všechny
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id svorek ke spojení (viz get_strip); blok se spojuje se všemi svými patry
+Ids of the terminals to move (see get_strip)	Id svorek k přesunutí (viz get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id svorek k očíslování (viz get_strip); bez nich všechny
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Osvětlenost na pracovní rovině, kterou má pole dosáhnout, v lx; bez zadání: co místnost požaduje
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Venkovní osvětlenost, kterou dosáhne polovina denních hodin roku, v lx; 0: neznámá
@@ -597,6 +603,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Místo instalace (++), které oblast dává; prázdné = zděděno
 Installation site aspect (++) of the page; the devices on the page move along	Aspekt místa instalace (++) stránky; přístroje na stránce se přesunou s ním
 Installation site filter (++)	Filtr místa instalace (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	Místo before: každá se posune o tolik míst, záporně směrem k začátku, takže mezery mezi nimi zůstanou
 Integration profiles and status	Integrační profily a stav
 Interruption point {} is not vertical: its texts already run along the conductor	Bod přerušení {} není svislý: jeho texty už vedou podél vodiče
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
@@ -628,6 +635,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Její barva (index barvy AutoCAD, 1 až 255)
 Its name	Její název
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Sloučit s přístrojem nového označení, pokud existuje: funkce, díly a data přejdou na něj (výchozí: vypnuto)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Spojí svorky svorkovnice do vícepatrových svorek v pořadí svorkovnice: všechny do jedné, nebo do skupin se zadaným počtem pater (osm svorek po třech dá dva bloky a dvě jednotlivé); označení a propojky zůstávají
 Jumper number	Číslo propojky
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
@@ -696,6 +704,7 @@ Length inside an enclosure per end in metres	Délka uvnitř skříně na konec v
 Length of a shield pigtail in mm	Délka pigtailu stínění v mm
 Letter-code class (list_letter_codes), e.g. relay	Třída písmenného kódu (list_letter_codes), např. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Patra bloku: designation (patra se společným označením ho mají společné i nadále; výchozí), block (jedno číslo pro blok, takže 3, 4+, 5- se s letters=keep změní na 1, 1+, 1-) nebo each (číslo pro každé patro)
+Levels of each block; without it all terminals form one	Patra každého bloku; bez zadání tvoří všechny svorky jeden
 Library id or customer rule set name to no longer verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se již nemá ověřovat
 Library id or customer rule set name to verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se má ověřovat
 Library the symbols are listed under (default: KiCad)	Knihovna, pod kterou jsou symboly uvedeny (výchozí: KiCad)
@@ -863,6 +872,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Přesune jeden konec vodiče: odpojí se od toho, k čemu je připojen, a připojí se k tomu, na co narazí; vodič zůstane pravoúhlý
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Přesune nebo otočí pozorovatele místnosti, nebo změní jeho název či výšku očí
 Moves pages to another structure, e.g. another function or location, in one step	Přesune stránky do jiné struktury, např. jiné funkce nebo umístění, v jednom kroku
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Přesune několik kolíků konektoru v jednom kroku: společně před jiný, nebo každý o několik míst; nic se nepřečísluje
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Přesune několik svorek svorkovnice v jednom kroku: společně před jinou, nebo každou o několik míst; bloky se přesouvají vcelku a nic se nepřečísluje
 Moves symbols, wires and texts; connected wire ends follow	Přesune symboly, vodiče a texty; připojené konce vodičů se posunou s nimi
 Moves the page before this page of its section (or of the section given)	Přesune stránku před tuto stránku jejího oddílu (nebo zadaného oddílu)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Přesune oddíl před tento oddíl jeho nadřazeného oddílu (nebo zadaného); oddíl si ponechá své číslo, pokud tam není obsazené (přečíslování pomocí renumber_pages sections)
@@ -1473,8 +1484,11 @@ Smallest web at cutouts	Nejmenší můstek u výřezů
 Smallest web between holes	Nejmenší můstek mezi otvory
 Sort by the new designations; without it everything keeps its place	Seřadit podle nových označení; bez toho vše zůstane na svém místě
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Seřadí stránky podle jejich označení v rámci oddílů: podle úrovní stromu stránek (bez nich podle všech aspektů), podle kódů aspektu stránky v pořadí jejich definice, poté podle čísla stránky
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Jednorázově seřadí kolíky konektoru podle kritéria; bez něj podle jejich označení a ručně vytvořené pořadí se zapomene
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Jednorázově seřadí svorky svorkovnice podle kritéria; patra bloku zůstávají pohromadě
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Zdroj spojení: placement (konec umístěný jako první) nebo tag_order (konec, jehož označení zařízení je první)
 Spare terminals at the end of the strip	Rezervní svorky na konci svorkovnice
+Splits multi-level terminals of a strip into single terminals side by side	Rozdělí vícepatrové svorky svorkovnice na jednotlivé svorky vedle sebe
 Springback in percent of the angle	Odpružení v procentech úhlu
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normy oddělené čárkami, vyhrává první shoda, např. acme, nfpa; prázdné: jen General; názvy se píší malými písmeny a obsahují jen písmena, číslice, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Začít znovu na každé stránce, jejíž označení (struktura a druh dokumentu) se liší od předchozí stránky
@@ -1590,6 +1604,7 @@ The end: from or to	Konec: from nebo to
 The feedback (CSV with header or JSON)	Zpětné hlášení (CSV se záhlavím nebo JSON)
 The file the new revision was read from, to link instead (default: the linked file stays)	Soubor, ze kterého byla načtena nová revize, který se má propojit místo původního (výchozí: propojený soubor zůstane)
 The first page number must not be negative	První číslo stránky nesmí být záporné
+The first terminal of a block is on its top level instead of the bottom	První svorka bloku je na horním patře místo na spodním
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
 The group to show: its path from an earlier answer (default: the outermost groups)	Zobrazená skupina: její path z dřívější odpovědi (výchozí: nejvyšší skupiny)
 The items of General are the project's own: edit them where they are	Položky General patří projektu: upravte je tam, kde jsou
@@ -1861,6 +1876,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (jedno číslo pro všechny vodiče spojení) nebo wire (každý vodič mezi dvěma přípojnými body vlastní číslo)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi nebo other
 copper or aluminium	copper nebo aluminium
+designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation (výchozí), numeric (podle prvního čísla), alphanumeric (znak po znaku: 10 před 2), page (stránka po stránce, zleva doprava) nebo cable (podle kabelů a jejich žil)
+designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation (zapomene ručně vytvořené pořadí), numeric (podle prvního čísla), alphanumeric (znak po znaku: 10 před 2), page (stránka po stránce, zleva doprava), cable (podle externích kabelů a jejich žil) nebo jumper (svorky jedné propojky vedle sebe)
 device (default), position, cross_section or number	device (výchozí), position, cross_section nebo number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off nebo default pro vrácení změny

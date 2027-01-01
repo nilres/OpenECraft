@@ -219,7 +219,7 @@ fn sort_terminals(prj: &Project, v: &mut Vec<Terminal>) {
 
 /// Gives the symbols `order` (in their new order) the keys after a move of the `moved` ones
 /// ([`terminal_order::keys_after_move`]): a keyed symbol that did not move keeps its key.
-fn store_order(prj: &mut Project, order: &[(usize, usize)], moved: &[bool]) {
+pub(crate) fn store_order(prj: &mut Project, order: &[(usize, usize)], moved: &[bool]) {
     let keys: Vec<String> = order.iter().map(|&(p, s)| prj.pages[p].symbols[s].sort_key.clone()).collect();
     for (&(p, s), key) in order.iter().zip(terminal_order::keys_after_move(&keys, moved)) {
         prj.pages[p].symbols[s].sort_key = key;

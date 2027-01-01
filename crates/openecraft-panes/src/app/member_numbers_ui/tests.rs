@@ -83,9 +83,9 @@ fn the_number_button_of_the_plug_pane_numbers_both_sides_of_a_coupled_plug() {
     assert!(pins.iter().all(|l| mates.contains(l)), "{mates:?}");
 }
 
-/// Terminals that a working section keeps are not numbered.
+/// Terminals that a working section keeps are not numbered or moved with the marked ones.
 #[test]
-fn what_a_working_section_keeps_is_not_numbered() {
+fn what_a_working_section_keeps_is_not_numbered_or_moved() {
     use openecraft_core::collab::held;
     use openecraft_core::forms::{ReportRoot, ViewDef};
     let ctx = egui::Context::default();
@@ -103,11 +103,32 @@ fn what_a_working_section_keeps_is_not_numbered() {
     let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
     st.numbering.open = true;
     st.numbering.rule.start = 20;
-    let out = crate::app::testkit::click(&ctx, tr("Assign numbers"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &sections, ui));
-    assert!(out.steps.is_empty(), "{:?}", out.steps);
+    st.numbering.marked = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    for button in ["Assign numbers", "Marked rows to the end"] {
+        let out = crate::app::testkit::click(&ctx, tr(button), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &sections, ui));
+        assert!(out.steps.is_empty(), "{button}: {:?}", out.steps);
+    }
     let changes = openecraft_core::member_numbers::plan_terminals(&session.prj, &session.analysis.netlist, &session.analysis.connections, "-X1", &[], &st.numbering.rule).unwrap();
     assert!(!changes.is_empty() && open_changes(&session.prj, changes.clone(), &[]).is_ok());
     assert!(open_changes(&session.prj, changes, &sections).unwrap_err().contains("Kept"));
+}
+
+/// Roadmap F08.12: the marked rows go to the end in one step.
+#[test]
+fn the_marked_rows_move_together() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let ids: Vec<u64> = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.marked = [ids[0], ids[2]].into();
+    let out = crate::app::testkit::click(&ctx, tr("Marked rows to the end"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    let [step @ Step::MoveMarked { .. }] = out.steps.as_slice() else { panic!("{:?}", out.steps) };
+    let rev = session.history.rev;
+    engineering_step(&mut session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+    assert_eq!(strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect::<Vec<_>>(), [ids[1], ids[3], ids[0], ids[2]]);
+    assert_eq!(session.history.rev, rev + 1);
 }
 
 /// Roadmap F08.5: the marked terminals become main terminals, and the menu of an area gives it a part.
