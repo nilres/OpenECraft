@@ -141,6 +141,7 @@ Above the project name	项目名称上方
 Accept as checked	接受为已检查
 Accepted messages ({})	已接受的消息 ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	不再找到的已接受消息会消失；其他消息保持不变
+Across flats	对边宽度
 Active	激活
 Actuators on the door	柜门上的操作元件
 Add I/O point texts	添加 I/O 点文本
@@ -679,6 +680,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	请在�
 Correct the tags in red to number the devices.	请更正红色的标识符，然后才能对设备编号。
 Counted as 0 kg, no part: {}	按 0 kg 计，无部件：{}
 Counted as 0 kg, no weight: {}	按 0 kg 计，无重量：{}
+Counter-clockwise, about the middle of the cutout	绕开孔中心逆时针
 Counter-clockwise, e.g. 90 for texts running upwards	逆时针，例如 90 表示向上书写的文字
 Cover sheet, overview, graphics, report, mounting layout or a page template	封面、概览、图形、报表、安装布局或页模板
 Covers	覆盖
@@ -3365,6 +3367,7 @@ Trust and start	信任并启动
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	仅当您知道是谁制作的时才信任它。之后它会为以后的会话保留；其他版本会再次询问。
 Trust this plugin?	信任此插件？
 Try again	重试
+Turn	旋转
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	绕垂直轴旋转，从上方看为逆时针（90 °：正面朝右）
 Turn along a vertical conductor	沿垂直导线旋转
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	当窗口有黑边且点击位置偏离鼠标指针时开启：某些显卡驱动会将没有系统标题栏的窗口绘制在错误的位置

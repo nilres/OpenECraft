@@ -142,6 +142,7 @@ Above the project name	Над названием проекта
 Accept as checked	Принять как проверенное
 Accepted messages ({})	Принятые сообщения ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Принятые сообщения, которые больше не найдены, исчезают; остальные сообщения остаются как есть
+Across flats	Размер под ключ
 Active	Активна
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
@@ -699,6 +700,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Испр
 Correct the tags in red to number the devices.	Исправьте обозначения, выделенные красным, чтобы пронумеровать устройства.
 Counted as 0 kg, no part: {}	Учтены как 0 кг, без изделия: {}
 Counted as 0 kg, no weight: {}	Учтены как 0 кг, без массы: {}
+Counter-clockwise, about the middle of the cutout	Против часовой стрелки, вокруг центра выреза
 Counter-clockwise, e.g. 90 for texts running upwards	Против часовой стрелки, например 90 для текстов, идущих вверх
 Cover sheet, overview, graphics, report, mounting layout or a page template	Титульный лист, обзор, графика, отчёт, монтажная компоновка или шаблон листа
 Covers	Покрывает
@@ -3479,6 +3481,7 @@ Trust and start	Доверять и запустить
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Доверяйте ему, только если знаете, кто его создал. Тогда он сохраняется для следующих сеансов; для другой версии вопрос будет задан снова.
 Trust this plugin?	Доверять этому плагину?
 Try again	Повторить
+Turn	Поворот
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Поворот вокруг вертикальной оси, против часовой стрелки при виде сверху (90 °: лицевые стороны обращены вправо)
 Turn along a vertical conductor	Повернуть вдоль вертикального проводника
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Включите, если у окна чёрная рамка, а щелчки попадают мимо указателя мыши: некоторые графические драйверы рисуют окно без системного заголовка со смещением

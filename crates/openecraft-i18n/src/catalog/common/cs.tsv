@@ -11,6 +11,7 @@
 3D routing	3D vedení
 3D view	3D pohled
 A connection class needs a name	Třída spojení potřebuje název
+A cutout needs a width and a height	Výřez potřebuje šířku a výšku
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Svítidlo se počítá pouze z jeho světelného toku: zadejte jeho artiklu rozložení svítivosti
 A motion named {} already exists	Pohyb s názvem {} již existuje
 A routing path needs {} points at least	Trasa vedení potřebuje alespoň {} bodů
@@ -157,6 +158,7 @@ Copper bars	Měděné přípojnice
 Core	Žíla
 Cores	Žíly
 Corner	Roh
+Corner radius	Poloměr rohu
 Cost of running closer than the segregation distance	Cena za vedení blíže, než je vzdálenost oddělení
 Count	Počet
 Counterpart	Protikus

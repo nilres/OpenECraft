@@ -142,6 +142,7 @@ Above the project name	Sopra il nome del progetto
 Accept as checked	Accetta come verificato
 Accepted messages ({})	Messaggi accettati ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	I messaggi accettati che non vengono più trovati scompaiono; gli altri messaggi restano come sono
+Across flats	Larghezza chiave
 Active	Attiva
 Actuators on the door	Attuatori sulla porta
 Add I/O point texts	Aggiungi i testi di un punto I/O
@@ -700,6 +701,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Correggi
 Correct the tags in red to number the devices.	Correggere le sigle in rosso per numerare i dispositivi.
 Counted as 0 kg, no part: {}	Contati come 0 kg, senza parte: {}
 Counted as 0 kg, no weight: {}	Contate come 0 kg, senza peso: {}
+Counter-clockwise, about the middle of the cutout	In senso antiorario, attorno al centro dell'apertura
 Counter-clockwise, e.g. 90 for texts running upwards	In senso antiorario, ad es. 90 per testi che salgono
 Cover sheet, overview, graphics, report, mounting layout or a page template	Copertina, panoramica, grafica, report, layout di montaggio o un modello di pagina
 Covers	Copre
@@ -3480,6 +3482,7 @@ Trust and start	Considera attendibile e avvia
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Consideralo attendibile solo se sai chi l'ha creato. Viene poi conservato per le prossime sessioni; per un'altra versione viene chiesto di nuovo.
 Trust this plugin?	Considerare attendibile questo plugin?
 Try again	Riprova
+Turn	Rotazione
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Rotazione attorno all'asse verticale, in senso antiorario visto dall'alto (90 °: i fronti sono rivolti a destra)
 Turn along a vertical conductor	Ruota lungo un conduttore verticale
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Attivalo se la finestra ha un bordo nero e i clic finiscono accanto al puntatore del mouse: alcuni driver grafici disegnano spostata una finestra senza la barra del titolo del sistema

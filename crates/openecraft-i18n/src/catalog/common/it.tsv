@@ -11,6 +11,7 @@
 3D routing	Instradamento 3D
 3D view	Vista 3D
 A connection class needs a name	Una classe di collegamento deve avere un nome
+A cutout needs a width and a height	Un'apertura richiede una larghezza e un'altezza
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Un apparecchio di illuminazione è calcolato solo in base al suo flusso luminoso: assegnare una distribuzione luminosa al suo articolo
 A motion named {} already exists	Esiste già un movimento denominato {}
 A routing path needs {} points at least	Un percorso di instradamento richiede almeno {} punti
@@ -157,6 +158,7 @@ Copper bars	Barre di rame
 Core	Anima
 Cores	Anime
 Corner	Angolo
+Corner radius	Raggio dell'angolo
 Cost of running closer than the segregation distance	Costo di un passaggio più vicino della distanza di separazione
 Count	Numero
 Counterpart	Controparte

@@ -55,6 +55,7 @@ A region has at most {} corners	영역의 꼭짓점은 최대 {}개입니다
 A region needs at least 3 corners	영역에는 최소 3개의 꼭짓점이 필요합니다
 A room goes before or after another room	방은 다른 방의 앞이나 뒤로만 이동할 수 있습니다
 A room needs at least four walls	방에는 벽이 4개 이상 필요합니다
+A round cutout has no turn and no corner radius	원형 컷아웃에는 회전과 모서리 반경이 없습니다
 A section number consists of letters and digits and does not start with 0	구역 번호는 문자와 숫자로 이루어지며 0으로 시작하지 않습니다
 A section number must not be empty or contain a dot	구역 번호는 비어 있거나 점을 포함할 수 없습니다
 A task area is at least 100 mm wide and deep	작업 영역의 너비와 깊이는 최소 100 mm입니다
@@ -852,6 +853,7 @@ Heating element	발열체
 Heating element three-phase	3상 발열체
 Heating, ventilation and air conditioning	난방, 환기 및 공조
 Height of the room	방의 높이
+Hexagon	6각형
 Hide the axis triad of the 3D view	3D 보기의 좌표축 숨기기
 High-risk task area	고위험 작업 영역
 Higher-level product (-)	상위 제품 (-)
@@ -1364,6 +1366,7 @@ Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
 Observer {}	관찰자 {}
+Octagon	8각형
 Office	사무실
 Ohm	옴
 Ohmmeter	저항계
@@ -1377,6 +1380,7 @@ One-way flow control valve	일방향 유량 제어 밸브
 Only a luminaire on the ceiling hangs below it	천장의 조명기구만 아래로 매달 수 있습니다
 Only a luminaire on the ceiling is moved on the floor plan	천장의 조명기구만 평면도에서 이동할 수 있습니다
 Only a place on the line of the rail takes an offset	레일의 선 위의 위치에만 거리를 지정할 수 있습니다
+Only a rectangular cutout has a corner radius	사각형 컷아웃에만 모서리 반경이 있습니다
 Only another enclosure can be bayed there	그곳에는 다른 외함만 연결할 수 있습니다
 Only devices are mounted on a rail	레일에는 기기만 장착됩니다
 Only revisions that are not released can be submitted	릴리스되지 않은 개정만 제출할 수 있습니다
@@ -2011,6 +2015,7 @@ Slats are tilted by -90 to 90 degrees	슬랫의 기울기는 -90~90도입니다
 Slats reflect 0 to less than 1 of the light	슬랫은 빛의 0 이상 1 미만을 반사합니다
 Sliding to the left	왼쪽으로 미닫이
 Sliding to the right	오른쪽으로 미닫이
+Slotted hole	슬롯 구멍
 Smallest (lx)	최소 (lx)
 Smoke alarm	연기 감지기
 Smoke detector	연기 감지기
@@ -2207,6 +2212,7 @@ The connection point at {} has no name.	{}의 연결 지점에 이름이 없습�
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	첫 릴리스 이후의 컨베이어: 릴리스되어 잠긴 개정, 그 이후 표시된 변경 사항, 레드라인이 있는 검토 의견, 변경 요청, 승인 워크플로 중인 개정 B 및 비교할 기준선.
 The coordinates of the reference point must be numbers	기준점의 좌표는 숫자여야 합니다
 The coordinates of the reference point {} are not valid	기준점 {}의 좌표가 유효하지 않습니다
+The corner radius is at most half the short side: {} mm	모서리 반경은 짧은 변의 절반 이하입니다: {} mm
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
@@ -2334,6 +2340,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	시각은 0~24시간입니다
 The time zone is -12 to 14 hours from UTC	시간대는 UTC 기준 -12~14시간입니다
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	표제란 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The turn or the corner radius is not a number	회전 또는 모서리 반경이 숫자가 아닙니다
 The view {} has no input named {}	보기 {}에 이름이 {}인 입력이 없습니다
 The wall zone and the distance of the points cannot be negative	벽 구역과 점 간격은 음수일 수 없습니다
 The weather file has {} of the 8760 hours of a year	기상 파일에는 한 해 8760시간 중 {}시간이 있습니다

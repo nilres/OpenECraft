@@ -11,6 +11,7 @@
 3D routing	3D-прокладка
 3D view	3D-вид
 A connection class needs a name	Классу соединения нужно имя
+A cutout needs a width and a height	Вырезу нужны ширина и высота
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Светильник рассчитывается только по световому потоку: задайте его изделию светораспределение
 A motion named {} already exists	Движение с именем {} уже существует
 A routing path needs {} points at least	Пути прокладки нужно не менее {} точек
@@ -157,6 +158,7 @@ Copper bars	Медные шины
 Core	Жила
 Cores	Жилы
 Corner	Угол
+Corner radius	Радиус угла
 Cost of running closer than the segregation distance	Штраф за прохождение ближе расстояния разделения
 Count	Количество
 Counterpart	Ответная часть

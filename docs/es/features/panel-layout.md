@@ -449,6 +449,13 @@ envolvente (`export_enclosure_configuration`) lista las hojas (`door_leaves`) y,
 todo lo que está en la puerta, su hoja y su posición en ella (`leaf`, `leaf_x`); la
 importación las vuelve a leer.
 
+Un recorte en el montaje es un rectángulo, redondo, un agujero rasgado, un hexágono o un octógono
+(*Forma* en sus propiedades). Un rectángulo puede tener un *Radio de esquina*, y todo recorte
+menos uno redondo un *Giro* alrededor de su centro; un hexágono y un octógono toman su medida
+*Entre caras*. La página de montaje, el patrón de taladrado, los datos NC y los programas
+muestran la forma; la vista 3D solo muestra el ancho y la altura. Las órdenes son
+`place_cutout` (por su centro) y `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
 Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su contorno, con la
 herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado

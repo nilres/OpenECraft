@@ -11,6 +11,7 @@
 3D routing	3D-routering
 3D view	3D-weergave
 A connection class needs a name	Een verbindingsklasse heeft een naam nodig
+A cutout needs a width and a height	Een uitsparing heeft een breedte en een hoogte nodig
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Een armatuur wordt alleen uit zijn lichtstroom berekend: geef zijn artikel een lichtverdeling
 A motion named {} already exists	Er bestaat al een beweging met de naam {}
 A routing path needs {} points at least	Een routeringspad heeft minstens {} punten nodig
@@ -157,6 +158,7 @@ Copper bars	Koperrails
 Core	Ader
 Cores	Aders
 Corner	Hoek
+Corner radius	Hoekradius
 Cost of running closer than the segregation distance	Kosten van een verloop dichter dan de scheidingsafstand
 Count	Aantal
 Counterpart	Tegenstuk

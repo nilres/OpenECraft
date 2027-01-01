@@ -230,6 +230,7 @@ Accepted as checked on {}	Hyväksytty tarkastetuksi {}
 Accepted messages ({})	Hyväksytyt ilmoitukset ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Hyväksytyt ilmoitukset, joita ei enää löydy, katoavat; muut ilmoitukset pysyvät ennallaan
 Acquiring locks for the cable rename…	Haetaan lukituksia kaapelin uudelleennimeämistä varten…
+Across flats	Avainväli
 Active	Aktiivinen
 Actuators on the door	Oven käyttöelimet
 Add I/O point texts	Lisää I/O-pisteen tekstit
@@ -1090,6 +1091,7 @@ Could not prepare the recovery data.	Palautustietoja ei voitu valmistella.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
 Counted as 0 kg, no part: {}	Laskettu 0 kg:ksi, ei osaa: {}
 Counted as 0 kg, no weight: {}	Laskettu 0 kg:ksi, ei painoa: {}
+Counter-clockwise, about the middle of the cutout	Vastapäivään aukon keskipisteen ympäri
 Counter-clockwise, e.g. 90 for texts running upwards	Vastapäivään, esim. 90 ylöspäin kulkeville teksteille
 Counting the findings of the safety checks	Lasketaan turvallisuustarkistusten havaintoja
 Country	Maa

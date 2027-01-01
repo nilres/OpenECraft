@@ -245,7 +245,7 @@ fn punch(plan: &Plan, m: &Machine) -> String {
 
 /// Neutral operation list (one row per operation).
 fn csv(plan: &Plan, m: &Machine) -> String {
-    let mut out = String::from("Enclosure;Face;Machine;Seq;Item;Operation;Tool;X;Y;Diameter;Width;Height;Thread;Hits;Angle;Radius\n");
+    let mut out = String::from("Enclosure;Face;Machine;Seq;Item;Operation;Tool;X;Y;Diameter;Width;Height;Thread;Hits;Angle;Radius;Shape\n");
     for o in &plan.ops {
         let (x, y) = xy(plan, o.pos);
         let tool = o.tool.map(|n| format!("T{n} {}", tool_label(m, n))).unwrap_or_default();
@@ -257,11 +257,11 @@ fn csv(plan: &Plan, m: &Machine) -> String {
             OpKind::Punch { .. } => (String::new(), String::new(), String::new(), String::new(), 1),
             OpKind::Manual { what } => (String::new(), String::new(), String::new(), what.clone(), 0),
         };
-        let (angle, radius) = match &o.kind {
-            OpKind::MillContour { angle, radius, .. } => (num(*angle), num(*radius)),
-            _ => (String::new(), String::new()),
+        let (angle, radius, shape) = match &o.kind {
+            OpKind::MillContour { angle, radius, shape, .. } => (num(*angle), num(*radius), shape.key()),
+            _ => (String::new(), String::new(), ""),
         };
-        let _ = writeln!(out, "{};{};{};{};{};{};{tool};{x};{y};{d};{w};{h};{thread};{hits};{angle};{radius}", plan.enclosure, plan.sheet, m.id, o.seq, o.item, o.kind.key());
+        let _ = writeln!(out, "{};{};{};{};{};{};{tool};{x};{y};{d};{w};{h};{thread};{hits};{angle};{radius};{shape}", plan.enclosure, plan.sheet, m.id, o.seq, o.item, o.kind.key());
     }
     out
 }

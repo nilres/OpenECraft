@@ -142,6 +142,7 @@ Above the project name	Nad názvem projektu
 Accept as checked	Přijmout jako zkontrolované
 Accepted messages ({})	Přijatá hlášení ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Přijatá hlášení, která již nejsou nalezena, zmizí; ostatní hlášení zůstanou beze změny
+Across flats	Rozměr klíče
 Active	Aktivní
 Actuators on the door	Ovládací prvky na dveřích
 Add I/O point texts	Přidat texty bodu V/V
@@ -700,6 +701,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Opravte 
 Correct the tags in red to number the devices.	Opravte červená označení, aby bylo možné přístroje očíslovat.
 Counted as 0 kg, no part: {}	Počítáno jako 0 kg, bez dílu: {}
 Counted as 0 kg, no weight: {}	Počítáno jako 0 kg, bez hmotnosti: {}
+Counter-clockwise, about the middle of the cutout	Proti směru hodinových ručiček, kolem středu výřezu
 Counter-clockwise, e.g. 90 for texts running upwards	Proti směru hodinových ručiček, např. 90 pro texty směřující nahoru
 Cover sheet, overview, graphics, report, mounting layout or a page template	Titulní list, přehled, grafika, výkaz, montážní rozvržení nebo šablona stránky
 Covers	Zakrývá
@@ -3480,6 +3482,7 @@ Trust and start	Důvěřovat a spustit
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Důvěřujte mu, jen pokud víte, kdo ho vytvořil. Pak zůstane uložen pro další relace; u jiné verze se zeptá znovu.
 Trust this plugin?	Důvěřovat tomuto pluginu?
 Try again	Zkusit znovu
+Turn	Otočení
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Otočení kolem svislé osy, proti směru hodinových ručiček při pohledu shora (90 °: čela směřují doprava)
 Turn along a vertical conductor	Otočit podél svislého vodiče
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Zapněte, když má okno černý okraj a kliknutí dopadají vedle ukazatele myši: některé grafické ovladače vykreslují okno bez záhlaví systému posunuté
