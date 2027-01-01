@@ -149,6 +149,7 @@ Contact voltage UB (V)	Érintési feszültség UB (V)
 Contactor	Mágneskapcsoló
 Contacts bounce when they close	Az érintkezők záráskor peregnek
 Content	Tartalom
+Contents	Tartalom
 Control	Vezérlés
 Control voltage	Vezérlőfeszültség
 Controller	Vezérlő
@@ -481,6 +482,7 @@ Name of the template	A sablon neve
 Name of the title block	A szövegmező neve
 Net	Hálózat
 Never	Soha
+New	Új
 New accessory list	Új tartozéklista
 New group	Új csoport
 New installation	Új létesítés
