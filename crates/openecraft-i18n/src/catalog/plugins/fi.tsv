@@ -160,7 +160,7 @@ Air-termination rod: its name	Ukkosenjohdatintanko: sen nimi
 Alignment of the designation: left, center or right	Tunnuksen tasaus: left, center tai right
 Alignment: left, center or right	Tasaus: left, center tai right
 Aligns core labels only when the preview has no placement conflicts; replaces manual core label positions	Tasaa johdinmerkinnät vain, jos esikatselussa ei ole sijoitusristiriitoja; korvaa manuaaliset johdinmerkintöjen sijainnit
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Tasaa kohteet, jakaa ne tasaisesti, rivittää laitteet kiskolle tai kopioi kohteet kuvioksi
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Tasaa kohteet, jakaa ne tasaisesti, siirtää ne vierekkäin, sovittaa kiskot ja johtokourut kourujen väliin, rivittää laitteet kiskolle tai kopioi kohteet kuvioksi
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Tasaa symbolit, tekstit ja grafiikan yhteiseen reunaan tai keskikohtaan; liitetyt johtojen päät seuraavat
 All allowed combinations in an items array: values by parameter, and part	Kaikki sallitut yhdistelmät items-taulukossa: values parametrin mukaan ja part
 All bindings in an items array: child (key of a symbol or text; empty: the macro), property (input.<name>, part, text, variant or a property key) and value, an expression over the parameters	Kaikki sidonnat items-taulukossa: child (symbolin tai tekstin avain; tyhjä: makro), property (input.<name>, part, text, variant tai ominaisuusavain) ja value, joka on lauseke parametreista
@@ -201,6 +201,7 @@ An outline needs {} points at least	Ääriviiva tarvitsee vähintään {} pistet
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ankkuri akselin suuntaisesti: free, start:<mm>, center:<mm>, end:<mm> tai stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Kulma asteina, vastapäivään
 Angle in degrees, counter-clockwise, 0 pointing right	Kulma asteina vastapäivään, 0 osoittaa oikealle
+Another machine id (snake_case) than the one of the file, to have both	Muu koneen tunnus (snake_case) kuin tiedostossa, jotta molemmat säilyvät
 Another symbol for it (key from list_symbols): tag, label, function text, connection point designations, properties and parts stay, connected wire ends follow its connection points in their order	Toinen symboli sille (avain komennosta list_symbols): laitetunnus, merkintä, toimintoteksti, liitäntäpisteiden tunnukset, ominaisuudet ja osat säilyvät, liitetyt johdinpäät seuraavat sen liitäntäpisteitä niiden järjestyksessä
 Answers of the wizard: country, operator, site {street, postcode, town}, network (TnS, TnCS, TnC, Tt), service_fuse, building (single_family, two_family, apartments, commercial), units, general, heat_pump and charging (none, household, own_meter), heat_pump_kw, charging_points, charging_kw, pv_kwp, pv_full_feed_in, commercial_kw, mounting (ehz, three_point), main_breaker, makers {cabinet, main_breaker, protection, surge}, rows, media, surge, circuits, reserve	Ohjatun toiminnon vastaukset: country, operator, site {street, postcode, town}, network (TnS, TnCS, TnC, Tt), service_fuse, building (single_family, two_family, apartments, commercial), units, general, heat_pump ja charging (none, household, own_meter), heat_pump_kw, charging_points, charging_kw, pv_kwp, pv_full_feed_in, commercial_kw, mounting (ehz, three_point), main_breaker, makers {cabinet, main_breaker, protection, surge}, rows, media, surge, circuits, reserve
 Applies a catalog part to a cable, including cores, cross-section and declared outer diameter	Soveltaa luettelo-osaa kaapeliin mukaan lukien johtimet, poikkipinta-ala ja ilmoitettu ulkohalkaisija
@@ -267,6 +268,7 @@ Bus system name	Väyläjärjestelmän nimi
 Bus system name, e.g. PN/IE_1	Väyläjärjestelmän nimi, esim. PN/IE_1
 Bus system {} exists already	Väyläjärjestelmä {} on jo olemassa
 Busbar machine program (CSV)	Kiskontyöstökoneen ohjelma (CSV)
+CNC machine with its tools (JSON)	CNC-kone työkaluineen (JSON)
 CNC operations	CNC-työvaiheet
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-ohjelmat pora-, jyrsin- ja lävistyskoneille, kuparikiskojen taivutus, kotelokonfiguraattori, luovutus tuotantoon ja tuotannon palaute
 CPU identifier of a CPU card, without a period	CPU-kortin CPU-tunniste ilman pistettä
@@ -856,7 +858,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
 Gap between docked texts in mm	Väli telakoitujen tekstien välillä millimetreinä
-Gap between the devices on the rail in mm	Laitteiden väli kiskolla millimetreinä
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Väli millimetreinä kiskon laitteiden tai yhteen siirrettyjen kohteiden välillä tai ennen kourua tai reunaa, johon kohde sovitetaan
 General always comes last: {}	General on aina viimeisenä: {}
 Generate a default mounting plate when no explicit plate is placed	Luo oletusarvoinen asennuslevy, kun erillistä levyä ei ole sijoitettu
 Generates a report as table	Luo raportin taulukkona
@@ -887,6 +889,7 @@ Give the design specification either as JSON or as a sheet	Anna suunnittelumää
 Give the kind of the planning object or its segment definition	Anna suunnitteluobjektin laji tai sen segmenttimääritys
 Give the latitude and the longitude together	Anna leveysaste ja pituusaste yhdessä
 Give the latitude and the longitude: the reference point of the plot has none	Anna leveysaste ja pituusaste: tontin vertailupisteellä ei ole niitä
+Give the length	Anna pituus
 Give the month and the day together	Anna kuukausi ja päivä yhdessä
 Give the name and the text of the file, or remove	Anna tiedoston nimi ja teksti tai poista
 Give the object class (kind) to search	Anna haettava kohdeluokka (kind)
@@ -993,6 +996,7 @@ How lines are laid in rooms: surface, wall (flush-mounted in the walls) or floor
 How many of the first texts docked to this one are centred on it (0 to 3)	Kuinka monta ensimmäisistä tähän telakoiduista teksteistä keskitetään siihen (0–3)
 How strongly it is shown, 0 (hidden) to 1	Näkyvyyden voimakkuus, 0 (piilotettu) – 1
 How the pattern lies on an outline: segment (anew at every corner) or continuous	Miten kuvio kulkee ääriviivalla: segment (uudelleen jokaisesta kulmasta) tai continuous (jatkuva)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Ohjelmien nimet ilman tiedostopäätettä, paikkamerkkeinä {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} ja {number}; {number:4} on nelinumeroinen; tyhjä: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlinkki (URL)
 ID of the door crossing	Oven ylityksen tunnus
 ID of the object in the other system	Kohteen ID toisessa järjestelmässä
@@ -1249,6 +1253,7 @@ Length in m	Pituus metreinä
 Length in metres	Pituus metreinä
 Length in metres (default from the node positions)	Pituus metreinä (oletus solmujen sijainneista)
 Length in mm	Pituus millimetreinä
+Length in mm (action length)	Pituus millimetreinä (toiminto length)
 Length in mm (default along the way)	Pituus millimetreinä (oletus reittiä pitkin)
 Length in mm on the page	Pituus sivulla millimetreinä
 Length in mm one pattern is drawn at; 0: the sum of the pattern	Pituus millimetreinä, jolla yksi kuvio piirretään; 0: kuvion summa
@@ -1455,6 +1460,7 @@ Luminaire: its item as list_lighting shows it	Valaisin: sen nimike, kuten list_l
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Valovirta lm:nä, jonka tämän valaisimen turvayksikkö antaa hätäkäytössä riippumatta sen osan arvosta; 0: kuten sen osa
 Machine id (default: the busbar machine)	Koneen ID (oletus: kiskontyöstökone)
 Machine id (default: the machine of the face)	Koneen ID (oletus: pinnan kone)
+Machine id (default: the machine of the sheets)	Koneen tunnus (oletus: levyjen kone)
 Machine id (snake_case)	Koneen ID (snake_case)
 Machine id {} is not snake_case	Koneen ID {} ei ole snake_case-muotoinen
 Machine of that face (empty: the sheet machine)	Kyseisen pinnan kone (tyhjä: levykone)
@@ -1738,7 +1744,6 @@ No earth electrode {} in building {}	Ei maadoituselektrodia {} rakennuksessa {}
 No entry for {} and {}	Ei merkintää kohteille {} ja {}
 No freestanding PV array {}	Ei maa-asennettua aurinkopaneelikenttää {}
 No grid operator profile {}	Verkkoyhtiöprofiilia {} ei ole
-No hose {}	Ei letkua {}
 No identifier {} in the project	Projektissa ei ole tunnusta {}
 No installation zone {}	Asennusvyöhykettä {} ei ole
 No interruption points among the ids	Tunnisteiden joukossa ei ole katkospisteitä
@@ -2415,6 +2420,7 @@ Replacement	Korvaava teksti
 Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay	Korvaa laitteelle määritetyn osan toisella osalla: se säilyttää sijainnin, määrän ja korvattuun osaan sidotut toiminnot; liitäntäpisteiden tunnukset säilyvät
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Korvaa tekstiä koko projektin vapaissa teksteissä, toimintoteksteissä sekä sivujen, laitteiden ja kaapelien kuvauksissa; vapautetut sivut säilyvät ennallaan
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Korvaa viitepiirustuksen piirustuksen uudella versiolla, joka annetaan DXF-tekstinä: sijoitus ja vaihdetut tasot säilyvät (työkalu reload_reference_drawings lukee linkitetyt tiedostot)
+Replaces the machine of the same id, which is refused otherwise	Korvaa koneen, jolla on sama tunnus; muuten se hylätään
 Replaces the open project with the project a design specification yields: cover sheet, supply page, the pages of each load under its own function (motors sized from their power and reporting to a PLC input card, socket outlet and lighting circuits, valves switched by a PLC output card) and report pages	Korvaa avoimen projektin suunnittelumäärittelyn tuottamalla projektilla: kansilehti, syöttösivu, kunkin kuorman sivut oman toimintonsa alla (moottorit mitoitettuna tehonsa mukaan ja kytkettyinä PLC-tulokorttiin, pistorasia- ja valaistuspiirit, PLC-lähtökortin ohjaamat venttiilit) sekä raporttisivut
 Replaces the open project with the project the wizard generates from its answers: pages, devices, meter cabinets with panels and devices, site and grid operator	Korvaa avoimen projektin ohjatun toiminnon vastausten perusteella luomalla projektilla: sivut, laitteet, mittauskeskukset kenttineen ja laitteineen, kohde ja verkkoyhtiö
 Report blocks and report schemes	Raporttilohkot ja raporttimallit
@@ -2775,6 +2781,7 @@ Take the point as it is, not on the control point grid	Ota piste sellaisenaan, �
 Take the year of weather away	Poista säävuosi
 Takes a harness out of its enclosure: its stored topology stays where it is, in coordinates of the panel layout again	Irrottaa johtosarjan kotelostaan: sen tallennettu topologia pysyy paikoillaan jälleen kaappiasennuksen koordinaateissa
 Takes a line off the list of the texts that are not translated	Poistaa rivin kääntämättä jätettävien tekstien luettelosta
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Tuo projektiin koneen työkaluineen, poikkeuksineen ja ohjelmamuotoineen viennin cnc_machine tiedostosta; tiedoston asetukset, joita tämä versio ei tunne, nimetään kohdassa unknown
 Takes a piece of furniture out of its room	Poistaa kalusteen sen tilasta
 Takes a symbol variant away from a part of the project; symbols already placed keep it, and another import of the part does not bring it back	Poistaa symbolimuunnelman projektin osalta; jo sijoitetut symbolit säilyttävät sen, eikä osan uusi tuonti tuo sitä takaisin
 Takes a task area out of its room	Poistaa tehtäväalueen sen tilasta
@@ -2867,6 +2874,7 @@ The configuration (JSON)	Konfiguraatio (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Symbolin {} liitäntäpisteet ({}) eivät ole osan {} minkään toiminnon liitäntäpisteet ({})
 The constraint needs a second item	Rajoite tarvitsee toisen kohteen
 The contact image cannot be turned	Kosketinpeiliä ei voi kääntää
+The content of the file (JSON)	Tiedoston sisältö (JSON)
 The copies would leave the page	Kopiot joutuisivat sivun ulkopuolelle
 The core is a spare	Johdin on varajohdin
 The counters this computer kept for the project, by client number	Laskurit, jotka tämä tietokone tallensi projektille, asiakasnumeroittain
@@ -3094,6 +3102,7 @@ The wire {} is a core of the cable {}: a routing rule leads single wires only	Jo
 The wrap width must not be negative	Rivityksen leveys ei saa olla negatiivinen
 The zone {} ends before it starts	Vyöhyke {} päättyy ennen alkamistaan
 Their distance in the building in mm	Niiden etäisyys rakennuksessa millimetreinä
+There is another machine {} already: replace it, or give the new one another id	On jo toinen kone {}: korvaa se tai anna uudelle toinen tunnus
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Asennuslevyn lämpösimulaatio: ilman lämpötilat, kuuma kohta, lämmönlähteet ja lämpötila jokaisen laitteen kohdalla
 Thickest sheet or bar, mm	Paksuin levy tai kisko, mm
 Thickness in mm	Paksuus millimetreinä
@@ -3124,7 +3133,7 @@ Top edge on the face in mm	Yläreuna pinnalla millimetreinä
 Top edge on the mounting plate in mm	Yläreuna asennuslevyllä millimetreinä
 Top left corner of the picture in the floor plan of the building, x in mm	Kuvan vasen yläkulma rakennuksen pohjapiirroksessa, x millimetreinä
 Top left corner of the picture in the floor plan of the building, z in mm	Kuvan vasen yläkulma rakennuksen pohjapiirroksessa, z millimetreinä
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Koteloiden kokonaispaino kg: omat osat (runko, seinät, sokkeli) ja niihin asennetut laitteet, kiskot, johtokanavat, kiskostot ja tarvikkeet; osat ilman painoa ja elementit ilman osaa lasketaan 0 kg:ksi ja luetellaan
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Koteloiden kokonaispaino kg: omat osat (runko, seinät, sokkeli), niihin asennetut laitteet, kiskot, johtokanavat, kiskostot ja tarvikkeet, niiden kuparikiskot ja niissä olevat kaapelit; complete on false, kun summasta puuttuu jotakin: osat ilman painoa, elementit ilman osaa, kaapelit ilman painoa tai reittiä ja yksittäiset johtimet, kaikki lueteltu tai laskettu
 Town of the site	Kohteen paikkakunta
 Traces local drawn routes between exact connection points, including interruption points	Jäljittää paikalliset piirretyt reitit tarkkojen liitäntäpisteiden välillä mukaan lukien keskeytyspisteet
 Trades separated by commas (electrical, fluid, process, installation, mechanical); empty: every trade	Suunnittelualat pilkuilla erotettuina (electrical, fluid, process, installation, mechanical); tyhjä: kaikki alat
@@ -3209,11 +3218,9 @@ Unknown level {}: use project or global	Tuntematon taso {}: käytä arvoa projec
 Unknown level: {}	Tuntematon taso: {}
 Unknown line medium: {}	Tuntematon linjaväliaine: {}
 Unknown line style: {}	Tuntematon viivatyyli: {}
-Unknown line type: {}	Tuntematon linjatyyppi: {}
 Unknown machine kind {}	Tuntematon konetyyppi {}
 Unknown marker category: {}	Tuntematon merkintäluokka: {}
 Unknown material: {}	Tuntematon materiaali: {}
-Unknown medium: {}	Tuntematon väliaine: {}
 Unknown method {}	Tuntematon menetelmä {}
 Unknown mode {}: offer or apply	Tuntematon tila {}: offer tai apply
 Unknown mounting: {}	Tuntematon asennustapa: {}
@@ -3464,7 +3471,7 @@ keepout (default), power, control, signal or fluid	keepout (oletus), power, cont
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal tai other
 left or right: the side the stair turns to on the way up	left tai right: puoli, johon portaat kääntyvät ylös noustessa
 left, center, right, top, middle or bottom	left, center, right, top, middle tai bottom
-left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail tai pattern
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (vierekkäin tätä päätä kohti), fit (kiskot, johtokourut ja kokoojakiskot molemmista päistä lähimpään kouruun tai reunaan), fit_left, fit_right, fit_top, fit_bottom (vain tästä päästä), length (yksi pituus kaikille; fit ja length palauttavat kentän refused, ennalleen jätettyjen tunnisteet), rotate, rail tai pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above tai below symbolin omassa suunnassa, tai auto
 left, right, above or below on the page, or auto (default)	left, right, above tai below sivulla, tai auto (oletus)
 limit must be at least 1 and offset at least 0	limit on oltava vähintään 1 ja offset vähintään 0

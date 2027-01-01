@@ -329,6 +329,8 @@ Height above the mounting plate	Înălțime deasupra plăcii de montaj
 Highest short-circuit current	Cel mai mare curent de scurtcircuit
 History	Istoric
 Hose no.	Nr. furtun
+Hose number	Număr furtun
+Hoses and pipes	Furtunuri și conducte
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Cât de șters este desenat, procent spre hârtie (0: în culorile sale)
 IT system	Schemă IT
 Identifier	Identificator
@@ -507,6 +509,7 @@ No enclosure {}	Nicio carcasă {}
 No escape route {}	Nicio cale de evacuare {}
 No fixing {}	Nicio fixare {}
 No furniture {}	Nicio piesă de mobilier {}
+No hose {}	Niciun furtun {}
 No item with id {}	Niciun element cu ID-ul {}
 No item {}	Niciun element {}
 No items to save in {}	Niciun element de salvat în {}
@@ -965,6 +968,7 @@ The sign-in was cancelled	Autentificarea a fost anulată
 The symbol is placed in the project	Simbolul este plasat în proiect
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
+There is no room for the items side by side	Nu este loc pentru elemente unul lângă altul
 Thermal	Termic
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filete sau diametre exterioare ale porturilor unui articol de fluide, de ex. G1/4 sau 8 mm: unul pentru toate punctele de conexiune sau câte unul pentru fiecare în ordinea lor, separate prin punct și virgulă
@@ -1001,8 +1005,10 @@ Unknown function definition: {}	Definiție de funcție necunoscută: {}
 Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
+Unknown line type: {}	Tip de conductă necunoscut: {}
 Unknown macro	Macro necunoscut
 Unknown macro box	Casetă macro necunoscută
+Unknown medium: {}	Mediu necunoscut: {}
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown node: {}	Nod necunoscut: {}
 Unknown object class: {}	Clasă de obiect necunoscută: {}

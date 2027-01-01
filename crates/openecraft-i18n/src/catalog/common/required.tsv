@@ -387,6 +387,8 @@ Hide automatic wire and cable labels	Automatische Draht- und Kabelbeschriftungen
 Highest short-circuit current	Größter Kurzschlussstrom	Courant de court-circuit maximal	Corriente de cortocircuito máxima
 History	Verlauf	Historique	Historial
 Hose no.	Schlauch-Nr.	N° flexible	N.º manguera
+Hose number	Schlauchnummer	Numéro de flexible	Número de manguera
+Hoses and pipes	Schläuche und Rohre	Flexibles et tuyaux	Mangueras y tuberías
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Wie blass sie gezeichnet wird, Prozent zum Papier hin (0: in ihren eigenen Farben)	Atténuation du dessin, en pour cent vers le papier (0 : dans ses propres couleurs)	Lo atenuado que se dibuja, en porcentaje hacia el papel (0: en sus propios colores)
 ID of the other system	ID des anderen Systems	ID de l'autre système	ID del otro sistema
 IT system	IT-System	Schéma IT	Esquema IT
@@ -602,6 +604,7 @@ No export profile named {}	Kein Exportprofil namens {}	Aucun profil d'exportatio
 No fixing {}	Keine Befestigung {}	Aucune fixation {}	Ninguna fijación {}
 No furniture {}	Kein Möbelstück {}	Aucun meuble {}	Ningún mueble {}
 No harness {}	Kein Kabelbaum {}	Aucun faisceau {}	Ningún mazo {}
+No hose {}	Kein Schlauch {}	Aucun flexible {}	No hay manguera {}
 No import scheme named {}	Kein Importschema mit dem Namen {}	Aucun schéma d'importation nommé {}	Ningún esquema de importación llamado {}
 No item with id {}	Kein Element mit der ID {}	Aucun élément avec l'ID {}	Ningún elemento con el ID {}
 No item {}	Kein Element {}	Aucun élément {}	Ningún elemento {}
@@ -1131,6 +1134,7 @@ The values of the operation journal could not be taken: {}	Die Werte des Operati
 The width and height of what the view shows dimensioned	Breite und Höhe des gezeigten Teils werden bemaßt	La largeur et la hauteur de ce que montre la vue sont cotées	Se acotan el ancho y el alto de lo que muestra la vista
 There is a connection symbol at this point already	An diesem Punkt gibt es schon ein Verbindungssymbol	Il y a déjà un symbole de liaison à ce point	Ya hay un símbolo de conexión en este punto
 There is no conflict {}	Es gibt keinen Konflikt {}	Il n'y a pas de conflit {}	No hay ningún conflicto {}
+There is no room for the items side by side	Für die Elemente ist nebeneinander kein Platz	Il n'y a pas de place pour les éléments côte à côte	No hay sitio para los elementos uno al lado del otro
 There is no variant {}	Es gibt keine Variante {}	Il n'y a pas de variante {}	No hay ninguna variante {}
 Thermal	Thermik	Thermique	Térmica
 This cannot be undone.	Das kann nicht rückgängig gemacht werden.	Ceci ne peut pas être annulé.	Esto no se puede deshacer.
@@ -1174,8 +1178,10 @@ Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition d
 Unknown kind of library item: {}	Unbekannte Art von Bibliothekselement: {}	Type d'élément de bibliothèque inconnu : {}	Tipo de elemento de biblioteca desconocido: {}
 Unknown kind of library item: {} (kinds: {})	Unbekannte Art von Bibliothekselement: {} (Arten: {})	Type d’élément de bibliothèque inconnu : {} (types : {})	Tipo de elemento de biblioteca desconocido: {} (tipos: {})
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
+Unknown line type: {}	Unbekannte Leitungsart: {}	Type de conduite inconnu : {}	Tipo de línea desconocido: {}
 Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
 Unknown macro box	Unbekannter Makrokasten	Boîte de macro inconnue	Caja de macro desconocida
+Unknown medium: {}	Unbekanntes Medium: {}	Fluide inconnu : {}	Medio desconocido: {}
 Unknown name {} in the formula	Unbekannter Name {} in der Formel	Nom inconnu {} dans la formule	Nombre desconocido {} en la fórmula
 Unknown node: {}	Unbekannter Knoten: {}	Nœud inconnu : {}	Nodo desconocido: {}
 Unknown object class: {}	Unbekannte Objektklasse: {}	Classe d'objet inconnue : {}	Clase de objeto desconocida: {}

@@ -329,6 +329,8 @@ Height above the mounting plate	Výška nad montážní deskou
 Highest short-circuit current	Nejvyšší zkratový proud
 History	Historie
 Hose no.	Č. hadice
+Hose number	Číslo hadice
+Hoses and pipes	Hadice a potrubí
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak světle se kreslí, v procentech směrem k papíru (0: ve svých vlastních barvách)
 IT system	Soustava IT
 Identifier	Identifikátor
@@ -507,6 +509,7 @@ No enclosure {}	Žádná skříň {}
 No escape route {}	Žádná úniková cesta {}
 No fixing {}	Žádné upevnění {}
 No furniture {}	Žádný nábytek {}
+No hose {}	Žádná hadice {}
 No item with id {}	Žádný prvek s ID {}
 No item {}	Žádný prvek {}
 No items to save in {}	Žádné prvky k uložení v {}
@@ -965,6 +968,7 @@ The sign-in was cancelled	Přihlášení bylo zrušeno
 The symbol is placed in the project	Symbol je v projektu použit
 The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
+There is no room for the items side by side	Prvky se vedle sebe nevejdou
 Thermal	Tepelné poměry
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Závity nebo vnější průměry přípojů fluidního dílu, např. G1/4 nebo 8 mm: jeden pro všechny přípojné body, nebo pro každý jeden v jejich pořadí, oddělené středníky
@@ -1001,8 +1005,10 @@ Unknown function definition: {}	Neznámá definice funkce: {}
 Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}
+Unknown line type: {}	Neznámý typ vedení: {}
 Unknown macro	Neznámé makro
 Unknown macro box	Neznámý rámeček makra
+Unknown medium: {}	Neznámé médium: {}
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown node: {}	Neznámý uzel: {}
 Unknown object class: {}	Neznámá třída objektu: {}

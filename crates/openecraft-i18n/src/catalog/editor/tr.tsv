@@ -1085,7 +1085,7 @@ Enclosure info	Pano bilgisi
 Enclosure system	Pano sistemi
 Enclosure {} added	Pano {} eklendi
 Enclosure {} added in room {}	Pano {} {} odasına eklendi
-Enclosure {} kg, mounted parts {} kg	Pano {} kg, monte edilen parçalar {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Pano {} kg, monte edilen parçalar {} kg, bakır baralar {} kg, kablolar {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Düğümlerdeki panolar (+CAB1), cihazlar (-M1) ve makine konumları (+M1)
 Enclosures and rooms	Muhafazalar ve odalar
 Enclosures, devices to place and placed devices	Kabinler, yerleştirilecek ve yerleştirilmiş cihazlar
@@ -1203,6 +1203,7 @@ First row	İlk satır
 First rung	İlk basamak
 First value	İlk değer
 Fit all plastic covers	Tüm plastik kapakları tak
+Fit in	Arasına sığdır
 Fit into the drawing area	Çizim alanına sığdır
 Fit level	Seviyeye sığdır
 Fit page	Sayfaya sığdır
@@ -1395,8 +1396,6 @@ Horizontally	Yatay
 Hose / pipe {}	Hortum / boru {}
 Hose / tube / pipe, sold by the metre	Hortum / tüp / boru, metre ile satılır
 Hose defaults and PCT loops of the pre-planning	Ön planlamanın hortum varsayılanları ve PCT döngüleri
-Hose number	Hortum numarası
-Hoses and pipes	Hortumlar ve borular
 Hoses rated below it are errors; 0 = not checked	Bunun altında derecelendirilmiş hortumlar hatadır; 0 = kontrol edilmez
 Hours of sun	Güneş saatleri
 Hours of use	Kullanım saatleri
@@ -1609,6 +1608,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
 Left / top edge	Sol / üst kenar
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Olduğu gibi bırakıldı ({}): yer yok, üzerinden bir kablo kanalı geçiyor veya üzerine monte edilen bir öğe ucun dışında kalırdı
 Left button	Sol düğme
 Left edges	Sol kenarlar
 Left leaf	Sol kanat
@@ -1625,6 +1625,7 @@ Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
 Length {}	Uzunluk {}
 Length {} mm	Uzunluk {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Seçili rayları, kanalları ve baraları her iki uçta en yakın kablo kanalına veya kenara kadar uzatır ya da kısaltır
 Let AI agents use the open project	Yapay zeka ajanlarının açık projeyi kullanmasına izin ver
 Let go	Serbest bırak
 Lets 10 ms of the simulation pass while it is paused	Duraklatılmış simülasyonu 10 ms ilerletir
@@ -1860,6 +1861,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Gezginler
 Nested in {}	{} içinde
 Neutral exchange file…	Nötr değişim dosyası…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Hiçbir zaman sayılmaz: bağlantı elemanları, ray ara parçaları, bara tutucular, hortumlar ve borular
 New barrier	Yeni bariyer
 New block	Yeni blok
 New building	Yeni bina
@@ -2028,6 +2030,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Değiştirilmedi: {}
 Not changed: {}. Your version is kept in the Project server pane.	Değiştirilmedi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Henüz bağlı değil: cihaz yok, kablo yok. Devresinin koruma cihazını seçin.
+Not counted, cables without a weight or a route: {}	Sayılmadı, ağırlığı veya güzergâhı olmayan kablolar: {}
+Not counted, single wires: {} ({} m routed)	Sayılmadı, tekil teller: {} ({} m döşendi)
 Not declared	Belirtilmedi
 Not every setting of the settings files of this computer could be read	Bu bilgisayarın ayar dosyalarındaki ayarların hepsi okunamadı
 Not found: {}	Bulunamadı: {}
@@ -2092,6 +2096,7 @@ One category a line, shown first in this order	Satır başına bir kategori, bu 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Farklı tanıtıcı harfler için tek sayaç (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Satır başına bir format: hepsinde eşit olan nesneler bir satırı paylaşır
 One leaf	Tek kanat
+One length for the rails, ducts and busbars selected	Seçili raylar, kanallar ve baralar için tek uzunluk
 One level down	Bir seviye aşağı
 One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
@@ -2232,6 +2237,7 @@ PV array {} lies outside the protection of the air-termination system	PV dizisi 
 PV array {} of building {}: {} modules	{1} binasının PV dizisi {0}: {2} modül
 PV array {} of building {}: {} modules, {} kWp	{1} binasının PV dizisi {0}: {2} modül, {3} kWp
 PV arrays	PV dizileri
+Pack	Yanaştır
 Page back to main window	Sayfayı ana pencereye geri al
 Page beside the 3D view	3B görünümün yanında sayfa
 Page conditions	Sayfa koşulları
@@ -3249,6 +3255,7 @@ The browser keeps no settings file: the environment keeps the program default.	T
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
 The browser's file system cannot be used	Tarayıcının dosya sistemi kullanılamıyor
 The cable whose shield this symbol connects	Bu sembolün ekranını bağladığı kablo
+The cables are still being routed: their weight may change	Kablolar hâlâ döşeniyor: ağırlıkları değişebilir
 The change request is gone	Değişiklik talebi artık yok
 The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check failed: {}	Denetim başarısız oldu: {}
@@ -4129,6 +4136,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} öğe silindi
 {} items selected	{} öğe seçildi
 {} items, {} %	{} öğe, %{}
+{} kg, incomplete	{} kg, eksik
 {} library items removed	{} kitaplık öğesi kaldırıldı
 {} library items sent	{} kütüphane öğesi gönderildi
 {} links created, {} function texts copied	{} ilişki oluşturuldu, {} fonksiyon metni kopyalandı

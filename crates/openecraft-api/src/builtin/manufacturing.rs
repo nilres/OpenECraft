@@ -12,7 +12,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, nc_files, post, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::panel::{self, Face};
@@ -64,6 +64,10 @@ impl Plugin for PanelManufacturing {
                 let m = machines::get(prj, &prj.layout.manufacturing.bar_machine)?;
                 Ok(bars::program(prj, &m, None).0)
             })
+            .exporter_with("cnc_machine", tr_const!("CNC machine with its tools (JSON)"), "json", false, vec![optional("machine", Kind::Str, tr_const!("Machine id (default: the machine of the sheets)"))], |prj, _, a| {
+                let id = a.str("machine").map(str::trim).filter(|s| !s.is_empty()).unwrap_or(&prj.layout.manufacturing.sheet_machine);
+                Ok(Export::Text(machine_file::write(&machines::get(prj, id)?)?))
+            })
             .exporter_with("nc_dxf", tr_const!("NC data of a sheet (DXF)"), "dxf", false, vec![ONE_ENCLOSURE, NC_SHEET], |prj, _, a| {
                 let (enc, sheet) = nc_sheet(prj, a)?;
                 Ok(Export::Text(production::nc_dxf(prj, enc, sheet)))
@@ -111,6 +115,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
             optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)")),
             optional("template", Kind::Str, tr_const!("The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from")).no_file(),
+            optional("program_name", Kind::Str, tr_const!("How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}")).no_file(),
             optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
             optional("exceptions", Kind::Str, tr_const!("Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none")),
             optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
@@ -124,6 +129,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("remove", Kind::Bool, tr_const!("Removes the machine from the project")),
         ],
         run: set_machine,
+    },
+    CtxSpec {
+        name: "import_cnc_machine",
+        help: tr_const!("Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown"),
+        params: &[
+            param("text", Kind::Str, tr_const!("The content of the file (JSON)")).no_file(),
+            optional("id", Kind::Str, tr_const!("Another machine id (snake_case) than the one of the file, to have both")).no_file(),
+            optional("replace", Kind::Bool, tr_const!("Replaces the machine of the same id, which is refused otherwise")),
+        ],
+        run: import_machine,
     },
     CtxSpec {
         name: "machining_strategy",
@@ -356,6 +371,7 @@ fn machine_json(m: &Machine) -> Value {
         "tools": machines::tools_text(&m.tools),
         "exceptions": machines::exceptions_text(&m.exceptions),
         "template": m.template,
+        "program_name": m.program_name,
         "rapid": m.rapid,
         "feed": m.feed,
         "hit_time": m.hit_time,
@@ -409,11 +425,15 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("template") {
             m.template = v.to_string();
         }
+        if let Some(v) = a.str("program_name") {
+            m.program_name = v.trim().to_string();
+        }
         if m.dialect == machines::Dialect::Template && m.template.trim().is_empty() {
             m.template = template::EXAMPLE.into();
         }
         machines::check_exceptions(&m)?;
         template::check(&m)?;
+        program_names::check(&m)?;
         for (name, field) in [
             ("area_x", &mut m.area.0),
             ("area_y", &mut m.area.1),
@@ -435,6 +455,35 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         Ok(machine_json(&m))
     })
+}
+
+fn import_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let machine_file::Read { mut machine, unknown } = machine_file::read(a.req("text"))?;
+    if let Some(id) = a.str("id").map(str::trim).filter(|s| !s.is_empty()) {
+        machine.id = id.to_string();
+    }
+    if !crate::is_snake_case(&machine.id) {
+        return Err(tr_fmt!("Machine id {} is not snake_case", machine.id));
+    }
+    let there = machines::find(ctx.project(), &machine.id);
+    let replaced = there.as_ref().is_some_and(|m| *m != machine);
+    if replaced && !a.flag("replace") {
+        return Err(tr_fmt!("There is another machine {} already: replace it, or give the new one another id", machine.id));
+    }
+    if there.is_none() || replaced {
+        ctx.edit(|prj| {
+            let own = &mut prj.layout.manufacturing.machines;
+            match own.iter_mut().find(|m| m.id == machine.id) {
+                Some(m) => *m = machine.clone(),
+                None => own.push(machine.clone()),
+            }
+            Ok(())
+        })?;
+    }
+    let mut v = machine_json(&machine);
+    v["replaced"] = replaced.into();
+    v["unknown"] = unknown.into();
+    Ok(v)
 }
 
 fn strategy_json(prj: &Project) -> Value {
@@ -611,6 +660,7 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
     });
     if with_program {
         template::check(&m)?;
+        program_names::check(&m)?;
         v["file"] = post::file_name(&plan, &m).into();
         v["content"] = post::program(&plan, &m).into();
     } else {
@@ -808,12 +858,17 @@ fn bar_program(prj: &Project, a: &Args) -> Result<Value, String> {
     let id = a.str("machine").unwrap_or(&prj.layout.manufacturing.bar_machine).to_string();
     let m = machines::get(prj, &id)?;
     let enc = a.str("enclosure").filter(|s| !s.is_empty());
-    let stem = match enc {
-        Some(name) => mf::program_stem(prj, mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?),
-        None => mf::file_stem(&prj.info.name),
+    program_names::check(&m)?;
+    let (stem, renamed) = match enc {
+        Some(name) => {
+            let i = mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
+            program_names::name(prj, i, None, &m)
+        }
+        None => (format!("{}_bars", mf::file_stem(&prj.info.name)), None),
     };
-    let (content, problems) = bars::program(prj, &m, enc);
-    let file = format!("{}_bars.{}", stem, m.dialect.extension());
+    let (content, mut problems) = bars::program(prj, &m, enc);
+    problems.extend(renamed);
+    let file = format!("{stem}.{}", m.dialect.extension());
     Ok(json!({ "machine": m.id, "file": file, "problems": problems, "content": content }))
 }
 

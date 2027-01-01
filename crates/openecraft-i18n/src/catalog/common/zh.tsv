@@ -322,6 +322,8 @@ Height above the mounting plate	安装板以上高度
 Highest short-circuit current	最大短路电流
 History	历史记录
 Hose no.	软管编号
+Hose number	软管编号
+Hoses and pipes	软管和管道
 How faint it is drawn, per cent towards the paper (0: in its own colours)	绘制的淡化程度，朝纸张颜色的百分比（0：保持自身颜色）
 IT system	IT 系统
 Identifier	标识
@@ -498,6 +500,7 @@ No enclosure {}	没有机柜 {}
 No escape route {}	没有疏散路线 {}
 No fixing {}	没有固定件 {}
 No furniture {}	没有家具 {}
+No hose {}	没有软管 {}
 No item with id {}	没有 ID 为 {} 的元素
 No item {}	没有元素 {}
 No items to save in {}	{} 中没有要保存的元素
@@ -949,6 +952,7 @@ The sign-in was cancelled	登录已取消
 The symbol is placed in the project	该符号已在项目中使用
 The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
+There is no room for the items side by side	没有足够空间并排放置这些元素
 Thermal	热
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
@@ -985,8 +989,10 @@ Unknown function definition: {}	未知功能定义：{}
 Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
+Unknown line type: {}	未知管路类型：{}
 Unknown macro	未知宏
 Unknown macro box	未知宏边框
+Unknown medium: {}	未知介质：{}
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown node: {}	未知节点：{}
 Unknown object class: {}	未知对象类别：{}

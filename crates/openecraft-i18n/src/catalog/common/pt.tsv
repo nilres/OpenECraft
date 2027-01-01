@@ -329,6 +329,8 @@ Height above the mounting plate	Altura acima da placa de montagem
 Highest short-circuit current	Maior corrente de curto-circuito
 History	Histórico
 Hose no.	Nº da mangueira
+Hose number	Número da mangueira
+Hoses and pipes	Mangueiras e tubulações
 How faint it is drawn, per cent towards the paper (0: in its own colours)	O quanto o desenho é esmaecido, em porcentagem em direção ao papel (0: nas suas próprias cores)
 IT system	Esquema IT
 Identifier	Identificador
@@ -507,6 +509,7 @@ No enclosure {}	Nenhum gabinete {}
 No escape route {}	Nenhuma rota de fuga {}
 No fixing {}	Nenhuma fixação {}
 No furniture {}	Nenhuma mobília {}
+No hose {}	Nenhuma mangueira {}
 No item with id {}	Nenhum item com o ID {}
 No item {}	Nenhum item {}
 No items to save in {}	Nenhum item a salvar em {}
@@ -965,6 +968,7 @@ The sign-in was cancelled	O login foi cancelado
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
+There is no room for the items side by side	Não há espaço para os itens lado a lado
 Thermal	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula
@@ -1001,8 +1005,10 @@ Unknown function definition: {}	Definição de função desconhecida: {}
 Unknown kind of library item: {}	Tipo de item de biblioteca desconhecido: {}
 Unknown kind of library item: {} (kinds: {})	Tipo de item de biblioteca desconhecido: {} (tipos: {})
 Unknown language: {}	Idioma desconhecido: {}
+Unknown line type: {}	Tipo de linha desconhecido: {}
 Unknown macro	Macro desconhecida
 Unknown macro box	Caixa de macro desconhecida
+Unknown medium: {}	Meio desconhecido: {}
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown node: {}	Nó desconhecido: {}
 Unknown object class: {}	Classe de objeto desconhecida: {}

@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Dodaje, zastępuje lub usuwa profil: konektor z nazwami kolumn używanymi przez inny system
 After it instead of before	Za zamiast przed
 Air-termination rod: its name	Iglica odgromowa: jej nazwa
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Wyrównuje elementy, rozmieszcza je równomiernie, ustawia urządzenia w rzędzie na szynie lub kopiuje elementy według wzoru
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Wyrównuje elementy, rozmieszcza je równomiernie, dosuwa je do siebie, dopasowuje szyny i kanały kablowe pomiędzy kanałami, ustawia urządzenia w rzędzie na szynie lub kopiuje elementy według wzoru
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Wyrównuje symbole, teksty i grafikę do wspólnej krawędzi lub środka; podłączone końce przewodów podążają za nimi
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Wszystkie punkty jej osi na rzucie budynku (x, z w mm), od początku do wyjścia
 Allow renaming onto an identifier in use: both become one	Zezwól na zmianę nazwy na używany identyfikator: oba staną się jednym
@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Obrys to kształt i rozmiar w
 An outline needs {} points at least	Obrys wymaga co najmniej {} punktów
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Zakotwiczenie wzdłuż osi: free, start:<mm>, center:<mm>, end:<mm> lub stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Kąt w stopniach, przeciwnie do ruchu wskazówek zegara
+Another machine id (snake_case) than the one of the file, to have both	Inny id maszyny (snake_case) niż w pliku, aby mieć obie
 Aspects separated by commas, e.g. function,location	Aspekty oddzielone przecinkami, np. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekty oddzielone przecinkami, np. function,location,document (document: rodzaj dokumentu & oznaczenia strony; pominięcie go usuwa jego kody)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekty oddzielone przecinkami, np. function,location,document; puste: jeden poziom na oznaczenie strony
@@ -132,6 +133,7 @@ Bus system name	Nazwa systemu magistrali
 Bus system name, e.g. PN/IE_1	Nazwa systemu magistrali, np. PN/IE_1
 Bus system {} exists already	System magistrali {} już istnieje
 Busbar machine program (CSV)	Program maszyny do obróbki szyn (CSV)
+CNC machine with its tools (JSON)	Maszyna CNC z narzędziami (JSON)
 CNC operations	Operacje CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC dla wiertarek, frezarek i wykrawarek, gięcie szyn miedzianych, konfigurator obudów, przekazanie do produkcji i informacja zwrotna z produkcji
 Cable tag (default: the next free -W)	Oznaczenie kabla (domyślnie: następne wolne -W)
@@ -475,7 +477,7 @@ Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1
 Fuse overview	Zestawienie zabezpieczeń
 Gap between devices side by side	Odstęp między urządzeniami obok siebie
-Gap between the devices on the rail in mm	Odstęp między urządzeniami na szynie w mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Odstęp w mm między urządzeniami na szynie lub dosuniętymi elementami albo przed kanałem lub krawędzią, do której dopasowuje się element
 General always comes last: {}	General jest zawsze ostatnia: {}
 Generates a report as table	Generuje raport w postaci tabeli
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generuje schemat jednokreskowy urządzeń mocy schematu elektrycznego, które jeszcze go nie mają, na nowej stronie przeglądowej za wskazaną stroną
@@ -491,6 +493,7 @@ Give only one of {}	Podaj tylko jedno z {}
 Give the corners of the outline or a drawing, not both	Podaj narożniki obrysu albo rysunek, nie oba
 Give the latitude and the longitude together	Podaj szerokość i długość geograficzną razem
 Give the latitude and the longitude: the reference point of the plot has none	Podaj szerokość i długość geograficzną: punkt odniesienia działki ich nie ma
+Give the length	Podaj długość
 Give the month and the day together	Podaj miesiąc i dzień razem
 Give the name and the text of the file, or remove	Podaj nazwę i tekst pliku lub remove
 Give the segments or the scheme of a plugin, not both	Podaj segmenty albo schemat wtyczki, nie oba
@@ -548,6 +551,7 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko poni�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak nisko wisi pod sufitem w mm (0: przy suficie)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak nisko jest opuszczona od górnej krawędzi okna, od 0 (podniesiona) do 1 (całkowicie opuszczona)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko na prawo od środka linii rysowany jest ekran, w mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak nazywają się programy, bez rozszerzenia, z symbolami zastępczymi {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} i {number}; {number:4} ma cztery cyfry; puste: {enclosure}_{sheet}
 Hyperlink (URL)	Hiperłącze (URL)
 ID of the routing path	ID ścieżki prowadzenia
 IP address or bus address	Adres IP lub adres magistrali
@@ -680,6 +684,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	Długość, od
 Length from which an edge of a cutout gets two holding tabs, mm	Długość, od której krawędź wycięcia otrzymuje dwa mostki podtrzymujące, mm
 Length in metres	Długość w metrach
 Length in metres (default from the node positions)	Długość w metrach (domyślnie z pozycji węzłów)
+Length in mm (action length)	Długość w mm (akcja length)
 Length inside an enclosure per end in metres	Długość wewnątrz obudowy na koniec w metrach
 Length of a shield pigtail in mm	Długość pigtailu ekranu w mm
 Letter-code class (list_letter_codes), e.g. relay	Klasa kodu literowego (list_letter_codes), np. relay
@@ -790,6 +795,7 @@ Luminaire: its item as list_lighting shows it	Oprawa: jej element tak, jak pokaz
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Strumień świetlny w lm, który moduł awaryjny tej oprawy daje podczas pracy awaryjnej, niezależnie od tego, co podaje jej artykuł; 0: jak podaje jej artykuł
 Machine id (default: the busbar machine)	Identyfikator maszyny (domyślnie: maszyna do obróbki szyn)
 Machine id (default: the machine of the face)	Identyfikator maszyny (domyślnie: maszyna danej powierzchni)
+Machine id (default: the machine of the sheets)	Id maszyny (domyślnie: maszyna do blach)
 Machine id (snake_case)	Identyfikator maszyny (snake_case)
 Machine id {} is not snake_case	Identyfikator maszyny {} nie jest w formacie snake_case
 Machine of that face (empty: the sheet machine)	Maszyna dla tej powierzchni (puste: maszyna do blach)
@@ -934,7 +940,6 @@ No dimension {}	Brak wymiaru {}
 No earth electrode {} in building {}	Brak uziomu {} w budynku {}
 No entry for {} and {}	Brak wpisu dla {} i {}
 No freestanding PV array {}	Brak naziemnego pola PV {}
-No hose {}	Brak węża {}
 No identifier {} in the project	Brak identyfikatora {} w projekcie
 No kind of blind is \"{}\": fabric or slats	Żaden rodzaj osłony nie jest \"{}\": fabric lub slats
 No luminaire is item {}	Element {} nie jest oprawą
@@ -1283,6 +1288,7 @@ Repair the repairable findings	Napraw usterki, które można naprawić
 Replacement	Zamiennik
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Zamienia tekst w tekstach swobodnych, tekstach funkcji, opisach stron, urządzeń i kabli w całym projekcie; wydane strony pozostają bez zmian
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Zastępuje rysunek rysunku referencyjnego nową wersją podaną jako tekst DXF: położenie i przełączone warstwy pozostają (narzędzie reload_reference_drawings wczytuje powiązane pliki)
+Replaces the machine of the same id, which is refused otherwise	Zastępuje maszynę o tym samym id, co w przeciwnym razie jest odrzucane
 Report blocks and report schemes	Bloki raportów i wzorce raportów
 Report name as shown by list_reports	Nazwa raportu wyświetlana przez list_reports
 Report scheme: its filter, sort order and columns	Wzorzec raportu: jego filtr, kolejność sortowania i kolumny
@@ -1499,6 +1505,7 @@ Take the blind away	Usuń osłonę
 Take the cut lengths over as cable lengths	Przejmij długości cięcia jako długości kabli
 Take the light distribution away	Usuń rozsył światła
 Take the year of weather away	Usuń rok pogodowy
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Przejmuje do projektu maszynę z narzędziami, wyjątkami i formatem programu z pliku eksportu cnc_machine; ustawienia pliku, których ta wersja nie zna, są wymienione w unknown
 Takes a piece of furniture out of its room	Usuwa mebel z jego pomieszczenia
 Takes a task area out of its room	Usuwa obszar zadania wzrokowego z jego pomieszczenia
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Przywraca tekst symbolu, przewodu lub linii definicji kabla do automatycznego miejsca i ustawień; bez pola tylko miejsca oznaczenia, opisu lub nazwy, odsyłacza i tekstów grafiki symbolu
@@ -1543,6 +1550,7 @@ The classes may overlap (no collision)	Klasy mogą się nakładać (brak kolizji
 The clocks run in the time zone of the longitude of the plot again	Zegary znów chodzą w strefie czasowej długości geograficznej działki
 The configuration (JSON)	Konfiguracja (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punkty przyłączeniowe symbolu {} ({}) nie są punktami żadnej funkcji artykułu {} ({})
+The content of the file (JSON)	Zawartość pliku (JSON)
 The copies would leave the page	Kopie wyszłyby poza stronę
 The counters this computer kept for the project, by client number	Liczniki, które ten komputer zachował dla projektu, według numeru klienta
 The counting step must be at least 1	Krok numeracji musi wynosić co najmniej 1
@@ -1642,6 +1650,7 @@ The width factor must be from 0.1 to 10	Współczynnik szerokości musi wynosić
 The wire has no length	Połączenie nie ma długości
 The wire that jumps: vertical or horizontal	Przewód, który przeskakuje: vertical lub horizontal
 The wrap width must not be negative	Szerokość zawijania nie może być ujemna
+There is another machine {} already: replace it, or give the new one another id	Istnieje już inna maszyna {}: zastąp ją lub nadaj nowej inny id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Symulacja termiczna płyty montażowej: temperatury powietrza, gorący punkt, źródła ciepła i temperatura przy każdym urządzeniu
 Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grubość ścian zewnętrznych w mm, od 0 do 2000 (domyślnie 300): tak głębokie są otwory okien
@@ -1663,7 +1672,7 @@ Top edge in mm from the top of the title block area	Górna krawędź w mm od gó
 Top edge in the coordinates of the face it is parallel to, mm	Górna krawędź we współrzędnych powierzchni, do której jest równoległa, mm
 Top edge on the face in mm	Górna krawędź na ścianie w mm
 Top edge on the mounting plate in mm	Górna krawędź na płycie montażowej w mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Masa całkowita obudów w kg: ich własne części (korpus, ściany, cokół) oraz zamontowane w nich aparaty, szyny, korytka kablowe, szyny zbiorcze i akcesoria; części bez masy i elementy bez części liczą się jako 0 kg i są wymienione
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Masa całkowita obudów w kg: ich własne części (korpus, ściany, cokół), zamontowane w nich aparaty, szyny, korytka kablowe, szyny zbiorcze i akcesoria, ich szyny miedziane oraz kable w nich; complete ma wartość false, gdy czegoś brakuje w sumie: części bez masy, elementy bez części, kable bez masy lub bez trasy i pojedyncze przewody, wszystkie wymienione lub policzone
 Translated line	Przetłumaczony wiersz
 Turn about the origin in degrees, counter-clockwise	Obrót wokół początku w stopniach, przeciwnie do ruchu wskazówek zegara
 Turn about the vertical in degrees, clockwise on the plan	Obrót wokół pionu w stopniach, na planie zgodnie z ruchem wskazówek zegara
@@ -1712,11 +1721,9 @@ Unknown kind of mounting plane: {}	Nieznany rodzaj płaszczyzny montażowej: {}
 Unknown kind: {}	Nieznany rodzaj: {}
 Unknown labels: {}	Nieznane etykiety: {}
 Unknown level: {}	Nieznany poziom: {}
-Unknown line type: {}	Nieznany rodzaj przewodu: {}
 Unknown machine kind {}	Nieznany rodzaj maszyny {}
 Unknown marker category: {}	Nieznana kategoria oznacznika: {}
 Unknown material: {}	Nieznany materiał: {}
-Unknown medium: {}	Nieznane medium: {}
 Unknown method {}	Nieznana metoda {}
 Unknown numbering scheme: {}	Nieznany schemat numeracji: {}
 Unknown order: {}	Nieznana kolejność: {}
@@ -1844,6 +1851,7 @@ json (default), csv or xlsx (Excel, needs path)	json (domyślnie), csv lub xlsx 
 keepout (default), power, control, signal or fluid	keepout (domyślnie), power, control, signal lub fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal lub other
 left, center, right, top, middle or bottom	left, center, right, top, middle lub bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (obok siebie w stronę tego końca), fit (szyny, kanały kablowe i szyny zbiorcze na obu końcach do najbliższego kanału lub krawędzi), fit_left, fit_right, fit_top, fit_bottom (tylko na tym końcu), length (jedna długość dla wszystkich; fit i length zwracają refused, identyfikatory pozostawionych bez zmian), rotate, rail lub pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above lub below we własnej orientacji symbolu albo auto
 left, right, above or below on the page, or auto (default)	left, right, above lub below na stronie albo auto (domyślnie)
 limit must be at least 1 and offset at least 0	limit musi wynosić co najmniej 1, a offset co najmniej 0

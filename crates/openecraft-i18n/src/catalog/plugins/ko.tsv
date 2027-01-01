@@ -63,7 +63,7 @@ Adds the outline of a machine, building or area to the plant layout	플랜트 �
 Adds, replaces or removes a profile: a connector with the column names the other system uses	프로필(다른 시스템에서 사용하는 열 이름을 가진 커넥터)을 추가, 대체 또는 제거합니다
 After it instead of before	앞이 아니라 뒤로
 Air-termination rod: its name	피뢰침: 이름
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	항목을 정렬하거나, 균등 간격으로 배치하거나, 레일에 장치를 정렬하거나, 패턴으로 항목을 복사합니다
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	항목을 정렬하거나, 균등 간격으로 배치하거나, 나란히 붙이거나, 레일과 케이블 덕트를 덕트 사이에 맞추거나, 레일에 장치를 정렬하거나, 패턴으로 항목을 복사합니다
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	심볼, 텍스트 및 그래픽을 공통 가장자리 또는 가운데에 맞춥니다. 연결된 전선 끝이 따라 움직입니다
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	건물 평면도에서 중심선의 모든 점 (x, z, mm), 시작점부터 출구까지
 Allow renaming onto an identifier in use: both become one	사용 중인 식별자로 이름 바꾸기 허용: 둘이 하나가 됩니다
@@ -87,6 +87,7 @@ An outline is the shape and the size of the cutout	외곽선은 컷아웃의 모
 An outline needs {} points at least	외곽선에는 최소 {}개의 점이 필요합니다
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	축 방향 앵커: free, start:<mm>, center:<mm>, end:<mm> 또는 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
+Another machine id (snake_case) than the one of the file, to have both	둘 다 유지하기 위한 파일과 다른 기계 ID(snake_case)
 Aspects separated by commas, e.g. function,location	쉼표로 구분된 측면(예: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	쉼표로 구분된 측면, 예: function,location,document(document: 페이지 식별자의 문서 종류 &, 생략하면 해당 코드가 제거됨)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	쉼표로 구분된 측면, 예: function,location,document, 비워 두면 페이지 식별자마다 한 레벨
@@ -128,6 +129,7 @@ Bus system name	버스 시스템 이름
 Bus system name, e.g. PN/IE_1	버스 시스템 이름(예: PN/IE_1)
 Bus system {} exists already	버스 시스템 {}이(가) 이미 있습니다
 Busbar machine program (CSV)	부스바 가공기 프로그램(CSV)
+CNC machine with its tools (JSON)	CNC 기계와 공구 (JSON)
 CNC operations	CNC 작업
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	드릴링, 밀링 및 펀칭기용 CNC 프로그램, 동바 굽힘, 외함 컨피규레이터, 생산 인계 및 생산 피드백
 Cable tag (default: the next free -W)	케이블 기호(기본값: 다음 빈 -W)
@@ -470,7 +472,7 @@ Further device tags of the loop, separated by commas or blanks	쉼표나 공백�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분, list_exports 참조, 예: harness=-WH1)
 Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
-Gap between the devices on the rail in mm	레일 위 장치 간 간격(mm)
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	레일 위 장치 또는 붙인 항목 사이의 간격, 또는 항목을 맞출 덕트나 가장자리 앞의 간격(mm)
 General always comes last: {}	General은 항상 마지막입니다: {}
 Generates a report as table	보고서를 표로 생성합니다
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
@@ -486,6 +488,7 @@ Give only one of {}	{} 중 하나만 지정하십시오
 Give the corners of the outline or a drawing, not both	외곽선의 모서리 또는 도면 중 하나만 지정하십시오
 Give the latitude and the longitude together	위도와 경도를 함께 지정하세요
 Give the latitude and the longitude: the reference point of the plot has none	위도와 경도를 지정하세요: 부지의 기준점에 없습니다
+Give the length	길이를 지정하십시오
 Give the month and the day together	월과 일을 함께 지정하세요
 Give the name and the text of the file, or remove	파일의 이름과 텍스트를 지정하거나 remove
 Give the text of a weather file (epw), synthetic or remove	기상 파일(epw)의 텍스트, synthetic 또는 remove를 지정하세요
@@ -541,6 +544,7 @@ How far below the middle of the line the shield is drawn, in mm	차폐를 선의
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
 How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	확장자를 제외한 프로그램 이름. 자리 표시자: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} 및 {number}. {number:4}은(는) 네 자리. 비우면: {enclosure}_{sheet}
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소
@@ -668,6 +672,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	컷아웃 가�
 Length from which an edge of a cutout gets two holding tabs, mm	컷아웃 가장자리에 고정 탭 2개를 두는 길이(mm)
 Length in metres	길이(m)
 Length in metres (default from the node positions)	길이(m, 기본값: 노드 위치에서 계산)
+Length in mm (action length)	길이(mm)(작업 length)
 Length inside an enclosure per end in metres	끝당 외함 내부 길이(m)
 Length of a shield pigtail in mm	차폐 피그테일 길이(mm)
 Letter-code class (list_letter_codes), e.g. relay	문자 코드 클래스(list_letter_codes), 예: relay
@@ -777,6 +782,7 @@ Luminaire: its item as list_lighting shows it	조명기구: list_lighting이 표
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	이 조명기구의 비상 유닛이 비상 운전 시 내는 광속(lm). 부품의 값과 무관; 0: 부품의 값을 따름
 Machine id (default: the busbar machine)	기계 ID(기본값: 부스바 가공기)
 Machine id (default: the machine of the face)	기계 ID(기본값: 해당 면의 기계)
+Machine id (default: the machine of the sheets)	기계 ID(기본값: 판의 기계)
 Machine id (snake_case)	기계 ID(snake_case)
 Machine id {} is not snake_case	기계 ID {}이(가) snake_case가 아닙니다
 Machine of that face (empty: the sheet machine)	해당 면의 기계(비워 두면 판금 기계)
@@ -918,7 +924,6 @@ No dimension {}	치수 {} 없음
 No earth electrode {} in building {}	건물 {1}에 접지극 {0}이(가) 없습니다
 No entry for {} and {}	{}과(와) {}에 대한 항목이 없습니다
 No freestanding PV array {}	지상형 태양광 어레이 {}이(가) 없습니다
-No hose {}	호스 {} 없음
 No identifier {} in the project	프로젝트에 식별자 {}이(가) 없습니다
 No kind of blind is \"{}\": fabric or slats	\"{}\"은(는) 블라인드 종류가 아닙니다: fabric 또는 slats
 No luminaire is item {}	항목 {}인 조명기구가 없습니다
@@ -1263,6 +1268,7 @@ Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	프로젝트 전체의 자유 텍스트, 기능 텍스트, 페이지, 장치 및 케이블 설명에서 텍스트를 바꿉니다. 릴리스된 페이지는 그대로 유지됩니다
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	참조 도면의 도면을 DXF 텍스트로 주어진 새 판으로 교체합니다: 배치와 전환한 레이어는 유지됩니다(reload_reference_drawings 도구는 연결된 파일을 읽습니다)
+Replaces the machine of the same id, which is refused otherwise	ID가 같은 기계를 바꿉니다. 지정하지 않으면 거부됩니다
 Report blocks and report schemes	보고서 블록 및 보고서 스키마
 Report name as shown by list_reports	list_reports에 표시되는 보고서 이름
 Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
@@ -1478,6 +1484,7 @@ Take the blind away	블라인드 제거
 Take the cut lengths over as cable lengths	절단 길이를 케이블 길이로 적용
 Take the light distribution away	배광 제거
 Take the year of weather away	기상 연도 제거
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	내보내기 cnc_machine의 파일에서 기계를 공구, 예외 및 프로그램 형식과 함께 프로젝트로 가져옵니다. 이 버전이 알지 못하는 파일의 설정은 unknown에 표시됩니다
 Takes a piece of furniture out of its room	방에서 가구를 제거합니다
 Takes a task area out of its room	방에서 작업 영역을 제거합니다
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	심볼, 전선 또는 케이블 정의 선의 텍스트를 자동 위치와 설정으로 되돌립니다. 필드를 지정하지 않으면 심볼의 태그, 이름, 상호 참조 및 그래픽 텍스트의 위치만 되돌립니다
@@ -1521,6 +1528,7 @@ The classes may overlap (no collision)	클래스가 겹칠 수 있음(충돌 아
 The clocks run in the time zone of the longitude of the plot again	시계가 다시 부지 경도의 시간대로 갑니다
 The configuration (JSON)	구성(JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	기호 {}의 연결점({})이 부품 {}의 어떤 기능의 연결점과도 일치하지 않습니다({})
+The content of the file (JSON)	파일의 내용(JSON)
 The copies would leave the page	복사본이 페이지 밖으로 나갑니다
 The counting step must be at least 1	번호 증가 단계는 1 이상이어야 합니다
 The cross references (default: shown)	상호 참조(기본값: 표시)
@@ -1615,6 +1623,7 @@ The width factor must be from 0.1 to 10	폭 계수는 0.1에서 10 사이여야 
 The wire has no length	연결의 길이가 없습니다
 The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는 horizontal
 The wrap width must not be negative	줄 바꿈 너비는 음수일 수 없습니다
+There is another machine {} already: replace it, or give the new one another id	다른 기계 {}이(가) 이미 있습니다. 바꾸거나 새 기계에 다른 ID를 지정하십시오
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	장착 플레이트의 열 시뮬레이션: 공기 온도, 핫스팟, 열원 및 각 장치의 온도
 Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	외벽의 두께(mm), 0~2000 (기본값 300): 창문의 개구부도 그만큼 깊습니다
@@ -1634,7 +1643,7 @@ Top edge in mm from the top of the title block area	위쪽 가장자리, 표제�
 Top edge in the coordinates of the face it is parallel to, mm	평행한 면의 좌표에서 위쪽 가장자리, mm
 Top edge on the face in mm	면에서의 위쪽 가장자리(mm)
 Top edge on the mounting plate in mm	장착 플레이트 위의 위쪽 가장자리(mm)
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	외함의 총 중량(kg): 외함 자체 부품(본체, 벽, 받침대)과 그 안에 장착된 기기, 레일, 덕트, 부스바, 액세서리. 무게가 없는 부품과 부품이 없는 요소는 0 kg으로 계산하고 나열합니다
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	외함의 총 중량(kg): 외함 자체 부품(본체, 벽, 받침대), 그 안에 장착된 기기, 레일, 덕트, 부스바, 액세서리, 외함의 동바와 그 안의 케이블. 합계에 빠진 것이 있으면 complete는 false입니다: 무게가 없는 부품, 부품이 없는 요소, 무게 또는 경로가 없는 케이블, 단일 전선. 모두 나열하거나 개수로 표시합니다
 Translated line	번역된 줄
 Turn about the origin in degrees, counter-clockwise	원점을 중심으로 한 회전 각도(도), 시계 반대 방향
 Turn about the vertical in degrees, clockwise on the plan	수직축을 기준으로 한 회전(도), 평면도에서 시계 방향
@@ -1683,11 +1692,9 @@ Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}
 Unknown labels: {}	알 수 없는 레이블: {}
 Unknown level: {}	알 수 없는 수준: {}
-Unknown line type: {}	알 수 없는 라인 유형: {}
 Unknown machine kind {}	알 수 없는 기계 종류 {}
 Unknown marker category: {}	알 수 없는 마커 범주: {}
 Unknown material: {}	알 수 없는 재질: {}
-Unknown medium: {}	알 수 없는 매체: {}
 Unknown method {}	알 수 없는 방법 {}
 Unknown numbering scheme: {}	알 수 없는 번호 지정 체계: {}
 Unknown order: {}	알 수 없는 순서: {}
@@ -1815,6 +1822,7 @@ json (default), csv or xlsx (Excel, needs path)	json(기본값), csv 또는 xlsx
 keepout (default), power, control, signal or fluid	keepout(기본값), power, control, signal 또는 fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal 또는 other
 left, center, right, top, middle or bottom	left, center, right, top, middle 또는 bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (해당 끝 쪽으로 나란히), fit (레일, 케이블 덕트, 부스바의 양쪽 끝을 가장 가까운 덕트 또는 가장자리까지), fit_left, fit_right, fit_top, fit_bottom (해당 끝만), length (모두 같은 길이, fit 및 length는 변경하지 않은 항목의 ID를 refused로 반환), rotate, rail 또는 pattern
 left, right, above or below in the symbol's own orientation, or auto	심볼 자체 방향 기준 left, right, above 또는 below, 또는 auto
 left, right, above or below on the page, or auto (default)	페이지 기준 left, right, above 또는 below, 또는 auto (기본값)
 limit must be at least 1 and offset at least 0	limit은 1 이상, offset은 0 이상이어야 합니다

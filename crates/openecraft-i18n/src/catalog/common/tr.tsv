@@ -330,6 +330,8 @@ Height above the mounting plate	Montaj plakası üzerindeki yükseklik
 Highest short-circuit current	En yüksek kısa devre akımı
 History	Geçmiş
 Hose no.	Hortum no.
+Hose number	Hortum numarası
+Hoses and pipes	Hortumlar ve borular
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Ne kadar soluk çizildiği, kağıda doğru yüzde olarak (0: kendi renkleriyle)
 IT system	IT sistemi
 Identifier	Tanımlayıcı
@@ -508,6 +510,7 @@ No enclosure {}	{} panosu yok
 No escape route {}	Kaçış yolu {} yok
 No fixing {}	Sabitleme {} yok
 No furniture {}	Mobilya {} yok
+No hose {}	{} hortumu yok
 No item with id {}	{} kimlikli öğe yok
 No item {}	{} öğesi yok
 No items to save in {}	{} içinde kaydedilecek öğe yok
@@ -969,6 +972,7 @@ The symbol is placed in the project	Sembol projede kullanılıyor
 The template has no parameter {}	Şablonda {} parametresi yok
 The width and height of what the view shows dimensioned	Görünüşte gösterilen kısmın genişliği ve yüksekliği ölçülendirilir
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
+There is no room for the items side by side	Öğeler için yan yana yer yok
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Bu sayfa çerez kullanmaz, izleme yapmaz ve başka sunuculardan hiçbir şey yüklemez.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Bir akışkan parçasının bağlantı ağızlarının dişleri veya dış çapları, örn. G1/4 veya 8 mm: tüm bağlantı noktaları için bir tane ya da sıralarına göre her biri için bir tane, noktalı virgülle ayrılmış
@@ -1005,8 +1009,10 @@ Unknown function definition: {}	Bilinmeyen fonksiyon tanımı: {}
 Unknown kind of library item: {}	Bilinmeyen kütüphane öğesi türü: {}
 Unknown kind of library item: {} (kinds: {})	Bilinmeyen kütüphane öğesi türü: {} (türler: {})
 Unknown language: {}	Bilinmeyen dil: {}
+Unknown line type: {}	Bilinmeyen hat tipi: {}
 Unknown macro	Bilinmeyen makro
 Unknown macro box	Bilinmeyen makro kutusu
+Unknown medium: {}	Bilinmeyen ortam: {}
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown node: {}	Bilinmeyen düğüm: {}
 Unknown object class: {}	Bilinmeyen nesne sınıfı: {}

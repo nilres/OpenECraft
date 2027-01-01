@@ -1017,7 +1017,7 @@ Emergency unit	非常用ユニット
 Enclosure system	エンクロージャーシステム
 Enclosure {} added	エンクロージャー {} を追加しました
 Enclosure {} added in room {}	部屋 {1} にエンクロージャー {0} を追加しました
-Enclosure {} kg, mounted parts {} kg	エンクロージャー {} kg、取り付けた部品 {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	エンクロージャー {} kg、取り付けた部品 {} kg、銅バー {} kg、ケーブル {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	ノードのエンクロージャー (+CAB1)、デバイス (-M1)、機械の取付場所 (+M1)
 Enclosures and rooms	筐体と部屋
 Enclosures, devices to place and placed devices	筐体、配置するデバイスと配置済みのデバイス
@@ -1127,6 +1127,7 @@ First row	最初の行
 First rung	最初のラング
 First value	最初の値
 Fit all plastic covers	すべての樹脂カバーを取り付ける
+Fit in	間に収める
 Fit into the drawing area	作図領域に合わせる
 Fit level	レベルに合わせる
 Fit page	ページに合わせる
@@ -1310,8 +1311,6 @@ Horizontally	水平方向
 Hose / pipe {}	ホース / 配管 {}
 Hose / tube / pipe, sold by the metre	ホース / チューブ / 配管 (メートル単位販売)
 Hose defaults and PCT loops of the pre-planning	ホースの既定値と事前計画の計装ループ
-Hose number	ホース番号
-Hoses and pipes	ホースと配管
 Hoses rated below it are errors; 0 = not checked	これより定格の低いホースはエラーになります。0 = チェックしない
 Hours of sun	日照時間
 Hours of use	使用時間
@@ -1513,6 +1512,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D ビューで PVアレイのモジュールを非表示にします。レール、屋根フック、架台、接地、配線が見えます
 Leave repeated values of the first column blank	最初の列で繰り返される値を空白にする
 Left / top edge	左 / 上の端
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	変更なし ({}): 場所がない、配線ダクトが横切っている、または取り付けられたものが端の外になります
 Left button	左ボタン
 Left edges	左端
 Left leaf	左扉
@@ -1526,6 +1526,7 @@ Length of the rod	接地棒の長さ
 Length of wires that are not routed in the panel layout	盤レイアウトで配線ルートが設定されていない電線の長さ
 Length {}	長さ {}
 Length {} mm	長さ {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	選択したレール、ダクト、ブスバーの両端を、最も近い配線ダクトまたは端まで延長または短縮します
 Let AI agents use the open project	AI エージェントに開いているプロジェクトの使用を許可
 Let go	解放
 Lets 10 ms of the simulation pass while it is paused	一時停止中にシミュレーションを 10 ms 進めます
@@ -1751,6 +1752,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名前：letter（識別文字）、n（カウンター）、page、column と row（メイン機能の位置）を & で連結
 Navigators	ナビゲーター
 Neutral exchange file…	ニュートラル交換ファイル…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	常に計算外: 固定用部品、レールのスペーサー、ブスバーホルダー、ホースとチューブ
 New block	新しいブロック
 New cable	新しいケーブル
 New change request	新しい変更依頼
@@ -1906,6 +1908,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	変更されていません: {}
 Not changed: {}. Your version is kept in the Project server pane.	変更されていません: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	まだ接続されていません：機器もケーブルもありません。回路の保護機器を選んでください。
+Not counted, cables without a weight or a route: {}	計算外、重量または経路のないケーブル: {}
+Not counted, single wires: {} ({} m routed)	計算外、単線: {} (配線済み {} m)
 Not every setting of the settings files of this computer could be read	このコンピューターの設定ファイルの設定をすべて読み込むことはできませんでした
 Not found: {}	見つかりません: {}
 Not imported, as a standard of the project has them: {}	プロジェクトの規格にあるため、インポートしませんでした: {}
@@ -1966,6 +1970,7 @@ On the roof, joined to the air-termination conductors; move it to its place	屋�
 One counter for different identifying letters (-K1, -KT2, -KA3)	異なる識別文字に共通のカウンター (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	1 行に 1 つの書式: すべてで等しいオブジェクトは 1 行を共有します
 One leaf	片開き
+One length for the rails, ducts and busbars selected	選択したレール、ダクト、ブスバーを同じ長さにします
 One level down	1 レベル下へ
 One level up	1 レベル上へ
 One row per label	ラベルごとに 1 行
@@ -2101,6 +2106,7 @@ PV array {} lies outside the protection of the air-termination system	PVアレ�
 PV array {} of building {}: {} modules	建物 {1} の PVアレイ {0}：{2} 枚のモジュール
 PV array {} of building {}: {} modules, {} kWp	建物 {1} の PVアレイ {0}：{2} 枚のモジュール、{3} kWp
 PV arrays	PVアレイ
+Pack	寄せる
 Page back to main window	ページをメインウィンドウに戻す
 Page beside the 3D view	ページを 3D ビューの横に
 Page conditions	ページ条件
@@ -3053,6 +3059,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	ブラウザーには設定ファイルがありません。環境はプログラムの既定値のままです。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	ブラウザーは設定ファイルを保持しません: 名前と最近のプロジェクトはプログラムの既定値のままです。元に戻す回数はプロジェクトまたはプログラムの既定値から取られます。
 The cable whose shield this symbol connects	このシンボルがシールドを接続するケーブル
+The cables are still being routed: their weight may change	ケーブルはまだ配線中です: 重量は変わることがあります
 The change request is gone	変更依頼はもうありません
 The changes are written in English.	変更内容は英語で書かれています。
 The check failed: {}	チェックに失敗しました: {}
@@ -3874,6 +3881,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} 個の項目を削除しました
 {} items selected	{} 個の要素を選択
 {} items, {} %	{} 個のアイテム、{} %
+{} kg, incomplete	{} kg、不完全
 {} library items removed	{} 件のライブラリ項目を削除しました
 {} library items sent	{} 件のライブラリ項目を送信しました
 {} links created, {} function texts copied	{} 件のリンクを作成し、{} 件の機能テキストをコピーしました

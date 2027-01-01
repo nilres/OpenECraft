@@ -286,6 +286,29 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   au-dessus du dessous.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
+## Disposer, serrer et insérer
+
+Les propriétés de plusieurs éléments sélectionnés les alignent, les répartissent régulièrement et
+les **serrent** côte à côte vers la gauche, la droite, le haut ou le bas, avec un écart. Le premier
+élément d'une rangée reste en place, les autres s'en rapprochent. Chaque rangée est serrée pour
+elle-même, de même que les éléments de chaque rail et de chaque vantail de porte. Les appareils
+suivent leur rail. Ce qui n'est pas sélectionné, une goulotte par exemple, reste en place et n'est pas
+franchi. Si un élément devait quitter son rail ou la platine ou heurter quelque chose, rien ne
+bouge et la barre d'état l'indique.
+
+*Insérer entre* allonge ou raccourcit les rails, goulottes et jeux de barres sélectionnés, aux deux
+extrémités, jusqu'à la goulotte la plus proche, sinon jusqu'au bord de la platine, de la face ou du
+vantail, avec un écart. Une extrémité qui s'allonge s'arrête aussi devant un appareil ou un autre
+rail sur son chemin. Les goulottes sont ajustées avant les rails. Ce qui est monté sur un rail reste
+où il est. *Longueur* donne à tous une seule longueur ; leur extrémité gauche ou supérieure reste.
+Un rail reste tel quel s'il n'y a pas de place, si une goulotte passe en travers de son milieu ou si
+un appareil monté dessus se retrouvait au-delà de son extrémité ; la barre d'état les compte. Les
+contraintes ne retiennent rien : le contrôle signale celles qui ne sont plus respectées.
+
+La commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et
+`length`. Pour `fit` et `length`, sa réponse nomme les éléments laissés tels quels dans `refused`.
+
 ## Cotations et unités
 
 *Espace de montage › Cotation* dessine des cotations sur la face affichée dans la vue de face,
@@ -524,7 +547,7 @@ première section sont des commentaires ; dans une section, chaque ligne est éc
 
 | Sections | Variables |
 | --- | --- |
-| toutes | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm sous la tôle) |
+| toutes | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm sous la tôle) |
 | `[header]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | celles de `[tool]`, et `{x}`, `{y}`, `{item}`, `{seq}` |
@@ -537,6 +560,22 @@ l'attache. Une variable en capitales écrit sa valeur en capitales, et `{{` est 
 un modèle n'a pas de section est laissé au travail manuel, et le plan le nomme. Un modèle avec un réglage,
 une section ou une variable inconnus, un déplacement sans sa position ou un arc sans son centre est
 refusé. Rien ne vérifie que la machine comprend les lignes : essayez d'abord un nouveau modèle sans pièce.
+
+L'export `cnc_machine` écrit une machine avec ses outils, ses exceptions et son format de programme dans
+un fichier, et `import_cnc_machine` la reprend dans un autre projet. Si le projet a une autre machine du
+même identifiant, elle n'est remplacée qu'avec `replace=true` ; `id=…` garde les deux. Un fichier avec
+des données fausses ou manquantes est refusé. Les réglages que cette version ne connaît pas sont omis et
+nommés dans `unknown`.
+
+`program_name` dit comment les programmes d'une machine sont nommés, pour une commande qui n'accepte que
+des noms courts ou des numéros : `set_cnc_machine program_name="{enclosure_number}{number:3}"` donne
+`1001.nc`. Les variables sont `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}`
+(la place de l'armoire dans le projet) et `{number}` (la place de la tôle dans son armoire, les barres
+de cuivre en dernier) ; `{number:3}` a trois chiffres. En plus, un nom accepte les lettres de A à Z, les
+chiffres, `-` et `_`, et il doit distinguer les armoires et les tôles. Si deux programmes du projet
+avaient quand même le même nom, ou si Windows le réserve, une somme de contrôle est ajoutée et le plan
+le dit. Un numéro change quand une armoire ou une tôle est ajoutée ou supprimée avant lui. Un programme
+Heidenhain porte le même nom à l'intérieur, et un modèle l'a comme `{program}`.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 
@@ -612,10 +651,27 @@ article ; les rails, goulottes et jeux de barres leur longueur coupée (au mètr
 article vendu au mètre, sinon en pièces de la longueur de l'article). Les articles sans
 poids et les éléments sans article comptent pour 0 kg et sont listés sous la valeur,
 de même qu'une armoire sans article. Le
-poids est recalculé quand un article d'un appareil de l'armoire change. La commande
-`enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
-supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
-armoires compte entièrement dans chacune.
+poids est recalculé quand un article d'un appareil de l'armoire change. Un appareil placé
+dans plusieurs armoires compte entièrement dans chacune.
+
+Les *barres de cuivre* fabriquées pour l'armoire comptent comme du cuivre (8,93 g/cm³) avec leur
+longueur développée, leur section et leur nombre, sans les trous. Un *câble* compte avec sa
+longueur tracée dans l'armoire, réserve aux extrémités comprise ; un câble qui traverse
+plusieurs armoires juxtaposées, ou qui va dans une salle, compte dans chacune avec sa longueur à cet endroit. Il pèse
+ce qu'indique sa propriété *Poids du câble* (kg/km), sinon ce que pèse son article s'il est
+vendu au mètre. Les conducteurs sont dans le poids du câble et ne sont pas comptés une seconde fois.
+
+Rien n'est estimé. Tant qu'il manque quelque chose de l'armoire dans la valeur, elle porte la mention
+*incomplet*, et les lignes en dessous disent quoi : articles sans poids, éléments sans
+article, câbles sans poids ou sans tracé avec leur désignation, ainsi que le nombre et la longueur
+tracée des fils simples, dont le projet ne connaît pas encore le poids. Il en va de même
+tant que les câbles sont en cours de traçage. Ne sont jamais comptés, ni nommés à cet endroit :
+la visserie, les entretoises des rails, les supports de jeux de barres, les flexibles et les tubes ; ajoutez-les
+avant d'utiliser la valeur pour le levage ou pour la charge d'un plancher.
+
+La commande `enclosure_weight` donne la même valeur avec ses parts ; `complete` vaut false
+quand quelque chose manque. Pour une salle, elle donne ce qui y est monté et posé et nomme
+les armoires qui s'y trouvent, qui ont leur propre poids.
 
 ## Armoires juxtaposées
 

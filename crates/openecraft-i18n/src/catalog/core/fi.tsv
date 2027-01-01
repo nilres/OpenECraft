@@ -133,6 +133,7 @@ A plugin keeps a record in the project that names an object, and that object was
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
 A potential is not defined or defined twice, a wire differs in colour or cross-section from the definition of its potential, or green-yellow is not used for the protective conductor alone. Fix: define the potential once in the Potentials pane, and set the colour or cross-section of the wire back to that of the potential, or change the definition.	Potentiaalia ei ole määritetty tai se on määritetty kahdesti, johto poikkeaa väriltään tai poikkipinta-alaltaan potentiaalinsa määrityksestä tai keltavihreää ei käytetä pelkästään suojajohtimelle. Korjaus: määritä potentiaali kerran Potentiaalit-paneelissa ja palauta johdon väri tai poikkipinta-ala potentiaalin mukaiseksi tai muuta määritystä.
 A program accepts a finding under its own name: leave out user	Ohjelma hyväksyy havainnon omalla nimellään: jätä user pois
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Ohjelman nimessä voi paikkamerkkien lisäksi olla kirjaimia A–Z, numeroita sekä merkit - ja _
 A program on another computer has the project open, and this program cannot reach it: close the project there	Toisella tietokoneella oleva ohjelma pitää projektia auki, eikä tämä ohjelma tavoita sitä: sulje projekti siellä
 A project option switches page {} off: switch it on, or keep the pages	Projektivaihtoehto kytkee sivun {} pois päältä: kytke se päälle tai säilytä sivut
 A project option switches the page off	Projektivaihtoehto kytkee sivun pois päältä
@@ -2237,6 +2238,10 @@ PV generator	Aurinkosähkögeneraattori (PV)
 PV generator (single-line)	Aurinkosähkögeneraattori (yksiviivakaavio)
 PV inverter	Aurinkosähköinvertteri
 PV strings	Aurinkopaneeliketjut
+Pack downwards	Siirrä yhteen alas
+Pack to the left	Siirrä yhteen vasemmalle
+Pack to the right	Siirrä yhteen oikealle
+Pack upwards	Siirrä yhteen ylös
 Page / column (3.4.1)	Sivu / sarake (3.4.1)
 Page designation	Sivun tunnus
 Page designation (=A1+CAB1&EFS)	Sivun tunnus (=A1+CAB1&EFS)
@@ -3402,6 +3407,8 @@ The file is no weather file (EPW): its first line does not start with LOCATION	T
 The file is not an SVG drawing	Tiedosto ei ole SVG-piirustus
 The file names the ID {} more than once	Tiedosto mainitsee ID:n {} useammin kuin kerran
 The file names the device {} more than once	Tiedosto mainitsee laitteen {} useammin kuin kerran
+The file of the machine is too large	Koneen tiedosto on liian suuri
+The file of the machine lacks the setting {}	Koneen tiedostosta puuttuu asetus {}
 The file {} is outside the folder that may be used	Tiedosto {} on sallitun kansion ulkopuolella
 The files of the project are being written: commit again in a moment	Projektin tiedostoja kirjoitetaan parhaillaan: tee commit hetken kuluttua uudelleen
 The files that name the project are damaged or hold no project ID: whether the backup belongs to this project cannot be checked	Projektin nimeävät tiedostot ovat vioittuneet tai eivät sisällä projektitunnusta: varmuuskopion kuulumista tähän projektiin ei voida tarkistaa
@@ -3504,6 +3511,7 @@ The lock {} was left by a program that stopped and was taken over	Pysähtyneen o
 The loop does not end within a cycle	Silmukka ei pääty yhden kierron aikana
 The lower limit {} is above the upper limit {}	Alaraja {} on ylärajan {} yläpuolella
 The luminaire can hang 0 to {} mm below the ceiling	Katon valaisin voi riippua 0–{} mm katon alapuolella
+The machine cannot be read: {}	Konetta ei voi lukea: {}
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
 The macro contains itself: {}	Makro sisältää itsensä: {}
 The macro is empty	Makro on tyhjä
@@ -3603,6 +3611,8 @@ The prefix of {} must be 1 to 4 characters long	Kohteen {} etuliitteen on oltava
 The profile {} has no id or no country	Profiililla {} ei ole ID:tä tai maata
 The program cannot write to the project folder on the share: it may follow the project but not change it	Ohjelma ei voi kirjoittaa jaon projektikansioon: se voi seurata projektia, muttei muuttaa sitä
 The program cannot write to the project folder: it may follow the project but not change it	Ohjelma ei voi kirjoittaa projektikansioon: se voi seurata projektia, muttei muuttaa sitä
+The program name is longer than {} characters	Ohjelman nimi on pidempi kuin {} merkkiä
+The program name {} is taken, reserved or too long: the program is called {}	Ohjelman nimi {} on käytössä, varattu tai liian pitkä: ohjelman nimi on {}
 The program that has the project open does not answer ({}): {}	Projektin avannut ohjelma ei vastaa ({}): {}
 The program that has the project open gave an answer that does not fit the request	Projektin avannut ohjelma antoi vastauksen, joka ei sovi pyyntöön
 The program that has the project open is of another version: close it, then open the project again	Projektin avannut ohjelma on eri versiota: sulje se ja avaa projekti uudelleen
@@ -3826,6 +3836,7 @@ This function runs only inside the evaluator	Tämä funktio toimii vain evaluaat
 This git does not note what a merge left in the files, so changes in them could get lost: finish the merge with git, or install git 2.33 or newer	Tämä git-versio ei kirjaa, mitä yhdistäminen jätti tiedostoihin, joten niiden muutokset voivat kadota: viimeistele yhdistäminen gitillä tai asenna git 2.33 tai uudempi
 This host is not the computer you connected with before as {}.	Tämä isäntä ei ole sama tietokone, johon yhdistit aiemmin nimellä {}.
 This host was met before as {} and shows another name now.	Tämä isäntä tunnettiin aiemmin nimellä {}, ja se näyttää nyt toisen nimen.
+This is no file of a CNC machine	Tämä ei ole CNC-koneen tiedosto
 This is not the computer you connected with before as {}. Double-check the code before approving.	Tämä ei ole sama tietokone, johon yhdistit aiemmin nimellä {}. Tarkista koodi huolellisesti ennen hyväksymistä.
 This is subproject {} of {}	Tämä on projektin {1} aliprojekti {0}
 This project is not a subproject	Tämä projekti ei ole aliprojekti
@@ -3867,6 +3878,8 @@ Title blocks and report forms	Nimiöt ja raporttilomakkeet
 To order	Tilattava
 Tonne	Tonni
 Too warm: {}	Liian lämmin: {}
+Tool number {} is used twice	Työkalunumero {} on käytössä kahdesti
+Tool {} has no usable size	Työkalulla {} ei ole käyttökelpoista kokoa
 Total length (m)	Kokonaispituus (m)
 Total length (mm)	Kokonaispituus (mm)
 Total of {} devices	Yhteensä {} laitetta
@@ -3929,6 +3942,7 @@ Two connection symbols on page {} lie on the same point	Sivun {} kaksi liitossym
 Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read. Fix: delete one of the points, or give both the same values.	Kaksi määrityspistettä samassa yhteydessä antaa sille eri arvot, tai piste suunnittelee yhteyden, joka on jo piirretty, joten sen arvoja ei lueta. Korjaus: poista toinen pisteistä tai anna molemmille samat arvot.
 Two definitions of one potential can give its wires different values. Fix: delete one of the definitions in the Potentials pane, or give it another name.	Kaksi saman potentiaalin määritystä voi antaa sen johdoille eri arvot. Korjaus: poista toinen määrityksistä Potentiaalit-paneelissa tai anna sille toinen nimi.
 Two devices of this run would get the tag {}	Kaksi tämän numeroinnin laitetta saisi tunnuksen {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Kahta vierekkäistä numeroa ei voi erottaa: anna toiselle leveys, kuten {number:3}
 Two objects of the PLC hardware have the same name, address or slot, which the controller cannot tell apart. Fix: give one of them a free one.	Kahdella PLC-laitteiston objektilla on sama nimi, osoite tai korttipaikka, eikä ohjain pysty erottamaan niitä toisistaan. Korjaus: anna toiselle vapaa arvo.
 Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.	Kahdella sivulla on sama nimi, joten sivun nimeävä ristiviittaus tai katkospiste ei pysty erottamaan niitä toisistaan. Korjaus: nimeä tai numeroi toinen sivuista uudelleen.
 Two pages would get the same name	Kaksi sivua saisi saman nimen
@@ -3936,6 +3950,7 @@ Two part numbers differ only in upper and lower case. Most parts databases and E
 Two parts of the project have the same part number, so a device that names it finds only the first. Fix: delete one of the parts or give it a number of its own.	Kahdella projektin osalla on sama osanumero, joten sen mainitseva laite löytää vain ensimmäisen. Korjaus: poista toinen osista tai anna sille oma numero.
 Two points of an escape route lie on each other	Kaksi poistumisreitin pistettä on päällekkäin
 Two potentials of different names are joined. This is right at some places, for example N and PE at the point where they are separated, and a mistake elsewhere. Fix: accept the message if the joint is meant; otherwise separate the wires.	Kaksi erinimistä potentiaalia on yhdistetty toisiinsa. Tämä on joissakin kohdissa oikein, esimerkiksi N ja PE niiden erotuspisteessä, mutta muualla virhe. Korjaus: hyväksy ilmoitus, jos liitos on tarkoituksellinen; muuten erota johdot toisistaan.
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Kaksi ohjelmaa saisi saman nimen: tarvitaan {enclosure} tai {enclosure_number} sekä {sheet} tai {number}
 Two terminals or connection points of the device have the same designation, so a wiring list cannot tell them apart. Fix: give one of them another number.	Kahdella laitteen riviliittimellä tai liitäntäpisteellä on sama tunnus, joten johdotusluettelo ei pysty erottamaan niitä toisistaan. Korjaus: anna toiselle toinen numero.
 Two texts lie on or too close to each other, so neither can be read in print. Fix: move or turn one of them, or shorten it.	Kaksi tekstiä on päällekkäin tai liian lähellä toisiaan, joten kumpaakaan ei voi lukea tulosteessa. Korjaus: siirrä tai käännä toista niistä tai lyhennä sitä.
 Two-family house	Paritalo

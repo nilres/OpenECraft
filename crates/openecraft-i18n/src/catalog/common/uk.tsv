@@ -329,6 +329,8 @@ Height above the mounting plate	Висота над монтажною пане�
 Highest short-circuit current	Найбільший струм короткого замикання
 History	Журнал
 Hose no.	№ шланга
+Hose number	Номер шланга
+Hoses and pipes	Шланги й трубопроводи
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Наскільки бліде воно малюється, у відсотках до паперу (0: у власних кольорах)
 IT system	Система IT
 Identifier	Ідентифікатор
@@ -507,6 +509,7 @@ No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}
 No fixing {}	Немає кріплення {}
 No furniture {}	Немає меблів {}
+No hose {}	Немає шланга {}
 No item with id {}	Немає елемента з ідентифікатором {}
 No item {}	Немає елемента {}
 No items to save in {}	Немає елементів для збереження в {}
@@ -965,6 +968,7 @@ The sign-in was cancelled	Вхід скасовано
 The symbol is placed in the project	Символ використовується в проєкті
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
+There is no room for the items side by side	Немає місця, щоб розмістити елементи поруч
 Thermal	Тепловий режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою
@@ -1001,8 +1005,10 @@ Unknown function definition: {}	Невідоме визначення функц
 Unknown kind of library item: {}	Невідомий вид елемента бібліотеки: {}
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
+Unknown line type: {}	Невідомий тип лінії: {}
 Unknown macro	Невідомий макрос
 Unknown macro box	Невідома рамка макросу
+Unknown medium: {}	Невідоме середовище: {}
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown node: {}	Невідомий вузол: {}
 Unknown object class: {}	Невідомий клас об’єкта: {}
