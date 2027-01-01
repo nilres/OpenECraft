@@ -96,6 +96,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Un nume pe care serverul de proiecte îl cunoaște (utilizatorul conectat sau un nume de utilizator tastat pentru el) semnează comentariile, marcajele, aprobările și reviziile noi și este numele comparat cu aprobatorii. Fără el se scrie numele de mai sus; fără acesta, numele contului acestui computer sau creatorul proiectului.
 A new enclosure of the same part, bayed at this frame	O carcasă nouă din aceeași piesă, alăturată la acest cadru
 A new enclosure standing in this room	O carcasă nouă în această încăpere
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	O pagină nouă începe când valoarea coloanei diferă de cea a rândului de deasupra; sortați rândurile după ea
 A new project	Un proiect nou
 A new release is downloaded in the background and installed when you close OpenECraft.	O versiune nouă se descarcă în fundal și se instalează când închideți OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	O versiune nouă se descarcă în fundal și înlocuiește această instalare; este folosită de la următoarea pornire.

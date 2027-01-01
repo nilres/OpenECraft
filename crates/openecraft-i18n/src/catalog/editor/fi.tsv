@@ -160,6 +160,7 @@ A name not used in this folder, without /	Nimi, jota ei vielä käytetä tässä
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Projektipalvelimen tuntema nimi (kirjautunut käyttäjä tai sille kirjoitettu käyttäjänimi) allekirjoittaa kommentit, merkinnät, hyväksynnät ja uudet revisiot, ja sitä verrataan hyväksyjiin. Ilman sitä kirjoitetaan yllä oleva nimi; ilman sitäkin tämän tietokoneen tilin nimi tai projektin luoja.
 A new enclosure of the same part, bayed at this frame	Uusi saman osan kotelo liitettynä tähän kehykseen
 A new enclosure standing in this room	Uusi kotelo tähän tilaan
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Uusi sivu alkaa, kun sarakkeen arvo eroaa yllä olevan rivin arvosta; lajittele rivit sen mukaan
 A new project	Uusi projekti
 A new release is downloaded in the background and installed when you close OpenECraft.	Uusi versio ladataan taustalla ja asennetaan, kun suljet OpenECraftin.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Uusi versio ladataan taustalla ja se korvaa tämän asennuksen; sitä käytetään seuraavasta käynnistyksestä alkaen.

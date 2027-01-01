@@ -97,6 +97,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	A projektkiszolgáló által ismert név (a bejelentkezett felhasználó vagy a hozzá beírt felhasználónév) írja alá a megjegyzéseket, jelöléseket, jóváhagyásokat és új revíziókat, és ezt a nevet hasonlítja össze a jóváhagyókkal. Enélkül a fenti név íródik be; anélkül a számítógép fiókneve vagy a projekt létrehozója.
 A new enclosure of the same part, bayed at this frame	Ugyanannak a cikknek egy új szekrénye, ehhez a kerethez sorolva
 A new enclosure standing in this room	Új szekrény ebben a helyiségben
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Új oldal kezdődik, amikor az oszlop értéke eltér a fölötte lévő sorétól; rendezze a sorokat eszerint
 A new project	Új projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Az új verzió a háttérben töltődik le, és az OpenECraft bezárásakor települ.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Az új verzió a háttérben töltődik le, és lecseréli ezt a telepítést; a következő indítástól használatos.

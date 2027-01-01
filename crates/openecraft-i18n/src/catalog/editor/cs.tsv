@@ -96,6 +96,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Jméno, které zná server projektů (přihlášený uživatel nebo pro něj zadané uživatelské jméno), podepisuje komentáře, značky, schválení a nové revize a je jménem porovnávaným se schvalovateli. Bez něj se zapíše jméno výše; bez toho jméno účtu tohoto počítače nebo autor projektu.
 A new enclosure of the same part, bayed at this frame	Nová skříň stejného dílu, připojená u tohoto rámečku
 A new enclosure standing in this room	Nová skříň v této místnosti
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Nová stránka začíná, jakmile se hodnota sloupce liší od hodnoty v řádku nad ní; seřaďte podle něj řádky
 A new project	Nový projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nová verze se stáhne na pozadí a nainstaluje se po zavření OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nová verze se stáhne na pozadí a nahradí tuto instalaci; použije se od příštího spuštění.

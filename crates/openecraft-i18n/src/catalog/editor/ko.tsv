@@ -95,6 +95,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	프로젝트 서버가 아는 이름(로그인한 사용자 또는 그를 위해 입력한 사용자 이름)이 주석, 마크업, 승인 및 새 리비전에 서명하며 승인자와 비교되는 이름입니다. 없으면 위의 이름이 기록되고, 그것도 없으면 이 컴퓨터의 계정 이름 또는 프로젝트의 작성자가 기록됩니다.
 A new enclosure of the same part, bayed at this frame	같은 부품의 새 외함을 이 프레임에 연결합니다
 A new enclosure standing in this room	이 방에 놓을 새 외함
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	열의 값이 위 행과 다를 때마다 새 페이지가 시작됩니다. 행을 이 열로 정렬하세요
 A new project	새 프로젝트
 A new release is downloaded in the background and installed when you close OpenECraft.	새 릴리스는 백그라운드에서 다운로드되며 OpenECraft를 닫으면 설치됩니다.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	새 릴리스는 백그라운드에서 다운로드되어 이 설치를 대체하며, 다음 실행부터 사용됩니다.

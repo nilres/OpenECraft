@@ -96,6 +96,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Ett namn som projektservern känner (den inloggade användaren eller ett användarnamn som skrivits för den) signerar kommentarer, markeringar, godkännanden och nya revisioner och är namnet som jämförs med godkännarna. Utan det skrivs namnet ovan; utan detta kontonamnet på den här datorn eller projektets skapare.
 A new enclosure of the same part, bayed at this frame	En ny kapsling av samma artikel, ihopbyggd vid denna ram
 A new enclosure standing in this room	En ny kapsling i det här rummet
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	En ny sida börjar när kolumnens värde skiljer sig från raden ovanför; sortera raderna efter den
 A new project	Ett nytt projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	En ny version laddas ned i bakgrunden och installeras när du stänger OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	En ny version laddas ned i bakgrunden och ersätter den här installationen; den används från nästa start.

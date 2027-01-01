@@ -96,6 +96,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Un nome noto al server dei progetti (l'utente connesso o un nome utente digitato per esso) firma commenti, annotazioni, approvazioni e nuove revisioni ed è il nome confrontato con gli approvatori. Senza di esso viene scritto il nome sopra; senza questo, il nome dell'account di questo computer o l'autore del progetto.
 A new enclosure of the same part, bayed at this frame	Un nuovo involucro dello stesso articolo, affiancato a questo telaio
 A new enclosure standing in this room	Un nuovo armadio in questo locale
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Una nuova pagina inizia quando il valore della colonna è diverso da quello della riga sopra; ordinare le righe in base a essa
 A new project	Un nuovo progetto
 A new release is downloaded in the background and installed when you close OpenECraft.	Una nuova versione viene scaricata in background e installata alla chiusura di OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Una nuova versione viene scaricata in background e sostituisce questa installazione; viene usata dal prossimo avvio.
