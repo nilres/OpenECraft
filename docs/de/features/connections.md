@@ -83,6 +83,13 @@ Kabeldimensionierung in Fuß statt in Metern an. Die Kabel behalten ihre Längen
 Auswertungsformular findet die Längenspalte in beiden Einheiten. Die Stückliste, die Tabellen, eigene
 Auswertungsdefinitionen und die Befehle bleiben bei Metern.
 
+*Alternativer Querschnitt* in den Eigenschaften eines Kabels enthält einen zweiten Wert in einer anderen Einheit, etwa `16 AWG`
+neben `1.5 mm²`. Er wird eingetippt; weder die Bemessung noch die Auswahl der Artikel liest ihn. Eigene Auswertungsdefinitionen und
+Ansichten lesen ihn als `cable.alternative_cross_section`. Das Kabel in Kurzform ergibt sich aus seinen Daten: `cable.size`
+(`4x1.5 mm²`), `cable.type_size` mit dem Typ davor, sofern der Typ die Größe nicht schon
+nennt, sowie `cable.size_length` und `cable.type_size_length` mit der Länge in der Einheit der Kabellängen. Ohne Adern oder ohne
+Querschnitt bleibt die Größe leer.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.

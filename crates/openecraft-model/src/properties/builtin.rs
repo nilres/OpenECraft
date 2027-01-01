@@ -679,4 +679,9 @@ pub(super) const ROWS: &[Row] = &[
     // F10.9 (E-10-092): what target tracking takes as a target, and the address scheme of new stations.
     r("project.plc_targets_alike", tr_const!("Target tracking treats sensors and actuators alike"), Project, General, Bool, "").setting(),
     r("project.plc_scheme", tr_const!("Address scheme of new PLC stations"), Project, General, Choice, "").of(PLC_SCHEMES).setting(),
+    // A second cross-section in another unit, typed in beside the first, and the cable in short (F09.1, F09.10).
+    r("cable.alternative_cross_section", tr_const!("Alternative cross-section"), Cable, General, Text, ""),
+    r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.size_length", tr_const!("Cores, cross-section and length"), Cable, General, Text, "").ro(),
+    r("cable.type_size_length", tr_const!("Type, cores, cross-section and length"), Cable, General, Text, "").ro(),
 ];

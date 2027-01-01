@@ -8634,6 +8634,27 @@
           "description": "Function text",
           "title": "cable.function_text"
         },
+        "0.565": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Alternative cross-section",
+          "title": "cable.alternative_cross_section"
+        },
         "0.76": {
           "anyOf": [
             {

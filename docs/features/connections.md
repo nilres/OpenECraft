@@ -75,6 +75,11 @@ window *Cables*, the cable overview, the cable connection diagram, the cable tot
 instead of metres. The cables keep their lengths, stored in metres; a report form finds the length column in either
 unit. The bill of materials, the tables, a report definition of your own and the commands stay in metres.
 
+*Alternative cross-section* in the properties of a cable holds a second value in another unit, such as `16 AWG` beside
+`1.5 mm²`. It is typed in, and neither the sizing nor the choice of parts reads it. Report definitions of your own and views read it as
+`cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
+`cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

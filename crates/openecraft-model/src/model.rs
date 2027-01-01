@@ -40,6 +40,7 @@ pub mod scripts;
 pub mod bill_numbers;
 pub mod graphics;
 pub mod potentials;
+pub mod cable_size;
 pub mod checks;
 pub mod mounting;
 pub mod preplanning;

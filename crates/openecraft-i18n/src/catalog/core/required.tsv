@@ -267,6 +267,7 @@ All aspects (with product)	Alle Aspekte (mit Produkt)	Tous les aspects (avec pro
 All devices of page {} are in the schematic already	Alle Geräte der Seite {} sind bereits im Stromlaufplan	Tous les appareils de la page {} sont déjà dans le schéma développé	Todos los equipos de la página {} ya están en el esquema desarrollado
 All harnesses as KBL files (ZIP)	Alle Kabelbäume als KBL-Dateien (ZIP)	Tous les faisceaux en fichiers KBL (ZIP)	Todos los mazos como archivos KBL (ZIP)
 All symbols of the library instead of those the project uses	Alle Symbole der Bibliothek statt der im Projekt verwendeten	Tous les symboles de la bibliothèque au lieu de ceux utilisés par le projet	Todos los símbolos de la biblioteca en lugar de los que usa el proyecto
+Alternative cross-section	Alternativer Querschnitt	Section alternative	Sección alternativa
 American wire gauge	Amerikanische Drahtstärke (AWG)	Calibre américain des fils (AWG)	Calibre de alambre estadounidense (AWG)
 Ammeter	Strommesser	Ampèremètre	Amperímetro
 Ammeter, reactive current	Strommesser, Blindstrom	Ampèremètre, courant réactif	Amperímetro, corriente reactiva
@@ -730,6 +731,7 @@ Cores against the cable part	Adern gegen den Kabelartikel	Conducteurs par rappor
 Cores and cross-section	Adern und Querschnitt	Conducteurs et section	Conductores y sección
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
+Cores, cross-section and length	Adern, Querschnitt und Länge	Conducteurs, section et longueur	Conductores, sección y longitud
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
 Corner radius (mm)	Eckenradius (mm)	Rayon d'angle (mm)	Radio de esquina (mm)
 Corridor	Korridor	Couloir	Pasillo
@@ -4047,6 +4049,8 @@ Type designation (%)	Typkennzeichen (%)	Désignation de type (%)	Designación de
 Type numbers	Typnummern	Références de type	Números de tipo
 Type of check	Art der Prüfung	Type de vérification	Tipo de comprobación
 Type of the part (%)	Typ des Artikels (%)	Type de l'article (%)	Tipo de la pieza (%)
+Type, cores and cross-section	Typ, Adern und Querschnitt	Type, conducteurs et section	Tipo, conductores y sección
+Type, cores, cross-section and length	Typ, Adern, Querschnitt und Länge	Type, conducteurs, section et longueur	Tipo, conductores, sección y longitud
 U max (V)	U max (V)	U max (V)	U máx. (V)
 U mean (V)	U mittel (V)	U moy. (V)	U media (V)
 U min (V)	U min (V)	U min (V)	U mín. (V)

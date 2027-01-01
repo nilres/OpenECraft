@@ -346,6 +346,22 @@ fn the_rating_of_a_part_is_a_property_that_can_be_set() {
     assert_eq!(get(&prj, &part, "part.current"), "");
 }
 
+/// F09.1, F09.10: the second cross-section is typed in and read by nothing else; the cable in short is computed.
+#[test]
+fn a_cable_has_a_second_cross_section_and_is_named_in_short() {
+    let mut prj = project();
+    let id = prj.new_id();
+    prj.cables.push(openecraft_core::model::Cable { id, tag: "-W77".into(), cable_type: "LIYCY".into(), cores: "1 2 GNYE".into(), cross_section: "1.5 mm²".into(), length: 3.048, ..Default::default() });
+    let cable = Object::Cable("-W77".into());
+    set(&mut prj, &cable, "cable.alternative_cross_section", "16 AWG").unwrap();
+    assert_eq!(get(&prj, &cable, "cable.alternative_cross_section"), "16 AWG");
+    assert_eq!(get(&prj, &cable, "cable.cross_section"), "1.5 mm²");
+    prj.wire_settings.cable_length_unit = openecraft_core::model::CableLengthUnit::Foot;
+    let short = ["cable.size", "cable.type_size", "cable.size_length", "cable.type_size_length"].map(|k| get(&prj, &cable, k));
+    assert_eq!(short, ["3x1.5 mm²", "LIYCY 3x1.5 mm²", "3x1.5 mm² 10 ft", "LIYCY 3x1.5 mm² 10 ft"]);
+    assert!(set(&mut prj, &cable, "cable.size", "9G9").is_err(), "computed");
+}
+
 #[test]
 fn builtin_property_ids_never_change() {
     // The table is append only: a line per built-in property, in the order of `ROWS`.

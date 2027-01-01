@@ -80,6 +80,13 @@ de câbles et du dimensionnement des câbles en pieds au lieu de mètres. Les c�
 enregistrées en mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La
 nomenclature, les tableaux, vos propres définitions de rapport et les commandes restent en mètres.
 
+*Section alternative* dans les propriétés d'un câble contient une seconde valeur dans une autre unité, par exemple `16 AWG` à côté
+de `1.5 mm²`. Elle est saisie à la main ; ni le dimensionnement ni le choix des articles ne la lit. Vos propres définitions de rapport
+et les vues la lisent sous `cable.alternative_cross_section`. Le câble en bref vient de ses données : `cable.size`
+(`4x1.5 mm²`), `cable.type_size` précédé du type sauf si celui-ci nomme déjà la
+taille, et `cable.size_length` et `cable.type_size_length` avec la longueur dans l'unité des longueurs de câbles. Sans conducteurs
+ou sans section, la taille reste vide.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

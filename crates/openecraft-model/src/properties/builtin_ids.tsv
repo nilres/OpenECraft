@@ -562,3 +562,7 @@
 562	project.harness_material
 563	project.plc_targets_alike
 564	project.plc_scheme
+565	cable.alternative_cross_section
+566	cable.type_size
+567	cable.size_length
+568	cable.type_size_length

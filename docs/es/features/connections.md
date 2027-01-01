@@ -81,6 +81,12 @@ cables y del dimensionado de cables en pies en lugar de metros. Los cables conse
 metros; un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las
 tablas, las definiciones de informe propias y los comandos siguen en metros.
 
+*Sección alternativa* en las propiedades de un cable contiene un segundo valor en otra unidad, por ejemplo `16 AWG` junto a
+`1.5 mm²`. Se escribe a mano; ni el dimensionado ni la elección de artículos la lee. Las definiciones de informe propias y las
+vistas la leen como `cable.alternative_cross_section`. El cable en breve sale de sus datos: `cable.size` (`4x1.5 mm²`), `cable.type_size` con el tipo delante salvo que este ya nombre el tamaño, y
+`cable.size_length` y `cable.type_size_length` con la longitud en la unidad de las longitudes de cables. Sin conductores o sin
+sección el tamaño queda vacío.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

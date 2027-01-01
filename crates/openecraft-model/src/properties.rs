@@ -2696,15 +2696,6 @@ fn device_price(prj: &Project, parts: Vec<(std::borrow::Cow<crate::parts::Part>,
     parts.into_iter().map(price).sum::<Option<f64>>().map(|sum| sum + 0.0)
 }
 
-/// The number of cores with the cross-section (`4x1.5`); empty while one of them is missing.
-fn cable_size(c: &Cable) -> String {
-    match c.core_list().len() {
-        0 => String::new(),
-        _ if c.cross_section.is_empty() => String::new(),
-        n => format!("{n}x{}", c.cross_section),
-    }
-}
-
 pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     let yes_no = |b: bool| if b { "true".to_string() } else { "false".to_string() };
     match obj {
@@ -2847,11 +2838,11 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "cable.cores" => c.cores.clone(),
                 "cable.core_count" => c.core_list().len().to_string(),
                 "cable.cross_section" => c.cross_section.clone(),
-                "cable.size" => cable_size(c),
                 "cable.length" => if c.length == 0.0 { String::new() } else { num(c.length as f64) },
                 "cable.part" => c.part.clone(),
                 "cable.diameter" => if c.diameter == 0.0 { String::new() } else { num(c.diameter as f64) },
-                _ => return None,
+                "cable.size" => cable_size::size(c),
+                _ => return cable_size::named(c, key, prj.wire_settings.cable_length_unit),
             })
         }
         Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Issue(_) | Object::Comment(_) | Object::Place(_) | Object::Derived(..) => None,
