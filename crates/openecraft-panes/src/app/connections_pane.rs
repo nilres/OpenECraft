@@ -7,6 +7,8 @@
 use super::pane_views::{self, PaneViews};
 use super::*;
 use openecraft_api::Plugins;
+use openecraft_core::conndef::Change;
+use std::collections::BTreeSet;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_view::{ViewParams, WireUnit};
 
@@ -32,11 +34,51 @@ pub struct ConnectionsPane {
     def: ViewDef,
     /// Drawn since the last [`ConnectionsPane::update`]: a hidden pane asks for nothing.
     shown: bool,
+    /// The connections chosen, by the first wire of each: the values below change all of them.
+    pub chosen: BTreeSet<u64>,
+    /// The one clicked last: Shift chooses up to it.
+    anchor: Option<u64>,
+    /// The values as typed, with the connections and the analysis they were made for.
+    typed: Option<(BTreeSet<u64>, u64, Typed)>,
+    /// Their description, for the same.
+    described: Option<(BTreeSet<u64>, u64, Option<String>)>,
     /// What the view was last asked for, also when it could not be had: the error holds until
     /// something changes.
     asked: Option<Stamp>,
     kept: Option<Vec<Line>>,
     error: Option<String>,
+}
+
+/// The values of the connections chosen as the fields show them: empty where they differ.
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Typed {
+    number: String,
+    color: String,
+    cross_section: String,
+    class: String,
+    description: String,
+}
+
+/// The description the definition points of the connections chosen give (none: they differ).
+fn description_of(session: &Session, units: &[&WireUnit]) -> Option<String> {
+    let index = openecraft_core::model::connection::Index::new(&session.prj, units.iter().flat_map(|u| &u.wires).map(|w| w.0).collect::<BTreeSet<_>>());
+    let of = |u: &WireUnit| {
+        let net = openecraft_core::netlist::Net { wires: u.wires.clone(), ..Default::default() };
+        let points = openecraft_core::wirenum::points_in(&session.prj, &index, &net);
+        points.iter().map(|c| &c.description).find(|d| !d.is_empty()).cloned().unwrap_or_default()
+    };
+    let first = units.first().map(|u| of(u))?;
+    units.iter().all(|u| of(u) == first).then_some(first)
+}
+
+impl Typed {
+    fn of(units: &[&WireUnit]) -> Typed {
+        let common = |f: fn(&WireUnit) -> &String| {
+            let first = units.first().map(|u| f(u).clone()).unwrap_or_default();
+            if units.iter().all(|u| *f(u) == first) { first } else { String::new() }
+        };
+        Typed { number: common(|u| &u.number), color: common(|u| &u.color), cross_section: common(|u| &u.cross_section), class: common(|u| &u.class), ..Default::default() }
+    }
 }
 
 /// What a click in the pane asks for.
@@ -48,6 +90,8 @@ pub struct ConnectionsOut {
     pub select: Option<Vec<(usize, u64)>>,
     /// The wire in whose middle a connection definition point is placed.
     pub define: Option<(usize, u64)>,
+    /// New values for the connections of these wires.
+    pub change: Option<(Vec<u64>, Change)>,
 }
 
 impl ConnectionsPane {
@@ -112,7 +156,9 @@ impl ConnectionsPane {
             ui.label(e.as_str());
         }
         ui.weak(tr_fmt!("{} connections", self.units().count()));
+        self.values(ui, session, &mut out);
         let lines = self.kept.as_deref().unwrap_or(&[]);
+        let mut clicked = None;
         let row_h = ui.spacing().interact_size.y.max(20.0);
         egui::ScrollArea::vertical().auto_shrink([false, false]).show_rows(ui, row_h, lines.len(), |ui, range| {
             for line in &lines[range] {
@@ -124,9 +170,14 @@ impl ConnectionsPane {
                     }
                 };
                 let first = unit.wires[0];
-                let r = ui.add(egui::Button::selectable(false, RichText::new(unit.title()).monospace()).truncate());
+                let r = ui.add(egui::Button::selectable(self.chosen.contains(&first.1), RichText::new(unit.title()).monospace()).truncate());
+                let details = [&unit.potential, &unit.color, &unit.cross_section, &unit.class, &unit.cable].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join(" · ");
+                let r = if details.is_empty() { r } else { r.on_hover_text(details) };
                 if r.clicked() {
-                    out.jump = Some(first);
+                    clicked = Some((first.1, ui.input(|i| i.modifiers)));
+                    if clicked.is_some_and(|(_, m)| !m.command && !m.shift) {
+                        out.jump = Some(first);
+                    }
                 }
                 r.context_menu(|ui| {
                     if ui.button(tr("Show")).clicked() {
@@ -141,7 +192,78 @@ impl ConnectionsPane {
                 });
             }
         });
+        if let Some((wire, m)) = clicked {
+            self.choose(wire, m);
+        }
         out
+    }
+
+    /// A click on the connection of `wire`: it alone, with Ctrl added or taken away, with Shift
+    /// all from the one clicked before.
+    fn choose(&mut self, wire: u64, m: egui::Modifiers) {
+        let shown: Vec<u64> = self.units().map(|u| u.wires[0].1).collect();
+        let at = |w: u64| shown.iter().position(|x| *x == w);
+        match (at(wire), self.anchor.and_then(at)) {
+            (Some(to), Some(from)) if m.shift => {
+                self.chosen = shown[from.min(to)..=from.max(to)].iter().copied().collect();
+                return;
+            }
+            _ if m.command => {
+                if !self.chosen.remove(&wire) {
+                    self.chosen.insert(wire);
+                }
+            }
+            _ => self.chosen = BTreeSet::from([wire]),
+        }
+        self.anchor = Some(wire);
+    }
+
+    /// The values of the connections chosen; one changed goes to all of them when its field is left.
+    fn values(&mut self, ui: &mut egui::Ui, session: &Session, out: &mut ConnectionsOut) {
+        // Those the filter or an edit took away are not changed unseen.
+        let units: Vec<&WireUnit> = self.kept.iter().flatten().filter_map(|l| if let Line::Unit(u) = l { Some(&**u) } else { None }).filter(|u| self.chosen.contains(&u.wires[0].1)).collect();
+        if units.is_empty() {
+            return;
+        }
+        let wires: Vec<u64> = units.iter().map(|u| u.wires[0].1).collect();
+        let stamp: BTreeSet<u64> = wires.iter().copied().collect();
+        let described = self.described.take().filter(|d| d.0 == stamp && d.1 == session.analysis.id).map_or_else(|| description_of(session, &units), |d| d.2);
+        let was = Typed { description: described.clone().unwrap_or_default(), ..Typed::of(&units) };
+        let mut typed = self.typed.take().filter(|t| t.0 == stamp && t.1 == session.analysis.id).map_or_else(|| was.clone(), |t| t.2);
+        let mut change = Change::default();
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, &super::counted(units.len(), tr("1 connection"), tr_fmt!("{} connections", units.len())));
+            let hint = |f: fn(&WireUnit) -> &String| if units.iter().any(|u| f(u) != f(units[0])) { tr("(several)") } else { "" };
+            egui::Grid::new("connection_values").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
+                let field = |ui: &mut egui::Ui, title: &str, text: &mut String, was: &str, hint: &str| {
+                    ui.label(title);
+                    let r = ui.add(egui::TextEdit::singleline(text).hint_text(hint).desired_width(110.0));
+                    ui.end_row();
+                    if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                        *text = was.to_string();
+                    }
+                    (r.lost_focus() && text.trim() != was).then(|| text.trim().to_string())
+                };
+                if units.len() == 1 {
+                    change.number = field(ui, tr("Wire number"), &mut typed.number, &was.number, tr("not numbered"));
+                }
+                change.color = field(ui, tr("Colour"), &mut typed.color, &was.color, hint(|u| &u.color));
+                change.cross_section = field(ui, tr("Cross-section"), &mut typed.cross_section, &was.cross_section, hint(|u| &u.cross_section));
+                let differs = hint(|u| &u.class);
+                let mut class = if typed.class.is_empty() { differs.to_string() } else { typed.class.clone() };
+                let shown = class.clone();
+                super::potentials_ui::class_field(ui, &mut class, &session.prj.connection_classes);
+                change.class = (class != shown).then_some(class);
+                change.description = field(ui, tr("Description"), &mut typed.description, &was.description, if described.is_none() { tr("(several)") } else { "" });
+            });
+        });
+        self.described = Some((stamp.clone(), session.analysis.id, described));
+        if change.is_empty() {
+            self.typed = Some((stamp, session.analysis.id, typed));
+        } else {
+            out.change = Some((wires, change));
+        }
+        ui.add_space(6.0);
     }
 }
 

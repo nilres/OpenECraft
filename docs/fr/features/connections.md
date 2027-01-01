@@ -358,6 +358,9 @@ d'un fil ou fixé par un point de définition de liaison ne vaut que pour ce fil
 Le bouton derrière le champ *Numéro de fil* donne le prochain numéro libre : les derniers chiffres du numéro comptés plus loin au-delà de
 tous les numéros utilisés, ou pour un champ vide le premier libre de la numérotation (commande `next_wire_number`). Le volet *Liaisons* liste les
 liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par source et cible, potentiel, classe, câble ou page.
+Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section, classe et description au-dessus de la
+liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
+reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
 
 ## Numérotation
 

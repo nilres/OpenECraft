@@ -355,6 +355,9 @@ ese hilo.
 El botón detrás del campo *Número de hilo* da el siguiente número libre: las últimas cifras del número contadas en adelante más allá de
 todos los números en uso, o con el campo vacío el primero libre de la numeración (comando `next_wire_number`). El panel *Conexiones* lista las
 conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen y destino, potencial, clase, cable o página.
+Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección, clase y descripción sobre la
+lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
+recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
 
 ## Numeración
 

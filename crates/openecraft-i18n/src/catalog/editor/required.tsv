@@ -51,6 +51,7 @@
 0: the length of the centre curve	0: die Länge der Mittellinie	0 : la longueur de la ligne médiane	0: la longitud de la línea central
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: die Lamellen liegen flach; 90: geschlossen, die äußere Kante unten; unter 0: die äußere Kante oben	0 : les lames sont à plat ; 90 : fermées, le bord extérieur en bas ; en dessous de 0 : le bord extérieur en haut	0: las lamas están planas; 90: cerradas, el borde exterior hacia abajo; por debajo de 0: el borde exterior hacia arriba
 1 cable duct	1 Kabelkanal	1 goulotte	1 canaleta
+1 connection	1 Verbindung	1 liaison	1 conexión
 1 connection drawn automatically	1 Verbindung automatisch gezeichnet	1 liaison tracée automatiquement	1 conexión dibujada automáticamente
 1 device	1 Gerät	1 appareil	1 equipo
 1 device gets a new tag	1 Betriebsmittel erhält ein neues BMK	1 appareil reçoit un nouveau repère	1 dispositivo recibe una nueva identificación

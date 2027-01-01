@@ -381,6 +381,9 @@ Verbindungsdefinitionspunkt gesetzt wird, gilt nur für diese Leitung.
 Die Schaltfläche hinter dem Feld *Leitungsnummer* gibt die nächste freie Nummer: die letzten Ziffern der Nummer über alle
 verwendeten Nummern weitergezählt, bei leerem Feld die erste freie der Nummerierung (Befehl `next_wire_number`). Der Bereich *Verbindungen* listet
 die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppiert sie nach Quelle und Ziel, Potenzial, Klasse, Kabel oder Seite.
+Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt, Klasse und Beschreibung über
+der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
+erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
 
 ## Nummerierung
 

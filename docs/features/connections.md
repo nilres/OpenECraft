@@ -322,6 +322,9 @@ for that wire alone.
 The button behind the field *Wire number* gives the next free number: the last digits of the number counted on past every
 number in use, or for an empty field the first free one of the numbering (command `next_wire_number`). The *Connections* pane lists the
 connections by number; *Choose view* in its menu (`⋯`) groups them by source and target, potential, class, cable or page.
+A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
+the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
+gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
 
 ## Numbering
 
