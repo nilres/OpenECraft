@@ -1473,6 +1473,7 @@ Number of sheets	Número de folhas
 Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Number of undo steps	Número de passos de desfazer
+Numbering schemes of terminals and pins	Esquemas de numeração de bornes e pinos
 Numbering schemes of the library items	Esquemas de numeração dos itens de biblioteca
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
@@ -2451,6 +2452,7 @@ The number of the simulation step is too large: {}	O número do passo da simula�
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
@@ -2469,6 +2471,7 @@ The pages were changed after the submission; submit the revision again	As págin
 The pairs the current passes through name connection point {}, which the definition does not have	Os pares pelos quais a corrente passa citam o ponto de conexão {}, que a definição não tem
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The part {} belongs in {}	A peça {} pertence a {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	As peças dão a designação {} mais de uma vez, ou um borne que não é numerado já a tem; marque as linhas a numerar
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	O esquema desenha a blindagem em extremidades diferentes das indicadas no cabo; a lista de conexões segue o esquema. Solução: coloque um símbolo de blindagem do cabo em cada extremidade onde a blindagem é conectada, ou altere as extremidades da blindagem do cabo.
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área

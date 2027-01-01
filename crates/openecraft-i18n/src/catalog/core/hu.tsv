@@ -1469,6 +1469,7 @@ Number of sheets	Lapok száma
 Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
 Number of undo steps	Visszavonási lépések száma
+Numbering schemes of terminals and pins	Sorkapcsok és érintkezőtűk számozási sémái
 Numbering schemes of the library items	A könyvtárelemek számozási sémái
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
@@ -2443,6 +2444,7 @@ The number of the simulation step is too large: {}	A szimulációs lépés szám
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} számozási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
 The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
 The option needs a name	Az opcióhoz név szükséges
@@ -2461,6 +2463,7 @@ The pages were changed after the submission; submit the revision again	Az oldala
 The pairs the current passes through name connection point {}, which the definition does not have	Az áram által átjárt párok a(z) {} csatlakozási pontot nevezik meg, amely a definícióban nincs
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The part {} belongs in {}	A(z) {} alkatrész helye: {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Az alkatrészek a(z) {} megnevezést többször adják, vagy egy nem számozott sorkapocsnak már ez van; jelölje ki a számozandó sorokat
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	A terv más végeken rajzolja az árnyékolást, mint amit a kábel megad; a kapcsolatlista a tervet követi. Megoldás: helyezzen kábelárnyékolás szimbólumot minden végre, ahol az árnyékolás csatlakozik, vagy módosítsa a kábel árnyékolásának végeit.
 The plot boundary crosses itself	A telekhatár önmagát metszi
 The plot boundary encloses no area	A telekhatár nem zár körül területet

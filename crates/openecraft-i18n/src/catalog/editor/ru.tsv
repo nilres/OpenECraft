@@ -15,6 +15,7 @@
 (set, type to replace)	(задан, введите для замены)
 (standard columns)	(стандартные столбцы)
 (top level)	(верхний уровень)
+(unchanged)	(без изменений)
 (whole project)	(весь проект)
 (your grid size)	(ваш шаг сетки)
 * (all)	* (все)
@@ -839,6 +840,7 @@ Description {}	Описание {}
 Descriptions	Описания
 Deselect	Снять выбор
 Designation side	Сторона обозначения
+Designations of the parts	Обозначения из изделий
 Designations separated by blanks; empty: those of the symbol	Обозначения через пробел; пусто: обозначения символа
 Designations with letters	Обозначения с буквами
 Destination: each end shows the connection point at the other end	Адресная: каждый конец показывает точку подключения на другом конце
@@ -1534,7 +1536,6 @@ KiCad netlist	Список цепей KiCad
 LM Studio (on this computer)	LM Studio (на этом компьютере)
 Label (grey)	Надпись (серая)
 Label field	Поле надписи
-Labeling scheme	Схема маркировки
 Ladder rungs	Ступени лестничной схемы
 Landscape	Альбомная
 Large dot	Крупная точка
@@ -1955,6 +1956,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Нет проложенных проводов: разместите устройства в компоновке шкафа.
 No saved views yet.	Сохранённых видов пока нет.
 No saved workspaces yet.	Сохранённых рабочих пространств пока нет.
+No scheme	Без схемы
 No segments yet: add one, or import a CSV / Excel file.	Сегментов пока нет: добавьте сегмент или импортируйте файл CSV / Excel.
 No segments yet: draw them in the plant layout.	Участков пока нет: нарисуйте их на плане установки.
 No shortcut	Нет сочетания клавиш
@@ -2522,6 +2524,7 @@ Remove numbers	Удалить номера
 Remove part	Удалить изделие
 Remove profile	Удалить профиль
 Remove property	Удалить свойство
+Remove scheme	Удалить схему
 Remove segment	Удалить сегмент
 Remove station	Удалить станцию
 Remove the definition (pages and devices keep the identifier)	Удалить определение (листы и устройства сохраняют идентификатор)
@@ -2629,7 +2632,6 @@ Review	Рецензирование
 Review ({})	Рецензирование ({})
 Revision marks	Отметки ревизий
 Revision overview	Обзор ревизий
-Revision style	Стиль ревизии
 Revision {} approved by {}	Ревизия {} утверждена пользователем {}
 Revision {} created	Ревизия {} создана
 Revision {} rejected by {}	Ревизия {} отклонена пользователем {}
@@ -3380,6 +3382,7 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится
 The project server has confirmed no save of this session yet	Сервер проектов ещё не подтвердил ни одного сохранения в этом сеансе
 The project server {} could not open {}.	Сервер проектов {} не смог открыть {}.
+The project uses the schemes of {}	Проект использует схемы из {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проект будет сохранён как {}. Там уже есть проект, он будет заменён.
 The project's list; a change here gives the kind a list of its own.	Список проекта; изменение здесь даёт виду собственный список.
 The project's own page templates as a file	Собственные шаблоны листов проекта в виде файла
@@ -3402,6 +3405,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Помещения уровня с их светильниками и рассчитанной освещённостью в виде карты; светильники на потолке перемещаются здесь
 The rooms of the level side by side; click the level again for all of the plant	Помещения этажа рядом друг с другом; щёлкните этаж ещё раз, чтобы увидеть всю установку
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Помещения с требуемой и достигнутой освещённостью и равномерностью; щелчок показывает помещение
+The scheme has this rule already	В схеме уже есть это правило
 The second fault is checked at the line-to-earth voltage	Двойное замыкание проверяется при напряжении между фазой и землёй
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Выбранное устройство выделяется на всех страницах: катушка со всеми её контактами, остальные функции устройства
 The selected devices side by side on the selected rail, from its left end	Выбранные устройства рядом друг с другом на выбранной рейке, начиная с её левого конца
@@ -3490,6 +3494,7 @@ This representation has no drawing to place	У этого представлен
 This value is no longer followed	Это значение больше не отслеживается
 This value is set by hand	Это значение задано вручную
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Это окно показывает панели нескольких проектов: перетащите проект в главное окно или в окно проекта
+Those the function templates of the parts name; a row without one stays as it is	Те, что называют шаблоны функций изделий; строка без такого остаётся как есть
 Three fingers	Три пальца
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Здесь должны сходиться три провода: один в его направлении и два поперёк. До тех пор соединение выстраивается в порядке схемы.
 Three-phase short-circuit current at the supply point	Ток трёхфазного короткого замыкания в точке питания
@@ -3587,6 +3592,7 @@ Use as project default	Использовать по умолчанию для �
 Use for all pages	Использовать для всех листов
 Use key	Использовать ключ
 Use main terminals	Использовать главные клеммы
+Use schemes	Использовать схемы
 Use the project's list	Использовать список проекта
 Use the title bar of the system	Использовать заголовок окна системы
 Used by {} pages	Используется листами: {}
@@ -3914,6 +3920,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фиксированная страница из другого проекта)
 {} (in development)	{} (в разработке)
 {} (locked by {})	{} (заблокировано пользователем {})
+{} (missing)	{} (отсутствует)
 {} (no such device)	{} (нет такого устройства)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (own list)	{} (собственный список)

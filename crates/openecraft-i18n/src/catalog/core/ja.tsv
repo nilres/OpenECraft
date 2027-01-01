@@ -1406,6 +1406,7 @@ Number of sheets	シート数
 Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Number of undo steps	元に戻す手順の数
+Numbering schemes of terminals and pins	端子とピンの番号体系
 Numbering schemes of the library items	ライブラリ項目の番号体系
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
@@ -2348,6 +2349,7 @@ The number of the simulation step is too large: {}	シミュレーションの�
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	リビジョン番号用に選択された番号体系はプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	種類 {} の番号体系は規格 {} からのもので、リストで {} より下にあります
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	種類 {} の番号体系は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	番号体系 {} は規格 {} のものです。プロジェクト独自のものを変更するには、規格から削除するか、その規格をリストから外してください
 The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
 The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
@@ -2366,6 +2368,7 @@ The pages were changed after the submission; submit the revision again	提出後
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	部品が名称 {} を複数回指定しているか、番号を付けない端子がすでに使用しています。番号を付ける行をマークしてください
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	図面のシールドの接続端がケーブルの設定と異なります。接続リストは図面に従います。対処: シールドを接続する各端にケーブルシールドのシンボルを配置するか、ケーブルのシールドの端の設定を変更してください。
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません

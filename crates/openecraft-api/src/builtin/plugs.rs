@@ -4,7 +4,7 @@
 use crate::builtin::common::edit_unreleased;
 use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::terminals::{numbered, numbering, target, MOVE_BEFORE, MOVE_STEPS, NUMBER_GAPS, NUMBER_LETTERS, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
+use super::terminals::{numbered, numbering, target, MOVE_BEFORE, MOVE_STEPS, NUMBER_BY_PART, NUMBER_GAPS, NUMBER_LETTERS, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SCHEME, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::member_numbers;
@@ -114,6 +114,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
             optional("ids", Kind::Ids, tr_const!("Ids of the symbols of the pins to number (see get_plug); without them all")),
+            NUMBER_SCHEME,
             NUMBER_START,
             NUMBER_STEP,
             NUMBER_PREFIX,
@@ -125,9 +126,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_BY_PART,
         ],
         run: |c, a| {
-            let rule = numbering(a)?;
+            let rule = numbering(c.project(), a)?;
             edit_unreleased(c, |prj| {
                 require_plug(prj, a.req("plug"))?;
                 let an = Analysis::build(prj);

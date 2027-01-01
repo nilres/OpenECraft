@@ -15,6 +15,7 @@
 (set, type to replace)	(angivet, skriv for at erstatte)
 (standard columns)	(standardkolonner)
 (top level)	(øverste niveau)
+(unchanged)	(uændret)
 (whole project)	(hele projektet)
 (your grid size)	(din gitterstørrelse)
 * (all)	* (alle)
@@ -840,6 +841,7 @@ Description {}	Beskrivelse {}
 Descriptions	Beskrivelser
 Deselect	Fravælg
 Designation side	Betegnelsens side
+Designations of the parts	Artiklernes betegnelser
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
 Designations with letters	Betegnelser med bogstaver
 Destination: each end shows the connection point at the other end	Destination: Hver ende viser tilslutningspunktet i den anden ende
@@ -1535,7 +1537,6 @@ KiCad netlist	KiCad-netliste
 LM Studio (on this computer)	LM Studio (på denne computer)
 Label (grey)	Etiket (grå)
 Label field	Etiketfelt
-Labeling scheme	Mærkningsskema
 Ladder rungs	Stigetrin
 Landscape	Liggende
 Large dot	Stor prik
@@ -1956,6 +1957,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Ingen førte ledninger: Placer enhederne i tavlelayoutet.
 No saved views yet.	Der er endnu ingen gemte visninger.
 No saved workspaces yet.	Der er endnu ingen gemte arbejdsområder.
+No scheme	Intet skema
 No segments yet: add one, or import a CSV / Excel file.	Ingen segmenter endnu: tilføj et, eller importér en CSV- / Excel-fil.
 No segments yet: draw them in the plant layout.	Ingen afsnit endnu: tegn dem i anlægslayoutet.
 No shortcut	Ingen genvej
@@ -2523,6 +2525,7 @@ Remove numbers	Fjern numre
 Remove part	Fjern artikel
 Remove profile	Fjern profil
 Remove property	Fjern egenskab
+Remove scheme	Fjern skema
 Remove segment	Fjern segment
 Remove station	Fjern station
 Remove the definition (pages and devices keep the identifier)	Fjern definitionen (sider og enheder beholder betegnelsen)
@@ -2630,7 +2633,6 @@ Review	Gennemsyn
 Review ({})	Gennemsyn ({})
 Revision marks	Revisionsmarkeringer
 Revision overview	Revisionsoversigt
-Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} er godkendt af {}
 Revision {} created	Revision {} er oprettet
 Revision {} rejected by {}	Revision {} er afvist af {}
@@ -3381,6 +3383,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.
+The project uses the schemes of {}	Projektet bruger skemaerne fra {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet ville blive gemt som {}. Der er allerede et projekt, som ville blive erstattet.
 The project's list; a change here gives the kind a list of its own.	Projektets liste; en ændring her giver typen sin egen liste.
 The project's own page templates as a file	Projektets egne sideskabeloner som fil
@@ -3403,6 +3406,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Et niveaus rum med deres armaturer og den beregnede belysningsstyrke som kort; armaturer på loftet flyttes her
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Rummene med krævet og opnået belysningsstyrke og jævnhed; et klik viser rummet
+The scheme has this rule already	Skemaet har allerede denne regel
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valgte enhed fremhæves på alle sider: en spole med alle dens kontakter, enhedens øvrige funktioner
 The selected devices side by side on the selected rail, from its left end	De markerede enheder side om side på den markerede skinne, fra dens venstre ende
@@ -3491,6 +3495,7 @@ This representation has no drawing to place	Denne repræsentation har ingen tegn
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
+Those the function templates of the parts name; a row without one stays as it is	Dem, som artiklernes funktionsskabeloner angiver; en række uden en forbliver, som den er
 Three fingers	Tre fingre
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Her skal tre ledere mødes: en i dets retning og to på tværs. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Three-phase short-circuit current at the supply point	Trefaset kortslutningsstrøm ved forsyningspunktet
@@ -3588,6 +3593,7 @@ Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
 Use main terminals	Brug hovedklemmer
+Use schemes	Brug skemaer
 Use the project's list	Brug projektets liste
 Use the title bar of the system	Brug systemets titellinje
 Used by {} pages	Bruges af {} sider
@@ -3915,6 +3921,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast side fra et andet projekt)
 {} (in development)	{} (under udvikling)
 {} (locked by {})	{} (låst af {})
+{} (missing)	{} (mangler)
 {} (no such device)	{} (intet sådant apparat)
 {} (not placed in the layout)	{} (ikke placeret i layoutet)
 {} (own list)	{} (egen liste)

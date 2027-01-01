@@ -378,6 +378,7 @@ Key	Chiave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazione, ad es. project.warn_moved o warn_moved
 Kind	Tipo
 Label	Etichetta
+Labeling scheme	Schema di marcatura
 Language	Lingua
 Languages	Lingue
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Indice di abbagliamento (UGR) massimo ammesso, da 10 a 40; 0: quello dell'uso
@@ -792,6 +793,7 @@ Restore	Ripristina
 Result	Risultato
 Reviewer	Revisore
 Revision	Revisione
+Revision style	Stile di revisione
 Revision {}	Revisione {}
 Rework	Rilavorazione
 Right	Destra
@@ -943,6 +945,7 @@ The identifier must not be empty	L'identificatore non può essere vuoto
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file
 The macro needs a name	La macro necessita di un nome
 The month is 1 to 12 and the day one of that month	Il mese va da 1 a 12 e il giorno è uno di quel mese
+The numbering scheme needs a name	Lo schema di numerazione richiede un nome
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Larghezza e altezza d'ingombro quotate (la profondità in una vista dall'alto; non in una vista isometrica)
 The part number must not be empty	Il codice articolo non può essere vuoto
 The plugin Project management is switched off	Il plugin Gestione progetti è disattivato
@@ -952,6 +955,7 @@ The price refers to this many units	Il prezzo si riferisce a questo numero di un
 The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The project has no collected file {}	Il progetto non ha alcun file raccolto {}
+The project has no numbering scheme {}	Il progetto non ha uno schema di numerazione {}
 The project is in no commit yet	Il progetto non è ancora in nessun commit
 The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
 The project name is empty	Il nome del progetto è vuoto
@@ -1063,6 +1067,7 @@ Wired	Cablato
 Wires	Conduttori
 Wiring	Cablatura
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Vi si svolge un lavoro pericoloso al buio: l'area mantiene un decimo del suo illuminamento, almeno 15 lx, in funzionamento di emergenza
+Workflow bundles	Gruppi di schemi
 Working plane	Piano di lavoro
 X position in mm (not for a whole page)	Posizione X in mm (non per una pagina intera)
 Y position in mm, downwards (not for a whole page)	Posizione Y in mm, verso il basso (non per una pagina intera)

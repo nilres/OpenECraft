@@ -15,6 +15,7 @@
 (set, type to replace)	(impostata, digita per sostituirla)
 (standard columns)	(colonne standard)
 (top level)	(livello superiore)
+(unchanged)	(invariato)
 (whole project)	(intero progetto)
 (your grid size)	(la tua dimensione della griglia)
 * (all)	* (tutti)
@@ -840,6 +841,7 @@ Description {}	Descrizione {}
 Descriptions	Descrizioni
 Deselect	Deseleziona
 Designation side	Lato della designazione
+Designations of the parts	Designazioni degli articoli
 Designations separated by blanks; empty: those of the symbol	Designazioni separate da spazi; vuoto: quelle del simbolo
 Designations with letters	Designazioni con lettere
 Destination: each end shows the connection point at the other end	Destinazione: ogni estremità mostra il punto di connessione dell'altra estremità
@@ -1535,7 +1537,6 @@ KiCad netlist	Netlist KiCad
 LM Studio (on this computer)	LM Studio (su questo computer)
 Label (grey)	Etichetta (grigia)
 Label field	Campo etichetta
-Labeling scheme	Schema di marcatura
 Ladder rungs	Pioli della scala
 Landscape	Orizzontale
 Large dot	Punto grande
@@ -1956,6 +1957,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Nessun conduttore instradato: posiziona i dispositivi nel layout quadro.
 No saved views yet.	Ancora nessuna vista salvata.
 No saved workspaces yet.	Ancora nessuna area di lavoro salvata.
+No scheme	Nessuno schema
 No segments yet: add one, or import a CSV / Excel file.	Ancora nessun segmento: aggiungine uno o importa un file CSV / Excel.
 No segments yet: draw them in the plant layout.	Ancora nessun tratto: disegnali nel layout dell'impianto.
 No shortcut	Nessun tasto di scelta rapida
@@ -2523,6 +2525,7 @@ Remove numbers	Rimuovi numeri
 Remove part	Rimuovi articolo
 Remove profile	Rimuovi profilo
 Remove property	Rimuovi proprietà
+Remove scheme	Rimuovi schema
 Remove segment	Rimuovi segmento
 Remove station	Rimuovi stazione
 Remove the definition (pages and devices keep the identifier)	Rimuovi la definizione (pagine e dispositivi mantengono l'identificatore)
@@ -2630,7 +2633,6 @@ Review	Riesame
 Review ({})	Riesame ({})
 Revision marks	Contrassegni di revisione
 Revision overview	Panoramica revisioni
-Revision style	Stile di revisione
 Revision {} approved by {}	Revisione {} approvata da {}
 Revision {} created	Revisione {} creata
 Revision {} rejected by {}	Revisione {} rifiutata da {}
@@ -3381,6 +3383,7 @@ The project of the last session is now kept in the browser's file system.	Il pro
 The project server does not answer: changes are not saved on it until the connection is back	Il server dei progetti non risponde: le modifiche non vengono salvate lì finché la connessione non torna
 The project server has confirmed no save of this session yet	Il server di progetto non ha ancora confermato alcun salvataggio di questa sessione
 The project server {} could not open {}.	Il server dei progetti {} non ha potuto aprire {}.
+The project uses the schemes of {}	Il progetto usa gli schemi di {}
 The project would be saved as {}. There is a project already, which would be replaced.	Il progetto verrebbe salvato come {}. Lì c'è già un progetto, che verrebbe sostituito.
 The project's list; a change here gives the kind a list of its own.	L'elenco del progetto; una modifica qui dà al tipo un elenco proprio.
 The project's own page templates as a file	I modelli di pagina propri del progetto come file
@@ -3403,6 +3406,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	I locali di un livello con i loro apparecchi di illuminazione e l'illuminamento calcolato come mappa; gli apparecchi di illuminazione a soffitto si spostano qui
 The rooms of the level side by side; click the level again for all of the plant	I locali del piano affiancati; clicca di nuovo sul piano per tutto l'impianto
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	I locali con l'illuminamento e l'uniformità richiesti e raggiunti; un clic mostra il locale
+The scheme has this rule already	Lo schema ha già questa regola
 The second fault is checked at the line-to-earth voltage	Il secondo guasto viene verificato alla tensione fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Il dispositivo selezionato è evidenziato in tutte le pagine: una bobina con tutti i suoi contatti, le altre funzioni del dispositivo
 The selected devices side by side on the selected rail, from its left end	I dispositivi selezionati affiancati sulla guida selezionata, a partire dalla sua estremità sinistra
@@ -3491,6 +3495,7 @@ This representation has no drawing to place	Questa rappresentazione non ha un di
 This value is no longer followed	Questo valore non viene più seguito
 This value is set by hand	Questo valore è impostato a mano
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Questa finestra mostra riquadri di più progetti: rilasciare il progetto sulla finestra principale o sulla finestra di un progetto
+Those the function templates of the parts name; a row without one stays as it is	Quelle indicate dai modelli di funzione degli articoli; una riga senza resta com’è
 Three fingers	Tre dita
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Qui devono incontrarsi tre conduttori: uno nella sua direzione e due trasversali. Fino ad allora il collegamento è concatenato nell'ordine dello schema.
 Three-phase short-circuit current at the supply point	Corrente di cortocircuito trifase nel punto di alimentazione
@@ -3588,6 +3593,7 @@ Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
 Use main terminals	Usa morsetti principali
+Use schemes	Usa schemi
 Use the project's list	Usa l'elenco del progetto
 Use the title bar of the system	Usa la barra del titolo del sistema
 Used by {} pages	Utilizzata da {} pagine
@@ -3915,6 +3921,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagina fissa di un altro progetto)
 {} (in development)	{} (in sviluppo)
 {} (locked by {})	{} (bloccato da {})
+{} (missing)	{} (mancante)
 {} (no such device)	{} (apparecchio inesistente)
 {} (not placed in the layout)	{} (non posizionato nel layout)
 {} (own list)	{} (elenco proprio)

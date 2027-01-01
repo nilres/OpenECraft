@@ -19,6 +19,7 @@
 (set, type to replace)	(gesetzt, zum Ersetzen eingeben)	(défini, saisir pour remplacer)	(definida, escriba para reemplazarla)
 (standard columns)	(Standardspalten)	(colonnes standard)	(columnas estándar)
 (top level)	(oberste Ebene)	(niveau supérieur)	(nivel superior)
+(unchanged)	(unverändert)	(inchangé)	(sin cambios)
 (unit of the property)	(Einheit der Eigenschaft)	(unité de la propriété)	(unidad de la propiedad)
 (whole project)	(ganzes Projekt)	(projet entier)	(proyecto completo)
 (your grid size)	(Ihre Rastergröße)	(votre taille de grille)	(su tamaño de rejilla)
@@ -1334,6 +1335,7 @@ Description {}	Beschreibung {}	Description {}	Descripción {}
 Descriptions	Beschreibungen	Descriptions	Descripciones
 Deselect	Abwählen	Désélectionner	Deseleccionar
 Designation side	Seite der Bezeichnung	Côté de la désignation	Lado de la designación
+Designations of the parts	Bezeichnungen der Artikel	Désignations des articles	Designaciones de los artículos
 Designations separated by blanks; empty: those of the symbol	Bezeichnungen durch Leerzeichen getrennt; leer: die des Symbols	Désignations séparées par des espaces ; vide : celles du symbole	Designaciones separadas por espacios; vacío: las del símbolo
 Designations with letters	Bezeichnungen mit Buchstaben	Désignations avec lettres	Designaciones con letras
 Destination: each end shows the connection point at the other end	Ziel: jedes Ende zeigt den Anschluss am anderen Ende	Destination : chaque extrémité indique le point de connexion à l'autre extrémité	Destino: cada extremo muestra el punto de conexión del otro extremo
@@ -2156,7 +2158,6 @@ Import parts (CSV / JSON)…	Artikel importieren (CSV / JSON)…	Importer des ar
 Import parts…	Artikel importieren…	Importer des articles…	Importar artículos…
 Import plot styles…	Plotstile importieren…	Importer les styles de tracé…	Importar estilos de trazado…
 Import project of another program…	Projekt eines anderen Programms importieren…	Importer le projet d'un autre programme…	Importar proyecto de otro programa…
-Import scheme	Importschema	Schéma d'importation	Esquema de importación
 Import scheme {} removed	Importschema {} entfernt	Schéma d'importation {} supprimé	Esquema de importación {} eliminado
 Import scheme {} saved	Importschema {} gespeichert	Schéma d'importation {} enregistré	Esquema de importación {} guardado
 Import selected ({})	Ausgewählte importieren ({})	Importer la sélection ({})	Importar selección ({})
@@ -2345,7 +2346,6 @@ L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything bl
 LM Studio (on this computer)	LM Studio (auf diesem Computer)	LM Studio (sur cet ordinateur)	LM Studio (en este equipo)
 Label (grey)	Beschriftung (grau)	Libellé (gris)	Etiqueta (gris)
 Label field	Beschriftungsfeld	Champ de libellé	Campo de etiqueta
-Labeling scheme	Beschriftungsschema	Schéma de repérage	Esquema de marcado
 Labels	Beschriftungen	Étiquettes	Etiquetas
 Ladder rungs	Leitersprossen	Barreaux d'échelle	Peldaños de escalera
 Landscape	Querformat	Paysage	Horizontal
@@ -2951,6 +2951,7 @@ No routed wires: place the devices in the panel layout.	Keine verlegten Drähte:
 No saved sign-in is available. Sign in with your password.	Keine gespeicherte Anmeldung vorhanden. Melden Sie sich mit Ihrem Passwort an.	Aucune connexion enregistrée n'est disponible. Connectez-vous avec votre mot de passe.	No hay ninguna sesión guardada disponible. Inicie sesión con su contraseña.
 No saved views yet.	Noch keine gespeicherten Ansichten.	Aucune vue enregistrée pour l'instant.	Aún no hay vistas guardadas.
 No saved workspaces yet.	Noch keine gespeicherten Arbeitsbereiche.	Aucun espace de travail enregistré.	Aún no hay espacios de trabajo guardados.
+No scheme	Kein Schema	Aucun schéma	Ningún esquema
 No segments yet: add one, or import a CSV / Excel file.	Noch keine Segmente: eines hinzufügen oder eine CSV- / Excel-Datei importieren.	Pas encore de segments : ajoutez-en un ou importez un fichier CSV / Excel.	Aún no hay segmentos: añada uno o importe un archivo CSV / Excel.
 No segments yet: draw them in the plant layout.	Noch keine Abschnitte: im Anlagenlayout zeichnen.	Aucun tronçon : dessinez-les dans le plan d'installation.	Aún no hay tramos: dibújelos en el plano de la instalación.
 No shaft yet: cables, tubes and pipes run through shafts from level to level.	Noch kein Schacht: Kabel, Schläuche und Rohre laufen durch Schächte von Ebene zu Ebene.	Aucune gaine : câbles, flexibles et tuyaux passent d'un niveau à l'autre par les gaines.	Aún no hay patinillos: cables, mangueras y tuberías pasan de nivel a nivel por los patinillos.
@@ -3793,6 +3794,7 @@ Remove part	Artikel entfernen	Retirer l'article	Quitar artículo
 Remove profile	Profil entfernen	Supprimer le profil	Eliminar perfil
 Remove property	Eigenschaft entfernen	Supprimer la propriété	Quitar propiedad
 Remove resolved check messages	Erledigte Prüfmeldungen entfernen	Supprimer les messages de contrôle résolus	Eliminar mensajes de comprobación resueltos
+Remove scheme	Schema entfernen	Retirer le schéma	Quitar esquema
 Remove segment	Segment entfernen	Supprimer le segment	Eliminar segmento
 Remove shield	Schirm entfernen	Supprimer le blindage	Quitar pantalla
 Remove station	Station entfernen	Supprimer la station	Eliminar estación
@@ -3950,7 +3952,6 @@ Review changes	Änderungen prüfen	Revoir les modifications	Revisar los cambios
 Revision markers	Revisionsmarken	Repères de révision	Marcas de revisión
 Revision marks	Revisionsmarken	Repères de révision	Marcas de revisión
 Revision overview	Revisionsübersicht	Vue d'ensemble des révisions	Resumen de revisiones
-Revision style	Revisionsstil	Style de révision	Estilo de revisión
 Revision {} approved by {}	Revision {} von {} genehmigt	Révision {} approuvée par {}	Revisión {} aprobada por {}
 Revision {} changed	Revision {} geändert	Révision {} modifiée	Revisión {} modificada
 Revision {} created	Revision {} angelegt	Révision {} créée	Revisión {} creada
@@ -4134,7 +4135,6 @@ Scheme placed again at {} symbols	Schema an {} Symbolen neu platziert	Schéma re
 Scheme {}	Schema {}	Schéma {}	Esquema {}
 Scheme {} applied	Schema {} übernommen	Schéma {} appliqué	Esquema {} aplicado
 Scheme {} deleted	Schema {} gelöscht	Schéma {} supprimé	Esquema {} eliminado
-Schemes	Schemata	Schémas	Esquemas
 Screws, nuts, washers and rivet nuts of the fixing points	Schrauben, Muttern, Scheiben und Einnietmuttern der Befestigungspunkte	Vis, écrous, rondelles et écrous à sertir des points de fixation	Tornillos, tuercas, arandelas y tuercas remachables de los puntos de fijación
 Scroll to the selected wire or component	Zum ausgewählten Draht oder Betriebsmittel blättern	Faire défiler jusqu'au fil ou composant sélectionné	Desplazarse hasta el hilo o componente seleccionado
 Scrolling	Scrollen	Défilement	Desplazamiento
@@ -5165,6 +5165,8 @@ The project server {} could not open {}.	Der Projektserver {} konnte {} nicht ö
 The project session has ended (it expired or the server restarted). The project is opened again with your sign-in; your changes are kept.	Die Projektsitzung ist beendet (abgelaufen oder der Server wurde neu gestartet). Das Projekt wird mit Ihrer Anmeldung erneut geöffnet; Ihre Änderungen bleiben erhalten.	La session du projet a pris fin (expirée ou le serveur a redémarré). Le projet est rouvert avec votre connexion ; vos modifications sont conservées.	La sesión del proyecto ha terminado (caducó o el servidor se reinició). El proyecto se vuelve a abrir con su inicio de sesión; sus cambios se conservan.
 The project session has ended: opening the project again…	Die Projektsitzung ist beendet: Das Projekt wird erneut geöffnet…	La session du projet a pris fin : réouverture du projet…	La sesión del proyecto ha terminado: abriendo el proyecto de nuevo…
 The project the files were read for is closed: none was taken	Das Projekt, für das die Dateien gelesen wurden, ist geschlossen: Es wurde keine übernommen	Le projet pour lequel les fichiers ont été lus est fermé : aucun n'a été repris	El proyecto para el que se leyeron los archivos está cerrado: no se incorporó ninguno
+The project uses the schemes it names	Das Projekt verwendet die genannten Schemata	Le projet utilise les schémas qu'il nomme	El proyecto usa los esquemas que nombra
+The project uses the schemes of {}	Das Projekt verwendet die Schemata von {}	Le projet utilise les schémas de {}	El proyecto usa los esquemas de {}
 The project was not saved.	Das Projekt wurde nicht gespeichert.	Le projet n'a pas été enregistré.	El proyecto no se ha guardado.
 The project would be saved as {}. There is a project already, which would be replaced.	Das Projekt würde als {} gespeichert. Dort gibt es schon ein Projekt, das ersetzt würde.	Le projet serait enregistré sous {}. Il y a déjà un projet à cet endroit, qui serait remplacé.	El proyecto se guardaría como {}. Allí ya hay un proyecto, que se reemplazaría.
 The project's list; a change here gives the kind a list of its own.	Die Liste des Projekts; eine Änderung hier gibt der Art eine eigene Liste.	La liste du projet ; une modification ici donne au type sa propre liste.	La lista del proyecto; un cambio aquí da al tipo una lista propia.
@@ -5207,6 +5209,7 @@ The saved sign-in belongs to a different account. Sign in again.	Die gespeichert
 The saved sign-in could not be checked. Check the connection or sign in with your password.	Die gespeicherte Anmeldung konnte nicht geprüft werden. Prüfen Sie die Verbindung oder melden Sie sich mit Ihrem Passwort an.	La connexion enregistrée n'a pas pu être vérifiée. Vérifiez la connexion réseau ou connectez-vous avec votre mot de passe.	No se pudo comprobar la sesión guardada. Compruebe la conexión o inicie sesión con su contraseña.
 The saved sign-in has expired or was revoked. Sign in again.	Die gespeicherte Anmeldung ist abgelaufen oder wurde widerrufen. Melden Sie sich erneut an.	La connexion enregistrée a expiré ou a été révoquée. Reconnectez-vous.	La sesión guardada ha caducado o se ha revocado. Vuelva a iniciar sesión.
 The saved sign-in was removed from this device.	Die gespeicherte Anmeldung wurde von diesem Gerät entfernt.	La connexion enregistrée a été supprimée de cet appareil.	La sesión guardada se ha eliminado de este dispositivo.
+The scheme has this rule already	Das Schema hat diese Regel bereits	Le schéma a déjà cette règle	El esquema ya tiene esta regla
 The second channel is identical to the first: its devices are installed twice	Der zweite Kanal ist gleich dem ersten: seine Betriebsmittel sind doppelt eingebaut	Le deuxième canal est identique au premier : ses appareils sont installés en double	El segundo canal es idéntico al primero: sus dispositivos están instalados dos veces
 The second fault is checked at the line-to-earth voltage	Der Doppelfehler wird mit der Spannung Leiter–Erde geprüft	Le double défaut est vérifié à la tension phase-terre	La doble falta se comprueba con la tensión fase-tierra
 The selected device in the 3D view of its cabinet or room, seen from close by	Das gewählte Betriebsmittel in der 3D-Ansicht seines Schaltschranks oder Raums, aus der Nähe	L'appareil sélectionné dans la vue 3D de son armoire ou de sa salle, vu de près	El equipo seleccionado en la vista 3D de su armario o sala, visto de cerca
@@ -5353,6 +5356,7 @@ This window can neither host the project on the share nor reach the program that
 This window shows panes of several projects: drop the file onto the main window or onto the window of a project	Dieses Fenster zeigt Bereiche mehrerer Projekte: Ziehen Sie die Datei auf das Hauptfenster oder auf das Fenster eines Projekts	Cette fenêtre affiche des volets de plusieurs projets : déposez le fichier sur la fenêtre principale ou sur la fenêtre d'un projet	Esta ventana muestra paneles de varios proyectos: suelte el archivo en la ventana principal o en la ventana de un proyecto
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dieses Fenster zeigt Bereiche mehrerer Projekte: Ziehen Sie das Projekt auf das Hauptfenster oder auf das Fenster eines Projekts	Cette fenêtre affiche des volets de plusieurs projets : déposez le projet sur la fenêtre principale ou sur la fenêtre d'un projet	Esta ventana muestra paneles de varios proyectos: suelte el proyecto en la ventana principal o en la ventana de un proyecto
 This working copy has a new client number: commit the change, then pull again	Diese Arbeitskopie hat eine neue Clientnummer: Committen Sie die Änderung, dann machen Sie den Pull noch einmal	Cette copie de travail a un nouveau numéro de client : faites le commit de la modification, puis refaites le pull	Esta copia de trabajo tiene un nuevo número de cliente: haga el commit del cambio y repita el pull
+Those the function templates of the parts name; a row without one stays as it is	Die, die die Funktionsvorlagen der Artikel nennen; eine Zeile ohne solche bleibt, wie sie ist	Celles que nomment les modèles de fonction des articles ; une ligne sans désignation reste telle quelle	Las que nombran las plantillas de función de los artículos; una fila sin ninguna queda como está
 Three fingers	Drei Finger	Trois doigts	Tres dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Hier müssen drei Verbindungslinien zusammentreffen: eine in seiner Richtung und zwei quer dazu. Bis dahin wird die Verbindung in der Reihenfolge des Schaltplans verkettet.	Trois fils doivent se rejoindre ici : un dans sa direction et deux en travers. Jusque-là, la liaison est chaînée dans l'ordre du schéma.	Aquí deben unirse tres cables: uno en su dirección y dos transversales. Hasta entonces la conexión se encadena en el orden del esquema.
 Three-phase short-circuit current at the supply point	Dreipoliger Kurzschlussstrom am Einspeisepunkt	Courant de court-circuit triphasé au point d'alimentation	Corriente de cortocircuito trifásica en el punto de alimentación
@@ -5493,6 +5497,7 @@ Use key	Schlüssel verwenden	Utiliser la clé	Usar la clave
 Use main terminals	Hauptklemmen verwenden	Utiliser les bornes principales	Usar bornes principales
 Use plugin default	Plugin-Standard verwenden	Utiliser la valeur par défaut du plugin	Usar el valor predeterminado del plugin
 Use saved sign-in	Gespeicherte Anmeldung verwenden	Utiliser la connexion enregistrée	Usar la sesión guardada
+Use schemes	Schemata verwenden	Utiliser les schémas	Usar esquemas
 Use the project's list	Liste des Projekts verwenden	Utiliser la liste du projet	Usar la lista del proyecto
 Use the title bar of the system	Titelleiste des Systems verwenden	Utiliser la barre de titre du système	Usar la barra de título del sistema
 Used by {} pages	Von {} Seiten verwendet	Utilisé par {} pages	Usado por {} páginas
@@ -5963,6 +5968,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} (frozen page)	{} (eingefrorene Seite)	{} (page figée)	{} (página congelada)
 {} (in development)	{} (in Entwicklung)	{} (en développement)	{} (en desarrollo)
 {} (locked by {})	{} (gesperrt von {})	{} (verrouillé par {})	{} (bloqueado por {})
+{} (missing)	{} (fehlt)	{} (manquant)	{} (falta)
 {} (no page)	{} (keine Seite)	{} (aucune page)	{} (ninguna página)
 {} (no such device)	{} (Gerät existiert nicht)	{} (appareil inexistant)	{} (el equipo no existe)
 {} (not placed in the layout)	{} (nicht im Aufbau platziert)	{} (non placé dans l'implantation)	{} (no colocado en el montaje)

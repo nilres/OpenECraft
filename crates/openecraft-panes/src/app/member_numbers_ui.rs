@@ -1,11 +1,11 @@
 //! The numbering of the terminals of a strip or the pins of a plug in the panes of both (roadmap
-//! F08.13): the marked rows and the card with the rule and what it would change. The number
+//! F08.13): the marked rows and the card with the rule, the schemes of the library and what it would change. The number
 //! commands (`number_terminals`, `number_plug_pins`) do it.
 
 use egui::RichText;
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::model::Project;
-use openecraft_core::member_numbers::{Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
+use openecraft_core::member_numbers::{self, Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
 use openecraft_core::member_order::{Move, SortBy};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
@@ -20,6 +20,10 @@ const SHOWN: usize = 40;
 pub struct NumberingUi {
     pub open: bool,
     pub rule: Numbering,
+    /// The scheme the rule was taken from; empty: none.
+    scheme: String,
+    /// The name the rule is saved by.
+    name: String,
     /// Ids of the symbols of the marked rows; none: all are numbered.
     pub marked: BTreeSet<u64>,
     /// The row marked last, from which a click with Shift marks.
@@ -58,13 +62,27 @@ impl NumberingUi {
     }
 }
 
+/// What is to be done after the card is drawn.
+#[derive(Clone, Debug, PartialEq)]
+pub enum CardOut {
+    /// The numbers are to be given.
+    Assign,
+    /// A scheme is to be saved or removed: the parameters of `set_member_numbering`.
+    Scheme(Value),
+}
+
+/// The parameters of `rule`, which the number commands and `set_member_numbering` share.
+fn rule_args(rule: &Numbering) -> Value {
+    json!({
+        "start": rule.start, "step": rule.step, "prefix": rule.prefix, "suffix": rule.suffix, "sequence": rule.sequence.key(), "letters": rule.letters.key(),
+        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort, "by_part": rule.by_part
+    })
+}
+
 /// The parameters of the number commands for `rule` on `tag`, given as the parameter `of`
 /// (`strip`, `plug`), and the marked symbols.
 pub fn args(of: &str, tag: &str, ids: &[u64], rule: &Numbering) -> Value {
-    let mut args = json!({
-        "start": rule.start, "step": rule.step, "prefix": rule.prefix, "suffix": rule.suffix, "sequence": rule.sequence.key(), "letters": rule.letters.key(),
-        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort
-    });
+    let mut args = rule_args(rule);
     args[of] = json!(tag);
     if of == "strip" {
         args["levels"] = json!(rule.levels.key());
@@ -137,14 +155,62 @@ fn choice<T: Copy + PartialEq>(ui: &mut egui::Ui, id: &str, value: &mut T, all: 
     });
 }
 
-/// The card with the rule and the changes `plan` finds for it; whether it is to be done.
+/// The schemes of the library: one chosen gives its rule to the card, and the rule of the card is saved by a name.
+fn schemes_row(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, off: Option<&str>) -> Option<CardOut> {
+    let all = member_numbers::schemes(prj);
+    // One removed elsewhere, or by an undo, is not chosen any more; its rule stays in the card.
+    if !all.iter().any(|s| s.name == st.scheme) {
+        st.scheme.clear();
+    }
+    let mut out = None;
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Scheme"));
+        let shown = if st.scheme.is_empty() { tr("No scheme") } else { &st.scheme };
+        let mut chosen = None;
+        egui::ComboBox::from_id_salt("numbering_scheme").selected_text(shown).show_ui(ui, |ui| {
+            if ui.selectable_label(st.scheme.is_empty(), tr("No scheme")).clicked() {
+                chosen = Some(None);
+            }
+            for s in &all {
+                if ui.selectable_label(st.scheme == s.name, &s.name).clicked() {
+                    chosen = Some(Some(*s));
+                }
+            }
+        });
+        if let Some(scheme) = chosen {
+            let scheme = scheme.cloned().unwrap_or_default();
+            (st.scheme, st.name, st.rule) = (scheme.name.clone(), scheme.name, scheme.rule);
+        }
+        ui.label(tr("Name"));
+        ui.add(egui::TextEdit::singleline(&mut st.name).desired_width(120.0));
+        let name = st.name.trim();
+        let why = off.or(name.is_empty().then(|| tr("The numbering scheme needs a name")));
+        let changed = prj.library_member_numbering(name).is_none_or(|s| s.rule != st.rule);
+        if ui.add_enabled(why.is_none() && changed && st.rule.problem().is_none(), egui::Button::new(tr("Save scheme"))).on_disabled_hover_text(why.unwrap_or(tr("The scheme has this rule already"))).clicked() {
+            let mut args = rule_args(&st.rule);
+            args["name"] = json!(name);
+            args["levels"] = json!(st.rule.levels.key());
+            st.scheme = name.to_string();
+            out = Some(CardOut::Scheme(args));
+        }
+        if !st.scheme.is_empty() && ui.add_enabled(off.is_none(), egui::Button::new(tr("Remove scheme"))).on_disabled_hover_text(off.unwrap_or_default()).clicked() {
+            out = Some(CardOut::Scheme(json!({ "name": st.scheme, "remove": true })));
+        }
+    });
+    out
+}
+
+/// The card with the rule and the changes `plan` finds for it; what is to be done.
 /// `terminals`: of a strip, which has levels; `off`: why the command is unavailable.
-pub fn numbering_card(ui: &mut egui::Ui, st: &mut NumberingUi, terminals: bool, off: Option<&str>, plan: impl FnOnce(&[u64], &Numbering) -> Result<Vec<Change>, String>) -> bool {
-    let mut run = false;
+pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, terminals: bool, off: Option<&str>, plan: impl FnOnce(&[u64], &Numbering) -> Result<Vec<Change>, String>) -> Option<CardOut> {
+    let mut out = None;
     openecraft_ui::ui_kit::card(ui, |ui| {
         openecraft_ui::ui_kit::card_header(ui, if terminals { tr("Number terminals") } else { tr("Number pins") });
+        out = schemes_row(ui, prj, st, off);
         let rule = &mut st.rule;
-        ui.horizontal_wrapped(|ui| {
+        ui.checkbox(&mut rule.by_part, tr("Designations of the parts")).on_hover_text(tr("Those the function templates of the parts name; a row without one stays as it is"));
+        let numbers = !rule.by_part;
+        ui.add_enabled_ui(numbers, |ui| ui.horizontal_wrapped(|ui| {
             ui.label(tr("Start value"));
             ui.add(egui::DragValue::new(&mut rule.start).range(0..=MAX_NUMBER).clamp_existing_to_range(true));
             ui.label(tr("Step"));
@@ -153,13 +219,13 @@ pub fn numbering_card(ui: &mut egui::Ui, st: &mut NumberingUi, terminals: bool, 
             ui.add(egui::TextEdit::singleline(&mut rule.prefix).desired_width(50.0));
             ui.label(tr("Suffix"));
             ui.add(egui::TextEdit::singleline(&mut rule.suffix).desired_width(50.0));
-        });
+        }));
         egui::Grid::new("numbering_rule").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Sequence"));
             let all: Vec<Sequence> = Sequence::ALL.into_iter().filter(|s| terminals || *s != Sequence::Level).collect();
-            choice(ui, "numbering_sequence", &mut rule.sequence, &all, Sequence::title);
+            ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_sequence", &mut rule.sequence, &all, Sequence::title));
             ui.label(tr("Designations with letters"));
-            choice(ui, "numbering_letters", &mut rule.letters, &Letters::ALL, Letters::title);
+            ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_letters", &mut rule.letters, &Letters::ALL, Letters::title));
             ui.end_row();
             ui.label(tr("Neutral conductor (N)"));
             choice(ui, "numbering_n", &mut rule.n, &Conductor::ALL, Conductor::title);
@@ -168,13 +234,13 @@ pub fn numbering_card(ui: &mut egui::Ui, st: &mut NumberingUi, terminals: bool, 
             ui.end_row();
             if terminals {
                 ui.label(tr("Levels of a block"));
-                choice(ui, "numbering_levels", &mut rule.levels, &Levels::ALL, Levels::title);
+                ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_levels", &mut rule.levels, &Levels::ALL, Levels::title));
                 ui.end_row();
             }
         });
         ui.horizontal_wrapped(|ui| {
             ui.checkbox(&mut rule.open_only, tr("Only designations with ?")).on_hover_text(tr("A ? is the place of a number not given yet"));
-            ui.checkbox(&mut rule.fill_gaps, tr("Fill gaps")).on_hover_text(tr("Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered"));
+            ui.add_enabled(numbers, egui::Checkbox::new(&mut rule.fill_gaps, tr("Fill gaps"))).on_hover_text(tr("Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered"));
             ui.checkbox(&mut rule.sort, tr("Sort by the new designations")).on_hover_text(tr("Otherwise everything keeps its place"));
         });
         let ids = st.ids();
@@ -201,13 +267,15 @@ pub fn numbering_card(ui: &mut egui::Ui, st: &mut NumberingUi, terminals: bool, 
         ui.horizontal(|ui| {
             // Sorting alone is something to do too.
             let ready = off.is_none() && changes.as_ref().is_ok_and(|c| !c.is_empty() || st.rule.sort);
-            run = ui.add_enabled(ready, egui::Button::new(tr("Assign numbers"))).on_disabled_hover_text(off.unwrap_or(tr("No designation changes."))).clicked();
+            if ui.add_enabled(ready, egui::Button::new(tr("Assign numbers"))).on_disabled_hover_text(off.unwrap_or(tr("No designation changes."))).clicked() {
+                out = Some(CardOut::Assign);
+            }
             if ui.button(tr("Close")).clicked() {
                 st.open = false;
             }
         });
     });
-    run
+    out
 }
 
 #[cfg(test)]

@@ -378,6 +378,7 @@ Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
 Label	Popisek
+Labeling scheme	Schéma popisování
 Language	Jazyk
 Languages	Jazyky
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Největší povolené hodnocení oslnění (UGR), 10 až 40; 0: hodnota využití
@@ -792,6 +793,7 @@ Restore	Obnovit
 Result	Výsledek
 Reviewer	Kontrolor
 Revision	Revize
+Revision style	Styl revize
 Revision {}	Revize {}
 Rework	Přepracování
 Right	Vpravo
@@ -943,6 +945,7 @@ The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
+The numbering scheme needs a name	Schéma číslování potřebuje název
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
 The part number must not be empty	Číslo artiklu nesmí být prázdné
 The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
@@ -952,6 +955,7 @@ The price refers to this many units	Cena se vztahuje na tento počet jednotek
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The project has no collected file {}	Projekt nemá shromážděný soubor {}
+The project has no numbering scheme {}	Projekt nemá schéma číslování {}
 The project is in no commit yet	Projekt zatím není v žádném commitu
 The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
 The project name is empty	Název projektu je prázdný
@@ -1063,6 +1067,7 @@ Wired	Zapojeno
 Wires	Vodiče
 Wiring	Zapojování
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Provádí se tam práce, která je ve tmě nebezpečná: oblast v nouzovém provozu udrží desetinu své osvětlenosti, nejméně 15 lx
+Workflow bundles	Sady schémat
 Working plane	Pracovní rovina
 X position in mm (not for a whole page)	Poloha X v mm (ne pro celou stránku)
 Y position in mm, downwards (not for a whole page)	Poloha Y v mm, směrem dolů (ne pro celou stránku)
