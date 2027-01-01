@@ -45,7 +45,9 @@ de commande).
 **Vues d'ensemble des ensembles et des cartes API** : la *Vue d'ensemble des ensembles* (`assembly_overview`) liste les
 ensembles utilisés avec leurs composants à toute profondeur : combien en a un ensemble et combien il en faut au projet.
 La *Vue d'ensemble des cartes API* (`plc_card_overview`) liste les cartes par station, châssis et emplacement avec leur
-article, les entrées et sorties dessinées et les octets qu'elles occupent dans l'image du processus.
+article, les entrées et sorties dessinées et les octets qu'elles occupent dans l'image du processus. La *Page de titre* (`title_page`)
+liste les données du projet lui-même : ses propriétés qui ont une valeur (nom, client, installation, réseau, nombre de
+pages …) et les vôtres, sans les réglages. La page de garde dessinée reste un type de page à part.
 
 **Barres de cuivre** : le rapport *Barres de cuivre* (`copper_bars`) liste les barres de
 cuivre pliées et percées de l'implantation (`add_copper_bar`) avec leur profil, leur

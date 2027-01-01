@@ -45,7 +45,9 @@ sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 **Baugruppen- und SPS-Kartenübersicht**: Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten
 Baugruppen mit ihren Bestandteilen in jeder Tiefe: wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die
 *SPS-Kartenübersicht* (`plc_card_overview`) listet die Karten nach Station, Baugruppenträger und Steckplatz mit
-Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im Prozessabbild belegen.
+Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im Prozessabbild belegen. Das *Titelblatt* (`title_page`) listet die Daten
+des Projekts selbst: seine Eigenschaften mit einem Wert (Name, Kunde, Anlage, Netz, Seitenzahl …) und die eigenen, keine
+Einstellungen. Das gezeichnete Deckblatt bleibt ein eigener Seitentyp.
 
 **Kupferschienen**: Die Auswertung *Kupferschienen* (`copper_bars`) listet die gebogenen
 und gebohrten Kupferschienen des Aufbaus (`add_copper_bar`) mit Profil, Anzahl,

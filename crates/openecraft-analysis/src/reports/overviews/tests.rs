@@ -1,7 +1,8 @@
 use super::*;
 use crate::reports::{table, Analysis};
 use openecraft_core::parts::Part;
-use openecraft_core::sample::demo_project;
+use openecraft_core::sample::{demo_project, EXAMPLES};
+use std::collections::BTreeSet;
 
 fn report(prj: &Project, kind: ReportKind) -> Table {
     table(prj, &Analysis::build(prj), kind)
@@ -57,4 +58,25 @@ fn the_plc_card_overview_has_every_card_with_its_use_and_addresses() {
     assert_eq!(["Station", "Slot number", "Role", "Description", "Input bytes", "Output bytes"].map(|h| of(&t, h)), ["PLC1", "2", "CPU", "Inputs of the hall", "4-5, 8", "3"]);
     prj.plc.stations[0].scheme = Scheme::Rockwell;
     assert_eq!(of(&report(&prj, ReportKind::PlcCardOverview), "Input bytes"), "");
+}
+
+#[test]
+fn the_title_page_has_the_data_of_the_project_and_no_settings() {
+    let mut prj = demo_project();
+    let set = |prj: &mut Project, key: &str, value: &str| properties::set(prj, &Object::Project, key, value).unwrap();
+    set(&mut prj, "project.customer", "ACME");
+    set(&mut prj, "project.mains_voltage", "400");
+    set(&mut prj, "project.min_text_height", "2.5");
+    prj.info.properties.insert("Hall".into(), "7".into());
+    let t = report(&prj, ReportKind::TitlePage);
+    assert_eq!(t.header_texts(), ["Property", "Value"]);
+    let of = |name: &str| t.rows.iter().find(|r| r[0] == name).map(|r| r[1].as_str());
+    assert_eq!((of("Project name"), of("Customer"), of("Hall")), (Some(prj.info.name.as_str()), Some("ACME"), Some("7")));
+    assert_eq!(of("Number of pages"), Some(prj.pages.len().to_string().as_str()));
+    assert!(t.rows.iter().any(|r| r[1] == "400 V"), "with its unit: {:?}", t.rows);
+    assert!(t.rows.iter().all(|r| !r[1].trim().is_empty() && !r[1].starts_with("2.5")), "no setting: {:?}", t.rows);
+    // What the examples show: data of the project alone.
+    let names: BTreeSet<String> = EXAMPLES.iter().map(|e| (e.build)()).flat_map(|p| report(&p, ReportKind::TitlePage).rows).map(|r| r[0].clone()).collect();
+    let shown = ["Company", "Created by", "Date", "Number of cables", "Number of devices", "Number of pages", "Project description", "Project name", "Project revision"];
+    assert_eq!(names.iter().map(String::as_str).collect::<Vec<_>>(), shown);
 }

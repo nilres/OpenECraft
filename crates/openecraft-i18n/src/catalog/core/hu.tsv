@@ -2572,6 +2572,7 @@ Timer relay coil, off-delay	Időrelé tekercse, elengedéskésleltetett
 Timer relay coil, on-delay	Időrelé tekercse, meghúzáskésleltetett
 Title block {} comes from standard {}, further down the list than {}	A(z) {} szövegmező a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
+Title page	Címlap
 To order	Rendelendő
 Tonne	Tonna
 Tool number {} is used twice	A(z) {} szerszámszám kétszer szerepel

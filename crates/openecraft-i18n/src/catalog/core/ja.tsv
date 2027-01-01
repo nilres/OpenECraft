@@ -2469,6 +2469,7 @@ Timer relay coil, off-delay	タイマーリレーコイル (オフディレー)
 Timer relay coil, on-delay	タイマーリレーコイル (オンディレー)
 Title block {} comes from standard {}, further down the list than {}	表題欄 {} は規格 {} からのもので、リストで {} より下にあります
 Title blocks and report forms	表題欄とレポートフォーム
+Title page	タイトルページ
 To order	発注数
 Tonne	トン
 Tool number {} is used twice	工具番号 {} が 2 回使われています

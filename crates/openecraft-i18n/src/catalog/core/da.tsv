@@ -2576,6 +2576,7 @@ Timer relay coil, off-delay	Spole til tidsrelæ, frafaldsforsinket
 Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title block {} comes from standard {}, further down the list than {}	Tegningshovedet {} kommer fra standarden {}, længere nede i listen end {}
 Title blocks and report forms	Tegningshoveder og rapportformularer
+Title page	Titelside
 To order	Skal bestilles
 Tonne	Ton
 Tool number {} is used twice	Værktøjsnummer {} bruges to gange

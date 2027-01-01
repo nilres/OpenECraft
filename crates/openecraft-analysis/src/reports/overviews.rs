@@ -1,4 +1,4 @@
-//! The overviews of the assemblies and of the PLC cards a project uses (roadmap F14.1).
+//! The overviews of the assemblies and of the PLC cards a project uses and of its own data (roadmap F14.1).
 
 use openecraft_core::index::{DeviceEntry, Index};
 use openecraft_core::model::plc_hw::{AddressArea, Scheme};
@@ -6,6 +6,7 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::Connection;
 use openecraft_core::panel::RoutedWire;
 use openecraft_core::parts;
+use openecraft_core::properties::{self, Object};
 use openecraft_core::table::Table;
 use openecraft_core::{plc, plc_hw};
 use openecraft_i18n::{tr, tr_const};
@@ -115,6 +116,21 @@ pub(super) fn plc_card_overview(prj: &Project, idx: &Index) -> Table {
             ],
             loc.map(|l| (l.page, l.sym_id)),
         );
+    }
+    t
+}
+
+/// The properties of the project that have a value, in the order of their definitions, and its free ones by name. No settings.
+pub(super) fn title_page(prj: &Project) -> Table {
+    let mut t = Table::with_widths(&[(tr_const!("Property"), 1.2), (tr_const!("Value"), 2.4)]);
+    for (key, def) in properties::keys_of(prj, &Object::Project, true, true).into_iter().filter(|(_, d)| !d.setting) {
+        let value = properties::display(prj, &Object::Project, &key);
+        if !value.trim().is_empty() {
+            t.push(vec![def.title_of(&key), value], None);
+        }
+    }
+    for (name, value) in prj.info.properties.iter().filter(|(k, v)| !v.trim().is_empty() && properties::def(prj, k).is_none()) {
+        t.push(vec![name.clone(), value.clone()], None);
     }
     t
 }

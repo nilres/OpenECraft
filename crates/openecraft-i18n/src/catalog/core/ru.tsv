@@ -2573,6 +2573,7 @@ Timer relay coil, off-delay	Катушка реле времени, с заде�
 Timer relay coil, on-delay	Катушка реле времени, с задержкой срабатывания
 Title block {} comes from standard {}, further down the list than {}	Основная надпись {} взята из стандарта {}, ниже по списку, чем {}
 Title blocks and report forms	Основные надписи и формы отчётов
+Title page	Титульный лист
 To order	Заказать
 Tonne	Тонна
 Tool number {} is used twice	Номер инструмента {} используется дважды

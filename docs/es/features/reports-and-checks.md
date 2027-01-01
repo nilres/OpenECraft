@@ -45,7 +45,9 @@ cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable
 **Resumen de conjuntos y de tarjetas PLC**: el *Resumen de conjuntos* (`assembly_overview`) lista los conjuntos usados
 con sus componentes a cualquier profundidad: cuántos tiene un conjunto y cuántos necesita el proyecto. El *Resumen de
 tarjetas PLC* (`plc_card_overview`) lista las tarjetas por estación, bastidor y ranura con su artículo, las entradas y
-salidas dibujadas y los bytes que ocupan en la imagen de proceso.
+salidas dibujadas y los bytes que ocupan en la imagen de proceso. La *Página de título* (`title_page`) lista los datos del propio
+proyecto: sus propiedades con valor (nombre, cliente, planta, red, número de páginas …) y las suyas propias, sin los
+ajustes. La portada dibujada sigue siendo un tipo de página aparte.
 
 **Pletinas de cobre**: el informe *Pletinas de cobre* (`copper_bars`) lista las pletinas
 de cobre dobladas y taladradas de la distribución (`add_copper_bar`) con su perfil, su

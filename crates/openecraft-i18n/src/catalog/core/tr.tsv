@@ -2585,6 +2585,7 @@ Timer relay coil, off-delay	Zaman rölesi bobini, düşmede gecikmeli
 Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title block {} comes from standard {}, further down the list than {}	Antet {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Title blocks and report forms	Antetler ve rapor formları
+Title page	Başlık sayfası
 To order	Sipariş edilecek
 Tonne	Ton
 Tool number {} is used twice	{} takım numarası iki kez kullanılıyor
