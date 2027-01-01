@@ -630,7 +630,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	其颜色（AutoCAD 颜色索引，1 到 255）
 Its name	其名称
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	如果新标识的设备已存在，则与其合并：功能、部件和数据归入该设备（默认关闭）
-Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	按端子排顺序将端子排的端子合并为多层端子：全部合并为一个，或按指定层数分组（8 个端子每组 3 个得到两个端子块和两个单层端子）；代号和跳线保持不变
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	按端子排顺序将端子排的端子合并为多层端子：全部合并为一个，或按指定层数分组（10 个端子每组 4 个得到两个端子块和两个单层端子）；代号和跳线保持不变
 Jumper number	跳线编号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇

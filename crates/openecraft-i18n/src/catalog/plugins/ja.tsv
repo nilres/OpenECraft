@@ -630,7 +630,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	その色 (AutoCAD の色番号、1 から 255)
 Its name	その名前
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	新しい名前のデバイスが存在する場合は結合します：機能、部品、データはそのデバイスに移ります（既定はオフ）
-Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	端子台の端子を端子台の順に多段端子へ結合します: すべてを 1 つに、または指定した段数ごとのグループにします (8 個の端子を 3 個ずつにすると 2 つのブロックと 2 つの単段端子になります)。名称とジャンパーは変わりません
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	端子台の端子を端子台の順に多段端子へ結合します: すべてを 1 つに、または指定した段数ごとのグループにします (10 個の端子を 4 個ずつにすると 2 つのブロックと 2 つの単段端子になります)。名称とジャンパーは変わりません
 Jumper number	ジャンパー番号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
