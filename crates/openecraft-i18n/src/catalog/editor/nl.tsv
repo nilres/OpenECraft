@@ -15,6 +15,7 @@
 (set, type to replace)	(ingesteld, typ om te vervangen)
 (standard columns)	(standaardkolommen)
 (top level)	(hoogste niveau)
+(unchanged)	(ongewijzigd)
 (whole project)	(hele project)
 (your grid size)	(je rastergrootte)
 * (all)	* (alle)
@@ -1524,7 +1525,6 @@ KiCad netlist	KiCad-netlijst
 LM Studio (on this computer)	LM Studio (op deze computer)
 Label (grey)	Label (grijs)
 Label field	Labelveld
-Labeling scheme	Markeringsschema
 Ladder rungs	Ladderrungen
 Landscape	Liggend
 Large dot	Grote punt
@@ -2603,7 +2603,6 @@ Review	Review
 Review ({})	Review ({})
 Revision marks	Revisiemarkeringen
 Revision overview	Revisieoverzicht
-Revision style	Revisiestijl
 Revision {} approved by {}	Revisie {} goedgekeurd door {}
 Revision {} created	Revisie {} gemaakt
 Revision {} rejected by {}	Revisie {} afgewezen door {}
@@ -3346,6 +3345,7 @@ The project of the last session is now kept in the browser's file system.	Het pr
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
 The project server has confirmed no save of this session yet	De projectserver heeft nog geen opslag van deze sessie bevestigd
 The project server {} could not open {}.	De projectserver {} kon {} niet openen.
+The project uses the schemes of {}	Het project gebruikt de schema's van {}
 The project would be saved as {}. There is a project already, which would be replaced.	Het project zou worden opgeslagen als {}. Daar staat al een project, dat zou worden vervangen.
 The project's list; a change here gives the kind a list of its own.	De lijst van het project; een wijziging hier geeft de soort een eigen lijst.
 The project's own page templates as a file	De eigen paginasjablonen van het project als bestand
@@ -3552,6 +3552,7 @@ Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
+Use schemes	Schema's gebruiken
 Use the project's list	Lijst van het project gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
 Used by {} pages	Gebruikt door {} pagina's
@@ -3878,6 +3879,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (vaste pagina uit een ander project)
 {} (in development)	{} (in ontwikkeling)
 {} (locked by {})	{} (vergrendeld door {})
+{} (missing)	{} (ontbreekt)
 {} (no such device)	{} (apparaat bestaat niet)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
 {} (own list)	{} (eigen lijst)
