@@ -808,6 +808,7 @@ Delete the group	De groep verwijderen
 Delete the layer; its items move to the default layer	De laag verwijderen; de elementen ervan gaan naar de standaardlaag
 Delete the property and all its values	Eigenschap met alle waarden verwijderen
 Delete the symbol {}?	Het symbool {} verwijderen?
+Delete this view	Deze weergave verwijderen
 Delete this workspace	Deze werkruimte verwijderen
 Delete variant	Variant verwijderen
 Delete zone	Zone verwijderen
@@ -1926,6 +1927,7 @@ No report pages to output	Geen rapportpagina's om uit te voeren
 No revision yet. Changes are tracked from the first revision on.	Nog geen revisie. Wijzigingen worden vanaf de eerste revisie bijgehouden.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Geen ruimtes: teken de ruimtes in de lay-outruimte en plaats armaturen op hun plafonds
 No routed wires: place the devices in the panel layout.	Geen gerouteerde draden: plaats de apparaten in de kastlay-out.
+No saved views yet.	Nog geen opgeslagen weergaven.
 No saved workspaces yet.	Nog geen opgeslagen werkruimten.
 No segments yet: add one, or import a CSV / Excel file.	Nog geen segmenten: voeg er een toe of importeer een CSV- / Excel-bestand.
 No segments yet: draw them in the plant layout.	Nog geen segmenten: teken ze in de installatielay-out.
@@ -2697,6 +2699,7 @@ Save the box content as the macro in the library	De inhoud van het kader als de 
 Save to project server	Opslaan op de projectserver
 Save to project server: {}	Opslaan op projectserver: {}
 Save to project server: {} – the connection is lost, saving tries again	Opslaan op projectserver: {} – de verbinding is verbroken, opslaan probeert het opnieuw
+Save view	Weergave opslaan
 Save workspace	Werkruimte opslaan
 Save workspace…	Werkruimte opslaan…
 Saved in the browser	Opgeslagen in de browser
@@ -2704,6 +2707,7 @@ Saved in {}, where the command line finds it too	Opgeslagen in {}, waar de opdra
 Saved the properties of {} (revision {})	Eigenschappen van {} opgeslagen (revisie {})
 Saved to	Opgeslagen in
 Saved to the project server (revision {})	Opgeslagen op de projectserver (revisie {})
+Saved views	Opgeslagen weergaven
 Saved workspaces	Opgeslagen werkruimten
 Saved {}, but the changes of another program could not be read: {}	{} opgeslagen, maar de wijzigingen van een ander programma konden niet worden gelezen: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} opgeslagen. Een ander programma heeft intussen bestanden van het project gewijzigd ({}): het project is opnieuw gelezen met die wijzigingen
@@ -4156,7 +4160,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
-Saved views	Opgeslagen weergaven
-No saved views yet.	Nog geen opgeslagen weergaven.
-Delete this view	Deze weergave verwijderen
-Save view	Weergave opslaan

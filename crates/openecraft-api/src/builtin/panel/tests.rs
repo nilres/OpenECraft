@@ -903,7 +903,7 @@ fn saved_views_are_replaced_by_name_and_one_of_an_enclosure_is_home() {
     let again = run(&mut s, "save_layout_view", json!({ "view": "Rear", "enclosure": "+C1", "yaw": 170, "section_axis": "z", "section_at": 80 })).unwrap();
     assert_eq!(again["section"], json!({ "axis": "z", "at": 80.0, "flip": false }));
     assert_eq!((&again["yaw"], &again["home"]), (&json!(170.0), &json!(true)));
-    assert_eq!(s.prj.layout.views.len(), 3);
+    assert_eq!(run(&mut s, "list_layout_views", json!({})).unwrap()["views"].as_array().unwrap().len(), 3);
     for (command, args) in [
         ("save_layout_view", json!({ "view": " ", "enclosure": "+C1" })),
         ("save_layout_view", json!({ "view": "X", "enclosure": "+C9" })),
