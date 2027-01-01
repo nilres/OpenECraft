@@ -543,7 +543,7 @@ la primera sección son comentarios; en una sección, cada línea se escribe en 
 
 | Secciones | Marcadores |
 | --- | --- |
-| todas | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm por debajo de la chapa) |
+| todas | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm por debajo de la chapa) |
 | `[header]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | los de `[tool]`, y `{x}`, `{y}`, `{item}`, `{seq}` |
@@ -557,6 +557,21 @@ llave. Aquello para lo que una plantilla no tiene sección se deja al trabajo ma
 Una plantilla con un ajuste, una sección o un marcador desconocidos, un movimiento sin su posición o un
 arco sin su centro se rechaza. Nada comprueba si la máquina entiende las líneas: pruebe primero una
 plantilla nueva sin pieza.
+
+La exportación `cnc_machine` escribe una máquina con sus herramientas, excepciones y formato de programa
+en un archivo, e `import_cnc_machine` la toma en otro proyecto. Si el proyecto tiene otra máquina del
+mismo id, solo se sustituye con `replace=true`; `id=…` conserva ambas. Un archivo con datos erróneos o
+incompletos se rechaza. Los ajustes que esta versión no conoce se omiten y se nombran en `unknown`.
+
+`program_name` dice cómo se llaman los programas de una máquina, para un control que solo admite nombres
+cortos o números: `set_cnc_machine program_name="{enclosure_number}{number:3}"` da `1001.nc`. Los
+marcadores son `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (el lugar del
+armario en el proyecto) y `{number}` (el lugar de la chapa en su armario, las barras de cobre al final);
+`{number:3}` tiene tres cifras. Además, un nombre admite letras de la A a la Z, cifras, `-` y `_`, y
+tiene que distinguir los armarios y las chapas. Si dos programas del proyecto tuvieran aun así el mismo
+nombre, o si Windows lo reserva, se añade una suma de comprobación y el plan lo dice. Un número cambia
+cuando antes de él se añade o se quita un armario o una chapa. Un programa Heidenhain lleva el mismo
+nombre dentro, y una plantilla lo tiene como `{program}`.
 
 ## Cableado virtual y grados de llenado de las canaletas
 
