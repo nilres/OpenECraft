@@ -331,7 +331,7 @@ fn template_presets(t: &mut SegmentTemplate, edited: &mut Edited, ui: &mut egui:
         }
         ui.label(tr("Level of detail"));
         let mut level: u32 = t.presets.get("level").and_then(|l| l.parse().ok()).unwrap_or_default();
-        let r = ui.add(egui::DragValue::new(&mut level).range(0..=99));
+        let r = ui.add(egui::DragValue::new(&mut level).range(0..=99).clamp_existing_to_range(false));
         edited.widget(&r, false);
         edited.done |= r.drag_stopped();
         if r.changed() {
