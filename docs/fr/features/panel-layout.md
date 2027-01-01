@@ -591,6 +591,15 @@ avaient quand même le même nom, ou si Windows le réserve, une somme de contr�
 le dit. Un numéro change quand une armoire ou une tôle est ajoutée ou supprimée avant lui. Un programme
 Heidenhain porte le même nom à l'intérieur, et un modèle l'a comme `{program}`.
 
+*Espace de montage › Usinage* ouvre l'usinage d'une armoire : chaque face usinée, chaque plan de montage
+et les barres de cuivre avec leur machine, leurs opérations, leur temps et leur programme CNC, et sous
+le tableau ce qui n'est pas fait comme dessiné, avec la raison. La machine d'une face se choisit dans le
+tableau. *Stratégie d'usinage* a les réglages de `machining_strategy`, *Machines et outils* les machines
+avec leurs outils, leurs exceptions, leur format de programme et leurs noms ; une machine modifiée est
+enregistrée avec *Appliquer*, en une seule étape d'annulation. L'icône d'une ligne enregistre son
+programme, *Enregistrer les programmes…* tous dans un fichier ZIP (l'export `cnc_programs`), et
+*Transmettre comme ordre* les enregistre comme ordre de fabrication.
+
 ## Câblage virtuel et taux de remplissage des goulottes
 
 Chaque liaison du schéma entre appareils placés est routée depuis son point de
