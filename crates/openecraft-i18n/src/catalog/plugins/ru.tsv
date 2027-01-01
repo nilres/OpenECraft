@@ -593,6 +593,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Точки разрыва ссылаются на: all (по умолчанию), star, pairs или chain
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
 Invalid form: {}	Недопустимая форма: {}
+Invalid page numbering: {}	Недопустимая нумерация страниц: {}
 Invalid region type: {}	Недопустимый тип области: {}
 Invalid report definition: {}	Недопустимое определение отчёта: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}

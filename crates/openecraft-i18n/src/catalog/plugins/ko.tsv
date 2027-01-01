@@ -588,6 +588,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
 Invalid form: {}	잘못된 양식: {}
+Invalid page numbering: {}	잘못된 페이지 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
 Invalid report definition: {}	잘못된 보고서 정의: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}

@@ -588,6 +588,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
 Invalid answer of the plugin: {}	插件的应答无效：{}
 Invalid form: {}	无效表单：{}
+Invalid page numbering: {}	无效的页面编号：{}
 Invalid region type: {}	无效的区域类型：{}
 Invalid report definition: {}	无效的报表定义：{}
 Invalid title block elements: {}	无效的标题栏元素：{}

@@ -197,6 +197,7 @@ Depth	Głębokość
 Descending	Malejąco
 Description	Opis
 Description (for a whole page: default the page description)	Opis (dla całej strony: domyślnie opis strony)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Opis wygenerowanych stron; {report}, {group}, {from}, {to}, {page}, {pages} i nazwy kolumn w nawiasach klamrowych są zastępowane; puste: tytuł raportu z grupą
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
@@ -947,6 +948,7 @@ The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rz�
 The macro needs a name	Makro wymaga nazwy
 The month is 1 to 12 and the day one of that month	Miesiąc to 1 do 12, a dzień jest jednym z dni tego miesiąca
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Całkowita szerokość i wysokość zwymiarowane (głębokość w widoku z góry; nie w widoku izometrycznym)
+The pages of a group take the function and location of its device tag instead of those of the block	Strony grupy przejmują funkcję i lokalizację jej oznaczenia zamiast tych z bloku
 The part number must not be empty	Numer artykułu nie może być pusty
 The plugin Project management is switched off	Wtyczka Zarządzanie projektami jest wyłączona
 The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona

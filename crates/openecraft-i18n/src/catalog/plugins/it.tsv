@@ -594,6 +594,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	I punti di interruzione rimandano a: all (predefinito), star, pairs o chain
 Invalid answer of the plugin: {}	Risposta del plugin non valida: {}
 Invalid form: {}	Modulo non valido: {}
+Invalid page numbering: {}	Numerazione delle pagine non valida: {}
 Invalid region type: {}	Tipo di regione non valido: {}
 Invalid report definition: {}	Definizione di report non valida: {}
 Invalid title block elements: {}	Elementi del cartiglio non validi: {}

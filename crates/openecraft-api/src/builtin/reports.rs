@@ -10,7 +10,7 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::forms::{self, ReportDef, ReportForm, ReportScheme};
 use openecraft_core::model::standards::scheme_key;
 use openecraft_core::model::{Page, PageKind, Project};
-use openecraft_core::report_blocks::{self, BlockLevel, ReportBlock};
+use openecraft_core::report_blocks::{self, BlockLevel, BlockNumbering, ReportBlock};
 use openecraft_core::structure::Aspect;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -71,6 +71,9 @@ impl Plugin for ReportBlocks {
                 optional("function", Kind::Str, tr_const!("Function (=) of the generated pages")),
                 optional("location", Kind::Str, tr_const!("Location (+) of the generated pages")),
                 optional("section", Kind::Str, tr_const!("Section of the generated pages (list_sections); empty: the section of the block's first page")),
+                optional("description", Kind::Str, tr_const!("Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group")),
+                optional("own_structure", Kind::Bool, tr_const!("The pages of a group take the function and location of its device tag instead of those of the block")),
+                optional("numbering", Kind::Object, tr_const!("Numbers the pages with every generation: offset (from the page before the block, 1: the next number), round (the next multiple of this number), every_group (offset and rounding for every group), subpages (further pages of a group as 20.1, 20.2); on false: the pages keep their names")),
                 optional("frozen", Kind::Bool, tr_const!("The block is not generated again and its pages keep the content they show now; false: they follow the report again")),
             ],
             move |c, a| set_report_block(c, a, &current(&r)),
@@ -345,6 +348,9 @@ pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Val
         "section": openecraft_core::sections::get(prj, b.section).map(|s| openecraft_core::sections::full_number(prj, s.id)).unwrap_or_default(),
         "auto": b.auto,
         "frozen": b.frozen,
+        "description": b.description,
+        "own_structure": b.own_structure,
+        "numbering": b.numbering,
         "pages": pages,
     })
 }
@@ -410,6 +416,15 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
         if let Some(id) = section {
             b.section = id;
         }
+        if let Some(v) = a.str("description") {
+            b.description = v.trim().to_string();
+        }
+        if a.value("own_structure").is_some() {
+            b.own_structure = a.flag("own_structure");
+        }
+        if let Some(v) = a.value("numbering") {
+            b.numbering = numbering(v)?;
+        }
         let b = prj.report_blocks[index].clone();
         if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report scheme: {}", b.scheme)));
@@ -420,6 +435,16 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
         }
         Ok(block_json(prj, &prj.report_blocks[index]))
     })
+}
+
+/// The numbering a caller gives: an object with some of its values, `on` false for none.
+fn numbering(v: &Value) -> Result<Option<BlockNumbering>, String> {
+    match v {
+        Value::Null => Ok(None),
+        Value::Object(o) if o.get("on").is_some_and(|on| on == false) => Ok(None),
+        Value::Object(o) if o.keys().all(|k| ["on", "offset", "round", "every_group", "subpages"].contains(&k.as_str())) => serde_json::from_value(v.clone()).map(Some).map_err(|e| tr_fmt!("Invalid page numbering: {}", e)),
+        _ => Err(tr_fmt!("Invalid page numbering: {}", v)),
+    }
 }
 
 fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {

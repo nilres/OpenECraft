@@ -889,6 +889,7 @@ Disconnection of final circuits	Végáramkörök lekapcsolása
 Distance	Távolság
 Distance between rungs (mm)	Létrafokok távolsága (mm)
 Distance from devices, rails and busbars	Távolság a készülékektől, sínektől és gyűjtősínektől
+Distance from the last page before the block; 1: the next number	Távolság a blokk előtti utolsó oldaltól; 1: a következő szám
 Distance in mm	Távolság mm-ben
 Distance of signals and fluids from power	A jelek és fluidok távolsága az erősáramtól
 Distance of the line	A vonal távolsága
@@ -1235,6 +1236,7 @@ Furniture	Bútor
 Furniture and task areas	Bútorok és látási feladatok területei
 Furniture, task areas and observers	Bútorok, látási feladatok területei és megfigyelők
 Further devices	További készülékek
+Further pages of a group as subpages (20.1, 20.2)	A csoport további oldalai aloldalként (20.1, 20.2)
 Further placement of the function on page {}	A(z) {} oldalon lévő funkció további elhelyezése
 Further project settings	További projektbeállítások
 Gap	Hézag
@@ -1874,6 +1876,7 @@ New…	Új…
 Next free contact numbers on this device	A készülék következő szabad érintkezőszámai
 Next handle of the layout item being moved or placed	A mozgatott vagy elhelyezett elrendezési elem következő fogópontja
 Next item	Következő elem
+Next multiple of	Következő többszöröse
 Next open pane	Következő nyitott panel
 Next page tab	Következő oldallap
 Next pane	Következő panel
@@ -2008,6 +2011,7 @@ Number of points	Pontok száma
 Number of recently used entries	Legutóbb használt bejegyzések száma
 Number of rungs	Létrafokok száma
 Number prefix	Számelőtag
+Number the pages with every generation	Oldalak számozása minden létrehozáskor
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
 Numbering	Számozás
@@ -2019,6 +2023,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	A 
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
 Offer it again	Újbóli felajánlás
+Offset for every group	Eltolás minden csoportnál
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Eltolás egyik sortól a következőig: lefelé listáknál, oldalra az egymás melletti soroknál
 Older version: {}	Régebbi verzió: {}
 Ollama (on this computer)	Ollama (ezen a számítógépen)
@@ -2174,6 +2179,7 @@ PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
 Pack	Összetolás
+Page 12 and an offset of 5 give 20 for 10; 0: any number	A 12. oldal és az 5-ös eltolás 10-nél 20-at ad; 0: bármely szám
 Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek
@@ -2183,6 +2189,7 @@ Page heading	Oldalcím
 Page in new window	Oldal új ablakban
 Page list, devices, parts, panel layout and settings	Oldallista, készülékek, alkatrészek, szekrényelrendezés és beállítások
 Page name / number	Oldalnév / -szám
+Page numbers	Oldalszámok
 Page numbers count	Oldalszámozás
 Page of the target	A cél oldala
 Page properties…	Oldaltulajdonságok…
@@ -2197,6 +2204,7 @@ Page {} is locked by {}: nothing can be copied onto it.	A(z) {} oldalt {} zárol
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
 Page {} locked	{}. oldal zárolva
 Pages and templates using the frame follow	Az ezt a keretet használó oldalak és sablonok követik a változást
+Pages in the structure of their group	Oldalak a csoportjuk struktúrájában
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the panel layout and of buildings stay in their project	A szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Pages of the selected block	A kijelölt blokk oldalai
@@ -3711,6 +3719,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Jóváhagyók nélkül az új revízió közvetlenül kiadásra kerül.
 Without bus system	Buszrendszer nélkül
 Without it, a report with no rows has no page. A block without groups always has one.	Enélkül a sorok nélküli jelentésnek nincs oldala. A csoportok nélküli blokknak mindig van.
+Without it, pages keep the names they have	Enélkül az oldalak megtartják a nevüket
 Without picture	Kép nélkül
 Without power loss data: {}	Veszteségi teljesítmény adata nélkül: {}
 Work area	Munkaterület
@@ -3758,6 +3767,7 @@ along z	z mentén
 always	mindig
 always last	mindig az utolsó
 any	bármennyi
+automatic, or e.g. {report} {from} – {to}	automatikus vagy pl. {report} {from} – {to}
 both ends	mindkét vég
 built-in	beépített
 by hand	kézzel

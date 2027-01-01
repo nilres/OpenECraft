@@ -588,6 +588,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid form: {}	無効なフォーム: {}
+Invalid page numbering: {}	無効なページ番号: {}
 Invalid region type: {}	無効な領域タイプ: {}
 Invalid report definition: {}	無効なレポート定義: {}
 Invalid title block elements: {}	無効な表題欄要素: {}

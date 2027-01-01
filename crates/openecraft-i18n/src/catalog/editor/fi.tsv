@@ -1357,6 +1357,7 @@ Display unit; values are stored in SI	Näyttöyksikkö; arvot tallennetaan SI-yk
 Distance	Etäisyys
 Distance between rungs (mm)	Askelmien väli (mm)
 Distance from devices, rails and busbars	Etäisyys laitteista, kiskoista ja kokoojakiskoista
+Distance from the last page before the block; 1: the next number	Etäisyys lohkoa edeltävästä sivusta; 1: seuraava numero
 Distance in mm	Etäisyys (mm)
 Distance of signals and fluids from power	Signaalien ja fluidien etäisyys teholinjoista
 Distance of the line	Viivan etäisyys
@@ -1842,6 +1843,7 @@ Furniture	Kalusteet
 Furniture and task areas	Kalusteet ja tehtäväalueet
 Furniture, task areas and observers	Kalusteet, tehtäväalueet ja tarkkailijat
 Further devices	Muut laitteet
+Further pages of a group as subpages (20.1, 20.2)	Ryhmän muut sivut alasivuina (20.1, 20.2)
 Further placement of the function on page {}	Sivulla {} olevan toiminnon lisäsijoitus
 Further project settings	Muut projektin asetukset
 Gallery	Galleria
@@ -2711,6 +2713,7 @@ New…	Uusi…
 Next free contact numbers on this device	Laitteen seuraavat vapaat kosketinnumerot
 Next handle of the layout item being moved or placed	Siirrettävän tai sijoitettavan asennusosan seuraava tartuntapiste
 Next item	Seuraava kohde
+Next multiple of	Seuraava monikerta luvulle
 Next open pane	Seuraava avoin ruutu
 Next page tab	Seuraava sivuvälilehti
 Next pane	Seuraava ruutu
@@ -2922,6 +2925,7 @@ Number of points	Pisteiden määrä
 Number of recently used entries	Viimeksi käytettyjen kohteiden määrä
 Number of rungs	Askelmien määrä
 Number prefix	Numeron etuliite
+Number the pages with every generation	Numeroi sivut jokaisella luontikerralla
 Number the rows as rungs	Numeroi rivit askelmina
 Number the slots	Numeroi paikat
 Number wires	Numeroi johdot
@@ -2943,6 +2947,7 @@ Off: the clocks run in the time zone the longitude of the plot lies in. On: what
 Off: the colour of the revision style's mark, else the highlight colour	Pois: revisiotyylin merkinnän väri, muuten korostusväri
 Offer it again	Tarjoa uudelleen
 Offset	Siirtymä
+Offset for every group	Siirtymä jokaiselle ryhmälle
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Siirtymä rivistä seuraavaan: alaspäin luetteloille, sivuttain vierekkäisille riveille
 Older	Vanhempi
 Older in the source	Vanhempi lähteessä
@@ -3144,6 +3149,7 @@ PV array {} of building {}: {} modules	Aurinkopaneelikenttä {}, rakennus {}: {}
 PV array {} of building {}: {} modules, {} kWp	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia, {} kWp
 PV arrays	Aurinkopaneelikentät
 Pack	Siirrä yhteen
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Sivu 12 ja siirtymä 5 antavat luvulla 10 sivun 20; 0: mikä tahansa numero
 Page back to main window	Sivu takaisin pääikkunaan
 Page beside the 3D view	Sivu 3D-näkymän vieressä
 Page conditions	Sivuehdot
@@ -3153,6 +3159,7 @@ Page heading	Sivun otsikko
 Page in new window	Sivu uudessa ikkunassa
 Page list, devices, parts, panel layout and settings	Sivuluettelo, laitteet, osat, kaappiasennus ja asetukset
 Page name / number	Sivun nimi / numero
+Page numbers	Sivunumerot
 Page numbers count	Sivunumerointi
 Page of the report block {}	Raporttilohkon {} sivu
 Page of the target	Kohteen sivu
@@ -3174,6 +3181,7 @@ Page, Insert center and properties	Sivu, Lisäyskeskus ja ominaisuudet
 Pages and structure	Sivut ja rakenne
 Pages and templates using the frame follow	Kehystä käyttävät sivut ja mallit seuraavat
 Pages are added after this one for the rows that do not fit, and removed again when the rows shrink	Tämän sivun perään lisätään sivuja riveille, jotka eivät mahdu, ja niitä poistetaan jälleen rivimäärän pienentyessä
+Pages in the structure of their group	Sivut ryhmänsä rakenteessa
 Pages of revision {}	Revision {} sivut
 Pages of the panel layout and of buildings stay in their project	Kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
 Pages of the selected block	Valitun lohkon sivut
@@ -5452,6 +5460,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Ilman hyväksyjiä uusi revisio vapautetaan suoraan.
 Without bus system	Ilman väyläjärjestelmää
 Without it, a report with no rows has no page. A block without groups always has one.	Ilman sitä raportilla, jossa ei ole rivejä, ei ole sivua. Lohkolla ilman ryhmiä on aina sivu.
+Without it, pages keep the names they have	Ilman tätä sivut säilyttävät nimensä
 Without line weights	Ilman viivanpaksuuksia
 Without picture	Ilman kuvaa
 Without power loss data: {}	Ilman häviötehotietoja: {}
@@ -5524,6 +5533,7 @@ always	aina
 always last	aina viimeinen
 and {} more objects	ja {} muuta kohdetta
 any	mikä tahansa
+automatic, or e.g. {report} {from} – {to}	automaattinen tai esim. {report} {from} – {to}
 both ends	molemmat päät
 built-in	sisäinen
 by hand	käsin

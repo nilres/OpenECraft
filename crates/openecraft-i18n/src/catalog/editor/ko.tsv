@@ -862,6 +862,7 @@ Disconnection of final circuits	최종 회로의 차단
 Distance	거리
 Distance between rungs (mm)	가로줄 간격(mm)
 Distance from devices, rails and busbars	장치, 레일 및 부스바와의 거리
+Distance from the last page before the block; 1: the next number	블록 앞 마지막 페이지와의 간격. 1: 다음 번호
 Distance in mm	거리(mm)
 Distance of signals and fluids from power	신호 및 유체와 전력 간의 거리
 Distance of the line	선의 거리
@@ -1198,6 +1199,7 @@ Furniture	가구
 Furniture and task areas	가구와 작업 영역
 Furniture, task areas and observers	가구, 작업 영역, 관찰자
 Further devices	추가 장치
+Further pages of a group as subpages (20.1, 20.2)	그룹의 다음 페이지를 하위 페이지로 (20.1, 20.2)
 Further placement of the function on page {}	{} 페이지에 있는 기능의 추가 배치
 Further project settings	기타 프로젝트 설정
 Gap	간격
@@ -1819,6 +1821,7 @@ New…	새로 만들기…
 Next free contact numbers on this device	이 장치의 다음 빈 접점 번호
 Next handle of the layout item being moved or placed	이동하거나 배치하는 레이아웃 항목의 다음 기준점
 Next item	다음 항목
+Next multiple of	다음 배수
 Next open pane	다음 열린 창
 Next page tab	다음 페이지 탭
 Next pane	다음 창
@@ -1944,6 +1947,7 @@ Number of points	포인트 수
 Number of recently used entries	최근 사용 항목 수
 Number of rungs	가로줄 수
 Number prefix	번호 접두사
+Number the pages with every generation	생성할 때마다 페이지 번호 매기기
 Number wires	전선 번호 지정
 Numbering	번호 지정
 Numbers removed from {} wires	전선 {}개에서 번호 제거됨
@@ -1954,6 +1958,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	�
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	끔: 시계는 부지 경도가 속한 시간대로 갑니다. 켬: UTC보다 얼마나 빠른지 직접 입력하며 서머타임이 포함됩니다
 Offer it again	다시 제안
+Offset for every group	그룹마다 오프셋
 Offset from one row to the next: downwards for lists, sideways for rows side by side	한 행에서 다음 행까지의 오프셋: 목록은 아래쪽, 나란히 놓인 행은 옆쪽
 Older version: {}	이전 버전: {}
 Ollama (on this computer)	Ollama(이 컴퓨터)
@@ -2106,6 +2111,7 @@ PV array {} of building {}: {} modules	건물 {1}의 태양광 어레이 {0}: �
 PV array {} of building {}: {} modules, {} kWp	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개, {3} kWp
 PV arrays	태양광 어레이
 Pack	붙이기
+Page 12 and an offset of 5 give 20 for 10; 0: any number	페이지 12, 오프셋 5, 배수 10이면 20. 0: 모든 번호
 Page back to main window	페이지를 기본 창으로 되돌리기
 Page beside the 3D view	3D 보기 옆에 페이지
 Page conditions	페이지 조건
@@ -2115,6 +2121,7 @@ Page heading	페이지 제목
 Page in new window	새 창에서 페이지
 Page list, devices, parts, panel layout and settings	페이지 목록, 장치, 부품, 패널 레이아웃 및 설정
 Page name / number	페이지 이름 / 번호
+Page numbers	페이지 번호
 Page numbers count	페이지 번호 매기기
 Page properties…	페이지 속성…
 Page template {} saved	페이지 템플릿 {} 저장됨
@@ -2128,6 +2135,7 @@ Page {} is locked by {}: nothing can be copied onto it.	페이지 {}이(가) {}�
 Page {} is now page {}	페이지 {}은(는) 이제 페이지 {}입니다
 Page {} locked	페이지 {} 잠김
 Pages and templates using the frame follow	이 프레임을 사용하는 페이지와 템플릿이 따라갑니다
+Pages in the structure of their group	페이지를 그룹의 구조에 배치
 Pages of revision {}	개정 {}의 페이지
 Pages of the panel layout and of buildings stay in their project	패널 레이아웃 및 건물 페이지는 해당 프로젝트에 남습니다
 Pages of the selected block	선택한 블록의 페이지
@@ -3591,6 +3599,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	승인자가 없으면 새 개정이 바로 릴리스됩니다.
 Without bus system	버스 시스템 없음
 Without it, a report with no rows has no page. A block without groups always has one.	이 옵션이 없으면 행이 없는 보고서에는 페이지가 없습니다. 그룹이 없는 블록에는 항상 페이지가 있습니다.
+Without it, pages keep the names they have	선택하지 않으면 페이지 이름이 유지됩니다
 Without picture	이미지가 없을 때
 Without power loss data: {}	전력 손실 데이터 없음: {}
 Work area	작업 영역
@@ -3634,6 +3643,7 @@ along z	z 방향
 always	항상
 always last	항상 마지막
 any	제한 없음
+automatic, or e.g. {report} {from} – {to}	자동 또는 예: {report} {from} – {to}
 both ends	양쪽 끝
 built-in	기본 제공
 by hand	수동

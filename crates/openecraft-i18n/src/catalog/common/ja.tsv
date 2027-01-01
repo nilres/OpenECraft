@@ -191,6 +191,7 @@ Depth	奥行き
 Descending	降順
 Description	説明
 Description (for a whole page: default the page description)	説明 (ページ全体の場合: 既定はページの説明)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成されるページの説明。{report}, {group}, {from}, {to}, {page}, {pages} と波括弧内の列名は置き換えられます。空の場合: レポートのタイトルとグループ
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
@@ -931,6 +932,7 @@ The long side of the modules along the rows	モジュールの長辺を列に沿
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
+The pages of a group take the function and location of its device tag instead of those of the block	グループのページは、ブロックではなくその機器タグの機能と場所を使用します
 The part number must not be empty	部品番号は空にできません
 The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
 The plugin Sheets is switched off	プラグイン シートはオフです

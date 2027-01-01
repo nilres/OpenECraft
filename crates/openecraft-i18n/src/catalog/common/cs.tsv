@@ -196,6 +196,7 @@ Depth	Hloubka
 Descending	Sestupně
 Description	Popis
 Description (for a whole page: default the page description)	Popis (pro celou stránku: výchozí je popis stránky)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Popis vytvořených stránek; {report}, {group}, {from}, {to}, {page}, {pages} a názvy sloupců ve složených závorkách se nahradí; prázdné: název výkazu se skupinou
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
@@ -943,6 +944,7 @@ The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
+The pages of a group take the function and location of its device tag instead of those of the block	Stránky skupiny převezmou funkci a umístění jejího označení místo těch z bloku
 The part number must not be empty	Číslo artiklu nesmí být prázdné
 The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
 The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý

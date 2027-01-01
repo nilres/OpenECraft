@@ -887,6 +887,7 @@ Disconnection of final circuits	Отключение конечных цепей
 Distance	Расстояние
 Distance between rungs (mm)	Расстояние между ступенями (мм)
 Distance from devices, rails and busbars	Расстояние от устройств, реек и шин
+Distance from the last page before the block; 1: the next number	Расстояние от последней страницы перед блоком; 1: следующий номер
 Distance in mm	Расстояние в мм
 Distance of signals and fluids from power	Расстояние сигнальных линий и гидропневматики от силовых
 Distance of the line	Расстояние до линии
@@ -1232,6 +1233,7 @@ Furniture	Мебель
 Furniture and task areas	Мебель и рабочие зоны
 Furniture, task areas and observers	Мебель, рабочие зоны и наблюдатели
 Further devices	Другие устройства
+Further pages of a group as subpages (20.1, 20.2)	Другие страницы группы как подстраницы (20.1, 20.2)
 Further placement of the function on page {}	Дополнительное размещение функции на странице {}
 Further project settings	Другие настройки проекта
 Gap	Зазор
@@ -1871,6 +1873,7 @@ New…	Новый…
 Next free contact numbers on this device	Следующие свободные номера контактов на этом устройстве
 Next handle of the layout item being moved or placed	Следующая точка захвата перемещаемого или размещаемого элемента компоновки
 Next item	Следующий элемент
+Next multiple of	Следующее кратное
 Next open pane	Следующая открытая панель
 Next page tab	Следующая вкладка листа
 Next pane	Следующая панель
@@ -2003,6 +2006,7 @@ Number of points	Количество точек
 Number of recently used entries	Число недавно использованных записей
 Number of rungs	Число ступеней
 Number prefix	Префикс номера
+Number the pages with every generation	Нумеровать страницы при каждом создании
 Number wires	Нумеровать провода
 Number within the section if the target is in the same section	Номер в разделе, если цель в том же разделе
 Numbering	Нумерация
@@ -2014,6 +2018,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	О
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Выкл.: часы идут по часовому поясу, в котором лежит долгота участка. Вкл.: вводится их опережение UTC, с учётом летнего времени
 Offer it again	Предлагать снова
+Offset for every group	Смещение для каждой группы
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Смещение от одной строки к следующей: вниз для списков, вбок для строк, расположенных рядом
 Older version: {}	Более старая версия: {}
 Ollama (on this computer)	Ollama (на этом компьютере)
@@ -2169,6 +2174,7 @@ PV array {} of building {}: {} modules	Фотоэлектрическое пол
 PV array {} of building {}: {} modules, {} kWp	Фотоэлектрическое поле {} здания {}: {} модулей, {} кВт пик
 PV arrays	Фотоэлектрические поля
 Pack	Сдвинуть вместе
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Страница 12 и смещение 5 дают 20 для 10; 0: любой номер
 Page back to main window	Лист обратно в главное окно
 Page beside the 3D view	Страница рядом с 3D-видом
 Page conditions	Условия листов
@@ -2178,6 +2184,7 @@ Page heading	Заголовок листа
 Page in new window	Лист в новом окне
 Page list, devices, parts, panel layout and settings	Список листов, устройства, изделия, компоновка шкафа и настройки
 Page name / number	Имя / номер листа
+Page numbers	Номера страниц
 Page numbers count	Нумерация листов
 Page of the target	Страница цели
 Page properties…	Свойства листа…
@@ -2192,6 +2199,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Лист {} заблок
 Page {} is now page {}	Лист {} теперь лист {}
 Page {} locked	Лист {} заблокирован
 Pages and templates using the frame follow	Листы и шаблоны с этой рамкой следуют за ней
+Pages in the structure of their group	Страницы в структуре своей группы
 Pages of revision {}	Листы ревизии {}
 Pages of the panel layout and of buildings stay in their project	Листы компоновки шкафа и зданий остаются в своём проекте
 Pages of the selected block	Листы выбранного блока
@@ -3706,6 +3714,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Без утверждающих новая ревизия выпускается сразу.
 Without bus system	Без шинной системы
 Without it, a report with no rows has no page. A block without groups always has one.	Без него у отчёта без строк нет листа. У блока без групп он есть всегда.
+Without it, pages keep the names they have	Без этого страницы сохраняют свои имена
 Without picture	Без изображения
 Without power loss data: {}	Без данных о потерях мощности: {}
 Work area	Рабочая область
@@ -3753,6 +3762,7 @@ along z	вдоль z
 always	всегда
 always last	всегда последний
 any	любое
+automatic, or e.g. {report} {from} – {to}	автоматически или, например, {report} {from} – {to}
 both ends	оба конца
 built-in	встроенное
 by hand	вручную

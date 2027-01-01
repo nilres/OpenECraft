@@ -887,6 +887,7 @@ Disconnection of final circuits	Вимкнення кінцевих кіл
 Distance	Відстань
 Distance between rungs (mm)	Відстань між щаблями (мм)
 Distance from devices, rails and busbars	Відстань від пристроїв, рейок і збірних шин
+Distance from the last page before the block; 1: the next number	Відстань від останньої сторінки перед блоком; 1: наступний номер
 Distance in mm	Відстань у мм
 Distance of signals and fluids from power	Відстань сигнальних ліній і гідропневматики від силових
 Distance of the line	Відстань до лінії
@@ -1232,6 +1233,7 @@ Furniture	Меблі
 Furniture and task areas	Меблі та зони зорової задачі
 Furniture, task areas and observers	Меблі, зони зорової задачі та спостерігачі
 Further devices	Інші пристрої
+Further pages of a group as subpages (20.1, 20.2)	Інші сторінки групи як підсторінки (20.1, 20.2)
 Further placement of the function on page {}	Додаткове розміщення функції на сторінці {}
 Further project settings	Інші параметри проєкту
 Gap	Проміжок
@@ -1871,6 +1873,7 @@ New…	Новий…
 Next free contact numbers on this device	Наступні вільні номери контактів на цьому пристрої
 Next handle of the layout item being moved or placed	Наступна точка захоплення елемента компонування, який переміщують або розміщують
 Next item	Наступний елемент
+Next multiple of	Наступне кратне
 Next open pane	Наступна відкрита панель
 Next page tab	Наступна вкладка сторінки
 Next pane	Наступна панель
@@ -2003,6 +2006,7 @@ Number of points	Кількість точок
 Number of recently used entries	Кількість нещодавно використаних записів
 Number of rungs	Кількість щаблів
 Number prefix	Префікс номера
+Number the pages with every generation	Нумерувати сторінки при кожному створенні
 Number wires	Нумерувати проводи
 Number within the section if the target is in the same section	Номер у розділі, якщо ціль у тому самому розділі
 Numbering	Нумерація
@@ -2014,6 +2018,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	В
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Вимк.: протягом року погоди сонцезахист у години, коли сонце світить на робочу площину, залишається як задано, а в інші години піднятий. Увімк.: він залишається як задано протягом усього року
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Вимк.: годинники йдуть за часовим поясом, у якому лежить довгота ділянки. Увімк.: вводиться, на скільки вони випереджають UTC, з урахуванням літнього часу
 Offer it again	Пропонувати знову
+Offset for every group	Зміщення для кожної групи
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Зміщення від одного рядка до наступного: донизу для списків, убік для рядків, розташованих поруч
 Older version: {}	Старіша версія: {}
 Ollama (on this computer)	Ollama (на цьому комп'ютері)
@@ -2169,6 +2174,7 @@ PV array {} of building {}: {} modules	Фотоелектричне поле {} 
 PV array {} of building {}: {} modules, {} kWp	Фотоелектричне поле {} будівлі {}: {} модулів, {} кВт пік
 PV arrays	Фотоелектричні поля
 Pack	Зсунути разом
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Сторінка 12 і зміщення 5 дають 20 для 10; 0: будь-який номер
 Page back to main window	Сторінка назад у головне вікно
 Page beside the 3D view	Сторінка поруч із 3D-виглядом
 Page conditions	Умови сторінок
@@ -2178,6 +2184,7 @@ Page heading	Заголовок сторінки
 Page in new window	Сторінка в новому вікні
 Page list, devices, parts, panel layout and settings	Список сторінок, пристрої, вироби, компонування шафи та параметри
 Page name / number	Назва / номер сторінки
+Page numbers	Номери сторінок
 Page numbers count	Нумерація сторінок
 Page of the target	Сторінка цілі
 Page properties…	Властивості сторінки…
@@ -2192,6 +2199,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Сторінку {} за
 Page {} is now page {}	Сторінка {} тепер сторінка {}
 Page {} locked	Сторінку {} заблоковано
 Pages and templates using the frame follow	Сторінки й шаблони з цією рамкою оновлюються разом із нею
+Pages in the structure of their group	Сторінки у структурі своєї групи
 Pages of revision {}	Сторінки ревізії {}
 Pages of the panel layout and of buildings stay in their project	Сторінки компонування шафи та будівель залишаються у своєму проєкті
 Pages of the selected block	Сторінки вибраного блоку
@@ -3706,6 +3714,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Без погоджувачів нова ревізія затверджується одразу.
 Without bus system	Без шинної системи
 Without it, a report with no rows has no page. A block without groups always has one.	Без неї звіт без рядків не має сторінки. Блок без груп завжди має одну.
+Without it, pages keep the names they have	Без цього сторінки зберігають свої назви
 Without picture	Без зображення
 Without power loss data: {}	Без даних про втрати потужності: {}
 Work area	Робоча область
@@ -3753,6 +3762,7 @@ along z	уздовж z
 always	завжди
 always last	завжди останній
 any	будь-яке
+automatic, or e.g. {report} {from} – {to}	автоматично або, наприклад, {report} {from} – {to}
 both ends	обидва кінці
 built-in	вбудований
 by hand	вручну

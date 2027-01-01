@@ -861,6 +861,7 @@ Disconnection of final circuits	终端电路的切断
 Distance	距离
 Distance between rungs (mm)	梯级间距 (mm)
 Distance from devices, rails and busbars	与设备、导轨和母线的距离
+Distance from the last page before the block; 1: the next number	与块之前最后一页的距离；1：下一个编号
 Distance in mm	距离 (mm)
 Distance of signals and fluids from power	信号和流体与动力线路的距离
 Distance of the line	线的距离
@@ -1197,6 +1198,7 @@ Furniture	家具
 Furniture and task areas	家具和任务区
 Furniture, task areas and observers	家具、任务区和观察者
 Further devices	其他设备
+Further pages of a group as subpages (20.1, 20.2)	组的其他页面作为子页 (20.1, 20.2)
 Further placement of the function on page {}	第 {} 页上功能的附加放置
 Further project settings	其他项目设置
 Gap	间隙
@@ -1818,6 +1820,7 @@ New…	新建…
 Next free contact numbers on this device	此设备上的下一个空闲触点编号
 Next handle of the layout item being moved or placed	正在移动或放置的布局元件的下一个固定点
 Next item	下一个元件
+Next multiple of	下一个倍数
 Next open pane	下一个打开的窗格
 Next page tab	下一个页选项卡
 Next pane	下一个窗格
@@ -1942,6 +1945,7 @@ Number of points	点数
 Number of recently used entries	最近使用条目的数量
 Number of rungs	梯级数
 Number prefix	编号前缀
+Number the pages with every generation	每次生成时对页面编号
 Number wires	为导线编号
 Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
@@ -1952,6 +1956,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	�
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	关：全年气象下，遮阳帘在阳光照到工作面的小时内按设定，其余时间升起。开：全年保持设定
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	关：时钟按场地经度所在的时区运行。开：输入其相对 UTC 提前的小时数，含夏令时
 Offer it again	重新提供
+Offset for every group	每组偏移
 Offset from one row to the next: downwards for lists, sideways for rows side by side	从一行到下一行的偏移：列表向下，并排的行向侧面
 Older version: {}	较旧版本：{}
 Ollama (on this computer)	Ollama（在此计算机上）
@@ -2103,6 +2108,7 @@ PV array {} of building {}: {} modules	建筑物 {1} 的光伏阵列 {0}：{2} �
 PV array {} of building {}: {} modules, {} kWp	建筑物 {1} 的光伏阵列 {0}：{2} 块组件，{3} kWp
 PV arrays	光伏阵列
 Pack	靠紧
+Page 12 and an offset of 5 give 20 for 10; 0: any number	第 12 页、偏移 5、倍数 10 时得到 20；0：任意编号
 Page back to main window	将页面放回主窗口
 Page beside the 3D view	页面与 3D 视图并排
 Page conditions	页条件
@@ -2112,6 +2118,7 @@ Page heading	页标题
 Page in new window	在新窗口中显示页面
 Page list, devices, parts, panel layout and settings	页列表、设备、部件、安装板布局和设置
 Page name / number	页名 / 页码
+Page numbers	页码
 Page numbers count	页码计数
 Page properties…	页属性…
 Page template {} saved	已保存页模板 {}
@@ -2125,6 +2132,7 @@ Page {} is locked by {}: nothing can be copied onto it.	页 {} 已被 {} 锁定�
 Page {} is now page {}	页 {} 现在是页 {}
 Page {} locked	页 {} 已锁定
 Pages and templates using the frame follow	使用该图框的页和模板随之更新
+Pages in the structure of their group	页面位于其组的结构中
 Pages of revision {}	修订 {} 的页
 Pages of the panel layout and of buildings stay in their project	安装板布局页和建筑页保留在其项目中
 Pages of the selected block	所选块的页
@@ -3588,6 +3596,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	没有审批人时，新修订将直接发布。
 Without bus system	无总线系统
 Without it, a report with no rows has no page. A block without groups always has one.	不选时，没有行的报表没有页。不分组的块始终有一页。
+Without it, pages keep the names they have	否则页面保留其名称
 Without picture	无图片时
 Without power loss data: {}	无功率损耗数据：{}
 Work area	工作区
@@ -3631,6 +3640,7 @@ along z	沿 z
 always	始终
 always last	始终在最后
 any	任意
+automatic, or e.g. {report} {from} – {to}	自动，或例如 {report} {from} – {to}
 both ends	两端
 built-in	内置
 by hand	手动

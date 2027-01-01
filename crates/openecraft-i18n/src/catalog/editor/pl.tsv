@@ -888,6 +888,7 @@ Disconnection of final circuits	Wyłączenie obwodów odbiorczych
 Distance	Odległość
 Distance between rungs (mm)	Odległość między szczeblami (mm)
 Distance from devices, rails and busbars	Odległość od urządzeń, szyn i szyn zbiorczych
+Distance from the last page before the block; 1: the next number	Odstęp od ostatniej strony przed blokiem; 1: następny numer
 Distance in mm	Odległość w mm
 Distance of signals and fluids from power	Odległość sygnałów i płynów od obwodów mocy
 Distance of the line	Odległość linii
@@ -1233,6 +1234,7 @@ Furniture	Meble
 Furniture and task areas	Meble i obszary zadania wzrokowego
 Furniture, task areas and observers	Meble, obszary zadania wzrokowego i obserwatorzy
 Further devices	Dalsze urządzenia
+Further pages of a group as subpages (20.1, 20.2)	Dalsze strony grupy jako podstrony (20.1, 20.2)
 Further placement of the function on page {}	Kolejne umieszczenie funkcji ze strony {}
 Further project settings	Dalsze ustawienia projektu
 Gap	Odstęp
@@ -1873,6 +1875,7 @@ New…	Nowy…
 Next free contact numbers on this device	Następne wolne numery styków tego urządzenia
 Next handle of the layout item being moved or placed	Następny punkt chwytu przesuwanego lub umieszczanego elementu zabudowy
 Next item	Następny element
+Next multiple of	Następna wielokrotność
 Next open pane	Następny otwarty panel
 Next page tab	Następna karta strony
 Next pane	Następny panel
@@ -2005,6 +2008,7 @@ Number of points	Liczba punktów
 Number of recently used entries	Liczba ostatnio używanych wpisów
 Number of rungs	Liczba szczebli
 Number prefix	Prefiks numeru
+Number the pages with every generation	Numeruj strony przy każdym generowaniu
 Number wires	Numeruj przewody
 Number within the section if the target is in the same section	Numer w sekcji, jeśli cel jest w tej samej sekcji
 Numbering	Numeracja
@@ -2016,6 +2020,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ś
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Wył.: w ciągu roku pogodowego osłony są tak, jak ustawiono, w godzinach, w których słońce świeci na płaszczyznę roboczą, a w pozostałych podniesione. Wł.: pozostają tak, jak ustawiono, przez cały rok
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Wył.: zegary chodzą w strefie czasowej, w której leży długość geograficzna działki. Wł.: wpisuje się, o ile wyprzedzają UTC, wliczając czas letni
 Offer it again	Proponuj ponownie
+Offset for every group	Przesunięcie dla każdej grupy
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Przesunięcie od jednego wiersza do następnego: w dół dla list, w bok dla wierszy obok siebie
 Older version: {}	Starsza wersja: {}
 Ollama (on this computer)	Ollama (na tym komputerze)
@@ -2171,6 +2176,7 @@ PV array {} of building {}: {} modules	Pole PV {} budynku {}: {} modułów
 PV array {} of building {}: {} modules, {} kWp	Pole PV {} budynku {}: {} modułów, {} kWp
 PV arrays	Instalacje PV
 Pack	Dosuń do siebie
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Strona 12 i przesunięcie 5 dają 20 dla 10; 0: dowolny numer
 Page back to main window	Strona z powrotem w oknie głównym
 Page beside the 3D view	Strona obok widoku 3D
 Page conditions	Warunki stron
@@ -2180,6 +2186,7 @@ Page heading	Nagłówek strony
 Page in new window	Strona w nowym oknie
 Page list, devices, parts, panel layout and settings	Lista stron, urządzenia, artykuły, zabudowa szafy i ustawienia
 Page name / number	Nazwa / numer strony
+Page numbers	Numery stron
 Page numbers count	Numeracja stron
 Page of the target	Strona celu
 Page properties…	Właściwości strony…
@@ -2194,6 +2201,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Strona {} jest zablokowa
 Page {} is now page {}	Strona {} jest teraz stroną {}
 Page {} locked	Strona {} zablokowana
 Pages and templates using the frame follow	Strony i szablony używające tej ramki podążają za zmianą
+Pages in the structure of their group	Strony w strukturze swojej grupy
 Pages of revision {}	Strony rewizji {}
 Pages of the panel layout and of buildings stay in their project	Strony zabudowy szafy i budynków pozostają w swoim projekcie
 Pages of the selected block	Strony wybranego bloku
@@ -3709,6 +3717,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Bez zatwierdzających nowa rewizja jest wydawana od razu.
 Without bus system	Bez systemu magistrali
 Without it, a report with no rows has no page. A block without groups always has one.	Bez niej raport bez wierszy nie ma strony. Blok bez grup zawsze ma jedną.
+Without it, pages keep the names they have	Bez tego strony zachowują swoje nazwy
 Without picture	Bez obrazu
 Without power loss data: {}	Bez danych o stratach mocy: {}
 Work area	Obszar roboczy
@@ -3756,6 +3765,7 @@ along z	wzdłuż z
 always	zawsze
 always last	zawsze ostatnia
 any	dowolnie
+automatic, or e.g. {report} {from} – {to}	automatycznie lub np. {report} {from} – {to}
 both ends	oba końce
 built-in	wbudowany
 by hand	ręcznie

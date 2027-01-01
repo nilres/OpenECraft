@@ -190,6 +190,7 @@ Depth	깊이
 Descending	내림차순
 Description	설명
 Description (for a whole page: default the page description)	설명(페이지 전체: 기본값은 페이지 설명)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	생성된 페이지의 설명. {report}, {group}, {from}, {to}, {page}, {pages} 및 중괄호 안의 열 이름은 값으로 바뀝니다. 비어 있으면 보고서 제목과 그룹
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
@@ -930,6 +931,7 @@ The long side of the modules along the rows	모듈의 긴 변을 열 방향으�
 The macro needs a name	매크로에 이름이 필요합니다
 The month is 1 to 12 and the day one of that month	월은 1~12이고 일은 그 달의 날짜여야 합니다
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	전체 폭과 높이 치수 표시(평면도에서는 깊이, 등각 뷰에서는 표시 안 함)
+The pages of a group take the function and location of its device tag instead of those of the block	그룹의 페이지는 블록의 값 대신 해당 기기 태그의 기능과 위치를 사용합니다
 The part number must not be empty	부품 번호는 비워 둘 수 없습니다
 The plugin Project management is switched off	플러그인 프로젝트 관리가 꺼져 있습니다
 The plugin Sheets is switched off	플러그인 시트가 꺼져 있습니다

@@ -1416,6 +1416,7 @@ Display unit; values are stored in SI	Anzeigeeinheit; die Werte werden in SI ges
 Distance	Abstand	Distance	Distancia
 Distance between rungs (mm)	Abstand der Sprossen (mm)	Distance entre les barreaux (mm)	Distancia entre peldaños (mm)
 Distance from devices, rails and busbars	Abstand zu Geräten, Schienen und Sammelschienen	Distance aux appareils, rails et jeux de barres	Distancia a aparatos, carriles y barras colectoras
+Distance from the last page before the block; 1: the next number	Abstand zur letzten Seite vor dem Block; 1: die nächste Nummer	Distance depuis la dernière page avant le bloc ; 1 : le numéro suivant	Distancia desde la última página antes del bloque; 1: el número siguiente
 Distance in mm	Abstand in mm	Distance en mm	Distancia en mm
 Distance of signals and fluids from power	Abstand von Signalen und Fluiden zur Energie	Distance des signaux et fluides à la puissance	Distancia de señales y fluidos a la potencia
 Distance of the dimension line on the page	Abstand der Maßlinie auf der Seite	Distance de la ligne de cote sur la page	Distancia de la línea de cota en la página
@@ -1921,6 +1922,7 @@ Furniture	Möbel	Mobilier	Mobiliario
 Furniture and task areas	Möbel und Bereiche der Sehaufgabe	Mobilier et zones de travail	Mobiliario y áreas de tarea
 Furniture, task areas and observers	Möbel, Bereiche der Sehaufgabe und Beobachter	Mobilier, zones de travail et observateurs	Mobiliario, áreas de tarea y observadores
 Further devices	Weitere Betriebsmittel	Autres appareils	Otros equipos
+Further pages of a group as subpages (20.1, 20.2)	Weitere Seiten einer Gruppe als Unterseiten (20.1, 20.2)	Autres pages d'un groupe comme sous-pages (20.1, 20.2)	Demás páginas de un grupo como subpáginas (20.1, 20.2)
 Further placement of the function on page {}	Weitere Platzierung der Funktion auf Seite {}	Placement supplémentaire de la fonction à la page {}	Colocación adicional de la función en la página {}
 Further project settings	Weitere Projekteinstellungen	Autres paramètres du projet	Más ajustes del proyecto
 Gallery	Galerie	Galerie	Galería
@@ -2815,6 +2817,7 @@ New…	Neu…	Nouveau…	Nuevo…
 Next free contact numbers on this device	Nächste freie Kontaktnummern an diesem Betriebsmittel	Prochains numéros de contact libres sur cet appareil	Próximos números de contacto libres en este dispositivo
 Next handle of the layout item being moved or placed	Nächster Anfasspunkt des Layout-Elements, das verschoben oder platziert wird	Point d'accroche suivant de l'élément d'implantation déplacé ou placé	Siguiente punto de agarre del elemento de disposición que se mueve o coloca
 Next item	Nächstes Teil	Élément suivant	Elemento siguiente
+Next multiple of	Nächstes Vielfaches von	Multiple suivant de	Siguiente múltiplo de
 Next open pane	Nächstes offenes Fenster	Panneau ouvert suivant	Siguiente panel abierto
 Next page tab	Nächste Seitenregisterkarte	Onglet de page suivant	Pestaña de página siguiente
 Next pane	Nächstes Fenster	Panneau suivant	Panel siguiente
@@ -3031,6 +3034,7 @@ Number of points	Anzahl der Punkte	Nombre de points	Número de puntos
 Number of recently used entries	Anzahl zuletzt verwendeter Einträge	Nombre d'entrées utilisées récemment	Número de entradas usadas recientemente
 Number of rungs	Anzahl der Sprossen	Nombre de barreaux	Número de peldaños
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
+Number the pages with every generation	Seiten bei jedem Erzeugen nummerieren	Numéroter les pages à chaque génération	Numerar las páginas en cada generación
 Number the rows as rungs	Zeilen als Sprossen nummerieren	Numéroter les lignes comme barreaux	Numerar las filas como peldaños
 Number the slots	Steckplätze nummerieren	Numéroter les emplacements	Numerar las ranuras
 Number wires	Leitungen nummerieren	Numéroter les fils	Numerar hilos
@@ -3054,6 +3058,7 @@ Off: the clocks run in the time zone the longitude of the plot lies in. On: what
 Off: the colour of the revision style's mark, else the highlight colour	Aus: die Farbe der Markierung des Revisionsstils, sonst die Hervorhebungsfarbe	Désactivé : la couleur de la marque du style de révision, sinon la couleur de surbrillance	Desactivado: el color de la marca del estilo de revisión; si no, el color de resaltado
 Offer it again	Wieder anbieten	La proposer de nouveau	Ofrecerla de nuevo
 Offset	Versatz	Décalage	Desplazamiento
+Offset for every group	Versatz für jede Gruppe	Décalage pour chaque groupe	Desplazamiento para cada grupo
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Versatz von einer Zeile zur nächsten: nach unten für Listen, seitlich für nebeneinanderliegende Zeilen	Décalage d'une ligne à la suivante : vers le bas pour les listes, sur le côté pour des lignes côte à côte	Desplazamiento de una fila a la siguiente: hacia abajo para listas, hacia el lado para filas una junto a otra
 Older	Älter	Plus anciens	Más antiguos
 Older in the source	Älter in der Quelle	Plus ancien dans la source	Más antiguo en el origen
@@ -3259,6 +3264,7 @@ PV array {} of building {}: {} modules	PV-Anlage {} von Gebäude {}: {} Module	C
 PV array {} of building {}: {} modules, {} kWp	PV-Anlage {} von Gebäude {}: {} Module, {} kWp	Champ photovoltaïque {} du bâtiment {} : {} modules, {} kWc	Campo fotovoltaico {} del edificio {}: {} módulos, {} kWp
 PV arrays	PV-Anlagen	Champs photovoltaïques	Campos fotovoltaicos
 Pack	Zusammenschieben	Serrer	Juntar
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Seite 12 und ein Versatz von 5 ergeben bei 10 die 20; 0: jede Nummer	La page 12 et un décalage de 5 donnent 20 pour 10 ; 0 : n'importe quel numéro	La página 12 y un desplazamiento de 5 dan 20 para 10; 0: cualquier número
 Page back to main window	Seite zurück ins Hauptfenster	Remettre la page dans la fenêtre principale	Devolver la página a la ventana principal
 Page beside the 3D view	Seite neben der 3D-Ansicht	Page à côté de la vue 3D	Página junto a la vista 3D
 Page conditions	Seitenbedingungen	Conditions de page	Condiciones de página
@@ -3269,6 +3275,7 @@ Page heading	Seitenüberschrift	Titre de la page	Encabezado de la página
 Page in new window	Seite in neuem Programmfenster	Page dans une nouvelle fenêtre	Página en una ventana nueva
 Page list, devices, parts, panel layout and settings	Seitenliste, Geräte, Artikel, Schaltschrankaufbau und Einstellungen	Liste des pages, appareils, articles, implantation d'armoire et paramètres	Lista de páginas, dispositivos, artículos, montaje del armario y ajustes
 Page name / number	Seitenname / -nummer	Nom / numéro de page	Nombre / número de página
+Page numbers	Seitennummern	Numéros de page	Números de página
 Page numbers count	Seitennummern zählen	Les numéros de page comptent	Los números de página cuentan
 Page of the report block {}	Seite des Berichtsblocks {}	Page du bloc de rapports {}	Página del bloque de informes {}
 Page of the target	Seite des Ziels	Page de la cible	Página del destino
@@ -3290,6 +3297,7 @@ Page, Insert center and properties	Seite, Einfügezentrum und Eigenschaften	Page
 Pages and structure	Seiten und Struktur	Pages et structure	Páginas y estructura
 Pages and templates using the frame follow	Seiten und Vorlagen mit diesem Rahmen ziehen mit	Les pages et modèles utilisant ce cadre suivent	Las páginas y plantillas que usan el marco lo siguen
 Pages are added after this one for the rows that do not fit, and removed again when the rows shrink	Für Zeilen, die nicht passen, werden nach dieser Seite Seiten angefügt und wieder entfernt, wenn es weniger Zeilen werden	Des pages sont ajoutées après celle-ci pour les lignes qui ne tiennent pas, et retirées quand les lignes diminuent	Se añaden páginas tras esta para las filas que no caben y se quitan de nuevo cuando hay menos filas
+Pages in the structure of their group	Seiten in der Struktur ihrer Gruppe	Pages dans la structure de leur groupe	Páginas en la estructura de su grupo
 Pages of revision {}	Seiten der Revision {}	Pages de la révision {}	Páginas de la revisión {}
 Pages of the panel layout and of buildings stay in their project	Seiten des Aufbauplans und der Gebäude bleiben in ihrem Projekt	Les pages d'implantation et des bâtiments restent dans leur projet	Las páginas de montaje y de edificios permanecen en su proyecto
 Pages of the selected block	Seiten des gewählten Blocks	Pages du bloc sélectionné	Páginas del bloque seleccionado
@@ -5645,6 +5653,7 @@ Without a reference point the plant is measured from its origin, north towards t
 Without approvers a new revision is released directly.	Ohne Genehmiger wird eine neue Revision direkt freigegeben.	Sans approbateurs, une nouvelle révision est diffusée directement.	Sin aprobadores, una nueva revisión se libera directamente.
 Without bus system	Ohne Bussystem	Sans système de bus	Sin sistema de bus
 Without it, a report with no rows has no page. A block without groups always has one.	Ohne sie hat ein Bericht ohne Zeilen keine Seite. Ein Block ohne Gruppen hat immer eine.	Sans elle, un rapport sans lignes n'a pas de page. Un bloc sans groupes en a toujours une.	Sin ella, un informe sin filas no tiene página. Un bloque sin grupos siempre tiene una.
+Without it, pages keep the names they have	Ohne sie behalten die Seiten ihre Namen	Sans cela, les pages gardent leur nom	Sin ello, las páginas conservan sus nombres
 Without line weights	Ohne Linienstärken	Sans épaisseurs de ligne	Sin grosores de línea
 Without picture	Ohne Bild	Sans image	Sin imagen
 Without power loss data: {}	Ohne Angabe der Verlustleistung: {}	Sans puissance dissipée : {}	Sin datos de potencia disipada: {}
@@ -5721,6 +5730,7 @@ always last	immer zuletzt	toujours en dernier	siempre la última
 and {} more objects	und {} weitere Objekte	et {} autres objets	y {} objetos más
 any	beliebig	quelconque	cualquiera
 automatic cut-out; MCB; breaker	Leitungsschutzschalter; LS-Schalter; Automat	coupe-circuit automatique; disjoncteur modulaire; MCB	magnetotérmico; cortacircuito automático; MCB
+automatic, or e.g. {report} {from} – {to}	automatisch oder z. B. {report} {from} – {to}	automatique, ou p. ex. {report} {from} – {to}	automático, o p. ej. {report} {from} – {to}
 back panel; sub-panel; back plate	Rückwand; Einbauplatte; Montageblech	platine; fond d'armoire; tôle de montage	panel trasero; placa posterior; chapa de montaje
 both ends	beide Enden	les deux extrémités	ambos extremos
 built-in	eingebaut	intégrée	integrada

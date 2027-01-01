@@ -1102,6 +1102,7 @@ Invalid expression {}: {}	Virheellinen lauseke {}: {}
 Invalid form: {}	Virheellinen lomake: {}
 Invalid frame artwork: {}	Virheellinen piirustuskehyksen grafiikka: {}
 Invalid local wire route query	Virheellinen paikallisen johdinreitin kysely
+Invalid page numbering: {}	Virheellinen sivunumerointi: {}
 Invalid path area: {}	Virheellinen virtatiealue: {}
 Invalid region type: {}	Virheellinen aluetyyppi: {}
 Invalid report definition: {}	Virheellinen raporttimääritys: {}

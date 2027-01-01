@@ -128,6 +128,18 @@ last page. *Least rows of a group* (`group_rows=`) is for several groups on one 
 that would start at the bottom of a page with fewer rows starts on the next one; a group
 longer than a page goes on on the pages after it.
 
+**Names, descriptions and structure of the pages of a block**: *Number the pages with every
+generation* counts the pages on from the last page before the block: *Offset* is the
+distance from it and *Next multiple of* rounds up (page 12 with 5 and 10 gives 20), for
+the first page or with *Offset for every group* for each strip, plug or cable; further
+pages of a group take the next numbers or become subpages (`20.1`). Without it pages keep
+the names they have. *Page description* takes the placeholders `{report}`, `{group}`,
+`{from}` and `{to}` (the group of the first and last row of the page), `{page}`, `{pages}`
+and the columns of the report by their header, as in the first row: `{report} {from} –
+{to}`. *Pages in the structure of their group* puts the terminal diagram of `=A1+CAB1-X1`
+at `=A1+CAB1`; a tag without a structure stays at that of the block. The command is
+`set_report_block` with `description`, `own_structure` and `numbering`.
+
 **Out of date and frozen**: a report block keeps a hash of the report its pages were
 generated from. When the report has changed since, the block is shown as *Out of date* in
 the pane and `out_of_date` in `list_report_blocks` and `list_report_tree`, until it is
