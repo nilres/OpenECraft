@@ -672,6 +672,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("simulation", &["analysis", "cancel", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "units", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
+    // cable_selection: what the connections of a cable need of its part (F09.9)
+    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing", "units"]),
     // cable_numbering: the devices the connections of a cable join (F09.8)
     ("cable_numbering", &["geom", "letter_codes", "model", "netlist", "ops", "structure"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),

@@ -1024,7 +1024,11 @@ made (`generated` in `list_cables`) and keeps its tag, part and length; `delete_
 and connections that end on one are only counted (`connections_on_released_pages`).
 `number_cables` gives the cables new tags in the order of the drawing, per structure and identifying letters
 (`start`, `step`, `keep_existing`: only tags with a question mark, `keep_letters`, `manual_first`, `by_ends`,
-`cables`, `dry_run`); cables of released pages keep theirs (`released`). The check `core_count_mismatch` reports a cable whose number of cores differs from
+`cables`, `dry_run`); cables of released pages keep theirs (`released`). `cable_selection` shows and sets the preselection list of the project (`list` of objects with
+`part` and `max_voltage`, `spares`, `spares_from`), which `select_line` takes too; `select_cable_parts` chooses the
+parts of the generated cables from it (`cables`, `manual`: those made by hand too, `dry_run`) and names in
+`not_verified` what missing data left uncompared. A cable with `manual_part` (`set_cable`) is left alone.
+`generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical

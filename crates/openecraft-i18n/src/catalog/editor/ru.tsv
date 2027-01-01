@@ -38,6 +38,7 @@
 0: that of the use	0: как у назначения
 0: that of the use or of the room	0: как у назначения или помещения
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: ламели лежат плоско; 90: закрыты, наружным краем вниз; меньше 0: наружным краем вверх
+0: the voltage of the part, unlimited without one	0: напряжение изделия, без него не ограничено
 1 cable duct	1 кабельный канал
 1 connection drawn automatically	Автоматически нарисовано соединений: 1
 1 device	1 устройство
@@ -147,6 +148,7 @@ Across flats	Размер под ключ
 Active	Активна
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
+Add a cable part…	Добавить кабельное изделие…
 Add a command	Добавить команду
 Add a level	Добавить уровень
 Add a spare terminal	Добавить резервную клемму
@@ -503,6 +505,7 @@ Choose file…	Выбрать файл…
 Choose image…	Выбрать изображение…
 Choose pages	Выбрать листы
 Choose the building.	Выберите здание.
+Choose the part by hand only	Выбирать изделие только вручную
 Choose the symbol to draw instead	Выберите символ, который будет нарисован вместо него
 Choose the symbol to replace	Выберите заменяемый символ
 Chooses the pages whose structure starts with this	Выбирает листы, структура которых начинается с этого
@@ -702,6 +705,7 @@ Copy…	Копировать…
 Core designations separated by blanks	Обозначения жил через пробел
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
+Cores needed	Нужно жил
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
 Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
@@ -767,6 +771,7 @@ Dark grey	Тёмно-серый
 Dark grid	Тёмная сетка
 Dash-dot	Штрихпунктирная
 Dashed	Штриховая
+Data of the cable, its potentials or the part is missing, so this was not compared	Нет данных кабеля, его потенциалов или изделия, поэтому сравнение не выполнено
 Data of the project: {}	Данные проекта: {}
 Day	День
 Daylight	Дневной свет
@@ -1008,6 +1013,7 @@ Duct fill	Заполнение канала
 Duct fill limit	Предел заполнения канала
 Duplicate	Дублировать
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигателя и один для его тормоза; иначе один кабель на пару устройств
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Каждый кабель получает первое изделие списка, в котором хватает жил для соединений и резерва, но не тоньше и не на меньшее напряжение.
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
@@ -1906,6 +1912,7 @@ No blinds	Без жалюзи
 No bus systems.	Шинных систем нет.
 No busbar	Без шины
 No cable passage to {}: wires to it are not routed	Нет кабельного прохода к {}: провода туда не прокладываются
+No cable to choose a part for.	Нет кабеля, для которого нужно выбрать изделие.
 No cables defined.	Кабели не определены.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелей пока нет. Нарисуйте определение кабеля через провода или добавьте кабель.
 No change requests yet.	Запросов на изменение пока нет.
@@ -1939,6 +1946,7 @@ No numbers for	Без номеров для
 No other symbol fits these placements	Ни один другой символ не подходит для этих размещений
 No panel items: place the devices in the panel layout.	Нет элементов компоновки: разместите устройства в компоновке шкафа.
 No part matches.	Нет подходящих изделий.
+No part of the list fits	Ни одно изделие списка не подходит
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Пока нет изделий с отметкой напольного монтажа. Отметьте изделие в управлении изделиями: редактор изделий › Монтажные данные › Напольный монтаж.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Пока нет изделий с отметкой настенного монтажа. Отметьте изделие в управлении изделиями: редактор изделий › Монтажные данные › Настенный монтаж.
 No parts of the product group Cables in the parts database.	В базе данных изделий нет изделий группы продуктов «Кабели».
@@ -1993,6 +2001,7 @@ Not imported, as a standard of the project has them: {}	Не импортиро�
 Not imported, as the project has newer revisions of them: {}	Не импортировано, так как в проекте есть их более новые ревизии: {}
 Not imported: {}	Не импортировано: {}
 Not imported: {} objects	Не импортировано объектов: {}
+Not in the project	Нет в проекте
 Not in the project parts – synchronize in parts management	Нет в изделиях проекта – синхронизируйте в управлении изделиями
 Not known until the project is checked again	Неизвестно, пока проект не будет проверен снова
 Not led through its control points: see the messages	Не проходит через свои опорные точки: см. сообщения
@@ -2822,6 +2831,9 @@ Select an item in the list or in the 3D view.	Выберите элемент в
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Выбирайте и перетаскивайте элементы; маркеры выбранного меняют его размер, круглый маркер поворачивает его; Del удаляет
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Выбирайте и перетаскивайте узлы и контуры, углы выбранного контура и его круглый маркер; перетаскивайте фон для прокрутки, колесо мыши – для масштабирования
 Select assembly	Выбрать сборку
+Select cable parts	Выбрать кабельные изделия
+Select cable parts leaves this cable alone	Команда «Выбрать кабельные изделия» не трогает этот кабель
+Select cable parts…	Выбрать кабельные изделия…
 Select device	Выбрать устройство
 Select none	Снять выделение
 Select objects on the page first	Сначала выделите объекты на листе
@@ -3001,6 +3013,7 @@ Source or target	Источник или цель
 Space	Пробел
 Space behind the door that devices must keep free (door-mounted devices, handles)	Пространство за дверью, которое устройства должны оставлять свободным (устройства на двери, ручки)
 Space kept free of routes, or for one class only: click two corners	Пространство, свободное от трасс или только для одного класса: щёлкните два угла
+Spare cores	Резервные жилы
 Spare terminal {} added to {}	Резервная клемма {} добавлена в {}
 Spare terminals	Резервные клеммы
 Special text	Специальный текст
@@ -3272,6 +3285,7 @@ The linked file is not found; the embedded copy is drawn	Связанный фа
 The list changed since it was shown	Список изменился с момента показа
 The list changed since it was shown. Try again.	Список изменился с момента показа. Повторите попытку.
 The list changed since it was shown; nothing was changed.	Список изменился с момента показа; ничего не изменено.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Список пуст: подходит любое кабельное изделие, сначала ближайшее сечение, затем наименьшее число жил.
 The list is not complete.	Список неполный.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
 The lock was refused	Блокировка отклонена
@@ -3455,6 +3469,8 @@ The year of the room is calculated sky patch by sky patch	Год помещен�
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Год погоды участка: прочитан из файла погоды (EPW), составлен из типовых дней его места или снова убран
 Their places, sizes and busbars are set in the Buildings pane.	Их места, размеры и шины задаются на панели «Здания».
 Theme	Тема
+Then choose their parts from the preselection list	Затем выбрать их изделия из списка предварительного выбора
+Then number the generated cables	Затем пронумеровать созданные кабели
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Эти опции скопированы без условия конфигуратора, которого в цели нет или которое там не выполняется: {}
@@ -3626,6 +3642,7 @@ Visible	Видимый
 Voltage (line to line)	Напряжение (линейное)
 Voltage at maximum power	Напряжение при максимальной мощности
 Voltage drop: {} V ({} %)	Падение напряжения: {} V ({} %)
+Voltage up to	Напряжение до
 Voltage: {} V AC	Напряжение: {} V AC
 Voltage: {} V DC	Напряжение: {} V DC
 WASM plugin (ZIP)	Плагин WASM (ZIP)
@@ -3823,6 +3840,7 @@ empty	пусто
 from the definition point on page {}	из точки определения на странице {}
 from the parts	из изделий
 from the wire	из провода
+from this many cores in use	начиная с такого числа занятых жил
 given	задана
 horizontal	горизонтально
 if	если
@@ -3909,6 +3927,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фиксированная страница из другого проекта)
 {} (in development)	{} (в разработке)
 {} (locked by {})	{} (заблокировано пользователем {})
+{} (new)	{} (новое)
 {} (no such device)	{} (нет такого устройства)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (own list)	{} (собственный список)

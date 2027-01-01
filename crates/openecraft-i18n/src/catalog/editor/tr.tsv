@@ -38,6 +38,7 @@
 0: that of the use	0: kullanımın değeri
 0: that of the use or of the room	0: kullanımın veya odanın değeri
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lameller düz durur; 90: kapalı, dış kenar aşağıda; 0'ın altı: dış kenar yukarıda
+0: the voltage of the part, unlimited without one	0: parçanın gerilimi, yoksa sınırsız
 1 cable duct	1 kablo kanalı
 1 connection drawn automatically	1 bağlantı otomatik olarak çizildi
 1 device	1 cihaz
@@ -148,6 +149,7 @@ Across flats	Anahtar ağzı
 Active	Etkin
 Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
+Add a cable part…	Kablo parçası ekle…
 Add a command	Komut ekle
 Add a level	Düzey ekle
 Add a spare terminal	Yedek klemens ekle
@@ -517,6 +519,7 @@ Choose file…	Dosya seç…
 Choose image…	Görüntü seç…
 Choose pages	Sayfaları seç
 Choose the building.	Binayı seçin.
+Choose the part by hand only	Parçayı yalnızca elle seç
 Choose the symbol to draw instead	Yerine çizilecek sembolü seçin
 Choose the symbol to replace	Değiştirilecek sembolü seçin
 Chooses the pages whose structure starts with this	Yapısı bununla başlayan sayfaları seçer
@@ -720,6 +723,7 @@ Copy…	Kopyala…
 Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
+Cores needed	Gerekli damarlar
 Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
 Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi alanında düzeltin veya atmak için Metin sekmesine geçin.
@@ -787,6 +791,7 @@ Dark grey	Koyu gri
 Dark grid	Koyu ızgara
 Dash-dot	Çizgi-nokta
 Dashed	Kesik çizgili
+Data of the cable, its potentials or the part is missing, so this was not compared	Kablonun, potansiyellerinin veya parçanın verileri eksik olduğundan bu karşılaştırılmadı
 Data of the project: {}	Projenin verileri: {}
 Day	Gün
 Daylight	Gün ışığı
@@ -1049,6 +1054,7 @@ Duct fill	Kanal doluluğu
 Duct fill limit	Kanal doluluk sınırı
 Duplicate	Çoğalt
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Örn. biri motor, biri freni için; aksi halde her cihaz çifti için bir kablo
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Her kablo, bağlantıları ve yedekleri için yeterli damarı olan listedeki ilk parçayı alır; asla daha incesini veya daha düşük gerilim için olanı almaz.
 Each device tag of the column links to its device on a report page	Sütundaki her cihaz etiketi bir rapor sayfasında cihazına bağlanır
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
@@ -1970,6 +1976,7 @@ No blinds	Güneşlik yok
 No bus systems.	Bus sistemi yok.
 No busbar	Bara yok
 No cable passage to {}: wires to it are not routed	{} ile kablo geçişi yok: oraya giden teller yönlendirilmez
+No cable to choose a part for.	Parça seçilecek kablo yok.
 No cables defined.	Tanımlı kablo yok.
 No cables yet. Draw a cable definition across wires or add a cable.	Henüz kablo yok. Tellerin üzerinden bir kablo tanımı çizin veya bir kablo ekleyin.
 No change requests yet.	Henüz değişiklik talebi yok.
@@ -2003,6 +2010,7 @@ No numbers for	Numara verilmeyecekler
 No other symbol fits these placements	Bu yerleşimlere başka bir sembol uymuyor
 No panel items: place the devices in the panel layout.	Pano öğesi yok: cihazları pano yerleşimine yerleştirin.
 No part matches.	Eşleşen parça yok.
+No part of the list fits	Listedeki hiçbir parça uymuyor
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Henüz zemine montaj için işaretlenmiş parça yok. Parça yönetiminde bir parça işaretleyin: parça düzenleyici › Montaj verileri › Zemine montaj.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Henüz duvara montaj için işaretlenmiş parça yok. Parça yönetiminde bir parça işaretleyin: parça düzenleyici › Montaj verileri › Duvara montaj.
 No parts of the product group Cables in the parts database.	Parça veritabanında Kablolar ürün grubuna ait parça yok.
@@ -2059,6 +2067,7 @@ Not found: {}	Bulunamadı: {}
 Not imported, as a standard of the project has them: {}	İçe aktarılmadı, çünkü projenin bir standardında var: {}
 Not imported, as the project has newer revisions of them: {}	İçe aktarılmadı, çünkü projede daha yeni revizyonları var: {}
 Not imported: {} objects	İçe aktarılmadı: {} nesne
+Not in the project	Projede yok
 Not in the project parts – synchronize in parts management	Proje parçalarında yok – parça yönetiminde eşitleyin
 Not known until the project is checked again	Proje yeniden kontrol edilene kadar bilinmiyor
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın
@@ -2902,6 +2911,9 @@ Select an item in the list or in the 3D view.	Listede veya 3D görünümde bir �
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Öğeleri seçin ve sürükleyin; seçilenin tutamaçları boyutunu değiştirir, yuvarlak tutamaç onu döndürür; Del siler
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Düğümleri ve dış hatları seçin ve sürükleyin, seçili dış hattın köşelerini ve yuvarlak tutamacını; kaydırmak için arka planı sürükleyin, yakınlaştırmak için fare tekerleğini kullanın
 Select assembly	Montaj grubunu seç
+Select cable parts	Kablo parçalarını seç
+Select cable parts leaves this cable alone	Kablo parçalarını seç komutu bu kabloya dokunmaz
+Select cable parts…	Kablo parçalarını seç…
 Select device	Cihaz seç
 Select none	Hiçbirini seçme
 Select objects on the page first	Önce sayfada nesneleri seçin
@@ -3088,6 +3100,7 @@ Source or target	Kaynak veya hedef
 Space	Ara çubuğu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Kapının arkasında cihazların boş bırakması gereken alan (kapıya monte cihazlar, kollar)
 Space kept free of routes, or for one class only: click two corners	Güzergâhlardan boş tutulan veya yalnızca bir sınıfa ayrılan alan: iki köşeye tıklayın
+Spare cores	Yedek damarlar
 Spare terminal {} added to {}	Yedek klemens {} şuraya eklendi: {}
 Spare terminals	Yedek klemensler
 Special text	Özel metin
@@ -3377,6 +3390,7 @@ The linked file is not found; the embedded copy is drawn	İlişkilendirilmiş do
 The list changed since it was shown	Liste gösterildiğinden beri değişti
 The list changed since it was shown. Try again.	Liste gösterildiğinden beri değişti. Yeniden deneyin.
 The list changed since it was shown; nothing was changed.	Liste gösterildiğinden beri değişti; hiçbir şey değiştirilmedi.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Liste boş: her kablo parçası değerlendirilir; önce en yakın kesit, sonra en az damar.
 The list is not complete.	Liste tam değil.
 The local recovery copy is of {}: your latest changes are not in it yet	Yerel kurtarma kopyası {} tarihli: son değişiklikleriniz henüz içinde değil
 The lock was refused	Kilit reddedildi
@@ -3571,6 +3585,8 @@ The year of the room is calculated sky patch by sky patch	Odanın yılı gökyü
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Arsanın hava durumu yılı: bir hava durumu dosyasından (EPW) okunur, yeri için tipik günlerden oluşturulur veya yeniden kaldırılır
 Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçüleri ve baraları Binalar bölmesinde ayarlanır.
 Theme	Tema
+Then choose their parts from the preselection list	Ardından parçalarını ön seçim listesinden seç
+Then number the generated cables	Ardından oluşturulan kabloları numaralandır
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
 There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Bu seçenekler, hedefte bulunmayan veya karşılanmayan yapılandırıcı koşulları olmadan kopyalandı: {}
@@ -3748,6 +3764,7 @@ Visible	Görünür
 Voltage (line to line)	Gerilim (fazlar arası)
 Voltage at maximum power	Maksimum güçteki gerilim
 Voltage drop: {} V ({} %)	Gerilim düşümü: {} V ({} %)
+Voltage up to	Gerilim üst sınırı
 Voltage: {} V AC	Gerilim: {} V AC
 Voltage: {} V DC	Gerilim: {} V DC
 WASM plugin (ZIP)	WASM eklentisi (ZIP)
@@ -3949,6 +3966,7 @@ empty	boş
 from the definition point on page {}	{} sayfasındaki tanım noktasından
 from the parts	parçalardan
 from the wire	telden
+from this many cores in use	kullanılan damar sayısı bu değerden itibaren
 given	verilmiş
 horizontal	yatay
 if	eğer
@@ -4037,6 +4055,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (başka bir projeden sabit sayfa)
 {} (in development)	{} (geliştiriliyor)
 {} (locked by {})	{} ({} tarafından kilitlendi)
+{} (new)	{} (yeni)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
 {} (own list)	{} (kendi listesi)

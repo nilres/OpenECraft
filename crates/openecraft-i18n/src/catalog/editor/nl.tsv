@@ -38,6 +38,7 @@
 0: that of the use	0: dat van het gebruik
 0: that of the use or of the room	0: dat van het gebruik of van de ruimte
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: de lamellen liggen vlak; 90: gesloten, de buitenrand omlaag; onder 0: de buitenrand omhoog
+0: the voltage of the part, unlimited without one	0: de spanning van het artikel, onbegrensd zonder
 1 cable duct	1 kabelgoot
 1 connection drawn automatically	1 verbinding automatisch getekend
 1 device	1 apparaat
@@ -147,6 +148,7 @@ Across flats	Sleutelwijdte
 Active	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
+Add a cable part…	Kabelartikel toevoegen…
 Add a command	Een opdracht toevoegen
 Add a level	Niveau toevoegen
 Add a spare terminal	Reserveklem toevoegen
@@ -503,6 +505,7 @@ Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
 Choose pages	Pagina's kiezen
 Choose the building.	Kies het gebouw.
+Choose the part by hand only	Artikel alleen met de hand kiezen
 Choose the symbol to draw instead	Kies het symbool dat in plaats daarvan wordt getekend
 Choose the symbol to replace	Kies het symbool dat wordt vervangen
 Chooses the pages whose structure starts with this	Kiest de pagina's waarvan de structuur hiermee begint
@@ -703,6 +706,7 @@ Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
+Cores needed	Benodigde aders
 Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
 Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
@@ -768,6 +772,7 @@ Dark grey	Donkergrijs
 Dark grid	Donker raster
 Dash-dot	Streep-punt
 Dashed	Gestreept
+Data of the cable, its potentials or the part is missing, so this was not compared	Gegevens van de kabel, de potentialen of het artikel ontbreken, dus dit is niet vergeleken
 Data of the project: {}	Gegevens van het project: {}
 Day	Dag
 Daylight	Daglicht
@@ -1009,6 +1014,7 @@ Duct fill	Gootvulling
 Duct fill limit	Grenswaarde gootvulling
 Duplicate	Dupliceren
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Bijv. een voor de motor en een voor de rem; anders één kabel per paar apparaten
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Elke kabel krijgt het eerste artikel van de lijst met genoeg aders voor zijn verbindingen en reserves, nooit een dunner of een voor een lagere spanning.
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
@@ -1907,6 +1913,7 @@ No blinds	Geen zonwering
 No bus systems.	Geen bussystemen.
 No busbar	Geen rail
 No cable passage to {}: wires to it are not routed	Geen kabeldoorvoer naar {}: draden daarheen worden niet gerouteerd
+No cable to choose a part for.	Geen kabel om een artikel voor te kiezen.
 No cables defined.	Geen kabels gedefinieerd.
 No cables yet. Draw a cable definition across wires or add a cable.	Nog geen kabels. Teken een kabeldefinitie over draden of voeg een kabel toe.
 No change requests yet.	Nog geen wijzigingsverzoeken.
@@ -1940,6 +1947,7 @@ No numbers for	Geen nummers voor
 No other symbol fits these placements	Geen ander symbool past bij deze plaatsingen
 No panel items: place the devices in the panel layout.	Geen elementen: plaats de apparaten in de kastlay-out.
 No part matches.	Geen artikel komt overeen.
+No part of the list fits	Geen artikel van de lijst past
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Nog geen artikelen gemarkeerd voor vloermontage. Markeer er een in het artikelbeheer: artikeleditor › Montagegegevens › Vloermontage.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Nog geen artikelen gemarkeerd voor wandmontage. Markeer er een in het artikelbeheer: artikeleditor › Montagegegevens › Wandmontage.
 No parts of the product group Cables in the parts database.	Geen artikelen van de productgroep Kabels in de artikeldatabase.
@@ -1994,6 +2002,7 @@ Not imported, as a standard of the project has them: {}	Niet geïmporteerd, omda
 Not imported, as the project has newer revisions of them: {}	Niet geïmporteerd, omdat het project er nieuwere revisies van heeft: {}
 Not imported: {}	Niet geïmporteerd: {}
 Not imported: {} objects	Niet geïmporteerd: {} objecten
+Not in the project	Niet in het project
 Not in the project parts – synchronize in parts management	Niet in de projectartikelen – synchroniseer in het artikelbeheer
 Not known until the project is checked again	Onbekend tot het project opnieuw wordt gecontroleerd
 Not led through its control points: see the messages	Niet via zijn steunpunten gelegd: zie de meldingen
@@ -2823,6 +2832,9 @@ Select an item in the list or in the 3D view.	Selecteer een element in de lijst 
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elementen selecteren en slepen; de grepen van het geselecteerde wijzigen de grootte, de ronde greep draait het; Del verwijdert
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Knooppunten en omtrekken selecteren en slepen, de hoeken van een geselecteerde omtrek en de ronde greep; sleep de achtergrond om te pannen, scroll om te zoomen
 Select assembly	Samenstel selecteren
+Select cable parts	Kabelartikelen kiezen
+Select cable parts leaves this cable alone	Kabelartikelen kiezen laat deze kabel ongemoeid
+Select cable parts…	Kabelartikelen kiezen…
 Select device	Apparaat selecteren
 Select none	Niets selecteren
 Select objects on the page first	Selecteer eerst objecten op de pagina
@@ -3002,6 +3014,7 @@ Source or target	Bron of doel
 Space	Spatiebalk
 Space behind the door that devices must keep free (door-mounted devices, handles)	Ruimte achter de deur die apparaten vrij moeten houden (deurinbouwapparaten, handgrepen)
 Space kept free of routes, or for one class only: click two corners	Ruimte die vrij blijft van routes, of alleen voor één klasse is: klik op twee hoeken
+Spare cores	Reserveaders
 Spare terminal {} added to {}	Reserveklem {} toegevoegd aan {}
 Spare terminals	Reserveklemmen
 Special text	Speciale tekst
@@ -3273,6 +3286,7 @@ The linked file is not found; the embedded copy is drawn	Het gekoppelde bestand 
 The list changed since it was shown	De lijst is gewijzigd sinds hij werd getoond
 The list changed since it was shown. Try again.	De lijst is gewijzigd sinds hij werd getoond. Probeer het opnieuw.
 The list changed since it was shown; nothing was changed.	De lijst is gewijzigd sinds hij werd getoond; er is niets gewijzigd.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	De lijst is leeg: elk kabelartikel komt in aanmerking, eerst de dichtstbijzijnde doorsnede en dan de minste aders.
 The list is not complete.	De lijst is niet volledig.
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
 The lock was refused	De vergrendeling is geweigerd
@@ -3456,6 +3470,8 @@ The year of the room is calculated sky patch by sky patch	Het jaar van de ruimte
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Het weerjaar van het perceel: gelezen uit een weerbestand (EPW), samengesteld uit typische dagen voor zijn plaats, of weer weggehaald
 Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, maten en rails worden in het deelvenster Gebouwen ingesteld.
 Theme	Thema
+Then choose their parts from the preselection list	Daarna hun artikelen uit de voorselectielijst kiezen
+Then number the generated cables	Daarna de gegenereerde kabels nummeren
 There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
 There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Deze opties zijn meegekomen zonder hun configuratorvoorwaarde, die het doel niet heeft of waaraan het niet voldoet: {}
@@ -3627,6 +3643,7 @@ Visible	Zichtbaar
 Voltage (line to line)	Spanning (fase-fase)
 Voltage at maximum power	Spanning bij maximaal vermogen
 Voltage drop: {} V ({} %)	Spanningsval: {} V ({} %)
+Voltage up to	Spanning tot
 Voltage: {} V AC	Spanning: {} V AC
 Voltage: {} V DC	Spanning: {} V DC
 WASM plugin (ZIP)	WASM-plugin (ZIP)
@@ -3824,6 +3841,7 @@ empty	leeg
 from the definition point on page {}	van het definitiepunt op pagina {}
 from the parts	uit de artikelen
 from the wire	van de draad
+from this many cores in use	vanaf zoveel aders in gebruik
 given	vast
 horizontal	horizontaal
 if	als
@@ -3910,6 +3928,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (vaste pagina uit een ander project)
 {} (in development)	{} (in ontwikkeling)
 {} (locked by {})	{} (vergrendeld door {})
+{} (new)	{} (nieuw)
 {} (no such device)	{} (apparaat bestaat niet)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
 {} (own list)	{} (eigen lijst)

@@ -26,6 +26,7 @@ pub mod assistant_ui;
 pub mod attrs;
 pub mod backstage;
 pub mod cable_numbering_ui;
+pub mod cable_selection_ui;
 pub mod cablegen_ui;
 pub mod cables_pane;
 pub mod cables_ui;
