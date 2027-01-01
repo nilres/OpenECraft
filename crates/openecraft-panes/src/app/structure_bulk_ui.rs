@@ -105,6 +105,15 @@ impl BulkUi {
     }
 }
 
+/// The command that makes `edit`, the name of its undo step.
+pub fn bulk_step(edit: &Edit) -> &'static str {
+    match edit {
+        Edit::Replace { .. } => "replace_in_structure",
+        Edit::UpperCase(_) => "upper_case_structure",
+        Edit::Paste(..) => "paste_structure",
+    }
+}
+
 /// Why one of `sections` keeps a page or a device the changes reach.
 fn kept_by(prj: &Project, sections: &[Arc<ReadOnly>], changes: &[Change]) -> Option<String> {
     if sections.is_empty() {
@@ -142,7 +151,7 @@ pub fn bulk_section(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st:
             fields(ui, st);
             let edit = st.edit()?;
             let button = if st.mode == Mode::Paste { tr("Define the rows") } else { tr("Change the identifiers") };
-            let refusal = refusal(plugins, edit.command(), view_only);
+            let refusal = refusal(plugins, bulk_step(&edit), view_only);
             st.look(session, sections, edit);
             let BulkUi { preview, merge, .. } = st;
             let preview = preview.as_ref()?;

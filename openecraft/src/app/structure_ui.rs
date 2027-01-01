@@ -3,6 +3,7 @@ use super::App;
 use crate::io::Purpose;
 use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::model::Project;
+use openecraft_panes::app::structure_bulk_ui::bulk_step;
 pub(crate) use openecraft_panes::app::structure_ui::*;
 
 impl App {
@@ -21,7 +22,7 @@ impl App {
             }
             Action::Edit(Step::Bulk(bulk)) => {
                 let again = bulk.clone();
-                self.structure_edit(ctx, bulk.edit.command(), Step::Bulk(bulk), move |prj| again.run(prj));
+                self.structure_edit(ctx, bulk_step(&bulk.edit), Step::Bulk(bulk), move |prj| again.run(prj));
             }
             Action::Edit(Step::ConvertLetters(s)) => self.convert_letter_codes(ctx, s),
             Action::Edit(step) => match structure_step(&mut self.session, &self.plugins, step) {

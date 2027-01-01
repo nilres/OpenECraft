@@ -7,7 +7,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Table, wrapped_cell_height};
 use openecraft_i18n::{tr, tr_fmt};
-use super::structure_bulk_ui::{bulk_section, refusal, Bulk, BulkUi};
+use super::structure_bulk_ui::{bulk_section, bulk_step, refusal, Bulk, BulkUi};
 use super::{edit_copy, plugins_ui};
 use crate::session::Session;
 use openecraft_api::Plugins;
@@ -193,7 +193,7 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             Ok(Some(tr_fmt!("{} renamed: {} pages and devices", aspect.format(&old), n)))
         }
         Step::Bulk(bulk) => {
-            edit_copy(session, bulk.edit.command(), |prj| {
+            edit_copy(session, bulk_step(&bulk.edit), |prj| {
                 n = bulk.run(prj)?;
                 Ok(())
             })?;
