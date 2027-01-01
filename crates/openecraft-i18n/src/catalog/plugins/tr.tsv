@@ -71,7 +71,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Bir profil ekler, değiştirir veya kaldırır: diğer sistemin kullandığı sütun adlarına sahip bir bağlayıcı
 After it instead of before	Önüne değil arkasına
 Air-termination rod: its name	Paratoner çubuğu: adı
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Öğeleri hizalar, eşit aralıklarla dağıtır, cihazları bir ray üzerinde sıralar veya öğeleri bir desen halinde kopyalar
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Öğeleri hizalar, eşit aralıklarla dağıtır, yan yana yanaştırır, rayları ve kablo kanallarını kanalların arasına sığdırır, cihazları bir ray üzerinde sıralar veya öğeleri bir desen halinde kopyalar
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Sembolleri, metinleri ve grafikleri ortak bir kenara veya merkeze hizalar; bağlı tel uçları takip eder
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Orta çizgisinin tüm noktaları binanın kat planında (x, z mm cinsinden), başlangıçtan çıkışa kadar
 Allow renaming onto an identifier in use: both become one	Kullanımdaki bir tanımlayıcıya yeniden adlandırmaya izin ver: ikisi bir olur
@@ -498,7 +498,7 @@ Further device tags of the loop, separated by commas or blanks	Döngünün diğe
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış (bkz. list_exports), ör. harness=-WH1
 Fuse overview	Sigorta özeti
 Gap between devices side by side	Yan yana cihazlar arası mesafe
-Gap between the devices on the rail in mm	mm cinsinden ray üzerindeki cihazlar arasındaki boşluk
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Ray üzerindeki cihazlar veya yanaştırılan öğeler arasındaki ya da öğenin sığdırıldığı kanal veya kenardan önceki boşluk, mm
 General always comes last: {}	General her zaman en sonda gelir: {}
 Generates a report as table	Tablo olarak bir rapor oluşturur
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Şemada henüz tek hat şeması olmayan güç cihazları için bir sayfanın ardından yeni bir genel bakış sayfasında tek hat şeması oluşturur
@@ -515,6 +515,7 @@ Give only one of {}	{} içinden yalnızca birini verin
 Give the corners of the outline or a drawing, not both	Dış hattın köşelerini veya bir çizim verin, ikisini birden değil
 Give the latitude and the longitude together	Enlemi ve boylamı birlikte verin
 Give the latitude and the longitude: the reference point of the plot has none	Enlemi ve boylamı verin: arsanın referans noktasında yok
+Give the length	Uzunluğu belirtin
 Give the month and the day together	Ayı ve günü birlikte verin
 Give the name and the text of the file, or remove	Dosyanın adını ve metnini verin veya remove
 Give the segments or the scheme of a plugin, not both	Segmentleri veya bir eklentinin şemasını verin, ikisini birden değil
@@ -702,6 +703,7 @@ Length from the node to the device in metres	Metre cinsinden düğümden cihaza 
 Length in metres	Metre cinsinden uzunluk
 Length in metres (default from the node positions)	Metre cinsinden uzunluk (varsayılan: düğüm konumlarından)
 Length in mm	mm cinsinden uzunluk
+Length in mm (action length)	mm cinsinden uzunluk (length eylemi)
 Length inside an enclosure per end in metres	Metre cinsinden uç başına pano içi uzunluk
 Length of a shield pigtail in mm	mm cinsinden ekran pigtail uzunluğu
 Length of the arrows or strokes at the ends of the dimension line in mm on the page; default: as the level above has it	Ölçü çizgisinin uçlarındaki okların veya çizgilerin sayfadaki mm uzunluğu; default: bir üst düzeydeki gibi
@@ -1922,6 +1924,7 @@ json (default), csv or xlsx (Excel, needs path)	json (varsayılan), csv veya xls
 keepout (default), power, control, signal or fluid	keepout (varsayılan), power, control, signal veya fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal veya other
 left, center, right, top, middle or bottom	left, center, right, top, middle veya bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (o uca doğru yan yana), fit (raylar, kablo kanalları ve baralar her iki uçta en yakın kanala veya kenara kadar), fit_left, fit_right, fit_top, fit_bottom (yalnızca o uçta), length (hepsi için tek uzunluk; fit ve length, olduğu gibi bırakılanların kimliklerini refused ile döndürür), rotate, rail veya pattern
 left, right, above or below in the symbol's own orientation, or auto	sembolün kendi yönünde left, right, above veya below ya da auto
 left, right, above or below on the page, or auto (default)	sayfada left, right, above veya below ya da auto (varsayılan)
 limit must be at least 1 and offset at least 0	limit en az 1, offset en az 0 olmalıdır

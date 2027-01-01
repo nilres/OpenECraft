@@ -1158,6 +1158,7 @@ First row	Első sor
 First rung	Első létrafok
 First value	Első érték
 Fit all plastic covers	Az összes műanyag burkolat felhelyezése
+Fit in	Beillesztés közé
 Fit into the drawing area	Igazítás a rajzterülethez
 Fit level	Szint illesztése
 Fit page	Oldal méretre igazítása
@@ -1555,6 +1556,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés
 Leave repeated values of the first column blank	Az első oszlop ismétlődő értékeinek üresen hagyása
 Left / top edge	Bal / felső él
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Változatlan maradt ({}): nincs hely, kábelcsatorna keresztezi, vagy egy rászerelt elem a végén túl lenne
 Left button	Bal gomb
 Left edges	Bal élek
 Left leaf	Bal szárny
@@ -1568,6 +1570,7 @@ Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
 Length {}	Hossz: {}
 Length {} mm	Hossz: {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	A kijelölt síneket, csatornákat és gyűjtősíneket mindkét végükön a legközelebbi kábelcsatornáig vagy a szélig hosszabbítja vagy rövidíti
 Let AI agents use the open project	MI-ügynökök használhatják a megnyitott projektet
 Let go	Felszabadítás
 Lets 10 ms of the simulation pass while it is paused	A szüneteltetett szimulációt 10 ms-mal lépteti tovább
@@ -2027,6 +2030,7 @@ One category a line, shown first in this order	Soronként egy kategória, elsők
 One counter for different identifying letters (-K1, -KT2, -KA3)	Egy számláló a különböző kódbetűkhöz (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Soronként egy formátum: az összesben egyenlő objektumok egy sort osztanak meg
 One leaf	Egy szárny
+One length for the rails, ducts and busbars selected	Egy hossz a kijelölt síneknek, csatornáknak és gyűjtősíneknek
 One level down	Egy szinttel lejjebb
 One level up	Egy szinttel feljebb
 One row per label	Címkénként egy sor
@@ -2165,6 +2169,7 @@ PV array {} lies outside the protection of the air-termination system	A(z) {} PV
 PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
+Pack	Összetolás
 Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek

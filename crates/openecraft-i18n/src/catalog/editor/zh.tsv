@@ -1122,6 +1122,7 @@ First row	第一行
 First rung	第一个梯级
 First value	第一个值
 Fit all plastic covers	安装所有塑料盖板
+Fit in	适配到之间
 Fit into the drawing area	适合绘图区域
 Fit level	适应楼层
 Fit page	适合页面
@@ -1508,6 +1509,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
 Leave repeated values of the first column blank	第一列中重复的值留空
 Left / top edge	左 / 上边缘
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	保持不变 ({})：空间不足、有线槽横穿，或安装在其上的元素将超出末端
 Left button	左键
 Left edges	左边缘
 Left leaf	左门扇
@@ -1521,6 +1523,7 @@ Length of the rod	接地极长度
 Length of wires that are not routed in the panel layout	未在安装板布局中布线的导线长度
 Length {}	长度 {}
 Length {} mm	长度 {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	将所选导轨、线槽和母线的两端延长或缩短到最近的线槽或边缘
 Let AI agents use the open project	允许 AI 智能体使用打开的项目
 Let go	释放
 Lets 10 ms of the simulation pass while it is paused	仿真挂起时使仿真前进 10 ms
@@ -1959,6 +1962,7 @@ On the roof, joined to the air-termination conductors; move it to its place	在�
 One counter for different identifying letters (-K1, -KT2, -KA3)	不同标识字母共用一个计数器 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	每行一个格式：在所有格式中都相同的对象共用一行
 One leaf	单扇
+One length for the rails, ducts and busbars selected	所选导轨、线槽和母线使用同一长度
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
@@ -2094,6 +2098,7 @@ PV array {} lies outside the protection of the air-termination system	光伏阵�
 PV array {} of building {}: {} modules	建筑物 {1} 的光伏阵列 {0}：{2} 块组件
 PV array {} of building {}: {} modules, {} kWp	建筑物 {1} 的光伏阵列 {0}：{2} 块组件，{3} kWp
 PV arrays	光伏阵列
+Pack	靠紧
 Page back to main window	将页面放回主窗口
 Page beside the 3D view	页面与 3D 视图并排
 Page conditions	页条件

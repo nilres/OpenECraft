@@ -1201,6 +1201,7 @@ First row	İlk satır
 First rung	İlk basamak
 First value	İlk değer
 Fit all plastic covers	Tüm plastik kapakları tak
+Fit in	Arasına sığdır
 Fit into the drawing area	Çizim alanına sığdır
 Fit level	Seviyeye sığdır
 Fit page	Sayfaya sığdır
@@ -1607,6 +1608,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
 Left / top edge	Sol / üst kenar
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Olduğu gibi bırakıldı ({}): yer yok, üzerinden bir kablo kanalı geçiyor veya üzerine monte edilen bir öğe ucun dışında kalırdı
 Left button	Sol düğme
 Left edges	Sol kenarlar
 Left leaf	Sol kanat
@@ -1623,6 +1625,7 @@ Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
 Length {}	Uzunluk {}
 Length {} mm	Uzunluk {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Seçili rayları, kanalları ve baraları her iki uçta en yakın kablo kanalına veya kenara kadar uzatır ya da kısaltır
 Let AI agents use the open project	Yapay zeka ajanlarının açık projeyi kullanmasına izin ver
 Let go	Serbest bırak
 Lets 10 ms of the simulation pass while it is paused	Duraklatılmış simülasyonu 10 ms ilerletir
@@ -2089,6 +2092,7 @@ One category a line, shown first in this order	Satır başına bir kategori, bu 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Farklı tanıtıcı harfler için tek sayaç (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Satır başına bir format: hepsinde eşit olan nesneler bir satırı paylaşır
 One leaf	Tek kanat
+One length for the rails, ducts and busbars selected	Seçili raylar, kanallar ve baralar için tek uzunluk
 One level down	Bir seviye aşağı
 One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
@@ -2230,6 +2234,7 @@ PV array {} lies outside the protection of the air-termination system	PV dizisi 
 PV array {} of building {}: {} modules	{1} binasının PV dizisi {0}: {2} modül
 PV array {} of building {}: {} modules, {} kWp	{1} binasının PV dizisi {0}: {2} modül, {3} kWp
 PV arrays	PV dizileri
+Pack	Yanaştır
 Page back to main window	Sayfayı ana pencereye geri al
 Page beside the 3D view	3B görünümün yanında sayfa
 Page conditions	Sayfa koşulları

@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Lägger till, ersätter eller tar bort en profil: en anslutning med de kolumnnamn som det andra systemet använder
 After it instead of before	Efter i stället för före
 Air-termination rod: its name	Spetsledare: dess namn
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Justerar objekt, fördelar dem jämnt, radar upp apparater på en skena eller kopierar objekt i ett mönster
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Justerar objekt, fördelar dem jämnt, skjuter ihop dem, passar in skenor och kabelkanaler mellan kanaler, radar upp apparater på en skena eller kopierar objekt i ett mönster
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Justerar symboler, texter och grafik mot en gemensam kant eller mittlinje; anslutna ledningsändar följer med
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alla punkter på dess mittlinje i byggnadens planritning (x, z i mm), från start till utgång
 Allow renaming onto an identifier in use: both become one	Tillåt namnbyte till en beteckning som används: båda blir en
@@ -474,7 +474,7 @@ Further device tags of the loop, separated by commas or blanks	Ytterligare appar
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade (se list_exports), t.ex. harness=-WH1
 Fuse overview	Säkringsöversikt
 Gap between devices side by side	Avstånd mellan apparater sida vid sida
-Gap between the devices on the rail in mm	Mellanrum mellan apparaterna på skenan i mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Mellanrum i mm mellan apparaterna på skenan eller de hopskjutna objekten, eller före kanalen eller kanten som ett objekt passas in mot
 General always comes last: {}	General kommer alltid sist: {}
 Generates a report as table	Genererar en rapport som tabell
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida
@@ -490,6 +490,7 @@ Give only one of {}	Ange endast en av {}
 Give the corners of the outline or a drawing, not both	Ange konturens hörn eller en ritning, inte båda
 Give the latitude and the longitude together	Ange latitud och longitud tillsammans
 Give the latitude and the longitude: the reference point of the plot has none	Ange latitud och longitud: tomtens referenspunkt har ingen
+Give the length	Ange längden
 Give the month and the day together	Ange månad och dag tillsammans
 Give the name and the text of the file, or remove	Ange filens namn och text, eller remove
 Give the segments or the scheme of a plugin, not both	Ange segmenten eller schemat från ett plugin, inte båda
@@ -675,6 +676,7 @@ Length added to each cable end in mm	Längd som läggs till varje kabelände i m
 Length from the node to the device in metres	Längd från noden till apparaten i meter
 Length in metres	Längd i meter
 Length in metres (default from the node positions)	Längd i meter (standard från nodpositionerna)
+Length in mm (action length)	Längd i mm (åtgärd length)
 Length inside an enclosure per end in metres	Längd inne i en kapsling per ände i meter
 Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
@@ -1833,6 +1835,7 @@ json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx 
 keepout (default), power, control, signal or fluid	keepout (standard), power, control, signal eller fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal eller other
 left, center, right, top, middle or bottom	left, center, right, top, middle eller bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (sida vid sida mot den änden), fit (skenor, kabelkanaler och samlingsskenor till närmaste kanal eller kanten i båda ändar), fit_left, fit_right, fit_top, fit_bottom (bara i den änden), length (en längd för alla; fit och length svarar med refused, ID för dem som lämnats som de är), rotate, rail eller pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolens egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på sidan, eller auto (standard)
 limit must be at least 1 and offset at least 0	limit måste vara minst 1 och offset minst 0

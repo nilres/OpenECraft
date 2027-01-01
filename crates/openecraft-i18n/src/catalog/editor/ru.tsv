@@ -1155,6 +1155,7 @@ First row	Первая строка
 First rung	Первая ступень
 First value	Первое значение
 Fit all plastic covers	Установить все пластиковые крышки
+Fit in	Вписать между
 Fit into the drawing area	Вписать в область чертежа
 Fit level	Вписать по уровню
 Fit page	По размеру листа
@@ -1552,6 +1553,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
 Leave repeated values of the first column blank	Не повторять одинаковые значения первого столбца
 Left / top edge	Левый / верхний край
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Оставлено без изменений ({}): нет места, поперёк проходит кабельный канал или установленное на них оказалось бы за концом
 Left button	Левая кнопка
 Left edges	По левому краю
 Left leaf	Левая створка
@@ -1565,6 +1567,7 @@ Length of the rod	Длина заземлителя
 Length of wires that are not routed in the panel layout	Длина проводов, не проложенных в компоновке шкафа
 Length {}	Длина {}
 Length {} mm	Длина {} мм
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Удлиняет или укорачивает выбранные рейки, каналы и шины с обоих концов до ближайшего кабельного канала или края
 Let AI agents use the open project	Разрешить ИИ-агентам использовать открытый проект
 Let go	Освободить
 Lets 10 ms of the simulation pass while it is paused	Продвигает симуляцию на 10 ms, пока она на паузе
@@ -2022,6 +2025,7 @@ One category a line, shown first in this order	Одна категория на 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один счётчик для разных буквенных кодов (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на строку: объекты, равные во всех, делят строку
 One leaf	Одна створка
+One length for the rails, ducts and busbars selected	Одна длина для выбранных реек, каналов и шин
 One level down	На уровень ниже
 One level up	На уровень выше
 One row per label	Одна строка на каждый маркер
@@ -2160,6 +2164,7 @@ PV array {} lies outside the protection of the air-termination system	Фотоэ
 PV array {} of building {}: {} modules	Фотоэлектрическое поле {} здания {}: {} модулей
 PV array {} of building {}: {} modules, {} kWp	Фотоэлектрическое поле {} здания {}: {} модулей, {} кВт пик
 PV arrays	Фотоэлектрические поля
+Pack	Сдвинуть вместе
 Page back to main window	Лист обратно в главное окно
 Page beside the 3D view	Страница рядом с 3D-видом
 Page conditions	Условия листов

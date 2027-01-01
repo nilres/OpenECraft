@@ -1575,6 +1575,10 @@ PLC variables for Schneider Control Expert (XSY)	Variabili PLC per Schneider Con
 PLM	PLM
 PLM engineering BOM (JSON)	Distinta base di progettazione PLM (JSON)
 PV strings	Stringhe fotovoltaiche
+Pack downwards	Accosta verso il basso
+Pack to the left	Accosta a sinistra
+Pack to the right	Accosta a destra
+Pack upwards	Accosta verso l'alto
 Page / column (3.4.1)	Pagina / colonna (3.4.1)
 Page designation	Designazione della pagina
 Page designation (=A1+CAB1&EFS)	Designazione della pagina (=A1+CAB1&EFS)

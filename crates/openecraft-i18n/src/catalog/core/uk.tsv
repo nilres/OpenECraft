@@ -1571,6 +1571,10 @@ PLC variables for Schneider Control Expert (XSY)	Змінні ПЛК для Schn
 PLM	PLM
 PLM engineering BOM (JSON)	Конструкторська специфікація PLM (JSON)
 PV strings	Фотоелектричні ланцюжки
+Pack downwards	Зсунути вниз
+Pack to the left	Зсунути ліворуч
+Pack to the right	Зсунути праворуч
+Pack upwards	Зсунути вгору
 Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
 Page designation	Позначення сторінки
 Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)

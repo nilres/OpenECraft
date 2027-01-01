@@ -2235,6 +2235,10 @@ PV generator	Aurinkosähkögeneraattori (PV)
 PV generator (single-line)	Aurinkosähkögeneraattori (yksiviivakaavio)
 PV inverter	Aurinkosähköinvertteri
 PV strings	Aurinkopaneeliketjut
+Pack downwards	Siirrä yhteen alas
+Pack to the left	Siirrä yhteen vasemmalle
+Pack to the right	Siirrä yhteen oikealle
+Pack upwards	Siirrä yhteen ylös
 Page / column (3.4.1)	Sivu / sarake (3.4.1)
 Page designation	Sivun tunnus
 Page designation (=A1+CAB1&EFS)	Sivun tunnus (=A1+CAB1&EFS)

@@ -283,6 +283,29 @@ los muestran.
   superior sobre la inferior.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Disponer, juntar y encajar
+
+Las propiedades de varios elementos seleccionados los alinean, los distribuyen por igual y los
+**juntan** uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación.
+El primer elemento de una fila se queda y los demás se acercan a él. Cada fila se junta por
+separado, igual que los elementos de cada carril y de cada hoja de puerta. Los aparatos van con su
+carril. Lo que no está seleccionado, por ejemplo una canaleta, se queda y no se pasa por encima. Si
+un elemento fuera a salir de su carril o de la placa o a chocar con algo, no se mueve nada y la barra
+de estado lo indica.
+
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos
+hasta la canaleta más cercana, o si no hasta el borde de la placa, de la cara o de la hoja de la
+puerta, con una separación. Un extremo que se alarga se detiene también ante un aparato u otro carril
+en su camino. Las canaletas se encajan antes que los carriles. Lo que está montado en un carril se
+queda donde está. *Longitud* da a todos una sola longitud; su extremo izquierdo o superior se queda.
+Un carril queda como está donde no hay sitio, donde una canaleta cruza su centro o donde un aparato
+montado en él quedaría más allá de su extremo; la barra de estado los cuenta. Las restricciones no
+retienen nada: la comprobación avisa de las que ya no se cumplen.
+
+El comando es `arrange_panel_items` con las acciones `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (un solo extremo) y `length`.
+Para `fit` y `length` su respuesta nombra en `refused` los elementos que quedan como están.
+
 ## Cotas y unidades
 
 *Espacio de montaje › Cota* dibuja cotas en la cara mostrada en la vista frontal, en la

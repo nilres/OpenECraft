@@ -286,6 +286,29 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   au-dessus du dessous.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
+## Disposer, serrer et insérer
+
+Les propriétés de plusieurs éléments sélectionnés les alignent, les répartissent régulièrement et
+les **serrent** côte à côte vers la gauche, la droite, le haut ou le bas, avec un écart. Le premier
+élément d'une rangée reste en place, les autres s'en rapprochent. Chaque rangée est serrée pour
+elle-même, de même que les éléments de chaque rail et de chaque vantail de porte. Les appareils
+suivent leur rail. Ce qui n'est pas sélectionné, une goulotte par exemple, reste en place et n'est pas
+franchi. Si un élément devait quitter son rail ou la platine ou heurter quelque chose, rien ne
+bouge et la barre d'état l'indique.
+
+*Insérer entre* allonge ou raccourcit les rails, goulottes et jeux de barres sélectionnés, aux deux
+extrémités, jusqu'à la goulotte la plus proche, sinon jusqu'au bord de la platine, de la face ou du
+vantail, avec un écart. Une extrémité qui s'allonge s'arrête aussi devant un appareil ou un autre
+rail sur son chemin. Les goulottes sont ajustées avant les rails. Ce qui est monté sur un rail reste
+où il est. *Longueur* donne à tous une seule longueur ; leur extrémité gauche ou supérieure reste.
+Un rail reste tel quel s'il n'y a pas de place, si une goulotte passe en travers de son milieu ou si
+un appareil monté dessus se retrouvait au-delà de son extrémité ; la barre d'état les compte. Les
+contraintes ne retiennent rien : le contrôle signale celles qui ne sont plus respectées.
+
+La commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et
+`length`. Pour `fit` et `length`, sa réponse nomme les éléments laissés tels quels dans `refused`.
+
 ## Cotations et unités
 
 *Espace de montage › Cotation* dessine des cotations sur la face affichée dans la vue de face,

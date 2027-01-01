@@ -291,6 +291,29 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Anordnen, zusammenschieben und einpassen
+
+Die Eigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das
+erste Element einer Reihe bleibt, die anderen rücken zu ihm. Jede Reihe wird für sich
+zusammengeschoben, ebenso die Elemente jeder Schiene und jedes Türflügels. Geräte gehen mit ihrer
+Schiene mit. Was nicht gewählt ist, etwa ein Kabelkanal, bleibt stehen und wird nicht überfahren.
+Würde ein Element seine Schiene oder die Platte verlassen oder an etwas stoßen, bewegt sich
+nichts, und die Statuszeile sagt es.
+
+*Dazwischen einpassen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen
+an beiden Enden bis zum nächsten Kabelkanal, sonst bis zum Rand der Platte, der Fläche oder des
+Türflügels, mit einem Abstand. Ein Ende, das länger wird, hält auch vor einem Gerät oder einer
+anderen Schiene in seinem Weg. Kanäle werden vor Schienen eingepasst. Was auf einer Schiene montiert
+ist, bleibt, wo es ist. *Länge* gibt allen eine Länge; ihr linkes oder oberes Ende bleibt. Eine
+Schiene bleibt unverändert, wo kein Platz ist, wo ein Kanal quer über ihrer Mitte liegt oder wo ein
+Gerät auf ihr hinter ihrem Ende läge; die Statuszeile zählt diese. Bedingungen zwischen Elementen
+halten nichts zurück: Die Prüfung meldet die, die nicht mehr gelten.
+
+Der Befehl ist `arrange_panel_items` mit den Aktionen `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+Bei `fit` und `length` nennt seine Antwort die unveränderten Elemente in `refused`.
+
 ## Bemaßungen und Einheiten
 
 *Layoutbereich › Bemaßung* zeichnet Bemaßungen auf die in der Frontansicht gezeigte

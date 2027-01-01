@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Tilføjer, erstatter eller fjerner en profil: en connector med de kolonnenavne, det andet system bruger
 After it instead of before	Efter i stedet for før
 Air-termination rod: its name	Fangstang: dens navn
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Justerer elementer, fordeler dem jævnt, stiller enheder op på en skinne eller kopierer elementer i et mønster
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Justerer elementer, fordeler dem jævnt, skubber dem sammen, tilpasser skinner og kabelkanaler mellem kanaler, stiller enheder op på en skinne eller kopierer elementer i et mønster
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Justerer symboler, tekster og grafik efter en fælles kant eller midte; tilsluttede ledningsender følger med
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alle punkter på dens midterlinje i bygningens plantegning (x, z i mm), fra start til udgang
 Allow renaming onto an identifier in use: both become one	Tillad omdøbning til en betegnelse i brug: begge bliver én
@@ -474,7 +474,7 @@ Further device tags of the loop, separated by commas or blanks	Yderligere enheds
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1
 Fuse overview	Sikringsoversigt
 Gap between devices side by side	Afstand mellem enheder side om side
-Gap between the devices on the rail in mm	Mellemrum mellem enhederne på skinnen i mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Mellemrum i mm mellem enhederne på skinnen eller de sammenskubbede elementer, eller før kanalen eller kanten, som et element tilpasses til
 General always comes last: {}	General kommer altid sidst: {}
 Generates a report as table	Genererer en rapport som tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererer et enstregsdiagram over diagrammets effektenheder, der endnu ikke har et, på en ny oversigtsside efter en side
@@ -490,6 +490,7 @@ Give only one of {}	Angiv kun én af {}
 Give the corners of the outline or a drawing, not both	Angiv omridsets hjørner eller en tegning, ikke begge
 Give the latitude and the longitude together	Angiv breddegrad og længdegrad sammen
 Give the latitude and the longitude: the reference point of the plot has none	Angiv breddegrad og længdegrad: grundens referencepunkt har ingen
+Give the length	Angiv længden
 Give the month and the day together	Angiv måned og dag sammen
 Give the name and the text of the file, or remove	Angiv filens navn og tekst, eller remove
 Give the segments or the scheme of a plugin, not both	Angiv segmenterne eller skemaet fra et plugin, ikke begge
@@ -675,6 +676,7 @@ Length added to each cable end in mm	Længde, der lægges til hver kabelende, i 
 Length from the node to the device in metres	Længde fra knuden til enheden i meter
 Length in metres	Længde i meter
 Length in metres (default from the node positions)	Længde i meter (standard ud fra knudernes positioner)
+Length in mm (action length)	Længde i mm (handlingen length)
 Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende i meter
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
@@ -1833,6 +1835,7 @@ json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx 
 keepout (default), power, control, signal or fluid	keepout (standard), power, control, signal eller fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal eller other
 left, center, right, top, middle or bottom	left, center, right, top, middle eller bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side om side mod denne ende), fit (skinner, kabelkanaler og samleskinner til den nærmeste kanal eller kanten i begge ender), fit_left, fit_right, fit_top, fit_bottom (kun i denne ende), length (én længde til dem alle; fit og length svarer med refused, id'erne på dem, der ikke er ændret), rotate, rail eller pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolets egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på siden, eller auto (standard)
 limit must be at least 1 and offset at least 0	limit skal være mindst 1 og offset mindst 0

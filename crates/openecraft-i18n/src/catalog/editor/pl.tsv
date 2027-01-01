@@ -1156,6 +1156,7 @@ First row	Pierwszy wiersz
 First rung	Pierwszy szczebel
 First value	Pierwsza wartość
 Fit all plastic covers	Załóż wszystkie osłony z tworzywa
+Fit in	Dopasuj pomiędzy
 Fit into the drawing area	Dopasuj do obszaru rysunku
 Fit level	Dopasuj poziom
 Fit page	Dopasuj stronę
@@ -1554,6 +1555,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Pomiń moduły pól PV w widoku 3D: widać szyny, haki dachowe, wsporniki, uziemienie i okablowanie
 Leave repeated values of the first column blank	Pozostaw puste powtarzające się wartości pierwszej kolumny
 Left / top edge	Lewa / górna krawędź
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Pozostawiono bez zmian ({}): brak miejsca, kanał kablowy w poprzek lub coś na nich zamontowanego znalazłoby się za końcem
 Left button	Lewy przycisk
 Left edges	Lewe krawędzie
 Left leaf	Lewe skrzydło
@@ -1567,6 +1569,7 @@ Length of the rod	Długość uziomu
 Length of wires that are not routed in the panel layout	Długość przewodów, które nie są poprowadzone w zabudowie szafy
 Length {}	Długość {}
 Length {} mm	Długość {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Wydłuża lub skraca zaznaczone szyny, kanały i szyny zbiorcze na obu końcach do najbliższego kanału kablowego lub krawędzi
 Let AI agents use the open project	Pozwól agentom AI korzystać z otwartego projektu
 Let go	Zwolnij
 Lets 10 ms of the simulation pass while it is paused	Pozwala upłynąć 10 ms symulacji, gdy jest wstrzymana
@@ -2024,6 +2027,7 @@ One category a line, shown first in this order	Jedna kategoria w wierszu, pokazy
 One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden licznik dla różnych liter kodu (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden format na wiersz: obiekty równe we wszystkich dzielą wiersz
 One leaf	Jedno skrzydło
+One length for the rails, ducts and busbars selected	Jedna długość dla zaznaczonych szyn, kanałów i szyn zbiorczych
 One level down	Poziom niżej
 One level up	Poziom wyżej
 One row per label	Jeden wiersz na etykietę
@@ -2162,6 +2166,7 @@ PV array {} lies outside the protection of the air-termination system	Pole PV {}
 PV array {} of building {}: {} modules	Pole PV {} budynku {}: {} modułów
 PV array {} of building {}: {} modules, {} kWp	Pole PV {} budynku {}: {} modułów, {} kWp
 PV arrays	Instalacje PV
+Pack	Dosuń do siebie
 Page back to main window	Strona z powrotem w oknie głównym
 Page beside the 3D view	Strona obok widoku 3D
 Page conditions	Warunki stron

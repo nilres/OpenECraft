@@ -1722,6 +1722,7 @@ First rung	Ensimmäinen askelma
 First slot	Ensimmäinen paikka
 First value	Ensimmäinen arvo
 Fit all plastic covers	Asenna kaikki muovisuojukset
+Fit in	Sovita väliin
 Fit into the drawing area	Sovita piirustusalueelle
 Fit level	Sovita kerrokseen
 Fit onto the page	Sovita sivulle
@@ -2294,6 +2295,7 @@ Led by routing rule {}, {}	Reitityssäännön {} ohjaama, {}
 Led by the control points of {}, which is gone	Kohteen {} ohjauspisteiden ohjaama (kohde on poistettu)
 Left / top edge	Vasen / yläreuna
 Left and right	Vasemmalla ja oikealla
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Jätetty ennalleen ({}): ei tilaa, johtokouru kulkee niiden yli tai jokin niihin asennettu jäisi pään ulkopuolelle
 Left button	Vasen painike
 Left edges	Vasemmat reunat
 Left leaf	Vasen lehti
@@ -2310,6 +2312,7 @@ Length of wires that are not routed in the panel layout	Niiden johtojen pituus, 
 Length {}	Pituus {}
 Length {} mm	Pituus {} mm
 Length; its end moves	Pituus; sen pää siirtyy
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Pidentää tai lyhentää valittuja kiskoja, kouruja ja kokoojakiskoja molemmista päistä lähimpään johtokouruun tai reunaan
 Lengths in inches, the NFPA symbols and the ladder frame of 11 x 17 in whose rungs are numbered after the page (page 20: 2001 to 2060); off: millimetres and IEC	Pituudet tuumina, NFPA-symbolit ja 11 x 17 in tikapuukehys, jonka askelmat numeroidaan sivun mukaan (sivu 20: 2001–2060); pois: millimetrit ja IEC
 Let AI agents use the open project	Anna tekoälyagenttien käyttää avointa projektia
 Let a script run by itself?	Sallitaanko skriptin suoritus automaattisesti?
@@ -2958,6 +2961,7 @@ One category a line, shown first in this order	Yksi luokka riviä kohti, näytet
 One counter for different identifying letters (-K1, -KT2, -KA3)	Yksi laskuri eri tunnuskirjaimille (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Yksi muoto riviä kohti: kohteet, jotka ovat kaikissa samat, jakavat rivin
 One leaf	Yksi lehti
+One length for the rails, ducts and busbars selected	Yksi pituus valituille kiskoille, kouruille ja kokoojakiskoille
 One level down	Taso alemmas
 One level up	Taso ylemmäs
 One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot	Yksi kuvio millimetreinä: yli 0 on viiva, alle 0 on väli, 0 on piste
@@ -3135,6 +3139,7 @@ PV array {} lies outside the protection of the air-termination system	Aurinkopan
 PV array {} of building {}: {} modules	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia
 PV array {} of building {}: {} modules, {} kWp	Aurinkopaneelikenttä {}, rakennus {}: {} moduulia, {} kWp
 PV arrays	Aurinkopaneelikentät
+Pack	Siirrä yhteen
 Page back to main window	Sivu takaisin pääikkunaan
 Page beside the 3D view	Sivu 3D-näkymän vieressä
 Page conditions	Sivuehdot

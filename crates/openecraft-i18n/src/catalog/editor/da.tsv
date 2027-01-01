@@ -1156,6 +1156,7 @@ First row	Første række
 First rung	Første trin
 First value	Første værdi
 Fit all plastic covers	Monter alle plastafdækninger
+Fit in	Tilpas imellem
 Fit into the drawing area	Tilpas til tegneområdet
 Fit level	Tilpas niveau
 Fit page	Tilpas side
@@ -1553,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Udelad modulerne i solcelleanlæggene i 3D-visningen: skinner, tagkroge, stativer, jording og kabler ses
 Leave repeated values of the first column blank	Lad gentagne værdier i den første kolonne være tomme
 Left / top edge	Venstre / øverste kant
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ikke ændret ({}): ingen plads, en kabelkanal på tværs, eller noget monteret på dem ville være uden for enden
 Left button	Venstre knap
 Left edges	Venstre kanter
 Left leaf	Venstre fløj
@@ -1566,6 +1568,7 @@ Length of the rod	Spydets længde
 Length of wires that are not routed in the panel layout	Længde af ledninger, der ikke er trukket i tavlelayoutet
 Length {}	Længde {}
 Length {} mm	Længde {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Forlænger eller forkorter de markerede skinner, kanaler og samleskinner til den nærmeste kabelkanal eller kanten i begge ender
 Let AI agents use the open project	Lad AI-agenter bruge det åbne projekt
 Let go	Frigiv
 Lets 10 ms of the simulation pass while it is paused	Lader 10 ms af simuleringen gå, mens den er sat på pause
@@ -2023,6 +2026,7 @@ One category a line, shown first in this order	Én kategori pr. linje, vist før
 One counter for different identifying letters (-K1, -KT2, -KA3)	Én tæller for forskellige kendebogstaver (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ét format pr. linje: objekter, der er ens i alle, deler en række
 One leaf	Én fløj
+One length for the rails, ducts and busbars selected	Én længde til de markerede skinner, kanaler og samleskinner
 One level down	Ét niveau ned
 One level up	Ét niveau op
 One row per label	Én række pr. mærkat
@@ -2161,6 +2165,7 @@ PV array {} lies outside the protection of the air-termination system	Solcellefe
 PV array {} of building {}: {} modules	Solcellefelt {} i bygning {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellefelt {} i bygning {}: {} moduler, {} kWp
 PV arrays	Solcelleanlæg
+Pack	Skub sammen
 Page back to main window	Siden tilbage til hovedvinduet
 Page beside the 3D view	Siden ved siden af 3D-visningen
 Page conditions	Sidebetingelser

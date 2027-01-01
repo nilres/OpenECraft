@@ -1125,6 +1125,7 @@ First row	最初の行
 First rung	最初のラング
 First value	最初の値
 Fit all plastic covers	すべての樹脂カバーを取り付ける
+Fit in	間に収める
 Fit into the drawing area	作図領域に合わせる
 Fit level	レベルに合わせる
 Fit page	ページに合わせる
@@ -1511,6 +1512,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D ビューで PVアレイのモジュールを非表示にします。レール、屋根フック、架台、接地、配線が見えます
 Leave repeated values of the first column blank	最初の列で繰り返される値を空白にする
 Left / top edge	左 / 上の端
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	変更なし ({}): 場所がない、配線ダクトが横切っている、または取り付けられたものが端の外になります
 Left button	左ボタン
 Left edges	左端
 Left leaf	左扉
@@ -1524,6 +1526,7 @@ Length of the rod	接地棒の長さ
 Length of wires that are not routed in the panel layout	盤レイアウトで配線ルートが設定されていない電線の長さ
 Length {}	長さ {}
 Length {} mm	長さ {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	選択したレール、ダクト、ブスバーの両端を、最も近い配線ダクトまたは端まで延長または短縮します
 Let AI agents use the open project	AI エージェントに開いているプロジェクトの使用を許可
 Let go	解放
 Lets 10 ms of the simulation pass while it is paused	一時停止中にシミュレーションを 10 ms 進めます
@@ -1963,6 +1966,7 @@ On the roof, joined to the air-termination conductors; move it to its place	屋�
 One counter for different identifying letters (-K1, -KT2, -KA3)	異なる識別文字に共通のカウンター (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	1 行に 1 つの書式: すべてで等しいオブジェクトは 1 行を共有します
 One leaf	片開き
+One length for the rails, ducts and busbars selected	選択したレール、ダクト、ブスバーを同じ長さにします
 One level down	1 レベル下へ
 One level up	1 レベル上へ
 One row per label	ラベルごとに 1 行
@@ -2099,6 +2103,7 @@ PV array {} lies outside the protection of the air-termination system	PVアレ�
 PV array {} of building {}: {} modules	建物 {1} の PVアレイ {0}：{2} 枚のモジュール
 PV array {} of building {}: {} modules, {} kWp	建物 {1} の PVアレイ {0}：{2} 枚のモジュール、{3} kWp
 PV arrays	PVアレイ
+Pack	寄せる
 Page back to main window	ページをメインウィンドウに戻す
 Page beside the 3D view	ページを 3D ビューの横に
 Page conditions	ページ条件

@@ -1491,6 +1491,10 @@ PLC variables for Schneider Control Expert (XSY)	Schneider Control Expert용 PLC
 PLM	PLM
 PLM engineering BOM (JSON)	PLM 엔지니어링 BOM(JSON)
 PV strings	태양광 스트링
+Pack downwards	아래로 붙이기
+Pack to the left	왼쪽으로 붙이기
+Pack to the right	오른쪽으로 붙이기
+Pack upwards	위로 붙이기
 Page / column (3.4.1)	페이지 / 열(3.4.1)
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)

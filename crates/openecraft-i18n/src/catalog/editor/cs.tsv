@@ -1156,6 +1156,7 @@ First row	První řádek
 First rung	První příčka
 First value	První hodnota
 Fit all plastic covers	Nasadit všechny plastové kryty
+Fit in	Vsadit mezi
 Fit into the drawing area	Přizpůsobit kreslicí ploše
 Fit level	Přizpůsobit podlaží
 Fit page	Přizpůsobit stránku
@@ -1553,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
 Left / top edge	Levý / horní okraj
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ponecháno beze změny ({}): není místo, vede přes ně kabelový kanál nebo by něco na nich namontovaného bylo za koncem
 Left button	Levé tlačítko
 Left edges	Levé hrany
 Left leaf	Levé křídlo
@@ -1566,6 +1568,7 @@ Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
 Length {}	Délka {}
 Length {} mm	Délka {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Prodlouží nebo zkrátí vybrané lišty, kanály a přípojnice na obou koncích k nejbližšímu kabelovému kanálu nebo k okraji
 Let AI agents use the open project	Nechat agenty AI používat otevřený projekt
 Let go	Uvolnit
 Lets 10 ms of the simulation pass while it is paused	Nechá uplynout 10 ms simulace, když je pozastavena
@@ -2023,6 +2026,7 @@ One category a line, shown first in this order	Jedna kategorie na řádek, zobra
 One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden čítač pro různá identifikační písmena (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden formát na řádek: objekty shodné ve všech sdílejí řádek
 One leaf	Jedno křídlo
+One length for the rails, ducts and busbars selected	Jedna délka pro vybrané lišty, kanály a přípojnice
 One level down	O úroveň níž
 One level up	O úroveň výš
 One row per label	Jeden řádek na štítek
@@ -2161,6 +2165,7 @@ PV array {} lies outside the protection of the air-termination system	FV pole {}
 PV array {} of building {}: {} modules	FV pole {} budovy {}: {} modulů
 PV array {} of building {}: {} modules, {} kWp	FV pole {} budovy {}: {} modulů, {} kWp
 PV arrays	FV pole
+Pack	Srazit k sobě
 Page back to main window	Stránka zpět do hlavního okna
 Page beside the 3D view	Stránka vedle 3D pohledu
 Page conditions	Podmínky stránek

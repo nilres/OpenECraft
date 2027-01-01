@@ -1576,6 +1576,10 @@ PLC variables for Schneider Control Expert (XSY)	PLC-variabelen voor Schneider C
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-engineeringstuklijst (JSON)
 PV strings	PV-strings
+Pack downwards	Naar beneden aaneenschuiven
+Pack to the left	Naar links aaneenschuiven
+Pack to the right	Naar rechts aaneenschuiven
+Pack upwards	Naar boven aaneenschuiven
 Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)

@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Dodaje, zastępuje lub usuwa profil: konektor z nazwami kolumn używanymi przez inny system
 After it instead of before	Za zamiast przed
 Air-termination rod: its name	Iglica odgromowa: jej nazwa
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Wyrównuje elementy, rozmieszcza je równomiernie, ustawia urządzenia w rzędzie na szynie lub kopiuje elementy według wzoru
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Wyrównuje elementy, rozmieszcza je równomiernie, dosuwa je do siebie, dopasowuje szyny i kanały kablowe pomiędzy kanałami, ustawia urządzenia w rzędzie na szynie lub kopiuje elementy według wzoru
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Wyrównuje symbole, teksty i grafikę do wspólnej krawędzi lub środka; podłączone końce przewodów podążają za nimi
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Wszystkie punkty jej osi na rzucie budynku (x, z w mm), od początku do wyjścia
 Allow renaming onto an identifier in use: both become one	Zezwól na zmianę nazwy na używany identyfikator: oba staną się jednym
@@ -474,7 +474,7 @@ Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1
 Fuse overview	Zestawienie zabezpieczeń
 Gap between devices side by side	Odstęp między urządzeniami obok siebie
-Gap between the devices on the rail in mm	Odstęp między urządzeniami na szynie w mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Odstęp w mm między urządzeniami na szynie lub dosuniętymi elementami albo przed kanałem lub krawędzią, do której dopasowuje się element
 General always comes last: {}	General jest zawsze ostatnia: {}
 Generates a report as table	Generuje raport w postaci tabeli
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generuje schemat jednokreskowy urządzeń mocy schematu elektrycznego, które jeszcze go nie mają, na nowej stronie przeglądowej za wskazaną stroną
@@ -490,6 +490,7 @@ Give only one of {}	Podaj tylko jedno z {}
 Give the corners of the outline or a drawing, not both	Podaj narożniki obrysu albo rysunek, nie oba
 Give the latitude and the longitude together	Podaj szerokość i długość geograficzną razem
 Give the latitude and the longitude: the reference point of the plot has none	Podaj szerokość i długość geograficzną: punkt odniesienia działki ich nie ma
+Give the length	Podaj długość
 Give the month and the day together	Podaj miesiąc i dzień razem
 Give the name and the text of the file, or remove	Podaj nazwę i tekst pliku lub remove
 Give the segments or the scheme of a plugin, not both	Podaj segmenty albo schemat wtyczki, nie oba
@@ -676,6 +677,7 @@ Length added to each cable end in mm	Długość dodawana do każdego końca kabl
 Length from the node to the device in metres	Długość od węzła do urządzenia w metrach
 Length in metres	Długość w metrach
 Length in metres (default from the node positions)	Długość w metrach (domyślnie z pozycji węzłów)
+Length in mm (action length)	Długość w mm (akcja length)
 Length inside an enclosure per end in metres	Długość wewnątrz obudowy na koniec w metrach
 Length of a shield pigtail in mm	Długość pigtailu ekranu w mm
 Letter-code class (list_letter_codes), e.g. relay	Klasa kodu literowego (list_letter_codes), np. relay
@@ -1836,6 +1838,7 @@ json (default), csv or xlsx (Excel, needs path)	json (domyślnie), csv lub xlsx 
 keepout (default), power, control, signal or fluid	keepout (domyślnie), power, control, signal lub fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal lub other
 left, center, right, top, middle or bottom	left, center, right, top, middle lub bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (obok siebie w stronę tego końca), fit (szyny, kanały kablowe i szyny zbiorcze na obu końcach do najbliższego kanału lub krawędzi), fit_left, fit_right, fit_top, fit_bottom (tylko na tym końcu), length (jedna długość dla wszystkich; fit i length zwracają refused, identyfikatory pozostawionych bez zmian), rotate, rail lub pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above lub below we własnej orientacji symbolu albo auto
 left, right, above or below on the page, or auto (default)	left, right, above lub below na stronie albo auto (domyślnie)
 limit must be at least 1 and offset at least 0	limit musi wynosić co najmniej 1, a offset co najmniej 0
