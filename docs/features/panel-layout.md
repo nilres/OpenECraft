@@ -463,7 +463,7 @@ section are comments; in a section every line is written to the program.
 
 | Sections | Placeholders |
 | --- | --- |
-| all | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
+| all | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
 | `[header]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
@@ -476,6 +476,21 @@ A placeholder in capitals writes its value in capitals, and `{{` is a brace. Wha
 section for is left to the hand, and the plan names it. A template with an unknown setting, section or
 placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
 machine understands the lines: try a new template without a workpiece first.
+
+The export `cnc_machine` writes a machine with its tools, exceptions and program format as a file, and
+`import_cnc_machine` takes it into another project. If the project has another machine of the same id,
+it is replaced only with `replace=true`; `id=…` keeps both. A file with wrong or missing data is
+refused. Settings that this version does not know are left out and named in `unknown`.
+
+`program_name` says how the programs of a machine are named, for a control that takes only short names
+or numbers: `set_cnc_machine program_name="{enclosure_number}{number:3}"` makes `1001.nc`. The
+placeholders are `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (the place
+of the enclosure in the project) and `{number}` (the place of the sheet in its enclosure, the copper
+bars last); `{number:3}` has three digits. Beside them a name takes letters from A to Z, digits, `-` and
+`_`, and it has to tell enclosures and sheets apart. If two programs of the project would still get the
+same name, or Windows reserves it, a checksum is added and the plan names it. A number changes when an
+enclosure or a sheet before it is added or removed. A Heidenhain program holds the same name inside,
+and a template has it as `{program}`.
 
 ## Virtual wiring and duct fill levels
 

@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Obrys je tvar i velikost vý�
 An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ukotvení podél osy: free, start:<mm>, center:<mm>, end:<mm> nebo stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Úhel ve stupních, proti směru hodinových ručiček
+Another machine id (snake_case) than the one of the file, to have both	Jiné id stroje (snake_case) než v souboru, aby zůstaly oba
 Aspects separated by commas, e.g. function,location	Aspekty oddělené čárkami, např. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekty oddělené čárkami, např. function,location,document (document: druh dokumentu & označení stránky; jeho vynechání odstraní jeho kódy)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekty oddělené čárkami, např. function,location,document; prázdné: jedna úroveň na označení stránky
@@ -132,6 +133,7 @@ Bus system name	Název sběrnicového systému
 Bus system name, e.g. PN/IE_1	Název sběrnicového systému, např. PN/IE_1
 Bus system {} exists already	Sběrnicový systém {} již existuje
 Busbar machine program (CSV)	Program stroje na zpracování přípojnic (CSV)
+CNC machine with its tools (JSON)	Stroj CNC s nástroji (JSON)
 CNC operations	Operace CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC pro vrtací, frézovací a děrovací stroje, ohýbání měděných přípojnic, konfigurátor skříní, předání do výroby a zpětné hlášení z výroby
 Cable tag (default: the next free -W)	Označení kabelu (výchozí: další volné -W)
@@ -546,6 +548,7 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko pod s
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí pod stropem v mm (0: na stropě)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko vpravo od středu čáry se kreslí stínění, v mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak se programy jmenují, bez přípony, se zástupnými symboly {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} a {number}; {number:4} má čtyři číslice; prázdné: {enclosure}_{sheet}
 Hyperlink (URL)	Hypertextový odkaz (URL)
 ID of the routing path	ID trasy vedení
 IP address or bus address	Adresa IP nebo adresa na sběrnici
@@ -788,6 +791,7 @@ Luminaire: its item as list_lighting shows it	Svítidlo: jeho položka, jak ji z
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Světelný tok v lm, který dává nouzový modul tohoto svítidla v nouzovém provozu bez ohledu na údaj jeho artiklu; 0: podle jeho artiklu
 Machine id (default: the busbar machine)	ID stroje (výchozí: stroj na zpracování přípojnic)
 Machine id (default: the machine of the face)	ID stroje (výchozí: stroj plochy)
+Machine id (default: the machine of the sheets)	Id stroje (výchozí: stroj na plechy)
 Machine id (snake_case)	ID stroje (snake_case)
 Machine id {} is not snake_case	ID stroje {} není snake_case
 Machine of that face (empty: the sheet machine)	Stroj této plochy (prázdné: stroj na plechy)
@@ -1281,6 +1285,7 @@ Repair the repairable findings	Opravit opravitelné nálezy
 Replacement	Náhrada
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Nahradí text ve volných textech, textech funkcí, popisech stránek, přístrojů a kabelů celého projektu; uvolněné stránky zůstanou beze změny
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Nahradí výkres referenčního výkresu novou revizí zadanou jako text DXF: umístění a přepnuté vrstvy zůstanou (nástroj reload_reference_drawings načte propojené soubory)
+Replaces the machine of the same id, which is refused otherwise	Nahradí stroj se stejným id, což je jinak odmítnuto
 Report blocks and report schemes	Bloky výkazů a schémata výkazů
 Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_reports
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
@@ -1497,6 +1502,7 @@ Take the blind away	Odebrat stínění
 Take the cut lengths over as cable lengths	Převzít délky řezu jako délky kabelů
 Take the light distribution away	Odebrat rozložení svítivosti
 Take the year of weather away	Odebrat meteorologický rok
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Převezme do projektu stroj s nástroji, výjimkami a formátem programu ze souboru exportu cnc_machine; nastavení souboru, která tato verze nezná, jsou uvedena v unknown
 Takes a piece of furniture out of its room	Odebere kus nábytku z jeho místnosti
 Takes a task area out of its room	Odebere oblast zrakového úkolu z její místnosti
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Vrátí text symbolu, vodiče nebo čáry definice kabelu na automatické místo a k automatickému nastavení; bez pole jen místa označení, popisu nebo názvu, křížového odkazu a textů grafiky symbolu
@@ -1541,6 +1547,7 @@ The classes may overlap (no collision)	Třídy se smějí překrývat (žádná 
 The clocks run in the time zone of the longitude of the plot again	Hodiny opět jdou v časovém pásmu zeměpisné délky pozemku
 The configuration (JSON)	Konfigurace (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Připojovací body symbolu {} ({}) nejsou body žádné funkce artiklu {} ({})
+The content of the file (JSON)	Obsah souboru (JSON)
 The copies would leave the page	Kopie by opustily stránku
 The counters this computer kept for the project, by client number	Čítače, které si tento počítač pro projekt uchoval, podle čísla klienta
 The counting step must be at least 1	Krok číslování musí být alespoň 1
@@ -1639,6 +1646,7 @@ The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 
 The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal
 The wrap width must not be negative	Šířka zalomení nesmí být záporná
+There is another machine {} already: replace it, or give the new one another id	Už existuje jiný stroj {}: nahraďte jej, nebo dejte novému jiné id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Tepelná simulace montážní desky: teploty vzduchu, horké místo, zdroje tepla a teplota u každého přístroje
 Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Tloušťka vnějších stěn v mm, 0 až 2000 (výchozí 300): otvory oken jsou stejně hluboké

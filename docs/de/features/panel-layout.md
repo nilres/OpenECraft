@@ -528,7 +528,7 @@ dem ersten Abschnitt sind Kommentare; in einem Abschnitt kommt jede Zeile ins Pr
 
 | Abschnitte | Platzhalter |
 | --- | --- |
-| alle | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm unter dem Blech) |
+| alle | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm unter dem Blech) |
 | `[header]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | die von `[tool]` und `{x}`, `{y}`, `{item}`, `{seq}` |
@@ -542,6 +542,22 @@ Klammer. Wofür eine Vorlage keinen Abschnitt hat, das bleibt Handarbeit, und de
 Vorlage mit einer unbekannten Einstellung, einem unbekannten Abschnitt oder Platzhalter, einer Bewegung
 ohne ihren Ort oder einem Bogen ohne seine Mitte wird abgelehnt. Nichts prüft, ob die Maschine die Zeilen
 versteht: Probieren Sie eine neue Vorlage zuerst ohne Werkstück aus.
+
+Der Export `cnc_machine` schreibt eine Maschine mit ihren Werkzeugen, Ausnahmen und ihrem
+Programmformat als Datei, und `import_cnc_machine` übernimmt sie in ein anderes Projekt. Hat das Projekt
+eine andere Maschine derselben ID, wird sie nur mit `replace=true` ersetzt; `id=…` behält beide. Eine
+Datei mit falschen oder fehlenden Daten wird abgelehnt. Einstellungen, die diese Version nicht kennt,
+werden ausgelassen und in `unknown` genannt.
+
+`program_name` sagt, wie die Programme einer Maschine heißen, für eine Steuerung, die nur kurze Namen
+oder Nummern nimmt: `set_cnc_machine program_name="{enclosure_number}{number:3}"` ergibt `1001.nc`. Die
+Platzhalter sind `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (der Platz
+des Schranks im Projekt) und `{number}` (der Platz des Blechs in seinem Schrank, die Kupferschienen
+zuletzt); `{number:3}` hat drei Stellen. Daneben nimmt ein Name Buchstaben von A bis Z, Ziffern, `-` und
+`_`, und er muss Schränke und Bleche unterscheiden. Erhielten zwei Programme des Projekts trotzdem
+denselben Namen oder reserviert Windows ihn, kommt eine Prüfsumme dazu, und der Plan nennt es. Eine
+Nummer ändert sich, wenn davor ein Schrank oder ein Blech dazukommt oder wegfällt. Ein
+Heidenhain-Programm trägt denselben Namen im Inneren, und eine Vorlage hat ihn als `{program}`.
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 

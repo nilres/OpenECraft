@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Un contur este forma și dime
 An outline needs {} points at least	Un contur necesită cel puțin {} puncte
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancorare de-a lungul axei: free, start:<mm>, center:<mm>, end:<mm> sau stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Unghi în grade, în sens antiorar
+Another machine id (snake_case) than the one of the file, to have both	Alt id de mașină (snake_case) decât cel din fișier, pentru a le avea pe amândouă
 Aspects separated by commas, e.g. function,location	Aspecte separate prin virgule, de ex. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecte separate prin virgule, de ex. function,location,document (document: tipul de document & din denumirea paginii; omiterea lui îi elimină codurile)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecte separate prin virgule, de ex. function,location,document; gol: un nivel pentru fiecare denumire de pagină
@@ -132,6 +133,7 @@ Bus system name	Nume sistem de magistrală
 Bus system name, e.g. PN/IE_1	Nume sistem de magistrală, de ex. PN/IE_1
 Bus system {} exists already	Sistemul de magistrală {} există deja
 Busbar machine program (CSV)	Programul mașinii de prelucrare a barelor (CSV)
+CNC machine with its tools (JSON)	Mașină CNC cu sculele ei (JSON)
 CNC operations	Operații CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programe CNC pentru mașini de găurit, frezat și poansonat, îndoirea barelor de cupru, configurator de carcase, predarea către producție și confirmarea producției
 Cable tag (default: the next free -W)	Marcajul cablului (implicit: următorul -W liber)
@@ -545,6 +547,7 @@ How far below the middle of the line the shield is drawn, in mm	Cât de departe 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Cât de jos este suspendat sub tavan, în mm (0: pe tavan)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Cât de mult este coborâtă de la muchia superioară a ferestrei, de la 0 (sus) la 1 (complet coborâtă)
 How far right of the middle of the line the shield is drawn, in mm	Cât de departe la dreapta mijlocului liniei se desenează ecranul, în mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Cum se numesc programele, fără extensie, cu substituenții {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} și {number}; {number:4} are patru cifre; gol: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID-ul căii de pozare
 IP address or bus address	Adresă IP sau adresă de magistrală
@@ -787,6 +790,7 @@ Luminaire: its item as list_lighting shows it	Corp de iluminat: elementul său a
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Fluxul luminos în lm pe care îl dă un modul de siguranță al acestui corp de iluminat în funcționare de siguranță, indiferent ce spune articolul său; 0: ca în articolul său
 Machine id (default: the busbar machine)	ID mașină (implicit: mașina de prelucrare a barelor)
 Machine id (default: the machine of the face)	ID mașină (implicit: mașina feței)
+Machine id (default: the machine of the sheets)	Id-ul mașinii (implicit: mașina tablelor)
 Machine id (snake_case)	ID mașină (snake_case)
 Machine id {} is not snake_case	ID-ul mașinii {} nu este snake_case
 Machine of that face (empty: the sheet machine)	Mașina acelei fețe (gol: mașina pentru tablă)
@@ -1280,6 +1284,7 @@ Repair the repairable findings	Repararea constatărilor reparabile
 Replacement	Înlocuitor
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Înlocuiește textul în textele libere, textele de funcție, descrierile paginilor, dispozitivelor și cablurilor din întregul proiect; paginile aprobate rămân neschimbate
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Înlocuiește desenul unui desen de referință cu o revizie nouă dată ca text DXF: plasarea și straturile comutate rămân (instrumentul reload_reference_drawings citește fișierele legate)
+Replaces the machine of the same id, which is refused otherwise	Înlocuiește mașina cu același id, ceea ce altfel este refuzat
 Report blocks and report schemes	Blocuri de raport și scheme de raport
 Report name as shown by list_reports	Numele raportului, așa cum este afișat de list_reports
 Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, ordinea de sortare și coloanele sale
@@ -1496,6 +1501,7 @@ Take the blind away	Eliminare jaluzea
 Take the cut lengths over as cable lengths	Preluare lungimi de tăiere ca lungimi de cablu
 Take the light distribution away	Eliminare distribuție luminoasă
 Take the year of weather away	Eliminare an meteorologic
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Preia în proiect o mașină cu sculele, excepțiile și formatul ei de program din fișierul exportului cnc_machine; setările fișierului pe care această versiune nu le cunoaște sunt numite în unknown
 Takes a piece of furniture out of its room	Scoate o piesă de mobilier din încăperea ei
 Takes a task area out of its room	Scoate o zonă de lucru din încăperea ei
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Readuce un text al unui simbol, conductor sau al unei linii de definire a cablului la locul și setările automate; fără câmp numai locurile etichetei, denumirii sau numelui, referinței încrucișate și ale textelor din grafica unui simbol
@@ -1540,6 +1546,7 @@ The classes may overlap (no collision)	Clasele se pot suprapune (fără coliziun
 The clocks run in the time zone of the longitude of the plot again	Ceasurile merg din nou în fusul orar al longitudinii terenului
 The configuration (JSON)	Configurația (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punctele de conexiune ale simbolului {} ({}) nu sunt cele ale unei funcții a articolului {} ({})
+The content of the file (JSON)	Conținutul fișierului (JSON)
 The copies would leave the page	Copiile ar ieși din pagină
 The counters this computer kept for the project, by client number	Contoarele păstrate de acest calculator pentru proiect, după numărul de client
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
@@ -1638,6 +1645,7 @@ The width factor must be from 0.1 to 10	Factorul de lățime trebuie să fie în
 The wire has no length	Conexiunea nu are lungime
 The wire that jumps: vertical or horizontal	Firul care sare: vertical sau horizontal
 The wrap width must not be negative	Lățimea de încadrare nu trebuie să fie negativă
+There is another machine {} already: replace it, or give the new one another id	Există deja o altă mașină {}: înlocuiți-o sau dați celei noi alt id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulare termică a plăcii de montaj: temperaturile aerului, punct fierbinte, surse de căldură și temperatura la fiecare dispozitiv
 Thickest sheet or bar, mm	Cea mai groasă tablă sau bară, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grosimea pereților exteriori în mm, de la 0 la 2000 (implicit 300): golurile ferestrelor au aceeași adâncime

@@ -87,6 +87,7 @@ An outline is the shape and the size of the cutout	외곽선은 컷아웃의 모
 An outline needs {} points at least	외곽선에는 최소 {}개의 점이 필요합니다
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	축 방향 앵커: free, start:<mm>, center:<mm>, end:<mm> 또는 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
+Another machine id (snake_case) than the one of the file, to have both	둘 다 유지하기 위한 파일과 다른 기계 ID(snake_case)
 Aspects separated by commas, e.g. function,location	쉼표로 구분된 측면(예: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	쉼표로 구분된 측면, 예: function,location,document(document: 페이지 식별자의 문서 종류 &, 생략하면 해당 코드가 제거됨)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	쉼표로 구분된 측면, 예: function,location,document, 비워 두면 페이지 식별자마다 한 레벨
@@ -128,6 +129,7 @@ Bus system name	버스 시스템 이름
 Bus system name, e.g. PN/IE_1	버스 시스템 이름(예: PN/IE_1)
 Bus system {} exists already	버스 시스템 {}이(가) 이미 있습니다
 Busbar machine program (CSV)	부스바 가공기 프로그램(CSV)
+CNC machine with its tools (JSON)	CNC 기계와 공구 (JSON)
 CNC operations	CNC 작업
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	드릴링, 밀링 및 펀칭기용 CNC 프로그램, 동바 굽힘, 외함 컨피규레이터, 생산 인계 및 생산 피드백
 Cable tag (default: the next free -W)	케이블 기호(기본값: 다음 빈 -W)
@@ -540,6 +542,7 @@ How far below the middle of the line the shield is drawn, in mm	차폐를 선의
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
 How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	확장자를 제외한 프로그램 이름. 자리 표시자: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} 및 {number}. {number:4}은(는) 네 자리. 비우면: {enclosure}_{sheet}
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소
@@ -776,6 +779,7 @@ Luminaire: its item as list_lighting shows it	조명기구: list_lighting이 표
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	이 조명기구의 비상 유닛이 비상 운전 시 내는 광속(lm). 부품의 값과 무관; 0: 부품의 값을 따름
 Machine id (default: the busbar machine)	기계 ID(기본값: 부스바 가공기)
 Machine id (default: the machine of the face)	기계 ID(기본값: 해당 면의 기계)
+Machine id (default: the machine of the sheets)	기계 ID(기본값: 판의 기계)
 Machine id (snake_case)	기계 ID(snake_case)
 Machine id {} is not snake_case	기계 ID {}이(가) snake_case가 아닙니다
 Machine of that face (empty: the sheet machine)	해당 면의 기계(비워 두면 판금 기계)
@@ -1262,6 +1266,7 @@ Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	프로젝트 전체의 자유 텍스트, 기능 텍스트, 페이지, 장치 및 케이블 설명에서 텍스트를 바꿉니다. 릴리스된 페이지는 그대로 유지됩니다
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	참조 도면의 도면을 DXF 텍스트로 주어진 새 판으로 교체합니다: 배치와 전환한 레이어는 유지됩니다(reload_reference_drawings 도구는 연결된 파일을 읽습니다)
+Replaces the machine of the same id, which is refused otherwise	ID가 같은 기계를 바꿉니다. 지정하지 않으면 거부됩니다
 Report blocks and report schemes	보고서 블록 및 보고서 스키마
 Report name as shown by list_reports	list_reports에 표시되는 보고서 이름
 Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
@@ -1477,6 +1482,7 @@ Take the blind away	블라인드 제거
 Take the cut lengths over as cable lengths	절단 길이를 케이블 길이로 적용
 Take the light distribution away	배광 제거
 Take the year of weather away	기상 연도 제거
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	내보내기 cnc_machine의 파일에서 기계를 공구, 예외 및 프로그램 형식과 함께 프로젝트로 가져옵니다. 이 버전이 알지 못하는 파일의 설정은 unknown에 표시됩니다
 Takes a piece of furniture out of its room	방에서 가구를 제거합니다
 Takes a task area out of its room	방에서 작업 영역을 제거합니다
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	심볼, 전선 또는 케이블 정의 선의 텍스트를 자동 위치와 설정으로 되돌립니다. 필드를 지정하지 않으면 심볼의 태그, 이름, 상호 참조 및 그래픽 텍스트의 위치만 되돌립니다
@@ -1520,6 +1526,7 @@ The classes may overlap (no collision)	클래스가 겹칠 수 있음(충돌 아
 The clocks run in the time zone of the longitude of the plot again	시계가 다시 부지 경도의 시간대로 갑니다
 The configuration (JSON)	구성(JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	기호 {}의 연결점({})이 부품 {}의 어떤 기능의 연결점과도 일치하지 않습니다({})
+The content of the file (JSON)	파일의 내용(JSON)
 The copies would leave the page	복사본이 페이지 밖으로 나갑니다
 The counting step must be at least 1	번호 증가 단계는 1 이상이어야 합니다
 The cross references (default: shown)	상호 참조(기본값: 표시)
@@ -1613,6 +1620,7 @@ The width factor must be from 0.1 to 10	폭 계수는 0.1에서 10 사이여야 
 The wire has no length	연결의 길이가 없습니다
 The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는 horizontal
 The wrap width must not be negative	줄 바꿈 너비는 음수일 수 없습니다
+There is another machine {} already: replace it, or give the new one another id	다른 기계 {}이(가) 이미 있습니다. 바꾸거나 새 기계에 다른 ID를 지정하십시오
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	장착 플레이트의 열 시뮬레이션: 공기 온도, 핫스팟, 열원 및 각 장치의 온도
 Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	외벽의 두께(mm), 0~2000 (기본값 300): 창문의 개구부도 그만큼 깊습니다

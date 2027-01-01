@@ -413,6 +413,9 @@ pub struct Machine {
     /// How [`Dialect::Template`] writes a program (`crate::manufacturing::template`).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub template: String,
+    /// How its programs are named (`crate::manufacturing::program_names`); empty: by the enclosure and the sheet.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub program_name: String,
     /// Rapid traverse, mm/min.
     pub rapid: f32,
     /// Milling feed, mm/min.
@@ -487,6 +490,7 @@ impl Default for Machine {
             tools: Vec::new(),
             exceptions: Vec::new(),
             template: String::new(),
+            program_name: String::new(),
             rapid: 20000.0,
             feed: 600.0,
             hit_time: 2.0,

@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Um contorno é a forma e o ta
 An outline needs {} points at least	Um contorno precisa de pelo menos {} pontos
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoragem ao longo do eixo: free, start:<mm>, center:<mm>, end:<mm> ou stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Ângulo em graus, sentido anti-horário
+Another machine id (snake_case) than the one of the file, to have both	Outro id de máquina (snake_case) que não o do arquivo, para ter ambas
 Aspects separated by commas, e.g. function,location	Aspectos separados por vírgulas, por exemplo, function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspectos separados por vírgulas, por exemplo, function,location,document (document: o tipo de documento & da designação da página; omiti-lo remove seus códigos)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspectos separados por vírgulas, por exemplo, function,location,document; vazio: um nível por designação de página
@@ -132,6 +133,7 @@ Bus system name	Nome do sistema de barramento
 Bus system name, e.g. PN/IE_1	Nome do sistema de barramento, por exemplo, PN/IE_1
 Bus system {} exists already	O sistema de barramento {} já existe
 Busbar machine program (CSV)	Programa da máquina de processamento de barramentos (CSV)
+CNC machine with its tools (JSON)	Máquina CNC com suas ferramentas (JSON)
 CNC operations	Operações CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programas CNC para máquinas de furação, fresamento e puncionamento, dobra de barras de cobre, configurador de gabinetes, entrega à produção e retorno da produção
 Cable tag (default: the next free -W)	Identificação do cabo (padrão: o próximo -W livre)
@@ -546,6 +548,7 @@ How far below the middle of the line the shield is drawn, in mm	Distância abaix
 How far it hangs below the ceiling in mm (0: on the ceiling)	Quanto ela fica suspensa abaixo do teto em mm (0: no teto)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Quanto está abaixada a partir da borda superior da janela, 0 (levantada) a 1 (totalmente abaixada)
 How far right of the middle of the line the shield is drawn, in mm	Distância à direita do meio da linha em que a blindagem é desenhada, em mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Como os programas são nomeados, sem extensão, com os marcadores {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} e {number}; {number:4} tem quatro dígitos; vazio: {enclosure}_{sheet}
 Hyperlink (URL)	Hiperlink (URL)
 ID of the routing path	ID do caminho de roteamento
 IP address or bus address	Endereço IP ou endereço de barramento
@@ -788,6 +791,7 @@ Luminaire: its item as list_lighting shows it	Luminária: seu item como list_lig
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Fluxo luminoso em lm que uma unidade de emergência desta luminária fornece em operação de emergência, seja qual for o que sua peça indica; 0: como sua peça indica
 Machine id (default: the busbar machine)	ID da máquina (padrão: a máquina de processamento de barramentos)
 Machine id (default: the machine of the face)	ID da máquina (padrão: a máquina da face)
+Machine id (default: the machine of the sheets)	Id da máquina (padrão: a máquina das chapas)
 Machine id (snake_case)	ID da máquina (snake_case)
 Machine id {} is not snake_case	O ID de máquina {} não está em snake_case
 Machine of that face (empty: the sheet machine)	Máquina dessa face (vazio: a máquina de chapas)
@@ -1281,6 +1285,7 @@ Repair the repairable findings	Reparar as constatações reparáveis
 Replacement	Substituição
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Substitui texto em textos livres, textos de função, descrições de páginas, dispositivos e cabos de todo o projeto; páginas liberadas permanecem
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Substitui o desenho de um desenho de referência por uma nova revisão dada como texto DXF: o posicionamento e as camadas alternadas permanecem (a ferramenta reload_reference_drawings lê os arquivos vinculados)
+Replaces the machine of the same id, which is refused otherwise	Substitui a máquina do mesmo id, o que de outro modo é recusado
 Report blocks and report schemes	Blocos de relatório e esquemas de relatório
 Report name as shown by list_reports	Nome do relatório conforme mostrado por list_reports
 Report scheme: its filter, sort order and columns	Esquema de relatório: seu filtro, ordem de classificação e colunas
@@ -1497,6 +1502,7 @@ Take the blind away	Remover a persiana
 Take the cut lengths over as cable lengths	Adotar os comprimentos de corte como comprimentos de cabo
 Take the light distribution away	Remover a distribuição luminosa
 Take the year of weather away	Remover o ano de clima
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Traz para o projeto uma máquina com suas ferramentas, exceções e formato de programa do arquivo da exportação cnc_machine; as configurações do arquivo que esta versão não conhece são citadas em unknown
 Takes a piece of furniture out of its room	Remove uma mobília de sua sala
 Takes a task area out of its room	Remove uma área de tarefa de sua sala
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Devolve um texto de um símbolo, fio ou linha de definição de cabo ao lugar e às configurações automáticos; sem campo, somente os lugares da identificação, da designação ou do nome, da referência cruzada e dos textos do gráfico de um símbolo
@@ -1541,6 +1547,7 @@ The classes may overlap (no collision)	As classes podem se sobrepor (sem colisã
 The clocks run in the time zone of the longitude of the plot again	Os relógios voltam a seguir o fuso horário da longitude do terreno
 The configuration (JSON)	A configuração (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Os pontos de conexão do símbolo {} ({}) não são os de uma função da peça {} ({})
+The content of the file (JSON)	O conteúdo do arquivo (JSON)
 The copies would leave the page	As cópias sairiam da página
 The counters this computer kept for the project, by client number	Os contadores que este computador guardou para o projeto, por número de cliente
 The counting step must be at least 1	O passo de contagem deve ser pelo menos 1
@@ -1639,6 +1646,7 @@ The width factor must be from 0.1 to 10	O fator de largura deve estar entre 0,1 
 The wire has no length	A ligação não tem comprimento
 The wire that jumps: vertical or horizontal	O fio que salta: vertical ou horizontal
 The wrap width must not be negative	A largura de quebra não pode ser negativa
+There is another machine {} already: replace it, or give the new one another id	Já existe outra máquina {}: substitua-a ou dê outro id à nova
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulação térmica da placa de montagem: temperaturas do ar, ponto quente, fontes de calor e a temperatura em cada dispositivo
 Thickest sheet or bar, mm	Chapa ou barra mais espessa, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Espessura das paredes externas em mm, 0 a 2000 (padrão 300): as aberturas das janelas têm a mesma profundidade

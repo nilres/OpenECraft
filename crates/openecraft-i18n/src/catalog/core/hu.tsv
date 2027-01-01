@@ -54,6 +54,7 @@ A place, a size or the feed is no usable number	Egy hely, egy méret vagy az el�
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Tervezési segédlet, nem szabvány szerinti igazolás: a helyiség karbantartott megvilágítása a lámpatestek fényeloszlásából és a felületek és a bútorok által visszavert fényből, nappali fény nélkül
 A plot boundary has at least three corners	Egy telekhatárnak legalább három sarka van
 A port cannot be connected to itself	Egy port nem köthető össze önmagával
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	A programnév a helyőrzőin kívül A és Z közötti betűket, számjegyeket, - és _ jelet tartalmazhat
 A reflectance lies between 0 and 1	A reflexiós tényező 0 és 1 között van
 A region cannot belong to a model option	Egy tartomány nem tartozhat modellopcióhoz
 A region has at most {} corners	Egy tartománynak legfeljebb {} sarka lehet
@@ -2350,6 +2351,8 @@ The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy ne
 The file is empty	A fájl üres
 The file is named after client {}, which has no file {}	A fájl a(z) {} kliensről kapta a nevét, amelynek nincs {} fájlja
 The file is no weather file (EPW): its first line does not start with LOCATION	A fájl nem időjárási fájl (EPW): az első sora nem LOCATION-nel kezdődik
+The file of the machine is too large	A gép fájlja túl nagy
+The file of the machine lacks the setting {}	A gép fájljából hiányzik a(z) {} beállítás
 The file {} is outside the folder that may be used	A fájl a használható mappán kívül van: {}
 The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie
@@ -2390,6 +2393,7 @@ The limit diameter is not a length	A határátmérő nem hossz
 The lock {} was left by a program that stopped and was taken over	A leállt program által hagyott {} zárolás át lett véve
 The loop does not end within a cycle	A hurok nem ér véget egy cikluson belül
 The luminaire can hang 0 to {} mm below the ceiling	A lámpatest 0–{} mm-rel lóghat a mennyezet alatt
+The machine cannot be read: {}	A gép nem olvasható: {}
 The macro box has no items left	A makródoboznak nem maradt eleme
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Az alkatrész {} makrójának neve megegyezik a(z) {} szabvány egy másik makrójáéval: a makrókeretek frissítése lecserélné a rajzát
@@ -2432,6 +2436,8 @@ The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The program name is longer than {} characters	A programnév hosszabb {} karakternél
+The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
 The project does not open: {}	A projekt nem nyitható meg: {}
@@ -2517,6 +2523,7 @@ This computer has no ID in the project	Ennek a számítógépnek nincs azonosít
 This computer is registered in the client table of neither side	Ez a számítógép egyik oldal klienstáblájában sem szerepel
 This computer keeps no record of its working copies	Ez a számítógép nem tart nyilván munkapéldányokat
 This format needs a page	Ehhez a formátumhoz oldal szükséges
+This is no file of a CNC machine	Ez nem egy CNC-gép fájlja
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This project is not a subproject	Ez a projekt nem alprojekt
 Thousand circular mils	Ezer circular mil
@@ -2552,6 +2559,8 @@ Title block {} comes from standard {}, further down the list than {}	A(z) {} sz�
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
 To order	Rendelendő
 Tonne	Tonna
+Tool number {} is used twice	A(z) {} szerszámszám kétszer szerepel
+Tool {} has no usable size	A(z) {} szerszámnak nincs használható mérete
 Total length (m)	Teljes hossz (m)
 Total length (mm)	Teljes hossz (mm)
 Total price	Összár
@@ -2603,8 +2612,10 @@ Twin ferrules	Iker érvéghüvelyek
 Two connection points are named {}.	Két csatlakozási pont neve {}.
 Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapcsolati szimbólum ugyanazon a ponton fekszik
 Two devices of this run would get the tag {}	A számozás két készüléke kapná a(z) {} azonosítót
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Két egymás melletti szám nem különböztethető meg: adjon az egyiknek szélességet, mint itt: {number:3}
 Two pages would get the same name	Két oldal ugyanazt a nevet kapná
 Two points of an escape route lie on each other	A menekülési útvonal két pontja egymáson fekszik
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Két program ugyanazt a nevet kapná: szükséges {enclosure} vagy {enclosure_number}, valamint {sheet} vagy {number}
 Two-way switch (installation)	Váltókapcsoló (installációs)
 Type designation (%)	Típusjelölés (%)
 Type numbers	Típusszámok

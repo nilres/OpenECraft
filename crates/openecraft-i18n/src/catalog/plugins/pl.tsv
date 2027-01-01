@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Obrys to kształt i rozmiar w
 An outline needs {} points at least	Obrys wymaga co najmniej {} punktów
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Zakotwiczenie wzdłuż osi: free, start:<mm>, center:<mm>, end:<mm> lub stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Kąt w stopniach, przeciwnie do ruchu wskazówek zegara
+Another machine id (snake_case) than the one of the file, to have both	Inny id maszyny (snake_case) niż w pliku, aby mieć obie
 Aspects separated by commas, e.g. function,location	Aspekty oddzielone przecinkami, np. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekty oddzielone przecinkami, np. function,location,document (document: rodzaj dokumentu & oznaczenia strony; pominięcie go usuwa jego kody)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekty oddzielone przecinkami, np. function,location,document; puste: jeden poziom na oznaczenie strony
@@ -132,6 +133,7 @@ Bus system name	Nazwa systemu magistrali
 Bus system name, e.g. PN/IE_1	Nazwa systemu magistrali, np. PN/IE_1
 Bus system {} exists already	System magistrali {} już istnieje
 Busbar machine program (CSV)	Program maszyny do obróbki szyn (CSV)
+CNC machine with its tools (JSON)	Maszyna CNC z narzędziami (JSON)
 CNC operations	Operacje CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC dla wiertarek, frezarek i wykrawarek, gięcie szyn miedzianych, konfigurator obudów, przekazanie do produkcji i informacja zwrotna z produkcji
 Cable tag (default: the next free -W)	Oznaczenie kabla (domyślnie: następne wolne -W)
@@ -547,6 +549,7 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko poni�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak nisko wisi pod sufitem w mm (0: przy suficie)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak nisko jest opuszczona od górnej krawędzi okna, od 0 (podniesiona) do 1 (całkowicie opuszczona)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko na prawo od środka linii rysowany jest ekran, w mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak nazywają się programy, bez rozszerzenia, z symbolami zastępczymi {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} i {number}; {number:4} ma cztery cyfry; puste: {enclosure}_{sheet}
 Hyperlink (URL)	Hiperłącze (URL)
 ID of the routing path	ID ścieżki prowadzenia
 IP address or bus address	Adres IP lub adres magistrali
@@ -789,6 +792,7 @@ Luminaire: its item as list_lighting shows it	Oprawa: jej element tak, jak pokaz
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Strumień świetlny w lm, który moduł awaryjny tej oprawy daje podczas pracy awaryjnej, niezależnie od tego, co podaje jej artykuł; 0: jak podaje jej artykuł
 Machine id (default: the busbar machine)	Identyfikator maszyny (domyślnie: maszyna do obróbki szyn)
 Machine id (default: the machine of the face)	Identyfikator maszyny (domyślnie: maszyna danej powierzchni)
+Machine id (default: the machine of the sheets)	Id maszyny (domyślnie: maszyna do blach)
 Machine id (snake_case)	Identyfikator maszyny (snake_case)
 Machine id {} is not snake_case	Identyfikator maszyny {} nie jest w formacie snake_case
 Machine of that face (empty: the sheet machine)	Maszyna dla tej powierzchni (puste: maszyna do blach)
@@ -1282,6 +1286,7 @@ Repair the repairable findings	Napraw usterki, które można naprawić
 Replacement	Zamiennik
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Zamienia tekst w tekstach swobodnych, tekstach funkcji, opisach stron, urządzeń i kabli w całym projekcie; wydane strony pozostają bez zmian
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Zastępuje rysunek rysunku referencyjnego nową wersją podaną jako tekst DXF: położenie i przełączone warstwy pozostają (narzędzie reload_reference_drawings wczytuje powiązane pliki)
+Replaces the machine of the same id, which is refused otherwise	Zastępuje maszynę o tym samym id, co w przeciwnym razie jest odrzucane
 Report blocks and report schemes	Bloki raportów i wzorce raportów
 Report name as shown by list_reports	Nazwa raportu wyświetlana przez list_reports
 Report scheme: its filter, sort order and columns	Wzorzec raportu: jego filtr, kolejność sortowania i kolumny
@@ -1498,6 +1503,7 @@ Take the blind away	Usuń osłonę
 Take the cut lengths over as cable lengths	Przejmij długości cięcia jako długości kabli
 Take the light distribution away	Usuń rozsył światła
 Take the year of weather away	Usuń rok pogodowy
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Przejmuje do projektu maszynę z narzędziami, wyjątkami i formatem programu z pliku eksportu cnc_machine; ustawienia pliku, których ta wersja nie zna, są wymienione w unknown
 Takes a piece of furniture out of its room	Usuwa mebel z jego pomieszczenia
 Takes a task area out of its room	Usuwa obszar zadania wzrokowego z jego pomieszczenia
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Przywraca tekst symbolu, przewodu lub linii definicji kabla do automatycznego miejsca i ustawień; bez pola tylko miejsca oznaczenia, opisu lub nazwy, odsyłacza i tekstów grafiki symbolu
@@ -1542,6 +1548,7 @@ The classes may overlap (no collision)	Klasy mogą się nakładać (brak kolizji
 The clocks run in the time zone of the longitude of the plot again	Zegary znów chodzą w strefie czasowej długości geograficznej działki
 The configuration (JSON)	Konfiguracja (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punkty przyłączeniowe symbolu {} ({}) nie są punktami żadnej funkcji artykułu {} ({})
+The content of the file (JSON)	Zawartość pliku (JSON)
 The copies would leave the page	Kopie wyszłyby poza stronę
 The counters this computer kept for the project, by client number	Liczniki, które ten komputer zachował dla projektu, według numeru klienta
 The counting step must be at least 1	Krok numeracji musi wynosić co najmniej 1
@@ -1640,6 +1647,7 @@ The width factor must be from 0.1 to 10	Współczynnik szerokości musi wynosić
 The wire has no length	Połączenie nie ma długości
 The wire that jumps: vertical or horizontal	Przewód, który przeskakuje: vertical lub horizontal
 The wrap width must not be negative	Szerokość zawijania nie może być ujemna
+There is another machine {} already: replace it, or give the new one another id	Istnieje już inna maszyna {}: zastąp ją lub nadaj nowej inny id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Symulacja termiczna płyty montażowej: temperatury powietrza, gorący punkt, źródła ciepła i temperatura przy każdym urządzeniu
 Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grubość ścian zewnętrznych w mm, od 0 do 2000 (domyślnie 300): tak głębokie są otwory okien

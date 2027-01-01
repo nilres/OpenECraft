@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Контур — це фор�
 An outline needs {} points at least	Контуру потрібно щонайменше {} точок
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Прив’язка вздовж осі: free, start:<mm>, center:<mm>, end:<mm> або stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Кут у градусах, проти годинникової стрілки
+Another machine id (snake_case) than the one of the file, to have both	Інший ідентифікатор верстата (snake_case), ніж у файлі, щоб мати обидва
 Aspects separated by commas, e.g. function,location	Аспекти через кому, напр. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекти через кому, напр. function,location,document (document: вид документа & у позначенні сторінки; без нього його коди видаляються)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекти через кому, напр. function,location,document; порожньо: один рівень на позначення сторінки
@@ -132,6 +133,7 @@ Bus system name	Назва шинної системи
 Bus system name, e.g. PN/IE_1	Назва шинної системи, напр. PN/IE_1
 Bus system {} exists already	Шинна система {} вже існує
 Busbar machine program (CSV)	Програма верстата для обробки шин (CSV)
+CNC machine with its tools (JSON)	Верстат з ЧПК з його інструментами (JSON)
 CNC operations	Операції ЧПК
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Програми ЧПК для свердлильних, фрезерних і пробивних верстатів, згинання мідних шин, конфігуратор корпусів, передача у виробництво та зворотний зв’язок виробництва
 Cable tag (default: the next free -W)	Позначення кабелю (за замовчуванням: наступне вільне -W)
@@ -545,6 +547,7 @@ How far below the middle of the line the shield is drawn, in mm	На скіль�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Наскільки вона звисає під стелею в mm (0: на стелі)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Наскільки він опущений від верхнього краю вікна, від 0 (угорі) до 1 (повністю опущено)
 How far right of the middle of the line the shield is drawn, in mm	На скільки мм праворуч від середини лінії малюється екран
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Як називаються програми, без розширення, з підстановками {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} і {number}; {number:4} — чотири цифри; порожньо: {enclosure}_{sheet}
 Hyperlink (URL)	Гіперпосилання (URL)
 ID of the routing path	ID траси прокладання
 IP address or bus address	IP-адреса або адреса на шині
@@ -787,6 +790,7 @@ Luminaire: its item as list_lighting shows it	Світильник: його е�
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Світловий потік у lm, який аварійний модуль цього світильника дає в аварійному режимі, незалежно від того, що вказує його виріб; 0: як вказує його виріб
 Machine id (default: the busbar machine)	Ідентифікатор верстата (за замовчуванням: верстат для обробки шин)
 Machine id (default: the machine of the face)	Ідентифікатор верстата (за замовчуванням: верстат грані)
+Machine id (default: the machine of the sheets)	Ідентифікатор верстата (типово: верстат для листів)
 Machine id (snake_case)	Ідентифікатор верстата (snake_case)
 Machine id {} is not snake_case	Ідентифікатор верстата {} не у форматі snake_case
 Machine of that face (empty: the sheet machine)	Верстат для цієї грані (порожньо: верстат для листа)
@@ -1280,6 +1284,7 @@ Repair the repairable findings	Виправити виправні резуль�
 Replacement	Заміна
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Замінює текст у вільних текстах, текстах функцій, описах сторінок, пристроїв і кабелів усього проєкту; затверджені сторінки не змінюються
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Замінює креслення опорного креслення новою ревізією, поданою як текст DXF: розміщення та перемкнені шари зберігаються (інструмент reload_reference_drawings читає пов’язані файли)
+Replaces the machine of the same id, which is refused otherwise	Замінює верстат із тим самим ідентифікатором, інакше це відхиляється
 Report blocks and report schemes	Блоки звітів і схеми звітів
 Report name as shown by list_reports	Назва звіту, як її показує list_reports
 Report scheme: its filter, sort order and columns	Схема звіту: її фільтр, порядок сортування та стовпці
@@ -1496,6 +1501,7 @@ Take the blind away	Вилучити сонцезахист
 Take the cut lengths over as cable lengths	Перенести довжини відрізання як довжини кабелів
 Take the light distribution away	Вилучити світлорозподіл
 Take the year of weather away	Вилучити рік погоди
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Переносить у проєкт верстат з його інструментами, винятками та форматом програми з файлу експорту cnc_machine; налаштування файлу, невідомі цій версії, названо в unknown
 Takes a piece of furniture out of its room	Вилучає меблі з їхнього приміщення
 Takes a task area out of its room	Вилучає зону зорової задачі з її приміщення
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Повертає текст символу, проводу або лінії визначення кабелю на автоматичне місце та до автоматичних налаштувань; без поля лише місця позначення, напису або назви, перехресного посилання та текстів графіки символу
@@ -1540,6 +1546,7 @@ The classes may overlap (no collision)	Класи можуть перекрив�
 The clocks run in the time zone of the longitude of the plot again	Годинники знову йдуть за часовим поясом довготи ділянки
 The configuration (JSON)	Конфігурація (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки підключення символу {} ({}) не збігаються з точками жодної функції виробу {} ({})
+The content of the file (JSON)	Вміст файлу (JSON)
 The copies would leave the page	Копії вийшли б за межі сторінки
 The counters this computer kept for the project, by client number	Лічильники, які цей комп'ютер зберіг для проєкту, за номерами клієнтів
 The counting step must be at least 1	Крок лічби має бути щонайменше 1
@@ -1638,6 +1645,7 @@ The width factor must be from 0.1 to 10	Коефіцієнт ширини має
 The wire has no length	З'єднання не має довжини
 The wire that jumps: vertical or horizontal	Провід, що перескакує: vertical або horizontal
 The wrap width must not be negative	Ширина перенесення не може бути від'ємною
+There is another machine {} already: replace it, or give the new one another id	Уже є інший верстат {}: замініть його або дайте новому інший ідентифікатор
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Теплове моделювання монтажної панелі: температури повітря, гаряча точка, джерела тепла й температура біля кожного пристрою
 Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину

@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	En kontur är urtagets form o
 An outline needs {} points at least	En kontur behöver minst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Förankring längs axeln: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, moturs
+Another machine id (snake_case) than the one of the file, to have both	Ett annat maskin-id (snake_case) än filens, för att ha båda
 Aspects separated by commas, e.g. function,location	Aspekter åtskilda med kommatecken, t.ex. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekter åtskilda med kommatecken, t.ex. function,location,document (document: dokumentslaget & i sidbeteckningen; utelämnas det tas dess koder bort)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekter åtskilda med kommatecken, t.ex. function,location,document; tomt: en nivå per sidbeteckning
@@ -132,6 +133,7 @@ Bus system name	Bussystemets namn
 Bus system name, e.g. PN/IE_1	Bussystemets namn, t.ex. PN/IE_1
 Bus system {} exists already	Bussystemet {} finns redan
 Busbar machine program (CSV)	Program för skenbearbetningsmaskin (CSV)
+CNC machine with its tools (JSON)	CNC-maskin med sina verktyg (JSON)
 CNC operations	CNC-operationer
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-program för borr-, fräs- och stansmaskiner, bockning av kopparskenor, kapslingskonfigurator, överlämning till produktionen och återkoppling från produktionen
 Cable tag (default: the next free -W)	Kabelbeteckning (standard: nästa lediga -W)
@@ -546,6 +548,7 @@ How far below the middle of the line the shield is drawn, in mm	Hur långt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hur långt den hänger under taket i mm (0: i taket)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hur långt det är neddraget från fönstrets överkant, 0 (uppe) till 1 (helt nere)
 How far right of the middle of the line the shield is drawn, in mm	Hur långt till höger om linjens mitt skärmen ritas, i mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hur programmen heter, utan filändelse, med platshållarna {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} och {number}; {number:4} har fyra siffror; tomt: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlänk (URL)
 ID of the routing path	Dragningsvägens ID
 IP address or bus address	IP-adress eller bussadress
@@ -788,6 +791,7 @@ Luminaire: its item as list_lighting shows it	Armatur: dess post som list_lighti
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Ljusflöde i lm som en nödljusenhet i denna armatur ger vid nöddrift, oavsett vad dess artikel anger; 0: som dess artikel anger
 Machine id (default: the busbar machine)	Maskin-ID (standard: skenbearbetningsmaskinen)
 Machine id (default: the machine of the face)	Maskin-ID (standard: ytans maskin)
+Machine id (default: the machine of the sheets)	Maskin-id (standard: maskinen för plåtarna)
 Machine id (snake_case)	Maskin-ID (snake_case)
 Machine id {} is not snake_case	Maskin-ID {} är inte snake_case
 Machine of that face (empty: the sheet machine)	Maskin för den ytan (tomt: plåtmaskinen)
@@ -1281,6 +1285,7 @@ Repair the repairable findings	Reparera de reparerbara avvikelserna
 Replacement	Ersättning
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Ersätter text i fria texter, funktionstexter, sid-, apparat- och kabelbeskrivningar i hela projektet; frisläppta sidor lämnas orörda
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Ersätter ritningen i en referensritning med en ny revision given som DXF-text: placeringen och de växlade lagren finns kvar (verktyget reload_reference_drawings läser de länkade filerna)
+Replaces the machine of the same id, which is refused otherwise	Ersätter maskinen med samma id, vilket annars nekas
 Report blocks and report schemes	Rapportblock och rapportscheman
 Report name as shown by list_reports	Rapportnamn som det visas av list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: dess filter, sorteringsordning och kolumner
@@ -1497,6 +1502,7 @@ Take the blind away	Ta bort solskyddet
 Take the cut lengths over as cable lengths	Överför kaplängderna som kabellängder
 Take the light distribution away	Ta bort ljusfördelningen
 Take the year of weather away	Ta bort väderåret
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Tar in en maskin med verktyg, undantag och programformat från filen från exporten cnc_machine i projektet; inställningar i filen som den här versionen inte känner till anges i unknown
 Takes a piece of furniture out of its room	Tar bort en möbel från dess rum
 Takes a task area out of its room	Tar bort ett synuppgiftsområde från dess rum
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Återställer en text för en symbol, ledning eller kabeldefinitionslinje till dess automatiska plats och inställningar; utan fält endast platserna för beteckningen, namnet, korsreferensen och texterna i en symbols grafik
@@ -1541,6 +1547,7 @@ The classes may overlap (no collision)	Klasserna får överlappa (ingen kollisio
 The clocks run in the time zone of the longitude of the plot again	Klockorna går åter i tidszonen för tomtens longitud
 The configuration (JSON)	Konfigurationen (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Anslutningspunkterna för symbolen {} ({}) är inte de för en funktion hos artikeln {} ({})
+The content of the file (JSON)	Filens innehåll (JSON)
 The copies would leave the page	Kopiorna skulle hamna utanför sidan
 The counters this computer kept for the project, by client number	Räknarna som den här datorn sparade för projektet, per klientnummer
 The counting step must be at least 1	Räknesteget måste vara minst 1
@@ -1639,6 +1646,7 @@ The width factor must be from 0.1 to 10	Breddfaktorn måste vara från 0,1 till 
 The wire has no length	Förbindningen har ingen längd
 The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller horizontal
 The wrap width must not be negative	Radbrytningsbredden får inte vara negativ
+There is another machine {} already: replace it, or give the new one another id	Det finns redan en annan maskin {}: ersätt den eller ge den nya ett annat id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering av monteringsplåten: lufttemperaturer, varm punkt, värmekällor och temperaturen vid varje apparat
 Thickest sheet or bar, mm	Tjockaste plåt eller skena, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ytterväggarnas tjocklek i mm, 0 till 2000 (standard 300): fönstrens öppningar är lika djupa
