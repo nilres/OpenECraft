@@ -229,6 +229,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Tilskæringsliste for kobberskinner
 Core designation	Lederens betegnelse
 Core designation to put it before; without it: at the end	Betegnelse på lederen, den skal placeres foran; uden: til sidst
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Lederbetegnelser adskilt af mellemrum, f.eks. BN BK GY GNYE, eller antallet af ledere med deres tværsnit: 4x1.5, 4G1.5 (en af dem beskyttelseslederen GNYE), 2x2x0.5 (par)
 Corner points in metres	Hjørnepunkter i meter
 Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i mm
 Corner radius of a rectangular cutout in mm	Hjørneradius på en rektangulær udskæring i mm

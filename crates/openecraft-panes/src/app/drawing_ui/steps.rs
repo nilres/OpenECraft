@@ -45,6 +45,8 @@ pub enum Step {
     NewConnDef(usize, u64),
     /// The cable definition at page row and id takes the cable (a tag), and its crossed wires get cores of it.
     PickCable(usize, u64, String),
+    /// The cable (a tag) gets the cores typed.
+    Cores(String, String),
     /// The cores of the cable of the definition at page row and id are numbered after its wires and assigned.
     NumberCores(usize, u64),
     /// The crossed wires of the cable definition at page row and id get cores.
@@ -299,6 +301,13 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
                 Ok(())
             })?;
             Ok(assignment(&session.prj, page, id))
+        }
+        Step::Cores(cable, text) => {
+            edit_copy(session, "set_cable", |prj| {
+                let index = prj.cables.iter().position(|c| c.tag == cable).ok_or_else(|| tr_fmt!("No cable {}", cable))?;
+                cabledef::set_cores(prj, index, &text).map(|_| ())
+            })?;
+            Ok(Done::Nothing)
         }
         Step::NumberCores(page, id) => {
             edit_copy(session, "number_cable_cores", |prj| {

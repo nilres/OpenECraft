@@ -3081,6 +3081,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcellsfälten {} och {} ligger över varandra
 {}: \"{}\" is not one of {}	{}: \"{}\" är inte ett av {}
 {}: a TT system needs a residual current device	{}: ett TT-system kräver en jordfelsbrytare
+{}: a cable has 1 to {} cores	{}: en kabel har 1 till {} ledare
 {}: a layer name has at most {} characters	{}: ett lagernamn har högst {} tecken
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: ett lagernamn har bara bokstäverna A till Z, siffror och tecknen _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: en skärm är ritad, men kabeln är inställd utan skärm
@@ -3103,6 +3104,7 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tecken i det här namnet som kan avsluta en kommentar eller en rad skrivs som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
+{}: conductors of different cross-sections are entered as a list of cores	{}: ledare med olika area anges som en lista med ledare
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
 {}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
 {}: core {} is not a core of the cable ({})	{}: ledare {} är inte en ledare i kabeln ({})
@@ -3150,6 +3152,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: ingen ledararea, t.ex. 4x1.5 eller 4G1.5
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
 {}: no part assigned	{}: ingen artikel tilldelad

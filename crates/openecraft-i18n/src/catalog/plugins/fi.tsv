@@ -446,7 +446,7 @@ Copper bar cutting list	Kuparikiskojen leikkuuluettelo
 Core designation	Johtimen nimitys
 Core designation to put it before; without it: at the end	Sen johtimen nimitys, jonka eteen se sijoitetaan; ilman: loppuun
 Core designations a group shield covers, separated by blanks	Ryhmäsuojan kattamat johdintunnukset välilyönnein erotettuina
-Core designations separated by blanks, e.g. BN BK GY GNYE	Johdintunnukset välilyönnein erotettuina, esim. BN BK GY GNYE
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Johdintunnukset välilyönnein erotettuina, esim. BN BK GY GNYE, tai johtimien määrä ja poikkipinta: 4x1.5, 4G1.5 (yksi niistä suojajohdin GNYE), 2x2x0.5 (parit)
 Corner of the identifiers: top_left, top_right, bottom_left or bottom_right	Tunnusten kulma: top_left, top_right, bottom_left tai bottom_right
 Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä

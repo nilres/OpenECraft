@@ -229,6 +229,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Lista de corte de barras de cobre
 Core designation	Designação da veia
 Core designation to put it before; without it: at the end	Designação da veia antes da qual colocá-la; sem ela: no final
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Designações das veias separadas por espaços, p. ex. BN BK GY GNYE, ou o número de veias com a sua seção: 4x1.5, 4G1.5 (uma delas o condutor de proteção GNYE), 2x2x0.5 (pares)
 Corner points in metres	Pontos de canto em metros
 Corner points on the mounting plate in mm	Pontos de canto na placa de montagem em mm
 Corner radius of a rectangular cutout in mm	Raio do canto de um recorte retangular em mm

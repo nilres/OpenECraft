@@ -229,6 +229,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Lista di taglio delle barre di rame
 Core designation	Designazione dell'anima
 Core designation to put it before; without it: at the end	Designazione dell'anima prima della quale inserirla; senza: alla fine
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Designazioni delle anime separate da spazi, ad es. BN BK GY GNYE, oppure il numero di anime con la loro sezione: 4x1.5, 4G1.5 (una di esse è il conduttore di protezione GNYE), 2x2x0.5 (coppie)
 Corner points in metres	Vertici in metri
 Corner points on the mounting plate in mm	Punti d'angolo sulla piastra di montaggio in mm
 Corner radius of a rectangular cutout in mm	Raggio dell'angolo di un'apertura rettangolare in mm

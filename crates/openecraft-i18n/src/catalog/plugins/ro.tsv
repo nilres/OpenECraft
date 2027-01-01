@@ -229,6 +229,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Listă de debitare a barelor de cupru
 Core designation	Denumirea firului
 Core designation to put it before; without it: at the end	Denumirea firului înaintea căruia să fie plasat; fără: la sfârșit
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Denumirile firelor, separate prin spații, de ex. BN BK GY GNYE, sau numărul de fire cu secțiunea lor: 4x1.5, 4G1.5 (unul dintre ele conductorul de protecție GNYE), 2x2x0.5 (perechi)
 Corner points in metres	Puncte de colț în metri
 Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
 Corner radius of a rectangular cutout in mm	Raza de colț a unui decupaj dreptunghiular în mm

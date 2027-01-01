@@ -229,6 +229,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Kaplista för kopparskenor
 Core designation	Ledarens beteckning
 Core designation to put it before; without it: at the end	Beteckning på ledaren den ska placeras före; utan: sist
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Ledarbeteckningar åtskilda med blanksteg, t.ex. BN BK GY GNYE, eller antalet ledare med deras area: 4x1.5, 4G1.5 (en av dem skyddsledaren GNYE), 2x2x0.5 (par)
 Corner points in metres	Hörnpunkter i meter
 Corner points on the mounting plate in mm	Hörnpunkter på monteringsplåten i mm
 Corner radius of a rectangular cutout in mm	Hörnradie för ett rektangulärt urtag i mm

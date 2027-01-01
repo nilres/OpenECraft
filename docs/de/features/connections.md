@@ -77,6 +77,12 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+Die Adern eines Kabels werden als Bezeichnungen mit Leerzeichen dazwischen eingegeben (`BN BK GY GNYE`)
+oder in Kurzform: `4x1.5` ergibt die Adern 1 bis 4 mit 1,5 mm², `4G1.5` drei Adern und den Schutzleiter
+GNYE, `2x2x0.5` zwei Paare, `3x14 AWG` eine Größe in AWG und `4G` nur die Adern. Die Leitungen bleiben
+auf den Adern an ihrer Stelle. Die Eingabetaste oder das Verlassen des Feldes übernimmt die Adern; eine
+Kurzform, die kein Kabel ergibt (`3x120+70`, `0x1.5`), wird mit dem Grund abgelehnt. `add_cable` und `set_cable` nehmen dasselbe in `cores`.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.

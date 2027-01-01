@@ -229,6 +229,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Zaaglijst koperrails
 Core designation	Aanduiding van de ader
 Core designation to put it before; without it: at the end	Aanduiding van de ader waarvóór hij komt; zonder: aan het einde
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Aderbenamingen, gescheiden door spaties, bijv. BN BK GY GNYE, of het aantal aders met hun doorsnede: 4x1.5, 4G1.5 (een daarvan de beschermingsleiding GNYE), 2x2x0.5 (paren)
 Corner points in metres	Hoekpunten in meter
 Corner points on the mounting plate in mm	Hoekpunten op de montageplaat in mm
 Corner radius of a rectangular cutout in mm	Hoekradius van een rechthoekige uitsparing in mm

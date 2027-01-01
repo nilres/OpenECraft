@@ -225,6 +225,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	銅バー切断リスト
 Core designation	心線の名称
 Core designation to put it before; without it: at the end	その前に置く心線の名称。省略時: 末尾
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	スペース区切りの心線名称 (例: BN BK GY GNYE)、または心線数と断面積: 4x1.5、4G1.5 (1 本は保護導体 GNYE)、2x2x0.5 (対)
 Corner points in metres	頂点 (m)
 Corner points on the mounting plate in mm	取付板上のコーナー点 (mm)
 Corner radius of a rectangular cutout in mm	四角形の切り欠きの角の半径 (mm)

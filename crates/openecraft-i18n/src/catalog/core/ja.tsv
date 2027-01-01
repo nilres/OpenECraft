@@ -2957,6 +2957,7 @@ yellow	黄
 {}: PV arrays {} and {} lie over each other	{}：PVアレイ {} と {} が重なっています
 {}: \"{}\" is not one of {}	{}: 「{}」は {} のいずれでもありません
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
+{}: a cable has 1 to {} cores	{}: ケーブルの心線は 1～{} 本です
 {}: a layer name has at most {} characters	{}: レイヤー名は最大 {} 文字です
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: レイヤー名に使えるのは A から Z の文字、数字、記号 _ - $ . だけです
 {}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています
@@ -2979,6 +2980,7 @@ yellow	黄
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: この名前のうちコメントや行を終わらせる可能性のある文字は、プログラムでは _ と書かれます
 {}: column {} holds a formula without a value: {}	{}: 列 {} に値のない数式があります: {}
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
+{}: conductors of different cross-sections are entered as a list of cores	{}: 断面積の異なる導体は心線の一覧で入力します
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
 {}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})
 {}: core {} is not a core of the cable ({})	{}: 心線 {} はケーブル ({}) の心線ではありません
@@ -3026,6 +3028,7 @@ yellow	黄
 {}: mounting planes {} and {} run into each other	{}: 取付面 {} と {} が互いに交差しています
 {}: mounting problem {}: {}	{}: 取付の問題 {}: {}
 {}: no consumption data for {}	{}: {} の消費データがありません
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: 断面積がありません (例: 4x1.5、4G1.5)
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ジャンパー {} のジャンパー部品がありません (端子部品の技術データ Jumper)
 {}: no light	{}: 光なし
 {}: no part assigned	{}: 部品が割り当てられていません

@@ -75,6 +75,12 @@ cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
 
+Los conductores de un cable se introducen como designaciones separadas por espacios (`BN BK GY GNYE`) o en
+notación abreviada: `4x1.5` da los conductores 1 a 4 de 1,5 mm², `4G1.5` tres conductores y el conductor de
+protección GNYE, `2x2x0.5` dos pares, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
+siguen en los conductores de su lugar. Intro o salir del campo toma los conductores; una notación que no da
+un cable (`3x120+70`, `0x1.5`) se rechaza con el motivo. `add_cable` y `set_cable` toman lo mismo en `cores`.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

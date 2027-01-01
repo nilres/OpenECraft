@@ -3074,6 +3074,7 @@ yellow	жовтий
 {}: PV arrays {} and {} lie over each other	{}: фотоелектричні поля {} і {} перекриваються
 {}: \"{}\" is not one of {}	{}: «{}» не входить до {}
 {}: a TT system needs a residual current device	{}: система TT потребує пристрою захисного вимкнення
+{}: a cable has 1 to {} cores	{}: у кабелі від 1 до {} жил
 {}: a layer name has at most {} characters	{}: назва шару містить не більше {} знаків
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: назва шару містить лише літери від A до Z, цифри та знаки _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: екран намальовано, але для кабелю задано відсутність екрана
@@ -3096,6 +3097,7 @@ yellow	жовтий
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: символи цієї назви, які могли б завершити коментар або рядок, записано в програмі як _
 {}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
+{}: conductors of different cross-sections are entered as a list of cores	{}: провідники різних перерізів вводяться списком жил
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
 {}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})
 {}: core {} is not a core of the cable ({})	{}: жила {} не є жилою кабелю ({})
@@ -3143,6 +3145,7 @@ yellow	жовтий
 {}: mounting planes {} and {} run into each other	{}: монтажні площини {} і {} перетинаються
 {}: mounting problem {}: {}	{}: проблема монтажу {}: {}
 {}: no consumption data for {}	{}: немає даних про споживання для {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: немає перерізу, наприклад 4x1.5 або 4G1.5
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)
 {}: no light	{}: немає світла
 {}: no part assigned	{}: виріб не призначено

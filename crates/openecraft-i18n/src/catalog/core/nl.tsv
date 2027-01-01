@@ -3086,6 +3086,7 @@ yellow	geel
 {}: PV arrays {} and {} lie over each other	{}: PV-velden {} en {} liggen over elkaar
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
+{}: a cable has 1 to {} cores	{}: een kabel heeft 1 tot {} aders
 {}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: er is een afscherming getekend, maar de kabel is ingesteld zonder afscherming
@@ -3108,6 +3109,7 @@ yellow	geel
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tekens van deze naam die een opmerking of een regel kunnen beëindigen, staan als _ in het programma
 {}: column {} holds a formula without a value: {}	{}: kolom {} bevat een formule zonder waarde: {}
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
+{}: conductors of different cross-sections are entered as a list of cores	{}: geleiders met verschillende doorsneden worden als lijst van aders ingevoerd
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
 {}: connection points {} used by {} functions (pages {})	{}: aansluitpunten {} gebruikt door {} functies (pagina's {})
 {}: core {} is not a core of the cable ({})	{}: ader {} is geen ader van de kabel ({})
@@ -3155,6 +3157,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: geen doorsnede, bijv. 4x1.5 of 4G1.5
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
 {}: no part assigned	{}: geen artikel toegewezen

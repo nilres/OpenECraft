@@ -2123,6 +2123,7 @@ Option	Indstilling
 Option {}	Indstilling {}
 Optional	Valgfri
 Options	Indstillinger
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Eller ledere og tværsnit: 4x1.5, 4G1.5 (med beskyttelsesleder), 2x2x0.5 (par)
 Orbit direction	Rotationsretning
 Orbit the 3D view	Rotér 3D-visningen
 Order	Rækkefølge
