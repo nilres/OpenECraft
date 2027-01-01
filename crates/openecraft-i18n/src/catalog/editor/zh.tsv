@@ -1300,6 +1300,9 @@ Highest phase unbalance	最大相不平衡度
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高电压（最低温度下的开路电压），平均和最低电压（平均和最高温度下的最大功率点电压），最大功率点电流，峰值功率
 Highest: the lowest voltage	最高：最低电压
 Highlight device	突出显示设备
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	在每一页上突出显示所选导线的网络，直到设备和端子的下一个连接点；再次执行则关闭
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	在每一页上突出显示所选导线的电位，并穿过每个传递该电位的设备；再次执行则关闭
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	在每一页上突出显示所选导线的信号，穿过端子和保护设备，直到开关触点和负载；再次执行则关闭
 Hinge	铰链
 Hold the view	保持视图
 Holder distance	支架间距
@@ -1883,6 +1886,7 @@ No parts of the product group Marking in the parts database.	部件数据库中�
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	无部件：请在插针的属性中分配外壳（具有“插头插针”功能的部件决定针数）。
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	部件的技术数据中没有引脚布局：引脚显示为一排 (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugin adds a pane.	没有插件添加窗格。
+No potential symbol is placed yet	尚未放置电位符号
 No problems found	未发现问题
 No program: the outputs are what is set by hand.	没有程序：输出为手动设置的值。
 No projects. Add a folder with project files.	没有项目。请添加包含项目文件的文件夹。
@@ -2239,6 +2243,7 @@ Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {ro
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	占位符: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	放置方案
 Places	位置数
+Places in the drawing	图纸中的位置
 Placing symbols	放置符号
 Placing {}	正在放置 {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	在单线图中规划设备，生成原理图并保持两者同步
@@ -3397,6 +3402,10 @@ Top right corner	右上角
 Total row	合计行
 Total selectivity	完全选择性
 Touch screen	触摸屏
+Track net	跟踪网络
+Track potential	跟踪电位
+Track signal	跟踪信号
+Tracked over {} wires on pages {}	已跟踪 {} 根导线，页：{}
 Transfer project parts to database	将项目部件传输到数据库
 Translate the project texts; documentation per language	翻译项目文本；按语言生成文档
 Translate the values	翻译这些值
@@ -3780,6 +3789,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{}（已被 {} 锁定）
 {} (missing)	{}（缺失）
 {} (no such device)	{}（设备不存在）
+{} (not defined)	{}（未定义）
 {} (not placed in the layout)	{}（未放置在布局中）
 {} (own list)	{}（自己的列表）
 {} (pinned to {}, which does not have it)	{}（已固定到 {}，但其中没有）

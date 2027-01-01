@@ -1335,6 +1335,9 @@ Highest phase unbalance	Наибольшая несимметрия фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Наибольшее напряжение (холостого хода при самой низкой температуре), среднее и наименьшее напряжение (при максимальной мощности при средней и самой высокой температуре), ток при максимальной мощности, пиковая мощность
 Highest: the lowest voltage	Наивысшая: наименьшее напряжение
 Highlight device	Выделить устройство
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Выделяет цепь выбранного провода на каждом листе до следующих точек подключения устройств и клемм; повторно — выключает
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Выделяет потенциал выбранного провода на каждом листе, далее через каждое устройство, которое его передаёт; повторно — выключает
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Выделяет сигнал выбранного провода на каждом листе, далее через клеммы и защитные устройства до коммутирующих контактов и нагрузок; повторно — выключает
 Hinge	Петля
 Hold the view	Удерживать вид
 Holder distance	Шаг держателей
@@ -1939,6 +1942,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	В технических данных изделия нет расположения контактов: контакты показаны в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Не отмечено ни одного размещения для замены
 No plugin adds a pane.	Ни один плагин не добавляет панель.
+No potential symbol is placed yet	Символы потенциалов ещё не размещены
 No problems found	Проблем не найдено
 No program: the outputs are what is set by hand.	Программы нет: выходы принимают значения, заданные вручную.
 No projects. Add a folder with project files.	Нет проектов. Добавьте папку с файлами проектов.
@@ -2310,6 +2314,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
+Places in the drawing	Места на чертеже
 Placing symbols	Размещение символов
 Placing {}	Размещение {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Планирование устройств на однолинейной схеме, создание схемы и их синхронизация
@@ -3511,6 +3516,10 @@ Top right corner	Правый верхний угол
 Total row	Строка итога
 Total selectivity	Полная селективность
 Touch screen	Сенсорный экран
+Track net	Проследить цепь
+Track potential	Проследить потенциал
+Track signal	Проследить сигнал
+Tracked over {} wires on pages {}	Прослежено проводов: {}, листы: {}
 Transfer project parts to database	Передать изделия проекта в базу данных
 Translate the project texts; documentation per language	Перевод текстов проекта; документация на каждом языке
 Translate the values	Переводить значения
@@ -3906,6 +3915,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (заблокировано пользователем {})
 {} (missing)	{} (отсутствует)
 {} (no such device)	{} (нет такого устройства)
+{} (not defined)	{} (не определён)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (own list)	{} (собственный список)
 {} (pinned to {}, which does not have it)	{} (закреплён за {}, в котором его нет)

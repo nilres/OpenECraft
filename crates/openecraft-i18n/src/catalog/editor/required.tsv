@@ -2100,6 +2100,9 @@ Highest phase unbalance	Größte Phasenunsymmetrie	Déséquilibre des phases max
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Höchste Spannung (Leerlauf bei der niedrigsten Temperatur), mittlere und niedrigste Spannung (bei maximaler Leistung bei der mittleren und der höchsten Temperatur), Strom bei maximaler Leistung, Spitzenleistung	Tension la plus haute (à vide à la température la plus basse), tension moyenne et la plus basse (à puissance maximale à la température moyenne et la plus haute), courant à puissance maximale, puissance crête	Tensión más alta (circuito abierto a la temperatura más baja), tensión media y más baja (a máxima potencia a la temperatura media y la más alta), corriente a máxima potencia, potencia pico
 Highest: the lowest voltage	Höchste: die niedrigste Spannung	La plus haute : la tension la plus basse	Más alta: la tensión más baja
 Highlight device	Betriebsmittel hervorheben	Mettre l'appareil en évidence	Resaltar dispositivo
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Hebt das Netz der ausgewählten Verbindung auf jeder Seite hervor, bis zu den nächsten Anschlüssen von Betriebsmitteln und Klemmen; erneut schaltet es aus	Met en évidence le réseau du fil sélectionné sur chaque page, jusqu'aux prochains points de raccordement d'appareils et de bornes ; de nouveau pour l'arrêter	Resalta la red del cable seleccionado en todas las páginas, hasta los siguientes puntos de conexión de dispositivos y bornes; de nuevo la desactiva
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Hebt das Potenzial der ausgewählten Verbindung auf jeder Seite hervor, weiter durch jedes Betriebsmittel, das es weitergibt; erneut schaltet es aus	Met en évidence le potentiel du fil sélectionné sur chaque page, à travers chaque appareil qui le transmet ; de nouveau pour l'arrêter	Resalta el potencial del cable seleccionado en todas las páginas, a través de cada dispositivo que lo transmite; de nuevo lo desactiva
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Hebt das Signal der ausgewählten Verbindung auf jeder Seite hervor, weiter durch Klemmen und Schutzgeräte bis zu schaltenden Kontakten und Verbrauchern; erneut schaltet es aus	Met en évidence le signal du fil sélectionné sur chaque page, à travers bornes et appareils de protection jusqu'aux contacts de commutation et aux récepteurs ; de nouveau pour l'arrêter	Resalta la señal del cable seleccionado en todas las páginas, a través de bornes y dispositivos de protección hasta los contactos de maniobra y las cargas; de nuevo la desactiva
 Hinge	Scharnier	Charnière	Bisagra
 Hold the view	Ansicht halten	Garder la vue	Mantener la vista
 Holder distance	Halterabstand	Distance des supports	Distancia de soportes
@@ -2963,6 +2966,7 @@ No plugins besides those of the program.	Keine Plugins außer denen des Programm
 No plugs: define one here or place plug pins (symbol group Plugs) in a schematic.	Keine Stecker: hier einen definieren oder Steckerstifte (Symbolgruppe Stecker) in einen Schaltplan setzen.	Aucun connecteur : définissez-en un ici ou placez des broches (groupe de symboles Connecteurs) dans un schéma.	No hay conectores: defina uno aquí o coloque pines (grupo de símbolos Conectores) en un esquema.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Keine Stecker: zuerst Steckerstifte (Symbolgruppe Stecker) in einen Schaltplan setzen.	Aucun connecteur : placez d'abord des broches (groupe de symboles Connecteurs) dans un schéma.	No hay conectores: coloque primero pines (grupo de símbolos Conectores) en un esquema.
 No points without symbol: a card keeps one made with the command set_plc_card_point.	Keine Anschlüsse ohne Symbol: Eine Karte behält einen, der mit dem Befehl set_plc_card_point angelegt wurde.	Aucun point sans symbole : une carte garde celui créé avec la commande set_plc_card_point.	Ningún punto sin símbolo: una tarjeta conserva el creado con el comando set_plc_card_point.
+No potential symbol is placed yet	Es ist noch kein Potenzialsymbol platziert	Aucun symbole de potentiel n'est encore placé	Todavía no hay ningún símbolo de potencial colocado
 No problems found	Keine Probleme gefunden	Aucun problème trouvé	No se encontraron problemas
 No program: the outputs are what is set by hand.	Kein Programm: Die Ausgänge sind, was von Hand gesetzt wird.	Pas de programme : les sorties sont ce qui est réglé à la main.	Sin programa: las salidas son lo que se fija a mano.
 No project is open	Kein Projekt geöffnet	Aucun projet n'est ouvert	No hay ningún proyecto abierto
@@ -3497,6 +3501,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Platzierungsschemata	Schémas de placement	Esquemas de colocación
 Placements: {} of {} checked	Platzierungen: {} von {} angehakt	Placements : {} sur {} cochés	Colocaciones: {} de {} marcadas
 Places	Plätze	Emplacements	Posiciones
+Places in the drawing	Stellen im Schaltplan	Emplacements dans le schéma	Lugares en el esquema
 Places the devices not placed yet one after the other: a click in the site plan below for each	Platziert die noch nicht platzierten Betriebsmittel nacheinander: ein Klick in den Lageplan unten für jedes	Place les appareils pas encore placés l'un après l'autre : un clic dans le plan de masse ci-dessous pour chacun	Coloca uno tras otro los dispositivos aún no colocados: un clic en el plano de situación de abajo para cada uno
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Platziert die Texte jedes Eintrags der Liste, eine Zeile je Eintrag; bereits platzierte Texte bleiben, wo sie sind	Place les textes de chaque entrée de la liste, une ligne par entrée ; les textes déjà placés restent où ils sont	Coloca los textos de cada entrada de la lista, una fila por entrada; los textos ya colocados se quedan donde están
 Placing symbols	Symbole platzieren	Placer des symboles	Colocar símbolos
@@ -5444,6 +5449,10 @@ Total row	Summenzeile	Ligne de total	Fila de total
 Total selectivity	Vollselektivität	Sélectivité totale	Selectividad total
 Touch screen	Touchscreen	Écran tactile	Pantalla táctil
 Town	Ort	Ville	Localidad
+Track net	Netz verfolgen	Suivre le réseau	Seguir la red
+Track potential	Potenzial verfolgen	Suivre le potentiel	Seguir el potencial
+Track signal	Signal verfolgen	Suivre le signal	Seguir la señal
+Tracked over {} wires on pages {}	Verfolgt über {} Verbindungen auf den Seiten {}	Suivi sur {} fils des pages {}	Seguido por {} cables en las páginas {}
 Transfer project parts to database	Projektartikel in die Datenbank übernehmen	Transférer les articles du projet dans la base	Transferir los artículos del proyecto a la base de datos
 Translate the project texts; documentation per language	Projekttexte übersetzen; Dokumentation je Sprache	Traduire les textes du projet ; documentation par langue	Traducir los textos del proyecto; documentación por idioma
 Translate the values	Werte übersetzen	Traduire les valeurs	Traducir los valores
@@ -6019,6 +6028,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} (missing)	{} (fehlt)	{} (manquant)	{} (falta)
 {} (no page)	{} (keine Seite)	{} (aucune page)	{} (ninguna página)
 {} (no such device)	{} (Gerät existiert nicht)	{} (appareil inexistant)	{} (el equipo no existe)
+{} (not defined)	{} (nicht definiert)	{} (non défini)	{} (no definido)
 {} (not placed in the layout)	{} (nicht im Aufbau platziert)	{} (non placé dans l'implantation)	{} (no colocado en el montaje)
 {} (older link)	{} (älterer Link)	{} (lien plus ancien)	{} (vínculo anterior)
 {} (original kept as {})	{} (Original gespeichert als {})	{} (original conservé sous {})	{} (original guardado como {})

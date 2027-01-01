@@ -450,6 +450,7 @@ Fix the errors	Corrigir os erros
 Fixes the errors of the project check one after the other	Corrige os erros da verificação do projeto um após o outro
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Indicadores separados por vírgulas: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Telhados planos e no solo: direção para a qual os módulos estão voltados em graus, no sentido anti-horário visto de cima (0: para +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Segue a conexão de um fio por todas as páginas: sua rede até os próximos pontos de conexão, seu sinal através de bornes e dispositivos de proteção, ou seu potencial também através de dispositivos de manobra
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Para um símbolo: a chave do símbolo fornecido em cujo lugar é desenhado, p. ex. coil; ambos precisam dos mesmos pontos de conexão
 Forgets the manual order of the pins of a plug: they follow their designations	Esquece a ordem manual dos pinos de um plugue: eles seguem suas designações
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulário: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (diagramas de bornes e de cabos como desenhos), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -783,6 +784,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Lista o que o cálculo de iluminação conhece das salas: uso, iluminância exigida (lx), uniformidade, plano de trabalho, refletâncias, e as luminárias com seu lugar na planta baixa da sala (x, z em mm), altura acima do piso, fluxo luminoso (lm), potência (W) e a origem de sua distribuição luminosa (file, flux: só o fluxo luminoso é conhecido, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Lista onde um dispositivo aparece: os seus símbolos nas páginas e os seus itens no layout do painel, cada um com o seu tipo de representação (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Lista onde uma peça acessória serve em um gabinete: as colunas livres de um quadro de medidores ou de distribuição (dados de peça Fields e Rows), as aberturas livres das suas paredes laterais para um quadro que une gabinetes (dados de peça Opening e Side openings), as faces do gabinete do qual é acessório, os dispositivos cuja peça ela serve
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Lista onde cada potencial está no desenho: seus símbolos de potencial e pontos de interrupção com suas referências cruzadas, suas páginas e seus fios
 Load losses of the transformer in W (0: typical)	Perdas em carga do transformador em W (0: típico)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Cargas da rede, carga de cada dispositivo de proteção, demanda com o fator de simultaneidade, equilíbrio de fases e balanços de carga das fontes de alimentação
 Loads the potential definitions of a standard (replaces those of the same name)	Carrega as definições de potencial de uma norma (substitui as de mesmo nome)
@@ -1201,6 +1203,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	A posição {} / {} mm es
 Potential definitions, wire defaults and wire colours	Definições de potencial, padrões de fio e cores de fio
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Tipos de potencial cujas conexões não recebem número, separados por vírgulas (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Nome do potencial, por exemplo, L1 ou +24V
+Potential name; left out: all	Nome do potencial; omitido: todos
 Potential {} already exists	O potencial {} já existe
 Pre-planning (CSV)	Pré-planejamento (CSV)
 Pre-planning (Excel)	Pré-planejamento (Excel)
@@ -1725,6 +1728,7 @@ Unknown door hinge: {}	Lado de dobradiça desconhecido: {}
 Unknown door leaves: {}	Folhas de porta desconhecidas: {}
 Unknown earth electrode: {}	Eletrodo de aterramento desconhecido: {}
 Unknown earthing system: {}	Esquema de aterramento desconhecido: {}
+Unknown extent {}: net, signal or potential	Extensão desconhecida {}: net, signal ou potential
 Unknown face {}	Face desconhecida {}
 Unknown fastening: {}	Fixação desconhecida: {}
 Unknown field object: {}	Objeto de campo desconhecido: {}
@@ -1879,6 +1883,7 @@ limit must be at least 1 and offset at least 0	limit deve ser no mínimo 1 e off
 main (default), supplementary or functional	main (padrão), supplementary ou functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (polegadas decimais) ou fraction (polegadas com frações até 1/16)
 mounted, problem or open	mounted, problem ou open
+net, signal or potential (default)	net, signal ou potential (padrão)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond ou accessory
 numbers or letters	numbers ou letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (sobre ganchos de telhado), tilted (inclinado) ou east_west (leste-oeste, telhados planos); no solo: ground (sobre estacas)

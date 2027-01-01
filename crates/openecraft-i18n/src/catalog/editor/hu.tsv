@@ -1338,6 +1338,9 @@ Highest phase unbalance	Legnagyobb fázisaszimmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Legnagyobb feszültség (üresjárás a legalacsonyabb hőmérsékleten), átlagos és legkisebb feszültség (maximális teljesítménynél az átlagos és a legmagasabb hőmérsékleten), áram maximális teljesítménynél, csúcsteljesítmény
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
 Highlight device	Készülék kiemelése
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Kiemeli a kijelölt vezeték hálózatát minden oldalon a készülékek és sorkapcsok következő csatlakozási pontjaiig; újra kiadva kikapcsolja
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Kiemeli a kijelölt vezeték potenciálját minden oldalon, minden továbbadó készüléken keresztül; újra kiadva kikapcsolja
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Kiemeli a kijelölt vezeték jelét minden oldalon, sorkapcsokon és védőkészülékeken keresztül a kapcsoló érintkezőkig és fogyasztókig; újra kiadva kikapcsolja
 Hinge	Zsanér
 Hold the view	Nézet megtartása
 Holder distance	Tartótávolság
@@ -1943,6 +1946,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Az alkatrész műszaki adataiban nincs lábelrendezés: a lábak egy sorban jelennek meg (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nincs bejelölve cserélendő elhelyezés
 No plugin adds a pane.	Egyetlen bővítmény sem ad hozzá panelt.
+No potential symbol is placed yet	Még nincs potenciálszimbólum elhelyezve
 No problems found	Nem található probléma
 No program: the outputs are what is set by hand.	Nincs program: a kimenetek értéke az, amit kézzel beállítanak.
 No projects. Add a folder with project files.	Nincsenek projektek. Adjon hozzá egy projektfájlokat tartalmazó mappát.
@@ -2315,6 +2319,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
+Places in the drawing	Helyek a rajzon
 Placing symbols	Szimbólumok elhelyezése
 Placing {}	{} elhelyezése
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Készülékek tervezése az egyvonalas rajzon, a kapcsolási rajz generálása és a kettő szinkronban tartása
@@ -3516,6 +3521,10 @@ Top right corner	Jobb felső sarok
 Total row	Összegsor
 Total selectivity	Teljes szelektivitás
 Touch screen	Érintőképernyő
+Track net	Hálózat követése
+Track potential	Potenciál követése
+Track signal	Jel követése
+Tracked over {} wires on pages {}	Követve {} vezetéken, oldalak: {}
 Transfer project parts to database	Projektalkatrészek átvitele az adatbázisba
 Translate the project texts; documentation per language	A projektszövegek fordítása; dokumentáció nyelvenként
 Translate the values	Értékek fordítása
@@ -3911,6 +3920,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (zárolta: {})
 {} (missing)	{} (hiányzik)
 {} (no such device)	{} (nincs ilyen eszköz)
+{} (not defined)	{} (nincs definiálva)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
 {} (own list)	{} (saját lista)
 {} (pinned to {}, which does not have it)	{} (rögzítve ehhez: {}, amelyben nincs meg)

@@ -449,6 +449,7 @@ Fix the errors	Исправить ошибки
 Fixes the errors of the project check one after the other	Исправляет ошибки проверки проекта одну за другой
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Признаки через запятую: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Плоские крыши и наземные поля: направление, куда обращены модули, в градусах, против часовой стрелки при виде сверху (0: к +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Прослеживает соединение провода по всем листам: его цепь до следующих точек подключения, его сигнал через клеммы и защитные устройства или его потенциал также через коммутационные устройства
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Для символа: ключ поставляемого символа, вместо которого он рисуется, например coil; у обоих должны быть одинаковые точки подключения
 Forgets the manual order of the pins of a plug: they follow their designations	Забывает ручной порядок контактов штекера: они следуют своим обозначениям
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -782,6 +783,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перечисляет, что расчёт освещения знает о помещениях: назначение, требуемую освещённость (lx), равномерность, рабочую плоскость, коэффициенты отражения и светильники с их местом в плане помещения (x, z в mm), высотой над полом, световым потоком (lm), мощностью (W) и источником их светораспределения (file, flux: известен только световой поток, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Показывает, где встречается устройство: его символы на страницах и его элементы в компоновке шкафа, каждый с типом представления (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Перечисляет, куда принадлежность подходит в корпусе: свободные поля счётчикового или распределительного шкафа (данные изделия Fields и Rows), свободные проёмы в его боковых стенках для рамки, соединяющей шкафы (данные изделия Opening и Side openings), стороны корпуса, принадлежностью которого она является, устройства, к изделию которых она подходит
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Перечисляет, где на чертеже находится каждый потенциал: его символы потенциала и точки разрыва с перекрёстными ссылками, его листы и провода
 Load losses of the transformer in W (0: typical)	Потери короткого замыкания трансформатора в W (0: типовые)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Нагрузки сети, нагрузка каждого защитного устройства, расчётная нагрузка с коэффициентом одновременности, симметрия фаз и баланс нагрузки блоков питания
 Loads the potential definitions of a standard (replaces those of the same name)	Загружает определения потенциалов стандарта (заменяет одноимённые)
@@ -1200,6 +1202,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Позиция {} / {} м
 Potential definitions, wire defaults and wire colours	Определения потенциалов, параметры проводов по умолчанию и цвета проводов
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Виды потенциалов, соединения которых не получают номера, через запятую (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Имя потенциала, например L1 или +24V
+Potential name; left out: all	Имя потенциала; если не указано: все
 Potential {} already exists	Потенциал {} уже существует
 Pre-planning (CSV)	Предварительное планирование (CSV)
 Pre-planning (Excel)	Предварительное планирование (Excel)
@@ -1724,6 +1727,7 @@ Unknown door hinge: {}	Неизвестная сторона петель: {}
 Unknown door leaves: {}	Неизвестные створки двери: {}
 Unknown earth electrode: {}	Неизвестный заземлитель: {}
 Unknown earthing system: {}	Неизвестный тип системы заземления: {}
+Unknown extent {}: net, signal or potential	Неизвестный охват {}: net, signal или potential
 Unknown face {}	Неизвестная поверхность {}
 Unknown fastening: {}	Неизвестное крепление: {}
 Unknown field object: {}	Неизвестный полевой объект: {}
@@ -1878,6 +1882,7 @@ limit must be at least 1 and offset at least 0	limit должен быть не 
 main (default), supplementary or functional	main (по умолчанию), supplementary или functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десятичные дюймы) или fraction (дюймы с дробями до 1/16)
 mounted, problem or open	mounted, problem или open
+net, signal or potential (default)	net, signal или potential (по умолчанию)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond или accessory
 numbers or letters	numbers или letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (на кровельных крюках), tilted (с наклоном) или east_west (восток-запад, плоские крыши); наземное поле: ground (на стойках)

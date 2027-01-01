@@ -474,6 +474,7 @@ Fix the errors	Hataları düzelt
 Fixes the errors of the project check one after the other	Proje kontrolünün hatalarını birbiri ardına düzeltir
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Virgülle ayrılmış işaretler: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Düz çatılar ve arazi tipi: modüllerin baktığı yön, derece, yukarıdan bakıldığında saat yönünün tersine (0: +z yönüne)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Bir telin bağlantısını tüm sayfalarda izler: sonraki bağlantı noktalarına kadar ağını, klemensler ve koruma cihazları üzerinden sinyalini ya da anahtarlama cihazları üzerinden de potansiyelini
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Bir sembol için: yerine çizildiği, programla gelen sembolün anahtarı, ör. coil; ikisinin de aynı bağlantı noktalarına sahip olması gerekir
 Forgets the manual order of the pins of a plug: they follow their designations	Bir fişin pinlerinin elle verilen sırasını unutur: pinler tanımlarına göre sıralanır
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -813,6 +814,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Aydınlatma hesaplamasının odalar hakkında bildiklerini listeler: kullanım, gerekli aydınlık şiddeti (lx), düzgünlük, çalışma düzlemi, yansıtma oranları ve armatürler; odanın kat planındaki yerleri (x, z mm cinsinden), tabandan yükseklikleri, ışık akısı (lm), güç (W) ve ışık dağılımlarının kaynağı (file, flux: yalnızca ışık akısı biliniyor, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Bir cihazın nerede göründüğünü listeler: sayfalardaki sembolleri ve pano yerleşimindeki öğeleri, her biri gösterim türüyle (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Bir aksesuar parçasının panoda nereye uyduğunu listeler: sayaç veya dağıtım panosunun boş alanları (parça verisi Fields ve Rows), panoları birleştiren bir çerçeve için yan duvarlarındaki boş açıklıklar (parça verisi Opening ve Side openings), aksesuarı olduğu panonun yüzleri, parçasına uyduğu cihazlar
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Her potansiyelin çizimde nerede olduğunu listeler: çapraz referanslarıyla potansiyel sembolleri ve kesinti noktaları, sayfaları ve telleri
 Load losses of the transformer in W (0: typical)	Transformatörün W cinsinden yük kayıpları (0: tipik)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Şebekenin yükleri, her koruma cihazının yükü, eş zamanlılık faktörüyle talep, faz dengesi ve güç kaynağı bilançoları
 Loads the potential definitions of a standard (replaces those of the same name)	Bir standardın potansiyel tanımlarını yükler (aynı adlı olanları değiştirir)
@@ -1262,6 +1264,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	{} / {} mm konumu sayfan�
 Potential definitions, wire defaults and wire colours	Potansiyel tanımları, tel varsayılanları ve tel renkleri
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Bağlantıları numara almayan potansiyel türleri, virgülle ayrılmış (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Potansiyel adı, ör. L1 veya +24V
+Potential name; left out: all	Potansiyel adı; boş bırakılırsa tümü
 Potential {} already exists	Potansiyel {} zaten var
 Pre-planning (CSV)	Ön planlama (CSV)
 Pre-planning (Excel)	Ön planlama (Excel)
@@ -1807,6 +1810,7 @@ Unknown door hinge: {}	Bilinmeyen menteşe tarafı: {}
 Unknown door leaves: {}	Bilinmeyen kapı kanatları: {}
 Unknown earth electrode: {}	Bilinmeyen topraklama elektrodu: {}
 Unknown earthing system: {}	Bilinmeyen topraklama sistemi: {}
+Unknown extent {}: net, signal or potential	Bilinmeyen kapsam {}: net, signal veya potential
 Unknown face {}	Bilinmeyen yüzey {}
 Unknown fastening: {}	Bilinmeyen sabitleme: {}
 Unknown field object: {}	Bilinmeyen saha nesnesi: {}
@@ -1968,6 +1972,7 @@ limit must be at least 1 and offset at least 0	limit en az 1, offset en az 0 olm
 main (default), supplementary or functional	main (varsayılan), supplementary veya functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (ondalık inç) veya fraction (1/16'ya kadar kesirli inç)
 mounted, problem or open	mounted, problem veya open
+net, signal or potential (default)	net, signal veya potential (varsayılan)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond veya accessory
 numbers or letters	numbers veya letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (çatı kancaları üzerinde), tilted (eğimli) veya east_west (doğu-batı, düz çatılar); arazi tipi: ground (direkler üzerinde)

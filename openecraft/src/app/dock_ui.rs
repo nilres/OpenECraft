@@ -428,9 +428,16 @@ impl App {
             }
             T::Potentials => {
                 let sections = self.sections();
-                if super::potentials_ui::potentials_pane(&mut self.session, &sections, ui) {
+                let asked = super::potentials_ui::potentials_pane(&mut self.session, &sections, ui);
+                if asked.overview {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
+                }
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(wire) = asked.track {
+                    self.follow_wire(&ui.ctx().clone(), Some(wire), openecraft_core::potentials::Extent::Potential);
                 }
             }
             T::ConnectionClasses => {

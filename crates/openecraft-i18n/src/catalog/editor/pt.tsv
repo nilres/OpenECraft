@@ -1336,6 +1336,9 @@ Highest phase unbalance	Maior desequilíbrio de fases
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensão mais alta (circuito aberto à temperatura mais baixa), tensão média e mais baixa (à potência máxima à temperatura média e à mais alta), corrente à potência máxima, potência de pico
 Highest: the lowest voltage	Mais alta: a tensão mais baixa
 Highlight device	Destacar dispositivo
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Destaca a rede do fio selecionado em todas as páginas, até os próximos pontos de conexão de dispositivos e bornes; de novo para desativar
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Destaca o potencial do fio selecionado em todas as páginas, através de cada dispositivo que o transmite; de novo para desativar
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Destaca o sinal do fio selecionado em todas as páginas, através de bornes e dispositivos de proteção até os contatos de manobra e as cargas; de novo para desativar
 Hinge	Dobradiça
 Hold the view	Manter a vista
 Holder distance	Distância dos suportes
@@ -1940,6 +1943,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Sem disposição dos pinos nos dados técnicos da peça: os pinos são mostrados em uma linha (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nenhuma colocação a substituir está marcada
 No plugin adds a pane.	Nenhum plug-in adiciona um painel.
+No potential symbol is placed yet	Nenhum símbolo de potencial posicionado ainda
 No problems found	Nenhum problema encontrado
 No program: the outputs are what is set by hand.	Sem programa: as saídas são o que for definido manualmente.
 No projects. Add a folder with project files.	Nenhum projeto. Adicione uma pasta com arquivos de projeto.
@@ -2311,6 +2315,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições
+Places in the drawing	Locais no desenho
 Placing symbols	Posicionar símbolos
 Placing {}	Posicionando {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planeje dispositivos no diagrama unifilar, gere o esquema elétrico e mantenha ambos sincronizados
@@ -3512,6 +3517,10 @@ Top right corner	Canto superior direito
 Total row	Linha de total
 Total selectivity	Seletividade total
 Touch screen	Tela sensível ao toque
+Track net	Seguir rede
+Track potential	Seguir potencial
+Track signal	Seguir sinal
+Tracked over {} wires on pages {}	Seguido por {} fios nas páginas {}
 Transfer project parts to database	Transferir peças do projeto para o banco de dados
 Translate the project texts; documentation per language	Traduzir os textos do projeto; documentação por idioma
 Translate the values	Traduzir os valores
@@ -3907,6 +3916,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (bloqueado por {})
 {} (missing)	{} (ausente)
 {} (no such device)	{} (dispositivo inexistente)
+{} (not defined)	{} (não definido)
 {} (not placed in the layout)	{} (não colocado no layout)
 {} (own list)	{} (lista própria)
 {} (pinned to {}, which does not have it)	{} (fixado em {}, que não o tem)

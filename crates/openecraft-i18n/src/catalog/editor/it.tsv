@@ -1336,6 +1336,9 @@ Highest phase unbalance	Squilibrio delle fasi massimo
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensione più alta (a vuoto alla temperatura più bassa), tensione media e più bassa (alla potenza massima alla temperatura media e più alta), corrente alla potenza massima, potenza di picco
 Highest: the lowest voltage	Più alta: la tensione più bassa
 Highlight device	Evidenzia dispositivo
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Evidenzia la rete del conduttore selezionato su ogni pagina, fino ai successivi punti di connessione di dispositivi e morsetti; di nuovo per disattivare
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Evidenzia il potenziale del conduttore selezionato su ogni pagina, attraverso ogni dispositivo che lo trasmette; di nuovo per disattivare
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Evidenzia il segnale del conduttore selezionato su ogni pagina, attraverso morsetti e dispositivi di protezione fino ai contatti di commutazione e ai carichi; di nuovo per disattivare
 Hinge	Cerniera
 Hold the view	Mantieni la vista
 Holder distance	Distanza dei supporti
@@ -1940,6 +1943,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Nessuna disposizione dei pin nei dati tecnici dell'articolo: i pin sono mostrati in una fila (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nessun posizionamento da sostituire è selezionato
 No plugin adds a pane.	Nessun plugin aggiunge un riquadro.
+No potential symbol is placed yet	Nessun simbolo di potenziale ancora posizionato
 No problems found	Nessun problema rilevato
 No program: the outputs are what is set by hand.	Nessun programma: le uscite sono ciò che viene impostato a mano.
 No projects. Add a folder with project files.	Nessun progetto. Aggiungi una cartella con file di progetto.
@@ -2311,6 +2315,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schemi di posizionamento
 Placements: {} of {} checked	Posizionamenti: {} di {} selezionati
 Places	Posti
+Places in the drawing	Posizioni nel disegno
 Placing symbols	Posizionare simboli
 Placing {}	Posizionamento di {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Pianifica i dispositivi nello schema unifilare, genera lo schema e mantieni entrambi sincronizzati
@@ -3512,6 +3517,10 @@ Top right corner	Angolo superiore destro
 Total row	Riga di totale
 Total selectivity	Selettività totale
 Touch screen	Touch screen
+Track net	Segui rete
+Track potential	Segui potenziale
+Track signal	Segui segnale
+Tracked over {} wires on pages {}	Seguito su {} conduttori nelle pagine {}
 Transfer project parts to database	Trasferisci articoli del progetto nel database
 Translate the project texts; documentation per language	Traduci i testi del progetto; documentazione per lingua
 Translate the values	Traduci i valori
@@ -3907,6 +3916,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (bloccato da {})
 {} (missing)	{} (mancante)
 {} (no such device)	{} (apparecchio inesistente)
+{} (not defined)	{} (non definito)
 {} (not placed in the layout)	{} (non posizionato nel layout)
 {} (own list)	{} (elenco proprio)
 {} (pinned to {}, which does not have it)	{} (fissato a {}, che non lo ha)
