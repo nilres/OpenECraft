@@ -1364,6 +1364,7 @@ No enclosure in the panel layout yet.	Ainda não há gabinete no layout do paine
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Não há lugar livre para um prensa-cabo nas faces por onde o cabo pode sair: abra espaço ou adicione uma flange de entrada de cabos
 No furniture and no task area {}	Nenhuma mobília e nenhuma área de tarefa {}
 No identifying letter for the device tag.	Nenhuma letra de identificação para o identificador de dispositivo.
+No item with id {} on page {}	Nenhum item com o id {} na página {}
 No known column in the header row	Nenhuma coluna conhecida na linha de cabeçalho
 No level {}	Nenhum nível {}
 No light	Sem luz
@@ -1436,6 +1437,7 @@ Nothing required	Nada exigido
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nada foi enviado: outro programa alterou {} na biblioteca mestre nesse meio-tempo. Tente novamente
 Nothing was sent: {} cannot be written ({})	Nada foi enviado: não é possível gravar {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nada foi enviado: {} está enviando itens para esta biblioteca mestre neste momento ({}). Tente novamente em instantes
+Nothing would be left in the macro box of {}: remove the box instead	Nada restaria na caixa de macro de {}: remova a caixa em vez disso
 Number of NC contacts	Número de contatos NF
 Number of NO contacts	Número de contatos NA
 Number of auxiliary functions	Número de funções auxiliares

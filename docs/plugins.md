@@ -1360,6 +1360,10 @@ project does not keep. It returns the ids `added` and
 hand that stay as they are; terminals, plug pins and PLC points that keep their number or
 address where the macro has another one now). `set_symbol_inputs` refuses an input that a macro gives.
 
+`set_macro_box_items` (`macro_box`, `add`, `release`: item ids of its page) takes items into a macro box, out of another one they are
+in (unless that one is around the box), or releases them, and returns the `ids` it has then and how many `changed`. `remove_macro_boxes` (`macro_box`, `name` or `all`)
+removes boxes and leaves their items; it returns the ids `removed` and how many stay on released pages or pages a working section keeps (`locked`).
+
 `define_macro` also takes `components`, the macros a macro contains, in an `items` array
 with `key`, `macro`, `count`, `enable`, `values` and `structure`; `macro` then has to be the
 library with their macros, unless the project keeps them. `show_component_tree` resolves

@@ -167,6 +167,7 @@ Add point	Pont hozzáadása
 Add profile for this connector	Profil hozzáadása ehhez az összekötőhöz
 Add property	Tulajdonság hozzáadása
 Add rule	Szabály hozzáadása
+Add selection	Kijelölés hozzáadása
 Add sort key	Rendezési kulcs hozzáadása
 Add task area	Látási feladat területének hozzáadása
 Add the facing cutout in {}	A szemközti kivágás hozzáadása ehhez: {}
@@ -1650,6 +1651,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makró mentve a könyvtárba
 Macro {} inserted as page {}	A(z) {} makró beszúrva {}. oldalként
 Macro {} saved	A(z) {} makró mentve
+Macro, page or state	Makró, oldal vagy állapot
 Macros ({})	Makrók ({})
 Macros inserted from now on are recorded as macro boxes.	A mostantól beszúrt makrók makródobozként kerülnek rögzítésre.
 Macros not read ({})	Be nem olvasott makrók ({})
@@ -3092,11 +3094,14 @@ Take over selected ({})	Kijelöltek átvétele ({})
 Take over {} changes	{} változás átvétele
 Take page out of its option	Oldal kivétele az opciójából
 Take pre-planning from the selected segment	Előtervezés átvétele a kijelölt szegmensből
+Take selection out	Kijelölés kivétele
 Take selection out of its option	Kijelölés kivétele az opciójából
 Take single-line from the open page	Egyvonalas átvétele a megnyitott oldalról
 Take the acceptance back	Az elfogadás visszavonása
 Take the panel layout from the open mounting layout	Szekrényelrendezés átvétele a megnyitott szerelési rajzról
 Take the room out of the building; it stays where it stands	A helyiség kivétele az épületből; ott marad, ahol áll
+Take the selection into the macro box; an update of the box replaces it	A kijelölés felvétele a makródobozba; a doboz frissítése lecseréli
+Take the selection out of the macro box; its items stay on the page	A kijelölés kivétele a makródobozból; elemei az oldalon maradnak
 Taken into the drawing: drawn faded	Átvéve a rajzba: halványan megjelenítve
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)

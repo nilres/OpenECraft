@@ -1361,6 +1361,7 @@ No enclosure in the panel layout yet.	В компоновке шкафа ещё 
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
 No furniture and no task area {}	Нет мебели и рабочей зоны {}
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
+No item with id {} on page {}	Нет элемента с id {} на странице {}
 No known column in the header row	В строке заголовка нет известных столбцов
 No level {}	Нет уровня {}
 No light	Нет света
@@ -1433,6 +1434,7 @@ Nothing required	Ничего не требуется
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Ничего не отправлено: другая программа тем временем изменила {} в основной библиотеке. Повторите попытку
 Nothing was sent: {} cannot be written ({})	Ничего не отправлено: не удаётся записать {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Ничего не отправлено: {} сейчас отправляет элементы в эту основную библиотеку ({}). Повторите попытку чуть позже
+Nothing would be left in the macro box of {}: remove the box instead	В рамке макроса {} ничего не осталось бы: вместо этого удалите рамку
 Number of NC contacts	Число размыкающих контактов
 Number of NO contacts	Число замыкающих контактов
 Number of auxiliary functions	Число вспомогательных функций

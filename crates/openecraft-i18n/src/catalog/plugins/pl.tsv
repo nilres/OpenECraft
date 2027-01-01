@@ -407,6 +407,7 @@ End brackets and end plates from the tech data of the terminal parts	Uchwyty ko�
 End holes from the bar end as a multiple of the width	Otwory końcowe od końca szyny jako wielokrotność szerokości
 End: device tag and connection point, e.g. -S1:14	Koniec: oznaczenie urządzenia i punkt połączenia, np. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Droga ewakuacyjna: jej id tak, jak pokazuje je calculate_emergency_lighting
+Every macro box of the project	Wszystkie ramki makr projektu
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Zamienia źródło i cel połączenia w jednym kroku; zakończenia i inne dane każdego końca pozostają przy jego punkcie przyłączenia
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Wymienia symbol umieszczenia na inny o tej samej liczbie punktów połączeń; dane i przewody pozostają. update_symbol przyjmuje też symbol o innej liczbie
 Explain a page	Objaśnij stronę
@@ -484,9 +485,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Generuje ponownie strony bloków raportów na poziomie struktury i poniżej; pozostałe bloki i stałe strony pozostają bez zmian
 Generates the program of the busbar machine: cuts, punched holes and bends	Generuje program maszyny do obróbki szyn: cięcia, wykrawane otwory i gięcia
 Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer części
+Give a macro box, the name of a macro or all	Podaj ramkę makra, nazwę makra lub wszystkie
 Give a macro or the name of one the project has	Podaj makro lub nazwę makra projektu
 Give either a page or a building and a level	Podaj stronę albo budynek i poziom
 Give either view or definition	Podaj albo view, albo definition
+Give items to add or to release	Podaj elementy do dodania lub zwolnienia
 Give only one of {}	Podaj tylko jedno z {}
 Give the corners of the outline or a drawing, not both	Podaj narożniki obrysu albo rysunek, nie oba
 Give the latitude and the longitude together	Podaj szerokość i długość geograficzną razem
@@ -609,6 +612,8 @@ Item id of the symbol (list_placements)	Identyfikator elementu symbolu (list_pla
 Item id of the symbol of the function or of one of its placements (list_placements)	Identyfikator elementu symbolu funkcji lub jednego z jej umieszczeń (list_placements)
 Item id of the symbol or the panel item (list_placements)	Identyfikator elementu symbolu lub elementu zabudowy szafy (list_placements)
 Item ids	Identyfikatory elementów
+Item ids to release from the box	Identyfikatory elementów do zwolnienia z ramki
+Item ids to take into the box	Identyfikatory elementów do włączenia do ramki
 Item numbers	Numery elementów
 Item the first end follows, 0 for the face	Element, za którym podąża pierwszy koniec, 0 dla powierzchni
 Item the second end follows, 0 for the face	Element, za którym podąża drugi koniec, 0 dla powierzchni
@@ -1265,6 +1270,7 @@ Removes a segment with everything below it	Usuwa segment wraz z całą zawartoś
 Removes a station; its cards stay unassigned, its bus connections are removed	Usuwa stację; jej karty pozostają nieprzypisane, jej połączenia magistrali są usuwane
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Usuwa symbol urządzenia. Jeśli zawiera on dane swojej funkcji, przejmuje je kolejne umieszczenie; jedyne umieszczenie funkcji głównej nie jest usuwane (delete_device usuwa urządzenie). Usuwa też urządzenie z zabudowy szafy
 Removes a user property with all its values and placements	Usuwa właściwość użytkownika wraz ze wszystkimi wartościami i umieszczeniami
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Usuwa ramki makr; ich elementy zostają na stronach i nie podążają już za makrem. Podaj jedną ramkę, nazwę makra lub wszystkie. Ramki stron wygenerowanych, zwolnionych i zablokowanych zostają
 Removes the bus connection of a port	Usuwa połączenie magistrali portu
 Removes the bus system with its connections	Usuwa system magistrali wraz z jego połączeniami
 Removes the definition of a structure identifier (pages and devices keep it)	Usuwa definicję identyfikatora struktury (strony i urządzenia go zachowują)
@@ -1505,6 +1511,7 @@ Takes a task area out of its room	Usuwa obszar zadania wzrokowego z jego pomiesz
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Przywraca tekst symbolu, przewodu lub linii definicji kabla do automatycznego miejsca i ustawień; bez pola tylko miejsca oznaczenia, opisu lub nazwy, odsyłacza i tekstów grafiki symbolu
 Takes an escape route off its level	Usuwa drogę ewakuacyjną z jej poziomu
 Takes an observer out of its room	Usuwa obserwatora z jego pomieszczenia
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Włącza elementy strony do ramki makra, wyjmując je z innej, w której są, chyba że otacza ona tę ramkę, albo zwalnia je z niej; na stronie nic się nie przesuwa. Aktualizacja ramki zastępuje elementy, które wtedy ma
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Przejmuje obudowę skonfigurowaną w konfiguratorze producenta obudów (JSON): system, rozmiar, komponenty, akcesoria i wycięcia
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Przejmuje informację zwrotną z produkcji (CSV lub JSON): zlecenie, program, operacja, element, status, odchyłki, czas, komunikat
 Takes pages or page items out of their project option (hidden content is shown again)	Wyjmuje strony lub elementy stron z ich opcji projektu (ukryta zawartość jest ponownie wyświetlana)
@@ -1536,6 +1543,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Tekst;
 The ID this computer has in the project, as its entry in the client table holds it	Identyfikator tego komputera w projekcie, taki jak w jego wpisie w tabeli klientów
 The archive has no {}	Archiwum nie zawiera {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramiona narożnika to jeden kierunek pionowy i jeden poziomy, np. down left, nie {}
+The boxes of the macro of this name	Ramki makra o tej nazwie
 The cable definition line crosses no wire	Linia definicji kabla nie przecina żadnego przewodu
 The cable definition line has no length	Linia definicji kabla nie ma długości
 The cable has an overall shield	Kabel ma ekran ogólny

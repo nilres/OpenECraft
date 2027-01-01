@@ -166,6 +166,7 @@ Add point	Punt toevoegen
 Add profile for this connector	Profiel voor deze connector toevoegen
 Add property	Eigenschap toevoegen
 Add rule	Regel toevoegen
+Add selection	Selectie toevoegen
 Add sort key	Sorteersleutel toevoegen
 Add task area	Taakgebied toevoegen
 Add the facing cutout in {}	De tegenoverliggende uitsparing in {} toevoegen
@@ -1648,6 +1649,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Macro opgeslagen in de bibliotheek
 Macro {} inserted as page {}	Macro {} ingevoegd als pagina {}
 Macro {} saved	Macro {} opgeslagen
+Macro, page or state	Macro, pagina of status
 Macros ({})	Macro's ({})
 Macros inserted from now on are recorded as macro boxes.	Macro's die vanaf nu worden ingevoegd, worden vastgelegd als macrokaders.
 Macros not read ({})	Niet gelezen macro's ({})
@@ -3088,11 +3090,14 @@ Take over selected ({})	Geselecteerde overnemen ({})
 Take over {} changes	{} wijzigingen overnemen
 Take page out of its option	Pagina uit de optie halen
 Take pre-planning from the selected segment	Voorplanning overnemen van het geselecteerde segment
+Take selection out	Selectie eruit halen
 Take selection out of its option	Selectie uit de optie halen
 Take single-line from the open page	Eenpolig overnemen van de open pagina
 Take the acceptance back	Acceptatie intrekken
 Take the panel layout from the open mounting layout	De kastindeling overnemen van de open montageplaat
 Take the room out of the building; it stays where it stands	De ruimte uit het gebouw halen; ze blijft staan waar ze staat
+Take the selection into the macro box; an update of the box replaces it	De selectie in het macrokader opnemen; een update van het kader vervangt haar
+Take the selection out of the macro box; its items stay on the page	De selectie uit het macrokader halen; de elementen blijven op de pagina
 Taken into the drawing: drawn faded	Overgenomen in de tekening: vervaagd weergegeven
 Takes over the layers of a settings scheme, e.g. exported from another project	Neemt de lagen van een instellingenschema over, bijv. geëxporteerd uit een ander project
 Takes the comments as function texts (matched by address)	Neemt de commentaren over als functieteksten (gekoppeld via het adres)

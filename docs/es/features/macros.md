@@ -51,6 +51,14 @@ página)** coloca una macro de ventana con el ratón, **➕ Insertar como págin
 inserta una macro de página después de la página abierta, y **Eliminar macro** quita la
 macro de la biblioteca.
 
+**Objetos de una caja de macro**: con algo seleccionado en la página abierta, *Incluir la selección* en la lista **Cajas de macro (n)**
+lo incluye en una caja, y *Sacar la selección* lo libera; nada se mueve en la página. El objeto sale de
+cualquier otra caja en la que esté, salvo de una que rodee a esta, y una caja nunca queda vacía. Un objeto sacado de una macro con
+parámetros ya no sigue sus valores ni se indica como ausente. Lo que contiene una caja es lo que selecciona *Mostrar*, lo que toma al guardarla en la biblioteca y lo que
+sustituye una actualización. El campo sobre la lista la filtra por macro, página o estado. Comandos: `set_macro_box_items`
+(`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
+proyecto que se vaya a entregar sin ellas.
+
 **Macros 3D** de la disposición del armario: un conjunto insertado a partir de una macro
 3D la recuerda. Guardar de nuevo una macro 3D con su nombre (*Guardar como macro 3D…*) o un *Sincronizar biblioteca* que la cambia
 (*Actualizar las macros 3D colocadas*) da a cada uno de sus conjuntos los nuevos

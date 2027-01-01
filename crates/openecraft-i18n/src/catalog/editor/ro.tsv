@@ -166,6 +166,7 @@ Add point	Adăugare punct
 Add profile for this connector	Adăugare profil pentru acest conector
 Add property	Adăugare proprietate
 Add rule	Adăugare regulă
+Add selection	Adaugă selecția
 Add sort key	Adăugare cheie de sortare
 Add task area	Adăugare zonă de lucru
 Add the facing cutout in {}	Adăugare decupaj corespondent în {}
@@ -1648,6 +1649,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Macro salvat în bibliotecă
 Macro {} inserted as page {}	Macro-ul {} a fost inserat ca pagina {}
 Macro {} saved	Macro-ul {} a fost salvat
+Macro, page or state	Macro, pagină sau stare
 Macros ({})	Macro-uri ({})
 Macros inserted from now on are recorded as macro boxes.	Macro-urile inserate de acum înainte sunt înregistrate ca casete macro.
 Macros not read ({})	Macro-uri necitite ({})
@@ -3088,11 +3090,14 @@ Take over selected ({})	Preluare selecție ({})
 Take over {} changes	Preluare {} modificări
 Take page out of its option	Scoaterea paginii din opțiunea sa
 Take pre-planning from the selected segment	Preia preplanificarea din segmentul selectat
+Take selection out	Scoate selecția
 Take selection out of its option	Scoaterea selecției din opțiunea sa
 Take single-line from the open page	Preia monofilarul din pagina deschisă
 Take the acceptance back	Anulare acceptare
 Take the panel layout from the open mounting layout	Preia aranjamentul dulapului din planul de montaj deschis
 Take the room out of the building; it stays where it stands	Scoateți încăperea din clădire; rămâne unde se află
+Take the selection into the macro box; an update of the box replaces it	Include selecția în caseta macro; o actualizare a casetei o înlocuiește
+Take the selection out of the macro box; its items stay on the page	Scoate selecția din caseta macro; elementele ei rămân pe pagină
 Taken into the drawing: drawn faded	Preluat în desen: afișat estompat
 Takes over the layers of a settings scheme, e.g. exported from another project	Preia straturile dintr-o schemă de setări, de ex. exportată din alt proiect
 Takes the comments as function texts (matched by address)	Preia comentariile ca texte de funcție (asociate după adresă)

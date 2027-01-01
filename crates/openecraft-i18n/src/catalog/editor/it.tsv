@@ -166,6 +166,7 @@ Add point	Aggiungi punto
 Add profile for this connector	Aggiungi profilo per questo connettore
 Add property	Aggiungi proprietà
 Add rule	Aggiungi regola
+Add selection	Aggiungi selezione
 Add sort key	Aggiungi criterio di ordinamento
 Add task area	Aggiungi area del compito visivo
 Add the facing cutout in {}	Aggiungi l'apertura affacciata in {}
@@ -1648,6 +1649,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Macro salvata nella libreria
 Macro {} inserted as page {}	Macro {} inserita come pagina {}
 Macro {} saved	Macro {} salvata
+Macro, page or state	Macro, pagina o stato
 Macros ({})	Macro ({})
 Macros inserted from now on are recorded as macro boxes.	Le macro inserite d'ora in poi vengono registrate come riquadri macro.
 Macros not read ({})	Macro non lette ({})
@@ -3088,11 +3090,14 @@ Take over selected ({})	Acquisisci selezionati ({})
 Take over {} changes	Applica {} modifiche
 Take page out of its option	Togli la pagina dalla sua opzione
 Take pre-planning from the selected segment	Prendi la pre-pianificazione dal segmento selezionato
+Take selection out	Togli selezione
 Take selection out of its option	Togli la selezione dalla sua opzione
 Take single-line from the open page	Prendi l'unifilare dalla pagina aperta
 Take the acceptance back	Annulla l'accettazione
 Take the panel layout from the open mounting layout	Prendi il layout del quadro dal layout di montaggio aperto
 Take the room out of the building; it stays where it stands	Togli il locale dall'edificio; resta dove si trova
+Take the selection into the macro box; an update of the box replaces it	Includere la selezione nel riquadro macro; un aggiornamento del riquadro la sostituisce
+Take the selection out of the macro box; its items stay on the page	Togliere la selezione dal riquadro macro; i suoi elementi restano nella pagina
 Taken into the drawing: drawn faded	Acquisito nel disegno: disegnato sbiadito
 Takes over the layers of a settings scheme, e.g. exported from another project	Riprende i livelli di uno schema delle impostazioni, ad es. esportato da un altro progetto
 Takes the comments as function texts (matched by address)	Usa i commenti come testi funzione (associati tramite l'indirizzo)

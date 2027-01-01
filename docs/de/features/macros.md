@@ -52,6 +52,14 @@ einen ein. **➕ Einfügen (in die Seite klicken)** platziert ein Fenstermakro m
 **➕ Als neue Seite einfügen** fügt ein Seitenmakro nach der offenen Seite ein, und
 **Makro löschen** entfernt das Makro aus der Bibliothek.
 
+**Objekte eines Makrokastens**: Ist auf der offenen Seite etwas ausgewählt, nimmt *Auswahl aufnehmen* in der Liste **Makrokästen (n)**
+es in einen Kasten auf, und *Auswahl herausnehmen* gibt es frei; auf der Seite bewegt sich nichts. Das Objekt verlässt jeden
+anderen Kasten, in dem es ist, außer einem um diesen Kasten herum, und ein Kasten wird nie leer. Ein herausgenommenes Objekt eines
+Makros mit Parametern folgt dessen Werten nicht mehr und wird nicht als fehlend gemeldet. Was ein Kasten enthält, wählt *Anzeigen* aus, übernimmt das Zurückspeichern und ersetzt eine
+Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zustand. Befehle: `set_macro_box_items` (`macro_box`,
+`add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
+Projekt, das ohne sie weitergegeben werden soll.
+
 **3D-Makros** des Aufbauplans: eine aus einem 3D-Makro eingefügte Baugruppe merkt sich
 das Makro. Wird ein 3D-Makro unter seinem Namen erneut gespeichert (*Als 3D-Makro
 speichern…*) oder durch *Bibliothek abgleichen*

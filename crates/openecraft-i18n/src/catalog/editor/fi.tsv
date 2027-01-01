@@ -267,6 +267,7 @@ Add profile for this connector	Lisää profiili tälle konnektorille
 Add property	Lisää ominaisuus
 Add row	Lisää rivi
 Add rule	Lisää sääntö
+Add selection	Lisää valinta
 Add shield	Lisää suojavaippa
 Add sort key	Lisää lajitteluavain
 Add task area	Lisää tehtäväalue
@@ -2417,6 +2418,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makro tallennettiin kirjastoon
 Macro {} inserted as page {}	Makro {} lisätty sivuksi {}
 Macro {} saved	Makro {} tallennettu
+Macro, page or state	Makro, sivu tai tila
 Macros (JSON, EMA, EDZ)	Makrot (JSON, EMA, EDZ)
 Macros ({})	Makrot ({})
 Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisätyt makrot tallennetaan makrolaatikoina.
@@ -4474,6 +4476,7 @@ Take over {} changes	Ota käyttöön {} muutosta
 Take page out of its option	Poista sivu vaihtoehdostaan
 Take pre-planning from the selected segment	Ota esisuunnittelu valitusta segmentistä
 Take project changes	Ota projektin muutokset
+Take selection out	Ota valinta pois
 Take selection out of its option	Poista valinta vaihtoehdostaan
 Take single-line from the open page	Ota yksinapainen avoimelta sivulta
 Take the acceptance back	Peru hyväksyntä
@@ -4484,6 +4487,8 @@ Take the merge back	Peruuta yhdistäminen
 Take the panel layout from the open mounting layout	Ota kaappiasettelu avoimesta asennuskuvasta
 Take the room out of the building; it stays where it stands	Poista tila rakennuksesta; se jää paikalleen
 Take the selection	Ota valinta
+Take the selection into the macro box; an update of the box replaces it	Ota valinta makrolaatikkoon; laatikon päivitys korvaa sen
+Take the selection out of the macro box; its items stay on the page	Ota valinta pois makrolaatikosta; sen kohteet jäävät sivulle
 Take what the project changed since into the branch as one undo step; the branch then goes on from the project as it is	Ottaa projektissa sen jälkeen tehdyt muutokset haaraan yhtenä kumoamisaskeleena; haara jatkaa sen jälkeen projektin nykyisestä tilasta
 Take with these sides	Ota näillä puolilla
 Take {} files into the project ({})	Ota {} tiedostoa projektiin ({})

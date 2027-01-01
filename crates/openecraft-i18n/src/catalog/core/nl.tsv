@@ -1363,6 +1363,7 @@ No enclosure in the panel layout yet.	Er is nog geen behuizing in de paneelindel
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
 No furniture and no task area {}	Geen meubilair en geen taakgebied {}
 No identifying letter for the device tag.	Geen kenletter voor de apparaataanduiding.
+No item with id {} on page {}	Geen element met id {} op pagina {}
 No known column in the header row	Geen bekende kolom in de koprij
 No level {}	Geen niveau {}
 No light	Geen licht
@@ -1437,6 +1438,7 @@ Nothing required	Niets vereist
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Er is niets verzonden: een ander programma heeft {} intussen in de hoofdbibliotheek gewijzigd. Probeer het opnieuw
 Nothing was sent: {} cannot be written ({})	Er is niets verzonden: kan {} niet schrijven ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Er is niets verzonden: {} verzendt op dit moment bibliotheekitems naar deze hoofdbibliotheek ({}). Probeer het zo weer
+Nothing would be left in the macro box of {}: remove the box instead	Er zou niets overblijven in het macrokader van {}: verwijder in plaats daarvan het kader
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten
 Number of auxiliary functions	Aantal hulpfuncties

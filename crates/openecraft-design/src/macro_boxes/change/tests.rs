@@ -1044,3 +1044,74 @@ fn another_drawing_of_a_macro_of_the_library_keeps_the_device() {
     let pg = &prj.pages[0];
     assert_eq!((pg.symbols.len(), pg.symbols[0].sym.as_str(), pg.macro_boxes[0].variant.as_str()), (1, "coil", "SD"));
 }
+
+/// The ids of the lamps of `prj`, in their order.
+fn lamps_of(prj: &Project) -> Vec<u64> {
+    prj.pages[0].symbols.iter().filter(|s| s.sym == "lamp").map(|s| s.id).collect()
+}
+
+#[test]
+fn an_item_taken_into_a_box_stays_in_one_around_it_and_leaves_any_other() {
+    let (mut prj, id) = placed(&lamps(), &[]);
+    macro_boxes::place(&mut prj, 0, &lamps(), &Values::new(), p(300.0, 50.0)).unwrap();
+    let other = prj.pages[0].macro_boxes[1].id;
+    let items = |prj: &Project, of: u64| -> BTreeSet<u64> { prj.pages[0].macro_boxes.iter().find(|b| b.id == of).unwrap().items.iter().copied().collect() };
+    let (all, lamp) = (items(&prj, id), lamps_of(&prj)[0]);
+    let inner = prj.new_id();
+    let first = all.iter().copied().find(|i| *i != lamp).unwrap();
+    prj.pages[0].macro_boxes.push(MacroBox { id: inner, name: "Inner".into(), items: vec![first], ..Default::default() });
+    let none = BTreeSet::new();
+    assert_eq!(macro_boxes::set_items(&mut prj, 0, inner, &[lamp].into(), &none), Ok(1));
+    assert_eq!((items(&prj, inner), items(&prj, id)), ([first, lamp].into(), all.clone()));
+    // One it has already changes nothing, also elsewhere.
+    let before = prj.clone();
+    assert_eq!(macro_boxes::set_items(&mut prj, 0, id, &[lamp].into(), &none), Ok(0));
+    assert_eq!(prj, before);
+    // One of a box beside it leaves that box, which keeps something.
+    let there = items(&prj, other);
+    let taken = *there.first().unwrap();
+    assert_eq!(macro_boxes::set_items(&mut prj, 0, id, &[taken].into(), &none), Ok(1));
+    assert!(items(&prj, id).contains(&taken) && !items(&prj, other).contains(&taken));
+    let before = prj.clone();
+    assert!(macro_boxes::set_items(&mut prj, 0, id, &there, &none).is_err() && prj == before);
+    assert!(macro_boxes::set_items(&mut prj, 0, inner, &none, &[first, lamp].into()).is_err() && prj == before);
+}
+
+#[test]
+fn a_child_taken_out_of_its_box_is_no_child_of_the_macro_any_more() {
+    let (mut prj, id) = placed(&outlet(), &[("variant", "B")]);
+    let [tap, lamp] = [0, 1].map(|i| prj.pages[0].symbols[i].id);
+    assert!(macro_boxes::feeding(&prj, 0, tap, "outlets").is_some());
+    let none = BTreeSet::new();
+    assert_eq!(macro_boxes::set_items(&mut prj, 0, id, &none, &[tap, lamp].into()), Ok(2));
+    assert_eq!((macro_boxes::feeding(&prj, 0, tap, "outlets"), macro_boxes::problems(&prj)), (None, vec![]));
+    let b = prj.pages[0].macro_boxes[0].clone();
+    assert_eq!(serde_json::from_value::<MacroBox>(serde_json::to_value(&b).unwrap()).unwrap(), b);
+    // Other values leave both as they are, and draw neither again.
+    let symbols = prj.pages[0].symbols.clone();
+    macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap();
+    assert_eq!((&prj.pages[0].symbols, macro_boxes::problems(&prj)), (&symbols, vec![]));
+    // Back in the box it is the same child.
+    macro_boxes::set_items(&mut prj, 0, id, &[lamp, tap].into(), &none).unwrap();
+    assert!(prj.pages[0].macro_boxes[0].detached.is_empty() && macro_boxes::feeding(&prj, 0, tap, "outlets").is_some());
+}
+
+#[test]
+fn an_update_stays_in_place_after_items_were_added_or_taken_out() {
+    let (mut prj, id) = placed(&lamps(), &[("ROOM", "Hall")]);
+    let places = |prj: &Project| -> Vec<P> { prj.pages[0].symbols.iter().filter(|s| s.sym == "lamp").map(|s| s.pos).collect() };
+    let before = places(&prj);
+    // The corner of the drawing goes, and one further out comes.
+    let corner = prj.pages[0].symbols[0].id;
+    let fuse = prj.new_id();
+    prj.pages[0].symbols.push(drawn_at(fuse, "fuse", "-F1", "", p(5.0, 5.0)));
+    prj.sync_device_ids();
+    macro_boxes::set_items(&mut prj, 0, id, &[fuse].into(), &[corner].into()).unwrap();
+    let mut lib = MacroLibrary { macros: vec![lamps()], ..Default::default() };
+    lib.macros[0].clip.texts[0].text = "Room {ROOM}".into();
+    assert_eq!(macro_boxes::update(&mut prj, &lib).updated, 1);
+    let pg = &prj.pages[0];
+    assert_eq!((places(&prj), pg.texts[0].text.as_str()), (before, "Room Hall"));
+    // What was taken out stays beside the new one, what was taken in is replaced.
+    assert!(pg.symbols.iter().any(|s| s.id == corner) && pg.symbols.iter().all(|s| s.id != fuse));
+}

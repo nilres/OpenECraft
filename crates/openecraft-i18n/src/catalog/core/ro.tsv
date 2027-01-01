@@ -1362,6 +1362,7 @@ No enclosure in the panel layout yet.	Nu există încă nicio carcasă în ampla
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nu există loc liber pentru o presetupă pe fețele prin care poate ieși cablul: faceți loc sau adăugați o flanșă de intrare a cablurilor
 No furniture and no task area {}	Nicio piesă de mobilier și nicio zonă de lucru {}
 No identifying letter for the device tag.	Nicio literă de identificare pentru identificatorul de dispozitiv.
+No item with id {} on page {}	Niciun element cu id-ul {} pe pagina {}
 No known column in the header row	Nicio coloană cunoscută în rândul de antet
 No level {}	Niciun nivel {}
 No light	Fără lumină
@@ -1433,6 +1434,7 @@ Nothing required	Nimic necesar
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nu s-a trimis nimic: între timp alt program a modificat {} în biblioteca principală. Încercați din nou
 Nothing was sent: {} cannot be written ({})	Nu s-a trimis nimic: {} nu poate fi scris ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nu s-a trimis nimic: {} trimite chiar acum elemente în această bibliotecă principală ({}). Încercați din nou peste o clipă
+Nothing would be left in the macro box of {}: remove the box instead	Nu ar mai rămâne nimic în caseta macro a lui {}: eliminați în schimb caseta
 Number of NC contacts	Număr de contacte NÎ
 Number of NO contacts	Număr de contacte ND
 Number of auxiliary functions	Număr de funcții auxiliare

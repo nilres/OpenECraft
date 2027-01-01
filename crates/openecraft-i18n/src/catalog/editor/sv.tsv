@@ -166,6 +166,7 @@ Add point	Lägg till punkt
 Add profile for this connector	Lägg till profil för den här anslutningen
 Add property	Lägg till egenskap
 Add rule	Lägg till regel
+Add selection	Lägg till markering
 Add sort key	Lägg till sorteringsnyckel
 Add task area	Lägg till synuppgiftsområde
 Add the facing cutout in {}	Lägg till motstående urtag i {}
@@ -1648,6 +1649,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makrot sparat i biblioteket
 Macro {} inserted as page {}	Makro {} infogat som sida {}
 Macro {} saved	Makro {} sparat
+Macro, page or state	Makro, sida eller tillstånd
 Macros ({})	Makron ({})
 Macros inserted from now on are recorded as macro boxes.	Makron som infogas från och med nu registreras som makrorutor.
 Macros not read ({})	Ej lästa makron ({})
@@ -3088,11 +3090,14 @@ Take over selected ({})	Överför markerade ({})
 Take over {} changes	Överför {} ändringar
 Take page out of its option	Ta ut sidan ur dess alternativ
 Take pre-planning from the selected segment	Ta förplanering från det valda segmentet
+Take selection out	Ta ut markering
 Take selection out of its option	Ta ut markeringen ur dess alternativ
 Take single-line from the open page	Ta enpolig från den öppna sidan
 Take the acceptance back	Ta tillbaka godkännandet
 Take the panel layout from the open mounting layout	Ta skåplayouten från den öppna monteringsplanen
 Take the room out of the building; it stays where it stands	Ta ut rummet ur byggnaden; det står kvar där det står
+Take the selection into the macro box; an update of the box replaces it	Ta in markeringen i makrorutan; en uppdatering av rutan ersätter den
+Take the selection out of the macro box; its items stay on the page	Ta ut markeringen ur makrorutan; dess objekt stannar på sidan
 Taken into the drawing: drawn faded	Överförd till ritningen: ritas blekt
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
 Takes the comments as function texts (matched by address)	Hämtar kommentarerna som funktionstexter (matchas via adress)

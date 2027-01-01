@@ -1447,6 +1447,11 @@ oder eine Bibliothek, JSON) braucht ein Makro ohne Parameter, das das Projekt ni
 bleiben, wie sie sind; Klemmen, Steckerstifte und SPS-Punkte, die ihre Nummer oder Adresse
 behalten, wo das Makro nun eine andere hat). `set_symbol_inputs` lehnt eine Eingabe ab, die ein Makro vorgibt.
 
+`set_macro_box_items` (`macro_box`, `add`, `release`: Kennungen von Elementen seiner Seite) nimmt Elemente in einen Makrokasten auf,
+aus einem anderen heraus, in dem sie sind (außer er liegt um den Kasten herum), oder gibt sie frei, und gibt die `ids` zurück, die er dann hat, und wie viele sich
+geändert haben (`changed`). `remove_macro_boxes` (`macro_box`, `name` oder `all`) entfernt Kästen und lässt ihre Elemente; die Antwort
+nennt die Kennungen `removed` und wie viele auf freigegebenen oder von einem Arbeitsabschnitt gehaltenen Seiten bleiben (`locked`).
+
 `define_macro` nimmt auch `components` an, die Makros, die ein Makro enthält, in einem
 `items`-Array mit `key`, `macro`, `count`, `enable`, `values` und `structure`; `macro` muss
 dann die Bibliothek mit deren Makros sein, wenn das Projekt sie nicht behält.

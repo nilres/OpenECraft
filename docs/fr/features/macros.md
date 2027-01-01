@@ -50,6 +50,14 @@ page)** place une macro de fenêtre à la souris, **➕ Insérer comme nouvelle 
 une macro de page après la page ouverte, et **Supprimer la macro** retire la macro de la
 bibliothèque.
 
+**Objets d'une boîte de macro** : quand quelque chose est sélectionné sur la page ouverte, *Ajouter la sélection* dans la liste
+**Boîtes de macro (n)** le prend dans une boîte, et *Retirer la sélection* l'en libère ; rien ne bouge sur la page. L'objet quitte
+toute autre boîte où il se trouve, sauf une qui entoure celle-ci, et une boîte n'est jamais laissée vide. Un objet retiré d'une macro
+avec des paramètres ne suit plus ses valeurs et n'est pas signalé comme manquant. Ce qu'une boîte contient est ce que *Afficher* sélectionne, ce que son
+enregistrement dans la bibliothèque prend et ce qu'une mise à jour remplace. Le champ au-dessus de la liste la filtre par macro, page
+ou état. Commandes : `set_macro_box_items` (`macro_box`, `add`, `release`) et `remove_macro_boxes` (`macro_box`, `name` ou `all`),
+qui supprime des boîtes et laisse leurs éléments, pour un projet à remettre sans elles.
+
 **Macros 3D** de l'implantation : un ensemble inséré à partir d'une macro 3D la retient.
 Enregistrer de nouveau une macro 3D sous son nom (*Enregistrer comme macro 3D…*) ou une *Synchroniser la bibliothèque* qui la modifie
 (*Mettre à jour les macros 3D placées*) donne à chacun de ses ensembles les nouveaux

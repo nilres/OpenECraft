@@ -100,7 +100,7 @@ pub(super) fn apply(prj: &mut Project, (page_i, held): (usize, &BTreeSet<u64>), 
     let was = had.and_then(|h| h.placed(prj, &b.values).ok());
     let page = &prj.pages[page_i];
     let live = live_items(page, b);
-    if live.is_empty() && b.detached.is_empty() && !keep.resets_any() {
+    if live.is_empty() && (b.detached.is_empty() || b.made_by.is_none()) && !keep.resets_any() {
         return Err(tr("The macro box has no items left").into());
     }
     if page.switched_off_items().iter().any(|s| b.generated_items().contains(&s.item.id())) {
@@ -129,6 +129,10 @@ pub(super) fn apply(prj: &mut Project, (page_i, held): (usize, &BTreeSet<u64>), 
                 };
                 x.children = if m.is_class() || b.made_by.is_some() { children } else { Children::new() };
                 (x.items, x.values, x.source) = (items, values, source(m));
+                if b.made_by.is_none() {
+                    let (children, items) = (&x.children, &x.items);
+                    x.detached.retain(|key, _| children.get(key).is_some_and(|c| !items.contains(&c.item)));
+                }
             }
             if let Some((was, shown)) = &cores {
                 crate::line::follow_drawn(prj, was, shown);

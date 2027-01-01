@@ -406,6 +406,7 @@ End brackets and end plates from the tech data of the terminal parts	Végbakok �
 End holes from the bar end as a multiple of the width	Végfuratok a sín végétől a szélesség többszöröseként
 End: device tag and connection point, e.g. -S1:14	Vég: készülékazonosító és csatlakozási pont, pl. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Menekülési útvonal: azonosítója, ahogy a calculate_emergency_lighting mutatja
+Every macro box of the project	A projekt összes makródoboza
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Egy lépésben felcseréli egy kapcsolat forrását és célját; az egyes végek végződései és egyéb adatai a csatlakozási pontjuknál maradnak
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Egy elhelyezés szimbólumát azonos számú csatlakozási ponttal rendelkezőre cseréli; az adatok és a vezetékek megmaradnak. Az update_symbol eltérő számút is elfogad
 Explain a page	Oldal magyarázata
@@ -483,9 +484,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Újra létrehozza a kimutatásblokkok oldalait egy struktúraszinten és alatta; a többi blokk és a rögzített oldalak változatlanok maradnak
 Generates the program of the busbar machine: cuts, punched holes and bends	Generálja a sínmegmunkáló gép programját: vágások, lyukasztott furatok és hajlítások
 Give a device tag or a part number	Adjon meg készülékjelet vagy cikkszámot
+Give a macro box, the name of a macro or all	Adjon meg egy makródobozt, egy makró nevét vagy az összeset
 Give a macro or the name of one the project has	Adjon meg egy makrót vagy a projekt egyik makrójának nevét
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
+Give items to add or to release	Adja meg a felveendő vagy elengedendő elemeket
 Give only one of {}	Csak egyet adjon meg ezek közül: {}
 Give the corners of the outline or a drawing, not both	A körvonal sarkait vagy egy rajzot adjon meg, ne mindkettőt
 Give the latitude and the longitude together	Adja meg együtt a szélességet és a hosszúságot
@@ -607,6 +610,8 @@ Item id of the symbol (list_placements)	A szimbólum elemazonosítója (list_pla
 Item id of the symbol of the function or of one of its placements (list_placements)	A funkció szimbólumának vagy egyik elhelyezésének elemazonosítója (list_placements)
 Item id of the symbol or the panel item (list_placements)	A szimbólum vagy a szekrényelrendezés elemének azonosítója (list_placements)
 Item ids	Elemazonosítók
+Item ids to release from the box	A dobozból elengedendő elemek azonosítói
+Item ids to take into the box	A dobozba felveendő elemek azonosítói
 Item numbers	Tételszámok
 Item the first end follows, 0 for the face	Az elem, amelyet a(z) első vég követ, 0 a felülethez
 Item the second end follows, 0 for the face	Az elem, amelyet a(z) második vég követ, 0 a felülethez
@@ -1263,6 +1268,7 @@ Removes a segment with everything below it	Eltávolít egy szegmenst mindazzal e
 Removes a station; its cards stay unassigned, its bus connections are removed	Eltávolít egy állomást; a kártyái hozzárendelés nélkül maradnak, a buszkapcsolatai törlődnek
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Eltávolítja egy készülék szimbólumát. Ha az a funkciója adatait hordozza, egy további elhelyezés veszi át azokat; a főfunkció egyetlen elhelyezése nem távolítható el (a delete_device törli a készüléket). Készüléket a szekrényelrendezésből is eltávolít
 Removes a user property with all its values and placements	Eltávolít egy felhasználói tulajdonságot az összes értékével és elhelyezésével együtt
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Makródobozokat távolít el; elemeik az oldalakon maradnak, és már nem követik a makrót. Adjon meg egy dobozt, egy makró nevét vagy az összeset. A generált, kiadott és zárolt oldalak dobozai megmaradnak
 Removes the bus connection of a port	Eltávolítja egy port buszkapcsolatát
 Removes the bus system with its connections	Eltávolítja a buszrendszert a kapcsolataival együtt
 Removes the definition of a structure identifier (pages and devices keep it)	Eltávolítja egy struktúraazonosító definícióját (az oldalak és a készülékek megtartják)
@@ -1503,6 +1509,7 @@ Takes a task area out of its room	Kiveszi a látási feladat területét a helyi
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Egy szimbólum, vezeték vagy kábeldefiníciós vonal szövegét visszaállítja automatikus helyére és beállításaira; mező nélkül csak egy szimbólum jelének, nevének, kereszthivatkozásának és grafikus szövegeinek helyét
 Takes an escape route off its level	Eltávolít egy menekülési útvonalat a szintjéről
 Takes an observer out of its room	Kiveszi a megfigyelőt a helyiségéből
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Az oldal elemeit egy makródobozba veszi fel, kivéve őket egy másikból, amelyben vannak, hacsak az nem öleli körül a dobozt, vagy elengedi őket belőle; az oldalon semmi sem mozdul el. A doboz frissítése lecseréli az akkor benne lévő elemeket
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Átveszi a gyártás visszajelzéseit (CSV vagy JSON): megbízás, program, művelet, elem, állapot, eltérések, idő, üzenet
 Takes pages or page items out of their project option (hidden content is shown again)	Oldalakat vagy oldalelemeket vesz ki a projektopciójukból (a rejtett tartalom újra megjelenik)
@@ -1534,6 +1541,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Szöve
 The ID this computer has in the project, as its entry in the client table holds it	A számítógép azonosítója a projektben, ahogy a klienstábla bejegyzése tartalmazza
 The archive has no {}	Az archívumban nincs {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	A sarok karjai egy függőleges és egy vízszintes irány, pl. down left, nem {}
+The boxes of the macro of this name	Az ilyen nevű makró dobozai
 The cable definition line crosses no wire	A kábeldefiníciós vonal nem keresztez vezetéket
 The cable definition line has no length	A kábeldefiníciós vonalnak nincs hossza
 The cable has an overall shield	A kábel teljes árnyékolással rendelkezik

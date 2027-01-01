@@ -166,6 +166,7 @@ Add point	Adicionar ponto
 Add profile for this connector	Adicionar perfil para este conector
 Add property	Adicionar propriedade
 Add rule	Adicionar regra
+Add selection	Adicionar seleção
 Add sort key	Adicionar critério de classificação
 Add task area	Adicionar área de tarefa
 Add the facing cutout in {}	Adicionar o recorte oposto em {}
@@ -1648,6 +1649,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Macro salva na biblioteca
 Macro {} inserted as page {}	Macro {} inserida como página {}
 Macro {} saved	Macro {} salva
+Macro, page or state	Macro, página ou estado
 Macros ({})	Macros ({})
 Macros inserted from now on are recorded as macro boxes.	Macros inseridas a partir de agora são registradas como caixas de macro.
 Macros not read ({})	Macros não lidas ({})
@@ -3088,11 +3090,14 @@ Take over selected ({})	Aplicar selecionados ({})
 Take over {} changes	Adotar {} alterações
 Take page out of its option	Retirar a página de sua opção
 Take pre-planning from the selected segment	Usar pré-planejamento do segmento selecionado
+Take selection out	Retirar seleção
 Take selection out of its option	Retirar a seleção de sua opção
 Take single-line from the open page	Usar unifilar da página aberta
 Take the acceptance back	Desfazer a aceitação
 Take the panel layout from the open mounting layout	Usar o layout do painel do leiaute de montagem aberto
 Take the room out of the building; it stays where it stands	Retirar a sala do edifício; ela fica onde está
+Take the selection into the macro box; an update of the box replaces it	Incluir a seleção na caixa de macro; uma atualização da caixa a substitui
+Take the selection out of the macro box; its items stay on the page	Retirar a seleção da caixa de macro; seus itens ficam na página
 Taken into the drawing: drawn faded	Aplicado no desenho: exibido esmaecido
 Takes over the layers of a settings scheme, e.g. exported from another project	Adota as camadas de um esquema de configurações, por exemplo, exportado de outro projeto
 Takes the comments as function texts (matched by address)	Aplica os comentários como textos de função (associados pelo endereço)

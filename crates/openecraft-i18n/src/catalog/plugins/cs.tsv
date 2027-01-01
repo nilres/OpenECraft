@@ -407,6 +407,7 @@ End brackets and end plates from the tech data of the terminal parts	Koncové dr
 End holes from the bar end as a multiple of the width	Koncové otvory od konce přípojnice jako násobek šířky
 End: device tag and connection point, e.g. -S1:14	Konec: označení přístroje a přípojný bod, např. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Úniková cesta: její id, jak ho zobrazuje calculate_emergency_lighting
+Every macro box of the project	Všechny rámečky maker projektu
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Prohodí zdroj a cíl spojení v jednom kroku; zakončení a ostatní údaje každého konce zůstanou u jeho připojovacího bodu
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vymění symbol umístění za jiný se stejným počtem přípojných bodů; data a vodiče zůstanou. update_symbol přijme i symbol s jiným počtem
 Explain a page	Vysvětlit stránku
@@ -484,9 +485,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Znovu vygeneruje stránky bloků výkazů na úrovni struktury a pod ní; ostatní bloky a pevné stránky zůstanou beze změny
 Generates the program of the busbar machine: cuts, punched holes and bends	Vygeneruje program stroje na zpracování přípojnic: řezy, děrované otvory a ohyby
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
+Give a macro box, the name of a macro or all	Zadejte rámeček makra, název makra nebo všechny
 Give a macro or the name of one the project has	Zadejte makro nebo název makra projektu
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either view or definition	Zadejte buď view, nebo definition
+Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
 Give only one of {}	Zadejte jen jedno z {}
 Give the corners of the outline or a drawing, not both	Zadejte rohy obrysu, nebo výkres, ne obojí
 Give the latitude and the longitude together	Zadejte zeměpisnou šířku a délku společně
@@ -608,6 +611,8 @@ Item id of the symbol (list_placements)	ID prvku symbolu (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID prvku symbolu funkce nebo jednoho z jejích umístění (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID prvku symbolu nebo prvku rozvržení rozváděče (list_placements)
 Item ids	ID prvků
+Item ids to release from the box	Id prvků, které se z rámečku uvolní
+Item ids to take into the box	Id prvků, které se do rámečku zahrnou
 Item numbers	Čísla položek
 Item the first end follows, 0 for the face	Prvek, který následuje první konec, 0 pro plochu
 Item the second end follows, 0 for the face	Prvek, který následuje druhý konec, 0 pro plochu
@@ -1264,6 +1269,7 @@ Removes a segment with everything below it	Odebere segment se vším, co je pod 
 Removes a station; its cards stay unassigned, its bus connections are removed	Odebere stanici; její karty zůstanou nepřiřazené, její sběrnicová spojení se odeberou
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Odstraní symbol přístroje. Pokud nese data své funkce, převezme je další umístění; jediné umístění hlavní funkce se neodstraní (delete_device odstraní přístroj). Odebere také přístroj z rozvržení rozváděče
 Removes a user property with all its values and placements	Odebere uživatelskou vlastnost se všemi hodnotami a umístěními
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Odebere rámečky maker; jejich prvky zůstanou na stránkách a makro už nesledují. Zadejte jeden rámeček, název makra nebo všechny. Rámečky generovaných, uvolněných a zamčených stránek zůstanou
 Removes the bus connection of a port	Odebere sběrnicové spojení portu
 Removes the bus system with its connections	Odebere sběrnicový systém s jeho spojeními
 Removes the definition of a structure identifier (pages and devices keep it)	Odebere definici identifikátoru struktury (stránky a přístroje si jej ponechají)
@@ -1504,6 +1510,7 @@ Takes a task area out of its room	Odebere oblast zrakového úkolu z její míst
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Vrátí text symbolu, vodiče nebo čáry definice kabelu na automatické místo a k automatickému nastavení; bez pole jen místa označení, popisu nebo názvu, křížového odkazu a textů grafiky symbolu
 Takes an escape route off its level	Odebere únikovou cestu z jejího podlaží
 Takes an observer out of its room	Odebere pozorovatele z jeho místnosti
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Zahrne prvky stránky do rámečku makra, z jiného, ve kterém jsou, je vyjme, pokud neobklopuje tento rámeček, nebo je z něj uvolní; na stránce se nic nepohne. Aktualizace rámečku nahradí prvky, které v něm tehdy jsou
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Převezme skříň nakonfigurovanou v konfigurátoru výrobce skříní (JSON): systém, velikost, komponenty, příslušenství a výřezy
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Převezme zpětné hlášení z výroby (CSV nebo JSON): zakázka, program, operace, prvek, stav, odchylky, čas, zpráva
 Takes pages or page items out of their project option (hidden content is shown again)	Vyjme stránky nebo prvky stránek z jejich projektové volby (skrytý obsah se opět zobrazí)
@@ -1535,6 +1542,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; 
 The ID this computer has in the project, as its entry in the client table holds it	ID tohoto počítače v projektu, jak je uvádí jeho záznam v tabulce klientů
 The archive has no {}	Archiv neobsahuje {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramena rohu jsou jeden svislý a jeden vodorovný směr, např. down left, nikoli {}
+The boxes of the macro of this name	Rámečky makra s tímto názvem
 The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič
 The cable definition line has no length	Čára definice kabelu nemá délku
 The cable has an overall shield	Kabel má celkové stínění

@@ -174,6 +174,26 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| set_macro_values(p, a)),
     },
     CtxSpec {
+        name: "set_macro_box_items",
+        help: tr_const!("Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then"),
+        params: &[
+            param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("add", Kind::Ids, tr_const!("Item ids to take into the box")),
+            optional("release", Kind::Ids, tr_const!("Item ids to release from the box")),
+        ],
+        run: |c, a| c.edit(|p| set_macro_box_items(p, a)),
+    },
+    CtxSpec {
+        name: "remove_macro_boxes",
+        help: tr_const!("Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay"),
+        params: &[
+            optional("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            optional("name", Kind::Str, tr_const!("The boxes of the macro of this name")),
+            optional("all", Kind::Bool, tr_const!("Every macro box of the project")),
+        ],
+        run: |c, a| c.edit(|p| remove_macro_boxes(p, a)),
+    },
+    CtxSpec {
         name: "make_macro",
         help: tr_const!("Returns a native macro made of items of a page or of the whole page, with the symbol definitions, devices, cables and parts it uses"),
         params: &[
@@ -2251,6 +2271,46 @@ fn set_macro_values(prj: &mut Project, a: &Args) -> Result<Value, String> {
         "macro_box": id, "macro": b.name, "variant": done.variant, "values": b.values, "ids": b.items,
         "added": done.added, "removed": done.removed, "removed_devices": done.removed_devices, "overwritten": overwritten, "left": done.left,
     }))
+}
+
+fn set_macro_box_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let page = prj.pages.iter().position(|pg| pg.macro_boxes.iter().any(|b| b.id == id)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
+    }
+    placement_ops::released(prj, [page])?;
+    let [add, release] = ["add", "release"].map(|name| a.ids(name).into_iter().collect::<BTreeSet<u64>>());
+    if add.is_empty() && release.is_empty() {
+        return Err(tr("Give items to add or to release").into());
+    }
+    let changed = macro_boxes::set_items(prj, page, id, &add, &release)?;
+    let items = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).map(|b| macro_boxes::live_items(&prj.pages[page], b)).unwrap_or_default();
+    Ok(json!({ "macro_box": id, "page": prj.pages[page].name, "changed": changed, "ids": items }))
+}
+
+fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
+    let one = a.int("macro_box").map(|id| u64::try_from(id).unwrap_or_default());
+    if one.is_none() && name.is_none() && !a.flag("all") {
+        return Err(tr("Give a macro box, the name of a macro or all").into());
+    }
+    let asked = |b: &openecraft_core::macro_boxes::MacroBox| one.map_or_else(|| name.is_none_or(|n| b.name == n), |id| b.id == id);
+    let found: Vec<(usize, u64)> = macro_boxes::all(prj).into_iter().filter(|(_, b)| asked(b)).map(|(page, b)| (page, b.id)).collect();
+    if one.is_some() {
+        let (page, _) = found.first().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+        placement_ops::released(prj, [*page])?;
+    }
+    let kept = openecraft_core::collab::held::read_only(prj).shut_pages(prj);
+    let (mut removed, mut locked) = (Vec::new(), 0);
+    for (page, id) in found {
+        if (one.is_none() && kept.contains(&prj.pages[page].id)) || placement_ops::released(prj, [page]).is_err() {
+            locked += 1;
+        } else if macro_boxes::remove(prj, page, id) {
+            removed.push(id);
+        }
+    }
+    Ok(json!({ "removed": removed, "locked": locked }))
 }
 
 fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {

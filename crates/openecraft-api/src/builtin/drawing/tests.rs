@@ -4140,3 +4140,47 @@ fn a_placed_macro_takes_a_value_set_by_command() {
     let (p, _) = crate::builtin::step_testing::setup();
     crate::builtin::step_testing::step(&p, &before, "set_macro_values", json!({"macro_box": id, "preset": "Large", "macro": m}), true, &[before.pages[1].id]);
 }
+
+/// F12.4: items go into a macro box and out of it by command, and boxes are removed without their items.
+#[test]
+fn the_items_of_a_macro_box_are_set_by_command() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].name.clone();
+    let macro_of = |name: &str| json!({"name": name, "clip": {"symbols": [{"id": 1, "sym": "lamp", "tag": "-P90", "pins": ["1", "2"], "pos": {"x": 10, "y": 10}}, {"id": 2, "sym": "lamp", "tag": "-P91", "pins": ["1", "2"], "pos": {"x": 30, "y": 10}}]}}).to_string();
+    let place = |s: &mut Session, name: &str, y: i32| {
+        let placed = run(s, "insert_macro", json!({"page": page, "macro": macro_of(name), "x": 40, "y": y})).unwrap();
+        (placed["macro_box"].clone(), serde_json::from_value::<Vec<u64>>(placed["ids"].clone()).unwrap())
+    };
+    let ((a, in_a), (b, in_b)) = (place(&mut s, "A", 40), place(&mut s, "B", 200));
+    let ids = |s: &mut Session, of: &Value| -> BTreeSet<u64> {
+        let listed = run(s, "list_macro_boxes", json!({})).unwrap();
+        let found = listed.as_array().unwrap().iter().find(|x| x["id"] == *of).unwrap()["ids"].clone();
+        serde_json::from_value(found).unwrap()
+    };
+    let before = s.project().unwrap().clone();
+    let (p, _) = crate::builtin::step_testing::setup();
+    // An item is in one box: it leaves the other.
+    crate::builtin::step_testing::step(&p, &before, "set_macro_box_items", json!({"macro_box": a, "add": [in_b[0]]}), true, &[before.pages[1].id]);
+    assert_eq!(run(&mut s, "set_macro_box_items", json!({"macro_box": a, "add": [in_b[0]]})).unwrap()["changed"], 1);
+    assert_eq!((ids(&mut s, &a), ids(&mut s, &b)), ([in_a[0], in_a[1], in_b[0]].into(), [in_b[1]].into()));
+    run(&mut s, "set_macro_box_items", json!({"macro_box": a, "release": [in_a[0]]})).unwrap();
+    assert_eq!(ids(&mut s, &a), [in_a[1], in_b[0]].into());
+    let now = s.project().unwrap().clone();
+    assert_eq!(now.pages[1].symbols, before.pages[1].symbols, "nothing moves");
+    // Nothing left, an item that is not there, nothing asked.
+    for refused in [json!({"macro_box": b, "release": [in_b[1]]}), json!({"macro_box": a, "add": [in_b[1]]}), json!({"macro_box": a, "add": [999_999]}), json!({"macro_box": a})] {
+        assert!(run(&mut s, "set_macro_box_items", refused).is_err());
+    }
+    assert_eq!(*s.project().unwrap(), now);
+
+    assert!(run(&mut s, "remove_macro_boxes", json!({})).is_err());
+    assert_eq!(run(&mut s, "remove_macro_boxes", json!({"name": "B"})).unwrap(), json!({"removed": [b], "locked": 0}));
+    crate::builtin::step_testing::step(&p, &now, "remove_macro_boxes", json!({"macro_box": a}), true, &[now.pages[1].id]);
+    s.project_mut().unwrap().pages[1].locked = true;
+    assert_eq!(run(&mut s, "remove_macro_boxes", json!({"all": true})).unwrap(), json!({"removed": [], "locked": 1}));
+    assert!(run(&mut s, "remove_macro_boxes", json!({"macro_box": a})).is_err());
+    s.project_mut().unwrap().pages[1].locked = false;
+    run(&mut s, "remove_macro_boxes", json!({"all": true})).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!((prj.pages[1].macro_boxes.len(), prj.pages[1].symbols.len()), (0, before.pages[1].symbols.len()));
+}

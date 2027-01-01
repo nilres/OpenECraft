@@ -316,8 +316,11 @@ fn replace(prj: &mut Project, pi: usize, b: &MacroBox, m: &Macro) {
     let old = live_items(&prj.pages[pi], b);
     // Measured like paste places a clip (insertion points, not drawn extents), or
     // every update would move the content.
-    let placed = ops::copy(&prj.pages[pi], &old).bounds();
-    let at = if placed.is_valid() { placed.min } else { clip.bounds().min };
+    let here = ops::copy(&prj.pages[pi], &old);
+    let placed = here.bounds();
+    let from = clip.anchor.unwrap_or_else(|| clip.bounds().min);
+    // By what both draw: an item that was moved, or taken into the box or out of it, can be the corner.
+    let at = change::offset(&clip, &here).map(|(_, d)| from + d).unwrap_or(if placed.is_valid() { placed.min } else { from });
     // Device tags (renamed when placed) and hidden ids of the old symbols by symbol and place.
     let old_tags: Vec<(String, crate::geom::P, String, u64)> =
         prj.pages[pi].symbols.iter().filter(|s| old.contains(&s.id) && !s.tag.is_empty()).map(|s| (s.sym.clone(), s.pos - at, s.tag.clone(), s.id)).collect();
@@ -400,7 +403,7 @@ fn replace(prj: &mut Project, pi: usize, b: &MacroBox, m: &Macro) {
         x.items = ids.into_iter().chain(wires).collect();
         x.source = source(m);
         // Those of a macro with parameters it had before.
-        x.children = Children::new();
+        (x.children, x.detached) = Default::default();
     }
 }
 
@@ -564,7 +567,7 @@ pub fn change_except(prj: &mut Project, page_i: usize, id: u64, had: Option<&Mac
 /// set at the symbol.
 pub fn feeding(prj: &Project, page_i: usize, id: u64, input: &str) -> Option<String> {
     prj.pages[page_i].macro_boxes.iter().find_map(|b| {
-        let key = b.children.iter().find(|(_, c)| c.kind == ChildKind::Symbol && c.item == id)?.0;
+        let key = b.children.iter().find(|(key, c)| c.kind == ChildKind::Symbol && c.item == id && !b.is_detached(key))?.0;
         let m = of_box(macro_of(prj, b)?, &b.variant, b)?;
         let placed = m.placed(prj, &b.values).ok()?;
         let item = placed.children.get(key)?.item;
@@ -601,7 +604,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             Err(e) => out.push(Issue::plain(Severity::Error, e, Some(at))),
             Ok(placed) => {
                 let off: BTreeSet<u64> = prj.pages[page].switched_off_items().iter().map(|s| s.item.id()).collect();
-                let gone: Vec<&str> = b.children.iter().filter(|(key, c)| c.kind == ChildKind::Symbol && placed.children.contains_key(*key) && !live.contains(&c.item) && !off.contains(&c.item)).map(|(key, _)| key.as_str()).collect();
+                let gone: Vec<&str> = b.children.iter().filter(|(key, c)| c.kind == ChildKind::Symbol && placed.children.contains_key(*key) && !b.is_detached(key) && !live.contains(&c.item) && !off.contains(&c.item)).map(|(key, _)| key.as_str()).collect();
                 if !gone.is_empty() {
                     out.push(issue!(Severity::Warning, Some(at), "Macro {}: missing on the page: {}", b.name, gone.join(", ")));
                 }
@@ -683,8 +686,57 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
         x.source = source;
         // The items of the box are the drawing now.
         x.children = children;
+        x.detached.clear();
     }
     Ok(!other)
+}
+
+/// Takes the items `add` of page `page_i` into the box `id` and the items `release` out of it; nothing moves on the page. An
+/// item that is new in the box leaves the others it is in, but for a box around this one, which has all its items. Gives
+/// how many items changed. Refused for the box of a generated page, for an item the page does not have and when nothing
+/// would be left in the box or in one the items come from.
+pub fn set_items(prj: &mut Project, page_i: usize, id: u64, add: &BTreeSet<u64>, release: &BTreeSet<u64>) -> Result<usize, String> {
+    let page = &prj.pages[page_i];
+    let b = page.macro_boxes.iter().find(|b| b.id == id).ok_or_else(|| tr("Unknown macro box").to_string())?;
+    let of_generated = |i: &u64| page.macro_boxes.iter().any(|x| x.made_by.is_some() && x.items.contains(i));
+    if b.made_by.is_some() || add.iter().any(of_generated) {
+        return Err(tr_fmt!("Page {} is generated and cannot be edited", page.name));
+    }
+    let there: BTreeSet<u64> = ops::all_ids(page).into_iter().collect();
+    if let Some(gone) = add.iter().chain(release).find(|i| !there.contains(i)) {
+        return Err(tr_fmt!("No item with id {} on page {}", gone, page.name));
+    }
+    let new: BTreeSet<u64> = add.iter().filter(|i| !b.items.contains(i) && !release.contains(i)).copied().collect();
+    let all: BTreeSet<u64> = b.items.iter().filter(|i| there.contains(i)).chain(&new).copied().collect();
+    let mut boxes = page.macro_boxes.clone();
+    let mut changed = new.len();
+    for x in &mut boxes {
+        let out = if x.id == id { release } else { &new };
+        if x.id != id && all.iter().all(|i| x.items.contains(i)) {
+            continue;
+        }
+        let had = x.items.len();
+        x.items.retain(|i| !out.contains(i));
+        if x.id == id {
+            changed += had - x.items.len();
+            x.items.extend(&new);
+        }
+        if x.items.len() != had && !x.items.iter().any(|i| there.contains(i)) {
+            return Err(tr_fmt!("Nothing would be left in the macro box of {}: remove the box instead", x.name));
+        }
+        // What was taken out is not missing on the page, and no value of the macro reaches it.
+        for (key, child) in &x.children {
+            if out.contains(&child.item) {
+                x.detached.insert(key.clone(), true);
+            } else if x.id == id && new.contains(&child.item) {
+                x.detached.remove(key);
+            }
+        }
+    }
+    if changed > 0 {
+        prj.pages[page_i].macro_boxes = boxes;
+    }
+    Ok(changed)
 }
 
 /// Removes a box; its items stay on the page. That of a generated page stays too.

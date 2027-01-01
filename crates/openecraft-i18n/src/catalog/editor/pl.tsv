@@ -166,6 +166,7 @@ Add point	Dodaj punkt
 Add profile for this connector	Dodaj profil dla tego konektora
 Add property	Dodaj właściwość
 Add rule	Dodaj regułę
+Add selection	Dodaj zaznaczenie
 Add sort key	Dodaj klucz sortowania
 Add task area	Dodaj obszar zadania wzrokowego
 Add the facing cutout in {}	Dodaj przeciwległe wycięcie w {}
@@ -1649,6 +1650,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Zapisano makro w bibliotece
 Macro {} inserted as page {}	Makro {} wstawiono jako stronę {}
 Macro {} saved	Zapisano makro {}
+Macro, page or state	Makro, strona lub stan
 Macros ({})	Makra ({})
 Macros inserted from now on are recorded as macro boxes.	Makra wstawiane od teraz są rejestrowane jako ramki makr.
 Macros not read ({})	Nieodczytane makra ({})
@@ -3089,11 +3091,14 @@ Take over selected ({})	Przejmij zaznaczone ({})
 Take over {} changes	Przejmij zmiany ({})
 Take page out of its option	Wyjmij stronę z jej opcji
 Take pre-planning from the selected segment	Pobierz planowanie wstępne z wybranego segmentu
+Take selection out	Wyjmij zaznaczenie
 Take selection out of its option	Wyjmij zaznaczenie z jego opcji
 Take single-line from the open page	Pobierz jednokreskowy z otwartej strony
 Take the acceptance back	Cofnij akceptację
 Take the panel layout from the open mounting layout	Pobierz układ szafy z otwartego planu montażowego
 Take the room out of the building; it stays where it stands	Wyjmij pomieszczenie z budynku; zostaje tam, gdzie stoi
+Take the selection into the macro box; an update of the box replaces it	Włącz zaznaczenie do ramki makra; aktualizacja ramki je zastąpi
+Take the selection out of the macro box; its items stay on the page	Wyjmij zaznaczenie z ramki makra; jego elementy zostają na stronie
 Taken into the drawing: drawn faded	Przejęte do rysunku: rysowane jaśniej
 Takes over the layers of a settings scheme, e.g. exported from another project	Przejmuje warstwy ze schematu ustawień, np. wyeksportowanego z innego projektu
 Takes the comments as function texts (matched by address)	Przejmuje komentarze jako teksty funkcji (przyporządkowane według adresu)

@@ -1291,6 +1291,7 @@ No enclosure in the panel layout yet.	패널 레이아웃에 아직 외함이 �
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	케이블이 나갈 수 있는 면에 케이블 글랜드를 놓을 빈 자리가 없습니다: 자리를 만들거나 케이블 인입 플랜지를 추가하십시오
 No furniture and no task area {}	가구와 작업 영역 {} 없음
 No identifying letter for the device tag.	장치 태그의 식별 문자가 없습니다.
+No item with id {} on page {}	페이지 {1}에 id {0} 항목이 없습니다
 No known column in the header row	머리글 행에 알려진 열이 없습니다
 No level {}	레벨 {} 없음
 No light	빛 없음
@@ -1355,6 +1356,7 @@ Nothing required	요구 없음
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	아무것도 보내지 않았습니다: 그동안 다른 프로그램이 마스터 라이브러리의 {}을(를) 변경했습니다. 다시 시도하세요
 Nothing was sent: {} cannot be written ({})	아무것도 보내지 않았습니다: {0}을(를) 쓸 수 없음 ({1})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	아무것도 보내지 않았습니다: {}이(가) 지금 이 마스터 라이브러리에 라이브러리 항목을 보내고 있습니다 ({}). 잠시 후 다시 시도하세요
+Nothing would be left in the macro box of {}: remove the box instead	{}의 매크로 박스에 남는 항목이 없습니다: 대신 박스를 제거하세요
 Number of NC contacts	b접점 수
 Number of NO contacts	a접점 수
 Number of auxiliary functions	보조 기능 수

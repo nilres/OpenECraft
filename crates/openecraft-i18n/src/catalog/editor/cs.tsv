@@ -166,6 +166,7 @@ Add point	Přidat bod
 Add profile for this connector	Přidat profil pro tento konektor
 Add property	Přidat vlastnost
 Add rule	Přidat pravidlo
+Add selection	Přidat výběr
 Add sort key	Přidat klíč řazení
 Add task area	Přidat oblast zrakového úkolu
 Add the facing cutout in {}	Přidat protilehlý výřez v {}
@@ -1648,6 +1649,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makro uloženo do knihovny
 Macro {} inserted as page {}	Makro {} vloženo jako stránka {}
 Macro {} saved	Makro {} uloženo
+Macro, page or state	Makro, stránka nebo stav
 Macros ({})	Makra ({})
 Macros inserted from now on are recorded as macro boxes.	Makra vložená od této chvíle se zaznamenávají jako rámečky maker.
 Macros not read ({})	Nenačtená makra ({})
@@ -3088,11 +3090,14 @@ Take over selected ({})	Převzít vybrané ({})
 Take over {} changes	Převzít změny ({})
 Take page out of its option	Vyjmout stránku z její volby
 Take pre-planning from the selected segment	Převzít předběžné plánování z vybraného segmentu
+Take selection out	Vyjmout výběr
 Take selection out of its option	Vyjmout výběr z jeho volby
 Take single-line from the open page	Převzít jednopólové z otevřené stránky
 Take the acceptance back	Vrátit přijetí zpět
 Take the panel layout from the open mounting layout	Převzít rozvržení rozvaděče z otevřeného montážního plánu
 Take the room out of the building; it stays where it stands	Vyjmout místnost z budovy; zůstane, kde stojí
+Take the selection into the macro box; an update of the box replaces it	Zahrnout výběr do rámečku makra; aktualizace rámečku ho nahradí
+Take the selection out of the macro box; its items stay on the page	Vyjmout výběr z rámečku makra; jeho prvky zůstanou na stránce
 Taken into the drawing: drawn faded	Převzato do výkresu: zobrazeno vybledle
 Takes over the layers of a settings scheme, e.g. exported from another project	Převezme vrstvy ze schématu nastavení, např. exportovaného z jiného projektu
 Takes the comments as function texts (matched by address)	Převezme komentáře jako texty funkcí (přiřazené podle adresy)

@@ -166,6 +166,7 @@ Add point	Добавить точку
 Add profile for this connector	Добавить профиль для этого коннектора
 Add property	Добавить свойство
 Add rule	Добавить правило
+Add selection	Добавить выделение
 Add sort key	Добавить ключ сортировки
 Add task area	Добавить рабочую зону
 Add the facing cutout in {}	Добавить ответный вырез в {}
@@ -1647,6 +1648,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Макрос сохранён в библиотеке
 Macro {} inserted as page {}	Макрос {} вставлен как лист {}
 Macro {} saved	Макрос {} сохранён
+Macro, page or state	Макрос, страница или состояние
 Macros ({})	Макросы ({})
 Macros inserted from now on are recorded as macro boxes.	Макросы, вставленные с этого момента, записываются как рамки макросов.
 Macros not read ({})	Непрочитанные макросы ({})
@@ -3087,11 +3089,14 @@ Take over selected ({})	Перенести выбранные ({})
 Take over {} changes	Принять изменения ({})
 Take page out of its option	Исключить лист из опции
 Take pre-planning from the selected segment	Взять предварительное планирование из выбранного сегмента
+Take selection out	Убрать выделение
 Take selection out of its option	Исключить выделенное из опции
 Take single-line from the open page	Взять однолинейную с открытой страницы
 Take the acceptance back	Отменить принятие
 Take the panel layout from the open mounting layout	Взять компоновку шкафа с открытого монтажного плана
 Take the room out of the building; it stays where it stands	Вывести помещение из здания; оно остаётся на своём месте
+Take the selection into the macro box; an update of the box replaces it	Включить выделение в рамку макроса; обновление рамки заменит его
+Take the selection out of the macro box; its items stay on the page	Убрать выделение из рамки макроса; его элементы остаются на странице
 Taken into the drawing: drawn faded	Перенесено в чертёж: отображается бледно
 Takes over the layers of a settings scheme, e.g. exported from another project	Принимает слои из схемы настроек, например экспортированной из другого проекта
 Takes the comments as function texts (matched by address)	Принимает комментарии как тексты функций (сопоставление по адресу)

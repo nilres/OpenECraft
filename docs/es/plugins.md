@@ -1446,6 +1446,11 @@ gráficos cambiados a mano que quedan como están; bornes, pines de conector y p
 conservan su número o dirección donde la macro tiene ahora otro). `set_symbol_inputs` rechaza una entrada que da
 una macro.
 
+`set_macro_box_items` (`macro_box`, `add`, `release`: identificadores de elementos de su página) incluye elementos en una caja de
+macro, sacándolos de otra en la que estén (salvo que rodee a la caja), o los libera, y devuelve los `ids` que tiene entonces y cuántos cambiaron (`changed`).
+`remove_macro_boxes` (`macro_box`, `name` o `all`) elimina cajas y deja sus elementos; devuelve los identificadores `removed` y
+cuántas se conservan en páginas liberadas o retenidas por una sección de trabajo (`locked`).
+
 `define_macro` toma también `components`, las macros que contiene una macro, en una matriz
 `items` con `key`, `macro`, `count`, `enable`, `values` y `structure`; `macro` tiene que ser
 entonces la biblioteca con sus macros, salvo que el proyecto las conserve.

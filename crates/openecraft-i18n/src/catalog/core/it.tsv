@@ -1364,6 +1364,7 @@ No enclosure in the panel layout yet.	Nel layout del quadro non c'è ancora alcu
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nessun posto libero per un pressacavo sulle facce da cui il cavo può uscire: fare spazio o aggiungere una flangia di ingresso cavi
 No furniture and no task area {}	Nessun arredo e nessuna area del compito visivo {}
 No identifying letter for the device tag.	Nessuna lettera identificativa per la sigla dispositivo.
+No item with id {} on page {}	Nessun elemento con id {} nella pagina {}
 No known column in the header row	Nessuna colonna nota nella riga di intestazione
 No level {}	Nessun livello {}
 No light	Nessuna luce
@@ -1436,6 +1437,7 @@ Nothing required	Nulla di richiesto
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Non è stato inviato nulla: nel frattempo un altro programma ha modificato {} nella libreria principale. Riprovare
 Nothing was sent: {} cannot be written ({})	Non è stato inviato nulla: impossibile scrivere {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Non è stato inviato nulla: {} sta inviando elementi a questa libreria principale proprio ora ({}). Riprovare tra un momento
+Nothing would be left in the macro box of {}: remove the box instead	Nel riquadro macro di {} non resterebbe nulla: rimuovere invece il riquadro
 Number of NC contacts	Numero di contatti NC
 Number of NO contacts	Numero di contatti NA
 Number of auxiliary functions	Numero di funzioni ausiliarie

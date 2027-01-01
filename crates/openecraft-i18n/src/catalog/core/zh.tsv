@@ -1283,6 +1283,7 @@ No enclosure in the panel layout yet.	面板布局中还没有机柜。
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	电缆可穿出的面上没有空位安装电缆密封接头：请留出空间或添加电缆入口法兰
 No furniture and no task area {}	没有家具和任务区 {}
 No identifying letter for the device tag.	设备标识符没有标识字母。
+No item with id {} on page {}	页面 {1} 上没有 id 为 {0} 的元素
 No known column in the header row	标题行中没有已知列
 No level {}	没有楼层 {}
 No light	无光
@@ -1347,6 +1348,7 @@ Nothing required	无要求
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	未发送任何内容：其间另一个程序更改了主库中的 {}。请重试
 Nothing was sent: {} cannot be written ({})	未发送任何内容：无法写入 {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	未发送任何内容：{} 正在向此主库发送库条目 ({})。请稍后重试
+Nothing would be left in the macro box of {}: remove the box instead	{} 的宏边框中将不再有任何元素：请改为删除边框
 Number of NC contacts	常闭触点数
 Number of NO contacts	常开触点数
 Number of auxiliary functions	辅助功能数

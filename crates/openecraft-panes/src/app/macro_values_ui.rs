@@ -96,7 +96,7 @@ pub fn set_menu(ui: &mut egui::Ui, id: egui::Id, sets: &[SetChoice], given: &Val
 /// it is changed there, not at the symbol.
 pub fn giver<'a>(prj: &'a Project, page: usize, id: u64, input: &str) -> Option<&'a str> {
     prj.pages[page].macro_boxes.iter().find_map(|b| {
-        let key = b.children.iter().find(|(_, c)| c.kind == ChildKind::Symbol && c.item == id)?.0;
+        let key = b.children.iter().find(|(key, c)| c.kind == ChildKind::Symbol && c.item == id && !b.is_detached(key))?.0;
         let m = macro_boxes::macro_of(prj, b)?;
         // The bindings do not reach a further representation type.
         let bound = b.representation.is_empty() && m.bindings.iter().any(|x| x.child == *key && x.property.strip_prefix("input.") == Some(input));

@@ -1446,6 +1446,11 @@ bornes, broches de connecteur et points d'API qui gardent leur numéro ou adress
 en a maintenant un autre).
 `set_symbol_inputs` refuse une entrée donnée par une macro.
 
+`set_macro_box_items` (`macro_box`, `add`, `release` : identifiants d'éléments de sa page) prend des éléments dans une boîte de
+macro, en les retirant d'une autre où ils se trouvent (sauf si elle entoure la boîte), ou les en libère, et renvoie les `ids` qu'elle a alors et combien ont changé
+(`changed`). `remove_macro_boxes` (`macro_box`, `name` ou `all`) supprime des boîtes et laisse leurs éléments ; elle renvoie les
+identifiants `removed` et combien restent sur des pages validées ou gardées par une section de travail (`locked`).
+
 `define_macro` prend aussi `components`, les macros qu'une macro contient, dans un tableau
 `items` avec `key`, `macro`, `count`, `enable`, `values` et `structure` ; `macro` doit alors
 être la bibliothèque avec leurs macros, sauf si le projet les garde. `show_component_tree`

@@ -407,6 +407,7 @@ End brackets and end plates from the tech data of the terminal parts	Eindsteunen
 End holes from the bar end as a multiple of the width	Eindboringen vanaf het railuiteinde als veelvoud van de breedte
 End: device tag and connection point, e.g. -S1:14	Einde: apparaataanduiding en aansluitpunt, bijv. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Vluchtroute: zijn id zoals calculate_emergency_lighting het toont
+Every macro box of the project	Alle macrokaders van het project
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Verwisselt bron en doel van een verbinding in één stap; de afwerkingen en de andere gegevens van elk uiteinde blijven bij zijn aansluitpunt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vervangt het symbool van een plaatsing door een symbool met hetzelfde aantal aansluitpunten; de gegevens en de draden blijven behouden. update_symbol accepteert ook een symbool met een ander aantal
 Explain a page	Pagina uitleggen
@@ -484,9 +485,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genereert de pagina's van de rapportblokken op en onder een structuurniveau opnieuw; de andere blokken en vaste pagina's blijven zoals ze zijn
 Generates the program of the busbar machine: cuts, punched holes and bends	Genereert het programma van de railbewerkingsmachine: snedes, geponste gaten en buigingen
 Give a device tag or a part number	Geef een apparaataanduiding of een artikelnummer op
+Give a macro box, the name of a macro or all	Geef een macrokader, de naam van een macro of alle op
 Give a macro or the name of one the project has	Geef een macro of de naam van een macro van het project op
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
 Give either view or definition	Geef view of definition op, niet beide
+Give items to add or to release	Geef elementen op om toe te voegen of vrij te geven
 Give only one of {}	Geef slechts een van {} op
 Give the corners of the outline or a drawing, not both	Geef de hoeken van de contour of een tekening op, niet beide
 Give the latitude and the longitude together	Geef de breedtegraad en de lengtegraad samen op
@@ -608,6 +611,8 @@ Item id of the symbol (list_placements)	Element-id van het symbool (list_placeme
 Item id of the symbol of the function or of one of its placements (list_placements)	Element-id van het symbool van de functie of van een van haar plaatsingen (list_placements)
 Item id of the symbol or the panel item (list_placements)	Element-id van het symbool of van het element in de kastlay-out (list_placements)
 Item ids	Element-id's
+Item ids to release from the box	Id's van de elementen die uit het kader gaan
+Item ids to take into the box	Id's van de elementen die in het kader komen
 Item numbers	Itemnummers
 Item the first end follows, 0 for the face	Element dat het eerste uiteinde volgt, 0 voor het vlak
 Item the second end follows, 0 for the face	Element dat het tweede uiteinde volgt, 0 voor het vlak
@@ -1264,6 +1269,7 @@ Removes a segment with everything below it	Verwijdert een segment met alles eron
 Removes a station; its cards stay unassigned, its bus connections are removed	Verwijdert een station; de kaarten ervan blijven niet-toegewezen, de busverbindingen worden verwijderd
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Verwijdert een symbool van een apparaat. Als het de gegevens van zijn functie bevat, neemt een extra plaatsing die over; de enige plaatsing van een hoofdfunctie wordt niet verwijderd (delete_device verwijdert het apparaat). Verwijdert ook een apparaat uit de kastlay-out
 Removes a user property with all its values and placements	Verwijdert een gebruikerseigenschap met alle waarden en plaatsingen
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Verwijdert macrokaders; hun elementen blijven op de pagina's en volgen de macro niet meer. Geef één kader, de naam van een macro of alle op. Kaders van gegenereerde, vrijgegeven en vergrendelde pagina's blijven
 Removes the bus connection of a port	Verwijdert de busverbinding van een poort
 Removes the bus system with its connections	Verwijdert het bussysteem met de verbindingen ervan
 Removes the definition of a structure identifier (pages and devices keep it)	Verwijdert de definitie van een structuuraanduiding (pagina's en apparaten behouden deze)
@@ -1504,6 +1510,7 @@ Takes a task area out of its room	Haalt een taakgebied uit zijn ruimte
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Zet een tekst van een symbool, draad of kabeldefinitielijn terug op de automatische plaats en instellingen; zonder veld alleen de plaatsen van de codering, de aanduiding of naam, de kruisverwijzing en de teksten van de grafiek van een symbool
 Takes an escape route off its level	Haalt een vluchtroute van zijn niveau
 Takes an observer out of its room	Haalt een waarnemer uit zijn ruimte
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Neemt elementen van de pagina op in een macrokader, uit een ander waarin ze zitten tenzij dat om het kader heen ligt, of geeft ze eruit vrij; op de pagina verschuift niets. Een update van het kader vervangt de elementen die het dan heeft
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Neemt een in de configurator van de behuizingsfabrikant geconfigureerde behuizing over (JSON): systeem, maat, componenten, toebehoren en uitsparingen
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Neemt terugmeldingen van de productie over (CSV of JSON): opdracht, programma, bewerking, element, status, afwijkingen, tijd, melding
 Takes pages or page items out of their project option (hidden content is shown again)	Haalt pagina's of pagina-elementen uit hun projectoptie (verborgen inhoud wordt weer weergegeven)
@@ -1535,6 +1542,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Tekst;
 The ID this computer has in the project, as its entry in the client table holds it	De ID die deze computer in het project heeft, zoals zijn regel in de clienttabel die bevat
 The archive has no {}	Het archief bevat geen {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	De armen van een hoek zijn een verticale en een horizontale richting, bv. down left, niet {}
+The boxes of the macro of this name	De kaders van de macro met deze naam
 The cable definition line crosses no wire	De kabeldefinitielijn kruist geen draad
 The cable definition line has no length	De kabeldefinitielijn heeft geen lengte
 The cable has an overall shield	De kabel heeft een totale afscherming

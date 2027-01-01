@@ -1364,6 +1364,7 @@ No enclosure in the panel layout yet.	Det finns ännu ingen kapsling i skåplayo
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plats för en kabelförskruvning på de sidor kabeln kan gå ut genom: gör plats eller lägg till en kabelinföringsfläns
 No furniture and no task area {}	Ingen möbel och inget synuppgiftsområde {}
 No identifying letter for the device tag.	Ingen kodbokstav för apparatbeteckningen.
+No item with id {} on page {}	Inget objekt med id {} på sidan {}
 No known column in the header row	Ingen känd kolumn i rubrikraden
 No level {}	Ingen nivå {}
 No light	Inget ljus
@@ -1435,6 +1436,7 @@ Nothing required	Inget krävs
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Inget skickades: ett annat program har under tiden ändrat {} i huvudbiblioteket. Försök igen
 Nothing was sent: {} cannot be written ({})	Inget skickades: det går inte att skriva {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Inget skickades: {} skickar biblioteksobjekt till detta huvudbibliotek just nu ({}). Försök igen om en stund
+Nothing would be left in the macro box of {}: remove the box instead	Inget skulle bli kvar i makrorutan för {}: ta bort rutan i stället
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
 Number of auxiliary functions	Antal hjälpfunktioner

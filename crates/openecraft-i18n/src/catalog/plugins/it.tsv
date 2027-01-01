@@ -407,6 +407,7 @@ End brackets and end plates from the tech data of the terminal parts	Fermi termi
 End holes from the bar end as a multiple of the width	Fori di estremità dall'estremità della barra come multiplo della larghezza
 End: device tag and connection point, e.g. -S1:14	Fine: sigla dispositivo e punto di connessione, ad es. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Via di fuga: il suo id come lo mostra calculate_emergency_lighting
+Every macro box of the project	Tutti i riquadri macro del progetto
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Scambia fonte e destinazione di una connessione in un solo passo; le terminazioni e gli altri dati di ogni estremità restano al suo punto di connessione
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Sostituisce il simbolo di un posizionamento con uno che ha lo stesso numero di punti di connessione; i dati e i conduttori restano. update_symbol ne accetta anche uno con un numero diverso
 Explain a page	Spiega una pagina
@@ -484,9 +485,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genera di nuovo le pagine dei blocchi di report di un livello di struttura e dei livelli inferiori; gli altri blocchi e le pagine fisse restano come sono
 Generates the program of the busbar machine: cuts, punched holes and bends	Genera il programma della macchina per la lavorazione delle barre: tagli, fori punzonati e piegature
 Give a device tag or a part number	Indicare una sigla del dispositivo o un codice articolo
+Give a macro box, the name of a macro or all	Indicare un riquadro macro, il nome di una macro o tutti
 Give a macro or the name of one the project has	Indica una macro o il nome di una macro del progetto
 Give either a page or a building and a level	Indica una pagina oppure un edificio e un piano
 Give either view or definition	Indicare view oppure definition
+Give items to add or to release	Indicare elementi da aggiungere o da togliere
 Give only one of {}	Indicare solo uno tra {}
 Give the corners of the outline or a drawing, not both	Indicare i vertici del contorno o un disegno, non entrambi
 Give the latitude and the longitude together	Indicare insieme latitudine e longitudine
@@ -608,6 +611,8 @@ Item id of the symbol (list_placements)	ID elemento del simbolo (list_placements
 Item id of the symbol of the function or of one of its placements (list_placements)	ID elemento del simbolo della funzione o di uno dei suoi posizionamenti (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID elemento del simbolo o dell'elemento del layout del quadro (list_placements)
 Item ids	ID elementi
+Item ids to release from the box	Id degli elementi da togliere dal riquadro
+Item ids to take into the box	Id degli elementi da includere nel riquadro
 Item numbers	Numeri di elemento
 Item the first end follows, 0 for the face	Elemento seguito dalla prima estremità, 0 per la faccia
 Item the second end follows, 0 for the face	Elemento seguito dalla seconda estremità, 0 per la faccia
@@ -1264,6 +1269,7 @@ Removes a segment with everything below it	Rimuove un segmento con tutto ciò ch
 Removes a station; its cards stay unassigned, its bus connections are removed	Rimuove una stazione; le sue schede restano non assegnate, i suoi collegamenti bus vengono rimossi
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Rimuove un simbolo di un dispositivo. Se contiene i dati della sua funzione, li assume un ulteriore posizionamento; l'unico posizionamento di una funzione principale non viene rimosso (delete_device elimina il dispositivo). Rimuove anche un dispositivo dal layout del quadro
 Removes a user property with all its values and placements	Rimuove una proprietà utente con tutti i suoi valori e posizionamenti
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Rimuove riquadri macro; i loro elementi restano nelle pagine e non seguono più la macro. Indicare un riquadro, il nome di una macro o tutti. I riquadri di pagine generate, rilasciate e bloccate restano
 Removes the bus connection of a port	Rimuove il collegamento bus di una porta
 Removes the bus system with its connections	Rimuove il sistema bus con i suoi collegamenti
 Removes the definition of a structure identifier (pages and devices keep it)	Rimuove la definizione di un identificatore di struttura (pagine e dispositivi lo mantengono)
@@ -1504,6 +1510,7 @@ Takes a task area out of its room	Rimuove un'area del compito visivo dal suo loc
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Riporta un testo di un simbolo, di un conduttore o di una linea di definizione cavo alla posizione e alle impostazioni automatiche; senza campo solo le posizioni della sigla, della designazione o del nome, del riferimento incrociato e dei testi della grafica di un simbolo
 Takes an escape route off its level	Rimuove una via di fuga dal suo livello
 Takes an observer out of its room	Rimuove un osservatore dal suo locale
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Include elementi della pagina in un riquadro macro, togliendoli da un altro in cui si trovano, a meno che circondi il riquadro, oppure li toglie da esso; nella pagina non si sposta nulla. Un aggiornamento del riquadro sostituisce gli elementi che ha in quel momento
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Applica un armadio configurato nel configuratore del produttore dell'armadio (JSON): sistema, grandezza, componenti, accessori e forature
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Applica il riscontro della produzione (CSV o JSON): commessa, programma, operazione, elemento, stato, scostamenti, tempo, messaggio
 Takes pages or page items out of their project option (hidden content is shown again)	Toglie pagine o elementi di pagina dalla loro opzione di progetto (il contenuto nascosto viene mostrato di nuovo)
@@ -1535,6 +1542,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Testo;
 The ID this computer has in the project, as its entry in the client table holds it	L'ID che questo computer ha nel progetto, come lo contiene la sua voce nella tabella dei client
 The archive has no {}	L'archivio non contiene {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	I bracci di un angolo sono una direzione verticale e una orizzontale, ad es. down left, non {}
+The boxes of the macro of this name	I riquadri della macro con questo nome
 The cable definition line crosses no wire	La linea di definizione cavo non incrocia alcun conduttore
 The cable definition line has no length	La linea di definizione cavo non ha lunghezza
 The cable has an overall shield	Il cavo ha uno schermo complessivo

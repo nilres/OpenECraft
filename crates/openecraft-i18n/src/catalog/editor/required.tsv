@@ -277,6 +277,7 @@ Add profile for this connector	Profil für diesen Konnektor hinzufügen	Ajouter 
 Add property	Eigenschaft hinzufügen	Ajouter une propriété	Añadir propiedad
 Add row	Zeile hinzufügen	Ajouter une ligne	Añadir fila
 Add rule	Regel hinzufügen	Ajouter une règle	Añadir regla
+Add selection	Auswahl aufnehmen	Ajouter la sélection	Incluir la selección
 Add shield	Schirm hinzufügen	Ajouter un blindage	Añadir pantalla
 Add sort key	Sortierung hinzufügen	Ajouter un critère de tri	Añadir criterio de orden
 Add task area	Bereich der Sehaufgabe hinzufügen	Ajouter une zone de travail	Añadir área de tarea
@@ -2513,6 +2514,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makro in der Bibliothek gespeichert	Macro enregistrée dans la bibliothèque	Macro guardada en la biblioteca
 Macro {} inserted as page {}	Makro {} als Seite {} eingefügt	Macro {} insérée comme page {}	Macro {} insertada como página {}
 Macro {} saved	Makro {} gespeichert	Macro {} enregistrée	Macro {} guardada
+Macro, page or state	Makro, Seite oder Zustand	Macro, page ou état	Macro, página o estado
 Macros (JSON, EMA, EDZ)	Makros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)
 Macros ({})	Makros ({})	Macros ({})	Macros ({})
 Macros inserted from now on are recorded as macro boxes.	Ab jetzt eingefügte Makros werden als Makrokästen erfasst.	Les macros insérées désormais sont enregistrées comme boîtes de macro.	Las macros insertadas a partir de ahora se registran como cajas de macro.
@@ -4622,6 +4624,7 @@ Take over {} changes	{} Änderungen übernehmen	Reprendre {} modifications	Aplic
 Take page out of its option	Seite aus ihrer Option nehmen	Retirer la page de son option	Sacar la página de su opción
 Take pre-planning from the selected segment	Vorplanung aus dem gewählten Segment übernehmen	Reprendre la préplanification du segment sélectionné	Tomar la preplanificación del segmento seleccionado
 Take project changes	Projektänderungen übernehmen	Reprendre les modifications du projet	Tomar los cambios del proyecto
+Take selection out	Auswahl herausnehmen	Retirer la sélection	Sacar la selección
 Take selection out of its option	Auswahl aus ihrer Option nehmen	Retirer la sélection de son option	Sacar la selección de su opción
 Take single-line from the open page	Einpolig aus der offenen Seite übernehmen	Reprendre l'unifilaire de la page ouverte	Tomar unifilar de la página abierta
 Take the acceptance back	Akzeptanz zurücknehmen	Annuler l'acceptation	Deshacer la aceptación
@@ -4632,6 +4635,8 @@ Take the merge back	Merge zurücknehmen	Annuler la fusion	Deshacer la fusión
 Take the panel layout from the open mounting layout	Schaltschrankaufbau aus dem offenen Montageplan übernehmen	Reprendre l'implantation d'armoire de l'implantation ouverte	Tomar el diseño del armario de la distribución de montaje abierta
 Take the room out of the building; it stays where it stands	Raum aus dem Gebäude nehmen; er bleibt, wo er steht	Retirer la pièce du bâtiment ; elle reste où elle est	Sacar la sala del edificio; queda donde está
 Take the selection	Auswahl übernehmen	Prendre la sélection	Tomar la selección
+Take the selection into the macro box; an update of the box replaces it	Die Auswahl in den Makrokasten aufnehmen; eine Aktualisierung des Kastens ersetzt sie	Prendre la sélection dans la boîte de macro ; une mise à jour de la boîte la remplace	Incluir la selección en la caja de macro; una actualización de la caja la sustituye
+Take the selection out of the macro box; its items stay on the page	Die Auswahl aus dem Makrokasten freigeben; ihre Elemente bleiben auf der Seite	Libérer la sélection de la boîte de macro ; ses éléments restent sur la page	Liberar la selección de la caja de macro; sus elementos quedan en la página
 Take what the project changed since into the branch as one undo step; the branch then goes on from the project as it is	Übernimmt als ein Rückgängig-Schritt in den Zweig, was das Projekt seitdem geändert hat; der Zweig geht dann vom Projekt aus, wie es jetzt ist	Reprend dans la branche, en une seule étape d'annulation, ce que le projet a modifié depuis ; la branche repart alors du projet tel qu'il est	Lleva a la rama, como un solo paso de deshacer, lo que el proyecto cambió desde entonces; la rama parte luego del proyecto tal como está
 Take with these sides	Mit diesen Seiten übernehmen	Reprendre avec ces côtés	Tomar con estos lados
 Take {} files into the project ({})	{} Dateien ins Projekt übernehmen ({})	Reprendre {} fichiers dans le projet ({})	Incorporar {} archivos al proyecto ({})

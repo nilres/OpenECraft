@@ -42,6 +42,13 @@ fills one in. **➕ Insert (click into the page)** places a window macro with th
 **➕ Insert as new page** inserts a page macro after the open page, and **Delete macro**
 removes the macro from the library.
 
+**Objects of a macro box**: with something selected on the open page, *Add selection* in the list **Macro boxes (n)** takes it into a
+box, and *Take selection out* releases it; nothing moves on the page. The object leaves any other
+box it is in, except one around this box, and a box is never left empty. An object of a macro with parameters that was taken out
+is no longer set by its values nor reported as missing. What a box holds is what *Show* selects, what saving it back takes, and what an update replaces. The field above the list
+filters it by macro, page or state. Commands: `set_macro_box_items` (`macro_box`, `add`, `release`), and `remove_macro_boxes`
+(`macro_box`, `name` or `all`), which removes boxes and leaves their items, for a project that is to be handed over without them.
+
 **3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
 Saving a 3D macro again under its name (*Save as 3D macro…*)
 or a *Synchronize library* that changes it (*Update placed 3D macros*) gives every

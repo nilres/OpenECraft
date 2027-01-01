@@ -1909,6 +1909,7 @@ No generated page, symbol or text with id {}	Keine erzeugte Seite, kein erzeugte
 No holes or cutouts in this enclosure	Keine Bohrungen oder Ausschnitte in diesem Gehäuse	Aucun perçage ni découpe dans cette enveloppe	No hay taladros ni recortes en esta envolvente
 No identifying letter for the device tag.	Kein Kennbuchstabe für das Betriebsmittelkennzeichen.	Pas de lettre d'identification pour le repère d'appareil.	Falta la letra identificativa de la designación del dispositivo.
 No internal separation	Keine innere Unterteilung	Pas de séparation interne	Sin separación interna
+No item with id {} on page {}	Kein Element mit der Kennung {} auf Seite {}	Aucun élément avec l'identifiant {} sur la page {}	Ningún elemento con el identificador {} en la página {}
 No jumper {} on strip {}	Keine Brücke {} an Leiste {}	Pas de pont {} sur le bornier {}	No hay puente {} en la regleta {}
 No known column in the header row	Keine bekannte Spalte in der Kopfzeile	Aucune colonne connue dans la ligne d'en-tête	Ninguna columna conocida en la fila de encabezado
 No level {}	Keine Etage {}	Pas de niveau {}	No hay nivel {}
@@ -2048,6 +2049,7 @@ Nothing was pulled, but not every file could be put back: {}	Es wurde nichts üb
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nichts wurde gesendet: Ein anderes Programm hat {} in der Stammbibliothek inzwischen geändert. Versuchen Sie es erneut	Rien n'a été envoyé : un autre programme a modifié {} dans la bibliothèque maître entre-temps. Réessayez	No se envió nada: otro programa cambió {} en la biblioteca maestra mientras tanto. Inténtelo de nuevo
 Nothing was sent: {} cannot be written ({})	Nichts wurde gesendet: {} kann nicht geschrieben werden ({})	Rien n'a été envoyé : impossible d'écrire {} ({})	No se envió nada: no se puede escribir {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nichts wurde gesendet: {} sendet gerade Bibliothekselemente an diese Stammbibliothek ({}). Versuchen Sie es gleich noch einmal	Rien n'a été envoyé : {} envoie en ce moment des éléments à cette bibliothèque maître ({}). Réessayez dans un instant	No se envió nada: {} está enviando elementos a esta biblioteca maestra ahora mismo ({}). Inténtelo de nuevo en un momento
+Nothing would be left in the macro box of {}: remove the box instead	Im Makrokasten von {} bliebe nichts übrig: Entfernen Sie stattdessen den Kasten	Il ne resterait rien dans la boîte de macro de {} : supprimez plutôt la boîte	No quedaría nada en la caja de macro de {}: elimine la caja en su lugar
 Number of NC contacts	Anzahl Öffner	Nombre de contacts à ouverture	Número de contactos NC
 Number of NO contacts	Anzahl Schließer	Nombre de contacts à fermeture	Número de contactos NA
 Number of auxiliary functions	Anzahl der Hilfsfunktionen	Nombre de fonctions auxiliaires	Número de funciones auxiliares

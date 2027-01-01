@@ -1901,6 +1901,7 @@ No generated page, symbol or text with id {}	Ei luotua sivua, symbolia tai tekst
 No holes or cutouts in this enclosure	Tässä kotelossa ei ole reikiä tai aukkoja
 No identifying letter for the device tag.	Laitetunnukselle ei ole tunnuskirjainta.
 No internal separation	Ei sisäistä erottelua
+No item with id {} on page {}	Ei kohdetta tunnisteella {} sivulla {}
 No jumper {} on strip {}	Siltaa {} ei ole riviliitinrimalla {}
 No known column in the header row	Otsikkorivillä ei ole tunnettua saraketta
 No level {}	Ei kerrosta {}
@@ -2039,6 +2040,7 @@ Nothing was pulled, but not every file could be put back: {}	Mitään ei noudett
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Mitään ei lähetetty: toinen ohjelma muutti sillä välin tiedostoa {} pääkirjastossa. Yritä uudelleen
 Nothing was sent: {} cannot be written ({})	Mitään ei lähetetty: {} ei ole kirjoitettavissa ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Mitään ei lähetetty: {} lähettää juuri nyt kirjastokohteita tähän pääkirjastoon ({}). Yritä hetken kuluttua uudelleen
+Nothing would be left in the macro box of {}: remove the box instead	Makron {} laatikkoon ei jäisi mitään: poista sen sijaan laatikko
 Number of NC contacts	Avautuvien koskettimien määrä
 Number of NO contacts	Sulkeutuvien koskettimien määrä
 Number of auxiliary functions	Aputoimintojen määrä

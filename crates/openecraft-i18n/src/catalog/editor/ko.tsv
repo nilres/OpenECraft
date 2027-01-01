@@ -165,6 +165,7 @@ Add point	점 추가
 Add profile for this connector	이 커넥터에 대한 프로필 추가
 Add property	속성 추가
 Add rule	규칙 추가
+Add selection	선택 추가
 Add sort key	정렬 키 추가
 Add task area	작업 영역 추가
 Add the facing cutout in {}	{}에 마주 보는 컷아웃 추가
@@ -1600,6 +1601,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	매크로를 라이브러리에 저장했습니다
 Macro {} inserted as page {}	매크로 {0}이(가) 페이지 {1}(으)로 삽입됨
 Macro {} saved	매크로 {} 저장됨
+Macro, page or state	매크로, 페이지 또는 상태
 Macros ({})	매크로 ({})
 Macros inserted from now on are recorded as macro boxes.	지금부터 삽입되는 매크로는 매크로 박스로 기록됩니다.
 Macros not read ({})	읽지 못한 매크로 ({})
@@ -2989,11 +2991,14 @@ Take over selected ({})	선택 항목 가져오기({})
 Take over {} changes	변경 내용 {}개 적용
 Take page out of its option	페이지를 옵션에서 제외
 Take pre-planning from the selected segment	선택한 세그먼트에서 사전 계획 가져오기
+Take selection out	선택 제외
 Take selection out of its option	선택 항목을 옵션에서 제외
 Take single-line from the open page	열린 페이지에서 단선 가져오기
 Take the acceptance back	승인 취소
 Take the panel layout from the open mounting layout	열린 설치 레이아웃에서 패널 레이아웃 가져오기
 Take the room out of the building; it stays where it stands	방을 건물에서 제외합니다. 위치는 그대로입니다
+Take the selection into the macro box; an update of the box replaces it	선택을 매크로 박스에 넣습니다. 박스를 업데이트하면 교체됩니다
+Take the selection out of the macro box; its items stay on the page	선택을 매크로 박스에서 제거합니다. 항목은 페이지에 남습니다
 Taken into the drawing: drawn faded	도면에 반영됨: 흐리게 표시
 Takes over the layers of a settings scheme, e.g. exported from another project	설정 스키마의 레이어를 가져옵니다(예: 다른 프로젝트에서 내보낸 스키마)
 Takes the comments as function texts (matched by address)	주석을 기능 텍스트로 가져옵니다(주소로 매칭)

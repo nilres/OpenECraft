@@ -753,6 +753,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Poistumisreitti: s
 Estimate the lengths along the installation zones instead of routing in 3D (faster)	Arvioi pituudet asennusvyöhykkeitä pitkin 3D-reitityksen sijaan (nopeampi)
 Evaluates a format for an object: its value, the steps taken, the properties it read and the errors	Arvioi muotoilun kohteelle: sen arvon, suoritetut vaiheet, luetut ominaisuudet ja virheet
 Every group (board, strip …) on pages of its own	Jokainen ryhmä (jakokeskus, riviliitinrima …) omille sivuilleen
+Every macro box of the project	Kaikki projektin makrolaatikot
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Vaihtaa liitännän lähteen ja kohteen yhdessä vaiheessa; kunkin pään päätteet ja muut tiedot jäävät sen liitäntäpisteeseen
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vaihtaa sijoituksen symbolin toiseen, jossa on sama määrä liitäntäpisteitä; tiedot ja johdot säilyvät. update_symbol hyväksyy myös symbolin, jossa niitä on eri määrä
 Explain a page	Selitä sivu
@@ -868,6 +869,7 @@ Generates the pages of the report blocks at and below a structure level again; t
 Generates the program of the busbar machine: cuts, punched holes and bends	Luo kiskontyöstökoneen ohjelman: leikkaukset, lävistetyt reiät ja taivutukset
 Give a device tag or a part number	Anna laitetunnus tai osanumero
 Give a face or a cable duct, not both	Anna joko pinta tai johtokouru, ei molempia
+Give a macro box, the name of a macro or all	Anna makrolaatikko, makron nimi tai kaikki
 Give a macro or the name of one the project has	Anna makro tai projektin makron nimi
 Give a section	Anna osio
 Give a tag or untagged, not both	Anna joko tag tai untagged, ei molempia
@@ -878,6 +880,7 @@ Give either a page or a segment	Anna joko sivu tai segmentti
 Give either instance or macro, name and values	Anna joko instance tai macro, name ja values
 Give either view or definition	Anna joko view tai definition
 Give either {} or {}	Anna joko {} tai {}
+Give items to add or to release	Anna lisättävät tai vapautettavat kohteet
 Give letter and letter_format together	Anna letter ja letter_format yhdessä
 Give one of page, id, device and rule	Anna yksi seuraavista: page, id, device tai rule
 Give only one of {}	Anna vain yksi seuraavista: {}
@@ -1124,6 +1127,8 @@ Item id of the symbol or the panel item (list_placements)	Symbolin tai kaappiase
 Item ids	Kohteiden tunnisteet
 Item ids (default for multi_line and single_line: the whole page)	Elementtitunnukset (oletus muodoille multi_line ja single_line: koko sivu)
 Item ids of the macro	Makron elementtitunnukset
+Item ids to release from the box	Laatikosta vapautettavien kohteiden tunnisteet
+Item ids to take into the box	Laatikkoon otettavien kohteiden tunnisteet
 Item numbers	Nimikenumerot
 Item numbers are kept by symbols and function definitions of the project, not by {}	Nimikenumeroita on projektin symboleilla ja toimintomäärittelyillä, ei lajilla {}
 Item the first end follows, 0 for the face	Kohde, jota ensimmäinen pää seuraa, 0 = pinta
@@ -2376,6 +2381,7 @@ Removes a target language with all its translations from the project; the lines 
 Removes a user property with all its values and placements	Poistaa käyttäjän ominaisuuden kaikkine arvoineen ja sijoitteluineen
 Removes an export profile from the project	Poistaa vientiprofiilin projektista
 Removes an import scheme from the project	Poistaa tuontikaavion projektista
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Poistaa makrolaatikoita; niiden kohteet jäävät sivuille eivätkä enää seuraa makroa. Anna yksi laatikko, makron nimi tai kaikki. Luotujen, julkaistujen ja lukittujen sivujen laatikot jäävät
 Removes pins from the definition of a plug with the contacts on them; their symbols stay	Poistaa nastat pistokkeen määrittelystä kontakteineen; niiden symbolit säilyvät
 Removes the ID another system knows an object by (foreign key)	Poistaa ID:n, jolla toinen järjestelmä tuntee kohteen (vierasavain)
 Removes the bus connection of a port	Poistaa portin väyläyhteyden
@@ -2784,6 +2790,7 @@ Takes an escape route off its level	Poistaa poistumisreitin sen kerroksesta
 Takes an observer out of its room	Poistaa tarkkailijan sen tilasta
 Takes files given by their content into the project and changes the links that name them (the tool collect_referenced_files reads them from the disk)	Ottaa sisällöltään annetut tiedostot projektiin ja muuttaa niihin viittaavat linkit (työkalu collect_referenced_files lukee ne levyltä)
 Takes grid operator profiles (JSON: one profile or a list) into the project, in the place of those of the same id	Tuo verkkoyhtiöprofiilit (JSON: yksi profiili tai luettelo) projektiin samalla ID:llä olevien tilalle
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Ottaa sivun kohteita makrolaatikkoon, pois toisesta, jossa ne ovat, ellei se ympäröi laatikkoa, tai vapauttaa ne siitä; sivulla mikään ei siirry. Laatikon päivitys korvaa kohteet, jotka siinä silloin ovat
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Ottaa käyttöön kotelovalmistajan konfiguraattorissa konfiguroidun kotelon (JSON): järjestelmä, koko, komponentit, tarvikkeet ja aukot
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Ottaa käyttöön tuotannon palautteen (CSV tai JSON): työ, ohjelma, työvaihe, kohde, tila, poikkeamat, aika, viesti
 Takes pages or page items out of their project option (hidden content is shown again)	Poistaa sivut tai sivun kohteet projektivaihtoehdostaan (piilotettu sisältö näytetään taas)
@@ -2848,6 +2855,7 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The automatic routing lays the stretch from the last point to the end, through the cable ducts where it takes them	Automaattinen reititys vetää osuuden viimeisestä pisteestä loppuun johtokourujen kautta, missä se niitä käyttää
 The bars of a count need a pitch	Virtakiskoryhmä tarvitsee kiskovälin
 The block is not generated again and its pages keep the content they show now; false: they follow the report again	Lohkoa ei luoda uudelleen ja sen sivut säilyttävät nykyisen sisältönsä; false: ne seuraavat jälleen raporttia
+The boxes of the macro of this name	Tämännimisen makron laatikot
 The cable definition line crosses no wire	Kaapelimäärittelyviiva ei leikkaa yhtään johdinta
 The cable definition line has no length	Kaapelimäärittelyviivalla ei ole pituutta
 The cable has an overall shield	Kaapelissa on kokonaissuojavaippa

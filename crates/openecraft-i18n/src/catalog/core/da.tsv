@@ -1364,6 +1364,7 @@ No enclosure in the panel layout yet.	Der er endnu ingen kapsling i tavlelayoute
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plads til en kabelforskruning på de flader, kablet kan gå ud gennem: skab plads eller tilføj en kabelindføringsflange
 No furniture and no task area {}	Intet møbel og intet synsopgaveområde {}
 No identifying letter for the device tag.	Intet kendebogstav til enhedsmærkningen.
+No item with id {} on page {}	Intet element med id {} på side {}
 No known column in the header row	Ingen kendt kolonne i overskriftsrækken
 No level {}	Intet niveau {}
 No light	Intet lys
@@ -1435,6 +1436,7 @@ Nothing required	Intet krævet
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Intet blev sendt: et andet program har imens ændret {} i hovedbiblioteket. Prøv igen
 Nothing was sent: {} cannot be written ({})	Intet blev sendt: {} kan ikke skrives ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Intet blev sendt: {} sender bibliotekselementer til dette hovedbibliotek lige nu ({}). Prøv igen om et øjeblik
+Nothing would be left in the macro box of {}: remove the box instead	Der ville ikke være noget tilbage i makroboksen for {}: fjern i stedet boksen
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter
 Number of auxiliary functions	Antal hjælpefunktioner
