@@ -200,3 +200,22 @@ fn a_group_added_in_the_pane_has_an_automatic_tag_and_one_typed_in_the_command_h
     assert_eq!(session.prj.fluid.groups.last().unwrap().tag, "-KH7");
     assert!(marks(&session).is_empty());
 }
+
+/// *Number lines* of a medium is one undo step and says how many it numbered.
+#[test]
+fn the_lines_of_a_medium_are_numbered_by_the_pane() {
+    let mut session = Session::new(press(), None);
+    let plugins = plugins();
+    let mut st = ProcessUi::default();
+    let mut fluid = session.prj.fluid.clone();
+    let medium = fluid.medium;
+    fluid.media.entry(medium).or_default().prefix = "AIR".into();
+    open_fluid(&mut session, fluid);
+    process_action(&mut session, &plugins, &mut st, Action::NumberLines(medium));
+    let numbers = |s: &Session| openecraft_core::fluid::fluid_nets(&s.prj, &s.analysis.open).into_iter().filter(|n| n.medium == medium).map(|n| n.number).collect::<Vec<_>>();
+    let after = numbers(&session);
+    assert!(!after.is_empty() && after.iter().all(|n| n.starts_with("AIR")), "{after:?}");
+    assert!(st.message.contains(&after.len().to_string()), "{}", st.message);
+    session.undo();
+    assert!(numbers(&session).iter().all(|n| !n.starts_with("AIR")));
+}
