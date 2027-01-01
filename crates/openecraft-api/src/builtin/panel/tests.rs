@@ -507,6 +507,15 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     let id = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB2").unwrap().items.last().unwrap().id;
     c.step("set_panel_item", json!({ "enclosure": "+CAB2", "id": id, "rotation": -90 }));
     c.step("arrange_panel_items", json!({ "enclosure": "+CAB2", "ids": [id], "action": "rotate" }));
+    for x in [100, 300] {
+        c.step("place_profile", json!({ "enclosure": "+CAB2", "part": "GEN.RAIL-TS35-1M", "x": x, "y": 400, "length": 120 }));
+    }
+    let rails: Vec<u64> = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB2").unwrap().items.iter().filter(|i| i.kind == panel::ItemKind::Rail).map(|i| i.id).collect();
+    for more in [json!({ "action": "length", "length": 150 }), json!({ "action": "pack_left", "gap": 5 }), json!({ "action": "fit", "gap": 5 })] {
+        let mut args = json!({ "enclosure": "+CAB2", "ids": rails });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        c.step("arrange_panel_items", args);
+    }
     c.step("place_panel_device", json!({ "enclosure": "+CAB2", "tag": "-X1", "part": part, "single_part": true, "width": 8, "height": 50, "depth": 30 }));
     c.step("place_cabinet_device", json!({ "enclosure": "+CAB2", "tag": "-K1", "x": 50, "y": 50 }));
     let e = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap();
@@ -554,6 +563,8 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     let profile = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.last().unwrap().id;
     c.step("delete_panel_items", json!({ "enclosure": "+CAB1", "ids": [profile] }));
     c.step("rename_enclosure", json!({ "enclosure": "+CAB2", "new_name": "+CAB9" }));
+    c.step("add_mounting_plane", json!({ "enclosure": "+CAB1", "name": "Template sheet" }));
+    c.step("take_over_enclosure", json!({ "enclosure": "+CAB9", "template": "+CAB1" }));
     let reads = [
         ("get_panel_points", json!({ "enclosure": "+CAB1" })),
         ("list_enclosures", json!({})),
@@ -561,6 +572,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         ("list_compartments", json!({ "enclosure": "+CAB1" })),
         ("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })),
         ("list_panel_macros", json!({})),
+        ("similar_enclosures", json!({ "enclosure": "+CAB1" })),
         ("list_mounting_planes", json!({})),
         ("list_mounting_points", json!({ "enclosure": "+CAB1" })),
         ("list_constraints", json!({ "enclosure": "+CAB1" })),
@@ -737,9 +749,27 @@ fn enclosure_weight_gives_the_figure_of_the_analysis_and_changes_nothing() {
     assert_eq!(read[0]["total"], kg(expected.total()));
     assert!(expected.total() >= 3.25, "{} kg", expected.total());
     assert!(read[0]["without_part"].as_array().unwrap().contains(&json!("-NOPART")), "{}", read[0]);
+    assert!(expected.cables > 0.0 && expected.wires.0 > 0, "{expected:?}");
+    assert_eq!((&read[0]["cables"], &read[0]["copper_bars"]), (&json!(kg(expected.cables)), &json!(0.0)));
+    assert_eq!(read[0]["cables_not_counted"], json!([]));
+    assert_eq!(read[0]["wires_not_counted"]["count"], expected.wires.0);
+    assert_eq!(read[0]["complete"], false);
     assert_eq!(s.project().unwrap().to_json(), before, "reading changes nothing");
     let unknown = run(&mut s, "enclosure_weight", json!({ "enclosure": "+NONE" })).unwrap_err();
     assert_eq!(crate::kind_of(&unknown), crate::ErrorKind::NotFound);
+}
+
+#[test]
+fn the_weight_of_a_room_names_the_cabinets_it_leaves_out() {
+    let mut s = demo();
+    let prj = s.project_mut().unwrap();
+    let room = panel::new_room(prj, "+R1", 5000.0, 4000.0, 2500.0);
+    prj.layout.enclosures[0].room = room.id;
+    prj.layout.enclosures.push(room);
+    let read = run(&mut s, "enclosure_weight", json!({ "enclosure": "+R1" })).unwrap();
+    assert_eq!((&read[0]["cabinets_not_counted"], &read[0]["complete"]), (&json!(["+CAB1"]), &json!(false)), "{read}");
+    let read = run(&mut s, "enclosure_weight", json!({ "enclosure": "+CAB1" })).unwrap();
+    assert_eq!(read[0]["cabinets_not_counted"], json!([]));
 }
 
 #[test]
@@ -1003,6 +1033,59 @@ fn a_cutout_takes_the_outline_of_corners_or_of_a_drawing() {
     let before = s.project().unwrap().clone();
     for bad in [json!({ "outline": "0,0; 80" }), json!({ "outline": "0,0; 80,0" }), json!({ "outline": "0,0; 20,20; 20,0; 0,20" }), json!({ "outline": "0,0; 80,0; 80,30", "dxf": "0" }), json!({ "outline": "0,0; 80,0; 80,30", "width": 5 }), json!({ "dxf": "no drawing" }), json!({ "shape": "outline", "width": 20, "height": 20 })] {
         assert!(place(&mut s, bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(*s.project().unwrap(), before);
+}
+
+#[test]
+fn rails_are_fitted_and_items_packed_by_actions() {
+    let mut s = demo();
+    run(&mut s, "add_enclosure", json!({ "name": "+R1" })).unwrap();
+    let rail = |s: &mut Session, x: i32| run(s, "place_profile", json!({ "enclosure": "+R1", "part": "GEN.RAIL-TS35-1M", "x": x, "y": 200, "length": 100 })).unwrap()["id"].clone();
+    let ids = [rail(&mut s, 50), rail(&mut s, 300)];
+    let act = |s: &mut Session, more: Value| {
+        let mut args = json!({ "enclosure": "+R1", "ids": ids });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        run(s, "arrange_panel_items", args)
+    };
+    let before = s.project().unwrap().clone();
+    for bad in [json!({ "action": "pack_up" }), json!({ "action": "fit_up" }), json!({ "action": "length" }), json!({ "action": "fit", "gap": -1 }), json!({ "action": "pack_left", "gap": 1000 })] {
+        assert!(act(&mut s, bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(*s.project().unwrap(), before);
+    let places = |answer: &Value| [0, 1].map(|n| (answer["items"][n]["x"].as_f64().unwrap(), answer["items"][n]["w"].as_f64().unwrap()));
+    let packed = act(&mut s, json!({ "action": "pack_left", "gap": 10 })).unwrap();
+    assert_eq!(places(&packed), [(50.0, 100.0), (160.0, 100.0)]);
+    assert!(packed.get("refused").is_none());
+    let long = act(&mut s, json!({ "action": "length", "length": 110 })).unwrap();
+    assert_eq!((places(&long), &long["refused"]), ([(50.0, 110.0), (160.0, 110.0)], &json!([])));
+    // Only the left one has room there, and neither has an upper end.
+    let fitted = act(&mut s, json!({ "action": "fit_left", "gap": 0 })).unwrap();
+    assert_eq!(places(&fitted), [(0.0, 160.0), (160.0, 110.0)]);
+    assert_eq!(act(&mut s, json!({ "action": "fit_top" })).unwrap()["refused"].as_array().unwrap().len(), 2);
+}
+
+#[test]
+fn a_cabinet_takes_over_from_the_most_similar_one() {
+    let mut prj = Project::default();
+    let item = |id: u64, x: f32| PanelItem { id, kind: panel::ItemKind::Accessory, x, y: 100.0, w: 60.0, h: 80.0, d: 70.0, ..Default::default() };
+    let cabinet = |id: u64, name: &str, items| Enclosure { id, name: name.into(), width: 600.0, height: 800.0, depth: 300.0, items, ..Default::default() };
+    let riveted = PanelItem { fastening: panel::Fastening::RivetNut, ..item(921, 100.0) };
+    prj.layout.enclosures = vec![cabinet(900, "+C1", vec![item(901, 100.0), item(902, 300.0)]), cabinet(910, "+C2", vec![]), cabinet(920, "+C3", vec![riveted]), cabinet(930, "+C3", vec![])].into();
+    let sheet = panel::MountingPlane { id: 931, name: "Sheet".into(), w: 200.0, h: 200.0, distance: 50.0, thickness: 2.0, ..Default::default() };
+    prj.layout.enclosures[3].planes.push(sheet);
+    let mut s = with_project(prj);
+    let list = run(&mut s, "similar_enclosures", json!({ "enclosure": "+C1" })).unwrap();
+    let got: Vec<_> = list.as_array().unwrap().iter().map(|x| (x["enclosure"].as_str().unwrap(), x["percent"].as_u64().unwrap(), x["pairs"].as_u64().unwrap())).collect();
+    assert_eq!(got, [("+C3", 62, 1), ("+C2", 25, 0), ("+C3", 25, 0)]);
+    let done = run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": "+C3" })).unwrap();
+    assert_eq!((&done["items_changed"], &done["open"][0]["items"], &done["plate"]), (&json!([901]), &json!([902]), &json!(false)));
+    // Of two cabinets with one name the ID says which.
+    let done = run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": list[2]["id"].to_string() })).unwrap();
+    assert_eq!((&done["planes"][0]["name"], &done["items_changed"]), (&json!("Sheet"), &json!([])));
+    let before = s.project().unwrap().clone();
+    for template in ["+C1", "+C7", "0"] {
+        assert!(run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": template })).is_err(), "{template}");
     }
     assert_eq!(*s.project().unwrap(), before);
 }

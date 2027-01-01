@@ -677,3 +677,60 @@ fn a_project_with_a_number_no_file_can_hold_is_packed_for_the_program_itself() {
     let back = unpack(&text).unwrap();
     assert!(back.pages[0].name == "Edited" && back.cables[0].length.is_infinite());
 }
+
+/// A machine with a program format this version does not know, as an older version sees one with a template: the
+/// format of the file tells the user to update, and in a file of the same format the machine is no other one.
+#[test]
+fn an_unknown_program_format_of_a_machine_is_refused() {
+    let mut prj = demo_project();
+    prj.layout.manufacturing.machines = vec![crate::manufacturing::machines::builtin().remove(1)];
+    let known = "\"dialect\": \"heidenhain\"";
+    let changed = |text: &str, newer: bool| {
+        assert!(text.contains(known));
+        let text = text.replace(known, "\"dialect\": \"of_tomorrow\"");
+        if newer { text.replace(&format!("\"format\": {}", FORMAT.number()), &format!("\"format\": {}", (NEWEST_FORMAT + 1).number())) } else { text }
+    };
+    let err = convert(&changed(&prj.to_json(), true)).unwrap_err();
+    assert!(err.contains("newer version") && err.contains("Update OpenECraft"), "{err}");
+    let err = convert(&changed(&prj.to_json(), false)).unwrap_err();
+    assert!(err.contains("of_tomorrow"), "{err}");
+
+    // The files of a project folder.
+    let files = crate::storage::split(&prj).unwrap();
+    let with = |newer: bool| -> crate::storage::Files {
+        let mut found = false;
+        let changed = files.iter().map(|(name, bytes)| {
+            let mut v: serde_json::Value = match serde_json::from_slice(bytes) {
+                Ok(v) => v,
+                Err(_) => return (name.clone(), bytes.clone()),
+            };
+            found |= rename(&mut v);
+            if newer && v["project"]["format"].is_number() {
+                v["project"]["format"] = (NEWEST_FORMAT + 1).number().into();
+            }
+            (name.clone(), serde_json::to_vec(&v).unwrap())
+        });
+        let changed = changed.collect();
+        assert!(found);
+        changed
+    };
+    let err = crate::storage::join(&with(true)).unwrap_err();
+    assert!(err.contains("newer version") && err.contains("Update OpenECraft"), "{err}");
+    let err = crate::storage::join(&with(false)).unwrap_err();
+    assert!(err.contains("of_tomorrow"), "{err}");
+}
+
+/// Gives the machines in `v` a program format nobody knows.
+fn rename(v: &mut serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Object(o) => {
+            let here = o.get("dialect").is_some_and(|d| d == "heidenhain");
+            if here {
+                o.insert("dialect".into(), "of_tomorrow".into());
+            }
+            o.values_mut().fold(here, |found, v| rename(v) | found)
+        }
+        serde_json::Value::Array(a) => a.iter_mut().fold(false, |found, v| rename(v) | found),
+        _ => false,
+    }
+}

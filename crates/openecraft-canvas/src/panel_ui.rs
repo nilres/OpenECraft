@@ -3,7 +3,7 @@
 
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{self, AnchorExt};
 use openecraft_core::production::{CutoutShape, SheetExt};
 use openecraft_core::panel::OpeningExt;
 use openecraft_core::panel::macros::PanelMacroExt;
@@ -55,6 +55,7 @@ mod routing_ui;
 mod rules_ui;
 mod scene3d;
 mod section3d;
+mod similar_ui;
 pub mod site_plan;
 mod site_tools;
 mod terminations;
@@ -773,6 +774,11 @@ pub struct PanelUi {
     pub see_through_pv: bool,
     /// The bundles of the harnesses are left out of the 3D view.
     pub hide_harnesses: bool,
+    /// The camera stays as it is while an assistant of the workshop goes from wire to wire or
+    /// from item to item.
+    pub hold_view: bool,
+    /// How the 3D view of the assistants shows the equipment that is not the current one.
+    pub others: Others,
     /// The PV array selected in the 3D view (its id): its properties are shown.
     pub selected_array: Option<u64>,
     /// The earth electrode, the lightning protection or the air-termination rod selected
@@ -855,6 +861,9 @@ pub struct PanelUi {
     save_updates: bool,
     /// Gap between devices lined up on a rail.
     rail_gap: f32,
+    /// Gaps of packing and fitting in, mm.
+    pack_gap: f32,
+    fit_gap: f32,
     /// Parts chosen for new rails, ducts and busbars (kind, on the door).
     profile_parts: HashMap<(ItemKind, bool), String>,
     /// Diameter of new cable passages.
@@ -888,6 +897,8 @@ pub struct PanelUi {
     handles_3d: Vec<(Pos2, routing_ui::Handle, [f32; 3], f32)>,
     /// The mounting plane selected in the 3D view (its id): it shows its grips there.
     selected_plane: Option<u64>,
+    /// The cabinets found as templates of the one shown.
+    templates: similar_ui::Templates,
     /// A grip of the selected plane dragged in the 3D view.
     plane_drag: Option<planes_ui::PlaneDrag>,
     /// Where the grips of the selected plane were drawn in the 3D view (on the screen,
@@ -1089,6 +1100,8 @@ impl Default for PanelUi {
             hide_pv_modules: false,
             see_through_pv: false,
             hide_harnesses: false,
+            hold_view: false,
+            others: Others::default(),
             selected_array: None,
             selected_earthing: None,
             selected_roof: None,
@@ -1132,6 +1145,8 @@ impl Default for PanelUi {
             save_macro: None,
             save_updates: true,
             rail_gap: 0.0,
+            pack_gap: 0.0,
+            fit_gap: 0.0,
             profile_parts: HashMap::new(),
             passage_diameter: panel::PASSAGE_DIAMETER,
             path_points: Vec::new(),
@@ -1148,6 +1163,7 @@ impl Default for PanelUi {
             control_watch: None,
             handles_3d: Vec::new(),
             selected_plane: None,
+            templates: similar_ui::Templates::default(),
             plane_drag: None,
             plane_grips_3d: Vec::new(),
             selected_object: None,
@@ -1191,6 +1207,28 @@ pub(super) fn wire_look(palette: WireColors, code: &str, selected: bool, done: b
         (own.gamma_multiply(0.3), stripe.map(|s| s.gamma_multiply(0.3)), 1.0)
     } else {
         (own, stripe, 1.5)
+    }
+}
+
+/// How the 3D view of the workshop assistants shows the equipment but the current item, or
+/// the devices at the ends of the current wire.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Others {
+    #[default]
+    Solid,
+    SeeThrough,
+    Hidden,
+}
+
+impl Others {
+    pub const ALL: [Others; 3] = [Others::Solid, Others::SeeThrough, Others::Hidden];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Others::Solid => tr("Everything solid"),
+            Others::SeeThrough => tr("The rest see-through"),
+            Others::Hidden => tr("The rest hidden"),
+        }
     }
 }
 
@@ -1611,7 +1649,8 @@ impl PanelUi {
         self.delete_completely_entry(ui);
     }
 
-    fn select_wire(&mut self, key: (String, String)) {
+    /// Makes the wire the selected one; the view stays where it is.
+    pub fn select_wire(&mut self, key: (String, String)) {
         if self.selected_wire.as_ref() != Some(&key) {
             self.hand.marker = None;
             self.end_rule_pick();
@@ -1767,13 +1806,37 @@ impl PanelUi {
         }
     }
 
-    /// Selects a wire and turns the 3D camera towards it (wiring assistant).
+    /// The camera held while an assistant goes to enclosure `ei`: as it is where that one is
+    /// seen in the same view, otherwise from the same side on all that is shown with it, also
+    /// when nothing of it is in sight. `None` when the view is not held or not drawn yet.
+    fn held_camera(&self, prj: &Project, ei: usize) -> Option<Orbit> {
+        let cam = self.cam.filter(|_| self.hold_view)?;
+        let shown = self.shown_3d(prj, ei);
+        let same = || {
+            let before = self.shown_3d(prj, self.enclosure);
+            before.len() == shown.len() && shown.iter().all(|s| before.contains(s))
+        };
+        let same = self.enclosure == ei || self.enclosure < prj.layout.enclosures.len() && same();
+        // A view three times as wide as high: the size of the window is not known here.
+        let (eye, right, up, fwd) = cam.basis();
+        let sight = gpu3d::Camera { eye, right, up, fwd, f: 1.3 }.frustum(vec2(3.0, 1.0), 0.0);
+        let stays = same && sight.may_contain(&view3d::range(prj, &shown));
+        Some(if stays { cam } else { Orbit { yaw: cam.yaw, pitch: cam.pitch, ..default_cam(prj, &shown) } })
+    }
+
+    /// Goes to enclosure `ei` for an assistant, with the camera held or a new one.
+    fn go_to_enclosure(&mut self, prj: &Project, ei: usize) {
+        if self.hold_view || self.enclosure != ei {
+            self.cam = self.held_camera(prj, ei);
+        }
+        self.enclosure = ei;
+    }
+
+    /// Selects a wire and turns the 3D camera towards it (wiring assistant) unless the view
+    /// is held.
     pub fn focus_wire(&mut self, prj: &Project, w: &panel::RoutedWire) {
         let Some(e) = prj.layout.enclosures.get(w.enclosure) else { return };
-        if self.enclosure != w.enclosure {
-            self.cam = None;
-        }
-        self.enclosure = w.enclosure;
+        self.go_to_enclosure(prj, w.enclosure);
         self.select_wire(w.key());
         if w.door.0.is_some() || w.door.1.is_some() {
             self.door_open = true;
@@ -1792,6 +1855,9 @@ impl PanelUi {
     /// zoomed out as far as the whole view, frames everything shown instead: centred on
     /// `at` its zoom would push the rest of the line-up out of the view.
     fn aim_camera(&mut self, prj: &Project, enclosure: usize, at: [f32; 3]) {
+        if self.hold_view && self.cam.is_some() {
+            return;
+        }
         let shown = self.shown_3d(prj, enclosure);
         let pose = shown.iter().find(|s| s.0 == enclosure).map(|s| s.1).unwrap_or_default();
         let full = default_cam(prj, &shown);
@@ -1802,14 +1868,12 @@ impl PanelUi {
         }
     }
 
-    /// Selects a panel item and turns the 3D view to it (mounting assistant).
+    /// Selects a panel item and turns the 3D view to it (mounting assistant) unless the view
+    /// is held.
     pub fn focus_item(&mut self, prj: &Project, enclosure: usize, id: u64) {
         let Some(e) = prj.layout.enclosures.get(enclosure) else { return };
         let Some(it) = e.items.iter().find(|i| i.id == id) else { return };
-        if self.enclosure != enclosure {
-            self.cam = None;
-        }
-        self.enclosure = enclosure;
+        self.go_to_enclosure(prj, enclosure);
         if self.face != it.face {
             self.path_points.clear();
         }
@@ -1829,8 +1893,12 @@ impl PanelUi {
     /// cabinet or room, a device on the floor of a room in the floor plan; in the 3D
     /// view with the camera close to it.
     pub fn focus_device(&mut self, prj: &Project, tag: &str, three_d: bool) -> bool {
-        let Some((ei, it)) = panel::locate(prj, tag) else { return false };
-        let e = &prj.layout.enclosures[ei];
+        panel::locate(prj, tag).is_some_and(|(ei, it)| self.show_item(prj, ei, it.id, three_d))
+    }
+
+    /// [`PanelUi::focus_device`] for the item `id` of the enclosure `ei`; false when it is not there.
+    pub fn show_item(&mut self, prj: &Project, ei: usize, id: u64, three_d: bool) -> bool {
+        let Some((e, it)) = prj.layout.enclosures.get(ei).and_then(|e| Some((e, e.item(id)?))) else { return false };
         if self.enclosure != ei {
             self.cam = None;
         }
@@ -2638,9 +2706,9 @@ impl PanelUi {
             return;
         }
         // Enclosure properties
-        let weight = match an.weights.get(ei).filter(|_| an.weights.len() == prj.layout.enclosures.len()) {
-            Some(w) => w.clone(),
-            None => panel::enclosure_weight(prj, &prj.layout.enclosures[ei]),
+        let (weight, cables_later) = match an.weights.get(ei).filter(|_| an.weights.len() == prj.layout.enclosures.len()) {
+            Some(w) => (w.clone(), an.routes_pending),
+            None => (panel::enclosure_weight(prj, &prj.layout.enclosures[ei]), true),
         };
         let e = &mut prj.layout.enclosures[ei];
         let size_before = (e.width, e.height, e.depth);
@@ -2755,8 +2823,7 @@ impl PanelUi {
             ui.label(prj.layout.units.size(&[pw, ph]));
             ui.end_row();
             ui.label(tr("Total weight"));
-            let (own, mounted) = (format!("{:.1}", weight.own), format!("{:.1}", weight.mounted));
-            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg", own, mounted));
+            weight_label(ui, &weight, cables_later);
             ui.end_row();
         });
         if !weight.without_weight.is_empty() {
@@ -2764,6 +2831,15 @@ impl PanelUi {
         }
         if !weight.without_part.is_empty() {
             ui.weak(tr_fmt!("Counted as 0 kg, no part: {}", weight.without_part.join(", ")));
+        }
+        if !weight.cables_missing.is_empty() {
+            ui.weak(tr_fmt!("Not counted, cables without a weight or a route: {}", weight.cables_missing.join(", ")));
+        }
+        if weight.wires.0 > 0 {
+            ui.weak(tr_fmt!("Not counted, single wires: {} ({} m routed)", weight.wires.0, format!("{:.1}", weight.wires.1)));
+        }
+        if cables_later {
+            ui.weak(tr("The cables are still being routed: their weight may change"));
         }
         if (e.width, e.height, e.depth) != size_before {
             panel::sync_part(e);
@@ -2780,6 +2856,7 @@ impl PanelUi {
             });
         });
         self.planes_section(ui, prj, ei);
+        self.similar_section(ui, prj, ei);
         self.lineup_section(ui, prj, ei);
         self.routing_section(ui, prj, an, ei);
         self.rules_section(ui, prj, an, ei);
@@ -3336,6 +3413,16 @@ impl PanelUi {
                     panel::distribute(e, sel, false);
                 }
             });
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tr("Pack"));
+                for (end, icon) in placement::End::ALL.into_iter().zip([Icon::ChevronLeft, Icon::ChevronRight, Icon::ChevronUp, Icon::ChevronDown]) {
+                    if icons::button(ui, icon, end.pack_title()).clicked() && !placement::pack(e, sel, end, self.pack_gap) {
+                        self.status = tr("There is no room for the items side by side").to_string();
+                    }
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.pack_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+            });
             let rail = e.items.iter().find(|i| sel.contains(&i.id) && i.kind == ItemKind::Rail).map(|i| i.id);
             if let Some(rail) = rail {
                 ui.horizontal(|ui| {
@@ -3347,6 +3434,29 @@ impl PanelUi {
                     }
                 });
             }
+        }
+        let lengths: Vec<f32> = e.items.iter().filter(|i| sel.contains(&i.id) && i.kind.is_profile()).map(|i| i.length()).collect();
+        if !lengths.is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                let mut refused = Vec::new();
+                if ui.button(tr("Fit in")).on_hover_text(tr("Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends")).clicked() {
+                    refused = placement::fit(e, sel, &placement::End::ALL, self.fit_gap);
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.fit_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+                if lengths.len() > 1 {
+                    // The longest until it is changed.
+                    let mut length = lengths.iter().copied().fold(0.0, f32::max);
+                    ui.label(tr("Length"));
+                    let field = egui::DragValue::new(&mut length).speed(5.0).range(10.0..=100_000.0).clamp_existing_to_range(false).suffix(" mm");
+                    if ui.add(field.update_while_editing(false)).on_hover_text(tr("One length for the rails, ducts and busbars selected")).changed() {
+                        refused = placement::set_lengths(e, sel, length);
+                    }
+                }
+                if !refused.is_empty() {
+                    self.status = tr_fmt!("Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end", refused.len());
+                }
+            });
         }
         // Patterns and macros of doors and windows of a room make no sense.
         let openings = e.is_room() && e.items.iter().filter(|i| sel.contains(&i.id)).all(|i| i.kind == ItemKind::Cutout);
@@ -5676,6 +5786,16 @@ fn fill_color(percent: f32, limit: f32) -> Color32 {
     } else {
         crate::style::ok()
     }
+}
+
+/// The total weight of an enclosure, incomplete when something in it is missing in the figure or its cables are still
+/// being routed (`cables_later`), with what it is made of.
+fn weight_label(ui: &mut egui::Ui, w: &panel::Weight, cables_later: bool) {
+    let total = format!("{:.1}", w.total());
+    let text = if w.complete() && !cables_later { format!("{total} kg") } else { tr_fmt!("{} kg, incomplete", total) };
+    let [own, mounted, bars, cables] = [w.own, w.mounted, w.bars, w.cables].map(|kg| format!("{kg:.1}"));
+    let made_of = tr_fmt!("Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg", own, mounted, bars, cables);
+    ui.label(text).on_hover_text(format!("{made_of}\n{}", tr("Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes")));
 }
 
 fn end_kind(kind: panel::EndKind) -> &'static str {
