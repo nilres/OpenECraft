@@ -2,6 +2,7 @@
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
 (no part)	(nincs alkatrész)
+(part not in project – synchronize parts)	(a cikk nincs a projektben – szinkronizálja a cikkeket)
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
 10 · Pump room	10 · Szivattyúhelyiség
