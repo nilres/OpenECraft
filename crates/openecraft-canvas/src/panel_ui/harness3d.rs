@@ -12,6 +12,7 @@ use openecraft_core::model::Project;
 use openecraft_core::panel::{self, Face, SitePose};
 use openecraft_core::parts::vec3::{add, cross, norm, scale, sub, V3};
 use openecraft_i18n::tr;
+use std::collections::HashMap;
 
 /// How many sides the tube of a bundle has.
 const BUNDLE_SIDES: usize = 12;
@@ -134,10 +135,11 @@ impl PanelUi {
         ui.separator();
         ui.label(RichText::new(tr("Wires")).strong());
         let mut pick = None;
+        let wired: HashMap<(&str, &str), _> = an.wiring.iter().map(|r| ((r.from.as_str(), r.to.as_str()), r)).collect();
         egui::Grid::new("psegment_wires").num_columns(4).striped(true).show(ui, |ui| {
             for w in segment.wires.iter().filter_map(|k| wires.get(*k)) {
                 let (from, to) = (joined(&w.from), joined(&w.to));
-                let key = an.wiring.iter().map(|r| r.key()).find(|k| (&k.0, &k.1) == (&from, &to) || (&k.0, &k.1) == (&to, &from));
+                let key = wired.get(&(from.as_str(), to.as_str())).or_else(|| wired.get(&(to.as_str(), from.as_str()))).map(|r| r.key());
                 ui.label(&w.number);
                 if ui.add_enabled(key.is_some(), egui::Button::selectable(false, format!("{from} – {to}"))).clicked() {
                     pick = key;
