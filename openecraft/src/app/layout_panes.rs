@@ -106,7 +106,10 @@ impl App {
         let done = openecraft_dwg::dwg::drawing_dxf(bytes).and_then(|dxf| {
             openecraft_panes::app::plugins_ui::run_named(&mut self.session, &self.plugins, "set_panel_item", serde_json::json!({ "enclosure": name, "id": id, "dxf": dxf }))
         });
-        self.notify(ctx, done.map_or_else(|e| e, |_| tr("The cutout has the outline of the drawing").to_string()));
+        match done {
+            Ok(_) => self.notify(ctx, tr("The cutout has the outline of the drawing")),
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 }
 
