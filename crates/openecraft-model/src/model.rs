@@ -73,6 +73,7 @@ pub mod released;
 pub mod protection;
 pub mod compare;
 pub mod comparison;
+pub mod workflow_bundle;
 pub mod connection;
 pub mod line;
 pub mod properties;
@@ -203,8 +204,17 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
 /// 0.1.8 would drop on a save.
+/// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), left out
+/// where it has none, which 0.1.8 cannot read, and names of its programs ([`manufacturing::Machine::program_name`],
+/// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6) and have sections
+/// ([`options::ModelOption::sections`]), left out when it is of none and has none, which 0.1.8 would drop on a save.
+/// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
+/// macro ([`macro_box::MacroBox::data`], roadmap F12.4), left out where there are none, which 0.1.8 would drop on a save.
+/// A project can have workflow bundles and the comparison and import scheme it uses ([`workflow_bundle::SchemeBundles`],
+/// roadmap 2.53), left out where there are none, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -362,6 +372,9 @@ pub struct Project {
     /// (`openecraft_core::compare::matching::scheme`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub comparison_schemes: Vec<comparison::ComparisonScheme>,
+    /// The workflow bundles of the project (roadmap 2.53) and the comparison and import scheme it uses.
+    #[serde(skip_serializing_if = "workflow_bundle::SchemeBundles::is_default")]
+    pub scheme_bundles: workflow_bundle::SchemeBundles,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -493,7 +506,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -537,6 +550,7 @@ impl Project {
             scripts: scripts.clone(),
             numbering_schemes: numbering_schemes.clone(),
             comparison_schemes: comparison_schemes.clone(),
+            scheme_bundles: scheme_bundles.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
             record_kinds: record_kinds.clone(),
@@ -623,6 +637,7 @@ impl Default for Project {
             scripts: Vec::new(),
             numbering_schemes: Vec::new(),
             comparison_schemes: Vec::new(),
+            scheme_bundles: Default::default(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
             record_kinds: Default::default(),
@@ -811,6 +826,8 @@ pub enum ReportKind {
     PanelLegend,
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
+    /// Every cutout of the sheets with its shape, place and size.
+    CutoutLegend,
     Climate,
     /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
     /// 10.10.4: permissible power loss, IEC/TR 60890).
@@ -862,7 +879,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 57] = [
+    pub const ALL: [ReportKind; 58] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -890,6 +907,7 @@ impl ReportKind {
         ReportKind::CopperBars,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
+        ReportKind::CutoutLegend,
         ReportKind::Climate,
         ReportKind::TemperatureRise,
         ReportKind::Marking,
@@ -948,6 +966,7 @@ impl ReportKind {
             ReportKind::HarnessData => tr_const!("Harness data"),
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
+            ReportKind::CutoutLegend => tr_const!("Cutout legend"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
             ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
@@ -1016,6 +1035,7 @@ impl ReportKind {
             ReportKind::DuctFill => "duct_fill",
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
+            ReportKind::CutoutLegend => "cutout_legend",
             ReportKind::Climate => "climate",
             ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
@@ -2722,6 +2742,11 @@ impl SymbolInst {
             Some(scope) => format!("\0{}\0{}", scope, self.label),
             None => self.label.clone(),
         }
+    }
+
+    /// Whether an interruption point is the source of a star, by its own value of `function.star_source`.
+    pub fn is_star_source(&self) -> bool {
+        self.values.get("function.star_source").is_some_and(|v| v == "true")
     }
 }
 

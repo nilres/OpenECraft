@@ -353,6 +353,10 @@ los hilos y el punto de conexión. *Según la flecha* quita el tipo. Comando:
 Bajo el tipo, las propiedades muestran a qué remiten los puntos de interrupción y lo cambian,
 para todo el proyecto (comando: `set_cross_references --interruptions`). El tipo decide las
 referencias cruzadas solo en una cadena; con otra opción, las propiedades lo indican.
+*Origen en estrella* convierte un nombre en una estrella, sea cual sea el ajuste del proyecto:
+todos los demás puntos del nombre remiten al origen y el origen a ellos, de modo que un proyecto
+puede tener estrellas junto a sus cadenas. De varios orígenes, cada uno remite a los puntos que
+no lo son. Comando: `set_star_source`.
 Con varios puntos seleccionados, las propiedades dan un nombre a todos o a cada uno el
 suyo (Intro: el siguiente). Comando: `rename_interruption_points`.
 
@@ -823,6 +827,16 @@ libres, números de hilo, bornes y pines, cables, números de artículo, descrip
 con opciones de mayúsculas y de palabra completa, salta a los resultados y reemplaza
 texto en los textos libres, los textos de función y las descripciones (las páginas
 liberadas se quedan como están). Comandos: `find`, `replace_text`.
+
+El texto se lee tal como está escrito, con comodines (`*` cualquier carácter salvo espacios,
+`?` uno de ellos: `M1*` encuentra `-M1` y `-M12`, no `-KM1`) o como una expresión regular, cuyo
+primer grupo es `$1` en el reemplazo. *Solo la página actual* y *En la estructura* (`=A1+L1`:
+dispositivos, bornes y cables según su identificador, el resto según su página) limitan la
+búsqueda y el reemplazo. Los potenciales y las macros colocadas se encuentran por su nombre.
+
+*Ir a* (*Inicio › Buscar*, también con un clic derecho en un dispositivo) lista todos los lugares
+del dispositivo seleccionado: sus funciones en las páginas y sus elementos en el diseño del
+armario, en la vista 2D y en la 3D. Un clic lleva allí. Comando: `list_placements`.
 
 ## Navegadores
 

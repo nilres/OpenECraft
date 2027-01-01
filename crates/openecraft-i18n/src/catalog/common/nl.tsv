@@ -266,6 +266,7 @@ Face	Vlak
 Failed	Mislukt
 Fastening	Bevestiging
 Favorites	Favorieten
+Ferrule	Adereindhuls
 Field	Veld
 Field cables	Veldkabels
 Field wiring	Veldbedrading
@@ -287,6 +288,7 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
+Fluid power	Fluïdtechniek
 Format	Indeling
 Forms and frames	Formulieren en kaders
 Frame	Kader
@@ -321,6 +323,7 @@ Harness data	Kabelboomgegevens
 Harness tag, e.g. -WH1	Aanduiding van de kabelboom, bijv. -WH1
 Harness {} has no wires	Kabelboom {} heeft geen draden
 Harnesses	Kabelbomen
+Harnesses in the bill of materials	Kabelbomen in de stuklijst
 Heating	Verwarming
 Height	Hoogte
 Height above floor	Hoogte boven vloer
@@ -377,6 +380,7 @@ Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
 Label	Label
+Labeling scheme	Markeringsschema
 Language	Taal
 Languages	Talen
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
@@ -436,7 +440,9 @@ Main	Hoofd
 Main earthing busbar (device) it is connected to; empty: none	Hoofdaardrail (apparaat) waarop hij is aangesloten; leeg: geen
 Main earthing terminal	Hoofdaardrail
 Main equipotential bonding (Ω)	Hoofdpotentiaalvereffening (Ω)
+Main function	Hoofdfunctie
 Maintenance factor	Onderhoudsfactor
+Manual	Handleiding
 Manufacturer	Fabrikant
 Manufacturers	Fabrikanten
 Manufacturing	Productie
@@ -583,6 +589,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
+Only {} connected	Alleen {} aangesloten
 Open	Open
 Open link	Koppeling openen
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
@@ -713,6 +720,7 @@ Project management	Projectbeheer
 Project manager	Projectleider
 Project name	Projectnaam
 Project properties	Projecteigenschappen
+Project the macro was made in	Project waarin de macro is gemaakt
 Properties	Eigenschappen
 Property	Eigenschap
 Prospective fault current at the origin (kA)	Prospectieve foutstroom bij de oorsprong (kA)
@@ -788,6 +796,7 @@ Restore	Herstellen
 Result	Resultaat
 Reviewer	Reviewer
 Revision	Revisie
+Revision style	Revisiestijl
 Revision {}	Revisie {}
 Rework	Nabewerking
 Right	Rechts
@@ -824,6 +833,7 @@ Search	Zoeken
 Search parts	Artikelen zoeken
 Searching…	Zoeken…
 Section	Sectie
+Section of the option	Sectie van de optie
 Segment	Segment
 Segment {} already exists	Segment {} bestaat al
 Select	Selecteren
@@ -871,11 +881,13 @@ Smallest illuminance	Kleinste verlichtingssterkte
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
 Source	Bron
+Source of the macro, e.g. a drawing number	Bron van de macro, bijv. een tekeningnummer
 Spare	Reserve
 Stairs	Trappen
 Stand-offs	Afstandsbouten
 Standard	Norm
 Standards	Normen
+Star source	Sterbron
 Start	Begin
 Started	Gestart
 State	Status
@@ -961,6 +973,7 @@ The sign-in was cancelled	De aanmelding is geannuleerd
 The symbol is placed in the project	Het symbool wordt in het project gebruikt
 The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
+There is no room for the items side by side	Er is geen ruimte voor de elementen naast elkaar
 Thermal	Thermisch
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Schroefdraden of buitendiameters van de poorten van een fluïdumartikel, bijv. G1/4 of 8 mm: één voor alle aansluitpunten, of één voor elk in hun volgorde, gescheiden door puntkomma's
@@ -1029,6 +1042,7 @@ Value	Waarde
 Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
+Version of the macro, e.g. 1.2	Versie van de macro, bijv. 1.2
 View	Beeld
 Viewer	Kijker
 Visual inspection	Visuele inspectie
@@ -1056,6 +1070,7 @@ Wired	Bedraad
 Wires	Draden
 Wiring	Bedrading
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Hier wordt werk gedaan dat in het donker gevaarlijk is: het gebied behoudt in noodbedrijf een tiende van zijn verlichtingssterkte, minstens 15 lx
+Workflow bundles	Schemabundels
 Working plane	Werkvlak
 X position in mm (not for a whole page)	X-positie in mm (niet voor een hele pagina)
 Y position in mm, downwards (not for a whole page)	Y-positie in mm, naar beneden (niet voor een hele pagina)

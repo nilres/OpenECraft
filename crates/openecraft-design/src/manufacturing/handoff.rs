@@ -3,10 +3,11 @@
 //! released job keeps the checksums of its programs, so that changes of the layout
 //! after the hand-off are found.
 
-use super::{bars, checksum, machines, post, strategy};
+use super::{bars, checksum, machines, post, program_names, strategy, template};
 use crate::model::Project;
 use crate::panel::Sheet;
-use openecraft_i18n::tr_fmt;
+use crate::production::SheetExt;
+use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 pub use crate::model::manufacturing::{Job, Program, ProgramRef};
 
@@ -27,7 +28,8 @@ pub(super) fn is_machined(prj: &Project, enc: usize) -> bool {
 }
 
 /// The programs of an enclosure: one per sheet with machining (a face, each leaf of a
-/// door of several leaves), and one for its copper bars and busbar systems; none for a
+/// door of several leaves), a second one behind it for the holding tabs it leaves where the
+/// strategy asks for that, and one for its copper bars and busbar systems; none for a
 /// room (rooms are not machined).
 pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
     let mf = &prj.layout.manufacturing;
@@ -38,17 +40,26 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
     }
     for sheet in cut_sheets(prj, enc) {
         let m = machines::get(prj, mf.machine_of(sheet.face))?;
+        template::check(&m)?;
+        program_names::check(&m)?;
         let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
-        let content = post::program(&plan, &m);
-        v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, content });
+        // Where the machine cannot have one, the plan says why.
+        let rework = if mf.strategy.rework { plan.rework(prj, &m).ok().flatten() } else { None };
+        for plan in std::iter::once(plan).chain(rework) {
+            let content = post::program(&plan, &m);
+            v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: sheet.key(e), rework: plan.is_rework(), operations: plan.ops.len(), tool_changes: plan.tool_changes, time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, content });
+        }
     }
     if has_bars(prj, enc) {
         let m = machines::get(prj, &mf.bar_machine)?;
-        let (content, problems) = bars::program(prj, &m, Some(&e.name));
+        program_names::check(&m)?;
+        let (content, mut problems) = bars::program(prj, &m, Some(&e.name));
         let operations = content.lines().count().saturating_sub(1);
         let time = operations as f32 * m.hit_time * m.time_factor.max(0.01);
-        let name = format!("{}_bars.{}", super::program_stem(prj, enc), m.dialect.extension());
-        v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, content });
+        let (name, renamed) = program_names::name(prj, enc, None, &m);
+        let name = format!("{name}.{}", m.dialect.extension());
+        problems.extend(renamed);
+        v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), rework: false, operations, tool_changes: 0, time, factor: m.time_factor, problems, other_size: Vec::new(), content });
     }
     Ok(v)
 }
@@ -82,7 +93,12 @@ pub fn package(prj: &Project, job: Option<&Job>, list: &[Program]) -> Value {
         "revision": prj.info.revision,
         "programs": list.iter().map(|p| {
             let r = reference(p);
-            json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "content": p.content })
+            let mut v = json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "other_size": p.other_size, "content": p.content });
+            if p.rework {
+                v["rework"] = true.into();
+                v["warning"] = tr(strategy::REWORK_WARNING).into();
+            }
+            v
         }).collect::<Vec<_>>(),
     });
     // A package handed off as a job names it; the plain export has no job.

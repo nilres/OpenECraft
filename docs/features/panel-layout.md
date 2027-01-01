@@ -251,6 +251,27 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   bottom beside it.
 - Jump between a device in the schematic and its place in the panel layout.
 
+## Arrange, pack and fit in
+
+The properties of several selected items align them, space them evenly and **pack** them side by
+side to the left, the right, the top or the bottom, with a gap. The first item of a row stays, the
+others go towards it. Each row is packed for itself, and so are the items of each rail and each
+door leaf. Devices go along with their rail. What is not selected, a cable duct for example, stays
+and is not run over. When an item would leave its rail or the plate or run into something,
+nothing moves and the status line says so.
+
+*Fit in* lengthens or shortens the selected rails, cable ducts and busbars at both ends to the
+nearest cable duct, else to the edge of the plate, the face or the door leaf, with a gap. An end
+that gets longer also stops before a device or another rail in its way. Ducts are fitted before
+rails. What is mounted on a rail stays where it is. *Length* gives all of them one length; their left
+or upper end stays. A rail stays as it is where there is no room, where a duct lies across its
+middle, or where a device on it would be left beyond its end; the status line counts these.
+Constraints hold nothing back: the check reports those that no longer hold.
+
+The command is `arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
+For `fit` and `length` its answer names the items left as they are in `refused`.
+
 ## Dimensions and units
 
 *Layout space › Dimension* draws dimensions on the face shown in the front view, on the
@@ -387,7 +408,10 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the
+bottom left corner of the face, its width and height before it is turned, its corner radius,
+its turn and the item it is for.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned
@@ -428,6 +452,15 @@ hold, because it is too narrow, falls into parts or has tabs on one edge only: i
 tabs. Programs for punching machines have none, and the CSV list only counts them: a machine that
 reads it has to leave the tabs itself.
 
+With `machining_strategy rework=true` every program that leaves tabs comes with a second one, which cuts
+only these tabs, so that no rest of them has to be filed off (`cnc_program rework=true` shows it).
+**A piece that is still in the sheet comes loose: break out or hold the pieces first.** The program
+stops for that before it starts (`M0`, in Heidenhain `STOP M0`). Leave the sheet clamped in its place
+between the two programs. From tab to tab the tool goes 50 mm above the sheet: nothing that holds a
+piece may be higher or lie where the tabs are. The name ends with `_rework`, or as `rework_suffix`
+says: digits for a control that takes only numbers. The program is made in ISO, in Heidenhain and by a
+template with a section `[rework]`; for other formats there is none, and the plan names it.
+
 For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
 sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
 the colour of the outline, the holes, the threads, the weld studs and the cutouts
@@ -446,7 +479,56 @@ strategy can take the next smaller or the next bigger tool instead
 (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
 not for cutouts. The exceptions of a machine say which drill or round punch makes round holes and
 cutouts of a diameter (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), a tap drill too.
-The plan names every hole made with another size (`other_size` of `machining_plan`).
+The plan names every hole made with another size (`other_size` of `machining_plan`
+and of each program in the manufacturing package).
+
+A machine whose control wants something else gets a program format of its own
+(`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an example. The
+template is a text: settings, then a section of lines for every step. Lines with `#` before the first
+section are comments; in a section every line is written to the program.
+
+| Settings | |
+| --- | --- |
+| `extension` | extension of the files |
+| `decimals` | 2 to 6, 3 by default |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` or `no`: `10.000`, `10.`, `+10` for coordinates |
+| `line_end` | `lf` or `crlf` |
+| `line_numbers`, `line_prefix` | step of the line numbers (0: none) and the text before them |
+
+| Sections | Placeholders |
+| --- | --- |
+| all | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
+| `[header]`, `[rework]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | those of `[drill]`, and `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | those of `[drill]`, and the centre: `{i}`, `{j}` from the start of the arc or `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: work that is done by hand |
+
+`[mill_lift]` leads the tool over a holding tab; without it the cut ends and starts again behind the tab.
+`[rework]` is written behind the header of the program that cuts the holding tabs and has to stop the
+machine, as `M0` does. Without a line in it that is more than a comment there is no such program. That
+program goes from tab to tab with `[mill_end]` and `[mill_start]`, so `[mill_end]` has to lift the tool
+above all that holds the pieces.
+A placeholder in capitals writes its value in capitals, and `{{` is a brace. What a template has no
+section for is left to the hand, and the plan names it. A template with an unknown setting, section or
+placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
+machine understands the lines: try a new template without a workpiece first.
+
+The export `cnc_machine` writes a machine with its tools, exceptions and program format as a file, and
+`import_cnc_machine` takes it into another project. If the project has another machine of the same id,
+it is replaced only with `replace=true`; `id=…` keeps both. A file with wrong or missing data is
+refused. Settings that this version does not know are left out and named in `unknown`.
+
+`program_name` says how the programs of a machine are named, for a control that takes only short names
+or numbers: `set_cnc_machine program_name="{enclosure_number}{number:3}"` makes `1001.nc`. The
+placeholders are `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (the place
+of the enclosure in the project) and `{number}` (the place of the sheet in its enclosure, the copper
+bars last); `{number:3}` has three digits. Beside them a name takes letters from A to Z, digits, `-` and
+`_`, and it has to tell enclosures and sheets apart. If two programs of the project would still get the
+same name, or Windows reserves it, a checksum is added and the plan names it. A number changes when an
+enclosure or a sheet before it is added or removed. A Heidenhain program holds the same name inside,
+and a template has it as `{program}`.
 
 ## Virtual wiring and duct fill levels
 
@@ -512,9 +594,26 @@ accessories and mounting plates count their part; rails, ducts and busbars their
 length (by the metre for a part sold by the metre, otherwise in pieces of the part's
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
-enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+enclosure changes. A device placed in several enclosures counts in full in each.
+
+The *copper bars* made for the enclosure count as copper (8.93 g/cm³) with their developed
+length, their section and their number, without the holes. A *cable* counts with its
+routed length in the enclosure, the reserve at its ends included; one that runs through
+several enclosures of a line-up, or into a room, counts in each with its length there. It weighs
+what its property *Cable weight* (kg/km) says, otherwise what its part does where that is
+sold by the metre. The cores are in the weight of the cable and not counted again.
+
+Nothing is estimated. While something in the enclosure is missing in the figure it reads
+*incomplete*, and the lines below it say what: parts without a weight, items without a
+part, cables without a weight or a route by their designation, and the number and routed
+length of the single wires, whose weight the project does not know yet. So does the
+figure while the cables are still being routed. Never counted, and not named there, are
+fastening hardware, rail standoffs, busbar holders, hoses and tubes: add them before you
+use the figure for lifting or for the load on a floor.
+
+The command `enclosure_weight` gives the same figure with its shares; `complete` is false
+when something is missing. For a room it gives what is mounted and laid in it and names
+the cabinets standing there, which have a weight of their own.
 
 ## Line-ups
 
@@ -1329,6 +1428,26 @@ none. A project with mounting planes is written in the newest file format, which
 versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
+
+## Take over from a similar enclosure
+
+*Similar enclosures* in the properties of a cabinet compares it with the other cabinets of the
+project and lists the ten most similar, the best first, with a percentage. A quarter of it is the
+size of the cabinet, the rest its items: an item counts with its size, its place on its face and its
+part, or the words of the part's description where that is another one. An item without a
+counterpart counts nothing.
+
+*Take over* gives the cabinet what the other one has and it lacks: mounting planes, the area of the
+mounting plate, and the fastening, drilling pattern, collision class and duct settings (closed,
+preferred) of the items with a counterpart. A plane keeps its distances to the edges of the face it is
+parallel to, a partition or a barrier those to the walls, a swing frame that to the door; a sheet that
+changes its size loses its part. What the cabinet or the part of an item states stays. No item is added,
+and an item keeps its place on its face unless it is anchored to an edge that moved. The door and the
+line-up stay as they are.
+
+*To be set by hand* lists what does not fit, the sheets that need a part and the items without a
+counterpart; a click selects the items. It is one undo step. Commands: `similar_enclosures`,
+`take_over_enclosure`.
 
 ## Internal separation (IEC 61439-2)
 

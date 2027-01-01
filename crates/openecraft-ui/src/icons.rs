@@ -215,11 +215,21 @@ pub enum Icon {
     ConnectionPoint,
     LabelField,
     TextMode,
+    FitWidth,
+    FitContents,
+    WrapText,
+    ClearSort,
+    PanelLeft,
+    PanelLeftOff,
+    PanelBottom,
+    PanelBottomOff,
+    PanelRight,
+    PanelRightOff,
 }
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 201] = [
+    pub const ALL: [Icon; 211] = [
         Icon::File, Icon::FileNew, Icon::SchematicPage, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -266,6 +276,16 @@ impl Icon {
         Icon::ConnectionPoint,
         Icon::LabelField,
         Icon::TextMode,
+        Icon::FitWidth,
+        Icon::FitContents,
+        Icon::WrapText,
+        Icon::ClearSort,
+        Icon::PanelLeft,
+        Icon::PanelLeftOff,
+        Icon::PanelBottom,
+        Icon::PanelBottomOff,
+        Icon::PanelRight,
+        Icon::PanelRightOff,
     ];
 
     /// The path of the icon (see the module documentation).
@@ -285,6 +305,12 @@ impl Icon {
             Icon::Settings => "C 8 8 2.3 ; C 8 8 4.8 ; M 8 1.5 8 3.2 ; M 8 12.8 8 14.5 ; M 1.5 8 3.2 8 ; M 12.8 8 14.5 8 ; M 3.4 3.4 4.6 4.6 ; M 11.4 11.4 12.6 12.6 ; M 3.4 12.6 4.6 11.4 ; M 11.4 4.6 12.6 3.4",
             Icon::SplitRight => "R 1.5 2.5 13 11 ; M 8 2.5 8 13.5",
             Icon::SplitDown => "R 1.5 2.5 13 11 ; M 1.5 8 14.5 8",
+            Icon::PanelLeft => "R 1.5 2.5 13 11 ; F 1.5 2.5 5.5 2.5 5.5 13.5 1.5 13.5",
+            Icon::PanelLeftOff => "R 1.5 2.5 13 11 ; M 5.5 2.5 5.5 13.5",
+            Icon::PanelBottom => "R 1.5 2.5 13 11 ; F 1.5 9.5 14.5 9.5 14.5 13.5 1.5 13.5",
+            Icon::PanelBottomOff => "R 1.5 2.5 13 11 ; M 1.5 9.5 14.5 9.5",
+            Icon::PanelRight => "R 1.5 2.5 13 11 ; F 10.5 2.5 14.5 2.5 14.5 13.5 10.5 13.5",
+            Icon::PanelRightOff => "R 1.5 2.5 13 11 ; M 10.5 2.5 10.5 13.5",
             Icon::FullScreen => "M 1.5 5.5 1.5 1.5 5.5 1.5 ; M 10.5 1.5 14.5 1.5 14.5 5.5 ; M 14.5 10.5 14.5 14.5 10.5 14.5 ; M 5.5 14.5 1.5 14.5 1.5 10.5 ; M 1.5 1.5 6 6 ; M 14.5 1.5 10 6 ; M 14.5 14.5 10 10 ; M 1.5 14.5 6 10",
             Icon::Windows => "R 1.5 6 9 8 ; M 5.5 6 5.5 2 14.5 2 14.5 10 10.5 10",
             Icon::Assistant => "P 2 2.5 14 2.5 14 11 8 11 4.5 14 4.5 11 2 11 ; F 8 3.8 8.8 6 11 6.8 8.8 7.6 8 9.8 7.2 7.6 5 6.8 7.2 6",
@@ -351,6 +377,10 @@ impl Icon {
             Icon::ConnectionPoint => "M 1.5 8 8 8 ; C 11 8 3",
             Icon::LabelField => "R 1.5 4 13 8 ; M 4.5 6.5 4.5 9.5 ; M 7 8 11.5 8",
             Icon::TextMode => "M 2 5 2 2 5 2 ; M 11 2 14 2 14 5 ; M 14 11 14 14 11 14 ; M 5 14 2 14 2 11 ; M 5 5 11 5 ; M 8 5 8 11.5",
+            Icon::FitWidth => "M 2 2.5 2 13.5 ; M 14 2.5 14 13.5 ; M 4.5 8 11.5 8 ; M 6.5 5.5 4 8 6.5 10.5 ; M 9.5 5.5 12 8 9.5 10.5",
+            Icon::FitContents => "M 4 3.5 12 3.5 ; M 3 12.5 13 12.5 ; M 1.5 8 14.5 8 ; M 4 6 1.5 8 4 10 ; M 12 6 14.5 8 12 10",
+            Icon::WrapText => "M 2 3.5 14 3.5 ; M 2 8 11.5 8 13.5 9.2 13.5 11.3 11.5 12.5 8 12.5 ; M 10 10.5 7.5 12.5 10 14.5 ; M 2 12.5 5.5 12.5",
+            Icon::ClearSort => "M 5 3 5 13 ; M 2.5 5.5 5 3 7.5 5.5 ; M 2.5 10.5 5 13 7.5 10.5 ; M 10 6 14 10 ; M 14 6 10 10",
             Icon::Sector => "A 3 13 10 270 360 ; M 3 3 3 13 13 13",
             Icon::Spline => "A 4.75 8 3.25 180 360 ; A 11.25 8 3.25 0 180 ; D 1.5 8 1 ; D 4.75 4.75 1 ; D 11.25 11.25 1 ; D 14.5 8 1",
             Icon::Polyline => "M 2 13 5 4 10 11 14 3",

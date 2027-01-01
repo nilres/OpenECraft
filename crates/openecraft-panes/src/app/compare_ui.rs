@@ -11,6 +11,7 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
+use openecraft_ui::table::{Column, Table, wrapped_cell_height};
 use super::edit_copy;
 use super::library_items_ui::time_text;
 use super::library_sync_ui::folder_of;
@@ -64,6 +65,8 @@ pub struct CompareUi {
     own: bool,
     /// The name of the comparison scheme that pairs the objects; none: by their ids ([`CompareUi::set_scheme`]).
     scheme: Option<String>,
+    /// Another project was chosen: the scheme the project uses for it is still to be taken.
+    first: bool,
     /// By a scheme: the objects not paired for a key several of them have, and how many of each kind were paired.
     pub ambiguous: Vec<Ambiguous>,
     pub paired: Vec<(&'static str, usize)>,
@@ -111,12 +114,12 @@ impl CompareUi {
     pub fn set_state(&mut self, name: String, prj: Project) {
         self.scheme = None;
         self.set_source(name, prj);
-        self.own = true;
+        (self.own, self.first) = (true, false);
     }
 
     pub fn set_source(&mut self, name: String, prj: Project) {
         self.source = Some((name, Arc::new(prj)));
-        self.own = false;
+        (self.own, self.first) = (false, true);
         self.incoming = Default::default();
         self.show = None;
         self.forget();
@@ -140,6 +143,7 @@ impl CompareUi {
 
     /// Pairs the objects by the comparison scheme `name` of the project from now on, or by their ids.
     pub fn set_scheme(&mut self, name: Option<String>) {
+        self.first = false;
         if self.scheme != name {
             self.scheme = name;
             self.forget();
@@ -210,6 +214,9 @@ impl CompareUi {
     /// what the running one found; the differences and their revision change only once it is done.
     pub fn update(&mut self, current: &Project, rev: u64) {
         let Some((_, other)) = &self.source else { return };
+        if std::mem::take(&mut self.first) && self.scheme.is_none() {
+            self.scheme = matching::in_use(current, other);
+        }
         let started = self.job.as_ref().is_some_and(|(r, _)| *r == rev);
         if self.diff_rev != rev && !started && !self.stopped.as_ref().is_some_and(|(r, _)| *r == rev) {
             if let Some((_, old)) = self.job.take() {
@@ -572,25 +579,74 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
             let checkpoints: Vec<(usize, &openecraft_core::revision::Revision)> = session.prj.revisions.iter().enumerate().filter(|(_, r)| !r.is_revision()).collect();
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Checkpoints ({})", checkpoints.len())).strong()).id_salt("checkpoints").show(ui, |ui| {
                 ui.weak(tr("A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too."));
-                egui::ScrollArea::horizontal().id_salt("checkpoint_list_scroll").auto_shrink([false, true]).show(ui, |ui| {
-                    egui::Grid::new("checkpoint_list").striped(true).num_columns(5).spacing([10.0, 4.0]).show(ui, |ui| {
-                        for h in [tr("Name"), tr("Date"), tr("Author"), tr("Description"), ""] {
-                            ui.label(RichText::new(h).strong());
-                        }
-                        ui.end_row();
-                        for (i, r) in &checkpoints {
-                            let menu = row_menu::begin(ui, ("checkpoint", &r.name, &r.date, &r.author, &r.description));
-                            ui.label(&r.name);
-                            ui.label(&r.date);
-                            ui.label(&r.author);
-                            ui.label(&r.description);
-                            if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                                steps.push(Step::DeleteCheckpoint(*i, r.name.clone(), r.date.clone()));
-                            }
-                            ui.end_row();
-                            menu.end(ui);
+                let cp_cols = [
+                    Column::new("name", tr("Name")),
+                    Column::new("date", tr("Date")),
+                    Column::new("author", tr("Author")),
+                    Column::new("description", tr("Description")),
+                    Column::new("actions", "").fixed(32.0),
+                ];
+                let mut cp_table = Table::new(ui, "checkpoint_list", &cp_cols).max_height(220.0);
+                if cp_table.fit_all_requested() {
+                    cp_table.fit_all_content(ui, |col| -> Vec<&str> {
+                        match col {
+                            0 => checkpoints.iter().take(500).map(|(_, r)| r.name.as_str()).collect(),
+                            1 => checkpoints.iter().take(500).map(|(_, r)| r.date.as_str()).collect(),
+                            2 => checkpoints.iter().take(500).map(|(_, r)| r.author.as_str()).collect(),
+                            3 => checkpoints.iter().take(500).map(|(_, r)| r.description.as_str()).collect(),
+                            _ => Vec::new(),
                         }
                     });
+                } else if let Some(col) = cp_table.auto_size_column() {
+                    match col {
+                        0 => cp_table.fit_content(ui, col, checkpoints.iter().map(|(_, r)| r.name.as_str())),
+                        1 => cp_table.fit_content(ui, col, checkpoints.iter().map(|(_, r)| r.date.as_str())),
+                        2 => cp_table.fit_content(ui, col, checkpoints.iter().map(|(_, r)| r.author.as_str())),
+                        3 => cp_table.fit_content(ui, col, checkpoints.iter().map(|(_, r)| r.description.as_str())),
+                        _ => {}
+                    }
+                }
+                let mut cp_order: Vec<usize> = (0..checkpoints.len()).collect();
+                if let Some(sort) = cp_table.sort() {
+                    cp_order.sort_by(|&a, &b| {
+                        let cell = |idx: usize| match sort.column {
+                            0 => checkpoints[idx].1.name.as_str(),
+                            1 => checkpoints[idx].1.date.as_str(),
+                            2 => checkpoints[idx].1.author.as_str(),
+                            3 => checkpoints[idx].1.description.as_str(),
+                            _ => "",
+                        };
+                        sort.compare(cell(a), cell(b))
+                    });
+                }
+                let cp_wrap = cp_table.wrap();
+                cp_table.hold_order(ui, &mut cp_order);
+                cp_table.show_wrapped(ui, cp_order.len(), |ui, widths, base_height| {
+                    let font = egui::TextStyle::Body.resolve(ui.style());
+                    cp_order.iter().map(|&idx| {
+                        let r = checkpoints[idx].1;
+                        [r.name.as_str(), r.date.as_str(), r.author.as_str(), r.description.as_str()].iter().enumerate().fold(base_height, |h, (c, txt)| {
+                            let Some(&w) = widths.get(c) else { return h };
+                            h.max(wrapped_cell_height(ui, txt, &font, w))
+                        })
+                    }).collect()
+                }, |_, _| {}, |row_ui, mut row| {
+                    let (i, r) = checkpoints[cp_order[row.index()]];
+                    let menu = row_menu::begin(row_ui, ("checkpoint", &r.name, &r.date, &r.author, &r.description));
+                    let cell_label = |ui: &mut egui::Ui, text: &str| {
+                        let label = if cp_wrap { egui::Label::new(text).wrap() } else { egui::Label::new(text).truncate() };
+                        ui.add(label).on_hover_text(text);
+                    };
+                    row.col(|ui| cell_label(ui, &r.name));
+                    row.col(|ui| cell_label(ui, &r.date));
+                    row.col(|ui| cell_label(ui, &r.author));
+                    row.col(|ui| cell_label(ui, &r.description));
+                    row.col(|ui| {
+                        if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
+                            steps.push(Step::DeleteCheckpoint(i, r.name.clone(), r.date.clone()));
+                        }
+                    });
+                    menu.end_at(row_ui, &[row.response().rect]);
                 });
                 ui.horizontal_wrapped(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut st.checkpoint_name).hint_text(tr("Name")).desired_width(120.0));

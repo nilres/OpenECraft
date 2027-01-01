@@ -197,3 +197,19 @@ fn the_checklist_scrolls_to_an_item_picked_in_the_view() {
         assert_eq!(seen(&mut panel), follow);
     }
 }
+
+#[test]
+fn a_code_selects_the_item_of_its_tag_also_in_another_enclosure() {
+    let mut prj = demo_project();
+    let mut other = prj.layout.enclosures[0].clone();
+    other.items.clear();
+    prj.layout.enclosures.push(other);
+    let (mut st, mut panel) = (MountingUi { enclosure: Some(prj.layout.enclosures.len() - 1), ..Default::default() }, PanelUi::default());
+    st.find(&prj, &mut panel, "-S1");
+    st.sync(&prj, &mut panel);
+    let (e, id) = st.current.unwrap();
+    assert_eq!(prj.layout.enclosures[e].item(id).unwrap().tag, "-S1");
+    assert_eq!(st.enclosure, None);
+    st.find(&prj, &mut panel, "no such code");
+    assert_eq!(st.current, Some((e, id)));
+}

@@ -42,7 +42,7 @@ pub enum Area {
     /// The project without its pages and sections, without what only presents it (info, the forms but
     /// the plot frames and the default frame, General's and those of the standards, report blocks, revisions, review, baselines, workflow,
     /// templates, layers, subprojects, imported sources, check settings but the values a rescue copy lost) and without the counter of new
-    /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices and the rules of the path function texts. The plot frames stay: they place the cross references.
+    /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices, the rules of the path function texts and what the bill of materials has of a harness. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
     Netlist,
@@ -102,14 +102,16 @@ fn rest(prj: &Project) -> Project {
     r.numbering_schemes.clear();
     r.comparison_schemes.clear();
     r.collected_files.clear();
+    r.scheme_bundles = Default::default();
     r.component_classes.clear();
     r.info = Default::default();
     keep_currency(&mut r, prj);
     keep_path_text_rules(&mut r, prj);
+    keep_harness_material(&mut r, prj);
     // The frames give the columns of a cross reference (`frame::reference`).
     r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
     // The standards hold items of the kinds left out here too.
-    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme", "check_scheme", "revision_style", "revision_index_scheme", "component_class"]);
+    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme", "workflow_bundle", "check_scheme", "revision_style", "revision_index_scheme", "component_class"]);
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();
@@ -144,6 +146,13 @@ fn keep_path_text_rules(view: &mut Project, prj: &Project) {
         if let Some(rule) = prj.info.properties.get(key) {
             view.info.properties.insert(key.into(), rule.clone());
         }
+    }
+}
+
+/// Gives `view` what the bill of materials of `prj` has of a harness ([`crate::settings::harness_material`]).
+fn keep_harness_material(view: &mut Project, prj: &Project) {
+    if let Some(choice) = prj.info.properties.get(crate::settings::HARNESS_MATERIAL) {
+        view.info.properties.insert(crate::settings::HARNESS_MATERIAL.into(), choice.clone());
     }
 }
 
@@ -316,6 +325,11 @@ impl<'a> Reader<'a> {
     pub fn connections(&self) -> &'a [Connection] {
         self.read(Area::Connections);
         &self.an.connections
+    }
+
+    /// [`Area::PagesRead`] when the report declares that, else [`Area::Pages`].
+    pub(crate) fn pages_area(&self) -> Area {
+        if self.areas.contains(&Area::PagesRead) { Area::PagesRead } else { Area::Pages }
     }
 
     /// The device index of the analysis, as [`Area::IndexRead`] when the report declares that.
@@ -539,6 +553,8 @@ fn index_reads_alike(a: &Index, b: &Index) -> bool {
         && a.devices.iter().zip(b.devices.iter()).all(|((x, a), (y, b))| x == y && device(a, b))
         && a.interruptions.len() == b.interruptions.len()
         && a.interruptions.iter().zip(b.interruptions.iter()).all(|((x, a), (y, b))| x == y && same(a, b))
+        && a.star_sources.len() == b.star_sources.len()
+        && a.star_sources.iter().zip(b.star_sources.iter()).all(|((x, a), (y, b))| x == y && same(a, b))
 }
 
 /// The project of [`Area::Rest`] as it was compared last, with the `id` of the analysis it was compared for.

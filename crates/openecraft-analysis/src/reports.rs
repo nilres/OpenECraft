@@ -66,7 +66,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
     match kind {
         ReportKind::TableOfContents => toc(prj),
         ReportKind::DeviceList => device_list::device_list(prj, idx, &openecraft_core::tables::ViewUnits::new()),
-        ReportKind::BillOfMaterials => bom(prj, idx, &an.wiring, &an.ends, conns),
+        ReportKind::BillOfMaterials => bom(prj, idx, an, &an.ends),
         ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open, conns),
         ReportKind::PlugDiagram => plug_diagram(prj, netlist, open),
         ReportKind::ConnectionList => connection_list(prj, netlist, open, conns),
@@ -80,6 +80,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::DuctFill => duct_fill_report(prj, &an.duct_fill),
         ReportKind::PanelLegend => diagrams::panel_legend(prj, idx),
         ReportKind::DrillingPattern => drilling_pattern(prj),
+        ReportKind::CutoutLegend => cutout_legend(prj),
         ReportKind::Climate => climate_report(prj),
         ReportKind::TemperatureRise => openecraft_core::climate::rise::table(prj),
         ReportKind::Marking => marking_report(&openecraft_core::marking::markers(prj, idx, conns)),
@@ -184,10 +185,11 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::FluidDeviceGroups => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::groups(&rd.view(&project), rd.index()))))),
         ReportKind::HoseConfiguration => Some((vec![Pages, Rest, Open, Routing], Arc::new(move |rd: &Reader| Ok(fluid_reports::configuration(&rd.view(&project), rd.open(), rd.routing()))))),
         ReportKind::PanelLegend => Some((vec![Rest, Index], Arc::new(|rd: &Reader| Ok(diagrams::panel_legend(&rd.view(&[Rest]), rd.index()))))),
-        // The report forms name the part columns; the layout gives enclosures, rails and ducts, the wiring its ferrules.
+        // The report forms name the part columns; the layout gives enclosures, rails and ducts, the wiring its ferrules,
+        // the 3D routes the length of a sleeve on a harness without a stored topology.
         ReportKind::BillOfMaterials => Some((
-            vec![PagesRead, Rest, Layout, Parts, Forms, IndexRead, Connections, Ends, Wiring],
-            Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[PagesRead, Rest, Layout, Parts, Forms]), rd.index(), rd.wiring(), rd.ends(), rd.connections()))),
+            vec![PagesRead, Rest, Layout, Parts, Forms, IndexRead, Connections, Ends, Wiring, Routing],
+            Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[PagesRead, Rest, Layout, Parts, Forms]), rd.index(), rd, rd.ends()))),
         )),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
         ReportKind::CableDiagram => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_diagram(&rd.view(&project), rd.connections()))))),
@@ -228,6 +230,7 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::Climate => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(climate_report(&rd.view(&project)))))),
         // The pages are where its rows lead to.
         ReportKind::DrillingPattern => Some((vec![Pages, Layout, Parts], Arc::new(|rd: &Reader| Ok(drilling_pattern(&rd.view(&[Pages, Layout, Parts])))))),
+        ReportKind::CutoutLegend => Some((vec![Pages, Layout, Parts], Arc::new(|rd: &Reader| Ok(cutout_legend(&rd.view(&[Pages, Layout, Parts])))))),
         // The pages as they are and as the marked revision holds them.
         ReportKind::RevisionOverview => Some((vec![Pages, Rest, Printing], Arc::new(|rd: &Reader| Ok(revision_overview(&rd.view(&[Pages, Rest, Printing])))))),
         // The locations of the hoses count the columns: a scope of its own, as for the connection list.
@@ -272,6 +275,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::BillOfMaterials => &["BOM", "Parts list"],
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
+        K::CutoutLegend => &["Cut-out legend", "Openings", "Drilling view", "Ausbruchlegende", "Durchbrüche"],
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
@@ -338,18 +342,64 @@ fn drilling_pattern(prj: &Project) -> Table {
     ]);
     t.other_tag_columns = vec![8];
     for e in &prj.layout.enclosures {
-        // Jumps go to the drilling pattern page of the enclosure, else to its layout.
-        let page = prj.pages.iter().position(|pg| pg.kind == PageKind::Drilling(e.id)).or_else(|| prj.pages.iter().position(|pg| pg.kind == PageKind::Mounting(e.id)));
+        let page = drilling_page(prj, e);
         for f in openecraft_core::production::drilling(e, &prj.parts) {
             let face = panel::Sheet { face: f.face, leaf: f.leaf }.front_title(e);
             for (k, kind) in f.kinds.iter().enumerate() {
                 for x in f.features.iter().filter(|x| x.kind == k) {
-                    let item = e.item(x.item).map(|i| if i.tag.is_empty() { i.kind.title().to_string() } else { i.tag.clone() }).or_else(|| panel::plane(e, x.item).map(|pl| pl.name.clone())).unwrap_or_default();
+                    let item = machined_for(e, x.item);
                     let row = vec![e.name.clone(), face.clone(), kind.label.clone(), openecraft_core::production::dim(x.x), openecraft_core::production::dim(x.y), kind.size(), kind.thread(), kind.operation().to_string(), item];
                     t.push(row, page.map(|pg| (pg, x.item)));
                 }
                 let total = vec![e.name.clone(), face.clone(), kind.label.clone(), String::new(), String::new(), kind.size(), kind.thread(), tr_fmt!("{} in all", kind.count), String::new()];
                 t.push(total, None);
+            }
+        }
+    }
+    t
+}
+
+/// The page the holes and cutouts of an enclosure are shown on: its drilling pattern, else its layout.
+fn drilling_page(prj: &Project, e: &panel::Enclosure) -> Option<usize> {
+    let of = |kind: PageKind| prj.pages.iter().position(|pg| pg.kind == kind);
+    of(PageKind::Drilling(e.id)).or_else(|| of(PageKind::Mounting(e.id)))
+}
+
+/// What a hole or cutout is for: the tag of the item, else its kind, or the name of the mounting plane.
+fn machined_for(e: &panel::Enclosure, id: u64) -> String {
+    e.item(id).map(|i| if i.tag.is_empty() { i.kind.title().to_string() } else { i.tag.clone() }).or_else(|| panel::plane(e, id).map(|pl| pl.name.clone())).unwrap_or_default()
+}
+
+/// Every cutout of the faces of the enclosures: its letter on the drilling pattern page, its shape, its middle from the
+/// bottom left corner of the face (as the NC data), its size before it is turned, corner radius and turn, and the item
+/// it is for.
+fn cutout_legend(prj: &Project) -> Table {
+    use openecraft_core::production::dim;
+    let mut t = Table::with_widths(&[
+        (tr_const!("Enclosure"), 0.7),
+        (tr_const!("Face"), 0.9),
+        (tr_const!("Kind"), 0.4),
+        (tr_const!("Shape"), 0.9),
+        (tr_const!("X (mm)"), 0.6),
+        (tr_const!("Y (mm)"), 0.6),
+        (tr_const!("Width (mm)"), 0.6),
+        (tr_const!("Height (mm)"), 0.6),
+        (tr_const!("Corner radius (mm)"), 0.6),
+        (tr_const!("Turn (°)"), 0.5),
+        (tr_const!("Item"), 0.9),
+    ]);
+    t.other_tag_columns = vec![10];
+    let some = |v: f32| if v.abs() < 0.05 { String::new() } else { dim(v) };
+    for e in &prj.layout.enclosures {
+        let page = drilling_page(prj, e);
+        for f in openecraft_core::production::drilling(e, &prj.parts) {
+            let face = panel::Sheet { face: f.face, leaf: f.leaf }.front_title(e);
+            for x in &f.features {
+                let kind = &f.kinds[x.kind];
+                let Some(o) = &kind.opening else { continue };
+                let (radius, turn) = if o.is_round() { (0.0, 0.0) } else { (o.radius, o.angle) };
+                let row = vec![e.name.clone(), face.clone(), kind.label.clone(), o.shape_title().to_string(), dim(x.x), dim(x.y), dim(o.w), dim(o.h), some(radius), some(turn), machined_for(e, x.item)];
+                t.push(row, page.map(|pg| (pg, x.item)));
             }
         }
     }
@@ -650,6 +700,8 @@ pub(crate) const PART_COLUMNS: [PartColumn; 3] = [
 #[derive(Debug, Default, PartialEq)]
 pub(crate) struct BomGroup {
     pub qty: f32,
+    /// More than `qty` is needed: a length is not known.
+    pub open: bool,
     pub used: Vec<String>,
     pub components: Vec<(String, f32)>,
 }
@@ -667,7 +719,7 @@ fn add_components(to: &mut Vec<(String, f32)>, components: impl IntoIterator<Ite
 /// The lines of the bill of materials by part number: the devices' parts and the components of
 /// their assemblies from the bill of parts (roadmap 2.22), then harnesses, cables, field, layout,
 /// wiring and marking material, whose assemblies are expanded the same way.
-pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core::production::Ends, conns: &[Connection]) -> BTreeMap<String, BomGroup> {
+pub(crate) fn bom_groups(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> BTreeMap<String, BomGroup> {
     let mut groups: BTreeMap<String, BomGroup> = BTreeMap::new();
     for r in openecraft_core::bill::bill_of_parts(prj, idx, openecraft_core::bill::Scope::Project) {
         match r.within.first() {
@@ -690,9 +742,21 @@ pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends
         g.used.extend(used);
         *loose.entry(part.to_string()).or_default() += qty;
     };
-    // Finished harnesses per piece.
-    for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
-        add(&h.part, 1.0, &mut std::iter::once(h.tag.clone()));
+    // Harnesses per piece, by their material or both, as the project says.
+    let mut taken = openecraft_core::production::Taken::default();
+    let mut open: BTreeSet<String> = BTreeSet::new();
+    for h in &prj.harnesses {
+        let (part, material) = openecraft_core::harness::material::billed(prj, h);
+        if part {
+            add(&h.part, 1.0, &mut std::iter::once(h.tag.clone()));
+        }
+        // Its wires are noted also where only the part counts: their ferrules come with it.
+        for l in openecraft_core::harness::material::lines(prj, an, ends, h, &mut taken).into_iter().filter(|_| material) {
+            add(&l.part, l.quantity, &mut std::iter::once(h.tag.clone()));
+            if l.unknown {
+                open.insert(l.part);
+            }
+        }
     }
     // Metered cable without a length must not become one metre of material.
     for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
@@ -708,17 +772,22 @@ pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends
     for (part, qty, used) in panel::layout_material(prj) {
         add(&part, qty, &mut used.into_iter());
     }
-    // Ferrules and terminals of the routed panel wiring.
-    for (part, n) in openecraft_core::production::terminal_material(prj, ends, wiring) {
+    // Ferrules and terminals of the other wires of the panel.
+    for (part, n) in openecraft_core::production::terminal_material_beside(prj, ends, an.wiring(), taken) {
         add(&part, n as f32, &mut std::iter::once("wiring".to_string()));
     }
     // Marker material.
-    for (part, n) in openecraft_core::marking::material_counts(prj, idx, conns) {
+    for (part, n) in openecraft_core::marking::material_counts(prj, idx, an.connections()) {
         add(&part, n as f32, &mut std::iter::once("marking".to_string()));
     }
     for (part, qty) in loose {
         if let Some(g) = groups.get_mut(&part) {
             add_components(&mut g.components, openecraft_core::parts::assembly_components(prj, &part, qty));
+        }
+    }
+    for part in open {
+        if let Some(g) = groups.get_mut(&part) {
+            g.open = true;
         }
     }
     groups
@@ -742,7 +811,7 @@ fn bom_part_columns(prj: &Project, own: &[Text]) -> Vec<&'static openecraft_core
 
 /// The bill of materials; besides its own columns the part data its forms name (identifier,
 /// order number, supplier, weight …), shown only by the forms that choose them.
-fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core::production::Ends, conns: &[Connection]) -> Table {
+fn bom(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Pos"), 0.5),
         (tr_const!("Qty"), 0.6),
@@ -764,7 +833,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core
         t.widths.push(1.2);
     }
     let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
-    let groups = bom_groups(prj, idx, wiring, ends, conns);
+    let groups = bom_groups(prj, idx, an, ends);
     // Metered cable without a length: its quantity is not known.
     let unknown_lengths: BTreeSet<&String> = prj
         .cables
@@ -777,14 +846,14 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], ends: &openecraft_core
     let cuts = panel::cut_pieces(prj);
     // Totals per currency: prices in different currencies are never added up.
     let mut sums: BTreeMap<String, (f32, bool)> = BTreeMap::new();
-    for (i, (part, BomGroup { qty, used: tags, components })) in groups.iter().enumerate() {
+    for (i, (part, BomGroup { qty, open, used: tags, components })) in groups.iter().enumerate() {
         let pd = openecraft_core::parts::shown_part(prj, part).map(std::borrow::Cow::into_owned).unwrap_or_else(|| Part {
             description: "(part not in project – synchronize parts)".into(),
             currency: Some(openecraft_core::parts::currency(prj)).filter(|c| !c.is_empty()).unwrap_or(Part::default().currency),
             ..Default::default()
         });
         let total = pd.total_price(*qty);
-        let unknown_length = unknown_lengths.contains(part);
+        let unknown_length = *open || unknown_lengths.contains(part);
         // No price in the currency chosen for the project: the sum is not known either.
         let unpriced = openecraft_core::parts::price_missing(prj, &pd);
         let unknown = unknown_length || unpriced;
