@@ -2636,3 +2636,15 @@ fn connections_are_filtered_by_kind_and_administration() {
     }
     assert_eq!(c(JumperKind::RAIL, "", &[], false), ("rail", "jumper"));
 }
+
+/// F06.12: a net gives the frequency and the counter potentials of its potential.
+#[test]
+fn a_net_gives_the_frequency_and_the_counter_potentials() {
+    let mut prj = demo_project();
+    let l1 = prj.potentials.iter_mut().find(|p| p.name == "L1").unwrap();
+    (l1.frequency, l1.counters) = (50.0, vec!["N".into(), "L2".into()]);
+    let an = Analysis::build(&prj);
+    let def = ReportDef { root: ReportRoot::Net, filter: "name = \"L1\"".into(), columns: ["frequency", "counter_potentials"].map(|f| col("X", f, 1.0)).to_vec(), ..ReportDef::default() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    assert_eq!(rows, [["50 Hz", "N, L2"]]);
+}

@@ -13,6 +13,7 @@
 (no category)	(keine Kategorie)	(sans catégorie)	(sin categoría)
 (none: columns tag, id, description, part)	(keins: Spalten tag, id, description, part)	(aucun : colonnes tag, id, description, part)	(ninguno: columnas tag, id, description, part)
 (not docked)	(nicht angedockt)	(non ancré)	(sin acoplar)
+(not stated)	(nicht angegeben)	(non indiqué)	(no indicado)
 (project default)	(Projektstandard)	(valeur par défaut du projet)	(valor predeterminado del proyecto)
 (repairable)	(reparierbar)	(réparable)	(reparable)
 (set in the program)	(im Programm eingestellt)	(défini dans le programme)	(definido en el programa)
@@ -1140,6 +1141,7 @@ Could not prepare the recovery data.	Die Wiederherstellungsdaten konnten nicht v
 Could not save the sign-in preference on this device.	Anmeldeeinstellung konnte auf diesem Gerät nicht gespeichert werden.	Impossible d'enregistrer la préférence de connexion sur cet appareil.	No se pudo guardar la preferencia de inicio de sesión en este dispositivo.
 Counted as 0 kg, no part: {}	Mit 0 kg gezählt, ohne Artikel: {}	Comptés pour 0 kg, sans article : {}	Contados como 0 kg, sin artículo: {}
 Counted as 0 kg, no weight: {}	Mit 0 kg gezählt, ohne Gewicht: {}	Comptées pour 0 kg, sans poids : {}	Contadas como 0 kg, sin peso: {}
+Counter potentials	Gegenpotenziale	Contre-potentiels	Contrapotenciales
 Counter-clockwise, about the middle of the cutout	Gegen den Uhrzeigersinn, um die Mitte des Ausschnitts	Dans le sens inverse des aiguilles d'une montre, autour du milieu de la découpe	En sentido antihorario, alrededor del centro del recorte
 Counter-clockwise, e.g. 90 for texts running upwards	Gegen den Uhrzeigersinn, z. B. 90 für nach oben laufende Texte	Dans le sens antihoraire, p. ex. 90 pour des textes montants	En sentido antihorario, p. ej. 90 para textos que suben
 Counting the findings of the safety checks	Meldungen der Sicherheitsprüfungen werden gezählt	Comptage des messages des vérifications de sécurité	Recuento de los mensajes de las comprobaciones de seguridad
@@ -3531,6 +3533,7 @@ Posts	Pfosten	Pieux	Postes
 Potential continues through the poles	Potenzial wird durch die Pole weitergeführt	Le potentiel traverse les pôles	El potencial continúa a través de los polos
 Potential {}	Potenzial {}	Potentiel {}	Potencial {}
 Potential: {}	Potenzial: {}	Potentiel : {}	Potencial: {}
+Potentials a consumer on this one may also be connected to; the check reports a consumer between two that do not go together	Potenziale, an die ein Verbraucher an diesem auch angeschlossen sein darf; die Prüfung meldet einen Verbraucher zwischen zweien, die nicht zusammengehören	Potentiels auxquels un consommateur sur celui-ci peut aussi être raccordé ; la vérification signale un consommateur entre deux qui ne vont pas ensemble	Potenciales a los que también puede conectarse un consumidor de este; la comprobación notifica un consumidor entre dos que no van juntos
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Leistung und Strom der Verbraucher des Netzes (Motoren, Antriebe, Heizungen, Netzgeräte, Transformatoren), die Last jedes Schutzorgans, der Bedarf mit Gleichzeitigkeitsfaktor und die Lastbilanz der Netzgeräte.	Puissance et courant des charges du réseau (moteurs, variateurs, chauffages, alimentations, transformateurs), charge de chaque appareil de protection, demande avec facteur de simultanéité et bilan de charge des alimentations.	Potencia y corriente de las cargas de la red (motores, accionamientos, calefactores, fuentes de alimentación, transformadores), carga de cada dispositivo de protección, demanda con factor de simultaneidad y balance de carga de las fuentes de alimentación.
 Power loss at 80 %	Verlustleistung bei 80 %	Puissance dissipée à 80 %	Pérdidas al 80 %
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Verlustleistung, die die Artikel nicht abdecken (technische Daten Power loss: 7.5 W)	Puissance dissipée non couverte par les articles (données techniques Power loss: 7.5 W)	Potencia disipada no cubierta por los artículos (datos técnicos Power loss: 7.5 W)

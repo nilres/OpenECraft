@@ -77,6 +77,12 @@ Netzes freigegeben sind, wird es in Auswertungen, Fertigungsdaten und im Schalts
 ein anderes Gehäuse kommt; sobald eine seiner Seiten in der nächsten Revision geändert wird, ergibt sich die Reihenfolge wieder aus dem Definitionspunkt, der
 Zeichnung und dem Schaltschrankaufbau. Die Prüfung *Verdrahtungsreihenfolge von Netzen* nennt ein Netz, das andere Anschlüsse hat als bei seiner Freigabe.
 
+Ein Potenzial nennt seine **Frequenz** und seine **Gegenpotenziale**: die, an die ein Verbraucher an ihm auch angeschlossen sein darf (`N`, `L2`
+und `L3` für `L1`). Die Prüfung der Potenzialdefinitionen meldet einen Motor, eine Heizung, eine Spule, ein Ventil, eine Bremse, eine Leuchte oder
+eine Steckdose zwischen zwei Potenzialen, von denen eines seine Gegenpotenziale nennt und keines das andere; ein Schutzleiter passt zu jedem
+Potenzial. Sie kennt nur die Potenziale, die den Verbraucher mit Namen, durch Sicherungen oder Hauptkontakte erreichen: Eine Spule hinter einem
+Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht. `set_potential` nimmt `frequency` und `counter_potentials`.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

@@ -76,6 +76,12 @@ liberadas, se cablea en ese orden en los informes, los datos de fabricación y l
 de sus páginas se cambia en la revisión siguiente, el orden vuelve a venir del punto de definición, del dibujo y de la disposición del armario. La comprobación
 *Orden de cableado de las redes* nombra una red que tiene otros puntos de conexión que en su liberación.
 
+Un potencial indica su **frecuencia** y sus **contrapotenciales**: aquellos a los que también puede conectarse un consumidor de él (`N`, `L2` y
+`L3` para `L1`). La comprobación de las definiciones de potencial notifica un motor, un calefactor, una bobina, una válvula, un freno, una lámpara o un
+enchufe entre dos potenciales de los que uno indica sus contrapotenciales y ninguno nombra al otro; un conductor de protección va con todo
+potencial. Solo conoce los potenciales que llegan al consumidor por su nombre, a través de fusibles o de contactos principales: una bobina tras un
+contacto de mando no se comprueba, y un potencial sin contrapotenciales tampoco. `set_potential` toma `frequency` y `counter_potentials`.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

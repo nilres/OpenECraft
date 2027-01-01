@@ -71,6 +71,12 @@ that order in reports, production data and the panel layout, also when a device 
 revision, the order comes from the definition point, the drawing and the panel layout again. The check *Wiring order of nets* names a net that has other
 connection points than at its release.
 
+A potential states its **frequency** and its **counter potentials**: those a consumer on it may also be connected to (`N`, `L2` and `L3` for
+`L1`). The check of the potential definitions reports a motor, heater, coil, valve, brake, lamp or socket between two potentials of which one
+states its counter potentials and neither names the other; a protective conductor goes with every potential. It knows only the potentials that
+reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
+without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are
