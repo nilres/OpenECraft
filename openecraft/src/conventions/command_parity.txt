@@ -277,6 +277,7 @@ crates/openecraft-canvas/src/panel_ui/hand_ui.rs::hand_menu	command	set_route_sl
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::joint_menu	gap	follow_route; not certain for joining and settling routes
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::stack_menu	command	stack_route
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::strip_menu	command	strip_cable
+crates/openecraft-canvas/src/panel_ui/harness_edit3d.rs::put	command	set_harness_segment set_harness_fixing set_harness_protection
 crates/openecraft-canvas/src/panel_ui/harness_edit3d.rs::segment_menu	command	split_harness_segment join_harness_segments set_harness_segment set_harness_fixing set_harness_protection add_route_rule edit_route_rule
 crates/openecraft-canvas/src/panel_ui/pairs_ui.rs::drag_in_3d	command	set_panel_item mount_panel_item
 crates/openecraft-canvas/src/panel_ui/pairs_ui.rs::place_in_3d	command	place_panel_device mount_panel_item

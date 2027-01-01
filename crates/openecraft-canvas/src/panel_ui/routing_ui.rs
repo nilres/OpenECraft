@@ -564,10 +564,25 @@ pub(super) fn nearest_on<K: Copy>(segments: impl Iterator<Item = (K, [f32; 3], [
         let t = if l2 > 1e-9 { ((aq.x * ab.x + aq.y * ab.y) / l2).clamp(0.0, 1.0) } else { 0.0 };
         let d = openecraft_core::geom::dist_to_segment(q, fa, fb);
         if best.is_none_or(|(n, _)| d < n) {
-            best = Some((d, add(a, openecraft_core::parts::vec3::scale(sub(b, a), t))));
+            let on = |u: f32| add(a, openecraft_core::parts::vec3::scale(sub(b, a), u));
+            best = Some((d, on(share_drawn_at(t, |u| flat(k, on(u)).map(|f| ((f.x - fa.x) * ab.x + (f.y - fa.y) * ab.y) / l2)))));
         }
     }
     best.map(|(d, at)| (at, d))
+}
+
+/// The share of a stretch that is drawn at the share `t` of its picture (`drawn`: where a share is drawn): in perspective
+/// its near part takes more of the picture.
+fn share_drawn_at(t: f32, drawn: impl Fn(f32) -> Option<f32>) -> f32 {
+    if t <= 0.0 || t >= 1.0 || drawn(t).is_none_or(|d| (d - t).abs() < 1e-4) {
+        return t;
+    }
+    let (mut from, mut to) = (0.0, 1.0);
+    for _ in 0..20 {
+        let mid = (from + to) / 2.0;
+        if drawn(mid).is_some_and(|d| d < t) { from = mid } else { to = mid }
+    }
+    (from + to) / 2.0
 }
 
 /// The control point of `handles` (each where it is on the screen) within [`PICK`]

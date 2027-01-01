@@ -2765,6 +2765,10 @@ fn points_move_on_the_face_they_are_seen_on() {
     let segments = [((), [0.0, 0.0, 0.0], [100.0, 0.0, 50.0])].into_iter();
     let (at, d) = routing_ui::nearest_on(segments, |_, v| Some(p(v[0], v[1])), p(40.0, 3.0)).unwrap();
     assert!(vec3::dist(at, [40.0, 0.0, 20.0]) < 1e-3 && (d - 3.0).abs() < 1e-3, "{at:?} {d}");
+    // In perspective the middle of the picture of a stretch into the depth is nearer to the eye than its middle.
+    let deep = [((), [0.0, 0.0, 100.0], [100.0, 0.0, 300.0])].into_iter();
+    let (at, _) = routing_ui::nearest_on(deep, |_, v| Some(p(600.0 * v[0] / v[2], 0.0)), p(100.0, 0.0)).unwrap();
+    assert!(vec3::dist(at, [25.0, 0.0, 150.0]) < 1e-2, "{at:?}");
 }
 
 #[test]
