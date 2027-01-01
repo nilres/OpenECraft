@@ -1380,6 +1380,7 @@ Number of sheets	图纸张数
 Number of switch positions	开关挡位数
 Number of symbols	符号数
 Number of undo steps	撤销步数
+Numbering schemes of terminals and pins	端子和引脚的编号方案
 Numbering schemes of the library items	库条目的编号方案
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
@@ -2318,6 +2319,7 @@ The number of the simulation step is too large: {}	仿真步骤中的数值过�
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	类型 {} 的编号方案来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	编号方案 {} 来自标准 {}：要更改项目自己的方案，请从标准中删除它，或将该标准从列表中移除
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
@@ -2336,6 +2338,7 @@ The pages were changed after the submission; submit the revision again	提交后
 The pairs the current passes through name connection point {}, which the definition does not have	电流通过的连接点对中有定义没有的连接点 {}
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The part {} belongs in {}	部件 {} 应位于 {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	部件多次给出标识 {}，或某个不参与编号的端子已使用它；请标记要编号的行
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	图纸中屏蔽的连接端与电缆的设置不同; 连接列表以图纸为准。解决方法: 在屏蔽连接的每一端放置电缆屏蔽符号, 或更改电缆屏蔽的端部设置。
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积

@@ -371,6 +371,7 @@ Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
 Label	ラベル
+Labeling scheme	ラベリングスキーム
 Language	言語
 Languages	言語
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	許容される最大のグレア評価(UGR)、10～40。0: 用途の値
@@ -782,6 +783,7 @@ Restore	復元
 Result	結果
 Reviewer	レビュー担当者
 Revision	リビジョン
+Revision style	リビジョンスタイル
 Revision {}	リビジョン {}
 Rework	手直し
 Right	右
@@ -931,6 +933,7 @@ The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
+The numbering scheme needs a name	番号体系には名前が必要です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
 The part number must not be empty	部品番号は空にできません
 The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
@@ -940,6 +943,7 @@ The price refers to this many units	価格はこの数量に対するもので�
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The project has no collected file {}	取り込んだファイル {} はプロジェクトにありません
+The project has no numbering scheme {}	プロジェクトに番号体系 {} はありません
 The project name is empty	プロジェクト名が空です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	敷地の基準点に緯度と経度がありません: 太陽の位置を決められません
@@ -1047,6 +1051,7 @@ Wired	配線済み
 Wires	電線
 Wiring	配線作業
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	暗い場所で危険な作業が行われます: 非常時、この領域はその照度の10分の1、少なくとも 15 lx を保ちます
+Workflow bundles	スキームセット
 Working plane	作業面
 X position in mm (not for a whole page)	X 位置 (mm、ページ全体には使用しません)
 Y position in mm, downwards (not for a whole page)	Y 位置 (mm、下向き、ページ全体には使用しません)

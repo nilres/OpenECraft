@@ -15,6 +15,7 @@
 (set, type to replace)	(angiven, skriv för att ersätta)
 (standard columns)	(standardkolumner)
 (top level)	(översta nivån)
+(unchanged)	(oförändrat)
 (whole project)	(hela projektet)
 (your grid size)	(din rutnätsstorlek)
 * (all)	* (alla)
@@ -840,6 +841,7 @@ Description {}	Beskrivning {}
 Descriptions	Beskrivningar
 Deselect	Avmarkera
 Designation side	Beteckningens sida
+Designations of the parts	Artiklarnas beteckningar
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Designations with letters	Beteckningar med bokstäver
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
@@ -1532,7 +1534,6 @@ KiCad netlist	KiCad-nätlista
 LM Studio (on this computer)	LM Studio (på den här datorn)
 Label (grey)	Etikett (grå)
 Label field	Etikettfält
-Labeling scheme	Märkningsschema
 Ladder rungs	Stegpinnar
 Landscape	Liggande
 Large dot	Stor punkt
@@ -1953,6 +1954,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Inga dragna ledningar: placera apparaterna i skåplayouten.
 No saved views yet.	Inga sparade vyer ännu.
 No saved workspaces yet.	Inga sparade arbetsytor ännu.
+No scheme	Inget schema
 No segments yet: add one, or import a CSV / Excel file.	Inga segment ännu: lägg till ett eller importera en CSV- / Excel-fil.
 No segments yet: draw them in the plant layout.	Inga avsnitt ännu: rita dem i anläggningslayouten.
 No shortcut	Inget kortkommando
@@ -2520,6 +2522,7 @@ Remove numbers	Ta bort nummer
 Remove part	Ta bort artikel
 Remove profile	Ta bort profil
 Remove property	Ta bort egenskap
+Remove scheme	Ta bort schema
 Remove segment	Ta bort segment
 Remove station	Ta bort station
 Remove the definition (pages and devices keep the identifier)	Ta bort definitionen (sidor och apparater behåller beteckningen)
@@ -2627,7 +2630,6 @@ Review	Granskning
 Review ({})	Granskning ({})
 Revision marks	Revisionsmarkeringar
 Revision overview	Revisionsöversikt
-Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} godkänd av {}
 Revision {} created	Revision {} skapad
 Revision {} rejected by {}	Revision {} avvisad av {}
@@ -3377,6 +3379,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
+The project uses the schemes of {}	Projektet använder scheman från {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet skulle sparas som {}. Där finns redan ett projekt, som skulle ersättas.
 The project's list; a change here gives the kind a list of its own.	Projektets lista; en ändring här ger slaget en egen lista.
 The project's own page templates as a file	Projektets egna sidmallar som en fil
@@ -3399,6 +3402,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Rummen på en nivå med sina armaturer och den beräknade belysningsstyrkan som karta; armaturer i taket flyttas här
 The rooms of the level side by side; click the level again for all of the plant	Planets rum sida vid sida; klicka på planet igen för hela anläggningen
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Rummen med krävd och uppnådd belysningsstyrka och jämnhet; ett klick visar rummet
+The scheme has this rule already	Schemat har redan den här regeln
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valda apparaten markeras på alla sidor: en spole med alla dess kontakter, apparatens övriga funktioner
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände
@@ -3487,6 +3491,7 @@ This representation has no drawing to place	Den här representationen har ingen 
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
+Those the function templates of the parts name; a row without one stays as it is	De som artiklarnas funktionsmallar anger; en rad utan någon förblir som den är
 Three fingers	Tre fingrar
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Här måste tre ledare mötas: en i dess riktning och två tvärs över. Till dess kedjas förbindelsen i schemats ordning.
 Three-phase short-circuit current at the supply point	Trefasig kortslutningsström vid matningspunkten
@@ -3584,6 +3589,7 @@ Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
 Use main terminals	Använd huvudplintar
+Use schemes	Använd scheman
 Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
 Used by {} pages	Används av {} sidor
@@ -3911,6 +3917,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast sida från ett annat projekt)
 {} (in development)	{} (under utveckling)
 {} (locked by {})	{} (låst av {})
+{} (missing)	{} (saknas)
 {} (no such device)	{} (ingen sådan apparat)
 {} (not placed in the layout)	{} (inte placerad i layouten)
 {} (own list)	{} (egen lista)

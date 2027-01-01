@@ -19,6 +19,7 @@
 (set, type to replace)	(asetettu, kirjoita korvataksesi)
 (standard columns)	(vakiosarakkeet)
 (top level)	(ylin taso)
+(unchanged)	(ennallaan)
 (unit of the property)	(ominaisuuden yksikkö)
 (whole project)	(koko projekti)
 (your grid size)	(oma ruudukon kokosi)
@@ -1283,6 +1284,7 @@ Description {}	Kuvaus {}
 Descriptions	Kuvaukset
 Deselect	Poista valinta
 Designation side	Merkinnän puoli
+Designations of the parts	Osien nimitykset
 Designations separated by blanks; empty: those of the symbol	Tunnukset välilyönnein erotettuina; tyhjä: symbolin tunnukset
 Designations with letters	Kirjaimia sisältävät nimitykset
 Destination: each end shows the connection point at the other end	Kohde: kumpikin pää näyttää toisen pään liitäntäpisteen
@@ -2068,7 +2070,6 @@ Import parts (CSV / JSON)…	Tuo osia (CSV / JSON)…
 Import parts…	Tuo osia…
 Import plot styles…	Tuo tulostustyylit…
 Import project of another program…	Tuo toisen ohjelman projekti…
-Import scheme	Tuontimalli
 Import scheme {} removed	Tuontimalli {} poistettu
 Import scheme {} saved	Tuontimalli {} tallennettu
 Import selected ({})	Tuo valitut ({})
@@ -2253,7 +2254,6 @@ L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything bl
 LM Studio (on this computer)	LM Studio (tällä tietokoneella)
 Label (grey)	Merkintä (harmaa)
 Label field	Merkintäkenttä
-Labeling scheme	Merkintäskeema
 Labels	Merkinnät
 Ladder rungs	Tikapuun askelmat
 Landscape	Vaakasuunta
@@ -2841,6 +2841,7 @@ No routed wires: place the devices in the panel layout.	Ei reititettyjä johtoja
 No saved sign-in is available. Sign in with your password.	Tallennettua kirjautumista ei ole. Kirjaudu salasanalla.
 No saved views yet.	Ei vielä tallennettuja näkymiä.
 No saved workspaces yet.	Ei vielä tallennettuja työtiloja.
+No scheme	Ei kaavaa
 No segments yet: add one, or import a CSV / Excel file.	Ei vielä segmenttejä: lisää segmentti tai tuo CSV- / Excel-tiedosto.
 No segments yet: draw them in the plant layout.	Ei vielä osuuksia: piirrä ne laitoksen sijoituskuvaan.
 No shaft yet: cables, tubes and pipes run through shafts from level to level.	Ei vielä kuilua: kaapelit, letkut ja putket kulkevat kuilujen kautta kerroksesta toiseen.
@@ -3656,6 +3657,7 @@ Remove part	Poista osa
 Remove profile	Poista profiili
 Remove property	Poista ominaisuus
 Remove resolved check messages	Poista ratkaistut tarkistusviestit
+Remove scheme	Poista kaava
 Remove segment	Poista segmentti
 Remove shield	Poista suojavaippa
 Remove station	Poista asema
@@ -3808,7 +3810,6 @@ Review changes	Tarkista muutokset
 Revision markers	Revisiomerkit
 Revision marks	Revisiomerkinnät
 Revision overview	Revisioiden yleiskatsaus
-Revision style	Revisiotyyli
 Revision {} approved by {}	{1} hyväksyi revision {0}
 Revision {} changed	Revisio {} muutettu
 Revision {} created	Revisio {} luotu
@@ -4968,6 +4969,7 @@ The project server {} could not open {}.	Projektipalvelin {} ei voinut avata pro
 The project session has ended (it expired or the server restarted). The project is opened again with your sign-in; your changes are kept.	Projektin istunto on päättynyt (se vanheni tai palvelin käynnistyi uudelleen). Projekti avataan uudelleen kirjautumisellasi; muutoksesi säilyvät.
 The project session has ended: opening the project again…	Projektin istunto on päättynyt: projektia avataan uudelleen…
 The project the files were read for is closed: none was taken	Projekti, jota varten tiedostot luettiin, on suljettu: yhtään ei otettu käyttöön
+The project uses the schemes of {}	Projekti käyttää kaavioita paketista {}
 The project was not saved.	Projektia ei tallennettu.
 The project would be saved as {}. There is a project already, which would be replaced.	Projekti tallennettaisiin nimellä {}. Siellä on jo projekti, joka korvattaisiin.
 The project's list; a change here gives the kind a list of its own.	Projektin luettelo; muutos tässä antaa lajille oman luettelon.
@@ -5009,6 +5011,7 @@ The saved sign-in belongs to a different account. Sign in again.	Tallennettu kir
 The saved sign-in could not be checked. Check the connection or sign in with your password.	Tallennettua kirjautumista ei voitu tarkistaa. Tarkista yhteys tai kirjaudu salasanalla.
 The saved sign-in has expired or was revoked. Sign in again.	Tallennettu kirjautuminen on vanhentunut tai peruttu. Kirjaudu uudelleen.
 The saved sign-in was removed from this device.	Tallennettu kirjautuminen poistettiin tältä laitteelta.
+The scheme has this rule already	Kaavassa on jo tämä sääntö
 The second channel is identical to the first: its devices are installed twice	Toinen kanava on sama kuin ensimmäinen: sen laitteet on asennettu kahteen kertaan
 The second fault is checked at the line-to-earth voltage	Toinen vika tarkistetaan vaihe–maa-jännitteellä
 The selected device in the 3D view of its cabinet or room, seen from close by	Valittu laite keskuskaappinsa tai tilansa 3D-näkymässä lähietäisyydeltä
@@ -5150,6 +5153,7 @@ This window can neither host the project on the share nor reach the program that
 This window shows panes of several projects: drop the file onto the main window or onto the window of a project	Tässä ikkunassa näkyy usean projektin ruutuja: pudota tiedosto pääikkunaan tai projektin ikkunaan
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Tämä ikkuna näyttää useiden projektien ruutuja: pudota projekti pääikkunaan tai jonkin projektin ikkunaan
 This working copy has a new client number: commit the change, then pull again	Tällä työkopiolla on uusi asiakasnumero: commitoi muutos ja tee sitten pull uudelleen
+Those the function templates of the parts name; a row without one stays as it is	Ne, jotka osien toimintomallit nimeävät; rivi, jolla ei ole sellaista, säilyy ennallaan
 Three fingers	Kolme sormea
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tässä on kohdattava kolme johdinta: yksi sen suunnassa ja kaksi poikittain. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Three-phase short-circuit current at the supply point	Kolmivaiheinen oikosulkuvirta syöttöpisteessä
@@ -5289,6 +5293,7 @@ Use key	Käytä avainta
 Use main terminals	Käytä pääriviliittimiä
 Use plugin default	Käytä laajennuksen oletusta
 Use saved sign-in	Käytä tallennettua kirjautumista
+Use schemes	Käytä kaavioita
 Use the project's list	Käytä projektin luetteloa
 Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
 Used by {} pages	Käytössä {} sivulla
@@ -5731,6 +5736,7 @@ x {}, z {}	x {}, z {}
 {} (frozen page)	{} (jäädytetty sivu)
 {} (in development)	{} (kehitteillä)
 {} (locked by {})	{} (lukinnut {})
+{} (missing)	{} (puuttuu)
 {} (no page)	{} (ei sivua)
 {} (no such device)	{} (laitetta ei ole)
 {} (not placed in the layout)	{} (ei sijoitettu asennukseen)

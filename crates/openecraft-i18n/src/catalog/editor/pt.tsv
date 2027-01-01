@@ -15,6 +15,7 @@
 (set, type to replace)	(definida, digite para substituir)
 (standard columns)	(colunas padrão)
 (top level)	(nível superior)
+(unchanged)	(inalterado)
 (whole project)	(projeto inteiro)
 (your grid size)	(seu tamanho de grade)
 * (all)	* (todos)
@@ -840,6 +841,7 @@ Description {}	Descrição {}
 Descriptions	Descrições
 Deselect	Desmarcar
 Designation side	Lado da designação
+Designations of the parts	Designações das peças
 Designations separated by blanks; empty: those of the symbol	Designações separadas por espaços; vazio: as do símbolo
 Designations with letters	Designações com letras
 Destination: each end shows the connection point at the other end	Destino: cada extremidade mostra o ponto de conexão da outra extremidade
@@ -1532,7 +1534,6 @@ KiCad netlist	Netlist do KiCad
 LM Studio (on this computer)	LM Studio (neste computador)
 Label (grey)	Rótulo (cinza)
 Label field	Campo de rótulo
-Labeling scheme	Esquema de etiquetagem
 Ladder rungs	Degraus da escada
 Landscape	Paisagem
 Large dot	Ponto grande
@@ -1953,6 +1954,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Nenhum fio roteado: posicione os dispositivos no layout do painel.
 No saved views yet.	Ainda não há vistas salvas.
 No saved workspaces yet.	Ainda não há espaços de trabalho salvos.
+No scheme	Nenhum esquema
 No segments yet: add one, or import a CSV / Excel file.	Ainda não há segmentos: adicione um ou importe um arquivo CSV / Excel.
 No segments yet: draw them in the plant layout.	Ainda não há trechos: desenhe-os no layout da planta.
 No shortcut	Nenhum atalho
@@ -2520,6 +2522,7 @@ Remove numbers	Remover números
 Remove part	Remover peça
 Remove profile	Remover perfil
 Remove property	Remover propriedade
+Remove scheme	Remover esquema
 Remove segment	Remover segmento
 Remove station	Remover estação
 Remove the definition (pages and devices keep the identifier)	Remover a definição (páginas e dispositivos mantêm o identificador)
@@ -2627,7 +2630,6 @@ Review	Comentários
 Review ({})	Comentários ({})
 Revision marks	Marcas de revisão
 Revision overview	Visão geral de revisões
-Revision style	Estilo de revisão
 Revision {} approved by {}	Revisão {} aprovada por {}
 Revision {} created	Revisão {} criada
 Revision {} rejected by {}	Revisão {} rejeitada por {}
@@ -3377,6 +3379,7 @@ The project of the last session is now kept in the browser's file system.	O proj
 The project server does not answer: changes are not saved on it until the connection is back	O servidor de projetos não responde: as alterações não são salvas nele até a conexão voltar
 The project server has confirmed no save of this session yet	O servidor de projetos ainda não confirmou nenhum salvamento desta sessão
 The project server {} could not open {}.	O servidor de projetos {} não conseguiu abrir {}.
+The project uses the schemes of {}	O projeto usa os esquemas de {}
 The project would be saved as {}. There is a project already, which would be replaced.	O projeto seria guardado como {}. Já existe aí um projeto, que seria substituído.
 The project's list; a change here gives the kind a list of its own.	A lista do projeto; uma alteração aqui dá ao tipo uma lista própria.
 The project's own page templates as a file	Os modelos de página próprios do projeto como arquivo
@@ -3399,6 +3402,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	As salas de um nível com suas luminárias e a iluminância calculada como um mapa; as luminárias no teto são movidas aqui
 The rooms of the level side by side; click the level again for all of the plant	As salas do pavimento lado a lado; clique de novo no pavimento para toda a instalação
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	As salas com a iluminância e a uniformidade exigidas e atingidas; um clique mostra a sala
+The scheme has this rule already	O esquema já tem esta regra
 The second fault is checked at the line-to-earth voltage	A segunda falta é verificada com a tensão fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	O dispositivo selecionado é destacado em todas as páginas: uma bobina com todos os seus contatos, as demais funções do dispositivo
 The selected devices side by side on the selected rail, from its left end	Os dispositivos selecionados lado a lado no trilho selecionado, a partir de sua extremidade esquerda
@@ -3487,6 +3491,7 @@ This representation has no drawing to place	Esta representação não tem desenh
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
+Those the function templates of the parts name; a row without one stays as it is	As que os modelos de função das peças indicam; uma linha sem designação fica como está
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
 Three-phase short-circuit current at the supply point	Corrente de curto-circuito trifásica no ponto de alimentação
@@ -3584,6 +3589,7 @@ Use as project default	Usar como padrão do projeto
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave
 Use main terminals	Usar bornes principais
+Use schemes	Usar esquemas
 Use the project's list	Usar a lista do projeto
 Use the title bar of the system	Usar a barra de título do sistema
 Used by {} pages	Usado por {} páginas
@@ -3911,6 +3917,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (página fixa de outro projeto)
 {} (in development)	{} (em desenvolvimento)
 {} (locked by {})	{} (bloqueado por {})
+{} (missing)	{} (ausente)
 {} (no such device)	{} (dispositivo inexistente)
 {} (not placed in the layout)	{} (não colocado no layout)
 {} (own list)	{} (lista própria)

@@ -378,6 +378,7 @@ Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
 Label	Rótulo
+Labeling scheme	Esquema de etiquetagem
 Language	Idioma
 Languages	Idiomas
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Maior índice de ofuscamento (UGR) permitido, 10 a 40; 0: o do uso
@@ -792,6 +793,7 @@ Restore	Restaurar
 Result	Resultado
 Reviewer	Revisor
 Revision	Revisão
+Revision style	Estilo de revisão
 Revision {}	Revisão {}
 Rework	Retrabalho
 Right	Direita
@@ -943,6 +945,7 @@ The identifier must not be empty	O identificador não pode ficar vazio
 The long side of the modules along the rows	O lado longo dos módulos ao longo das fileiras
 The macro needs a name	A macro precisa de um nome
 The month is 1 to 12 and the day one of that month	O mês é de 1 a 12 e o dia, um desse mês
+The numbering scheme needs a name	O esquema de numeração precisa de um nome
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A largura e a altura totais cotadas (a profundidade numa vista superior; não numa vista isométrica)
 The part number must not be empty	O número da peça não pode ficar vazio
 The plugin Project management is switched off	O plug-in Gerenciamento de projetos está desativado
@@ -952,6 +955,7 @@ The price refers to this many units	O preço se refere a esta quantidade de unid
 The project changed: the simulation starts at rest again	O projeto foi alterado: a simulação recomeça em repouso
 The project has no circuits fed from the mains	O projeto não tem circuitos alimentados pela rede
 The project has no collected file {}	O projeto não tem nenhum arquivo coletado {}
+The project has no numbering scheme {}	O projeto não tem o esquema de numeração {}
 The project is in no commit yet	O projeto ainda não está em nenhum commit
 The project is not a project folder or split project	O projeto não é uma pasta de projeto nem um projeto dividido
 The project name is empty	O nome do projeto está vazio
@@ -1063,6 +1067,7 @@ Wired	Fiado
 Wires	Fios
 Wiring	Fiação
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ali se faz um trabalho que é perigoso no escuro: a área mantém um décimo de sua iluminância, pelo menos 15 lx, em operação de emergência
+Workflow bundles	Conjuntos de esquemas
 Working plane	Plano de trabalho
 X position in mm (not for a whole page)	Posição X em mm (não para uma página inteira)
 Y position in mm, downwards (not for a whole page)	Posição Y em mm, para baixo (não para uma página inteira)

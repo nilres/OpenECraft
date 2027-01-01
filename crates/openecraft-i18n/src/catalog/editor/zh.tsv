@@ -15,6 +15,7 @@
 (set, type to replace)	（已设置，输入以替换）
 (standard columns)	（标准列）
 (top level)	（顶层）
+(unchanged)	（不变）
 (whole project)	（整个项目）
 (your grid size)	（您的栅格大小）
 * (all)	*（全部）
@@ -815,6 +816,7 @@ Description {}	说明 {}
 Descriptions	描述
 Deselect	取消选择
 Designation side	标识侧
+Designations of the parts	部件的标识
 Designations separated by blanks; empty: those of the symbol	以空格分隔的代号；留空：使用符号的代号
 Designations with letters	带字母的标识
 Destination: each end shows the connection point at the other end	目标：每一端显示另一端的连接点
@@ -1487,7 +1489,6 @@ Keywords: {}	关键字: {}
 LM Studio (on this computer)	LM Studio（在此计算机上）
 Label (grey)	标签（灰色）
 Label field	标签字段
-Labeling scheme	标记方案
 Ladder rungs	梯形图梯级
 Landscape	横向
 Large dot	大圆点
@@ -1896,6 +1897,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	没有已布线的导线：请在安装板布局中放置设备。
 No saved views yet.	尚无保存的视图。
 No saved workspaces yet.	尚无保存的工作区。
+No scheme	无方案
 No segments yet: add one, or import a CSV / Excel file.	尚无规划段：请添加一个，或导入 CSV / Excel 文件。
 No segments yet: draw them in the plant layout.	尚无布线段：请在工厂布局中绘制。
 No shortcut	无快捷方式
@@ -2438,6 +2440,7 @@ Remove numbers	移除编号
 Remove part	移除部件
 Remove profile	删除配置文件
 Remove property	删除属性
+Remove scheme	删除方案
 Remove segment	删除规划段
 Remove station	移除站
 Remove the definition (pages and devices keep the identifier)	移除定义（页和设备保留该标识符）
@@ -2540,7 +2543,6 @@ Review	审阅
 Review ({})	审阅（{}）
 Revision marks	修订标记
 Revision overview	修订概览
-Revision style	修订样式
 Revision {} approved by {}	修订 {} 已由 {} 批准
 Revision {} created	已创建修订 {}
 Revision {} rejected by {}	修订 {} 已被 {} 拒绝
@@ -3263,6 +3265,7 @@ The project keeps its revision of this item: unpin it to take the source's	项�
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
+The project uses the schemes of {}	项目使用 {} 的方案
 The project would be saved as {}. There is a project already, which would be replaced.	项目将保存为 {}。那里已有一个项目，它将被替换。
 The project's list; a change here gives the kind a list of its own.	项目的列表；在此更改会为该类型建立自己的列表。
 The project's own page templates as a file	项目自己的页模板，作为文件
@@ -3285,6 +3288,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	楼层的房间及其灯具，以及作为分布图的计算照度；天花板上的灯具在此移动
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	达到和未达到所要求照度和均匀度的房间；点击会显示该房间
+The scheme has this rule already	该方案已有此规则
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置
@@ -3372,6 +3376,7 @@ This representation has no drawing to place	此表示没有可放置的图形
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
+Those the function templates of the parts name; a row without one stays as it is	即部件功能模板指定的标识；没有标识的行保持原样
 Three fingers	三指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	此处必须有三条连接线相交：一条沿其方向，两条横向。在此之前连接按原理图顺序串接。
 Three-phase short-circuit current at the supply point	电源进线点的三相短路电流
@@ -3468,6 +3473,7 @@ Use as project default	用作项目默认值
 Use for all pages	用于所有页
 Use key	使用密钥
 Use main terminals	使用主端子
+Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
 Used by {} pages	由 {} 个页使用
@@ -3784,6 +3790,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{}（来自其他项目的固定页面）
 {} (in development)	{}（开发中）
 {} (locked by {})	{}（已被 {} 锁定）
+{} (missing)	{}（缺失）
 {} (no such device)	{}（设备不存在）
 {} (not placed in the layout)	{}（未放置在布局中）
 {} (own list)	{}（自己的列表）

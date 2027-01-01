@@ -378,6 +378,7 @@ Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
 Label	Etichetă
+Labeling scheme	Schemă de marcare
 Language	Limbă
 Languages	Limbi
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Cel mai mare indice de orbire (UGR) admis, de la 10 la 40; 0: cel al utilizării
@@ -792,6 +793,7 @@ Restore	Restaurare
 Result	Rezultat
 Reviewer	Examinator
 Revision	Revizie
+Revision style	Stil de revizie
 Revision {}	Revizia {}
 Rework	Remaniere
 Right	Dreapta
@@ -943,6 +945,7 @@ The identifier must not be empty	Identificatorul nu poate fi gol
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
 The month is 1 to 12 and the day one of that month	Luna este de la 1 la 12, iar ziua este o zi din acea lună
+The numbering scheme needs a name	Schema de numerotare are nevoie de un nume
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Lățimea și înălțimea de gabarit cotate (adâncimea într-o vedere de sus; nu într-o vedere izometrică)
 The part number must not be empty	Numărul de articol nu poate fi gol
 The plugin Project management is switched off	Pluginul Gestionarea proiectelor este dezactivat
@@ -952,6 +955,7 @@ The price refers to this many units	Prețul se referă la acest număr de unită
 The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The project has no collected file {}	Proiectul nu are niciun fișier colectat {}
+The project has no numbering scheme {}	Proiectul nu are nicio schemă de numerotare {}
 The project is in no commit yet	Proiectul nu este încă în niciun commit
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
 The project name is empty	Numele proiectului este gol
@@ -1063,6 +1067,7 @@ Wired	Cablat
 Wires	Conductoare
 Wiring	Cablare
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Acolo se desfășoară o muncă periculoasă în întuneric: zona păstrează o zecime din iluminarea ei, cel puțin 15 lx, în funcționare de siguranță
+Workflow bundles	Pachete de scheme
 Working plane	Plan util
 X position in mm (not for a whole page)	Poziția X în mm (nu pentru o pagină întreagă)
 Y position in mm, downwards (not for a whole page)	Poziția Y în mm, în jos (nu pentru o pagină întreagă)

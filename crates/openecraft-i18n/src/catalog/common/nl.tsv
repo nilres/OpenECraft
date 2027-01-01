@@ -378,6 +378,7 @@ Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
 Label	Label
+Labeling scheme	Markeringsschema
 Language	Taal
 Languages	Talen
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
@@ -792,6 +793,7 @@ Restore	Herstellen
 Result	Resultaat
 Reviewer	Reviewer
 Revision	Revisie
+Revision style	Revisiestijl
 Revision {}	Revisie {}
 Rework	Nabewerking
 Right	Rechts
@@ -943,6 +945,7 @@ The identifier must not be empty	De aanduiding mag niet leeg zijn
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The month is 1 to 12 and the day one of that month	De maand is 1 tot 12 en de dag een dag van die maand
+The numbering scheme needs a name	Het nummeringsschema heeft een naam nodig
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	De totale breedte en hoogte bemaat (de diepte in een bovenaanzicht; niet in een isometrisch aanzicht)
 The part number must not be empty	Het artikelnummer mag niet leeg zijn
 The plugin Project management is switched off	De plugin Projectbeheer is uitgeschakeld
@@ -952,6 +955,7 @@ The price refers to this many units	De prijs geldt voor dit aantal eenheden
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
 The project has no collected file {}	Het project heeft geen verzameld bestand {}
+The project has no numbering scheme {}	Het project heeft geen nummeringsschema {}
 The project is in no commit yet	Het project zit nog in geen enkele commit
 The project is not a project folder or split project	Het project is geen projectmap en geen gesplitst project
 The project name is empty	De projectnaam is leeg
@@ -1062,6 +1066,7 @@ Wired	Bedraad
 Wires	Draden
 Wiring	Bedrading
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Hier wordt werk gedaan dat in het donker gevaarlijk is: het gebied behoudt in noodbedrijf een tiende van zijn verlichtingssterkte, minstens 15 lx
+Workflow bundles	Schemabundels
 Working plane	Werkvlak
 X position in mm (not for a whole page)	X-positie in mm (niet voor een hele pagina)
 Y position in mm, downwards (not for a whole page)	Y-positie in mm, naar beneden (niet voor een hele pagina)

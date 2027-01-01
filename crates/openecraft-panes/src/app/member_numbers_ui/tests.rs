@@ -113,6 +113,39 @@ fn what_a_working_section_keeps_is_not_numbered_or_moved() {
     assert!(open_changes(&session.prj, changes, &sections).unwrap_err().contains("Kept"));
 }
 
+/// A rule saved as a scheme by the strip pane is offered to the plugs, and removed again.
+#[test]
+fn the_card_saves_and_removes_a_scheme() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.open = true;
+    st.numbering.rule = Numbering { start: 20, levels: Levels::Block, ..Default::default() };
+    let click = |session: &mut Session, st: &mut EngineeringUi, button: &'static str| {
+        let out = crate::app::testkit::click(&ctx, tr(button), Default::default(), &mut |ui| strips_pane(session, &plugins, st, true, &[], ui));
+        for step in &out.steps {
+            engineering_step(session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+        }
+        out.steps.len()
+    };
+    // Without a name nothing is saved.
+    assert_eq!(click(&mut session, &mut st, "Save scheme"), 0);
+    st.numbering.name = "Motors".into();
+    let rev = session.history.rev;
+    assert_eq!(click(&mut session, &mut st, "Save scheme"), 1);
+    assert_eq!(session.history.rev, rev + 1);
+    let [scheme] = session.prj.member_numberings.as_slice() else { panic!("{:?}", session.prj.member_numberings) };
+    assert_eq!((scheme.name.as_str(), &scheme.rule), ("Motors", &st.numbering.rule));
+    // The same rule again is nothing to save.
+    assert_eq!(click(&mut session, &mut st, "Save scheme"), 0);
+    assert_eq!(click(&mut session, &mut st, "Remove scheme"), 1);
+    assert!(session.prj.member_numberings.is_empty());
+    crate::app::testkit::frame(&ctx, vec![], &mut |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert!(st.numbering.scheme.is_empty() && st.numbering.rule.start == 20);
+}
+
 /// Roadmap F08.12: the marked rows go to the end in one step.
 #[test]
 fn the_marked_rows_move_together() {
