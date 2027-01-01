@@ -380,6 +380,7 @@ Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
 Label	Label
+Labeling scheme	Markeringsschema
 Language	Taal
 Languages	Talen
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
@@ -794,6 +795,7 @@ Restore	Herstellen
 Result	Resultaat
 Reviewer	Reviewer
 Revision	Revisie
+Revision style	Revisiestijl
 Revision {}	Revisie {}
 Rework	Nabewerking
 Right	Rechts
@@ -1066,6 +1068,7 @@ Wired	Bedraad
 Wires	Draden
 Wiring	Bedrading
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Hier wordt werk gedaan dat in het donker gevaarlijk is: het gebied behoudt in noodbedrijf een tiende van zijn verlichtingssterkte, minstens 15 lx
+Workflow bundles	Schemabundels
 Working plane	Werkvlak
 X position in mm (not for a whole page)	X-positie in mm (niet voor een hele pagina)
 Y position in mm, downwards (not for a whole page)	Y-positie in mm, naar beneden (niet voor een hele pagina)

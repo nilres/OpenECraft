@@ -395,7 +395,7 @@ Columns per page (page), continued over the project (project) or over the pages 
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No
 Comma-separated up, right, down, left, all, or none	Pilkuin erotettuina: up, right, down, left, all tai none
 Compare the project settings too (default: as in the scheme it replaces, else true)	Vertaa myös projektiasetuksia (oletus: kuten korvattavassa mallissa, muuten true)
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Vertailukaavio projektille, jolla ei ole yhteistä historiaa: kohteet yhdistetään sen kohdistusavaimilla, ei tunnisteella (standard: mukana toimitettu kaavio)
+Comparison scheme	Vertailukaavio
 Complete tag of the device (default: the planned tag)	Laitteen täydellinen laitetunnus (oletus: suunniteltu tunnus)
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Valmiit suunnittelutiedot: suunnitellut laitteet, jotka on tarkennettu niiden arvot sisältäväksi laitteeksi, sekä säiliöt ja segmentit, joissa ei ole muuta; myös niiden suunniteltu teho ja jännite poistuvat (oletus: false)
 Conditions of connection points by their zero-based index in the whole symbol; empty: always there	Liitäntäpisteiden ehdot niiden nollapohjaisen indeksin mukaan koko symbolissa; tyhjä: aina mukana
@@ -2870,6 +2870,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Luokat saavat olla päällekkäin (ei törmäystä)
 The clocks run in the time zone of the longitude of the plot again	Kellot käyvät taas tontin pituusasteen aikavyöhykkeellä
 The command line of the plugin leaves its folder, where the signature does not reach: {}	Lisäosan komentorivi johtaa sen kansion ulkopuolelle, mihin allekirjoitus ei yllä: {}
+The comparison scheme {} is the one the project uses: after this change no standard of the project would have it	Vertailumalli {} on projektin käytössä: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
 The configuration (JSON)	Konfiguraatio (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Symbolin {} liitäntäpisteet ({}) eivät ole osan {} minkään toiminnon liitäntäpisteet ({})
 The constraint needs a second item	Rajoite tarvitsee toisen kohteen
@@ -2913,6 +2914,7 @@ The gallery has no property {}	Galleriassa ei ole ominaisuutta {}
 The graphic draws the conductors in the colours of IEC 60445; without, black as printed	Grafiikka piirtää johtimet IEC 60445 -väreillä; ilman tätä mustana tulosteen mukaisesti
 The grid operator profiles the project brings along as JSON, or all of them	Projektin mukana tulevat verkkoyhtiöprofiilit JSON-muodossa tai kaikki profiilit
 The group to show: its path from an earlier answer (default: the outermost groups)	Näytettävä ryhmä: sen path aiemmasta vastauksesta (oletus: uloimmat ryhmät)
+The import scheme {} is the one the project uses: after this change no standard of the project would have it	Tuontimalli {} on projektin käytössä: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
 The inputs need an items array	Syötteet tarvitsevat items-taulukon
 The item number, e.g. 1.10.20.10.2.0.1.A for a symbol; empty takes it back	Nimikenumero, esim. 1.10.20.10.2.0.1.A symbolille; tyhjä poistaa sen
 The items of General are the project's own: edit them where they are	Generalin kohteet ovat projektin omia: muokkaa niitä siellä, missä ne ovat
@@ -3000,6 +3002,7 @@ The program the simulated PLC runs cannot be read, so its outputs stay off in th
 The program {} is no file in the folder of the plugin ({})	Ohjelma {} ei ole tiedosto lisäosan kansiossa ({})
 The project check plays the simulation scenarios of the project, and a step did not find what it expects, such as a contactor that is off instead of on. Either the circuit has a mistake or the scenario is out of date. A project whose motor is switched by a contactor and that has no scenario gets a note. Fix: play the scenario in the simulation to see where the circuit differs, and correct the circuit or the step; add a scenario where none tests the motor.	Projektitarkistus suorittaa projektin simulaatioskenaariot, ja yksi vaihe ei löytänyt odottamaansa, esimerkiksi kontaktorin, joka on pois päältä päällä olemisen sijaan. Joko piirissä on virhe tai skenaario on vanhentunut. Projekti, jonka moottoria ohjaa kontaktori ja jolla ei ole skenaariota, saa huomautuksen. Korjaus: suorita skenaario simulaatiossa nähdäksesi, missä piiri poikkeaa, ja korjaa piiri tai vaihe; lisää skenaario, jos mikään ei testaa moottoria.
 The project compared with, as the JSON of a project file	Vertailtava projekti projektitiedoston JSON-muodossa
+The project does not have these schemes: {}	Projektissa ei ole näitä kaavioita: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektikansio (tai sen manifesti) tai kirjastokansio, johon lähetetään; oletus: projektin pääkirjasto (set_library_master)
 The project folder (or its manifest) or library folder to synchronize from; default: the master library of the project (set_library_master)	Projektikansio (tai sen manifesti) tai kirjastokansio, josta synkronoidaan; oletus: projektin pääkirjasto (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektissa ei ole tarkistusskeemaa {}, eikä sitä voi lukea tiedostona: {}
@@ -3417,7 +3420,7 @@ Zero-based connection point index	Nollapohjainen liitäntäpisteindeksi
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" ei ole kulma: kaksi lukua ja pilkku, esim. 60,40
 a point has no field {}	pisteellä ei ole kenttää {}
 above_floor, below_ceiling, beside_corners, beside_doors, beside_windows, floor or ceiling	above_floor, below_ceiling, beside_corners, beside_doors, beside_windows, floor tai ceiling
-accept_message, reopen_changed_messages, set_check, set_message_level, set_message_type, use_check_scheme, set_check_scheme_trades, delete_check_scheme, rule_sets or safety_functions	accept_message, reopen_changed_messages, set_check, set_message_level, set_message_type, use_check_scheme, set_check_scheme_trades, delete_check_scheme, rule_sets tai safety_functions
+accept_message, reopen_changed_messages, set_check, set_message_level, set_message_type, use_check_scheme, set_check_scheme_trades, delete_check_scheme, use_workflow_bundle, rule_sets or safety_functions	accept_message, reopen_changed_messages, set_check, set_message_level, set_message_type, use_check_scheme, set_check_scheme_trades, delete_check_scheme, use_workflow_bundle, rule_sets tai safety_functions
 accessory, co_pack, assembly or component	accessory, co_pack, assembly tai component
 align and offset need an axis	align ja offset tarvitsevat akselin
 all: every change, recorded; suggest_safety: only suggestions for the safety checks, lower required performance levels and the rule sets; none: only suggestions	all: jokainen muutos, kirjattuna; suggest_safety: vain ehdotukset turvallisuustarkistuksiin, matalampiin vaadittuihin suoritustasoihin ja sääntöjoukkoihin; none: vain ehdotukset

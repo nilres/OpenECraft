@@ -372,6 +372,7 @@ Key	키
 Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
 Label	레이블
+Labeling scheme	라벨링 스키마
 Language	언어
 Languages	언어
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	허용되는 최대 눈부심 등급(UGR), 10~40; 0: 용도의 값
@@ -783,6 +784,7 @@ Restore	복원
 Result	결과
 Reviewer	검토자
 Revision	개정
+Revision style	리비전 스타일
 Revision {}	개정 {}
 Rework	재작업
 Right	오른쪽
@@ -1051,6 +1053,7 @@ Wired	배선 완료
 Wires	전선
 Wiring	배선 작업
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	어둠 속에서 위험한 작업을 하는 곳: 이 영역은 비상 운전 시 조도의 10분의 1, 최소 15 lx를 유지합니다
+Workflow bundles	스키마 묶음
 Working plane	작업면
 X position in mm (not for a whole page)	X 위치(mm, 페이지 전체에는 사용 안 함)
 Y position in mm, downwards (not for a whole page)	Y 위치(mm, 아래쪽 방향, 페이지 전체에는 사용 안 함)
