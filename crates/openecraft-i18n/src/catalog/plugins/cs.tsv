@@ -591,9 +591,8 @@ Ids of the kept content (default: all of it)	Id uchovaného obsahu (výchozí: v
 Ids of the pages to move, instead of or beside their names	ID stránek k přesunutí, místo jejich názvů nebo vedle nich
 Ids of the symbols of the pins to move (see get_plug)	Id symbolů kolíků k přesunutí (viz get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id symbolů pinů k očíslování (viz get_plug); bez nich všechny
-Ids of the terminals to join (see get_strip); a block joins with all its levels	Id svorek ke spojení (viz get_strip); blok se spojuje se všemi svými patry
-Ids of the terminals to move (see get_strip)	Id svorek k přesunutí (viz get_strip)
 Ids of the terminals (see get_strip)	Id svorek (viz get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id svorek ke spojení (viz get_strip); blok se spojuje se všemi svými patry
 Ids of the terminals to move (see get_strip)	Id svorek k přesunutí (viz get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id svorek k očíslování (viz get_strip); bez nich všechny
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Osvětlenost na pracovní rovině, kterou má pole dosáhnout, v lx; bez zadání: co místnost požaduje
