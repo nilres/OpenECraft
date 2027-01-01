@@ -98,6 +98,43 @@ pub fn find_step(session: &mut Session, step: Step) -> Result<usize, String> {
     }
 }
 
+/// How and where to search: the pattern, the page or structure and the kinds.
+fn query_options(st: &mut FindUi, ui: &mut egui::Ui) {
+    ui.horizontal_wrapped(|ui| {
+        for m in Mode::ALL {
+            let (title, tip) = mode_title(m);
+            ui.radio_value(&mut st.query.mode, m, title).on_hover_text(tip);
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
+        ui.checkbox(&mut st.query.case_sensitive, tr("Match case"));
+        ui.add_enabled(st.query.mode != Mode::Wildcard, egui::Checkbox::new(&mut st.query.whole_word, tr("Whole words")));
+    });
+    ui.horizontal_wrapped(|ui| {
+        ui.checkbox(&mut st.this_page, tr("Only the current page"));
+        ui.label(tr("In the structure"));
+        ui.add(egui::TextEdit::singleline(&mut st.query.structure).hint_text("=A1+L1").desired_width(90.0))
+            .on_hover_text(tr("Only below these identifiers: devices, terminals and cables by their tag, the rest by its page"));
+    });
+    ui.horizontal_wrapped(|ui| {
+        for k in Kind::ALL {
+            let mut on = st.query.kinds.is_empty() || st.query.kinds.contains(&k);
+            if ui.checkbox(&mut on, kind_title(k)).changed() {
+                if st.query.kinds.is_empty() {
+                    st.query.kinds = Kind::ALL.to_vec();
+                }
+                st.query.kinds.retain(|x| *x != k);
+                if on {
+                    st.query.kinds.push(k);
+                }
+                if st.query.kinds.len() == Kind::ALL.len() {
+                    st.query.kinds.clear();
+                }
+            }
+        }
+    });
+}
+
 pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> FindOut {
     let mut search_now = false;
     let mut replace = false;
@@ -115,39 +152,7 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
                     search_now = true;
                 }
             });
-            ui.horizontal_wrapped(|ui| {
-                for m in Mode::ALL {
-                    let (title, tip) = mode_title(m);
-                    ui.radio_value(&mut st.query.mode, m, title).on_hover_text(tip);
-                }
-            });
-            ui.horizontal_wrapped(|ui| {
-                ui.checkbox(&mut st.query.case_sensitive, tr("Match case"));
-                ui.add_enabled(st.query.mode != Mode::Wildcard, egui::Checkbox::new(&mut st.query.whole_word, tr("Whole words")));
-            });
-            ui.horizontal_wrapped(|ui| {
-                ui.checkbox(&mut st.this_page, tr("Only the current page"));
-                ui.label(tr("In the structure"));
-                ui.add(egui::TextEdit::singleline(&mut st.query.structure).hint_text("=A1+L1").desired_width(90.0))
-                    .on_hover_text(tr("Only below these identifiers: devices, terminals and cables by their tag, the rest by its page"));
-            });
-            ui.horizontal_wrapped(|ui| {
-                for k in Kind::ALL {
-                    let mut on = st.query.kinds.is_empty() || st.query.kinds.contains(&k);
-                    if ui.checkbox(&mut on, kind_title(k)).changed() {
-                        if st.query.kinds.is_empty() {
-                            st.query.kinds = Kind::ALL.to_vec();
-                        }
-                        st.query.kinds.retain(|x| *x != k);
-                        if on {
-                            st.query.kinds.push(k);
-                        }
-                        if st.query.kinds.len() == Kind::ALL.len() {
-                            st.query.kinds.clear();
-                        }
-                    }
-                }
-            });
+            query_options(st, ui);
             openecraft_ui::ui_kit::hairline(ui);
             openecraft_ui::ui_kit::row_from_right(ui, |ui| {
                 replace = ui
