@@ -176,6 +176,7 @@ pub const KINDS: &[SchemeKind] = &[
         ],
         command: Command::Fields("set_macro_update_scheme"),
         shipped: Vec::new,
+        uses: None,
     },
     SchemeKind {
         kind: "import_scheme",
