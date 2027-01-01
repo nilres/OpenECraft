@@ -218,7 +218,7 @@ liaison donnent des valeurs différentes, comme après la jonction de deux fils,
 plus près de la source de la liaison compte ; la vérification *Points de définition
 contradictoires* (`conflicting_definition_points`) signale la liaison une fois. Les
 propriétés du fil montrent d'où viennent le numéro et les
-valeurs des points. Un point placé sur aucune ligne par la
+valeurs des points. La *Description* d'un point est une remarque sur sa liaison, que les formats de rapport peuvent montrer. Un point placé sur aucune ligne par la
 commande `place_definition_point` planifie une liaison entre deux points de raccordement
 avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. Une fois la liaison dessinée, la
 vérification signale le point planifié, qu'elle ne lit plus. La

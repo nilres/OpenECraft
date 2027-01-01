@@ -1011,7 +1011,7 @@ rechaza).
 
 La característica `physical_wire_routes` anuncia el seguimiento de conductores con
 conocimiento de los contactos.
-`list_connections` incluye `route_traced`, `color_name` y `wires` (identificador nativo de página e
+`list_connections` incluye `route_traced`, `color_name`, `description` y `wires` (identificador nativo de página e
 identificador de hilo).
 Cada conexión tiene además una `key`, sus dos puntos de conexión ordenados, escrita
 `<id de símbolo>:<pin>-<id de símbolo>:<pin>` (índice del pin desde 0): intercambiar los
@@ -2040,7 +2040,7 @@ tenga que deducirlos de las páginas:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "description": "",
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

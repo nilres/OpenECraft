@@ -721,6 +721,7 @@ impl DerivedRows {
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
                     text_value(&openecraft_core::potentials::Palette::of(prj).name(&c.color)),
+                    text_value(&c.description),
                 ]);
                 (values, crate::reports::connection_target(prj, c))
             })

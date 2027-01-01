@@ -225,7 +225,7 @@ verschiedene Werte, wie nach dem Zusammenfassen zweier Leitungen, gilt der Punkt
 der Quelle der Verbindung; die Prüfung *Widersprüchliche Definitionspunkte*
 (`conflicting_definition_points`) meldet die Verbindung einmal. Die Eigenschaften der
 Leitung zeigen, woher die Nummer und die Werte der
-Punkte kommen. Ein Punkt, den der Befehl `place_definition_point`
+Punkte kommen. Die *Beschreibung* eines Punkts ist eine Bemerkung zu seiner Verbindung, die Auswertungsformate zeigen können. Ein Punkt, den der Befehl `place_definition_point`
 auf keine Linie setzt, plant eine Verbindung zwischen zwei Anschlüssen, bevor sie gezeichnet
 ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Ist die Verbindung gezeichnet, meldet die Prüfung den
 geplanten Punkt, den sie nicht mehr liest. Die Prüfung meldet

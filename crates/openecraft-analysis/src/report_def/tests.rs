@@ -2562,3 +2562,19 @@ fn the_colour_of_a_connection_is_named_in_the_language_of_the_report() {
     assert_eq!(first(&prj), ["light blue", "black"]);
     assert_eq!(openecraft_core::translation::with_language(&prj, "de", first), ["hellblau", "schwarz"]);
 }
+
+/// F06.6: a format reads the description of the definition point on a connection.
+#[test]
+fn a_connection_gives_the_description_of_its_definition_point() {
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let (i, c) = an.connections.iter().enumerate().find(|(_, c)| c.joint.is_empty() && !c.wires.is_empty()).unwrap();
+    let (page, line) = c.wires[0];
+    let pos = prj.pages[page].wires.iter().find(|w| w.id == line).unwrap().at_share(0.5);
+    let mut point = openecraft_core::conndef::adopt_on(&prj, &an.open, page, line, pos);
+    (point.id, point.description) = (prj.new_id(), "Twist with W2".into());
+    prj.pages[page].conn_defs.push(point);
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Remark", "description", 1.0)], ..connection_list() };
+    assert_eq!(run(&prj, &an, &def).unwrap().rows[i], ["Twist with W2"]);
+}

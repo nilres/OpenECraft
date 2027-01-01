@@ -4108,3 +4108,17 @@ fn an_updated_macro_keeps_the_properties_set_for_its_devices() {
     }
     assert_eq!([owner, owned].map(|t| after.device_id(t)), [owner, owned].map(|t| prj.device_id(t)));
 }
+
+/// F06.6: the description of a definition point is that of its connection, drawn or planned.
+#[test]
+fn a_definition_point_describes_its_connection() {
+    let mut s = new_session();
+    let ids: Vec<u64> = [60, 100, 140].iter().enumerate().map(|(i, x)| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": x, "y": 80, "tag": format!("-K{}", i + 1) })).unwrap()["id"].as_u64().unwrap()).collect();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[60, 76], [60, 60], [100, 60], [100, 76]] })).unwrap()["ids"][0].as_u64().unwrap();
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.5, "description": "Twist with W2" })).unwrap();
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "from": format!("{}:1", ids[1]), "to": format!("{}:1", ids[2]), "description": "Spare" })).unwrap();
+    let listed = run(&mut s, "list_connections", json!({})).unwrap();
+    let mut said: Vec<&str> = listed.as_array().unwrap().iter().map(|c| c["description"].as_str().unwrap()).collect();
+    said.sort_unstable();
+    assert_eq!(said, ["Spare", "Twist with W2"]);
+}

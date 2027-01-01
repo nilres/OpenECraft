@@ -213,7 +213,7 @@ antiguo pasan a esos puntos al abrirlo. Cuando dos puntos de una conexión dan v
 distintos, como tras unir dos hilos, cuenta el punto más cercano al origen de la conexión;
 la comprobación *Puntos de definición contradictorios* (`conflicting_definition_points`)
 notifica la conexión una vez. Las propiedades del hilo muestran de dónde vienen el número y los valores
-de los puntos. Un
+de los puntos. La *Descripción* de un punto es una observación sobre su conexión, que los formatos de informe pueden mostrar. Un
 punto colocado sin línea con el comando `place_definition_point` planifica una conexión
 entre dos puntos de conexión antes de dibujarla; el comando `list_connections` la lista con
 los valores del punto. Una vez dibujada la conexión, la comprobación
