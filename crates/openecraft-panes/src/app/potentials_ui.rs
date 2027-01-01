@@ -146,7 +146,6 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
     }
     let mut steps = Vec::new();
     let mut asked = Asked::default();
-    let mut renamed = None;
     let mut prj = Draft { potentials: session.prj.potentials.clone(), wire_colors: session.prj.wire_colors, wire_defaults: session.prj.wire_defaults.clone() };
     let mut renamed: Option<(String, String)> = None;
     let own = prj.wire_defaults.colors.clone();
