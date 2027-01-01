@@ -26,6 +26,7 @@
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	A PDF/A dokumentum sem jelszót, sem csak olvasható kimenetet nem enged
 A blind is lowered by 0 to 1 of its window	Az árnyékoló az ablakának 0–1 részéig van leengedve
 A checkpoint needs a name	Az ellenőrzőpontnak nevet kell adni
 A column of a view has only a header, a format and a width	Egy nézet oszlopának csak fejléce, formátuma és szélessége van
@@ -134,6 +135,7 @@ An address expected instead of {}	{} helyett cím várható
 An enclosure or panel item shows a tag other than the name of its device	Egy szekrény vagy elrendezési elem a készüléke nevétől eltérő azonosítót mutat
 An escape route has at least two points	A menekülési útvonalnak legalább két pontja van
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	A menekülési útvonal {}–{} mm széles; a szélesebb nyílt terület vagy több útvonal
+An export profile cannot keep a password: everyone who opens the project could read it	Az exportprofil nem őrizhet jelszót: bárki elolvashatná, aki megnyitja a projektet
 An observer has to stand in the floor plan of {}	A megfigyelőnek a(z) {} alaprajzán kell állnia
 An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 An outline has 3 to {} corners, not {}	Egy körvonalnak 3–{} sarka van, nem {}
@@ -1638,6 +1640,7 @@ Passing NO contact, both directions	Impulzus-záróérintkező, mindkét irányb
 Passing NO contact, on actuation	Impulzus-záróérintkező, működtetéskor
 Passing NO contact, on release	Impulzus-záróérintkező, elengedéskor
 Passive components	Passzív alkatelemek
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Jelszó, amelyet az olvasóprogram a PDF megnyitása előtt kér, az angol billentyűzet betűiből, számjegyeiből és jeleiből; a fájl AES-256 titkosítású (pdfa mellett nem)
 Performance level (PL)	Teljesítményszint (PL)
 Permitted (s)	Megengedett (s)
 Phase (L)	Fázisvezető (L)
@@ -2311,6 +2314,7 @@ The DXF file is incomplete: its end is missing	A DXF-fájl hiányos: a vége hi�
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The ID {} ({}) is used more than once	A(z) {} ({}) azonosítót többször használják
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	A PDF olvasható, nyomtatható és másolható, de nem módosítható és nem látható el megjegyzéssel; az olvasóprogramok betartják ezt a szabályt, nem zár (pdfa mellett nem)
 The PDF has no pages that can be read	A PDF-ben nincsenek olvasható oldalak
 The PLC has no input or output {}	A PLC-nek nincs {} bemenete vagy kimenete
 The SolidCraft design has no bodies	A SolidCraft-tervben nincsenek testek
@@ -2440,6 +2444,7 @@ The pages were changed after the submission; submit the revision again	Az oldala
 The pairs the current passes through name connection point {}, which the definition does not have	Az áram által átjárt párok a(z) {} csatlakozási pontot nevezik meg, amely a definícióban nincs
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The part {} belongs in {}	A(z) {} alkatrész helye: {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A PDF jelszava legfeljebb 127 betű, számjegy és jel az angol billentyűzetről
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	A terv más végeken rajzolja az árnyékolást, mint amit a kábel megad; a kapcsolatlista a tervet követi. Megoldás: helyezzen kábelárnyékolás szimbólumot minden végre, ahol az árnyékolás csatlakozik, vagy módosítsa a kábel árnyékolásának végeit.
 The plot boundary crosses itself	A telekhatár önmagát metszi
 The plot boundary encloses no area	A telekhatár nem zár körül területet

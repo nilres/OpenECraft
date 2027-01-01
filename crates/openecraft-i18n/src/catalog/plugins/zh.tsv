@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	新的页类型需要
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	编号方案需要分段，每个分段有自己的键，且步长为 1 或更大
 A page type key is lower case letters, digits and _: {}	页类型的键由小写字母、数字和 _ 组成：{}
 A page type that connects automatically must be analysed	自动连接的页类型必须被分析
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	选项中的密码不能以空格开头或结尾，末尾不能有逗号，也不能有两个连续的逗号
 A pipe run keeps its corners: remove it and add it anew	管道走线的角点不可更改：请将其删除后重新添加
 A report definition named {} exists already	已存在名为 {} 的报表定义
 A round cutout, a hexagon and an octagon have one size: give a diameter	圆形开孔、6边形和8边形只有一个尺寸：请给出直径

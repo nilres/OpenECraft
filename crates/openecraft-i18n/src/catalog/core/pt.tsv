@@ -26,6 +26,7 @@
 8 · Control cabinets in a line-up	8 · Painéis elétricos em linha
 9 · Electrical room	9 · Sala elétrica
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Um documento PDF/A não admite senha nem saída somente leitura
 A blind is lowered by 0 to 1 of its window	Uma persiana é abaixada de 0 a 1 de sua janela
 A checkpoint needs a name	Um ponto de verificação precisa de um nome
 A column of a view has only a header, a format and a width	Uma coluna de uma vista tem apenas um cabeçalho, um formato e uma largura
@@ -134,6 +135,7 @@ An address expected instead of {}	Um endereço é esperado em vez de {}
 An enclosure or panel item shows a tag other than the name of its device	Um gabinete ou item do painel mostra um identificador diferente do nome do seu dispositivo
 An escape route has at least two points	Uma rota de fuga tem pelo menos dois pontos
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Uma rota de fuga tem de {} a {} mm de largura; uma mais larga é uma área aberta ou várias rotas
+An export profile cannot keep a password: everyone who opens the project could read it	Um perfil de exportação não pode guardar uma senha: qualquer pessoa que abra o projeto poderia lê-la
 An observer has to stand in the floor plan of {}	Um observador precisa estar na planta baixa de {}
 An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
 An outline has 3 to {} corners, not {}	Um contorno tem de 3 a {} vértices, não {}
@@ -1643,6 +1645,7 @@ Passing NO contact, both directions	Contato de passagem NA, em ambos os sentidos
 Passing NO contact, on actuation	Contato de passagem NA, ao acionar
 Passing NO contact, on release	Contato de passagem NA, ao liberar
 Passive components	Componentes passivos
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Senha que o leitor pede antes de abrir o PDF, com letras, dígitos e sinais do teclado inglês; o arquivo é criptografado com AES-256 (não com pdfa)
 Performance level (PL)	Nível de desempenho (PL)
 Permitted (s)	Permitido (s)
 Phase (L)	Fase (L)
@@ -2316,6 +2319,7 @@ The DXF file is incomplete: its end is missing	O arquivo DXF está incompleto: f
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
 The ID {} ({}) is used more than once	O ID {} ({}) é usado mais de uma vez
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	O PDF pode ser lido, impresso e copiado, mas não alterado nem comentado; os leitores respeitam esta regra, não é um cadeado (não com pdfa)
 The PDF has no pages that can be read	O PDF não tem páginas que possam ser lidas
 The PLC has no input or output {}	O CLP não tem nenhuma entrada ou saída {}
 The SolidCraft design has no bodies	O projeto do SolidCraft não tem corpos
@@ -2448,6 +2452,7 @@ The pages were changed after the submission; submit the revision again	As págin
 The pairs the current passes through name connection point {}, which the definition does not have	Os pares pelos quais a corrente passa citam o ponto de conexão {}, que a definição não tem
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The part {} belongs in {}	A peça {} pertence a {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A senha de um PDF tem até 127 letras, dígitos e sinais do teclado inglês
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	O esquema desenha a blindagem em extremidades diferentes das indicadas no cabo; a lista de conexões segue o esquema. Solução: coloque um símbolo de blindagem do cabo em cada extremidade onde a blindagem é conectada, ou altere as extremidades da blindagem do cabo.
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área

@@ -23,6 +23,7 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 文書にはパスワードも読み取り専用の出力も使えません
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
 A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
@@ -123,6 +124,7 @@ An address expected instead of {}	{} ではなくアドレスが必要です
 An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An escape route has at least two points	避難経路には2点以上が必要です
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	避難経路の幅は {} ～ {} mm です。これより広いものは開放領域または複数の経路です
+An export profile cannot keep a password: everyone who opens the project could read it	エクスポートプロファイルにパスワードは保存できません。プロジェクトを開く人は誰でも読めてしまいます
 An observer has to stand in the floor plan of {}	観測者は {} の平面図内に立つ必要があります
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 An outline has 3 to {} corners, not {}	輪郭の角は 3 から {} 個です。{} 個ではありません
@@ -1571,6 +1573,7 @@ Passing NO contact, both directions	パッシング a接点 (両方向)
 Passing NO contact, on actuation	パッシング a接点 (動作時)
 Passing NO contact, on release	パッシング a接点 (復帰時)
 Passive components	受動部品
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	PDF を開く前に閲覧ソフトが求めるパスワード。英語キーボードの文字、数字、記号を使用。ファイルは AES-256 で暗号化されます（pdfa とは同時に使用不可）
 Performance level (PL)	パフォーマンスレベル (PL)
 Permitted (s)	許容 (s)
 Phase (L)	相導体 (L)
@@ -2234,6 +2237,7 @@ The 3D macro {} comes from the standard {}: to change the project's own, remove 
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
 The DXF file is incomplete: its end is missing	DXF ファイルが不完全です: 終わりがありません
 The ID {} ({}) is used more than once	ID {} ({}) が複数回使われています
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF の閲覧、印刷、コピーはできますが、変更や注釈の追加はできません。閲覧ソフトが守る規則であり、錠ではありません（pdfa とは同時に使用不可）
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
@@ -2345,6 +2349,7 @@ The pages were changed after the submission; submit the revision again	提出後
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF のパスワードは英語キーボードの文字、数字、記号で 127 文字までです
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	図面のシールドの接続端がケーブルの設定と異なります。接続リストは図面に従います。対処: シールドを接続する各端にケーブルシールドのシンボルを配置するか、ケーブルのシールドの端の設定を変更してください。
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません

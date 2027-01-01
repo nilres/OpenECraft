@@ -317,6 +317,28 @@ fn a_pdf_is_scaled_to_a_paper_format_on_request() {
 }
 
 #[test]
+fn a_pdf_is_protected_and_so_is_each_of_an_archive() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.content.into_bytes())
+    };
+    let encrypted = |pdf: &[u8]| pdf.starts_with(b"%PDF-") && String::from_utf8_lossy(pdf).contains("/Encrypt ");
+    for arguments in [json!({ "pages": "1", "read_only": true }), json!({ "pages": "1", "password": "a" })] {
+        assert!(encrypted(&run("pdf", arguments.clone()).unwrap()));
+        let files = openecraft_core::zip::read_zip(&run("pdf_zip", arguments).unwrap()).unwrap();
+        assert!(files.len() == 1 && files.iter().all(|(_, pdf)| encrypted(pdf)));
+    }
+    assert!(!encrypted(&run("pdf", json!({ "pages": "1", "read_only": false, "password": "" })).unwrap()));
+    for refused in [json!({ "pdfa": true, "read_only": true }), json!({ "password": "ü" })] {
+        assert!(run("pdf", refused.clone()).is_err() && run("pdf_zip", refused).is_err());
+    }
+}
+
+#[test]
 fn the_dxf_export_takes_the_style_of_the_file() {
     let demo = demo_project();
     let an = openecraft_analysis::builtin_analysis(&demo);

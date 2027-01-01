@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Un tip de pagină nou
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	O schemă de numerotare are nevoie de segmente, fiecare cu o cheie proprie și un pas de 1 sau mai mult
 A page type key is lower case letters, digits and _: {}	Cheia unui tip de pagină are litere mici, cifre și _: {}
 A page type that connects automatically must be analysed	Un tip de pagină care conectează automat trebuie analizat
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	O parolă din opțiuni nu poate începe sau se poate termina cu un spațiu și nu poate avea o virgulă la sfârșit sau două la rând
 A pipe run keeps its corners: remove it and add it anew	Un traseu de conducte își păstrează colțurile: eliminați-l și adăugați-l din nou
 A report definition named {} exists already	Există deja o definiție de raport numită {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Un decupaj rotund, un hexagon și un octogon au o singură dimensiune: indicați un diametru
