@@ -197,3 +197,21 @@ fn random_tags_give_the_tables_in_full() {
     }
     assert!(kept > 10, "{kept} steps kept a part of both tables");
 }
+
+/// A device a strip shows behind the plug of a cable is on no net of the strip: its new tag reaches the diagram too.
+#[test]
+fn a_new_tag_behind_a_plug_reaches_the_terminal_diagram() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    let (strip, plug, coil) = (k.sym("term", 60.0, 40.0, "-T1", "1"), k.sym("plug_pair", 60.0, 80.0, "-XP1", "1"), k.sym("coil", 60.0, 120.0, "-K1", ""));
+    let w = k.wire_at((strip, 1), (plug, 0));
+    k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap().set_cable("-W1");
+    k.wire_at((plug, 1), (coil, 0));
+    k.prj.cables[0].connected_devices = true;
+    let mut s = Session::new();
+    s.made(&k.prj, false, "the project");
+    assert_eq!(s.naming("-K1").0, 1);
+    k.prj.pages[0].symbols.iter_mut().find(|x| x.id == coil).unwrap().set_tag("-K77");
+    s.made(&k.prj, false, "the device behind the plug has another tag");
+    assert_eq!((s.naming("-K1:").0, s.naming("-K77").0), (0, 1));
+}

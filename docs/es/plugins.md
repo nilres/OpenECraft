@@ -1085,6 +1085,7 @@ artículos de los cables generados (`cables`, `manual`: también los creados a m
 `exchange_ends` da la vuelta a un cable, y `list_cables` indica los aparatos en su `source` y `target`.
 `generate_lines` numera y elige en el mismo paso con `number` y `select`. La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
+Con `connected_devices` (`set_cable`) son, ahí y en los informes de cables, regleteros y conectores, los aparatos detrás de los conectores de sus extremos.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o
 `busbar`). Los conductores de una tubería o línea de mangueras llevan mangueras, por la `key` de `list_hoses`,
 y rechazan una conexión eléctrica, como un cable rechaza una manguera; una manguera en un conductor toma la

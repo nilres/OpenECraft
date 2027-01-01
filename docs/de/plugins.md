@@ -1086,6 +1086,7 @@ fehlender Daten nicht verglichen wurde. Ein Kabel mit `manual_part` (`set_cable`
 Objekte mit `by`, einem von `terminal`, `structure`, `letters` und `tag`, `letters` und `end`; `default`);
 `set_cable` mit `exchange_ends` dreht ein Kabel um, und `list_cables` nennt die Betriebsmittel an `source` und `target`.
 `generate_lines` nummeriert und wählt im selben Schritt mit `number` und `select`. Die Prüfung
+Mit `connected_devices` (`set_cable`) sind das dort und in den Kabel-, Klemmen- und Steckerauswertungen die Betriebsmittel hinter den Steckern an seinen Enden.
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,

@@ -231,16 +231,7 @@ impl CablesPane {
                                 out.rename = Some(c.id);
                                 ui.close();
                             }
-                            let mut by_hand = c.manual_part;
-                            if ui.add_enabled(cores, egui::Checkbox::new(&mut by_hand, tr("Choose the part by hand only"))).on_hover_text(tr("Select cable parts leaves this cable alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
-                                out.command = Some(("set_cable", json!({ "cable": c.tag, "manual_part": by_hand })));
-                                ui.close();
-                            }
-                            let mut exchanged = c.exchange_ends;
-                            if ui.add_enabled(cores, egui::Checkbox::new(&mut exchanged, tr("Exchange source and target"))).on_hover_text(tr("The other way round than the rules for cables say; the reports of the cable follow")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
-                                out.command = Some(("set_cable", json!({ "cable": c.tag, "exchange_ends": exchanged })));
-                                ui.close();
-                            }
+                            switches(ui, c, cores, row, &mut out.command);
                             if c.generated && ui.add_enabled(cores, egui::Button::new(tr("Keep as manual cable"))).on_hover_text(tr("Later runs of Generate cables leave it alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
@@ -360,6 +351,21 @@ pub fn assign(tag: &str, core: &str, key: Option<ConnectionKey>) -> (&'static st
         args["connection"] = key.to_string().into();
     }
     ("assign_core", args)
+}
+
+/// What `set_cable` switches on and off for the cable `c`, as check boxes of its context menu; `why`: what keeps it.
+fn switches(ui: &mut egui::Ui, c: &Cable, enabled: bool, why: Option<&str>, command: &mut Option<(&'static str, Value)>) {
+    let list = [
+        ("manual_part", c.manual_part, tr("Choose the part by hand only"), tr("Select cable parts leaves this cable alone")),
+        ("exchange_ends", c.exchange_ends, tr("Exchange source and target"), tr("The other way round than the rules for cables say; the reports of the cable follow")),
+        ("connected_devices", c.connected_devices, tr("Show connected devices instead of plug pins"), tr("The reports of the cable name the devices behind the plugs at its ends")),
+    ];
+    for (key, mut on, text, hint) in list {
+        if ui.add_enabled(enabled, egui::Checkbox::new(&mut on, text)).on_hover_text(hint).on_disabled_hover_text(why.unwrap_or_default()).clicked() {
+            *command = Some(("set_cable", json!({ "cable": c.tag, key: on })));
+            ui.close();
+        }
+    }
 }
 
 /// What a shield of `c` covers, as the pane shows it.

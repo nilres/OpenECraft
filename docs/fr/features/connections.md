@@ -389,6 +389,10 @@ première liaison compte. Un projet antérieur à ces règles n'en a pas, ses ra
 quels ; *Règles par défaut* (`cable_end_rules --default true`) prend celles d'un nouveau projet. Le tableau appartient au projet et suit un schéma de paramètres.
 *Permuter source et cible* dans le menu contextuel d'un câble du navigateur des câbles
 (`set_cable --exchange_ends true`) retourne un seul câble. Les liaisons elles-mêmes gardent leur source.
+*Montrer les appareils raccordés au lieu des broches* au même endroit (`set_cable --connected_devices true`)
+fait nommer aux rapports de câbles, de borniers et de connecteurs les appareils derrière les connecteurs aux extrémités du câble, même à travers
+d'autres connecteurs. Un connecteur derrière lequel rien n'est raccordé, ou seulement un autre câble, reste
+affiché. Le câble et les liaisons ne changent pas.
 
 ## Numéros de fils
 

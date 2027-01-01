@@ -156,6 +156,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The cables whose part is chosen by hand only (`Cable::manual_part`, F09.9).
 - The rules for the source and target of cables (`WireSettings::cable_ends`, F09.6).
 - The cables with their ends exchanged (`Cable::exchange_ends`, F09.6).
+- The cables that show the devices behind the plugs at their ends (`Cable::connected_devices`, F09.10).
 
 **PLC**
 

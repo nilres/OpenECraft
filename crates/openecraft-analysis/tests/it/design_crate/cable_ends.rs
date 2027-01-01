@@ -1,4 +1,4 @@
-use openecraft_core::cable_ends::{connections_of, devices};
+use openecraft_core::cable_ends::{connections_of, Shown};
 use openecraft_core::model::cable_ends::{EndBy, EndRule, EndRules};
 use openecraft_core::model::*;
 use openecraft_core::netlist::{connections, Connection, Netlist, PinRef};
@@ -27,7 +27,7 @@ fn ends(prj: &Project) -> [Vec<String>; 2] {
     let all = connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false));
     let of = connections_of(prj, &all, "-W1");
     assert!(!of.is_empty());
-    devices(prj, &of)
+    Shown::new(prj, &all).devices("-W1", &of)
 }
 
 fn from_to(from: &str, to: &str) -> [Vec<String>; 2] {
@@ -136,4 +136,50 @@ fn every_connection_runs_from_the_source_to_the_target() {
     join(&mut k, 120.0, (COIL, "-K3"), (TERM, "-X2"));
     let list = |v: [&str; 3]| v.map(String::from).to_vec();
     assert_eq!(ends(&k.prj), [vec!["-X1".to_string(), "-X2".into()], list(["-K1", "-K2", "-K3"])]);
+}
+
+/// The terminal -T1 on the cable -W1 to the plug -XP1, and what `beyond` puts behind the plug.
+fn to_a_plug(beyond: impl FnOnce(&mut Kit, u64)) -> Project {
+    let mut k = Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    let (strip, plug) = (k.sym(TERM, 60.0, 40.0, "-T1", "1"), k.sym("plug_pair", 60.0, 80.0, "-XP1", "1"));
+    let w = k.wire_at((strip, 1), (plug, 0));
+    k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap().set_cable("-W1");
+    beyond(&mut k, plug);
+    k.prj
+}
+
+/// The ends of -W1 without and with the devices behind its plugs.
+fn both(mut prj: Project) -> [[Vec<String>; 2]; 2] {
+    let pins = ends(&prj);
+    prj.cables[0].connected_devices = true;
+    [pins, ends(&prj)]
+}
+
+#[test]
+fn a_cable_shows_the_devices_behind_its_plug_when_it_asks_for_them() {
+    let one = to_a_plug(|k, plug| {
+        let coil = k.sym(COIL, 60.0, 120.0, "-K1", "");
+        k.wire_at((plug, 1), (coil, 0));
+    });
+    assert_eq!(both(one), [from_to("-T1", "-XP1"), from_to("-T1", "-K1")]);
+    let through_a_second = to_a_plug(|k, plug| {
+        let (next, coil) = (k.sym("plug_pair", 60.0, 100.0, "-XP2", "1"), k.sym(COIL, 60.0, 140.0, "-K1", ""));
+        k.wire_at((plug, 1), (next, 0));
+        k.wire_at((next, 1), (coil, 0));
+    });
+    assert_eq!(both(through_a_second), [from_to("-T1", "-XP1"), from_to("-T1", "-K1")]);
+}
+
+#[test]
+fn a_plug_with_nothing_known_behind_it_stays_the_end() {
+    assert_eq!(both(to_a_plug(|_, _| {})), [from_to("-T1", "-XP1"), from_to("-T1", "-XP1")], "nothing connected");
+    // Another cable is a cable of its own, not the way to the device at its far end.
+    let another = to_a_plug(|k, plug| {
+        k.cable("-W2", "1 2", "1.5 mm²", 5.0);
+        let coil = k.sym(COIL, 60.0, 120.0, "-K1", "");
+        let w = k.wire_at((plug, 1), (coil, 0));
+        k.prj.pages[0].wires.iter_mut().find(|v| v.id == w).unwrap().set_cable("-W2");
+    });
+    assert_eq!(both(another), [from_to("-T1", "-XP1"), from_to("-T1", "-XP1")]);
 }

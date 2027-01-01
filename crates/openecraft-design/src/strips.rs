@@ -4,6 +4,7 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::model::*;
+use crate::cable_ends::Shown;
 use crate::netlist::{PinRef, pin_designation, Netlist};
 use crate::parts::FnKind;
 use crate::symbols::Func;
@@ -785,38 +786,63 @@ type Named = (String, (usize, usize));
 pub struct NetTargets<'a> {
     prj: &'a Project,
     open: &'a Netlist,
-    /// By net: the designations in order.
-    nets: std::collections::HashMap<usize, Vec<Named>>,
+    /// The ends of cables as the reports show them.
+    shown: Option<&'a Shown<'a>>,
+    /// By net: the designations in order, and the points something else stands for in `shown`.
+    nets: std::collections::HashMap<usize, (Vec<Named>, Vec<PinRef>)>,
 }
 
 impl<'a> NetTargets<'a> {
     pub fn new(prj: &'a Project, open: &'a Netlist) -> Self {
-        NetTargets { prj, open, nets: std::collections::HashMap::new() }
+        NetTargets { prj, open, shown: None, nets: std::collections::HashMap::new() }
+    }
+
+    /// With the ends of cables as `shown` has them.
+    pub fn showing(self, shown: &'a Shown<'a>) -> Self {
+        NetTargets { shown: Some(shown), ..self }
     }
 
     /// The connection points on `net`, without those of the symbol `exclude`.
     fn of(&mut self, net: Option<usize>, exclude: (usize, usize)) -> String {
         let Some(ni) = net else { return String::new() };
-        let (prj, open) = (self.prj, self.open);
-        let named = self.nets.entry(ni).or_insert_with(|| {
-            let mut v: Vec<Named> = open.nets[ni].pins.iter().map(|p| (pin_designation(prj, *p), (p.page, p.sym))).collect();
+        let (prj, open, shown) = (self.prj, self.open, self.shown);
+        let (named, others) = self.nets.entry(ni).or_insert_with(|| {
+            let (others, own): (Vec<PinRef>, Vec<PinRef>) = open.nets[ni].pins.iter().partition(|p| shown.is_some_and(|s| s.on_net(**p, &[]) != [**p]));
+            let mut v: Vec<Named> = own.iter().map(|p| (pin_designation(prj, *p), (p.page, p.sym))).collect();
             v.sort_by(|a, b| natural_cmp(&a.0, &b.0));
-            v
+            (v, others)
         });
-        let mut out = String::new();
-        let mut last: Option<&str> = None;
-        for (name, _) in named.iter().filter(|(_, at)| *at != exclude) {
-            if last == Some(name.as_str()) {
-                continue;
-            }
-            if last.is_some() {
-                out.push_str(", ");
-            }
-            out.push_str(name);
-            last = Some(name.as_str());
+        let own = named.iter().filter(|(_, at)| *at != exclude).map(|(name, _)| name.as_str());
+        let far: Vec<String> = others
+            .iter()
+            .filter(|p| (p.page, p.sym) != exclude)
+            .flat_map(|p| shown.map_or_else(Vec::new, |s| s.on_net(*p, &[exclude])))
+            .map(|p| pin_designation(prj, p))
+            .collect();
+        if far.is_empty() {
+            return distinct(own);
         }
-        out
+        let mut all: Vec<&str> = own.chain(far.iter().map(String::as_str)).collect();
+        all.sort_by(|a, b| natural_cmp(a, b));
+        distinct(all.into_iter())
     }
+}
+
+/// The names, in order, each once, separated by commas.
+fn distinct<'a>(names: impl Iterator<Item = &'a str>) -> String {
+    let mut out = String::new();
+    let mut last: Option<&str> = None;
+    for name in names {
+        if last == Some(name) {
+            continue;
+        }
+        if last.is_some() {
+            out.push_str(", ");
+        }
+        out.push_str(name);
+        last = Some(name);
+    }
+    out
 }
 
 /// Terminal diagram rows of a strip including spare terminals. `nl`: potentials,

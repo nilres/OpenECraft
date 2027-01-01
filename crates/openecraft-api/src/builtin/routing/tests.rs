@@ -1661,3 +1661,18 @@ fn the_ends_of_a_cable_follow_the_rules() {
     }
     assert_eq!(run(&mut s, "cable_end_rules", json!({ "default": true })).unwrap()["rules"].as_array().unwrap().len(), 4);
 }
+
+/// F09.10: the switch for the devices behind the plugs is set, listed and undone.
+#[test]
+fn a_cable_is_told_to_show_its_connected_devices() {
+    let mut s = demo();
+    let on = |s: &Session| s.project().unwrap().cable("-W1").unwrap().connected_devices;
+    let set = run(&mut s, "set_cable", json!({ "cable": "-W1", "connected_devices": true })).unwrap();
+    assert_eq!((set["connected_devices"].as_bool(), on(&s)), (Some(true), true));
+    let all = run(&mut s, "list_cables", json!({})).unwrap();
+    let w1 = all.as_array().unwrap().iter().find(|c| c["cable"] == "-W1").unwrap();
+    // No plug at its ends: they stay.
+    assert_eq!((w1["source"][0].as_str(), w1["target"][0].as_str()), (Some("-X1"), Some("-M1")));
+    run(&mut s, "set_cable", json!({ "cable": "-W1", "connected_devices": false })).unwrap();
+    assert!(!on(&s));
+}
