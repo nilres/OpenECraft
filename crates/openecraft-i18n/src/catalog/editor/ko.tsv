@@ -632,7 +632,7 @@ Connections ({})	연결({})
 Connections / harness	연결 / 하네스
 Connections between locations, current page	위치 간 연결, 현재 페이지
 Connections between locations, whole project	위치 간 연결, 전체 프로젝트
-Connections left without a cable, as they end on released pages: {}	릴리스된 페이지에서 끝나므로 케이블 없이 둔 연결: {}
+Connections left without a cable, as they end on released pages: {}	릴리스된 페이지에서 끝나므로 케이블 없이 남긴 연결: {}
 Connections of four or more wires always have a dot.	네 개 이상의 전선 연결에는 항상 점이 표시됩니다.
 Connections whose two ends are both on selected wires	양쪽 끝이 모두 선택한 전선에 있는 연결
 Connections without a defined potential	정의된 전위가 없는 연결
