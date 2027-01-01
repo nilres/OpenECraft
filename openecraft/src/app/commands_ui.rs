@@ -1824,6 +1824,8 @@ impl App {
             && self.ribbon.tips.is_none()
             && !self.search.is_open()
             && ctx.memory(|m| m.top_modal_layer().is_none())
+            // A menu or a list of choices open over the dialog closes first, by itself.
+            && !egui::Popup::is_any_open(ctx)
             && ctx.input(|i| i.key_pressed(Key::Escape) && i.modifiers.is_none());
         let order: Vec<egui::Id> = ctx.memory(|m| m.layer_ids().filter(|l| l.order == egui::Order::Middle).map(|l| l.id).collect());
         // The hidden pane shown over the dock is on top of the dialogs while it is shown.
