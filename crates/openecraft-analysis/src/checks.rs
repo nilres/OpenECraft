@@ -1368,9 +1368,10 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
         }
     }
     if prj.pages.iter().any(|pg| pg.conn_defs.iter().any(|c| !c.pair.is_empty())) {
+        let pairs = openecraft_core::core_rules::PairsAsked::new(prj);
         for c in connections.iter().filter(|c| !c.core.is_empty() && c.joint.is_empty()) {
-            let asked = openecraft_core::core_rules::pair_asked(prj, c);
-            if prj.cable(&c.cable).is_some_and(|cable| !asked.is_empty() && line::pair_number(cable.pair_of(&c.core)) != line::pair_number(&asked)) {
+            let asked = pairs.of(c);
+            if prj.cable(&c.cable).is_some_and(|cable| !asked.is_empty() && line::pair_number(cable.pair_of(&c.core)) != line::pair_number(asked)) {
                 v.push(openecraft_core::issue!(Severity::Warning, c.wires.first().copied(), "{}: core {} is not of pair {}, which a definition point of its connection names", c.cable, c.core, asked).discriminated(c.key.to_string()));
             }
         }
