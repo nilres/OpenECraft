@@ -3083,6 +3083,7 @@ yellow	žlutá
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: poruchový proud {} A na {} neodpojí do {} s (potřeba {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: definice funkce {} neuvádí žádné páry odpovídající přípojným bodům, potenciál tam končí
 {}: function texts differ in the single-line diagram and the schematic	{}: texty funkcí se v jednopólovém schématu a ve schématu zapojení liší
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: přídržné můstky o šířce {} mm nemohou udržet kus tohoto výřezu, uvolní se
 {}: hole of {} is too close to the cutout of {} on the {}	{}: otvor {} je příliš blízko výřezu {} na {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: otvor {} na {} leží v oblasti zakázané pro výřezy
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: otvor Ø{} prvku {} na {} je {} mm od okraje, vyžaduje se alespoň {} mm

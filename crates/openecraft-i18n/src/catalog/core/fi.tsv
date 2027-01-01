@@ -4800,6 +4800,7 @@ yellow	keltainen
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: funktiomäärittely {} ei ilmoita liitäntäpisteisiin sopivia pareja, potentiaali päättyy siihen
 {}: function texts differ in the single-line diagram and the schematic	{}: toimintotekstit eroavat yksinapaisessa kaaviossa ja piirikaaviossa
 {}: has a value for {}, which is no input of its symbol	{}: arvo syötteelle {}, joka ei ole sen symbolin syöte
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: {} mm:n pitokannakset eivät pysty pitämään tämän aukon palaa, se irtoaa
 {}: hole of {} is too close to the cutout of {} on the {}	{}: kohteen {} reikä on liian lähellä kohteen {} aukkoa kohteessa {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}: kohteen {1} reikä kohteessa {2} on aukoilta kielletyllä alueella
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{0}: kohteen {2} reikä Ø{1} kohteessa {3} on {4} mm:n päässä reunasta, vähintään {5} mm vaaditaan
