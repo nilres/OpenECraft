@@ -324,6 +324,7 @@ Harness data	Date de cablaj
 Harness tag, e.g. -WH1	Identificatorul cablajului, de ex. -WH1
 Harness {} has no wires	Cablajul {} nu are conductoare
 Harnesses	Cablaje
+Harnesses in the bill of materials	Cablaje în lista de materiale
 Heating	Încălzire
 Height	Înălțime
 Height above floor	Înălțime deasupra podelei
@@ -840,7 +841,6 @@ Segment {} already exists	Segmentul {} există deja
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
 Selection list	Listă de selecție
-Sensor	Senzor
 Sensors, switches, pushbuttons	Senzori, comutatoare, butoane
 Separator text	Text separator
 Server	Server
@@ -848,6 +848,7 @@ Service space	Spațiu de service
 Settings	Setări
 Shape	Formă
 Sheets	Foi
+Shield	Ecran
 Short-circuit current	Curent de scurtcircuit
 Short-circuit voltage	Tensiune de scurtcircuit
 Show history	Afișare istoric
