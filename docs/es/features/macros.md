@@ -59,6 +59,10 @@ sustituye una actualización. El campo sobre la lista la filtra por macro, pági
 (`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
 proyecto que se vaya a entregar sin ellas.
 
+**Árbol de las cajas de macro**: la lista **Cajas de macro (n)** muestra las cajas *Por macro* o *Por página*, cada nivel con el número
+de sus cajas. Los botones debajo del filtro muestran solo las de un estado: actual, modificada en la biblioteca o no está en la
+biblioteca. Un texto en el filtro abre los niveles que lo contienen.
+
 **Datos de una macro**: la tarjeta de una macro tiene su **Versión**, su **Proyecto de origen** y su **Origen** (un número de plano, una hoja de
 datos). Una caja de macro los contiene con la descripción de su macro, de modo que se conocen también sin la biblioteca; la lista
 **Cajas de macro (n)** muestra la versión. Una caja cuya macro tiene otra versión está *modificada en la biblioteca*: la actualización

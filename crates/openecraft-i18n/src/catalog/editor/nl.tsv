@@ -230,6 +230,7 @@ All own title blocks as library file	Alle eigen titelblokken als bibliotheekbest
 All pages	Alle pagina's
 All pages in the simulated state (PDF)	Alle pagina's in de gesimuleerde toestand (PDF)
 All report pages	Alle rapportpagina's
+All states	Alle statussen
 All the way down	Helemaal omlaag
 All user symbols as library file	Alle gebruikerssymbolen als bibliotheekbestand
 All wires of this potential are highlighted.	Alle draden van deze potentiaal zijn gemarkeerd.
@@ -398,6 +399,8 @@ Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
+By macro	Per macro
+By page	Per pagina
 By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
 By tag order: the end whose device tag comes first	Op volgorde van codes: het uiteinde waarvan de apparaatcode eerst komt
 Byte order mark	Bytevolgordemarkering (BOM)
@@ -1912,6 +1915,7 @@ No jump: plain crossing, connections have dots	Geen sprong: gewone kruising, ver
 No local recovery copy of these changes has been written yet	Er is nog geen lokale herstelkopie van deze wijzigingen geschreven
 No longer reported	Wordt niet meer gemeld
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Er is geen armatuur voor het plafond met een lichtverdeling of een lichtstroom bekend
+No macro box fits the filter.	Geen macrokader past bij het filter.
 No macros yet. Select items in a schematic and save them as a macro.	Nog geen macro's. Selecteer elementen in een schema en sla ze op als macro.
 No modules: plug in PLC cards of the schematic.	Geen modules: plaats PLC-kaarten uit het schema.
 No numbers for	Geen nummers voor

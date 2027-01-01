@@ -225,6 +225,7 @@ All own title blocks as library file	将所有自有标题栏导出为库文件
 All pages	所有页
 All pages in the simulated state (PDF)	仿真状态下的所有页 (PDF)
 All report pages	所有报表页
+All states	所有状态
 All the way down	一直降到底
 All user symbols as library file	所有用户符号作为库文件
 All wires of this potential are highlighted.	此电位的所有导线均已突出显示。
@@ -386,6 +387,8 @@ Bus system	总线系统
 Bus systems	总线系统
 Bus topology	总线拓扑
 Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母线系统
+By macro	按宏
+By page	按页
 By placement: the end placed first	按放置：先放置的一端
 By tag order: the end whose device tag comes first	按标识顺序：设备标识在前的一端
 Byte order mark	字节顺序标记
@@ -1857,6 +1860,7 @@ No jump: plain crossing, connections have dots	无跳线：普通交叉，连接
 No local recovery copy of these changes has been written yet	尚未写入这些更改的本地恢复副本
 No longer reported	不再报告
 No luminaire for the ceiling with a light distribution or a luminous flux is known	不知道有配光或光通量的天花板灯具
+No macro box fits the filter.	没有符合筛选条件的宏边框。
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
 No numbers for	不编号

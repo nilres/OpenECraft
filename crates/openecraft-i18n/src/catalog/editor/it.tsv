@@ -230,6 +230,7 @@ All own title blocks as library file	Tutti i cartigli propri come file di librer
 All pages	Tutte le pagine
 All pages in the simulated state (PDF)	Tutte le pagine nello stato simulato (PDF)
 All report pages	Tutte le pagine di report
+All states	Tutti gli stati
 All the way down	Completamente abbassata
 All user symbols as library file	Tutti i simboli utente come file di libreria
 All wires of this potential are highlighted.	Tutti i conduttori di questo potenziale sono evidenziati.
@@ -398,6 +399,8 @@ Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
+By macro	Per macro
+By page	Per pagina
 By placement: the end placed first	Per posizionamento: l'estremità posizionata per prima
 By tag order: the end whose device tag comes first	Per ordine delle sigle: l'estremità la cui sigla viene prima
 Byte order mark	Byte order mark
@@ -1912,6 +1915,7 @@ No jump: plain crossing, connections have dots	Nessun salto: incrocio semplice, 
 No local recovery copy of these changes has been written yet	Non è ancora stata scritta alcuna copia di ripristino locale di queste modifiche
 No longer reported	Non più segnalato
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Non è noto alcun apparecchio di illuminazione per soffitto con una distribuzione luminosa o un flusso luminoso
+No macro box fits the filter.	Nessun riquadro macro corrisponde al filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ancora nessuna macro. Seleziona elementi in uno schema e salvali come macro.
 No modules: plug in PLC cards of the schematic.	Nessun modulo: inserisci le schede PLC dello schema.
 No numbers for	Nessun numero per

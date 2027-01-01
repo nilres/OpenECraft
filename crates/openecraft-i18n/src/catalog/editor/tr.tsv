@@ -233,6 +233,7 @@ All own title blocks as library file	Kendi antetlerinin tümü kitaplık dosyas�
 All pages	Tüm sayfalar
 All pages in the simulated state (PDF)	Simüle edilen durumdaki tüm sayfalar (PDF)
 All report pages	Tüm rapor sayfaları
+All states	Tüm durumlar
 All the way down	Tamamen aşağıda
 All user symbols as library file	Kütüphane dosyası olarak tüm kullanıcı sembolleri
 All wires of this potential are highlighted.	Bu potansiyelin tüm telleri vurgulanır.
@@ -412,6 +413,8 @@ Bus system	Bus sistemi
 Bus systems	Bus sistemleri
 Bus topology	Bus topolojisi
 Busbar systems in the duct and rail totals	Kanal ve ray toplamlarında bara sistemleri
+By macro	Makroya göre
+By page	Sayfaya göre
 By placement: the end placed first	Yerleşime göre: ilk yerleştirilen uç
 By tag order: the end whose device tag comes first	Etiket sırasına göre: cihaz etiketi önce gelen uç
 Byte order mark	Bayt sırası işareti
@@ -1975,6 +1978,7 @@ No jump: plain crossing, connections have dots	Atlama yok: düz kesişim, bağla
 No local recovery copy of these changes has been written yet	Bu değişikliklerin yerel kurtarma kopyası henüz yazılmadı
 No longer reported	Artık bildirilmiyor
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Işık dağılımı veya ışık akısı bilinen bir tavan armatürü yok
+No macro box fits the filter.	Filtreye uyan makro kutusu yok.
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
 No modules: plug in PLC cards of the schematic.	Modül yok: şemadaki PLC kartlarını takın.
 No numbers for	Numara verilmeyecekler

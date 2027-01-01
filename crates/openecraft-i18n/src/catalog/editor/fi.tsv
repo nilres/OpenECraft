@@ -358,6 +358,7 @@ All properties	Kaikki ominaisuudet
 All recent projects (File › Open project)	Kaikki viimeisimmät projektit (Tiedosto › Avaa projekti)
 All report pages	Kaikki raporttisivut
 All segments	Kaikki segmentit
+All states	Kaikki tilat
 All tabs	Kaikki välilehdet
 All the way down	Aivan alas
 All user symbols as library file	Kaikki käyttäjän symbolit kirjastotiedostona
@@ -601,6 +602,8 @@ Bus system	Väyläjärjestelmä
 Bus systems	Väyläjärjestelmät
 Bus topology	Väylätopologia
 Busbar systems in the duct and rail totals	Kokoojakiskojärjestelmät kourujen ja kiskojen summiin
+By macro	Makron mukaan
+By page	Sivun mukaan
 By placement: the end placed first	Sijoituksen mukaan: ensin sijoitettu pää
 By tag order: the end whose device tag comes first	Tunnusjärjestyksen mukaan: pää, jonka laitetunnus tulee ensin
 By the size (NFPA 70, 110.14(C))	Johdinkoon mukaan (NFPA 70, 110.14(C))
@@ -2783,6 +2786,7 @@ No link of the project names a file by a path.	Mikään projektin linkki ei viit
 No local recovery copy of these changes has been written yet	Näistä muutoksista ei ole vielä kirjoitettu paikallista palautuskopiota
 No longer reported	Ei enää ilmoiteta
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Tiedossa ei ole yhtään katon valaisinta, jolla on valonjako tai valovirta
+No macro box fits the filter.	Mikään makrolaatikko ei vastaa suodatinta.
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
 No numbers for	Ei numeroita kohteille

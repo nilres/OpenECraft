@@ -528,3 +528,40 @@ fn the_data_of_a_macro_box_are_changed_in_the_list() {
         }
     }
 }
+
+#[test]
+fn the_macro_boxes_are_a_tree_by_macro_or_page_filtered_by_state() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    for (page, name) in [(2, "Pump"), (1, "Pump"), (1, "Lamp")] {
+        let id = prj.new_id();
+        prj.pages[page].macro_boxes.push(macro_boxes::MacroBox { id, name: name.into(), ..Default::default() });
+    }
+    // The library has one of them, in another version than the box.
+    prj.pages[1].macro_boxes[1].data.version = "1".into();
+    app.macro_lib.macros = vec![macros::Macro { name: "Lamp".into(), data: macros::MacroData { version: "2".into(), ..Default::default() }, ..Default::default() }];
+    let row = |page: usize, name: &str| format!("Page {}: {name}", prj.pages[page].name);
+    let rows = [row(1, "Pump"), row(2, "Pump"), row(1, "Lamp")];
+    let page = format!("Page {} (2)", prj.pages[1].full_name());
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (3)");
+    for level in ["Pump (2)", "Lamp (1)"] {
+        assert!(!p.frame(Vec::new(), level).is_empty(), "{level}");
+    }
+    p.click("By page");
+    assert!(p.app.eng.boxes_by_page);
+    let shown = |p: &mut Pane| rows.iter().map(|r| !p.frame(Vec::new(), r).is_empty()).collect::<Vec<_>>();
+    assert_eq!(shown(&mut p), [true, true, true]);
+    assert!(!p.frame(Vec::new(), &page).is_empty(), "{page}");
+    // The button above the two rows that say the same.
+    p.click_at("not in the library", 2, 0.0);
+    assert_eq!(p.app.eng.boxes_state, Some(macro_boxes::State::Missing));
+    assert_eq!(shown(&mut p), [true, true, false]);
+    p.app.eng.boxes_state = Some(macro_boxes::State::Outdated);
+    assert_eq!(shown(&mut p), [false, false, true]);
+    p.app.eng.boxes_state = Some(macro_boxes::State::Current);
+    assert_eq!(shown(&mut p), [false, false, false]);
+    assert!(!p.frame(Vec::new(), "No macro box fits the filter.").is_empty());
+}

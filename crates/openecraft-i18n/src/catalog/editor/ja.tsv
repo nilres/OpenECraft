@@ -225,6 +225,7 @@ All own title blocks as library file	自分の表題欄すべてをライブラ�
 All pages	すべてのページ
 All pages in the simulated state (PDF)	シミュレーション状態のすべてのページ (PDF)
 All report pages	すべてのレポートページ
+All states	すべての状態
 All the way down	いっぱいまで下げる
 All user symbols as library file	すべてのユーザーシンボル (ライブラリファイル)
 All wires of this potential are highlighted.	この電位のすべての電線が強調表示されています。
@@ -388,6 +389,8 @@ Bus system	バスシステム
 Bus systems	バスシステム
 Bus topology	バストポロジー
 Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
+By macro	マクロ別
+By page	ページ別
 By placement: the end placed first	配置順：先に配置された端
 By tag order: the end whose device tag comes first	タグ順：機器タグが先に来る端
 Byte order mark	バイトオーダーマーク
@@ -1861,6 +1864,7 @@ No jump: plain crossing, connections have dots	ジャンプなし: 単純な交�
 No local recovery copy of these changes has been written yet	これらの変更のローカル復元コピーはまだ書き込まれていません
 No longer reported	報告されなくなりました
 No luminaire for the ceiling with a light distribution or a luminous flux is known	配光または光束が分かる天井用の照明器具がありません
+No macro box fits the filter.	フィルターに一致するマクロボックスはありません。
 No macros yet. Select items in a schematic and save them as a macro.	マクロはまだありません。回路図で要素を選択し、マクロとして保存してください。
 No modules: plug in PLC cards of the schematic.	モジュールがありません: 回路図の PLC カードを装着してください。
 No numbers for	番号を付けない対象

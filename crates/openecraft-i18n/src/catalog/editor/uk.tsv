@@ -230,6 +230,7 @@ All own title blocks as library file	Усі власні основні напи
 All pages	Усі сторінки
 All pages in the simulated state (PDF)	Усі сторінки зі станом симуляції (PDF)
 All report pages	Усі сторінки звітів
+All states	Усі стани
 All the way down	Повністю опущено
 All user symbols as library file	Усі символи користувача як файл бібліотеки
 All wires of this potential are highlighted.	Усі проводи цього потенціалу виділено.
@@ -398,6 +399,8 @@ Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
+By macro	За макросами
+By page	За сторінками
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
 By tag order: the end whose device tag comes first	За порядком позначень: кінець, позначення пристрою якого йде першим
 Byte order mark	Мітка порядку байтів (BOM)
@@ -1911,6 +1914,7 @@ No jump: plain crossing, connections have dots	Без перескоку: про
 No local recovery copy of these changes has been written yet	Локальну копію відновлення цих змін ще не записано
 No longer reported	Більше не повідомляється
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Невідомо жодного стельового світильника зі світлорозподілом або світловим потоком
+No macro box fits the filter.	Немає рамок макросів, що відповідають фільтру.
 No macros yet. Select items in a schematic and save them as a macro.	Макросів ще немає. Виберіть елементи на схемі та збережіть їх як макрос.
 No modules: plug in PLC cards of the schematic.	Немає модулів: встановіть плати ПЛК зі схеми.
 No numbers for	Без номерів для

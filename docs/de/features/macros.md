@@ -60,6 +60,10 @@ Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zust
 `add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
 Projekt, das ohne sie weitergegeben werden soll.
 
+**Baum der Makrokästen**: Die Liste **Makrokästen (n)** zeigt die Kästen *Nach Makro* oder *Nach Seite*, jede Ebene mit der Anzahl
+ihrer Kästen. Die Schaltflächen unter dem Filter zeigen nur die eines Zustands: aktuell, in der Bibliothek geändert oder nicht in der
+Bibliothek. Text im Filter öffnet die Ebenen, die ihn haben.
+
 **Daten eines Makros**: Die Karte eines Makros hat **Version**, **Quellprojekt** und **Quelle** (eine Zeichnungsnummer, ein Datenblatt). Ein
 Makrokasten hält sie mit der Beschreibung seines Makros, sodass sie auch ohne die Bibliothek bekannt sind; die Liste **Makrokästen (n)**
 zeigt die Version. Ein Kasten, dessen Makro eine andere Version hat, ist *in der Bibliothek geändert*: Die Aktualisierung schreibt die

@@ -230,6 +230,7 @@ All own title blocks as library file	Alle egne tegningshoveder som biblioteksfil
 All pages	Alle sider
 All pages in the simulated state (PDF)	Alle sider i simuleret tilstand (PDF)
 All report pages	Alle rapportsider
+All states	Alle tilstande
 All the way down	Helt nede
 All user symbols as library file	Alle brugersymboler som biblioteksfil
 All wires of this potential are highlighted.	Alle ledninger med dette potentiale er fremhævet.
@@ -398,6 +399,8 @@ Bus system	Bussystem
 Bus systems	Bussystemer
 Bus topology	Bustopologi
 Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for kanaler og skinner
+By macro	Efter makro
+By page	Efter side
 By placement: the end placed first	Efter placering: den ende, der blev placeret først
 By tag order: the end whose device tag comes first	Efter betegnelsesrækkefølge: den ende, hvis apparatbetegnelse kommer først
 Byte order mark	Byte order mark
@@ -1912,6 +1915,7 @@ No jump: plain crossing, connections have dots	Intet spring: almindelig krydsnin
 No local recovery copy of these changes has been written yet	Der er endnu ikke skrevet nogen lokal gendannelseskopi af disse ændringer
 No longer reported	Rapporteres ikke længere
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Ingen loftarmatur med lysfordeling eller lysstrøm er kendt
+No macro box fits the filter.	Ingen makroboks passer til filteret.
 No macros yet. Select items in a schematic and save them as a macro.	Endnu ingen makroer. Vælg elementer i et diagram, og gem dem som en makro.
 No modules: plug in PLC cards of the schematic.	Ingen moduler: Isæt PLC-kort fra diagrammet.
 No numbers for	Ingen numre for

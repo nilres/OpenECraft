@@ -58,6 +58,10 @@ enregistrement dans la bibliothèque prend et ce qu'une mise à jour remplace. L
 ou état. Commandes : `set_macro_box_items` (`macro_box`, `add`, `release`) et `remove_macro_boxes` (`macro_box`, `name` ou `all`),
 qui supprime des boîtes et laisse leurs éléments, pour un projet à remettre sans elles.
 
+**Arborescence des boîtes de macro** : la liste **Boîtes de macro (n)** montre les boîtes *Par macro* ou *Par page*, chaque niveau avec
+le nombre de ses boîtes. Les boutons sous le filtre ne montrent que celles d'un état : à jour, modifiée dans la bibliothèque ou absente
+de la bibliothèque. Un texte dans le filtre ouvre les niveaux qui le contiennent.
+
 **Données d'une macro** : la carte d'une macro a sa **Version**, son **Projet source** et sa **Source** (un numéro de plan, une fiche technique).
 Une boîte de macro les contient avec la description de sa macro, de sorte qu'elles sont connues aussi sans la bibliothèque ; la liste
 **Boîtes de macro (n)** montre la version. Une boîte dont la macro a une autre version est *modifiée dans la bibliothèque* : la mise à

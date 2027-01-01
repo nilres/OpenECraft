@@ -49,6 +49,10 @@ is no longer set by its values nor reported as missing. What a box holds is what
 filters it by macro, page or state. Commands: `set_macro_box_items` (`macro_box`, `add`, `release`), and `remove_macro_boxes`
 (`macro_box`, `name` or `all`), which removes boxes and leaves their items, for a project that is to be handed over without them.
 
+**Tree of the macro boxes**: the list **Macro boxes (n)** shows the boxes *By macro* or *By page*, each level with the number of its
+boxes. The buttons below the filter show those of one state only: current, changed in the library or not in the library. Text in the
+filter opens the levels that have it.
+
 **Data of a macro**: the card of a macro has its **Version**, **Source project** and **Source** (a drawing number, a data sheet). A macro
 box holds them with the description of its macro, so that they are known without the library too; the list **Macro boxes (n)** shows
 the version. A box whose macro has another version is *changed in the library*: the update writes the new data, and leaves the items

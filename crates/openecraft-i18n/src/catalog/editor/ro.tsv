@@ -230,6 +230,7 @@ All own title blocks as library file	Toate indicatoarele proprii ca fișier de b
 All pages	Toate paginile
 All pages in the simulated state (PDF)	Toate paginile în starea simulată (PDF)
 All report pages	Toate paginile de raport
+All states	Toate stările
 All the way down	Complet coborâtă
 All user symbols as library file	Toate simbolurile utilizatorului ca fișier de bibliotecă
 All wires of this potential are highlighted.	Toate conductoarele acestui potențial sunt evidențiate.
@@ -398,6 +399,8 @@ Bus system	Sistem de magistrală
 Bus systems	Sisteme de magistrală
 Bus topology	Topologie de magistrală
 Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalurile canalelor și șinelor
+By macro	După macro
+By page	După pagină
 By placement: the end placed first	După plasare: capătul plasat primul
 By tag order: the end whose device tag comes first	După ordinea marcajelor: capătul al cărui marcaj de echipament vine primul
 Byte order mark	Marcaj de ordine a octeților (BOM)
@@ -1912,6 +1915,7 @@ No jump: plain crossing, connections have dots	Fără salt: încrucișare simpl�
 No local recovery copy of these changes has been written yet	Nu a fost scrisă încă nicio copie locală de recuperare a acestor modificări
 No longer reported	Nu mai este raportat
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nu se cunoaște niciun corp de iluminat de tavan cu distribuție luminoasă sau flux luminos
+No macro box fits the filter.	Nicio casetă macro nu corespunde filtrului.
 No macros yet. Select items in a schematic and save them as a macro.	Încă nu există macro-uri. Selectați elemente într-o schemă și salvați-le ca macro.
 No modules: plug in PLC cards of the schematic.	Nu există module: inserați carduri PLC din schemă.
 No numbers for	Fără numere pentru

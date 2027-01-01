@@ -231,6 +231,7 @@ All own title blocks as library file	Az összes saját szövegmező könyvtárf�
 All pages	Összes oldal
 All pages in the simulated state (PDF)	Összes oldal szimulált állapotban (PDF)
 All report pages	Összes kimutatásoldal
+All states	Minden állapot
 All the way down	Teljesen lent
 All user symbols as library file	Az összes felhasználói szimbólum könyvtárfájlként
 All wires of this potential are highlighted.	A potenciál összes vezetéke ki van emelve.
@@ -399,6 +400,8 @@ Bus system	Buszrendszer
 Bus systems	Buszrendszerek
 Bus topology	Busztopológia
 Busbar systems in the duct and rail totals	Gyűjtősínrendszerek a csatornák és sínek összesítőjében
+By macro	Makró szerint
+By page	Oldal szerint
 By placement: the end placed first	Elhelyezés szerint: az elsőként elhelyezett vég
 By tag order: the end whose device tag comes first	Jelölési sorrend szerint: az a vég, amelynek eszközjelölése előbb következik
 Byte order mark	Bájtsorrendjel (BOM)
@@ -1915,6 +1918,7 @@ No jump: plain crossing, connections have dots	Nincs átugrás: egyszerű keresz
 No local recovery copy of these changes has been written yet	Ezekről a módosításokról még nem készült helyi helyreállítási másolat
 No longer reported	Már nem jelentett
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Nem ismert mennyezeti lámpatest fényeloszlással vagy fényárammal
+No macro box fits the filter.	Egyetlen makródoboz sem felel meg a szűrőnek.
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
 No modules: plug in PLC cards of the schematic.	Nincsenek modulok: helyezze be a kapcsolási rajz PLC-kártyáit.
 No numbers for	Nincs szám ezekhez:
