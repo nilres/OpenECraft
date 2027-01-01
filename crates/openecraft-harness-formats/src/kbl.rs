@@ -15,7 +15,7 @@ use crate::analysis::Analysis;
 use crate::harness::topology;
 use crate::harness::{self, Harness, HarnessWire, Wired};
 use crate::model::{natural_cmp, Project};
-use crate::parts::{FnKind, Part};
+use crate::parts::Part;
 use openecraft_parts::vec3::{cross, norm, V3};
 use std::collections::BTreeMap;
 use std::fmt::Write;
@@ -212,23 +212,6 @@ fn placement(points: &mut Points, at: V3, u: V3) -> X {
     c("Placement").ks(u.iter().map(|x| t("U", f(*x)))).ks(v.iter().map(|x| t("V", f(*x)))).k(t("Cartesian_point", points.id(at)))
 }
 
-/// The connection points of a device's parts: cavities of its housing.
-fn part_pins(prj: &Project, device: &str) -> Vec<String> {
-    let mut v: Vec<String> = Vec::new();
-    let plug = crate::plugs::plug_tags(prj).iter().any(|p| p == device);
-    if plug {
-        v.extend(crate::plugs::designations(prj, device));
-    }
-    for r in prj.devices.get(device).map(|d| d.parts.as_slice()).unwrap_or(&[]) {
-        if let Some(p) = find_part(prj, &r.number) {
-            for func in p.functions.iter().filter(|f| !plug || f.kind == FnKind::PlugPin) {
-                v.extend(func.pin_list());
-            }
-        }
-    }
-    v
-}
-
 fn add_unique(v: &mut Vec<String>, s: &str) {
     if !v.iter().any(|x| x == s) {
         v.push(s.to_string());
@@ -375,7 +358,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
     let mut cavities: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for (con, hid) in cons.iter().zip(&housing_of) {
         let list = cavities.entry(hid.clone()).or_default();
-        for p in part_pins(prj, &con.device) {
+        for p in harness::material::cavities(prj, &con.device) {
             add_unique(list, &p);
         }
         for (pin, _, _) in &con.pins {

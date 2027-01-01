@@ -672,6 +672,8 @@ pub(super) const ROWS: &[Row] = &[
     r("project.path_text_plc", tr_const!("Path function text of PLC connection points"), Project, General, Choice, "").of(&crate::text::PathSearch::KEYS).setting(),
     // An interruption point all others of its name refer to (F07.3).
     r("function.star_source", tr_const!("Star source"), Function, General, Bool, ""),
+    // What the bill of materials has of a harness (2.42).
+    r("project.harness_material", tr_const!("Harnesses in the bill of materials"), Project, General, Choice, "").of(&crate::settings::HarnessMaterial::KEYS).setting(),
     // The report scheme the pages of this device or cable take in a block with pages per group (F14.4).
     r("device.report_scheme", tr_const!("Report scheme"), Device, General, Text, ""),
     r("cable.report_scheme", tr_const!("Report scheme"), Cable, General, Text, ""),
