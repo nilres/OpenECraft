@@ -505,7 +505,6 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.type", tr_const!("Cable type"), Cable, General, Text, "").field(),
     r("cable.description", tr_const!("Description"), Cable, General, Text, "").field(),
     r("cable.cores", tr_const!("Cores"), Cable, General, Text, "").field(),
-    r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     r("cable.core_count", tr_const!("Number of cores"), Cable, General, Integer, "").ro(),
     r("cable.cross_section", tr_const!("Cross-section"), Cable, General, Text, "").field(),
     r("cable.length", tr_const!("Length"), Cable, General, Real, "m").field(),
@@ -673,4 +672,7 @@ pub(super) const ROWS: &[Row] = &[
     r("project.path_text_plc", tr_const!("Path function text of PLC connection points"), Project, General, Choice, "").of(&crate::text::PathSearch::KEYS).setting(),
     // An interruption point all others of its name refer to (F07.3).
     r("function.star_source", tr_const!("Star source"), Function, General, Bool, ""),
+    // What the bill of materials has of a harness (2.42).
+    r("project.harness_material", tr_const!("Harnesses in the bill of materials"), Project, General, Choice, "").of(&crate::settings::HarnessMaterial::KEYS).setting(),
+    r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
 ];
