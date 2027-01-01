@@ -396,3 +396,20 @@ fn the_parts_of_a_project_export_get_the_manufacturers_of_the_parts_database() {
     assert_eq!(names(&makers), ("Acme Controls".into(), "Siemens AG".into()));
     assert_eq!(names(&openecraft_core::parts::BUILT_IN), ("ACME".into(), "Siemens".into()));
 }
+
+#[test]
+fn other_projects_in_an_archive_are_named() {
+    let all = builtin();
+    let zip = all.iter().find(|i| i.reads("project.zip")).unwrap();
+    let left_out = |names: &[&str]| {
+        let mut w = openecraft_core::zip::ZipWriter::new("2026-01-02");
+        names.iter().for_each(|name| w.add(name, EXPORT.as_bytes()));
+        let read = (zip.run)(&w.finish(), &Args(&Map::new())).unwrap();
+        assert!(!read.project.pages.is_empty());
+        read.left_out.into_iter().filter(|l| l.starts_with("Another project in the archive")).collect::<Vec<_>>()
+    };
+    assert_eq!(left_out(&["a/House.epj"]), [""; 0]);
+    let named = left_out(&["a/House.epj", "b/Yard.EPJ", "c/Shed.epj"]);
+    assert_eq!(named.len(), 2);
+    assert!(named[0].ends_with("b/Yard.EPJ") && named[1].ends_with("c/Shed.epj"), "{named:?}");
+}

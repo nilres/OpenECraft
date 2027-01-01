@@ -10,6 +10,7 @@ use crate::tags::Address;
 use crate::text;
 use crate::variables::{type_of, Scope, Variable, Variables};
 use openecraft_base::xml::Element;
+use openecraft_i18n::tr_fmt;
 use std::collections::{HashMap, HashSet};
 
 /// Parts that are blocks of the program, each with an instance.
@@ -212,7 +213,7 @@ fn path(symbol: &Element) -> Result<String, String> {
     for c in symbol.children("Component") {
         let name = c.attr("Name").unwrap_or_default();
         if c.attr("SliceAccessModifier").is_some_and(|s| !s.is_empty() && s != "undef") {
-            return Err(format!("single bits or bytes of {name}"));
+            return Err(tr_fmt!("single bits or bytes of {}", name));
         }
         if !out.is_empty() {
             out.push('.');
@@ -221,7 +222,7 @@ fn path(symbol: &Element) -> Result<String, String> {
         for index in c.children("Access") {
             let value = text(index.child("Constant"), "ConstantValue");
             if value.is_empty() || value.parse::<i64>().is_err() {
-                return Err(format!("{name} with an index that changes"));
+                return Err(tr_fmt!("{} with an index that changes", name));
             }
             out += &format!("[{value}]");
         }
@@ -436,7 +437,7 @@ impl<'a, 'v> Net<'a, 'v> {
             let i = self.variable(&word)?;
             let v = &mut self.vars.all[i];
             if matches!(v.kind.get_or_insert("WORD"), &mut ("BOOL" | "REAL" | "LREAL" | "TIME" | "LTIME")) {
-                let what = format!("single bits of {} of type {}", v.written, v.kind.unwrap_or("?"));
+                let what = tr_fmt!("single bits of {} of type {}", v.written, v.kind.unwrap_or("?"));
                 self.missing(what);
                 return None;
             }

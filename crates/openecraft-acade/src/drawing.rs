@@ -440,3 +440,6 @@ impl Drawing {
         values.chain(self.model.iter().filter_map(|&h| label(self.doc.get_entity(h)?)).map(|l| l.text))
     }
 }
+
+#[cfg(test)]
+mod tests;

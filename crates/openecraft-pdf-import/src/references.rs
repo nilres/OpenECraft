@@ -8,7 +8,7 @@ use crate::kinds::Kind;
 use crate::labels::{before_row, is_voltage};
 use crate::page::{holds, Document, Link, Page, Point, Text};
 use crate::symbols::{Drawing, Interruption};
-use crate::wires::Union;
+use openecraft_import::union::Groups;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// The part of a sheet its title block is in, and the head with the numbers of the columns.
@@ -406,7 +406,7 @@ pub fn join(doc: &Document, drawings: &[Option<Drawing>], kinds: &[Kind]) -> Joi
     let structure = |e: &End| sheets.get(&e.page).map_or("", |s| s.structure.as_str());
     let joined: HashSet<usize> = pairs.iter().flat_map(|p| [p.0, p.1]).collect();
     // Ends in one net of a sheet are one group; separate groups of one name must not be joined by it.
-    let mut groups = Union::new(ends.len());
+    let mut groups = Groups::new(ends.len());
     let mut nets = HashMap::new();
     for &(a, b) in &pairs {
         groups.join(a, b);

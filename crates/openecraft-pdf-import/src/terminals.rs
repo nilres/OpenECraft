@@ -4,7 +4,7 @@
 use crate::page::{dist, union, Page, Point, Segment};
 use crate::symbols::{Group, Pin};
 use crate::tags::is_connector;
-use crate::wires::Union;
+use openecraft_import::union::Groups;
 
 /// Largest radius of a terminal, and how exact its parts are.
 const RADIUS: f64 = 1.0;
@@ -113,7 +113,7 @@ fn parts(page: &Page, g: &Group) -> Option<(Vec<Circle>, Vec<Line>)> {
     }
     let lines: Vec<Line> = lines.iter().filter(|l| !lines.iter().any(|m| covered(l, m))).copied().collect();
     let edge = |p: Point| circles.iter().position(|(c, r)| (dist(p, *c) - r).abs() <= EDGE);
-    let mut same = Union::new(circles.len());
+    let mut same = Groups::new(circles.len());
     let mut free = Vec::new();
     for &(a, b) in &lines {
         match (edge(a), edge(b)) {

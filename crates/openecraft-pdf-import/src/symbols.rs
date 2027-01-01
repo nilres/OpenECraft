@@ -8,7 +8,8 @@
 
 use crate::labels::{self, from_line, Line};
 use crate::page::{dist, holds, union, within, Page, Path, Point, Rect, Segment};
-use crate::wires::{self, points, r3, Dir, Doubt, End, Ends, Finding, NodeKind, Paths, Union, Width, Wiring, SKEW, TOUCH};
+use crate::wires::{self, points, r3, Dir, Doubt, End, Ends, Finding, NodeKind, Paths, Width, Wiring, SKEW, TOUCH};
+use openecraft_import::union::Groups;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// Largest side of a symbol, and of one with nothing but lines as wide as conductors.
@@ -521,7 +522,7 @@ impl Sheet<'_> {
         let graphics: Vec<Vec<Stretch>> = (0..ids.len()).map(|k| all_stretches(path(k))).collect();
         let frames: Vec<Rect> = (0..ids.len()).map(frame).collect();
         let mut hull = frames.clone();
-        let mut same = Union::new(ids.len());
+        let mut same = Groups::new(ids.len());
         for i in (0..ids.len()).filter(|i| !alone[*i]) {
             for j in i + 1..ids.len() {
                 let apart = self.z(ids[j]) - self.z(ids[i]);
@@ -671,7 +672,7 @@ impl Sheet<'_> {
             if held {
                 continue;
             }
-            let mut same = Union::new(ids.len());
+            let mut same = Groups::new(ids.len());
             for &(i, j) in pairs.iter().filter(|(i, j)| ids[*i] != id && ids[*j] != id) {
                 same.join(i, j);
             }
@@ -686,7 +687,7 @@ impl Sheet<'_> {
             return vec![ids];
         }
         let rest: Vec<usize> = (0..ids.len()).filter(|k| !free.contains(&ids[*k])).collect();
-        let mut same = Union::new(ids.len());
+        let mut same = Groups::new(ids.len());
         for (i, j) in pairs.into_iter().filter(|(i, j)| !free.contains(&ids[*i]) && !free.contains(&ids[*j])) {
             same.join(i, j);
         }
@@ -876,7 +877,7 @@ impl Sheet<'_> {
             at.entry(key(*a)).or_default().push(k);
             at.entry(key(*b)).or_default().push(k);
         }
-        let mut same = Union::new(pieces.len());
+        let mut same = Groups::new(pieces.len());
         for ks in at.values() {
             for k in &ks[1..] {
                 same.join(ks[0], *k);

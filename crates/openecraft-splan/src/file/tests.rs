@@ -63,3 +63,21 @@ fn a_broken_file_is_an_error() {
     bytes[first] = 99;
     assert!(read(&bytes).unwrap_err().contains("99"));
 }
+
+#[test]
+fn images_unpack_to_a_limit_together() {
+    let image = |size: usize| {
+        let mut z = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::best());
+        std::io::Write::write_all(&mut z, &vec![1; size]).unwrap();
+        [vec![9, 0, 0, 2], vec![0; 20], points(&[(0.0, 0.0); 4]), z.finish().unwrap(), vec![0; 4]].concat()
+    };
+    let bytes = [image(60), image(40), image(1)].concat();
+    let mut s = Stream { bytes: &bytes, at: 0, left: 100 };
+    // Without the four bytes in front of the picture.
+    assert_eq!([0, 1].map(|_| s.object(0).unwrap().bitmap.len()), [56, 36]);
+    assert!(s.object(0).unwrap_err().contains("unpack to more than"));
+    // One image alone is not unpacked further than that.
+    let bytes = image(1_000_000);
+    assert!(Stream { bytes: &bytes, at: 0, left: 100 }.object(0).unwrap_err().contains("unpack to more than"));
+    assert_eq!(read(&file(&[sheet("A", &[image(60)])])).unwrap().sheets[0].objects[0].bitmap.len(), 56);
+}

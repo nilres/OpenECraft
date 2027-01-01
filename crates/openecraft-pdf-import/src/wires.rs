@@ -6,6 +6,7 @@
 //! wrong connection is worse than a missing one.
 
 use crate::page::{dist, round_to, within, Path, Point, Rect, Rgb, Segment, Text};
+use openecraft_import::union::Groups;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// Ends and dots this close are the same.
@@ -499,28 +500,6 @@ fn meeting(s: &Piece, t: &Piece) -> Option<Point> {
     (h.from - TOUCH <= v.at && v.at <= h.to + TOUCH && v.from - TOUCH <= h.at && h.at <= v.to + TOUCH).then_some([v.at, h.at])
 }
 
-/// Groups of the things `0..n` joined with each other. The first of a group stands for it.
-pub struct Union(openecraft_import::union::Union<usize>);
-
-impl Union {
-    pub fn new(n: usize) -> Union {
-        let mut out = openecraft_import::union::Union::default();
-        // Entered in this order, the set of each thing has its own number.
-        (0..n).for_each(|k| assert_eq!(out.root(k), k));
-        Union(out)
-    }
-
-    pub fn find(&mut self, k: usize) -> usize {
-        self.0.root(k)
-    }
-
-    /// The later group goes into the earlier one, so that its first thing stays.
-    pub fn join(&mut self, a: usize, b: usize) {
-        let (a, b) = (self.find(a), self.find(b));
-        self.0.join(a.max(b), a.min(b));
-    }
-}
-
 type Meetings = Vec<Vec<(usize, Point)>>;
 
 /// Takes away pieces of `ids` with a loose end until none is left; `held` says which ends something
@@ -545,7 +524,7 @@ fn trimmed(ids: &[usize], pieces: &[Piece], meet: &Meetings, held: &[[bool; 2]],
 
 /// The connected parts of `live` that enclose at least two meshes: tables, title blocks, frames.
 fn meshes(live: &BTreeSet<usize>, pieces: &[Piece], meet: &Meetings) -> Vec<Vec<usize>> {
-    let mut union = Union::new(pieces.len());
+    let mut union = Groups::new(pieces.len());
     for &i in live {
         for (j, _) in meet[i].iter().filter(|(j, _)| live.contains(j)) {
             union.join(i, *j);
@@ -588,7 +567,7 @@ fn tables(pieces: &[Piece], all: &[Piece]) -> Vec<Vec<usize>> {
     let every: Vec<usize> = (0..pieces.len()).collect();
     let live = trimmed(&every, pieces, &meet, &held, |_| false, |_, _| true);
     // All connected parts, those with a single mesh too: one in several colours may fall apart.
-    let mut union = Union::new(pieces.len());
+    let mut union = Groups::new(pieces.len());
     for &i in &live {
         for (j, _) in meet[i].iter().filter(|(j, _)| live.contains(j)) {
             union.join(i, *j);
@@ -906,7 +885,7 @@ pub fn recognise(all: &Paths, texts: &[Text], widths: &BTreeSet<Width>, without:
     for (n, m) in marks.iter().enumerate() {
         cells.entry(cell(m.0)).or_default().push(n);
     }
-    let mut same = Union::new(marks.len());
+    let mut same = Groups::new(marks.len());
     for (n, m) in marks.iter().enumerate() {
         for o in around(cell(m.0)).filter_map(|c| cells.get(&c)).flatten() {
             if *o > n && dist(marks[*o].0, m.0) <= TOUCH {
@@ -936,7 +915,7 @@ pub fn recognise(all: &Paths, texts: &[Text], widths: &BTreeSet<Width>, without:
         }
     };
     let unclear = "Ends of wires meet at a crossing without a dot; they are not connected";
-    let mut union = Union::new(st.len());
+    let mut union = Groups::new(st.len());
     for (p, ids, dot) in places {
         let at = p.map(r3);
         if ids.is_empty() {

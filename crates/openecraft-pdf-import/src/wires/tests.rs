@@ -82,21 +82,3 @@ fn a_dashed_conductor_is_one() {
     cut[11].1 -= 1.2;
     assert_eq!(level(&row(&cut)), (1, 1, 0));
 }
-
-#[test]
-fn the_first_of_a_group_stands_for_it() {
-    let n = 60;
-    let mut union = Union::new(n);
-    // The group of each thing, told by looking at all of them.
-    let mut of: Vec<usize> = (0..n).collect();
-    let mut k = 7;
-    for _ in 0..45 {
-        k = (k * 31 + 17) % 3600;
-        let (a, b) = (k / 60, k % 60);
-        union.join(a, b);
-        let (x, y) = (of[a].min(of[b]), of[a].max(of[b]));
-        of.iter_mut().filter(|o| **o == y).for_each(|o| *o = x);
-        assert_eq!((0..n).map(|k| union.find(k)).collect::<Vec<_>>(), of);
-    }
-    assert!(of.iter().collect::<HashSet<_>>().len() < n / 2);
-}

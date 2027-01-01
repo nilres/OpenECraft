@@ -5,7 +5,8 @@
 
 use crate::page::{dist, Point};
 use crate::symbols::Drawing;
-use crate::wires::{Union, Wiring};
+use crate::wires::Wiring;
+use openecraft_import::union::Groups;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// Ends of one net this close are one point.
@@ -76,7 +77,7 @@ fn cut(pieces: Vec<Piece>, pins: &[Point]) -> Vec<Piece> {
 fn snapped(pieces: &[Piece], pins: &[Point]) -> Vec<(Place, Place)> {
     let points: Vec<Point> = pieces.iter().flat_map(|l| [l.a, l.b]).chain(pins.iter().copied()).collect();
     let ends = 2 * pieces.len();
-    let mut same = Union::new(points.len());
+    let mut same = Groups::new(points.len());
     let mut cells: HashMap<(i64, i64), Vec<usize>> = HashMap::new();
     for (i, p) in points.iter().enumerate() {
         let c = ((p[0] / SNAP).floor() as i64, (p[1] / SNAP).floor() as i64);

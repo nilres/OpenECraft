@@ -232,3 +232,17 @@ pub(crate) fn files(tables: &Tables) -> Files {
     }
     out.into_iter().collect()
 }
+
+#[test]
+fn objects_in_objects_are_read_to_a_limit() {
+    let nested = |n: usize| [prop(0xEB17, &63u16.to_le_bytes()).repeat(n), vec![0xFF; 2 * n], vec![0, 0]].concat();
+    let mut props = read(&nested(128)).unwrap();
+    let mut depth = 0;
+    while let Some(Prop { value: Value::Object(63, inner), .. }) = props.pop() {
+        props = inner;
+        depth += 1;
+    }
+    assert_eq!(depth, 128);
+    assert_eq!(read(&nested(129)), None);
+    assert_eq!(read(&nested(50_000)), None);
+}

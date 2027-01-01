@@ -110,8 +110,8 @@ const MAX_IMAGES: usize = 256 << 20;
 struct Stream<'a> {
     bytes: &'a [u8],
     at: usize,
-    /// Bytes of the images unpacked so far.
-    images: usize,
+    /// Bytes the images may still unpack to.
+    left: usize,
 }
 
 impl<'a> Stream<'a> {
@@ -248,12 +248,11 @@ impl<'a> Stream<'a> {
                 let mut o = self.head(kind)?;
                 o.points = self.points(4)?;
                 let mut packed = flate2::bufread::ZlibDecoder::new(&self.bytes[self.at..]);
-                let most = MAX_IMAGES - self.images;
-                std::io::Read::by_ref(&mut packed).take(most as u64 + 1).read_to_end(&mut o.bitmap).map_err(|e| tr_fmt!("image at byte {}: {}", at, e))?;
-                if o.bitmap.len() > most {
+                std::io::Read::by_ref(&mut packed).take(self.left as u64 + 1).read_to_end(&mut o.bitmap).map_err(|e| tr_fmt!("image at byte {}: {}", at, e))?;
+                if o.bitmap.len() > self.left {
                     return Err(tr_fmt!("image at byte {}: the images of the file unpack to more than {} MB", at, MAX_IMAGES >> 20));
                 }
-                self.images += o.bitmap.len();
+                self.left -= o.bitmap.len();
                 self.raw(packed.total_in() as usize + 4)?;
                 o.bitmap.drain(..4.min(o.bitmap.len()));
                 o
@@ -333,7 +332,7 @@ pub fn read(bytes: &[u8]) -> Result<File, String> {
     if !bytes.starts_with(MAGIC) {
         return Err(tr("not an sPlan 8 file").into());
     }
-    let mut s = Stream { bytes, at: 17, images: 0 };
+    let mut s = Stream { bytes, at: 17, left: MAX_IMAGES };
     s.text()?;
     s.text()?;
     s.raw(8)?;

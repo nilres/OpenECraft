@@ -147,9 +147,9 @@ pub fn printed(t: &str) -> String {
     parts.filter(|p| !p.is_empty()).collect::<Vec<_>>().join("/")
 }
 
-/// The lines of a text, without the empty ones; `\a` and `\n` are written out in the file.
+/// The lines of a text, without the empty ones; `\n` is written out in the file.
 pub fn lines(t: &str) -> String {
-    let t = t.replace("\\a", "\n").replace("\\n", "\n").replace("\r\n", "\n").replace('\r', "\n");
+    let t = t.replace("\\n", "\n").replace("\r\n", "\n").replace('\r', "\n");
     t.split('\n').filter(|l| !l.trim().is_empty()).collect::<Vec<_>>().join("\n")
 }
 
