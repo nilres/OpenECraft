@@ -119,6 +119,7 @@ Ampere	安
 Ampere-hour meter	安时计
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	客户端 {} 的 ID，但该客户端没有文件 {}（文件中该客户端的 ID 数：{}）
 An address expected instead of {}	此处应为地址，而不是 {}
+An enclosure cannot be its own template	机柜不能作为自己的模板
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An escape route has at least two points	疏散路线至少有两个点
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	疏散路线宽 {} 至 {} mm；更宽的是开放区域或多条路线
@@ -1005,6 +1006,8 @@ It is not known whether {} was sent: the folder does not answer ({}). The next s
 Item	元素
 Item ID	物料 ID
 Items from standards further down the list	来自列表中靠后标准的项
+Items that no longer fit on their face: {}	在其面上放不下的元素：{}
+Items without a counterpart in {}: {}	在 {} 中没有对应的元素：{}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
@@ -1226,6 +1229,8 @@ Mounting diameter	安装直径
 Mounting layout pages	安装布局页
 Mounting marks	安装标记
 Mounting plane	安装平面
+Mounting plane {} does not fit into {}	安装平面 {} 放不进 {}
+Mounting plane {} has another size than in {}: choose its part	安装平面 {} 的尺寸与 {} 中的不同：请选择其部件
 Mounting position	安装方向
 Mounting rails go on the walls and the ceiling	安装导轨只能装在墙面和顶部上
 Mounting site	安装场所
@@ -1406,6 +1411,7 @@ Operator panel	操作面板
 Option content {} is kept without a page: its page {} no longer exists	选项内容 {} 在没有页的情况下保留：其页 {} 已不存在
 Option content {} is kept without a page: the project holds another state of it	选项内容 {} 在没有页的情况下保留：项目中有它的另一个状态
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	选项组 {}：{} 同时处于激活状态，但一个组中只能激活一个选项。请重新激活其中一个以停用其他选项
+Option {} has no section {}	选项 {} 没有分节 {}
 Option {} is inactive: its content is hidden	选项 {} 未激活：其内容已隐藏
 Option {}: {}	选项 {}：{}
 Option {}: {} assigned objects no longer exist	选项 {}：{} 个已分配的对象已不存在
@@ -2300,6 +2306,7 @@ The middle of the furniture has to lie in the floor plan of {}	家具的中心�
 The middle of the item would not be on its support	元件的中心将不在其支承上
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
 The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
+The mounting plate of {} does not fit into {}	{} 的安装板放不进 {}
 The next free id is already in use	下一个空闲 ID 已被占用
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
@@ -2330,6 +2337,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The program name is longer than {} characters	程序名称超过 {} 个字符
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	程序名称 {} 不像第一个程序的名称那样是数字：请将其结尾设置为数字 (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
 The project cannot send its library items to its own folder	项目不能将其库条目发送到自己的文件夹
 The project does not have the macro {}: its macro library is needed to change the values	项目中没有宏 {}：更改值需要其宏库
@@ -2367,6 +2375,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	比例必须大于 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
+The section needs a name	分节需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
@@ -2388,6 +2397,7 @@ The view {} has no input named {}	视图 {} 没有名为 {} 的输入
 The wall zone and the distance of the points cannot be negative	墙区和点距不能为负
 The weather file has {} of the 8760 hours of a year	气象文件有一年 8760 小时中的 {} 小时
 The weather file states no latitude and longitude	气象文件没有给出纬度和经度
+The wire {} – {} is locked: unlock it first	导线 {} – {} 已锁定：请先解锁
 The workbook has no sheet	工作簿中没有工作表
 The working plane has to lie between the floor and the ceiling at {} mm	工作面必须位于地面与天花板之间，高度为 {} mm
 The year of weather does not hold the 8760 hours of a year	气象年不含一年的 8760 小时
@@ -2411,6 +2421,7 @@ Thermometer / pyrometer	温度计 / 高温计
 This format needs a page	此格式需要一个页
 This is no file of a CNC machine	这不是 CNC 机器的文件
 This is subproject {} of {}	这是 {1} 的子项目 {0}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	此程序切除连接点：仍在板材中的工件会脱落。请先取出或固定工件
 This project is not a subproject	此项目不是子项目
 Threads	螺纹
 Through hole	通孔
@@ -2616,6 +2627,7 @@ Wire no.	线号
 Wire number {} is used for {} different potentials	线号 {} 用于 {} 个不同的电位
 Wire refers to unknown connection class {}	连接引用了未知的连接类别 {}
 Wire {} – {} changed after it was wired	导线 {} – {} 在接线后已更改
+Wire {} – {} changed after one end of it was connected	导线 {} – {} 在一端连接后已更改
 Wires at connection points	连接点处的导线
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	导线、电缆符号、连接定义、电缆定义、总线连接和现场电缆已关联到其标识符对应的电缆
 Wires, cables and tubes	导线、电缆和管子
@@ -2639,6 +2651,7 @@ Wrong number of values for {}	{} 的值数量错误
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份
 Zener diode	齐纳二极管
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" 不能作为程序名称的结尾：只能使用 1 到 {} 个 A 到 Z 的字母、数字、- 和 _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	“{}”不是例外：需要直径和刀具，例如 4.1 T4
 \"{}\" is no setting	\"{}\" 不是设置
 \"{}\" is no value of {}	\"{}\" 不是 {} 的值
@@ -3006,6 +3019,8 @@ yellow	黄色
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件
+{}: no second program can cut the holding tabs, its program format names no path	{}：第二个程序无法切除连接点，其程序格式不包含路径
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}：第二个程序无法切除连接点，模板没有包含停机行的 [rework] 段
 {}: no service space of {} mm in front of {} (the door is too close)	{0}：{2} 前方没有 {1} mm 的维护空间（柜门太近）
 {}: none for this cross-section	{}：无此截面规格
 {}: not in the single-line diagram	{}：不在单线图中

@@ -588,6 +588,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
+Only {} connected	Kun {} tilsluttet
 Open	Åben
 Open link	Åbn link
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
@@ -831,6 +832,7 @@ Search	Søg
 Search parts	Søg efter artikler
 Searching…	Søger…
 Section	Afsnit
+Section of the option	Optionens afsnit
 Segment	Afsnit
 Segment {} already exists	Segment {} findes allerede
 Select	Vælg

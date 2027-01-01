@@ -17,6 +17,7 @@ A pipe run keeps its corners: remove it and add it anew	管道走线的角点不
 A report definition named {} exists already	已存在名为 {} 的报表定义
 A round cutout, a hexagon and an octagon have one size: give a diameter	圆形开孔、6边形和8边形只有一个尺寸：请给出直径
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	布线规则需要一个要经过或避开的线槽、布线路径或柜门过线处
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	为每个留下连接点的程序生成第二个程序：取出工件后，只切除这些连接点
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
@@ -504,6 +505,7 @@ Give x and y or a symbol	请给出 x 和 y 或一个符号
 Give x and z together	请同时给出 x 和 z
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	请给出 x 和 z 以及某个点的编号：被移动的点，或在其后添加新点的点
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	为建筑物设置或更改防雷系统：类别、引下线数量和导体部件；屋脊和斜脊上的接闪导体（平屋顶上为网格），带测试接头通往接地极的引下线；或将其删除
+Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	为机柜添加另一个机柜有而它没有的安装平面、安装板区域和元素设置（紧固、钻孔图、碰撞类别、关闭和优先的线槽）；不添加任何元素，需要手动完成的内容列在 open 中
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	为页指定基于其类型的内置类型的页类型；含有功能的页不接受图形类型
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	为项目的部件指定其制造商的配光，来自 EULUMDAT (.ldt) 或 IES (.ies) 文件的文本，或将其移除；照明计算对使用该部件的每个灯具采用该配光
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	为墙上的窗或屋顶窗（或房间的每个窗）添加某一时刻日光用的遮阳帘，或更改其已有的遮阳帘：织物，含透光占比和开孔占比；或叶片，含其宽度、间距、倾角和反射率，以及降下的程度。新的遮阳帘一直降到底。窗上被遮阳帘覆盖的部分只按遮阳帘的方式让阳光和天空光通过，并将遮阳帘透过的其余光线散射入房间；计算采光系数时不含遮阳帘
@@ -757,6 +759,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	列出结构标识符管理：页的方面、已定义和已使用的标识符、工作区
 Lists the subprojects taken out of the project, or the project it was taken from	列出从项目中移出的子项目，或其来源项目
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	列出可放置的符号及其相对于插入点的连接点；已停用的符号仅在查询为其键或名称时列出
+Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	列出项目中与某个机柜最相近的十个机柜，并给出由机柜尺寸以及其元素的数量、尺寸、位置和部件得出的百分比：take_over_enclosure 的模板
 Lists the terminal strips with their number of terminals and length on the rail	列出端子排及其端子数量和在导轨上的长度
 Lists the terminations chosen for wire ends and the kinds there are	列出为导线端头选择的端接方式及可用类型
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	按文本模式的显示列出页面上符号、导线和电缆定义线的文本，包括空文本：字段名称、文本、以 mm 为单位的区域及其设置
@@ -809,7 +812,7 @@ Manufacturer to prefer	优先制造商
 Manufacturing package (CNC programs, JSON)	制造包（CNC 程序，JSON）
 Markers, comma separated: device, terminal, wire, cable (empty: all)	标记，以逗号分隔：device, terminal, wire, cable（留空：全部）
 Marks a panel item as mounted or as a problem, or as open again	将布局元件标记为已安装、有问题或重新标记为未完成
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	将已布线的导线标记为已接线、有问题或重新标记为待完成；导线由其两端指定
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	将已布线的导线标记为已接线、一端已连接、已锁定、有问题或重新标记为待完成；导线由其两端指定
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	材料：galvanised_steel, stainless_steel, copper, copper_bonded_steel 或 aluminium
 Maximum fill of a carrier in percent	电缆桥架的最大填充率，单位为百分比
 Maximum operating pressure in bar	最大工作压力 (bar)
@@ -910,6 +913,7 @@ New device tag	新设备标识符
 New identifier	新标识符
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	页面在此结构方面的新标识；空：无；省略：保持不变
 New name (the wires of the class keep it)	新名称（该类别的导线保留它）
+New name of the section (without it the section is dissolved)	分节的新名称（未指定时解散该分节）
 New name of the title block	标题栏的新名称
 New page name	新页名
 New pages for every value of the group column (default true)	为分组列的每个值新建页（默认 true）
@@ -1047,7 +1051,7 @@ Only this part number	仅限此部件编号
 Only those of this page	仅此页的
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	仅限此结构内的内容，例如 =A1+CAB1 或 =A*：标识符、规划数据以及页面、符号、设备和电缆的属性值；部件、翻译、属性排列和页面代码在结构中没有位置，因此会保留
 Only wire, cable or tube	仅 wire、cable 或 tube
-Only wires with this state: open, wired, changed or problem	仅限具有此状态的导线：open、wired、changed 或 problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	仅限具有此状态的导线：open、one_end、locked、wired、changed 或 problem
 Opaque background in the paper colour	纸张颜色的不透明背景
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
@@ -1272,6 +1276,7 @@ Removes the wiring marks of wires that no longer exist	移除已不存在的导�
 Renames a device with all its functions	重命名设备及其所有功能
 Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	重命名线型表中的线型；使用该线型的图形、图层、页模板、宏和修订样式保持不变
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	重命名项目选项的分节（若名称已存在，则两者合并）或解散它；其对象保留在选项中
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	在整个项目中重命名结构标识符：页、设备、电缆、定义和工作区
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	重命名项目的标题栏；选择它的页、页模板、图框和页类型随之更改
 Renames the bus system	重命名总线系统
@@ -1327,6 +1332,7 @@ Saves the properties placed at a symbol as a placement scheme	将放置在符号
 Saw cut	锯切
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	比例 1 : n：图纸的毫米数，对应页的每毫米（楼层下为 1）
 Seconds for the whole way (default: 1)	走完整个行程所需的秒数（默认：1）
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	接收它们的选项分节，不存在时创建；留空：无分节（默认：保留在原分节中）
 Segment name or id	布线段名称或 ID
 Segment path, e.g. Plant/Area 1	规划段路径，例如 Plant/Area 1
 Segments not to use, comma separated	不得使用的布线段，以逗号分隔
@@ -1534,6 +1540,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	文本
 The archive has no {}	存档中没有 {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	拐角的分支是一个垂直方向和一个水平方向，例如 down left，而不是 {}
 The boxes of the macro of this name	具有此名称的宏的边框
+The cabinet to take over from: its name, or its id from similar_enclosures	要从中接受的机柜：其名称，或 similar_enclosures 给出的 id
 The cable definition line crosses no wire	电缆定义线未穿过任何导线
 The cable definition line has no length	电缆定义线没有长度
 The cable has an overall shield	电缆有总屏蔽
@@ -1591,6 +1598,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	程序格式的模板：先是设置，然后是包含行的段，例如 [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] 和 [footer]，占位符写在大括号中；留空：以 ISO 格式开始
+The program of this sheet leaves no holding tabs	此板材的程序没有留下连接点
 The project does not have these schemes: {}	项目没有这些方案：{}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	要发送到的项目文件夹（或其清单）或库文件夹；默认：项目的主库 (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	项目没有检查方案 {}，也无法作为文件读取：{}
@@ -1608,6 +1616,7 @@ The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 27
 The rung numbers start with the page name (page 20: 2001)	梯级编号以页名开头（第 20 页：2001）
 The scanned or typed code	读取或输入的代码
 The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
+The second program instead, which cuts only the holding tabs that the first one leaves	改为第二个程序，它只切除第一个程序留下的连接点
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	按顺序排列的分段：带有键 key（分段 points 会与条目的连接点比较）、显示名称 name（默认：该键的随附分段的名称）和新编号步长 step（默认 1）的对象
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窗玻璃上污垢留下的日光占比，大于 0 至 1（默认 0.9）
 The share of the wire's length must be from 0 to 1	导线长度比例必须在 0 到 1 之间
@@ -1767,6 +1776,7 @@ What it is made of: fabric or slats	其材质：fabric 或 slats
 What it is: motor, valve, sensor, …	设备类型：电机、阀、传感器 …
 What the circuit is to do, e.g. a motor starter with overload relay	回路的功能，例如带过载继电器的电动机启动器
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	时钟比 UTC 提前的小时数；不给出：场地的值，否则为经度的值
+What the name of that second program ends with (default: _rework)	第二个程序名称的结尾（默认：_rework）
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	这些时钟比 UTC 提前的小时数，含夏令时（-12 到 14）
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	触点映像的绘制位置：symbol（符号下方，默认）或 bottom（页面底部）
 Where its middle goes in the floor plan of the room, mm along x (with z)	其中心在房间平面图中的位置，沿 x 的 mm（与 z 一起）
@@ -1871,9 +1881,10 @@ tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray（默
 true: delete the pages and objects of the option too; it has to be switched off	true：同时删除该选项的页和对象；该选项必须已停用
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true：将垂直点的两个文本沿导线旋转（需要侧为 auto，丢弃手动放置的文本）。false：恢复水平
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal、service_unit、manifold、power_unit 或 other
-wired, problem or open	wired、problem 或 open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired、from 或 to（此端已连接）、locked（目前不接线）、unlocked、problem 或 open
 x of the foot of the rod in the floor plan of the building, mm	接闪杆底部在建筑物平面图中的 x，mm
 z of the foot of the rod in the floor plan of the building, mm	接闪杆底部在建筑物平面图中的 z，mm
+{} (holding tabs)	{}（连接点）
 {} and {} are both ends of one function: the wire would short-circuit it	{} 和 {} 是同一功能的两端：该导线会使其短路
 {} and {} are needed together	{} 和 {} 需要同时指定
 {} cannot be bayed to itself	{} 不能与自身并柜
