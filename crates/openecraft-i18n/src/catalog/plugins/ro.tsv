@@ -567,8 +567,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id-ul cablului, pentru cabluri cu același marcaj (fișiere vechi)
 Id of the door or window (as listed by list_rooms)	Id-ul ușii sau ferestrei (așa cum îl listează list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID-ul elementului pe care este montat, 0 pentru față; implicit șina sau, pentru un punct de prindere al spatelui, cel pe care se află deja
-Id of the one to put them before, together; without it and without steps: at the end	Id-ul elementului înaintea căruia să fie puse împreună; fără el și fără steps: la sfârșit
 Id of the main terminal (see get_strip)	Id-ul bornei principale (vezi get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id-ul elementului înaintea căruia să fie puse împreună; fără el și fără steps: la sfârșit
 Id of the panel item (from mounting_list)	ID-ul elementului de tablou (din mounting_list)
 Id of the path or reservation	ID-ul căii sau al rezervării
 Id of the region	Id-ul regiunii

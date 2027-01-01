@@ -567,8 +567,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Id кабелю для кабелів з однаковим позначенням (старі файли)
 Id of the door or window (as listed by list_rooms)	Id дверей чи вікна (як у list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID елемента, на який він монтується, 0 для поверхні; типово рейка, а для точки захоплення задньої сторони те, на чому він уже є
-Id of the one to put them before, together; without it and without steps: at the end	Id елемента, перед яким поставити їх разом; без нього і без steps: у кінець
 Id of the main terminal (see get_strip)	Id головної клеми (див. get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id елемента, перед яким поставити їх разом; без нього і без steps: у кінець
 Id of the panel item (from mounting_list)	Ідентифікатор елемента компонування (з mounting_list)
 Id of the path or reservation	Ідентифікатор траси або резервування
 Id of the region	Id області

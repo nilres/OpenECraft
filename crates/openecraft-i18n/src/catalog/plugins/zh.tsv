@@ -562,8 +562,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	电缆的 ID，用于共用标识的电缆（旧文件）
 Id of the door or window (as listed by list_rooms)	门或窗的 Id（如 list_rooms 所列）
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	安装所在元件的 ID，面为 0；默认为导轨，对于背面的固定点则为元件已在其上的元件
-Id of the one to put them before, together; without it and without steps: at the end	将它们一起放在其前面的那一项的 ID；不指定它且不指定 steps 时：放到末尾
 Id of the main terminal (see get_strip)	主端子的 ID（见 get_strip）
+Id of the one to put them before, together; without it and without steps: at the end	将它们一起放在其前面的那一项的 ID；不指定它且不指定 steps 时：放到末尾
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
 Id of the region	区域的 id

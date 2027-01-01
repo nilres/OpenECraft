@@ -594,8 +594,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Aynı etiketi paylaşan kablolar için kablo kimliği (eski dosyalar)
 Id of the door or window (as listed by list_rooms)	Kapı veya pencerenin kimliği (list_rooms listesindeki gibi)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Üzerine monte edildiği öğenin kimliği, yüzey için 0; varsayılan olarak ray, arka yüzün tutma noktasında zaten üzerinde bulunduğu öğe
-Id of the one to put them before, together; without it and without steps: at the end	Öncesine hep birlikte konacakları öğenin kimliği; bu ve steps verilmezse: sona
 Id of the main terminal (see get_strip)	Ana klemensin Id'si (bkz. get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Öncesine hep birlikte konacakları öğenin kimliği; bu ve steps verilmezse: sona
 Id of the panel item (from mounting_list)	Pano öğesinin kimliği (mounting_list çıktısından)
 Id of the path or reservation	Yolun veya ayrılmış alanın kimliği
 Id of the region	Bölgenin kimliği

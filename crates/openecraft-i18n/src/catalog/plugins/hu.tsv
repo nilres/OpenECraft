@@ -567,8 +567,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	A kábel azonosítója az azonos jelölésű kábelekhez (régi fájlok)
 Id of the door or window (as listed by list_rooms)	Az ajtó vagy ablak azonosítója (ahogy a list_rooms felsorolja)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Annak az elemnek az azonosítója, amelyre szerelik, 0 a felülethez; alapértelmezés szerint a sín, a hátoldal fogópontjánál az, amin már rajta van
-Id of the one to put them before, together; without it and without steps: at the end	Annak az azonosítója, amely elé együtt kerüljenek; e nélkül és steps nélkül: a végére
 Id of the main terminal (see get_strip)	A fő sorkapocs azonosítója (lásd get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Annak az azonosítója, amely elé együtt kerüljenek; e nélkül és steps nélkül: a végére
 Id of the panel item (from mounting_list)	Az elrendezési elem azonosítója (a mounting_list alapján)
 Id of the path or reservation	Az út vagy foglalás azonosítója
 Id of the region	A tartomány azonosítója
