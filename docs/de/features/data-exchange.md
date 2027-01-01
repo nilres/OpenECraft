@@ -12,7 +12,9 @@ Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift 
 geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
 `margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), auf Wunsch schreibgeschützt
 (`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
-Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf), **DXF** und **DWG**
+Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
+schnelle Webanzeige (`fast_web_view`: ein Leseprogramm zeigt die Seiten einer Datei auf einem Webserver, bevor es sie ganz
+geladen hat), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der

@@ -384,3 +384,25 @@ fn every_archive_of_pages_takes_the_names_of_its_files() {
         assert_eq!(String::from_utf8_lossy(pdf).matches("/Type /Page ").count(), 1);
     }
 }
+
+#[test]
+fn a_pdf_for_fast_web_view_keeps_what_it_shows() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a).unwrap();
+        (e.run)(&prj, &an, &Args(&a)).map(|out| out.into_bytes())
+    };
+    let web = |pdf: &[u8]| String::from_utf8_lossy(&pdf[..200]).contains("/Linearized 1");
+    let plain = run("pdf", json!({ "pages": "1-3" })).unwrap();
+    let fast = run("pdf", json!({ "pages": "1-3", "fast_web_view": true })).unwrap();
+    assert!(web(&fast) && !web(&plain));
+    for more in ["read_only", "pdfa"] {
+        assert!(web(&run("pdf", json!({ "pages": "1-3", "fast_web_view": true, more: true })).unwrap()), "{more}");
+    }
+    assert!(run("pdf", json!({ "fast_web_view": true, "pdfa": true, "read_only": true })).is_err());
+    let (a, b) = (openecraft_pdf::pdf_comments::read(&plain).unwrap(), openecraft_pdf::pdf_comments::read(&fast).unwrap());
+    assert_eq!(format!("{a:?}"), format!("{b:?}"));
+}

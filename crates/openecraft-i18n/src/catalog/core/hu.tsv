@@ -728,6 +728,7 @@ Fail-safe	Hibabiztos
 Fan 1-phase	Ventilátor, egyfázisú
 Fan 3-phase	Ventilátor, háromfázisú
 Fan 3-phase, 6 terminals	Ventilátor, háromfázisú, 6 csatlakozós
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Gyors webes megjelenítés: a megjelenítő a webkiszolgálón lévő PDF oldalait a teljes fájl előzetes betöltése nélkül mutatja
 Feeder 1	1. leágazás
 Feeder 2	2. leágazás
 Ferrule from	Érvéghüvely kezdet

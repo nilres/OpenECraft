@@ -13,7 +13,9 @@ el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
 `paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), si se desea de solo lectura
 (`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
-(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva), **DXF** y **DWG**
+(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
+vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
+entero), **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por

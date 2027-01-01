@@ -1069,6 +1069,7 @@ Fan 1-phase	Puhallin, 1-vaiheinen
 Fan 3-phase	Puhallin, 3-vaiheinen
 Fan 3-phase, 6 terminals	Puhallin, 3-vaiheinen, 6 liitintä
 Fan\n5.5 kW	Puhallin\n5,5 kW
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Nopea verkkonäyttö: katseluohjelma näyttää verkkopalvelimella olevan PDF:n sivut lataamatta ensin koko tiedostoa
 Faulty part properties	Virheelliset osan ominaisuudet
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2

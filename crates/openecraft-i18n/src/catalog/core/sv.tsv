@@ -730,6 +730,7 @@ Fail-safe	Felsäker
 Fan 1-phase	Fläkt 1-fas
 Fan 3-phase	Fläkt 3-fas
 Fan 3-phase, 6 terminals	Fläkt 3-fas, 6 anslutningar
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Snabb webbvisning: ett visningsprogram visar sidorna i en PDF på en webbserver utan att först läsa in hela filen
 Feeder 1	Avgång 1
 Feeder 2	Avgång 2
 Ferrule from	Ändhylsa från

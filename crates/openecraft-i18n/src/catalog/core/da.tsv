@@ -730,6 +730,7 @@ Fail-safe	Fejlsikker
 Fan 1-phase	Ventilator 1-faset
 Fan 3-phase	Ventilator 3-faset
 Fan 3-phase, 6 terminals	Ventilator 3-faset, 6 tilslutninger
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Hurtig webvisning: et visningsprogram viser siderne i en PDF på en webserver uden først at indlæse hele filen
 Feeder 1	Afgang 1
 Feeder 2	Afgang 2
 Ferrule from	Terminalrør fra

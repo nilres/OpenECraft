@@ -730,6 +730,7 @@ Fail-safe	Bezpečný při poruše
 Fan 1-phase	Ventilátor 1fázový
 Fan 3-phase	Ventilátor 3fázový
 Fan 3-phase, 6 terminals	Ventilátor 3fázový, 6 svorek
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Rychlé zobrazení na webu: prohlížeč ukáže stránky PDF na webovém serveru, aniž by nejprve načetl celý soubor
 Feeder 1	Vývod 1
 Feeder 2	Vývod 2
 Ferrule from	Dutinka od

@@ -730,6 +730,7 @@ Fail-safe	À prova de falhas
 Fan 1-phase	Ventilador monofásico
 Fan 3-phase	Ventilador trifásico
 Fan 3-phase, 6 terminals	Ventilador trifásico, 6 terminais
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Visualização rápida na web: um leitor mostra as páginas de um PDF em um servidor web sem carregar antes o arquivo inteiro
 Feeder 1	Alimentador 1
 Feeder 2	Alimentador 2
 Ferrule from	Ponteira de

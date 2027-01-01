@@ -730,6 +730,7 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilatore monofase
 Fan 3-phase	Ventilatore trifase
 Fan 3-phase, 6 terminals	Ventilatore trifase, 6 morsetti
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Visualizzazione web rapida: un lettore mostra le pagine di un PDF su un server web senza caricare prima l'intero file
 Feeder 1	Partenza 1
 Feeder 2	Partenza 2
 Ferrule from	Puntalino da

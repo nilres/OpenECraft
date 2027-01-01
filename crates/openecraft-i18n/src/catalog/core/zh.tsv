@@ -692,6 +692,7 @@ Fail-safe	故障安全
 Fan 1-phase	单相风扇
 Fan 3-phase	三相风扇
 Fan 3-phase, 6 terminals	三相风扇，6 个接线端
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	快速网页显示：无需先加载整个文件，即可显示网页服务器上 PDF 的页面
 Feeder 1	馈线 1
 Feeder 2	馈线 2
 Ferrule from	起点端冷压端子

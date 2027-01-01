@@ -694,6 +694,7 @@ Fail-safe	페일 세이프
 Fan 1-phase	단상 팬
 Fan 3-phase	3상 팬
 Fan 3-phase, 6 terminals	3상 팬, 단자 6개
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	빠른 웹 보기: 전체 파일을 먼저 불러오지 않고 웹 서버에 있는 PDF의 페이지를 표시합니다
 Feeder 1	피더 1
 Feeder 2	피더 2
 Ferrule from	시작 쪽 페룰

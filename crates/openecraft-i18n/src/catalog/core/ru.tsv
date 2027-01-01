@@ -728,6 +728,7 @@ Fail-safe	Отказобезопасный
 Fan 1-phase	Вентилятор однофазный
 Fan 3-phase	Вентилятор трёхфазный
 Fan 3-phase, 6 terminals	Вентилятор трёхфазный, 6 выводов
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Быстрый просмотр в сети: программа показывает страницы PDF на веб-сервере, не загружая сначала весь файл
 Feeder 1	Фидер 1
 Feeder 2	Фидер 2
 Ferrule from	Наконечник, начало

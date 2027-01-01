@@ -697,6 +697,7 @@ Fail-safe	フェールセーフ
 Fan 1-phase	単相ファン
 Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	高速ウェブ表示：ファイル全体を読み込む前に、ウェブサーバー上の PDF のページを表示します
 Feeder 1	フィーダー 1
 Feeder 2	フィーダー 2
 Ferrule from	接続元側のフェルール

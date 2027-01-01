@@ -737,6 +737,7 @@ Fail-safe	Bezpieczny w razie awarii
 Fan 1-phase	Wentylator 1-fazowy
 Fan 3-phase	Wentylator 3-fazowy
 Fan 3-phase, 6 terminals	Wentylator 3-fazowy, 6 zacisków
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Szybki podgląd w sieci: przeglądarka pokazuje strony pliku PDF na serwerze WWW bez wczytywania najpierw całego pliku
 Feeder 1	Odpływ 1
 Feeder 2	Odpływ 2
 Ferrule from	Tulejka kablowa od
