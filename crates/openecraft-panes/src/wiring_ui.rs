@@ -7,7 +7,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_core::model::Project;
 use openecraft_core::panel::RoutedWire;
-use crate::panel_ui::PanelUi;
+use crate::panel_ui::{Others, PanelUi};
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Mark, Order, Status, Step};
@@ -31,6 +31,16 @@ pub enum Action {
     /// What the 3D view changed (a drag, a drop, a deletion), as the ops from the project it
     /// was drawn on.
     View(Vec<TypedOp>),
+}
+
+/// The settings of the 3D view both assistants have.
+pub(crate) fn view_options(ui: &mut egui::Ui, panel: &mut PanelUi) {
+    ui.checkbox(&mut panel.hold_view, tr("Hold the view")).on_hover_text(tr("The view keeps its angle, zoom and place while you go from one to the next"));
+    egui::ComboBox::from_id_salt("assistant_others").selected_text(panel.others.title()).show_ui(ui, |ui| {
+        for o in Others::ALL {
+            ui.selectable_value(&mut panel.others, o, o.title());
+        }
+    });
 }
 
 /// Draws the 3D view of the current enclosure on a copy of `prj` (the view takes the project
@@ -599,6 +609,7 @@ impl WiringUi {
         ui.horizontal(|ui| {
             ui.checkbox(&mut self.show_others, tr("Show the other wires"));
             panel.door_button(ui);
+            view_options(ui, panel);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
                 panel.reset_camera();
                 if let Some(w) = self.current_index(an).map(|i| an.wiring[i].clone()) {

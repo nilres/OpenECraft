@@ -416,6 +416,7 @@ impl MountingUi {
     fn view(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Action> {
         ui.horizontal(|ui| {
             panel.door_button(ui);
+            crate::wiring_ui::view_options(ui, panel);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
                 panel.reset_camera();
                 if let Some((e, id)) = self.current {
