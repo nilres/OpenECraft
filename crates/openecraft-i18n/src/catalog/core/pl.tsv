@@ -2187,6 +2187,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identyfikator struktury {} nie jest zdefiniowany w zarządzaniu strukturą
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identyfikator struktury {} nie może zawierać spacji ani znaków = + - & # / :
 Structure identifier {} must not contain the reserved character {}	Identyfikator struktury {} nie może zawierać zastrzeżonego znaku {}
+Structure identifier {} must not have an empty level	Identyfikator struktury {} nie może mieć pustego poziomu
 Structure identifiers	Identyfikatory struktury
 Structure overview	Przegląd struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podklasy wydania z 2009 roku: -KF1 przekaźnik, -QA1 stycznik, -SF1 przycisk

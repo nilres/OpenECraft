@@ -180,3 +180,22 @@ fn the_checklist_scrolls_to_a_wire_picked_in_the_view() {
         assert_eq!(seen(&mut panel), follow);
     }
 }
+
+#[test]
+fn a_chip_that_does_not_fit_the_row_begins_the_next() {
+    // Issue #2800: it was squeezed into the rest of the row, one letter wide and as high as its text is long.
+    let texts = ["Wire no. 12", "BK · 1.5 mm²", "Length 1250 mm", "-K1:13: strip 8 mm, ferrule 1.5 mm² (GEN.FER-1.5)", "Through the ducts", "Potential L1"];
+    for width in [140.0, 300.0, 420.0, 600.0, 2000.0] {
+        let (mut height, mut row, mut right) = (0.0, 0.0, 0.0);
+        frame(|ui| {
+            row = ui.text_style_height(&egui::TextStyle::Body) + 6.0;
+            let area = ui.max_rect();
+            let r = ui.scope_builder(egui::UiBuilder::new().max_rect(area.with_max_x(area.left() + width)), |ui| ui.horizontal_wrapped(|ui| texts.iter().for_each(|t| metric_chip(ui, t, false)))).response.rect;
+            (height, right) = (r.height(), r.right() - area.left());
+        });
+        assert!(right <= width + 1.0, "{width}: {right}");
+        // Each chip has at most a row of its own, the long one three on the narrowest.
+        assert!(height <= (row + 8.0) * if width < 300.0 { 10.0 } else { 6.0 }, "{width}: {height}");
+        assert!(width < 2000.0 || height < 2.0 * row, "one row: {height}");
+    }
+}

@@ -18,6 +18,24 @@ fn replace(prj: &mut Project, open: &Netlist, kind: TableKind, rows: &[Row], col
 }
 
 #[test]
+fn a_negative_price_or_length_is_refused() {
+    // Issue #2806: it was stored, and then shown empty.
+    let mut prj = demo_project();
+    let (_, open) = nets(&prj);
+    prj.cables.push(Cable { id: 900, tag: "-W90".into(), ..Default::default() });
+    let part = prj.parts[0].number.clone();
+    for (kind, key, column) in [(TableKind::Parts, part.as_str(), 5), (TableKind::Cables, "900", 4)] {
+        let before = prj.clone();
+        for value in ["-1", "-0,5"] {
+            let refused = set_cell(&mut prj, &open, kind, key, column, value, &ViewUnits::new()).unwrap_err();
+            assert!(refused.contains("must not be negative"), "{refused}");
+        }
+        assert_eq!(prj, before);
+        assert!(set_cell(&mut prj, &open, kind, key, column, "123,5", &ViewUnits::new()).unwrap());
+    }
+}
+
+#[test]
 fn devices_are_renamed_described_and_get_parts() {
     let mut prj = demo_project();
     let rows = table(&prj, TableKind::Devices);
