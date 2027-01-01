@@ -469,7 +469,7 @@ impl SymbolEditor {
             }
         }
         let center = InsertCenter { query: self.copy_query.clone(), ..Default::default() };
-        let tree = Arc::new(builtin_symbol_tree(&center, &[], &Default::default()));
+        let tree = Arc::new(builtin_symbol_tree(&center, &[], &Default::default(), &Default::default()));
         self.copy_cache = Some((self.copy_query.clone(), lang, tree.clone()));
         tree
     }

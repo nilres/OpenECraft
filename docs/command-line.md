@@ -269,6 +269,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_macro_number --macros macros.json --name Motor --number 1.10.20`
   gives a macro a number of its own in place of that one, unless another macro of the file
   has it; an empty `--number` takes it back.
+  `move_macro_tree_entry --macros macros.json --entry Motors.Motor --before Motors.Fan`
+  moves a macro or a category among the entries of its category in the macro tree (`--after`, `--reset`: by
+  name again); the order is kept in the file, and no number changes.
   The numbers of the shipped items are derived. A symbol or
   function definition of the project keeps a number of its own:
   `set_item_number --kind symbol --key user:relay --number 1.10.10.10.2.10.1.A` gives it
@@ -281,6 +284,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
   sets it and names the items whose number no longer fits (`misfits`), `--remove` goes back
   to the shipped one.
+  `move_symbol_tree_entry --number 1.40 --before 1.10` puts a shipped symbol or a group of the symbol tree of the
+  Insert center at another place in its group (`--after`; `--reset` sorts the group by number again); no number changes.
 - **Standards**: a project lists its standards in order, and the plot frames, title blocks,
   report forms, report schemes, report definitions, 3D macros, page templates, the plot style table, global replacement tables, labeling schemes,
   import schemes, export profiles and numbering schemes are looked up by their key in the first
@@ -629,7 +634,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   writes nothing. When the editor closes, the run writes the files alone from then on; when
   it opens the folder again, the run joins it. When the editor was ended before it wrote
   its journal into the files (a crash, a lost power), the run first replays what the
-  journal holds. Where the files changed meanwhile (a git pull) and hold another value of a property the
+  journal holds. The commands that read another project folder (`convert_project`, `copy_project`,
+  `insert_subproject`, `copy_pages_from_project`, `new_project --template`) take these changes
+  too and leave that folder as it is; `warning` names how many they took, and what is missing: a
+  part of the journal that cannot be read, changes that no longer fit, or those of a program that
+  still runs. `convert_project` in place writes them into the files; it is refused while a part of
+  the journal cannot be read. Where the files changed meanwhile (a git pull) and hold another value of a property the
   journal changed too, the project keeps the files' value: `open_project` counts these
   conflicts in `replay_conflicts`, the tool `replay_conflicts` lists them per object and
   property with both values, and `take_replayed --take 0,2` takes the journal's values of

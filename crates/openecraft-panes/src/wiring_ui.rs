@@ -224,7 +224,8 @@ pub(crate) fn metric_chip(ui: &mut egui::Ui, text: &str, strong: bool) {
     let galley = egui::WidgetText::from(rt).into_galley(ui, Some(egui::TextWrapMode::Wrap), row, egui::TextStyle::Body);
     let (rect, _) = ui.allocate_exact_size(galley.size() + 2.0 * margin, egui::Sense::hover());
     ui.painter().rect(rect, 6.0, s.header, Stroke::new(1.0, s.card_border), egui::StrokeKind::Inside);
-    ui.put(rect.shrink2(margin), egui::Label::new(galley));
+    // `put` would move the cursor back to the end of the text: the next chip would touch this one.
+    ui.place(rect.shrink2(margin), egui::Label::new(galley));
 }
 
 fn badge_of(s: Status) -> StepBadge {

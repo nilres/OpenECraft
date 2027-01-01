@@ -44,7 +44,7 @@ fn preplanning_is_imported_from_csv_and_pages_generated() {
     let mut m = openecraft_core::macros::from_page(&prj.pages[1], "Page one");
     m.kind = openecraft_core::macros::MacroKind::Page;
     let lib = dir.join("macros.json");
-    std::fs::write(&lib, serde_json::to_string(&openecraft_core::macros::MacroLibrary { macros: vec![m] }).unwrap()).unwrap();
+    std::fs::write(&lib, serde_json::to_string(&openecraft_core::macros::MacroLibrary { macros: vec![m], ..Default::default() }).unwrap()).unwrap();
     let g = run(&mut s, "generate_preplanning_pages", json!({ "macros": lib.to_str().unwrap(), "segment": "Plant/Pumps" })).unwrap();
     assert_eq!(g["pages"].as_array().unwrap().len(), 1);
     let (before, steps) = (s.project().unwrap().clone(), s.steps());
@@ -68,7 +68,7 @@ fn macro_boxes_are_updated_from_a_library_file() {
     let mut changed = m.clone();
     changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, text: "NEW".into(), size: 3.0, ..Default::default() });
     let lib = dir.join("macros.json");
-    std::fs::write(&lib, serde_json::to_string(&MacroLibrary { macros: vec![changed] }).unwrap()).unwrap();
+    std::fs::write(&lib, serde_json::to_string(&MacroLibrary { macros: vec![changed], ..Default::default() }).unwrap()).unwrap();
     assert!(run(&mut s, "update_macro_boxes", json!({ "macros": lib.to_str().unwrap(), "name": "Two" })).is_err());
     let r = run(&mut s, "update_macro_boxes", json!({ "macros": lib.to_str().unwrap(), "name": "One" })).unwrap();
     assert_eq!((r["updated"].clone(), r["pages"].clone()), (json!(1), json!([s.project().unwrap().pages[1].name])));
@@ -143,6 +143,11 @@ fn macros_are_saved_listed_inserted_and_deleted_in_a_library_file() {
     assert_eq!(set(&mut s, "Motor", "1.10").unwrap()["number"], "1.10");
     assert!(set(&mut s, "Feeder", "1.10").unwrap_err().contains("1.10"));
     assert_eq!(set(&mut s, "Motor", "").unwrap()["number"], "Motors.Motor");
+    run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "name": "Apart" })).unwrap();
+    let moved = run(&mut s, "move_macro_tree_entry", json!({ "macros": path, "entry": "Feeder", "before": "Apart" })).unwrap();
+    assert_eq!(moved["order"], json!(["Feeder", "Apart"]));
+    assert!(run(&mut s, "move_macro_tree_entry", json!({ "macros": path, "entry": "Feeder", "after": "Motors.Motor" })).is_err(), "in another category");
+    run(&mut s, "delete_macro", json!({ "macros": path, "name": "Apart" })).unwrap();
     let list = run(&mut s, "list_macros", json!({ "macros": path })).unwrap();
     let names: Vec<(&str, &str)> = list["macros"].as_array().unwrap().iter().map(|m| (m["name"].as_str().unwrap(), m["kind"].as_str().unwrap())).collect();
     assert_eq!(names, [("Feeder", "page"), ("Motor", "window")]);
