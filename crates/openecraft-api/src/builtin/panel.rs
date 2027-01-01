@@ -61,7 +61,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "enclosure_weight",
-        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed"),
+        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
         run: |c, a| enclosure_weight(c.project(), a),
     },
@@ -1412,19 +1412,29 @@ fn named_or_all(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
 
 fn enclosure_weight(prj: &Project, a: &Args) -> Result<Value, String> {
     let kg = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
-    let out: Vec<Value> = named_or_all(prj, a)?
+    let named = named_or_all(prj, a)?;
+    let weights = openecraft_core::analysis::given::weights(prj);
+    let out: Vec<Value> = named
         .into_iter()
         .map(|ei| {
-            let e = &prj.layout.enclosures[ei];
-            let w = panel::enclosure_weight(prj, e);
+            let (layout, w) = (&prj.layout, &weights[ei]);
+            let e = &layout.enclosures[ei];
+            // A room weighs what is mounted and laid in it: its cabinets have a figure of their own.
+            let cabinets = if e.is_room() { panel::cabinets_in(layout, ei) } else { Vec::new() };
             json!({
                 "enclosure": e.name,
                 "unit": "kg",
                 "total": kg(w.total()),
+                "complete": w.complete() && cabinets.is_empty(),
                 "own": kg(w.own),
                 "mounted": kg(w.mounted),
+                "copper_bars": kg(w.bars),
+                "cables": kg(w.cables),
                 "parts_without_weight": w.without_weight,
                 "without_part": w.without_part,
+                "cables_not_counted": w.cables_missing,
+                "wires_not_counted": { "count": w.wires.0, "routed_metres": kg(w.wires.1) },
+                "cabinets_not_counted": cabinets.iter().map(|&k| &layout.enclosures[k].name).collect::<Vec<_>>(),
             })
         })
         .collect();

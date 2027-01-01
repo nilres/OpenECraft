@@ -1041,7 +1041,7 @@ Emergency unit	Noodunit
 Enclosure system	Behuizingssysteem
 Enclosure {} added	Behuizing {} toegevoegd
 Enclosure {} added in room {}	Behuizing {} toegevoegd in ruimte {}
-Enclosure {} kg, mounted parts {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg, koperrails {} kg, kabels {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Behuizingen (+CAB1), apparaten (-M1) en machineplaatsen (+M1) bij de knooppunten
 Enclosures and rooms	Behuizingen en ruimten
 Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatste apparaten
@@ -1796,6 +1796,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigators
 Nested in {}	Genest in {}
 Neutral exchange file…	Neutraal uitwisselingsbestand…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nooit meegeteld: bevestigingsmateriaal, afstandhouders van rails, stroomrailhouders, slangen en buizen
 New barrier	Nieuwe afscherming
 New block	Nieuw blok
 New building	Nieuw gebouw
@@ -1960,6 +1961,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Niet gewijzigd: {}
 Not changed: {}. Your version is kept in the Project server pane.	Niet gewijzigd: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Nog niet aangesloten: geen apparaat, geen kabel. Kies het beveiligingsapparaat van zijn groep.
+Not counted, cables without a weight or a route: {}	Niet meegeteld, kabels zonder gewicht of zonder route: {}
+Not counted, single wires: {} ({} m routed)	Niet meegeteld, losse draden: {} ({} m gelegd)
 Not declared	Niet opgegeven
 Not every setting of the settings files of this computer could be read	Niet elke instelling van de instellingenbestanden van deze computer kon worden gelezen
 Not found: {}	Niet gevonden: {}
@@ -3146,6 +3149,7 @@ The browser keeps no settings file: the environment keeps the program default.	D
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
 The cable whose shield this symbol connects	De kabel waarvan dit symbool de afscherming aansluit
+The cables are still being routed: their weight may change	De kabels worden nog gelegd: hun gewicht kan veranderen
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check failed: {}	De controle is mislukt: {}
@@ -3996,6 +4000,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elementen verwijderd
 {} items selected	{} elementen geselecteerd
 {} items, {} %	{} elementen, {} %
+{} kg, incomplete	{} kg, onvolledig
 {} library items removed	{} bibliotheekitems verwijderd
 {} library items sent	{} bibliotheekitems verzonden
 {} links created, {} function texts copied	{} koppelingen gemaakt, {} functieteksten gekopieerd

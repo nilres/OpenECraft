@@ -2616,9 +2616,9 @@ impl PanelUi {
             return;
         }
         // Enclosure properties
-        let weight = match an.weights.get(ei).filter(|_| an.weights.len() == prj.layout.enclosures.len()) {
-            Some(w) => w.clone(),
-            None => panel::enclosure_weight(prj, &prj.layout.enclosures[ei]),
+        let (weight, cables_later) = match an.weights.get(ei).filter(|_| an.weights.len() == prj.layout.enclosures.len()) {
+            Some(w) => (w.clone(), an.routes_pending),
+            None => (panel::enclosure_weight(prj, &prj.layout.enclosures[ei]), true),
         };
         let e = &mut prj.layout.enclosures[ei];
         let size_before = (e.width, e.height, e.depth);
@@ -2733,8 +2733,7 @@ impl PanelUi {
             ui.label(prj.layout.units.size(&[pw, ph]));
             ui.end_row();
             ui.label(tr("Total weight"));
-            let (own, mounted) = (format!("{:.1}", weight.own), format!("{:.1}", weight.mounted));
-            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg", own, mounted));
+            weight_label(ui, &weight, cables_later);
             ui.end_row();
         });
         if !weight.without_weight.is_empty() {
@@ -2742,6 +2741,15 @@ impl PanelUi {
         }
         if !weight.without_part.is_empty() {
             ui.weak(tr_fmt!("Counted as 0 kg, no part: {}", weight.without_part.join(", ")));
+        }
+        if !weight.cables_missing.is_empty() {
+            ui.weak(tr_fmt!("Not counted, cables without a weight or a route: {}", weight.cables_missing.join(", ")));
+        }
+        if weight.wires.0 > 0 {
+            ui.weak(tr_fmt!("Not counted, single wires: {} ({} m routed)", weight.wires.0, format!("{:.1}", weight.wires.1)));
+        }
+        if cables_later {
+            ui.weak(tr("The cables are still being routed: their weight may change"));
         }
         if (e.width, e.height, e.depth) != size_before {
             panel::sync_part(e);
@@ -5652,6 +5660,16 @@ fn fill_color(percent: f32, limit: f32) -> Color32 {
     } else {
         crate::style::ok()
     }
+}
+
+/// The total weight of an enclosure, incomplete when something in it is missing in the figure or its cables are still
+/// being routed (`cables_later`), with what it is made of.
+fn weight_label(ui: &mut egui::Ui, w: &panel::Weight, cables_later: bool) {
+    let total = format!("{:.1}", w.total());
+    let text = if w.complete() && !cables_later { format!("{total} kg") } else { tr_fmt!("{} kg, incomplete", total) };
+    let [own, mounted, bars, cables] = [w.own, w.mounted, w.bars, w.cables].map(|kg| format!("{kg:.1}"));
+    let made_of = tr_fmt!("Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg", own, mounted, bars, cables);
+    ui.label(text).on_hover_text(format!("{made_of}\n{}", tr("Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes")));
 }
 
 fn end_kind(kind: panel::EndKind) -> &'static str {

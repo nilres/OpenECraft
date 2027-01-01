@@ -502,9 +502,26 @@ accessories and mounting plates count their part; rails, ducts and busbars their
 length (by the metre for a part sold by the metre, otherwise in pieces of the part's
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
-enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+enclosure changes. A device placed in several enclosures counts in full in each.
+
+The *copper bars* made for the enclosure count as copper (8.93 g/cm³) with their developed
+length, their section and their number, without the holes. A *cable* counts with its
+routed length in the enclosure, the reserve at its ends included; one that runs through
+several enclosures of a line-up, or into a room, counts in each with its length there. It weighs
+what its property *Cable weight* (kg/km) says, otherwise what its part does where that is
+sold by the metre. The cores are in the weight of the cable and not counted again.
+
+Nothing is estimated. While something in the enclosure is missing in the figure it reads
+*incomplete*, and the lines below it say what: parts without a weight, items without a
+part, cables without a weight or a route by their designation, and the number and routed
+length of the single wires, whose weight the project does not know yet. So does the
+figure while the cables are still being routed. Never counted, and not named there, are
+fastening hardware, rail standoffs, busbar holders, hoses and tubes: add them before you
+use the figure for lifting or for the load on a floor.
+
+The command `enclosure_weight` gives the same figure with its shares; `complete` is false
+when something is missing. For a room it gives what is mounted and laid in it and names
+the cabinets standing there, which have a weight of their own.
 
 ## Line-ups
 

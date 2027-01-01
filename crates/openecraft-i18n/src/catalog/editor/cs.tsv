@@ -1041,7 +1041,7 @@ Emergency unit	Nouzový modul
 Enclosure system	Systém skříní
 Enclosure {} added	Skříň {} přidána
 Enclosure {} added in room {}	Skříň {} přidána do místnosti {}
-Enclosure {} kg, mounted parts {} kg	Skříň {} kg, namontované díly {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Skříň {} kg, namontované díly {} kg, měděné přípojnice {} kg, kabely {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Skříně (+CAB1), přístroje (-M1) a umístění strojů (+M1) v uzlech
 Enclosures and rooms	Rozvaděčové skříně a místnosti
 Enclosures, devices to place and placed devices	Skříně, přístroje k umístění a umístěné přístroje
@@ -1796,6 +1796,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigátory
 Nested in {}	Vnořeno do {}
 Neutral exchange file…	Neutrální výměnný soubor…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nikdy se nepočítá: spojovací materiál, distanční podložky lišt, držáky přípojnic, hadice a trubky
 New barrier	Nový kryt
 New block	Nový blok
 New building	Nová budova
@@ -1960,6 +1961,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nezměněno: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nezměněno: {}. Vaše verze zůstává v podokně Projektový server.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Zatím nepřipojeno: žádný přístroj, žádný kabel. Zvolte ochranný přístroj jeho obvodu.
+Not counted, cables without a weight or a route: {}	Nezapočítáno, kabely bez hmotnosti nebo bez trasy: {}
+Not counted, single wires: {} ({} m routed)	Nezapočítáno, jednotlivé vodiče: {} ({} m položeno)
 Not declared	Neuvedeno
 Not every setting of the settings files of this computer could be read	Ne všechna nastavení ze souborů nastavení tohoto počítače bylo možné načíst
 Not found: {}	Nenalezeno: {}
@@ -3146,6 +3149,7 @@ The browser keeps no settings file: the environment keeps the program default.	P
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
 The browser's file system cannot be used	Souborový systém prohlížeče nelze použít
 The cable whose shield this symbol connects	Kabel, jehož stínění tento symbol připojuje
+The cables are still being routed: their weight may change	Kabely se ještě trasují: jejich hmotnost se může změnit
 The change request is gone	Požadavek na změnu už neexistuje
 The changes are written in English.	Změny jsou popsány anglicky.
 The check failed: {}	Kontrola se nezdařila: {}
@@ -3996,6 +4000,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Odstraněno položek: {}
 {} items selected	Vybráno prvků: {}
 {} items, {} %	Prvky: {}, {} %
+{} kg, incomplete	{} kg, neúplné
 {} library items removed	Odebrané položky knihovny: {}
 {} library items sent	Odeslané položky knihovny: {}
 {} links created, {} function texts copied	Vytvořeno propojení: {}, zkopírováno textů funkcí: {}

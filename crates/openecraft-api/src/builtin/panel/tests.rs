@@ -737,9 +737,27 @@ fn enclosure_weight_gives_the_figure_of_the_analysis_and_changes_nothing() {
     assert_eq!(read[0]["total"], kg(expected.total()));
     assert!(expected.total() >= 3.25, "{} kg", expected.total());
     assert!(read[0]["without_part"].as_array().unwrap().contains(&json!("-NOPART")), "{}", read[0]);
+    assert!(expected.cables > 0.0 && expected.wires.0 > 0, "{expected:?}");
+    assert_eq!((&read[0]["cables"], &read[0]["copper_bars"]), (&json!(kg(expected.cables)), &json!(0.0)));
+    assert_eq!(read[0]["cables_not_counted"], json!([]));
+    assert_eq!(read[0]["wires_not_counted"]["count"], expected.wires.0);
+    assert_eq!(read[0]["complete"], false);
     assert_eq!(s.project().unwrap().to_json(), before, "reading changes nothing");
     let unknown = run(&mut s, "enclosure_weight", json!({ "enclosure": "+NONE" })).unwrap_err();
     assert_eq!(crate::kind_of(&unknown), crate::ErrorKind::NotFound);
+}
+
+#[test]
+fn the_weight_of_a_room_names_the_cabinets_it_leaves_out() {
+    let mut s = demo();
+    let prj = s.project_mut().unwrap();
+    let room = panel::new_room(prj, "+R1", 5000.0, 4000.0, 2500.0);
+    prj.layout.enclosures[0].room = room.id;
+    prj.layout.enclosures.push(room);
+    let read = run(&mut s, "enclosure_weight", json!({ "enclosure": "+R1" })).unwrap();
+    assert_eq!((&read[0]["cabinets_not_counted"], &read[0]["complete"]), (&json!(["+CAB1"]), &json!(false)), "{read}");
+    let read = run(&mut s, "enclosure_weight", json!({ "enclosure": "+CAB1" })).unwrap();
+    assert_eq!(read[0]["cabinets_not_counted"], json!([]));
 }
 
 #[test]

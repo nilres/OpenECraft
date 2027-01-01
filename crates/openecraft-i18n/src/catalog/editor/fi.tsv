@@ -1561,7 +1561,7 @@ Enabled	Käytössä
 Enclosure system	Kotelojärjestelmä
 Enclosure {} added	Kotelo {} lisätty
 Enclosure {} added in room {}	Kotelo {} lisätty tilaan {}
-Enclosure {} kg, mounted parts {} kg	Kotelo {} kg, asennetut osat {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Kotelo {} kg, asennetut osat {} kg, kuparikiskot {} kg, kaapelit {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kotelot (+CAB1), laitteet (-M1) ja koneiden sijainnit (+M1) solmuissa
 Enclosures and rooms	Kotelot ja tilat
 Enclosures, devices to place and placed devices	Kaapit, sijoitettavat ja sijoitetut laitteet
@@ -2614,6 +2614,7 @@ Navigators	Navigaattorit
 Nested in {}	Sisäkkäin laitteessa {}
 Network system	Jakelujärjestelmä
 Neutral exchange file…	Neutraali siirtotiedosto…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Ei koskaan lasketa: kiinnitystarvikkeet, kiskojen välikkeet, kokoojakiskon pidikkeet, letkut ja putket
 New and recent projects, the demo and example projects, the tutorial and what is new	Uudet ja viimeisimmät projektit, demo- ja esimerkkiprojektit, opastus sekä uudet ominaisuudet
 New barrier	Uusi suojus
 New block	Uusi lohko
@@ -2861,6 +2862,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Ei muutettu: {}
 Not changed: {}. Your version is kept in the Project server pane.	Ei muutettu: {}. Versiosi säilyy Projektipalvelin-ruudussa.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ei vielä liitetty: ei laitetta, ei kaapelia. Valitse sen ryhmän suojalaite.
+Not counted, cables without a weight or a route: {}	Ei laskettu, kaapelit ilman painoa tai reittiä: {}
+Not counted, single wires: {} ({} m routed)	Ei laskettu, yksittäiset johtimet: {} ({} m reititetty)
 Not declared	Ei ilmoitettu
 Not every setting of the settings files of this computer could be read	Kaikkia tämän tietokoneen asetustiedostojen asetuksia ei voitu lukea
 Not found: {}	Ei löytynyt: {}
@@ -4594,6 +4597,7 @@ The bundle with protections, fixings and connectors in 3D	Johdinnippu suojauksin
 The cable changed while this dialog was open. Reopen it to rename the cable.	Kaapeli muuttui tämän valintaikkunan ollessa auki. Avaa ikkuna uudelleen nimetäksesi kaapelin uudelleen.
 The cable ends here; from here on its cores run one by one to their connection points, through the slots of the cable ducts too	Kaapeli päättyy tähän; tästä eteenpäin sen johtimet kulkevat yksitellen liitäntäpisteisiinsä, myös johtokourujen aukkojen kautta
 The cable whose shield this symbol connects	Kaapeli, jonka suojan tämä symboli liittää
+The cables are still being routed: their weight may change	Kaapeleita reititetään vielä: niiden paino voi muuttua
 The canvas shows the symbol with these values; what is not there is faint and can still be selected	Piirtoalue näyttää symbolin näillä arvoilla; poissa olevat elementit näkyvät haaleina ja ne voidaan silti valita
 The change request is gone	Muutospyyntöä ei enää ole
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
@@ -5863,6 +5867,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	Kohteita poistettu: {}
 {} items selected	{} kohdetta valittu
 {} items, {} %	{} kohdetta, {} %
+{} kg, incomplete	{} kg, puutteellinen
 {} library items are the same on both sides.	{} kirjastokohdetta on samoja molemmin puolin.
 {} library items removed	{} kirjaston kohdetta poistettu
 {} library items sent	{} kirjastokohdetta lähetetty

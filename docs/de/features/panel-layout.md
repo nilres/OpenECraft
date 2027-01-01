@@ -574,9 +574,26 @@ Artikel; Tragschienen, Kabelkanäle und Sammelschienen ihre Schnittlänge (nach 
 einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des Artikels).
 Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
 aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
-im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
-Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
-Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+im Gehäuse ändert. Ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
+Die für das Gehäuse gefertigten *Kupferschienen* zählen als Kupfer (8,93 g/cm³) mit ihrer gestreckten
+Länge, ihrem Querschnitt und ihrer Anzahl, ohne die Löcher. Ein *Kabel* zählt mit seiner
+verlegten Länge im Gehäuse, die Reserve an seinen Enden eingeschlossen; eines, das durch
+mehrere Gehäuse einer Anreihung oder in einen Raum läuft, zählt in jedem mit seiner Länge dort. Es wiegt,
+was seine Eigenschaft *Kabelgewicht* (kg/km) angibt, sonst was sein Artikel wiegt, wenn er
+nach Metern verkauft wird. Die Adern sind im Gewicht des Kabels enthalten und zählen nicht noch einmal.
+
+Nichts wird geschätzt. Solange im Wert etwas aus dem Gehäuse fehlt, steht *unvollständig*
+dabei, und die Zeilen darunter sagen, was: Artikel ohne Gewicht, Elemente ohne
+Artikel, Kabel ohne Gewicht oder ohne Weg mit ihrem Kennzeichen sowie die Anzahl und die verlegte
+Länge der Einzeldrähte, deren Gewicht das Projekt noch nicht kennt. Dasselbe gilt,
+solange die Kabel noch verlegt werden. Nie gezählt und dort nicht genannt werden
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter, Schläuche und Rohre: Rechnen Sie
+sie hinzu, bevor Sie den Wert zum Heben oder für die Last auf einem Boden verwenden.
+
+Der Befehl `enclosure_weight` liefert denselben Wert mit seinen Anteilen; `complete` ist false,
+wenn etwas fehlt. Für einen Raum liefert er, was darin eingebaut und verlegt ist, und nennt
+die Schränke, die dort stehen: sie haben ein eigenes Gewicht.
 
 ## Anreihungen
 

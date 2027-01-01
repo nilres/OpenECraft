@@ -1041,7 +1041,7 @@ Emergency unit	Unidade de emergência
 Enclosure system	Sistema de gabinete
 Enclosure {} added	Gabinete {} adicionado
 Enclosure {} added in room {}	Gabinete {} adicionado na sala {}
-Enclosure {} kg, mounted parts {} kg	Gabinete {} kg, peças montadas {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Gabinete {} kg, peças montadas {} kg, barras de cobre {} kg, cabos {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Gabinetes (+CAB1), dispositivos (-M1) e localizações de máquina (+M1) nos nós
 Enclosures and rooms	Gabinetes e salas
 Enclosures, devices to place and placed devices	Invólucros, dispositivos a posicionar e dispositivos posicionados
@@ -1796,6 +1796,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navegadores
 Nested in {}	Aninhado em {}
 Neutral exchange file…	Arquivo de intercâmbio neutro…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nunca contados: material de fixação, espaçadores dos trilhos, suportes de barramento, mangueiras e tubos
 New barrier	Nova barreira
 New block	Novo bloco
 New building	Novo edifício
@@ -1960,6 +1961,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Não alterado: {}
 Not changed: {}. Your version is kept in the Project server pane.	Não alterado: {}. Sua versão fica guardada no painel Servidor de projetos.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ainda não ligado: nenhum equipamento, nenhum cabo. Escolha o dispositivo de proteção do seu circuito.
+Not counted, cables without a weight or a route: {}	Não contados, cabos sem peso ou sem rota: {}
+Not counted, single wires: {} ({} m routed)	Não contados, fios avulsos: {} ({} m roteados)
 Not declared	Não declarada
 Not every setting of the settings files of this computer could be read	Nem todas as configurações dos arquivos de configurações deste computador puderam ser lidas
 Not found: {}	Não encontrado: {}
@@ -3146,6 +3149,7 @@ The browser keeps no settings file: the environment keeps the program default.	O
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The browser's file system cannot be used	O sistema de arquivos do navegador não pode ser usado
 The cable whose shield this symbol connects	O cabo cuja blindagem este símbolo conecta
+The cables are still being routed: their weight may change	Os cabos ainda estão sendo roteados: o peso deles pode mudar
 The change request is gone	A solicitação de alteração não existe mais
 The changes are written in English.	As alterações estão escritas em inglês.
 The check failed: {}	A verificação falhou: {}
@@ -3996,6 +4000,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} itens excluídos
 {} items selected	{} itens selecionados
 {} items, {} %	{} itens, {} %
+{} kg, incomplete	{} kg, incompleto
 {} library items removed	{} itens de biblioteca removidos
 {} library items sent	{} itens de biblioteca enviados
 {} links created, {} function texts copied	{} vínculos criados, {} textos de função copiados

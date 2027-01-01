@@ -59,7 +59,7 @@ pub struct Analysis {
     pub ends: Arc<crate::production::Ends>,
     /// Fill levels of the cable ducts the wiring runs through.
     pub duct_fill: Vec<panel::DuctFill>,
-    /// The weight of each enclosure, by index ([`panel::enclosure_weight`]).
+    /// The weight of each enclosure, by index ([`panel::enclosure_weight`] with its wires and cables).
     pub weights: Vec<panel::Weight>,
     /// 3D routing of wires, cables and tubes.
     pub routing: crate::routing3d::Routing,
@@ -321,7 +321,7 @@ impl Analysis {
         let (mut wiring, open_wires) = panels.wiring(prj, &conns);
         crate::routing3d::over_door::wires_beside_cables(prj, &mut wiring, &conns, &open);
         // The queries are not shared between threads: these run before the routing.
-        let (field, changes, weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
+        let (field, changes, mut weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
         step(Step::Routing);
         let (routing, routes_pending) = match before {
             None => (crate::routing3d::analyse_cached(prj, &mut wiring, &conns, &open, kept, &|done, total| progress(Progress { step: Step::Routing, done, total })), false),
@@ -332,6 +332,7 @@ impl Analysis {
                 None => (crate::routing3d::rerouted(prj, &mut wiring, &conns, &open, kept).unwrap_or_else(|| before.interim(prj.layout.enclosures.len())), true),
             },
         };
+        crate::routing3d::weight::add(prj, &wiring, &open_wires, &routing, &mut weights);
         step(Step::Ducts);
         let fill = panels.duct_fill(prj, &wiring, &crate::routing3d::duct_contents(prj, &routing));
         Analysis {
@@ -573,6 +574,7 @@ impl Analysis {
 
 }
 
+pub mod given;
 mod queries;
 impl crate::harness::Wired for Analysis {
     fn connections(&self) -> &[Connection] {

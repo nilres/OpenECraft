@@ -4334,3 +4334,39 @@ fn the_shape_of_a_cutout_is_chosen_in_its_properties() {
     choose(&mut prj, tr("From a drawing…"));
     assert_eq!(ui.outline_file, Some(id));
 }
+
+#[test]
+fn a_total_weight_that_misses_something_says_so() {
+    fn texts(s: &egui::Shape, out: &mut Vec<String>) {
+        match s {
+            egui::Shape::Text(t) => out.push(t.galley.job.text.clone()),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| texts(s, out)),
+            _ => {}
+        }
+    }
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut an = Analysis::build(&prj);
+    let shown = |prj: &mut Project, an: &Analysis| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 3000.0))), ..Default::default() };
+        let mut ui = PanelUi::default();
+        let mut out = egui::Context::default().run_ui(input, |x| ui.properties(x, prj, an, &PartsDb::default()));
+        out.textures_delta.clear();
+        let mut shown = Vec::new();
+        out.shapes.iter().for_each(|c| texts(&c.shape, &mut shown));
+        shown
+    };
+    let later = tr("The cables are still being routed: their weight may change");
+    // Its single wires are of unknown weight.
+    let w = an.weights[0].clone();
+    assert!(w.wires.0 > 0);
+    let all = shown(&mut prj, &an);
+    let incomplete = |w: &panel::Weight| tr_fmt!("{} kg, incomplete", format!("{:.1}", w.total()));
+    let wires = tr_fmt!("Not counted, single wires: {} ({} m routed)", w.wires.0, format!("{:.1}", w.wires.1));
+    assert!(all.contains(&incomplete(&w)) && all.contains(&wires) && !all.iter().any(|t| t == later), "{all:?}");
+    // With everything known it is the plain figure, until the cables are routed again.
+    an.weights[0] = panel::Weight { own: 12.0, ..Default::default() };
+    assert!(shown(&mut prj, &an).contains(&"12.0 kg".to_string()));
+    an.routes_pending = true;
+    let all = shown(&mut prj, &an);
+    assert!(all.contains(&incomplete(&an.weights[0])) && all.iter().any(|t| t == later), "{all:?}");
+}

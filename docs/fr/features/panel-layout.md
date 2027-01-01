@@ -568,10 +568,27 @@ article ; les rails, goulottes et jeux de barres leur longueur coupée (au mètr
 article vendu au mètre, sinon en pièces de la longueur de l'article). Les articles sans
 poids et les éléments sans article comptent pour 0 kg et sont listés sous la valeur,
 de même qu'une armoire sans article. Le
-poids est recalculé quand un article d'un appareil de l'armoire change. La commande
-`enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
-supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
-armoires compte entièrement dans chacune.
+poids est recalculé quand un article d'un appareil de l'armoire change. Un appareil placé
+dans plusieurs armoires compte entièrement dans chacune.
+
+Les *barres de cuivre* fabriquées pour l'armoire comptent comme du cuivre (8,93 g/cm³) avec leur
+longueur développée, leur section et leur nombre, sans les trous. Un *câble* compte avec sa
+longueur tracée dans l'armoire, réserve aux extrémités comprise ; un câble qui traverse
+plusieurs armoires juxtaposées, ou qui va dans une salle, compte dans chacune avec sa longueur à cet endroit. Il pèse
+ce qu'indique sa propriété *Poids du câble* (kg/km), sinon ce que pèse son article s'il est
+vendu au mètre. Les conducteurs sont dans le poids du câble et ne sont pas comptés une seconde fois.
+
+Rien n'est estimé. Tant qu'il manque quelque chose de l'armoire dans la valeur, elle porte la mention
+*incomplet*, et les lignes en dessous disent quoi : articles sans poids, éléments sans
+article, câbles sans poids ou sans tracé avec leur désignation, ainsi que le nombre et la longueur
+tracée des fils simples, dont le projet ne connaît pas encore le poids. Il en va de même
+tant que les câbles sont en cours de traçage. Ne sont jamais comptés, ni nommés à cet endroit :
+la visserie, les entretoises des rails, les supports de jeux de barres, les flexibles et les tubes ; ajoutez-les
+avant d'utiliser la valeur pour le levage ou pour la charge d'un plancher.
+
+La commande `enclosure_weight` donne la même valeur avec ses parts ; `complete` vaut false
+quand quelque chose manque. Pour une salle, elle donne ce qui y est monté et posé et nomme
+les armoires qui s'y trouvent, qui ont leur propre poids.
 
 ## Armoires juxtaposées
 
