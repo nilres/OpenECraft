@@ -777,6 +777,7 @@ Functional assignment (==)	功能分配 (==)
 Functional bonding	功能等电位联结
 Furniture is at least 10 mm wide, deep and high	家具的宽度、深度和高度至少为 10 mm
 Furniture stands between the floor and the ceiling at {} mm	家具位于地面与天花板之间，高度为 {} mm
+Further part	其他部件
 Further placement of	附加放置的功能
 Further reference designations	其他参照代号
 Fuse (NFPA)	熔断器 (NFPA)
@@ -1008,6 +1009,9 @@ Item ID	物料 ID
 Items from standards further down the list	来自列表中靠后标准的项
 Items that no longer fit on their face: {}	在其面上放不下的元素：{}
 Items without a counterpart in {}: {}	在 {} 中没有对应的元素：{}
+Its material	其材料
+Its part and its material	其部件和其材料
+Its part, without one its material	其部件，没有部件时为其材料
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
@@ -2620,6 +2624,7 @@ Wire colour GNYE is reserved for protective conductors ({})	导线颜色 GNYE �
 Wire colours and cross-sections	导线颜色和截面积
 Wire crossings and connections	导线交叉与连接
 Wire defaults	导线默认值
+Wire end terminal	导线端子
 Wire jumper	导线跳线
 Wire list (panel routing)	导线列表（机柜布线）
 Wire marker	导线标记
