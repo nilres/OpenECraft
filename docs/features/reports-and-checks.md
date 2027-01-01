@@ -128,6 +128,11 @@ last page. *Least rows of a group* (`group_rows=`) is for several groups on one 
 that would start at the bottom of a page with fewer rows starts on the next one; a group
 longer than a page goes on on the pages after it.
 
+*Report scheme* in the properties of a strip, plug, cable or other device (`device.report_scheme`,
+`cable.report_scheme`) names a report scheme of its own: in a block with pages per group, the pages of that device take
+it instead of the scheme of the block, with its columns, rows per page and title. The scheme of the block stays where
+the report has no scheme of that name, or where that one groups the rows by another column.
+
 **Out of date and frozen**: a report block keeps a hash of the report its pages were
 generated from. When the report has changed since, the block is shown as *Out of date* in
 the pane and `out_of_date` in `list_report_blocks` and `list_report_tree`, until it is

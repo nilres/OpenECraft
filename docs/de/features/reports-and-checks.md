@@ -124,6 +124,12 @@ Block wird nach jeder Änderung nachgeführt, andere Berichtsblöcke mit *Folgt 
 ebenso. Seine Seiten bleiben, wo sie sind, wenn sie verschoben werden (z. B. die Seite
 eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Seite davor.
 
+*Auswertungsschema* in den Eigenschaften einer Leiste, eines Steckers, eines Kabels oder eines anderen Betriebsmittels
+(`device.report_scheme`, `cable.report_scheme`) nennt ein eigenes Auswertungsschema: In einem Block mit Seiten je Gruppe
+nehmen die Seiten dieses Betriebsmittels es statt des Schemas des Blocks, mit seinen Spalten, Zeilen je Seite und seinem
+Titel. Beim Schema des Blocks bleibt es, wenn der Bericht kein Schema dieses Namens hat oder jenes die Zeilen nach einer
+anderen Spalte gruppiert.
+
 **Berichtsblöcke nach Strukturebene**: Funktion (`=`) und Ort (`+`), die ein
 Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
 die Blöcke als Baum nach diesen Ebenen (zuerst die Funktionsebenen, `=A1` über `=A1.P2`,
