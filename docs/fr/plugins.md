@@ -1438,14 +1438,27 @@ espaces réservés et dans les entrées de ses symboles ; ses liaisons n'atteign
 propres dessins.
 
 `set_macro_values` (`macro_box` : l'identifiant donné par `insert_macro` ou `list_macro_boxes`,
-`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée avec
-des paramètres, en une étape ; null retire une valeur, celles qui ne sont pas nommées restent.
+`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée,
+en une étape ; null retire une valeur, celles qui ne sont pas nommées restent. `preset` nomme un jeu de valeurs de la macro,
+sur lequel `values` priment ; l'un des deux est nécessaire. `macro` (la macro ou une bibliothèque, JSON) est nécessaire pour
+une macro sans paramètres, que le projet ne garde pas.
 Elle renvoie les identifiants `added` et `removed`, `removed_devices`, `overwritten` (valeurs
 saisies à la main que la macro a remplacées, avec `id` ou `device`, `property` et l'ancienne
 `value`) et `left` (fils et graphiques modifiés à la main qui restent tels quels ;
 bornes, broches de connecteur et points d'API qui gardent leur numéro ou adresse là où la macro
 en a maintenant un autre).
 `set_symbol_inputs` refuse une entrée donnée par une macro.
+
+`set_macro_box_items` (`macro_box`, `add`, `release` : identifiants d'éléments de sa page) prend des éléments dans une boîte de
+macro, en les retirant d'une autre où ils se trouvent (sauf si elle entoure la boîte), ou les en libère, et renvoie les `ids` qu'elle a alors et combien ont changé
+(`changed`). `remove_macro_boxes` (`macro_box`, `name` ou `all`) supprime des boîtes et laisse leurs éléments ; elle renvoie les
+identifiants `removed` et combien restent sur des pages validées ou gardées par une section de travail (`locked`).
+
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) modifie les données d'une boîte de macro ; ce qui
+n'est pas indiqué reste, une valeur vide est retirée. `define_macro_box`, `make_macro` et `define_macro` prennent les mêmes,
+`list_macro_boxes` les donne. Dans le JSON d'une macro elles sont dans `data` (`version`, `source_project`, `reference`), omises si vides. Une
+boîte est obsolète quand sa macro a une autre `version`, si les deux en ont une. `update_macro` indique dans `data_replaced` ce qui avait
+été saisi dans les boîtes (`macro_box` avec les valeurs d'avant) et qui est maintenant celui de la macro.
 
 `define_macro` prend aussi `components`, les macros qu'une macro contient, dans un tableau
 `items` avec `key`, `macro`, `count`, `enable`, `values` et `structure` ; `macro` doit alors
@@ -1851,7 +1864,7 @@ Définitions de connecteurs (feuille de route F08.15) : une ligne de `project.pl
 
 ### Normes ordonnées
 
-Les hôtes qui annoncent `library_standards` conservent `standards` dans le projet : `order` (les normes placées avant General, la première qui a une clé l'emporte), `kinds` (des listes propres à un type), `pins` (par type et clé, la norme à laquelle un élément reste attaché) et `libraries` (par norme, ses `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (un objet par nom de rapport), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme`, `symbol` et `component_class` (macros de fenêtre et de page)). Un cadre, une macro 3D, un modèle de page, un cartouche, un formulaire de rapport (clé : le nom du rapport), un schéma de rapport (clé : `<report>/<name>`), une définition de rapport, une table de remplacement globale (`table`), un schéma de repérage, un schéma d'importation, un profil d'exportation, un schéma de numérotation (clé : le type qu'il numérote), un schéma de comparaison, une macro de fenêtre ou de page ou la table de styles de tracé est cherché par sa clé dans les normes de la liste jusqu'à General, les éléments propres du projet. Un projet dont les normes contenaient des éléments était écrit au format de fichier 9, un projet sans au format 8 ; depuis le format 2026.12.27, chaque projet est écrit dans le format le plus récent. Un plugin qui répond avec un projet conserve `standards` tel qu'il l'a reçu ; les champs et types que l'hôte ne connaît pas sont conservés aussi.
+Les hôtes qui annoncent `library_standards` conservent `standards` dans le projet : `order` (les normes placées avant General, la première qui a une clé l'emporte), `kinds` (des listes propres à un type), `pins` (par type et clé, la norme à laquelle un élément reste attaché) et `libraries` (par norme, ses `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (un objet par nom de rapport), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme`, `workflow_bundle`, `symbol` et `component_class` (macros de fenêtre et de page)). Un cadre, une macro 3D, un modèle de page, un cartouche, un formulaire de rapport (clé : le nom du rapport), un schéma de rapport (clé : `<report>/<name>`), une définition de rapport, une table de remplacement globale (`table`), un schéma de repérage, un schéma d'importation, un profil d'exportation, un schéma de numérotation (clé : le type qu'il numérote), un schéma de comparaison, une macro de fenêtre ou de page ou la table de styles de tracé est cherché par sa clé dans les normes de la liste jusqu'à General, les éléments propres du projet. Un projet dont les normes contenaient des éléments était écrit au format de fichier 9, un projet sans au format 8 ; depuis le format 2026.12.27, chaque projet est écrit dans le format le plus récent. Un plugin qui répond avec un projet conserve `standards` tel qu'il l'a reçu ; les champs et types que l'hôte ne connaît pas sont conservés aussi.
 
 Les dispositions de propriétés, les schémas de vérification, les styles de révision et les schémas de numérotation de l'indice de révision sont désignés par l'ID de bibliothèque d'un élément : `scheme` d'un symbole, `scheme_id` de `check_settings`, `style` et `index_scheme` de `revision_marking`. Une telle référence vaut pour la clé de l'élément qui a cet ID, dans General ou dans une autre norme, et la clé est cherchée dans la liste : un changement de la liste change donc l'élément et laisse la référence telle quelle. Un élément renommé par une synchronisation garde son ID, la référence le suit donc. Quand un changement retire l'élément et qu'une autre norme en a un du même nom, la référence reçoit l'ID de celui-ci ; si des symboles d'une page validée devaient changer pour cela, le changement est refusé en nommant la page. Quand un fichier d'élément est supprimé à la main, rien ne peut le refuser : la vérification `standards` signale alors le choix dont aucune norme n'a plus l'élément. Quand une disposition vient d'une autre norme après `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item` ou `sync_library`, ses symboles sont de nouveau placés d'après elle sur les pages modifiables. Un changement après lequel aucune norme n'aurait plus une disposition utilisée par des symboles, ou le schéma de vérification, le style de révision ou le schéma de numérotation de l'indice de révision choisis, est refusé. Tant qu'une norme les masque, les commandes qui modifient ces éléments le refusent, aussi `set_check`, `set_message_level`, `set_message_type` et `import_check_scheme`, qui modifient le schéma de vérification utilisé. `list_property_schemes` et `list_check_schemes` donnent `standard`.
 
@@ -1883,7 +1896,7 @@ La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`,
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `standard`
 (`general`, ou la norme du projet qui le contient), `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle` ; un autre
 nom est une erreur qui les énumère.
 
 `pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à
