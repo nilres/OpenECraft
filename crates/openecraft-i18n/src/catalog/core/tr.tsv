@@ -823,6 +823,7 @@ Functional assignment (==)	Fonksiyonel atama (==)
 Functional bonding	Fonksiyonel eş potansiyel kuşaklama
 Furniture is at least 10 mm wide, deep and high	Mobilya en az 10 mm genişlik, derinlik ve yüksekliktedir
 Furniture stands between the floor and the ceiling at {} mm	Mobilya tabanla tavan arasında {} mm yükseklikte durur
+Further part	Diğer parça
 Further placement of	Ek yerleştirmesi olduğu fonksiyon
 Further reference designations	Diğer referans tanımları
 Fuse (NFPA)	Sigorta (NFPA)
@@ -1065,6 +1066,9 @@ Item numbers of the project's symbols and function definitions	Projenin sembolle
 Items from standards further down the list	Listede daha aşağıdaki standartlardan öğeler
 Items that no longer fit on their face: {}	Artık yüzeyine sığmayan öğeler: {}
 Items without a counterpart in {}: {}	{} içinde karşılığı olmayan öğeler: {}
+Its material	Malzemesi
+Its part and its material	Parçası ve malzemesi
+Its part, without one its material	Parçası, yoksa malzemesi
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Köprüler
@@ -2767,6 +2771,7 @@ Wire colour GNYE is reserved for protective conductors ({})	GNYE tel rengi korum
 Wire colours and cross-sections	Tel renkleri ve kesitleri
 Wire crossings and connections	Tel kesişimleri ve bağlantıları
 Wire defaults	Tel varsayılanları
+Wire end terminal	Tel ucu terminali
 Wire jumper	Tel köprü
 Wire list (panel routing)	Tel listesi (pano yönlendirmesi)
 Wire marker	Tel işareti
