@@ -1908,7 +1908,6 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} is no EPLAN variant of part {} and no symbol of the project	{} er hverken en EPLAN-variant af artiklen {} eller et symbol i projektet
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} er ikke et bibliotekselement, der afviger fra hovedbiblioteket (navne er <kind>:<key>, som prøvekørslen viser dem)
 {} is not a connection point (TAG:PIN)	{} er ikke et tilslutningspunkt (TAG:PIN)
-{} is not a language of the project	{} er ikke et sprog i projektet
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} er ikke en meddelelseskode, som check viser den (f.eks. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} er ikke et meddelelsesfingeraftryk, som check viser det (code:hash:item)
 {} is not in that section	{} er ikke i det afsnit

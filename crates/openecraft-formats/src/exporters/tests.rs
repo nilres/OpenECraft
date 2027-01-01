@@ -480,3 +480,47 @@ fn the_linked_documents_lie_beside_the_pdf_and_its_links_lead_to_them() {
     assert_eq!(nothing.left_out, ["The project has no linked files collected in it"]);
     assert_eq!(openecraft_core::zip::read_zip(&nothing.into_bytes()).unwrap().len(), 1);
 }
+
+#[test]
+fn a_pdf_holds_the_pages_once_per_language_with_bookmarks_for_each() {
+    let mut prj = demo_project();
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into(), "fr".into()];
+    prj.pages[0].description = "Pump station".into();
+    prj.languages.set("Pump station", "de", "Pumpwerk");
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    assert!(e.own_languages);
+    let run = |a: Value| {
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+    };
+    let pages = |pdf: &str| pdf.matches("/Type /Page ").count();
+    let top = |pdf: &str| pdf.matches("/Parent 4 0 R").count();
+    let links = |pdf: &str| pdf.matches("/Subtype /Link").count();
+    let plain = run(json!({})).unwrap();
+    let both = run(json!({ "languages": "de, en; de" })).unwrap();
+    assert_eq!((pages(&both), top(&both), links(&both)), (2 * pages(&plain), 2, 2 * links(&plain)));
+    let at = |text: &str| both.find(text).unwrap_or_else(|| panic!("no {text}"));
+    assert!(at("(Deutsch \\(de\\))") < at("(English \\(en\\))"), "in the order given");
+    assert!(both.contains("Pumpwerk)") && both.contains("Pump station)"), "bookmarks of both languages");
+    // The links of a language stay among its pages: a page is the object 6 + 3 * its place.
+    let first_en = 6 + 3 * pages(&plain);
+    let targets: Vec<usize> = both.split("/Subtype /Link").skip(1).filter_map(|s| s.split_once("/Dest [")?.1.split(' ').next()?.parse().ok()).collect();
+    let (de, en) = targets.split_at(targets.len() / 2);
+    assert!(!de.is_empty() && de.iter().all(|t| *t < first_en) && en.iter().all(|t| *t >= first_en));
+    // One language is the export in it.
+    let german = with_language(&prj, "de", |prj| {
+        let an = openecraft_analysis::builtin_analysis(prj);
+        (e.run)(prj, &an, &Args(&args(json!({})))).unwrap().text().unwrap()
+    });
+    assert_eq!(run(json!({ "languages": "de" })).unwrap(), german);
+    let texts = run(json!({ "languages": "de, en", "bookmark_text": "No. {sheet} {page.description}" })).unwrap();
+    assert!(texts.contains("/Title (No. 1 Pumpwerk)") && texts.contains("/Title (No. 1 Pump station)"), "the text in both languages");
+    assert_eq!(run(json!({ "languages": "" })).unwrap(), plain);
+    assert_eq!(run(json!({ "languages": "de, es" })).unwrap_err(), "es is not a language of the project");
+    // Together with other options.
+    let two = run(json!({ "languages": "de, fr", "pages": "1", "bookmarks": "page_type", "since": "", "pdfa": true })).unwrap();
+    assert_eq!((pages(&two), top(&two)), (2, 2));
+}

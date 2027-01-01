@@ -1101,6 +1101,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	O esque
 Labeling schemes	Esquemas de etiquetagem
 Lamp voltage	Tensão da lâmpada
 Languages and dictionary	Idiomas e dicionário
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Idiomas do projeto no arquivo, nesta ordem, p. ex. de, en: todas as páginas uma vez por idioma, cada idioma com seus marcadores (padrão: o idioma da exportação)
 Larger than 20 MB	Maior que 20 MB
 Last column of the page	Última coluna da página
 Last edited by	Última edição por

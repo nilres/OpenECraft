@@ -5,7 +5,9 @@
 use openecraft_core::dxf::DxfStyle;
 use crate::page_files;
 use crate::page_image::{self, Format, Style, DEFAULT_WIDTH, QUALITIES, WIDTHS};
-use openecraft_core::exporters::{marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
+use openecraft_core::analysis::Analysis;
+use openecraft_core::translation::{language_name, with_language};
+use openecraft_core::exporters::{languages, marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, LANGUAGES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
 use openecraft_core::collected_files;
 use openecraft_core::model::Project;
 use openecraft_core::charset::{Changed, Charset};
@@ -71,11 +73,21 @@ fn finished(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Ex
 /// The PDF document of the arguments `a`, with links to the collected files `documents` beside it.
 fn pdf_document(prj: &Project, an: &Analysis, a: &Args, documents: &[(String, String)]) -> Result<String, String> {
     let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), documents };
-    let pages = selected_pages(prj, a)?;
+    let (pages, languages) = (selected_pages(prj, a)?, languages(prj, a)?);
     if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
         return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
     }
-    marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
+    if languages.is_empty() {
+        return marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)));
+    }
+    let parts: Result<Vec<_>, String> = languages.iter().map(|lang| {
+        with_language(prj, lang, |prj| {
+            let mut translated = Analysis::build(prj);
+            translated.set_reports(an.reports().iter().cloned());
+            marked(prj, &translated, a, |prj, an| Ok(crate::pdf::part(prj, an, &pages, options, language_name(lang))))
+        })
+    }).collect();
+    Ok(crate::pdf::document_of_parts(prj, &pages, parts?, options))
 }
 
 /// A wire machine list with the names and markings in the characters of the argument `charset`
@@ -237,13 +249,14 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
+    .own_languages()
     .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, ..Default::default() };
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| finished(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
     })
-    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
+    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
         let documents = page_files::documents(prj);
         let missing = collected_files::missing(prj);
         if !missing.is_empty() && !a.flag("skip_missing") {
@@ -256,6 +269,7 @@ fn entries() -> Vec<Exporter> {
         }
         Ok(Exported { content: Export::Binary(page_files::with_documents(prj, &pdf, &documents)?), changed: Vec::new(), left_out })
     })
+    .own_languages()
     .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, with_dxf_style(vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE]), text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
         let reference = in_reference(prj, a)?;

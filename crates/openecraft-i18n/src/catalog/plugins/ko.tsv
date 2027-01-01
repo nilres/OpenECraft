@@ -1881,7 +1881,6 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is no EPLAN variant of part {} and no symbol of the project	{}은(는) 부품 {}의 EPLAN 변형도 프로젝트 기호도 아닙니다
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{}은(는) 마스터 라이브러리와 다른 라이브러리 항목이 아닙니다 (이름은 dry_run이 나열하는 <kind>:<key>)
 {} is not a connection point (TAG:PIN)	{}은(는) 연결 지점(TAG:PIN)이 아닙니다
-{} is not a language of the project	{}은(는) 프로젝트의 언어가 아닙니다
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}은(는) check가 표시하는 메시지 코드가 아닙니다(예: wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{}은(는) check가 표시하는 메시지 지문이 아닙니다(code:hash:item)
 {} is not in that section	{}은(는) 그 구역에 없습니다

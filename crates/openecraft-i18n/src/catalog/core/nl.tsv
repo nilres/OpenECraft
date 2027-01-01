@@ -1101,6 +1101,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Markeri
 Labeling schemes	Labelschema's
 Lamp voltage	Lampspanning
 Languages and dictionary	Talen en woordenboek
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Talen van het project in het bestand, in deze volgorde, bijv. de, en: alle pagina's één keer per taal, elke taal met haar bladwijzers (standaard: de taal van de export)
 Larger than 20 MB	Groter dan 20 MB
 Last column of the page	Laatste kolom van de pagina
 Last edited by	Laatst bewerkt door

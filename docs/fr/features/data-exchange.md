@@ -15,6 +15,8 @@ un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibl
 d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont relus à leur place),
 avec des liens qui s'ouvrent au zoom choisi (`zoom` : `page` ou un pourcentage) et des signets selon l'arborescence des
 pages ou par type de page (`bookmarks`) avec un texte de votre choix (`bookmark_text`, p. ex. `{sheet} {page.description}`),
+en plusieurs langues du projet dans un fichier (`languages`, p. ex. `de, en` :
+toutes les pages une fois par langue, chaque langue avec ses propres signets),
 sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
 verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
 ou pour l'affichage web rapide (`fast_web_view` : un lecteur montre les pages d'un fichier sur un serveur web avant de l'avoir

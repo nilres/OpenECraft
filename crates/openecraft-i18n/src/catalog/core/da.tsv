@@ -1101,6 +1101,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Mærkni
 Labeling schemes	Mærkningsskemaer
 Lamp voltage	Lampespænding
 Languages and dictionary	Sprog og ordbog
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Projektets sprog i filen, i denne rækkefølge, f.eks. de, en: alle sider én gang pr. sprog, hvert sprog med sine bogmærker (standard: eksportens sprog)
 Larger than 20 MB	Større end 20 MB
 Last column of the page	Sidens sidste kolonne
 Last edited by	Senest redigeret af

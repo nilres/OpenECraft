@@ -3596,7 +3596,6 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is no variant of another part	{} ei ole toisen osan muunnelma
 {} is not a PLC device	{} ei ole PLC-laite
 {} is not a connection point (TAG:PIN)	{} ei ole liitäntäpiste (TUNNUS:NASTA)
-{} is not a language of the project	{} ei ole projektin kieli
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} ei ole check-komennon näyttämä ilmoituskoodi (esim. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} ei ole check-komennon näyttämä ilmoituksen sormenjälki (code:hash:item)
 {} is not in that section	{} ei ole siinä osiossa
