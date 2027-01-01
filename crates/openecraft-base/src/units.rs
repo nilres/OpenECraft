@@ -355,8 +355,9 @@ pub fn convert(value: f64, from: &Unit, to: &Unit) -> Option<f64> {
     (from.group == to.group).then(|| to.from_si(from.to_si(value)))
 }
 
-/// Rated current from a current text: the largest value given in A ("2.5 - 4 A" → 4,
-/// "9 A (AC-3)" → 9).
+/// Rated current from a current text, in A: the largest value given in A ("2.5 - 4 A" → 4,
+/// "9 A (AC-3)" → 9); without one that in mA or kA, where the text states nothing else
+/// ("800 mA" → 0.8, not "C16, 30 mA").
 pub fn parse_current(text: &str) -> Option<f32> {
     let chars: Vec<char> = text.chars().collect();
     let mut best: Option<f32> = None;
@@ -380,7 +381,36 @@ pub fn parse_current(text: &str) -> Option<f32> {
             i += 1;
         }
     }
-    best
+    best.or_else(|| current_range(text).map(|r| r.1)).or_else(|| scaled_current(text))
+}
+
+/// The one current a text states in mA or kA, in A. A second number may be the rated
+/// current, that in mA or kA a residual current or a breaking capacity; "1,500 mA" is a
+/// decimal in one language and a group of thousands in another: neither is read.
+fn scaled_current(text: &str) -> Option<f32> {
+    let text = text.trim();
+    let end = text.find("mA").or_else(|| text.find("kA"))? + 2;
+    let (value, rest) = text.split_at(end);
+    if !value.starts_with(|c: char| c.is_ascii_digit()) || rest.starts_with(char::is_alphabetic) || rest.contains(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    let read = |decimal_comma| parse_number(value, UnitGroup::Current, UnitGroup::Current.base(), decimal_comma).ok();
+    read(true).filter(|v| read(false) == Some(*v)).map(|v| v as f32)
+}
+
+/// The range a current text states, in A: two numbers, the second one higher, and the unit
+/// (`2.5 - 4 A`, `10...16 A`, `10 to 16 A`, `10 A - 16 A`, `400 - 800 mA`). Nothing else is
+/// one, not `3 x 63 A`, not `63 A (IEC 60947-2)` and not `63 A - 10 kA`.
+pub fn current_range(text: &str) -> Option<(f32, f32)> {
+    let number = |t: &str| t.trim().replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0);
+    let (low, rest) = ["...", "..", "…", "-", "–", " to "].iter().find_map(|s| text.split_once(s))?;
+    let (high, unit) = rest.split_once('A')?;
+    let low = low.trim();
+    let (low, high) = match ["mA", "kA"].into_iter().find(|u| high.ends_with(&u[..1])) {
+        Some(u) => (scaled_current(&format!("{} {u}", low.strip_suffix(u).unwrap_or(low)))?, scaled_current(rest)?),
+        None => (number(low.strip_suffix('A').unwrap_or(low))?, number(high)?),
+    };
+    (low < high && !unit.starts_with(char::is_alphabetic)).then_some((low, high))
 }
 
 /// Checks a rated current (`part.current`) or voltage (`part.voltage`) typed for a part:

@@ -805,3 +805,16 @@ fn a_lamp_that_does_not_state_its_consumption_is_not_left_out() {
     k.part("-P1", FnKind::Signal, "", |_| {});
     assert_eq!(drops_of(&k)[0].missing().iter().map(|t| t.text()).collect::<Vec<_>>(), ["-W1: not verified, what -P1 draws is not stated"]);
 }
+
+#[test]
+fn a_motor_current_in_ma_or_ka_is_read_for_the_sizing() {
+    for (text, amps) in [("800 mA", 0.8), ("0.02 kA", 20.0)] {
+        let mut k = starter("35 A", "4 - 6 A", text, "10 mm²");
+        let w = k.prj.pages[0].wires[1].id;
+        k.prj.pages[0].wires.iter_mut().find(|x| x.id == w).unwrap().set_cable("-W1");
+        k.cable("-W1", "1 2 GNYE", "10 mm²", 10.0);
+        k.prj.parts.last_mut().unwrap().voltage = "400 V AC".into();
+        let d = &cable_drops(&k.prj, &openecraft_core::analysis::Analysis::build(&k.prj).connections)[0];
+        assert_eq!((d.load.as_str(), d.current, d.missing().len()), ("-M1", Some(amps), 0), "{text}: {d:?}");
+    }
+}
