@@ -199,7 +199,7 @@ Brake voltage	브레이크 전압
 Braking chopper	제동 초퍼
 Braking resistor	제동 저항기
 Branches	분기
-Break point on page {} lies on a wire: the connection is not interrupted	페이지 {}의 끊는 점이 전선 위에 있습니다: 연결이 끊어지지 않았습니다
+Break point on page {} lies on a wire: the connection is not interrupted	페이지 {}의 분리점이 전선 위에 있습니다: 연결이 분리되지 않았습니다
 Breaking capacity (kA)	차단 용량(kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	페이지 {}의 브리지가 연결선과 맞지 않습니다: 네 방향 모두에 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Bridge rectifier	브리지 정류기
