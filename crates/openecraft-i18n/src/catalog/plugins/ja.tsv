@@ -63,7 +63,7 @@ Adds the outline of a machine, building or area to the plant layout	機械、建
 Adds, replaces or removes a profile: a connector with the column names the other system uses	プロファイル (相手システムで使用される列名を持つコネクター) を追加、置換、または削除します
 After it instead of before	前ではなく後ろへ
 Air-termination rod: its name	突針：その名前
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	アイテムの整列、均等配置、レール上へのデバイスの整列、パターンでのアイテムのコピーを行います
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	アイテムの整列、均等配置、寄せて並べる配置、ダクト間へのレールと配線ダクトの調整、レール上へのデバイスの整列、パターンでのアイテムのコピーを行います
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	シンボル、テキスト、グラフィックを共通の端または中央に揃えます。接続された電線の端も追従します
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	建物の平面図(x、z、mm)における中心線のすべての点、始点から出口まで
 Allow renaming onto an identifier in use: both become one	使用中の識別子への名前変更を許可: 両方が 1 つになります
@@ -87,6 +87,7 @@ An outline is the shape and the size of the cutout	輪郭は切り欠きの形�
 An outline needs {} points at least	輪郭には {} 点以上が必要です
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	軸方向のアンカー: free、start:<mm>、center:<mm>、end:<mm>、または stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
+Another machine id (snake_case) than the one of the file, to have both	両方を残すための、ファイルとは別の機械 ID (snake_case)
 Aspects separated by commas, e.g. function,location	アスペクト (カンマ区切り、例: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	カンマ区切りのアスペクト、例: function,location,document (document: ページ識別子の文書種別 &。省略するとそのコードが削除されます)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	カンマ区切りのアスペクト、例: function,location,document。空欄: ページ識別子ごとに 1 レベル
@@ -128,6 +129,7 @@ Bus system name	バスシステム名
 Bus system name, e.g. PN/IE_1	バスシステム名 (例: PN/IE_1)
 Bus system {} exists already	バスシステム {} は既に存在します
 Busbar machine program (CSV)	ブスバー加工機プログラム (CSV)
+CNC machine with its tools (JSON)	CNC 機械とその工具 (JSON)
 CNC operations	CNC 工程
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	ドリル・フライス・パンチングマシン用 CNC プログラム、銅バーの曲げ加工、エンクロージャーコンフィギュレーター、製造への引き渡し、製造フィードバック
 Cable tag (default: the next free -W)	ケーブル記号（既定：次の空いている -W）
@@ -470,7 +472,7 @@ Further device tags of the loop, separated by commas or blanks	ループのそ�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
-Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	レール上のデバイス間または寄せたアイテム間の間隔、あるいはアイテムを合わせるダクトや端の手前の間隔 (mm)
 General always comes last: {}	General は常に最後です: {}
 Generates a report as table	レポートを表として生成します
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
@@ -486,6 +488,7 @@ Give only one of {}	{} のうち 1 つだけを指定してください
 Give the corners of the outline or a drawing, not both	輪郭の角または図面のどちらか一方を指定してください
 Give the latitude and the longitude together	緯度と経度を一緒に指定してください
 Give the latitude and the longitude: the reference point of the plot has none	緯度と経度を指定してください: 敷地の基準点にはありません
+Give the length	長さを指定してください
 Give the month and the day together	月と日を一緒に指定してください
 Give the name and the text of the file, or remove	ファイルの名前とテキストを指定するか、削除してください
 Give the text of a weather file (epw), synthetic or remove	気象ファイル(epw)のテキストまたは synthetic を指定するか、削除してください
@@ -541,6 +544,7 @@ How far below the middle of the line the shield is drawn, in mm	シールドを�
 How far it hangs below the ceiling in mm (0: on the ceiling)	天井からどれだけ下がるか(mm)(0: 天井に付く)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	窓の上端からどこまで下ろすか、0(上げた状態)～1(いっぱいまで下げた状態)
 How far right of the middle of the line the shield is drawn, in mm	シールドを線の中央から右へどれだけ離して描くか (mm)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	プログラムの名前 (拡張子なし)。プレースホルダー: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} と {number}。{number:4} は 4 桁。空の場合: {enclosure}_{sheet}
 Hyperlink (URL)	ハイパーリンク (URL)
 ID of the routing path	配線経路の ID
 IP address or bus address	IP アドレスまたはバスアドレス
@@ -668,6 +672,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	切り欠き�
 Length from which an edge of a cutout gets two holding tabs, mm	切り欠きの辺に保持タブを 2 つ付ける長さ (mm)
 Length in metres	長さ (m)
 Length in metres (default from the node positions)	長さ (m) (既定はノード位置から算出)
+Length in mm (action length)	長さ (mm)（アクション length）
 Length inside an enclosure per end in metres	端ごとのエンクロージャー内の長さ (m)
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
@@ -777,6 +782,7 @@ Luminaire: its item as list_lighting shows it	照明器具: list_lighting が示
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	この照明器具の非常用ユニットが部品の値に関わらず非常時に与える光束(lm)。0: 部品の値による
 Machine id (default: the busbar machine)	機械 ID (既定: ブスバー加工機)
 Machine id (default: the machine of the face)	機械 ID (既定: その面の機械)
+Machine id (default: the machine of the sheets)	機械 ID (既定: 板の機械)
 Machine id (snake_case)	機械 ID (snake_case)
 Machine id {} is not snake_case	機械 ID {} は snake_case ではありません
 Machine of that face (empty: the sheet machine)	その面の機械 (空欄: 板金用の機械)
@@ -1263,6 +1269,7 @@ Repair the repairable findings	修復可能な検出事項を修復
 Replacement	置換テキスト
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	プロジェクト全体のフリーテキスト、機能テキスト、ページ・デバイス・ケーブルの説明でテキストを置換します。リリース済みのページは変更されません
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	参照図面の図面を、DXF テキストで渡した新しい版に置き換えます：配置と切り替えたレイヤーは維持されます（ツール reload_reference_drawings はリンクされたファイルを読み込みます）
+Replaces the machine of the same id, which is refused otherwise	同じ ID の機械を置き換えます。指定しない場合は拒否されます
 Report blocks and report schemes	レポートブロックとレポートスキーム
 Report name as shown by list_reports	list_reports で表示されるレポート名
 Report scheme: its filter, sort order and columns	レポートスキーム: そのフィルター、並べ替え順、列
@@ -1478,6 +1485,7 @@ Take the blind away	ブラインドを取り除く
 Take the cut lengths over as cable lengths	切断長をケーブル長として反映
 Take the light distribution away	配光を取り除く
 Take the year of weather away	年間気象を取り除く
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	エクスポート cnc_machine のファイルから機械をその工具、例外、プログラム形式とともにプロジェクトに取り込みます。このバージョンが認識しないファイルの設定は unknown に示されます
 Takes a piece of furniture out of its room	家具を部屋から取り除きます
 Takes a task area out of its room	作業領域を部屋から取り除きます
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	シンボル、電線またはケーブル定義線のテキストを自動の位置と設定に戻します。フィールドを指定しない場合は、シンボルのタグ、名前、相互参照、図形のテキストの位置のみを戻します
@@ -1521,6 +1529,7 @@ The classes may overlap (no collision)	クラスの重なりを許可 (干渉な
 The clocks run in the time zone of the longitude of the plot again	時計は再び敷地の経度のタイムゾーンで動きます
 The configuration (JSON)	構成 (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	シンボル {} の接続点 ({}) は部品 {} のどの機能の接続点とも一致しません ({})
+The content of the file (JSON)	ファイルの内容 (JSON)
 The copies would leave the page	コピーがページの外に出てしまいます
 The counting step must be at least 1	カウントの増分は 1 以上である必要があります
 The cross references (default: shown)	相互参照（既定：表示）
@@ -1615,6 +1624,7 @@ The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でな�
 The wire has no length	接続に長さがありません
 The wire that jumps: vertical or horizontal	ジャンプする配線: vertical または horizontal
 The wrap width must not be negative	折り返し幅に負の値は指定できません
+There is another machine {} already: replace it, or give the new one another id	別の機械 {} が既にあります。置き換えるか、新しい機械に別の ID を付けてください
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	取付板の熱シミュレーション: 空気温度、ホットスポット、熱源、各デバイスの温度
 Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	外壁の厚さ(mm)、0～2000(初期値 300): 窓の開口部も同じ深さです
@@ -1634,7 +1644,7 @@ Top edge in mm from the top of the title block area	上端。表題欄領域の�
 Top edge in the coordinates of the face it is parallel to, mm	平行になる面の座標での上端、mm
 Top edge on the face in mm	面上の上端の位置 (mm)
 Top edge on the mounting plate in mm	取付板上の上端の位置 (mm)
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	エンクロージャーの総重量 (kg): 自身の部品 (本体、側板、台座) と、内部に取り付けた機器、レール、ダクト、ブスバー、付属品。重量のない部品と部品のない要素は 0 kg として数え、一覧にします
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	エンクロージャーの総重量 (kg): 自身の部品 (本体、側板、台座)、内部に取り付けた機器、レール、ダクト、ブスバー、付属品、銅バー、内部のケーブル。合計に含まれないものがあるとき complete は false です: 重量のない部品、部品のない要素、重量または経路のないケーブル、単線。すべて一覧または数で示します
 Translated line	翻訳された行
 Turn about the origin in degrees, counter-clockwise	原点を中心とした回転角（度）、反時計回り
 Turn about the vertical in degrees, clockwise on the plan	鉛直軸まわりの回転(度)、平面図で時計回り
@@ -1815,6 +1825,7 @@ json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xl
 keepout (default), power, control, signal or fluid	keepout (既定)、power、control、signal、または fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l、n、pe、dc_plus、dc_minus、signal、または other
 left, center, right, top, middle or bottom	left、center、right、top、middle または bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (その端に向けて並べる), fit (レール、配線ダクト、ブスバーの両端を最も近いダクトまたは端まで), fit_left, fit_right, fit_top, fit_bottom (その端のみ), length (すべて同じ長さ。fit と length は変更しなかったものの ID を refused で返します), rotate, rail または pattern
 left, right, above or below in the symbol's own orientation, or auto	シンボル自身の向きでの left, right, above または below, または auto
 left, right, above or below on the page, or auto (default)	ページ上の left, right, above または below, または auto (既定)
 limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0 以上である必要があります
