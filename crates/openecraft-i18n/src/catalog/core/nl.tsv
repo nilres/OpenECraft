@@ -3233,6 +3233,7 @@ yellow	geel
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: de vrije rand zou tegen de zijkant van de kast stoten
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: {} op de achterzijde zou tegen de zijkant van de kast stoten
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbool {} tekent geen hoofdfunctie; vervang eerst het symbool
+{}: symbol {} has not as many connection points as the terminal	{}: symbool {} heeft niet evenveel aansluitpunten als de klem
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbool {} heeft {} aansluitpunten, het getekende symbool heeft er {}
 {}: symbol {} is no function of this device	{}: symbool {} is geen functie van dit apparaat
 {}: terminal {} does not stand next to its block {}	{}: klem {} staat niet naast zijn blok {}
@@ -3283,6 +3284,7 @@ yellow	geel
 {}: the station has no port {}	{}: het station heeft geen poort {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: de strings van PV-veld {} verbinden {} modules, het veld heeft er {}
 {}: the symbol is the function of further placements	{}: het symbool is de functie van extra plaatsingen
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: de klem zelf staat op pagina {}, die niet wordt geëvalueerd; een deel heeft haar op een schemapagina nodig
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) is groter dan het werkbereik van {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} is {} mm dik, {} verwerkt maximaal {} mm
 {}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
