@@ -333,7 +333,6 @@ Autotransformer 1-phase, adjustable	Säästömuuntaja, 1-vaiheinen, säädettäv
 Autotransformer 3-phase	Säästömuuntaja, 3-vaiheinen
 Autotransformer 3-phase, star connection	Säästömuuntaja, 3-vaiheinen, tähtikytkentä
 Aux. functions	Aputoiminnot
-Auxiliary function	Aputoiminto
 Auxiliary function: NC contact	Aputoiminto: avautuva kosketin
 Auxiliary function: NC contact, off-delay	Aputoiminto: avautuva kosketin, poiskytkentähidastettu
 Auxiliary function: NC contact, on-delay	Aputoiminto: avautuva kosketin, päällekytkentähidastettu
@@ -721,6 +720,7 @@ Cores and cross-section	Johtimet ja poikkipinta
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Sivun {} kulma ei sovi johtimiinsa: se tarvitsee yhden johtimen kumpaankin suuntaansa eikä liitäntäpistettä siinä
+Corner radius (mm)	Kulman säde (mm)
 Corridor	Käytävä
 Corrugated tube	Suojaputki
 Counter contact NC	Laskurin kosketin, avautuva
@@ -738,6 +738,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
+Cross fitting	Ristiliitin
 Cross reference	Ristiviittaus
 Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
@@ -772,6 +773,7 @@ Customs tariff number	Tullinimike
 Cut length (m)	Katkaisupituus (m)
 Cut length (mm)	Katkaisupituus (mm)
 Cut length {} mm	Katkaisupituus {} mm
+Cutout legend	Aukkoluettelo
 Cylinder	Sylinteri
 Cylinder, double-acting	Sylinteri, kaksitoiminen
 Cylinder, single-acting	Sylinteri, yksitoiminen
@@ -966,6 +968,7 @@ Edit the library	Muokkaa kirjastoa
 Edits of {} are in its journal only: open it, which writes them into the files, and commit them	Kohteen {} muokkaukset ovat vain sen lokissa: avaa se, mikä kirjoittaa ne tiedostoihin, ja committaa ne
 Efficiency	Hyötysuhde
 Efficiency class	Hyötysuhdeluokka
+Elbow fitting	Kulmaliitin
 Electrical data	Sähköiset tiedot
 Electrical device	Sähkölaite
 Electrical endurance (operating cycles)	Sähköinen kestoikä (kytkentäjaksot)
@@ -1065,7 +1068,6 @@ Fan\n5.5 kW	Puhallin\n5,5 kW
 Faulty part properties	Virheelliset osan ominaisuudet
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2
-Ferrule	Pääteholkki
 Ferrule from	Pääteholkki alkaen
 Ferrule sizes	Pääteholkkien koot
 Ferrule to	Pääteholkki päättyen
@@ -1313,6 +1315,7 @@ Heating element (installation)	Lämmitysvastus / sähkölämmitin (asennus)
 Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating water	Lämmitysvesi
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
+Height (mm)	Korkeus (mm)
 Height of the room	Tilan korkeus
 Hertz	Hertsi
 Hexagon	Kuusikulmio
@@ -1667,7 +1670,6 @@ Main contacts 3-pole NC	Pääkoskettimet, 3-napainen, avautuva
 Main contacts 3-pole, automatic tripping	Pääkoskettimet, 3-napainen, automaattinen laukaisu
 Main contacts 4-pole	Pääkoskettimet 4-napaiset
 Main distribution board	Pääkeskus
-Main function	Päätoiminto
 Main function with contact image	Päätoiminto kosketinkuvalla
 Main functions	Päätoiminnot
 Main supply	Pääsyöttö
@@ -1691,7 +1693,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	Te
 Maker's enclosure models	Valmistajan kotelomallit
 Manage project access	Hallitse projektin käyttöoikeuksia
 Manifold	Jakotukki
-Manual	Käsikirja
 Manual switch NC	Käsikytkin, avautuva
 Manual switch NC, latching	Käsikytkin, avautuva, lukittuva
 Manual switch NO	Käsikytkin, sulkeutuva
@@ -3057,6 +3058,7 @@ Stop category	Pysäytysluokka
 Storage temperature range	Varastointilämpötila-alue
 Storeroom	Varasto
 Straight	Suorat
+Straight fitting	Suora liitin
 Straight through from {} to {}, across from {} to {} and from {} to {}	Suoraan {} – {}, poikittain {} – {} ja {} – {}
 Strain relief	Vedonpoisto
 Stretched	Venytetty
@@ -3144,6 +3146,7 @@ Symbols of part functions	Osien toimintojen symbolit
 Symbols {} and {} have the same item number {}	Symboleilla {} ja {} on sama nimikenumero {}
 Syntax error in the formula at {}	Syntaksivirhe kaavassa kohdassa {}
 System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)	Järjestelmä, jonka ID:t tiedostoon kirjoitetaan, esim. erp (oletus: openecraft, tämän projektin ID:t, jotta tiedosto voidaan tuoda uudelleen muualla muokkaamisen jälkeen)
+T fitting	T-liitin
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sivun {} T-haara ei sovi johtimiinsa: se tarvitsee yhden johtimen suunnassaan, kaksi poikittain eikä liitäntäpistettä siinä
 TIFF picture (one page)	TIFF-kuva (yksi sivu)
 TN system	TN-järjestelmä
@@ -3898,6 +3901,7 @@ Tubes	Putket
 Tubing	Putket
 Tubing / piping list	Putki- / putkistoluettelo
 Tubing {}	Putki {}
+Turn (°)	Kierto (°)
 Turned once (quarter landing)	Kerran kääntyvät (kulmatasanne)
 Turned twice (two quarter landings)	Kahdesti kääntyvät (kaksi kulmatasannetta)
 Twin ferrule	Kaksoispääteholkki
