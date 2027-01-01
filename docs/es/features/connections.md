@@ -88,6 +88,12 @@ convierte en tales los generados, *Eliminar los cables generados* los quita. Los
 muestran en páginas liberadas quedan como están, y las conexiones que terminan en una página
 liberada se dejan sin cable; el diálogo indica su número.
 
+**Numerar cables…** en *Conexiones › Numeración* da a los cables nuevos identificadores en el orden
+del dibujo, contados por estructura y letras identificativas, primero con una lista de los antiguos
+y los nuevos. *Conservar los identificadores de cable existentes* numera solo los cables con un
+signo de interrogación en su identificador (`-W?`). Los cables de las páginas liberadas conservan
+el suyo y se nombran.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

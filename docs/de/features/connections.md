@@ -90,6 +90,12 @@ behalten* macht erzeugte zu solchen, *Erzeugte Kabel löschen* entfernt sie. Kab
 freigegebenen Seiten bleiben, wie sie sind, und Verbindungen, die auf einer freigegebenen Seite
 enden, bleiben ohne Kabel; der Dialog nennt ihre Anzahl.
 
+**Kabel nummerieren…** in *Verbindungen › Nummerierung* gibt den Kabeln neue Kennzeichen in der
+Reihenfolge der Zeichnung, gezählt je Struktur und Kennbuchstaben, zuerst mit einer Liste der alten
+und neuen Kennzeichen. *Vorhandene Kabelkennzeichen behalten* nummeriert nur die Kabel mit einem
+Fragezeichen im Kennzeichen (`-W?`). Die Kabel freigegebener Seiten behalten ihre Kennzeichen und
+werden genannt.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.

@@ -207,7 +207,7 @@ pub static TABS: &[Tab] = &[
         context: false,
         groups: &[
             g("navigators", tr_const!("Navigators"), &[S(C::ConnectionsPane), S(C::CablesPane)]),
-            g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering)]),
+            g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering), S(C::NumberCables)]),
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
             g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::RenameCable), S(C::AlignCoreLabels)]),
             g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses)]),

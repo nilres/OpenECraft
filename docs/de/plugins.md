@@ -1071,7 +1071,10 @@ Geräte, `per_function` erzeugt ein Kabel je Symbol eines Geräts. Ein weiterer 
 erzeugt hat (`generated` in `list_cables`), und behält dessen BMK, Artikel und Länge; `delete_generated_cables`
 entfernt es, und `keep_generated_cables` macht es zu einem manuellen Kabel, das kein Lauf anfasst.
 Kabel auf freigegebenen Seiten bleiben (`released`), und Verbindungen, die auf einer enden, werden nur gezählt
-(`connections_on_released_pages`). Die Prüfung
+(`connections_on_released_pages`).
+`number_cables` gibt den Kabeln neue BMK in der Reihenfolge der Zeichnung, je Struktur und Kennbuchstaben
+(`start`, `step`, `keep_existing`: nur BMK mit Fragezeichen, `keep_letters`, `manual_first`, `by_ends`, `cables`,
+`dry_run`); Kabel freigegebener Seiten behalten ihres (`released`). Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,

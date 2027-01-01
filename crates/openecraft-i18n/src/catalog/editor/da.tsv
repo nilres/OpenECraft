@@ -215,6 +215,7 @@ Aligned	Justeret
 Alignment	Justering
 All	Alle
 All bodies	Alle legemer
+All cables are numbered already.	Alle kabler er allerede nummereret.
 All connections of the selected devices	Alle forbindelser for de valgte enheder
 All connections take the values of their connection definition points	Alle forbindelser overtager værdierne fra deres forbindelsesdefinitionspunkter
 All devices are numbered already.	Alle enheder er allerede nummereret.
@@ -418,6 +419,8 @@ Cable markers	Kabelmærkater
 Cable passage to {}	Kabelgennemføring til {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabler og rør føres igen i baggrunden; indtil da viser 3D-visningen deres tidligere føringer.
 Cables and tubes	Kabler og slanger
+Cables between the same devices one after another	Kabler mellem de samme enheder efter hinanden
+Cables made by hand before the generated ones	Kabler lavet i hånden før de genererede
 Cables…	Kabler…
 Calculate in the Lighting tab starts the calculation again	Beregn i fanen Belysning starter beregningen igen
 Calculating the daylight of a year	Dagslyset for et år beregnes
@@ -1506,9 +1509,11 @@ Keep	Behold
 Keep as manual cable	Behold som manuelt kabel
 Keep as manual cables	Behold som manuelle kabler
 Keep connections	Bevar forbindelser
+Keep existing cable tags	Behold eksisterende kabelmærkninger
 Keep on this page	Behold på denne side
 Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen med den forrige side
 Keep the degree of protection	Bevar kapslingsklassen
+Keep the identifying letters of each cable	Behold hvert kabels identifikationsbogstaver
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
 Keep the luminaires on the ceiling	Behold armaturerne på loftet
 Keep the values	Behold værdierne
@@ -2014,6 +2019,8 @@ Nothing to send: the target has every library item of the project as it is.	Inte
 Nothing to show	Intet at vise
 Nothing to show.	Intet at vise.
 Nothing to show: the other sections are hidden.	Intet at vise: de andre afsnit er skjult.
+Number cables	Nummerér kabler
+Number cables…	Nummerér kabler…
 Number contacts automatically (13/14, 21/22 …)	Nummerér kontakter automatisk (13/14, 21/22 …)
 Number cores	Nummerér ledere
 Number devices	Nummerér enheder
@@ -2025,6 +2032,7 @@ Number wires	Nummerér ledninger
 Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
 Numbering	Nummerering
 Numbers removed from {} wires	Numre fjernet fra {} ledninger
+Numbers the cables per structure and identifying letters in the order of the drawing.	Nummererer kablerne pr. struktur og identifikationsbogstaver i tegningens rækkefølge.
 Numeric	Tal
 Observer	Observatør
 Of the outer diameter, as laid fixed	Af den ydre diameter, fast forlagt

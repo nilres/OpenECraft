@@ -9,7 +9,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::{Analysis, QueryDb};
-use openecraft_core::cablegen;
+use openecraft_core::{cable_numbering, cablegen};
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
@@ -514,6 +514,21 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Makes cables of generate_lines manual ones, which its next run leaves alone"),
         params: &[GENERATED],
         run: keep_generated_cables,
+    },
+    CtxSpec {
+        name: "number_cables",
+        help: tr_const!("Gives the cables new tags in the order of the drawing, counted per structure and identifying letters; everything that names a cable follows. Cables shown on released pages keep theirs"),
+        params: &[
+            optional("start", Kind::Int, tr_const!("First number (1 unless given)")),
+            optional("step", Kind::Int, tr_const!("Increment (1 unless given)")),
+            optional("keep_existing", Kind::Bool, tr_const!("Only cables with a question mark in their tag get a number")),
+            optional("keep_letters", Kind::Bool, tr_const!("Each cable keeps its identifying letters; otherwise all take those of the project")),
+            optional("manual_first", Kind::Bool, tr_const!("Cables made by hand are numbered before the generated ones")),
+            optional("by_ends", Kind::Bool, tr_const!("Cables between the same two devices are numbered one after another")),
+            GENERATED,
+            optional("dry_run", Kind::Bool, tr_const!("Only list the new tags, change nothing")),
+        ],
+        run: number_cables,
     },
     CtxSpec {
         name: "move_cable_core",
@@ -2130,6 +2145,35 @@ fn generated(prj: &Project, a: &Args) -> Result<Option<BTreeSet<String>>, String
         }
     }
     Ok(Some(tags))
+}
+
+fn number_cables(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let count = |name: &str, least: u32| -> Result<u32, String> {
+        Ok(num_in(a, name, least as f32, 1_000_000.0)?.map_or(1, |n| n as u32))
+    };
+    let only: BTreeSet<String> = a.str("cables").unwrap_or_default().split_whitespace().map(String::from).collect();
+    for tag in &only {
+        cable_index(prj, tag)?;
+    }
+    let options = cable_numbering::Options {
+        start: count("start", 0)?,
+        step: count("step", 1)?,
+        keep_existing: a.flag("keep_existing"),
+        keep_letters: a.flag("keep_letters"),
+        manual_first: a.flag("manual_first"),
+        by_ends: a.flag("by_ends"),
+        only,
+    };
+    let plan = cable_numbering::plan(prj, &drawn(prj), &options);
+    let answer = json!({ "renamed": plan.renamed.iter().map(|(_, old, new)| json!({ "cable": old, "tag": new })).collect::<Vec<_>>(), "released": plan.released });
+    if a.flag("dry_run") || plan.renamed.is_empty() {
+        return Ok(answer);
+    }
+    ctx.edit(|prj| {
+        cable_numbering::apply(prj, &plan);
+        Ok(answer)
+    })
 }
 
 fn delete_generated_cables(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

@@ -336,6 +336,7 @@ All	Kaikki
 All as KBL (ZIP)…	Kaikki KBL-muodossa (ZIP)…
 All bodies	Kaikki kappaleet
 All cables	Kaikki kaapelit
+All cables are numbered already.	Kaikki kaapelit on jo numeroitu.
 All changes are saved on the project server	Kaikki muutokset on tallennettu projektipalvelimelle
 All connections of the selected devices	Valittujen laitteiden kaikki yhteydet
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
@@ -626,6 +627,8 @@ Cable markers	Kaapelimerkit
 Cable passage to {}	Kaapelin läpivientiaukko kohteeseen {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kaapelit ja putket reititetään uudelleen taustalla; siihen asti 3D-näkymä näyttää niiden aiemmat reitit.
 Cables and tubes	Kaapelit ja putket
+Cables between the same devices one after another	Samojen laitteiden väliset kaapelit peräkkäin
+Cables made by hand before the generated ones	Käsin tehdyt kaapelit ennen luotuja
 Cables, tubes and pipes are routed through it from one building to the other	Kaapelit, letkut ja putket reititetään sen kautta rakennuksesta toiseen
 Cables…	Kaapelit…
 Calculate in the Lighting tab starts the calculation again	Laske-painike Valaistus-välilehdellä käynnistää laskennan uudelleen
@@ -2213,12 +2216,14 @@ Keep	Säilytä
 Keep as manual cable	Säilytä käsin tehtynä kaapelina
 Keep as manual cables	Säilytä käsin tehtyinä kaapeleina
 Keep connections	Säilytä liitännät
+Keep existing cable tags	Säilytä nykyiset kaapelitunnukset
 Keep its pages	Säilytä sen sivut
 Keep me signed in	Pidä minut kirjautuneena
 Keep on this page	Säilytä tällä sivulla
 Keep out of	Pidä erossa kohteesta
 Keep sub-pages (3.a, 3.1) with the page before	Pidä alasivut (3.a, 3.1) edellisen sivun yhteydessä
 Keep the degree of protection	Säilytä kotelointiluokka
+Keep the identifying letters of each cable	Säilytä kunkin kaapelin tunnuskirjaimet
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
 Keep the project's	Säilytä projektin
@@ -2930,6 +2935,8 @@ Nothing to synchronize: the library of the project is up to date.	Ei synkronoita
 Nothing was committed	Mitään ei commitoitu
 Nothing was committed in {}: open the project to see why	Kohteessa {} ei commitoitu mitään: avaa projekti nähdäksesi syyn
 Nothing was pushed to the remote or fetched from it yet: a wrong address can still be changed	Etävarastoon ei ole vielä lähetetty eikä sieltä noudettu mitään: virheellisen osoitteen voi vielä muuttaa
+Number cables	Numeroi kaapelit
+Number cables…	Numeroi kaapelit…
 Number contacts automatically (13/14, 21/22 …)	Numeroi koskettimet automaattisesti (13/14, 21/22 …)
 Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
@@ -2945,6 +2952,7 @@ Number wires	Numeroi johdot
 Number within the section if the target is in the same section	Numero osion sisällä, jos kohde on samassa osiossa
 Numbering	Numerointi
 Numbers removed from {} wires	Numerot poistettu {} johdosta
+Numbers the cables per structure and identifying letters in the order of the drawing.	Numeroi kaapelit rakenteen ja tunnuskirjainten mukaan piirustuksen järjestyksessä.
 Numeric	Luku
 Object snap	Objektitartunta
 Object {}	Objekti {}

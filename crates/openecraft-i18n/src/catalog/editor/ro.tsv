@@ -215,6 +215,7 @@ Aligned	Aliniat
 Alignment	Aliniere
 All	Toate
 All bodies	Toate corpurile
+All cables are numbered already.	Toate cablurile sunt deja numerotate.
 All connections of the selected devices	Toate conexiunile aparatelor selectate
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
@@ -418,6 +419,8 @@ Cable markers	Marcaje de cablu
 Cable passage to {}	Trecere de cabluri spre {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cablurile și țevile sunt pozate din nou în fundal; până atunci vederea 3D arată traseele anterioare.
 Cables and tubes	Cabluri și tuburi
+Cables between the same devices one after another	Cablurile între aceleași aparate unul după altul
+Cables made by hand before the generated ones	Cablurile create manual înaintea celor generate
 Cables…	Cabluri…
 Calculate in the Lighting tab starts the calculation again	Calculați în fila Iluminat pornește din nou calculul
 Calculating the daylight of a year	Se calculează lumina naturală a unui an
@@ -1506,9 +1509,11 @@ Keep	Păstrează
 Keep as manual cable	Păstrează ca un cablu manual
 Keep as manual cables	Păstrează ca și cabluri manuale
 Keep connections	Păstrează conexiunile
+Keep existing cable tags	Păstrează identificatorii de cablu existenți
 Keep on this page	Păstrează pe această pagină
 Keep sub-pages (3.a, 3.1) with the page before	Păstrarea subpaginilor (3.a, 3.1) cu pagina anterioară
 Keep the degree of protection	Menținerea gradului de protecție
+Keep the identifying letters of each cable	Păstrează literele de identificare ale fiecărui cablu
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Păstrează cheia în depozitul de acreditări al sistemului; altfel rămâne valabilă până la închiderea editorului
 Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
 Keep the values	Păstrează valorile
@@ -2014,6 +2019,8 @@ Nothing to send: the target has every library item of the project as it is.	Nimi
 Nothing to show	Nimic de afișat
 Nothing to show.	Nimic de afișat.
 Nothing to show: the other sections are hidden.	Nimic de afișat: celelalte secțiuni sunt ascunse.
+Number cables	Numerotează cablurile
+Number cables…	Numerotează cablurile…
 Number contacts automatically (13/14, 21/22 …)	Numerotare automată a contactelor (13/14, 21/22 …)
 Number cores	Numerotare fire
 Number devices	Numerotare dispozitive
@@ -2025,6 +2032,7 @@ Number wires	Numerotare conductoare
 Number within the section if the target is in the same section	Număr în secțiune dacă ținta este în aceeași secțiune
 Numbering	Numerotare
 Numbers removed from {} wires	Numerele au fost eliminate de la {} conductoare
+Numbers the cables per structure and identifying letters in the order of the drawing.	Numerotează cablurile pe structură și litere de identificare, în ordinea desenului.
 Numeric	Numeric
 Observer	Observator
 Of the outer diameter, as laid fixed	Din diametrul exterior, pozat fix

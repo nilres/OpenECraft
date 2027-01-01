@@ -218,6 +218,7 @@ Aligned	Hizalı
 Alignment	Hizalama
 All	Tümü
 All bodies	Tüm gövdeler
+All cables are numbered already.	Tüm kablolar zaten numaralandırılmış.
 All connections of the selected devices	Seçili cihazların tüm bağlantıları
 All connections take the values of their connection definition points	Tüm bağlantılar, bağlantı tanım noktalarının değerlerini alır
 All devices are numbered already.	Tüm cihazlar zaten numaralandırılmış.
@@ -432,6 +433,8 @@ Cable markers	Kablo işaretleri
 Cable passage to {}	{} ile kablo geçişi
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kablolar ve borular arka planda yeniden yönlendiriliyor; o zamana kadar 3D görünüm önceki güzergâhlarını gösterir.
 Cables and tubes	Kablolar ve tüpler
+Cables between the same devices one after another	Aynı cihazlar arasındaki kablolar art arda
+Cables made by hand before the generated ones	Elle oluşturulan kablolar otomatik oluşturulanlardan önce
 Cables…	Kablolar…
 Calculate in the Lighting tab starts the calculation again	Aydınlatma sekmesinde Hesapla, hesaplamayı yeniden başlatır
 Calculating the daylight of a year	Bir yılın gün ışığı hesaplanıyor
@@ -1559,9 +1562,11 @@ Keep	Koru
 Keep as manual cable	Elle oluşturulmuş kablo olarak tut
 Keep as manual cables	Elle oluşturulmuş kablolar olarak tut
 Keep connections	Bağlantıları koru
+Keep existing cable tags	Mevcut kablo etiketlerini koru
 Keep on this page	Bu sayfada tut
 Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki sayfayla birlikte tut
 Keep the degree of protection	Koruma derecesini koru
+Keep the identifying letters of each cable	Her kablonun tanım harflerini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
 Keep the luminaires on the ceiling	Armatürleri tavanda tut
 Keep the values	Değerleri koru
@@ -2079,6 +2084,8 @@ Nothing to send: the target has every library item of the project as it is.	Gön
 Nothing to show	Gösterilecek bir şey yok
 Nothing to show.	Gösterilecek bir şey yok.
 Nothing to show: the other sections are hidden.	Gösterilecek bir şey yok: diğer bölümler gizli.
+Number cables	Kabloları numaralandır
+Number cables…	Kabloları numaralandır…
 Number contacts automatically (13/14, 21/22 …)	Kontakları otomatik numaralandır (13/14, 21/22 …)
 Number cores	Damarları numaralandır
 Number devices	Cihazları numaralandır
@@ -2090,6 +2097,7 @@ Number wires	Telleri numaralandır
 Number within the section if the target is in the same section	Hedef aynı bölümdeyse bölüm içindeki numara
 Numbering	Numaralandırma
 Numbers removed from {} wires	{} telden numaralar kaldırıldı
+Numbers the cables per structure and identifying letters in the order of the drawing.	Kabloları yapıya ve tanım harflerine göre çizim sırasında numaralandırır.
 Numeric	Sayısal
 Oblique stroke	Eğik çizgi
 Observer	Gözlemci

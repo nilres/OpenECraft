@@ -251,6 +251,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
     c.step("delete_generated_cables", json!({}));
+    c.step("number_cables", json!({ "start": 10 }));
     c.step("delete_cable", json!({ "cable": "-W5" }));
     c.covers(CTX_COMMANDS);
 }

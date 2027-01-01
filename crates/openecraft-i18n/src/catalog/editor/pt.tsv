@@ -215,6 +215,7 @@ Aligned	Alinhada
 Alignment	Alinhamento
 All	Todos
 All bodies	Todos os corpos
+All cables are numbered already.	Todos os cabos já estão numerados.
 All connections of the selected devices	Todas as conexões dos dispositivos selecionados
 All connections take the values of their connection definition points	Todas as conexões recebem os valores de seus pontos de definição de conexão
 All devices are numbered already.	Todos os dispositivos já estão numerados.
@@ -418,6 +419,8 @@ Cable markers	Marcadores de cabo
 Cable passage to {}	Passagem de cabos para {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cabos e tubos são roteados novamente em segundo plano; até lá a vista 3D mostra as rotas anteriores.
 Cables and tubes	Cabos e tubos
+Cables between the same devices one after another	Cabos entre os mesmos dispositivos em sequência
+Cables made by hand before the generated ones	Cabos criados à mão antes dos gerados
 Cables…	Cabos…
 Calculate in the Lighting tab starts the calculation again	Calcular na guia Iluminação inicia o cálculo novamente
 Calculating the daylight of a year	Calculando a luz do dia de um ano
@@ -1506,9 +1509,11 @@ Keep	Manter
 Keep as manual cable	Manter como cabo manual
 Keep as manual cables	Manter como cabos manuais
 Keep connections	Manter conexões
+Keep existing cable tags	Manter identificadores de cabo existentes
 Keep on this page	Manter nesta página
 Keep sub-pages (3.a, 3.1) with the page before	Manter subpáginas (3.a, 3.1) com a página anterior
 Keep the degree of protection	Manter o grau de proteção
+Keep the identifying letters of each cable	Manter as letras de identificação de cada cabo
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Manter a chave no armazenamento de credenciais do sistema; caso contrário, ela vale até o editor fechar
 Keep the luminaires on the ceiling	Manter as luminárias no teto
 Keep the values	Manter os valores
@@ -2014,6 +2019,8 @@ Nothing to send: the target has every library item of the project as it is.	Nada
 Nothing to show	Nada a exibir
 Nothing to show.	Nada a mostrar.
 Nothing to show: the other sections are hidden.	Nada a mostrar: as outras seções estão ocultas.
+Number cables	Numerar cabos
+Number cables…	Numerar cabos…
 Number contacts automatically (13/14, 21/22 …)	Numerar contatos automaticamente (13/14, 21/22 …)
 Number cores	Numerar veias
 Number devices	Numerar dispositivos
@@ -2025,6 +2032,7 @@ Number wires	Numerar fios
 Number within the section if the target is in the same section	Número na seção se o destino estiver na mesma seção
 Numbering	Numeração
 Numbers removed from {} wires	Números removidos de {} fios
+Numbers the cables per structure and identifying letters in the order of the drawing.	Numera os cabos por estrutura e letras de identificação na ordem do desenho.
 Numeric	Numérico
 Observer	Observador
 Of the outer diameter, as laid fixed	Do diâmetro exterior, em instalação fixa

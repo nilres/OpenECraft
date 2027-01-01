@@ -215,6 +215,7 @@ Aligned	Вирівняний
 Alignment	Вирівнювання
 All	Усі
 All bodies	Усі тіла
+All cables are numbered already.	Усі кабелі вже пронумеровано.
 All connections of the selected devices	Усі з’єднання вибраних пристроїв
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
 All devices are numbered already.	Усі пристрої вже пронумеровано.
@@ -418,6 +419,8 @@ Cable markers	Маркери кабелів
 Cable passage to {}	Кабельний прохід до {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабелі та труби прокладаються заново у фоновому режимі; доти 3D-вигляд показує їхні попередні траси.
 Cables and tubes	Кабелі та шланги
+Cables between the same devices one after another	Кабелі між тими самими пристроями поспіль
+Cables made by hand before the generated ones	Кабелі, створені вручну, перед створеними автоматично
 Cables…	Кабелі…
 Calculate in the Lighting tab starts the calculation again	Обчислити у вкладці Освітлення — запускає розрахунок знову
 Calculating the daylight of a year	Розраховується денне світло за рік
@@ -1505,9 +1508,11 @@ Keep	Залишити
 Keep as manual cable	Залишити як ручний кабель
 Keep as manual cables	Залишити як ручні кабелі
 Keep connections	Зберігати з'єднання
+Keep existing cable tags	Зберегти наявні позначення кабелів
 Keep on this page	Залишити на цій сторінці
 Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторінки (3.a, 3.1) з попередньою сторінкою
 Keep the degree of protection	Зберігати ступінь захисту
+Keep the identifying letters of each cable	Зберегти літерний код кожного кабелю
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Зберігати ключ у сховищі облікових даних системи; інакше він діє до закриття редактора
 Keep the luminaires on the ceiling	Залишити світильники на стелі
 Keep the values	Залишити значення
@@ -2013,6 +2018,8 @@ Nothing to send: the target has every library item of the project as it is.	Не
 Nothing to show	Нічого показати
 Nothing to show.	Немає даних для показу.
 Nothing to show: the other sections are hidden.	Нічого показати: решту розділів приховано.
+Number cables	Пронумерувати кабелі
+Number cables…	Пронумерувати кабелі…
 Number contacts automatically (13/14, 21/22 …)	Автоматично нумерувати контакти (13/14, 21/22 …)
 Number cores	Нумерувати жили
 Number devices	Нумерувати пристрої
@@ -2024,6 +2031,7 @@ Number wires	Нумерувати проводи
 Number within the section if the target is in the same section	Номер у розділі, якщо ціль у тому самому розділі
 Numbering	Нумерація
 Numbers removed from {} wires	Номери вилучено з проводів: {}
+Numbers the cables per structure and identifying letters in the order of the drawing.	Нумерує кабелі за структурою та літерним кодом у порядку креслення.
 Numeric	Числовий
 Observer	Спостерігач
 Of the outer diameter, as laid fixed	Від зовнішнього діаметра, при стаціонарному прокладанні

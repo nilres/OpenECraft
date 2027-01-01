@@ -211,6 +211,7 @@ Align	对齐
 Aligned	对齐
 Alignment	对齐
 All	全部
+All cables are numbered already.	所有电缆均已编号。
 All connections of the selected devices	所选设备的所有连接
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
 All devices are numbered already.	所有设备均已编号。
@@ -405,6 +406,8 @@ Cable from	电缆来自
 Cable markers	电缆标记
 Cable passage to {}	到 {} 的电缆过孔
 Cables and tubes	电缆和管子
+Cables between the same devices one after another	相同设备之间的电缆连续编号
+Cables made by hand before the generated ones	手动创建的电缆排在自动生成的电缆之前
 Cables…	电缆…
 Calculate in the Lighting tab starts the calculation again	在“照明”选项卡中点击“计算”可重新开始计算
 Calculating the daylight of a year	计算全年日光
@@ -1464,9 +1467,11 @@ Keep	保留
 Keep as manual cable	保留为手动电缆
 Keep as manual cables	全部保留为手动电缆
 Keep connections	保持连接
+Keep existing cable tags	保留现有电缆标识符
 Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
 Keep the degree of protection	保持防护等级
+Keep the identifying letters of each cable	保留每根电缆的标识字母
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
 Keep the values	保留数值
@@ -1952,6 +1957,8 @@ Nothing to send: the target has every library item of the project as it is.	没�
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
 Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
+Number cables	电缆编号
+Number cables…	电缆编号…
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
 Number devices	为设备编号
@@ -1962,6 +1969,7 @@ Number prefix	编号前缀
 Number wires	为导线编号
 Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
+Numbers the cables per structure and identifying letters in the order of the drawing.	按图纸顺序，根据结构和标识字母为电缆编号。
 Numeric	数值
 Observer	观察者
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设

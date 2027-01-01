@@ -348,6 +348,7 @@ All	Alle	Tous	Todos
 All as KBL (ZIP)…	Alle als KBL (ZIP)…	Tout en KBL (ZIP)…	Todos como KBL (ZIP)…
 All bodies	Alle Körper	Tous les corps	Todos los cuerpos
 All cables	Alle Kabel	Tous les câbles	Todos los cables
+All cables are numbered already.	Alle Kabel sind schon nummeriert.	Tous les câbles sont déjà numérotés.	Todos los cables ya están numerados.
 All changes are saved on the project server	Alle Änderungen sind auf dem Projektserver gespeichert	Toutes les modifications sont enregistrées sur le serveur de projets	Todos los cambios están guardados en el servidor de proyectos
 All connections of the selected devices	Alle Verbindungen der ausgewählten Geräte	Toutes les liaisons des appareils sélectionnés	Todas las conexiones de los dispositivos seleccionados
 All connections take the values of their connection definition points	Alle Verbindungen übernehmen die Werte ihrer Verbindungsdefinitionspunkte	Toutes les liaisons prennent les valeurs de leurs points de définition	Todas las conexiones toman los valores de sus puntos de definición
@@ -652,6 +653,8 @@ Cable markers	Kabelmarkierer	Repères de câbles	Marcadores de mangueras
 Cable passage to {}	Kabeldurchführung zu {}	Passage de câbles vers {}	Paso de cables hacia {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabel und Rohre werden im Hintergrund neu verlegt; bis dahin zeigt die 3D-Ansicht ihre bisherigen Verläufe.	Les câbles et tuyaux sont routés à nouveau en arrière-plan ; d'ici là, la vue 3D montre leurs tracés précédents.	Los cables y tuberías se vuelven a trazar en segundo plano; hasta entonces la vista 3D muestra sus recorridos anteriores.
 Cables and tubes	Kabel und Schläuche	Câbles et tuyaux	Cables y tubos
+Cables between the same devices one after another	Kabel zwischen denselben Geräten nacheinander	Les câbles entre les mêmes appareils l'un après l'autre	Los cables entre los mismos dispositivos uno tras otro
+Cables made by hand before the generated ones	Von Hand angelegte Kabel vor den erzeugten	Les câbles créés à la main avant les câbles générés	Los cables creados a mano antes que los generados
 Cables, tubes and pipes are routed through it from one building to the other	Kabel, Schläuche und Rohre werden durch sie von einem Gebäude zum anderen verlegt	Les câbles, flexibles et tuyaux y sont acheminés d'un bâtiment à l'autre	Los cables, mangueras y tuberías se tienden por él de un edificio a otro
 Cables…	Kabel…	Câbles…	Cables…
 Calculate in the Lighting tab starts the calculation again	Berechnen in der Registerkarte Beleuchtung startet die Berechnung wieder	Calculer dans l'onglet Éclairage relance le calcul	Calcular en la pestaña Iluminación vuelve a iniciar el cálculo
@@ -2301,12 +2304,14 @@ Keep	Behalten	Conserver	Conservar
 Keep as manual cable	Als manuelles Kabel behalten	Conserver comme câble manuel	Conservar como cable manual
 Keep as manual cables	Als manuelle Kabel behalten	Conserver comme câbles manuels	Conservar como cables manuales
 Keep connections	Verbindungen halten	Conserver les connexions	Mantener conexiones
+Keep existing cable tags	Vorhandene Kabelkennzeichen behalten	Conserver les repères de câble existants	Conservar los identificadores de cable existentes
 Keep its pages	Ihre Seiten behalten	Garder ses pages	Conservar sus páginas
 Keep me signed in	Angemeldet bleiben	Rester connecté	Mantener la sesión iniciada
 Keep on this page	Auf dieser Seite behalten	Conserver sur cette page	Mantener en esta página
 Keep out of	Fernhalten von	Tenir à l'écart de	Mantener fuera de
 Keep sub-pages (3.a, 3.1) with the page before	Unterseiten (3.a, 3.1) bei der vorherigen Seite lassen	Garder les sous-pages (3.a, 3.1) avec la page précédente	Mantener las subpáginas (3.a, 3.1) con la página anterior
 Keep the degree of protection	Schutzart erhalten	Conserver l'indice de protection	Mantener el grado de protección
+Keep the identifying letters of each cable	Kennbuchstaben jedes Kabels behalten	Conserver les lettres repères de chaque câble	Conservar las letras identificativas de cada cable
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Schlüssel in der Anmeldeinformationsverwaltung des Systems behalten; sonst gilt er, bis der Editor schließt	Conserver la clé dans le gestionnaire d'identifiants du système ; sinon elle est valable jusqu'à la fermeture de l'éditeur	Conservar la clave en el almacén de credenciales del sistema; si no, dura hasta que se cierre el editor
 Keep the luminaires on the ceiling	Leuchten an der Decke behalten	Conserver les luminaires au plafond	Conservar las luminarias del techo
 Keep the project's	Die des Projekts behalten	Garder ceux du projet	Conservar los del proyecto
@@ -3039,6 +3044,8 @@ Nothing to synchronize: the library of the project is up to date.	Nichts abzugle
 Nothing was committed	Es wurde nichts committet	Aucun commit n'a été fait	No se hizo ningún commit
 Nothing was committed in {}: open the project to see why	In {} wurde nichts committet: Öffnen Sie das Projekt, um den Grund zu sehen	Aucun commit n'a été fait dans {} : ouvrez le projet pour voir pourquoi	No se hizo ningún commit en {}: abra el proyecto para ver por qué
 Nothing was pushed to the remote or fetched from it yet: a wrong address can still be changed	Zum Remote wurde noch nichts gepusht und von dort nichts geholt: Eine falsche Adresse lässt sich noch ändern	Rien n’a encore été envoyé au dépôt distant ni récupéré de celui-ci : une adresse erronée peut encore être modifiée	Todavía no se ha enviado nada al remoto ni se ha obtenido nada de él: una dirección errónea aún se puede cambiar
+Number cables	Kabel nummerieren	Numéroter les câbles	Numerar cables
+Number cables…	Kabel nummerieren…	Numéroter les câbles…	Numerar cables…
 Number contacts automatically (13/14, 21/22 …)	Kontakte automatisch nummerieren (13/14, 21/22 …)	Numéroter les contacts automatiquement (13/14, 21/22 …)	Numerar los contactos automáticamente (13/14, 21/22 …)
 Number cores	Adern nummerieren	Numéroter les conducteurs	Numerar conductores
 Number devices	Betriebsmittel nummerieren	Numéroter les appareils	Numerar dispositivos
@@ -3054,6 +3061,7 @@ Number wires	Leitungen nummerieren	Numéroter les fils	Numerar hilos
 Number within the section if the target is in the same section	Nummer im Abschnitt, wenn das Ziel im selben Abschnitt liegt	Numéro dans la section si la cible est dans la même section	Número dentro de la sección si el destino está en la misma sección
 Numbering	Nummerierung	Numérotation	Numeración
 Numbers removed from {} wires	Nummern von {} Leitungen entfernt	Numéros retirés de {} fils	Números eliminados de {} hilos
+Numbers the cables per structure and identifying letters in the order of the drawing.	Nummeriert die Kabel je Struktur und Kennbuchstaben in der Reihenfolge der Zeichnung.	Numérote les câbles par structure et lettres repères dans l'ordre du dessin.	Numera los cables por estructura y letras identificativas en el orden del dibujo.
 Numeric	Zahl	Numérique	Numérico
 Object snap	Objektfang	Accrochage aux objets	Referencia a objetos
 Object {}	Objekt {}	Objet {}	Objeto {}

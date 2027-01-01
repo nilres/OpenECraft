@@ -215,6 +215,7 @@ Aligned	Allineata
 Alignment	Allineamento
 All	Tutti
 All bodies	Tutti i corpi
+All cables are numbered already.	Tutti i cavi sono già numerati.
 All connections of the selected devices	Tutti i collegamenti dei dispositivi selezionati
 All connections take the values of their connection definition points	Tutti i collegamenti assumono i valori dei loro punti di definizione collegamento
 All devices are numbered already.	Tutti i dispositivi sono già numerati.
@@ -418,6 +419,8 @@ Cable markers	Marcatori cavo
 Cable passage to {}	Passaggio cavi verso {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cavi e tubi vengono instradati di nuovo in background; fino ad allora la vista 3D mostra i percorsi precedenti.
 Cables and tubes	Cavi e tubi
+Cables between the same devices one after another	Cavi tra gli stessi dispositivi uno dopo l'altro
+Cables made by hand before the generated ones	I cavi creati a mano prima di quelli generati
 Cables…	Cavi…
 Calculate in the Lighting tab starts the calculation again	Calcola nella scheda Illuminazione riavvia il calcolo
 Calculating the daylight of a year	Calcolo della luce diurna di un anno
@@ -1506,9 +1509,11 @@ Keep	Mantieni
 Keep as manual cable	Mantieni come cavo manuale
 Keep as manual cables	Mantieni come cavi manuali
 Keep connections	Mantieni collegamenti
+Keep existing cable tags	Mantieni le sigle cavo esistenti
 Keep on this page	Mantieni su questa pagina
 Keep sub-pages (3.a, 3.1) with the page before	Mantieni le sottopagine (3.a, 3.1) con la pagina precedente
 Keep the degree of protection	Mantieni il grado di protezione
+Keep the identifying letters of each cable	Mantieni le lettere identificative di ogni cavo
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Conserva la chiave nell'archivio credenziali del sistema; altrimenti vale fino alla chiusura dell'editor
 Keep the luminaires on the ceiling	Mantieni gli apparecchi di illuminazione a soffitto
 Keep the values	Mantieni i valori
@@ -2014,6 +2019,8 @@ Nothing to send: the target has every library item of the project as it is.	Nien
 Nothing to show	Niente da visualizzare
 Nothing to show.	Niente da mostrare.
 Nothing to show: the other sections are hidden.	Niente da mostrare: le altre sezioni sono nascoste.
+Number cables	Numera cavi
+Number cables…	Numera cavi…
 Number contacts automatically (13/14, 21/22 …)	Numera automaticamente i contatti (13/14, 21/22 …)
 Number cores	Numera anime
 Number devices	Numera dispositivi
@@ -2025,6 +2032,7 @@ Number wires	Numera conduttori
 Number within the section if the target is in the same section	Numero nella sezione se la destinazione è nella stessa sezione
 Numbering	Numerazione
 Numbers removed from {} wires	Numeri rimossi da {} conduttori
+Numbers the cables per structure and identifying letters in the order of the drawing.	Numera i cavi per struttura e lettere identificative nell'ordine del disegno.
 Numeric	Numerico
 Observer	Osservatore
 Of the outer diameter, as laid fixed	Del diametro esterno, in posa fissa

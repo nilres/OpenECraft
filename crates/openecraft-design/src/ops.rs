@@ -2220,14 +2220,20 @@ pub fn rename_project_cable(prj:&mut Project,id:u64,new:&str)->Result<bool,Strin
         Err(Problem::Released(released))=>return Err(released.refuse()),
         Ok(())=>{}
     }
-    prj.cables[index].tag=new.into();
+    retag_cable(prj,id,&old,new);
+    Ok(true)
+}
+
+/// Gives the cable `id` the tag `new` in place of `old` with everything that names it; the caller checks the tag.
+pub(crate) fn retag_cable(prj:&mut Project,id:u64,old:&str,new:&str) {
+    let Some(cable)=prj.cables.iter_mut().find(|cable|cable.id==id) else {return};
+    cable.tag=new.into();
     // A cable tag is a device tag: its hidden id moves with it, as in `rename_device`, unless
     // an ordinary device holds the tag too: the id is that device's then.
-    if !ordinary_device_identity(prj,&old) {
-        if let Some(i)=prj.names.remove(&old) {prj.names.entry(new.to_string()).or_insert(i);}
+    if !ordinary_device_identity(prj,old) {
+        if let Some(i)=prj.names.remove(old) {prj.names.entry(new.to_string()).or_insert(i);}
     }
-    rename_cable(prj,&old,new);
-    Ok(true)
+    rename_cable(prj,old,new);
 }
 
 /// Why a complete cable rename cannot be committed.

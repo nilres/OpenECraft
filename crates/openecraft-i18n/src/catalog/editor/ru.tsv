@@ -215,6 +215,7 @@ Aligned	Параллельный
 Alignment	Выравнивание
 All	Все
 All bodies	Все тела
+All cables are numbered already.	Все кабели уже пронумерованы.
 All connections of the selected devices	Все соединения выбранных устройств
 All connections take the values of their connection definition points	Все соединения получают значения своих точек определения соединения
 All devices are numbered already.	Все устройства уже пронумерованы.
@@ -418,6 +419,8 @@ Cable markers	Маркировка кабелей
 Cable passage to {}	Кабельный проход к {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабели и трубы прокладываются заново в фоновом режиме; до этого 3D-вид показывает их прежние трассы.
 Cables and tubes	Кабели и трубки
+Cables between the same devices one after another	Кабели между одними и теми же устройствами подряд
+Cables made by hand before the generated ones	Кабели, созданные вручную, перед созданными автоматически
 Cables…	Кабели…
 Calculate in the Lighting tab starts the calculation again	Расчёт на вкладке «Освещение» запускает расчёт заново
 Calculating the daylight of a year	Расчёт дневного света за год
@@ -1505,9 +1508,11 @@ Keep	Оставить
 Keep as manual cable	Оставить как ручной кабель
 Keep as manual cables	Оставить как ручные кабели
 Keep connections	Сохранять соединения
+Keep existing cable tags	Сохранить существующие обозначения кабелей
 Keep on this page	Оставить на этом листе
 Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлисты (3.a, 3.1) при предыдущем листе
 Keep the degree of protection	Сохранять степень защиты
+Keep the identifying letters of each cable	Сохранить буквенный код каждого кабеля
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
 Keep the luminaires on the ceiling	Оставить светильники на потолке
 Keep the values	Оставить значения
@@ -2013,6 +2018,8 @@ Nothing to send: the target has every library item of the project as it is.	Не
 Nothing to show	Нет данных для отображения
 Nothing to show.	Нечего показать.
 Nothing to show: the other sections are hidden.	Нечего показать: остальные разделы скрыты.
+Number cables	Пронумеровать кабели
+Number cables…	Пронумеровать кабели…
 Number contacts automatically (13/14, 21/22 …)	Нумеровать контакты автоматически (13/14, 21/22 …)
 Number cores	Нумеровать жилы
 Number devices	Пронумеровать устройства
@@ -2024,6 +2031,7 @@ Number wires	Нумеровать провода
 Number within the section if the target is in the same section	Номер в разделе, если цель в том же разделе
 Numbering	Нумерация
 Numbers removed from {} wires	Номера удалены у проводов: {}
+Numbers the cables per structure and identifying letters in the order of the drawing.	Нумерует кабели по структуре и буквенному коду в порядке чертежа.
 Numeric	Числовой
 Observer	Наблюдатель
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
