@@ -144,6 +144,7 @@ Contact voltage UB (V)	接触電圧 UB (V)
 Contactor	電磁接触器
 Contacts bounce when they close	接点は閉じるときにバウンスする
 Content	内容
+Contents	内容
 Control	制御
 Control voltage	制御電圧
 Controller	コントローラー
@@ -474,6 +475,7 @@ Name of the template	テンプレートの名前
 Name of the title block	表題欄の名前
 Net	ネット
 Never	表示しない
+New	新規
 New group	新しいグループ
 New installation	新設
 New name	新しい名前

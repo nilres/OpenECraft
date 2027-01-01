@@ -761,6 +761,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // a batch over a project folder is a step of its history, made by a registered working copy
     ("projects", &["archive", "engine", "error_kind", "fsys", "index", "issue", "model", "properties", "revision", "signoff", "storage", "store", "uuid", "verify", "working_copy"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
+    ("restore", &["archive", "fsys", "project_copy", "store"]),
     // a copy made by a program is judged by the gate of the sign-offs, and takes the journal along
     ("rescue", &["archive", "engine", "error_kind", "fsys", "model", "projects", "signoff", "storage", "store"]),
     ("numbers", &["issue", "model"]),
@@ -2272,7 +2273,7 @@ fn every_place_of_a_program_that_writes_a_project_file_is_listed() {
         ("cli/src/tools/config.rs", 1, "a setting of the computer; the name a person signs with is refused (`signoff::persons_setting`)"),
         ("cli/src/tools/files.rs", 5, "damaged files of a folder from its own backup and history, for an agent only as last saved; the schemas of the files"),
         ("cli/src/tools/library.rs", 1, "the file of a symbol in a library folder"),
-        ("cli/src/tools/management.rs", 15, "batch_project_properties asks `settle_file`; merge_project_file is refused to agents; the others write a project as it is, copied, converted or reorganized, or the part taken out of it, an agent to a new file only"),
+        ("cli/src/tools/management.rs", 17, "batch_project_properties asks `settle_file`; merge_project_file is refused to agents; the others write a project as it is, copied, archived, restored, converted or reorganized, or the part taken out of it, an agent to a new file only"),
         ("cli/src/tools/reports.rs", 1, "output_reports asks `settle_file`"),
         ("cli/src/tools/sheets.rs", 2, "a title block, through `write_output`"),
         ("cli/src/tools/vault.rs", 2, "a file of the vault, for an agent a new one only; the open project sent to the vault as it is"),
@@ -2301,7 +2302,7 @@ fn every_place_of_a_program_that_writes_a_project_file_is_listed() {
 
 /// Whether a line of code writes a project file, or makes its content, or writes a setting of the computer.
 fn writes_a_project_file(code: &str) -> bool {
-    const CALLS: [&str; 17] = ["fs::write(", " write(", "write_atomic(", "save_file(", "FolderStore::create", "FolderStore::save_to(", "FolderStore::replace_at(", ".checked_json()", "write_copy(", "copy_into(", "layout::reorganize(", "merge_file(", "repair::plan(", ".apply_on_disk(", ".apply_to_file(", "output_to_file(", "places::set_setting_level("];
+    const CALLS: [&str; 18] = ["fs::write(", " write(", "write_atomic(", "save_file(", "FolderStore::create", "FolderStore::save_to(", "FolderStore::replace_at(", ".checked_json()", "write_copy(", "copy_into(", "layout::reorganize(", "merge_file(", "repair::plan(", ".apply_on_disk(", ".apply_to_file(", "output_to_file(", "places::set_setting_level(", "restore::restore("];
     !code.contains("fn ") && CALLS.iter().any(|c| code.contains(c))
 }
 

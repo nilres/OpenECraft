@@ -148,6 +148,7 @@ Contact voltage UB (V)	Напряжение прикосновения UB (В)
 Contactor	Контактор
 Contacts bounce when they close	Контакты дребезжат при замыкании
 Content	Содержимое
+Contents	Содержимое
 Control	Управление
 Control voltage	Напряжение управления
 Controller	Контроллер
@@ -481,6 +482,7 @@ Name of the template	Имя шаблона
 Name of the title block	Имя основной надписи
 Net	Цепь
 Never	Никогда
+New	Создать
 New accessory list	Новый список принадлежностей
 New group	Новая группа
 New installation	Новая установка

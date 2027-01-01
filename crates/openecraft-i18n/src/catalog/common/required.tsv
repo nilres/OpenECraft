@@ -179,6 +179,7 @@ Contact voltage UB (V)	Berührungsspannung UB (V)	Tension de contact UB (V)	Tens
 Contactor	Schütz	Contacteur	Contactor
 Contacts bounce when they close	Kontakte prellen beim Schließen	Les contacts rebondissent à la fermeture	Los contactos rebotan al cerrarse
 Content	Inhalt	Contenu	Contenido
+Contents	Inhalt	Contenu	Contenido
 Control	Steuerung	Commande	Control
 Control voltage	Steuerspannung	Tension de commande	Tensión de mando
 Controller	Steuerung	Contrôleur	Controlador
@@ -568,6 +569,7 @@ Name of the working section (snake_case)	Name des Arbeitsabschnitts (snake_case)
 Names changed because the target does not accept them: {}	Namen geändert, weil das Ziel sie nicht annimmt: {}	Noms modifiés parce que la cible ne les accepte pas : {}	Nombres cambiados porque el destino no los acepta: {}
 Net	Netz	Réseau	Red
 Never	Nie	Jamais	Nunca
+New	Neu	Nouveau	Nuevo
 New accessory list	Neue Zubehörliste	Nouvelle liste d'accessoires	Nueva lista de accesorios
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
 New installation	Neuanlage	Installation neuve	Instalación nueva
@@ -1147,6 +1149,7 @@ Type designation	Typbezeichnung	Désignation de type	Designación de tipo
 Type number	Typnummer	Numéro de type	Número de tipo
 UGR	UGR	UGR	UGR
 UGR {}	UGR {}	UGR {}	UGR {}
+Unchanged	Unverändert	Inchangé	Sin cambios
 Underline	Unterstrichen	Souligné	Subrayado
 Undo	Rückgängig	Annuler	Deshacer
 Unexpected argument: {}	Unerwartetes Argument: {}	Argument inattendu : {}	Argumento inesperado: {}
@@ -1295,6 +1298,7 @@ yes	ja	oui	sí
 {} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} für Rückgängig aufbewahrte Zeichnungen konnten nicht aus dem Ordner gelesen werden, in dem das Projekt zuvor gespeichert war: Behalten Sie diesen Ordner	{} dessins conservés pour l'annulation n'ont pas pu être lus dans le dossier où le projet était enregistré auparavant : conservez ce dossier	No se pudieron leer {} dibujos guardados para deshacer de la carpeta en la que se guardó antes el proyecto: conserve esa carpeta
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe
 {} exists already: pass overwrite to replace it	{} existiert bereits: overwrite angeben, um sie zu ersetzen	{} existe déjà : passez overwrite pour le remplacer	{} ya existe: indique overwrite para reemplazarlo
+{} files replaced, {} removed, {} new, {} unchanged	{} Dateien ersetzt, {} entfernt, {} neu, {} unverändert	{} fichiers remplacés, {} supprimés, {} nouveaux, {} inchangés	{} archivos sustituidos, {} eliminados, {} nuevos, {} sin cambios
 {} is laid by hand: its control points say where it lies in the cable ducts	{} ist von Hand verlegt: Wo sie in den Kabelkanälen liegt, bestimmen ihre Stützpunkte	{} est posé à la main : ses points de passage déterminent sa place dans les goulottes	{} está tendido a mano: sus puntos de paso determinan su lugar en las canaletas
 {} is locked and cannot be changed	{} ist gesperrt und kann nicht geändert werden	{} est verrouillé et ne peut pas être modifié	{} está bloqueado y no se puede cambiar
 {} is missing at this revision	{} fehlt in dieser Revision	{} manque dans cette révision	{} falta en esta revisión

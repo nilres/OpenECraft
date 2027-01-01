@@ -179,6 +179,7 @@ Contact voltage UB (V)	Kosketusjännite UB (V)
 Contactor	Kontaktori
 Contacts bounce when they close	Koskettimet värähtelevät sulkeutuessaan
 Content	Sisältö
+Contents	Sisältö
 Control	Ohjaus
 Control voltage	Ohjausjännite
 Controller	Ohjain
@@ -567,6 +568,7 @@ Name of the working section (snake_case)	Työosion nimi (snake_case)
 Names changed because the target does not accept them: {}	Nimet muutettu, koska kohde ei hyväksy niitä: {}
 Net	Verkko
 Never	Ei koskaan
+New	Uusi
 New accessory list	Uusi lisävarusteluettelo
 New group	Uusi ryhmä
 New installation	Uusi asennus
@@ -1143,6 +1145,7 @@ Type designation	Tyyppimerkintä
 Type number	Tyyppinumero
 UGR	UGR
 UGR {}	UGR {}
+Unchanged	Muuttumaton
 Underline	Alleviivaus
 Undo	Kumoa
 Unexpected argument: {}	Odottamaton argumentti: {}

@@ -143,6 +143,7 @@ Contact voltage UB (V)	접촉 전압 UB (V)
 Contactor	접촉기
 Contacts bounce when they close	접점을 닫을 때 바운스함
 Content	내용
+Contents	내용
 Control	제어
 Control voltage	제어 전압
 Controller	컨트롤러
@@ -473,6 +474,7 @@ Name of the template	템플릿 이름
 Name of the title block	표제란 이름
 Net	네트
 Never	안 함
+New	새로 만들기
 New group	새 그룹
 New installation	신규 설치
 New name	새 이름
