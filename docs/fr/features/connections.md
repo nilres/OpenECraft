@@ -39,6 +39,13 @@ valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, le
 repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
 par des fils ou des potentiels ne peut pas être supprimé.
 
+**Suivi** (*Liaisons › Potentiels*) met en évidence la liaison du fil sélectionné sur chaque page et reste actif quand vous
+tournez les pages ; la même commande l'arrête. *Suivre le réseau* suit les fils par les points d'interruption jusqu'aux
+prochains points de raccordement d'appareils et de bornes, *Suivre le signal* continue à travers bornes, connecteurs et
+appareils de protection (fusibles, disjoncteurs) jusqu'aux contacts principaux qui le commutent et aux récepteurs, *Suivre le potentiel* à travers
+les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête où un fil a son propre nom de potentiel (`1L1` derrière un disjoncteur). La commande
+`track_connection` (`wire`, `extent` net, signal ou potential) liste les pages, fils et points de raccordement atteints.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils

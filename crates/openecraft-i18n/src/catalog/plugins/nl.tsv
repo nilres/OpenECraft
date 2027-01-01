@@ -444,6 +444,7 @@ Fix the errors	Fouten verhelpen
 Fixes the errors of the project check one after the other	Verhelpt de fouten van de projectcontrole een voor een
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Kenmerken gescheiden door komma's: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Volgt de verbinding van een draad over alle pagina's: het net tot de volgende aansluitpunten, het signaal verder door klemmen en beveiligingsapparaten, of de potentiaal ook door schakelapparaten
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Voor een symbool: de sleutel van het meegeleverde symbool in plaats waarvan het wordt getekend, bijv. coil; beide moeten dezelfde aansluitpunten hebben
 Forgets the manual order of the pins of a plug: they follow their designations	Vergeet de handmatige volgorde van de pinnen van een stekker: ze volgen hun aanduidingen
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -1704,6 +1705,7 @@ Unknown door hinge: {}	Onbekende scharnierzijde: {}
 Unknown door leaves: {}	Onbekende deurvleugels: {}
 Unknown earth electrode: {}	Onbekende aardelektrode: {}
 Unknown earthing system: {}	Onbekend aardingsstelsel: {}
+Unknown extent {}: net, signal or potential	Onbekend bereik {}: net, signal of potential
 Unknown face {}	Onbekend vlak {}
 Unknown fastening: {}	Onbekende bevestiging: {}
 Unknown field object: {}	Onbekend veldobject: {}
@@ -1858,6 +1860,7 @@ limit must be at least 1 and offset at least 0	limit moet minstens 1 zijn en off
 main (default), supplementary or functional	main (standaard), supplementary of functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale inches) of fraction (inches met breuken tot 1/16)
 mounted, problem or open	mounted, problem of open
+net, signal or potential (default)	net, signal of potential (standaard)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond of accessory
 numbers or letters	numbers of letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (op dakhaken), tilted (schuin) of east_west (oost-west, platte daken); vrijstaand: ground (op palen)

@@ -40,6 +40,13 @@ defecto, dos colores como `WH/LBU`) y las listas de hilos, las etiquetas de hilo
 marcado los muestran tal como están escritos. Un código que usan hilos o potenciales no
 se puede eliminar.
 
+**Seguimiento** (*Conexiones › Potenciales*) resalta la conexión del hilo seleccionado en todas las páginas y sigue activo al pasar
+páginas; el mismo comando lo desactiva. *Seguir la red* sigue los hilos por los puntos de interrupción hasta los
+siguientes puntos de conexión de dispositivos y bornes, *Seguir la señal* continúa a través de bornes, conectores y
+dispositivos de protección (fusibles, interruptores automáticos) hasta los contactos principales que la conmutan y las cargas, *Seguir el potencial*
+también a través de los contactos e interruptores principales. El seguimiento termina donde un hilo tiene un nombre de potencial propio (`1L1` tras un interruptor automático). El comando
+`track_connection` (`wire`, `extent` net, signal o potential) lista las páginas, hilos y puntos de conexión alcanzados.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

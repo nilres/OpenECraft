@@ -439,6 +439,7 @@ Fix the errors	오류 수정
 Fixes the errors of the project check one after the other	프로젝트 검사의 오류를 차례로 수정합니다
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	쉼표로 구분한 플래그: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	평지붕과 지상형: 모듈이 향하는 방향 (도), 위에서 보아 반시계 방향 (0: +z 방향)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	전선의 연결을 모든 페이지에서 추적합니다: 다음 연결점까지의 네트, 단자와 보호 장치를 거친 신호, 또는 개폐 장치도 거친 전위
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	심볼의 경우: 대신 그려질 기본 제공 심볼의 키(예: coil). 둘 다 같은 연결점이 필요합니다
 Forgets the manual order of the pins of a plug: they follow their designations	플러그 핀의 수동 순서를 지웁니다. 핀은 명칭 순서를 따릅니다
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -1678,6 +1679,7 @@ Unknown door hinge: {}	알 수 없는 힌지 쪽: {}
 Unknown door leaves: {}	알 수 없는 도어 날개: {}
 Unknown earth electrode: {}	알 수 없는 접지극: {}
 Unknown earthing system: {}	알 수 없는 접지 계통: {}
+Unknown extent {}: net, signal or potential	알 수 없는 범위 {}: net, signal 또는 potential
 Unknown face {}	알 수 없는 면 {}
 Unknown fastening: {}	알 수 없는 고정 방식: {}
 Unknown field object: {}	알 수 없는 필드 개체: {}
@@ -1832,6 +1834,7 @@ limit must be at least 1 and offset at least 0	limit은 1 이상, offset은 0 �
 main (default), supplementary or functional	main(기본값), supplementary 또는 functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in(소수 인치) 또는 fraction(1/16까지의 분수 인치)
 mounted, problem or open	mounted, problem 또는 open
+net, signal or potential (default)	net, signal 또는 potential(기본값)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 또는 accessory
 numbers or letters	numbers 또는 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (지붕 후크 위), tilted (기울임) 또는 east_west (동서, 평지붕); 지상형: ground (말뚝 위)

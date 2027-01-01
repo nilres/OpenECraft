@@ -1326,6 +1326,9 @@ Highest phase unbalance	Maior desequilíbrio de fases
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensão mais alta (circuito aberto à temperatura mais baixa), tensão média e mais baixa (à potência máxima à temperatura média e à mais alta), corrente à potência máxima, potência de pico
 Highest: the lowest voltage	Mais alta: a tensão mais baixa
 Highlight device	Destacar dispositivo
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Destaca a rede do fio selecionado em todas as páginas, até os próximos pontos de conexão de dispositivos e bornes; de novo para desativar
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Destaca o potencial do fio selecionado em todas as páginas, através de cada dispositivo que o transmite; de novo para desativar
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Destaca o sinal do fio selecionado em todas as páginas, através de bornes e dispositivos de proteção até os contatos de manobra e as cargas; de novo para desativar
 Hinge	Dobradiça
 Holder distance	Distância dos suportes
 Holders on the roof	Suportes no telhado
@@ -3487,6 +3490,10 @@ Top right corner	Canto superior direito
 Total row	Linha de total
 Total selectivity	Seletividade total
 Touch screen	Tela sensível ao toque
+Track net	Seguir rede
+Track potential	Seguir potencial
+Track signal	Seguir sinal
+Tracked over {} wires on pages {}	Seguido por {} fios nas páginas {}
 Transfer project parts to database	Transferir peças do projeto para o banco de dados
 Translate the project texts; documentation per language	Traduzir os textos do projeto; documentação por idioma
 Translate the values	Traduzir os valores

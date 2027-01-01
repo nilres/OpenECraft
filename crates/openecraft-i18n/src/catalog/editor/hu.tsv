@@ -1328,6 +1328,9 @@ Highest phase unbalance	Legnagyobb fázisaszimmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Legnagyobb feszültség (üresjárás a legalacsonyabb hőmérsékleten), átlagos és legkisebb feszültség (maximális teljesítménynél az átlagos és a legmagasabb hőmérsékleten), áram maximális teljesítménynél, csúcsteljesítmény
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
 Highlight device	Készülék kiemelése
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Kiemeli a kijelölt vezeték hálózatát minden oldalon a készülékek és sorkapcsok következő csatlakozási pontjaiig; újra kiadva kikapcsolja
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Kiemeli a kijelölt vezeték potenciálját minden oldalon, minden továbbadó készüléken keresztül; újra kiadva kikapcsolja
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Kiemeli a kijelölt vezeték jelét minden oldalon, sorkapcsokon és védőkészülékeken keresztül a kapcsoló érintkezőkig és fogyasztókig; újra kiadva kikapcsolja
 Hinge	Zsanér
 Holder distance	Tartótávolság
 Holders on the roof	Tartók a tetőn
@@ -3491,6 +3494,10 @@ Top right corner	Jobb felső sarok
 Total row	Összegsor
 Total selectivity	Teljes szelektivitás
 Touch screen	Érintőképernyő
+Track net	Hálózat követése
+Track potential	Potenciál követése
+Track signal	Jel követése
+Tracked over {} wires on pages {}	Követve {} vezetéken, oldalak: {}
 Transfer project parts to database	Projektalkatrészek átvitele az adatbázisba
 Translate the project texts; documentation per language	A projektszövegek fordítása; dokumentáció nyelvenként
 Translate the values	Értékek fordítása

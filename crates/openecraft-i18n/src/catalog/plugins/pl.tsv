@@ -444,6 +444,7 @@ Fix the errors	Napraw błędy
 Fixes the errors of the project check one after the other	Naprawia błędy kontroli projektu jeden po drugim
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flagi oddzielone przecinkami: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Dachy płaskie i pola naziemne: kierunek, w którym zwrócone są moduły, w stopniach, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: w stronę +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Śledzi połączenie przewodu na wszystkich stronach: jego sieć do następnych punktów przyłączeniowych, jego sygnał dalej przez zaciski i urządzenia zabezpieczające lub jego potencjał także przez łączniki
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Dla symbolu: klucz dostarczonego symbolu, zamiast którego jest rysowany, np. coil; oba muszą mieć te same punkty przyłączeniowe
 Forgets the manual order of the pins of a plug: they follow their designations	Zapomina ręczną kolejność pinów wtyku: są ułożone według oznaczeń
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formularz: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schematy zacisków i kabli jako rysunki), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -1707,6 +1708,7 @@ Unknown door hinge: {}	Nieznana strona zawiasów: {}
 Unknown door leaves: {}	Nieznane skrzydła drzwi: {}
 Unknown earth electrode: {}	Nieznany uziom: {}
 Unknown earthing system: {}	Nieznany układ sieci: {}
+Unknown extent {}: net, signal or potential	Nieznany zakres {}: net, signal lub potential
 Unknown face {}	Nieznana powierzchnia {}
 Unknown fastening: {}	Nieznane mocowanie: {}
 Unknown field object: {}	Nieznany obiekt obiektowy: {}
@@ -1861,6 +1863,7 @@ limit must be at least 1 and offset at least 0	limit musi wynosić co najmniej 1
 main (default), supplementary or functional	main (domyślnie), supplementary lub functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (cale dziesiętnie) lub fraction (cale z ułamkami do 1/16)
 mounted, problem or open	mounted, problem lub open
+net, signal or potential (default)	net, signal lub potential (domyślnie)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond lub accessory
 numbers or letters	numbers lub letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (na hakach dachowych), tilted (pochylone) lub east_west (wschód-zachód, dachy płaskie); pole naziemne: ground (na słupach)

@@ -444,6 +444,7 @@ Fix the errors	Corrigir os erros
 Fixes the errors of the project check one after the other	Corrige os erros da verificação do projeto um após o outro
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Indicadores separados por vírgulas: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Telhados planos e no solo: direção para a qual os módulos estão voltados em graus, no sentido anti-horário visto de cima (0: para +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Segue a conexão de um fio por todas as páginas: sua rede até os próximos pontos de conexão, seu sinal através de bornes e dispositivos de proteção, ou seu potencial também através de dispositivos de manobra
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Para um símbolo: a chave do símbolo fornecido em cujo lugar é desenhado, p. ex. coil; ambos precisam dos mesmos pontos de conexão
 Forgets the manual order of the pins of a plug: they follow their designations	Esquece a ordem manual dos pinos de um plugue: eles seguem suas designações
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulário: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (diagramas de bornes e de cabos como desenhos), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -1704,6 +1705,7 @@ Unknown door hinge: {}	Lado de dobradiça desconhecido: {}
 Unknown door leaves: {}	Folhas de porta desconhecidas: {}
 Unknown earth electrode: {}	Eletrodo de aterramento desconhecido: {}
 Unknown earthing system: {}	Esquema de aterramento desconhecido: {}
+Unknown extent {}: net, signal or potential	Extensão desconhecida {}: net, signal ou potential
 Unknown face {}	Face desconhecida {}
 Unknown fastening: {}	Fixação desconhecida: {}
 Unknown field object: {}	Objeto de campo desconhecido: {}
@@ -1858,6 +1860,7 @@ limit must be at least 1 and offset at least 0	limit deve ser no mínimo 1 e off
 main (default), supplementary or functional	main (padrão), supplementary ou functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (polegadas decimais) ou fraction (polegadas com frações até 1/16)
 mounted, problem or open	mounted, problem ou open
+net, signal or potential (default)	net, signal ou potential (padrão)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond ou accessory
 numbers or letters	numbers ou letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (sobre ganchos de telhado), tilted (inclinado) ou east_west (leste-oeste, telhados planos); no solo: ground (sobre estacas)

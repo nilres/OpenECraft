@@ -1979,6 +1979,9 @@ Highest phase unbalance	Suurin vaiheiden epäsymmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Suurin jännite (tyhjäkäynti alimmassa lämpötilassa), keskimääräinen ja pienin jännite (maksimiteholla keski- ja korkeimmassa lämpötilassa), virta maksimiteholla, huipputeho
 Highest: the lowest voltage	Korkein: pienin jännite
 Highlight device	Korosta laite
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Korostaa valitun johtimen verkon joka sivulla laitteiden ja riviliittimien seuraaviin liitäntäpisteisiin asti; uudelleen poistaa sen käytöstä
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Korostaa valitun johtimen potentiaalin joka sivulla jokaisen sen välittävän laitteen läpi; uudelleen poistaa sen käytöstä
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Korostaa valitun johtimen signaalin joka sivulla riviliittimien ja suojalaitteiden läpi kytkeviin koskettimiin ja kuormiin asti; uudelleen poistaa sen käytöstä
 Hinge	Sarana
 Holder distance	Pidikeväli
 Holders on the roof	Pidikkeet katolla
@@ -5161,6 +5164,10 @@ Total row	Summarivi
 Total selectivity	Täydellinen selektiivisyys
 Touch screen	Kosketusnäyttö
 Town	Paikkakunta
+Track net	Seuraa verkkoa
+Track potential	Seuraa potentiaalia
+Track signal	Seuraa signaalia
+Tracked over {} wires on pages {}	Seurattu {} johdinta sivuilla {}
 Transfer project parts to database	Siirrä projektin osat tietokantaan
 Translate the project texts; documentation per language	Käännä projektin tekstit; dokumentaatio kielittäin
 Translate the values	Käännä arvot

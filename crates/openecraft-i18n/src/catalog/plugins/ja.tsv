@@ -439,6 +439,7 @@ Fix the errors	エラーを修正
 Fixes the errors of the project check one after the other	プロジェクトチェックのエラーを 1 つずつ修正します
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	カンマ区切りのフラグ：analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	電線の接続をすべてのページで追跡します: 次の接続点までのネット、端子と保護機器を通した信号、または開閉機器も通した電位
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	シンボルの場合: 代わりに描画される付属シンボルのキー（例: coil）。両方に同じ接続点が必要です
 Forgets the manual order of the pins of a plug: they follow their designations	プラグのピンの手動の順序を破棄します。ピンは名称の順に並びます
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -1678,6 +1679,7 @@ Unknown door hinge: {}	不明なヒンジ側: {}
 Unknown door leaves: {}	不明な扉板: {}
 Unknown earth electrode: {}	不明な接地極: {}
 Unknown earthing system: {}	不明な系統接地方式: {}
+Unknown extent {}: net, signal or potential	不明な範囲 {}: net、signal または potential
 Unknown face {}	不明な面 {}
 Unknown fastening: {}	不明な固定方法: {}
 Unknown field object: {}	不明なフィールドオブジェクト: {}
@@ -1832,6 +1834,7 @@ limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0
 main (default), supplementary or functional	main (既定)、supplementary または functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数インチ）または fraction（1/16 までの分数インチ）
 mounted, problem or open	mounted、problem または open
+net, signal or potential (default)	net、signal または potential (既定)
 node, segment, place, outline, bond or accessory	node、segment、place、outline、bond または accessory
 numbers or letters	numbers または letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (屋根フック上)、tilted (傾斜) または east_west (東西、陸屋根)。野立て：ground (杭の上)

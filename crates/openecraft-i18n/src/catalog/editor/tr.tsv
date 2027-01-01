@@ -1376,6 +1376,9 @@ Highest phase unbalance	En yüksek faz dengesizliği
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	En yüksek gerilim (en düşük sıcaklıkta açık devre), ortalama ve en düşük gerilim (ortalama ve en yüksek sıcaklıkta maksimum güçte), maksimum güçteki akım, tepe gücü
 Highest: the lowest voltage	En yüksek: en düşük gerilim
 Highlight device	Cihazı vurgula
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Seçili telin ağını her sayfada, cihazların ve klemenslerin sonraki bağlantı noktalarına kadar vurgular; yeniden seçilince kapanır
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Seçili telin potansiyelini her sayfada, onu ileten her cihazın içinden geçerek vurgular; yeniden seçilince kapanır
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Seçili telin sinyalini her sayfada, klemenslerin ve koruma cihazlarının içinden geçerek anahtarlama kontaklarına ve yüklere kadar vurgular; yeniden seçilince kapanır
 Hinge	Menteşe
 Holder distance	Tutucu aralığı
 Holders on the roof	Çatıdaki tutucular
@@ -3602,6 +3605,10 @@ Top right corner	Sağ üst köşe
 Total row	Toplam satırı
 Total selectivity	Tam seçicilik
 Touch screen	Dokunmatik ekran
+Track net	Ağı izle
+Track potential	Potansiyeli izle
+Track signal	Sinyali izle
+Tracked over {} wires on pages {}	{} tel üzerinden izlendi, sayfalar: {}
 Transfer project parts to database	Proje parçalarını veritabanına aktar
 Translate the project texts; documentation per language	Proje metinlerini çevir; dil başına dokümantasyon
 Translate the values	Değerleri çevir
