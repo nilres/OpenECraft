@@ -118,7 +118,7 @@ pub mod simulation_ui;
 pub mod singleline_ui;
 pub mod remote_ui;
 #[cfg(test)]
-mod testkit;
+pub(crate) mod testkit;
 pub mod branches_ui;
 pub mod git_ui;
 pub mod requests_ui;
