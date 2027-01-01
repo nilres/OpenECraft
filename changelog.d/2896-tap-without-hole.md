@@ -1,0 +1,1 @@
+- **CNC programs:** a thread is tapped only where the machine has made its hole. Where the hole is left to the hand, so is the thread, and the plan counts it (#2896).

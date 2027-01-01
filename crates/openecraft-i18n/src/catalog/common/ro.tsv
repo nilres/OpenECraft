@@ -266,6 +266,7 @@ Face	Față
 Failed	Eșuat
 Fastening	Fixare
 Favorites	Favorite
+Ferrule	Manșon de capăt
 Field	Câmp
 Field cables	Cabluri de câmp
 Field wiring	Cablare de câmp
@@ -437,7 +438,9 @@ Main	Principal
 Main earthing busbar (device) it is connected to; empty: none	Bara principală de împământare (aparat) la care este conectată; gol: niciuna
 Main earthing terminal	Bornă principală de împământare
 Main equipotential bonding (Ω)	Legătură de echipotențializare principală (Ω)
+Main function	Funcție principală
 Maintenance factor	Factor de mentenanță
+Manual	Manual
 Manufacturer	Producător
 Manufacturers	Producători
 Manufacturing	Fabricație
@@ -877,6 +880,7 @@ Stairs	Scări
 Stand-offs	Distanțiere
 Standard	Standard
 Standards	Standarde
+Star source	Sursa stelei
 Start	Start
 Started	Început
 State	Stare
@@ -962,6 +966,7 @@ The sign-in was cancelled	Autentificarea a fost anulată
 The symbol is placed in the project	Simbolul este plasat în proiect
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
+There is no room for the items side by side	Nu este loc pentru elemente unul lângă altul
 Thermal	Termic
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filete sau diametre exterioare ale porturilor unui articol de fluide, de ex. G1/4 sau 8 mm: unul pentru toate punctele de conexiune sau câte unul pentru fiecare în ordinea lor, separate prin punct și virgulă

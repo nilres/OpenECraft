@@ -259,6 +259,7 @@ Face	面
 Failed	失败
 Fastening	紧固
 Favorites	收藏夹
+Ferrule	冷压端子
 Field	字段
 Field cables	现场电缆
 Field wiring	现场接线
@@ -429,7 +430,9 @@ Main	主
 Main earthing busbar (device) it is connected to; empty: none	所连接的总接地母线（设备）；空：无
 Main earthing terminal	总接地端子
 Main equipotential bonding (Ω)	总等电位联结 (Ω)
+Main function	主功能
 Maintenance factor	维护系数
+Manual	手册
 Manufacturer	制造商
 Manufacturers	制造商
 Manufacturing	制造
@@ -947,6 +950,7 @@ The sign-in was cancelled	登录已取消
 The symbol is placed in the project	该符号已在项目中使用
 The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
+There is no room for the items side by side	没有足够空间并排放置这些元素
 Thermal	热
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔

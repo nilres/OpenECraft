@@ -266,6 +266,7 @@ Face	Flade
 Failed	Mislykkedes
 Fastening	Fastgørelse
 Favorites	Favoritter
+Ferrule	Terminalrør
 Field	Felt
 Field cables	Feltkabler
 Field wiring	Feltledningsføring
@@ -437,7 +438,9 @@ Main	Hoved
 Main earthing busbar (device) it is connected to; empty: none	Hovedjordskinne (apparat), som den er tilsluttet; tom: ingen
 Main earthing terminal	Hovedjordskinne
 Main equipotential bonding (Ω)	Hovedudligningsforbindelse (Ω)
+Main function	Hovedfunktion
 Maintenance factor	Vedligeholdelsesfaktor
+Manual	Manual
 Manufacturer	Producent
 Manufacturers	Producenter
 Manufacturing	Produktion
@@ -877,6 +880,7 @@ Stairs	Trapper
 Stand-offs	Afstandsbolte
 Standard	Standard
 Standards	Standarder
+Star source	Stjernekilde
 Start	Start
 Started	Startet
 State	Tilstand
@@ -962,6 +966,7 @@ The sign-in was cancelled	Login blev annulleret
 The symbol is placed in the project	Symbolet bruges i projektet
 The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
+There is no room for the items side by side	Der er ikke plads til elementerne side om side
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gevind eller udvendige diametre for portene på en fluidkomponent, f.eks. G1/4 eller 8 mm: én for alle tilslutningspunkter eller én for hvert i deres rækkefølge, adskilt af semikolon

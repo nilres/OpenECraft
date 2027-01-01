@@ -194,11 +194,23 @@ fn the_next_tool_makes_a_hole_that_has_none_of_its_size() {
     assert_eq!(made(&prj, &m, &rule(NextTool::None), 1), (vec![], vec![], 1));
     assert_eq!(made(&prj, &m, &rule(NextTool::Smaller), 1), (vec![4.2], vec!["-A1: Ø4.35 with D4.2".to_string()], 0));
     assert_eq!(made(&prj, &m, &rule(NextTool::Bigger), 1), (vec![4.5], vec!["-A1: Ø4.35 with D4.5".to_string()], 0));
+    // The package for the workshop names it too.
+    let mut handed = prj.clone();
+    let named = |prj: &Project| openecraft_core::manufacturing::handoff::package_all(prj).unwrap()["programs"][0]["other_size"].clone();
+    assert_eq!(named(&handed), serde_json::json!([]));
+    handed.layout.manufacturing.strategy = rule(NextTool::Bigger);
+    assert_eq!(named(&handed), serde_json::json!(["-A1: Ø4.35 with D4.5"]));
     // Not farther off than the limit.
     assert_eq!(made(&prj, &m, &Strategy { next_limit: 0.1, ..rule(NextTool::Smaller) }, 1), (vec![], vec![], 1));
     // A thread keeps its tap drill: without it the rule takes no other.
     m.tools.retain(|t| (t.diameter - 4.2).abs() > 0.01);
     assert_eq!(made(&prj, &m, &rule(NextTool::Bigger), 2).0, Vec::<f32>::new());
+    // Its hole is left to the hand, and so is the thread: the tap would run into the solid sheet.
+    let p = plan(&prj, 0, Face::Plate, &m, &Strategy::default());
+    assert!(m.tools.iter().any(|t| t.kind == ToolKind::Tap && t.diameter == 5.0));
+    assert_eq!(p.count("tap"), 0, "{:?}", p.ops);
+    assert!(p.problems.iter().any(|t| t.contains("threads on the")), "{:?}", p.problems);
+    assert_eq!(plan(&prj, 0, Face::Plate, &machine("drill_mill_iso"), &Strategy::default()).count("tap"), 1);
     // A punching machine.
     let p = plan(&prj, 0, Face::Plate, &machine("punch_turret"), &rule(NextTool::Smaller));
     assert_eq!((p.count("punch"), p.other_size.as_slice()), (2, &["-A1: Ø4.35 with R4.2".to_string()][..]));
@@ -267,6 +279,43 @@ fn the_new_settings_are_written_only_where_they_are_used() {
     let text = serde_json::to_string(&used).unwrap();
     assert!(text.contains("\"next_tool\":\"bigger\"") && text.contains("\"exceptions\":[{"), "{text}");
     assert_eq!(serde_json::from_str::<(Strategy, Machine)>(&text).unwrap(), used);
+}
+
+/// What a template cannot write is named and left to the hand with its size; nothing is made on a machine whose template
+/// or feed cannot be used.
+#[test]
+fn what_a_template_cannot_write_is_left_to_the_hand() {
+    use openecraft_core::manufacturing::{post::program, template::EXAMPLE, Dialect};
+    let own = |template: &str| Machine { dialect: Dialect::Template, template: template.into(), ..machine("drill_mill_iso") };
+    let of = |prj: &Project, face: Face, m: &Machine| plan(prj, 0, face, m, &Strategy::default());
+    let by_hand = |p: &Plan| p.ops.iter().filter_map(|o| if let OpKind::Manual { what } = &o.kind { Some(what.clone()) } else { None }).collect::<Vec<_>>();
+    let prj = project();
+    // The example writes all, but names the template in no problem.
+    let (iso, all) = (of(&prj, Face::Door, &machine("drill_mill_iso")), of(&prj, Face::Door, &own(EXAMPLE)));
+    assert_eq!(iso, all);
+    // Straight lines only: the round cutout is left.
+    let text = "[tool]\nT{tool}\n[mill_start]\nS{x} {y}\n[line]\nL{x} {y}\n[mill_end]\nE\n[manual]\n{text}";
+    let p = of(&prj, Face::Door, &own(text));
+    assert_eq!((by_hand(&p), p.problems.len()), (vec!["Ø22.5".to_string()], 1));
+    assert!(p.problems[0].contains("Ø22.5") && p.problems[0].contains("[arc_cw]"), "{:?}", p.problems);
+    assert!(program(&p, &own(text)).contains("MANUAL D22.5"));
+    // A tap does not go into a hole that is not drilled.
+    let holes = of(&prj, Face::Plate, &machine("drill_mill_iso")).count("drill");
+    let p = of(&prj, Face::Plate, &own("[tool]\nT{tool}\n[tap]\nX{x} Y{y} F{tap_feed}"));
+    assert_eq!((p.count("tap"), by_hand(&p).len(), p.tool_changes), (0, 2 * holes, 0));
+    assert!(p.problems.iter().any(|t| t.contains("The hole of the thread is not made")), "{:?}", p.problems);
+    // A template that cannot be read and a feed too large for a number: nothing is made, and it is said once.
+    for bad in [own("[drill]\nX{x}"), Machine { feed: f32::INFINITY, ..own(EXAMPLE) }, Machine { feed: 0.0, ..own(EXAMPLE) }] {
+        let p = of(&prj, Face::Door, &bad);
+        assert!(p.ops.iter().all(|o| o.tool.is_none()) && by_hand(&p).len() == 3, "{:?}", p.ops);
+        assert!(p.problems.len() == 1 && p.problems[0].ends_with("nothing is made on it"), "{:?}", p.problems);
+    }
+    // The name of an enclosure cannot end a comment; the plan tells that it is changed.
+    let mut prj = project();
+    prj.layout.enclosures[0].name = "+C1) M30".into();
+    let p = of(&prj, Face::Door, &own(EXAMPLE));
+    assert!(p.problems.len() == 1 && p.problems[0].contains("written as _"), "{:?}", p.problems);
+    assert!(program(&p, &own(EXAMPLE)).contains("(OPENECRAFT +C1_ M30 DOOR)"));
 }
 
 #[test]
