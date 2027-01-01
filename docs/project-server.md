@@ -31,7 +31,7 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   may see (the access settings). Project managers edit the grants of a project
   (*Permissions*). Administrators get an *Administration* area: an overview (projects
   in use, open sessions, users per role, access settings), the sessions (the open ones
-  with their user, project, start, last activity, saves and locked pages, and the
+  with their user and profile, project, start, last activity, saves and locked pages, and the
   history of the ended ones with their duration and how they ended: closed, expired,
   signed out or user deleted), the users (role, projects, groups,
   profile, password), the access rights (access without sign-in, defined roles, grants) and the
@@ -177,7 +177,11 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   grant in the access settings. Administrators can give an account a **profile** (full name,
   code, phone, email): whoever works on the same project sees it in the *Project server*
   pane (*Also in this project*) and in the notice of a refused lock or change, which names
-  everyone who holds something of it. Anonymous callers get the user names only. Signing out closes the projects opened with that
+  everyone who holds something of it. Anonymous callers get the user names only. *Import users…* in the
+  administration adds and changes accounts from a CSV file (a header and a user per line: name, role, projects,
+  groups, full_name, code, phone, email, password, provider): it first shows what each row does and takes
+  all of them or none. An empty cell keeps what the account has, an account that exists keeps its password, and
+  a user with the ID of a directory as `provider` signs in there, with the groups the directory names. Signing out closes the projects opened with that
   sign-in and releases their locks; deleting a user closes all of theirs. A failed
   sign-in answers `wrong user name or password` whichever of the two was wrong.
 - **Access control** (`access.json` in the data directory, `--access`): users sign in
@@ -337,7 +341,7 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   `GET /projects/{name}/inspection.xlsx?lang=de` (the report as an Excel workbook: a
   summary, the circuits and the sources),
   `POST /login` (`user` and `password`; `name` is taken for `user`, as on the parts
-  server), `POST /logout`, `GET /users`, `PUT|DELETE /users/{name}`, `GET|PUT /access`,
+  server), `POST /logout`, `GET|POST /users` (`POST`: accounts from a table, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET|PUT /access`,
   `GET /directories`, `PUT|DELETE /directories/{id}`, `POST /directories/{id}/test`
   (administrators; the passwords of the service accounts are never sent back),
   `GET /sessions?limit=` (administrators: the open sessions and the last ended ones,

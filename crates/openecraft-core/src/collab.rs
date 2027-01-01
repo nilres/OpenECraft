@@ -44,6 +44,7 @@
 //! | GET | `/api/v1/session` | [`CurrentAccount`] (signed-in user sessions only) |
 //! | POST | `/api/v1/logout` | ends the session of the bearer token |
 //! | GET | `/api/v1/users` | [`ProjectUser`] list (administrators) |
+//! | POST | `/api/v1/users` | [`UserImport`] → [`UserImportResult`] (accounts from a table, all or none; administrators) |
 //! | PUT | `/api/v1/users/{name}` | [`UserUpdate`] → [`ProjectUser`] (administrators) |
 //! | DELETE | `/api/v1/users/{name}` | (administrators) |
 //! | GET | `/api/v1/access` | `Settings` of [`ProjectRight`] (administrators) |
@@ -70,9 +71,11 @@ pub mod folders;
 mod kept;
 mod profile;
 mod section_rights;
+mod user_import;
 pub use folders::{folder_path, folders_path, valid_folder, valid_folder_name, FolderList, FolderRename, FolderRequest, ProjectMove};
 pub use profile::{named, Present, Profile};
 pub use kept::{keep, kept_from_json, kept_to_json, restore, Kept, KeptReason, MAX_KEPT};
+pub use user_import::{rows as user_rows, ImportedUser, Outcome, Row as ImportRow, UserImport, UserImportResult, COLUMNS as USER_COLUMNS, MAX_USERS};
 pub use section_rights::{held, check_section_grants, kept_boxes, kept_symbols, section_scope, ReadOnly, SectionRights};
 
 pub const API_PREFIX: &str = "/api/v1";
@@ -426,6 +429,9 @@ pub struct SessionRecord {
     /// its id; the rest is the key to it and never shown).
     pub number: u64,
     pub user: String,
+    /// Profile of the account (open sessions; filled in by the server).
+    #[serde(skip_serializing_if = "Profile::is_empty")]
+    pub profile: Profile,
     pub project: String,
     pub started: u64,
     /// Last request of the session.

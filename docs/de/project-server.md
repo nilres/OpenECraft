@@ -33,7 +33,7 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   Zugriffseinstellungen). Projektleiter bearbeiten die Zuweisungen eines Projekts
   (*Berechtigungen*). Administratoren erhalten einen Bereich *Verwaltung*: eine
   Übersicht (Projekte in Verwendung, offene Sitzungen, Benutzer je Rolle,
-  Zugriffseinstellungen), die Sitzungen (die offenen mit ihrem Benutzer, Projekt,
+  Zugriffseinstellungen), die Sitzungen (die offenen mit ihrem Benutzer samt Profil, Projekt,
   Beginn, letzter Aktivität, Speicherungen und gesperrten Seiten, und den Verlauf der
   beendeten mit ihrer Dauer und wie sie endeten: geschlossen, abgelaufen, abgemeldet
   oder Benutzer gelöscht), die Benutzer (Rolle, Projekte, Gruppen, Profil, Passwort), die
@@ -200,7 +200,12 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   (vollständiger Name, Kurzzeichen, Telefon, E-Mail): Wer am selben Projekt arbeitet,
   sieht es im Fenster *Projektserver* (*Auch in diesem Projekt*) und in der Meldung einer
   abgelehnten Sperre oder Änderung, die alle nennt, die etwas davon gesperrt haben.
-  Anonyme Aufrufer erhalten nur die Benutzernamen. Das Abmelden schließt die mit dieser Anmeldung geöffneten
+  Anonyme Aufrufer erhalten nur die Benutzernamen. *Benutzer importieren…* in der
+  Verwaltung legt Konten aus einer CSV-Datei an und ändert sie (eine Kopfzeile und ein Benutzer je Zeile: name,
+  role, projects, groups, full_name, code, phone, email, password, provider): Es zeigt zuerst, was jede Zeile
+  bewirkt, und übernimmt alle oder keine. Eine leere Zelle behält, was das Konto hat, ein vorhandenes Konto
+  behält sein Passwort, und ein Benutzer mit der ID eines Verzeichnisdienstes als `provider` meldet sich dort an,
+  mit den Gruppen, die das Verzeichnis nennt. Das Abmelden schließt die mit dieser Anmeldung geöffneten
   Projekte und gibt ihre Sperren frei; das Löschen eines Benutzers schließt alle
   seine. Eine fehlgeschlagene Anmeldung antwortet `wrong user name or password`,
   welches von beiden auch falsch war.
@@ -386,7 +391,7 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   `GET /projects/{name}/inspection.xlsx?lang=de` (das Protokoll als Excel-Arbeitsmappe:
   eine Zusammenfassung, die Stromkreise und die Quellen),
   `POST /login` (`user` und `password`; `name` wird für `user` angenommen, wie auf dem
-  Artikelserver), `POST /logout`, `GET /users`, `PUT|DELETE /users/{name}`, `GET|PUT /access`,
+  Artikelserver), `POST /logout`, `GET|POST /users` (`POST`: Konten aus einer Tabelle, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET|PUT /access`,
   `GET /directories`, `PUT|DELETE /directories/{id}`, `POST /directories/{id}/test`
   (Administratoren; die Passwörter der Dienstkonten werden nie zurückgesendet),
   `GET /sessions?limit=` (Administratoren: die offenen Sitzungen und die zuletzt

@@ -33,7 +33,7 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   acceso). Los jefes de proyecto editan las asignaciones de un proyecto (*Permisos*). Los
   administradores disponen de un área de *Administración*: una vista general (proyectos en
   uso, sesiones abiertas, usuarios por rol, ajustes de acceso), las sesiones (las abiertas
-  con su usuario, proyecto, inicio, última actividad, guardados y páginas bloqueadas, y el
+  con su usuario y su perfil, proyecto, inicio, última actividad, guardados y páginas bloqueadas, y el
   historial de las terminadas con su duración y cómo terminaron: cerrada, caducada, sesión
   cerrada o usuario eliminado), los usuarios (rol, proyectos, grupos, perfil, contraseña), los
   derechos de acceso (acceso sin inicio de sesión, roles definidos, asignaciones) y los
@@ -190,7 +190,12 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   teléfono, correo electrónico): quien trabaja en el mismo proyecto lo ve en el panel
   *Servidor de proyectos* (*También en este proyecto*) y en el aviso de un bloqueo o cambio
   rechazado, que nombra a todos los que tienen bloqueada una parte. Los llamantes anónimos
-  solo reciben los nombres de usuario. Cerrar sesión cierra los proyectos abiertos con ese inicio de sesión y libera sus
+  solo reciben los nombres de usuario. *Importar usuarios…* en la
+  administración añade y modifica cuentas a partir de un archivo CSV (un encabezado y un usuario por línea: name,
+  role, projects, groups, full_name, code, phone, email, password, provider): primero muestra qué hace cada fila y
+  las toma todas o ninguna. Una celda vacía conserva lo que tiene la cuenta, una cuenta existente conserva su
+  contraseña, y un usuario con el ID de un directorio como `provider` inicia sesión allí, con los grupos que
+  indica el directorio. Cerrar sesión cierra los proyectos abiertos con ese inicio de sesión y libera sus
   bloqueos; eliminar un usuario cierra todos los suyos. Un inicio de sesión fallido
   responde `wrong user name or password`, sea cual sea de los dos el incorrecto.
 - **Control de acceso** (`access.json` en el directorio de datos, `--access`): los usuarios
@@ -364,7 +369,7 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   `GET /projects/{name}/inspection.xlsx?lang=de` (el informe como libro de Excel: un
   resumen, los circuitos y las fuentes),
   `POST /login` (`user` y `password`; `name` se acepta por `user`, como en el servidor de
-  artículos), `POST /logout`, `GET /users`, `PUT|DELETE /users/{name}`, `GET|PUT /access`,
+  artículos), `POST /logout`, `GET|POST /users` (`POST`: cuentas a partir de una tabla, `{csv, apply}`), `PUT|DELETE /users/{name}`, `GET|PUT /access`,
   `GET /directories`, `PUT|DELETE /directories/{id}`, `POST /directories/{id}/test`
   (administradores; las contraseñas de las cuentas de servicio nunca se devuelven),
   `GET /sessions?limit=` (administradores: las sesiones abiertas y las últimas terminadas,

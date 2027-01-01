@@ -1,5 +1,7 @@
 //! HTTP routes of the project server (see `openecraft_core::collab` for the API).
 
+mod user_import;
+
 use crate::folders::{FolderError, Folders};
 use crate::sessions::{LockError, Sessions};
 use crate::project_locks::ProjectLocks;
@@ -335,7 +337,7 @@ pub fn router(state: AppState) -> Router {
         .route(&format!("{API_PREFIX}/login"), post(login).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&format!("{API_PREFIX}/logout"), post(logout))
         .route(&format!("{API_PREFIX}/session"), get(current_account))
-        .route(&format!("{API_PREFIX}/users"), get(list_users))
+        .route(&format!("{API_PREFIX}/users"), get(list_users).post(user_import::import_users))
         .route(&format!("{API_PREFIX}/users/{{name}}"), put(save_user).delete(delete_user))
         .route(&format!("{API_PREFIX}/access"), get(access).put(save_access))
         .route(&format!("{API_PREFIX}/sessions"), get(sessions))
@@ -1533,66 +1535,108 @@ async fn list_users(State(state): State<AppState>, ClientIp(client): ClientIp, h
     Ok(Json(server.users.accounts.iter().map(|a| a.user.clone()).collect()))
 }
 
+/// A checked change of an account, with the password as its hash.
+struct AccountChange {
+    name: String,
+    hash: Option<String>,
+    role: Option<ProjectRole>,
+    projects: Vec<String>,
+    groups: Option<Vec<String>>,
+    profile: Option<Profile>,
+    /// The directory the user signs in with; `None`: as the account has it, a new one is local.
+    provider: Option<String>,
+}
+
+impl AccountChange {
+    fn of(name: &str, req: UserUpdate) -> Result<AccountChange> {
+        let name = user(name)?;
+        if name.chars().any(|c| c.is_whitespace() || c.is_control()) {
+            return Err(bad(format!("'{name}' cannot be used as a user name")));
+        }
+        let profile = req.profile.map(Profile::checked).transpose().map_err(bad)?;
+        let hash = match req.password.as_deref().filter(|p| !p.is_empty()) {
+            Some(p) => {
+                openecraft_auth::check_password(p).map_err(bad)?;
+                Some(openecraft_auth::hash_password(p).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?)
+            }
+            None => None,
+        };
+        let groups = req.groups.map(|g| g.into_iter().map(|g| g.trim().to_string()).filter(|g| !g.is_empty()).collect());
+        Ok(AccountChange { name, hash, role: req.role, projects: req.projects, groups, profile, provider: None })
+    }
+}
+
+impl Server {
+    /// Changes an account or adds it, without storing the accounts; `token`: the server token.
+    fn change_account(&mut self, token: &Option<String>, change: AccountChange) -> Result<ProjectUser> {
+        let AccountChange { name, hash, role, projects, groups, profile, provider } = change;
+        // The account as it will be: administrators by role, grant or group count.
+        let mut after = self.user_list();
+        for u in after.iter_mut().filter(|u| u.name.eq_ignore_ascii_case(&name)) {
+            u.role = role;
+            if let Some(g) = groups.clone().filter(|_| u.provider.is_empty()) {
+                u.groups = g;
+            }
+        }
+        if self.loses_admin(token, &self.access.config.policy, &after) {
+            return Err(AppError::new(StatusCode::CONFLICT, "the last administrator cannot be demoted".into()));
+        }
+        let granted = self.access.config.policy.grants.iter().any(|g| matches!(&g.subject, Subject::User(u) if u.eq_ignore_ascii_case(&name)));
+        let directory = provider.as_ref().map(|p| self.access.config.directories.iter().find(|d| d.id.eq_ignore_ascii_case(p)).map(|d| d.id.clone()).ok_or_else(|| bad(format!("there is no directory '{p}'")))).transpose()?;
+        match self.users.find_mut(&name) {
+            Some(a) => {
+                if directory.as_ref().is_some_and(|d| !d.eq_ignore_ascii_case(&a.user.provider)) {
+                    return Err(AppError::new(StatusCode::CONFLICT, format!("the name '{name}' belongs to another account")).code(error_codes::NAME_CONFLICT));
+                }
+                if !a.user.provider.is_empty() && hash.is_some() {
+                    return Err(bad(format!("'{name}' signs in with directory {}, which keeps the password", a.user.provider)));
+                }
+                a.user.role = role;
+                a.user.projects = projects;
+                if let Some(g) = groups.filter(|_| a.user.provider.is_empty()) {
+                    a.user.groups = g;
+                }
+                if let Some(p) = profile {
+                    a.user.profile = p;
+                }
+                if let Some(h) = hash {
+                    a.password = h;
+                    a.sessions.clear();
+                }
+                Ok(a.user.clone())
+            }
+            None => {
+                let mut user = ProjectUser { name: name.clone(), role, projects, profile: profile.unwrap_or_default(), ..Default::default() };
+                let password = match directory {
+                    // The directory has the password and names the groups at the first sign-in.
+                    Some(_) if hash.is_some() => return Err(bad(format!("'{name}' signs in with a directory, which keeps the password"))),
+                    Some(d) => {
+                        user.provider = d;
+                        String::new()
+                    }
+                    None => {
+                        user.groups = groups.unwrap_or_default();
+                        let password = hash.ok_or_else(|| bad("a new user needs a password"))?;
+                        // Without role, groups or grants of their own the account could do nothing.
+                        if role.is_none() && user.groups.is_empty() && !granted {
+                            return Err(bad("a new user needs a role (viewer, reviewer, editor, manager or admin), groups or grants in the access settings"));
+                        }
+                        password
+                    }
+                };
+                self.users.accounts.push(Account { user: user.clone(), password, sessions: Vec::new() });
+                Ok(user)
+            }
+        }
+    }
+}
+
 async fn save_user(State(state): State<AppState>, ClientIp(client): ClientIp, headers: HeaderMap, Path(name): Path<String>, Json(req): Json<UserUpdate>) -> Result<Json<ProjectUser>> {
     let (mut server, caller) = server(&state, &headers)?;
     caller.admin(client)?;
-    let name = user(&name)?;
-    if name.chars().any(|c| c.is_whitespace() || c.is_control()) {
-        return Err(bad(format!("'{name}' cannot be used as a user name")));
-    }
-    let hash = match req.password.as_deref().filter(|p| !p.is_empty()) {
-        Some(p) => {
-            openecraft_auth::check_password(p).map_err(bad)?;
-            Some(openecraft_auth::hash_password(p).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?)
-        }
-        None => None,
-    };
-    let profile = req.profile.map(Profile::checked).transpose().map_err(bad)?;
-    let groups = req.groups.map(|g| g.into_iter().map(|g| g.trim().to_string()).filter(|g| !g.is_empty()).collect::<Vec<_>>());
-    // The account as it will be: administrators by role, grant or group count.
-    let mut after = server.user_list();
-    for u in after.iter_mut().filter(|u| u.name.eq_ignore_ascii_case(&name)) {
-        u.role = req.role;
-        if let Some(g) = groups.clone().filter(|_| u.provider.is_empty()) {
-            u.groups = g;
-        }
-    }
-    if server.loses_admin(&state.token, &server.access.config.policy, &after) {
-        return Err(AppError::new(StatusCode::CONFLICT, "the last administrator cannot be demoted".into()));
-    }
-    let user = match server.users.find_mut(&name) {
-        Some(a) => {
-            if !a.user.provider.is_empty() && hash.is_some() {
-                return Err(bad(format!("'{name}' signs in with directory {}, which keeps the password", a.user.provider)));
-            }
-            a.user.role = req.role;
-            a.user.projects = req.projects;
-            if let Some(g) = groups.filter(|_| a.user.provider.is_empty()) {
-                a.user.groups = g;
-            }
-            if let Some(p) = profile {
-                a.user.profile = p;
-            }
-            if let Some(h) = hash {
-                a.password = h;
-                a.sessions.clear();
-            }
-            a.user.clone()
-        }
-        None => {
-            let password = hash.ok_or_else(|| bad("a new user needs a password"))?;
-            let granted = server.access.config.policy.grants.iter().any(|g| matches!(&g.subject, Subject::User(u) if u.eq_ignore_ascii_case(&name)));
-            // Without role, groups or grants of their own the account could do nothing.
-            if req.role.is_none() && groups.as_ref().is_none_or(Vec::is_empty) && !granted {
-                return Err(bad("a new user needs a role (viewer, reviewer, editor, manager or admin), groups or grants in the access settings"));
-            }
-            let user = ProjectUser { name: name.clone(), role: req.role, projects: req.projects, groups: groups.unwrap_or_default(), profile: profile.unwrap_or_default(), ..Default::default() };
-            server.users.accounts.push(Account { user: user.clone(), password, sessions: Vec::new() });
-            user
-        }
-    };
+    let user = server.change_account(&state.token, AccountChange::of(&name, req)?)?;
     server.users.save()?;
-    log::info!("user {name} saved");
+    log::info!("user {} saved", user.name);
     Ok(Json(user))
 }
 
@@ -1659,6 +1703,7 @@ async fn sessions(State(state): State<AppState>, ClientIp(client): ClientIp, hea
     caller.admin(client)?;
     let mut active = server.sessions.active(Instant::now());
     for r in &mut active {
+        r.profile = server.users.accounts.iter().find(|a| a.user.name.eq_ignore_ascii_case(&r.user)).map(|a| a.user.profile.clone()).unwrap_or_default();
         let Some(entry) = server.store.get(&r.project) else { continue };
         r.pages = r
             .locks

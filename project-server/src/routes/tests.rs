@@ -2,7 +2,7 @@ use super::*;
 use axum::body::Body;
 use axum::http::Request;
 use http_body_util::BodyExt;
-use openecraft_core::collab::ProjectMeta;
+use openecraft_core::collab::{Outcome, ProjectMeta, UserImport, UserImportResult};
 use openecraft_core::model::{Page, PageKind, Project};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
@@ -2267,4 +2267,53 @@ async fn a_name_the_data_directory_has_already_is_a_conflict() {
     assert!(answer.error.contains("something named 'Plant'"), "{text}");
     assert_eq!(std::fs::read_to_string(dir.join("Plant")).unwrap(), "a file");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[tokio::test]
+async fn users_are_imported_from_a_table_together_or_not_at_all() {
+    let app = app(Some(TOKEN));
+    let anna = sign_in(&app, &[("anna", Some(ProjectRole::Editor), &["Site"])]).await.remove(0);
+    let import = |csv: &str, apply| UserImport { csv: csv.into(), apply };
+    let users = || async { serde_json::from_str::<Vec<ProjectUser>>(&with(&app, "GET", "/api/v1/users", TOKEN, &()).await.1).unwrap() };
+    let csv = "name;role;groups;full_name;phone;password\nanna;;;Anna Berg;123;other-password\nben;viewer;Planning|Site;Ben Roth;;ben-password\n";
+    // Only administrators, and a look changes nothing.
+    assert_eq!(with(&app, "POST", "/api/v1/users", &anna, &import(csv, true)).await.0, StatusCode::FORBIDDEN);
+    let look: UserImportResult = serde_json::from_str(&with(&app, "POST", "/api/v1/users", TOKEN, &import(csv, false)).await.1).unwrap();
+    assert_eq!(look.users.iter().map(|u| (u.row, u.outcome)).collect::<Vec<_>>(), [(2, Outcome::Changed), (3, Outcome::New)]);
+    assert!(!look.applied && users().await.len() == 1);
+    // A refused row (no password for a new local user, an unknown directory) keeps the whole table out.
+    let bad = format!("{csv}carl;viewer;;;;\n");
+    let refused: UserImportResult = serde_json::from_str(&with(&app, "POST", "/api/v1/users", TOKEN, &import(&bad, true)).await.1).unwrap();
+    assert!(!refused.applied && refused.users[2].outcome == Outcome::Refused && refused.users[2].error.contains("password"), "{refused:?}");
+    assert!(users().await.len() == 1 && users().await[0].profile.is_empty());
+    let unknown: UserImportResult = serde_json::from_str(&with(&app, "POST", "/api/v1/users", TOKEN, &import("name;provider\ndora;corp\n", true)).await.1).unwrap();
+    assert!(unknown.users[0].error.contains("corp"), "{unknown:?}");
+
+    let (s, text) = with(&app, "POST", "/api/v1/users", TOKEN, &import(csv, true)).await;
+    assert!(s.is_success() && serde_json::from_str::<UserImportResult>(&text).unwrap().applied, "{text}");
+    let all = users().await;
+    let ben = all.iter().find(|u| u.name == "ben").unwrap();
+    assert_eq!((ben.role, ben.groups.join(" ")), (Some(ProjectRole::Viewer), "Planning Site".to_string()));
+    let kept = all.iter().find(|u| u.name == "anna").unwrap();
+    assert_eq!((kept.role, kept.groups.join(" "), kept.profile.phone.as_str()), (Some(ProjectRole::Editor), "Site".to_string(), "123"));
+    // Anna is still signed in with her own password; her session comes with her profile.
+    let (s, text) = with(&app, "POST", "/api/v1/projects", &anna, &CreateRequest { name: "Plant 1".into(), user: String::new(), project: two_pages() }).await;
+    assert_eq!(s, StatusCode::CREATED, "{text}");
+    let (_, text) = with(&app, "GET", "/api/v1/sessions", TOKEN, &()).await;
+    assert_eq!(serde_json::from_str::<SessionList>(&text).unwrap().active[0].profile.full_name, "Anna Berg");
+}
+
+#[test]
+fn a_user_of_a_directory_is_imported_without_a_password() {
+    let mut server = Server { store: Store::in_memory(), sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
+    server.users.set_admin("root", "root-password").unwrap();
+    server.access.config.directories.push(openecraft_auth::Directory { id: "corp".into(), ..Default::default() });
+    let change = |name: &str, password: Option<&str>, provider: &str| {
+        let c = AccountChange::of(name, UserUpdate { password: password.map(String::from), role: Some(ProjectRole::Viewer), ..Default::default() }).ok().unwrap();
+        AccountChange { provider: Some(provider.into()), ..c }
+    };
+    let user = server.change_account(&None, change("dora", None, "CORP")).ok().unwrap();
+    assert_eq!((user.provider.as_str(), user.role), ("corp", Some(ProjectRole::Viewer)));
+    assert!(server.change_account(&None, change("emil", Some("long-password"), "corp")).is_err(), "the directory keeps the password");
+    assert!(server.change_account(&None, change("root", None, "corp")).is_err(), "a local account is none of the directory");
 }
