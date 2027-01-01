@@ -1487,6 +1487,10 @@ PLC variables for Schneider Control Expert (XSY)	用于 Schneider Control Expert
 PLM	PLM
 PLM engineering BOM (JSON)	PLM 工程物料清单 (JSON)
 PV strings	光伏组串
+Pack downwards	向下靠紧
+Pack to the left	向左靠紧
+Pack to the right	向右靠紧
+Pack upwards	向上靠紧
 Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)

@@ -1576,6 +1576,10 @@ PLC variables for Schneider Control Expert (XSY)	Переменные ПЛК д�
 PLM	PLM
 PLM engineering BOM (JSON)	Конструкторская спецификация PLM (JSON)
 PV strings	Фотоэлектрические цепочки
+Pack downwards	Сдвинуть вниз
+Pack to the left	Сдвинуть влево
+Pack to the right	Сдвинуть вправо
+Pack upwards	Сдвинуть вверх
 Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)

@@ -1577,6 +1577,10 @@ PLC variables for Schneider Control Expert (XSY)	Proměnné PLC pro Schneider Co
 PLM	PLM
 PLM engineering BOM (JSON)	Konstrukční kusovník PLM (JSON)
 PV strings	FV stringy
+Pack downwards	Srazit dolů
+Pack to the left	Srazit doleva
+Pack to the right	Srazit doprava
+Pack upwards	Srazit nahoru
 Page / column (3.4.1)	Stránka / sloupec (3.4.1)
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)

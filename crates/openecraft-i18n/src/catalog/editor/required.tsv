@@ -1630,7 +1630,7 @@ Enclosure info	Gehäuseangaben	Infos de l'enveloppe	Datos de la envolvente
 Enclosure system	Gehäusesystem	Système d'armoire	Sistema de armario
 Enclosure {} added	Gehäuse {} angelegt	Enveloppe {} ajoutée	Envolvente {} añadida
 Enclosure {} added in room {}	Gehäuse {} in Raum {} angelegt	Enveloppe {} ajoutée dans la pièce {}	Envolvente {} añadida en la sala {}
-Enclosure {} kg, mounted parts {} kg	Gehäuse {} kg, eingebaute Teile {} kg	Enveloppe {} kg, pièces montées {} kg	Envolvente {} kg, piezas montadas {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Gehäuse {} kg, eingebaute Teile {} kg, Kupferschienen {} kg, Kabel {} kg	Enveloppe {} kg, pièces montées {} kg, barres de cuivre {} kg, câbles {} kg	Envolvente {} kg, piezas montadas {} kg, pletinas de cobre {} kg, cables {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Schaltschränke (+CAB1), Geräte (-M1) und Maschinenorte (+M1) an den Knoten	Armoires (+CAB1), appareils (-M1) et emplacements de machine (+M1) sur les nœuds	Armarios (+CAB1), aparatos (-M1) y ubicaciones de máquina (+M1) en los nodos
 Enclosures and rooms	Gehäuse und Räume	Enveloppes et salles	Envolventes y salas
 Enclosures, devices to place and placed devices	Gehäuse, zu platzierende und platzierte Betriebsmittel	Armoires, appareils à placer et appareils placés	Envolventes, dispositivos por colocar y colocados
@@ -1795,6 +1795,7 @@ First rung	Erste Sprosse	Premier barreau	Primer peldaño
 First slot	Erster Steckplatz	Premier emplacement	Primera ranura
 First value	Erster Wert	Première valeur	Primer valor
 Fit all plastic covers	Alle Kunststoffabdeckungen anbringen	Poser tous les capots plastiques	Colocar todas las cubiertas de plástico
+Fit in	Dazwischen einpassen	Insérer entre	Encajar entre
 Fit into the drawing area	In den Zeichenbereich einpassen	Ajuster à la zone de dessin	Ajustar al área de dibujo
 Fit level	Etage einpassen	Ajuster le niveau	Ajustar el nivel
 Fit onto the page	Auf die Seite einpassen	Ajuster à la page	Ajustar a la página
@@ -2383,6 +2384,7 @@ Led by routing rule {}, {}	Geführt von Verlegeregel {}, {}	Guidé par la règle
 Led by the control points of {}, which is gone	Geführt durch die Stützpunkte von {}, das es nicht mehr gibt	Mené par les points de passage de {}, qui n'existe plus	Guiado por los puntos de paso de {}, que ya no existe
 Left / top edge	Linke / obere Kante	Bord gauche / supérieur	Borde izquierdo / superior
 Left and right	Links und rechts	À gauche et à droite	Izquierda y derecha
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Unverändert ({}): kein Platz, ein Kabelkanal quer darüber, oder etwas darauf Montiertes läge hinter dem Ende	Laissés tels quels ({}) : pas de place, une goulotte en travers, ou un élément monté dessus dépasserait l'extrémité	Se dejan como están ({}): no hay sitio, una canaleta los cruza o algo montado en ellos quedaría más allá del extremo
 Left button	Linke Taste	Bouton gauche	Botón izquierdo
 Left edges	Linke Kanten	Bords gauches	Bordes izquierdos
 Left leaf	Linker Flügel	Vantail gauche	Hoja izquierda
@@ -2403,6 +2405,7 @@ Length of wires that are not routed in the panel layout	Länge der Leitungen, di
 Length {}	Länge {}	Longueur {}	Longitud {}
 Length {} mm	Länge {} mm	Longueur {} mm	Longitud {} mm
 Length; its end moves	Länge; ihr Ende verschiebt sich	Longueur ; son extrémité se déplace	Longitud; su extremo se mueve
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Verlängert oder kürzt die gewählten Schienen, Kanäle und Sammelschienen an beiden Enden bis zum nächsten Kabelkanal oder zum Rand	Allonge ou raccourcit les rails, goulottes et jeux de barres sélectionnés jusqu'à la goulotte la plus proche ou au bord, aux deux extrémités	Alarga o acorta los carriles, canaletas y barras seleccionados hasta la canaleta más cercana o el borde en ambos extremos
 Lengths in inches, the NFPA symbols and the ladder frame of 11 x 17 in whose rungs are numbered after the page (page 20: 2001 to 2060); off: millimetres and IEC	Längen in Zoll, die NFPA-Symbole und der Leiterrahmen von 11 x 17 in, dessen Sprossen nach der Seite nummeriert sind (Seite 20: 2001 bis 2060); aus: Millimeter und IEC	Longueurs en pouces, les symboles NFPA et le cadre en échelle de 11 x 17 in dont les barreaux sont numérotés d'après la page (page 20 : 2001 à 2060) ; désactivé : millimètres et CEI	Longitudes en pulgadas, los símbolos NFPA y el marco de escalera de 11 x 17 in cuyos peldaños se numeran según la página (página 20: 2001 a 2060); desactivado: milímetros e IEC
 Let AI agents use the open project	KI-Agenten das geöffnete Projekt nutzen lassen	Laisser les agents IA utiliser le projet ouvert	Permitir que los agentes de IA usen el proyecto abierto
 Let a script run by itself?	Ein Skript von selbst laufen lassen?	Laisser un script s'exécuter de lui-même ?	¿Dejar que un script se ejecute solo?
@@ -2715,6 +2718,7 @@ Navigators	Navigatoren	Navigateurs	Navegadores
 Nested in {}	Geschachtelt in {}	Imbriqué dans {}	Anidado en {}
 Network system	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
 Neutral exchange file…	Neutrale Austauschdatei…	Fichier d'échange neutre…	Archivo de intercambio neutro…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nie gezählt: Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter, Schläuche und Rohre	Jamais comptés : visserie, entretoises des rails, supports de jeux de barres, flexibles et tubes	Nunca se cuentan: tornillería, separadores de los carriles, soportes de las barras colectoras, mangueras y tubos
 New and recent projects, the demo and example projects, the tutorial and what is new	Neue und zuletzt verwendete Projekte, das Demo- und die Beispielprojekte, das Tutorial und die Neuerungen	Projets nouveaux et récents, le projet de démonstration et les exemples, le tutoriel et les nouveautés	Proyectos nuevos y recientes, el proyecto de demostración y los de ejemplo, el tutorial y las novedades
 New barrier	Neue Abdeckung	Nouvelle barrière	Nueva barrera
 New block	Neuer Block	Nouveau bloc	Nuevo bloque
@@ -2970,6 +2974,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nicht geändert: {}	Non modifié : {}	No modificado: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nicht geändert: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Non modifié : {}. Votre version est conservée dans le volet Serveur de projets.	No modificado: {}. Su versión se conserva en el panel Servidor de proyectos.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Noch nicht angeschlossen: kein Betriebsmittel, kein Kabel. Das Schutzorgan seines Stromkreises wählen.	Pas encore raccordé : aucun appareil, aucun câble. Choisissez l'appareil de protection de son circuit.	Aún no conectado: ningún equipo, ningún cable. Elija el dispositivo de protección de su circuito.
+Not counted, cables without a weight or a route: {}	Nicht gezählt, Kabel ohne Gewicht oder ohne Weg: {}	Non comptés, câbles sans poids ou sans tracé : {}	No contados, cables sin peso o sin recorrido: {}
+Not counted, single wires: {} ({} m routed)	Nicht gezählt, Einzeldrähte: {} ({} m verlegt)	Non comptés, fils simples : {} ({} m tracés)	No contados, hilos sueltos: {} ({} m trazados)
 Not declared	Nicht angegeben	Non déclarée	No declarada
 Not every setting of the settings files of this computer could be read	Nicht jede Einstellung der Einstellungsdateien dieses Computers konnte gelesen werden	Tous les paramètres des fichiers de paramètres de cet ordinateur n'ont pas pu être lus	No se pudieron leer todos los ajustes de los archivos de ajustes de este equipo
 Not found: {}	Nicht gefunden: {}	Introuvable : {}	No encontrado: {}
@@ -3071,6 +3077,7 @@ One category a line, shown first in this order	Eine Kategorie pro Zeile, in dies
 One counter for different identifying letters (-K1, -KT2, -KA3)	Ein Zähler für verschiedene Kennbuchstaben (-K1, -KT2, -KA3)	Un seul compteur pour différentes lettres d'identification (-K1, -KT2, -KA3)	Un solo contador para letras identificativas distintas (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ein Format je Zeile: Objekte, die in allen gleich sind, teilen sich eine Zeile	Un format par ligne : les objets égaux dans tous partagent une ligne	Un formato por línea: los objetos iguales en todos comparten una fila
 One leaf	Ein Flügel	Un vantail	Una hoja
+One length for the rails, ducts and busbars selected	Eine Länge für die gewählten Schienen, Kanäle und Sammelschienen	Une seule longueur pour les rails, goulottes et jeux de barres sélectionnés	Una sola longitud para los carriles, canaletas y barras seleccionados
 One level down	Eine Ebene tiefer	Un niveau plus bas	Un nivel más abajo
 One level up	Eine Ebene höher	Un niveau plus haut	Un nivel más arriba
 One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot	Ein Muster in mm: über 0 ein Strich, unter 0 eine Lücke, 0 ein Punkt	Un motif en mm : au-dessus de 0 un trait, en dessous de 0 un espace, 0 un point	Un patrón en mm: por encima de 0 un trazo, por debajo de 0 un hueco, 0 un punto
@@ -3251,6 +3258,7 @@ PV array {} lies outside the protection of the air-termination system	PV-Anlage 
 PV array {} of building {}: {} modules	PV-Anlage {} von Gebäude {}: {} Module	Champ photovoltaïque {} du bâtiment {} : {} modules	Campo fotovoltaico {} del edificio {}: {} módulos
 PV array {} of building {}: {} modules, {} kWp	PV-Anlage {} von Gebäude {}: {} Module, {} kWp	Champ photovoltaïque {} du bâtiment {} : {} modules, {} kWc	Campo fotovoltaico {} del edificio {}: {} módulos, {} kWp
 PV arrays	PV-Anlagen	Champs photovoltaïques	Campos fotovoltaicos
+Pack	Zusammenschieben	Serrer	Juntar
 Page back to main window	Seite zurück ins Hauptfenster	Remettre la page dans la fenêtre principale	Devolver la página a la ventana principal
 Page beside the 3D view	Seite neben der 3D-Ansicht	Page à côté de la vue 3D	Página junto a la vista 3D
 Page conditions	Seitenbedingungen	Conditions de page	Condiciones de página
@@ -4757,6 +4765,7 @@ The bundle with protections, fixings and connectors in 3D	Das Bündel mit Schutz
 The cable changed while this dialog was open. Reopen it to rename the cable.	Das Kabel wurde bei geöffnetem Dialog geändert. Öffnen Sie den Dialog erneut.	Le câble a changé pendant que cette boîte de dialogue était ouverte. Rouvrez-la pour le renommer.	El cable cambió mientras este diálogo estaba abierto. Vuelva a abrirlo para renombrarlo.
 The cable ends here; from here on its cores run one by one to their connection points, through the slots of the cable ducts too	Das Kabel endet hier; ab hier laufen seine Adern einzeln zu ihren Anschlüssen, auch durch die Schlitze der Kabelkanäle	Le câble se termine ici ; à partir d'ici, ses conducteurs vont un par un à leurs bornes, aussi par les fentes des goulottes	El cable termina aquí; desde aquí sus conductores van uno a uno a sus conexiones, también por las ranuras de las canaletas
 The cable whose shield this symbol connects	Das Kabel, dessen Schirm dieses Symbol anschließt	Le câble dont ce symbole raccorde le blindage	El cable cuya pantalla conecta este símbolo
+The cables are still being routed: their weight may change	Die Kabel werden noch verlegt: ihr Gewicht kann sich ändern	Les câbles sont encore en cours de traçage : leur poids peut changer	Los cables aún se están trazando: su peso puede cambiar
 The canvas shows the symbol with these values; what is not there is faint and can still be selected	Die Zeichenfläche zeigt das Symbol mit diesen Werten; was nicht da ist, ist blass und lässt sich weiter auswählen	La zone de dessin montre le symbole avec ces valeurs ; ce qui n'est pas présent est pâle et reste sélectionnable	El lienzo muestra el símbolo con estos valores; lo que no está presente aparece tenue y se puede seleccionar
 The change request is gone	Der Änderungsantrag ist nicht mehr da	La demande de modification n'existe plus	La solicitud de cambio ya no existe
 The changes are written in English.	Die Änderungen sind auf Englisch geschrieben.	Les modifications sont rédigées en anglais.	Los cambios están escritos en inglés.
@@ -6084,6 +6093,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} items deleted	{} Elemente gelöscht	{} éléments supprimés	{} elementos eliminados
 {} items selected	{} Elemente ausgewählt	{} éléments sélectionnés	{} elementos seleccionados
 {} items, {} %	{} Elemente, {} %	{} éléments, {} %	{} elementos, {} %
+{} kg, incomplete	{} kg, unvollständig	{} kg, incomplet	{} kg, incompleto
 {} library items are the same on both sides.	{} Bibliothekselemente sind auf beiden Seiten gleich.	{} éléments de bibliothèque sont identiques des deux côtés.	{} elementos de biblioteca son iguales en ambos lados.
 {} library items removed	{} Bibliothekselemente entfernt	{} éléments de bibliothèque supprimés	{} elementos de biblioteca eliminados
 {} library items sent	{} Bibliothekselemente gesendet	{} éléments de bibliothèque envoyés	{} elementos de biblioteca enviados

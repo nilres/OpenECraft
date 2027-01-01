@@ -1576,6 +1576,10 @@ PLC variables for Schneider Control Expert (XSY)	Variabile PLC pentru Schneider 
 PLM	PLM
 PLM engineering BOM (JSON)	Listă de materiale de proiectare PLM (JSON)
 PV strings	Șiruri fotovoltaice
+Pack downwards	Alipire în jos
+Pack to the left	Alipire la stânga
+Pack to the right	Alipire la dreapta
+Pack upwards	Alipire în sus
 Page / column (3.4.1)	Pagină / coloană (3.4.1)
 Page designation	Denumirea paginii
 Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)

@@ -1013,7 +1013,7 @@ Emergency unit	应急装置
 Enclosure system	机柜系统
 Enclosure {} added	已添加机柜 {}
 Enclosure {} added in room {}	已在房间 {1} 中添加机柜 {0}
-Enclosure {} kg, mounted parts {} kg	机柜 {} kg，安装的部件 {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	机柜 {} kg，安装的部件 {} kg，铜排 {} kg，电缆 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	节点上的机柜 (+CAB1)、设备 (-M1) 和机器位置 (+M1)
 Enclosures and rooms	机柜和房间
 Enclosures, devices to place and placed devices	机柜、待放置和已放置的设备
@@ -1122,6 +1122,7 @@ First row	第一行
 First rung	第一个梯级
 First value	第一个值
 Fit all plastic covers	安装所有塑料盖板
+Fit in	适配到之间
 Fit into the drawing area	适合绘图区域
 Fit level	适应楼层
 Fit page	适合页面
@@ -1508,6 +1509,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
 Leave repeated values of the first column blank	第一列中重复的值留空
 Left / top edge	左 / 上边缘
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	保持不变 ({})：空间不足、有线槽横穿，或安装在其上的元素将超出末端
 Left button	左键
 Left edges	左边缘
 Left leaf	左门扇
@@ -1521,6 +1523,7 @@ Length of the rod	接地极长度
 Length of wires that are not routed in the panel layout	未在安装板布局中布线的导线长度
 Length {}	长度 {}
 Length {} mm	长度 {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	将所选导轨、线槽和母线的两端延长或缩短到最近的线槽或边缘
 Let AI agents use the open project	允许 AI 智能体使用打开的项目
 Let go	释放
 Lets 10 ms of the simulation pass while it is paused	仿真挂起时使仿真前进 10 ms
@@ -1746,6 +1749,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Navigators	导航器
 Neutral exchange file…	中性交换文件…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	始终不计：紧固件、导轨支架、母线支架、软管和管
 New block	新建块
 New cable	新建电缆
 New change request	新建变更请求
@@ -1900,6 +1904,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	未更改：{}
 Not changed: {}. Your version is kept in the Project server pane.	未更改：{}。你的版本保留在项目服务器窗格中。
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	尚未连接：没有设备，没有电缆。请选择其回路的保护设备。
+Not counted, cables without a weight or a route: {}	未计入，没有重量或路径的电缆：{}
+Not counted, single wires: {} ({} m routed)	未计入，单根导线：{}（已布线 {} m）
 Not every setting of the settings files of this computer could be read	这台计算机的设置文件中并非所有设置都能读取
 Not found: {}	未找到：{}
 Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
@@ -1960,6 +1966,7 @@ On the roof, joined to the air-termination conductors; move it to its place	在�
 One counter for different identifying letters (-K1, -KT2, -KA3)	不同标识字母共用一个计数器 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	每行一个格式：在所有格式中都相同的对象共用一行
 One leaf	单扇
+One length for the rails, ducts and busbars selected	所选导轨、线槽和母线使用同一长度
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
@@ -2095,6 +2102,7 @@ PV array {} lies outside the protection of the air-termination system	光伏阵�
 PV array {} of building {}: {} modules	建筑物 {1} 的光伏阵列 {0}：{2} 块组件
 PV array {} of building {}: {} modules, {} kWp	建筑物 {1} 的光伏阵列 {0}：{2} 块组件，{3} kWp
 PV arrays	光伏阵列
+Pack	靠紧
 Page back to main window	将页面放回主窗口
 Page beside the 3D view	页面与 3D 视图并排
 Page conditions	页条件
@@ -3046,6 +3054,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	浏览器没有设置文件：环境保持程序默认值。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	浏览器不保存设置文件：名称和最近的项目保持程序默认值；撤销步数来自项目或程序默认值。
 The cable whose shield this symbol connects	此符号连接其屏蔽的电缆
+The cables are still being routed: their weight may change	电缆仍在布线：其重量可能改变
 The change request is gone	变更请求已不存在
 The changes are written in English.	更改内容用英文编写。
 The check failed: {}	检查失败：{}
@@ -3866,6 +3875,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	已删除 {} 个项目
 {} items selected	已选择 {} 个元素
 {} items, {} %	{} 个元素，{} %
+{} kg, incomplete	{} kg，不完整
 {} library items removed	已删除 {} 个库项目
 {} library items sent	已发送 {} 个库条目
 {} links created, {} function texts copied	已创建 {} 个关联，已复制 {} 个功能文本

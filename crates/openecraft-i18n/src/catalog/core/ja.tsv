@@ -1509,6 +1509,10 @@ PLC variables for Schneider Control Expert (XSY)	Schneider Control Expert 用 PL
 PLM	PLM
 PLM engineering BOM (JSON)	PLM 設計部品表 (JSON)
 PV strings	PVストリング
+Pack downwards	下に寄せる
+Pack to the left	左に寄せる
+Pack to the right	右に寄せる
+Pack upwards	上に寄せる
 Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)

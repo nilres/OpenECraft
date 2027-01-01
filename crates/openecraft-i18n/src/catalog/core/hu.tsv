@@ -1575,6 +1575,10 @@ PLC variables for Schneider Control Expert (XSY)	PLC-változók a Schneider Cont
 PLM	PLM
 PLM engineering BOM (JSON)	PLM tervezési anyagjegyzék (JSON)
 PV strings	PV-stringek
+Pack downwards	Összetolás lefelé
+Pack to the left	Összetolás balra
+Pack to the right	Összetolás jobbra
+Pack upwards	Összetolás felfelé
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
