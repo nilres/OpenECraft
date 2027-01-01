@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Módosítja a szerelősík nevét, helyét, méretét, fajtáját vagy cikkeit; ami rá van szerelve, vele együtt mozog
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Helyben módosítja egy elhelyezett makró értékeit: szimbólumai megtartják készülékjelölésüket és vezetékeiket. Felsorolja, mi került hozzá, mi tűnt el, és mi írta felül a kézi módosításokat. Elutasítva, ha egy makrón kívüli vezeték elveszítené a csatlakozási pontját
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Csak az ellenőrzöttként elfogadott üzenetek ellenőrzése: a még megtaláltak maradnak, a többi megoldottként szerepel
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Ellenőrzési séma csak erre a futtatásra: a projekt egy sémája neve vagy ID-ja szerint, egy ellenőrzésiséma-fájl vagy annak JSON-ja
 Check the entire project whatever the scope says	A teljes projekt ellenőrzése a hatókörtől függetlenül
@@ -494,6 +495,7 @@ Give the name and the text of the file, or remove	Adja meg a fájl nevét és sz
 Give the segments or the scheme of a plugin, not both	Adja meg a szegmenseket vagy egy bővítmény sémáját, ne mindkettőt
 Give the text of a weather file (epw), synthetic or remove	Adja meg egy időjárási fájl szövegét (epw), synthetic vagy remove
 Give the window (id) or the room	Adja meg az ablakot (id) vagy a helyiséget
+Give values or a value set	Adjon meg értékeket vagy értékkészletet
 Give x and y or a symbol	Adja meg x-et és y-t vagy egy szimbólumot
 Give x and z together	Adja meg együtt az x és z értéket
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Adja meg az x és z értéket egy pont számával: az áthelyezendő pontét vagy azét, amely után új pont adódik hozzá
@@ -1569,6 +1571,7 @@ The library items of the project with their IDs and content hashes	A projekt kö
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
 The linked file, relative to the project folder or absolute	A kapcsolt fájl, a projektmappához képest relatív vagy abszolút
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	A helyiség mennyezetén lévő lámpatestek megmaradnak, és a mezővel együtt világítanak; megadás nélkül: a mező az ő helyükre lép
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	A makró vagy egy azt tartalmazó makrókönyvtár (JSON); paraméter nélküli makróhoz szükséges, amelyet a projekt nem őriz meg
 The message text, kept for the list of accepted messages	Az üzenet szövege, az elfogadott üzenetek listájához megőrizve
 The name must not be empty	A név nem lehet üres
 The name of a report definition must be snake_case: {}	A kimutatásdefiníció nevének snake_case-nek kell lennie: {}

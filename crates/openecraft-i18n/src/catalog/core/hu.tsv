@@ -1162,6 +1162,7 @@ Machine frame	Gépváz
 Machine number	Gépszám
 Macro {} comes from standard {}, further down the list than {}	A(z) {} makró a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Macro {} has no variant {}	A(z) {} makrónak nincs {} változata
+Macro {}: the macro changed since this box was placed. Update the box first	{} makró: a makró megváltozott a doboz elhelyezése óta. Előbb frissítse a dobozt
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. Először frissítse a keretet
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
 Macros {} and {} have the same item number {}	A(z) {} és {} makrónak azonos a tételszáma: {}
@@ -2434,6 +2435,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
+The project does not have the macro {}: its macro library is needed to change the values	A projektben nincs meg a(z) {} makró: az értékek módosításához a makrókönyvtára kell
 The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}

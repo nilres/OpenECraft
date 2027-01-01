@@ -3945,6 +3945,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	{} dispositivos posicionados, {} fios roteados ({} m)
 {} devices renamed	{} dispositivos renomeados
 {} differences to {}	{} diferenças em relação a {}
+{} do not fit	{} não servem
 {} doors	{} portas
 {} down conductors with test joints, {} m of conductors	{} descidas com conexões de medição, {} m de condutores
 {} entries in {}	{} entradas em {}

@@ -959,3 +959,88 @@ fn a_current_box_whose_macro_the_project_replaced_is_offered_the_update() {
     macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap();
     assert_eq!(part(&prj, &prj.pages[0].symbols[0].tag), "SO-3U");
 }
+
+#[test]
+fn a_macro_the_project_does_not_keep_changes_by_that_of_the_library() {
+    let mut m = outlet();
+    (m.parameters, m.combinations, m.bindings, m.variants, m.children) = Default::default();
+    let (mut prj, id) = placed(&m, &[("ROOM", "Hall")]);
+    let (symbol, before) = (prj.pages[0].symbols[0].clone(), prj.clone());
+    let mut lib = MacroLibrary { macros: vec![m], ..Default::default() };
+    let bath = set(&[("ROOM", "Bath")]);
+    assert!(macro_boxes::set_values(&mut prj, 0, id, &bath).unwrap_err().contains(&lib.macros[0].name));
+    assert!(macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("NONE", "x")])).is_err() && prj == before);
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &bath).unwrap();
+    assert_eq!((&prj.pages[0].symbols[0], prj.pages[0].texts[0].text.as_str(), &prj.pages[0].macro_boxes[0].values), (&symbol, "Bath", &values(&[("ROOM", "Bath")])));
+    assert!(prj.component_classes.is_empty());
+    // A macro changed since is drawn only by an update of the box.
+    lib.macros[0].clip.texts[0].text = "Room {ROOM}".into();
+    let before = prj.clone();
+    let b = prj.pages[0].macro_boxes[0].clone();
+    assert!(macro_boxes::update_before(&prj, &b, &lib.macros[0]).is_some());
+    assert!(macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("ROOM", "Hall")])).is_err() && prj == before);
+}
+
+/// A macro without parameters, whose box has no keys: three lamps, two of them alike, and a text.
+fn lamps() -> Macro {
+    let mut m: Macro = from_value(json!({"name": "Lamps"})).unwrap();
+    let lamp = |id: u64, tag: &str, x: f32| drawn_at(id, "lamp", tag, "", p(x, 10.0));
+    let note = TextItem { id: 4, pos: p(20.0, 40.0), text: "{ROOM}".into(), ..Default::default() };
+    m.clip = Clip { symbols: vec![drawn_at(1, "coil", "-K1", "", p(10.0, 10.0)), lamp(2, "-P1", 40.0), lamp(3, "-P2", 70.0)], texts: vec![note], ..Default::default() };
+    m
+}
+
+#[test]
+fn a_box_without_keys_finds_its_items_after_some_were_moved_or_turned() {
+    let (first, id) = placed(&lamps(), &[("ROOM", "Hall")]);
+    let lib = MacroLibrary { macros: vec![lamps()], ..Default::default() };
+    let bath = |prj: &mut Project| macro_boxes::set_values_from(prj, &lib, 0, id, &set(&[("ROOM", "Bath")])).unwrap();
+    // The item at the corner of the drawing.
+    let mut prj = first.clone();
+    prj.pages[0].symbols[0].pos = p(20.0, 20.0);
+    let symbols = prj.pages[0].symbols.clone();
+    assert!(bath(&mut prj).left.is_empty());
+    assert_eq!((prj.pages[0].texts[0].text.as_str(), &prj.pages[0].symbols), ("Bath", &symbols));
+    // All of it, by a quarter turn.
+    let mut prj = first.clone();
+    let pg = &mut prj.pages[0];
+    pg.symbols.iter_mut().for_each(|s| s.rot = 1);
+    for pos in pg.symbols.iter_mut().map(|s| &mut s.pos).chain(pg.texts.iter_mut().map(|t| &mut t.pos)) {
+        *pos = pos.transform(1, false) + p(200.0, 100.0);
+    }
+    bath(&mut prj);
+    assert_eq!(prj.pages[0].texts[0].text, "Bath");
+}
+
+#[test]
+fn another_drawing_loses_no_symbol_that_was_moved_by_hand() {
+    let mut m = lamps();
+    let mut other = m.clip.clone();
+    other.texts[0].text = "Other {ROOM}".into();
+    m.set_variant("B", String::new(), other, String::new());
+    let (mut prj, id) = placed(&m, &[("ROOM", "Hall")]);
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
+    // Both lamps, each to another place.
+    (prj.pages[0].symbols[1].pos, prj.pages[0].symbols[2].pos) = (p(300.0, 20.0), p(20.0, 300.0));
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("variant", "B")])).unwrap();
+    let pg = &prj.pages[0];
+    assert_eq!((pg.symbols.iter().filter(|s| s.sym == "lamp").count(), pg.symbols.len(), pg.texts[0].text.as_str()), (2, 3, "Other Hall"));
+    // One deleted, one moved: which one is open, so that the drawing has both again.
+    let gone = pg.symbols.iter().find(|s| s.sym == "lamp").unwrap().id;
+    ops::delete(&mut prj.pages[0], &BTreeSet::from([gone]));
+    prj.pages[0].symbols.iter_mut().find(|s| s.sym == "lamp").unwrap().pos = p(250.0, 250.0);
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("variant", "")])).unwrap();
+    assert_eq!(prj.pages[0].symbols.iter().filter(|s| s.sym == "lamp").count(), 2);
+}
+
+#[test]
+fn another_drawing_of_a_macro_of_the_library_keeps_the_device() {
+    let mut m: Macro = from_value(json!({"name": "Motor"})).unwrap();
+    m.clip = Clip { symbols: vec![drawn_at(1, "lamp", "-P1", "", p(10.0, 10.0))], ..Default::default() };
+    m.set_variant("SD", String::new(), Clip { symbols: vec![drawn_at(1, "coil", "-K1", "", p(10.0, 10.0))], ..Default::default() }, String::new());
+    let (mut prj, id) = placed(&m, &[]);
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("variant", "SD")])).unwrap();
+    let pg = &prj.pages[0];
+    assert_eq!((pg.symbols.len(), pg.symbols[0].sym.as_str(), pg.macro_boxes[0].variant.as_str()), (1, "coil", "SD"));
+}

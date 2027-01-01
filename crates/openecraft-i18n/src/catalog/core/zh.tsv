@@ -1094,6 +1094,7 @@ Machine frame	机器框架
 Machine number	机器编号
 Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标准 {}，在列表中位于 {} 之后
 Macro {} has no variant {}	宏 {} 没有变体 {}
+Macro {}: the macro changed since this box was placed. Update the box first	宏 {}：放置此边框后宏已更改。请先更新边框
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
 Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
@@ -2312,6 +2313,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The project cannot send its library items to its own folder	项目不能将其库条目发送到自己的文件夹
+The project does not have the macro {}: its macro library is needed to change the values	项目中没有宏 {}：更改值需要其宏库
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）

@@ -1165,6 +1165,7 @@ Machine frame	Telaio della macchina
 Machine number	Numero macchina
 Macro {} comes from standard {}, further down the list than {}	La macro {} viene dalla norma {}, più in basso nell'elenco di {}
 Macro {} has no variant {}	La macro {} non ha la variante {}
+Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: la macro è cambiata da quando questo riquadro è stato posizionato. Aggiornare prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. Aggiorna prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
 Macros {} and {} have the same item number {}	Le macro {} e {} hanno lo stesso numero di elemento {}
@@ -2442,6 +2443,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La tabella degli stili di stampa viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The project cannot be written as files: {}	Il progetto non può essere scritto come file: {}
 The project cannot send its library items to its own folder	Il progetto non può inviare i suoi elementi di libreria alla propria cartella
+The project does not have the macro {}: its macro library is needed to change the values	Il progetto non ha la macro {}: per modificare i valori serve la sua libreria di macro
 The project does not open: {}	Il progetto non si apre: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}

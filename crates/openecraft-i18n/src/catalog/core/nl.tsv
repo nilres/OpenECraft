@@ -1165,6 +1165,7 @@ Machine frame	Machineframe
 Machine number	Machinenummer
 Macro {} comes from standard {}, further down the list than {}	Macro {} komt uit norm {}, verder omlaag in de lijst dan {}
 Macro {} has no variant {}	Macro {} heeft geen variant {}
+Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
 Macros {} and {} have the same item number {}	Macro's {} en {} hebben hetzelfde itemnummer {}
@@ -2443,6 +2444,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project cannot send its library items to its own folder	Het project kan zijn bibliotheekitems niet naar zijn eigen map verzenden
+The project does not have the macro {}: its macro library is needed to change the values	Het project heeft de macro {} niet: de macrobibliotheek is nodig om de waarden te wijzigen
 The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}

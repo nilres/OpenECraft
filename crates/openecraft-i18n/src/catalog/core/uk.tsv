@@ -1162,6 +1162,7 @@ Machine frame	Рама машини
 Machine number	Номер машини
 Macro {} comes from standard {}, further down the list than {}	Макрос {} походить зі стандарту {}, нижче у списку, ніж {}
 Macro {} has no variant {}	Макрос {} не має варіанта {}
+Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос змінився після розміщення цієї рамки. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
 Macros {} and {} have the same item number {}	Макроси {} і {} мають однаковий номер елемента {}
@@ -2434,6 +2435,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project cannot send its library items to its own folder	Проєкт не може надіслати свої елементи бібліотеки до власної папки
+The project does not have the macro {}: its macro library is needed to change the values	Проєкт не має макросу {}: для зміни значень потрібна його бібліотека макросів
 The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}

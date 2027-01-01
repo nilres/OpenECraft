@@ -194,6 +194,13 @@ Drähte im Weg sind, bleibt unverändert und wird genannt. Eine Eingabe, die das
 Symbol vorgibt, wird am Makro geändert, nicht am Symbol. Die Prüfung *Werte platzierter Makros*
 (`macro_values`) nennt Makros, deren Werte nicht mehr passen oder deren Symbole gelöscht wurden.
 
+Das geht auch bei Makros, die nur Platzhalter haben. Das Projekt behält ein solches Makro nicht, seine Werte ändern sich
+deshalb mit dem Makro der Makrobibliothek (`macro` des Befehls), solange es das ist, aus dem der Kasten platziert wurde; ein
+*in der Bibliothek geändertes* wird zuerst aktualisiert. Auch ein **Wertesatz** lässt sich wählen (`preset`): Er tritt an die
+Stelle der angegebenen Parameter, und ein Platzhalter, den er leer lässt oder nicht nennt, bleibt. Angeboten werden nur die Wertesätze, die
+zur Variante und zu den Kombinationen passen, hier und unter *Einfügen mit*; der Mauszeiger auf *passen nicht* nennt die
+übrigen mit dem Grund.
+
 *Eigenschaften* zeigt diese Werte als Felder, wenn etwas von einem platzierten Makro ausgewählt
 ist oder auf einer Seite aus einem Makro nichts. Angeboten werden nur Werte, für die es eine
 Kombination gibt. Ein früher angegebener Wert, der nicht zum neuen passt, weicht: Drei

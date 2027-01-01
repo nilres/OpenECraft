@@ -1165,6 +1165,7 @@ Machine frame	Maskinramme
 Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer fra standarden {}, længere nede i listen end {}
 Macro {} has no variant {}	Makroen {} har ingen variant {}
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makroen er ændret, siden denne boks blev placeret. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
 Macros {} and {} have the same item number {}	Makroerne {} og {} har samme elementnummer {}
@@ -2438,6 +2439,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project cannot send its library items to its own folder	Projektet kan ikke sende sine bibliotekselementer til sin egen mappe
+The project does not have the macro {}: its macro library is needed to change the values	Projektet har ikke makroen {}: dens makrobibliotek er nødvendigt for at ændre værdierne
 The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}

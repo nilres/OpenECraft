@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Змінює назву, положення, розмір, вид або артикули монтажної площини; усе, що на ній змонтовано, переміщується разом із нею
 Changes the properties of a wire	Змінює властивості проводу
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Змінює систему, розмір і компоненти корпусу (цоколь, приєднані сторони, фланцева панель); прив’язані елементи слідують за ними
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Змінює значення розміщеного макросу на місці: його символи зберігають позначення пристроїв і проводи. Перелічує, що додано, вилучено й записано поверх ручних змін. Відхиляється, якщо провід поза макросом втратив би свою точку підключення
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Перевірити лише повідомлення, прийняті як перевірені: знайдені знову залишаються, решта наводиться як усунені
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Схема перевірки лише для цього запуску: схема проєкту за назвою або ID, файл схеми перевірки або його JSON
 Check the entire project whatever the scope says	Перевірити весь проєкт незалежно від області
@@ -494,6 +495,7 @@ Give the name and the text of the file, or remove	Вкажіть назву та
 Give the segments or the scheme of a plugin, not both	Вкажіть сегменти або схему плагіна, але не обидва
 Give the text of a weather file (epw), synthetic or remove	Вкажіть текст файлу погоди (epw), synthetic або remove
 Give the window (id) or the room	Вкажіть вікно (id) або приміщення
+Give values or a value set	Укажіть значення або набір значень
 Give x and y or a symbol	Вкажіть x і y або символ
 Give x and z together	Вкажіть x і z разом
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Вкажіть x і z з номером однієї точки: точки, яку переміщують, або точки, після якої додають нову
@@ -1569,6 +1571,7 @@ The library items of the project with their IDs and content hashes	Елемен�
 The line of a crossing is vertical or horizontal, not {}	Лінія перехрестя – vertical або horizontal, а не {}
 The linked file, relative to the project folder or absolute	Пов’язаний файл, відносно теки проєкту або абсолютний
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Світильники на стелі приміщення залишаються та світять разом із полем; без: поле займає їхнє місце
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Макрос або бібліотека макросів із ним (JSON); потрібно для макросу без параметрів, який проєкт не зберігає
 The message text, kept for the list of accepted messages	Текст повідомлення, що зберігається для списку прийнятих повідомлень
 The name must not be empty	Назва не може бути порожньою
 The name of a report definition must be snake_case: {}	Назва визначення звіту має бути у форматі snake_case: {}

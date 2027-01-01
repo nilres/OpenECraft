@@ -3950,6 +3950,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	Umieszczone urządzenia: {}, poprowadzone przewody: {} ({} m)
 {} devices renamed	Zmieniono nazwy urządzeń: {}
 {} differences to {}	Różnice w stosunku do {1}: {0}
+{} do not fit	{} nie pasuje
 {} doors	Drzwi: {}
 {} down conductors with test joints, {} m of conductors	{} przewodów odprowadzających ze złączami kontrolnymi, {} m przewodów
 {} entries in {}	Wpisy w {1}: {0}

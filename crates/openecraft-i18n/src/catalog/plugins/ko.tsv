@@ -169,6 +169,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	장착면의 이름, 위치, 크기, 종류 또는 부품을 변경합니다. 그 위에 장착된 것은 함께 이동합니다
 Changes the properties of a wire	전선의 속성을 변경합니다
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	외함의 시스템, 크기 및 구성 요소(받침대, 결합된 측면, 글랜드 플레이트)를 변경합니다. 앵커가 있는 항목이 따라갑니다
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	배치된 매크로의 값을 제자리에서 변경합니다. 심볼의 장치 태그와 전선은 유지됩니다. 추가, 제거 및 수동 변경을 덮어쓰기한 항목을 나열합니다. 매크로 외부의 전선이 연결점이 없어지게 되면 거부됩니다
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	확인됨으로 승인된 메시지만 검사: 여전히 발견되는 메시지는 남고 나머지는 해결됨으로 나열됩니다
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	이번 실행에만 쓰는 검사 스키마: 프로젝트의 스키마(이름 또는 ID), 검사 스키마 파일 또는 그 JSON
 Check the entire project whatever the scope says	범위와 관계없이 전체 프로젝트 검사
@@ -489,6 +490,7 @@ Give the month and the day together	월과 일을 함께 지정하세요
 Give the name and the text of the file, or remove	파일의 이름과 텍스트를 지정하거나 remove
 Give the text of a weather file (epw), synthetic or remove	기상 파일(epw)의 텍스트, synthetic 또는 remove를 지정하세요
 Give the window (id) or the room	창문(ID) 또는 방을 지정하세요
+Give values or a value set	값 또는 값 세트를 지정하세요
 Give x and y or a symbol	x와 y 또는 기호를 지정하십시오
 Give x and z together	x와 z를 함께 지정하세요
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	x, z와 함께 점 번호를 지정하세요: 이동할 점 또는 새 점을 뒤에 추가할 점
@@ -1547,6 +1549,7 @@ The library items of the project with their IDs and content hashes	프로젝트�
 The line of a crossing is vertical or horizontal, not {}	교차의 선은 vertical 또는 horizontal입니다. {}은(는) 아닙니다
 The linked file, relative to the project folder or absolute	연결된 파일, 프로젝트 폴더 기준 상대 경로 또는 절대 경로
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	방의 천장에 있는 조명기구는 그대로 배열과 함께 빛을 냅니다. 없으면: 배열이 그 자리를 대신합니다
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	매크로 또는 그것을 포함하는 매크로 라이브러리(JSON). 프로젝트가 보관하지 않는, 매개변수 없는 매크로에 필요합니다
 The message text, kept for the list of accepted messages	승인된 메시지 목록에 보관되는 메시지 텍스트
 The name must not be empty	이름은 비워 둘 수 없습니다
 The name of a report definition must be snake_case: {}	보고서 정의의 이름은 snake_case여야 합니다: {}

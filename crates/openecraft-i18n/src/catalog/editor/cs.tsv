@@ -3945,6 +3945,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	Umístěno přístrojů: {}, vedeno vodičů: {} ({} m)
 {} devices renamed	Přejmenováno {} přístrojů
 {} differences to {}	Rozdíly oproti {1}: {0}
+{} do not fit	{} se nehodí
 {} doors	Dveře: {}
 {} down conductors with test joints, {} m of conductors	{} svodů se zkušebními svorkami, {} m vodičů
 {} entries in {}	Položky v {1}: {0}

@@ -3818,6 +3818,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	장치 {}개 배치됨, 전선 {}개 배선됨({} m)
 {} devices renamed	장치 {}개의 이름을 바꿨습니다
 {} differences to {}	{1}와(과)의 차이점 {0}개
+{} do not fit	{}개는 맞지 않음
 {} doors	문 {}개
 {} down conductors with test joints, {} m of conductors	시험 단자가 있는 인하 도선 {}개, 도체 {} m
 {} entries in {}	{1}의 항목 {0}개

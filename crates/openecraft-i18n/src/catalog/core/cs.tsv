@@ -1164,6 +1164,7 @@ Machine frame	Rám stroje
 Machine number	Číslo stroje
 Macro {} comes from standard {}, further down the list than {}	Makro {} pochází z normy {}, níže v seznamu než {}
 Macro {} has no variant {}	Makro {} nemá variantu {}
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro se od umístění tohoto rámečku změnilo. Nejprve aktualizujte rámeček
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Nejprve rámeček aktualizujte
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Aktualizace rámečku místo něj nakreslí makro normy {}
 Macros {} and {} have the same item number {}	Makra {} a {} mají stejné číslo položky {}
@@ -2437,6 +2438,7 @@ The plot frame {} comes from the standard {}: to change the project's own, remov
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project cannot send its library items to its own folder	Projekt nemůže odeslat své položky knihovny do vlastní složky
+The project does not have the macro {}: its macro library is needed to change the values	Projekt nemá makro {}: ke změně hodnot je potřeba jeho knihovna maker
 The project does not open: {}	Projekt nelze otevřít: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}

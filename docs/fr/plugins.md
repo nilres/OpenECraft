@@ -1435,8 +1435,10 @@ espaces réservés et dans les entrées de ses symboles ; ses liaisons n'atteign
 propres dessins.
 
 `set_macro_values` (`macro_box` : l'identifiant donné par `insert_macro` ou `list_macro_boxes`,
-`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée avec
-des paramètres, en une étape ; null retire une valeur, celles qui ne sont pas nommées restent.
+`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée,
+en une étape ; null retire une valeur, celles qui ne sont pas nommées restent. `preset` nomme un jeu de valeurs de la macro,
+sur lequel `values` priment ; l'un des deux est nécessaire. `macro` (la macro ou une bibliothèque, JSON) est nécessaire pour
+une macro sans paramètres, que le projet ne garde pas.
 Elle renvoie les identifiants `added` et `removed`, `removed_devices`, `overwritten` (valeurs
 saisies à la main que la macro a remplacées, avec `id` ou `device`, `property` et l'ancienne
 `value`) et `left` (fils et graphiques modifiés à la main qui restent tels quels ;

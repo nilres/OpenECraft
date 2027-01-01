@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Altera o nome, a posição, o tamanho, o tipo ou os artigos de um plano de montagem; o que está montado nele move-se com ele
 Changes the properties of a wire	Altera as propriedades de um fio
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Altera o sistema, o tamanho e os componentes de um gabinete (base, lados acoplados, placa de entrada de cabos); os itens ancorados acompanham
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Altera no lugar os valores de uma macro colocada: seus símbolos mantêm as identificações de dispositivo e os fios. Lista o que foi adicionado, removido e escrito por cima de alterações feitas à mão. Recusado quando um fio fora da macro perderia seu ponto de conexão
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Verificar somente as mensagens aceitas como verificadas: as ainda encontradas ficam, as outras são listadas como resolvidas
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Esquema de verificação somente para esta execução: um do projeto pelo nome ou ID, um arquivo de esquema de verificação ou seu JSON
 Check the entire project whatever the scope says	Verificar o projeto inteiro, qualquer que seja o escopo
@@ -495,6 +496,7 @@ Give the name and the text of the file, or remove	Informe o nome e o texto do ar
 Give the segments or the scheme of a plugin, not both	Indique os segmentos ou o esquema de um plugin, não ambos
 Give the text of a weather file (epw), synthetic or remove	Informe o texto de um arquivo de clima (epw), synthetic ou remove
 Give the window (id) or the room	Informe a janela (id) ou a sala
+Give values or a value set	Indique valores ou um conjunto de valores
 Give x and y or a symbol	Informe x e y ou um símbolo
 Give x and z together	Informe x e z juntos
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Informe x e z com o número de um ponto: o ponto que é movido ou o ponto após o qual um novo é adicionado
@@ -1570,6 +1572,7 @@ The library items of the project with their IDs and content hashes	Os itens de b
 The line of a crossing is vertical or horizontal, not {}	A linha de um cruzamento é vertical ou horizontal, não {}
 The linked file, relative to the project folder or absolute	O arquivo vinculado, relativo à pasta do projeto ou absoluto
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	As luminárias no teto da sala permanecem e brilham com o campo; sem: o campo toma o lugar delas
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	A macro, ou uma biblioteca de macros com ela (JSON); necessária para uma macro sem parâmetros, que o projeto não guarda
 The message text, kept for the list of accepted messages	O texto da mensagem, mantido para a lista de mensagens aceitas
 The name must not be empty	O nome não pode ficar vazio
 The name of a report definition must be snake_case: {}	O nome de uma definição de relatório deve ser snake_case: {}

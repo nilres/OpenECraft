@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Wijzigt de naam, plaats, grootte, soort of artikelen van een montagevlak; wat erop gemonteerd is, gaat mee
 Changes the properties of a wire	Wijzigt de eigenschappen van een draad
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Wijzigt het systeem, het formaat en de componenten van een behuizing (sokkel, gekoppelde zijden, wartelplaat); verankerde elementen volgen
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Wijzigt waarden van een geplaatste macro ter plaatse: de symbolen behouden hun apparaatcoderingen en draden. Somt op wat is toegevoegd, verwijderd en over handmatige wijzigingen heen is geschreven. Geweigerd als een draad buiten de macro zijn aansluitpunt zou verliezen
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Alleen de als gecontroleerd geaccepteerde meldingen controleren: die nog gevonden worden blijven, de andere worden als opgelost vermeld
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Controleschema alleen voor deze controle: een van het project op naam of ID, een controleschemabestand of de JSON ervan
 Check the entire project whatever the scope says	Het hele project controleren, ongeacht het bereik
@@ -495,6 +496,7 @@ Give the name and the text of the file, or remove	Geef de naam en de tekst van h
 Give the segments or the scheme of a plugin, not both	Geef de segmenten of het schema van een plugin op, niet beide
 Give the text of a weather file (epw), synthetic or remove	Geef de tekst van een weerbestand (epw), synthetisch of verwijder
 Give the window (id) or the room	Geef het raam (id) of de ruimte op
+Give values or a value set	Geef waarden of een waardenset op
 Give x and y or a symbol	Geef x en y of een symbool op
 Give x and z together	Geef x en z samen op
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Geef x en z op met het nummer van één punt: het punt dat wordt verplaatst of het punt waarna een nieuw wordt toegevoegd
@@ -1570,6 +1572,7 @@ The library items of the project with their IDs and content hashes	De bibliothee
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	De armaturen op het plafond van de ruimte blijven en branden met het veld; zonder: het veld neemt hun plaats in
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	De macro, of een macrobibliotheek met die macro (JSON); nodig voor een macro zonder parameters, die het project niet bewaart
 The message text, kept for the list of accepted messages	De meldingstekst, bewaard voor de lijst met geaccepteerde meldingen
 The name must not be empty	De naam mag niet leeg zijn
 The name of a report definition must be snake_case: {}	De naam van een rapportdefinitie moet snake_case zijn: {}

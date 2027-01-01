@@ -193,6 +193,13 @@ que ses fils empêchent de changer, reste telle quelle et est nommée. Une entr�
 placées* (`macro_values`) liste les macros dont les valeurs ne conviennent plus et celles dont des
 symboles ont été supprimés.
 
+Cela vaut aussi pour les macros qui n'ont que des espaces réservés. Le projet ne garde pas une telle macro ; ses valeurs se
+modifient donc par la macro de la bibliothèque de macros (`macro` de la commande), tant que c'est celle dont la boîte est issue ;
+une macro *modifiée dans la bibliothèque* est d'abord mise à jour. On peut aussi choisir un **jeu de valeurs** (`preset`) : il
+remplace les paramètres donnés, et un espace réservé qu'il laisse vide ou ne nomme pas reste. Seuls sont proposés les jeux de valeurs qui
+conviennent à la variante et aux combinaisons, ici et sous *Insérer avec* ; le pointeur sur *ne conviennent pas* nomme les
+autres avec la raison.
+
 *Propriétés* montre ces valeurs comme champs quand un élément d'une macro placée est sélectionné,
 ou rien sur une page issue d'une macro. Seules les valeurs qui ont une combinaison sont proposées.
 Une valeur donnée auparavant qui ne va pas avec la nouvelle cède : trois socles amènent USB, même

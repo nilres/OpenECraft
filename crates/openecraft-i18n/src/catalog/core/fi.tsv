@@ -739,7 +739,6 @@ Cover sheet, table of contents, schematic pages with function and location, devi
 Create projects	Luo projekteja
 Creation date	Luontipäivä
 Cross fitting	Ristiliitin
-Cross reference	Ristiviittaus
 Cross reference display	Ristiviittausten näyttö
 Cross-section and cut length	Poikkipinta-ala ja katkaisupituus
 Cross-section of the motor circuit	Moottoripiirin poikkipinta-ala
@@ -1652,6 +1651,7 @@ Macro {} representation {} is defined twice (page {})	Makron {} esitystapa {} on
 Macro {} variant {} is defined twice (page {})	Makron {} muunnelma {} on määritetty kahdesti (sivu {})
 Macro {}: an option switches some of its items off. Switch it on to change the macro	Makro {}: optio kytkee osan sen kohteista pois päältä. Kytke se päälle makron muuttamiseksi
 Macro {}: missing on the page: {}	Makro {}: puuttuu sivulta: {}
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro on muuttunut tämän laatikon sijoittamisen jälkeen. Päivitä ensin laatikko
 Macro {}: the project does not have it, so its values cannot be changed	Makro {}: projektissa ei ole sitä, joten sen arvoja ei voi muuttaa
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
@@ -3507,7 +3507,6 @@ The macro is empty	Makro on tyhjä
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The macro {} contains others, which the rule does not insert and a component would	Makro {} sisältää muita makroja, joita sääntö ei lisää mutta komponentti lisäisi
 The macro {} has more than {} components with these values	Makrolla {} on näillä arvoilla yli {} komponenttia
-The macro {} has no parameters	Makrolla {} ei ole parametreja
 The macro {} is a part of a page: components are macros of a whole page, or macros without a drawing that only contain others	Makro {} on osa sivua: komponentit ovat koko sivun makroja tai piirustuksettomia makroja, jotka sisältävät vain muita makroja
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Osan makrolla {} on sama nimi kuin toisella makrolla standardissa {}: makrokehysten päivitys korvaisi sen piirustuksen
 The macro {} reads a value named variant, which chooses the variant of a component	Makro {} lukee variant-nimisen arvon, joka valitsee komponentin variantin
@@ -3611,6 +3610,7 @@ The project cannot be written as files: {}	Projektia ei voi kirjoittaa tiedostoi
 The project cannot send its library items to its own folder	Projekti ei voi lähettää kirjastokohteitaan omaan kansioonsa
 The project data	Projektin tiedot
 The project defines its potentials, but this one is only drawn, so its wires take the colour and cross-section of the project. Fix: define it in the Potentials pane, or correct its name if it is misspelt.	Projekti määrittää potentiaalinsa, mutta tämä on vain piirretty, joten sen johdot ottavat projektin värin ja poikkipinta-alan. Korjaus: määritä se Potentiaalit-paneelissa tai korjaa sen nimi, jos se on kirjoitettu väärin.
+The project does not have the macro {}: its macro library is needed to change the values	Projektissa ei ole makroa {}: arvojen muuttamiseen tarvitaan sen makrokirjasto
 The project does not keep a rule of the rule sets it is verified against; the message gives the rule and its source. Fix: change the object named as the rule asks, or correct or switch off the rule in its rule set if it does not apply here.	Projekti ei noudata jotakin tarkistuksessa käytettyjen sääntöjoukkojen sääntöä; ilmoitus kertoo säännön ja sen lähteen. Korjaus: muuta mainittua kohdetta säännön mukaisesti tai korjaa tai poista sääntö käytöstä sääntöjoukossaan, jos se ei päde tässä.
 The project does not open: {}	Projekti ei avaudu: {}
 The project draws a symbol whose definition is in none of its libraries, so nothing is shown and its connections are lost. Fix: import the library the symbol comes from, or replace the symbol.	Projekti piirtää symbolin, jonka määritystä ei ole missään sen kirjastoista, joten mitään ei näytetä ja sen kytkennät katoavat. Korjaus: tuo kirjasto, josta symboli on peräisin, tai korvaa symboli.

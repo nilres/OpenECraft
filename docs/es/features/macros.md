@@ -190,6 +190,13 @@ impiden, queda como está y se nombra. Una entrada que la macro da a un símbolo
 macro, no en el símbolo. La comprobación *Valores de macros colocadas* (`macro_values`) lista las
 macros cuyos valores ya no encajan y aquellas cuyos símbolos se borraron.
 
+Esto vale también para las macros que solo tienen marcadores de posición. El proyecto no conserva una macro así, por lo que sus
+valores se cambian con la macro de la biblioteca de macros (`macro` del comando), mientras sea aquella con la que se colocó la
+caja; una *cambiada en la biblioteca* se actualiza primero. También se puede elegir un **conjunto de valores** (`preset`): ocupa
+el lugar de los parámetros indicados, y un marcador de posición que deja vacío o no nombra se conserva. Solo se ofrecen los conjuntos de
+valores que encajan con la variante y las combinaciones, aquí y en *Insertar con*; el puntero sobre *no encajan* nombra los
+demás con el motivo.
+
 *Propiedades* muestra estos valores como campos cuando está seleccionado algo de una macro
 colocada, o nada en una página hecha con una macro. Solo se ofrecen los valores que tienen una
 combinación. Un valor indicado antes que no encaja con el nuevo cede: tres salidas traen USB,

@@ -3815,6 +3815,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	已放置 {} 个设备，已布线 {} 条导线（{} m）
 {} devices renamed	已重命名 {} 个设备
 {} differences to {}	与 {1} 有 {0} 处差异
+{} do not fit	{} 个不适用
 {} doors	{} 扇门
 {} down conductors with test joints, {} m of conductors	{} 根带测试接头的引下线，{} m 导体
 {} entries in {}	{1} 中有 {0} 个条目

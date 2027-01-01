@@ -336,7 +336,7 @@ Changes the system, size and components of an enclosure (plinth, bayed sides, gl
 Changes the tag, description, part number or field length of a harness	Muuttaa johdinsarjan tunnusta, kuvausta, osanumeroa tai kenttäpituutta
 Changes the value, the axis or the use of a constraint	Muuttaa rajoitteen arvoa, akselia tai käyttöä
 Changes type, cores, cross-section, length, description or medium of a cable; wires keep their place when the cores are renamed	Muuttaa kaapelin tyyppiä, johtimia, poikkipinta-alaa, pituutta, kuvausta tai väliainetta; johtimet säilyttävät paikkansa, kun johtimia nimetään uudelleen
-Changes values of a placed macro with parameters in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Muuttaa sijoitetun parametroidun makron arvoja paikallaan: sen symbolit säilyttävät laitetunnuksensa ja johtonsa. Luettelee lisätyt, poistetut ja käsin tehdyt muutokset, jotka korvattiin. Hylätään, jos makron ulkopuolinen johto menettäisi liitäntäpisteensä
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Muuttaa sijoitetun makron arvoja paikallaan: sen symbolit säilyttävät laitetunnuksensa ja johtimensa. Luettelee, mitä lisättiin, poistettiin ja kirjoitettiin käsin tehtyjen muutosten päälle. Hylätään, jos makron ulkopuolinen johdin menettäisi liitäntäpisteensä
 Changes values, structure identifiers and the section of a configuration; those not named stay	Muuttaa konfiguraation arvoja, rakennetunnuksia ja osiota; mainitsemattomat pysyvät ennallaan
 Changes, adds or removes a view of a model view page: direction, doors, overall dimensions and place on the page (all views at the scale of the page, set_page --scale)	Muuttaa, lisää tai poistaa mallinäkymäsivun näkymän: suunta, ovet, päämitat ja sijainti sivulla (kaikki näkymät sivun mittakaavassa, set_page --scale)
 Channel designation (empty: that of the function template of the card's part)	Kanavatunnus (tyhjä: kortin osan toimintomallin tunnus)
@@ -894,6 +894,7 @@ Give the settings to change	Anna muutettavat asetukset
 Give the text of a weather file (epw), synthetic or remove	Anna säätiedoston (epw) teksti, synteettinen tai poista
 Give the window (id) or the room	Anna ikkuna (tunnus) tai tila
 Give two points	Anna kaksi pistettä
+Give values or a value set	Anna arvot tai arvojoukko
 Give x and y or a connection point (to)	Anna x ja y tai liitäntäpiste (to)
 Give x and y or a symbol	Anna x ja y tai symboli
 Give x and z of the plant or easting and northing	Anna laitoksen x ja z tai itä- ja pohjoiskoordinaatti
@@ -2926,6 +2927,7 @@ The linked file, relative to the project folder or absolute	Linkitetty tiedosto,
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Tilan katon valaisimet pysyvät ja palavat kentän kanssa; ilman: kenttä ottaa niiden paikan
 The machines cannot make a part of the enclosure as planned: a cutout, hole or copper bar does not fit the machine, its tools or the material, a program changed since it was handed off, or the workshop reported a problem. Fix: change the cutout or bar, choose another machine or tool, or hand off the changed program again.	Koneet eivät pysty valmistamaan kotelon osaa suunnitellusti: aukko, reikä tai kuparikisko ei sovi koneelle, sen työkaluille tai materiaalille, ohjelmaa on muutettu luovutuksen jälkeen tai konepaja ilmoitti ongelmasta. Korjaus: muuta aukkoa tai kiskoa, valitse toinen kone tai työkalu tai luovuta muutettu ohjelma uudelleen.
 The macro has no symbol or text with id {}	Makrossa ei ole symbolia tai tekstiä tunnisteella {}
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makro tai makrokirjasto, jossa se on (JSON); tarvitaan makrolle, jolla ei ole parametreja ja jota projekti ei säilytä
 The maker phases out or no longer makes a part of the project, so it may not be available when the panel is built or repaired. Fix: replace the part by the successor the message names or by another one that is still made.	Valmistaja on poistamassa projektin osaa valikoimasta tai ei enää valmista sitä, joten sitä ei ehkä ole saatavilla kaappia rakennettaessa tai korjattaessa. Korjaus: korvaa osa viestissä nimetyllä seuraajalla tai toisella yhä valmistettavalla osalla.
 The message text, kept for the list of accepted messages	Ilmoituksen teksti, säilytetään hyväksyttyjen ilmoitusten luetteloa varten
 The middle of the view on the page in mm from the top left corner of the drawing area: x,y; auto: beside the other views	Näkymän keskipiste sivulla millimetreinä piirustusalueen vasemmasta yläkulmasta: x,y; auto: muiden näkymien vieressä

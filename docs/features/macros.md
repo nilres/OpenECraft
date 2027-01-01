@@ -173,6 +173,12 @@ whose wires stand in the way, is left as it is and named. An input that the macr
 symbol is changed at the macro, not at the symbol. The check *Values of placed macros*
 (`macro_values`) lists macros whose values no longer fit and whose symbols were deleted.
 
+This works for macros with placeholders alone too. The project does not keep such a macro, so its values are changed by the
+macro of the macro library (`macro` of the command), as long as that is the one the box was placed from; one *changed in the
+library* is updated first. A **value set** can be chosen as well (`preset`): it takes the place of the parameters given, and a
+placeholder it leaves blank or does not name stays. Offered are only the value sets that fit the variant and the combinations, here and
+at *Insert with*; resting the pointer on *do not fit* names the others with the reason.
+
 *Properties* shows these values as fields when something of a placed macro is selected, or
 nothing on a page made from one. Only values that have a combination are offered. A value
 given before that does not go with the new one gives way: choosing three outlets brings USB,

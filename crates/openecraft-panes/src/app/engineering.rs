@@ -400,13 +400,9 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     card(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
                             card_header(ui, tr("Insert with"));
-                            egui::ComboBox::from_id_salt("useset").selected_text(tr("value set…")).show_ui(ui, |ui| {
-                                for vs in &m.value_sets {
-                                    if ui.button(&vs.name).clicked() {
-                                        *values = vs.values.clone();
-                                    }
-                                }
-                            });
+                            if let Some(chosen) = super::macro_values_ui::set_menu(ui, egui::Id::unique("useset"), &checked.sets, values) {
+                                *values = chosen;
+                            }
                         });
                         egui::Grid::new("insertvalues").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                             for (ph, label) in &labels {

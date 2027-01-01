@@ -453,6 +453,22 @@ pub fn update_first(prj: &Project, b: &MacroBox) -> Option<String> {
     })
 }
 
+/// The macro to give the box `b` other values by: that of the project ([`changeable`]), else, as of a macro with
+/// placeholders alone, which no project keeps, the one an insertion by its name finds ([`crate::macros::find`]).
+pub fn to_change<'a>(prj: &'a Project, lib: &'a MacroLibrary, b: &MacroBox) -> Option<&'a Macro> {
+    changeable(prj, b).or_else(|| crate::macros::find(prj, lib, &b.name))
+}
+
+/// Why the box `b` has to be updated before the macro `m` ([`to_change`]) gives it other values: [`update_first`], or
+/// `m` is not the one it was placed from any more.
+pub fn update_before(prj: &Project, b: &MacroBox, m: &Macro) -> Option<String> {
+    if changeable(prj, b).is_some() {
+        return update_first(prj, b);
+    }
+    let same = of_box(m, &b.variant, b).is_some_and(|m| source(&m) == b.source);
+    (!same).then(|| tr_fmt!("Macro {}: the macro changed since this box was placed. Update the box first", b.name))
+}
+
 /// Whether to offer the update for the box `b`: its macro changed, or the project has another one than it was placed
 /// from, whose place the update gives back to that of the library.
 pub fn to_update(prj: &Project, lib: &MacroLibrary, b: &MacroBox) -> bool {
@@ -473,16 +489,22 @@ pub fn other_in_standard(prj: &Project, m: &Macro) -> Option<String> {
 
 /// Gives the box `id` of page `page_i` other values: `set` on top of those it has, `None` for one that is not given
 /// any more. Its items change in place, as [`change::apply`] says, by the macro it was placed from. Refused for a box whose
-/// macro the project does not keep, for one to update first ([`update_first`]) and for one of a generated page.
+/// macro the project does not have, for one to update first ([`update_before`]) and for one of a generated page.
 pub fn set_values(prj: &mut Project, page_i: usize, id: u64, set: &BTreeMap<String, Option<String>>) -> Result<Changed, String> {
+    set_values_from(prj, &MacroLibrary::default(), page_i, id, set)
+}
+
+/// [`set_values`] with the macro library at hand, which has the macros the project does not keep ([`to_change`]).
+pub fn set_values_from(prj: &mut Project, lib: &MacroLibrary, page_i: usize, id: u64, set: &BTreeMap<String, Option<String>>) -> Result<Changed, String> {
     let b = prj.pages[page_i].macro_boxes.iter().find(|b| b.id == id).cloned().ok_or_else(|| tr("Unknown macro box").to_string())?;
     if b.made_by.is_some() {
         return Err(tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page_i].name));
     }
-    let m = changeable(prj, &b).cloned().ok_or_else(|| tr_fmt!("The macro {} has no parameters", b.name))?;
-    if let Some(why) = update_first(prj, &b) {
+    let m = to_change(prj, lib, &b).cloned().ok_or_else(|| tr_fmt!("The project does not have the macro {}: its macro library is needed to change the values", b.name))?;
+    if let Some(why) = update_before(prj, &b, &m) {
         return Err(why);
     }
+    let whole = m.clone();
     // The macro has no drawing the box shows: only a variant given now says which one to draw.
     let listed = m.parameter_list().iter().any(|p| p.name == crate::macro_class::VARIANT);
     // One chosen by its value is there; a macro that asks for it refuses the value itself.
@@ -502,7 +524,8 @@ pub fn set_values(prj: &mut Project, page_i: usize, id: u64, set: &BTreeMap<Stri
     }
     // Without a value of its own the drawing stays the one that was asked for when it was placed.
     let asked = set.get(crate::macro_class::VARIANT);
-    let had = placed_from(prj, &prj.component_classes, &b);
+    // Without a macro kept it is that of the library, which is the same ([`update_before`]).
+    let had = placed_from(prj, &prj.component_classes, &b).or_else(|| of_box(&m, &b.variant, &b).filter(|m| source(m) == b.source));
     let wanted = if m.is_class() && (listed || !lost) {
         if asked.is_some() { "" } else { &b.variant }
     } else if listed || lost {
@@ -518,7 +541,11 @@ pub fn set_values(prj: &mut Project, page_i: usize, id: u64, set: &BTreeMap<Stri
     };
     let m = m.with_variant(wanted).ok_or_else(|| tr_fmt!("Macro {} has no variant {}", m.name, wanted))?;
     let m = of_box(&m, "", &b).ok_or_else(|| tr_fmt!("Unknown representation type: {}", b.representation))?;
-    change::apply(prj, (page_i, &BTreeSet::new()), &b, had.as_ref(), &m, &values, &Keep::default())
+    let done = change::apply(prj, (page_i, &BTreeSet::new()), &b, had.as_ref(), &m, &values, &Keep::default())?;
+    if changeable(prj, &b).is_none() {
+        crate::macros::keep(prj, &whole);
+    }
+    Ok(done)
 }
 
 /// Gives the box `id` of page `page_i` the macro `m` with `values` in place, as [`set_values`] does, whatever macro it

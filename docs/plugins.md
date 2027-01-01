@@ -1351,8 +1351,10 @@ A further representation type of a macro with parameters takes their values in i
 placeholders and in the inputs of its symbols; its bindings reach only its own drawings.
 
 `set_macro_values` (`macro_box`: the id from `insert_macro` or `list_macro_boxes`, `values`:
-`{"outlets": 3, "usb": null}`) changes the values of a placed macro with parameters in place, in
-one step; null takes a value back, those not named stay. It returns the ids `added` and
+`{"outlets": 3, "usb": null}`) changes the values of a placed macro in place, in
+one step; null takes a value back, those not named stay. `preset` names a value set of the macro, over which `values` come
+first; one of both is needed. `macro` (the macro or a library, JSON) is needed for a macro without parameters, which the
+project does not keep. It returns the ids `added` and
 `removed`, `removed_devices`, `overwritten` (values set by hand that the macro wrote over, with
 `id` or `device`, `property` and the former `value`) and `left` (wires and graphics changed by
 hand that stay as they are; terminals, plug pins and PLC points that keep their number or
