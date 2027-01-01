@@ -468,6 +468,7 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             joint: c.joint,
             wires: Arc::new([]),
             route_traced: false,
+            planned: false,
         }
     });
     Ok((sub.collect(), at.iter().flat_map(|&n| [placed[n].0, placed[n].1]).flatten().collect()))

@@ -37,6 +37,7 @@ fn cabinet(depth: f32) -> (Project, Vec<Connection>) {
         wires: Arc::new([]),
         description: String::new(),
         route_traced: false,
+        planned: false,
     };
     let conns = vec![conn(0, 1), conn(2, 3)];
     (prj, conns)

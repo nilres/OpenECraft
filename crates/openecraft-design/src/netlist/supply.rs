@@ -55,6 +55,7 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
                 joint: "",
                 wires: net.wires.as_slice().into(),
                 route_traced: false,
+                planned: false,
             }
         })
         .collect()
