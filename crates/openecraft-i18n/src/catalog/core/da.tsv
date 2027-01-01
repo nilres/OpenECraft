@@ -1061,11 +1061,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Element
 Item number {} of symbol {} names {} connection points, the symbol has {}	Elementnummer {} for symbol {} angiver {} tilslutningspunkter, symbolet har {}
 Item numbers of the project's symbols and function definitions	Elementnumre for projektets symboler og funktionsdefinitioner
 Items from standards further down the list	Elementer fra standarder længere nede i listen
+Items that no longer fit on their face: {}	Elementer, der ikke længere passer på deres flade: {}
+Items without a counterpart in {}: {}	Elementer uden modstykke i {}: {}
 Its material	Deres materiale
 Its part and its material	Deres artikel og deres materiale
 Its part, without one its material	Deres artikel, uden artikel deres materiale
-Items that no longer fit on their face: {}	Elementer, der ikke længere passer på deres flade: {}
-Items without a counterpart in {}: {}	Elementer uden modstykke i {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer

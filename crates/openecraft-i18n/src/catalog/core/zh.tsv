@@ -1007,11 +1007,11 @@ It is not known whether {} was sent: the folder does not answer ({}). The next s
 Item	元素
 Item ID	物料 ID
 Items from standards further down the list	来自列表中靠后标准的项
+Items that no longer fit on their face: {}	在其面上放不下的元素：{}
+Items without a counterpart in {}: {}	在 {} 中没有对应的元素：{}
 Its material	其材料
 Its part and its material	其部件和其材料
 Its part, without one its material	其部件，没有部件时为其材料
-Items that no longer fit on their face: {}	在其面上放不下的元素：{}
-Items without a counterpart in {}: {}	在 {} 中没有对应的元素：{}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒

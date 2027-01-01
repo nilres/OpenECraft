@@ -1070,11 +1070,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Numer e
 Item number {} of symbol {} names {} connection points, the symbol has {}	Numer elementu {} symbolu {} podaje {} punktów przyłączeniowych, symbol ma {}
 Item numbers of the project's symbols and function definitions	Numery elementów symboli i definicji funkcji projektu
 Items from standards further down the list	Elementy z norm niżej na liście
+Items that no longer fit on their face: {}	Elementy, które nie mieszczą się już na swojej ścianie: {}
+Items without a counterpart in {}: {}	Elementy bez odpowiednika w {}: {}
 Its material	Ich materiał
 Its part and its material	Ich artykuł i ich materiał
 Its part, without one its material	Ich artykuł, a bez niego ich materiał
-Items that no longer fit on their face: {}	Elementy, które nie mieszczą się już na swojej ścianie: {}
-Items without a counterpart in {}: {}	Elementy bez odpowiednika w {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki

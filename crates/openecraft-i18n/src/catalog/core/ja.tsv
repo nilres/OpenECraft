@@ -1012,11 +1012,11 @@ It is not known whether {} was sent: the folder does not answer ({}). The next s
 Item	アイテム
 Item ID	アイテム ID
 Items from standards further down the list	リストの下位の規格からの項目
+Items that no longer fit on their face: {}	面に収まらなくなった要素: {}
+Items without a counterpart in {}: {}	{} に対応するものがない要素: {}
 Its material	その材料
 Its part and its material	その部品とその材料
 Its part, without one its material	その部品、部品がない場合はその材料
-Items that no longer fit on their face: {}	面に収まらなくなった要素: {}
-Items without a counterpart in {}: {}	{} に対応するものがない要素: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	ジュール
 Jumpers	ジャンパー

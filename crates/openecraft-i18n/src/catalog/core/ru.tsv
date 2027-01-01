@@ -1059,11 +1059,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Ном�
 Item number {} of symbol {} names {} connection points, the symbol has {}	Номер элемента {} символа {} указывает {} точек подключения, у символа их {}
 Item numbers of the project's symbols and function definitions	Номера элементов символов и определений функций проекта
 Items from standards further down the list	Элементы из стандартов ниже по списку
+Items that no longer fit on their face: {}	Элементы, которые больше не помещаются на своей поверхности: {}
+Items without a counterpart in {}: {}	Элементы без соответствия в {}: {}
 Its material	Их материал
 Its part and its material	Их изделие и их материал
 Its part, without one its material	Их изделие, без него их материал
-Items that no longer fit on their face: {}	Элементы, которые больше не помещаются на своей поверхности: {}
-Items without a counterpart in {}: {}	Элементы без соответствия в {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки

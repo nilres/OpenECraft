@@ -1010,11 +1010,11 @@ It is not known whether {} was sent: the folder does not answer ({}). The next s
 Item	항목
 Item ID	품목 ID
 Items from standards further down the list	목록 아래쪽 표준의 항목
+Items that no longer fit on their face: {}	더 이상 면에 맞지 않는 항목: {}
+Items without a counterpart in {}: {}	{}에 대응 항목이 없는 항목: {}
 Its material	해당 자재
 Its part and its material	해당 부품과 해당 자재
 Its part, without one its material	해당 부품, 부품이 없으면 해당 자재
-Items that no longer fit on their face: {}	더 이상 면에 맞지 않는 항목: {}
-Items without a counterpart in {}: {}	{}에 대응 항목이 없는 항목: {}
 JIS (JIS C 0617)	JIS(JIS C 0617)
 Joule	줄
 Jumpers	점퍼

@@ -1061,11 +1061,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Číslo
 Item number {} of symbol {} names {} connection points, the symbol has {}	Číslo položky {} symbolu {} udává {} připojovacích bodů, symbol jich má {}
 Item numbers of the project's symbols and function definitions	Čísla položek symbolů a definic funkcí projektu
 Items from standards further down the list	Položky z norem níže v seznamu
+Items that no longer fit on their face: {}	Prvky, které se už nevejdou na svou plochu: {}
+Items without a counterpart in {}: {}	Prvky bez protějšku v {}: {}
 Its material	Jejich materiál
 Its part and its material	Jejich artikl a jejich materiál
 Its part, without one its material	Jejich artikl, bez něj jejich materiál
-Items that no longer fit on their face: {}	Prvky, které se už nevejdou na svou plochu: {}
-Items without a counterpart in {}: {}	Prvky bez protějšku v {}: {}
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Propojky
