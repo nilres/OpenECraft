@@ -47,6 +47,10 @@ dispositivos de protección (fusibles, interruptores automáticos) hasta los con
 también a través de los contactos e interruptores principales. El seguimiento termina donde un hilo tiene un nombre de potencial propio (`1L1` tras un interruptor automático). El comando
 `track_connection` (`wire`, `extent` net, signal o potential) lista las páginas, hilos y puntos de conexión alcanzados.
 
+La tarjeta *Lugares en el esquema* del panel Potenciales (*Conexiones › Potenciales*) lista cada potencial con un símbolo,
+también sin definición: las referencias cruzadas de sus símbolos de potencial y puntos de interrupción (un clic muestra uno), sus páginas y
+*Seguir el potencial*, que lo sigue desde allí. El comando `list_potential_places` (`name` opcional) da lo mismo con los hilos.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

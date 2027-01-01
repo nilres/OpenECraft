@@ -325,3 +325,16 @@ fn the_connection_list_and_the_page_show_the_same_passed_potential() {
     let c = listed.as_array().unwrap().iter().find(|c| c["wires"].as_array().unwrap().iter().any(|w| w["id"] == behind)).unwrap();
     assert_eq!((wire["potential"].as_str(), c["potential"].as_str()), (Some("L1"), Some("L1")));
 }
+
+/// F06.12: the command names the places of a potential, and refuses a name that is none.
+#[test]
+fn the_places_of_a_potential_are_listed() {
+    let mut s = demo_session();
+    let all = run(&mut s, "list_potential_places", json!({})).unwrap();
+    let drawn = all.as_array().unwrap().iter().find(|p| !p["symbols"].as_array().unwrap().is_empty()).expect("a potential symbol in the demo").clone();
+    assert!(!drawn["pages"].as_array().unwrap().is_empty() && !drawn["wires"].as_array().unwrap().is_empty(), "{drawn}");
+    assert!(drawn["symbols"][0]["reference"].as_str().unwrap().starts_with('/'), "{drawn}");
+    let one = run(&mut s, "list_potential_places", json!({ "name": drawn["name"] })).unwrap();
+    assert_eq!(one, json!([drawn]));
+    assert_eq!(run(&mut s, "list_potential_places", json!({ "name": "nope" })).unwrap_err(), "No potential nope");
+}

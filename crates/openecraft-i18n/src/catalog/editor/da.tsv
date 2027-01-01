@@ -1930,6 +1930,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Ingen benplacering i artiklens tekniske data: benene vises på en række (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Ingen placering, der skal erstattes, er markeret
 No plugin adds a pane.	Intet plugin tilføjer et panel.
+No potential symbol is placed yet	Der er endnu ikke placeret noget potentialesymbol
 No problems found	Ingen problemer fundet
 No program: the outputs are what is set by hand.	Intet program: udgangene er det, der sættes manuelt.
 No projects. Add a folder with project files.	Ingen projekter. Tilføj en mappe med projektfiler.
@@ -2299,6 +2300,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Placeringsskemaer
 Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser
+Places in the drawing	Steder på tegningen
 Placing symbols	Placering af symboler
 Placing {}	Placerer {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planlæg enheder i enstregsdiagrammet, generer diagrammet, og hold begge synkroniseret
@@ -3886,6 +3888,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (under udvikling)
 {} (locked by {})	{} (låst af {})
 {} (no such device)	{} (intet sådant apparat)
+{} (not defined)	{} (ikke defineret)
 {} (not placed in the layout)	{} (ikke placeret i layoutet)
 {} (own list)	{} (egen liste)
 {} (pinned to {}, which does not have it)	{} (fastgjort til {}, som ikke har det)

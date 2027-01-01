@@ -2810,6 +2810,7 @@ No plugin adds a pane.	Mikään laajennus ei lisää ruutua.
 No plugs: define one here or place plug pins (symbol group Plugs) in a schematic.	Ei pistokkeita: määritä sellainen tähän tai sijoita pistokkeen nastoja (symboliryhmä Pistokkeet) kytkentäkaavioon.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Ei pistokkeita: sijoita ensin pistokkeen nastoja (symboliryhmä Pistokkeet) kytkentäkaavioon.
 No points without symbol: a card keeps one made with the command set_plc_card_point.	Ei liitäntäpisteitä ilman symbolia: kortti säilyttää komennolla set_plc_card_point luodun pisteen.
+No potential symbol is placed yet	Yhtään potentiaalisymbolia ei ole vielä sijoitettu
 No problems found	Ongelmia ei löytynyt
 No program: the outputs are what is set by hand.	Ei ohjelmaa: lähdöt ovat sitä, mitä käsin asetetaan.
 No project is open	Yhtään projektia ei ole auki
@@ -3317,6 +3318,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
+Places in the drawing	Paikat piirustuksessa
 Places the devices not placed yet one after the other: a click in the site plan below for each	Sijoittaa vielä sijoittamattomat laitteet yksi kerrallaan: yksi napsautus alla olevaan asemapiirrokseen kullekin
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Sijoittaa luettelon jokaisen tietueen tekstit, yhden rivin tietuetta kohden; jo sijoitetut tekstit pysyvät paikoillaan
 Placing symbols	Symbolien sijoittaminen
@@ -5707,6 +5709,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (lukinnut {})
 {} (no page)	{} (ei sivua)
 {} (no such device)	{} (laitetta ei ole)
+{} (not defined)	{} (ei määritetty)
 {} (not placed in the layout)	{} (ei sijoitettu asennukseen)
 {} (older link)	{} (vanhempi linkki)
 {} (original kept as {})	{} (alkuperäinen säilytetty nimellä {})

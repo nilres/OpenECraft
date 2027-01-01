@@ -482,6 +482,60 @@ fn class_props(prj: &Project, w: &Wire, props: &mut WireProps) {
     }
 }
 
+/// Where a potential is in the drawing ([`places`]).
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct Places {
+    pub name: String,
+    /// Its potential symbols and the interruption points of its name, by page and place on it; a
+    /// symbol of several connection points once.
+    pub symbols: Vec<PinRef>,
+    /// The wires of its nets (page index, wire id), by page.
+    pub wires: Vec<(usize, u64)>,
+}
+
+impl Places {
+    /// The pages (index) with one of its symbols or wires, in their order.
+    pub fn pages(&self) -> Vec<usize> {
+        let all: std::collections::BTreeSet<usize> = self.symbols.iter().map(|q| q.page).chain(self.wires.iter().map(|w| w.0)).collect();
+        all.into_iter().collect()
+    }
+}
+
+/// The places of every potential of the project in natural order of the names: those with a potential
+/// symbol, also without a definition, and the defined ones, also without a place. An interruption
+/// point counts where its name is that of a potential.
+pub fn places(prj: &Project, nl: &Netlist) -> Vec<Places> {
+    let symbols = prj.symbol_table();
+    let label = |q: &PinRef| crate::netlist::name_given(prj, &symbols, *q);
+    let mut found: std::collections::BTreeMap<&str, Places> = prj.potentials.iter().map(|d| (d.name.as_str(), Places::default())).collect();
+    let nets = || nl.nets.iter().filter(|n| n.named);
+    for (name, _) in nets().flat_map(|n| &n.pins).filter_map(label).filter(|l| l.1) {
+        found.entry(name).or_default();
+    }
+    for net in nets() {
+        let mut names: Vec<&str> = Vec::new();
+        for q in &net.pins {
+            let Some((name, _)) = label(q) else { continue };
+            let Some(at) = found.get_mut(name) else { continue };
+            at.symbols.push(PinRef { pin: 0, ..*q });
+            if !names.contains(&name) {
+                at.wires.extend(&net.wires);
+                names.push(name);
+            }
+        }
+    }
+    let mut out: Vec<Places> = found.into_iter().map(|(name, at)| Places { name: name.to_string(), ..at }).collect();
+    for at in &mut out {
+        let pos = |q: &PinRef| prj.pages[q.page].symbols[q.sym].pos;
+        at.symbols.sort_by(|a, b| a.page.cmp(&b.page).then(pos(a).x.total_cmp(&pos(b).x)).then(pos(a).y.total_cmp(&pos(b).y)).then(a.sym.cmp(&b.sym)));
+        at.symbols.dedup();
+        at.wires.sort_unstable();
+        at.wires.dedup();
+    }
+    out.sort_by(|a, b| natural_cmp(&a.name, &b.name));
+    out
+}
+
 /// The wire type of a connection (run) of `wires`: set on one of them, else that of the
 /// connection class of the first that has one, as colour and cross-section in
 /// [`connection_props`].

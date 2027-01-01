@@ -1930,6 +1930,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Ingen stiftlayout i artikelns tekniska data: stiften visas på en rad (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Ingen placering att ersätta är markerad
 No plugin adds a pane.	Inget plugin lägger till en panel.
+No potential symbol is placed yet	Ingen potentialsymbol är placerad ännu
 No problems found	Inga problem hittades
 No program: the outputs are what is set by hand.	Inget program: utgångarna är det som sätts manuellt.
 No projects. Add a folder with project files.	Inga projekt. Lägg till en mapp med projektfiler.
@@ -2299,6 +2300,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
+Places in the drawing	Platser på ritningen
 Placing symbols	Placera symboler
 Placing {}	Placerar {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planera apparater i enlinjeschemat, generera kretsschemat och håll båda synkroniserade
@@ -3886,6 +3888,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (under utveckling)
 {} (locked by {})	{} (låst av {})
 {} (no such device)	{} (ingen sådan apparat)
+{} (not defined)	{} (ej definierad)
 {} (not placed in the layout)	{} (inte placerad i layouten)
 {} (own list)	{} (egen lista)
 {} (pinned to {}, which does not have it)	{} (fäst vid {}, som inte har det)

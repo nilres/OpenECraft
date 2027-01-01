@@ -1929,6 +1929,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	В технических данных изделия нет расположения контактов: контакты показаны в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Не отмечено ни одного размещения для замены
 No plugin adds a pane.	Ни один плагин не добавляет панель.
+No potential symbol is placed yet	Символы потенциалов ещё не размещены
 No problems found	Проблем не найдено
 No program: the outputs are what is set by hand.	Программы нет: выходы принимают значения, заданные вручную.
 No projects. Add a folder with project files.	Нет проектов. Добавьте папку с файлами проектов.
@@ -2298,6 +2299,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
+Places in the drawing	Места на чертеже
 Placing symbols	Размещение символов
 Placing {}	Размещение {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Планирование устройств на однолинейной схеме, создание схемы и их синхронизация
@@ -3885,6 +3887,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (в разработке)
 {} (locked by {})	{} (заблокировано пользователем {})
 {} (no such device)	{} (нет такого устройства)
+{} (not defined)	{} (не определён)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (own list)	{} (собственный список)
 {} (pinned to {}, which does not have it)	{} (закреплён за {}, в котором его нет)

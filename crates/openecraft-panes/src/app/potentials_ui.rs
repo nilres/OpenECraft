@@ -85,12 +85,23 @@ pub enum Step {
 /// The colour of a new colour code: light blue.
 pub const NEW_CODE_RGB: [u8; 3] = [90, 170, 230];
 
-/// Draws the pane; true when the potential overview report is asked for. The fields edit a copy that
+/// What the window is to do for the pane.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Asked {
+    /// Show the potential overview report.
+    pub overview: bool,
+    /// Show the symbol with this id (page index, id).
+    pub jump: Option<(usize, u64)>,
+    /// Track the potential from this wire over the pages.
+    pub track: Option<u64>,
+}
+
+/// Draws the pane and gives what is asked of the window. The fields edit a copy that
 /// becomes an edit of the session while it is typed (one undo step when the typing ends); the clicks that
 /// change the list are steps of their own, a refused one shows its reason on top of the pane. `sections`: what working
 /// sections keep off the project; the potentials are data of the whole project, read only then.
 #[allow(clippy::too_many_lines)]
-pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> bool {
+pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> Asked {
     show_refusal(ui, ERROR_KEY);
     let shut = kept(sections, |l| l.potentials());
     kept_note(ui, shut);
@@ -99,7 +110,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
         *wires.entry(net.name.as_str()).or_default() += net.wires.len();
     }
     let mut steps = Vec::new();
-    let mut overview = false;
+    let mut asked = Asked::default();
     let mut prj = Draft { potentials: session.prj.potentials.clone(), wire_colors: session.prj.wire_colors, wire_defaults: session.prj.wire_defaults.clone() };
     let own = prj.wire_defaults.colors.clone();
     let palette = Palette::new(&own);
@@ -121,7 +132,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     });
                 });
                 if icons::text_button(ui, Icon::Report, tr("Potential overview")).clicked() {
-                    overview = true;
+                    asked.overview = true;
                 }
                 ui.separator();
                 if shut.is_some() {
@@ -133,10 +144,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
             ui.weak(tr("Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable."));
         });
         egui::ScrollArea::vertical().id_salt("potentials_pane").auto_shrink([false, false]).show(ui, |ui| {
-            if shut.is_some() {
-                ui.disable();
-            }
             openecraft_ui::ui_kit::card(ui, |ui| {
+                if shut.is_some() {
+                    ui.disable();
+                }
                 let pot_cols = [
                     Column::new("name", tr("Potential")),
                     Column::new("kind", tr("Type")),
@@ -247,7 +258,12 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                 });
             });
             ui.add_space(6.0);
+            openecraft_ui::ui_kit::card(ui, |ui| places_card(ui, session, &mut asked));
+            ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
+                if shut.is_some() {
+                    ui.disable();
+                }
                 openecraft_ui::ui_kit::card_header(ui, tr("Connections without a defined potential"));
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Colour"));
@@ -258,6 +274,9 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
             });
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
+                if shut.is_some() {
+                    ui.disable();
+                }
                 openecraft_ui::ui_kit::card_header_with(ui, tr("Colour codes of the project"), |ui| {
                     if icons::text_button(ui, Icon::Plus, tr("New colour code")).clicked() {
                         steps.push(Step::AddCode);
@@ -357,7 +376,38 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
         }
     }
     keep_refusal(ui.ctx(), ERROR_KEY, error, acted);
-    overview
+    asked
+}
+
+/// Where each potential is in the drawing: its symbols by page, each to show, and the potential to track.
+fn places_card(ui: &mut egui::Ui, session: &Session, asked: &mut Asked) {
+    let prj = &session.prj;
+    openecraft_ui::ui_kit::card_header(ui, tr("Places in the drawing"));
+    let all: Vec<potentials::Places> = potentials::places(prj, &session.analysis.netlist).into_iter().filter(|p| !p.symbols.is_empty()).collect();
+    if all.is_empty() {
+        ui.weak(tr("No potential symbol is placed yet"));
+    }
+    for p in &all {
+        let title = if prj.potential(&p.name).is_some() { p.name.clone() } else { tr_fmt!("{} (not defined)", p.name) };
+        egui::CollapsingHeader::new(title).id_salt(("potential_places", &p.name)).show(ui, |ui| {
+            let pages: Vec<&str> = p.pages().into_iter().filter_map(|i| prj.pages.get(i)).map(|pg| pg.name.as_str()).collect();
+            ui.weak(tr_fmt!("Pages: {}", pages.join(", ")));
+            ui.horizontal_wrapped(|ui| {
+                for q in &p.symbols {
+                    let s = &prj.pages[q.page].symbols[q.sym];
+                    let at = openecraft_core::index::Loc { page: q.page, sym_id: s.id, pos: s.pos };
+                    if ui.link(at.reference(prj)).on_hover_text(tr("Show")).clicked() {
+                        asked.jump = Some((q.page, s.id));
+                    }
+                }
+            });
+            if let Some(w) = p.wires.first() {
+                if icons::text_button(ui, Icon::Potential, tr("Track potential")).clicked() {
+                    asked.track = Some(w.1);
+                }
+            }
+        });
+    }
 }
 
 /// The fields `after` instead of the project's, as an edit that stays open while the user types: one undo step at
@@ -410,3 +460,6 @@ pub fn potentials_step(session: &mut Session, step: Step) -> Result<(), String> 
         Ok(())
     })
 }
+
+#[cfg(test)]
+mod tests;
