@@ -25,7 +25,7 @@ Add language	Sprache hinzufügen	Ajouter une langue	Añadir idioma
 Add marked parts to the parts database ({})	Markierte Artikel in die Artikeldatenbank übernehmen ({})	Ajouter les articles marqués à la base d'articles ({})	Añadir los artículos marcados a la base de datos de artículos ({})
 Add restricted area	Sperrfläche hinzufügen	Ajouter une zone interdite	Añadir zona restringida
 Add to the parts database	In die Artikeldatenbank übernehmen	Ajouter à la base d'articles	Añadir a la base de datos de artículos
-Added or changed by you	Von Ihnen hinzugefügt oder geändert	Ajouté ou modifié par vous	Añadido o modificado por usted
+Added or changed	Hinzugefügt oder geändert	Ajouté ou modifié	Añadido o modificado
 Adds the macros of the file to the macro library	Fügt die Makros der Datei der Makrobibliothek hinzu	Ajoute les macros du fichier à la bibliothèque de macros	Añade las macros del archivo a la biblioteca de macros
 After a successful connection test, save the token securely for OpenECraft and MCP under this user of the computer.	Nach erfolgreichem Verbindungstest den Token für OpenECraft und MCP unter diesem Benutzer des Computers sicher speichern.	Après un test de connexion réussi, enregistrer le jeton en toute sécurité pour OpenECraft et MCP sous cet utilisateur de l'ordinateur.	Tras una prueba de conexión correcta, guardar el token de forma segura para OpenECraft y MCP con este usuario del equipo.
 All parts are up to date	Alle Artikel sind aktuell	Tous les articles sont à jour	Todos los artículos están actualizados
@@ -188,8 +188,10 @@ Save the file	Datei speichern	Enregistrer le fichier	Guardar el archivo
 Saved Data Portal token removed	Gespeichertes Data-Portal-Token entfernt	Jeton Data Portal enregistré supprimé	Token de Data Portal guardado eliminado
 Saved part {}	Artikel {} gespeichert	Article {} enregistré	Artículo {} guardado
 Saved the library {}	Bibliothek {} gespeichert	Bibliothèque {} enregistrée	Biblioteca {} guardada
+Saved the manufacturers	Hersteller gespeichert	Fabricants enregistrés	Fabricantes guardados
 Saves the sign-in securely for this user of the computer; OpenECraft, the command line and MCP use it. Signing out removes it.	Speichert die Anmeldung sicher für diesen Benutzer des Computers; OpenECraft, die Befehlszeile und MCP verwenden sie. Abmelden entfernt sie.	Enregistre la connexion de façon sécurisée pour cet utilisateur de l'ordinateur ; OpenECraft, la ligne de commande et MCP l'utilisent. La déconnexion la supprime.	Guarda el inicio de sesión de forma segura para este usuario del equipo; OpenECraft, la línea de comandos y MCP lo usan. Cerrar la sesión lo elimina.
 Saving favorites…	Favoriten werden gespeichert…	Enregistrement des favoris…	Guardando favoritos…
+Saving the manufacturers…	Hersteller werden gespeichert …	Enregistrement des fabricants…	Guardando los fabricantes…
 Saving {}…	{} wird gespeichert …	Enregistrement de {}…	Guardando {}…
 Scale to the width of the part	Auf die Breite des Artikels skalieren	Mettre à l'échelle de la largeur de l'article	Escalar al ancho del artículo
 Scale ×	Maßstab ×	Échelle ×	Escala ×
