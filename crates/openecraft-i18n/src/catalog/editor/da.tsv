@@ -15,6 +15,7 @@
 (set, type to replace)	(angivet, skriv for at erstatte)
 (standard columns)	(standardkolonner)
 (top level)	(øverste niveau)
+(unchanged)	(uændret)
 (whole project)	(hele projektet)
 (your grid size)	(din gitterstørrelse)
 * (all)	* (alle)
@@ -1526,7 +1527,6 @@ KiCad netlist	KiCad-netliste
 LM Studio (on this computer)	LM Studio (på denne computer)
 Label (grey)	Etiket (grå)
 Label field	Etiketfelt
-Labeling scheme	Mærkningsskema
 Ladder rungs	Stigetrin
 Landscape	Liggende
 Large dot	Stor prik
@@ -2604,7 +2604,6 @@ Review	Gennemsyn
 Review ({})	Gennemsyn ({})
 Revision marks	Revisionsmarkeringer
 Revision overview	Revisionsoversigt
-Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} er godkendt af {}
 Revision {} created	Revision {} er oprettet
 Revision {} rejected by {}	Revision {} er afvist af {}
@@ -3347,6 +3346,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.
+The project uses the schemes of {}	Projektet bruger skemaerne fra {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet ville blive gemt som {}. Der er allerede et projekt, som ville blive erstattet.
 The project's list; a change here gives the kind a list of its own.	Projektets liste; en ændring her giver typen sin egen liste.
 The project's own page templates as a file	Projektets egne sideskabeloner som fil
@@ -3553,6 +3553,7 @@ Use as my default	Brug som min standard
 Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
+Use schemes	Brug skemaer
 Use the project's list	Brug projektets liste
 Use the title bar of the system	Brug systemets titellinje
 Used by {} pages	Bruges af {} sider
@@ -3879,6 +3880,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast side fra et andet projekt)
 {} (in development)	{} (under udvikling)
 {} (locked by {})	{} (låst af {})
+{} (missing)	{} (mangler)
 {} (no such device)	{} (intet sådant apparat)
 {} (not placed in the layout)	{} (ikke placeret i layoutet)
 {} (own list)	{} (egen liste)

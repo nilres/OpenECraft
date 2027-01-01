@@ -378,6 +378,7 @@ Key	Chiave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazione, ad es. project.warn_moved o warn_moved
 Kind	Tipo
 Label	Etichetta
+Labeling scheme	Schema di marcatura
 Language	Lingua
 Languages	Lingue
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Indice di abbagliamento (UGR) massimo ammesso, da 10 a 40; 0: quello dell'uso
@@ -791,6 +792,7 @@ Restore	Ripristina
 Result	Risultato
 Reviewer	Revisore
 Revision	Revisione
+Revision style	Stile di revisione
 Revision {}	Revisione {}
 Rework	Rilavorazione
 Right	Destra
@@ -1062,6 +1064,7 @@ Wired	Cablato
 Wires	Conduttori
 Wiring	Cablatura
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Vi si svolge un lavoro pericoloso al buio: l'area mantiene un decimo del suo illuminamento, almeno 15 lx, in funzionamento di emergenza
+Workflow bundles	Gruppi di schemi
 Working plane	Piano di lavoro
 X position in mm (not for a whole page)	Posizione X in mm (non per una pagina intera)
 Y position in mm, downwards (not for a whole page)	Posizione Y in mm, verso il basso (non per una pagina intera)

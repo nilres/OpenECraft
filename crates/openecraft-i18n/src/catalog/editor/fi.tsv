@@ -19,6 +19,7 @@
 (set, type to replace)	(asetettu, kirjoita korvataksesi)
 (standard columns)	(vakiosarakkeet)
 (top level)	(ylin taso)
+(unchanged)	(ennallaan)
 (unit of the property)	(ominaisuuden yksikkö)
 (whole project)	(koko projekti)
 (your grid size)	(oma ruudukon kokosi)
@@ -2062,7 +2063,6 @@ Import parts (CSV / JSON)…	Tuo osia (CSV / JSON)…
 Import parts…	Tuo osia…
 Import plot styles…	Tuo tulostustyylit…
 Import project of another program…	Tuo toisen ohjelman projekti…
-Import scheme	Tuontimalli
 Import scheme {} removed	Tuontimalli {} poistettu
 Import scheme {} saved	Tuontimalli {} tallennettu
 Import selected ({})	Tuo valitut ({})
@@ -2247,7 +2247,6 @@ L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything bl
 LM Studio (on this computer)	LM Studio (tällä tietokoneella)
 Label (grey)	Merkintä (harmaa)
 Label field	Merkintäkenttä
-Labeling scheme	Merkintäskeema
 Labels	Merkinnät
 Ladder rungs	Tikapuun askelmat
 Landscape	Vaakasuunta
@@ -3785,7 +3784,6 @@ Review changes	Tarkista muutokset
 Revision markers	Revisiomerkit
 Revision marks	Revisiomerkinnät
 Revision overview	Revisioiden yleiskatsaus
-Revision style	Revisiotyyli
 Revision {} approved by {}	{1} hyväksyi revision {0}
 Revision {} changed	Revisio {} muutettu
 Revision {} created	Revisio {} luotu
@@ -4938,6 +4936,7 @@ The project server {} could not open {}.	Projektipalvelin {} ei voinut avata pro
 The project session has ended (it expired or the server restarted). The project is opened again with your sign-in; your changes are kept.	Projektin istunto on päättynyt (se vanheni tai palvelin käynnistyi uudelleen). Projekti avataan uudelleen kirjautumisellasi; muutoksesi säilyvät.
 The project session has ended: opening the project again…	Projektin istunto on päättynyt: projektia avataan uudelleen…
 The project the files were read for is closed: none was taken	Projekti, jota varten tiedostot luettiin, on suljettu: yhtään ei otettu käyttöön
+The project uses the schemes of {}	Projekti käyttää kaavioita paketista {}
 The project was not saved.	Projektia ei tallennettu.
 The project would be saved as {}. There is a project already, which would be replaced.	Projekti tallennettaisiin nimellä {}. Siellä on jo projekti, joka korvattaisiin.
 The project's list; a change here gives the kind a list of its own.	Projektin luettelo; muutos tässä antaa lajille oman luettelon.
@@ -5258,6 +5257,7 @@ Use for {} terminals	Käytä {} riviliittimelle
 Use key	Käytä avainta
 Use plugin default	Käytä laajennuksen oletusta
 Use saved sign-in	Käytä tallennettua kirjautumista
+Use schemes	Käytä kaavioita
 Use the project's list	Käytä projektin luetteloa
 Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
 Used by {} pages	Käytössä {} sivulla
@@ -5699,6 +5699,7 @@ x {}, z {}	x {}, z {}
 {} (frozen page)	{} (jäädytetty sivu)
 {} (in development)	{} (kehitteillä)
 {} (locked by {})	{} (lukinnut {})
+{} (missing)	{} (puuttuu)
 {} (no page)	{} (ei sivua)
 {} (no such device)	{} (laitetta ei ole)
 {} (not placed in the layout)	{} (ei sijoitettu asennukseen)
