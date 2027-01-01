@@ -53,6 +53,12 @@ fn hose_configuration_and_fluid_netlist() {
     assert_eq!(line(&run(&mut s, "list_hoses", json!({})).unwrap()), "pipe");
     let d = run(&mut s, "set_medium_defaults", json!({ "medium": "compressed_air", "line": "" })).unwrap();
     assert_eq!((line(&d).as_str(), d["defaults"]["media"].as_object().unwrap().len()), ("hose", 0));
+    run(&mut s, "set_medium_defaults", json!({ "medium": "compressed_air", "prefix": "P" })).unwrap();
+    assert_eq!(run(&mut s, "renumber_wires", json!({ "medium": "water" })).unwrap()["renumbered"], 0);
+    assert_eq!(run(&mut s, "renumber_wires", json!({ "medium": "compressed_air" })).unwrap()["renumbered"], 1);
+    assert_eq!(run(&mut s, "list_hoses", json!({})).unwrap()["hoses"][0]["number"], "P1");
+    assert!(run(&mut s, "renumber_wires", json!({ "medium": "lava" })).unwrap_err().contains("Unknown medium"));
+    run(&mut s, "set_medium_defaults", json!({ "medium": "compressed_air", "prefix": "" })).unwrap();
     assert!(run(&mut s, "set_medium_defaults", json!({ "medium": "lava" })).unwrap_err().contains("Unknown medium"));
     run(&mut s, "configure_hose", json!({ "hose": net, "line": "tube" })).unwrap();
     assert!(run(&mut s, "configure_hose", json!({ "hose": net, "line": "rope" })).unwrap_err().contains("Unknown line type"));

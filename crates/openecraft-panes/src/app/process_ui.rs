@@ -106,6 +106,8 @@ pub enum Action {
     /// Adds the loop of the P&ID to the pre-planning.
     DefineLoop(String),
     RemoveLoop(String),
+    /// Numbers the lines of the medium, all other numbers stay.
+    NumberLines(Medium),
 }
 
 /// The fluid settings `after` instead of the project's, as an edit that stays open while the user
@@ -175,6 +177,12 @@ pub fn process_action(session: &mut Session, plugins: &Plugins, st: &mut Process
             loops.push(PctLoop { name, ..Default::default() });
             step(session, "set_pct_loop", FieldValue::pct_loops(loops_now), FieldValue::pct_loops(loops));
         }
+        Action::NumberLines(medium) => {
+            st.message = match super::plugins_ui::run_named(session, plugins, "renumber_wires", serde_json::json!({ "medium": medium.code() })) {
+                Ok(v) => tr_fmt!("{} lines numbered", v["renumbered"].as_u64().unwrap_or(0)),
+                Err(e) => e,
+            };
+        }
         Action::RemoveLoop(name) => {
             loops.retain(|l| l.name != name);
             step(session, "delete_pct_loop", FieldValue::pct_loops(loops_now), FieldValue::pct_loops(loops));
@@ -208,7 +216,7 @@ pub fn process_pane(session: &mut Session, plugins: &Plugins, st: &mut ProcessUi
         );
         ui.add_space(6.0);
         match st.tab {
-            Tab::Hoses => hoses_tab(session, ui, &mut jump, &mut report),
+            Tab::Hoses => hoses_tab(session, st, ui, &mut jump, &mut report, &mut action),
             Tab::Groups => groups_tab(session, ui, &mut report, &mut action),
             Tab::ElectroFluid => electro_fluid_tab(session, st, ui, &mut jump, &mut report, &mut action),
             Tab::Loops => loops_tab(session, ui, &mut jump, &mut report, &mut action),
@@ -220,7 +228,7 @@ pub fn process_pane(session: &mut Session, plugins: &Plugins, st: &mut ProcessUi
     ProcessOut { report, jump }
 }
 
-pub fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
+pub fn hoses_tab(session: &mut Session, st: &ProcessUi, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, action: &mut Option<Action>) {
     let mut fluid = session.prj.fluid.clone();
     openecraft_ui::ui_kit::card(ui, |ui| {
         ui.weak(tr("Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list."));
@@ -260,7 +268,10 @@ pub fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(us
             }
         });
         ui.separator();
-        media_defaults(ui, &mut fluid);
+        media_defaults(ui, &mut fluid, action);
+        if !st.message.is_empty() {
+            ui.weak(&st.message);
+        }
     });
     open_fluid(session, fluid);
     ui.add_space(6.0);
@@ -364,7 +375,7 @@ fn line_combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, val
 }
 
 /// The defaults of single media: what their lines are unless they say otherwise.
-fn media_defaults(ui: &mut egui::Ui, fluid: &mut fluid::FluidSettings) {
+fn media_defaults(ui: &mut egui::Ui, fluid: &mut fluid::FluidSettings, action: &mut Option<Action>) {
     ui.horizontal_wrapped(|ui| {
         ui.label(tr("Defaults by medium")).on_hover_text(tr("What the lines of a medium are unless they say otherwise, e.g. hydraulic lines pipes and compressed air tubes"));
         egui::ComboBox::from_id_salt("fmedia_add").selected_text(tr("Add a medium")).show_ui(ui, |ui| {
@@ -378,10 +389,10 @@ fn media_defaults(ui: &mut egui::Ui, fluid: &mut fluid::FluidSettings) {
     if fluid.media.is_empty() {
         return;
     }
-    let (size, color) = (fluid.size.clone(), fluid.color.clone());
+    let (size, color, prefix) = (fluid.size.clone(), fluid.color.clone(), fluid.prefix.clone());
     let mut removed = None;
-    egui::Grid::new("fmedia").num_columns(5).show(ui, |ui| {
-        for title in [tr("Medium"), tr("Type"), tr("Nominal size"), tr("Colour")] {
+    egui::Grid::new("fmedia").num_columns(7).show(ui, |ui| {
+        for title in [tr("Medium"), tr("Type"), tr("Nominal size"), tr("Colour"), tr("Number prefix")] {
             ui.weak(title);
         }
         ui.end_row();
@@ -390,6 +401,10 @@ fn media_defaults(ui: &mut egui::Ui, fluid: &mut fluid::FluidSettings) {
             line_combo(ui, ("fmedia_line", m.code()), &mut d.line, LineType::default());
             ui.add(egui::TextEdit::singleline(&mut d.size).hint_text(size.as_str()).desired_width(70.0));
             ui.add(egui::TextEdit::singleline(&mut d.color).hint_text(color.as_str()).desired_width(50.0));
+            ui.add(egui::TextEdit::singleline(&mut d.prefix).hint_text(prefix.as_str()).desired_width(40.0));
+            if ui.button(tr("Number lines")).on_hover_text(tr("Numbers the lines of this medium; all other numbers and those set by hand stay")).clicked() {
+                *action = Some(Action::NumberLines(*m));
+            }
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                 removed = Some(*m);
             }

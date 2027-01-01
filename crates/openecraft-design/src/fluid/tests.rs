@@ -79,6 +79,32 @@ fn a_line_is_what_its_medium_says_unless_it_says_otherwise() {
     assert!(!Project::new_default().to_json().contains("\"media\""));
 }
 
+/// The acceptance of F17.6: a run for one medium leaves the numbers of the others alone.
+#[test]
+fn each_medium_is_numbered_with_its_own_prefix() {
+    let mut prj = pneumatics();
+    prj.fluid.media.insert(Medium::CompressedAir, MediumDefaults { prefix: "P".into(), ..Default::default() });
+    prj.pages[0].wires[1].medium = Some(Medium::HydraulicOil);
+    let (open, bridged) = (Netlist::build(&prj, false), Netlist::build(&prj, true));
+    let numbers = |prj: &Project| [10, 11, 12].map(|w| crate::wirenum::number_of(prj, open.net_of_wire(w).unwrap()));
+    assert_eq!(crate::wirenum::renumber_medium(&mut prj, &open, &bridged, false, Medium::HydraulicOil), 1);
+    assert_eq!(numbers(&prj), ["", "H1", ""]);
+    crate::wirenum::renumber(&mut prj, &open, &bridged, false);
+    let mut all = numbers(&prj);
+    assert_eq!(all[1], "H1");
+    all.sort();
+    assert_eq!(all, ["H1", "P1", "P2"], "each prefix counts on its own");
+    // A new prefix for one medium: the other lines and the conductors keep their numbers.
+    let conductor = |prj: &Project| crate::wirenum::number_of(prj, open.net_of_wire(15).unwrap());
+    let before = conductor(&prj);
+    prj.fluid.media.insert(Medium::CompressedAir, MediumDefaults { prefix: "L".into(), ..Default::default() });
+    prj.fluid.prefix = "X".into();
+    assert_eq!(crate::wirenum::renumber_medium(&mut prj, &open, &bridged, false, Medium::CompressedAir), 2);
+    let mut all = numbers(&prj);
+    all.sort();
+    assert_eq!((all, conductor(&prj)), (["H1".to_string(), "L1".into(), "L2".into()], before));
+}
+
 #[test]
 fn hoses_form_their_own_nets() {
     let prj = pneumatics();

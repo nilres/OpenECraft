@@ -93,6 +93,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("line", Kind::Str, tr_const!("hose, tube or pipe")),
             optional("size", Kind::Str, tr_const!("Nominal size, e.g. 8 mm or DN25")),
             optional("color", Kind::Str, tr_const!("Hose colour")),
+            optional("prefix", Kind::Str, tr_const!("Hose number prefix, e.g. H")),
         ],
         run: set_medium_defaults,
     },
@@ -186,7 +187,7 @@ fn list_hoses(prj: &Project, _: &Args) -> Result<Value, String> {
             })
         })
         .collect();
-    let media: serde_json::Map<String, Value> = f.media.iter().map(|(m, d)| (m.code().to_string(), json!({ "line": d.line.map(LineType::code), "size": d.size, "color": d.color }))).collect();
+    let media: serde_json::Map<String, Value> = f.media.iter().map(|(m, d)| (m.code().to_string(), json!({ "line": d.line.map(LineType::code), "size": d.size, "color": d.color, "prefix": d.prefix }))).collect();
     let defaults = json!({ "media": media, "medium": f.medium.code(), "size": f.size, "color": f.color, "prefix": f.prefix, "pressure_bar": f.pressure, "allowance_mm": f.allowance });
     Ok(json!({ "hoses": hoses, "defaults": defaults }))
 }
@@ -212,7 +213,7 @@ fn set_fluid_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 /// The medium a command names.
-fn medium_named(code: &str) -> Result<Medium, String> {
+pub(super) fn medium_named(code: &str) -> Result<Medium, String> {
     Medium::from_code(code).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown medium: {}", code)))
 }
 
@@ -231,7 +232,7 @@ fn set_medium_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(l) = a.str("line") {
             d.line = line_named(l)?;
         }
-        for (name, field) in [("size", &mut d.size), ("color", &mut d.color)] {
+        for (name, field) in [("size", &mut d.size), ("color", &mut d.color), ("prefix", &mut d.prefix)] {
             if let Some(v) = a.str(name) {
                 *field = v.trim().into();
             }

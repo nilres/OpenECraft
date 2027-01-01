@@ -30,6 +30,8 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
 - *Valeurs par défaut par fluide* : sous *Fluide et procédé* › *Flexibles et tuyaux*, chaque fluide peut avoir son type de ligne, son
   diamètre nominal et sa couleur, p. ex. des tuyaux de 20 mm pour l'huile hydraulique et des tubes de 8 mm pour l'air
   comprimé ; ce qu'une ligne indique elle-même l'emporte, et ce que le fluide laisse ouvert vient des valeurs du projet.
+  Avec un préfixe de numéro, chaque fluide compte à part (`H1`, `P1`), et *Numéroter les lignes* numérote les lignes d'un
+  fluide sans toucher aux autres.
 - *Tailles des raccordements* : une fonction d'un article indique les filetages ou les
   diamètres extérieurs de ses orifices (`G1/4`, `8 mm`), une taille pour tous ou une pour
   chacun ; un raccord indique d'abord la taille avec laquelle il se visse, puis celle du flexible.

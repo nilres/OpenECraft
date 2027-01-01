@@ -68,7 +68,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "renumber_wires",
         help: tr_const!("Numbers the wires by the numbering scheme of the project"),
-        params: &[optional("overwrite_fixed", Kind::Bool, tr_const!("Also renumber wires with a fixed number"))],
+        params: &[
+            optional("overwrite_fixed", Kind::Bool, tr_const!("Also renumber wires with a fixed number")),
+            optional("medium", Kind::Str, tr_const!("Number only the hoses and pipes of this medium; all other numbers stay")),
+        ],
         run: renumber_wires,
     },
     CtxSpec {
@@ -199,7 +202,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 fn renumber_wires(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let an = Analysis::build(prj);
-        let n = wirenum::renumber(prj, &an.open, &an.netlist, a.flag("overwrite_fixed"));
+        let fixed = a.flag("overwrite_fixed");
+        let n = match a.str("medium").filter(|m| !m.trim().is_empty()) {
+            Some(m) => wirenum::renumber_medium(prj, &an.open, &an.netlist, fixed, super::process::medium_named(m)?),
+            None => wirenum::renumber(prj, &an.open, &an.netlist, fixed),
+        };
         Ok(json!({ "renumbered": n }))
     })
 }

@@ -30,6 +30,8 @@ de mangueras*.
 - *Valores predeterminados por medio*: en *Fluidos y proceso* › *Mangueras y tuberías*, cada medio puede tener su tipo de línea, su diámetro
   nominal y su color, p. ej. tuberías de 20 mm para el aceite hidráulico y tubos de 8 mm para el aire comprimido; lo que
   indica la propia línea prevalece, y lo que el medio deja abierto viene de los valores del proyecto.
+  Con un prefijo de número cada medio cuenta por separado (`H1`, `P1`), y *Numerar las líneas* numera las líneas de un medio
+  y deja las demás como están.
 - *Tamaños de conexión*: una función de un artículo indica las roscas o los diámetros
   exteriores de sus conexiones (`G1/4`, `8 mm`), uno para todas o uno para cada una; un racor
   indica primero el tamaño con el que se enrosca y después el de la manguera.

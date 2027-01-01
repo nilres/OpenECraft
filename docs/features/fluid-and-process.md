@@ -25,6 +25,8 @@ and length, listed in the *hose list*.
 - *Defaults by medium*: in *Fluid and process* › *Hoses and pipes* each medium can have a line type, a nominal size and a
   colour of its own, e.g. hydraulic lines pipes of 20 mm and compressed air tubes of 8 mm; what a line sets itself wins,
   and what the medium leaves open comes from the defaults of the project.
+  With a number prefix each medium counts on its own (`H1`, `P1`), and *Number lines* numbers the lines of one medium
+  and leaves all others alone.
 - *Connection sizes*: a function of a part states the threads or outside diameters of its
   ports (`G1/4`, `8 mm`), one for all or one for each; a fitting states the size it is
   screwed in with, then the one that takes the hose.

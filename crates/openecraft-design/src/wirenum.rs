@@ -511,6 +511,13 @@ pub fn renumber_only(prj: &mut Project, open: &Netlist, bridged: &Netlist, wires
     renumber_in(prj, open, bridged, false, Some(wires))
 }
 
+/// [`renumber`] of the hoses and pipes of `medium` only: all other numbers stay and are taken.
+pub fn renumber_medium(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_fixed: bool, medium: crate::model::fluid::Medium) -> usize {
+    let lines = open.nets.iter().filter(|n| n.fluid && !n.mixed && crate::fluid::props_of(prj, n).0 == medium);
+    let wires: HashSet<u64> = lines.flat_map(|n| n.wires.iter().map(|w| w.1)).collect();
+    renumber_in(prj, open, bridged, overwrite_fixed, Some(&wires))
+}
+
 #[allow(clippy::too_many_lines)]
 fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_fixed: bool, only: Option<&HashSet<u64>>) -> usize {
     let settings = prj.wire_numbering.clone();
@@ -577,7 +584,9 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
     let mut groups: HashMap<String, u64> = HashMap::new();
     let mut per_column: HashMap<(usize, usize), u32> = HashMap::new();
     let mut numbers = Vec::new();
-    let mut hoses = 0;
+    // The hoses are counted once per prefix.
+    let mut hoses: HashMap<&str, u64> = HashMap::new();
+    let fluid = prj.fluid.clone();
     for st in todo {
         let net = &units[st.net];
         if let Some(number) = group_of.get(&st.net).and_then(|g| group_number.get(g)) {
@@ -585,13 +594,17 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
             continue;
         }
         let number = match settings.scheme {
-            _ if net.fluid => loop {
-                hoses += 1;
-                let n = format!("{}{hoses}", prj.fluid.prefix);
-                if !used.contains(&n) {
-                    break n;
+            _ if net.fluid => {
+                let prefix = fluid.prefix_of(crate::fluid::props_of(prj, net).0);
+                let count = hoses.entry(prefix).or_default();
+                loop {
+                    *count += 1;
+                    let n = format!("{prefix}{count}");
+                    if !used.contains(&n) {
+                        break n;
+                    }
                 }
-            },
+            }
             NumberScheme::Sequential => next_counted(&used),
             NumberScheme::PageColumn => loop {
                 let k = per_column.entry((st.page, st.col)).or_insert(0);

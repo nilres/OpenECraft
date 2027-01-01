@@ -64,6 +64,9 @@ pub struct MediumDefaults {
     pub size: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub color: String,
+    /// Put in front of the counted numbers of its lines; each prefix counts on its own.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub prefix: String,
 }
 
 /// Defaults of hoses that do not set their own values, the hose numbering, device
@@ -123,6 +126,11 @@ impl FluidSettings {
     /// The colour of a line of `medium` that sets none.
     pub fn color_of(&self, medium: Medium) -> &str {
         self.media.get(&medium).map(|d| d.color.as_str()).filter(|s| !s.is_empty()).unwrap_or(&self.color)
+    }
+
+    /// What the numbers of the lines of `medium` start with.
+    pub fn prefix_of(&self, medium: Medium) -> &str {
+        self.media.get(&medium).map(|d| d.prefix.as_str()).filter(|s| !s.is_empty()).unwrap_or(&self.prefix)
     }
 
     /// What a line of `medium` is that does not say it.
