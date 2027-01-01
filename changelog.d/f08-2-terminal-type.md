@@ -1,0 +1,1 @@
+- **Type of a terminal:** the terminal strip window (column *Type*) and `get_strip` show whether a terminal is a feed-through, disconnect, fuse, PE or N terminal: as entered in *Terminal type*, else as its symbol or part says. Switching and diode terminals are new choices. The check of a strip names terminals that connect points of different potential types.
