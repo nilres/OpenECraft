@@ -3186,7 +3186,10 @@ yellow	żółty
 {}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: to jedyne umieszczenie funkcji głównej; przenieś rolę za pomocą set_main_function lub usuń urządzenie za pomocą delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spadek napięcia sprawdzono dla {} A, największego prądu według prądów znamionowych {} i poprzedzającego zabezpieczenia
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spadek napięcia od zasilania do {} niezweryfikowany: {} %, gdy odbiorniki pobierają największy prąd, powyżej {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: spadek napięcia {} V ({} %) od zasilania do {}, powyżej {} %, które NFPA 70 zaleca łącznie (zalecenie, nie wymóg): {} % w tym kablu, {} % w {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: spadek napięcia {} V ({} %) od zasilania do {}, powyżej {} %: {} % w tym kablu, {} % w {}
 {}: wire colour {} differs from the potential definition ({})	{}: kolor przewodu {} różni się od definicji potencjału ({})
 {}: wire without core designation	{}: przewód bez oznaczenia żyły
 {}: {} ({})	{}: {} ({})
@@ -3212,6 +3215,7 @@ yellow	żółty
 {}: {} is not a number	{}: {} nie jest liczbą
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} nie jest przeznaczony do montażu naściennego, zamontuj go na szynie
 {}: {} is not one of its choices	{}: {} nie jest jedną z jego wartości do wyboru
+{}: {} is too large (at most {})	{}: {} jest za duże (najwyżej {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} znajduje się {} … {} mm nad podłogą, dopuszczalne {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} przekracza jej nośność {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} przepuszcza {} A²s przy {} kA, system szyn zbiorczych {} wytrzymuje {} A²s

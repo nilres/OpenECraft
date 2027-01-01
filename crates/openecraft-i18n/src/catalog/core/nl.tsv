@@ -3166,7 +3166,10 @@ yellow	geel
 {}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dit is de enige plaatsing van de hoofdfunctie; draag de rol over met set_main_function of verwijder het apparaat met delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spanningsval gecontroleerd met {} A, de hoogste stroom volgens de nominale stromen van {} en van de beveiliging ervoor
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spanningsval van de voeding tot {} niet geverifieerd: {} % als de belastingen hun hoogste stroom opnemen, boven {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spanningsval {} V ({} %) boven {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: spanningsval {} V ({} %) van de voeding tot {}, boven de {} % die NFPA 70 in totaal aanbeveelt (aanbeveling, geen eis): {} % in deze kabel, {} % in {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: spanningsval {} V ({} %) van de voeding tot {}, boven {} %: {} % in deze kabel, {} % in {}
 {}: wire colour {} differs from the potential definition ({})	{}: draadkleur {} wijkt af van de potentiaaldefinitie ({})
 {}: wire without core designation	{}: draad zonder aderbenaming
 {}: {} ({})	{}: {} ({})
@@ -3192,6 +3195,7 @@ yellow	geel
 {}: {} is not a number	{}: {} is geen getal
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} is niet bedoeld voor wandmontage, monteer het op een rail
 {}: {} is not one of its choices	{}: {} is geen van de keuzes
+{}: {} is too large (at most {})	{}: {} is te groot (hoogstens {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligt {} … {} mm boven de vloer, toegestaan {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg op {} overschrijdt de draagkracht van {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} laat {} A²s door bij {} kA, het railsysteem {} verdraagt {} A²s

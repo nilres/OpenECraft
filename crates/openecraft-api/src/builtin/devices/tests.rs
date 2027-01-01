@@ -135,9 +135,9 @@ fn invalid_literal_counts_and_assignment_indices_do_not_change_the_selected_slot
     assert!(run(&mut s,"add_device_part",json!({"tag":"-X1","part":number,"count":0})).is_err());
     assert!(run(&mut s,"add_device_part",json!({"tag":"","part":number,"count":1})).is_err());
     assert!(run(&mut s,"set_device_part_quantity",json!({"tag":"-X1","index":100,"count":2})).is_err());
-    run(&mut s,"add_device_part",json!({"tag":"-Maximum","part":number,"count":u32::MAX,"total":true})).unwrap();
+    run(&mut s,"add_device_part",json!({"tag":"-Maximum","part":number,"count":1_000_000,"total":true})).unwrap();
     assert!(run(&mut s,"add_device_part",json!({"tag":"-Maximum","part":number,"count":1,"total":true})).is_err());
-    assert_eq!(s.project().unwrap().devices["-Maximum"].parts[0].count,u32::MAX);
+    assert_eq!(s.project().unwrap().devices["-Maximum"].parts[0].count,1_000_000);
 }
 
 #[test]

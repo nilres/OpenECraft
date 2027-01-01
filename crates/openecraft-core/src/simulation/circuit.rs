@@ -312,7 +312,7 @@ fn signal_pin(def: &symbols::SymbolDef, p: &crate::plc::Point) -> Option<usize> 
     Some(terminal.and_then(|t| def.pins.iter().position(|pin| pin.label == t)).unwrap_or(0))
 }
 
-/// Voltage of a potential fed from outside and whether it alternates.
+/// Voltage of a potential fed from outside and whether it alternates. The sign of a direct one is its polarity.
 fn potential(prj: &Project, name: &str, kind: PotentialKind) -> Option<(Phasor, bool)> {
     let text = prj.potential(name).map(|d| d.voltage.as_str()).unwrap_or("");
     let given = parse_voltage(text).map(f64::from);
@@ -321,7 +321,7 @@ fn potential(prj: &Project, name: &str, kind: PotentialKind) -> Option<(Phasor, 
         PotentialKind::DcPlus => Some((Phasor::real(given.unwrap_or(24.0)), false)),
         PotentialKind::L if text.contains("DC") => Some((Phasor::real(given.unwrap_or(24.0)), false)),
         PotentialKind::L => {
-            let u = given.unwrap_or(f64::from(prj.electrical.supply.voltage));
+            let u = given.map_or(f64::from(prj.electrical.supply.voltage), f64::abs);
             // Above 250 V the voltage is the one between two phases.
             let u = if u > 250.0 { u / 3f64.sqrt() } else { u };
             let angle = match name.trim_end_matches('\'').chars().last() {

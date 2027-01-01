@@ -6,6 +6,7 @@ use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::limits::COUNTER;
 use openecraft_core::model::potentials::PotentialKind;
 use openecraft_core::model::{ConnectionEnd, NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
@@ -78,8 +79,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional_values("per", tr_const!("connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)"), &NumberPer::KEYS),
             optional("format", Kind::Str, tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}")),
             optional("prefix", Kind::Str, tr_const!("Put in front of the numbers, e.g. W")),
-            optional("start", Kind::Int, tr_const!("First counter value (default 1)")).range(0, u32::MAX as i64),
-            optional("step", Kind::Int, tr_const!("Counting step (default 1)")).range(1, u32::MAX as i64),
+            optional("start", Kind::Int, tr_const!("First counter value (default 1)")).range(0, COUNTER as i64),
+            optional("step", Kind::Int, tr_const!("Counting step (default 1)")).range(1, COUNTER as i64),
             optional("digits", Kind::Int, tr_const!("Minimum digits of the counter (leading zeros)")).range(0, 9),
             optional("skip_kinds", Kind::Str, tr_const!("Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)")),
         ],
