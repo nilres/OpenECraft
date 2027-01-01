@@ -2,6 +2,7 @@
 (any)	(любой)
 (missing main function)	(отсутствует главная функция)
 (no part)	(без изделия)
+(open)	(разомкнута)
 // branch not to scale	// ответвление не в масштабе
 1 · First circuit: push buttons and lamps	1 · Первая цепь: кнопки и лампы
 10 · Pump room	10 · Насосная
@@ -285,6 +286,7 @@ Cable {} is a {} cable on a {} connection	Кабель {} – кабель {} н
 Cable {} is used for {} bus connections	Кабель {} используется для нескольких шинных соединений ({})
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Кабелю {} требуется радиус изгиба {} мм, у кабельной цепи {} – {} мм
 Cables and wire numbers	Кабели и номера проводов
+Calculated with these opened terminals closed: {}	Расчёт выполнен так, как если бы эти разомкнутые клеммы были замкнуты: {}
 Cam profile switch NC	Выключатель с профильным кулачком, размыкающий контакт
 Cam profile switch NO	Выключатель с профильным кулачком, замыкающий контакт
 Cam switch NC	Кулачковый выключатель, размыкающий контакт
@@ -2071,6 +2073,7 @@ Semiconductor contactor 3-pole	Полупроводниковый контакт
 Sending stopped and the master library was changed: {} cannot be written ({})	Отправка остановлена, и главная библиотека изменена: не удаётся записать {} ({})
 Sensing distance	Расстояние срабатывания
 Sensing principle	Принцип обнаружения
+Sensor	Датчик
 Sensor and measurement	Датчики и измерения
 Sensor, measuring transducer	Датчик, измерительный преобразователь
 Sensors	Датчики
@@ -2321,6 +2324,7 @@ Terminal strip {}	Клеммная колодка {}
 Terminal strips and PLC addresses	Клеммники и адреса ПЛК
 Terminal {}	Клемма {}
 Terminal {} is drawn with {} connection points, its template has {}	Клемма {} нарисована с числом точек подключения {}, а в её шаблоне функции их {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Клемма {} разомкнута: её стороны — отдельные цепи; защита, выбор сечения кабелей, нагрузки и короткое замыкание рассчитываются при замкнутой клемме
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клемма {} клеммника {} имеет изделие {} своей области: измените изделие области у её главной клеммы
 Terminal, square (CH)	Клемма, квадратная (CH)
 Termination (from)	Оконцевание (от)
@@ -3228,6 +3232,7 @@ yellow	жёлтый
 {}: symbol {} has not as many connection points as the terminal	{}: у символа {} не столько точек подключения, сколько у клеммы
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: число точек подключения у символа {} — {}, у начерченного символа — {}
 {}: symbol {} is no function of this device	{}: символ {} не является функцией этого устройства
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: клемму {} нельзя разомкнуть, её тип — {}; это возможно для разъединительных, коммутационных и предохранительных клемм
 {}: terminal {} does not stand next to its block {}	{}: клемма {} стоит не рядом со своим блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим

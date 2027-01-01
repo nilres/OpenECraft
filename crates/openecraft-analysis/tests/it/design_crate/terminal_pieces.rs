@@ -311,3 +311,40 @@ fn a_terminal_is_distributed_until_all_its_points_are_drawn() {
     let k1 = prj.pages[0].symbols.iter().find(|s| s.tag == "-K1").unwrap().id;
     assert!(placement_ops::distribute(&mut prj, k1, 0, Some(1), row).is_err());
 }
+
+/// A piece that looks closed while its terminal is open would mislead: the cross of an open terminal is at every piece, on
+/// the page and in a drawing.
+#[test]
+fn every_piece_of_an_open_terminal_is_drawn_open() {
+    let (mut prj, x1, _) = distributed();
+    let second = prj.pages.len() - 1;
+    let lines = |prj: &Project| [0, second].map(|page| openecraft_analysis::page_svg(prj, page).matches("<line").count());
+    let drawing = |prj: &Project| openecraft_analysis::pages_dxf(prj, &[second]);
+    let (closed, plain) = (lines(&prj), drawing(&prj));
+    let sym = prj.pages[0].symbols.iter().position(|s| s.id == x1).unwrap();
+    prj.pages[0].symbols[sym].opened = true;
+    let open = lines(&prj);
+    assert_eq!([open[0] - closed[0], open[1] - closed[1]], [2, 2]);
+    assert_ne!(drawing(&prj), plain);
+    prj.pages[0].symbols[sym].opened = false;
+    assert_eq!(lines(&prj), closed);
+}
+
+#[test]
+fn an_opened_terminal_parts_its_pieces_too() {
+    let (mut prj, x1, piece) = distributed();
+    let sym = prj.pages[0].symbols.iter().position(|s| s.id == x1).unwrap();
+    let k = |prj: &Project, tag: &str, pin: usize| {
+        let id = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == tag).unwrap().id;
+        openecraft_core::netlist::as_drawn(prj, &Netlist::build(prj, true)).pin_net[&(id, pin)]
+    };
+    assert_eq!(k(&prj, "-K1", 1), k(&prj, "-K2", 0));
+    prj.pages[0].symbols[sym].opened = true;
+    assert_ne!(k(&prj, "-K1", 1), k(&prj, "-K2", 0));
+    // Each side is one net on both pages, and the two sides are apart on either.
+    let closed = Netlist::build(&prj, true);
+    let nl = openecraft_core::netlist::as_drawn(&prj, &closed);
+    let net = |id: u64, pin: usize| nl.pin_net[&(id, pin)];
+    assert_eq!((net(x1, 0), net(x1, 1)), (net(piece, 0), net(piece, 1)));
+    assert_ne!(net(piece, 0), net(piece, 1));
+}

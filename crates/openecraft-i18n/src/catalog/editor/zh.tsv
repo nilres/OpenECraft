@@ -576,6 +576,7 @@ Close door	关闭柜门
 Close page tab	关闭页选项卡
 Close project	关闭项目
 Close shared project	关闭共享项目
+Close terminals	闭合端子
 Closed curve	闭合曲线
 Closed segment	已关闭的布线段
 Closed shape	闭合形状
@@ -2031,6 +2032,7 @@ Open project	打开项目
 Open project in new window…	在新窗口中打开项目…
 Open project server	打开项目服务器
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	从 Autodesk Vault 打开项目和文件，将项目、导出和 3D 模型放入 Vault
+Open terminals	断开端子
 Open the disk image	打开磁盘映像
 Open the project	打开项目
 Open the selection: its properties, in the floor plan its face	打开所选内容：其属性，在平面图中为其面
@@ -2783,7 +2785,6 @@ Shade every second row	隔行加底色
 Share of the capacity kept free for later additions	为日后扩展保留的容量比例
 Share of the working plane that has it	具备该值的工作面占比
 Shared project {} – revision {}, user {}	共享项目 {} – 修订 {}，用户 {}
-Shield	屏蔽
 Shield pigtail	屏蔽辫线
 Shielded	带屏蔽
 Shielded analogue cables	屏蔽的模拟量电缆
@@ -3323,6 +3324,7 @@ The share of the light the slats reflect	叶片反射的光线占比
 The share of the opening its frame and bars take	框架和格栅占开口的比例
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	工作面上仅靠日光在至少一半使用小时内就足够的占比
 The side of {} is open	{} 的侧面是开放的
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	断开的端子两侧在图纸和列表中是独立的网络；保护、电缆选型、负载和短路按端子闭合计算
 The standard {} has a macro of this name: that one is inserted.	标准 {} 中有同名的宏：插入的是该宏。
 The standard {} has a template of this name: choose another name	标准 {} 已有同名模板：请换一个名称
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
@@ -3805,6 +3807,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{}（缺失）
 {} (no such device)	{}（设备不存在）
 {} (not placed in the layout)	{}（未放置在布局中）
+{} (open)	{}（断开）
 {} (own list)	{}（自己的列表）
 {} (pinned to {}, which does not have it)	{}（已固定到 {}，但其中没有）
 {} (pinned)	{}（已固定）

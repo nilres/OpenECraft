@@ -1088,7 +1088,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Лише wire, cable або tube
 Only wires with this state: open, wired, changed or problem	Лише проводи з цим станом: open, wired, changed або problem
 Opaque background in the paper colour	Непрозорий фон кольору паперу
+Open; false: closed again	Розімкнути; false: знову замкнути
 Openings: auto (punch of the size, else contour) or contour	Вирізи: auto (пуансон відповідного розміру, інакше контур) або contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Розмикає або замикає роз'єднувальні, комутаційні та запобіжникові клеми колодки: боки розімкненої клеми — окремі кола на кресленні, в переліках і звітах про клеми; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
 Operating pressure in bar (0 = hose ratings are not checked)	Робочий тиск у bar (0 = номінальний тиск шлангів не перевіряється)
 Operations	Операції
 Option name	Назва параметра

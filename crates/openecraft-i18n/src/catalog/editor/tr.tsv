@@ -605,6 +605,7 @@ Close door	Kapıyı kapat
 Close page tab	Sayfa sekmesini kapat
 Close project	Projeyi kapat
 Close shared project	Paylaşılan projeyi kapat
+Close terminals	Klemensleri kapat
 Closed arrow	Kapalı ok
 Closed curve	Kapalı eğri
 Closed segment	Kapalı segment
@@ -2164,6 +2165,7 @@ Open project	Proje aç
 Open project in new window…	Projeyi yeni pencerede aç…
 Open project server	Proje sunucusunu aç
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault'tan proje ve dosya açın, projeyi, dışa aktarımları ve 3D modelleri kasaya koyun
+Open terminals	Klemensleri aç
 Open the disk image	Disk görüntüsünü aç
 Open the project	Projeyi aç
 Open the selection: its properties, in the floor plan its face	Seçimi aç: özellikleri, kat planında yüzü
@@ -2957,7 +2959,6 @@ Shafts	Şaftlar
 Share of the capacity kept free for later additions	Sonraki eklemeler için boş bırakılan kapasite oranı
 Share of the working plane that has it	Bunu sağlayan çalışma düzlemi payı
 Shared project {} – revision {}, user {}	Paylaşılan proje {} – revizyon {}, kullanıcı {}
-Shield	Ekran
 Shield pigtail	Ekran pigtail
 Shielded	Ekranlı
 Shielded analogue cables	Ekranlı analog kabloları
@@ -3550,6 +3551,7 @@ The share of the light the slats reflect	Lamellerin yansıttığı ışık payı
 The share of the opening its frame and bars take	Çerçevesinin ve kayıtlarının açıklıktan aldığı pay
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Yalnızca gün ışığının kullanım saatlerinin en az yarısında yettiği çalışma düzlemi payı
 The side of {} is open	{} tarafı açık
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Açık bir klemensin iki tarafı çizimde ve listelerde ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
 The standard {} has a macro of this name: that one is inserted.	{} standardında bu adda bir makro var: eklenen odur.
 The standard {} has a template of this name: choose another name	{} standardında bu adda bir şablon var: başka bir ad seçin
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Kaydın durumu durum çubuğunda ve Proje sunucusu bölmesinde gösterilir: kaydedildi, henüz kaydedilmedi, kaydediliyor, sunucu bekleniyor, başarısız veya kısmen kaydedildi. Yerel kurtarma kopyası ayrıca tutulur; proje sunucusuna yapılmış bir kayıt değildir.
@@ -4059,6 +4061,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (eksik)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
+{} (open)	{} (açık)
 {} (own list)	{} (kendi listesi)
 {} (pinned to {}, which does not have it)	{} ({} standardına sabitlendi, orada yok)
 {} (pinned)	{} (sabitlendi)

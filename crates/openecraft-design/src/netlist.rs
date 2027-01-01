@@ -258,6 +258,23 @@ pub fn block_bases(prj: &Project) -> BlockBases {
     out
 }
 
+/// How the sides of terminals and plug pins are joined.
+#[derive(Clone, Copy, PartialEq)]
+enum Sides {
+    /// Each side is a net of its own.
+    Apart,
+    /// Every terminal is closed.
+    Joined,
+    /// As [`Sides::Joined`], but terminals drawn open ([`SymbolInst::opened`]) are open.
+    AsDrawn,
+}
+
+impl Sides {
+    fn joins(self, s: &SymbolInst) -> bool {
+        self == Sides::Joined || self == Sides::AsDrawn && !s.opened
+    }
+}
+
 #[derive(Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 struct PageScan {
     /// Groups of connected points on the page (local nodes `0..nodes`).
@@ -285,8 +302,8 @@ struct PageScan {
 }
 
 impl PageScan {
-    fn new(prj: &Project, page: &Page, bridge_terminals: bool, bases: &BlockBases) -> PageScan {
-        let mut scan = if contacts::enabled(prj, page) { contacts::scan(prj, page, bridge_terminals, bases) } else { PageScan::by_points(prj, page, bridge_terminals, bases) };
+    fn new(prj: &Project, page: &Page, sides: Sides, bases: &BlockBases) -> PageScan {
+        let mut scan = if contacts::enabled(prj, page) { contacts::scan(prj, page, sides, bases) } else { PageScan::by_points(prj, page, sides, bases) };
         let unused = |si: usize, pin: usize| {
             let s = &page.symbols[si];
             s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d))
@@ -311,7 +328,7 @@ impl PageScan {
     }
 
     /// The scan of a page whose wires join by the points they share; [`contacts::scan`] has the pages with rules of their own.
-    fn by_points(prj: &Project, page: &Page, bridge_terminals: bool, bases: &BlockBases) -> PageScan {
+    fn by_points(prj: &Project, page: &Page, sides: Sides, bases: &BlockBases) -> PageScan {
         let mut uf = Uf { parent: Vec::new() };
         let mut points: HashMap<(i64, i64), usize> = HashMap::new();
         let mut point = |uf: &mut Uf, q: P| *points.entry(q.key()).or_insert_with(|| uf.add());
@@ -381,7 +398,7 @@ impl PageScan {
                 scan.pieces.extend(nodes.iter().enumerate().map(|(i, &n)| ((s.function, i), n)));
                 continue;
             }
-            if bridge_terminals || !def.func.is_feedthrough() {
+            if sides.joins(s) || !def.func.is_feedthrough() {
                 for &(x, y) in &def.bridges {
                     uf.union(nodes[x], nodes[y]);
                 }
@@ -398,7 +415,7 @@ impl PageScan {
                 (Func::Potential, Some(&n)) if !s.label.is_empty() => scan.named.push((format!("pot:{}", s.label), n)),
                 (Func::Interruption, Some(&n)) if !s.label.is_empty() => scan.named.push((format!("int:{}", s.interruption_key()), n)),
                 // The shield connects its points; drawn connections end at them, as at the sides of a terminal.
-                (Func::Connection, Some(&n)) if bridge_terminals && s.shield != 0 && s.is_shield_point() => scan.named.push((format!("shield:{}", s.shield), n)),
+                (Func::Connection, Some(&n)) if sides != Sides::Apart && s.shield != 0 && s.is_shield_point() => scan.named.push((format!("shield:{}", s.shield), n)),
                 _ => {}
             }
         }
@@ -509,7 +526,7 @@ pub fn junctions(prj: &Project, page: &Page) -> Vec<P> {
 
 /// Connection points of a page that touch nothing (symbol id, pin).
 pub fn open_points(prj: &Project, page: &Page) -> HashSet<(u64, usize)> {
-    PageScan::new(prj, page, false, &BlockBases::new()).pins.into_iter().filter(|p| p.5).map(|(_, id, pin, ..)| (id, pin)).collect()
+    PageScan::new(prj, page, Sides::Apart, &BlockBases::new()).pins.into_iter().filter(|p| p.5).map(|(_, id, pin, ..)| (id, pin)).collect()
 }
 
 /// The lines a move left ([`Page::moved_lines`]) that are not done with, each with the connection point it was at (the
@@ -638,15 +655,55 @@ pub fn built() -> usize {
     BUILT.get()
 }
 
+/// The terminals drawn open ([`SymbolInst::opened`]) with their page indices.
+pub fn opened_terminals(prj: &Project) -> impl Iterator<Item = (usize, &SymbolInst)> {
+    let open = |s: &&SymbolInst| s.opened && prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Terminal);
+    prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(move |(pi, p)| p.symbols.iter().filter(open).map(move |s| (pi, s)))
+}
+
+/// The nets as they are drawn: `nl`, the netlist of `prj` with the terminals bridged, with those open that are drawn
+/// open. The one place that decides who sees a terminal open: windows, lists of nets and potentials, terminal and
+/// connection reports ask for it, pane, export and report of one thing alike. What names something does not: the numbers
+/// and data of wires, the labels on the sheets and the tags of a PLC stay when a terminal is opened. The calculations of protection, cable sizing, loads and short circuit do not: they
+/// reckon with every terminal closed (roadmap F08.8).
+pub fn as_drawn<'a>(prj: &Project, nl: &'a Netlist) -> std::borrow::Cow<'a, Netlist> {
+    match opened_terminals(prj).next() {
+        None => std::borrow::Cow::Borrowed(nl),
+        Some(_) => std::borrow::Cow::Owned(Netlist::build_with(prj, Sides::AsDrawn)),
+    }
+}
+
+/// The connections `conns` of `prj` with the potentials of the nets [`as_drawn`]. Their numbers, colours, cross-sections
+/// and parts stay: a wire is the same one when a terminal is opened.
+pub fn connections_as_drawn<'a>(prj: &Project, conns: &'a [Connection]) -> std::borrow::Cow<'a, [Connection]> {
+    match opened_terminals(prj).next() {
+        None => std::borrow::Cow::Borrowed(conns),
+        Some(_) => {
+            let drawn = connections(prj, &Netlist::build_with(prj, Sides::AsDrawn), &Netlist::build(prj, false));
+            let potentials: HashMap<ConnectionKey, String> = drawn.into_iter().map(|c| (c.key, c.potential)).collect();
+            let shown = |c: &Connection| Connection { potential: potentials.get(&c.key).unwrap_or(&c.potential).clone(), ..c.clone() };
+            std::borrow::Cow::Owned(conns.iter().map(shown).collect())
+        }
+    }
+}
+
 impl Netlist {
     /// Builds the netlist. With `bridge_terminals == false` the two sides of a terminal
     /// are kept as separate nets (used for terminal diagrams and wire numbers); with
     /// `true` the jumpers of terminal strips connect their terminals as well.
+    ///
+    /// Terminals drawn open are closed here, so that a calculation sees what is live in operation, whoever forgets
+    /// about them; what shows nets takes [`as_drawn`].
     pub fn build(prj: &Project, bridge_terminals: bool) -> Netlist {
+        Netlist::build_with(prj, if bridge_terminals { Sides::Joined } else { Sides::Apart })
+    }
+
+    fn build_with(prj: &Project, sides: Sides) -> Netlist {
+        let bridge_terminals = sides != Sides::Apart;
         BUILT.set(BUILT.get() + 1);
         let bases = block_bases(prj);
         let pages: Vec<(usize, Arc<PageScan>)> =
-            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals, &bases)))).collect();
+            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, sides, &bases)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
         let mates = if bridge_terminals { crate::model::plugs::coupled(prj) } else { Vec::new() };

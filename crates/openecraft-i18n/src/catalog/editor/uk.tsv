@@ -591,6 +591,7 @@ Close door	Закрити двері
 Close page tab	Закрити вкладку сторінки
 Close project	Закрити проєкт
 Close shared project	Закрити спільний проєкт
+Close terminals	Замкнути клеми
 Closed arrow	Закрита стрілка
 Closed curve	Замкнена крива
 Closed segment	Закрита ділянка
@@ -2097,6 +2098,7 @@ Open project	Відкрити проєкт
 Open project in new window…	Відкрити проєкт у новому вікні…
 Open project server	Відкрити сервер проєктів
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Відкривати проєкти й файли з Autodesk Vault, поміщати проєкт, експорти та 3D-моделі у сховище
+Open terminals	Розімкнути клеми
 Open the disk image	Відкрити образ диска
 Open the project	Відкрити проєкт
 Open the selection: its properties, in the floor plan its face	Відкрити вибране: його властивості, на плані приміщення його бік
@@ -2876,7 +2878,6 @@ Shafts	Шахти
 Share of the capacity kept free for later additions	Частка місткості, що залишається вільною для подальших доповнень
 Share of the working plane that has it	Частка робочої площини, яка його має
 Shared project {} – revision {}, user {}	Спільний проєкт {} – ревізія {}, користувач {}
-Shield	Екран
 Shield pigtail	Косичка екрана
 Shielded	Екранований
 Shielded analogue cables	Екрановані кабелі аналогових сигналів
@@ -3437,6 +3438,7 @@ The share of the light the slats reflect	Частка світла, яку ві�
 The share of the opening its frame and bars take	Частка отвору, яку займають його рама та перехрестя
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Частка робочої площини, на якій одного денного світла вистачає щонайменше в половині годин використання
 The side of {} is open	Сторона {} відкрита
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Боки розімкненої клеми — окремі кола на кресленні та в переліках; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
 The standard {} has a macro of this name: that one is inserted.	У стандарті {} є макрос із такою назвою: вставляється він.
 The standard {} has a template of this name: choose another name	У стандарті {} є шаблон із цією назвою: виберіть іншу назву
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Стан збереження показано в рядку стану та на панелі «Сервер проєктів»: збережено, ще не збережено, збереження, очікування сервера, помилка або збережено частково. Локальна копія відновлення ведеться додатково; вона не є збереженням на сервері проєктів.
@@ -3931,6 +3933,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (відсутня)
 {} (no such device)	{} (немає такого пристрою)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
+{} (open)	{} (розімкнена)
 {} (own list)	{} (власний список)
 {} (pinned to {}, which does not have it)	{} (закріплено за {}, у якому його немає)
 {} (pinned)	{} (закріплено)

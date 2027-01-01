@@ -578,6 +578,7 @@ Close door	扉を閉じる
 Close page tab	ページタブを閉じる
 Close project	プロジェクトを閉じる
 Close shared project	共有プロジェクトを閉じる
+Close terminals	端子を閉じる
 Closed arrow	閉じた矢印
 Closed curve	閉じた曲線
 Closed segment	閉止された区間
@@ -2036,6 +2037,7 @@ Open project	プロジェクトを開く
 Open project in new window…	新しいウィンドウでプロジェクトを開く…
 Open project server	プロジェクトサーバーを開く
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault からプロジェクトとファイルを開き、プロジェクト、エクスポート、3D モデルを Vault に格納します
+Open terminals	端子を開く
 Open the disk image	ディスクイメージを開く
 Open the project	プロジェクトを開く
 Open the selection: its properties, in the floor plan its face	選択を開く：プロパティ、平面図ではその面
@@ -2789,7 +2791,6 @@ Shade every second row	1 行おきに色を付ける
 Share of the capacity kept free for later additions	将来の追加用に空けておく容量の割合
 Share of the working plane that has it	それを満たす作業面の割合
 Shared project {} – revision {}, user {}	共有プロジェクト {} – リビジョン {}、ユーザー {}
-Shield	シールド
 Shield pigtail	シールドピグテール
 Shielded	シールド付き
 Shielded analogue cables	シールド付きアナログケーブル
@@ -3329,6 +3330,7 @@ The share of the light the slats reflect	スラットが反射する光の割合
 The share of the opening its frame and bars take	枠と桟が占める開口部の割合
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	使用時間の少なくとも半分で昼光だけで足りる作業面の割合
 The side of {} is open	{} の側面は開放されています
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	開放端子の両側は、図面とリストでは別々のネットです。保護、ケーブルサイジング、負荷、短絡は端子を閉じた状態で計算します
 The standard {} has a macro of this name: that one is inserted.	規格 {} に同じ名前のマクロがあります。挿入されるのはそのマクロです。
 The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
@@ -3812,6 +3814,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{}（なし）
 {} (no such device)	{} (デバイスが存在しません)
 {} (not placed in the layout)	{} (レイアウトに配置されていません)
+{} (open)	{} (開放)
 {} (own list)	{}（独自のリスト）
 {} (pinned to {}, which does not have it)	{}（{} に固定、そこにはありません）
 {} (pinned)	{}（固定）

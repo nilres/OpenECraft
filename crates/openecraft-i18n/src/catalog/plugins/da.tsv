@@ -1089,7 +1089,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Kun wire, cable eller tube
 Only wires with this state: open, wired, changed or problem	Kun ledninger med denne tilstand: open, wired, changed eller problem
 Opaque background in the paper colour	Uigennemsigtig baggrund i papirfarven
+Open; false: closed again	Åben; false: sluttet igen
 Openings: auto (punch of the size, else contour) or contour	Åbninger: auto (stempel i størrelsen, ellers kontur) eller contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Åbner eller slutter skille-, afbryder- og sikringsklemmer i en klemrække: siderne på en åben er adskilte net i tegningen, listerne og klemrapporterne; beskyttelse, kabeldimensionering, belastninger og kortslutning beregnes med den sluttet
 Operating pressure in bar (0 = hose ratings are not checked)	Driftstryk i bar (0 = slangernes trykklasser kontrolleres ikke)
 Operations	Operationer
 Option name	Indstillingsnavn

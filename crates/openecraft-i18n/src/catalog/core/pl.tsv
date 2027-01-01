@@ -2,6 +2,7 @@
 (any)	(dowolna)
 (missing main function)	(brak funkcji głównej)
 (no part)	(brak artykułu)
+(open)	(otwarty)
 // branch not to scale	// odgałęzienie nie w skali
 1 · First circuit: push buttons and lamps	1 · Pierwszy obwód: przyciski i lampki
 10 · Pump room	10 · Pompownia
@@ -289,6 +290,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} jest kablem {} na połączeni
 Cable {} is used for {} bus connections	Kabel {} jest używany dla połączeń magistrali: {}
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} wymaga promienia gięcia {} mm, prowadnik kablowy {} ma {} mm
 Cables and wire numbers	Kable i numery przewodów
+Calculated with these opened terminals closed: {}	Obliczono z tymi otwartymi zaciskami przyjętymi jako zamknięte: {}
 Cam profile switch NC	Łącznik z krzywką profilową, rozwierny
 Cam profile switch NO	Łącznik z krzywką profilową, zwierny
 Cam switch NC	Łącznik krzywkowy, rozwierny
@@ -2085,6 +2087,7 @@ Semiconductor contactor 3-pole	Stycznik półprzewodnikowy 3-biegunowy
 Sending stopped and the master library was changed: {} cannot be written ({})	Wysyłanie zostało przerwane, a biblioteka główna została zmieniona: nie można zapisać {} ({})
 Sensing distance	Zasięg działania
 Sensing principle	Zasada detekcji
+Sensor	Czujnik
 Sensor and measurement	Czujniki i pomiary
 Sensor, measuring transducer	Czujnik, przetwornik pomiarowy
 Sensors	Czujniki
@@ -2338,6 +2341,7 @@ Terminal strip {}	Listwa zaciskowa {}
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Terminal {}	Zacisk {}
 Terminal {} is drawn with {} connection points, its template has {}	Zacisk {} narysowano z {} punktami połączeń, jego szablon funkcji ma ich {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Zacisk {} jest otwarty: jego strony to osobne sieci; zabezpieczenia, dobór kabli, obciążenia i zwarcia są obliczane przy zamkniętym zacisku
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Zacisk {} listwy {} ma artykuł {} swojego obszaru: zmień artykuł obszaru przy jego zacisku głównym
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
@@ -3256,6 +3260,7 @@ yellow	żółty
 {}: symbol {} has not as many connection points as the terminal	{}: symbol {} nie ma tylu punktów połączeń co zacisk
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} ma punkty połączeń w liczbie {}, a narysowany symbol: {}
 {}: symbol {} is no function of this device	{}: symbol {} nie jest funkcją tego urządzenia
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: zacisku {} nie można otworzyć, jego typ to {}; można otwierać zaciski rozłączalne, przełączane i bezpiecznikowe
 {}: terminal {} does not stand next to its block {}	{}: zacisk {} nie stoi obok swojego bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: zacisk {} już istnieje; drugi symbol na tym piętrze byłby tym samym zaciskiem
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra

@@ -496,19 +496,22 @@ impl DerivedRows {
 
     /// [`DerivedRows::of`] from the areas of the analysis `rd` reads ([`root_areas`]); `prj` is its project or a view of it.
     fn read(prj: &Project, rd: &Reader, root: &ReportRoot) -> Option<Self> {
+        // What shows nets sees the terminals drawn open; the calculations below do not.
+        let drawn = |nl| openecraft_core::netlist::as_drawn(prj, nl);
+        let connections = || openecraft_core::netlist::connections_as_drawn(prj, rd.connections());
         Some(match root.derived()? {
-            DerivedKind::Net => Self::nets(prj, rd.netlist()),
-            DerivedKind::PlcChannel => Self::plc(prj, rd.netlist()),
+            DerivedKind::Net => Self::nets(prj, &drawn(rd.netlist())),
+            DerivedKind::PlcChannel => Self::plc(prj, &drawn(rd.netlist())),
             DerivedKind::Hose => Self::hoses(prj, rd.open(), rd.routing()),
             DerivedKind::Tubing => Self::tubing(prj, rd.open(), rd.routing()),
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
-            DerivedKind::Connection => Self::connections(prj, rd.connections()),
-            DerivedKind::Terminal => points::terminals(prj, rd.connections()),
-            DerivedKind::PlugPin => points::plug_pins(prj, rd.connections()),
-            DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
-            DerivedKind::CableCore => points::cores(prj, rd.connections()),
-            DerivedKind::TerminalStrip => strips::strips(prj, rd.netlist(), rd.open()),
+            DerivedKind::Connection => Self::connections(prj, &connections()),
+            DerivedKind::Terminal => points::terminals(prj, &connections()),
+            DerivedKind::PlugPin => points::plug_pins(prj, &connections()),
+            DerivedKind::ConnectionPoint => points::connection_points(prj, &connections()),
+            DerivedKind::CableCore => points::cores(prj, &connections()),
+            DerivedKind::TerminalStrip => strips::strips(prj, &drawn(rd.netlist()), rd.open()),
             DerivedKind::StripElement => strips::strip_elements(prj),
             DerivedKind::Safety => electrical::safety(prj),
             DerivedKind::RuleCheck => electrical::rule_checks(prj, rd.connections()),

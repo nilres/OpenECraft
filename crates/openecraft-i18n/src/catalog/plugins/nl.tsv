@@ -1089,7 +1089,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Alleen wire, cable of tube
 Only wires with this state: open, wired, changed or problem	Alleen draden met deze status: open, wired, changed of problem
 Opaque background in the paper colour	Dekkende achtergrond in de papierkleur
+Open; false: closed again	Open; false: weer gesloten
 Openings: auto (punch of the size, else contour) or contour	Uitsparingen: auto (stempel van de maat, anders contour) of contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Opent of sluit scheidings-, schakel- en zekeringklemmen van een strook: de zijden van een open klem zijn gescheiden netten in de tekening, de lijsten en de klemmenrapporten; beveiliging, kabeldimensionering, belastingen en kortsluiting worden met gesloten klem berekend
 Operating pressure in bar (0 = hose ratings are not checked)	Werkdruk in bar (0 = drukklassen van de slangen worden niet gecontroleerd)
 Operations	Bewerkingen
 Option name	Optienaam

@@ -591,6 +591,7 @@ Close door	Închidere ușă
 Close page tab	Închidere filă de pagină
 Close project	Închidere proiect
 Close shared project	Închidere proiect partajat
+Close terminals	Închide bornele
 Closed arrow	Săgeată închisă
 Closed curve	Curbă închisă
 Closed segment	Segment închis
@@ -2098,6 +2099,7 @@ Open project	Deschidere proiect
 Open project in new window…	Deschide proiectul într-o fereastră nouă…
 Open project server	Deschide serverul de proiecte
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Deschideți proiecte și fișiere din Autodesk Vault, plasați proiectul, exporturile și modelele 3D în vault
+Open terminals	Deschide bornele
 Open the disk image	Deschide imaginea de disc
 Open the project	Deschiderea proiectului
 Open the selection: its properties, in the floor plan its face	Deschiderea selecției: proprietățile ei, în plan fața ei
@@ -2877,7 +2879,6 @@ Shafts	Puțuri
 Share of the capacity kept free for later additions	Cota din capacitate păstrată liberă pentru extinderi ulterioare
 Share of the working plane that has it	Ponderea din planul util care o are
 Shared project {} – revision {}, user {}	Proiect partajat {} – revizia {}, utilizator {}
-Shield	Ecran
 Shield pigtail	Pigtail de ecran
 Shielded	Ecranat
 Shielded analogue cables	Cabluri analogice ecranate
@@ -3437,6 +3438,7 @@ The share of the light the slats reflect	Ponderea luminii pe care o reflectă la
 The share of the opening its frame and bars take	Ponderea golului pe care o ocupă rama și traversele sale
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Ponderea planului util în care lumina naturală singură este suficientă în cel puțin jumătate din orele de utilizare
 The side of {} is open	Partea lui {} este deschisă
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Laturile unei borne deschise sunt rețele separate în desen și în liste; protecția, dimensionarea cablurilor, sarcinile și scurtcircuitul se calculează cu borna închisă
 The standard {} has a macro of this name: that one is inserted.	Standardul {} are un macro cu acest nume: acela este inserat.
 The standard {} has a template of this name: choose another name	Standardul {} are un șablon cu acest nume: alegeți alt nume
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Starea salvării apare în bara de stare și în panoul Server de proiecte: salvat, încă nesalvat, se salvează, se așteaptă serverul, eșuat sau salvat parțial. Copia locală de recuperare este ținută separat; ea nu este o salvare pe serverul de proiecte.
@@ -3931,6 +3933,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (lipsește)
 {} (no such device)	{} (aparat inexistent)
 {} (not placed in the layout)	{} (neplasat în amplasare)
+{} (open)	{} (deschisă)
 {} (own list)	{} (listă proprie)
 {} (pinned to {}, which does not have it)	{} (fixat la {}, care nu îl are)
 {} (pinned)	{} (fixat)

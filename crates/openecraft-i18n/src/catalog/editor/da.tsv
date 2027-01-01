@@ -591,6 +591,7 @@ Close door	Luk dør
 Close page tab	Luk sidefane
 Close project	Luk projekt
 Close shared project	Luk delt projekt
+Close terminals	Slut klemmer
 Closed arrow	Lukket pil
 Closed curve	Lukket kurve
 Closed segment	Spærret afsnit
@@ -2098,6 +2099,7 @@ Open project	Åbn projekt
 Open project in new window…	Åbn projekt i nyt vindue…
 Open project server	Åbn projektserveren
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Åbn projekter og filer fra Autodesk Vault, læg projektet, eksporter og 3D-modeller i vaulten
+Open terminals	Åbn klemmer
 Open the disk image	Åbn diskbilledet
 Open the project	Åbn projektet
 Open the selection: its properties, in the floor plan its face	Åbn markeringen: dens egenskaber, i plantegningen dens side
@@ -2877,7 +2879,6 @@ Shafts	Skakte
 Share of the capacity kept free for later additions	Andel af kapaciteten, der holdes fri til senere tilføjelser
 Share of the working plane that has it	Andel af arbejdsplanet, der har den
 Shared project {} – revision {}, user {}	Delt projekt {} – revision {}, bruger {}
-Shield	Skærm
 Shield pigtail	Skærmpigtail
 Shielded	Skærmet
 Shielded analogue cables	Skærmede analogkabler
@@ -3438,6 +3439,7 @@ The share of the light the slats reflect	Den andel af lyset, lamellerne reflekte
 The share of the opening its frame and bars take	Den andel af åbningen, dets ramme og sprosser optager
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Den andel af arbejdsplanet, hvor dagslyset alene rækker i mindst halvdelen af brugstimerne
 The side of {} is open	Siden af {} er åben
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Siderne på en åben klemme er adskilte net i tegningen og listerne; beskyttelse, kabeldimensionering, belastninger og kortslutning beregnes med den sluttet
 The standard {} has a macro of this name: that one is inserted.	Standarden {} har en makro med dette navn: det er den, der indsættes.
 The standard {} has a template of this name: choose another name	Standarden {} har en skabelon med dette navn: vælg et andet navn
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lagringens tilstand vises i statuslinjen og i ruden Projektserver: gemt, ikke gemt endnu, gemmer, venter på serveren, mislykkedes eller delvist gemt. Den lokale gendannelseskopi føres ved siden af; den er ikke en lagring på projektserveren.
@@ -3932,6 +3934,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (mangler)
 {} (no such device)	{} (intet sådant apparat)
 {} (not placed in the layout)	{} (ikke placeret i layoutet)
+{} (open)	{} (åben)
 {} (own list)	{} (egen liste)
 {} (pinned to {}, which does not have it)	{} (fastgjort til {}, som ikke har det)
 {} (pinned)	{} (fastgjort)

@@ -1088,7 +1088,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Csak wire, cable vagy tube
 Only wires with this state: open, wired, changed or problem	Csak az ilyen állapotú vezetékek: open, wired, changed vagy problem
 Opaque background in the paper colour	Fedő háttér papírszínben
+Open; false: closed again	Nyitott; false: újra zárt
 Openings: auto (punch of the size, else contour) or contour	Nyílások: auto (méretnek megfelelő lyukasztó, különben kontúr) vagy contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Egy léc bontható, kapcsoló- és biztosítós sorkapcsait nyitja vagy zárja: a nyitottak oldalai a rajzban, a listákban és a sorkapocsjelentésekben külön hálózatok; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-ban (0 = a tömlők névleges nyomása nincs ellenőrizve)
 Operations	Műveletek
 Option name	Opció neve

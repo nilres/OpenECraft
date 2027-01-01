@@ -2020,7 +2020,9 @@ Opaque background in the colour of the paper	Peittävä tausta paperin värisen�
 Opaque background in the paper colour	Peittävä tausta paperin värillä
 Open assemblies support only the mounting face	Avoimet kokoonpanot tukevat vain asennuspintaa
 Open mounting assembly without enclosure walls	Avoin asennuskokoonpano ilman kotelon seiniä
+Open; false: closed again	Auki; false: jälleen kiinni
 Openings: auto (punch of the size, else contour) or contour	Aukot: auto (koon mukainen lävistin, muuten muoto) tai contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Avaa tai sulkee riviliitinriman erotus-, kytkin- ja sulakeliittimiä: avoimen puolet ovat piirustuksessa, luetteloissa ja riviliitinraporteissa erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
 Operations	Työvaiheet
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo

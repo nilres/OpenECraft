@@ -1073,7 +1073,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	wire、cable、または tube のみ
 Only wires with this state: open, wired, changed or problem	この状態の電線のみ: open、wired、changed、または problem
 Opaque background in the paper colour	用紙色の不透明な背景
+Open; false: closed again	開放。false: 再び閉じる
 Openings: auto (punch of the size, else contour) or contour	開口部: auto (サイズに合うパンチ、なければ輪郭) または contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	端子台の断路端子、開閉端子、ヒューズ端子を開閉します。開放した端子の両側は、図面、リスト、端子レポートでは別々のネットです。保護、ケーブルサイジング、負荷、短絡は端子を閉じた状態で計算します
 Operating pressure in bar (0 = hose ratings are not checked)	使用圧力 (bar、0 = ホースの定格をチェックしない)
 Operations	工程
 Option name	オプション名

@@ -591,6 +591,7 @@ Close door	Chiudi porta
 Close page tab	Chiudi scheda pagina
 Close project	Chiudi progetto
 Close shared project	Chiudi progetto condiviso
+Close terminals	Chiudi morsetti
 Closed arrow	Freccia chiusa
 Closed curve	Curva chiusa
 Closed segment	Tratto bloccato
@@ -2098,6 +2099,7 @@ Open project	Apri progetto
 Open project in new window…	Apri progetto in una nuova finestra…
 Open project server	Apri il server dei progetti
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Apri progetti e file da Autodesk Vault, inserisci il progetto, le esportazioni e i modelli 3D nel vault
+Open terminals	Apri morsetti
 Open the disk image	Apri l'immagine disco
 Open the project	Apri il progetto
 Open the selection: its properties, in the floor plan its face	Aprire la selezione: le sue proprietà, nella pianta la sua faccia
@@ -2877,7 +2879,6 @@ Shafts	Cavedi
 Share of the capacity kept free for later additions	Quota della capacità lasciata libera per future aggiunte
 Share of the working plane that has it	Quota del piano di lavoro che lo raggiunge
 Shared project {} – revision {}, user {}	Progetto condiviso {} – revisione {}, utente {}
-Shield	Schermo
 Shield pigtail	Pigtail schermo
 Shielded	Schermato
 Shielded analogue cables	Cavi analogici schermati
@@ -3438,6 +3439,7 @@ The share of the light the slats reflect	La quota di luce che le lamelle riflett
 The share of the opening its frame and bars take	La quota dell'apertura occupata dal suo telaio e dai suoi montanti
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	La quota del piano di lavoro in cui la sola luce diurna è sufficiente in almeno metà delle ore di utilizzo
 The side of {} is open	Il lato di {} è aperto
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	I lati di un morsetto aperto sono reti separate nel disegno e nelle liste; protezione, dimensionamento dei cavi, carichi e cortocircuito sono calcolati con il morsetto chiuso
 The standard {} has a macro of this name: that one is inserted.	La norma {} ha una macro con questo nome: viene inserita quella.
 The standard {} has a template of this name: choose another name	La norma {} ha un modello con questo nome: scegli un altro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
@@ -3932,6 +3934,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (mancante)
 {} (no such device)	{} (apparecchio inesistente)
 {} (not placed in the layout)	{} (non posizionato nel layout)
+{} (open)	{} (aperto)
 {} (own list)	{} (elenco proprio)
 {} (pinned to {}, which does not have it)	{} (fissato a {}, che non lo ha)
 {} (pinned)	{} (fissato)

@@ -1145,7 +1145,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Yalnızca wire, cable veya tube
 Only wires with this state: open, wired, changed or problem	Yalnızca bu durumdaki teller: open, wired, changed veya problem
 Opaque background in the paper colour	Kağıt renginde opak arka plan
+Open; false: closed again	Açık; false: yeniden kapalı
 Openings: auto (punch of the size, else contour) or contour	Açıklıklar: auto (boyuta uygun zımba, yoksa kontur) veya contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Bir klemens şeridinin ayırma, anahtarlama ve sigortalı klemenslerini açar veya kapatır: açık olanın iki tarafı çizimde, listelerde ve klemens raporlarında ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
 Operating pressure in bar (0 = hose ratings are not checked)	bar cinsinden çalışma basıncı (0 = hortum basınç sınıfları kontrol edilmez)
 Operations	İşlemler
 Option name	Seçenek adı

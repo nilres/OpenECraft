@@ -2,6 +2,7 @@
 (any)	(beliebig)	(quelconque)	(cualquiera)
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
 (no part)	(kein Artikel)	(pas d'article)	(sin pieza)
+(open)	(offen)	(ouvert)	(abierto)
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
 10 · Pump room	10 · Pumpenraum	10 · Local de pompage	10 · Sala de bombas
@@ -241,6 +242,7 @@ Active channel of a safety pair	Aktiver Kanal eines Sicherheitskanalpaars	Canal 
 Active representation types	Aktive Darstellungsarten	Types de représentation actifs	Tipos de representación activos
 Actuated by	Betätigt durch	Actionné par	Accionado por
 Actuation	Betätigung	Actionnement	Accionamiento
+Actuator	Stellantrieb	Actionneur	Actuador
 Actuator type	Betätigerart	Type d'actionneur	Tipo de actuador
 Add the required accessories to {}	Erforderliches Zubehör zu {} hinzufügen	Ajouter les accessoires obligatoires à {}	Añadir los accesorios obligatorios a {}
 Additional page description	Zusätzliche Seitenbeschreibung	Description de page supplémentaire	Descripción adicional de la página
@@ -509,6 +511,7 @@ Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} braucht 
 Cable {}: its cores to {} are not laid, the devices are not in the enclosure its sheath ends in	Kabel {}: Die Adern zu {} sind nicht verlegt, die Geräte sind nicht in dem Gehäuse, in dem der Mantel endet	Câble {} : ses conducteurs vers {} ne sont pas posés, les appareils ne sont pas dans l'enveloppe où finit sa gaine	Cable {}: sus conductores hacia {} no están tendidos, los aparatos no están en el armario donde termina su cubierta
 Cables and wire numbers	Kabel und Leitungsnummern	Câbles et numéros de fils	Cables y números de hilo
 Cables, harnesses and enclosures	Kabel, Kabelbäume und Gehäuse	Câbles, faisceaux et enveloppes	Cables, mazos y envolventes
+Calculated with these opened terminals closed: {}	Gerechnet mit diesen geöffneten Klemmen als geschlossen: {}	Calculé avec ces bornes ouvertes considérées fermées : {}	Calculado con estos bornes abiertos como cerrados: {}
 Calculation, IEC/TR 60890 (10.10.4.3)	Berechnung, IEC/TR 60890 (10.10.4.3)	Calcul, IEC/TR 60890 (10.10.4.3)	Cálculo, IEC/TR 60890 (10.10.4.3)
 Cam profile switch NC	Kurvenschalter Öffner	Interrupteur à profil de came NF	Interruptor de perfil de leva NC
 Cam profile switch NO	Kurvenschalter Schließer	Interrupteur à profil de came NO	Interruptor de perfil de leva NA
@@ -898,6 +901,7 @@ Dimmer (installation)	Dimmer (Installation)	Variateur (installation)	Regulador (
 Diodes and LEDs	Dioden und LEDs	Diodes et LED	Diodos y LED
 Directional valve	Wegeventil	Distributeur	Válvula distribuidora
 Directions of interruption points	Richtungen der Unterbrechungspunkte	Sens des points d'interruption	Sentidos de los puntos de interrupción
+Disconnect	Trennklemme	Sectionnement	Seccionamiento
 Disconnect switch 3-pole (NFPA)	Trennschalter 3-polig (NFPA)	Sectionneur 3 pôles (NFPA)	Seccionador 3 polos (NFPA)
 Disconnect terminal	Trennklemme	Borne sectionnable	Borne seccionable
 Disconnection (s)	Abschaltung (s)	Coupure (s)	Desconexión (s)
@@ -1080,6 +1084,7 @@ Fan 3-phase	Lüfter 3-phasig	Ventilateur triphasé	Ventilador trifásico
 Fan 3-phase, 6 terminals	Lüfter 3-phasig, 6 Anschlüsse	Ventilateur triphasé, 6 bornes	Ventilador trifásico, 6 bornes
 Fan\n5.5 kW	Lüfter\n5,5 kW	Ventilateur\n5,5 kW	Ventilador\n5,5 kW
 Faulty part properties	Fehlerhafte Artikeleigenschaften	Propriétés d'article erronées	Propiedades de artículo erróneas
+Feed-through	Durchgang	Traversée	Paso
 Feeder 1	Abgang 1	Départ 1	Salida 1
 Feeder 2	Abgang 2	Départ 2	Salida 2
 Ferrule from	Aderendhülse von	Embout début	Puntera origen
@@ -1848,8 +1853,10 @@ Mounting position	Einbaulage	Position de montage	Posición de montaje
 Mounting rails go on the walls and the ceiling	Tragschienen kommen an die Wände und die Decke	Les rails de montage vont sur les murs et le plafond	Los carriles de montaje van en las paredes y el techo
 Mounting site	Montageort	Lieu de montage	Lugar de montaje
 Mounting type	Befestigungsart	Type de fixation	Tipo de montaje
+Multi-level	Mehrstock	Multi-étages	Varios niveles
 Multi-line text	Mehrzeiliger Text	Texte multiligne	Texto de varias líneas
 Multilingual text	Mehrsprachiger Text	Texte multilingue	Texto multilingüe
+N	N	N	N
 N terminal	N-Klemme	Borne N	Borne N
 N terminal, square (CH)	N-Klemme, quadratisch (CH)	Borne N, carrée (CH)	Borne N, cuadrado (CH)
 NC contact (NFPA)	Öffner (NFPA)	Contact NF (NFPA)	Contacto NC (NFPA)
@@ -2930,6 +2937,7 @@ Semiconductor contactor 3-pole	Halbleiterschütz 3-polig	Contacteur statique 3 p
 Sending stopped and the master library was changed: {} cannot be written ({})	Das Senden wurde abgebrochen und die Stammbibliothek wurde geändert: {} kann nicht geschrieben werden ({})	L'envoi s'est arrêté et la bibliothèque maître a été modifiée : impossible d'écrire {} ({})	El envío se detuvo y la biblioteca maestra se modificó: no se puede escribir {} ({})
 Sensing distance	Schaltabstand	Distance de détection	Distancia de detección
 Sensing principle	Erfassungsprinzip	Principe de détection	Principio de detección
+Sensor	Sensor	Capteur	Sensor
 Sensor and measurement	Sensorik und Messung	Capteurs et mesure	Sensores y medición
 Sensor, measuring transducer	Sensor, Messumformer	Capteur, transmetteur de mesure	Sensor, transductor de medida
 Sensors	Sensoren	Capteurs	Sensores
@@ -3179,6 +3187,7 @@ Switch-disconnector 4-pole, rotary operated	Lasttrennschalter 4-polig, Drehantri
 Switches / Sensors	Schalter / Sensoren	Interrupteurs / capteurs	Interruptores / sensores
 Switches, pushbuttons	Schalter, Taster	Interrupteurs, boutons-poussoirs	Interruptores, pulsadores
 Switchgear assembly {}	Schaltgerätekombination {}	Ensemble d'appareillage {}	Conjunto de aparamenta {}
+Switching	Schaltklemme	Commutation	Conmutación
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
@@ -3250,6 +3259,7 @@ Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à q
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
 Terminal {}	Klemme {}	Borne {}	Borne {}
 Terminal {} is drawn with {} connection points, its template has {}	Klemme {} ist mit {} Anschlüssen gezeichnet, ihre Funktionsvorlage hat {}	La borne {} est dessinée avec {} points de raccordement, son modèle de fonction en a {}	El borne {} está dibujado con {} puntos de conexión, su plantilla de función tiene {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} ist offen: Ihre Seiten sind getrennte Netze; Schutz, Kabeldimensionierung, Lasten und Kurzschluss werden mit geschlossener Klemme gerechnet	La borne {} est ouverte : ses côtés sont des réseaux séparés ; protection, dimensionnement des câbles, charges et court-circuit sont calculés avec la borne fermée	El borne {} está abierto: sus lados son redes separadas; protección, dimensionado de cables, cargas y cortocircuito se calculan con el borne cerrado
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} der Leiste {} hat den Artikel {} ihres Bereichs: den Artikel des Bereichs an seiner Hauptklemme ändern	La borne {} du bornier {} a l'article {} de sa zone : modifiez l'article de la zone à sa borne principale	El borne {} de la regleta {} tiene el artículo {} de su zona: cambie el artículo de la zona en su borne principal
 Terminal, square (CH)	Klemme, quadratisch (CH)	Borne, carrée (CH)	Borne, cuadrado (CH)
 Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
@@ -5106,6 +5116,8 @@ yellow	gelb	jaune	amarillo
 {}: symbol {} has not as many connection points as the terminal	{}: Symbol {} hat nicht so viele Anschlüsse wie die Klemme	{} : le symbole {} n'a pas autant de points de raccordement que la borne	{}: el símbolo {} no tiene tantos puntos de conexión como el borne
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: Symbol {} hat {} Anschlusspunkte, das gezeichnete Symbol hat {}	{} : le symbole {} a {} points de connexion, le symbole dessiné en a {}	{}: el símbolo {} tiene {} puntos de conexión, el símbolo dibujado tiene {}
 {}: symbol {} is no function of this device	{}: Symbol {} ist keine Funktion dieses Betriebsmittels	{} : le symbole {} n'est pas une fonction de cet appareil	{}: el símbolo {} no es una función de este dispositivo
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: Klemme {} kann nicht geöffnet werden, ihr Typ ist {}; möglich ist es bei Trenn-, Schalt- und Sicherungsklemmen	{} : la borne {} ne peut pas être ouverte, son type est {} ; les bornes de sectionnement, de commutation et à fusible le peuvent	{}: el borne {} no se puede abrir, su tipo es {}; los de seccionamiento, conmutación y con fusible sí
+{}: terminal {} connects points of different potential types: {}	{}: Klemme {} verbindet Anschlüsse verschiedener Potentialarten: {}	{} : la borne {} relie des points de types de potentiel différents : {}	{}: el borne {} une puntos de tipos de potencial distintos: {}
 {}: terminal {} does not stand next to its block {}	{}: Klemme {} steht nicht neben ihrem Block {}	{} : la borne {} n'est pas à côté de son bloc {}	{}: el borne {} no está junto a su bloque {}
 {}: terminal {} does not take jumpers of kind {}	{}: Klemme {} nimmt keine Brücken der Art {} auf	{} : la borne {} n'accepte pas les ponts de type {}	{}: el borne {} no admite puentes del tipo {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: Klemme {} gibt es schon; ein zweites Symbol auf dieser Etage wäre dieselbe Klemme	{} : la borne {} existe déjà ; un deuxième symbole à cet étage serait la même borne	{}: el borne {} ya existe; un segundo símbolo en ese nivel sería el mismo borne

@@ -848,7 +848,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
     if let Some((id, text)) = pending_number(ui, egui::Id::unique("strip_number"), |id| strips::terminals(&session.prj, &strip).iter().any(|t| t.id == id)) {
         out.errors.extend(steps::number_terminal(session, id, &text).err());
     }
-    let rows = strips::rows(&session.prj, &strip, &session.analysis.netlist, &session.analysis.open);
+    let rows = strips::rows(&session.prj, &strip, session.analysis.drawn(&session.prj), &session.analysis.open);
     let ids: Vec<u64> = rows.iter().filter_map(|r| r.terminal.as_ref()).map(|t| t.id).collect();
     st.numbering.keep(&ids);
     let layout = strips::strip_layout(&session.prj, &strip);
@@ -925,6 +925,16 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     let hint = tr("A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own");
                     if button.on_hover_text(hint).on_disabled_hover_text(kept_state.unwrap_or(&off)).clicked() {
                         out.steps.push(Step::SetMain { strip: strip.clone(), ids: st.numbering.ids(), main });
+                    }
+                }
+                if !st.numbering.marked.is_empty() {
+                    let chosen: Vec<&strips::Terminal> = rows.iter().filter_map(|r| r.terminal.as_ref()).filter(|t| st.numbering.marked.contains(&t.id)).collect();
+                    let kept_state = chosen.iter().find_map(|t| kept(sections, |l| l.terminal_state(&session.prj, t)));
+                    let open = !chosen.iter().any(|t| session.prj.pages[t.page].symbols[t.sym].opened);
+                    let button = ui.add_enabled(commands && kept_state.is_none(), egui::Button::new(if open { tr("Open terminals") } else { tr("Close terminals") }));
+                    let hint = tr("The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed");
+                    if button.on_hover_text(hint).on_disabled_hover_text(kept_state.unwrap_or(&off)).clicked() {
+                        out.steps.push(Step::SetOpen { strip: strip.clone(), ids: st.numbering.ids(), open });
                     }
                 }
                 ui.separator();
@@ -1056,12 +1066,19 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             TableColumn::new("potential", tr("Potential")),
             TableColumn::new("function_text", tr("Function text")),
             TableColumn::new("location", tr("Location")),
+            TableColumn::new("type", tr("Type")),
         ];
         let mut table = UiTable::new(ui, "strip_terminals", &cols);
         let levels: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.level.to_string() } else { String::new() }).collect();
         let jumpers: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.jumper.to_string() } else { String::new() }).collect();
         let ext_texts: Vec<&str> = rows.iter().map(|r| if r.terminal.is_some() { r.external.as_str() } else { tr("spare") }).collect();
         let fn_texts: Vec<&str> = rows.iter().map(|r| r.function_text.as_str()).collect();
+        let type_of = |t: &strips::Terminal| {
+            let symbol = &session.prj.pages[t.page].symbols[t.sym];
+            let kind = tr(strips::terminal_type(&session.prj, symbol));
+            if symbol.opened { tr_fmt!("{} (open)", kind) } else { kind.to_string() }
+        };
+        let types: Vec<String> = rows.iter().map(|r| r.terminal.as_ref().map_or_else(String::new, type_of)).collect();
         if table.fit_all_requested() {
             table.fit_all_content(ui, |col| -> Vec<&str> {
                 match col {
@@ -1073,6 +1090,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     6 => rows.iter().take(500).map(|r| r.potential.as_str()).collect(),
                     7 => fn_texts.iter().take(500).copied().collect(),
                     8 => rows.iter().take(500).map(|r| r.location.as_str()).collect(),
+                    9 => types.iter().take(500).map(String::as_str).collect(),
                     _ => Vec::new(),
                 }
             });
@@ -1086,6 +1104,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 6 => table.fit_content(ui, col, rows.iter().map(|r| r.potential.as_str())),
                 7 => table.fit_content(ui, col, fn_texts.iter().copied()),
                 8 => table.fit_content(ui, col, rows.iter().map(|r| r.location.as_str())),
+                9 => table.fit_content(ui, col, types.iter().map(String::as_str)),
                 _ => {}
             }
         }
@@ -1102,6 +1121,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     6 => rows[i].potential.as_str(),
                     7 => fn_texts[i],
                     8 => rows[i].location.as_str(),
+                    9 => types[i].as_str(),
                     _ => "",
                 };
                 sort.compare(cell(a), cell(b))
@@ -1114,7 +1134,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             let font = egui::TextStyle::Body.resolve(ui.style());
             order.iter().map(|&i| {
                 let r = &rows[i];
-                [(4, ext_texts[i]), (5, r.internal.as_str()), (6, r.potential.as_str()), (7, fn_texts[i]), (8, r.location.as_str())]
+                [(4, ext_texts[i]), (5, r.internal.as_str()), (6, r.potential.as_str()), (7, fn_texts[i]), (8, r.location.as_str()), (9, types[i].as_str())]
                     .into_iter()
                     .fold(base_height, |h, (c, txt)| {
                         let Some(&w) = widths.get(c) else { return h };
@@ -1134,7 +1154,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 row.col(|ui| {
                     ui.weak(tr("spare"));
                 });
-                for _ in 0..4 {
+                for _ in 0..5 {
                     row.col(|_| {});
                 }
                 return;
@@ -1217,6 +1237,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     out.jump = Some((t.page, t.id));
                 }
             });
+            row.col(|ui| cell_label(ui, &types[i]));
             menu.end_at(row_ui, &[row.response().rect]);
         });
     });
@@ -1259,7 +1280,7 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
     }
     let card = st.card.clone();
     let points: Vec<plc::Point> =
-        plc::points(&session.prj, &session.analysis.netlist).into_iter().filter(|p| card.is_empty() || p.card == card).collect();
+        plc::points(&session.prj, session.analysis.drawn(&session.prj)).into_iter().filter(|p| card.is_empty() || p.card == card).collect();
     // Addresses used more than once, with the message of the check.
     let mut duplicates = std::collections::HashMap::new();
     for (addr, list) in plc::duplicate_addresses(&session.prj, &session.analysis.netlist) {

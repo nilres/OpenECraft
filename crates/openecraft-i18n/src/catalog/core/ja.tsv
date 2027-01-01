@@ -2,6 +2,7 @@
 (any)	(任意)
 (missing main function)	(主機能なし)
 (no part)	(部品なし)
+(open)	(開放)
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
 10 · Pump room	10 · ポンプ室
@@ -265,6 +266,7 @@ Cable {} is a {} cable on a {} connection	ケーブル {} は {} ケーブルで
 Cable {} is used for {} bus connections	ケーブル {} が {} 件のバス接続に使用されています
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	ケーブル {} には曲げ半径 {} mm が必要ですが、ケーブルキャリア {} は {} mm です
 Cables and wire numbers	ケーブルと電線番号
+Calculated with these opened terminals closed: {}	次の開放端子を閉じているとして計算: {}
 Cam profile switch NC	カムプロファイルスイッチ b接点
 Cam profile switch NO	カムプロファイルスイッチ a接点
 Cam switch NC	カムスイッチ b接点
@@ -1999,6 +2001,7 @@ Semiconductor contactor 3-pole	半導体接触器 3 極
 Sending stopped and the master library was changed: {} cannot be written ({})	送信が停止し、マスターライブラリが変更されました。{} に書き込めません ({})
 Sensing distance	検出距離
 Sensing principle	検出方式
+Sensor	センサー
 Sensor and measurement	センサーと計測
 Sensor, measuring transducer	センサー、変換器
 Sensors	センサー
@@ -2246,6 +2249,7 @@ Terminal strip {}	端子台 {}
 Terminal strips and PLC addresses	端子台と PLC アドレス
 Terminal {}	端子 {}
 Terminal {} is drawn with {} connection points, its template has {}	端子 {} は接続ポイント {} 個で描かれていますが、機能テンプレートでは {} 個です
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	端子 {} は開放されています。両側は別々のネットです。保護、ケーブルサイジング、負荷、短絡は端子を閉じた状態で計算します
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子台 {1} の端子 {0} はその領域の部品 {2} を使用します: 領域の部品は主端子で変更してください
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
@@ -3108,6 +3112,7 @@ yellow	黄
 {}: symbol {} has not as many connection points as the terminal	{}: シンボル {} の接続ポイントの数が端子より少なくなっています
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: シンボル {} の接続ポイントは {} 個ですが、描画されているシンボルは {} 個です
 {}: symbol {} is no function of this device	{}: シンボル {} はこのデバイスの機能ではありません
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: 端子 {} は開放できません。種類は {} です。開放できるのは断路端子、開閉端子、ヒューズ端子です
 {}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
