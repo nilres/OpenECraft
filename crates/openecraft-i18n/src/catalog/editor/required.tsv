@@ -1117,6 +1117,11 @@ Copy…	Kopieren…	Copier…	Copiar…
 Core designations separated by blanks	Aderbezeichnungen, durch Leerzeichen getrennt	Désignations des âmes, séparées par des espaces	Designaciones de núcleos separadas por espacios
 Core labels placed by hand	Aderbeschriftung von Hand platziert	Repères d'âmes placés manuellement	Rótulos de conductores colocados a mano
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Adern 1, 2, 3 … für die gekreuzten Verbindungen, dazu GNYE	Conducteurs 1, 2, 3 … pour les fils croisés, plus GNYE	Conductores 1, 2, 3 … para los cables cruzados, más GNYE
+Cores against the part: not verified, the part is unknown or states none	Adern gegen den Artikel: nicht nachgewiesen, der Artikel ist unbekannt oder nennt keine	Conducteurs par rapport à l'article : non vérifié, l'article est inconnu ou n'en indique aucun	Conductores frente al artículo: no verificado, el artículo es desconocido o no indica ninguno
+Cores connected to free terminals: {}.	An freie Klemmen angeschlossene Adern: {}.	Conducteurs raccordés à des bornes libres : {}.	Conductores conectados a bornes libres: {}.
+Cores connected: {}, new spare terminals: {}.	Angeschlossene Adern: {}, neue Reserveklemmen: {}.	Conducteurs raccordés : {}, nouvelles bornes de réserve : {}.	Conductores conectados: {}, nuevos bornes de reserva: {}.
+Cores needed	Benötigte Adern	Conducteurs nécessaires	Conductores necesarios
+Cores of the part the cable does not have: {}	Adern des Artikels, die das Kabel nicht hat: {}	Conducteurs de l'article que le câble n'a pas : {}	Conductores del artículo que el cable no tiene: {}
 Corner {}	Ecke {}	Coin {}	Esquina {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Ecke: zwei Verbindungslinien im rechten Winkel; bei eingeschaltetem Auto-Connect werden Anschlusspunkte, die ihren Armen gegenüberliegen, mit ihr verdrahtet	Coin : deux fils à angle droit ; avec l'auto-connexion activée, les points de connexion face à ses bras y sont reliés	Esquina: dos cables en ángulo recto; con la autoconexión activada, los puntos de conexión enfrentados a sus brazos se cablean a ella
 Corners	Ecken	Coins	Esquinas
@@ -3326,6 +3331,7 @@ Part row {}	Artikelzeile {}	Ligne d'article {}	Fila de artículo {}
 Part selection from the parts database	Artikelauswahl aus der Artikeldatenbank	Sélection d'article dans la base d'articles	Selección de artículo de la base de datos de artículos
 Part selection – {}	Artikelauswahl – {}	Sélection d'article – {}	Selección de artículo – {}
 Part selection…	Artikelauswahl…	Sélection d'article…	Selección de artículo…
+Part {} has no core of this designation	Der Artikel {} hat keine Ader mit dieser Bezeichnung	L'article {} n'a pas de conducteur de cette désignation	El artículo {} no tiene ningún conductor con esta designación
 Partitions dividing the enclosure into compartments one above the other (IEC/TR 60890 factor d)	Zwischenböden, die das Gehäuse in übereinanderliegende Abteile teilen (IEC/TR 60890, Faktor d)	Cloisons divisant l'enveloppe en compartiments superposés (IEC/TR 60890, facteur d)	Separaciones que dividen la envolvente en compartimentos superpuestos (IEC/TR 60890, factor d)
 Partly saved	Teilweise gespeichert	Enregistré en partie	Guardado en parte
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Teilweise gespeichert (Revision {}). Nicht gespeichert, von einem anderen Benutzer gesperrt oder geändert: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Enregistré en partie (révision {}). Non enregistré, verrouillé ou modifié par un autre utilisateur : {}. Votre version est conservée dans le volet Serveur de projets.	Guardado en parte (revisión {}). No guardado, bloqueado o modificado por otro usuario: {}. Su versión se conserva en el panel Servidor de proyectos.
@@ -5827,6 +5833,7 @@ not compared with the documents	nicht mit den Dokumenten abgeglichen	non compar�
 not defined	nicht definiert	non défini	no definido
 not in the P&ID	nicht im R&I-Fließschema	absent du P&ID	no está en el P&ID
 not in the library	nicht in der Bibliothek	absente de la bibliothèque	no está en la biblioteca
+not in the part	nicht im Artikel	absent de l'article	no está en el artículo
 not in the schematic	nicht im Schaltplan	absent du schéma	no está en el esquema
 not merged	nicht zusammengeführt	non fusionné	sin fusionar
 not numbered	nicht nummeriert	non numéroté	sin numerar

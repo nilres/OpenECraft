@@ -1048,7 +1048,7 @@ Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
 eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er umfasst,
 `external` oder `none` für ein Kabel ohne Schirm) und `remove_shield` bearbeiten die Schirme, und
-`list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden. Der Schirm über alle Adern
+`list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden; `in_part` jeder Ader und `missing` vergleichen die Adern mit denen des Artikels (`null`: der Artikel nennt keine). Der Schirm über alle Adern
 oder einer mit dem Umfang `none` sagt, ob das Kabel geschirmt ist und wo sein Schirm aufgelegt
 ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `set_shield_point` (`id`, `cable`, optional `shield`) bindet ein platziertes Symbol `cable_shield` an einen Schirm, dessen Anschluss es dann zeichnet. `shielded` und
 `shield_ends` einer älteren Datei werden zu diesem Schirm. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`

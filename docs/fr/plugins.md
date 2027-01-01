@@ -1050,7 +1050,7 @@ Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route
 le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
 marque un conducteur de réserve, `add_shield` (`extent` `all`, `group` avec les `cores` qu'il
 couvre, `external` ou `none` pour un câble sans blindage) et `remove_shield` modifient les
-blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités. Le
+blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités ; `in_part` de chaque conducteur et `missing` comparent les conducteurs à ceux de l'article (`null` : l'article n'en indique aucun). Le
 blindage sur tous les conducteurs, ou un d'étendue `none`, dit si le câble est blindé et où son
 blindage est raccordé (`set_cable_shield` l'écrit) ; sans lui, le type et le bus du câble le
 disent. `add_shield` avec le contraire de ce blindage le change au lieu d'en ajouter un autre. `set_shield_point` (`id`, `cable`, `shield` facultatif) lie un symbole `cable_shield` placé à un blindage, dont il dessine alors le raccordement. `shielded` et `shield_ends` d'un fichier plus ancien deviennent ce blindage. Un câble collé ne porte aucune liaison. La vérification

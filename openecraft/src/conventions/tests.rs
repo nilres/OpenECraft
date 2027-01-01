@@ -675,7 +675,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),
-    ("line", &["model", "netlist", "potentials"]),
+    ("line", &["model", "netlist", "parts", "potentials"]),
     ("wiring", &["model", "panel", "production"]),
     ("production", &["dxf", "dxf_header", "geom", "model", "netlist", "panel", "parts"]),
     // settings: the currency the prices are put out in (`parts::currency`, roadmap 4.4)

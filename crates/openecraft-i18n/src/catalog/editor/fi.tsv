@@ -1081,6 +1081,8 @@ Copy…	Kopioi…
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
+Cores against the part: not verified, the part is unknown or states none	Johtimet verrattuna tuotteeseen: ei varmistettu, tuote on tuntematon tai ei ilmoita johtimia
+Cores of the part the cable does not have: {}	Tuotteen johtimet, joita kaapelissa ei ole: {}
 Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Corners	Kulmat
@@ -3210,6 +3212,7 @@ Part row {}	Osarivi {}
 Part selection from the parts database	Osan valinta osatietokannasta
 Part selection – {}	Osan valinta – {}
 Part selection…	Osan valinta…
+Part {} has no core of this designation	Tuotteessa {} ei ole johdinta tällä tunnuksella
 Partitions dividing the enclosure into compartments one above the other (IEC/TR 60890 factor d)	Välilevyt, jotka jakavat kotelon päällekkäisiin lokeroihin (IEC/TR 60890, kerroin d)
 Partly saved	Tallennettu osittain
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Tallennettu osittain (revisio {}). Ei tallennettu, toinen käyttäjä on lukinnut tai muuttanut: {}. Versiosi säilyy Projektipalvelin-ruudussa.
@@ -5618,6 +5621,7 @@ not compared with the documents	ei verrattu asiakirjoihin
 not defined	ei määritetty
 not in the P&ID	ei PI-kaaviossa
 not in the library	ei kirjastossa
+not in the part	ei tuotteessa
 not in the schematic	ei piirikaaviossa
 not merged	ei yhdistetty
 not numbered	ei numeroitu

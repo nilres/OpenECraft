@@ -678,6 +678,8 @@ Copy…	コピー…
 Core designations separated by blanks	スペース区切りの心線名称
 Core labels placed by hand	手動で配置した心線ラベル
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1、2、3 …、さらに GNYE
+Cores against the part: not verified, the part is unknown or states none	部品との芯線の比較: 未検証。部品が不明か、芯線の記載がありません
+Cores of the part the cable does not have: {}	部品にあってケーブルにない芯線: {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	コーナー：直角に交わる2本の接続線。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます
 Correct the element in its field, or switch to the Text tab to drop it.	フィールドで要素を修正するか、「テキスト」タブに切り替えて破棄してください。
 Correct the tags in red to number the devices.	デバイスに番号を付けるには、赤いタグを修正してください。
@@ -2157,6 +2159,7 @@ Part of this function	この機能の部品
 Part selection from the parts database	部品データベースからの部品選択
 Part selection – {}	部品選択 – {}
 Part selection…	部品の選択…
+Part {} has no core of this designation	部品 {} にこの名称の芯線はありません
 Partly saved	一部保存
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	一部を保存しました (リビジョン {})。他のユーザーがロックまたは変更しているため保存されていません: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Partly saved to the project server (revision {})	プロジェクトサーバーに一部を保存しました (リビジョン {})
@@ -3703,6 +3706,7 @@ none (pinned to {})	なし（{} に固定）
 not defined	未定義
 not in the P&ID	P&ID にありません
 not in the library	ライブラリにありません
+not in the part	部品にありません
 not in the schematic	回路図にありません
 not numbered	番号なし
 not on it any more	この点の上にありません

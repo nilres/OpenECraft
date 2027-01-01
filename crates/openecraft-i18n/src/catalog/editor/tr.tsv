@@ -712,6 +712,8 @@ Copy…	Kopyala…
 Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
+Cores against the part: not verified, the part is unknown or states none	Damarlar parçaya göre: doğrulanmadı, parça bilinmiyor veya damar belirtmiyor
+Cores of the part the cable does not have: {}	Parçanın kabloda olmayan damarları: {}
 Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
 Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi alanında düzeltin veya atmak için Metin sekmesine geçin.
@@ -2291,6 +2293,7 @@ Part prices	Parça fiyatları
 Part selection from the parts database	Parça veritabanından parça seçimi
 Part selection – {}	Parça seçimi – {}
 Part selection…	Parça seçimi…
+Part {} has no core of this designation	{} parçasında bu tanımda damar yok
 Partly saved	Kısmen kaydedildi
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Kısmen kaydedildi (revizyon {}). Kaydedilmedi, başka bir kullanıcı tarafından kilitlendi veya değiştirildi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Partly saved to the project server (revision {})	Proje sunucusuna kısmen kaydedildi (revizyon {})
@@ -3947,6 +3950,7 @@ none (pinned to {})	yok ({} standardına sabitlendi)
 not defined	tanımlı değil
 not in the P&ID	P&ID'de değil
 not in the library	kütüphanede yok
+not in the part	parçada yok
 not in the schematic	şemada değil
 not numbered	numaralandırılmamış
 not on it any more	artık üzerinde değil

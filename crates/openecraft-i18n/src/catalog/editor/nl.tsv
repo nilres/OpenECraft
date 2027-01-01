@@ -695,6 +695,8 @@ Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
+Cores against the part: not verified, the part is unknown or states none	Aders tegenover het artikel: niet geverifieerd, het artikel is onbekend of noemt er geen
+Cores of the part the cable does not have: {}	Aders van het artikel die de kabel niet heeft: {}
 Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
 Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
@@ -2221,6 +2223,7 @@ Part prices	Artikelprijzen
 Part selection from the parts database	Artikelselectie uit de artikeldatabase
 Part selection – {}	Artikelselectie – {}
 Part selection…	Artikelkeuze…
+Part {} has no core of this designation	Artikel {} heeft geen ader met deze aanduiding
 Partly saved	Gedeeltelijk opgeslagen
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Gedeeltelijk opgeslagen (revisie {}). Niet opgeslagen, vergrendeld of gewijzigd door een andere gebruiker: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Partly saved to the project server (revision {})	Gedeeltelijk opgeslagen op de projectserver (revisie {})
@@ -3821,6 +3824,7 @@ none (pinned to {})	geen (vastgezet op {})
 not defined	niet gedefinieerd
 not in the P&ID	niet in het P&ID
 not in the library	niet in de bibliotheek
+not in the part	niet in het artikel
 not in the schematic	niet in het schema
 not numbered	niet genummerd
 not on it any more	ligt er niet meer op

@@ -694,6 +694,8 @@ Copy…	Копировать…
 Core designations separated by blanks	Обозначения жил через пробел
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
+Cores against the part: not verified, the part is unknown or states none	Жилы относительно изделия: не проверено, изделие неизвестно или не указывает жил
+Cores of the part the cable does not have: {}	Жилы изделия, которых нет у кабеля: {}
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
 Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
@@ -2220,6 +2222,7 @@ Part prices	Цены изделий
 Part selection from the parts database	Выбор изделия из базы данных изделий
 Part selection – {}	Выбор изделия – {}
 Part selection…	Выбор изделия…
+Part {} has no core of this designation	У изделия {} нет жилы с таким обозначением
 Partly saved	Сохранено частично
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Частично сохранено (ревизия {}). Не сохранено, заблокировано или изменено другим пользователем: {}. Ваша версия сохранена на панели «Сервер проектов».
 Partly saved to the project server (revision {})	Частично сохранено на сервере проектов (ревизия {})
@@ -3820,6 +3823,7 @@ none (pinned to {})	нет (закреплён за {})
 not defined	не определено
 not in the P&ID	нет на P&ID
 not in the library	нет в библиотеке
+not in the part	нет в изделии
 not in the schematic	нет на схеме
 not numbered	не пронумеровано
 not on it any more	больше не на ней
