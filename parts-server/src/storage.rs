@@ -175,6 +175,8 @@ pub trait Backend: Send {
     fn favorites(&self, user: &str) -> io::Result<Vec<String>>;
     /// A library (JSON text) by name.
     fn library(&self, name: &str) -> io::Result<Option<String>>;
+    /// Name and JSON text of every library, those the store keeps for itself included.
+    fn libraries(&self) -> io::Result<Vec<(String, String)>>;
     /// Submissions awaiting approval, oldest first.
     fn submissions(&self) -> io::Result<Vec<Submission>>;
     fn file(&self, id: &str) -> io::Result<Option<StoredFile>>;
@@ -1150,7 +1152,7 @@ impl Store {
     }
 
     /// A copy of the whole database (parts with history and files, catalogs, accounts,
-    /// favorites, submissions, manufacturers) as one SQLite file, which the server opens with `--data`
+    /// favorites, submissions, libraries, manufacturers) as one SQLite file, which the server opens with `--data`
     /// or copies with `--migrate-from`. Its `meta` table keeps the fields of `info`
     /// (the version of the server, `export.` before their names).
     pub fn backup(&self, info: &ExportInfo) -> io::Result<Vec<u8>> {
@@ -1365,7 +1367,7 @@ pub fn migrate(from: &dyn Backend, to: &mut dyn Backend) -> io::Result<usize> {
     let n = parts.len();
     change.parts = parts;
     change.submissions = from.submissions()?;
-    change.libraries.extend(from.library(MAKERS_LIBRARY)?.map(|json| (MAKERS_LIBRARY.to_string(), json)));
+    change.libraries = from.libraries()?;
     to.commit(change)?;
     Ok(n)
 }

@@ -281,6 +281,9 @@ impl Backend for Counting {
     fn library(&self, name: &str) -> io::Result<Option<String>> {
         self.0.library(name)
     }
+    fn libraries(&self) -> io::Result<Vec<(String, String)>> {
+        self.0.libraries()
+    }
     fn submissions(&self) -> io::Result<Vec<Submission>> {
         self.0.submissions()
     }
@@ -332,6 +335,23 @@ fn garbage_collection_removes_left_over_files() {
         assert_eq!(store.collect_garbage().unwrap(), 1);
         assert!(store.file(&orphan.id).unwrap().is_none());
         assert!(store.file(&used).unwrap().is_some());
+    }
+}
+
+/// A backup and a change of the storage keep the libraries, such as the company's forms (#2863).
+#[test]
+fn migrate_copies_the_libraries() {
+    let forms = r#"{"title_blocks":[{"name":"Company"}]}"#;
+    for from in [Box::new(JsonBackend::in_memory()) as Box<dyn Backend>, Box::new(SqliteBackend::in_memory().unwrap())] {
+        let mut store = Store::with_backend(from, vec![part("A")]).unwrap();
+        store.put_library("forms", forms.into()).unwrap();
+        store.put_library("other", "[1]".into()).unwrap();
+        let from = store.into_backend();
+        for mut to in [Box::new(JsonBackend::in_memory()) as Box<dyn Backend>, Box::new(SqliteBackend::in_memory().unwrap())] {
+            migrate(from.as_ref(), to.as_mut()).unwrap();
+            assert_eq!(to.library("forms").unwrap().as_deref(), Some(forms), "{} to {}", from.kind(), to.kind());
+            assert_eq!(to.library("other").unwrap().as_deref(), Some("[1]"));
+        }
     }
 }
 
