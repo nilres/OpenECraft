@@ -1,6 +1,6 @@
 //! Data of `crate::manufacturing` that the project file holds (see `docs/architecture.md`).
 
-use super::panel::Face;
+use super::panel::{CutoutShape, Face};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use crate::geom::P;
@@ -320,9 +320,9 @@ pub enum OpKind {
     MillCircle { diameter: f32 },
     /// Contour milling of a rectangular opening.
     MillRect { w: f32, h: f32 },
-    /// Milling of a turned opening or one with rounded corners along its contour: `w` × `h`, turned by `angle` degrees
+    /// Milling of an opening that is no straight rectangle with sharp corners along its contour: `w` × `h`, turned by `angle` degrees
     /// counter-clockwise. The path is that of the centre of the tool, its first move the start.
-    MillContour { w: f32, h: f32, angle: f32, radius: f32, path: Vec<ContourMove> },
+    MillContour { shape: CutoutShape, w: f32, h: f32, angle: f32, radius: f32, path: Vec<ContourMove> },
     /// Weld stud: set by the stud welder, not on the machine.
     Stud { thread: String },
     /// The machine cannot make it.

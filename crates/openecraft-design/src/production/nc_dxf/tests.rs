@@ -117,7 +117,7 @@ fn a_long_thread_keeps_the_layer_within_the_limit() {
 
 #[test]
 fn rounded_corners_are_arcs_and_no_chords() {
-    let opening = |w, h, radius, angle| Opening { item: 1, center: p(100.0, 200.0), w, h, round: false, angle, radius };
+    let opening = |w, h, radius, angle| Opening { item: 1, center: p(100.0, 200.0), w, h, round: false, shape: Default::default(), angle, radius };
     // The ends of a slot are two quarters each, a rounded rectangle has a side between them.
     assert_eq!([(92.0, 40.0, 20.0, 30.0), (92.0, 40.0, 5.0, 30.0), (40.0, 40.0, 20.0, 0.0)].map(|(w, h, r, a)| rounded(&opening(w, h, r, a)).len()), [6, 8, 4]);
     for o in [opening(92.0, 40.0, 20.0, 0.0), opening(92.0, 40.0, 5.0, 30.0), opening(40.0, 92.0, 20.0, -70.0)] {

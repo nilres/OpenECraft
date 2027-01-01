@@ -59,6 +59,7 @@ A region has at most {} corners	Область має щонайбільше {} 
 A region needs at least 3 corners	Області потрібно щонайменше 3 кути
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
 A room needs at least four walls	Приміщенню потрібні щонайменше чотири стіни
+A round cutout has no turn and no corner radius	Круглий виріз не має повороту та радіуса кута
 A save of the project was stopped: open the project once, which finishes it	Збереження проєкту було перервано: відкрийте проєкт один раз, це його завершить
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Збереження цього проєкту було перервано до завершення. Відкрийте проєкт один раз у настільній програмі, яка завершить збереження, а потім знову відкрийте його тут.
 A section number consists of letters and digits and does not start with 0	Номер розділу складається з літер і цифр і не починається з 0
@@ -399,7 +400,6 @@ Contactor main contacts KM (GOST)	Головні контакти контакт
 Contactor main contacts MC (JIS)	Головні контакти контактора MC (JIS)
 Contacts	Контакти
 Contacts of relays, contactors and timers	Контакти реле, контакторів і реле часу
-Contents	Вміст
 Continued on the next page	Продовження на наступній сторінці
 Contractor	Підрядник
 Control cabinet	Шафа керування
@@ -897,6 +897,7 @@ Heating element three-phase	Нагрівальний елемент трифаз
 Heating, ventilation and air conditioning	Опалення, вентиляція та кондиціонування
 Height of the room	Висота приміщення
 Hertz	Герц
+Hexagon	Шестикутник
 Hide the axis triad of the 3D view	Приховати осі координат 3D-виду
 High-risk task area	Зона зорової задачі підвищеної небезпеки
 Higher-level product (-)	Виріб вищого рівня (-)
@@ -1448,6 +1449,7 @@ Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
 Observer {}	Спостерігач {}
+Octagon	Восьмикутник
 Office	Офіс
 Ohm	Ом
 Ohmmeter	Омметр
@@ -1461,6 +1463,7 @@ One-way flow control valve	Дросель зі зворотним клапано
 Only a luminaire on the ceiling hangs below it	Лише світильник на стелі можна підвісити під нею
 Only a luminaire on the ceiling is moved on the floor plan	Лише світильник на стелі переміщується на плані
 Only a place on the line of the rail takes an offset	Зміщення має лише місце на лінії рейки
+Only a rectangular cutout has a corner radius	Радіус кута має лише прямокутний виріз
 Only another enclosure can be bayed there	Туди можна прибудувати лише іншу шафу
 Only devices are mounted on a rail	На рейку монтуються лише пристрої
 Only revisions that are not released can be submitted	Подавати можна лише незатверджені ревізії
@@ -2106,6 +2109,7 @@ Slats are tilted by -90 to 90 degrees	Ламелі нахилені від -90 �
 Slats reflect 0 to less than 1 of the light	Ламелі відбивають від 0 до менше 1 світла
 Sliding to the left	Розсувна вліво
 Sliding to the right	Розсувна вправо
+Slotted hole	Довгастий отвір
 Smallest (lx)	Найменше (lx)
 Smoke alarm	Димовий сповіщувач
 Smoke detector	Димовий сповіщувач
@@ -2318,6 +2322,7 @@ The connection point at {} has no name.	Точка підключення в {} 
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
 The coordinates of the reference point must be numbers	Координати опорної точки мають бути числами
 The coordinates of the reference point {} are not valid	Координати опорної точки {} недійсні
+The corner radius is at most half the short side: {} mm	Радіус кута не більший за половину короткої сторони: {} мм
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
@@ -2467,6 +2472,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основний напис {} походить зі стандарту {}: щоб змінити напис проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
+The turn or the corner radius is not a number	Поворот або радіус кута не є числом
 The view {} has no input named {}	У поданні {} немає поля введення з назвою {}
 The wall zone and the distance of the points cannot be negative	Пристінна зона та відстань між точками не можуть бути від’ємними
 The weather file has {} of the 8760 hours of a year	Файл погоди має {} із 8760 годин року

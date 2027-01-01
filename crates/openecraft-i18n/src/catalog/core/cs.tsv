@@ -59,6 +59,7 @@ A region has at most {} corners	Oblast má nejvýše {} rohů
 A region needs at least 3 corners	Oblast potřebuje alespoň 3 rohy
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
+A round cutout has no turn and no corner radius	Kruhový výřez nemá otočení ani poloměr rohu
 A save of the project was stopped: open the project once, which finishes it	Ukládání projektu bylo přerušeno: otevřete projekt jednou, tím se dokončí
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ukládání tohoto projektu bylo přerušeno před dokončením. Otevřete projekt jednou v desktopovém programu, který ukládání dokončí, a pak jej otevřete znovu zde.
 A section number consists of letters and digits and does not start with 0	Číslo oddílu se skládá z písmen a číslic a nezačíná číslicí 0
@@ -401,7 +402,6 @@ Contactor main contacts KM (GOST)	Hlavní kontakty stykače KM (GOST)
 Contactor main contacts MC (JIS)	Hlavní kontakty stykače MC (JIS)
 Contacts	Kontakty
 Contacts of relays, contactors and timers	Kontakty relé, stykačů a časových relé
-Contents	Obsah
 Continued on the next page	Pokračování na další stránce
 Contractor	Zhotovitel
 Control cabinet	Rozváděč
@@ -899,6 +899,7 @@ Heating element three-phase	Topné těleso třífázové
 Heating, ventilation and air conditioning	Vytápění, větrání a klimatizace
 Height of the room	Výška místnosti
 Hertz	Hertz
+Hexagon	Šestiúhelník
 Hide the axis triad of the 3D view	Skrýt osový kříž 3D zobrazení
 High-risk task area	Pracoviště se zvýšeným rizikem
 Higher-level product (-)	Nadřazený produkt (-)
@@ -1450,6 +1451,7 @@ Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
 Observer {}	Pozorovatel {}
+Octagon	Osmiúhelník
 Office	Kancelář
 Ohm	Ohm
 Ohmmeter	Ohmmetr
@@ -1463,6 +1465,7 @@ One-way flow control valve	Jednosměrný škrticí ventil
 Only a luminaire on the ceiling hangs below it	Pouze svítidlo na stropě může viset pod ním
 Only a luminaire on the ceiling is moved on the floor plan	Pouze svítidlo na stropě se přesouvá v půdorysu
 Only a place on the line of the rail takes an offset	Odsazení má pouze místo na přímce lišty
+Only a rectangular cutout has a corner radius	Poloměr rohu má jen obdélníkový výřez
 Only another enclosure can be bayed there	Připojit se tam dá jen jiná skříň
 Only devices are mounted on a rail	Na lištu se montují pouze přístroje
 Only revisions that are not released can be submitted	Předložit lze jen revize, které nejsou uvolněny
@@ -2109,6 +2112,7 @@ Slats are tilted by -90 to 90 degrees	Lamely jsou nakloněny o -90 až 90 stupň
 Slats reflect 0 to less than 1 of the light	Lamely odrážejí 0 až méně než 1 světla
 Sliding to the left	Posuvné doleva
 Sliding to the right	Posuvné doprava
+Slotted hole	Podélný otvor
 Smallest (lx)	Nejmenší (lx)
 Smoke alarm	Hlásič kouře
 Smoke detector	Hlásič kouře
@@ -2321,6 +2325,7 @@ The connection point at {} has no name.	Přípojný bod na {} nemá název.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
 The coordinates of the reference point must be numbers	Souřadnice referenčního bodu musí být čísla
 The coordinates of the reference point {} are not valid	Souřadnice referenčního bodu {} nejsou platné
+The corner radius is at most half the short side: {} mm	Poloměr rohu je nejvýše polovina kratší strany: {} mm
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
@@ -2470,6 +2475,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu
+The turn or the corner radius is not a number	Otočení nebo poloměr rohu není číslo
 The view {} has no input named {}	Pohled {} nemá vstup s názvem {}
 The wall zone and the distance of the points cannot be negative	Okrajová zóna a vzdálenost bodů nemohou být záporné
 The weather file has {} of the 8760 hours of a year	Soubor počasí má {} z 8760 hodin roku

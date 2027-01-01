@@ -54,6 +54,7 @@ A region cannot belong to a model option	区域不能属于模型选项
 A region has at most {} corners	区域最多有 {} 个角点
 A region needs at least 3 corners	区域至少需要 3 个角点
 A room goes before or after another room	房间只能移到另一个房间之前或之后
+A round cutout has no turn and no corner radius	圆形开孔没有旋转和圆角半径
 A section number consists of letters and digits and does not start with 0	分节号由字母和数字组成，且不以 0 开头
 A section number must not be empty or contain a dot	分节号不能为空，也不能包含点
 A task area is at least 100 mm wide and deep	任务区的宽度和深度至少为 100 mm
@@ -371,7 +372,6 @@ Contactor main contacts KM (GOST)	接触器主触点 KM (GOST)
 Contactor main contacts MC (JIS)	接触器主触点 MC (JIS)
 Contacts	触点
 Contacts of relays, contactors and timers	继电器、接触器和时间继电器的触点
-Contents	内容
 Continued on the next page	下页续
 Contractor	承包商
 Control cabinet	控制柜
@@ -853,6 +853,7 @@ Heating element	加热元件
 Heating element three-phase	三相加热元件
 Heating, ventilation and air conditioning	供暖、通风与空调
 Height of the room	房间高度
+Hexagon	6边形
 Hide the axis triad of the 3D view	隐藏 3D 视图的坐标轴
 High-risk task area	高风险任务区
 Higher-level product (-)	上级产品 (-)
@@ -1363,6 +1364,7 @@ Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
 Observer {}	观察者 {}
+Octagon	8边形
 Office	办公室
 Ohm	欧姆
 Ohmmeter	欧姆表
@@ -1376,6 +1378,7 @@ One-way flow control valve	单向节流阀
 Only a luminaire on the ceiling hangs below it	只有天花板上的灯具才能悬吊在其下方
 Only a luminaire on the ceiling is moved on the floor plan	只有天花板上的灯具才能在平面图上移动
 Only a place on the line of the rail takes an offset	只有导轨线上的位置可以有距离
+Only a rectangular cutout has a corner radius	只有矩形开孔有圆角半径
 Only another enclosure can be bayed there	那里只能并接另一个机柜
 Only devices are mounted on a rail	只有设备可以安装在导轨上
 Only revisions that are not released can be submitted	只能提交尚未发布的修订
@@ -2010,6 +2013,7 @@ Slats are tilted by -90 to 90 degrees	叶片倾斜 -90 到 90 度
 Slats reflect 0 to less than 1 of the light	叶片反射 0 到小于 1 的光线
 Sliding to the left	向左推拉
 Sliding to the right	向右推拉
+Slotted hole	长孔
 Smallest (lx)	最小值 (lx)
 Smoke alarm	烟雾报警器
 Smoke detector	烟雾探测器
@@ -2209,6 +2213,7 @@ The connection point at {} has no name.	位于 {} 的连接点没有名称。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	第一次发布后的输送机：已发布并锁定的修订、此后标记的更改、带红线标注的审查注释、一个变更请求、处于审批流程中的修订 B 以及用于比较的基线。
 The coordinates of the reference point must be numbers	参考点的坐标必须是数字
 The coordinates of the reference point {} are not valid	参考点 {} 的坐标无效
+The corner radius is at most half the short side: {} mm	圆角半径最大为短边的一半：{} mm
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
@@ -2341,6 +2346,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	标题栏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The turn or the corner radius is not a number	旋转或圆角半径不是数字
 The view {} has no input named {}	视图 {} 没有名为 {} 的输入
 The wall zone and the distance of the points cannot be negative	墙区和点距不能为负
 The weather file has {} of the 8760 hours of a year	气象文件有一年 8760 小时中的 {} 小时

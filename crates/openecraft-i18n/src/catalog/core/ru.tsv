@@ -59,6 +59,7 @@ A region has at most {} corners	У области не более {} углов
 A region needs at least 3 corners	Области нужно не менее 3 углов
 A room goes before or after another room	Помещение перемещается только до или после другого помещения
 A room needs at least four walls	Помещению нужны минимум четыре стены
+A round cutout has no turn and no corner radius	У круглого выреза нет поворота и радиуса угла
 A save of the project was stopped: open the project once, which finishes it	Сохранение проекта было прервано: откройте проект один раз, это его завершит
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Сохранение этого проекта было прервано до завершения. Откройте проект один раз в настольной программе, которая завершит сохранение, а затем снова откройте его здесь.
 A section number consists of letters and digits and does not start with 0	Номер раздела состоит из букв и цифр и не начинается с 0
@@ -399,7 +400,6 @@ Contactor main contacts KM (GOST)	Главные контакты контакт
 Contactor main contacts MC (JIS)	Главные контакты контактора MC (JIS)
 Contacts	Контакты
 Contacts of relays, contactors and timers	Контакты реле, контакторов и реле времени
-Contents	Содержимое
 Continued on the next page	Продолжение на следующем листе
 Contractor	Подрядчик
 Control cabinet	Шкаф управления
@@ -897,6 +897,7 @@ Heating element three-phase	Нагревательный элемент трёх
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
 Height of the room	Высота помещения
 Hertz	Герц
+Hexagon	Шестиугольник
 Hide the axis triad of the 3D view	Скрыть оси координат 3D-вида
 High-risk task area	Рабочая зона повышенной опасности
 Higher-level product (-)	Вышестоящее изделие (-)
@@ -1449,6 +1450,7 @@ Numbers (1, 2, 3)	Цифры (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Объекты копируются только на лист схемы, обзора или графики; лист {} не относится ни к одному из них
 Observer {}	Наблюдатель {}
+Octagon	Восьмиугольник
 Office	Офис
 Ohm	Ом
 Ohmmeter	Омметр
@@ -1462,6 +1464,7 @@ One-way flow control valve	Дроссель с обратным клапаном
 Only a luminaire on the ceiling hangs below it	Ниже потолка подвешивается только светильник на потолке
 Only a luminaire on the ceiling is moved on the floor plan	По плану этажа перемещается только светильник на потолке
 Only a place on the line of the rail takes an offset	Смещение задаётся только для места на линии рейки
+Only a rectangular cutout has a corner radius	Радиус угла есть только у прямоугольного выреза
 Only another enclosure can be bayed there	Туда можно пристроить только другой шкаф
 Only devices are mounted on a rail	На рейку монтируются только устройства
 Only revisions that are not released can be submitted	Отправить можно только невыпущенные ревизии
@@ -2107,6 +2110,7 @@ Slats are tilted by -90 to 90 degrees	Ламели наклонены на от 
 Slats reflect 0 to less than 1 of the light	Ламели отражают от 0 до менее 1 света
 Sliding to the left	Раздвижная влево
 Sliding to the right	Раздвижная вправо
+Slotted hole	Продолговатое отверстие
 Smallest (lx)	Наименьшее (lx)
 Smoke alarm	Дымовой извещатель
 Smoke detector	Дымовой извещатель
@@ -2319,6 +2323,7 @@ The connection point at {} has no name.	У точки подключения в 
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвейер после первого выпуска: выпущенная и заблокированная ревизия, отмеченные с тех пор изменения, комментарии проверки с красными пометками, запрос на изменение, ревизия B в процессе согласования и базовая версия для сравнения.
 The coordinates of the reference point must be numbers	Координаты опорной точки должны быть числами
 The coordinates of the reference point {} are not valid	Координаты опорной точки {} недействительны
+The corner radius is at most half the short side: {} mm	Радиус угла не больше половины короткой стороны: {} мм
 The corners of the plot boundary must be numbers	Углы границы участка должны быть числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Дневной свет участка задан на момент времени, а у его опорной точки нет широты и долготы: солнце нельзя разместить
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстрационный проект: входы и выходы ПЛК, компоновка шкафа с рейками, кабель-каналами и устройствами на двери, жгут двери и кабель двигателя.
@@ -2468,6 +2473,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основная надпись {} взята из стандарта {}: чтобы изменить надпись проекта, удалите её из стандарта или уберите стандарт из списка
+The turn or the corner radius is not a number	Поворот или радиус угла не является числом
 The view {} has no input named {}	В представлении {} нет поля ввода с именем {}
 The wall zone and the distance of the points cannot be negative	Зона у стен и расстояние между точками не могут быть отрицательными
 The weather file has {} of the 8760 hours of a year	В файле погоды {} из 8760 часов года
