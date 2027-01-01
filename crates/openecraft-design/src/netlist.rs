@@ -301,7 +301,7 @@ struct PageScan {
 
 impl PageScan {
     fn new(prj: &Project, page: &Page, sides: Sides, bases: &BlockBases) -> PageScan {
-        let mut scan = if contacts::enabled(prj, page) { contacts::scan(prj, page, sides, bases) } else { PageScan::by_points(prj, page, bridge_terminals, bases) };
+        let mut scan = if contacts::enabled(prj, page) { contacts::scan(prj, page, sides, bases) } else { PageScan::by_points(prj, page, sides, bases) };
         let unused = |si: usize, pin: usize| {
             let s = &page.symbols[si];
             s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d))
@@ -326,7 +326,7 @@ impl PageScan {
     }
 
     /// The scan of a page whose wires join by the points they share; [`contacts::scan`] has the pages with rules of their own.
-    fn by_points(prj: &Project, page: &Page, bridge_terminals: bool, bases: &BlockBases) -> PageScan {
+    fn by_points(prj: &Project, page: &Page, sides: Sides, bases: &BlockBases) -> PageScan {
         let mut uf = Uf { parent: Vec::new() };
         let mut points: HashMap<(i64, i64), usize> = HashMap::new();
         let mut point = |uf: &mut Uf, q: P| *points.entry(q.key()).or_insert_with(|| uf.add());
@@ -408,7 +408,7 @@ impl PageScan {
                 (Func::Potential, Some(&n)) if !s.label.is_empty() => scan.named.push((format!("pot:{}", s.label), n)),
                 (Func::Interruption, Some(&n)) if !s.label.is_empty() => scan.named.push((format!("int:{}", s.interruption_key()), n)),
                 // The shield connects its points; drawn connections end at them, as at the sides of a terminal.
-                (Func::Connection, Some(&n)) if bridge_terminals && s.shield != 0 && s.is_shield_point() => scan.named.push((format!("shield:{}", s.shield), n)),
+                (Func::Connection, Some(&n)) if sides != Sides::Apart && s.shield != 0 && s.is_shield_point() => scan.named.push((format!("shield:{}", s.shield), n)),
                 _ => {}
             }
         }
