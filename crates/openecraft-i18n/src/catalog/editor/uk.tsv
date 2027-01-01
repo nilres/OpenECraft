@@ -15,6 +15,7 @@
 (set, type to replace)	(задано, введіть для заміни)
 (standard columns)	(стандартні стовпці)
 (top level)	(верхній рівень)
+(unchanged)	(без змін)
 (whole project)	(увесь проєкт)
 (your grid size)	(ваш крок сітки)
 * (all)	* (усі)
@@ -841,6 +842,7 @@ Description {}	Опис {}
 Descriptions	Описи
 Deselect	Скасувати вибір
 Designation side	Сторона позначення
+Designations of the parts	Позначення з виробів
 Designations separated by blanks; empty: those of the symbol	Позначення через пробіл; порожньо: позначення символу
 Designations with letters	Позначення з літерами
 Destination: each end shows the connection point at the other end	Призначення: кожен кінець показує точку підключення на іншому кінці
@@ -1536,7 +1538,6 @@ KiCad netlist	Список з’єднань KiCad
 LM Studio (on this computer)	LM Studio (на цьому комп'ютері)
 Label (grey)	Мітка (сіра)
 Label field	Поле мітки
-Labeling scheme	Схема маркування
 Ladder rungs	Щаблі драбинної схеми
 Landscape	Альбомна
 Large dot	Велика крапка
@@ -1957,6 +1958,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Немає прокладених проводів: розмістіть пристрої в компонуванні шафи.
 No saved views yet.	Збережених виглядів ще немає.
 No saved workspaces yet.	Збережених робочих просторів ще немає.
+No scheme	Без схеми
 No segments yet: add one, or import a CSV / Excel file.	Сегментів ще немає: додайте сегмент або імпортуйте файл CSV / Excel.
 No segments yet: draw them in the plant layout.	Ділянок ще немає: накресліть їх на плані установки.
 No shortcut	Немає сполучення клавіш
@@ -2525,6 +2527,7 @@ Remove numbers	Вилучити номери
 Remove part	Вилучити виріб
 Remove profile	Вилучити профіль
 Remove property	Вилучити властивість
+Remove scheme	Вилучити схему
 Remove segment	Вилучити сегмент
 Remove station	Вилучити станцію
 Remove the definition (pages and devices keep the identifier)	Вилучити визначення (сторінки та пристрої зберігають позначення)
@@ -2632,7 +2635,6 @@ Review	Коментарі
 Review ({})	Коментарі ({})
 Revision marks	Позначки ревізій
 Revision overview	Огляд ревізій
-Revision style	Стиль ревізії
 Revision {} approved by {}	Ревізію {} погоджено користувачем {}
 Revision {} created	Ревізію {} створено
 Revision {} rejected by {}	Ревізію {} відхилено користувачем {}
@@ -3385,6 +3387,7 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі
 The project server {} could not open {}.	Сервер проєктів {} не зміг відкрити {}.
+The project uses the schemes of {}	Проєкт використовує схеми з {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проєкт буде збережено як {}. Там уже є проєкт, його буде замінено.
 The project's list; a change here gives the kind a list of its own.	Список проєкту; зміна тут дає виду власний список.
 The project's own page templates as a file	Власні шаблони сторінок проєкту як файл
@@ -3407,6 +3410,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Приміщення рівня з їхніми світильниками та розрахована освітленість у вигляді карти; світильники на стелі переміщуються тут
 The rooms of the level side by side; click the level again for all of the plant	Приміщення поверху поруч; клацніть поверх ще раз, щоб побачити всю установку
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Приміщення з потрібними та досягнутими освітленістю та рівномірністю; клік показує приміщення
+The scheme has this rule already	У схемі вже є це правило
 The second fault is checked at the line-to-earth voltage	Подвійне замикання перевіряється при напрузі між фазою та землею
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Вибраний пристрій виділяється на всіх сторінках: котушка з усіма її контактами, інші функції пристрою
 The selected devices side by side on the selected rail, from its left end	Вибрані пристрої поруч один з одним на вибраній рейці, від її лівого кінця
@@ -3497,6 +3501,7 @@ This representation has no drawing to place	Це подання не має кр
 This value is no longer followed	Це значення більше не відстежується
 This value is set by hand	Це значення задано вручну
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Це вікно показує панелі кількох проєктів: перетягніть проєкт у головне вікно або у вікно проєкту
+Those the function templates of the parts name; a row without one stays as it is	Ті, що називають шаблони функцій виробів; рядок без такого залишається як є
 Three fingers	Три пальці
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Тут мають сходитися три проводи: один у його напрямку і два впоперек. До того з'єднання вибудовується в порядку схеми.
 Three-phase short-circuit current at the supply point	Трифазний струм короткого замикання в точці живлення
@@ -3594,6 +3599,7 @@ Use as project default	Використовувати як стандарт пр
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
 Use main terminals	Використовувати головні клеми
+Use schemes	Використати схеми
 Use the project's list	Використати список проєкту
 Use the title bar of the system	Використовувати заголовок вікна системи
 Used by {} pages	Використовується на {} сторінках
@@ -3921,6 +3927,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фіксована сторінка з іншого проєкту)
 {} (in development)	{} (у розробці)
 {} (locked by {})	{} (заблоковано користувачем {})
+{} (missing)	{} (відсутня)
 {} (no such device)	{} (немає такого пристрою)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
 {} (own list)	{} (власний список)

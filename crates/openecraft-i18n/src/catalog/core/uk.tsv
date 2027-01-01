@@ -1469,6 +1469,7 @@ Number of sheets	Кількість аркушів
 Number of switch positions	Кількість положень перемикача
 Number of symbols	Кількість символів
 Number of undo steps	Кількість кроків скасування
+Numbering schemes of terminals and pins	Схеми нумерації клем і контактів
 Numbering schemes of the library items	Схеми нумерації елементів бібліотеки
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
@@ -2444,6 +2445,7 @@ The number of the simulation step is too large: {}	Завелике число �
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схеми нумерації, вибраної для індексу ревізії, більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерації виду {} походить зі стандарту {}, нижче у списку, ніж {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації виду {} походить зі стандарту {}: щоб змінити схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації {} походить зі стандарту {}: щоб змінити власну схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The operation journal cannot be written ({}): {}	Не вдається записати журнал операцій ({}): {}
 The operation journal stopped: its lines are not written	Журнал операцій зупинено: його рядки не записуються
 The option needs a name	Опції потрібна назва
@@ -2464,6 +2466,7 @@ The part is a PE terminal, the terminal is not	Виріб є клемою PE, а
 The part is {} terminals, the area has {}	Кількість клем у виробі: {}, в області: {}
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Вироби дають позначення {} більше одного разу, або його вже має клема, яка не нумерується; позначте рядки, які треба нумерувати
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схемі екран показано на інших кінцях, ніж указано для кабелю; список з'єднань відповідає схемі. Рішення: розмістіть символ екрана кабелю на кожному кінці, де екран під'єднано, або змініть кінці екрана кабелю.
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі

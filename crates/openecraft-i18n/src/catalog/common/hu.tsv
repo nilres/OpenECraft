@@ -381,6 +381,7 @@ Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
 Label	Felirat
+Labeling scheme	Feliratozási séma
 Language	Nyelv
 Languages	Nyelvek
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
@@ -795,6 +796,7 @@ Restore	Visszaállítás
 Result	Eredmény
 Reviewer	Véleményező
 Revision	Revízió
+Revision style	Revízióstílus
 Revision {}	{}. revízió
 Rework	Utómunka
 Right	Jobb
@@ -947,6 +949,7 @@ The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
 The month is 1 to 12 and the day one of that month	A hónap 1–12, a nap pedig e hónap egyik napja
+The numbering scheme needs a name	A számozási sémának név kell
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
 The part number must not be empty	A cikkszám nem lehet üres
 The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
@@ -956,6 +959,7 @@ The price refers to this many units	Az ár ennyi egységre vonatkozik
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The project has no collected file {}	A projektben nincs ilyen összegyűjtött fájl: {}
+The project has no numbering scheme {}	A projektben nincs {} számozási séma
 The project is in no commit yet	A projekt még egyetlen commitban sincs
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
 The project name is empty	A projekt neve üres
@@ -1067,6 +1071,7 @@ Wired	Bekötve
 Wires	Vezetékek
 Wiring	Huzalozás
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ott sötétben veszélyes munkát végeznek: a terület biztonsági üzemben megtartja megvilágításának egytizedét, legalább 15 lx-et
+Workflow bundles	Sémacsomagok
 Working plane	Munkasík
 X position in mm (not for a whole page)	X pozíció mm-ben (teljes oldalnál nem)
 Y position in mm, downwards (not for a whole page)	Y pozíció mm-ben, lefelé (teljes oldalnál nem)

@@ -15,6 +15,7 @@
 (set, type to replace)	(setată, tastați pentru a înlocui)
 (standard columns)	(coloane standard)
 (top level)	(nivelul superior)
+(unchanged)	(neschimbat)
 (whole project)	(tot proiectul)
 (your grid size)	(dimensiunea grilei dumneavoastră)
 * (all)	* (toate)
@@ -842,6 +843,7 @@ Description {}	Descriere {}
 Descriptions	Descrieri
 Deselect	Deselectare
 Designation side	Latura denumirii
+Designations of the parts	Denumirile articolelor
 Designations separated by blanks; empty: those of the symbol	Denumiri separate prin spații; gol: cele ale simbolului
 Designations with letters	Denumiri cu litere
 Destination: each end shows the connection point at the other end	Destinație: fiecare capăt afișează punctul de conexiune de la celălalt capăt
@@ -1537,7 +1539,6 @@ KiCad netlist	Listă de conexiuni KiCad
 LM Studio (on this computer)	LM Studio (pe acest computer)
 Label (grey)	Etichetă (gri)
 Label field	Câmp de etichetă
-Labeling scheme	Schemă de marcare
 Ladder rungs	Trepte de scară
 Landscape	Vedere
 Large dot	Punct mare
@@ -1958,6 +1959,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Nu există conductoare pozate: plasați dispozitivele în amplasarea în tablou.
 No saved views yet.	Încă nu există vederi salvate.
 No saved workspaces yet.	Încă nu există spații de lucru salvate.
+No scheme	Nicio schemă
 No segments yet: add one, or import a CSV / Excel file.	Încă nu există segmente: adăugați unul sau importați un fișier CSV / Excel.
 No segments yet: draw them in the plant layout.	Încă nu există segmente: desenați-le în planul de amplasare a instalației.
 No shortcut	Nicio comandă rapidă
@@ -2526,6 +2528,7 @@ Remove numbers	Eliminare numere
 Remove part	Eliminare articol
 Remove profile	Eliminare profil
 Remove property	Eliminare proprietate
+Remove scheme	Elimină schema
 Remove segment	Eliminare segment
 Remove station	Eliminare stație
 Remove the definition (pages and devices keep the identifier)	Eliminare definiție (paginile și dispozitivele păstrează identificatorul)
@@ -2633,7 +2636,6 @@ Review	Comentarii
 Review ({})	Comentarii ({})
 Revision marks	Marcaje de revizie
 Revision overview	Prezentare revizii
-Revision style	Stil de revizie
 Revision {} approved by {}	Revizia {} a fost avizată de {}
 Revision {} created	Revizia {} a fost creată
 Revision {} rejected by {}	Revizia {} a fost respinsă de {}
@@ -3385,6 +3387,7 @@ The project of the last session is now kept in the browser's file system.	Proiec
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
 The project server has confirmed no save of this session yet	Serverul de proiecte nu a confirmat încă nicio salvare a acestei sesiuni
 The project server {} could not open {}.	Serverul de proiecte {} nu a putut deschide {}.
+The project uses the schemes of {}	Proiectul folosește schemele din {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proiectul ar fi salvat ca {}. Acolo există deja un proiect, care ar fi înlocuit.
 The project's list; a change here gives the kind a list of its own.	Lista proiectului; o modificare aici dă tipului o listă proprie.
 The project's own page templates as a file	Șabloanele de pagină proprii ale proiectului ca fișier
@@ -3407,6 +3410,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Încăperile unui nivel cu corpurile lor de iluminat și iluminarea calculată sub formă de hartă; corpurile de iluminat de pe tavan se mută aici
 The rooms of the level side by side; click the level again for all of the plant	Încăperile nivelului una lângă alta; faceți din nou clic pe nivel pentru toată instalația
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Încăperile cu iluminarea și uniformitatea cerute și atinse; un clic afișează încăperea
+The scheme has this rule already	Schema are deja această regulă
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng
@@ -3497,6 +3501,7 @@ This representation has no drawing to place	Această reprezentare nu are un dese
 This value is no longer followed	Această valoare nu mai este urmărită
 This value is set by hand	Această valoare este setată manual
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Această fereastră afișează panouri din mai multe proiecte: plasați proiectul pe fereastra principală sau pe fereastra unui proiect
+Those the function templates of the parts name; a row without one stays as it is	Cele pe care le numesc șabloanele de funcție ale articolelor; un rând fără una rămâne cum este
 Three fingers	Trei degete
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aici trebuie să se întâlnească trei fire: unul în direcția ei și două transversal. Până atunci conexiunea este înlănțuită în ordinea din schemă.
 Three-phase short-circuit current at the supply point	Curent de scurtcircuit trifazat în punctul de alimentare
@@ -3594,6 +3599,7 @@ Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
 Use main terminals	Folosește borne principale
+Use schemes	Folosește schemele
 Use the project's list	Folosește lista proiectului
 Use the title bar of the system	Folosește bara de titlu a sistemului
 Used by {} pages	Utilizat de {} pagini
@@ -3921,6 +3927,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagină fixă dintr-un alt proiect)
 {} (in development)	{} (în dezvoltare)
 {} (locked by {})	{} (blocat de {})
+{} (missing)	{} (lipsește)
 {} (no such device)	{} (aparat inexistent)
 {} (not placed in the layout)	{} (neplasat în amplasare)
 {} (own list)	{} (listă proprie)

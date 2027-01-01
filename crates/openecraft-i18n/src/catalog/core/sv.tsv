@@ -1472,6 +1472,7 @@ Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Number of undo steps	Antal ångra-steg
+Numbering schemes of terminals and pins	Numreringsscheman för plintar och stift
 Numbering schemes of the library items	Numreringsscheman för biblioteksobjekten
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
@@ -2448,6 +2449,7 @@ The number of the simulation step is too large: {}	Talet i simuleringssteget är
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat {} kommer från standarden {}: för att ändra projektets eget, ta bort det ur standarden eller ta bort standarden ur listan
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
@@ -2468,6 +2470,7 @@ The part is a PE terminal, the terminal is not	Artikeln är en PE-plint, det är
 The part is {} terminals, the area has {}	Artikeln är {} plintar, området har {}
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklarna ger beteckningen {} mer än en gång, eller så har en som inte numreras den redan; markera raderna som ska numreras
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat ritar skärmen vid andra ändar än kabeln anger; förbindningslistan följer schemat. Åtgärd: placera en kabelskärmsymbol vid varje ände där skärmen är ansluten, eller ändra ändarna för kabelns skärm.
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta

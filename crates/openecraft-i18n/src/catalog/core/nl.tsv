@@ -1474,6 +1474,7 @@ Number of sheets	Aantal bladen
 Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
 Number of undo steps	Aantal stappen ongedaan maken
+Numbering schemes of terminals and pins	Nummeringsschema's van klemmen en pennen
 Numbering schemes of the library items	Nummeringsschema's van de bibliotheekitems
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
@@ -2453,6 +2454,7 @@ The number of the simulation step is too large: {}	Het getal van de simulatiesta
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van de soort {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
@@ -2473,6 +2475,7 @@ The part is a PE terminal, the terminal is not	Het artikel is een PE-klem, de kl
 The part is {} terminals, the area has {}	Het artikel is {} klemmen, het gebied heeft er {}
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	De artikelen geven de benaming {} meer dan eens, of een klem die niet wordt genummerd heeft die al; markeer de te nummeren rijen
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Het schema tekent de afscherming aan andere uiteinden dan de kabel aangeeft; de verbindingslijst volgt het schema. Oplossing: plaats een symbool kabelafscherming aan elk uiteinde waar de afscherming is aangesloten, of wijzig de uiteinden van de afscherming van de kabel.
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak

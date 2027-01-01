@@ -15,6 +15,7 @@
 (set, type to replace)	(設定済み、入力して置き換え)
 (standard columns)	(標準の列)
 (top level)	（最上位）
+(unchanged)	（変更なし）
 (whole project)	(プロジェクト全体)
 (your grid size)	（あなたのグリッドサイズ）
 * (all)	* (すべて)
@@ -819,6 +820,7 @@ Description {}	説明 {}
 Descriptions	説明
 Deselect	選択解除
 Designation side	名称の側
+Designations of the parts	部品の名称
 Designations separated by blanks; empty: those of the symbol	スペース区切りの名称。空欄: シンボルの名称
 Designations with letters	文字を含む名称
 Destination: each end shows the connection point at the other end	接続先表示: 各端部に反対側の接続ポイントを表示
@@ -1495,7 +1497,6 @@ Keywords: {}	キーワード: {}
 LM Studio (on this computer)	LM Studio (このコンピューター上)
 Label (grey)	ラベル (グレー)
 Label field	ラベルフィールド
-Labeling scheme	ラベリングスキーム
 Ladder rungs	ラダーのラング
 Landscape	横
 Large dot	大きい点
@@ -1905,6 +1906,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	配線ルートが設定された電線がありません: 盤レイアウトにデバイスを配置してください。
 No saved views yet.	保存されたビューはまだありません。
 No saved workspaces yet.	保存されたワークスペースはまだありません。
+No scheme	体系なし
 No segments yet: add one, or import a CSV / Excel file.	セグメントはまだありません。追加するか、CSV / Excel ファイルをインポートしてください。
 No segments yet: draw them in the plant layout.	区間はまだありません。プラントレイアウトで描画してください。
 No shortcut	ショートカットなし
@@ -2449,6 +2451,7 @@ Remove numbers	番号を削除
 Remove part	部品を削除
 Remove profile	プロファイルを削除
 Remove property	プロパティを削除
+Remove scheme	体系を削除
 Remove segment	セグメントを削除
 Remove station	ステーションを削除
 Remove the definition (pages and devices keep the identifier)	定義を削除 (ページとデバイスは識別子を保持します)
@@ -2551,7 +2554,6 @@ Review	レビュー
 Review ({})	レビュー ({})
 Revision marks	リビジョンマーク
 Revision overview	リビジョン概要
-Revision style	リビジョンスタイル
 Revision {} approved by {}	リビジョン {} が {} により承認されました
 Revision {} created	リビジョン {} を作成しました
 Revision {} rejected by {}	リビジョン {} が {} により却下されました
@@ -3278,6 +3280,7 @@ The project keeps its revision of this item: unpin it to take the source's	プ�
 The project server does not answer: changes are not saved on it until the connection is back	プロジェクトサーバーが応答しません：接続が戻るまで変更はサーバーに保存されません
 The project server has confirmed no save of this session yet	プロジェクトサーバーはこのセッションの保存をまだ確認していません
 The project server {} could not open {}.	プロジェクトサーバー {} は {} を開けませんでした。
+The project uses the schemes of {}	プロジェクトは {} のスキームを使用します
 The project would be saved as {}. There is a project already, which would be replaced.	プロジェクトは {} として保存されます。そこには既にプロジェクトがあり、置き換えられます。
 The project's list; a change here gives the kind a list of its own.	プロジェクトのリストです。ここで変更すると、この種類に独自のリストができます。
 The project's own page templates as a file	プロジェクト独自のページテンプレート (ファイル)
@@ -3300,6 +3303,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	レベルの部屋とその照明器具、および計算された照度のマップ。天井の照明器具はここで移動します
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	求められた照度と均斉度、および達成した値を持つ部屋。クリックすると部屋が表示されます
+The scheme has this rule already	この体系にはすでにこのルールがあります
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します
@@ -3389,6 +3393,7 @@ This representation has no drawing to place	この表現には配置できる図
 This value is no longer followed	この値は追跡されなくなりました
 This value is set by hand	この値は手動で設定されています
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	このウィンドウには複数のプロジェクトのペインが表示されています: プロジェクトをメインウィンドウまたはプロジェクトのウィンドウにドロップしてください
+Those the function templates of the parts name; a row without one stays as it is	部品の機能テンプレートが指定する名称です。指定のない行はそのままです
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
 Three-phase short-circuit current at the supply point	電源供給点での三相短絡電流
@@ -3485,6 +3490,7 @@ Use as project default	プロジェクトの既定値として使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用
 Use main terminals	主端子を使用
+Use schemes	スキームを使用
 Use the project's list	プロジェクトのリストを使用
 Use the title bar of the system	システムのタイトル バーを使う
 Used by {} pages	{} ページで使用
@@ -3802,6 +3808,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{}（他のプロジェクトからの固定ページ）
 {} (in development)	{}（開発中）
 {} (locked by {})	{} ({} がロック中)
+{} (missing)	{}（なし）
 {} (no such device)	{} (デバイスが存在しません)
 {} (not placed in the layout)	{} (レイアウトに配置されていません)
 {} (own list)	{}（独自のリスト）

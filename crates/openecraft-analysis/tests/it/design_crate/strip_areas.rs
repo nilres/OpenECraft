@@ -129,6 +129,42 @@ fn a_strip_with_nothing_but_the_part_of_an_area_is_billed() {
     assert_eq!(bill(&prj), 1.0);
 }
 
+/// Roadmap F08.13: the templates of the parts name the terminals that fill them, each area by its own part.
+#[test]
+fn terminals_take_the_designations_of_the_templates_they_fill() {
+    use openecraft_core::member_numbers::{number_terminals, Numbering};
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let (mut prj, ids) = demo();
+    let functions = ["U1", "", "W1"].map(|d| FunctionTemplate { designation: d.into(), ..FunctionTemplate::new(FnKind::Terminal, "1 2") });
+    prj.parts.push(Part { number: "ACME.MOTOR".into(), functions: functions.to_vec(), ..Default::default() });
+    set_part(&mut prj, "-X1", ids[0], "ACME.MOTOR").unwrap();
+    let labels = |prj: &Project| terminals(prj, "-X1").into_iter().map(|t| t.label).collect::<Vec<_>>();
+    let rule = Numbering { by_part: true, ..Default::default() };
+    number_terminals(&mut prj, &Default::default(), &[], "-X1", &[], &rule).unwrap();
+    // The one the second template does not name stays, and so does the one without a template.
+    assert_eq!(labels(&prj), ["U1", "2", "W1", "PE"]);
+    // A second area with the part would give them again: refused, nothing changes.
+    set_part(&mut prj, "-X1", ids[3], "ACME.MOTOR").unwrap();
+    assert!(number_terminals(&mut prj, &Default::default(), &[], "-X1", &[], &rule).is_err());
+    assert_eq!(labels(&prj), ["U1", "2", "W1", "PE"]);
+}
+
+/// The pins of a plug take the designations its housing names, whatever stood there.
+#[test]
+fn pins_take_the_designations_of_the_housing() {
+    use openecraft_core::member_numbers::{number_pins, Numbering};
+    use openecraft_core::model::{DeviceData, PartRef, SymbolInst};
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let mut prj = Project { next_id: 100, ..Default::default() };
+    for (id, label) in [(1, "1"), (2, "2"), (3, "3")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "plug_pair".into(), tag: "-X10".into(), label: label.into(), ..Default::default() });
+    }
+    prj.parts.push(Part { number: "ACME.PLUG".into(), functions: vec![FunctionTemplate::new(FnKind::PlugPin, "A"), FunctionTemplate::new(FnKind::PlugPin, "B")], ..Default::default() });
+    prj.devices.insert("-X10".into(), DeviceData { parts: vec![PartRef { number: "ACME.PLUG".into(), count: 1, ..Default::default() }], ..Default::default() });
+    number_pins(&mut prj, &Default::default(), &[], "-X10", &[], &Numbering { by_part: true, ..Default::default() }).unwrap();
+    assert_eq!(openecraft_core::plugs::pins(&prj, "-X10").into_iter().map(|p| p.label).collect::<std::collections::BTreeSet<_>>(), ["A", "B", "3"].map(String::from).into());
+}
+
 /// A terminal part for the tests: one function template for each entry of `points`.
 fn terminal_part(number: &str, points: &[&str]) -> openecraft_core::parts::Part {
     use openecraft_core::parts::{FnKind, FunctionTemplate, Part};

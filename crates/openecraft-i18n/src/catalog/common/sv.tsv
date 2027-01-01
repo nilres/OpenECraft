@@ -378,6 +378,7 @@ Key	Nyckel
 Key of the setting, e.g. project.warn_moved or warn_moved	Inställningens nyckel, t.ex. project.warn_moved eller warn_moved
 Kind	Typ
 Label	Etikett
+Labeling scheme	Märkningsschema
 Language	Språk
 Languages	Språk
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Största tillåtna bländningsvärdering (UGR), 10 till 40; 0: den för användningen
@@ -792,6 +793,7 @@ Restore	Återställ
 Result	Resultat
 Reviewer	Granskare
 Revision	Revision
+Revision style	Revisionsstil
 Revision {}	Revision {}
 Rework	Omarbetning
 Right	Höger
@@ -943,6 +945,7 @@ The identifier must not be empty	Beteckningen får inte vara tom
 The long side of the modules along the rows	Modulernas långsida längs raderna
 The macro needs a name	Makrot behöver ett namn
 The month is 1 to 12 and the day one of that month	Månaden är 1 till 12 och dagen en av den månadens dagar
+The numbering scheme needs a name	Numreringsschemat behöver ett namn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Total bredd och höjd måttsatta (djupet i en vy uppifrån; inte i en isometrisk vy)
 The part number must not be empty	Artikelnumret får inte vara tomt
 The plugin Project management is switched off	Tillägget Projekthantering är avstängt
@@ -952,6 +955,7 @@ The price refers to this many units	Priset avser så här många enheter
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
 The project has no collected file {}	Projektet har ingen insamlad fil {}
+The project has no numbering scheme {}	Projektet har inget numreringsschema {}
 The project is in no commit yet	Projektet finns inte i någon commit än
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt
 The project name is empty	Projektnamnet är tomt
@@ -1063,6 +1067,7 @@ Wired	Inkopplad
 Wires	Ledningar
 Wiring	Inkoppling
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Arbete som är farligt i mörker utförs där: området behåller en tiondel av sin belysningsstyrka, minst 15 lx, vid nöddrift
+Workflow bundles	Schemapaket
 Working plane	Arbetsplan
 X position in mm (not for a whole page)	X-position i mm (inte för en hel sida)
 Y position in mm, downwards (not for a whole page)	Y-position i mm, nedåt (inte för en hel sida)

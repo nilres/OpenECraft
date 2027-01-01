@@ -15,6 +15,7 @@
 (set, type to replace)	(ayarlı, değiştirmek için yazın)
 (standard columns)	(standart sütunlar)
 (top level)	(en üst düzey)
+(unchanged)	(değişmedi)
 (whole project)	(tüm proje)
 (your grid size)	(ızgara boyutunuz)
 * (all)	* (tümü)
@@ -869,6 +870,7 @@ Description {}	Açıklama {}
 Descriptions	Açıklamalar
 Deselect	Seçimi kaldır
 Designation side	Tanım tarafı
+Designations of the parts	Parçaların tanımları
 Designations separated by blanks; empty: those of the symbol	Boşlukla ayrılmış tanımlamalar; boş: sembolünkiler
 Designations with letters	Harfli tanımlar
 Destination: each end shows the connection point at the other end	Hedef: her uç, diğer uçtaki bağlantı noktasını gösterir
@@ -1590,7 +1592,6 @@ KiCad netlist	KiCad net listesi
 LM Studio (on this computer)	LM Studio (bu bilgisayarda)
 Label (grey)	Yazı (gri)
 Label field	Yazı alanı
-Labeling scheme	Etiketleme şeması
 Ladder rungs	Merdiven basamakları
 Landscape	Yatay
 Large dot	Büyük nokta
@@ -2021,6 +2022,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Yönlendirilmiş tel yok: cihazları pano yerleşimine yerleştirin.
 No saved views yet.	Henüz kaydedilmiş görünüm yok.
 No saved workspaces yet.	Henüz kaydedilmiş çalışma alanı yok.
+No scheme	Şema yok
 No segments yet: add one, or import a CSV / Excel file.	Henüz segment yok: bir segment ekleyin veya bir CSV / Excel dosyası içe aktarın.
 No segments yet: draw them in the plant layout.	Henüz segment yok: bunları tesis yerleşiminde çizin.
 No shortcut	Kısayol yok
@@ -2602,6 +2604,7 @@ Remove numbers	Numaraları kaldır
 Remove part	Parçayı kaldır
 Remove profile	Profili kaldır
 Remove property	Özelliği kaldır
+Remove scheme	Şemayı kaldır
 Remove segment	Segmenti kaldır
 Remove station	İstasyonu kaldır
 Remove the definition (pages and devices keep the identifier)	Tanımı kaldır (sayfalar ve cihazlar tanımlayıcıyı korur)
@@ -2709,7 +2712,6 @@ Review	İnceleme
 Review ({})	İnceleme ({})
 Revision marks	Revizyon işaretleri
 Revision overview	Revizyon genel bakışı
-Revision style	Revizyon stili
 Revision {} approved by {}	Revizyon {}, {} tarafından onaylandı
 Revision {} created	Revizyon {} oluşturuldu
 Revision {} rejected by {}	Revizyon {}, {} tarafından reddedildi
@@ -3494,6 +3496,7 @@ The project of the last session is now kept in the browser's file system.	Son ot
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
 The project server has confirmed no save of this session yet	Proje sunucusu bu oturumun henüz hiçbir kaydını onaylamadı
 The project server {} could not open {}.	Proje sunucusu {} şunu açamadı: {}.
+The project uses the schemes of {}	Proje şunun şemalarını kullanıyor: {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proje {} olarak kaydedilecek. Orada zaten bir proje var ve değiştirilecek.
 The project's list; a change here gives the kind a list of its own.	Projenin listesi; buradaki bir değişiklik türe kendi listesini verir.
 The project's own page templates as a file	Projenin kendi sayfa şablonları dosya olarak
@@ -3516,6 +3519,7 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Bir seviyenin odaları, armatürleri ve hesaplanan aydınlık şiddeti harita olarak; tavandaki armatürler burada taşınır
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	İstenen ve ulaşılan aydınlık şiddeti ve düzgünlükle odalar; bir tıklama odayı gösterir
+The scheme has this rule already	Şemada bu kural zaten var
 The second fault is checked at the line-to-earth voltage	İkinci arıza faz-toprak geriliminde kontrol edilir
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Seçili cihaz tüm sayfalarda vurgulanır: tüm kontaklarıyla bir bobin, cihazın diğer işlevleri
 The selected devices side by side on the selected rail, from its left end	Seçili cihazlar seçili ray üzerinde, sol ucundan başlayarak yan yana
@@ -3613,6 +3617,7 @@ This representation has no drawing to place	Bu gösterimin yerleştirilecek çiz
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın
+Those the function templates of the parts name; a row without one stays as it is	Parçaların fonksiyon şablonlarının belirttikleri; tanımı olmayan satır olduğu gibi kalır
 Three fingers	Üç parmak
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Burada üç tel birleşmeli: biri yönünde, ikisi enine. O zamana kadar bağlantı şema sırasında zincirlenir.
 Three-phase short-circuit current at the supply point	Besleme noktasındaki üç fazlı kısa devre akımı
@@ -3712,6 +3717,7 @@ Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
 Use main terminals	Ana klemensleri kullan
+Use schemes	Şemaları kullan
 Use the project's list	Projenin listesini kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
 Used by {} pages	{} sayfa tarafından kullanılıyor
@@ -4049,6 +4055,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (başka bir projeden sabit sayfa)
 {} (in development)	{} (geliştiriliyor)
 {} (locked by {})	{} ({} tarafından kilitlendi)
+{} (missing)	{} (eksik)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
 {} (own list)	{} (kendi listesi)

@@ -378,6 +378,7 @@ Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
 Label	Надпись
+Labeling scheme	Схема маркировки
 Language	Язык
 Languages	Языки
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
@@ -792,6 +793,7 @@ Restore	Восстановить
 Result	Результат
 Reviewer	Рецензент
 Revision	Ревизия
+Revision style	Стиль ревизии
 Revision {}	Ревизия {}
 Rework	Доработка
 Right	Справа
@@ -943,6 +945,7 @@ The identifier must not be empty	Идентификатор не может бы
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
 The month is 1 to 12 and the day one of that month	Месяц от 1 до 12, а день — один из дней этого месяца
+The numbering scheme needs a name	Схеме нумерации нужно имя
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритные ширина и высота образмерены (глубина на виде сверху; не на изометрическом виде)
 The part number must not be empty	Номер изделия не может быть пустым
 The plugin Project management is switched off	Плагин «Управление проектами» отключён
@@ -952,6 +955,7 @@ The price refers to this many units	Цена относится к этому к
 The project changed: the simulation starts at rest again	Проект изменён: симуляция снова начинается из состояния покоя
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The project has no collected file {}	В проекте нет собранного файла {}
+The project has no numbering scheme {}	В проекте нет схемы нумерации {}
 The project is in no commit yet	Проекта ещё нет ни в одном коммите
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом
 The project name is empty	Имя проекта пустое
@@ -1063,6 +1067,7 @@ Wired	Смонтирован
 Wires	Провода
 Wiring	Монтаж проводов
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там выполняется работа, опасная в темноте: зона сохраняет в аварийном режиме десятую часть своей освещённости, не менее 15 lx
+Workflow bundles	Наборы схем
 Working plane	Рабочая плоскость
 X position in mm (not for a whole page)	Положение по X в мм (не для всего листа)
 Y position in mm, downwards (not for a whole page)	Положение по Y в мм, вниз (не для всего листа)

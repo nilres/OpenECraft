@@ -8,6 +8,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::member_numbers::{self, Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
+use openecraft_core::model::member_numbering;
 use openecraft_core::member_order::{self, Move, SortBy};
 use openecraft_core::model::{JumperKind, Project};
 use openecraft_core::panel;
@@ -35,6 +36,8 @@ pub(super) const NUMBER_START: Param = optional("start", Kind::Int, tr_const!("F
 pub(super) const NUMBER_STEP: Param = optional("step", Kind::Int, tr_const!("Distance between two numbers (default 1)")).range(1, MAX_NUMBER as i64);
 pub(super) const NUMBER_PREFIX: Param = optional("prefix", Kind::Str, tr_const!("Text before the number"));
 pub(super) const NUMBER_SUFFIX: Param = optional("suffix", Kind::Str, tr_const!("Text after the number"));
+const NUMBER_SEQUENCE: Param = optional_values("sequence", tr_const!("Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)"), &Sequence::KEYS);
+const NUMBER_LEVELS: Param = optional_values("levels", tr_const!("Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)"), &Levels::KEYS);
 pub(super) const NUMBER_LETTERS: Param = optional_values("letters", tr_const!("Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)"), &Letters::KEYS);
 pub(super) const NUMBER_N: Param = optional_values("n", tr_const!("Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)"), &Conductor::KEYS);
 pub(super) const NUMBER_PE: Param = optional_values("pe", tr_const!("Terminals or pins of a protective conductor: number (default), count or skip, as for n"), &Conductor::KEYS);
@@ -42,24 +45,73 @@ pub(super) const NUMBER_OPEN: Param = optional("open_only", Kind::Bool, tr_const
 pub(super) const NUMBER_GAPS: Param = optional("fill_gaps", Kind::Bool, tr_const!("Take free numbers from the start on (default); false: go on after the highest number of what is not numbered"));
 pub(super) const NUMBER_SORT: Param = optional("sort", Kind::Bool, tr_const!("Sort by the new designations; without it everything keeps its place"));
 
-/// The rule the parameters of a numbering give; what is not given is as in a numbering 1 … n.
-pub(super) fn numbering(a: &Args) -> Result<Numbering, String> {
-    let default = Numbering::default();
-    let number = |name: &str, min: i64, default: u32| int_in(a, name, min, i64::from(MAX_NUMBER)).map(|n| n.map_or(default, |n| n as u32));
-    Ok(Numbering {
-        start: number("start", 0, default.start)?,
-        step: number("step", 1, default.step)?,
-        prefix: a.str("prefix").unwrap_or_default().trim().to_string(),
-        suffix: a.str("suffix").unwrap_or_default().trim().to_string(),
-        sequence: Sequence::ALL.into_iter().find(|v| a.str("sequence") == Some(v.key())).unwrap_or_default(),
-        letters: Letters::ALL.into_iter().find(|v| a.str("letters") == Some(v.key())).unwrap_or_default(),
-        levels: Levels::ALL.into_iter().find(|v| a.str("levels") == Some(v.key())).unwrap_or_default(),
-        n: Conductor::ALL.into_iter().find(|v| a.str("n") == Some(v.key())).unwrap_or_default(),
-        pe: Conductor::ALL.into_iter().find(|v| a.str("pe") == Some(v.key())).unwrap_or_default(),
-        open_only: a.flag("open_only"),
-        fill_gaps: a.value("fill_gaps").and_then(Value::as_bool).unwrap_or(default.fill_gaps),
-        sort: a.flag("sort"),
-    })
+pub(super) const NUMBER_BY_PART: Param = optional("by_part", Kind::Bool, tr_const!("The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers"));
+pub(super) const NUMBER_SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it"));
+
+/// The rule the parameters of a numbering give: that of the scheme named, else the numbering 1 … n, with what is
+/// given in its place.
+pub(super) fn numbering(prj: &Project, a: &Args) -> Result<Numbering, String> {
+    let rule = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(name) => prj.library_member_numbering(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no numbering scheme {}", name)))?.rule.clone(),
+        None => Numbering::default(),
+    };
+    changed_rule(rule, a)
+}
+
+/// `rule` with the parameters given in its place.
+fn changed_rule(mut rule: Numbering, a: &Args) -> Result<Numbering, String> {
+    if let Some(n) = int_in(a, "start", 0, i64::from(MAX_NUMBER))? {
+        rule.start = n as u32;
+    }
+    if let Some(n) = int_in(a, "step", 1, i64::from(MAX_NUMBER))? {
+        rule.step = n as u32;
+    }
+    for (key, field) in [("prefix", &mut rule.prefix), ("suffix", &mut rule.suffix)] {
+        if let Some(v) = a.str(key) {
+            *field = v.trim().into();
+        }
+    }
+    if let Some(v) = Sequence::ALL.into_iter().find(|v| a.str("sequence") == Some(v.key())) {
+        rule.sequence = v;
+    }
+    if let Some(v) = Letters::ALL.into_iter().find(|v| a.str("letters") == Some(v.key())) {
+        rule.letters = v;
+    }
+    if let Some(v) = Levels::ALL.into_iter().find(|v| a.str("levels") == Some(v.key())) {
+        rule.levels = v;
+    }
+    for (key, field) in [("n", &mut rule.n), ("pe", &mut rule.pe)] {
+        if let Some(v) = Conductor::ALL.into_iter().find(|v| a.str(key) == Some(v.key())) {
+            *field = v;
+        }
+    }
+    for (key, field) in [("open_only", &mut rule.open_only), ("fill_gaps", &mut rule.fill_gaps), ("sort", &mut rule.sort), ("by_part", &mut rule.by_part)] {
+        if let Some(v) = a.value(key).and_then(Value::as_bool) {
+            *field = v;
+        }
+    }
+    Ok(rule)
+}
+
+fn member_numberings(prj: &Project) -> Value {
+    let list = member_numbers::schemes(prj).into_iter().map(|s| {
+        let mut out = json!(s.rule);
+        out["name"] = json!(s.name);
+        out["standard"] = json!(prj.resolve(member_numbering::KIND, &s.name).map(|r| r.standard));
+        out
+    });
+    json!({ "schemes": list.collect::<Vec<_>>() })
+}
+
+fn set_member_numbering(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        member_numbering::remove(prj, name)?;
+    } else {
+        let rule = prj.library_member_numbering(name).map(|s| s.rule.clone()).unwrap_or_default();
+        member_numbering::set(prj, member_numbering::MemberNumbering { name: name.into(), rule: changed_rule(rule, a)? })?;
+    }
+    Ok(member_numberings(prj))
 }
 
 /// What a numbering changed, for the answer of its command.
@@ -225,20 +277,50 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             STRIP,
             optional("ids", Kind::Ids, tr_const!("Ids of the terminals to number (see get_strip); without them all")),
+            NUMBER_SCHEME,
             NUMBER_START,
             NUMBER_STEP,
             NUMBER_PREFIX,
             NUMBER_SUFFIX,
-            optional_values("sequence", tr_const!("Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)"), &Sequence::KEYS),
+            NUMBER_SEQUENCE,
             NUMBER_LETTERS,
-            optional_values("levels", tr_const!("Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)"), &Levels::KEYS),
+            NUMBER_LEVELS,
             NUMBER_N,
             NUMBER_PE,
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_BY_PART,
         ],
         run: number_terminals,
+    },
+    CtxSpec {
+        name: "list_member_numberings",
+        help: tr_const!("Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)"),
+        params: &[],
+        run: |c, _| Ok(member_numberings(c.project())),
+    },
+    CtxSpec {
+        name: "set_member_numbering",
+        help: tr_const!("Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            NUMBER_START,
+            NUMBER_STEP,
+            NUMBER_PREFIX,
+            NUMBER_SUFFIX,
+            NUMBER_SEQUENCE,
+            NUMBER_LETTERS,
+            NUMBER_LEVELS,
+            NUMBER_N,
+            NUMBER_PE,
+            NUMBER_OPEN,
+            NUMBER_GAPS,
+            NUMBER_SORT,
+            NUMBER_BY_PART,
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_member_numbering(p, a)),
     },
     CtxSpec {
         name: "renumber_jumpers",
@@ -583,7 +665,7 @@ fn list_area_parts(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn number_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let rule = numbering(a)?;
+    let rule = numbering(ctx.project(), a)?;
     edit_unreleased(ctx, |prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
