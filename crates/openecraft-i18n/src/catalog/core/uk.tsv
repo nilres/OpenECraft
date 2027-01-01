@@ -131,6 +131,7 @@ Ampere-hour meter	Лічильник ампер-годин
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клієнта {}, у якого немає файлу {} (кількість ID цього клієнта у файлах: {})
 An accessory list needs a name	Списку приладдя потрібна назва
 An address expected instead of {}	Замість {} очікується адреса
+An enclosure cannot be its own template	Корпус не може бути власним шаблоном
 An enclosure or panel item shows a tag other than the name of its device	Корпус або елемент компонування показує позначення, відмінне від імені свого пристрою
 An escape route has at least two points	Евакуаційний шлях має щонайменше дві точки
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Евакуаційний шлях має ширину від {} до {} mm; ширший є антипанічною зоною або кількома шляхами
@@ -817,6 +818,7 @@ Functional assignment (==)	Функціональна належність (==)
 Functional bonding	Функціональне вирівнювання потенціалів
 Furniture is at least 10 mm wide, deep and high	Меблі мають ширину, глибину та висоту щонайменше 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Меблі стоять між підлогою та стелею на висоті {} mm
+Further part	Інший виріб
 Further placement of	Додаткове розміщення
 Further reference designations	Інші референсні позначення
 Fuse (NFPA)	Запобіжник (NFPA)
@@ -1057,6 +1059,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Ном�
 Item number {} of symbol {} names {} connection points, the symbol has {}	Номер елемента {} символу {} вказує {} точок підключення, у символу їх {}
 Item numbers of the project's symbols and function definitions	Номери елементів символів і визначень функцій проєкту
 Items from standards further down the list	Елементи зі стандартів нижче у списку
+Items that no longer fit on their face: {}	Елементи, які більше не вміщуються на своїй грані: {}
+Items without a counterpart in {}: {}	Елементи без відповідника в {}: {}
+Its material	Їхній матеріал
+Its part and its material	Їхній виріб і їхній матеріал
+Its part, without one its material	Їхній виріб, без нього їхній матеріал
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
@@ -1302,6 +1309,8 @@ Mounting diameter	Монтажний діаметр
 Mounting layout pages	Сторінки плану монтажу
 Mounting marks	Позначки встановлення
 Mounting plane	Монтажна площина
+Mounting plane {} does not fit into {}	Монтажна площина {} не вміщується в {}
+Mounting plane {} has another size than in {}: choose its part	Монтажна площина {} має інший розмір, ніж у {}: виберіть її виріб
 Mounting position	Монтажне положення
 Mounting rails go on the walls and the ceiling	Монтажні рейки кріпляться на стіни та стелю
 Mounting site	Місце встановлення
@@ -1492,6 +1501,7 @@ Operator panel	Пульт оператора
 Option content {} is kept without a page: its page {} no longer exists	Вміст опції {} збережено без сторінки: його сторінка {} більше не існує
 Option content {} is kept without a page: the project holds another state of it	Вміст опції {} збережено без сторінки: у проєкті є інший його стан
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Група опцій {}: {} активні одночасно, але в групі може бути активна лише одна опція. Увімкніть одну з них ще раз, щоб вимкнути решту
+Option {} has no section {}	Опція {} не має розділу {}
 Option {} is inactive: its content is hidden	Опція {} неактивна: її вміст приховано
 Option {}: {}	Опція {}: {}
 Option {}: {} assigned objects no longer exist	Опція {}: призначених об’єктів, яких більше не існує: {}
@@ -2419,6 +2429,7 @@ The middle of the furniture has to lie in the floor plan of {}	Середина 
 The middle of the item would not be on its support	Середина елемента опинилася б поза його опорою
 The middle of the task area has to lie in the floor plan of {}	Середина зони зорової задачі має лежати на плані {}
 The missing history of {} library items was added to the master library	Відсутню історію елементів бібліотеки ({}) додано до головної бібліотеки
+The mounting plate of {} does not fit into {}	Монтажна панель з {} не вміщується в {}
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
 The next free id is already in use	Наступний вільний ідентифікатор уже зайнято
@@ -2451,6 +2462,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The program name is longer than {} characters	Назва програми довша за {} символів
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Назва програми {} не є номером, як назва першої програми: задайте цифри як її кінець (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project cannot send its library items to its own folder	Проєкт не може надіслати свої елементи бібліотеки до власної папки
@@ -2492,6 +2504,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Масштаб має бути більшим за 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Розділ [mill_lift] має підняти інструмент у рядку перед {x} і {y} та опустити його в рядку після них
 The section [{}] needs the placeholders {}	Розділу [{}] потрібні підстановки {}
+The section needs a name	Розділу потрібна назва
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The sides of the outline cross or touch each other	Сторони контуру перетинаються або торкаються одна одної
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК
@@ -2514,6 +2527,7 @@ The view {} has no input named {}	У поданні {} немає поля вв�
 The wall zone and the distance of the points cannot be negative	Пристінна зона та відстань між точками не можуть бути від’ємними
 The weather file has {} of the 8760 hours of a year	Файл погоди має {} із 8760 годин року
 The weather file states no latitude and longitude	Файл погоди не вказує широти та довготи
+The wire {} – {} is locked: unlock it first	Провід {} – {} заблокований: спочатку розблокуйте його
 The workbook has no sheet	Книга не містить аркушів
 The working plane has to lie between the floor and the ceiling at {} mm	Робоча площина має лежати між підлогою та стелею на {} mm
 The year of weather does not hold the 8760 hours of a year	Рік погоди не містить 8760 годин року
@@ -2540,6 +2554,7 @@ This computer keeps no record of its working copies	Цей комп'ютер н�
 This format needs a page	Цей формат потребує сторінки
 This is no file of a CNC machine	Це не файл верстата з ЧПК
 This is subproject {} of {}	Це підпроєкт {} проєкту {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Ця програма зрізає утримувальні перемички: деталь, яка ще є в листі, відокремиться. Спочатку виламайте або закріпіть деталі
 This project is not a subproject	Цей проєкт не є підпроєктом
 Thousand circular mils	Тисяча кругових мілів
 Threads	Різьби
@@ -2743,6 +2758,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Колір пров�
 Wire colours and cross-sections	Кольори та перерізи проводів
 Wire crossings and connections	Перетини та з'єднання проводів
 Wire defaults	Параметри проводів за замовчуванням
+Wire end terminal	Наконечник проводу
 Wire jumper	Дротова перемичка
 Wire list (panel routing)	Перелік проводів (прокладання в шафі)
 Wire marker	Маркер проводу
@@ -2750,6 +2766,7 @@ Wire no.	№ проводу
 Wire number {} is used for {} different potentials	Номер проводу {} використовується для {} різних потенціалів
 Wire refers to unknown connection class {}	З’єднання посилається на невідомий клас з’єднання {}
 Wire {} – {} changed after it was wired	Провід {} – {} змінено після монтажу
+Wire {} – {} changed after one end of it was connected	Провід {} – {} змінено після підключення одного кінця
 Wires at connection points	Проводи в точках підключення
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань, визначення кабелів, шинні з’єднання і польові кабелі прив’язано до кабелю свого позначення
 Wires, cables and tubes	Проводи, кабелі та шланги
@@ -2773,6 +2790,7 @@ Wrong number of values for {}	Неправильна кількість знач
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
 Zener diode	Стабілітрон
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" не може бути кінцем назви програми: дозволено від 1 до {} літер від A до Z, цифр, - і _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	«{}» не є винятком: потрібні діаметр та інструмент, напр. 4.1 T4
 \"{}\" is no setting	\"{}\" не є налаштуванням
 \"{}\" is no value of {}	\"{}\" не є значенням {}
@@ -3156,6 +3174,8 @@ yellow	жовтий
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)
 {}: no light	{}: немає світла
 {}: no part assigned	{}: виріб не призначено
+{}: no second program can cut the holding tabs, its program format names no path	{}: жодна друга програма не може зрізати утримувальні перемички, формат програми не задає шляху
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: жодна друга програма не може зрізати утримувальні перемички, у шаблоні немає розділу [rework] з рядком, який зупиняє верстат
 {}: no service space of {} mm in front of {} (the door is too close)	{}: немає простору для обслуговування {} мм перед {} (дверцята надто близько)
 {}: none for this cross-section	{}: немає для цього перерізу
 {}: not in the single-line diagram	{}: немає в однолінійній схемі
