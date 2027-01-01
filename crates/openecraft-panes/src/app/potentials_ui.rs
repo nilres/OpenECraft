@@ -258,7 +258,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                 });
             });
             ui.add_space(6.0);
-            openecraft_ui::ui_kit::card(ui, |ui| places_card(ui, session, &mut asked));
+            openecraft_ui::ui_kit::card(ui, |ui| openecraft_core::frame::with_column_offsets(&session.prj, || places_card(ui, session, &mut asked)));
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
                 if shut.is_some() {
