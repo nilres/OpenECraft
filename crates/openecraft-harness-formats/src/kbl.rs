@@ -404,7 +404,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         .collect();
 
     // ------------------------------------------------------------ terminals, seals, plugs
-    let end_parts: Vec<(String, String, f32)> = ends.iter().map(|e| harness::end_parts(prj, h, e.device, e.pin, &ws[e.wire].cross_section)).collect();
+    let end_parts: Vec<(String, String, f32)> = ends.iter().map(|e| harness::end_parts(prj, h, (e.device, e.pin), &ws[e.wire].cross_section, &ws[e.wire].ends)).collect();
     let mut terminal_occ: Vec<X> = Vec::new();
     let mut seal_occ: Vec<X> = Vec::new();
     let mut plug_occ: Vec<X> = Vec::new();

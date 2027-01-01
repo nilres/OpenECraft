@@ -20,6 +20,9 @@ pub struct WireDefaults {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
+    /// How the wires are terminated where nothing is chosen at their end.
+    #[serde(skip_serializing_if = "EndDefault::is_unset")]
+    pub ends: EndDefault,
     /// The defaults also reach the connections of a defined potential, for each value the potential does not
     /// set (decision D-06-1): on in new projects, off where the file does not have it, so that a project
     /// from before shows what it did.
@@ -51,6 +54,32 @@ pub struct ColorCode {
     pub code: String,
     pub name: String,
     pub rgb: [u8; 3],
+}
+
+/// The termination and the stripping length a level of the defaults (connection class, potential, project) gives to wire ends.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct EndDefault {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<super::panel::Termination>,
+    /// Stripping length, mm (0: that of the termination).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub strip: f32,
+}
+
+impl EndDefault {
+    pub fn is_unset(&self) -> bool {
+        self.kind.is_none() && self.strip == 0.0
+    }
+
+    /// With what the level `below` adds: a termination, and a stripping length unless this level names a termination, whose
+    /// own length then counts.
+    pub fn or(self, below: EndDefault) -> EndDefault {
+        match self.kind {
+            Some(_) => self,
+            None => EndDefault { kind: below.kind, strip: if self.strip > 0.0 { self.strip } else { below.strip } },
+        }
+    }
 }
 
 /// The highest frequency a potential can be given, in Hz.
@@ -89,6 +118,9 @@ pub struct PotentialDef {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
+    /// How the wires are terminated where nothing is chosen at their end.
+    #[serde(skip_serializing_if = "EndDefault::is_unset")]
+    pub ends: EndDefault,
     pub description: String,
     /// Layer whose colour, line type and line weight its connections are drawn with
     /// (`openecraft_model::graphics::Look`).
@@ -115,6 +147,9 @@ pub struct ConnectionClass {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
+    /// How the wires are terminated where nothing is chosen at their end.
+    #[serde(skip_serializing_if = "EndDefault::is_unset")]
+    pub ends: EndDefault,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
 }
@@ -247,6 +282,7 @@ impl Project {
         if d.counters.is_empty() {
             d.counters.clone_from(&of.counters);
         }
+        d.ends = d.ends.or(of.ends);
         for (own, given) in [(&mut d.voltage, &of.voltage), (&mut d.color, &of.color), (&mut d.cross_section, &of.cross_section), (&mut d.wire_type, &of.wire_type), (&mut d.part, &of.part), (&mut d.layer, &of.layer)] {
             if own.is_empty() {
                 own.clone_from(given);
@@ -328,7 +364,7 @@ impl Project {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
                 // It names nothing else: that stays.
-                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), frequency: p.frequency, counters: std::mem::take(&mut p.counters), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ..d },
+                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), frequency: p.frequency, counters: std::mem::take(&mut p.counters), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ends: p.ends, ..d },
                 None => self.potentials.push(d),
             }
         }

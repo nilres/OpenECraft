@@ -40,6 +40,7 @@ fn cabinet(depth: f32) -> (Project, Vec<Connection>) {
         description: String::new(),
         route_traced: false,
         planned: false,
+        ends: Default::default(),
     };
     let conns = vec![conn(0, 1), conn(2, 3)];
     (prj, conns)

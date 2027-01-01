@@ -62,8 +62,8 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
     let (ws, t) = (an.harness_wires(prj, h), an.harness_topology(prj, h));
     let cons = harness::connectors(&ws);
     let plugs = crate::plugs::plug_tags(prj);
-    let end = |dev: &str, pin: &str, cs: &str| {
-        let (terminal, seal, strip) = harness::end_parts(prj, h, dev, pin, cs);
+    let end = |(dev, pin): &(String, String), w: &harness::HarnessWire| {
+        let (terminal, seal, strip) = harness::end_parts(prj, h, (dev, pin), &w.cross_section, &w.ends);
         json!({ "device": dev, "pin": pin, "terminal": terminal, "seal": seal, "strip_mm": r1(strip) })
     };
     let connectors: Vec<Value> = cons
@@ -74,8 +74,8 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
                 .pins
                 .iter()
                 .map(|(pin, number, other)| {
-                    let cs = ws.iter().find(|w| w.number == *number).map(|w| w.cross_section.as_str()).unwrap_or("");
-                    let (terminal, seal, strip) = harness::end_parts(prj, h, &c.device, pin, cs);
+                    let (cs, ends) = ws.iter().find(|w| w.number == *number).map(|w| (w.cross_section.as_str(), w.ends.clone())).unwrap_or_default();
+                    let (terminal, seal, strip) = harness::end_parts(prj, h, (&c.device, pin), cs, &ends);
                     json!({ "pin": pin, "wire": number, "to": other, "terminal": terminal, "seal": seal, "strip_mm": r1(strip) })
                 })
                 .collect();
@@ -109,8 +109,8 @@ pub fn harness_data(prj: &Project, an: &Analysis, h: &Harness) -> Value {
                 "length_source": length_source(w, &t, i),
                 "dmu_length_mm": t.wire_length(i).map(r1),
                 "cut_length_mm": r1(cut_length(prj, w.length)),
-                "from": end(&w.from.0, &w.from.1, &w.cross_section),
-                "to": end(&w.to.0, &w.to.1, &w.cross_section),
+                "from": end(&w.from, w),
+                "to": end(&w.to, w),
                 "segments": segments,
             })
         })
@@ -217,8 +217,8 @@ pub fn processing_rows_with_ids(prj: &Project, an: &Analysis, tag: Option<&str>)
     let mut rows: Vec<ProcessingRow> = Vec::new();
     for h in selected(prj, tag)? {
         for w in an.harness_wires(prj, h).iter() {
-            let a = harness::end_parts(prj, h, &w.from.0, &w.from.1, &w.cross_section);
-            let b = harness::end_parts(prj, h, &w.to.0, &w.to.1, &w.cross_section);
+            let a = harness::end_parts(prj, h, (&w.from.0, &w.from.1), &w.cross_section, &w.ends);
+            let b = harness::end_parts(prj, h, (&w.to.0, &w.to.1), &w.cross_section, &w.ends);
             let cs = crate::production::cross_section_mm2(&w.cross_section).unwrap_or(0.0);
             let cut = cut_length(prj, w.length);
             let fields = vec![

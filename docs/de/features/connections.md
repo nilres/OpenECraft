@@ -118,6 +118,12 @@ Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den
 Potenzialsymbols, definieren das Potenzial: Signal, Typ, Spannung, Frequenz, Gegenpotenziale, Farbe, Querschnitt, Leitertyp, Artikel und Ebene, für
 das ganze Potenzial.
 
+Wo an einem Ende, seinem Anschluss und seinem Gerät nichts gewählt ist, zählen die **Vorgaben**: *Verbindungsenden* der Verbindungsklasse, dann des
+Potenzials (ein Signal nimmt die seines Potenzials), dann des Projekts, mit Endenbehandlung und Abisolierlänge. Eine Stufe, die eine Endenbehandlung
+nennt, beendet die Suche; ihre Länge ist die daneben, sonst die der Endenbehandlung. Ohne Vorgabe entscheidet der Aufbau (*Leitungsenden mit Aderendhülsen*). Die Eigenschaften der Leitung nennen die Stufe, von der die Vorgabe kommt. Die Vorgabe des Projekts erreicht die Verbindungen eines
+definierten Potenzials nur, wo das Projekt seine Vorgaben weitergibt. `set_connection_class`, `set_potential` und `set_wire_defaults` nehmen
+`termination` und `stripping_length`.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

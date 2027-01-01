@@ -199,12 +199,14 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     Column::new("cross_section", tr("Cross-section")),
                     Column::new("wire_type", tr("Wire type")),
                     Column::new("part", tr("Part")),
+                    Column::new("ends", tr("Wire ends")),
                     Column::new("layer", tr("Layer")),
                     Column::new("description", tr("Description")),
                     Column::new("wires", tr("Wires")),
                     Column::new("actions", "").fixed(32.0),
                 ];
                 let mut pot_table = Table::new(ui, "potentials", &pot_cols).max_height(280.0);
+                let pot_ends: Vec<String> = prj.potentials.iter().map(|d| end_default_text(d.ends)).collect();
                 let frequency = |d: &PotentialDef| if d.frequency > 0.0 { format!("{} Hz", d.frequency) } else { String::new() };
                 let pot_rates: Vec<(String, String)> = prj.potentials.iter().map(|d| (frequency(d), d.counters.join(", "))).collect();
                 let pot_wires: Vec<String> = prj.potentials.iter().map(|d| wires.get(d.name.as_str()).copied().unwrap_or(0).to_string()).collect();
@@ -221,9 +223,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                             7 => prj.potentials.iter().take(500).map(|d| d.cross_section.as_str()).collect(),
                             8 => prj.potentials.iter().take(500).map(|d| d.wire_type.as_str()).collect(),
                             9 => prj.potentials.iter().take(500).map(|d| d.part.as_str()).collect(),
-                            10 => prj.potentials.iter().take(500).map(|d| d.layer.as_str()).collect(),
-                            11 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
-                            12 => pot_wires.iter().take(500).map(String::as_str).collect(),
+                            10 => pot_ends.iter().take(500).map(String::as_str).collect(),
+                            11 => prj.potentials.iter().take(500).map(|d| d.layer.as_str()).collect(),
+                            12 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
+                            13 => pot_wires.iter().take(500).map(String::as_str).collect(),
                             _ => Vec::new(),
                         }
                     });
@@ -239,9 +242,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                         7 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.cross_section.as_str())),
                         8 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.wire_type.as_str())),
                         9 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.part.as_str())),
-                        10 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.layer.as_str())),
-                        11 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
-                        12 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
+                        10 => pot_table.fit_content(ui, col, pot_ends.iter().map(String::as_str)),
+                        11 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.layer.as_str())),
+                        12 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
+                        13 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
                         _ => {}
                     }
                 }
@@ -259,9 +263,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                             7 => prj.potentials[i].cross_section.as_str(),
                             8 => prj.potentials[i].wire_type.as_str(),
                             9 => prj.potentials[i].part.as_str(),
-                            10 => prj.potentials[i].layer.as_str(),
-                            11 => prj.potentials[i].description.as_str(),
-                            12 => pot_wires[i].as_str(),
+                            10 => pot_ends[i].as_str(),
+                            11 => prj.potentials[i].layer.as_str(),
+                            12 => prj.potentials[i].description.as_str(),
+                            13 => pot_wires[i].as_str(),
                             _ => "",
                         };
                         sort.compare(cell(a), cell(b))
@@ -340,6 +345,9 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                             let w = ui.available_width().max(40.0);
                             ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(w)).on_hover_text(tr("Part number of the wire"));
                         });
+                    });
+                    row.col(|ui| {
+                        ui.push_id(i, |ui| ui.horizontal(|ui| end_default_field(ui, "row", &mut d.ends)));
                     });
                     row.col(|ui| {
                         line_layer_menu(ui, ("potlayer", i), &mut d.layer, &layers);
@@ -496,7 +504,34 @@ fn default_fields(ui: &mut egui::Ui, palette: Palette, defaults: &mut potentials
         ui.add(egui::TextEdit::singleline(&mut defaults.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
         ui.label(tr("Part"));
         ui.add(egui::TextEdit::singleline(&mut defaults.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
+        ui.label(tr("Wire ends"));
+        end_default_field(ui, "project", &mut defaults.ends);
     });
+}
+
+/// A default of wire ends as the tables show it: the termination and its stripping length.
+pub fn end_default_text(ends: potentials::EndDefault) -> String {
+    let strip = (ends.strip > 0.0).then(|| format!("{} mm", ends.strip));
+    ends.kind.map(|k| k.title().to_string()).into_iter().chain(strip).collect::<Vec<_>>().join(", ")
+}
+
+/// The termination and the stripping length a level of the defaults gives to the wire ends nothing is chosen at.
+pub fn end_default_field(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, ends: &mut potentials::EndDefault) {
+    use openecraft_core::production::{Termination, LONGEST_STRIP, SHORTEST_STRIP};
+    egui::ComboBox::from_id_salt(("end_default", id)).selected_text(ends.kind.map_or(tr("(none)"), |k| k.title())).width(110.0).show_ui(ui, |ui| {
+        ui.selectable_value(&mut ends.kind, None, tr("(none)"));
+        for k in Termination::ALL.into_iter().filter(|k| *k != Termination::TwinFerrule) {
+            ui.selectable_value(&mut ends.kind, Some(k), k.title());
+        }
+    })
+    .response
+    .on_hover_text(tr("How the wires are terminated where nothing is chosen at their end: first the connection class, then the potential, then the project, at last as the layout sets ferrules"));
+    let r = ui.add(egui::DragValue::new(&mut ends.strip).speed(0.2).range(0.0..=LONGEST_STRIP).clamp_existing_to_range(false).max_decimals(0).suffix(" mm"));
+    if r.changed() {
+        // Between none and the shortest there is no length.
+        ends.strip = if ends.strip.round() < 1.0 { 0.0 } else { ends.strip.round().max(SHORTEST_STRIP) };
+    }
+    r.on_hover_text(tr("Stripping length of the wire ends in mm where nothing is chosen at them (0: that of the termination)"));
 }
 
 /// The layer of each type of potential.
@@ -635,6 +670,8 @@ fn definition_fields(ui: &mut egui::Ui, (i, name): (usize, &String), d: &mut Pot
     ui.add(egui::TextEdit::singleline(&mut d.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
     title(ui, tr("Part"));
     ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
+    title(ui, tr("Wire ends"));
+    ui.horizontal(|ui| end_default_field(ui, ("potential", i), &mut d.ends));
     title(ui, tr("Layer"));
     line_layer_menu(ui, ("potlayer", i), &mut d.layer, known.layers);
     title(ui, tr("Description"));

@@ -29,14 +29,17 @@ pub fn end_of<'a>(h: &'a Harness, device: &str, pin: &str) -> Option<&'a End> {
 
 /// Terminal part, seal part and stripping length of a wire end: from the end
 /// treatment of the harness, otherwise the termination chosen for the connection point
-/// or device ([`crate::production::termination_of`]), ferrules (panel layout setting)
-/// at device ends.
-pub fn end_parts(prj: &Project, h: &Harness, device: &str, pin: &str, cross_section: &str) -> (String, String, f32) {
+/// or device ([`crate::production::termination_of`]), at device ends else what the defaults of
+/// the wire say (`given`) and ferrules (panel layout setting).
+pub fn end_parts(prj: &Project, h: &Harness, (device, pin): (&str, &str), cross_section: &str, given: &crate::netlist::WireEnds) -> (String, String, f32) {
     let e = end_of(h, device, pin);
     let at = if pin.is_empty() { device.to_string() } else { format!("{device}:{pin}") };
     let default = match crate::production::termination_of(prj, &at, "") {
         Some(kind) => crate::production::treatment(cross_section, kind, prj.layout.ferrule_code),
-        None => crate::production::end_treatment(cross_section, prj.layout.ferrules && !crate::plugs::plug_tags(prj).iter().any(|p| p == device), prj.layout.ferrule_code),
+        // The contacts of a plug are its own.
+        None if crate::plugs::plug_tags(prj).iter().any(|p| p == device) => crate::production::end_treatment(cross_section, false, prj.layout.ferrule_code),
+        None => crate::production::treatment(cross_section, crate::production::usual_kind(prj, given), prj.layout.ferrule_code)
+            .map(|e| if given.given.strip > 0.0 { crate::production::EndTreatment { strip: given.given.strip, ..e } } else { e }),
     };
     let terminal = e.map(|e| e.terminal.clone()).filter(|t| !t.is_empty()).or_else(|| default.map(|d| d.part()).filter(|p| !p.is_empty())).unwrap_or_default();
     let strip = e.map(|e| e.strip).filter(|s| *s > 0.0).or_else(|| default.map(|d| d.strip)).unwrap_or(0.0);
@@ -268,6 +271,8 @@ pub struct HarnessWire {
     pub core: String,
     /// The key of its connection: its two connection points.
     pub key: crate::netlist::ConnectionKey,
+    /// How its ends are terminated where nothing is chosen at them.
+    pub ends: crate::netlist::WireEnds,
 }
 
 /// A device end of a harness with its pin assignment: (pin, wire number, other end).
@@ -324,6 +329,7 @@ fn listed<'a>(prj: &Project, conns: impl Iterator<Item = &'a crate::netlist::Con
                 cable: c.cable.clone(),
                 core: c.core.clone(),
                 key: c.key,
+                ends: c.ends.clone(),
             }
         })
         .collect();
