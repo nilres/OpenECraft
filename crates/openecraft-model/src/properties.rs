@@ -2484,6 +2484,9 @@ fn set_function_part_index(prj: &mut Project, id: u64, value: &str) -> Result<()
     if !value.is_empty() && selected.is_none() {
         return Err(tr_fmt!("Assigned part position {} does not exist on this device", value));
     }
+    if let Some(part) = selected.as_deref().filter(|_| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal)).and_then(|n| crate::parts::find_part(prj, None, n)) {
+        crate::parts::refuse_no_terminal(prj, &part)?;
+    }
     let s = find_symbol_mut(prj, id).ok_or_else(|| tr_fmt!("No such object: {}", id))?;
     if let Some(number) = selected { s.values.insert("function.part_number".into(), number); }
     else { s.values.remove("function.part_number"); }
@@ -2639,7 +2642,8 @@ pub fn part_field(p: &Part, key: &str) -> String {
 /// price in the chosen currency: a sum without it would be a wrong price.
 fn device_price(prj: &Project, parts: Vec<(std::borrow::Cow<crate::parts::Part>, u32)>) -> Option<f64> {
     let price = |(p, n)| Some(crate::parts::shown(prj, p)).filter(|p| !crate::parts::price_missing(prj, p)).map(|p| p.total_price(n as f32) as f64);
-    parts.into_iter().map(price).sum()
+    // The sum of nothing is -0.
+    parts.into_iter().map(price).sum::<Option<f64>>().map(|sum| sum + 0.0)
 }
 
 /// The number of cores with the cross-section (`4x1.5`); empty while one of them is missing.
@@ -2750,7 +2754,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "device.suppliers" => join(parts.iter().map(|(p, _)| p.supplier.as_str()).collect()),
                 "device.part_count" => dev.map(|d| d.parts.iter().map(|r| r.pieces()).sum::<u32>().to_string()).unwrap_or_else(|| "0".into()),
                 "device.price" => device_price(prj, parts).map(num).unwrap_or_default(),
-                "device.total_weight" => num(parts.iter().map(|(p, n)| (p.weight * *n as f32) as f64).sum()),
+                "device.total_weight" => num(parts.iter().map(|(p, n)| (p.weight * *n as f32) as f64).sum::<f64>() + 0.0),
                 _ => return None,
             })
         }

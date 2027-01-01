@@ -18,7 +18,7 @@ fn project() -> Project {
 fn rename(prj: &mut Project, client: ClientId, page: u64, name: &str) -> Past {
     let op = TypedOp::set(prj, page, PropRef::PageName, Value::Text(name.into())).expect("page");
     prj.apply_step(&[Op::Typed(op.clone())]).expect("fits");
-    Past::Do(Txn::new(client, Origin::Editor, "rename", 0, vec![Op::Typed(op)]), who("Ann"))
+    Past::Do(Txn::new(client, Origin::Editor, "rename", 0, vec![Op::Typed(op)]).into(), who("Ann"))
 }
 
 fn who(author: &str) -> Who {
@@ -142,7 +142,7 @@ fn an_undo_of_a_part_of_a_step_takes_the_newest_step() {
     prj.apply_step(&step.ops).unwrap();
     let part = vec![step.ops[0].inverse()];
     let mut e = Engine::new(prj);
-    e.resume(A, [Past::Do(step, who("Ann")), Past::Undo(A, part)]);
+    e.resume(A, [Past::Do(step.into(), who("Ann")), Past::Undo(A, part)]);
     assert_eq!(e.undo_steps(A), 0);
 }
 
@@ -151,7 +151,7 @@ fn an_undo_of_a_part_of_a_step_takes_the_newest_step() {
 fn the_rest_of_a_step_another_client_changed_in_part_is_undone() {
     let mut prj = project();
     let (Past::Do(one, _), Past::Do(two, _)) = (rename(&mut prj, A, 1, "a"), rename(&mut prj, A, 2, "b")) else { unreachable!() };
-    let step = Past::Do(Txn { ops: [one.ops, two.ops].concat(), ..one }, who("Ann"));
+    let step = Past::Do(Txn { ops: [one.ops.clone(), two.ops].concat(), ..*one }.into(), who("Ann"));
     let mut h = History::new(&prj);
     h.resume([step.clone()]);
     assert!(!h.can_undo_rest(), "nobody else changed it: undo takes all of it");

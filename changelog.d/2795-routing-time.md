@@ -1,0 +1,1 @@
+- **Faster check where wires find no way in 3D:** the check of a project is many times faster where wires or cables find no way through the panel layout, for example after a busbar system is deleted. The routes and the messages stay the same.

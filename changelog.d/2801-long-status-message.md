@@ -1,0 +1,1 @@
+- **Long messages in the status bar:** a long message is cut off, with the whole text on hover, instead of covering the command field and the error count (#2801).
