@@ -9,7 +9,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
-use openecraft_core::fluid::{self, LineType, Medium};
+use openecraft_core::fluid::{self, LineType, Medium, MediumDefaults};
 use openecraft_core::index::Index;
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
@@ -86,11 +86,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_fluid_defaults,
     },
     CtxSpec {
+        name: "set_medium_defaults",
+        help: tr_const!("Sets what the lines of one medium are unless they say otherwise, before the defaults of the project; an empty value takes the default away"),
+        params: &[
+            param("medium", Kind::Str, tr_const!("compressed_air, vacuum, hydraulic_oil, water, hot_water, heating_water, coolant, lubricant, gas, steam or product")),
+            optional("line", Kind::Str, tr_const!("hose, tube or pipe")),
+            optional("size", Kind::Str, tr_const!("Nominal size, e.g. 8 mm or DN25")),
+            optional("color", Kind::Str, tr_const!("Hose colour")),
+        ],
+        run: set_medium_defaults,
+    },
+    CtxSpec {
         name: "configure_hose",
         help: tr_const!("Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length"),
         params: &[
             param("hose", Kind::Str, tr_const!("Hose number or fluid net (F1)")),
-            optional("line", Kind::Str, tr_const!("hose, tube or pipe")),
+            optional("line", Kind::Str, tr_const!("hose, tube or pipe; empty: that of the medium")),
             optional("part", Kind::Str, tr_const!("Part number of the hose / tube / pipe")),
             optional("fitting_a", Kind::Str, tr_const!("Fitting at the start")),
             optional("fitting_b", Kind::Str, tr_const!("Fitting at the end")),
@@ -170,19 +181,20 @@ fn list_hoses(prj: &Project, _: &Args) -> Result<Value, String> {
             let c = &h.config;
             json!({
                 "number": h.number, "key": h.key.to_string(), "net": h.net, "from": h.from, "to": h.to, "medium": h.medium.code(), "size": h.size, "color": h.color, "length_m": h.length,
-                "port_size_from": fluid::port_size(prj, h.a), "port_size_to": fluid::port_size(prj, h.b), "line": c.line.code(), "part": c.part, "fitting_a": c.fitting_a, "fitting_b": c.fitting_b, "max_pressure_bar": c.pressure, "bend_radius_mm": c.bend_radius,
+                "port_size_from": fluid::port_size(prj, h.a), "port_size_to": fluid::port_size(prj, h.b), "line": c.line().code(), "part": c.part, "fitting_a": c.fitting_a, "fitting_b": c.fitting_b, "max_pressure_bar": c.pressure, "bend_radius_mm": c.bend_radius,
                 "routed_m": h.routed.as_ref().map(|r| r.length), "cut_length_m": h.cut_length(f.allowance),
             })
         })
         .collect();
-    let defaults = json!({ "medium": f.medium.code(), "size": f.size, "color": f.color, "prefix": f.prefix, "pressure_bar": f.pressure, "allowance_mm": f.allowance });
+    let media: serde_json::Map<String, Value> = f.media.iter().map(|(m, d)| (m.code().to_string(), json!({ "line": d.line.map(LineType::code), "size": d.size, "color": d.color }))).collect();
+    let defaults = json!({ "media": media, "medium": f.medium.code(), "size": f.size, "color": f.color, "prefix": f.prefix, "pressure_bar": f.pressure, "allowance_mm": f.allowance });
     Ok(json!({ "hoses": hoses, "defaults": defaults }))
 }
 
 fn set_fluid_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         if let Some(m) = a.str("medium") {
-            prj.fluid.medium = Medium::from_code(m).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown medium: {}", m)))?;
+            prj.fluid.medium = medium_named(m)?;
         }
         for (name, field) in [("size", &mut prj.fluid.size), ("color", &mut prj.fluid.color), ("prefix", &mut prj.fluid.prefix)] {
             if let Some(v) = a.str(name) {
@@ -199,15 +211,47 @@ fn set_fluid_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The medium a command names.
+fn medium_named(code: &str) -> Result<Medium, String> {
+    Medium::from_code(code).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown medium: {}", code)))
+}
+
+/// The line type a command names; none for an empty text.
+fn line_named(code: &str) -> Result<Option<LineType>, String> {
+    if code.trim().is_empty() {
+        return Ok(None);
+    }
+    LineType::from_code(code).map(Some).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown line type: {}", code)))
+}
+
+fn set_medium_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let medium = medium_named(a.req("medium"))?;
+        let mut d: MediumDefaults = prj.fluid.media.remove(&medium).unwrap_or_default();
+        if let Some(l) = a.str("line") {
+            d.line = line_named(l)?;
+        }
+        for (name, field) in [("size", &mut d.size), ("color", &mut d.color)] {
+            if let Some(v) = a.str(name) {
+                *field = v.trim().into();
+            }
+        }
+        if !d.is_empty() {
+            prj.fluid.media.insert(medium, d);
+        }
+        list_hoses(prj, a)
+    })
+}
+
 fn configure_hose(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("hose").trim().to_string();
         let open = Netlist::build(prj, false);
         let found = fluid::fluid_nets(prj, &open).into_iter().find(|n| n.number == name || n.net == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No hose {}", name)))?;
         let net = open.nets[found.index].clone();
-        let mut config = fluid::config_of(prj, &net);
+        let mut config = fluid::own_config(prj, &net);
         if let Some(l) = a.str("line") {
-            config.line = LineType::from_code(l).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown line type: {}", l)))?;
+            config.line = line_named(l)?;
         }
         for (field, value) in [("part", &mut config.part), ("fitting_a", &mut config.fitting_a), ("fitting_b", &mut config.fitting_b)] {
             if let Some(v) = a.str(field) {
@@ -221,7 +265,7 @@ fn configure_hose(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let medium = match a.str("medium") {
             Some(m) if m.trim().is_empty() => Some(None),
-            Some(m) => Some(Some(Medium::from_code(m).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown medium: {}", m)))?)),
+            Some(m) => Some(Some(medium_named(m)?)),
             None => None,
         };
         let hose = (!config.is_default()).then_some(config);

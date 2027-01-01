@@ -91,7 +91,7 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
     for w in &mut g.prj.pages[page].wires {
         w.medium = Some(Medium::CompressedAir);
         w.cross_section = "DN20".into();
-        w.hose = Some(HoseConfig { line: LineType::Pipe, ..Default::default() });
+        w.hose = Some(HoseConfig { line: Some(LineType::Pipe), ..Default::default() });
     }
     g.text(120.0, 40.0, "Compressed air 10 bar: outlets with lubricator (oiled air), membrane dryer (dry air) and filter regulator", 2.5);
 }

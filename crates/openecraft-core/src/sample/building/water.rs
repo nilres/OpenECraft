@@ -45,7 +45,7 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
     for w in &mut g.prj.pages[page].wires {
         w.medium = Some(Medium::Water);
         w.cross_section = "DN32".into();
-        w.hose = Some(HoseConfig { line: LineType::Pipe, ..Default::default() });
+        w.hose = Some(HoseConfig { line: Some(LineType::Pipe), ..Default::default() });
     }
     g.text(20.0, 60.0, "House connection room +HR", 3.0).text(150.0, 60.0, "Technical room +TR", 3.0);
     g.text(20.0, 200.0, "The pumps -GP1 / -GP2 are driven by the motors -M1 / -M2 (4.1), the motor valve -QM2 by the actuator -MA1 (3.4);", 2.5);

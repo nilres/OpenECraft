@@ -58,7 +58,7 @@ pub(super) fn configuration(prj: &Project, open: &Netlist, routing: &openecraft_
         t.push(
             vec![
                 h.number.clone(),
-                c.line.title().into(),
+                c.line().title().into(),
                 h.from.clone(),
                 c.fitting_a.clone(),
                 h.to.clone(),

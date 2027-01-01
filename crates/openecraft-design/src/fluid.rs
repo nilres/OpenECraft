@@ -13,7 +13,7 @@ use crate::netlist::{chained_pins, pin_designation, Net, Netlist, PinRef};
 use crate::issue::Severity;
 use crate::symbols::{Category, SymbolDef};
 use std::collections::{BTreeMap, BTreeSet};
-pub use crate::model::fluid::{FluidSettings, HoseConfig, LineType, Medium};
+pub use crate::model::fluid::{FluidSettings, HoseConfig, LineType, Medium, MediumDefaults};
 pub use crate::symbols::PortKind;
 
 /// What a fluid net is, from the ports it connects.
@@ -220,20 +220,27 @@ impl Hose {
 }
 
 /// Medium, size, colour and length of a fluid net: the first value set on its wires,
-/// otherwise the project's defaults.
+/// otherwise the project's defaults for the medium.
 pub fn props_of(prj: &Project, net: &Net) -> (Medium, String, String, f32) {
     let wires = crate::wirenum::wires_of(prj, net);
     let medium = wires.iter().find_map(|w| w.medium).unwrap_or(prj.fluid.medium);
-    let pick = |f: &dyn Fn(&Wire) -> &String, default: &String| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).unwrap_or(default).clone();
-    let size = pick(&|w| &w.cross_section, &prj.fluid.size);
-    let color = pick(&|w| &w.color, &prj.fluid.color);
+    let pick = |f: &dyn Fn(&Wire) -> &String, default: &str| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).map_or(default, String::as_str).to_string();
+    let size = pick(&|w| &w.cross_section, prj.fluid.size_of(medium));
+    let color = pick(&|w| &w.color, prj.fluid.color_of(medium));
     let length = wires.iter().map(|w| w.length).find(|l| *l > 0.0).unwrap_or(0.0);
     (medium, size, color, length)
 }
 
-/// Configuration of a fluid net: the first one set on its wires.
-pub fn config_of(prj: &Project, net: &Net) -> HoseConfig {
+/// Configuration of a fluid net as its wires hold it: the first one set on them. What an edit starts from.
+pub fn own_config(prj: &Project, net: &Net) -> HoseConfig {
     crate::wirenum::wires_of(prj, net).iter().find_map(|w| w.hose.clone()).unwrap_or_default()
+}
+
+/// Configuration of a fluid net, with the line type of its medium where its wires set none.
+pub fn config_of(prj: &Project, net: &Net) -> HoseConfig {
+    let mut config = own_config(prj, net);
+    config.line.get_or_insert_with(|| prj.fluid.line_of(props_of(prj, net).0));
+    config
 }
 
 /// The keys of the hoses of the project (`open`: netlist with the terminal sides apart), one per
@@ -325,8 +332,8 @@ pub fn tubing(prj: &Project, hoses: &[Hose]) -> Vec<Tubing> {
     let mut map: BTreeMap<(LineType, String, String, Medium), Tubing> = BTreeMap::new();
     for h in hoses {
         let c = &h.config;
-        let t = map.entry((c.line, h.size.clone(), c.part.clone(), h.medium)).or_insert_with(|| Tubing {
-            line: c.line,
+        let t = map.entry((c.line(), h.size.clone(), c.part.clone(), h.medium)).or_insert_with(|| Tubing {
+            line: c.line(),
             size: h.size.clone(),
             part: c.part.clone(),
             medium: h.medium,

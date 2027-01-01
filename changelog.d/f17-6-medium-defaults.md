@@ -1,0 +1,1 @@
+- **Defaults by medium for hoses and pipes (F17.6):** each medium can have its own line type, nominal size and colour, so that a hydraulic line starts as a pipe and a compressed air line as a tube; what a line sets itself wins. Command: `set_medium_defaults`.

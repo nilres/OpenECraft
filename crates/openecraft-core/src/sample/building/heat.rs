@@ -137,7 +137,7 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
         };
         w.medium = Some(medium);
         w.cross_section = size.into();
-        w.hose = Some(HoseConfig { line: LineType::Pipe, ..Default::default() });
+        w.hose = Some(HoseConfig { line: Some(LineType::Pipe), ..Default::default() });
     }
     g.text(20.0, 200.0, "Heating water DN25 between heat pump and buffer tank; hot water DN32 to the floors with circulation; the PLC", 2.5);
     g.text(20.0, 207.0, "enables the heat pump (-K1), sets its flow temperature (0 - 10 V) and switches the circulating pumps (6.1 - 6.3).", 2.5);

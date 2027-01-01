@@ -22,6 +22,9 @@ and length, listed in the *hose list*.
   a cabinet as in a room, and the length of that route counts when none is set;
   without a 3D route, their way through the ducts of the mounting plate counts. The *tubing / piping list* sums pieces, cut lengths, bends and fittings
   per type, size and part.
+- *Defaults by medium*: in *Fluid and process* › *Hoses and pipes* each medium can have a line type, a nominal size and a
+  colour of its own, e.g. hydraulic lines pipes of 20 mm and compressed air tubes of 8 mm; what a line sets itself wins,
+  and what the medium leaves open comes from the defaults of the project.
 - *Connection sizes*: a function of a part states the threads or outside diameters of its
   ports (`G1/4`, `8 mm`), one for all or one for each; a fitting states the size it is
   screwed in with, then the one that takes the hose.

@@ -51,6 +51,34 @@ fn pneumatics() -> Project {
     prj
 }
 
+/// The acceptance of F17.6: a hydraulic line starts as a pipe, a pneumatic one as a tube, and what a line sets itself wins.
+#[test]
+fn a_line_is_what_its_medium_says_unless_it_says_otherwise() {
+    let mut prj = pneumatics();
+    prj.fluid.media.insert(Medium::HydraulicOil, MediumDefaults { line: Some(LineType::Pipe), size: "20 mm".into(), ..Default::default() });
+    prj.fluid.media.insert(Medium::CompressedAir, MediumDefaults { line: Some(LineType::Tube), color: "BK".into(), ..Default::default() });
+    prj.pages[0].wires[1].medium = Some(Medium::HydraulicOil);
+    let nl = Netlist::build(&prj, false);
+    let of = |prj: &Project, wire: u64| {
+        let net = nl.net_of_wire(wire).unwrap();
+        let (_, size, color, _) = props_of(prj, net);
+        (config_of(prj, net).line(), size, color)
+    };
+    assert_eq!(of(&prj, 10), (LineType::Tube, "8 mm".into(), "BK".into()), "the size of the project");
+    assert_eq!(of(&prj, 11), (LineType::Pipe, "20 mm".into(), "BU".into()), "the colour of the project");
+    assert_eq!(tubing(&prj, &hoses(&prj, &nl)).iter().map(|t| (t.line, t.pieces)).collect::<Vec<_>>(), [(LineType::Tube, 2), (LineType::Pipe, 1)]);
+    // A part alone leaves the line type to the medium; a hose can be one although its medium says pipe.
+    prj.pages[0].wires[1].hose = Some(HoseConfig { part: "P-20".into(), ..Default::default() });
+    assert_eq!(of(&prj, 11).0, LineType::Pipe);
+    prj.pages[0].wires[1].hose = Some(HoseConfig { line: Some(LineType::Hose), ..Default::default() });
+    prj.pages[0].wires[1].cross_section = "16 mm".into();
+    assert_eq!(of(&prj, 11), (LineType::Hose, "16 mm".into(), "BU".into()));
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!((&back.fluid, &back.pages[0].wires[1].hose), (&prj.fluid, &prj.pages[0].wires[1].hose));
+    // The settings of older projects name no media.
+    assert!(!Project::new_default().to_json().contains("\"media\""));
+}
+
 #[test]
 fn hoses_form_their_own_nets() {
     let prj = pneumatics();
@@ -255,7 +283,7 @@ fn tubing_adds_up_cut_lengths_and_fittings() {
     prj.fluid.allowance = 10.0;
     for w in &mut prj.pages[0].wires {
         w.length = 1.0;
-        w.hose = Some(HoseConfig { line: LineType::Tube, part: "PUN-8".into(), fitting_a: "QS-8".into(), fitting_b: "QSL-8".into(), ..Default::default() });
+        w.hose = Some(HoseConfig { line: Some(LineType::Tube), part: "PUN-8".into(), fitting_a: "QS-8".into(), fitting_b: "QSL-8".into(), ..Default::default() });
     }
     let nl = Netlist::build(&prj, false);
     let hs = hoses(&prj, &nl);

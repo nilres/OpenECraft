@@ -1528,7 +1528,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             fixed: None,
             extra: 2.0 * prj.fluid.allowance,
             // Pipes are bent with elbows, the others with the bend radius of the rules.
-            bend: if h.config.bend_radius > 0.0 { h.config.bend_radius } else if h.config.line == crate::model::fluid::LineType::Pipe { PIPE_ELBOW * diameter } else { 0.0 },
+            bend: if h.config.bend_radius > 0.0 { h.config.bend_radius } else if h.config.line() == crate::model::fluid::LineType::Pipe { PIPE_ELBOW * diameter } else { 0.0 },
             straight: [0.0; 2],
             set_length: h.length * 1000.0,
             target: Some(target(&h.a)),

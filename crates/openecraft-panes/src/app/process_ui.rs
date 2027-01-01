@@ -259,6 +259,8 @@ pub fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(us
                 }
             }
         });
+        ui.separator();
+        media_defaults(ui, &mut fluid);
     });
     open_fluid(session, fluid);
     ui.add_space(6.0);
@@ -348,6 +350,55 @@ pub fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(us
             menu.end_at(row_ui, &[row.response().rect]);
         });
     });
+}
+
+/// The choice of a line type, or `default` where none is made.
+fn line_combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, value: &mut Option<LineType>, default: LineType) {
+    let none = tr_fmt!("{} (default)", default.title());
+    egui::ComboBox::from_id_salt(id).selected_text(value.map_or(none.clone(), |t| t.title().to_string())).show_ui(ui, |ui| {
+        ui.selectable_value(value, None, none);
+        for t in LineType::ALL {
+            ui.selectable_value(value, Some(t), t.title());
+        }
+    });
+}
+
+/// The defaults of single media: what their lines are unless they say otherwise.
+fn media_defaults(ui: &mut egui::Ui, fluid: &mut fluid::FluidSettings) {
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Defaults by medium")).on_hover_text(tr("What the lines of a medium are unless they say otherwise, e.g. hydraulic lines pipes and compressed air tubes"));
+        egui::ComboBox::from_id_salt("fmedia_add").selected_text(tr("Add a medium")).show_ui(ui, |ui| {
+            for m in Medium::ALL.into_iter().filter(|m| !fluid.media.contains_key(m)).collect::<Vec<_>>() {
+                if ui.selectable_label(false, m.title()).clicked() {
+                    fluid.media.insert(m, Default::default());
+                }
+            }
+        });
+    });
+    if fluid.media.is_empty() {
+        return;
+    }
+    let (size, color) = (fluid.size.clone(), fluid.color.clone());
+    let mut removed = None;
+    egui::Grid::new("fmedia").num_columns(5).show(ui, |ui| {
+        for title in [tr("Medium"), tr("Type"), tr("Nominal size"), tr("Colour")] {
+            ui.weak(title);
+        }
+        ui.end_row();
+        for (m, d) in &mut fluid.media {
+            ui.label(m.title());
+            line_combo(ui, ("fmedia_line", m.code()), &mut d.line, LineType::default());
+            ui.add(egui::TextEdit::singleline(&mut d.size).hint_text(size.as_str()).desired_width(70.0));
+            ui.add(egui::TextEdit::singleline(&mut d.color).hint_text(color.as_str()).desired_width(50.0));
+            if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                removed = Some(*m);
+            }
+            ui.end_row();
+        }
+    });
+    if let Some(m) = removed {
+        fluid.media.remove(&m);
+    }
 }
 
 pub fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<ReportId>, action: &mut Option<Action>) {
@@ -773,7 +824,7 @@ pub fn hose_properties(session: &mut Session, ui: &mut egui::Ui, id: u64) {
     let mut number = None;
     let first = openecraft_core::wirenum::wires_of(&session.prj, &net).first().map(|w| (w.medium, w.cross_section.clone(), w.color.clone(), w.length));
     let (mut m, mut s, mut c, mut l) = first.clone().unwrap_or((None, String::new(), String::new(), 0.0));
-    let config_now = fluid::config_of(&session.prj, &net);
+    let config_now = fluid::own_config(&session.prj, &net);
     let mut cfg = config_now.clone();
     let defaults = session.prj.fluid.clone();
     egui::Grid::new("hoseprops").num_columns(2).show(ui, |ui| {
@@ -781,22 +832,18 @@ pub fn hose_properties(session: &mut Session, ui: &mut egui::Ui, id: u64) {
         number = typed_text(ui, "hnumber", &number_now, trimmed, tr("not numbered"), 90.0).1;
         ui.end_row();
         ui.label(tr("Type"));
-        egui::ComboBox::from_id_salt("hline").selected_text(cfg.line.title()).show_ui(ui, |ui| {
-            for t in LineType::ALL {
-                ui.selectable_value(&mut cfg.line, t, t.title());
-            }
-        });
+        line_combo(ui, "hline", &mut cfg.line, defaults.line_of(medium));
         ui.end_row();
         ui.label(tr("Medium"));
         medium_combo(ui, "hmedium", &mut m, defaults.medium);
         ui.end_row();
         ui.label(tr("Nominal size"));
-        let (r, typed) = typed_text(ui, "hsize", &s, trimmed, &defaults.size, 90.0);
+        let (r, typed) = typed_text(ui, "hsize", &s, trimmed, defaults.size_of(medium), 90.0);
         r.on_hover_text(tr("Outer diameter (e.g. 8 mm) or DN"));
         s = typed.map_or(s.clone(), |t| trimmed(&t));
         ui.end_row();
         ui.label(tr("Colour"));
-        c = typed_text(ui, "hcolor", &c, trimmed, &defaults.color, 90.0).1.map_or(c.clone(), |t| trimmed(&t));
+        c = typed_text(ui, "hcolor", &c, trimmed, defaults.color_of(medium), 90.0).1.map_or(c.clone(), |t| trimmed(&t));
         ui.end_row();
         ui.label(tr("Length"));
         ui.add(egui::DragValue::new(&mut l).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"));

@@ -2051,7 +2051,7 @@ fn the_data_of_a_hose_compares_as_quantities_and_the_same_in_every_language() {
     prj.fluid.allowance = 100.0;
     let an = Analysis::build(&prj);
     let wires = an.open.nets.iter().find(|n| n.fluid && !n.mixed && n.pins.len() > 1 && !n.wires.is_empty()).expect("a hose").wires.clone();
-    let config = HoseConfig { line: LineType::Pipe, part: "P-8".into(), fitting_a: "FA".into(), fitting_b: "FB".into(), pressure: 10.5, ..Default::default() };
+    let config = HoseConfig { line: Some(LineType::Pipe), part: "P-8".into(), fitting_a: "FA".into(), fitting_b: "FB".into(), pressure: 10.5, ..Default::default() };
     for (page, id) in wires {
         let wire = prj.pages[page].wires.iter_mut().find(|w| w.id == id).unwrap();
         (wire.medium, wire.length, wire.cross_section, wire.hose) = (Some(Medium::Vacuum), 100.3, "8 mm".into(), Some(config.clone()));

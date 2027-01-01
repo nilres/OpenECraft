@@ -77,6 +77,6 @@ fn water_circuit(prj: &mut Project) {
     for w in &mut g.prj.pages[page].wires {
         w.medium = Some(Medium::Water);
         w.cross_section = "DN25".into();
-        w.hose = Some(HoseConfig { line: LineType::Pipe, ..Default::default() });
+        w.hose = Some(HoseConfig { line: Some(LineType::Pipe), ..Default::default() });
     }
 }

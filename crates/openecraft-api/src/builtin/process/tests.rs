@@ -68,6 +68,7 @@ fn the_process_commands_make_typed_steps_that_undo() {
     prj.symbols.push(UserSymbol { key: "user:silencer".into(), domain: SymbolDomain::Fluid, pins: vec![UserPin::default()], ..Default::default() });
     let prj = step(&p, &prj, "set_fluid_port_role", json!({ "symbol": "user:silencer", "pin": 0, "role": "exhaust" }), true, &[]);
     let prj = step(&p, &prj, "set_fluid_defaults", json!({ "medium": "hydraulic_oil", "prefix": "S", "pressure": 12 }), true, &[]);
+    let prj = step(&p, &prj, "set_medium_defaults", json!({ "medium": "hydraulic_oil", "line": "pipe", "size": "20 mm" }), true, &[]);
     let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "fl_source", "x": 100, "y": 120 }), true, &[]);
     let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "fl_filter", "x": 100, "y": 100 }), true, &[]);
     let prj = step(&p, &prj, "add_wire", json!({ "page": "1", "points": [[100, 124], [100, 140], [130, 140], [130, 96], [100, 96]] }), true, &[]);

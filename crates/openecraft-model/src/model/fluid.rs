@@ -29,7 +29,9 @@ pub enum Medium {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct HoseConfig {
-    pub line: LineType,
+    /// None: that of the medium ([`FluidSettings::media`]), otherwise a hose.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line: Option<LineType>,
     /// Part number of the hose / tube / pipe (sold by the metre).
     pub part: String,
     /// End fittings at the start and the end of the hose.
@@ -52,6 +54,18 @@ pub enum LineType {
 }
 
 
+/// What the lines of one medium are unless they say otherwise; empty: as for every medium.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct MediumDefaults {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line: Option<LineType>,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub size: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub color: String,
+}
+
 /// Defaults of hoses that do not set their own values, the hose numbering, device
 /// groups and the links to the electrical devices.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -61,6 +75,9 @@ pub struct FluidSettings {
     /// Nominal size, e.g. "8 mm" (outer diameter) or "DN25".
     pub size: String,
     pub color: String,
+    /// The defaults of single media, before `size` and `color` (roadmap F17.6).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub media: BTreeMap<Medium, MediumDefaults>,
     /// Put in front of the counted hose numbers, e.g. "H".
     pub prefix: String,
     /// Operating pressure of the system in bar; 0 = not set (ratings are not checked).
@@ -83,6 +100,7 @@ impl Default for FluidSettings {
             medium: Medium::CompressedAir,
             size: "8 mm".into(),
             color: "BU".into(),
+            media: BTreeMap::new(),
             prefix: "H".into(),
             pressure: 0.0,
             allowance: 0.0,
@@ -96,11 +114,37 @@ impl FluidSettings {
     pub fn is_default(&self) -> bool {
         *self == FluidSettings::default()
     }
+
+    /// The nominal size of a line of `medium` that sets none.
+    pub fn size_of(&self, medium: Medium) -> &str {
+        self.media.get(&medium).map(|d| d.size.as_str()).filter(|s| !s.is_empty()).unwrap_or(&self.size)
+    }
+
+    /// The colour of a line of `medium` that sets none.
+    pub fn color_of(&self, medium: Medium) -> &str {
+        self.media.get(&medium).map(|d| d.color.as_str()).filter(|s| !s.is_empty()).unwrap_or(&self.color)
+    }
+
+    /// What a line of `medium` is that does not say it.
+    pub fn line_of(&self, medium: Medium) -> LineType {
+        self.media.get(&medium).and_then(|d| d.line).unwrap_or_default()
+    }
 }
 
 impl HoseConfig {
     pub fn is_default(&self) -> bool {
         *self == HoseConfig::default()
+    }
+
+    /// The line type, a hose where none is set.
+    pub fn line(&self) -> LineType {
+        self.line.unwrap_or_default()
+    }
+}
+
+impl MediumDefaults {
+    pub fn is_empty(&self) -> bool {
+        *self == MediumDefaults::default()
     }
 }
 

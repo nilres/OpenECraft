@@ -27,6 +27,9 @@ nummeriert (`H1`, `H2` …), mit Medium, Nennweite, Farbe und Länge, aufgeliste
   die Kanäle der Montageplatte.
   Die *Rohr- / Schlauchmaterialliste* summiert Stücke, Zuschnittlängen, Bögen und
   Verschraubungen je Typ, Nennweite und Artikel.
+- *Vorgaben je Medium*: Unter *Fluid und Verfahrenstechnik* › *Schläuche und Rohre* kann jedes Medium einen eigenen Leitungstyp,
+  eine eigene Nennweite und eine eigene Farbe haben, z. B. Hydraulikleitungen Rohre mit 20 mm und Druckluft
+  Schläuche mit 8 mm; was eine Leitung selbst angibt, gilt, und was das Medium offen lässt, kommt aus den Vorgaben des Projekts.
 - *Anschlussgrößen*: Eine Funktion eines Artikels nennt die Gewinde oder Außendurchmesser
   ihrer Anschlüsse (`G1/4`, `8 mm`), eine Größe für alle oder je eine; eine Verschraubung
   nennt zuerst die Größe, mit der sie eingeschraubt wird, dann die für den Schlauch.

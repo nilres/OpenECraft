@@ -27,6 +27,9 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
   comme dans un local, et la longueur de ce parcours compte lorsqu'aucune n'est fixée ;
   sans parcours 3D, c'est leur chemin par les goulottes de la plaque de montage. La *liste des tubes / tuyauteries* totalise les pièces, les longueurs
   de coupe, les coudes et les raccords par type, diamètre et article.
+- *Valeurs par défaut par fluide* : sous *Fluide et procédé* › *Flexibles et tuyaux*, chaque fluide peut avoir son type de ligne, son
+  diamètre nominal et sa couleur, p. ex. des tuyaux de 20 mm pour l'huile hydraulique et des tubes de 8 mm pour l'air
+  comprimé ; ce qu'une ligne indique elle-même l'emporte, et ce que le fluide laisse ouvert vient des valeurs du projet.
 - *Tailles des raccordements* : une fonction d'un article indique les filetages ou les
   diamètres extérieurs de ses orifices (`G1/4`, `8 mm`), une taille pour tous ou une pour
   chacun ; un raccord indique d'abord la taille avec laquelle il se visse, puis celle du flexible.
