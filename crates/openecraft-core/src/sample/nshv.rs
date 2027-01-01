@@ -726,9 +726,9 @@ fn enclosures(prj: &mut Project, db: &PartsDb) {
         panel::place_device(prj, hv1, tag, p(x, 300.0 - h / 2.0));
         x += panel::snap(w + 35.0);
     }
-    panel::place_device(prj, hv1, "=NA+HV1-Q31", p(835.0, 1600.0));
-    rail(prj, hv1, 580.0, 820.0, 1700.0);
-    on_rail(prj, hv1, 1700.0, 590.0, &["=PV+HV1-X41", "=PV+HV1-X42"]);
+    panel::place_device(prj, hv1, "=NA+HV1-Q31", p(835.0, 1400.0));
+    rail(prj, hv1, 580.0, 820.0, 1600.0);
+    on_rail(prj, hv1, 1600.0, 590.0, &["=PV+HV1-X41", "=PV+HV1-X42"]);
     // +HV2, the distribution busbar on from +HV1: the transformers of the power
     // analyser in the bars, the measured feeders, the heat pumps.
     bars(prj, hv2, 10.0, 980.0);
@@ -753,7 +753,7 @@ fn enclosures(prj: &mut Project, db: &PartsDb) {
     on_rail(prj, hv2, 1650.0, 635.0, &["=DIST+HV2-X25", "=DIST+HV2-X26"]);
     // Cable entries: flanges with membranes for the large cables (the one of the supply
     // cables midway below their terminals), glands for the others.
-    panel::place_accessory(prj, hv1, "HAG.FZ402", Face::Bottom, p(30.0, 150.0));
+    panel::place_accessory(prj, hv1, "HAG.FZ402", Face::Bottom, p(60.0, 150.0));
     for (tag, part) in [("=PV+HV1-X41", "GEN.GLAND-M40"), ("=PV+HV1-X42", "GEN.GLAND-M40"), ("=NA+HV1-Q31", "GEN.GLAND-M63")] {
         gland_at(prj, hv1, part, tag, Face::Bottom);
     }

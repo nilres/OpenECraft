@@ -67,6 +67,7 @@ fn examples_are_listed_and_opened() {
         let out = run(&mut s, "check", json!({})).unwrap();
         let open = match name {
             "building_services" => (2, 8),
+            "industrial_main_distribution" => (0, 2),
             _ => (0, 0),
         };
         assert_eq!((&out["errors"], &out["warnings"]), (&json!(open.0), &json!(open.1)), "{name}");

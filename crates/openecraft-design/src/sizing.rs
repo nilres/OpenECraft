@@ -1131,8 +1131,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
         let mut found = if untraced { draws::Found::default() } else { search.behind(&cable.tag, on) };
         let of_cable = search.live_cores(&cable.tag) >= 3;
         let potential = search.potential(&cable.tag);
-        let mm2 = crate::production::cross_section_mm2(&cable.cross_section);
-        let conditions = capacities::of_cable(prj, cable);
+        let (mm2, conditions) = (crate::production::cross_section_mm2(&cable.cross_section), capacities::of_cable(prj, cable));
         let (alike, uneven) = match parallel.cable(on) {
             Some(Share::Alike(n)) => (n as f32, false),
             Some(Share::Uneven) => (1.0, true),
@@ -1189,8 +1188,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
             };
             let ampacity = match &of_us {
                 Some(c) => c.as_ref().ok().map(|c| c.current),
-                None if tables.is_err() => None,
-                None => mm2.and_then(|a| capacities::capacity(&conditions, a)),
+                None => mm2.filter(|_| tables.is_ok()).and_then(|a| capacities::capacity(&conditions, a)),
             };
             let found = CableDrop {
                 cable: cable.tag.clone(),
