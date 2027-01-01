@@ -1,4 +1,5 @@
 use super::*;
+use crate::store::ProjectFolder;
 use crate::archive::ArchiveOptions;
 use crate::model::Project;
 use crate::project_copy;
