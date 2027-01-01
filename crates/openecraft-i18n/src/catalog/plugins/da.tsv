@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Et omrids er udskæringens fo
 An outline needs {} points at least	Et omrids skal have mindst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Anker langs aksen: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, mod uret
+Another machine id (snake_case) than the one of the file, to have both	Et andet maskin-id (snake_case) end filens, for at have begge
 Aspects separated by commas, e.g. function,location	Aspekter adskilt af kommaer, f.eks. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekter adskilt af kommaer, f.eks. function,location,document (document: dokumenttypen & i sidebetegnelsen; udelades den, fjernes dens koder)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekter adskilt af kommaer, f.eks. function,location,document; tom: ét niveau pr. sidebetegnelse
@@ -132,6 +133,7 @@ Bus system name	Bussystemets navn
 Bus system name, e.g. PN/IE_1	Bussystemets navn, f.eks. PN/IE_1
 Bus system {} exists already	Bussystemet {} findes allerede
 Busbar machine program (CSV)	Program til skinnebearbejdningsmaskine (CSV)
+CNC machine with its tools (JSON)	CNC-maskine med dens værktøjer (JSON)
 CNC operations	CNC-operationer
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programmer til bore-, fræse- og stansemaskiner, bukning af kobberskinner, kapslingskonfigurator, overdragelse til produktionen og tilbagemelding fra produktionen
 Cable tag (default: the next free -W)	Kabelbetegnelse (standard: den næste ledige -W)
@@ -204,7 +206,7 @@ Column {} is listed twice	Kolonnen {} er angivet to gange
 Columns of the pattern	Mønstrets kolonner
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolonner pr. side (page), fortsat over projektet (project) eller over siderne i samme struktur (nøglen for et aspekt: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolonner, kommasepareret: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Sammenligningsskema til et projekt uden fælles historik: objekter parres efter dets tilordningsnøgler, ikke efter id (standard: det medfølgende skema)
+Comparison scheme	Sammenligningsskema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Afsluttede planlægningsdata: planlagte enheder, der er forfinet til en enhed med deres værdier, og de containere og segmenter, som ikke indeholder andet; deres planlagte effekt og spænding forsvinder også (standard: false)
 Conductive frame that needs equipotential bonding	Ledende ramme, der kræver potentialudligning
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Konfiguration af en kapsling til kapslingsproducentens konfigurator: system, størrelse, komponenter, tilbehør og bearbejdning
@@ -548,6 +550,7 @@ How far below the middle of the line the shield is drawn, in mm	Hvor langt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hvor langt den hænger under loftet i mm (0: på loftet)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hvor langt den er sænket fra vinduets overkant, 0 (oppe) til 1 (helt nede)
 How far right of the middle of the line the shield is drawn, in mm	Hvor langt til højre for linjens midte skærmen tegnes, i mm
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hvad programmerne hedder, uden filtype, med pladsholderne {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} og {number}; {number:4} har fire cifre; tom: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	Føringsvejens ID
 IP address or bus address	IP-adresse eller busadresse
@@ -791,6 +794,7 @@ Luminaire: its item as list_lighting shows it	Armatur: dets element, som list_li
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Lysstrøm i lm, som et nødlysmodul i denne armatur giver i nøddrift, uanset hvad dens artikel siger; 0: som dens artikel siger
 Machine id (default: the busbar machine)	Maskine-id (standard: skinnebearbejdningsmaskinen)
 Machine id (default: the machine of the face)	Maskine-id (standard: fladens maskine)
+Machine id (default: the machine of the sheets)	Maskin-id (standard: pladernes maskine)
 Machine id (snake_case)	Maskine-id (snake_case)
 Machine id {} is not snake_case	Maskine-id {} er ikke snake_case
 Machine of that face (empty: the sheet machine)	Maskine til denne flade (tom: pladmaskinen)
@@ -1284,6 +1288,7 @@ Repair the repairable findings	Reparér de fund, der kan repareres
 Replacement	Erstatning
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Erstatter tekst i frie tekster, funktionstekster, side-, enheds- og kabelbeskrivelser i hele projektet; frigivne sider bevares
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Erstatter tegningen i en referencetegning med en ny revision angivet som DXF-tekst: placeringen og de skiftede lag bevares (værktøjet reload_reference_drawings læser de tilknyttede filer)
+Replaces the machine of the same id, which is refused otherwise	Erstatter maskinen med samme id, hvilket ellers afvises
 Report blocks and report schemes	Rapportblokke og rapportskemaer
 Report name as shown by list_reports	Rapportnavn som vist af list_reports
 Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sorteringsrækkefølge og kolonner
@@ -1500,6 +1505,7 @@ Take the blind away	Fjern solafskærmningen
 Take the cut lengths over as cable lengths	Overtag afkortningslængderne som kabellængder
 Take the light distribution away	Fjern lysfordelingen
 Take the year of weather away	Fjern vejråret
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Overtager en maskine med værktøjer, undtagelser og programformat fra filen fra eksporten cnc_machine i projektet; indstillinger i filen, som denne version ikke kender, nævnes i unknown
 Takes a piece of furniture out of its room	Fjerner et møbel fra dets rum
 Takes a task area out of its room	Fjerner et synsopgaveområde fra dets rum
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Fører en tekst for et symbol, en ledning eller en kabeldefinitionslinje tilbage til dens automatiske plads og indstillinger; uden felt kun pladserne for betegnelsen, navnet, krydshenvisningen og teksterne i et symbols grafik
@@ -1544,6 +1550,7 @@ The classes may overlap (no collision)	Klasserne må overlappe (ingen kollision)
 The clocks run in the time zone of the longitude of the plot again	Urene går igen i tidszonen for grundens længdegrad
 The configuration (JSON)	Konfigurationen (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Tilslutningspunkterne for symbolet {} ({}) er ikke dem for en funktion i artiklen {} ({})
+The content of the file (JSON)	Filens indhold (JSON)
 The copies would leave the page	Kopierne ville komme uden for siden
 The counters this computer kept for the project, by client number	Tællerne, som denne computer gemte for projektet, efter klientnummer
 The counting step must be at least 1	Tællesteget skal være mindst 1
@@ -1594,6 +1601,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Skabelonen for programformatet: indstillinger, derefter sektioner med linjer som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] og [footer] med pladsholdere i krøllede parenteser; tom: ISO-formatet at starte med
+The project does not have these schemes: {}	Projektet har ikke disse skemaer: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dens manifest) eller biblioteksmappen, der sendes til; standard: projektets hovedbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har intet kontrolskema {}, og det kan ikke læses som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
@@ -1643,6 +1651,7 @@ The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
 The wire has no length	Forbindelsen har ingen længde
 The wire that jumps: vertical or horizontal	Ledningen, der springer: vertical eller horizontal
 The wrap width must not be negative	Ombrydningsbredden må ikke være negativ
+There is another machine {} already: replace it, or give the new one another id	Der er allerede en anden maskine {}: erstat den, eller giv den nye et andet id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering af monteringspladen: lufttemperaturer, varmepunkt, varmekilder og temperaturen ved hver enhed
 Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ydervæggenes tykkelse i mm, 0 til 2000 (standard 300): vinduernes åbninger er lige så dybe

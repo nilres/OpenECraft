@@ -15,6 +15,7 @@
 (set, type to replace)	(ayarlı, değiştirmek için yazın)
 (standard columns)	(standart sütunlar)
 (top level)	(en üst düzey)
+(unchanged)	(değişmedi)
 (whole project)	(tüm proje)
 (your grid size)	(ızgara boyutunuz)
 * (all)	* (tümü)
@@ -1579,7 +1580,6 @@ KiCad netlist	KiCad net listesi
 LM Studio (on this computer)	LM Studio (bu bilgisayarda)
 Label (grey)	Yazı (gri)
 Label field	Yazı alanı
-Labeling scheme	Etiketleme şeması
 Ladder rungs	Merdiven basamakları
 Landscape	Yatay
 Large dot	Büyük nokta
@@ -2681,7 +2681,6 @@ Review	İnceleme
 Review ({})	İnceleme ({})
 Revision marks	Revizyon işaretleri
 Revision overview	Revizyon genel bakışı
-Revision style	Revizyon stili
 Revision {} approved by {}	Revizyon {}, {} tarafından onaylandı
 Revision {} created	Revizyon {} oluşturuldu
 Revision {} rejected by {}	Revizyon {}, {} tarafından reddedildi
@@ -3456,6 +3455,7 @@ The project of the last session is now kept in the browser's file system.	Son ot
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
 The project server has confirmed no save of this session yet	Proje sunucusu bu oturumun henüz hiçbir kaydını onaylamadı
 The project server {} could not open {}.	Proje sunucusu {} şunu açamadı: {}.
+The project uses the schemes of {}	Proje şunun şemalarını kullanıyor: {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proje {} olarak kaydedilecek. Orada zaten bir proje var ve değiştirilecek.
 The project's list; a change here gives the kind a list of its own.	Projenin listesi; buradaki bir değişiklik türe kendi listesini verir.
 The project's own page templates as a file	Projenin kendi sayfa şablonları dosya olarak
@@ -3674,6 +3674,7 @@ Use as page default	Sayfa varsayılanı yap
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
+Use schemes	Şemaları kullan
 Use the project's list	Projenin listesini kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
 Used by {} pages	{} sayfa tarafından kullanılıyor
@@ -4010,6 +4011,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (başka bir projeden sabit sayfa)
 {} (in development)	{} (geliştiriliyor)
 {} (locked by {})	{} ({} tarafından kilitlendi)
+{} (missing)	{} (eksik)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
 {} (own list)	{} (kendi listesi)

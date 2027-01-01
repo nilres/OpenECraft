@@ -3,7 +3,7 @@
 //! released job keeps the checksums of its programs, so that changes of the layout
 //! after the hand-off are found.
 
-use super::{bars, checksum, machines, post, strategy, template};
+use super::{bars, checksum, machines, post, program_names, strategy, template};
 use crate::model::Project;
 use crate::panel::Sheet;
 use openecraft_i18n::tr_fmt;
@@ -39,16 +39,20 @@ pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
     for sheet in cut_sheets(prj, enc) {
         let m = machines::get(prj, mf.machine_of(sheet.face))?;
         template::check(&m)?;
+        program_names::check(&m)?;
         let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
         let content = post::program(&plan, &m);
         v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, content });
     }
     if has_bars(prj, enc) {
         let m = machines::get(prj, &mf.bar_machine)?;
-        let (content, problems) = bars::program(prj, &m, Some(&e.name));
+        program_names::check(&m)?;
+        let (content, mut problems) = bars::program(prj, &m, Some(&e.name));
         let operations = content.lines().count().saturating_sub(1);
         let time = operations as f32 * m.hit_time * m.time_factor.max(0.01);
-        let name = format!("{}_bars.{}", super::program_stem(prj, enc), m.dialect.extension());
+        let (name, renamed) = program_names::name(prj, enc, None, &m);
+        let name = format!("{name}.{}", m.dialect.extension());
+        problems.extend(renamed);
         v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, other_size: Vec::new(), content });
     }
     Ok(v)

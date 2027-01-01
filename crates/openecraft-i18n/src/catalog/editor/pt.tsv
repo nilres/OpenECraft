@@ -15,6 +15,7 @@
 (set, type to replace)	(definida, digite para substituir)
 (standard columns)	(colunas padrão)
 (top level)	(nível superior)
+(unchanged)	(inalterado)
 (whole project)	(projeto inteiro)
 (your grid size)	(seu tamanho de grade)
 * (all)	* (todos)
@@ -1526,7 +1527,6 @@ KiCad netlist	Netlist do KiCad
 LM Studio (on this computer)	LM Studio (neste computador)
 Label (grey)	Rótulo (cinza)
 Label field	Campo de rótulo
-Labeling scheme	Esquema de etiquetagem
 Ladder rungs	Degraus da escada
 Landscape	Paisagem
 Large dot	Ponto grande
@@ -2605,7 +2605,6 @@ Review	Comentários
 Review ({})	Comentários ({})
 Revision marks	Marcas de revisão
 Revision overview	Visão geral de revisões
-Revision style	Estilo de revisão
 Revision {} approved by {}	Revisão {} aprovada por {}
 Revision {} created	Revisão {} criada
 Revision {} rejected by {}	Revisão {} rejeitada por {}
@@ -3348,6 +3347,7 @@ The project of the last session is now kept in the browser's file system.	O proj
 The project server does not answer: changes are not saved on it until the connection is back	O servidor de projetos não responde: as alterações não são salvas nele até a conexão voltar
 The project server has confirmed no save of this session yet	O servidor de projetos ainda não confirmou nenhum salvamento desta sessão
 The project server {} could not open {}.	O servidor de projetos {} não conseguiu abrir {}.
+The project uses the schemes of {}	O projeto usa os esquemas de {}
 The project would be saved as {}. There is a project already, which would be replaced.	O projeto seria guardado como {}. Já existe aí um projeto, que seria substituído.
 The project's list; a change here gives the kind a list of its own.	A lista do projeto; uma alteração aqui dá ao tipo uma lista própria.
 The project's own page templates as a file	Os modelos de página próprios do projeto como arquivo
@@ -3557,6 +3557,7 @@ Use as my default	Usar como meu padrão
 Use as project default	Usar como padrão do projeto
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave
+Use schemes	Usar esquemas
 Use the project's list	Usar a lista do projeto
 Use the title bar of the system	Usar a barra de título do sistema
 Used by {} pages	Usado por {} páginas
@@ -3883,6 +3884,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (página fixa de outro projeto)
 {} (in development)	{} (em desenvolvimento)
 {} (locked by {})	{} (bloqueado por {})
+{} (missing)	{} (ausente)
 {} (no such device)	{} (dispositivo inexistente)
 {} (not placed in the layout)	{} (não colocado no layout)
 {} (own list)	{} (lista própria)
