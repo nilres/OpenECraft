@@ -2993,6 +2993,7 @@ yellow	노랑
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: 이 이름에서 주석이나 행을 끝낼 수 있는 문자는 프로그램에서 _로 기록됩니다
 {}: column {} holds a formula without a value: {}	{}: 열 {}에 값이 없는 수식이 있습니다: {}
 {}: compression method not supported	{}: 지원되지 않는 압축 방식입니다
+{}: connection point {} of terminal {} is drawn {} times	{0}: 단자 {2}의 연결 지점 {1}이(가) {3}번 그려져 있습니다
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: 심볼의 연결 지점 {}이(가) 배선되어 있습니다. 배선이 없는 도면만 쌍 상호 참조가 될 수 있습니다
 {}: connection points {} used by {} functions (pages {})	{}: 연결 지점 {}이(가) {}개 기능에서 사용됨 (페이지 {})
 {}: core {} is not a core of the cable ({})	{}: 심선 {}은(는) 케이블({})의 심선이 아닙니다
@@ -3089,6 +3090,7 @@ yellow	노랑
 {}: terminal {} does not stand next to its block {}	{}: 단자 {}이(가) 블록 {} 옆에 있지 않습니다
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 단자 {}이(가) 이미 있습니다. 그 단의 두 번째 기호는 같은 단자가 됩니다
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 단자 {}의 프로젝트 파일 단이 1에서 9가 아닙니다. 단이 없는 것으로 봅니다
+{}: terminal {} shows connection points {}, which part {} does not have	{}: 단자 {}에 연결 지점 {}이(가) 표시되지만 부품 {}에는 없습니다
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: 단자 {}은(는) 앞의 단자 {}과(와) 같은 블록에 있습니다. 블록의 첫 번째 단자만 주 단자가 될 수 있습니다
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 단자 {}이(가) 단자대에 없는 단자의 블록에 있습니다
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: 단자 {}은(는) 단자 {}의 블록에 있지만 다른 영역에 있습니다

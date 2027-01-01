@@ -2982,6 +2982,7 @@ yellow	黄色
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}：此名称中可能结束注释或行的字符在程序中写为 _
 {}: column {} holds a formula without a value: {}	{}：列 {} 包含没有值的公式：{}
 {}: compression method not supported	{}：不支持该压缩方法
+{}: connection point {} of terminal {} is drawn {} times	{0}：端子 {2} 的连接点 {1} 被绘制了 {3} 次
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
 {}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）
 {}: core {} is not a core of the cable ({})	{}：芯线 {} 不是电缆的芯线（{}）
@@ -3078,6 +3079,7 @@ yellow	黄色
 {}: terminal {} does not stand next to its block {}	{}：端子 {} 不在其端子块 {} 旁边
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}：端子 {} 已存在；该层上的第二个符号将是同一个端子
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}：端子 {} 在项目文件中的层不在 1 到 9 之间；按无层处理
+{}: terminal {} shows connection points {}, which part {} does not have	{}：端子 {} 显示了连接点 {}，而部件 {} 没有这些连接点
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}：端子 {} 与其前面的端子 {} 位于同一个块上，只有块的第一个端子可以作为主端子
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}：端子 {} 位于不在端子排上的端子的端子块上
 {}: terminal {} stands on the block of terminal {}, but in another area	{}：端子 {} 位于端子 {} 的块上，但处于另一个区域

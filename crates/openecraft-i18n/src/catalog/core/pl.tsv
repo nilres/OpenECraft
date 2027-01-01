@@ -3153,6 +3153,7 @@ yellow	żółty
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaki tej nazwy, które mogłyby zakończyć komentarz lub wiersz, są zapisywane w programie jako _
 {}: column {} holds a formula without a value: {}	{}: kolumna {} zawiera formułę bez wartości: {}
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
+{}: connection point {} of terminal {} is drawn {} times	{}: punkt połączenia {} zacisku {} jest narysowany {} razy
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
 {}: connection points {} used by {} functions (pages {})	{}: punkty przyłączeniowe {} używane przez {} funkcje (strony {})
 {}: copper bar {} collides with copper bar {}	{}: szyna miedziana {} koliduje z szyną miedzianą {}
@@ -3256,6 +3257,7 @@ yellow	żółty
 {}: terminal {} does not stand next to its block {}	{}: zacisk {} nie stoi obok swojego bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: zacisk {} już istnieje; drugi symbol na tym piętrze byłby tym samym zaciskiem
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra
+{}: terminal {} shows connection points {}, which part {} does not have	{}: zacisk {} pokazuje punkty połączeń {}, których artykuł {} nie ma
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: zacisk {} stoi na jednym bloku z poprzedzającym go zaciskiem {}, tylko pierwszy zacisk bloku może być zaciskiem głównym
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: zacisk {} stoi na bloku zacisku, którego nie ma na listwie
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: zacisk {} stoi na bloku zacisku {}, ale w innym obszarze

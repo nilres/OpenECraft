@@ -3012,6 +3012,7 @@ yellow	黄
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: この名前のうちコメントや行を終わらせる可能性のある文字は、プログラムでは _ と書かれます
 {}: column {} holds a formula without a value: {}	{}: 列 {} に値のない数式があります: {}
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
+{}: connection point {} of terminal {} is drawn {} times	{0}: 端子 {2} の接続ポイント {1} が {3} 回描画されています
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
 {}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})
 {}: core {} is not a core of the cable ({})	{}: 心線 {} はケーブル ({}) の心線ではありません
@@ -3108,6 +3109,7 @@ yellow	黄
 {}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
+{}: terminal {} shows connection points {}, which part {} does not have	{}: 端子 {} は接続ポイント {} を表示していますが、部品 {} にはありません
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: 端子 {} は、その前の端子 {} と同じブロックにあります。主端子にできるのはブロックの最初の端子だけです
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 端子 {} は端子台にない端子のブロックにあります
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: 端子 {} は端子 {} のブロックにありますが、別の領域です

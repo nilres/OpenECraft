@@ -3134,6 +3134,7 @@ yellow	žlutá
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaky tohoto názvu, které by mohly ukončit komentář nebo řádek, jsou v programu zapsány jako _
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
 {}: compression method not supported	{}: metoda komprese není podporována
+{}: connection point {} of terminal {} is drawn {} times	{}: přípojný bod {} svorky {} je nakreslen {}krát
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
 {}: connection points {} used by {} functions (pages {})	{}: připojovací body {} použity {} funkcemi (stránky {})
 {}: core {} is not a core of the cable ({})	{}: žíla {} není žílou kabelu ({})
@@ -3232,6 +3233,7 @@ yellow	žlutá
 {}: terminal {} does not stand next to its block {}	{}: svorka {} nestojí vedle svého bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
+{}: terminal {} shows connection points {}, which part {} does not have	{}: svorka {} zobrazuje přípojné body {}, které artikl {} nemá
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: svorka {} je na jednom bloku se svorkou {} před ní, hlavní svorkou může být jen první svorka bloku
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: svorka {} stojí na bloku svorky, která není na svorkovnici
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: svorka {} je na bloku svorky {}, ale v jiné oblasti
