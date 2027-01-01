@@ -20,7 +20,9 @@ parameters of an importer (`Registry::importer_with`) are what the user may choo
 editor asks for them before the import, the command line takes them as `--options`. An
 importer can also say what to know about a file before it is imported
 (`Registry::notes`): the editor shows these sentences above the parameters, the command
-line with `import_project --inspect`. The built-in plugin `project_imports` reads the
+line with `import_project --inspect`. An importer that declares an optional parameter
+`manufacturers` of the type `object` gets the changed manufacturers of the parts database in
+use (`{ "ACME": "Acme Controls", "GE": null }`) in it; nobody is asked for it. The built-in plugin `project_imports` reads the
 projects of Elektroplanung (`.epr`), the project exports of EPLAN (`.epj`) and Visio drawings
 (`.vsdx`, `.vdx`); for `.epr` it
 also names the sheets that do not fit their page.
@@ -1002,7 +1004,7 @@ connection another core carries, `set_core_spare` marks a spare core, `add_shiel
 and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
 IDs and ends. The shield over all cores, or one of extent `none`, tells whether the cable is
 shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
-and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
+and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. `set_shield_point` (`id`, `cable`, optional `shield`) binds a placed symbol `cable_shield` to a shield, whose connection it then draws. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
 connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
 carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
 their `cable` and `core` until the cores are read instead.

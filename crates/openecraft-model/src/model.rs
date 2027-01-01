@@ -1503,7 +1503,9 @@ pub enum DimEnd {
 impl DimEnd {
     pub const ALL: [DimEnd; 6] = [DimEnd::Filled, DimEnd::Closed, DimEnd::Open, DimEnd::Oblique, DimEnd::Dot, DimEnd::None];
 
-    pub fn key(self) -> &'static str {
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(DimEnd);
+
+    pub const fn key(self) -> &'static str {
         match self {
             DimEnd::Filled => "filled",
             DimEnd::Closed => "closed",
@@ -2503,6 +2505,10 @@ pub struct SymbolInst {
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
     pub template: u32,
+    /// Shield points ([`SymbolInst::is_shield_point`]): the id of the shield row ([`line::Shield`]) the symbol
+    /// connects, which also names its cable; 0: none chosen.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub shield: u64,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -2617,6 +2623,24 @@ impl SymbolInst {
     /// a cable symbol belongs to the cable, not to a device.
     pub fn is_cable_symbol(&self) -> bool {
         !self.values.cable().is_empty() && self.values.cable() == self.tag
+    }
+
+    /// Whether the symbol is the connection point of a cable shield: a cable symbol that stands for the shield row
+    /// [`SymbolInst::shield`] and is no function of a device, no core and no load.
+    pub fn is_shield_point(&self) -> bool {
+        self.library_key() == crate::symbols::CABLE_SHIELD
+    }
+
+    /// The cable of a shield point: no function data, it stands at the point itself and has no further placements.
+    pub fn shield_cable(&self) -> &str {
+        self.values.cable()
+    }
+
+    /// Makes a shield point show the shield `shield` of the cable `cable` (empty and 0: none).
+    pub fn set_shield(&mut self, cable: &str, shield: u64) {
+        self.set_tag(cable);
+        self.values.set_cable(cable);
+        self.shield = shield;
     }
 
     /// The own text of a property of the symbol ([`crate::properties::own`]).
@@ -2790,6 +2814,7 @@ impl Default for SymbolInst {
             sort_key: String::new(),
             block: 0,
             template: 0,
+            shield: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,
@@ -3718,6 +3743,9 @@ pub struct CrossRefs {
     /// a point may have its own ([`crate::references::TEXT_PROPERTY`]).
     #[serde(skip_serializing_if = "is_default_interruption_text")]
     pub interruption_text: String,
+    /// The same of the points on fluid lines (roadmap F17.10); empty: as the other points.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub fluid_interruption_text: String,
     /// Coils draw no contact image.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hide_contact_image: bool,
@@ -3748,6 +3776,7 @@ impl Default for CrossRefs {
             page: XrefPage::Full,
             interruptions: InterruptionMode::All,
             interruption_text: DEFAULT_INTERRUPTION_TEXT.into(),
+            fluid_interruption_text: String::new(),
             hide_contact_image: false,
             contact_image_devices: false,
             contact_image_place: ContactImagePlace::Symbol,
@@ -3827,6 +3856,10 @@ impl ContactImageForm {
 
 /// The cross reference text of interruption points unless the project sets another.
 pub const DEFAULT_INTERRUPTION_TEXT: &str = "{ref}";
+
+/// The text of interruption points on fluid lines as ISO 1219-2 marks interrupted lines: the name, then the letter of the
+/// medium with the page of the counterpart and its row and column there (`001-P4-B/2`).
+pub const ISO_1219_INTERRUPTION_TEXT: &str = "{label}-{medium}{page}-{row}/{column}";
 
 fn is_default_interruption_text(text: &String) -> bool {
     text == DEFAULT_INTERRUPTION_TEXT
@@ -5670,7 +5703,7 @@ impl Project {
             .pages
             .iter()
             .flat_map(|pg| pg.symbols.iter())
-            .filter(|s| !s.tag.is_empty())
+            .filter(|s| !s.tag.is_empty() && !s.is_shield_point())
             .map(|s| s.tag.clone())
             .collect();
         v.sort_by(|a, b| natural_cmp(a, b));

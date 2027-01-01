@@ -21,7 +21,7 @@ use openecraft_core::symlib::{Order, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
 use openecraft_core::store::library_sync::macro_diff;
-use openecraft_core::{cabledef, conndef, flow, graphics, macro_boxes, placement_ops, placing, render, representation, routing, symbol_inputs, translation};
+use openecraft_core::{cabledef, conndef, flow, graphics, macro_boxes, placement_ops, placing, render, representation, routing, shield_point, symbol_inputs, translation};
 use openecraft_core::macro_class::{components, MacroClassExt};
 use openecraft_core::macros::{self, MacroExt, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -771,7 +771,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("points", Kind::Points, tr_const!("Points [x, y] in mm: two or more of a distance; the centre and a point on the circle; the corner of an angle and a point on each leg")),
             optional("chain", Kind::Str, tr_const!("How more than two points are measured: continued (each from the one before, in one line; the default) or baseline (each from the first, line above line)")),
             dimensions::OFFSET,
-            optional("spacing", Kind::Num, tr_const!("Distance between the lines of a baseline chain in mm, 7 by default")),
+            optional("spacing", Kind::Num, tr_const!("Distance between the lines of a baseline chain in mm, by default the setting project.dimension_spacing, else 7")),
             dimensions::TEXT,
             dimensions::PREFIX,
             dimensions::SUFFIX,
@@ -1644,7 +1644,9 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
     let tag = tag.as_deref();
     let ctx = tag.map(|tag| PlaceCtx::of_tag(&def, tag)).unwrap_or_default();
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, new.rot, new.mirror);
-    if let Some(tag) = tag.filter(|_| def.func.has_tag()) {
+    // A shield point takes its cable once it is placed.
+    let cable = tag.filter(|_| sym.is_shield_point());
+    if let Some(tag) = tag.filter(|_| def.func.has_tag() && cable.is_none()) {
         if def.func == Func::Connection && sym.tag != tag {
             sym.pins = vec![openecraft_core::device_boxes::next_designation(prj, tag)];
         }
@@ -1659,6 +1661,10 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
     let plc_tag = def.plc_channel.as_ref().map(|_| sym.tag.clone());
     let (id, tag) = (sym.id, sym.tag.clone());
     prj.pages[i].symbols.push(sym);
+    if let Some(Err(e)) = cable.map(|cable| shield_point::choose(prj, id, cable, None)) {
+        prj.pages[i].symbols.pop();
+        return Err(e);
+    }
     // A new terminal with a level (7@2) takes nothing over from the number it was placed with.
     if let Some(key) = a.str("label").filter(|l| terminal && openecraft_core::strips::parse_key(l).1.is_some()) {
         if let Err(e) = panel::refitting(prj, &tag, |prj| openecraft_core::strips::set_key_of_new(prj, &tag, id, key)) {

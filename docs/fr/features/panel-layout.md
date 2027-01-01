@@ -453,6 +453,18 @@ configuration pour le fabricant de l'armoire (`export_enclosure_configuration`) 
 les vantaux (`door_leaves`) et, pour tout ce qui est sur la porte, son vantail et sa
 place sur lui (`leaf`, `leaf_x`) ; l'import les relit.
 
+Une découpe dans l'implantation est un rectangle, ronde, un trou oblong, un hexagone ou un octogone
+(*Forme* dans ses propriétés). Un rectangle peut avoir un *Rayon d'angle*, et toute découpe sauf
+une ronde une *Rotation* autour de son milieu ; un hexagone et un octogone prennent leur taille
+*Sur plats*. La page d'implantation, le plan de perçage, les données CN et les programmes
+montrent la forme ; la vue 3D ne montre que la largeur et la hauteur. Les commandes sont
+`place_cutout` (par son milieu) et `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
+Les découpes tournées et celles aux angles arrondis sont fraisées le long de leur contour,
+avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les grignote avec un
+poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais
+pour le rayon d'angle, le plan et le contrôle disent quel rayon les angles reçoivent.
+
 ## Câblage virtuel et taux de remplissage des goulottes
 
 Chaque liaison du schéma entre appareils placés est routée depuis son point de
