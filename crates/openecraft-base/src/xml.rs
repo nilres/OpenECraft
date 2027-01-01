@@ -104,6 +104,10 @@ fn local(name: &str) -> String {
     name.rsplit(':').next().unwrap_or(name).to_string()
 }
 
+/// What [`parse_with`] asks about an element that ended: it gets the open elements around it and the element, and
+/// returns the element to keep it in the tree.
+pub type Take<'a> = dyn FnMut(&[Element], Element) -> Result<Option<Element>, String> + 'a;
+
 /// Parses a document and returns its root element.
 pub fn parse(text: &str) -> Result<Element, String> {
     parse_with(text, &mut |_, el| Ok(Some(el)))
@@ -111,7 +115,7 @@ pub fn parse(text: &str) -> Result<Element, String> {
 
 /// Like [`parse`], for documents too large to keep: `take` gets every element below the root when it is closed, with
 /// the open elements around it (the root first), and returns it to keep it in the tree.
-pub fn parse_with(text: &str, take: &mut dyn FnMut(&[Element], Element) -> Result<Option<Element>, String>) -> Result<Element, String> {
+pub fn parse_with(text: &str, take: &mut Take) -> Result<Element, String> {
     let mut close = |stack: &mut Vec<Element>, el: Element| -> Result<Option<Element>, String> {
         if stack.is_empty() {
             return Ok(Some(el));
