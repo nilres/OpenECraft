@@ -50,9 +50,11 @@ A page needs a name	Az oldalnak nevet kell adni
 A page of the PDF file has no size or is too large	A PDF-fájl egyik oldalának nincs mérete, vagy túl nagy
 A pair the current passes through joins connection point {} to itself	Egy pár, amelyen át az áram folyik, a(z) {} csatlakozási pontot önmagával köti össze
 A pipe run turns at right angles	A csővezeték-nyomvonal derékszögben fordul
+A place, a size or the feed is no usable number	Egy hely, egy méret vagy az előtolás nem használható szám
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Tervezési segédlet, nem szabvány szerinti igazolás: a helyiség karbantartott megvilágítása a lámpatestek fényeloszlásából és a felületek és a bútorok által visszavert fényből, nappali fény nélkül
 A plot boundary has at least three corners	Egy telekhatárnak legalább három sarka van
 A port cannot be connected to itself	Egy port nem köthető össze önmagával
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	A programnév a helyőrzőin kívül A és Z közötti betűket, számjegyeket, - és _ jelet tartalmazhat
 A reflectance lies between 0 and 1	A reflexiós tényező 0 és 1 között van
 A region cannot belong to a model option	Egy tartomány nem tartozhat modellopcióhoz
 A region has at most {} corners	Egy tartománynak legfeljebb {} sarka lehet
@@ -68,6 +70,7 @@ A segment of the operation journal cannot be read and stays: {}	A műveletnapló
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Squash-egyesítés, visszavonás vagy még nem egyesített fájlok vannak folyamatban: előbb vonja vissza (git reset --merge vagy git revert --abort), majd futtassa a resolve_client_clash parancsot
 A task area is at least 100 mm wide and deep	A látási feladat területe legalább 100 mm széles és mély
 A task area lies between the floor and the ceiling at {} mm	A látási feladat területe a padló és a mennyezet között van, {} mm magasságban
+A template writes programs of sheets, not of copper bars	A sablon lemezek programjait írja, nem rézsínekét
 A text of {} is closer than {} mm to a text of {}	{} egyik szövege {} mm-nél közelebb van {} egyik szövegéhez
 A text of {} is {} mm high, less than the least height of {} mm	{} egyik szövege {} mm magas, kevesebb mint a {} mm-es alsó magassághatár
 A text of {} is {} mm high, less than {} mm	{} egyik szövege {} mm magas, kevesebb mint {} mm
@@ -1574,6 +1577,10 @@ PLC variables for Schneider Control Expert (XSY)	PLC-változók a Schneider Cont
 PLM	PLM
 PLM engineering BOM (JSON)	PLM tervezési anyagjegyzék (JSON)
 PV strings	PV-stringek
+Pack downwards	Összetolás lefelé
+Pack to the left	Összetolás balra
+Pack to the right	Összetolás jobbra
+Pack upwards	Összetolás felfelé
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
@@ -2272,6 +2279,7 @@ Temperature sensor	Hőmérséklet-érzékelő
 Temperature switch	Hőmérséklet-kapcsoló
 Temperature switch NC	Hőmérséklet-kapcsoló, nyitóérintkező
 Temperature switch NO (NFPA)	Hőmérséklet-kapcsoló, záróérintkező (NFPA)
+Template, line {}: {}	Sablon, {}. sor: {}
 Terminal XT (GB)	Sorkapocs XT (GB)
 Terminal XT (GOST)	Sorkapocs XT (GOST)
 Terminal block TB (JIS)	Sorkapocsléc TB (JIS)
@@ -2354,6 +2362,8 @@ The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy ne
 The file is empty	A fájl üres
 The file is named after client {}, which has no file {}	A fájl a(z) {} kliensről kapta a nevét, amelynek nincs {} fájlja
 The file is no weather file (EPW): its first line does not start with LOCATION	A fájl nem időjárási fájl (EPW): az első sora nem LOCATION-nel kezdődik
+The file of the machine is too large	A gép fájlja túl nagy
+The file of the machine lacks the setting {}	A gép fájljából hiányzik a(z) {} beállítás
 The file {} is outside the folder that may be used	A fájl a használható mappán kívül van: {}
 The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie
@@ -2370,6 +2380,7 @@ The function shown by {} is in an inactive option or outside this subproject	A(z
 The function shown by {} is not in the project	A(z) {} által mutatott funkció nincs a projektben
 The glare from the windows at the seat with the most: DGP {}, {}	Az ablakok okozta káprázás a legerősebb ülésen: DGP {}, {}
 The handle {} does not fit on the mounting point {}	A(z) {} fogópont nem illik a(z) {} szerelési pontra
+The hole of the thread is not made on the machine	A menet furata nem a gépen készül
 The illuminance outside is above 0	A kinti megvilágítás 0 fölött van
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} importálási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The index of the project names no file layout: it was not written by OpenECraft	A projekt indexe nem nevez meg fájlelrendezést: nem az OpenECraft írta
@@ -2393,6 +2404,7 @@ The limit diameter is not a length	A határátmérő nem hossz
 The lock {} was left by a program that stopped and was taken over	A leállt program által hagyott {} zárolás át lett véve
 The loop does not end within a cycle	A hurok nem ér véget egy cikluson belül
 The luminaire can hang 0 to {} mm below the ceiling	A lámpatest 0–{} mm-rel lóghat a mennyezet alatt
+The machine cannot be read: {}	A gép nem olvasható: {}
 The macro box has no items left	A makródoboznak nem maradt eleme
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Az alkatrész {} makrójának neve megegyezik a(z) {} szabvány egy másik makrójáéval: a makrókeretek frissítése lecserélné a rajzát
@@ -2435,6 +2447,8 @@ The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The program name is longer than {} characters	A programnév hosszabb {} karakternél
+The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
 The project does not open: {}	A projekt nem nyitható meg: {}
@@ -2472,6 +2486,8 @@ The revision is not in review	A revízió nincs véleményezés alatt
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott revízióstílus már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A [mill_lift] szakasznak az {x} és {y} előtti sorban fel kell emelnie a szerszámot, és az utánuk következő sorban le kell engednie
+The section [{}] needs the placeholders {}	A(z) [{}] szakasznak szüksége van ezekre a helyőrzőkre: {}
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The sides of the outline cross or touch each other	A körvonal oldalai keresztezik vagy érintik egymást
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
@@ -2483,6 +2499,9 @@ The symbol has no inputs	A szimbólumnak nincsenek bemenetei
 The symbol has no name.	A szimbólumnak nincs neve.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szimbólum a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	A(z) {} szimbólumnak más csatlakozási pontjai lennének, mint annak, amelyet helyettesít: hiányzik {}; új {}. Adjon mindkettőnek azonos jelöléseket és pozíciókat
+The template has no section	A sablonnak nincs szakasza
+The template is longer than {} characters	A sablon hosszabb {} karakternél
+The template of {} has no section [{}]	A(z) {} sablonjának nincs [{}] szakasza
 The time of day is 0 to 24 hours	A napszak 0–24 óra
 The time zone is -12 to 14 hours from UTC	Az időzóna -12–14 órával tér el az UTC-től
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szövegmező a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
@@ -2515,6 +2534,7 @@ This computer has no ID in the project	Ennek a számítógépnek nincs azonosít
 This computer is registered in the client table of neither side	Ez a számítógép egyik oldal klienstáblájában sem szerepel
 This computer keeps no record of its working copies	Ez a számítógép nem tart nyilván munkapéldányokat
 This format needs a page	Ehhez a formátumhoz oldal szükséges
+This is no file of a CNC machine	Ez nem egy CNC-gép fájlja
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This project is not a subproject	Ez a projekt nem alprojekt
 Thousand circular mils	Ezer circular mil
@@ -2550,6 +2570,8 @@ Title block {} comes from standard {}, further down the list than {}	A(z) {} sz�
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
 To order	Rendelendő
 Tonne	Tonna
+Tool number {} is used twice	A(z) {} szerszámszám kétszer szerepel
+Tool {} has no usable size	A(z) {} szerszámnak nincs használható mérete
 Total length (m)	Teljes hossz (m)
 Total length (mm)	Teljes hossz (mm)
 Total price	Összár
@@ -2602,8 +2624,10 @@ Twin ferrules	Iker érvéghüvelyek
 Two connection points are named {}.	Két csatlakozási pont neve {}.
 Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapcsolati szimbólum ugyanazon a ponton fekszik
 Two devices of this run would get the tag {}	A számozás két készüléke kapná a(z) {} azonosítót
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Két egymás melletti szám nem különböztethető meg: adjon az egyiknek szélességet, mint itt: {number:3}
 Two pages would get the same name	Két oldal ugyanazt a nevet kapná
 Two points of an escape route lie on each other	A menekülési útvonal két pontja egymáson fekszik
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Két program ugyanazt a nevet kapná: szükséges {enclosure} vagy {enclosure_number}, valamint {sheet} vagy {number}
 Two-way switch (installation)	Váltókapcsoló (installációs)
 Type designation (%)	Típusjelölés (%)
 Type numbers	Típusszámok
@@ -2746,7 +2770,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Gyártási év
 Zener diode	Zener-dióda
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nem kivétel: egy átmérő és egy szerszám, pl. 4.1 T4
+\"{}\" is no setting	A(z) \"{}\" nem beállítás
+\"{}\" is no value of {}	A(z) \"{}\" nem értéke ennek: {}
 \"{}\" is not a file name	„{}” nem fájlnév
+a brace has no counterpart	egy kapcsos zárójelnek nincs párja
 above	fent
 accepted	elfogadva
 added	hozzáadva
@@ -2854,7 +2881,11 @@ supply	táp
 terminals {} – {}	sorkapcsok: {} – {}
 the definition of the library symbol has other connection points	a könyvtári szimbólum definíciójának más csatlakozási pontjai vannak
 the library symbol is not in the file	a könyvtári szimbólum nincs a fájlban
+the line has a control character	a sor vezérlőkaraktert tartalmaz
 the macro names no library symbol for it	a makró nem nevez meg hozzá könyvtári szimbólumot
+the section [{}] has no placeholder \"{}\"	a(z) [{}] szakasznak nincs \"{}\" helyőrzője
+the section [{}] is there twice	a(z) [{}] szakasz kétszer szerepel
+there is no section [{}]	nincs [{}] szakasz
 this version cannot read the object	ez a verzió nem tudja beolvasni az objektumot
 through cable passages into the neighbouring enclosure	kábelátvezetéseken át a szomszédos szekrénybe
 turquoise	türkiz
@@ -3028,6 +3059,7 @@ yellow	sárga
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} az ajtóhoz fut: nem vezethető át a támpontjain. Távolítsa el őket.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: a hajlítások szűkebbek a hajlítási sugárnál ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: a támpontjai nem hagynak helyet a(z) {} mm sugarú hajlításra. A támpontjai nélkül lesz fektetve; helyezze őket távolabb egymástól.
+{} – nothing is made on it	{} – semmi sem készül rajta
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: az egyvonalas rajzon összekötve, a kapcsolási rajzon nem
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, {}. MPP-követő: stringjei feszültsége eltér ({} V és {} V)
@@ -3064,6 +3096,7 @@ yellow	sárga
 {}: category 4 needs a high DCavg and MTTFd	{}: a 4. kategóriához magas DCavg és MTTFd szükséges
 {}: category {} needs a DCavg of at least 60 %	{}: a(z) {} kategóriához legalább 60 %-os DCavg szükséges
 {}: category {} needs measures against common cause failure	{}: a(z) {} kategóriához közös okú meghibásodás elleni intézkedések szükségesek
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: a név azon karakterei, amelyek lezárhatnának egy megjegyzést vagy sort, a programban _ jelként szerepelnek
 {}: column {} holds a formula without a value: {}	{}: a(z) {} oszlop érték nélküli képletet tartalmaz: {}
 {}: compression method not supported	{}: a tömörítési módszer nem támogatott
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: a szimbólum {} csatlakozási pontjai be vannak kötve; csak vezetékek nélküli rajz lehet páros kereszthivatkozás
@@ -3235,6 +3268,7 @@ yellow	sárga
 {}: {} is higher than the ceiling	{}: {} magasabb a mennyezetnél
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} a(z) {} EMC-távolságán belül van ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} a(z) {} szellőzési szabad terében van
+{}: {} is left to the hand: {}	{}: {} kézi munkára marad: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} szerelősínre készült, de közvetlenül a lapon ül
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} {} mm osztástávolságú gyűjtősín-rendszerekhez készült, a sínek, amelyeken ül, {} mm-re vannak egymástól
 {}: {} is not a number	{}: a(z) {} nem szám

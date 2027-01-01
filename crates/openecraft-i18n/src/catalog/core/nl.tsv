@@ -50,9 +50,11 @@ A page needs a name	Een pagina heeft een naam nodig
 A page of the PDF file has no size or is too large	Een pagina van het PDF-bestand heeft geen afmetingen of is te groot
 A pair the current passes through joins connection point {} to itself	Een paar waar de stroom doorheen gaat verbindt aansluitpunt {} met zichzelf
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
+A place, a size or the feed is no usable number	Een plaats, een maat of de voeding is geen bruikbaar getal
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Een planningshulp, geen verificatie volgens een norm: de onderhoudsverlichtingssterkte van de ruimte uit de lichtverdelingen van de armaturen en het licht dat hun oppervlakken en hun meubilair weerkaatsen, zonder daglicht
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Een programmanaam mag naast zijn plaatsaanduidingen letters van A tot Z, cijfers, - en _ bevatten
 A reflectance lies between 0 and 1	Een reflectiefactor ligt tussen 0 en 1
 A region cannot belong to a model option	Een gebied kan niet bij een modeloptie horen
 A region has at most {} corners	Een gebied heeft hoogstens {} hoeken
@@ -68,6 +70,7 @@ A segment of the operation journal cannot be read and stays: {}	Een segment van 
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Er is een squash-merge, een revert of nog niet gemergede bestanden bezig: maak dat eerst ongedaan (git reset --merge of git revert --abort) en voer dan resolve_client_clash uit
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
+A template writes programs of sheets, not of copper bars	Een sjabloon schrijft programma's voor platen, niet voor koperrails
 A text of {} is closer than {} mm to a text of {}	Een tekst van {} staat dichter dan {} mm bij een tekst van {}
 A text of {} is {} mm high, less than the least height of {} mm	Een tekst van {} is {} mm hoog, minder dan de kleinste hoogte van {} mm
 A text of {} is {} mm high, less than {} mm	Een tekst van {} is {} mm hoog, minder dan {} mm
@@ -1579,6 +1582,10 @@ PLC variables for Schneider Control Expert (XSY)	PLC-variabelen voor Schneider C
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-engineeringstuklijst (JSON)
 PV strings	PV-strings
+Pack downwards	Naar beneden aaneenschuiven
+Pack to the left	Naar links aaneenschuiven
+Pack to the right	Naar rechts aaneenschuiven
+Pack upwards	Naar boven aaneenschuiven
 Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
@@ -2278,6 +2285,7 @@ Temperature sensor	Temperatuursensor
 Temperature switch	Temperatuurschakelaar
 Temperature switch NC	Temperatuurschakelaar verbreekcontact
 Temperature switch NO (NFPA)	Temperatuurschakelaar maakcontact (NFPA)
+Template, line {}: {}	Sjabloon, regel {}: {}
 Terminal XT (GB)	Klem XT (GB)
 Terminal XT (GOST)	Klem XT (GOST)
 Terminal block TB (JIS)	Klemmenstrook TB (JIS)
@@ -2363,6 +2371,8 @@ The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd
 The file is empty	Het bestand is leeg
 The file is named after client {}, which has no file {}	Het bestand is genoemd naar client {}, die geen bestand {} heeft
 The file is no weather file (EPW): its first line does not start with LOCATION	Het bestand is geen weerbestand (EPW): zijn eerste regel begint niet met LOCATION
+The file of the machine is too large	Het bestand van de machine is te groot
+The file of the machine lacks the setting {}	In het bestand van de machine ontbreekt de instelling {}
 The file {} is outside the folder that may be used	Het bestand {} ligt buiten de map die gebruikt mag worden
 The first column must be Key	De eerste kolom moet Key zijn
 The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn
@@ -2379,6 +2389,7 @@ The function shown by {} is in an inactive option or outside this subproject	De 
 The function shown by {} is not in the project	De functie die {} toont staat niet in het project
 The glare from the windows at the seat with the most: DGP {}, {}	De verblinding door de ramen op de zitplaats met de meeste: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Het grijppunt {} past niet op het montagepunt {}
+The hole of the thread is not made on the machine	Het gat van de schroefdraad wordt niet op de machine gemaakt
 The illuminance outside is above 0	De verlichtingssterkte buiten is boven 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het importschema {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The index of the project names no file layout: it was not written by OpenECraft	De index van het project noemt geen bestandsindeling: hij is niet door OpenECraft geschreven
@@ -2402,6 +2413,7 @@ The limit diameter is not a length	De grensdiameter is geen lengte
 The lock {} was left by a program that stopped and was taken over	De vergrendeling {} is achtergelaten door een gestopt programma en overgenomen
 The loop does not end within a cycle	De lus eindigt niet binnen één cyclus
 The luminaire can hang 0 to {} mm below the ceiling	Het armatuur kan 0 tot {} mm onder het plafond hangen
+The machine cannot be read: {}	De machine kan niet worden gelezen: {}
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	De macro {} van het artikel heeft dezelfde naam als een andere in norm {}: bijwerken van de macrokaders zou de tekening ervan vervangen
@@ -2444,6 +2456,8 @@ The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
+The program name is longer than {} characters	De programmanaam is langer dan {} tekens
+The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project cannot send its library items to its own folder	Het project kan zijn bibliotheekitems niet naar zijn eigen map verzenden
 The project does not open: {}	Het project gaat niet open: {}
@@ -2481,6 +2495,8 @@ The revision is not in review	De revisie is niet in review
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	De gekozen revisiestijl staat in geen enkele norm van het project meer en geldt niet: kies een andere of herstel het bestand
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	De ruimte van de koppeling met de pompen: pompmotoren gevoed via kabelwartels in de daken van de kasten, een pomp en een tank op de vloer, kogelkranen en een manometer aan de wand, en de DN25-leidingen van het watercircuit in 3D gelegd langs een leidingtracé aan de wand.
 The scale must be greater than 0	De schaal moet groter zijn dan 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	De sectie [mill_lift] moet het gereedschap in een regel vóór {x} en {y} optillen en in een regel erna laten zakken
+The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The sides of the outline cross or touch each other	De zijden van de contour kruisen of raken elkaar
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
@@ -2492,6 +2508,9 @@ The symbol has no inputs	Het symbool heeft geen invoeren
 The symbol has no name.	Het symbool heeft geen naam.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symbool {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbool {} zou andere aansluitpunten hebben dan het symbool dat het vervangt: ontbrekend {}; nieuw {}. Geef beide dezelfde aanduidingen en posities
+The template has no section	Het sjabloon heeft geen sectie
+The template is longer than {} characters	Het sjabloon is langer dan {} tekens
+The template of {} has no section [{}]	Het sjabloon van {} heeft geen sectie [{}]
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Titelblok {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
@@ -2524,6 +2543,7 @@ This computer has no ID in the project	Deze computer heeft geen ID in het projec
 This computer is registered in the client table of neither side	Deze computer staat in de clienttabel van geen van beide kanten
 This computer keeps no record of its working copies	Deze computer houdt geen register van zijn werkkopieën bij
 This format needs a page	Deze indeling heeft een pagina nodig
+This is no file of a CNC machine	Dit is geen bestand van een CNC-machine
 This is subproject {} of {}	Dit is deelproject {} van {}
 This project is not a subproject	Dit project is geen deelproject
 Thousand circular mils	Duizend circular mils
@@ -2559,6 +2579,8 @@ Title block {} comes from standard {}, further down the list than {}	Titelblok {
 Title blocks and report forms	Titelblokken en rapportformulieren
 To order	Te bestellen
 Tonne	Ton
+Tool number {} is used twice	Gereedschapsnummer {} is twee keer gebruikt
+Tool {} has no usable size	Gereedschap {} heeft geen bruikbare maat
 Total length (m)	Totale lengte (m)
 Total length (mm)	Totale lengte (mm)
 Total price	Totale prijs
@@ -2611,8 +2633,10 @@ Twin ferrules	Dubbele adereindhulzen
 Two connection points are named {}.	Twee aansluitpunten heten {}.
 Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen op pagina {} liggen op hetzelfde punt
 Two devices of this run would get the tag {}	Twee apparaten van deze nummering zouden de aanduiding {} krijgen
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Twee nummers naast elkaar zijn niet te onderscheiden: geef er één een breedte, zoals in {number:3}
 Two pages would get the same name	Twee pagina's zouden dezelfde naam krijgen
 Two points of an escape route lie on each other	Twee punten van een vluchtroute liggen op elkaar
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Twee programma's zouden dezelfde naam krijgen: nodig zijn {enclosure} of {enclosure_number}, en {sheet} of {number}
 Two-way switch (installation)	Wisselschakelaar (installatie)
 Type designation (%)	Typeaanduiding (%)
 Type numbers	Typenummers
@@ -2755,7 +2779,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar
 Zener diode	Zenerdiode
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" is geen uitzondering: een diameter en een gereedschap, bijv. 4.1 T4
+\"{}\" is no setting	\"{}\" is geen instelling
+\"{}\" is no value of {}	\"{}\" is geen waarde van {}
 \"{}\" is not a file name	\"{}\" is geen bestandsnaam
+a brace has no counterpart	een accolade heeft geen tegenhanger
 above	boven
 accepted	geaccepteerd
 added	toegevoegd
@@ -2863,7 +2890,11 @@ supply	voeding
 terminals {} – {}	klemmen {} – {}
 the definition of the library symbol has other connection points	de definitie van het bibliotheeksymbool heeft andere aansluitpunten
 the library symbol is not in the file	het bibliotheeksymbool zit niet in het bestand
+the line has a control character	de regel bevat een besturingsteken
 the macro names no library symbol for it	de macro noemt er geen bibliotheeksymbool voor
+the section [{}] has no placeholder \"{}\"	de sectie [{}] heeft geen plaatsaanduiding \"{}\"
+the section [{}] is there twice	de sectie [{}] staat er twee keer
+there is no section [{}]	er is geen sectie [{}]
 this version cannot read the object	deze versie kan het object niet lezen
 through cable passages into the neighbouring enclosure	door kabeldoorvoeren naar de naastgelegen behuizing
 turquoise	turquoise
@@ -3040,6 +3071,7 @@ yellow	geel
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} loopt naar de deur: het kan niet via zijn steunpunten worden gelegd. Verwijder ze.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bochten krapper dan de buigradius ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: zijn steunpunten laten geen ruimte om met zijn radius van {} mm te buigen. Het wordt gelegd zonder zijn steunpunten; zet ze verder uit elkaar.
+{} – nothing is made on it	{} – er wordt niets op gemaakt
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: verbonden in het eenlijnschema, maar niet in het schema
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-tracker {}: zijn strings verschillen in spanning ({} V en {} V)
@@ -3076,6 +3108,7 @@ yellow	geel
 {}: category 4 needs a high DCavg and MTTFd	{}: categorie 4 vereist een hoge DCavg en MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: categorie {} vereist een DCavg van minstens 60 %
 {}: category {} needs measures against common cause failure	{}: categorie {} vereist maatregelen tegen uitval door een gemeenschappelijke oorzaak
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: tekens van deze naam die een opmerking of een regel kunnen beëindigen, staan als _ in het programma
 {}: column {} holds a formula without a value: {}	{}: kolom {} bevat een formule zonder waarde: {}
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
@@ -3247,6 +3280,7 @@ yellow	geel
 {}: {} is higher than the ceiling	{}: {} is hoger dan het plafond
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} ligt binnen de EMC-afstand van {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} ligt binnen de ventilatieafstand van {}
+{}: {} is left to the hand: {}	{}: {} blijft handwerk: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} is bedoeld voor een montagerail, maar zit direct op de plaat
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} is gemaakt voor railsystemen met {} mm hartafstand, de rails waarop het zit liggen {} mm uit elkaar
 {}: {} is not a number	{}: {} is geen getal

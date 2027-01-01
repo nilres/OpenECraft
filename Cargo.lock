@@ -4637,6 +4637,7 @@ dependencies = [
  "openecraft-edz",
  "openecraft-formats",
  "openecraft-git",
+ "openecraft-harness-formats",
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-jobs",

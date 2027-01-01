@@ -15,6 +15,7 @@
 (set, type to replace)	(ayarlı, değiştirmek için yazın)
 (standard columns)	(standart sütunlar)
 (top level)	(en üst düzey)
+(unchanged)	(değişmedi)
 (whole project)	(tüm proje)
 (your grid size)	(ızgara boyutunuz)
 * (all)	* (tümü)
@@ -1085,7 +1086,7 @@ Enclosure info	Pano bilgisi
 Enclosure system	Pano sistemi
 Enclosure {} added	Pano {} eklendi
 Enclosure {} added in room {}	Pano {} {} odasına eklendi
-Enclosure {} kg, mounted parts {} kg	Pano {} kg, monte edilen parçalar {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Pano {} kg, monte edilen parçalar {} kg, bakır baralar {} kg, kablolar {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Düğümlerdeki panolar (+CAB1), cihazlar (-M1) ve makine konumları (+M1)
 Enclosures and rooms	Muhafazalar ve odalar
 Enclosures, devices to place and placed devices	Kabinler, yerleştirilecek ve yerleştirilmiş cihazlar
@@ -1203,6 +1204,7 @@ First row	İlk satır
 First rung	İlk basamak
 First value	İlk değer
 Fit all plastic covers	Tüm plastik kapakları tak
+Fit in	Arasına sığdır
 Fit into the drawing area	Çizim alanına sığdır
 Fit level	Seviyeye sığdır
 Fit page	Sayfaya sığdır
@@ -1579,7 +1581,6 @@ KiCad netlist	KiCad net listesi
 LM Studio (on this computer)	LM Studio (bu bilgisayarda)
 Label (grey)	Yazı (gri)
 Label field	Yazı alanı
-Labeling scheme	Etiketleme şeması
 Ladder rungs	Merdiven basamakları
 Landscape	Yatay
 Large dot	Büyük nokta
@@ -1610,6 +1611,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
 Left / top edge	Sol / üst kenar
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Olduğu gibi bırakıldı ({}): yer yok, üzerinden bir kablo kanalı geçiyor veya üzerine monte edilen bir öğe ucun dışında kalırdı
 Left button	Sol düğme
 Left edges	Sol kenarlar
 Left leaf	Sol kanat
@@ -1626,6 +1628,7 @@ Length of the rod	Kazığın uzunluğu
 Length of wires that are not routed in the panel layout	Pano yerleşiminde yönlendirilmemiş tellerin uzunluğu
 Length {}	Uzunluk {}
 Length {} mm	Uzunluk {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Seçili rayları, kanalları ve baraları her iki uçta en yakın kablo kanalına veya kenara kadar uzatır ya da kısaltır
 Let AI agents use the open project	Yapay zeka ajanlarının açık projeyi kullanmasına izin ver
 Let go	Serbest bırak
 Lets 10 ms of the simulation pass while it is paused	Duraklatılmış simülasyonu 10 ms ilerletir
@@ -1861,6 +1864,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Gezginler
 Nested in {}	{} içinde
 Neutral exchange file…	Nötr değişim dosyası…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Hiçbir zaman sayılmaz: bağlantı elemanları, ray ara parçaları, bara tutucular, hortumlar ve borular
 New barrier	Yeni bariyer
 New block	Yeni blok
 New building	Yeni bina
@@ -2029,6 +2033,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Değiştirilmedi: {}
 Not changed: {}. Your version is kept in the Project server pane.	Değiştirilmedi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Henüz bağlı değil: cihaz yok, kablo yok. Devresinin koruma cihazını seçin.
+Not counted, cables without a weight or a route: {}	Sayılmadı, ağırlığı veya güzergâhı olmayan kablolar: {}
+Not counted, single wires: {} ({} m routed)	Sayılmadı, tekil teller: {} ({} m döşendi)
 Not declared	Belirtilmedi
 Not every setting of the settings files of this computer could be read	Bu bilgisayarın ayar dosyalarındaki ayarların hepsi okunamadı
 Not found: {}	Bulunamadı: {}
@@ -2050,6 +2056,7 @@ Not working	Çalışmıyor
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Proje klasörüne hiçbir şey yazılamıyor: değişiklikler yalnızca bu programın belleğinde. Programı açık tutun ve sürücüde yer açın, klasöre yazmaya izin verin ya da bağlantıyı yeniden kurun: program kendiliğinden yeniden dener. Veya projeyi Farklı kaydet ile başka bir yere kaydedin; bunun için bir çizim okunamıyorsa klasör yeniden kullanılabilir olana kadar programı açık tutun.
 Nothing exchanged yet.	Henüz hiçbir şey değiş tokuş edilmedi.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Henüz hiçbir şey değişmedi. Bir cihaza kumanda edin veya gerilimini ya da akımını izlemek için sayfadaki bir tele veya sembole Alt+tıklayın.
+Nothing has the code {}	{} koduna sahip bir şey yok
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Projede hiçbir şey bu öğelere başvurmuyor, ancak elle kullanılıyorlar veya yerleşik bir öğenin yerini alıyorlar.
 Nothing is measured here	Burada hiçbir şey ölçülmüyor
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Projenin geçmişi yeniden tam olarak okunana kadar hiçbir şey işaretlenmez veya otomatik alınmaz: {}
@@ -2092,6 +2099,7 @@ One category a line, shown first in this order	Satır başına bir kategori, bu 
 One counter for different identifying letters (-K1, -KT2, -KA3)	Farklı tanıtıcı harfler için tek sayaç (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Satır başına bir format: hepsinde eşit olan nesneler bir satırı paylaşır
 One leaf	Tek kanat
+One length for the rails, ducts and busbars selected	Seçili raylar, kanallar ve baralar için tek uzunluk
 One level down	Bir seviye aşağı
 One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
@@ -2234,6 +2242,7 @@ PV array {} lies outside the protection of the air-termination system	PV dizisi 
 PV array {} of building {}: {} modules	{1} binasının PV dizisi {0}: {2} modül
 PV array {} of building {}: {} modules, {} kWp	{1} binasının PV dizisi {0}: {2} modül, {3} kWp
 PV arrays	PV dizileri
+Pack	Yanaştır
 Page back to main window	Sayfayı ana pencereye geri al
 Page beside the 3D view	3B görünümün yanında sayfa
 Page conditions	Sayfa koşulları
@@ -2676,7 +2685,6 @@ Review	İnceleme
 Review ({})	İnceleme ({})
 Revision marks	Revizyon işaretleri
 Revision overview	Revizyon genel bakışı
-Revision style	Revizyon stili
 Revision {} approved by {}	Revizyon {}, {} tarafından onaylandı
 Revision {} created	Revizyon {} oluşturuldu
 Revision {} rejected by {}	Revizyon {}, {} tarafından reddedildi
@@ -2813,6 +2821,7 @@ Saving to the project server…	Proje sunucusuna kaydediliyor…
 Scale 1 :	Ölçek 1 :
 Scale and round to 0.1 mm	Ölçekle ve 0,1 mm'ye yuvarla
 Scale to keep the printed height	Basılı yüksekliği korumak için ölçekle
+Scan or type a code	Kod okutun veya yazın
 Schematic crosshair	Şematik artı işareti
 Scheme	Düzen
 Scheme name	Düzen adı
@@ -2883,6 +2892,8 @@ Selection ({})	Seçim ({})
 Selection: {}	Seçim: {}
 Selective up to (kA)	Seçicilik sınırı (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Üretici tarafından test edildiği şekliyle cihaz çiftlerinin seçicilik ve yedek koruması, parça numarasına göre. Bunlar zaman-akım eğrilerinden yapılan tahminin yerini alır.
+Selects the item with this device tag or part number	Bu cihaz etiketine veya parça numarasına sahip öğeyi seçer
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Bu numaraya, bağlantı noktasına veya cihaza ya da tel makinesi listelerindeki bu kimliğe sahip teli seçer
 Semicircle	Yarım daire
 Semicolon	Noktalı virgül
 Send	Gönder
@@ -3251,6 +3262,7 @@ The browser keeps no settings file: the environment keeps the program default.	T
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
 The browser's file system cannot be used	Tarayıcının dosya sistemi kullanılamıyor
 The cable whose shield this symbol connects	Bu sembolün ekranını bağladığı kablo
+The cables are still being routed: their weight may change	Kablolar hâlâ döşeniyor: ağırlıkları değişebilir
 The change request is gone	Değişiklik talebi artık yok
 The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check failed: {}	Denetim başarısız oldu: {}
@@ -3448,6 +3460,7 @@ The project of the last session is now kept in the browser's file system.	Son ot
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
 The project server has confirmed no save of this session yet	Proje sunucusu bu oturumun henüz hiçbir kaydını onaylamadı
 The project server {} could not open {}.	Proje sunucusu {} şunu açamadı: {}.
+The project uses the schemes of {}	Proje şunun şemalarını kullanıyor: {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proje {} olarak kaydedilecek. Orada zaten bir proje var ve değiştirilecek.
 The project's list; a change here gives the kind a list of its own.	Projenin listesi; buradaki bir değişiklik türe kendi listesini verir.
 The project's own page templates as a file	Projenin kendi sayfa şablonları dosya olarak
@@ -3663,6 +3676,7 @@ Use as page default	Sayfa varsayılanı yap
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
+Use schemes	Şemaları kullan
 Use the project's list	Projenin listesini kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
 Used by {} pages	{} sayfa tarafından kullanılıyor
@@ -3999,6 +4013,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (başka bir projeden sabit sayfa)
 {} (in development)	{} (geliştiriliyor)
 {} (locked by {})	{} ({} tarafından kilitlendi)
+{} (missing)	{} (eksik)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
 {} (own list)	{} (kendi listesi)
@@ -4131,6 +4146,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} öğe silindi
 {} items selected	{} öğe seçildi
 {} items, {} %	{} öğe, %{}
+{} kg, incomplete	{} kg, eksik
 {} library items removed	{} kitaplık öğesi kaldırıldı
 {} library items sent	{} kütüphane öğesi gönderildi
 {} links created, {} function texts copied	{} ilişki oluşturuldu, {} fonksiyon metni kopyalandı
@@ -4277,6 +4293,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} doğu, {} kuzey, kuzeyden {}°
 {}: {} holes, {} cutouts	{}: {} delik, {} kesim
 {}: {} is on	{}: {} açık
+{}: {} of {}, Enter for the next one	{}: {} / {}, sonraki için Enter
 {}: {} slots, ports {}	{}: {} slot, portlar {}
 {}: {} terminals renumbered	{}: {} klemens yeniden numaralandırıldı
 {}: {} wires, {} m wire in total	{}: {} tel, toplam {} m tel
