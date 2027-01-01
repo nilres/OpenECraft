@@ -251,6 +251,8 @@ Cable gland	Kabelwartel
 Cable ladder	Kabelladder
 Cable marker	Kabelmarkering
 Cable route	Kabelroute
+Cable shield	Kabelafscherming
+Cable shield on page {}: no cable is chosen	Kabelafscherming op pagina {}: geen kabel gekozen
 Cable sizing	Kabeldimensionering
 Cable sizing (voltage drop)	Kabeldimensionering (spanningsval)
 Cable ties	Kabelbinders
@@ -266,6 +268,8 @@ Cable {} already exists	Kabel {} bestaat al
 Cable {} carries analogue signals of {} and must be shielded	Kabel {} voert analoge signalen van {} en moet afgeschermd zijn
 Cable {} carries power and signal conductors together	Kabel {} voert vermogens- en signaalgeleiders samen
 Cable {} defined {} times	Kabel {} {} keer gedefinieerd
+Cable {} has no shield: add one first	Kabel {} heeft geen afscherming: voeg er eerst een toe
+Cable {} has several shields: give the id of one	Kabel {} heeft meerdere afschermingen: geef de ID van één ervan
 Cable {} is a {} cable on a {} connection	Kabel {} is een {}-kabel op een {}-verbinding
 Cable {} is used for {} bus connections	Kabel {} wordt gebruikt voor {} busverbindingen
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} heeft een buigradius van {} mm nodig, sleepketting {} heeft {} mm
@@ -1946,6 +1950,7 @@ Routing list (3D)	Routeringslijst (3D)
 Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Routeringsregel {}: niets waarvoor hij geldt loopt over het scharnier bij: {}. Stap {} wordt overgeslagen
 Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Routeringsregel {}: de kabelgoot, het routeringspad of de deurovergang van stap {} bestaat niet meer, de stap wordt overgeslagen
 Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Routeringsregel {}: de draad {} loopt niet over het scharnier bij: {}. Stap {} wordt overgeslagen
+Row without a key not taken: {}	Rij zonder sleutel niet overgenomen: {}
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
@@ -2231,6 +2236,7 @@ Switchgear assembly {}	Schakel- en verdeelinrichting {}
 Switching frequency	Schakelfrequentie
 Switching output	Schakeluitgang
 Symbol {} belongs to no device: it is no placement of a function	Symbool {} hoort bij geen apparaat: het is geen plaatsing van een functie
+Symbol {} is no cable shield	Symbool {} is geen kabelafscherming
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbool {} van de norm {} heeft een andere functie dan het meegeleverde symbool dat het vervangt: de netten van zijn pagina's kunnen anders zijn
 Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Symbool {} van de norm {} heeft andere aansluitpunten dan het meegeleverde symbool dat het vervangt: draden bereiken het misschien niet meer
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Symbool {} van de norm {} verbindt zijn aansluitpunten anders dan het meegeleverde symbool dat het vervangt: de netten van zijn pagina's kunnen anders zijn
@@ -2408,6 +2414,7 @@ The pages were changed after the submission; submit the revision again	De pagina
 The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
+The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Het schema tekent de afscherming aan andere uiteinden dan de kabel aangeeft; de verbindingslijst volgt het schema. Oplossing: plaats een symbool kabelafscherming aan elk uiteinde waar de afscherming is aangesloten, of wijzig de uiteinden van de afscherming van de kabel.
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
@@ -2453,6 +2460,7 @@ The separator of join stays its first argument	Het scheidingsteken van join blij
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen
 The subproject needs a name	Het deelproject heeft een naam nodig
+The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Het symbool sluit de afscherming van een kabel aan, maar er is geen kabel gekozen of de afscherming is verwijderd. Oplossing: kies de kabel en de afscherming in de eigenschappen van het symbool, of verwijder het symbool.
 The symbol has no connection points.	Het symbool heeft geen aansluitpunten.
 The symbol has no inputs	Het symbool heeft geen invoeren
 The symbol has no name.	Het symbool heeft geen naam.
@@ -3014,6 +3022,7 @@ yellow	geel
 {}: PV arrays {} and {} lie over each other	{}: PV-velden {} en {} liggen over elkaar
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
+{}: a shield is drawn, but the cable is set to have none	{}: er is een afscherming getekend, maar de kabel is ingesteld zonder afscherming
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: een klemnummer met etage zet je met set_terminal, de klemmentabel of de eigenschappen van de editor
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: een draad van {} mm² is dikker dan het aansluitpunt opneemt (hoogstens {} mm²)
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: een draad van {} mm² is dunner dan het aansluitpunt opneemt (minstens {} mm²)
@@ -3104,6 +3113,7 @@ yellow	geel
 {}: room {} stands outside the plot boundary	{}: ruimte {} staat buiten de perceelgrens
 {}: routing path {} is full ({} % of its usable cross-section)	{}: routeringspad {} is vol ({} % van de bruikbare doorsnede)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dubbele foutstroom {} A bij {} schakelt niet af binnen {} s (vereist {} A)
+{}: shield {} is drawn at {} points, but its ends are set to: {}	{}: afscherming {} is op {} punten getekend, maar de uiteinden zijn ingesteld op: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortsluitstroom {} kA op het railsysteem {} boven zijn nominale kortstondig toelaatbare stroom {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: eenlijnig symbool '{}' komt niet overeen met het schema ('{}')
 {}: slot {} of rack {} is used by {} and {}	{}: slot {} van rack {} wordt gebruikt door {} en {}
@@ -3161,6 +3171,7 @@ yellow	geel
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: de voor het apparaat ingestelde nominale stroom \"{}\" is geen getal boven 0, de berekeningen nemen die van het artikel
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: het voor het apparaat ingestelde nominale vermogen \"{}\" is geen getal boven 0, de berekeningen nemen dat van het artikel
 {}: the representation type {} is not active in this project	{}: het weergavetype {} is niet actief in dit project
+{}: the shield of this symbol is no longer there	{}: de afscherming van dit symbool bestaat niet meer
 {}: the station has no port {}	{}: het station heeft geen poort {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: de strings van PV-veld {} verbinden {} modules, het veld heeft er {}
 {}: the symbol is the function of further placements	{}: het symbool is de functie van extra plaatsingen

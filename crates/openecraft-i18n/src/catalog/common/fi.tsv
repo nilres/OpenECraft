@@ -627,6 +627,7 @@ No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment definition {}	Segmenttimääritystä {} ei löydy
 No segment {}	Segmenttiä {} ei ole
+No shield {} on cable {}	Kaapelissa {1} ei ole suojaa {0}
 No socket outlet, switch or light {}	Pistorasiaa, kytkintä tai valaisinta {} ei löydy
 No station {}	Ei asemaa {}
 No such PV array	Ei tällaista aurinkopaneelikenttää
