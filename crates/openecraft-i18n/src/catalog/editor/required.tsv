@@ -2885,7 +2885,6 @@ No conflicts of the operation journal are waiting.	Es warten keine Konflikte des
 No connection	Keine Verbindung	Aucune liaison	Sin conexión
 No data of other systems imported yet.	Noch keine Daten anderer Systeme importiert.	Aucune donnée d'autres systèmes importée pour l'instant.	Aún no se han importado datos de otros sistemas.
 No designation changes.	Keine Bezeichnung ändert sich.	Aucune désignation ne change.	No cambia ninguna designación.
-No device has a part yet.	Noch kein Betriebsmittel hat einen Artikel.	Aucun appareil n'a encore d'article.	Ningún dispositivo tiene todavía un artículo.
 No device has its main function in the box.	Kein Betriebsmittel hat seine Hauptfunktion im Kasten.	Aucun appareil n'a sa fonction principale dans le cadre.	Ningún dispositivo tiene su función principal en el recuadro.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Noch kein Gerät hat Montagedaten: den Geräten Artikel mit Abmessungen zuweisen (Eigenschaften › Artikel).	Aucun appareil n'a encore de données de montage : affectez aux appareils des articles avec dimensions (Propriétés › Articles).	Ningún dispositivo tiene aún datos de montaje: asigne a los dispositivos artículos con dimensiones (Propiedades › Artículos).
 No device or object {}	Kein Betriebsmittel oder Objekt {}	Aucun appareil ni objet {}	Ningún aparato ni objeto {}
@@ -3058,10 +3057,7 @@ Nothing to synchronize: the library of the project is up to date.	Nichts abzugle
 Nothing was committed	Es wurde nichts committet	Aucun commit n'a été fait	No se hizo ningún commit
 Nothing was committed in {}: open the project to see why	In {} wurde nichts committet: Öffnen Sie das Projekt, um den Grund zu sehen	Aucun commit n'a été fait dans {} : ouvrez le projet pour voir pourquoi	No se hizo ningún commit en {}: abra el proyecto para ver por qué
 Nothing was pushed to the remote or fetched from it yet: a wrong address can still be changed	Zum Remote wurde noch nichts gepusht und von dort nichts geholt: Eine falsche Adresse lässt sich noch ändern	Rien n’a encore été envoyé au dépôt distant ni récupéré de celui-ci : une adresse erronée peut encore être modifiée	Todavía no se ha enviado nada al remoto ni se ha obtenido nada de él: una dirección errónea aún se puede cambiar
-Nothing: every hole and cutout is made as its part says.	Nichts: jede Bohrung und jeder Ausschnitt wird gefertigt, wie es der Artikel angibt.	Rien : chaque perçage et chaque découpe est réalisé selon les données de l'article.	Nada: cada taladro y cada recorte se hace como indica su artículo.
 Number by rule…	Nach Regel nummerieren…	Numéroter selon une règle…	Numerar según una regla…
-Number cables	Kabel nummerieren	Numéroter les câbles	Numerar cables
-Number cables…	Kabel nummerieren…	Numéroter les câbles…	Numerar cables…
 Number contacts automatically (13/14, 21/22 …)	Kontakte automatisch nummerieren (13/14, 21/22 …)	Numéroter les contacts automatiquement (13/14, 21/22 …)	Numerar los contactos automáticamente (13/14, 21/22 …)
 Number cores	Adern nummerieren	Numéroter les conducteurs	Numerar conductores
 Number devices	Betriebsmittel nummerieren	Numéroter les appareils	Numerar dispositivos
@@ -3073,9 +3069,6 @@ Number of rungs	Anzahl der Sprossen	Nombre de barreaux	Número de peldaños
 Number pins	Pins nummerieren	Numéroter les broches	Numerar pines
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
 Number terminals	Klemmen nummerieren	Numéroter les bornes	Numerar bornes
-Number the legend	Legende nummerieren	Numéroter la légende	Numerar la leyenda
-Number the pages with every generation	Seiten bei jedem Erzeugen nummerieren	Numéroter les pages à chaque génération	Numerar las páginas en cada generación
-Number the parts	Artikel nummerieren	Numéroter les articles	Numerar los artículos
 Number the rows as rungs	Zeilen als Sprossen nummerieren	Numéroter les lignes comme barreaux	Numerar las filas como peldaños
 Number the slots	Steckplätze nummerieren	Numéroter les emplacements	Numerar las ranuras
 Number wires	Leitungen nummerieren	Numéroter les fils	Numerar hilos
@@ -3661,7 +3654,6 @@ Proposal	Vorschlag	Proposition	Propuesta
 Proposed	Vorgeschlagen	Proposé	Propuesto
 Protections and fixings ({})	Schutz und Befestigungen ({})	Protections et fixations ({})	Protecciones y fijaciones ({})
 Protective conductor (PE)	Schutzleiter (PE)	Conducteur de protection (PE)	Conductor de protección (PE)
-Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay	Schutzleiter auf Schutzleiteradern, Schirme auf Schirme, Farbe und Querschnitt, wie die Leitungen sie verlangen; passende Adern bleiben	Conducteurs de protection sur conducteurs de protection, blindages sur blindages, couleur et section comme les fils le demandent ; les conducteurs qui conviennent restent	Conductores de protección en conductores de protección, pantallas en pantallas, color y sección como piden los hilos; los conductores que sirven se quedan
 Protective device up to	Schutzeinrichtung bis	Dispositif de protection jusqu'à	Dispositivo de protección hasta
 Publish	Veröffentlichen	Publier	Publicar
 Pull	Pull	Pull	Pull
@@ -4502,7 +4494,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Einige Leitungen haben keine Länge: Platzieren Sie ihre Betriebsmittel im Schaltschrank-Layout oder setzen Sie die Feldlänge.	Certains fils n'ont pas de longueur : placez leurs appareils dans l'implantation de l'armoire ou définissez la longueur sur site.	Algunos hilos no tienen longitud: coloca sus dispositivos en la distribución del armario o define la longitud en campo.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Jemand an einem Platz, der in eine Richtung blickt: Die Blendung der Leuchten wird dort bewertet und nicht mehr an angenommenen Sitzplätzen	Quelqu'un à un emplacement qui regarde dans une direction : l'éblouissement des luminaires y est évalué, et non plus à des places supposées	Alguien en una posición que mira en una dirección: el deslumbramiento de las luminarias se evalúa allí, y ya no en asientos supuestos
 Sort	Sortierung	Tri	Ordenación
-Sort by designation	Nach Bezeichnung sortieren	Trier par désignation	Ordenar por designación
 Sort by number	Nach Nummer sortieren	Trier par numéro	Ordenar por número
 Sort by the new designations	Nach den neuen Bezeichnungen sortieren	Trier par nouvelles désignations	Ordenar por las nuevas designaciones
 Sort order	Sortierung	Ordre de tri	Orden
@@ -4551,7 +4542,6 @@ Start of the branch {}	Beginn des Zweigs {}	Début de la branche {}	Inicio de la
 Start point	Startpunkt	Point de départ	Punto inicial
 Start revision {}	Revision {} starten	Démarrer la révision {}	Iniciar la revisión {}
 Start the program	Programm starten	Lancer le programme	Iniciar el programa
-Start this run at	Diesen Lauf beginnen bei	Commencer cette numérotation à	Empezar esta numeración en
 Start value	Startwert	Valeur de départ	Valor inicial
 Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Startwert, Schrittweite, Präfix, Reihenfolge und was mit Buchstaben, N und PE geschieht; die Pins eines gekoppelten Gegensteckers folgen	Départ, pas, préfixe, ordre et ce que deviennent les lettres, N et PE ; les broches d’un contre-connecteur couplé suivent	Inicio, paso, prefijo, orden y qué ocurre con letras, N y PE; los pines de un conector complementario acoplado los siguen
 Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Startwert, Schrittweite, Präfix, Reihenfolge und was mit Buchstaben, Etagen, N und PE geschieht	Départ, pas, préfixe, ordre et ce que deviennent les lettres, les étages, N et PE	Inicio, paso, prefijo, orden y qué ocurre con letras, niveles, N y PE
@@ -4618,7 +4608,6 @@ Subproject saved as {}: its pages are locked until it is inserted	Teilprojekt al
 Subproject {} inserted: {} pages replaced by {}	Teilprojekt {} eingefügt: {} Seiten durch {} ersetzt	Sous-projet {} inséré : {} pages remplacées par {}	Subproyecto {} insertado: {} páginas sustituidas por {}
 Subprojects	Teilprojekte	Sous-projets	Subproyectos
 Subsystem {}	Teilsystem {}	Sous-système {}	Subsistema {}
-Subtotals	Zwischensummen	Sous-totaux	Subtotales
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Zum Beispiel =A1+CAB1 oder =A*, mit den Ebenen darunter. Artikel, Übersetzungen, Eigenschaftsanordnungen und Seitenkennungen haben keinen Platz in der Struktur und bleiben dann.	Par exemple =A1+CAB1 ou =A*, avec les niveaux inférieurs. Les articles, traductions, dispositions des propriétés et codes de page n'ont pas de place dans la structure et restent alors.	Por ejemplo =A1+CAB1 o =A*, con los niveles inferiores. Los artículos, traducciones, disposiciones de propiedades y códigos de página no tienen lugar en la estructura y entonces se quedan.
 Suffix	Suffix	Suffixe	Sufijo
 Suggested texts	Vorgeschlagene Texte	Textes suggérés	Textos sugeridos
