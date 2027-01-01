@@ -505,6 +505,36 @@ los taladros y recortes redondos de un diámetro
 nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`
 y de cada programa del paquete de fabricación).
 
+Una máquina cuyo control quiere otra cosa recibe un formato de programa propio
+(`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo. La
+plantilla es un texto: ajustes y después una sección de líneas para cada paso. Las líneas con `#` antes de
+la primera sección son comentarios; en una sección, cada línea se escribe en el programa.
+
+| Ajustes | |
+| --- | --- |
+| `extension` | extensión de los archivos |
+| `decimals` | de 2 a 6, 3 por defecto |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` o `no`: `10.000`, `10.`, `+10` para las coordenadas |
+| `line_end` | `lf` o `crlf` |
+| `line_numbers`, `line_prefix` | paso de los números de línea (0: ninguno) y el texto que los precede |
+
+| Secciones | Marcadores |
+| --- | --- |
+| todas | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm por debajo de la chapa) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | los de `[tool]`, y `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | los de `[drill]`, y `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | los de `[drill]`, y el centro: `{i}`, `{j}` desde el inicio del arco o `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: el trabajo que se hace a mano |
+
+`[mill_lift]` lleva la herramienta por encima de un puente de sujeción; sin ella, el corte termina y
+vuelve a empezar detrás del puente. Un marcador en mayúsculas escribe su valor en mayúsculas, y `{{` es una
+llave. Aquello para lo que una plantilla no tiene sección se deja al trabajo manual, y el plan lo nombra.
+Una plantilla con un ajuste, una sección o un marcador desconocidos, un movimiento sin su posición o un
+arco sin su centro se rechaza. Nada comprueba si la máquina entiende las líneas: pruebe primero una
+plantilla nueva sin pieza.
+
 ## Cableado virtual y grados de llenado de las canaletas
 
 Cada conexión del esquema entre dispositivos colocados se tiende desde su punto de

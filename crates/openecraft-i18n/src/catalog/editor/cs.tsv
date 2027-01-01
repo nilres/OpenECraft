@@ -1993,6 +1993,7 @@ Not working	Nepracuje
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Do složky projektu nelze nic zapsat: změny jsou jen v paměti tohoto programu. Nechte jej otevřený a uvolněte místo na jednotce, povolte zápis do složky nebo obnovte připojení k ní: program to zkouší znovu sám. Nebo uložte projekt na jiné místo pomocí Uložit jako; pokud k tomu nelze načíst některý výkres, nechte program otevřený, dokud nebude složka opět dostupná.
 Nothing exchanged yet.	Zatím nebylo nic vyměněno.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Zatím se nic nezměnilo. Ovládejte přístroj nebo klikněte s klávesou Alt na vodič či symbol na stránce a sledujte jeho napětí nebo proud.
+Nothing has the code {}	Kód {} nic nemá
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nic v projektu na tyto položky neodkazuje, ale používají se ručně nebo nahrazují vestavěnou položku.
 Nothing is measured here	Zde se nic neměří
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nic se nezaškrtne ani automaticky nepřevezme, dokud nepůjde historii projektu znovu přečíst celou: {}
@@ -2741,6 +2742,7 @@ Saving to the project server…	Ukládání na projektový server…
 Scale 1 :	Měřítko 1 :
 Scale and round to 0.1 mm	Změnit měřítko a zaokrouhlit na 0,1 mm
 Scale to keep the printed height	Změnit měřítko a zachovat tištěnou výšku
+Scan or type a code	Naskenujte nebo zadejte kód
 Schematic crosshair	Křížový kurzor schématu
 Scheme	Schéma
 Scheme name	Název schématu
@@ -2814,6 +2816,8 @@ Selection ({})	Výběr ({})
 Selection: {}	Výběr: {}
 Selective up to (kA)	Selektivní do (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivita a záložní ochrana dvojic přístrojů podle zkoušek výrobce, podle čísla artiklu. Nahrazují odhad z ampérsekundových charakteristik.
+Selects the item with this device tag or part number	Vybere prvek s tímto označením přístroje nebo číslem artiklu
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Vybere vodič s tímto číslem, připojovacím bodem nebo přístrojem nebo s tímto ID ze seznamů pro stroje na vodiče
 Semicircle	Půlkruh
 Semicolon	Středník
 Send	Odeslat
@@ -4158,6 +4162,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} na východ, {} na sever, {}° od severu
 {}: {} holes, {} cutouts	{}: otvory: {}, výřezy: {}
 {}: {} is on	{}: zapnuto {}
+{}: {} of {}, Enter for the next one	{}: {} z {}, Enter pro další
 {}: {} slots, ports {}	{}: slotů: {}, porty {}
 {}: {} terminals renumbered	{}: přečíslováno svorek: {}
 {}: {} wires, {} m wire in total	{}: vodiče: {}, celkem {} m vodiče

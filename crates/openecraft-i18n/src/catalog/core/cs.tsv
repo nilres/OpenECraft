@@ -50,6 +50,7 @@ A page needs a name	Stránka musí mít název
 A page of the PDF file has no size or is too large	Stránka souboru PDF nemá žádnou velikost nebo je příliš velká
 A pair the current passes through joins connection point {} to itself	Pár, kterým prochází proud, spojuje přípojný bod {} se sebou samým
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
+A place, a size or the feed is no usable number	Poloha, rozměr nebo posuv není použitelné číslo
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Pomůcka pro plánování, nikoli ověření podle normy: udržovaná osvětlenost místnosti z rozložení svítivosti jejích svítidel a ze světla, které odrážejí její plochy a nábytek, bez denního světla
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
@@ -68,6 +69,7 @@ A segment of the operation journal cannot be read and stays: {}	Segment deníku 
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Probíhá sloučení squash, revert nebo jsou soubory ještě nesloučené: nejprve to vraťte (git reset --merge nebo git revert --abort), pak spusťte resolve_client_clash
 A task area is at least 100 mm wide and deep	Oblast zrakového úkolu je široká a hluboká alespoň 100 mm
 A task area lies between the floor and the ceiling at {} mm	Oblast zrakového úkolu leží mezi podlahou a stropem ve výšce {} mm
+A template writes programs of sheets, not of copper bars	Šablona zapisuje programy pro plechy, ne pro měděné přípojnice
 A text of {} is closer than {} mm to a text of {}	Text prvku {} je blíže než {} mm k textu prvku {}
 A text of {} is {} mm high, less than the least height of {} mm	Text prvku {} je vysoký {} mm, méně než nejmenší výška {} mm
 A text of {} is {} mm high, less than {} mm	Text prvku {} je vysoký {} mm, méně než {} mm
@@ -2273,6 +2275,7 @@ Temperature sensor	Snímač teploty
 Temperature switch	Teplotní spínač
 Temperature switch NC	Teplotní spínač rozpínací
 Temperature switch NO (NFPA)	Teplotní spínač, spínací (NFPA)
+Template, line {}: {}	Šablona, řádek {}: {}
 Terminal XT (GB)	Svorka XT (GB)
 Terminal XT (GOST)	Svorka XT (GOST)
 Terminal block TB (JIS)	Svorkovnice TB (JIS)
@@ -2370,6 +2373,7 @@ The function shown by {} is in an inactive option or outside this subproject	Fun
 The function shown by {} is not in the project	Funkce zobrazená symbolem {} není v projektu
 The glare from the windows at the seat with the most: DGP {}, {}	Oslnění od oken na místě s nejvyšší hodnotou: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Úchopový bod {} nepatří na montážní bod {}
+The hole of the thread is not made on the machine	Otvor závitu se na stroji nevyrábí
 The illuminance outside is above 0	Venkovní osvětlenost je nad 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma importu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
@@ -2488,6 +2492,9 @@ The symbol has no inputs	Symbol nemá vstupy
 The symbol has no name.	Symbol nemá název.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symbol {} pochází z normy {}: chcete-li změnit symbol projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbol {} by měl jiné připojovací body než symbol, který nahrazuje: chybí {}; nové {}. Dejte oběma stejná označení a polohy
+The template has no section	Šablona nemá žádnou sekci
+The template is longer than {} characters	Šablona je delší než {} znaků
+The template of {} has no section [{}]	Šablona stroje {} nemá sekci [{}]
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu
@@ -2751,7 +2758,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok výroby
 Zener diode	Zenerova dioda
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}“ není výjimka: průměr a nástroj, např. 4.1 T4
+\"{}\" is no setting	\"{}\" není nastavení
+\"{}\" is no value of {}	\"{}\" není hodnota {}
 \"{}\" is not a file name	„{}“ není název souboru
+a brace has no counterpart	složená závorka nemá protějšek
 above	nahoře
 accepted	přijatý
 added	přidáno
@@ -2859,7 +2869,11 @@ supply	napájení
 terminals {} – {}	svorky {} – {}
 the definition of the library symbol has other connection points	definice symbolu z knihovny má jiné přípojné body
 the library symbol is not in the file	symbol z knihovny není v souboru
+the line has a control character	řádek obsahuje řídicí znak
 the macro names no library symbol for it	makro pro něj neuvádí žádný symbol z knihovny
+the section [{}] has no placeholder \"{}\"	sekce [{}] nemá zástupný symbol \"{}\"
+the section [{}] is there twice	sekce [{}] je zde dvakrát
+there is no section [{}]	sekce [{}] neexistuje
 this version cannot read the object	tato verze nedokáže objekt přečíst
 through cable passages into the neighbouring enclosure	kabelovými průchodkami do sousední skříně
 turquoise	tyrkysová
@@ -3035,6 +3049,7 @@ yellow	žlutá
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} vede ke dveřím: nelze jej vést přes jeho průchozí body. Odstraňte je.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: ohyby těsnější než poloměr ohybu ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: průchozí body nenechávají místo pro ohyb s poloměrem {} mm. Vede se bez průchozích bodů; posuňte je dál od sebe.
+{} – nothing is made on it	{} – nic se na něm nevyrábí
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: propojeno v jednopólovém schématu, ale ne ve schématu zapojení
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP tracker {}: jeho stringy se liší napětím ({} V a {} V)
@@ -3071,6 +3086,7 @@ yellow	žlutá
 {}: category 4 needs a high DCavg and MTTFd	{}: kategorie 4 vyžaduje vysoké DCavg a MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategorie {} vyžaduje DCavg alespoň 60 %
 {}: category {} needs measures against common cause failure	{}: kategorie {} vyžaduje opatření proti poruchám se společnou příčinou
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaky tohoto názvu, které by mohly ukončit komentář nebo řádek, jsou v programu zapsány jako _
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
 {}: compression method not supported	{}: metoda komprese není podporována
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
@@ -3242,6 +3258,7 @@ yellow	žlutá
 {}: {} is higher than the ceiling	{}: {} je vyšší než strop
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} leží v odstupu EMC {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} leží ve větracím odstupu {}
+{}: {} is left to the hand: {}	{}: {} zůstává pro ruční práci: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} je určen pro montážní lištu, ale sedí přímo na desce
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} je určen pro přípojnicové systémy s roztečí {} mm, přípojnice, na kterých je namontován, jsou od sebe {} mm
 {}: {} is not a number	{}: {} není číslo

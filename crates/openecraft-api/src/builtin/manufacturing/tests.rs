@@ -432,6 +432,45 @@ fn the_next_tool_and_the_exceptions_are_set_by_commands() {
 }
 
 #[test]
+fn a_machine_writes_its_programs_by_its_template() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let program = |prj: &mut Project| run(&p, prj, "cnc_program", json!({ "enclosure": "+CAB1", "face": "plate" })).unwrap();
+    let report = |prj: &Project| (p.report("cnc_operations").unwrap().run)(prj, &Analysis::build(prj)).unwrap().rows;
+    let (iso, iso_report) = (program(&mut prj), report(&prj));
+    // Without a template of its own it starts with the ISO format.
+    let m = run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "dialect": "template" })).unwrap();
+    assert!(m["template"].as_str().unwrap().contains("[drill]"));
+    assert_eq!(program(&mut prj)["content"], iso["content"]);
+    assert_eq!(report(&prj), iso_report);
+    let kept = prj.clone();
+    for bad in [json!({ "template": "[drill]\n{nothing}" }), json!({ "template": "decimals = 3" }), json!({ "kind": "busbar" })] {
+        let mut args = bad.clone();
+        args["id"] = "drill_mill_iso".into();
+        assert!(run(&p, &mut prj, "set_cnc_machine", args).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    // What the template has no lines for is named and left to the hand.
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "template": "extension = mpf\n[drill]\nDRILL {tool} {x} {y}\n[manual]\n; {text}" })).unwrap();
+    let own = program(&mut prj);
+    assert!(own["file"].as_str().unwrap().ends_with(".mpf"));
+    assert!(own["by_kind"].get("tap").is_none() && own["by_kind"]["manual"].as_u64() > Some(0));
+    assert!(own["problems"].as_array().unwrap().iter().any(|t| t.as_str().unwrap().contains("[tap]")), "{}", own["problems"]);
+    assert!(own["content"].as_str().unwrap().contains("; MANUAL M"));
+    // A template broken in the file of the project: no program, the plan says why.
+    prj.layout.manufacturing.machines[0].template = "[drill]\nX{x}".into();
+    for command in ["cnc_program", "manufacturing_handoff"] {
+        let mut args = json!({ "enclosure": "+CAB1", "dry_run": true });
+        if command == "cnc_program" {
+            args = json!({ "enclosure": "+CAB1", "face": "plate" });
+        }
+        assert!(run(&p, &mut prj, command, args).unwrap_err().contains("[drill]"), "{command}");
+    }
+    let plan = run(&p, &mut prj, "machining_plan", json!({ "enclosure": "+CAB1", "face": "plate" })).unwrap();
+    assert!(plan["by_kind"].get("drill").is_none() && plan["problems"].to_string().contains("[drill]"), "{plan}");
+}
+
+#[test]
 fn holding_tabs_are_set_by_the_strategy_and_counted_in_the_plan() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();

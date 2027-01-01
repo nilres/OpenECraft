@@ -50,6 +50,7 @@ A page needs a name	Una pagina ha bisogno di un nome
 A page of the PDF file has no size or is too large	Una pagina del file PDF non ha dimensioni o è troppo grande
 A pair the current passes through joins connection point {} to itself	Una coppia attraversata dalla corrente collega il punto di connessione {} a se stesso
 A pipe run turns at right angles	Un percorso tubazioni gira ad angolo retto
+A place, a size or the feed is no usable number	Una posizione, una misura o l'avanzamento non è un numero utilizzabile
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Un ausilio alla progettazione, non una verifica secondo una norma: l'illuminamento mantenuto del locale in base alle distribuzioni luminose dei suoi apparecchi di illuminazione e alla luce riflessa dalle sue superfici e dai suoi arredi, senza luce diurna
 A plot boundary has at least three corners	Un confine del lotto ha almeno tre vertici
 A port cannot be connected to itself	Una porta non può essere collegata a se stessa
@@ -68,6 +69,7 @@ A segment of the operation journal cannot be read and stays: {}	Un segmento del 
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Sono in corso un merge squash, un revert o file non ancora uniti: annullarli prima (git reset --merge o git revert --abort), poi eseguire resolve_client_clash
 A task area is at least 100 mm wide and deep	Un'area del compito visivo è larga e profonda almeno 100 mm
 A task area lies between the floor and the ceiling at {} mm	Un'area del compito visivo si trova tra il pavimento e il soffitto a {} mm
+A template writes programs of sheets, not of copper bars	Un modello scrive programmi per le lamiere, non per le barre di rame
 A text of {} is closer than {} mm to a text of {}	Un testo di {} è a meno di {} mm da un testo di {}
 A text of {} is {} mm high, less than the least height of {} mm	Un testo di {} è alto {} mm, meno dell'altezza più piccola di {} mm
 A text of {} is {} mm high, less than {} mm	Un testo di {} è alto {} mm, meno di {} mm
@@ -2275,6 +2277,7 @@ Temperature sensor	Sensore di temperatura
 Temperature switch	Termostato
 Temperature switch NC	Termostato NC
 Temperature switch NO (NFPA)	Termostato NA (NFPA)
+Template, line {}: {}	Modello, riga {}: {}
 Terminal XT (GB)	Morsetto XT (GB)
 Terminal XT (GOST)	Morsetto XT (GOST)
 Terminal block TB (JIS)	Morsettiera TB (JIS)
@@ -2375,6 +2378,7 @@ The function shown by {} is in an inactive option or outside this subproject	La 
 The function shown by {} is not in the project	La funzione mostrata da {} non è nel progetto
 The glare from the windows at the seat with the most: DGP {}, {}	L'abbagliamento dalle finestre nel posto con il valore più alto: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Il punto di presa {} non va sul punto di montaggio {}
+The hole of the thread is not made on the machine	Il foro della filettatura non viene fatto sulla macchina
 The illuminance outside is above 0	L'illuminamento esterno è superiore a 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di importazione {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The index of the project names no file layout: it was not written by OpenECraft	L'indice del progetto non indica alcuna struttura dei file: non è stato scritto da OpenECraft
@@ -2493,6 +2497,9 @@ The symbol has no inputs	Il simbolo non ha ingressi
 The symbol has no name.	Il simbolo non ha un nome.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il simbolo {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Il simbolo {} avrebbe punti di connessione diversi da quello che sostituisce: mancanti {}; nuovi {}. Assegna a entrambi le stesse designazioni e posizioni
+The template has no section	Il modello non ha nessuna sezione
+The template is longer than {} characters	Il modello supera i {} caratteri
+The template of {} has no section [{}]	Il modello di {} non ha la sezione [{}]
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il cartiglio {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
@@ -2756,7 +2763,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Anno di costruzione
 Zener diode	Diodo Zener
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" non è un'eccezione: un diametro e un utensile, ad es. 4.1 T4
+\"{}\" is no setting	\"{}\" non è un'impostazione
+\"{}\" is no value of {}	\"{}\" non è un valore di {}
 \"{}\" is not a file name	\"{}\" non è un nome di file
+a brace has no counterpart	una parentesi graffa non ha la corrispondente
 above	sopra
 accepted	accettato
 added	aggiunto
@@ -2864,7 +2874,11 @@ supply	alimentazione
 terminals {} – {}	morsetti {} – {}
 the definition of the library symbol has other connection points	la definizione del simbolo di libreria ha altri punti di connessione
 the library symbol is not in the file	il simbolo di libreria non è nel file
+the line has a control character	la riga contiene un carattere di controllo
 the macro names no library symbol for it	la macro non indica alcun simbolo di libreria per questo oggetto
+the section [{}] has no placeholder \"{}\"	la sezione [{}] non ha un segnaposto \"{}\"
+the section [{}] is there twice	la sezione [{}] è presente due volte
+there is no section [{}]	non esiste una sezione [{}]
 this version cannot read the object	questa versione non può leggere l'oggetto
 through cable passages into the neighbouring enclosure	attraverso passaggi cavi nell'armadio vicino
 turquoise	turchese
@@ -3041,6 +3055,7 @@ yellow	giallo
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} va alla porta: non può passare per i suoi punti di passaggio. Rimuoverli.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: curve più strette del raggio di curvatura ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: i suoi punti di passaggio non lasciano spazio per curvare con il suo raggio di {} mm. Viene posato senza i suoi punti di passaggio; allontanarli di più.
+{} – nothing is made on it	{} – su di essa non viene prodotto nulla
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: collegati nello schema unifilare ma non nello schema
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, inseguitore MPP {}: le sue stringhe differiscono in tensione ({} V e {} V)
@@ -3077,6 +3092,7 @@ yellow	giallo
 {}: category 4 needs a high DCavg and MTTFd	{}: la categoria 4 richiede DCavg e MTTFd alti
 {}: category {} needs a DCavg of at least 60 %	{}: la categoria {} richiede un DCavg di almeno il 60 %
 {}: category {} needs measures against common cause failure	{}: la categoria {} richiede misure contro i guasti di causa comune
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: i caratteri di questo nome che potrebbero terminare un commento o una riga sono scritti come _ nel programma
 {}: column {} holds a formula without a value: {}	{}: la colonna {} contiene una formula senza valore: {}
 {}: compression method not supported	{}: metodo di compressione non supportato
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: i punti di connessione {} del simbolo sono cablati; solo un disegno senza fili può essere un riferimento incrociato di coppia
@@ -3248,6 +3264,7 @@ yellow	giallo
 {}: {} is higher than the ceiling	{}: {} è più alto del soffitto
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} si trova nella distanza EMC di {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} si trova nella distanza di ventilazione di {}
+{}: {} is left to the hand: {}	{}: {} resta da fare a mano: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} è previsto per una guida di montaggio ma è montato direttamente sulla piastra
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} è fatto per sistemi di sbarre con interasse di {} mm, le barre su cui è montato distano {} mm
 {}: {} is not a number	{}: {} non è un numero

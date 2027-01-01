@@ -50,6 +50,7 @@ A page needs a name	En sida behöver ett namn
 A page of the PDF file has no size or is too large	En sida i PDF-filen har ingen storlek eller är för stor
 A pair the current passes through joins connection point {} to itself	Ett par som strömmen passerar förbinder anslutningspunkten {} med sig själv
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
+A place, a size or the feed is no usable number	En plats, ett mått eller matningen är inget användbart tal
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Ett planeringsstöd, inget verifikat enligt en standard: rummets underhållsvärde för belysningsstyrkan utifrån armaturernas ljusfördelningar och det ljus som dess ytor och möbler reflekterar, utan dagsljus
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
@@ -68,6 +69,7 @@ A segment of the operation journal cannot be read and stays: {}	Ett segment av o
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	En squash-sammanslagning, en revert eller ännu inte sammanslagna filer pågår: ångra det först (git reset --merge eller git revert --abort) och kör sedan resolve_client_clash
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
+A template writes programs of sheets, not of copper bars	En mall skriver program för plåtar, inte för kopparskenor
 A text of {} is closer than {} mm to a text of {}	En text från {} är närmare än {} mm från en text från {}
 A text of {} is {} mm high, less than the least height of {} mm	En text från {} är {} mm hög, mindre än den lägsta höjden {} mm
 A text of {} is {} mm high, less than {} mm	En text från {} är {} mm hög, mindre än {} mm
@@ -2274,6 +2276,7 @@ Temperature sensor	Temperaturgivare
 Temperature switch	Temperaturvakt
 Temperature switch NC	Temperaturvakt brytande
 Temperature switch NO (NFPA)	Temperaturvakt, slutande (NFPA)
+Template, line {}: {}	Mall, rad {}: {}
 Terminal XT (GB)	Plint XT (GB)
 Terminal XT (GOST)	Plint XT (GOST)
 Terminal block TB (JIS)	Plintrad TB (JIS)
@@ -2371,6 +2374,7 @@ The function shown by {} is in an inactive option or outside this subproject	Fun
 The function shown by {} is not in the project	Funktionen som visas av {} finns inte i projektet
 The glare from the windows at the seat with the most: DGP {}, {}	Bländningen från fönstren vid den plats som har mest: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Greppunkten {} passar inte på monteringspunkten {}
+The hole of the thread is not made on the machine	Gängans hål görs inte i maskinen
 The illuminance outside is above 0	Belysningsstyrkan utomhus är över 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Importschemat {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
@@ -2489,6 +2493,9 @@ The symbol has no inputs	Symbolen har inga ingångar
 The symbol has no name.	Symbolen har inget namn.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symbolen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbolen {} skulle ha andra anslutningspunkter än den som den ersätter: saknas {}; nya {}. Ge båda samma beteckningar och positioner
+The template has no section	Mallen har inget avsnitt
+The template is longer than {} characters	Mallen är längre än {} tecken
+The template of {} has no section [{}]	Mallen för {} har inget avsnitt [{}]
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Namnrutan {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
@@ -2752,7 +2759,10 @@ XLPE / EPR (90 °C)	PEX / EPR (90 °C)
 Year of construction	Tillverkningsår
 Zener diode	Zenerdiod
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	”{}” är inget undantag: en diameter och ett verktyg, t.ex. 4.1 T4
+\"{}\" is no setting	\"{}\" är ingen inställning
+\"{}\" is no value of {}	\"{}\" är inget värde för {}
 \"{}\" is not a file name	\"{}\" är inget filnamn
+a brace has no counterpart	en klammerparentes saknar motsvarighet
 above	ovan
 accepted	accepterad
 added	tillagd
@@ -2860,7 +2870,11 @@ supply	matning
 terminals {} – {}	plintar {} – {}
 the definition of the library symbol has other connection points	definitionen av bibliotekssymbolen har andra anslutningspunkter
 the library symbol is not in the file	bibliotekssymbolen finns inte i filen
+the line has a control character	raden innehåller ett styrtecken
 the macro names no library symbol for it	makrot anger ingen bibliotekssymbol för det
+the section [{}] has no placeholder \"{}\"	avsnittet [{}] har ingen platshållare \"{}\"
+the section [{}] is there twice	avsnittet [{}] finns två gånger
+there is no section [{}]	det finns inget avsnitt [{}]
 this version cannot read the object	den här versionen kan inte läsa objektet
 through cable passages into the neighbouring enclosure	genom kabelgenomföringar till grannkapslingen
 turquoise	turkos
@@ -3037,6 +3051,7 @@ yellow	gul
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} går till dörren: den kan inte dras genom sina stödpunkter. Ta bort dem.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: böjar snävare än böjradien ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: dess stödpunkter lämnar ingen plats att böja med radien {} mm. Den dras utan sina stödpunkter; flytta isär dem.
+{} – nothing is made on it	{} – inget tillverkas på den
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: förbundna i enlinjeschemat men inte i kretsschemat
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-spårare {}: dess strängar skiljer sig i spänning ({} V och {} V)
@@ -3073,6 +3088,7 @@ yellow	gul
 {}: category 4 needs a high DCavg and MTTFd	{}: kategori 4 kräver hög DCavg och MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} kräver en DCavg på minst 60 %
 {}: category {} needs measures against common cause failure	{}: kategori {} kräver åtgärder mot fel med gemensam orsak
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: tecken i det här namnet som kan avsluta en kommentar eller en rad skrivs som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
@@ -3244,6 +3260,7 @@ yellow	gul
 {}: {} is higher than the ceiling	{}: {} är högre än taket
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} ligger inom EMC-avståndet för {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} ligger inom ventilationsavståndet för {}
+{}: {} is left to the hand: {}	{}: {} lämnas till handarbete: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} är avsedd för en monteringsskena men sitter direkt på plåten
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} är gjord för skensystem med {} mm centrumavstånd, skenorna den sitter på ligger {} mm isär
 {}: {} is not a number	{}: {} är inget tal
