@@ -893,6 +893,7 @@ fn detaching_the_pages_of_a_frozen_block_is_one_step() {
 
 #[test]
 fn the_standard_form_of_a_report_is_set_and_reset_in_typed_steps() {
+    use crate::builtin::step_testing::refused;
     let (p, prj) = setup();
     let kind = openecraft_core::model::ReportId::from(openecraft_core::model::ReportKind::DeviceList);
     let form = json!({ "title": "Devices", "new_page": [device_list_headers(&prj)[1]] });
