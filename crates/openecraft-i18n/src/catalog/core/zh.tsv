@@ -140,6 +140,8 @@ Approvals	认证
 Approved by	批准人
 Areas filled with a colour of their own are filled in the colour of their line.	以自身颜色填充的区域将以其线条颜色填充。
 Arms {} and {}	分支{}和{}
+Assembly overview	组件概览
+Assembly part	组件部件
 Asset number	资产编号
 Assumed	假定
 Author of the last revision	最新修订的作者
@@ -956,6 +958,7 @@ Inner wall {}, side {}	内墙 {}，{} 面
 Input delay	输入延迟
 Input voltage	输入电压
 Inputs from	输入来自
+Inputs used	已用输入
 Inrush current	浪涌电流
 Inside (°C)	内部 (°C)
 Inside a square: a QR code with this content	在正方形内：包含此内容的二维码
@@ -1269,6 +1272,7 @@ Names structure identifier row {}, which the files do not have	引用了文件�
 Names {}, which the files do not have	引用了文件中不存在的 {}
 Needs the right {}	需要权限 {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	既不是 Excel 工作簿 (.xlsx)，也不是 UTF-8 的 CSV 文件
+Nesting level	嵌套层级
 Net {}	网络 {}
 Nets	网络
 Network (m)	网络 (m)
@@ -1423,6 +1427,7 @@ Output power	输出功率
 Output signal	输出信号
 Output voltage	输出电压
 Outputs to	输出至
+Outputs used	已用输出
 Outside	超出范围
 Outside the folder that may be used	在允许使用的文件夹之外
 Outside the project folder	在项目文件夹之外
@@ -1466,6 +1471,7 @@ PLC assignment list	PLC 分配列表
 PLC card 8 digital inputs	PLC 卡件 8 路数字量输入
 PLC card 8 digital outputs	PLC 卡件 8 路数字量输出
 PLC card data of {} without PLC points	{} 的 PLC 卡件数据没有 PLC 连接点
+PLC card overview	PLC 卡件概览
 PLC card {} is not assigned to a station	PLC 卡件 {} 未分配给站
 PLC card {}: station {} does not exist	PLC 卡件 {}：站 {} 不存在
 PLC channel {}	PLC 通道 {}
@@ -1728,6 +1734,7 @@ Pushbutton NO	按钮 常开触点
 Pyramid roof	攒尖屋顶
 QR code	二维码
 Qty	数量
+Qty per assembly	每个组件的数量
 RCD {} mA	RCD {} mA
 Radian	弧度
 Radiation	辐射

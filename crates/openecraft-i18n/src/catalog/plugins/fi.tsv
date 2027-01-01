@@ -2674,7 +2674,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamellit: niiden he
 Slats: their distance in mm	Lamellit: niiden väli mm:nä
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamellit: niiden kallistus asteina, 0 vaakasuora – 90 suljettu ulkoreuna alas (negatiivinen: ulkoreuna ylös)
 Slats: their width in mm	Lamellit: niiden leveys mm:nä
-Slot number	Korttipaikan numero
 Slot or module position	Korttipaikka tai moduulin sijainti
 Smallest and largest value as min..max, either side may be left out	Pienin ja suurin arvo muodossa min..max; kumpi tahansa puoli voidaan jättää pois
 Smallest bend radius in mm	Pienin taivutussäde millimetreinä

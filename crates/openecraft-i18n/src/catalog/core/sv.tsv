@@ -155,6 +155,8 @@ Approved by	Godkänd av
 Areas filled with a colour of their own are filled in the colour of their line.	Ytor fyllda med en egen färg fylls med färgen på sin linje.
 Arms {} and {}	Armar {} och {}
 Assemblies that contain themselves	Sammansättningar som innehåller sig själva
+Assembly overview	Byggruppsöversikt
+Assembly part	Byggruppens artikel
 Asset number	Inventarienummer
 Assumed	Antaget
 Author of the last revision	Författare till den senaste revisionen
@@ -1002,6 +1004,7 @@ Inner wall {}, side {}	Innervägg {}, sida {}
 Input delay	Ingångsfördröjning
 Input voltage	Ingångsspänning
 Inputs from	Ingångar från
+Inputs used	Använda ingångar
 Inrush current	Inkopplingsström
 Inside (°C)	Inne (°C)
 Inside a square: a QR code with this content	I en kvadrat: en QR-kod med detta innehåll
@@ -1349,6 +1352,7 @@ Names structure identifier row {}, which the files do not have	Nämner rad {} i 
 Names {}, which the files do not have	Nämner {}, som filerna inte har
 Needs the right {}	Kräver rättigheten {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Varken en Excel-arbetsbok (.xlsx) eller en CSV-fil i UTF-8
+Nesting level	Kapslingsnivå
 Net {}	Nät {}
 Nets	Nät
 Network (m)	Nät (m)
@@ -1512,6 +1516,7 @@ Output power	Uteffekt
 Output signal	Utgångssignal
 Output voltage	Utgångsspänning
 Outputs to	Utgångar till
+Outputs used	Använda utgångar
 Outside	Utanför
 Outside of wall {}	Utsidan av vägg {}
 Outside the folder that may be used	Utanför den mapp som får användas
@@ -1557,6 +1562,7 @@ PLC assignment list	PLC-tilldelningslista
 PLC card 8 digital inputs	PLC-kort 8 digitala ingångar
 PLC card 8 digital outputs	PLC-kort 8 digitala utgångar
 PLC card data of {} without PLC points	PLC-kortdata för {} utan PLC-anslutningar
+PLC card overview	Översikt över PLC-kort
 PLC card {} is not assigned to a station	PLC-kort {} är inte tilldelat någon station
 PLC card {}: station {} does not exist	PLC-kort {}: station {} finns inte
 PLC channel {}	PLC-kanal {}
@@ -1825,6 +1831,7 @@ Pushbutton NO	Tryckknapp slutande
 Pyramid roof	Tälttak
 QR code	QR-kod
 Qty	Antal
+Qty per assembly	Antal per byggrupp
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Strålning

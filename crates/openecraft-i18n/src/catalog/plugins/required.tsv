@@ -2780,7 +2780,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamellen: der Antei
 Slats: their distance in mm	Lamellen: ihr Abstand in mm	Lames : leur écartement en mm	Lamas: su separación en mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamellen: ihre Neigung in Grad, 0 flach bis 90 geschlossen mit der äußeren Kante unten (negativ: die äußere Kante oben)	Lames : leur inclinaison en degrés, 0 à plat à 90 fermées avec le bord extérieur en bas (négatif : le bord extérieur en haut)	Lamas: su inclinación en grados, 0 planas a 90 cerradas con el borde exterior hacia abajo (negativo: el borde exterior hacia arriba)
 Slats: their width in mm	Lamellen: ihre Breite in mm	Lames : leur largeur en mm	Lamas: su anchura en mm
-Slot number	Steckplatznummer	Numéro d'emplacement	Número de slot
 Slot or module position	Steckplatz oder Modulposition	Emplacement ou position du module	Ranura o posición del módulo
 Smallest and largest value as min..max, either side may be left out	Kleinster und größter Wert als min..max, eine Seite darf fehlen	Plus petite et plus grande valeur sous la forme min..max, un côté peut manquer	Valor mínimo y máximo como min..max; puede omitirse un lado
 Smallest bend radius in mm	Kleinster Biegeradius in mm	Plus petit rayon de courbure en mm	Radio de curvatura mínimo en mm

@@ -344,6 +344,7 @@ Inch	Tum
 Incomplete	Ofullständig
 Info	Information
 Input	Ingång
+Input bytes	Ingångsbyte
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
 Inspection and test report	Besiktnings- och provningsprotokoll
 Inspector	Besiktningsman
@@ -602,6 +603,7 @@ Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
 Outline	Kontur
 Output	Utgång
+Output bytes	Utgångsbyte
 Output file; without it the content is returned	Utdatafil; utan den returneras innehållet
 Output voltage (V)	Utspänning (V)
 Overview	Översikt
@@ -870,6 +872,7 @@ Site	Tomt
 Site plan	Situationsplan
 Size	Storlek
 Slot	Kortplats
+Slot number	Kortplatsnummer
 Smallest illuminance	Minsta belysningsstyrka
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
@@ -978,6 +981,7 @@ To check	Att kontrollera
 Tools	Verktyg
 Top	Överkant
 Total	Totalt
+Total quantity	Totalt antal
 Total weight	Total vikt
 Transformer	Transformator
 Tutorial	Handledning

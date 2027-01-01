@@ -1425,7 +1425,6 @@ Slats: the share of the light they reflect, 0 to less than 1	叶片：其反射�
 Slats: their distance in mm	叶片：其间距，单位 mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	叶片：其倾角，单位为度，0 为平放，90 为关闭且外缘向下（负值：外缘向上）
 Slats: their width in mm	叶片：其宽度，单位 mm
-Slot number	插槽编号
 Smallest bend radius in mm	最小弯曲半径 (mm)
 Smallest distance in mm	最小距离，单位 mm
 Smallest distance of holes from the sheet edge	孔到板边的最小距离

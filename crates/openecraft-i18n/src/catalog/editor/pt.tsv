@@ -1431,7 +1431,6 @@ Index	Índice
 Indices	Índices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verificação inicial (IEC 60364-6, DIN VDE 0100-600): preenchida a partir do esquema, os resultados inseridos aqui
 Inner walls	Paredes internas
-Input bytes	Bytes de entrada
 Input of the PLC	Entrada do CLP
 Inputs	Entradas
 Insert	Inserir
@@ -2140,7 +2139,6 @@ Outer walls	Paredes externas
 Outlets	Tomadas
 Outlets, switches, heating	Tomadas, interruptores, aquecimento
 Outlines	Contornos
-Output bytes	Bytes de saída
 Output failed: {}	Falha na emissão: {}
 Output of the PLC	Saída do CLP
 Output to another project	Emitir para outro projeto

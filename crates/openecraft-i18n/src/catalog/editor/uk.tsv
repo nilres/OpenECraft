@@ -1430,7 +1430,6 @@ Index	Індекс
 Indices	Індекси
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первинна перевірка (IEC 60364-6, DIN VDE 0100-600): заповнена за схемою, результати вводяться тут
 Inner walls	Внутрішні стіни
-Input bytes	Байти входів
 Input of the PLC	Вхід ПЛК
 Inputs	Входи
 Insert	Вставити
@@ -2139,7 +2138,6 @@ Outer walls	Зовнішні стіни
 Outlets	Розетки
 Outlets, switches, heating	Розетки, вимикачі, опалення
 Outlines	Контури
-Output bytes	Байти виходів
 Output failed: {}	Помилка виведення: {}
 Output of the PLC	Вихід ПЛК
 Output to another project	Виведення в інший проєкт

@@ -1433,7 +1433,6 @@ Index	Index
 Indices	Indexek
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Első ellenőrzés (IEC 60364-6, DIN VDE 0100-600): a kapcsolási rajzból kitöltve, az eredmények itt rögzítve
 Inner walls	Belső falak
-Input bytes	Bemeneti bájtok
 Input of the PLC	A PLC bemenete
 Inputs	Bemenetek
 Insert	Beszúrás
@@ -2144,7 +2143,6 @@ Outer walls	Külső falak
 Outlets	Aljzatok
 Outlets, switches, heating	Aljzatok, kapcsolók, fűtés
 Outlines	Körvonalak
-Output bytes	Kimeneti bájtok
 Output failed: {}	Sikertelen kiadás: {}
 Output of the PLC	A PLC kimenete
 Output to another project	Kiadás másik projektbe

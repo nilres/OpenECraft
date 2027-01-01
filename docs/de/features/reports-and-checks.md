@@ -42,6 +42,11 @@ Stück, das länger als eine Stange ist, nimmt ganze Stangen. Mit der Aufbaurege
 sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 `cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
 
+**Baugruppen- und SPS-Kartenübersicht**: Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten
+Baugruppen mit ihren Bestandteilen in jeder Tiefe: wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die
+*SPS-Kartenübersicht* (`plc_card_overview`) listet die Karten nach Station, Baugruppenträger und Steckplatz mit
+Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im Prozessabbild belegen.
+
 **Kupferschienen**: Die Auswertung *Kupferschienen* (`copper_bars`) listet die gebogenen
 und gebohrten Kupferschienen des Aufbaus (`add_copper_bar`) mit Profil, Anzahl,
 gestreckter Länge, der Zahl der Biegungen, Bohrungen und Langlöcher und ihren Problemen.

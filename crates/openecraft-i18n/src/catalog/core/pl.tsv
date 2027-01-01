@@ -155,6 +155,8 @@ Approved by	Zatwierdził
 Areas filled with a colour of their own are filled in the colour of their line.	Obszary wypełnione własnym kolorem są wypełniane kolorem swojej linii.
 Arms {} and {}	Ramiona {} i {}
 Assemblies that contain themselves	Zespoły zawierające same siebie
+Assembly overview	Przegląd zespołów
+Assembly part	Artykuł zespołu
 Asset number	Numer inwentarzowy
 Assumed	Przyjęte
 Author of the last revision	Autor ostatniej rewizji
@@ -1011,6 +1013,7 @@ Inner wall {}, side {}	Ściana wewnętrzna {}, strona {}
 Input delay	Opóźnienie wejścia
 Input voltage	Napięcie wejściowe
 Inputs from	Wejścia z
+Inputs used	Użyte wejścia
 Inrush current	Prąd załączania
 Inside (°C)	Wewnątrz (°C)
 Inside a square: a QR code with this content	Wewnątrz kwadratu: kod QR z tą treścią
@@ -1357,6 +1360,7 @@ Names structure identifier row {}, which the files do not have	Wskazuje wiersz {
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
 Needs the right {}	Wymaga uprawnienia {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	To nie jest ani skoroszyt programu Excel (.xlsx), ani plik CSV w UTF-8
+Nesting level	Poziom zagnieżdżenia
 Net {}	Sieć {}
 Nets	Sieci
 Network (m)	Sieć (m)
@@ -1522,6 +1526,7 @@ Output power	Moc wyjściowa
 Output signal	Sygnał wyjściowy
 Output voltage	Napięcie wyjściowe
 Outputs to	Wyjścia do
+Outputs used	Użyte wyjścia
 Outside	Na zewnątrz
 Outside of wall {}	Zewnętrzna strona ściany {}
 Outside the folder that may be used	Poza dozwolonym folderem
@@ -1567,6 +1572,7 @@ PLC assignment list	Lista przyporządkowań PLC
 PLC card 8 digital inputs	Karta PLC 8 wejść cyfrowych
 PLC card 8 digital outputs	Karta PLC 8 wyjść cyfrowych
 PLC card data of {} without PLC points	Dane karty PLC {} bez punktów PLC
+PLC card overview	Przegląd kart PLC
 PLC card {} is not assigned to a station	Karta PLC {} nie jest przypisana do stacji
 PLC card {}: station {} does not exist	Karta PLC {}: stacja {} nie istnieje
 PLC channel {}	Kanał PLC {}
@@ -1836,6 +1842,7 @@ Pushbutton NO	Przycisk NO
 Pyramid roof	Dach namiotowy
 QR code	Kod QR
 Qty	Ilość
+Qty per assembly	Ilość na zespół
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Promieniowanie

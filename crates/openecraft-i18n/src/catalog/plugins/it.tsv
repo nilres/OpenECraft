@@ -1445,7 +1445,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamelle: la quota d
 Slats: their distance in mm	Lamelle: la loro distanza in mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamelle: la loro inclinazione in gradi, da 0 piatte a 90 chiuse con il bordo esterno in basso (negativo: il bordo esterno in alto)
 Slats: their width in mm	Lamelle: la loro larghezza in mm
-Slot number	Numero slot
 Smallest bend radius in mm	Raggio di curvatura minimo in mm
 Smallest distance in mm	Distanza minima in mm
 Smallest distance of holes from the sheet edge	Distanza minima dei fori dal bordo della lamiera

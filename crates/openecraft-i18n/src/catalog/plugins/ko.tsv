@@ -1425,7 +1425,6 @@ Slats: the share of the light they reflect, 0 to less than 1	슬랫: 반사하�
 Slats: their distance in mm	슬랫: 간격(mm)
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	슬랫: 기울기(도), 0 수평 ~ 90 바깥쪽 가장자리가 아래로 닫힘 (음수: 바깥쪽 가장자리가 위)
 Slats: their width in mm	슬랫: 너비(mm)
-Slot number	슬롯 번호
 Smallest bend radius in mm	최소 굽힘 반경(mm)
 Smallest distance in mm	최소 거리(mm)
 Smallest distance of holes from the sheet edge	구멍과 판금 가장자리 간 최소 거리

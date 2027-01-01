@@ -38,6 +38,11 @@ with the panel rule *Busbar systems in the duct and rail totals*
 column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` on the command line).
 
+**Assembly and PLC card overview**: *Assembly overview* (`assembly_overview`) lists the assemblies used with their
+components at any depth: how many one assembly has, how many the project needs. *PLC card overview*
+(`plc_card_overview`) lists the cards by station, rack and slot with their part, the inputs and outputs drawn and the
+bytes they take in the process image.
+
 **Copper bars**: the report *Copper bars* (`copper_bars`) lists the bent and drilled
 copper bars of the layout (`add_copper_bar`) with profile, count, developed length, the
 number of bends, holes and slotted holes, and their problems. On a report page it is a

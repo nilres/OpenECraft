@@ -1430,7 +1430,6 @@ Index	Индекс
 Indices	Индексы
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первичная проверка (IEC 60364-6, DIN VDE 0100-600): заполнена по схеме, результаты вводятся здесь
 Inner walls	Внутренние стены
-Input bytes	Байты входов
 Input of the PLC	Вход ПЛК
 Inputs	Входы
 Insert	Вставка
@@ -2139,7 +2138,6 @@ Outer walls	Наружные стены
 Outlets	Розетки
 Outlets, switches, heating	Розетки, выключатели, отопление
 Outlines	Контуры
-Output bytes	Байты выходов
 Output failed: {}	Ошибка вывода: {}
 Output of the PLC	Выход ПЛК
 Output to another project	Вывод в другой проект

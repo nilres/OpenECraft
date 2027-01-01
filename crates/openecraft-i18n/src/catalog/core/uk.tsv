@@ -153,6 +153,8 @@ Approvals	Допуски
 Approved by	Затвердив
 Areas filled with a colour of their own are filled in the colour of their line.	Області, залиті власним кольором, заливаються кольором своєї лінії.
 Arms {} and {}	Плечі {} і {}
+Assembly overview	Огляд збірок
+Assembly part	Виріб збірки
 Asset number	Інвентарний номер
 Assumed	Прийнято
 Author of the last revision	Автор останньої ревізії
@@ -1000,6 +1002,7 @@ Inner wall {}, side {}	Внутрішня стіна {}, сторона {}
 Input delay	Затримка входу
 Input voltage	Вхідна напруга
 Inputs from	Входи від
+Inputs used	Використано входів
 Inrush current	Пусковий струм
 Inside (°C)	Усередині (°C)
 Inside a square: a QR code with this content	Усередині квадрата: QR-код із цим вмістом
@@ -1346,6 +1349,7 @@ Names structure identifier row {}, which the files do not have	Посилаєт�
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
 Needs the right {}	Потрібне право {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Не є ні книгою Excel (.xlsx), ні файлом CSV в UTF-8
+Nesting level	Рівень вкладеності
 Net {}	Мережа {}
 Nets	Мережі
 Network (m)	Мережа (м)
@@ -1509,6 +1513,7 @@ Output power	Вихідна потужність
 Output signal	Вихідний сигнал
 Output voltage	Вихідна напруга
 Outputs to	Виходи до
+Outputs used	Використано виходів
 Outside	Поза межами
 Outside of wall {}	Зовнішній бік стіни {}
 Outside the folder that may be used	Поза дозволеною папкою
@@ -1554,6 +1559,7 @@ PLC assignment list	Список призначень ПЛК
 PLC card 8 digital inputs	Плата ПЛК, 8 дискретних входів
 PLC card 8 digital outputs	Плата ПЛК, 8 дискретних виходів
 PLC card data of {} without PLC points	Дані плати ПЛК {} без точок ПЛК
+PLC card overview	Огляд плат ПЛК
 PLC card {} is not assigned to a station	Плату ПЛК {} не призначено станції
 PLC card {}: station {} does not exist	Плата ПЛК {}: станція {} не існує
 PLC channel {}	Канал ПЛК {}
@@ -1821,6 +1827,7 @@ Pushbutton NO	Кнопка, замикальна
 Pyramid roof	Шатровий дах
 QR code	QR-код
 Qty	К-сть
+Qty per assembly	К-сть на збірку
 RCD {} mA	ПЗВ {} mA
 Radian	Радіан
 Radiation	Випромінювання

@@ -1392,7 +1392,6 @@ Index	索引
 Indices	索引
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	初始检验（IEC 60364-6、DIN VDE 0100-600）：根据原理图填写，结果在此输入
 Inner walls	内墙
-Input bytes	输入字节
 Input of the PLC	PLC 的输入
 Inputs	输入
 Insert	插入
@@ -2073,7 +2072,6 @@ Outer walls	外墙
 Outlets	插座
 Outlets, switches, heating	插座、开关、供暖
 Outlines	轮廓
-Output bytes	输出字节
 Output failed: {}	输出失败：{}
 Output of the PLC	PLC 的输出
 Output to another project	输出到另一个项目

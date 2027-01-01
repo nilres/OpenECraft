@@ -1445,7 +1445,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamelas: a parcela 
 Slats: their distance in mm	Lamelas: sua distância em mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamelas: sua inclinação em graus, 0 plana a 90 fechada com a borda externa para baixo (negativo: a borda externa para cima)
 Slats: their width in mm	Lamelas: sua largura em mm
-Slot number	Número do slot
 Smallest bend radius in mm	Menor raio de curvatura em mm
 Smallest distance in mm	Menor distância em mm
 Smallest distance of holes from the sheet edge	Menor distância dos furos à borda da chapa

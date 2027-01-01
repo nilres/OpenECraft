@@ -1445,7 +1445,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lameller: den andel
 Slats: their distance in mm	Lameller: deres afstand i mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lameller: deres hældning i grader, 0 fladt til 90 lukket med ydrekanten nede (negativ: ydrekanten oppe)
 Slats: their width in mm	Lameller: deres bredde i mm
-Slot number	Slotnummer
 Smallest bend radius in mm	Mindste bøjningsradius i mm
 Smallest distance in mm	Mindste afstand i mm
 Smallest distance of holes from the sheet edge	Mindste afstand fra huller til pladekanten

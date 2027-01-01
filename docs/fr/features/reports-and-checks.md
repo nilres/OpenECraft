@@ -42,6 +42,11 @@ formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un as
 (`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
 de commande).
 
+**Vues d'ensemble des ensembles et des cartes API** : la *Vue d'ensemble des ensembles* (`assembly_overview`) liste les
+ensembles utilisés avec leurs composants à toute profondeur : combien en a un ensemble et combien il en faut au projet.
+La *Vue d'ensemble des cartes API* (`plc_card_overview`) liste les cartes par station, châssis et emplacement avec leur
+article, les entrées et sorties dessinées et les octets qu'elles occupent dans l'image du processus.
+
 **Barres de cuivre** : le rapport *Barres de cuivre* (`copper_bars`) liste les barres de
 cuivre pliées et percées de l'implantation (`add_copper_bar`) avec leur profil, leur
 nombre, leur longueur développée, le nombre de pliages, de trous et de trous oblongs, et

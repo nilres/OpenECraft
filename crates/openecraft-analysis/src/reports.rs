@@ -26,6 +26,7 @@ mod device_list;
 pub(crate) mod electrical_reports;
 mod fluid_reports;
 mod kept;
+mod overviews;
 mod structure_overview;
 mod terminals;
 mod totals;
@@ -103,6 +104,8 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::KnxDevices => knx_devices(prj),
+        ReportKind::AssemblyOverview => overviews::assembly_overview(prj, idx, &an.wiring, &an.ends, conns),
+        ReportKind::PlcCardOverview => overviews::plc_card_overview(prj, idx),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -190,6 +193,18 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             vec![PagesRead, Rest, Layout, Parts, Forms, IndexRead, Connections, Ends, Wiring],
             Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[PagesRead, Rest, Layout, Parts, Forms]), rd.index(), rd.wiring(), rd.ends(), rd.connections()))),
         )),
+        ReportKind::AssemblyOverview => Some((
+            vec![Pages, Rest, Layout, Parts, Index, Connections, Ends, Wiring],
+            Arc::new(move |rd: &Reader| Ok(overviews::assembly_overview(&rd.view(&[Pages, Rest, Layout, Parts]), rd.index(), rd.wiring(), rd.ends(), rd.connections()))),
+        )),
+        // The references to the cards count the columns: a scope of its own, as for the connection list.
+        ReportKind::PlcCardOverview => Some((
+            vec![Pages, Rest, Parts, Index],
+            Arc::new(|rd: &Reader| {
+                let prj = rd.view(&[Pages, Rest, Parts]);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || overviews::plc_card_overview(&prj, rd.index())))
+            }),
+        )),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
         ReportKind::CableDiagram => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_diagram(&rd.view(&project), rd.connections()))))),
         ReportKind::TemperatureRise => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::climate::rise::table(&rd.view(&project)))))),
@@ -275,6 +290,8 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
         K::CutoutLegend => &["Cut-out legend", "Openings", "Drilling view", "Ausbruchlegende", "Durchbrüche"],
+        K::AssemblyOverview => &["Modules", "Components", "Baugruppenübersicht"],
+        K::PlcCardOverview => &["Modules", "Rack", "I/O cards", "SPS-Kartenübersicht"],
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],

@@ -404,6 +404,7 @@ Incomplete	Keskeneräinen
 Infer panel rotation from part dimensions	Päättele keskuksen kiertokulma osan mitoista
 Info	Tieto
 Input	Tulo
+Input bytes	Tulotavut
 Input {} is given by the macro {}. Change the values of the macro	Syötteen {} antaa makro {}. Muuta makron arvoja
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)
 Inspection and test report	Tarkastus- ja testauspöytäkirja
@@ -712,6 +713,7 @@ Out of date	Vanhentunut
 Outer diameter	Ulkohalkaisija
 Outline	Ääriviiva
 Output	Lähtö
+Output bytes	Lähtötavut
 Output file; without it the content is returned	Tulostiedosto; ilman sitä sisältö palautetaan
 Output voltage (V)	Lähtöjännite (V)
 Overview	Yleiskatsaus
@@ -1005,6 +1007,7 @@ Site	Tontti
 Site plan	Asemapiirros
 Size	Koko
 Slot	Ura
+Slot number	Korttipaikan numero
 Smallest illuminance	Pienin valaistusvoimakkuus
 Solenoid not linked	Magneettikelaa ei linkitetty
 Sort by	Lajitteluperuste
@@ -1143,6 +1146,7 @@ To check	Tarkistettava
 Tools	Työkalut
 Top	Ylhäällä
 Total	Yhteensä
+Total quantity	Kokonaismäärä
 Total weight	Kokonaispaino
 Transformer	Muuntaja
 Tutorial	Opetusohjelma

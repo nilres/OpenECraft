@@ -42,6 +42,11 @@ también los sistemas de pletinas. Los formularios de informe los filtran por
 cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` en la línea de comandos).
 
+**Resumen de conjuntos y de tarjetas PLC**: el *Resumen de conjuntos* (`assembly_overview`) lista los conjuntos usados
+con sus componentes a cualquier profundidad: cuántos tiene un conjunto y cuántos necesita el proyecto. El *Resumen de
+tarjetas PLC* (`plc_card_overview`) lista las tarjetas por estación, bastidor y ranura con su artículo, las entradas y
+salidas dibujadas y los bytes que ocupan en la imagen de proceso.
+
 **Pletinas de cobre**: el informe *Pletinas de cobre* (`copper_bars`) lista las pletinas
 de cobre dobladas y taladradas de la distribución (`add_copper_bar`) con su perfil, su
 número, su longitud desarrollada, el número de pliegues, taladros y agujeros rasgados, y

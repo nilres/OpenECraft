@@ -1431,7 +1431,6 @@ Index	Index
 Indices	Indici
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verificare inițială (IEC 60364-6, DIN VDE 0100-600): completată din schemă, rezultatele introduse aici
 Inner walls	Pereți interiori
-Input bytes	Octeți de intrare
 Input of the PLC	Intrare a PLC-ului
 Inputs	Intrări
 Insert	Inserare
@@ -2140,7 +2139,6 @@ Outer walls	Pereți exteriori
 Outlets	Prize
 Outlets, switches, heating	Prize, întrerupătoare, încălzire
 Outlines	Contururi
-Output bytes	Octeți de ieșire
 Output failed: {}	Transmiterea nu a reușit: {}
 Output of the PLC	Ieșire a PLC-ului
 Output to another project	Transmitere în alt proiect

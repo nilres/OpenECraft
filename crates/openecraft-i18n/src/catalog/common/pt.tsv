@@ -344,6 +344,7 @@ Inch	Polegada
 Incomplete	Incompleto
 Info	Informação
 Input	Entrada
+Input bytes	Bytes de entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
@@ -602,6 +603,7 @@ Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
 Outline	Contorno
 Output	Saída
+Output bytes	Bytes de saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
 Overview	Visão geral
@@ -870,6 +872,7 @@ Site	Terreno
 Site plan	Planta de situação
 Size	Tamanho
 Slot	Ranhura
+Slot number	Número do slot
 Smallest illuminance	Menor iluminância
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
@@ -978,6 +981,7 @@ To check	A verificar
 Tools	Ferramentas
 Top	Superior
 Total	Total
+Total quantity	Quantidade total
 Total weight	Peso total
 Transformer	Transformador
 Tutorial	Tutorial

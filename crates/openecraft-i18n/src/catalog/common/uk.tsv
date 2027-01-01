@@ -344,6 +344,7 @@ Inch	Дюйм
 Incomplete	Не завершено
 Info	Інформація
 Input	Вхід
+Input bytes	Байти входів
 Insert after this page (default: at the end)	Вставити після цієї сторінки (за замовчуванням: у кінці)
 Inspection and test report	Протокол огляду та випробувань
 Inspector	Перевіряючий
@@ -602,6 +603,7 @@ Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
 Outline	Контур
 Output	Вихід
+Output bytes	Байти виходів
 Output file; without it the content is returned	Вихідний файл; без нього повертається вміст
 Output voltage (V)	Вихідна напруга (В)
 Overview	Огляд
@@ -870,6 +872,7 @@ Site	Ділянка
 Site plan	Генплан
 Size	Розмір
 Slot	Паз
+Slot number	Номер слота
 Smallest illuminance	Найменша освітленість
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
@@ -978,6 +981,7 @@ To check	Перевірити
 Tools	Інструменти
 Top	Угорі
 Total	Усього
+Total quantity	Загальна кількість
 Total weight	Загальна маса
 Transformer	Трансформатор
 Tutorial	Навчальний посібник

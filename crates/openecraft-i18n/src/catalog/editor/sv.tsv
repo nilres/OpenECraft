@@ -1431,7 +1431,6 @@ Index	Index
 Indices	Index
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Första kontroll (IEC 60364-6, DIN VDE 0100-600): ifylld från schemat, resultaten anges här
 Inner walls	Innerväggar
-Input bytes	Ingångsbyte
 Input of the PLC	PLC:ns ingång
 Inputs	Ingångar
 Insert	Infoga
@@ -2140,7 +2139,6 @@ Outer walls	Ytterväggar
 Outlets	Uttag
 Outlets, switches, heating	Uttag, brytare, värme
 Outlines	Konturer
-Output bytes	Utgångsbyte
 Output failed: {}	Utmatningen misslyckades: {}
 Output of the PLC	PLC:ns utgång
 Output to another project	Mata ut till ett annat projekt

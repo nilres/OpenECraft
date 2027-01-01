@@ -154,6 +154,8 @@ Approved by	Aprobat de
 Areas filled with a colour of their own are filled in the colour of their line.	Zonele umplute cu o culoare proprie sunt umplute cu culoarea liniei lor.
 Arms {} and {}	Brațe {} și {}
 Assemblies that contain themselves	Ansambluri care se conțin pe ele însele
+Assembly overview	Prezentarea ansamblurilor
+Assembly part	Articolul ansamblului
 Asset number	Număr de inventar
 Assumed	Presupus
 Author of the last revision	Autorul ultimei revizii
@@ -1001,6 +1003,7 @@ Inner wall {}, side {}	Perete interior {}, partea {}
 Input delay	Întârziere la intrare
 Input voltage	Tensiune de intrare
 Inputs from	Intrări de la
+Inputs used	Intrări utilizate
 Inrush current	Curent de pornire
 Inside (°C)	Interior (°C)
 Inside a square: a QR code with this content	Într-un pătrat: un cod QR cu acest conținut
@@ -1347,6 +1350,7 @@ Names structure identifier row {}, which the files do not have	Numește rândul 
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
 Needs the right {}	Necesită dreptul {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Nu este nici un registru de lucru Excel (.xlsx), nici un fișier CSV în UTF-8
+Nesting level	Nivel de imbricare
 Net {}	Rețeaua {}
 Nets	Rețele
 Network (m)	Rețea (m)
@@ -1510,6 +1514,7 @@ Output power	Putere de ieșire
 Output signal	Semnal de ieșire
 Output voltage	Tensiune de ieșire
 Outputs to	Ieșiri către
+Outputs used	Ieșiri utilizate
 Outside	În afară
 Outside of wall {}	Exteriorul peretelui {}
 Outside the folder that may be used	În afara dosarului permis
@@ -1555,6 +1560,7 @@ PLC assignment list	Listă de alocare PLC
 PLC card 8 digital inputs	Card PLC 8 intrări digitale
 PLC card 8 digital outputs	Card PLC 8 ieșiri digitale
 PLC card data of {} without PLC points	Date de card PLC pentru {} fără puncte PLC
+PLC card overview	Prezentarea cardurilor PLC
 PLC card {} is not assigned to a station	Cardul PLC {} nu este atribuit unei stații
 PLC card {}: station {} does not exist	Cardul PLC {}: stația {} nu există
 PLC channel {}	Canalul PLC {}
@@ -1823,6 +1829,7 @@ Pushbutton NO	Buton ND
 Pyramid roof	Acoperiș piramidal
 QR code	Cod QR
 Qty	Cant.
+Qty per assembly	Cant. pe ansamblu
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Radiație

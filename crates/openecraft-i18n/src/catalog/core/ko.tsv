@@ -141,6 +141,8 @@ Approvals	인증
 Approved by	승인자
 Areas filled with a colour of their own are filled in the colour of their line.	자체 색으로 채워진 영역은 선의 색으로 채워집니다.
 Arms {} and {}	가지 {}과(와) {}
+Assembly overview	어셈블리 개요
+Assembly part	어셈블리 부품
 Asset number	자산 번호
 Assumed	가정됨
 Author of the last revision	마지막 개정 작성자
@@ -959,6 +961,7 @@ Inner wall {}, side {}	내벽 {}, {} 면
 Input delay	입력 지연
 Input voltage	입력 전압
 Inputs from	입력 출처
+Inputs used	사용된 입력
 Inrush current	돌입 전류
 Inside (°C)	내부(°C)
 Inside a square: a QR code with this content	정사각형 안: 이 내용의 QR 코드
@@ -1277,6 +1280,7 @@ Names structure identifier row {}, which the files do not have	파일에 없는 
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
 Needs the right {}	권한 {} 필요
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Excel 통합 문서(.xlsx)도 UTF-8 CSV 파일도 아닙니다
+Nesting level	중첩 수준
 Net {}	네트 {}
 Nets	네트
 Network (m)	네트워크(m)
@@ -1431,6 +1435,7 @@ Output power	출력 전력
 Output signal	출력 신호
 Output voltage	출력 전압
 Outputs to	출력 대상
+Outputs used	사용된 출력
 Outside	외부
 Outside the folder that may be used	사용할 수 있는 폴더 밖
 Outside the project folder	프로젝트 폴더 밖
@@ -1474,6 +1479,7 @@ PLC assignment list	PLC 할당 목록
 PLC card 8 digital inputs	PLC 카드 디지털 입력 8점
 PLC card 8 digital outputs	PLC 카드 디지털 출력 8점
 PLC card data of {} without PLC points	PLC 포인트가 없는 {}의 PLC 카드 데이터
+PLC card overview	PLC 카드 개요
 PLC card {} is not assigned to a station	PLC 카드 {}이(가) 스테이션에 지정되지 않았습니다
 PLC card {}: station {} does not exist	PLC 카드 {0}: 스테이션 {1}이(가) 없습니다
 PLC channel {}	PLC 채널 {}
@@ -1737,6 +1743,7 @@ Pushbutton NO	푸시 버튼 a접점
 Pyramid roof	피라미드 지붕
 QR code	QR 코드
 Qty	수량
+Qty per assembly	어셈블리당 수량
 RCD {} mA	RCD {} mA
 Radian	라디안
 Radiation	방사선

@@ -155,6 +155,8 @@ Approved by	Schválil
 Areas filled with a colour of their own are filled in the colour of their line.	Plochy vyplněné vlastní barvou se vyplní barvou své čáry.
 Arms {} and {}	Ramena {} a {}
 Assemblies that contain themselves	Sestavy, které obsahují samy sebe
+Assembly overview	Přehled sestav
+Assembly part	Artikl sestavy
 Asset number	Inventární číslo
 Assumed	Předpokládáno
 Author of the last revision	Autor poslední revize
@@ -1002,6 +1004,7 @@ Inner wall {}, side {}	Vnitřní stěna {}, strana {}
 Input delay	Vstupní zpoždění
 Input voltage	Vstupní napětí
 Inputs from	Vstupy z
+Inputs used	Použité vstupy
 Inrush current	Zapínací proud
 Inside (°C)	Uvnitř (°C)
 Inside a square: a QR code with this content	Uvnitř čtverce: QR kód s tímto obsahem
@@ -1348,6 +1351,7 @@ Names structure identifier row {}, which the files do not have	Odkazuje na řád
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
 Needs the right {}	Vyžaduje právo {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Není to sešit aplikace Excel (.xlsx) ani soubor CSV v UTF-8
+Nesting level	Úroveň vnoření
 Net {}	Síť {}
 Nets	Sítě
 Network (m)	Síť (m)
@@ -1511,6 +1515,7 @@ Output power	Výstupní výkon
 Output signal	Výstupní signál
 Output voltage	Výstupní napětí
 Outputs to	Výstupy do
+Outputs used	Použité výstupy
 Outside	Mimo
 Outside of wall {}	Vnější strana stěny {}
 Outside the folder that may be used	Mimo složku, která se smí používat
@@ -1556,6 +1561,7 @@ PLC assignment list	Seznam přiřazení PLC
 PLC card 8 digital inputs	Karta PLC 8 digitálních vstupů
 PLC card 8 digital outputs	Karta PLC 8 digitálních výstupů
 PLC card data of {} without PLC points	Data karty PLC {} bez přípojných bodů PLC
+PLC card overview	Přehled karet PLC
 PLC card {} is not assigned to a station	Karta PLC {} není přiřazena ke stanici
 PLC card {}: station {} does not exist	Karta PLC {}: stanice {} neexistuje
 PLC channel {}	Kanál PLC {}
@@ -1824,6 +1830,7 @@ Pushbutton NO	Tlačítko spínací
 Pyramid roof	Stanová střecha
 QR code	QR kód
 Qty	Mn.
+Qty per assembly	Mn. na sestavu
 RCD {} mA	RCD {} mA
 Radian	Radián
 Radiation	Záření

@@ -344,6 +344,7 @@ Inch	Tomme
 Incomplete	Ufuldstændig
 Info	Info
 Input	Indgang
+Input bytes	Indgangsbytes
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
 Inspection and test report	Eftersyns- og afprøvningsrapport
 Inspector	Kontrollant
@@ -602,6 +603,7 @@ Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
 Outline	Omrids
 Output	Udgang
+Output bytes	Udgangsbytes
 Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
 Overview	Oversigt
@@ -870,6 +872,7 @@ Site	Grund
 Site plan	Situationsplan
 Size	Størrelse
 Slot	Slot
+Slot number	Slotnummer
 Smallest illuminance	Mindste belysningsstyrke
 Solenoid not linked	Magnetspole ikke tilknyttet
 Sort by	Sortér efter
@@ -977,6 +980,7 @@ To check	Skal kontrolleres
 Tools	Værktøjer
 Top	Øverst
 Total	I alt
+Total quantity	Samlet antal
 Total weight	Samlet vægt
 Transformer	Transformer
 Tutorial	Selvstudium

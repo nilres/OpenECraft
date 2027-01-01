@@ -348,6 +348,7 @@ Inch	Cal
 Incomplete	Niekompletne
 Info	Informacja
 Input	Wejście
+Input bytes	Bajty wejściowe
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
 Inspection and test report	Protokół z badań odbiorczych
 Inspector	Sprawdzający
@@ -606,6 +607,7 @@ Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
 Outline	Obrys
 Output	Wyjście
+Output bytes	Bajty wyjściowe
 Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
 Overview	Przegląd
@@ -874,6 +876,7 @@ Site	Działka
 Site plan	Plan sytuacyjny
 Size	Rozmiar
 Slot	Szczelina
+Slot number	Numer gniazda
 Smallest illuminance	Najmniejsze natężenie oświetlenia
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
@@ -982,6 +985,7 @@ To check	Do sprawdzenia
 Tools	Narzędzia
 Top	Góra
 Total	Razem
+Total quantity	Ilość całkowita
 Total weight	Masa całkowita
 Transformer	Transformator
 Tutorial	Samouczek

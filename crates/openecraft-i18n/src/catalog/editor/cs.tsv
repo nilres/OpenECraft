@@ -1431,7 +1431,6 @@ Index	Index
 Indices	Indexy
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Výchozí revize (IEC 60364-6, DIN VDE 0100-600): vyplněná ze schématu, výsledky zadávané zde
 Inner walls	Vnitřní stěny
-Input bytes	Vstupní bajty
 Input of the PLC	Vstup PLC
 Inputs	Vstupy
 Insert	Vložit
@@ -2140,7 +2139,6 @@ Outer walls	Vnější stěny
 Outlets	Zásuvky
 Outlets, switches, heating	Zásuvky, spínače, topení
 Outlines	Obrysy
-Output bytes	Výstupní bajty
 Output failed: {}	Vydání se nezdařilo: {}
 Output of the PLC	Výstup PLC
 Output to another project	Vydání do jiného projektu

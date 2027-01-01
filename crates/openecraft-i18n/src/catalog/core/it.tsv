@@ -155,6 +155,8 @@ Approved by	Approvato da
 Areas filled with a colour of their own are filled in the colour of their line.	Le aree riempite con un colore proprio vengono riempite con il colore della loro linea.
 Arms {} and {}	Bracci {} e {}
 Assemblies that contain themselves	Assiemi che contengono se stessi
+Assembly overview	Panoramica assiemi
+Assembly part	Articolo dell'assieme
 Asset number	Numero cespite
 Assumed	Ipotizzato
 Author of the last revision	Autore dell'ultima revisione
@@ -1002,6 +1004,7 @@ Inner wall {}, side {}	Parete interna {}, lato {}
 Input delay	Ritardo d'ingresso
 Input voltage	Tensione d'ingresso
 Inputs from	Ingressi da
+Inputs used	Ingressi usati
 Inrush current	Corrente di spunto
 Inside (°C)	Interna (°C)
 Inside a square: a QR code with this content	In un quadrato: un codice QR con questo contenuto
@@ -1349,6 +1352,7 @@ Names structure identifier row {}, which the files do not have	Nomina la riga {}
 Names {}, which the files do not have	Nomina {}, che i file non hanno
 Needs the right {}	Richiede il diritto {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Non è né una cartella di lavoro Excel (.xlsx) né un file CSV in UTF-8
+Nesting level	Livello di annidamento
 Net {}	Rete {}
 Nets	Reti
 Network (m)	Rete (m)
@@ -1513,6 +1517,7 @@ Output power	Potenza di uscita
 Output signal	Segnale di uscita
 Output voltage	Tensione di uscita
 Outputs to	Uscite verso
+Outputs used	Uscite usate
 Outside	All'esterno
 Outside of wall {}	Lato esterno della parete {}
 Outside the folder that may be used	Fuori dalla cartella consentita
@@ -1558,6 +1563,7 @@ PLC assignment list	Lista di assegnazione PLC
 PLC card 8 digital inputs	Scheda PLC 8 ingressi digitali
 PLC card 8 digital outputs	Scheda PLC 8 uscite digitali
 PLC card data of {} without PLC points	Dati della scheda PLC di {} senza punti PLC
+PLC card overview	Panoramica schede PLC
 PLC card {} is not assigned to a station	La scheda PLC {} non è assegnata a una stazione
 PLC card {}: station {} does not exist	Scheda PLC {}: la stazione {} non esiste
 PLC channel {}	Canale PLC {}
@@ -1826,6 +1832,7 @@ Pushbutton NO	Pulsante NA
 Pyramid roof	Tetto a piramide
 QR code	Codice QR
 Qty	Qtà
+Qty per assembly	Qtà per assieme
 RCD {} mA	RCD {} mA
 Radian	Radiante
 Radiation	Radiazione

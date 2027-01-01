@@ -154,6 +154,8 @@ Approvals	Tip onayları
 Approved by	Onaylayan
 Areas filled with a colour of their own are filled in the colour of their line.	Kendi rengiyle doldurulmuş alanlar çizgilerinin rengiyle doldurulur.
 Arms {} and {}	Kollar {} ve {}
+Assembly overview	Montaj grubu genel bakışı
+Assembly part	Montaj grubu parçası
 Asset number	Demirbaş numarası
 Assumed	Varsayım
 Author of the last revision	Son revizyonun yazarı
@@ -1005,6 +1007,7 @@ Inner wall {}, side {}	İç duvar {}, taraf {}
 Input delay	Giriş gecikmesi
 Input voltage	Giriş gerilimi
 Inputs from	Girişler şuradan
+Inputs used	Kullanılan girişler
 Inrush current	Kalkış akımı
 Inside (°C)	İç (°C)
 Inside a square: a QR code with this content	Bir karenin içinde: bu içerikle QR kod
@@ -1351,6 +1354,7 @@ Names structure identifier row {}, which the files do not have	Dosyalarda olmaya
 Names {}, which the files do not have	Dosyalarda olmayan {} öğesine başvuruyor
 Needs the right {}	{} yetkisi gerekir
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Ne Excel çalışma kitabı (.xlsx) ne de UTF-8 CSV dosyası
+Nesting level	İç içe geçme düzeyi
 Net {}	Ağ {}
 Nets	Ağlar
 Network (m)	Ağ (m)
@@ -1514,6 +1518,7 @@ Output power	Çıkış gücü
 Output signal	Çıkış sinyali
 Output voltage	Çıkış gerilimi
 Outputs to	Çıkışlar şuraya
+Outputs used	Kullanılan çıkışlar
 Outside	Dışarıda
 Outside of wall {}	Duvar {} dış yüzü
 Outside the folder that may be used	İzin verilen klasörün dışında
@@ -1562,6 +1567,7 @@ PLC card 8 digital inputs	PLC kartı 8 dijital giriş
 PLC card 8 digital outputs	PLC kartı 8 dijital çıkış
 PLC card data of {} without PLC points	PLC noktası olmayan {} PLC kartı verileri
 PLC card list	PLC kart listesi
+PLC card overview	PLC kartları genel bakışı
 PLC card {} is not assigned to a station	PLC kartı {} bir istasyona atanmamış
 PLC card {}: station {} does not exist	PLC kartı {}: {} istasyonu mevcut değil
 PLC channel {}	PLC kanalı {}
@@ -1829,6 +1835,7 @@ Pushbutton NO	Buton NA
 Pyramid roof	Piramit çatı
 QR code	QR kodu
 Qty	Miktar
+Qty per assembly	Montaj grubu başına miktar
 RCD {} mA	RCD {} mA
 Radian	Radyan
 Radiation	Radyasyon

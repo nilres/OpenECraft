@@ -324,6 +324,8 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Haarat {} ja {}
 Assemblies that contain themselves	Kokoonpanot, jotka sisältävät itsensä
 Assembly	Kojeisto
+Assembly overview	Kokoonpanojen yleiskatsaus
+Assembly part	Kokoonpanon artikkeli
 Asset number	Omaisuusnumero
 Assigned part position	Määritetyn osan positio
 Assigned part position {} does not exist on this device	Määritetyn osan positiota {} ei ole tässä laitteessa
@@ -1429,6 +1431,7 @@ Input delay	Tuloviive
 Input voltage	Tulojännite
 Inputs from	Tulot lähteestä
 Inputs of symbols	Symbolien syötteet
+Inputs used	Käytetyt tulot
 Inrush current	Kytkentävirtasysäys
 Inside (°C)	Sisällä (°C)
 Inside a square: a QR code with this content	Neliön sisällä: QR-koodi, jossa on tämä sisältö
@@ -1871,6 +1874,7 @@ Names structure identifier row {}, which the files do not have	Viittaa rakennetu
 Names {}, which the files do not have	Viittaa kohteeseen {}, jota tiedostoissa ei ole
 Needs the right {}	Vaatii oikeuden {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Ei Excel-työkirja (.xlsx) eikä CSV-tiedosto UTF-8-muodossa
+Nesting level	Sisäkkäisyystaso
 Net {}	Verkko {}
 Nets	Verkot
 Network (m)	Verkko (m)
@@ -2139,6 +2143,7 @@ Output power	Lähtöteho
 Output signal	Lähtösignaali
 Output voltage	Lähtöjännite
 Outputs to	Lähdöt kohteeseen
+Outputs used	Käytetyt lähdöt
 Outside	Ulkopuolella
 Outside lighting	Ulkovalaistus
 Outside of wall {}	Seinän {} ulkopuoli
@@ -2192,6 +2197,7 @@ PLC card 8 digital inputs	PLC-kortti 8 digitaalituloa
 PLC card 8 digital outputs	PLC-kortti 8 digitaalilähtöä
 PLC card data of {} without PLC points	PLC-kortin {} tiedot ilman PLC-liitäntöjä
 PLC card list	PLC-korttiluettelo
+PLC card overview	PLC-korttien yleiskatsaus
 PLC card {} is a CPU without a CPU name	PLC-kortti {} on CPU ilman CPU-nimeä
 PLC card {} is not assigned to a station	PLC-korttia {} ei ole määritetty asemaan
 PLC card {} is not on the rack of {}	PLC-kortti {} ei ole kohteen {} kehikossa
@@ -2592,6 +2598,7 @@ Pushbutton NO	Painike sulkeutuva
 Pyramid roof	Telttakatto
 QR code	QR-koodi
 Qty	Määrä
+Qty per assembly	Määrä kokoonpanoa kohti
 Quality of a JPG, 1 to 100 (default: 90)	JPG-kuvan laatu, 1–100 (oletus: 90)
 Quantity with unit	Suure yksikköineen
 Quick coupling (outlet)	Pikaliitin (lähtö)

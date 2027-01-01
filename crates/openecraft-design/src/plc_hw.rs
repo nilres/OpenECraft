@@ -194,6 +194,14 @@ fn module(prj: &Project, card: &str, data: &PlcCard) -> Module {
     }
 }
 
+/// The module of the card `card`, also of one without structure data.
+pub fn card_module(prj: &Project, card: &str) -> Module {
+    match prj.plc_cards.get(card) {
+        Some(data) => module(prj, card, data),
+        None => module(prj, card, &PlcCard::default()),
+    }
+}
+
 /// Modules of the station of ID `station` (0: of no station), by rack and slot.
 pub fn modules(prj: &Project, station: u64) -> Vec<Module> {
     let mut v: Vec<Module> = prj.plc_cards.iter().filter(|(_, c)| c.station == station).map(|(t, c)| module(prj, t, c)).collect();
