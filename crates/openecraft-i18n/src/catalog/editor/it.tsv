@@ -377,6 +377,7 @@ Bottom right	In basso a destra
 Bottom right corner	Angolo inferiore destro
 Boundary	Confine
 Boxes	Scatole
+Break point: automatic connections do not run across it; a connection drawn there is removed	Punto di taglio: i collegamenti automatici non lo attraversano; un collegamento disegnato lì viene rimosso
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Potere di interruzione rispetto alla corrente di cortocircuito di ogni dispositivo di protezione della rete, interruzione alla corrente di guasto minima alla fine del suo circuito, tenuta al cortocircuito dei cavi e selettività con il dispositivo a monte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quattro conduttori; il collegamento entra da un lato e va agli altri tre, prima al lato opposto
 Bring forward	Porta avanti
@@ -515,6 +516,7 @@ Clearance	Distanza minima
 Click	Clic
 Click a text or a cross reference: follow its link	Clic su un testo o un riferimento incrociato: seguire il suo link
 Click an element in the drawing to edit it.	Fai clic su un elemento del disegno per modificarlo.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Fai clic tra due punti di connessione: nessun collegamento automatico attraversa il punto di taglio, quello disegnato lì viene rimosso · Esc o clic destro per terminare
 Click both ends of the diameter, then the side of the semicircle	Fare clic sulle due estremità del diametro, poi sul lato del semicerchio
 Click centre, then a point on the circle	Fai clic sul centro, poi su un punto del cerchio
 Click in a room to place {}	Fare clic in un locale per posizionare {}
@@ -1469,6 +1471,7 @@ Invert the direction of panning by scrolling	Inverti la direzione dello spostame
 Invert vertically	Inverti verticalmente
 Inverter or charge controller (devices with PV input data)	Inverter o regolatore di carica (dispositivi con dati di ingresso FV)
 Isolines	Isolinee
+It lies on a wire: the connection is not interrupted.	Si trova su un conduttore: il collegamento non è interrotto.
 It stands through the working plane: the points in it are no part of the plane	Attraversa il piano di lavoro: i punti al suo interno non fanno parte del piano
 It takes the place of the bundled template of this name.	Sostituisce il modello incluso con questo nome.
 Items copied: {}	Elementi copiati: {}
@@ -3173,6 +3176,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Il commento o la marcatura non è più nel progetto
 The comparison scheme {} is not there any more	Lo schema di confronto {} non esiste più
 The connection runs from {} to {} now	Ora la connessione va da {} a {}
+The connection was removed at the break point	Il collegamento nel punto di taglio è stato rimosso
 The coordinates start from the page origin again	Le coordinate ripartono dall'origine della pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	La copia viene creata dallo stato salvato sul server di progetto. Le modifiche che altri utenti non hanno ancora salvato non ne fanno parte. Sessioni, blocchi e diritti di accesso non vengono copiati; l'originale resta com'è.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	La copia dell'ultima sessione può contenere modifiche che mancano nella cartella riparata: resta aperta e il progetto riparato si apre in una finestra propria.

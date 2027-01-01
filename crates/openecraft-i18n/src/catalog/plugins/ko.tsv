@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	.(기본값), 없음은 비워 두거나 - 같은 다른 문자
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: 왼쪽 / 위쪽에서 바로 다른 쪽으로, 그 다음 줄기로 · 2: 오른쪽 / 아래쪽에서 같은 방식 · 3: 줄기에서 왼쪽 / 위쪽으로, 그 다음 다른 쪽으로 · 4: 줄기에서 먼저 오른쪽 / 아래쪽으로 (기본 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: 선의 위 / 왼쪽 끝이 가로로 오른쪽 / 아래쪽 가지로 · 2: 왼쪽 / 위쪽 가지로 (기본 2)
+A break point has nothing to change	끊는 점에는 변경할 항목이 없습니다
 A cable definition needs a start and an end point	케이블 정의에는 시작점과 끝점이 필요합니다
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	일반 블라인드: screen, roller_blind, blackout, venetian_25 또는 louvres_80
 A connection needs two different connection points	연결에는 서로 다른 두 연결점이 필요합니다
@@ -1116,6 +1117,7 @@ Place of the second end on the face in mm, without other	other 없이 면 위 �
 Placed by hand: X offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 X 오프셋(mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 Y 오프셋(mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	자리 표시자 값 KEY=값; KEY2=값({OPTION} 사용 가능)
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	끊는 점을 배치합니다. 자동 연결이 이 점을 지나지 않으며, 이 점을 지나 그려진 연결은 양쪽의 다음 연결점 또는 분기까지 제거됩니다
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	네 연결선이 만나는 지점에 브리지를 배치합니다. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽, 다음 왼쪽 / 위쪽, 다음 오른쪽 / 아래쪽으로 갑니다
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	전선 ID와 시작점부터의 길이 비율로 전선에 연결 정의점을 배치합니다. 연결이 해당 번호, 색상, 단면적 및 연결 클래스를 받습니다
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	전선에 연결 정의점을 배치합니다. 연결이 해당 번호, 색상, 단면적 및 연결 클래스를 받습니다

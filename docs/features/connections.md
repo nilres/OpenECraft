@@ -271,10 +271,16 @@ dot, keep their routing then, and turn with the drawing. Every symbol is a list 
 links between its arms; where a wire reaches another symbol, that symbol hands on the
 devices of the arms linked with the one the wire comes in at.
 
+A **break point** (*Insert › Connections › Break point*) keeps two connection points that face each other
+apart: automatic connections do not run across it. Placed on a wire, it removes the connection up to the next
+connection point or branch on both sides. It is drawn as a small cross on the screen only, not in prints and
+exports, and joins no wires; the check reports one with a wire through it. Without the break point, *Auto-connect* draws the
+connection again. Break points of EPLAN macros and project exports are placed as well.
+
 Commands: `add_t_junction` (direction from the wires there when not given), `add_corner`
 (arms from the wires there, e.g. `down left`), `add_crossing` (`line` vertical or
 horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes from), all
-with `autoconnect` to draw the wires to facing connection points, `update_connection_symbol`,
+with `autoconnect` to draw the wires to facing connection points, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
 

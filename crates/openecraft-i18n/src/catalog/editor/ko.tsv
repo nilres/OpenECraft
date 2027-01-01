@@ -368,6 +368,7 @@ Bottom right	오른쪽 아래
 Bottom right corner	오른쪽 아래 모서리
 Boundary	경계
 Boxes	박스
+Break point: automatic connections do not run across it; a connection drawn there is removed	끊는 점: 자동 연결이 이 점을 지나지 않으며, 여기에 그려진 연결은 제거됩니다
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	전원의 각 보호 장치에서 단락 전류 대비 차단 용량, 회로 끝의 최소 고장 전류에서의 차단, 케이블의 단락 내량 및 상위 장치와의 선택 차단.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	브리지: 네 연결선. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽으로 갑니다
 Bring forward	앞으로 가져오기
@@ -501,6 +502,7 @@ Clearance	이격 거리
 Click	클릭
 Click a text or a cross reference: follow its link	텍스트 또는 상호 참조 클릭: 링크 열기
 Click an element in the drawing to edit it.	도면의 요소를 클릭하여 편집하세요.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	두 연결점 사이를 클릭합니다: 자동 연결이 끊는 점을 지나지 않으며, 여기에 그려진 연결은 제거됩니다 · Esc 또는 오른쪽 클릭으로 종료
 Click both ends of the diameter, then the side of the semicircle	지름의 양 끝을 클릭한 다음 반원의 방향을 클릭하세요
 Click centre, then a point on the circle	중심을 클릭한 후 원 위의 점을 클릭하세요
 Click in a room to place {}	방을 클릭하여 {} 배치
@@ -1429,6 +1431,7 @@ Invert the direction of panning by scrolling	스크롤 이동 방향 반전
 Invert vertically	세로 방향 반전
 Inverter or charge controller (devices with PV input data)	인버터 또는 충전 컨트롤러 (태양광 입력 데이터가 있는 장치)
 Isolines	등조도선
+It lies on a wire: the connection is not interrupted.	전선 위에 있습니다: 연결이 끊어지지 않았습니다.
 It stands through the working plane: the points in it are no part of the plane	작업면을 관통해 서 있음: 그 안의 점은 작업면에 속하지 않습니다
 It takes the place of the bundled template of this name.	이 이름의 기본 제공 템플릿을 대신합니다.
 Items copied: {}	복사한 요소: {}
@@ -3072,6 +3075,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
 The comparison scheme {} is not there any more	비교 스키마 {}이(가) 더 이상 없습니다
 The connection runs from {} to {} now	이제 연결이 {}에서 {}(으)로 갑니다
+The connection was removed at the break point	끊는 점의 연결을 제거했습니다
 The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	마지막 세션의 사본에는 복구된 폴더에 없는 변경 사항이 있을 수 있습니다. 사본은 열린 상태로 유지되고 복구된 프로젝트는 별도의 창에서 열립니다.

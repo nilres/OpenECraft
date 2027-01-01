@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (типово), порожньо для відсутності або інший символ, наприклад -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: від лівого / верхнього плеча прямо до іншого плеча, потім до ніжки · 2: те саме від правого / нижнього плеча · 3: від ніжки до лівого / верхнього плеча, потім до іншого · 4: від ніжки спочатку до правого / нижнього плеча (типово 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: верхній / лівий кінець лінії йде впоперек до правого / нижнього плеча · 2: до лівого / верхнього плеча (типово 2)
+A break point has nothing to change	У точки розділення немає чого змінювати
 A cable definition needs a start and an end point	Визначення кабелю потребує початкової та кінцевої точки
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Типовий сонцезахист: screen, roller_blind, blackout, venetian_25 або louvres_80
 A connection needs two different connection points	З'єднанню потрібні дві різні точки підключення
@@ -1132,6 +1133,7 @@ Place of the second end on the face in mm, without other	Місце другог
 Placed by hand: X offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення X першого контакту від точки вставлення в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення Y першого контакту від точки вставлення в мм
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значення заповнювачів KEY=значення; KEY2=значення (можна використовувати {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Розміщує точку розділення: автоматичні з’єднання через неї не проходять, а проведене через неї з’єднання видаляється з обох боків до наступної точки підключення або відгалуження
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Ставить міст, де сходяться чотири проводи: з'єднання надходить з одного боку і йде до трьох інших, спочатку до протилежного, потім до лівого / верхнього, потім до правого / нижнього
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Розміщує точку визначення з’єднання на проводі за його ID і часткою його довжини від початку; з’єднання бере її номер, колір, переріз і клас з’єднання
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Розміщує точку визначення з’єднання на проводі; з’єднання бере її номер, колір, переріз і клас з’єднання

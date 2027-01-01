@@ -368,6 +368,7 @@ Bottom right	右下
 Bottom right corner	右下の角
 Boundary	境界
 Boxes	ボックス
+Break point: automatic connections do not run across it; a connection drawn there is removed	切断点: 自動接続はここを通りません。ここに描かれた接続は削除されます
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	電源系統の各保護機器における短絡電流に対する遮断容量、回路末端の最小故障電流での遮断、ケーブルの短絡耐量、上位機器との選択遮断。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	ブリッジ：4本の接続線。接続は一方の側から入り、他の3方向へ、まず反対側へ向かいます
 Bring forward	前面へ移動
@@ -502,6 +503,7 @@ Clearance	クリアランス
 Click	クリック
 Click a text or a cross reference: follow its link	テキストまたは相互参照をクリック：リンクを開く
 Click an element in the drawing to edit it.	図面内の要素をクリックして編集します。
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	2 つの接続点の間をクリックします: 自動接続は切断点を通らず、そこに描かれた接続は削除されます · Esc または右クリックで終了
 Click both ends of the diameter, then the side of the semicircle	直径の両端をクリックし、次に半円の側をクリック
 Click centre, then a point on the circle	中心をクリックし、次に円周上の点をクリックします
 Click in a room to place {}	部屋をクリックして {} を配置
@@ -1431,6 +1433,7 @@ Invert the direction of panning by scrolling	スクロールによるパンの�
 Invert vertically	垂直方向を反転
 Inverter or charge controller (devices with PV input data)	インバーターまたは充電コントローラー（PV入力データのある機器）
 Isolines	等値線
+It lies on a wire: the connection is not interrupted.	電線上にあります: 接続は切断されていません。
 It stands through the working plane: the points in it are no part of the plane	作業面を貫いて立っています: その中の点は作業面の一部ではありません
 It takes the place of the bundled template of this name.	この名前の組み込みテンプレートの代わりになります。
 Items copied: {}	コピーした要素: {}
@@ -3075,6 +3078,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	コメントまたはマークアップはもうプロジェクトにありません
 The comparison scheme {} is not there any more	比較スキーム {} はもうありません
 The connection runs from {} to {} now	接続は {} から {} になりました
+The connection was removed at the break point	切断点の接続を削除しました
 The coordinates start from the page origin again	座標は再びページの原点から始まります
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	コピーはプロジェクトサーバーに保存されている状態から作成されます。他のユーザーがまだ保存していない変更は含まれません。セッション、ロック、アクセス権はコピーされません。元のプロジェクトはそのままです。
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	前回のセッションのコピーには、修復したフォルダーにない変更が含まれている可能性があります。コピーは開いたままになり、修復したプロジェクトは別のウィンドウで開きます。

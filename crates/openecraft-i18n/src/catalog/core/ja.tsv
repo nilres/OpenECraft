@@ -144,6 +144,7 @@ Arms {} and {}	側{}と{}
 Asset number	資産番号
 Assumed	推定
 Author of the last revision	最終リビジョンの作成者
+Automatic connections do not run across it	自動接続はここを通りません
 Autotransformer 1-phase	単相単巻変圧器
 Autotransformer 1-phase, adjustable	単相単巻変圧器 (可変)
 Autotransformer 3-phase	三相単巻変圧器
@@ -198,6 +199,7 @@ Brake voltage	ブレーキ電圧
 Braking chopper	ブレーキチョッパー
 Braking resistor	ブレーキ抵抗器
 Branches	分岐
+Break point on page {} lies on a wire: the connection is not interrupted	ページ {} の切断点が電線上にあります: 接続は切断されていません
 Breaking capacity (kA)	遮断容量 (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	ページ {} のブリッジがその接続線と合いません：4方向すべてに接続線が必要で、その位置に接続点があってはなりません
 Bridge rectifier	ブリッジ整流器

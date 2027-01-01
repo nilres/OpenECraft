@@ -157,6 +157,7 @@ Arms {} and {}	Kollar {} ve {}
 Asset number	Demirbaş numarası
 Assumed	Varsayım
 Author of the last revision	Son revizyonun yazarı
+Automatic connections do not run across it	Otomatik bağlantılar üzerinden geçmez
 Autotransformer 1-phase	Ototransformatör 1 fazlı
 Autotransformer 1-phase, adjustable	Ototransformatör 1 fazlı, ayarlanabilir
 Autotransformer 3-phase	Ototransformatör 3 fazlı
@@ -214,6 +215,7 @@ Brake voltage	Fren gerilimi
 Braking chopper	Fren kıyıcısı
 Braking resistor	Fren direnci
 Branches	Kollar
+Break point on page {} lies on a wire: the connection is not interrupted	{} sayfasındaki kesme noktası bir telin üzerinde: bağlantı kesilmemiş
 Breaking capacity (kA)	Kesme kapasitesi (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sayfa {} üzerindeki köprü tellerine uymuyor: dört yönde de tel gerekir ve orada bağlantı noktası olmamalı
 Bridge rectifier	Köprü doğrultucu

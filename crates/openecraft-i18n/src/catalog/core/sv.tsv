@@ -158,6 +158,7 @@ Assemblies that contain themselves	Sammansättningar som innehåller sig själva
 Asset number	Inventarienummer
 Assumed	Antaget
 Author of the last revision	Författare till den senaste revisionen
+Automatic connections do not run across it	Automatiska förbindelser går inte över den
 Autotransformer 1-phase	Autotransformator 1-fas
 Autotransformer 1-phase, adjustable	Autotransformator 1-fas, inställbar
 Autotransformer 3-phase	Autotransformator 3-fas
@@ -215,6 +216,7 @@ Brake voltage	Bromsspänning
 Braking chopper	Bromschopper
 Braking resistor	Bromsmotstånd
 Branches	Förgreningar
+Break point on page {} lies on a wire: the connection is not interrupted	Brytpunkten på sidan {} ligger på en ledning: förbindelsen är inte bruten
 Breaking capacity (kA)	Brytförmåga (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Bryggan på sida {} passar inte sina ledare: den behöver en ledare i alla fyra riktningar och ingen anslutningspunkt där
 Bridge rectifier	Bryggriktare

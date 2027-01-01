@@ -11,6 +11,7 @@
 3D topology of a harness: nodes, segments with centre curve, length and bundle diameter, the way of each wire and the problems	Johtosarjan 3D-topologia: solmut, osuudet keskilinjoineen, pituuksineen ja nipun halkaisijoineen, kunkin johtimen reitti sekä ongelmat
 A 19-inch rack is at least {} mm wide, {} mm high and {} mm deep	19 tuuman räkki on vähintään {} mm leveä, {} mm korkea ja {} mm syvä
 A WASM plugin cannot offer '{}'	WASM-lisäosa ei voi tarjota komentoa '{}'
+A break point has nothing to change	Katkaisupisteessä ei ole mitään muutettavaa
 A cable definition needs a start and an end point	Kaapelimääritys tarvitsee alku- ja loppupisteen
 A cable duct has the walls 1 and 2, not {}	Johtokourulla on seinämät 1 ja 2, ei {}
 A cable has the ends 1 and 2, not {}	Kaapelilla on päät 1 ja 2, ei {}
@@ -2129,6 +2130,7 @@ Placed but not drawn	Sijoitettu, mutta ei piirretty
 Placed by hand: X offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen X-siirtymä lisäyspisteestä mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen Y-siirtymä lisäyspisteestä mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Paikkamerkkien arvot KEY=arvo; KEY2=arvo (voi käyttää {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Sijoittaa katkaisupisteen: automaattiset yhteydet eivät kulje sen yli, ja sen läpi piirretty yhteys poistetaan molemmin puolin seuraavaan liitäntäpisteeseen tai haaraan asti
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Sijoittaa sillan kohtaan, jossa neljä johdinta kohtaa: liitos tulee yhdeltä sivulta ja jatkuu kolmelle muulle, ensin vastakkaiselle, sitten vasemmalle / ylemmälle, sitten oikealle / alemmalle
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Sijoittaa yhteyden määrityspisteen johdolle sen tunnuksen ja alusta mitatun pituusosuuden mukaan; yhteys saa sen numeron, värin, poikkipinta-alan ja yhteysluokan
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Sijoittaa yhteyden määrityspisteen johdolle; yhteys saa sen numeron, värin, poikkipinta-alan ja yhteysluokan

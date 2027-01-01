@@ -158,6 +158,7 @@ Assemblies that contain themselves	Assiemi che contengono se stessi
 Asset number	Numero cespite
 Assumed	Ipotizzato
 Author of the last revision	Autore dell'ultima revisione
+Automatic connections do not run across it	I collegamenti automatici non lo attraversano
 Autotransformer 1-phase	Autotrasformatore monofase
 Autotransformer 1-phase, adjustable	Autotrasformatore monofase, regolabile
 Autotransformer 3-phase	Autotrasformatore trifase
@@ -215,6 +216,7 @@ Brake voltage	Tensione del freno
 Braking chopper	Chopper di frenatura
 Braking resistor	Resistenza di frenatura
 Branches	Derivazioni
+Break point on page {} lies on a wire: the connection is not interrupted	Il punto di taglio a pagina {} si trova su un conduttore: il collegamento non è interrotto
 Breaking capacity (kA)	Potere di interruzione (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Il ponte a pagina {} non corrisponde ai suoi conduttori: serve un conduttore nelle quattro direzioni e nessun punto di collegamento lì
 Bridge rectifier	Raddrizzatore a ponte

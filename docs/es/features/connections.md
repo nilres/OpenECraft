@@ -300,11 +300,17 @@ punto, conservan entonces su encaminamiento, y giran con el dibujo. Cada símbol
 lista de vínculos entre sus brazos; donde un hilo llega a otro símbolo, ese símbolo
 transmite los dispositivos de los brazos vinculados con aquel por el que entra el hilo.
 
+Un **punto de corte** (*Insertar › Conexiones › Punto de corte*) mantiene separados dos puntos de conexión
+enfrentados: las conexiones automáticas no lo atraviesan. Colocado sobre un hilo, elimina la conexión hasta el siguiente
+punto de conexión o derivación a ambos lados. Se dibuja como una pequeña cruz solo en la pantalla, no en impresiones ni
+exportaciones, y no une hilos; la comprobación notifica el que atraviesa un hilo. Sin el punto de corte, *Autoconexión*
+vuelve a dibujar la conexión. Los puntos de corte de macros y exportaciones de proyecto de EPLAN también se colocan.
+
 Comandos: `add_t_junction` (la dirección se toma de los hilos que hay allí cuando no se
 indica), `add_corner` (los brazos, de los hilos que hay allí, p. ej. `down left`),
 `add_crossing` (`line` vertical u horizontal, `variant` 1 o 2), `add_bridge`
 (`direction` por la que llega la conexión), todos con `autoconnect` para dibujar los
-hilos hacia los puntos de conexión enfrentados, `update_connection_symbol`,
+hilos hacia los puntos de conexión enfrentados, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (tipo, encaminamiento, vínculos y los hilos de cada uno).
 `autoconnect` admite también los identificadores de símbolos de conexión.
 

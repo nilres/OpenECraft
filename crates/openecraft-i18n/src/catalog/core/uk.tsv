@@ -156,6 +156,7 @@ Arms {} and {}	Плечі {} і {}
 Asset number	Інвентарний номер
 Assumed	Прийнято
 Author of the last revision	Автор останньої ревізії
+Automatic connections do not run across it	Автоматичні з’єднання через неї не проходять
 Autotransformer 1-phase	Автотрансформатор однофазний
 Autotransformer 1-phase, adjustable	Автотрансформатор однофазний, регульований
 Autotransformer 3-phase	Автотрансформатор трифазний
@@ -213,6 +214,7 @@ Brake voltage	Напруга гальма
 Braking chopper	Гальмівний переривник
 Braking resistor	Гальмівний резистор
 Branches	Відгалуження
+Break point on page {} lies on a wire: the connection is not interrupted	Точка розділення на сторінці {} лежить на проводі: з’єднання не розірвано
 Breaking capacity (kA)	Відключна здатність (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Міст на сторінці {} не відповідає своїм проводам: потрібен провід у всіх чотирьох напрямках і жодної точки підключення там
 Bridge rectifier	Мостовий випрямляч

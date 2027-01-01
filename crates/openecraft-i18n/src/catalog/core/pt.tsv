@@ -158,6 +158,7 @@ Assemblies that contain themselves	Conjuntos que contêm a si mesmos
 Asset number	Número do ativo
 Assumed	Presumido
 Author of the last revision	Autor da última revisão
+Automatic connections do not run across it	As conexões automáticas não passam por ele
 Autotransformer 1-phase	Autotransformador monofásico
 Autotransformer 1-phase, adjustable	Autotransformador monofásico, ajustável
 Autotransformer 3-phase	Autotransformador trifásico
@@ -215,6 +216,7 @@ Brake voltage	Tensão do freio
 Braking chopper	Chopper de frenagem
 Braking resistor	Resistor de frenagem
 Branches	Derivações
+Break point on page {} lies on a wire: the connection is not interrupted	O ponto de corte na página {} está sobre um fio: a conexão não está interrompida
 Breaking capacity (kA)	Capacidade de interrupção (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	A ponte na página {} não corresponde aos seus fios: precisa de um fio nas quatro direções e nenhum ponto de conexão ali
 Bridge rectifier	Retificador em ponte
