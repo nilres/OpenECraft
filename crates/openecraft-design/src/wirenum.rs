@@ -514,9 +514,10 @@ pub fn renumber_only(prj: &mut Project, open: &Netlist, bridged: &Netlist, wires
 #[allow(clippy::too_many_lines)]
 fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_fixed: bool, only: Option<&HashSet<u64>>) -> usize {
     let settings = prj.wire_numbering.clone();
-    let step = settings.step.max(1);
+    // Counted in u64: a start near the largest u32 cannot overflow.
+    let step = u64::from(settings.step.max(1));
     let digits = settings.digits as usize;
-    let count_text = |n: u32| format!("{n:0digits$}");
+    let count_text = |n: u64| format!("{n:0digits$}");
     let units = units(prj, open);
     let order = connections_in_order(prj, &units);
     // The connections joined by feed-through terminals take the number of the first of them.
@@ -565,7 +566,7 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
             todo.push(st);
         }
     }
-    let mut counter = settings.start;
+    let mut counter = u64::from(settings.start);
     let mut next_counted = |used: &HashSet<String>| loop {
         let n = format!("{}{}", settings.prefix, count_text(counter));
         counter += step;
@@ -573,7 +574,7 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
             return n;
         }
     };
-    let mut groups: HashMap<String, u32> = HashMap::new();
+    let mut groups: HashMap<String, u64> = HashMap::new();
     let mut per_column: HashMap<(usize, usize), u32> = HashMap::new();
     let mut numbers = Vec::new();
     let mut hoses = 0;
@@ -622,7 +623,7 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
                     .replace("{cross_section}", &cs.replace(' ', ""));
                 let base = format!("{}{base}", settings.prefix);
                 if base.contains("{n}") {
-                    let c = groups.entry(base.clone()).or_insert(settings.start);
+                    let c = groups.entry(base.clone()).or_insert(u64::from(settings.start));
                     loop {
                         let n = base.replace("{n}", &count_text(*c));
                         *c += step;

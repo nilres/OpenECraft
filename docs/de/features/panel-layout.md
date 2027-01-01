@@ -316,6 +316,20 @@ und Koordinaten und die Größen auf Montageplanseiten. Eingabefelder für Grö�
 Befehle: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
 `list_panel_dimensions` und `set_layout_units`.
 
+*Layoutbereich › Ansicht › Gespeicherte Ansichten* legt Ansichten der 3D-Ansicht im Projekt
+ab: Geben Sie einen Namen ein und klicken Sie auf *Ansicht speichern*. Eine Ansicht enthält
+ihr Gehäuse, Richtung und Ort, von denen aus geschaut wird, und was unter *Anzeigen*
+eingeschaltet ist; ein Klick auf ihren Namen stellt all das wieder her. Mit dem Stern führt
+*Start* am Ansichtswürfel zu dieser Ansicht, solange ihr Gehäuse gezeigt wird.
+
+*Anzeigen › Schnitt in 3D* schneidet die 3D-Ansicht an einer Ebene auf: Wählen Sie unten in
+der Ansicht ihre Achse, ziehen Sie den Schieber, und nehmen Sie *Andere Seite* für den Rest.
+Was geschnitten ist, zeigt sein Inneres in Rot. Angeklickt wird nur, was übrig ist. Eine
+gespeicherte Ansicht behält den Schnitt.
+
+Befehle: `save_layout_view`, `set_layout_view`, `delete_layout_view` und
+`list_layout_views`.
+
 ## Kollisions- und Grenzprüfungen
 
 Überlappungen, außerhalb der Platte, zu tief für das Gehäuse einschließlich eines

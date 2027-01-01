@@ -123,3 +123,21 @@ fn an_open_assembly_stands_in_the_room_air() {
     let hot = f.iter().find(|f| f.kind == crate::panel::CheckKind::Thermal && f.items.is_empty()).expect("hot spot");
     assert!(hot.message.contains("room air"), "{}", hot.message);
 }
+
+#[test]
+fn an_absurd_plate_gets_coarser_cells() {
+    let prj = project();
+    for size in [1e6, 1e9, 1e30, f32::MAX] {
+        let e = Enclosure { width: size, height: size, ..prj.layout.enclosures[0].clone() };
+        let map = heat_map(&prj, &e);
+        assert!(map.cell > CELL && map.temps.len() == map.cols * map.rows && map.temps.len() <= MAX_CELLS as usize, "{size}: {} x {}", map.cols, map.rows);
+    }
+}
+
+#[test]
+fn an_absurd_width_shows_one_stretched_model() {
+    assert_eq!(crate::panel::tiles(50_000.0, 5.0), 10_000);
+    for width in [1e7, 1e30, f32::INFINITY] {
+        assert_eq!(crate::panel::tiles(width, 5.0), 1, "{width}");
+    }
+}

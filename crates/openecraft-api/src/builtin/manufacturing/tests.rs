@@ -203,7 +203,7 @@ fn manufacturing_numbers_that_are_no_finite_number_are_refused() {
     let mut prj = demo_project();
     let id = run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1", "segments": "100" })).unwrap()["id"].clone();
     let before = prj.clone();
-    for (bad, message) in [(json!({ "id": id, "x": 1e39, "y": 1 }), "x: 1e+39 is too large"), (json!({ "id": id, "x": 1, "y": -1e39 }), "y: -1e+39 is too large")] {
+    for (bad, message) in [(json!({ "id": id, "x": 1e39, "y": 1 }), "x: 1e+39 is too large (at most 10000000000)"), (json!({ "id": id, "x": 1, "y": -1e39 }), "y: -1e+39 is too large (at most 10000000000)")] {
         assert_eq!(run(&p, &mut prj, "place_copper_bar", bad).unwrap_err(), message);
     }
     for bad in ["D4.2 T1; Dinf T2", "DNaN T1"] {
@@ -346,4 +346,23 @@ fn the_cutting_list_is_kept_by_an_unrelated_edit_and_made_again_after_an_edit_of
     let (thicker, again) = ask(&prj);
     assert!(thicker.rows.iter().any(|r| r[0] == "30x10") && !thicker.rows.iter().any(|r| r[0] == "25x5"), "{:?}", thicker.rows);
     assert_eq!(again, ran + 2);
+}
+
+#[test]
+fn the_programs_of_one_face_and_of_the_bars_have_the_names_of_the_package() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = with_bars();
+    let twin = openecraft_core::panel::Enclosure { id: 9100, name: "+CAB/1".into(), ..prj.layout.enclosures[0].clone() };
+    prj.layout.enclosures[0].name = "+CAB_1".into();
+    prj.layout.enclosures.push(twin);
+    let mut names = std::collections::BTreeSet::new();
+    for enclosure in ["+CAB_1", "+CAB/1"] {
+        let package = run(&p, &mut prj, "manufacturing_handoff", json!({ "enclosure": enclosure, "dry_run": true })).unwrap();
+        let files: Vec<&Value> = package["programs"].as_array().unwrap().iter().map(|f| &f["file"]).collect();
+        for (command, args) in [("cnc_program", json!({ "enclosure": enclosure, "face": "plate" })), ("copper_bar_program", json!({ "enclosure": enclosure }))] {
+            let file = run(&p, &mut prj, command, args).unwrap()["file"].clone();
+            assert!(files.contains(&&file), "{file} is none of {files:?}");
+            assert!(names.insert(file.to_string()), "{file} twice");
+        }
+    }
 }
