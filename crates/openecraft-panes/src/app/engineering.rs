@@ -794,6 +794,7 @@ impl StripKept {
     /// Why the marked terminals `ids`, which move together, stay in their places and on their blocks.
     fn marked(&self, ids: &[u64]) -> Option<&str> {
         self.list.iter().zip(&self.moves).filter(|(t, _)| ids.contains(&t.id)).find_map(|(_, why)| why.as_deref())
+    }
 }
 
 /// The areas of `strip` with their parts and the menu that chooses one. `can`: whether the commands are there, else why not.
