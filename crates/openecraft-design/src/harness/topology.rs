@@ -335,6 +335,9 @@ fn finish(source: Source, nodes: Vec<Node>, mut segments: Vec<Segment>, routes: 
     Topology { source, nodes, segments, routes, skipped: Vec::new() }
 }
 
+/// The way of the first core of a cable: the node it starts at, its segments and what the rules made of it.
+type CoreWay = (usize, Option<Vec<usize>>, Ruled);
+
 /// `h`: in layout coordinates ([`space::in_layout`]); `steps`: of the routing rules for each wire ([`rules::steps`]).
 pub(super) fn stored(h: &Harness, wires: &[HarnessWire], steps: &[WireSteps]) -> Topology {
     let nodes: Vec<Node> = h.nodes.iter().map(|n| Node { id: n.id, name: n.name.clone(), pos: n.pos, connectors: n.connectors.iter().map(|d| d.to_string()).collect(), bend_radius: n.bend_radius }).collect();
@@ -353,7 +356,7 @@ pub(super) fn stored(h: &Harness, wires: &[HarnessWire], steps: &[WireSteps]) ->
     let bundle = Bundle::new(nodes.len(), &segments);
     let (mut routes, mut skipped) = (Vec::new(), Vec::new());
     // The cores of a cable that run between the same nodes take the way of the first of them.
-    let mut cables: HashMap<(&str, usize, usize), (usize, Option<Vec<usize>>, Ruled)> = HashMap::new();
+    let mut cables: HashMap<(&str, usize, usize), CoreWay> = HashMap::new();
     for (i, w) in wires.iter().enumerate() {
         let (route, ruled) = match (node_of(&w.from.0), node_of(&w.to.0)) {
             (Some(a), Some(b)) if w.cable.is_empty() => bundle.led(a, b, steps.get(i)),

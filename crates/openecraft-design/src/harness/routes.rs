@@ -34,6 +34,9 @@ pub type Routes = BTreeMap<ConnectionKey, Bundled>;
 /// How far (mm) from the door leaf a node mounted on nothing belongs to the door.
 const ON_DOOR: f32 = 2.0 * panel::DOOR_BUNDLE;
 
+/// A core of a cable with the nodes it runs between, the smaller one first; `None`: an end is at no node.
+type CoreAt = (ConnectionKey, Option<[usize; 2]>);
+
 /// The door leaf something is on: its enclosure and number; `None`: it is not on a door.
 type Leaf = Option<(usize, usize)>;
 
@@ -88,7 +91,7 @@ pub fn of(prj: &Project, conns: &[Connection], h: &Harness) -> Routes {
         .collect();
     let mut out = Routes::new();
     // Of each cable its cores with the nodes they run between.
-    let mut cables: BTreeMap<&str, Vec<(ConnectionKey, Option<[usize; 2]>)>> = BTreeMap::new();
+    let mut cables: BTreeMap<&str, Vec<CoreAt>> = BTreeMap::new();
     for w in wires.iter().filter(|w| !w.cable.is_empty()) {
         let nodes = t.node_of(&w.from.0).zip(t.node_of(&w.to.0)).map(|(a, b)| [a.min(b), a.max(b)]);
         cables.entry(&w.cable).or_default().push((w.key, nodes));

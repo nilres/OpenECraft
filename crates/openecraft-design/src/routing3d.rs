@@ -1522,6 +1522,19 @@ fn bundled_job(w: &RoutedWire, wire: Option<usize>, b: &crate::harness::routes::
     }
 }
 
+/// Nozzles facing each other closer than the `out` the route runs straight out of both: straight from one to the
+/// other, the route from between them.
+fn between_nozzles(ends: &mut [End; 2], out: f32) {
+    if let (Some(ta), Some(tb), Some(da), Some(db)) = (ends[0].nozzle, ends[1].nozzle, ends[0].leave, ends[1].leave) {
+        let gap = dist(ta, tb);
+        if crate::parts::vec3::dot(da, db) < -0.99 && gap < 2.0 * out + 1.0 {
+            let out = (gap / 2.0 - 1.0).max(0.0);
+            ends[0].point = Some(add(ta, scale(da, out)));
+            ends[1].point = Some(add(tb, scale(db, out)));
+        }
+    }
+}
+
 /// What is to be routed: the cables, hoses and the wires that are no cores of a cable,
 /// in the order they are routed (the cable glands of the line-ups taken, the thickest
 /// cable first).
@@ -1543,16 +1556,7 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         for (end, pin) in ends.iter_mut().zip([h.a, h.b]) {
             at_nozzle(prj, &pos, end, pin, out, &turned);
         }
-        // Nozzles facing each other closer than that: straight from one to the other,
-        // the route from between them.
-        if let (Some(ta), Some(tb), Some(da), Some(db)) = (ends[0].nozzle, ends[1].nozzle, ends[0].leave, ends[1].leave) {
-            let gap = dist(ta, tb);
-            if crate::parts::vec3::dot(da, db) < -0.99 && gap < 2.0 * out + 1.0 {
-                let out = (gap / 2.0 - 1.0).max(0.0);
-                ends[0].point = Some(add(ta, scale(da, out)));
-                ends[1].point = Some(add(tb, scale(db, out)));
-            }
-        }
+        between_nozzles(&mut ends, out);
         let label = if h.number.is_empty() { format!("{} – {}", h.from, h.to) } else { h.number.clone() };
         jobs.push(Job {
             kind: RouteKind::Tube,
