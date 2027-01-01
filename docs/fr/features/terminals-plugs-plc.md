@@ -119,6 +119,13 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+**Type d'une borne** (propriété *Type de borne* : traversée, sectionnement, fusible, commutation, diode, PE, N …) : la fenêtre des borniers l'a dans
+la colonne *Type* et `get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
+`Terminal type` de l'article, sinon c'est une borne de traversée. Le contrôle du bornier nomme aussi une borne dont les points sont reliés à l'intérieur
+mais ont des types de potentiel différents (attribut `potential_type` des points).
+
+**Adresse API derrière une borne ou une broche** : le plan de bornes et le plan de connecteurs ont la colonne *Adresse API* avec les adresses des points API auxquels mène une borne ou une broche, aussi à travers d'autres bornes, ponts et connecteurs. La forme tableau la montre quand le formulaire de rapport la nomme ; les définitions de rapport sur les bornes et les broches l'ont comme `plc_address`. Les potentiels d'alimentation ne nomment aucune adresse.
+
 **Numérotation selon une règle** (fenêtre des borniers et fenêtre des connecteurs, *Numéroter selon une règle…* ; `number_terminals`, `number_plug_pins`) : valeur de départ, pas, préfixe et suffixe, l'ordre (dans l'ordre affiché, page par page, étage par étage, par câbles externes et leurs conducteurs) et ce que deviennent les désignations avec lettres : elles restent, gardent leurs lettres avec un nouveau numéro ou cèdent la place au numéro. Un numéro par bloc change les étages `7`, `8a`, `9b` en `1`, `1a`, `1b`. Les bornes N et PE peuvent rester, avec ou sans numéro omis pour elles. On peut ne numéroter que les lignes marquées, ou que les désignations avec un `?` à la place d'un numéro ; les numéros de toutes les autres sont omis. La fenêtre montre chaque changement avant qu'il soit fait. Les ponts et les blocs restent sur leurs bornes, tout garde sa place sauf si le tri est choisi, et les broches d'un contre-connecteur couplé suivent, de sorte qu'elles s'enfichent toujours.
 
 Une règle qui resservira se garde comme **schéma de numérotation**, un élément de bibliothèque avec un nom : *Enregistrer le schéma* dans la carte, *Schéma* en reprend un (`set_member_numbering`, `list_member_numberings` ; `number_terminals` et `number_plug_pins` avec `scheme`, les autres paramètres donnés modifient sa règle). Il sert aux borniers comme aux connecteurs, une norme du projet peut l'apporter, et enregistrer ou retirer un schéma ne renumérote rien.

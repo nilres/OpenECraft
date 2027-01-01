@@ -288,6 +288,7 @@ Floor plan	Pianta
 Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
+Fluid power	Fluidica
 Format	Formato
 Forms and frames	Moduli e cornici
 Frame	Cornice
@@ -322,6 +323,7 @@ Harness data	Dati cablaggio
 Harness tag, e.g. -WH1	Sigla del cablaggio, ad es. -WH1
 Harness {} has no wires	Il cablaggio {} non ha conduttori
 Harnesses	Cablaggi
+Harnesses in the bill of materials	Cablaggi nella distinta base
 Heating	Riscaldamento
 Height	Altezza
 Height above floor	Altezza dal pavimento
@@ -588,6 +590,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
+Only {} connected	Solo {} collegato
 Open	Aperto
 Open link	Apri collegamento
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
@@ -718,6 +721,7 @@ Project management	Gestione progetti
 Project manager	Capo progetto
 Project name	Nome progetto
 Project properties	Proprietà progetto
+Project the macro was made in	Progetto in cui è stata creata la macro
 Properties	Proprietà
 Property	Proprietà
 Prospective fault current at the origin (kA)	Corrente di guasto presunta all'origine (kA)
@@ -830,12 +834,12 @@ Search	Cerca
 Search parts	Cerca articoli
 Searching…	Ricerca in corso…
 Section	Sezione
+Section of the option	Sezione dell'opzione
 Segment	Tratto
 Segment {} already exists	Il segmento {} esiste già
 Select	Seleziona
 Select a part in the tree or create a new one.	Seleziona un articolo nell'albero o creane uno nuovo.
 Selection list	Elenco di selezione
-Sensor	Sensore
 Sensors, switches, pushbuttons	Sensori, interruttori, pulsanti
 Separator text	Testo separatore
 Server	Server
@@ -843,6 +847,7 @@ Service space	Spazio di servizio
 Settings	Impostazioni
 Shape	Forma
 Sheets	Fogli
+Shield	Schermo
 Short-circuit current	Corrente di cortocircuito
 Short-circuit voltage	Tensione di cortocircuito
 Show history	Mostra cronologia
@@ -877,6 +882,7 @@ Smallest illuminance	Illuminamento minimo
 Solenoid not linked	Bobina non collegata
 Sort by	Ordina per
 Source	Fonte
+Source of the macro, e.g. a drawing number	Fonte della macro, ad es. un numero di disegno
 Spare	Riserva
 Stairs	Scale
 Stand-offs	Distanziali
@@ -1040,6 +1046,7 @@ Value	Valore
 Variant	Variante
 Variant of the macro (default: its first)	Variante della macro (predefinito: la prima)
 Version	Versione
+Version of the macro, e.g. 1.2	Versione della macro, ad es. 1.2
 View	Visualizza
 Viewer	Visualizzatore
 Visual inspection	Esame a vista

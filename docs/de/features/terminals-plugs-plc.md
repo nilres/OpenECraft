@@ -120,6 +120,13 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
+**Typ einer Klemme** (Eigenschaft *Klemmentyp*: Durchgang, Trennklemme, Sicherung, Schaltklemme, Diode, PE, N …): Das Leistenfenster hat ihn in
+der Spalte *Typ*, `get_strip` als `type`. Ist keiner eingegeben, kommt er vom Symbol (PE-, N-, Trenn- und Sicherungsklemmen), sonst aus den technischen Daten
+`Terminal type` des Artikels, sonst ist es eine Durchgangsklemme. Die Prüfung der Leiste nennt auch eine Klemme, deren Anschlüsse innen verbunden
+sind, aber verschiedene Potentialarten haben (Attribut `potential_type` der Anschlüsse).
+
+**SPS-Adresse hinter einer Klemme oder einem Pin**: Der Klemmenplan und der Steckerplan haben die Spalte *SPS-Adresse* mit den Adressen der SPS-Punkte, zu denen eine Klemme oder ein Pin führt, auch über weitere Klemmen, Brücken und Stecker. Die Tabellenform zeigt sie, wenn das Berichtsformular sie nennt; Auswertungsdefinitionen über Klemmen und Steckerstifte haben sie als `plc_address`. Versorgungspotentiale nennen keine Adresse.
+
 **Nummerieren nach Regel** (Leistenfenster und Steckerfenster, *Nach Regel nummerieren…*; `number_terminals`, `number_plug_pins`): Startwert, Schrittweite, Präfix und Suffix, die Reihenfolge (in der angezeigten Reihenfolge, Seite für Seite, Etage für Etage, nach externen Kabeln und ihren Adern) und was mit Bezeichnungen mit Buchstaben geschieht: Sie bleiben, behalten ihre Buchstaben mit einer neuen Nummer oder weichen der Nummer. Eine Nummer je Block macht aus den Etagen `7`, `8a`, `9b` die Bezeichnungen `1`, `1a`, `1b`. N- und PE-Klemmen können bleiben, mit oder ohne eine für sie ausgelassene Nummer. Es lassen sich nur markierte Zeilen oder nur Bezeichnungen mit einem `?` anstelle einer Nummer nummerieren; die Nummern aller anderen werden ausgelassen. Das Fenster zeigt jede Änderung, bevor sie gemacht wird. Brücken und Blöcke bleiben auf ihren Klemmen, alles behält seinen Platz, wenn nicht Sortieren gewählt ist, und die Pins eines gekoppelten Gegensteckers folgen, sodass sie weiter ineinander stecken.
 
 Eine Regel, die wieder gebraucht wird, bleibt als **Nummerierungsschema** erhalten, ein Bibliothekselement mit Namen: *Schema speichern* in der Karte, *Schema* übernimmt eines (`set_member_numbering`, `list_member_numberings`; `number_terminals` und `number_plug_pins` mit `scheme`, die anderen angegebenen Parameter ändern seine Regel). Es gilt für Leisten und Stecker, eine Norm des Projekts kann es mitbringen, und Speichern oder Entfernen nummeriert nichts neu.
