@@ -414,7 +414,7 @@ impl Made {
         if let Some(d) = variants.get(key) {
             return Some(d.clone());
         }
-        let u = self.list.iter().find(|u| u.key == library)?;
+        let u = found(&self.list, library)?;
         let drawn = inputs::resolve(u, &inputs::values_of(key)).0;
         let def = Arc::new(SymbolDef { key: intern(key), ..to_def(&drawn) });
         if variants.len() >= MAX_VARIANTS {
@@ -461,7 +461,7 @@ pub fn project_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol>
     }
     let table = prj.symbol_table();
     let (standard, _) = table.standards.as_deref()?.own_standard(key, false)?;
-    prj.standards.libraries.get(standard)?.symbol.iter().find(|u| u.key == key)
+    held(prj, standard, key)
 }
 
 /// Installs definitions without replacing local revisions; returns a key per input. The manual
@@ -674,9 +674,51 @@ struct Own {
     made: Arc<Made>,
 }
 
+/// The shipped symbol a symbol of a standard with the item number `u.number` stands for (roadmap 3.7): the number is the
+/// same in every library, whatever the key. The single-line symbols are a set of their own with the same numbers.
+fn shipped_of_number(u: &UserSymbol) -> Option<&'static str> {
+    /// The keys of the multi-line and of the single-line symbols by their numbers.
+    static KEYS: OnceLock<[HashMap<crate::item_number::ItemNumber, &'static str>; 2]> = OnceLock::new();
+    let number = crate::item_number::ItemNumber::parse(&u.number).filter(|_| u.key.starts_with(PREFIX))?;
+    let keys = KEYS.get_or_init(|| {
+        let mut keys = [HashMap::new(), HashMap::new()];
+        for d in symbols::library().iter().filter(|d| symbols::alias(d.key).is_none()) {
+            if let Some(number) = crate::item_schemes::symbol_number(d.key) {
+                keys[usize::from(d.category == Category::SingleLine)].entry(number.clone()).or_insert(d.key);
+            }
+        }
+        keys
+    });
+    keys[usize::from(u.single_line)].get(&number).copied()
+}
+
+/// The symbols of a standard with the keys they are found by: their own, and the shipped one of their item number
+/// while no symbol of the standard has that key.
+fn found_keys(list: &crate::model::symlib::SymbolList) -> impl Iterator<Item = (&str, &UserSymbol)> {
+    let numbered = list.iter().filter_map(|u| Some((shipped_of_number(u)?, u))).filter(|(key, _)| !list.iter().any(|u| u.key == *key));
+    list.iter().map(|u| (u.key.as_str(), u)).chain(numbered)
+}
+
+/// The symbol of [`found_keys`] for one key. Asked for every placed symbol, so numbers are compared as texts first.
+fn found<'a>(list: &'a crate::model::symlib::SymbolList, key: &str) -> Option<&'a UserSymbol> {
+    list.iter().find(|u| u.key == key).or_else(|| {
+        let number = crate::item_schemes::symbol_number(key)?.to_string();
+        list.iter().find(|u| u.number.trim() == number && shipped_of_number(u) == Some(key))
+    })
+}
+
+/// The symbol the project holds for `standard` that draws the key `key`, by its key or its item number.
+pub fn held<'a>(prj: &'a Project, standard: &str, key: &str) -> Option<&'a UserSymbol> {
+    found(&prj.standards.libraries.get(standard)?.symbol, key)
+}
+
 impl Own {
     fn of(standard: &str, list: &crate::model::symlib::SymbolList) -> Own {
-        let defs = list.iter().rev().map(|u| (u.key.clone(), Arc::new(to_def(u)))).collect();
+        // The first of several wins; a symbol found by its number is drawn under the key placed.
+        let mut defs = HashMap::new();
+        for (key, u) in found_keys(list) {
+            defs.entry(key.to_string()).or_insert_with(|| Arc::new(if u.key == key { to_def(u) } else { SymbolDef { key: intern(key), ..to_def(u) } }));
+        }
         Own { standard: standard.into(), defs: Arc::new(defs), made: Arc::new(Made { list: list.clone(), ..Made::default() }) }
     }
 }
@@ -870,7 +912,7 @@ pub struct OtherThanShipped {
 
 /// The symbols of the standards that are drawn in place of a shipped one and differ from it in more than the drawing.
 pub fn other_than_shipped(prj: &Project) -> Vec<OtherThanShipped> {
-    let keys: BTreeSet<&str> = prj.standards.libraries.values().flat_map(|l| l.symbol.iter()).map(|u| u.key.as_str()).filter(|k| !k.is_empty() && !k.starts_with(PREFIX)).collect();
+    let keys: BTreeSet<&str> = prj.standards.libraries.values().flat_map(|l| found_keys(&l.symbol)).map(|(key, _)| key).filter(|k| !k.is_empty() && !k.starts_with(PREFIX)).collect();
     if keys.is_empty() {
         return Vec::new();
     }
@@ -923,7 +965,7 @@ pub(crate) fn same_points(key: &str, old: &[(String, P)], new: &[(String, P)]) -
 /// have to stay. The points are compared by designation and position, and by their order, by which a placed symbol keeps
 /// its designations; the first symbol is named with those that differ.
 pub fn refuse_other_points(before: &Project, after: &Project) -> Result<(), String> {
-    let held = |prj: &Project| -> BTreeSet<String> { prj.standards.libraries.values().flat_map(|l| l.symbol.iter()).map(|u| u.key.clone()).collect() };
+    let held = |prj: &Project| -> BTreeSet<String> { prj.standards.libraries.values().flat_map(|l| found_keys(&l.symbol)).map(|(key, _)| key.to_string()).collect() };
     let mut keys = held(before);
     keys.append(&mut held(after));
     if keys.is_empty() {

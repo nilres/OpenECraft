@@ -70,6 +70,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod schemes_ui;
 mod standards_ui;
 mod replay_ui;
 mod library_sync_ui;
@@ -407,6 +408,7 @@ pub struct App {
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
+    schemes_ui: schemes_ui::SchemesUi,
     standards_ui: standards_ui::StandardsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
@@ -892,6 +894,7 @@ impl App {
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),
+            schemes_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
             library_reads: Default::default(),
@@ -2393,6 +2396,7 @@ impl App {
             (&mut self.replay_ui.open, Pane::Tool(T::ReplayConflicts)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.standards_ui.open, Pane::Tool(T::Standards)),
+            (&mut self.schemes_ui.open, Pane::Tool(T::Schemes)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),

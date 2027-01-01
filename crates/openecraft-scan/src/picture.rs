@@ -11,16 +11,29 @@ pub struct Sheet {
     pub paper: f32,
 }
 
+/// Whether memory is reserved for a picture of `w` × `h` pixels: it has a size and at
+/// most [`MAX_PIXELS`]. Asked before a page or a picture is made or decoded.
+pub(crate) fn fits(w: usize, h: usize) -> bool {
+    w > 0 && h > 0 && w.checked_mul(h).is_some_and(|n| n <= MAX_PIXELS)
+}
+
 /// The sheets of the file `name`: the pages of a PDF file, or the one picture of any
 /// other (pixels taken at 150 dpi).
 pub fn read(name: &str, bytes: &[u8]) -> Result<Vec<Sheet>, String> {
     if crate::pdf::is_pdf(bytes) {
         return crate::pdf::pages(bytes);
     }
-    let img = image::load_from_memory(bytes).map_err(|e| tr_fmt!("{} is not a picture or PDF file: {}", name, e))?;
-    if img.width() as usize * img.height() as usize > MAX_PIXELS {
-        return Err(tr_fmt!("The image is too large ({} × {} pixels)", img.width(), img.height()));
+    let bad = |e: &dyn std::fmt::Display| tr_fmt!("{} is not a picture or PDF file: {}", name, e);
+    let format = image::guess_format(bytes).map_err(|e| bad(&e))?;
+    // The size from the header, before the decoder reserves the pixels.
+    let (w, h) = image::ImageReader::with_format(std::io::Cursor::new(bytes), format).into_dimensions().map_err(|e| bad(&e))?;
+    if w == 0 || h == 0 {
+        return Err(bad(&format!("{w} × {h}")));
     }
+    if !fits(w as usize, h as usize) {
+        return Err(tr_fmt!("The image is too large ({} × {} pixels)", w, h));
+    }
+    let img = image::load_from_memory_with_format(bytes, format).map_err(|e| bad(&e))?;
     // Transparent parts on white.
     let rgba = img.to_rgba8();
     let px = rgba
