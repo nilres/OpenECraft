@@ -1158,7 +1158,7 @@ Its height above the ground level of the plant in mm	Sen korkeus laitoksen maanp
 Its name	Sen nimi
 Its northing in the coordinate reference system in m	Sen pohjoiskoordinaatti koordinaattijärjestelmässä metreinä
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Yhdistä uuden tunnuksen laitteeseen, jos se on olemassa: toiminnot, osat ja tiedot siirtyvät siihen (oletus: pois)
-Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Yhdistää riviliitinriman liittimiä kerrosriviliittimiksi riman järjestyksessä: kaikki yhdeksi tai annetun kerrosmäärän ryhmiin (kahdeksan liitintä kolmen ryhmissä antaa kaksi lohkoa ja kaksi yksittäistä); nimitykset ja sillat säilyvät
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Yhdistää riviliitinriman liittimiä kerrosriviliittimiksi riman järjestyksessä: kaikki yhdeksi tai annetun kerrosmäärän ryhmiin (kymmenen liitintä neljän ryhmissä antaa kaksi lohkoa ja kaksi yksittäistä); nimitykset ja sillat säilyvät
 Jumper number	Siltanumero
 Jumper number as get_strip shows it: the terminal joins that jumper, another number begins one; 0 takes it off its jumper	Siltanumero komennon get_strip mukaisesti: riviliitin liittyy kyseiseen siltaan, toinen numero aloittaa uuden; 0 irrottaa sen sillastaan
 Junction paths need distinct valid connection point indexes	Haaroituspolut tarvitsevat erilliset kelvolliset liitäntäpisteindeksit

@@ -635,7 +635,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Její barva (index barvy AutoCAD, 1 až 255)
 Its name	Její název
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Sloučit s přístrojem nového označení, pokud existuje: funkce, díly a data přejdou na něj (výchozí: vypnuto)
-Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Spojí svorky svorkovnice do vícepatrových svorek v pořadí svorkovnice: všechny do jedné, nebo do skupin se zadaným počtem pater (osm svorek po třech dá dva bloky a dvě jednotlivé); označení a propojky zůstávají
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Spojí svorky svorkovnice do vícepatrových svorek v pořadí svorkovnice: všechny do jedné, nebo do skupin se zadaným počtem pater (deset svorek po čtyřech dá dva bloky a dvě jednotlivé); označení a propojky zůstávají
 Jumper number	Číslo propojky
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů

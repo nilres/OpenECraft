@@ -661,7 +661,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Rengi (AutoCAD renk dizini, 1 ile 255 arası)
 Its name	Adı
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Varsa yeni etiketin cihazıyla birleştirir: fonksiyonlar, parçalar ve veriler ona geçer (varsayılan kapalı)
-Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (eight terminals in threes give two blocks and two single ones); designations and jumpers stay	Bir şeridin klemenslerini şerit sırasına göre katlı klemenslerde birleştirir: hepsini tek klemenste ya da verilen kat sayısında gruplar halinde (üçerli sekiz klemens iki blok ve iki tekli verir); tanımlar ve köprüler kalır
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Bir şeridin klemenslerini şerit sırasına göre katlı klemenslerde birleştirir: hepsini tek klemenste ya da verilen kat sayısında gruplar halinde (dörderli on klemens iki blok ve iki tekli verir); tanımlar ve köprüler kalır
 Jumper number	Köprü numarası
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bağlantıları koru (varsayılan): bağlı teller uzar, taşınan teller bittikleri bağlantı noktalarında ve tellerde kalır; false onları ayırır
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Koruma derecesini koru: filtreli fanlar yerine ısı eşanjörü veya soğutma ünitesi
