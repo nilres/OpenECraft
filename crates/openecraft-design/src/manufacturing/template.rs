@@ -76,7 +76,7 @@ M30
 ";
 
 /// The placeholders of every section.
-pub const SHEET: &[&str] = &["enclosure", "sheet", "width", "height", "thickness", "depth"];
+pub const SHEET: &[&str] = &["enclosure", "sheet", "program", "width", "height", "thickness", "depth"];
 const TOOL: &[&str] = &["tool", "tool_name", "diameter", "speed", "feed", "plunge"];
 const PLACE: &[&str] = &["x", "y", "item", "seq"];
 
@@ -411,6 +411,7 @@ pub fn program(plan: &Plan, m: &Machine) -> String {
     let sheet = vec![
         ("enclosure", clean(&plan.enclosure)),
         ("sheet", plan.sheet.clone()),
+        ("program", plan.program.clone()),
         ("width", t.number(plan.width)),
         ("height", t.number(plan.height)),
         ("thickness", t.number(plan.thickness)),
