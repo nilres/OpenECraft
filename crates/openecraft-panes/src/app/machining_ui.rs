@@ -415,7 +415,7 @@ fn sheets_table(ui: &mut egui::Ui, prj: &Project, rows: &[SheetRow], all: &[Mach
         Column::new("program", tr("Program")).min(120.0),
         Column::new("actions", "").fixed(32.0),
     ];
-    let mut table = Table::new(ui, "machining_sheets", &cols).max_height(320.0);
+    let mut table = Table::new(ui, "machining_sheets", &cols).max_height(320.0).scrolled();
     let order = arrange(ui, &mut table, &cells);
     let own = &prj.layout.manufacturing.face_machines;
     table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
@@ -685,21 +685,23 @@ fn machine_row(ui: &mut egui::Ui, prj: &Project, all: &[Machine], may: bool, st:
             st.machine = id;
         }
         let Some(m) = all.iter().find(|m| m.id == st.machine) else { return };
-        ui.add_enabled_ui(may, |ui| {
-            if icons::text_button(ui, Icon::Plus, tr("Copy as a new machine")).clicked() {
-                let machine = Machine { id: free_id(all, &m.id), name: tr_fmt!("{} (copy)", m.name), ..m.clone() };
-                st.draft = Some(Draft { machine, from: None });
-            }
-            let own = prj.layout.manufacturing.machines.iter().any(|x| x.id == m.id);
-            if own && icons::text_button(ui, Icon::Delete, tr("Remove from the project")).on_hover_text(tr("A built-in machine is as it was again")).clicked() {
-                steps.push(("set_cnc_machine", json!({ "id": m.id, "remove": true })));
-            }
-            if icons::text_button(ui, Icon::Upload, tr("Load machine…")).clicked() {
-                out.load_machine = true;
-            }
-        });
         if icons::text_button(ui, Icon::Download, tr("Save machine…")).on_hover_text(tr("The machine with its tools, exceptions and program format as a file for other projects")).clicked() {
             out.export = Some(("cnc_machine", format!("{}.json", m.id), json!({ "machine": m.id })));
+        }
+        // The rest changes the project. Not in a part of its own: that would not wrap with the row.
+        if !may {
+            ui.disable();
+        }
+        if icons::text_button(ui, Icon::Upload, tr("Load machine…")).clicked() {
+            out.load_machine = true;
+        }
+        if icons::text_button(ui, Icon::Plus, tr("Copy as a new machine")).clicked() {
+            let machine = Machine { id: free_id(all, &m.id), name: tr_fmt!("{} (copy)", m.name), ..m.clone() };
+            st.draft = Some(Draft { machine, from: None });
+        }
+        let own = prj.layout.manufacturing.machines.iter().any(|x| x.id == m.id);
+        if own && icons::text_button(ui, Icon::Delete, tr("Remove from the project")).on_hover_text(tr("A built-in machine is as it was again")).clicked() {
+            steps.push(("set_cnc_machine", json!({ "id": m.id, "remove": true })));
         }
     });
 }
@@ -824,7 +826,7 @@ fn tools_table(ui: &mut egui::Ui, m: &mut Machine) {
         Column::new("actions", "").fixed(32.0),
     ];
     let cells: Vec<[String; 4]> = m.tools.iter().map(|t| [t.number.to_string(), t.kind.title().into(), t.diameter.to_string(), t.height.to_string()]).collect();
-    let mut table = Table::new(ui, "machining_tools", &cols).max_height(260.0);
+    let mut table = Table::new(ui, "machining_tools", &cols).max_height(260.0).scrolled();
     let order = arrange(ui, &mut table, &cells);
     let mut remove = None;
     table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
@@ -881,7 +883,7 @@ fn exceptions_table(ui: &mut egui::Ui, m: &mut Machine) {
     if !m.exceptions.is_empty() {
         let cols = [Column::new("diameter", tr("Diameter")).min(80.0), Column::new("tool", tr("Tool")).min(140.0), Column::new("actions", "").fixed(32.0)];
         let cells: Vec<[String; 2]> = m.exceptions.iter().map(|x| [x.diameter.to_string(), shown(x.tool)]).collect();
-        let mut table = Table::new(ui, "machining_exceptions", &cols).max_height(160.0);
+        let mut table = Table::new(ui, "machining_exceptions", &cols).max_height(160.0).scrolled();
         let order = arrange(ui, &mut table, &cells);
         table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
             let i = order[row.index()];
