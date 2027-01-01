@@ -802,3 +802,52 @@ fn the_wire_colours_of_a_page_follow_the_project_while_the_netlist_stays() {
     prj.pages[gone.0].wires.retain(|w| w.id != gone.1);
     check(&prj, "a wire deleted");
 }
+
+/// F06.4: wire type and part come from the wire or its point, else the class, the potential, the project; each
+/// level wins in turn and is named, and a project without them is stored as before.
+#[test]
+fn wire_type_and_part_have_a_default_on_every_level() {
+    use openecraft_core::potentials::{data_of_wire, ConnectionClass, WireData};
+    let mut prj = Project::new_default();
+    let (_, fused) = branch(&mut prj, "fuse");
+    sym(&mut prj, "lamp", 100.0, 144.0, "-P1", "");
+    prj.fix_next_id();
+    let before = prj.to_json();
+    let data = |prj: &Project| -> WireData { data_of_wire(prj, &Netlist::build(prj, true), &Netlist::build(prj, false), fused) };
+    let listed = |prj: &Project| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let all = openecraft_core::netlist::connections(prj, &nl, &open);
+        let c = all.iter().find(|c| c.wires.iter().any(|w| w.1 == fused)).expect("from the fuse to the lamp");
+        (c.wire_type.clone(), c.part.clone())
+    };
+    let expect = |prj: &Project, name: &str, source: Source| {
+        let d = data(prj);
+        assert_eq!((d.wire_type.as_str(), d.part.as_str()), (format!("T-{name}").as_str(), format!("P-{name}").as_str()));
+        assert_eq!((&d.wire_type_source, &d.part_source), (&source, &source));
+        assert_eq!(listed(prj), (d.wire_type, d.part));
+    };
+    assert_eq!(data(&prj), WireData::default());
+    // The project default is for connections without a defined potential.
+    (prj.wire_defaults.wire_type, prj.wire_defaults.part) = ("T-project".into(), "P-project".into());
+    assert_eq!(listed(&prj), (String::new(), String::new()));
+    let defs = std::mem::take(&mut prj.potentials);
+    expect(&prj, "project", Source::Default);
+    prj.potentials = defs;
+    let l1 = prj.potentials.iter_mut().find(|d| d.name == "L1").unwrap();
+    (l1.wire_type, l1.part) = ("T-potential".into(), "P-potential".into());
+    expect(&prj, "potential", Source::Potential("L1".into()));
+    prj.connection_classes.push(ConnectionClass { name: "Main".into(), wire_type: "T-class".into(), part: "P-class".into(), ..Default::default() });
+    let wire = |prj: &mut Project, f: &dyn Fn(&mut Wire)| f(prj.pages[0].wires.iter_mut().find(|w| w.id == fused).unwrap());
+    wire(&mut prj, &|w| w.class = "Main".into());
+    expect(&prj, "class", Source::Class("Main".into()));
+    let reloaded = Project::read_json(&prj.to_json()).unwrap();
+    expect(&reloaded, "class", Source::Class("Main".into()));
+    wire(&mut prj, &|w| w.wire_type = "T-own".into());
+    let id = prj.new_id();
+    let mut cd = openecraft_core::model::ConnDef { id, pos: p(100.0, 130.0), part: "P-own".into(), ..Default::default() };
+    cd.bind(&prj.pages[0].wires);
+    prj.pages[0].conn_defs.push(cd);
+    expect(&prj, "own", Source::Manual);
+    let clean = Project::read_json(&before).unwrap();
+    assert!(!clean.to_json().contains("wire_type"), "left out while empty");
+}

@@ -34,7 +34,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_potential",
-        help: tr_const!("Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire"),
+        help: tr_const!("Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class"),
         params: &[
             param("name", Kind::Str, tr_const!("Potential name, e.g. L1 or +24V")),
             optional("new_name", Kind::Str, tr_const!("New name")),
@@ -42,6 +42,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("voltage", Kind::Str, tr_const!("Voltage, e.g. 400 V AC")),
             optional("color", Kind::Str, tr_const!("Wire colour (IEC 60757), e.g. BK")),
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 1.5 mm²")),
+            optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
+            optional("part", Kind::Str, tr_const!("Part number of the wire")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: set_potential,
@@ -54,10 +56,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_wire_defaults",
-        help: tr_const!("Sets the wire colour and cross-section of nets without a defined potential (empty = none)"),
+        help: tr_const!("Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)"),
         params: &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 0.75 mm²")),
+            optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
+            optional("part", Kind::Str, tr_const!("Part number of the wire")),
         ],
         run: set_wire_defaults,
     },
@@ -104,6 +108,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour (IEC 60757), e.g. BK")),
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 1.5 mm²")),
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
+            optional("part", Kind::Str, tr_const!("Part number of the wire")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: set_connection_class,
@@ -137,6 +142,8 @@ fn def_json(d: &PotentialDef) -> Value {
         "voltage": d.voltage,
         "color": d.color,
         "cross_section": d.cross_section,
+        "wire_type": d.wire_type,
+        "part": d.part,
         "description": d.description,
     })
 }
@@ -148,6 +155,7 @@ fn class_json(prj: &Project, c: &ConnectionClass) -> Value {
         "color": c.color,
         "cross_section": c.cross_section,
         "wire_type": c.wire_type,
+        "part": c.part,
         "description": c.description,
         "wires": wires,
     })
@@ -160,7 +168,7 @@ fn classes(prj: &Project) -> Value {
 fn list(prj: &Project) -> Result<Value, String> {
     Ok(json!({
         "potentials": prj.potentials.iter().map(def_json).collect::<Vec<_>>(),
-        "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section },
+        "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section, "wire_type": prj.wire_defaults.wire_type, "part": prj.wire_defaults.part },
         "wire_colors": prj.wire_colors,
         "color_codes": prj.wire_defaults.colors.iter().map(code_json).collect::<Vec<_>>(),
     }))
@@ -203,7 +211,7 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(k) = kind {
             d.kind = k;
         }
-        for (field, value) in [("voltage", &mut d.voltage), ("description", &mut d.description)] {
+        for (field, value) in [("voltage", &mut d.voltage), ("wire_type", &mut d.wire_type), ("part", &mut d.part), ("description", &mut d.description)] {
             if let Some(v) = a.str(field) {
                 *value = v.trim().into();
             }
@@ -250,7 +258,7 @@ fn set_connection_class(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
         };
         let c = &mut prj.connection_classes[i];
-        for (field, value) in [("wire_type", &mut c.wire_type), ("description", &mut c.description)] {
+        for (field, value) in [("wire_type", &mut c.wire_type), ("part", &mut c.part), ("description", &mut c.description)] {
             if let Some(v) = a.str(field) {
                 *value = v.trim().into();
             }
@@ -299,6 +307,11 @@ fn set_wire_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(v) = cross {
             prj.wire_defaults.cross_section = v;
+        }
+        for (field, value) in [("wire_type", &mut prj.wire_defaults.wire_type), ("part", &mut prj.wire_defaults.part)] {
+            if let Some(v) = a.str(field) {
+                *value = v.trim().into();
+            }
         }
         list(prj)
     })

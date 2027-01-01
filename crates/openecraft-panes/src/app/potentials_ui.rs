@@ -54,7 +54,7 @@ pub fn color_field(ui: &mut egui::Ui, palette: Palette, value: &mut String, auto
 
 /// The values of a class as one line: `BU  0.75 mm²  H07V-K`.
 pub fn class_values(c: &ConnectionClass) -> String {
-    [&c.color, &c.cross_section, &c.wire_type].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join("  ")
+    [&c.color, &c.cross_section, &c.wire_type, &c.part].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join("  ")
 }
 
 /// Connection class field of the values of connections: a menu of the classes of the project and none; what is no class is
@@ -163,6 +163,8 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     Column::new("voltage", tr("Voltage")),
                     Column::new("color", tr("Colour")),
                     Column::new("cross_section", tr("Cross-section")),
+                    Column::new("wire_type", tr("Wire type")),
+                    Column::new("part", tr("Part")),
                     Column::new("description", tr("Description")),
                     Column::new("wires", tr("Wires")),
                     Column::new("actions", "").fixed(32.0),
@@ -177,8 +179,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                             2 => prj.potentials.iter().take(500).map(|d| d.voltage.as_str()).collect(),
                             3 => prj.potentials.iter().take(500).map(|d| d.color.as_str()).collect(),
                             4 => prj.potentials.iter().take(500).map(|d| d.cross_section.as_str()).collect(),
-                            5 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
-                            6 => pot_wires.iter().take(500).map(String::as_str).collect(),
+                            5 => prj.potentials.iter().take(500).map(|d| d.wire_type.as_str()).collect(),
+                            6 => prj.potentials.iter().take(500).map(|d| d.part.as_str()).collect(),
+                            7 => prj.potentials.iter().take(500).map(|d| d.description.as_str()).collect(),
+                            8 => pot_wires.iter().take(500).map(String::as_str).collect(),
                             _ => Vec::new(),
                         }
                     });
@@ -189,8 +193,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                         2 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.voltage.as_str())),
                         3 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.color.as_str())),
                         4 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.cross_section.as_str())),
-                        5 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
-                        6 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
+                        5 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.wire_type.as_str())),
+                        6 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.part.as_str())),
+                        7 => pot_table.fit_content(ui, col, prj.potentials.iter().map(|d| d.description.as_str())),
+                        8 => pot_table.fit_content(ui, col, pot_wires.iter().map(String::as_str)),
                         _ => {}
                     }
                 }
@@ -203,8 +209,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                             2 => prj.potentials[i].voltage.as_str(),
                             3 => prj.potentials[i].color.as_str(),
                             4 => prj.potentials[i].cross_section.as_str(),
-                            5 => prj.potentials[i].description.as_str(),
-                            6 => pot_wires[i].as_str(),
+                            5 => prj.potentials[i].wire_type.as_str(),
+                            6 => prj.potentials[i].part.as_str(),
+                            7 => prj.potentials[i].description.as_str(),
+                            8 => pot_wires[i].as_str(),
                             _ => "",
                         };
                         sort.compare(cell(a), cell(b))
@@ -252,6 +260,18 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     row.col(|ui| {
                         ui.push_id(i, |ui| {
                             let w = ui.available_width().max(40.0);
+                            ui.add(egui::TextEdit::singleline(&mut d.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(w));
+                        });
+                    });
+                    row.col(|ui| {
+                        ui.push_id(i, |ui| {
+                            let w = ui.available_width().max(40.0);
+                            ui.add(egui::TextEdit::singleline(&mut d.part).desired_width(w)).on_hover_text(tr("Part number of the wire"));
+                        });
+                    });
+                    row.col(|ui| {
+                        ui.push_id(i, |ui| {
+                            let w = ui.available_width().max(40.0);
                             ui.add(openecraft_ui::ui_kit::text_field(ui, &mut d.description, w));
                         });
                     });
@@ -274,6 +294,10 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     color_field(ui, palette, &mut prj.wire_defaults.color, "", "", 60.0);
                     ui.label(tr("Cross-section"));
                     ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+                    ui.label(tr("Wire type"));
+                    ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
+                    ui.label(tr("Part"));
+                    ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
                 });
             });
             ui.add_space(6.0);

@@ -61,6 +61,12 @@ freigegebenen Seiten liegen, fragt nach der nächsten Revision. In ein anderes P
 kopierte Seiten bringen die Klassen mit, die dem Ziel fehlen. Die Prüfung nennt
 Verbindungen einer Klasse, die das Projekt nicht hat.
 
+**Leitertyp** und **Artikel** (Artikelnummer) einer Leitung haben Vorgaben in derselben Reihenfolge wie die Farbe: Eine
+Verbindungsklasse, die Definition des Potenzials und, für Verbindungen ohne definiertes Potenzial, das Projekt
+(*Verbindungen › Potenziale*, Befehle `set_connection_class`, `set_potential` und `set_wire_defaults`) können sie nennen. Ein
+leeres Feld einer Leitung oder eines Definitionspunkts zeigt den geltenden Wert und seine Herkunft. Kabeladern übernehmen keine
+Vorgabe, denn ihr Material ist das Kabel.
+
 ## Kabel
 
 Kabeldefinitionen (Kennzeichen, Typ, Adern, Querschnitt, Länge, Artikel aus der

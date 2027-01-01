@@ -17,7 +17,7 @@ use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
-use openecraft_core::{conndef, forms, properties, props, references, structure, translation};
+use openecraft_core::{conndef, forms, potentials, properties, props, references, structure, translation};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Table};
@@ -1133,6 +1133,18 @@ pub fn drawing_steps(session: &mut Session, plugins: &Plugins, steps: Vec<Step>,
     made
 }
 
+/// The wire type and the part the wire `wire` has, with where they come from, looked for once per analysis: a potential runs
+/// over many pages.
+fn wire_data(ui: &egui::Ui, session: &Session, wire: u64) -> potentials::WireData {
+    let (id, now) = (egui::Id::unique("wire_data"), (session.analysis.id, wire));
+    if let Some((_, known)) = ui.data(|d| d.get_temp::<((u64, u64), potentials::WireData)>(id)).filter(|k| k.0 == now) {
+        return known;
+    }
+    let found = potentials::data_of_wire(&session.prj, &session.analysis.netlist, &session.analysis.open, wire);
+    ui.data_mut(|d| d.insert_temp(id, (now, found.clone())));
+    found
+}
+
 impl PropertiesState<'_> {
     /// Runs the steps of a frame ([`drawing_steps`]), their messages for the window.
     pub fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
@@ -1531,7 +1543,8 @@ impl PropertiesState<'_> {
                 ui.end_row();
             }
             ui.label(tr("Part"));
-            ui.text_edit_singleline(&mut cd.part).on_hover_text(tr("Part number of the wire"));
+            let data = on_wire.map(|w| wire_data(ui, self.session, w)).unwrap_or_default();
+            ui.add(egui::TextEdit::singleline(&mut cd.part).hint_text(potentials::WireProps::hint(&data.part, &data.part_source))).on_hover_text(tr("Part number of the wire"));
             ui.end_row();
             ui.label(tr("Length"));
             ui.add(egui::DragValue::new(&mut cd.length).speed(0.1).range(0.0..=conndef::MAX_LENGTH).clamp_existing_to_range(false).max_decimals(3).suffix(" m")).on_hover_text(tr("Length of the connection in metres (0: not set)"));

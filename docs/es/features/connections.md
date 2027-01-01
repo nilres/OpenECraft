@@ -59,6 +59,12 @@ en páginas publicadas pide la siguiente revisión. Las páginas copiadas a otro
 traen las clases que le faltan al destino. La comprobación señala los cables de una
 clase que el proyecto no tiene.
 
+El **tipo de conductor** y el **artículo** (referencia) de un hilo tienen valores por defecto en el mismo orden que el
+color: una clase de conexión, la definición del potencial y, para conexiones sin potencial definido, el proyecto
+(*Conexiones › Potenciales*, comandos `set_connection_class`, `set_potential` y `set_wire_defaults`) pueden nombrarlos. Un
+campo vacío de un hilo o de un punto de definición muestra el valor vigente y su procedencia. Los conductores de una manguera no toman
+ningún valor por defecto, porque su material es la manguera.
+
 ## Cables
 
 Definiciones de cable (identificador, tipo, conductores, sección, longitud, artículo del

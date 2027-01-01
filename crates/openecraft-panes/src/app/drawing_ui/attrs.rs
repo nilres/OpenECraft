@@ -471,6 +471,7 @@ impl PropertiesState<'_> {
             color: graphics::color(prj, &layer),
             prj,
             auto: wire.map(|w| potentials::props_of_wire(prj, &an.netlist, &an.open, w)).unwrap_or_default(),
+            data: wire.map(|w| super::wire_data(ui, self.session, w)).unwrap_or_default(),
             held: objects.iter().find_map(|o| if let Object::Symbol(s) = o { function_held(prj, &self.limits, pi, s) } else { None }),
             suggested: Default::default(),
         };

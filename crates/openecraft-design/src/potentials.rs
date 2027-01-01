@@ -419,14 +419,58 @@ fn class_props(prj: &Project, w: &Wire, props: &mut WireProps) {
     }
 }
 
-/// The wire type of a connection (run) of `wires`: set on one of them, else that of the
-/// connection class of the first that has one, as colour and cross-section in
-/// [`connection_props`].
-pub fn wire_type_of<'a>(prj: &'a Project, wires: &[&'a Wire]) -> &'a str {
-    if let Some(w) = wires.iter().copied().find(|w| !w.wire_type.is_empty()) {
-        return &w.wire_type;
+/// The wire type and the part of a connection with the place each comes from.
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct WireData {
+    pub wire_type: String,
+    pub wire_type_source: Source,
+    pub part: String,
+    pub part_source: Source,
+}
+
+impl WireData {
+    /// What is set for a connection (run) of `wires` with the definition points `points`: the wire type on one
+    /// of its wires and the part on one of its points, else those of the connection class of the first wire
+    /// whose class has one.
+    pub fn of(prj: &Project, wires: &[&Wire], points: &[&ConnDef]) -> WireData {
+        let class = |f: fn(&ConnectionClass) -> &String| wires.iter().filter_map(|w| prj.connection_class(&w.class)).find(|c| !f(c).is_empty()).map(|c| (f(c).clone(), Source::Class(c.name.clone())));
+        let own_type = wires.iter().find(|w| !w.wire_type.is_empty()).map(|w| (w.wire_type.clone(), Source::Manual));
+        let own_part = points.iter().find(|c| !c.part.is_empty()).map(|c| (c.part.clone(), Source::Manual));
+        let (wire_type, wire_type_source) = own_type.or_else(|| class(|c| &c.wire_type)).unwrap_or_default();
+        let (part, part_source) = own_part.or_else(|| class(|c| &c.part)).unwrap_or_default();
+        WireData { wire_type, wire_type_source, part, part_source }
     }
-    wires.iter().filter_map(|w| prj.connection_class(&w.class)).map(|c| c.wire_type.as_str()).find(|t| !t.is_empty()).unwrap_or("")
+
+    /// The values not set yet from the definition of the potential `potential`, else (without a definition)
+    /// the project default, as colour and cross-section in [`connection_props`].
+    pub fn or_defaults(mut self, prj: &Project, potential: &str) -> WireData {
+        let def = prj.potential(potential);
+        let default = |of: fn(&PotentialDef) -> &String, project: &String| match def {
+            Some(d) if !of(d).is_empty() => (of(d).clone(), Source::Potential(d.name.clone())),
+            None if !project.is_empty() => (project.clone(), Source::Default),
+            _ => Default::default(),
+        };
+        if self.wire_type.is_empty() {
+            (self.wire_type, self.wire_type_source) = default(|d| &d.wire_type, &prj.wire_defaults.wire_type);
+        }
+        if self.part.is_empty() {
+            (self.part, self.part_source) = default(|d| &d.part, &prj.wire_defaults.part);
+        }
+        self
+    }
+}
+
+/// The wire type and the part of the wire `wire` (by id), as its connection has them; a cable core takes no
+/// default, the cable is its material.
+pub fn data_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> WireData {
+    let Some(net) = open.net_of_wire(wire) else { return WireData::default() };
+    let wires = crate::wirenum::wires_of(prj, net);
+    let index = crate::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+    let data = WireData::of(prj, &wires, &crate::wirenum::points_in(prj, &index, net));
+    if wires.iter().any(|w| w.id == wire && !w.cable.is_empty()) {
+        return data;
+    }
+    data.or_defaults(prj, &potential_and_passed(prj, nl, net, &mut HashMap::new()).0)
 }
 
 /// The values of a connection without its cable cores: those set on a wire that is

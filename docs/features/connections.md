@@ -56,6 +56,12 @@ renaming or removing a class whose wires lie on released pages asks for the next
 revision. Pages copied into another project bring the classes the target lacks. The
 check names wires of a class the project does not have.
 
+The **wire type** and the **part** (part number) of a wire have defaults in the same order as the colour: a
+connection class, the definition of the potential and, for connections without a defined potential, the project
+(*Connections › Potentials*, commands `set_connection_class`, `set_potential` and `set_wire_defaults`) can name them. An
+empty field of a wire or a definition point shows the value in effect and where it comes from. Cable cores take no default, because
+the cable is their material.
+
 ## Cables
 
 Cable definitions (tag, type, cores, cross-section, length, part from the

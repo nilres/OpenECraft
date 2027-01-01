@@ -59,6 +59,12 @@ des fils se trouvent sur des pages publiées demande la révision suivante. Les 
 copiées dans un autre projet apportent les classes qui manquent à la cible. La
 vérification signale les fils d'une classe que le projet n'a pas.
 
+Le **type de conducteur** et l'**article** (référence) d'un fil ont des valeurs par défaut dans le même ordre que la
+couleur : une classe de liaison, la définition du potentiel et, pour les liaisons sans potentiel défini, le projet
+(*Liaisons › Potentiels*, commandes `set_connection_class`, `set_potential` et `set_wire_defaults`) peuvent les nommer. Un
+champ vide d'un fil ou d'un point de définition montre la valeur en vigueur et son origine. Les conducteurs d'un câble ne prennent
+aucune valeur par défaut, car leur matériel est le câble.
+
 ## Câbles
 
 Définitions de câble (repère, type, conducteurs, section, longueur, article du
