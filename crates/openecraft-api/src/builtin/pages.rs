@@ -50,7 +50,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("id", Kind::Int, tr_const!("Symbol ID")),
             optional("page", Kind::Str, tr_const!("Page")),
         ],
-        run: |c, a| list_cross_references(c.project(), a),
+        run: |c, a| openecraft_core::frame::with_column_offsets(c.project(), || list_cross_references(c.project(), a)),
     },
     CtxSpec {
         name: "list_sections",
