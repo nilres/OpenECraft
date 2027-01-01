@@ -518,8 +518,11 @@ fn density(medium: Medium, pressure: f64) -> f64 {
 }
 
 /// The inner diameter of a hose from its size, mm: `DN 25` is one, `8 mm` or `1/4"`
-/// the outer diameter.
+/// the outer diameter, `20x2` a pipe with its wall.
 pub fn inner_diameter(size: &str) -> f64 {
+    if let Some((outside, wall)) = openecraft_parts::port_size::pipe(size) {
+        return f64::from(outside - 2.0 * wall).clamp(1.0, 1000.0);
+    }
     let numbers: Vec<f64> = size.split(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',')).filter_map(|t| t.replace(',', ".").parse().ok()).collect();
     let d = match numbers[..] {
         [] => 6.0,

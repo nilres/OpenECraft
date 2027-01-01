@@ -32,6 +32,9 @@ nummeriert (`H1`, `H2` …), mit Medium, Nennweite, Farbe und Länge, aufgeliste
   Schläuche mit 8 mm; was eine Leitung selbst angibt, gilt, und was das Medium offen lässt, kommt aus den Vorgaben des Projekts.
   Mit einem Nummernpräfix zählt jedes Medium für sich (`H1`, `P1`), und *Nummerieren* nummeriert die Leitungen eines
   Mediums und lässt alle anderen unverändert.
+- *Leitungsbezeichnung*: Nummer und Größe einer Leitung, wie Fluidpläne sie angeben, z. B. `H1 Ø20x2` für ein Rohr mit
+  20 mm Außendurchmesser und 2 mm Wand, als Nennweite `20x2` eingegeben; sie steht in den Eigenschaften der Leitung und als
+  Eigenschaft `identifier` in Auswertungsdefinitionen. Die Drucksimulation nimmt den Innendurchmesser aus der Wanddicke.
 - *Anschlussgrößen*: Eine Funktion eines Artikels nennt die Gewinde oder Außendurchmesser
   ihrer Anschlüsse (`G1/4`, `8 mm`), eine Größe für alle oder je eine; eine Verschraubung
   nennt zuerst die Größe, mit der sie eingeschraubt wird, dann die für den Schlauch.

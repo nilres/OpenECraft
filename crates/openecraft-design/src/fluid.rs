@@ -217,6 +217,11 @@ impl Hose {
     pub fn name(&self) -> &str {
         if self.number.is_empty() { &self.net } else { &self.number }
     }
+
+    /// What the line is marked with on a fluid power drawing: its number and its size, `H1 Ø20x2` (roadmap F17.6).
+    pub fn identifier(&self) -> String {
+        format!("{} {}", self.name(), port_size::designation(&self.size)).trim_end().to_string()
+    }
 }
 
 /// Medium, size, colour and length of a fluid net: the first value set on its wires,

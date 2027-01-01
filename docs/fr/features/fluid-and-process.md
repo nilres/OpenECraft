@@ -32,6 +32,9 @@ fluidique sur un réseau électrique est une erreur), numérotés séparément d
   comprimé ; ce qu'une ligne indique elle-même l'emporte, et ce que le fluide laisse ouvert vient des valeurs du projet.
   Avec un préfixe de numéro, chaque fluide compte à part (`H1`, `P1`), et *Numéroter les lignes* numérote les lignes d'un
   fluide sans toucher aux autres.
+- *Désignation de ligne* : numéro et taille d'une ligne comme les schémas fluidiques les indiquent, p. ex. `H1 Ø20x2` pour un
+  tuyau de 20 mm de diamètre extérieur et 2 mm de paroi, saisi comme diamètre nominal `20x2` ; affichée dans les propriétés
+  de la ligne et comme propriété `identifier` dans les définitions de rapport. La simulation de pression déduit l'alésage de la paroi.
 - *Tailles des raccordements* : une fonction d'un article indique les filetages ou les
   diamètres extérieurs de ses orifices (`G1/4`, `8 mm`), une taille pour tous ou une pour
   chacun ; un raccord indique d'abord la taille avec laquelle il se visse, puis celle du flexible.

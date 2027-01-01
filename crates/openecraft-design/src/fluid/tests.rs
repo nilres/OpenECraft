@@ -73,6 +73,10 @@ fn a_line_is_what_its_medium_says_unless_it_says_otherwise() {
     prj.pages[0].wires[1].hose = Some(HoseConfig { line: Some(LineType::Hose), ..Default::default() });
     prj.pages[0].wires[1].cross_section = "16 mm".into();
     assert_eq!(of(&prj, 11), (LineType::Hose, "16 mm".into(), "BU".into()));
+    let identifiers = |prj: &Project| hoses(prj, &nl).iter().map(Hose::identifier).collect::<BTreeSet<_>>();
+    assert!(identifiers(&prj).iter().any(|i| i.ends_with(" Ø16")), "{:?}", identifiers(&prj));
+    prj.pages[0].wires[1].cross_section = "20 x 2 mm".into();
+    assert!(identifiers(&prj).iter().any(|i| i.ends_with(" Ø20x2")), "{:?}", identifiers(&prj));
     let back = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!((&back.fluid, &back.pages[0].wires[1].hose), (&prj.fluid, &prj.pages[0].wires[1].hose));
     // The settings of older projects name no media.

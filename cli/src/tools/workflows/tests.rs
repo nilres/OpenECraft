@@ -30,6 +30,7 @@ fn hoses_between_fluid_ports() {
     let d = run(&mut s, "set_fluid_defaults", json!({ "medium": "hydraulic_oil", "size": "DN10", "prefix": "S" })).unwrap();
     assert_eq!(d["defaults"]["size"], "DN10");
     assert_eq!(d["hoses"][0]["size"], "DN10");
+    assert!(d["hoses"][0]["identifier"].as_str().unwrap().ends_with(" DN10"), "{d}");
     let r = run(&mut s, "report", json!({ "kind": "hose_list" })).unwrap();
     assert!(r.to_string().contains("Water"), "{r}");
 }

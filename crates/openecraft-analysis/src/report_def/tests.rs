@@ -2057,7 +2057,7 @@ fn the_data_of_a_hose_compares_as_quantities_and_the_same_in_every_language() {
         (wire.medium, wire.length, wire.cross_section, wire.hose) = (Some(Medium::Vacuum), 100.3, "8 mm".into(), Some(config.clone()));
     }
     let an = Analysis::build(&prj);
-    let names = ["length", "cut_length", "size", "kind", "part", "fitting_from", "fitting_to", "pressure", "routed"];
+    let names = ["length", "cut_length", "size", "kind", "part", "fitting_from", "fitting_to", "pressure", "routed", "identifier"];
     let hose = ReportDef {
         root: ReportRoot::Hose,
         filter: "medium_code = \"vacuum\" and kind = \"pipe\" and length > 100 m and pressure >= 10 bar and size = 8 mm".into(),
@@ -2068,7 +2068,7 @@ fn the_data_of_a_hose_compares_as_quantities_and_the_same_in_every_language() {
     for lang in [Lang::En, Lang::De] {
         let (hoses, rows) = with_lang(lang, || (run(&prj, &an, &hose).unwrap().rows, run(&prj, &an, &tubing).unwrap().rows));
         assert!(!hoses.is_empty(), "{lang:?}");
-        assert!(hoses.iter().all(|r| *r == ["100.3 m", "100.5 m", "8 mm", "pipe", "P-8", "FA", "FB", "10.5 bar", "false"]), "{lang:?} {hoses:?}");
+        assert!(hoses.iter().all(|r| r[..9] == ["100.3 m", "100.5 m", "8 mm", "pipe", "P-8", "FA", "FB", "10.5 bar", "false"] && r[9].ends_with(" Ø8")), "{lang:?} {hoses:?}");
         assert_eq!(rows, [["P-8"]], "{lang:?}");
     }
 }

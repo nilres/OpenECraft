@@ -32,6 +32,9 @@ de mangueras*.
   indica la propia línea prevalece, y lo que el medio deja abierto viene de los valores del proyecto.
   Con un prefijo de número cada medio cuenta por separado (`H1`, `P1`), y *Numerar las líneas* numera las líneas de un medio
   y deja las demás como están.
+- *Designación de línea*: número y tamaño de una línea como los indican los esquemas de fluidos, p. ej. `H1 Ø20x2` para una
+  tubería de 20 mm de diámetro exterior y 2 mm de pared, introducida como diámetro nominal `20x2`; se muestra en las propiedades
+  de la línea y como propiedad `identifier` en las definiciones de informes. La simulación de presión toma el interior de la pared.
 - *Tamaños de conexión*: una función de un artículo indica las roscas o los diámetros
   exteriores de sus conexiones (`G1/4`, `8 mm`), uno para todas o uno para cada una; un racor
   indica primero el tamaño con el que se enrosca y después el de la manguera.

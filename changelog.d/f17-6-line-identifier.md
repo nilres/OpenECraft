@@ -1,0 +1,1 @@
+- **Line identifier of fluid lines (F17.6):** the properties of a hose or pipe show its number and size as `H1 Ø20x2`; the nominal size takes a wall thickness (`20x2`), which the connection checks, the 3D routing and the pressure simulation understand. Property `identifier` of the hose report definitions.

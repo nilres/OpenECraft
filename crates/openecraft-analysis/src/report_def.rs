@@ -622,6 +622,7 @@ impl DerivedRows {
                     measured(c.pressure, UnitGroup::Pressure, "bar"),
                     h.routed.as_ref().map_or(Value::Empty, |r| Value::Num(r.bends as f64)),
                     text_value(&length_text),
+                    text_value(&h.identifier()),
                 ];
                 (values, Some((h.a.page, prj.pages[h.a.page].symbols[h.a.sym].id)))
             })

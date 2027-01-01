@@ -830,6 +830,8 @@ pub fn hose_properties(session: &mut Session, ui: &mut egui::Ui, id: u64) {
     if !hoses.is_empty() {
         let lines: Vec<String> = hoses.iter().map(|h| format!("{} – {}", h.from, h.to)).collect();
         ui.label(RichText::new(lines.join("\n")).monospace());
+        let marks: std::collections::BTreeSet<String> = hoses.iter().map(fluid::Hose::identifier).collect();
+        ui.weak(tr_fmt!("Line identifier: {}", marks.into_iter().collect::<Vec<_>>().join(", ")));
     }
     if let Some(line) = fluid::fluid_nets(&session.prj, &session.analysis.open).into_iter().find(|n| n.net == net.name).map(|n| n.line) {
         ui.weak(line.title());
@@ -854,7 +856,7 @@ pub fn hose_properties(session: &mut Session, ui: &mut egui::Ui, id: u64) {
         ui.end_row();
         ui.label(tr("Nominal size"));
         let (r, typed) = typed_text(ui, "hsize", &s, trimmed, defaults.size_of(medium), 90.0);
-        r.on_hover_text(tr("Outer diameter (e.g. 8 mm) or DN"));
+        r.on_hover_text(tr("Outer diameter (e.g. 8 mm), with the wall thickness of a pipe (20x2), or DN"));
         s = typed.map_or(s.clone(), |t| trimmed(&t));
         ui.end_row();
         ui.label(tr("Colour"));

@@ -302,7 +302,7 @@ fn the_press_has_its_pressures_and_flows() {
 #[test]
 fn hoses_let_more_through_the_wider_and_the_shorter_they_are() {
     assert_eq!((inner_diameter("8 mm"), inner_diameter("DN 25"), inner_diameter("DN25"), inner_diameter("")), (5.6, 25.0, 25.0, 6.0));
-    assert!(near(inner_diameter("1/4\""), 4.445) && near(inner_diameter("12x1,5"), 8.4));
+    assert!(near(inner_diameter("1/4\""), 4.445) && near(inner_diameter("12x1,5"), 9.0) && near(inner_diameter("20x2"), 16.0));
     // A metre of 8 mm hose with air of 6 bar: about 370 l/min for every bar.
     let g = hose(1.0, 5.6, density(Medium::CompressedAir, 6.0));
     assert!(g > 300.0 && g < 400.0, "{g}");

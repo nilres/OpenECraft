@@ -3202,7 +3202,6 @@ Otherwise characters beyond ASCII are written as codes, which programs read from
 Otherwise from the plant layout, or next to the other line-ups	Sonst aus dem Anlagenlayout oder neben den anderen Anreihungen	Sinon d'après le plan d'installation, ou à côté des autres juxtapositions	Si no, según el plano de la instalación o junto a las demás alineaciones
 Otherwise the languages are one below the other	Sonst stehen die Sprachen untereinander	Sinon les langues sont l'une sous l'autre	Si no, los idiomas van uno debajo del otro
 Out since {} (pages locked)	Ausgelagert seit {} (Seiten gesperrt)	Extrait depuis le {} (pages verrouillées)	Extraído desde {} (páginas bloqueadas)
-Outer diameter (e.g. 8 mm) or DN	Außendurchmesser (z. B. 8 mm) oder DN	Diamètre extérieur (p. ex. 8 mm) ou DN	Diámetro exterior (p. ej. 8 mm) o DN
 Outer walls	Außenwände	Murs extérieurs	Paredes exteriores
 Outlets	Dosen	Prises	Tomas
 Outlets, switches, heating	Dosen, Schalter, Heizung	Prises, interrupteurs, chauffage	Tomas, interruptores, calefacción
@@ -6341,3 +6340,5 @@ Number lines	Nummerieren	Numéroter les lignes	Numerar las líneas
 {} lines numbered	{} Leitungen nummeriert	{} lignes numérotées	{} líneas numeradas
 Numbers the lines of this medium; all other numbers and those set by hand stay	Nummeriert die Leitungen dieses Mediums; alle anderen und die von Hand gesetzten Nummern bleiben	Numérote les lignes de ce fluide ; tous les autres numéros et ceux fixés à la main restent	Numera las líneas de este medio; todos los demás números y los fijados a mano se mantienen
 Number only the hoses and pipes of this medium; all other numbers stay	Nur die Schläuche und Rohre dieses Mediums nummerieren; alle anderen Nummern bleiben	Ne numéroter que les flexibles et tuyaux de ce fluide ; tous les autres numéros restent	Numerar solo las mangueras y tuberías de este medio; todos los demás números se mantienen
+Outer diameter (e.g. 8 mm), with the wall thickness of a pipe (20x2), or DN	Außendurchmesser (z. B. 8 mm), beim Rohr mit Wanddicke (20x2), oder DN	Diamètre extérieur (p. ex. 8 mm), avec l'épaisseur de paroi d'un tuyau (20x2), ou DN	Diámetro exterior (p. ej. 8 mm), con el espesor de pared de una tubería (20x2), o DN
+Line identifier: {}	Leitungsbezeichnung: {}	Désignation de ligne : {}	Designación de línea: {}

@@ -14,6 +14,16 @@ fn sizes_fit_without_regard_to_blanks() {
 }
 
 #[test]
+fn a_pipe_has_a_wall() {
+    for size in ["20x2", "20 x 2", "Ø20x2 mm", "20 mm × 2 mm", "Ø 20X2,0"] {
+        assert_eq!((pipe(size), diameter(size), designation(size).as_str()), (Some((20.0, 2.0)), Some(20.0), "Ø20x2"), "{size}");
+    }
+    assert_eq!(["M16x1.5", "20", "DN25", "4x2", "20x0", "x2", "20x2x1"].map(pipe), [None; 7]);
+    assert_eq!(["8 mm", "12x1,5", " DN25 ", "G 1/4", "M16x1.5", ""].map(designation), ["Ø8", "Ø12x1.5", "DN25", "G 1/4", "M16x1.5", ""]);
+    assert!(fits("20x2", "20 mm") && fits("20x2", "20x1.5") && !fits("16x2", "20 mm"), "a port takes the outside diameter");
+}
+
+#[test]
 fn a_function_gives_the_size_of_each_of_its_points() {
     let valve = FunctionTemplate { sizes: "G1/4; G1/4;; G 1/8".into(), ..FunctionTemplate::new(FnKind::Valve, "1 2 3 12") };
     assert_eq!(["1", "2", "3", "12", "14"].map(|pin| valve.size_of(pin)), [Some("G1/4"), Some("G1/4"), None, Some("G 1/8"), None]);

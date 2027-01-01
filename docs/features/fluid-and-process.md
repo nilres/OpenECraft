@@ -27,6 +27,9 @@ and length, listed in the *hose list*.
   and what the medium leaves open comes from the defaults of the project.
   With a number prefix each medium counts on its own (`H1`, `P1`), and *Number lines* numbers the lines of one medium
   and leaves all others alone.
+- *Line identifier*: number and size of a line as fluid power drawings mark it, e.g. `H1 Ø20x2` for a pipe of 20 mm outside
+  diameter and 2 mm wall, entered as the nominal size `20x2`; shown in the properties of the line and as the property
+  `identifier` in report definitions. The pressure simulation takes the bore from the wall thickness.
 - *Connection sizes*: a function of a part states the threads or outside diameters of its
   ports (`G1/4`, `8 mm`), one for all or one for each; a fitting states the size it is
   screwed in with, then the one that takes the hose.
