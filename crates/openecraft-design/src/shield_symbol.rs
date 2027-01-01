@@ -7,6 +7,7 @@ use crate::issue::{Issue, Severity};
 use crate::model::line::{Shield, ShieldExtent};
 use crate::model::*;
 use crate::netlist::{self, Connection, WireCores};
+use crate::shield_point;
 use openecraft_i18n::tr_fmt;
 
 /// The cores of its cable the line `def` of page row `page` crosses, in order from its start. `cores`: the cores the
@@ -42,8 +43,10 @@ pub fn show(prj: &mut Project, connections: &[Connection], page: usize, id: u64,
         let crossed = crossed_cores(prj, &netlist::wire_cores(connections), page, &def);
         let elsewhere = prj.pages.iter().flat_map(|p| &p.cable_defs).any(|d| d.id != id && d.shield && d.cable == def.cable && d.shield_name == def.shield_name);
         if row(&prj.cables[index], name).is_none() && def.shield && !def.shield_name.is_empty() && !elsewhere {
-            if let Some(s) = prj.cables[index].shields.iter_mut().find(|s| s.name == def.shield_name && s.extent != ShieldExtent::None) {
-                s.name = name.to_string();
+            if let Some(id) = row(&prj.cables[index], &def.shield_name).map(|s| s.id) {
+                let old = shield_point::designation(&prj.cables[index], id);
+                prj.cables[index].shields.iter_mut().filter(|s| s.id == id).for_each(|s| s.name = name.to_string());
+                shield_point::redesignate(prj, index, id, &old);
             }
         }
         let known = row(&prj.cables[index], name).map(|s| (s.id, s.extent));

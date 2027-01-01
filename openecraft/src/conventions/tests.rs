@@ -674,7 +674,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
-    ("shield_symbol", &["cabledef", "issue", "model", "netlist"]),
+    ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),

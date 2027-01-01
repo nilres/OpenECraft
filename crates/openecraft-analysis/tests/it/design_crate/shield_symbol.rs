@@ -134,3 +134,16 @@ fn a_removed_shield_leaves_its_lines() {
     let at = |id: u64| prj.pages[0].cable_defs.iter().find(|d| d.id == id).map(|d| (d.shield, d.shield_name.as_str())).unwrap();
     assert_eq!((at(left), at(right)), ((false, ""), (true, "S2")));
 }
+
+#[test]
+fn the_points_of_a_renamed_shield_take_its_new_name() {
+    let mut prj = two_pages();
+    let left = line(&mut prj, 0, 0, 1);
+    let shield = name(&mut prj, 0, left, "S1").unwrap().unwrap();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: openecraft_core::symbols::CABLE_SHIELD.into(), pos: p(20.0, 100.0), ..Default::default() });
+    openecraft_core::shield_point::choose(&mut prj, id, CABLE, Some(shield)).unwrap();
+    assert_eq!(prj.pages[0].symbols.last().unwrap().pins, ["S1"]);
+    name(&mut prj, 0, left, "S2").unwrap();
+    assert_eq!((shields(&prj), prj.pages[0].symbols.last().unwrap().pins.clone()), (pairs(&[("S2", "1 2")]), vec!["S2".to_string()]));
+}
