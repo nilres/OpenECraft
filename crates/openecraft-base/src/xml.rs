@@ -106,6 +106,21 @@ fn local(name: &str) -> String {
 
 /// Parses a document and returns its root element.
 pub fn parse(text: &str) -> Result<Element, String> {
+    parse_with(text, &mut |_, el| Ok(Some(el)))
+}
+
+/// Like [`parse`], for documents too large to keep: `take` gets every element below the root when it is closed, with
+/// the open elements around it (the root first), and returns it to keep it in the tree.
+pub fn parse_with(text: &str, take: &mut dyn FnMut(&[Element], Element) -> Result<Option<Element>, String>) -> Result<Element, String> {
+    let mut close = |stack: &mut Vec<Element>, el: Element| -> Result<Option<Element>, String> {
+        if stack.is_empty() {
+            return Ok(Some(el));
+        }
+        if let (Some(el), Some(parent)) = (take(stack, el)?, stack.last_mut()) {
+            parent.children.push(el);
+        }
+        Ok(None)
+    };
     let s = text.trim_start_matches('\u{feff}');
     let mut stack: Vec<Element> = Vec::new();
     let mut root = None;
@@ -146,19 +161,13 @@ pub fn parse(text: &str) -> Result<Element, String> {
             if el.name != name {
                 return Err(format!("</{name}> does not close <{}>", el.name));
             }
-            match stack.last_mut() {
-                Some(parent) => parent.children.push(el),
-                None => root = Some(el),
-            }
+            root = close(&mut stack, el)?;
             i += end + 3;
         } else {
             let (el, len, empty) = start_tag(&rest[1..])?;
             i += len + 1;
             if empty {
-                match stack.last_mut() {
-                    Some(parent) => parent.children.push(el),
-                    None => root = Some(el),
-                }
+                root = close(&mut stack, el)?;
             } else if stack.len() >= MAX_DEPTH {
                 return Err(format!("elements are nested deeper than {MAX_DEPTH} levels"));
             } else {
