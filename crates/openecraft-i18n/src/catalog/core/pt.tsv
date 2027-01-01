@@ -1378,6 +1378,7 @@ No option {}	Nenhuma opção {}
 No page or page item with id {}	Nenhuma página ou item de página com o ID {}
 No pin {} on plug {}	Nenhum pino {} no plugue {}
 No plugs	Sem conectores
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Nenhuma propriedade do arquivo tem o nome de uma propriedade do projeto: defina uma com esse nome ou atribua-as com map
 No reference drawing {} on the page	Nenhum desenho de referência {} na página
 No report block at or below {}	Nenhum bloco de relatório em ou abaixo de {}
 No revision style with the ID {}	Nenhum estilo de revisão com o ID {}
@@ -1779,6 +1780,7 @@ Project property of the property database (by key)	Propriedade de projeto do ban
 Project revision	Revisão do projeto
 Project symbols	Símbolos do projeto
 Proof test interval	Intervalo de teste de prova
+Properties of an IFC file (.ifc)	Propriedades de um arquivo IFC (.ifc)
 Prospective short-circuit current	Corrente de curto-circuito presumida
 Protection against electric shock: the measures and their components	Proteção contra choque elétrico: as medidas e seus componentes
 Protection class	Classe de proteção
@@ -2460,6 +2462,7 @@ The project does not open: {}	O projeto não abre: {}
 The project file {} is missing	O arquivo de projeto {} está faltando
 The project folder holds a backup of {}: {}	A pasta do projeto contém um backup de {}: {}
 The project folder is too large for the daily backup (more than {} MB)	A pasta do projeto é grande demais para o backup diário (mais de {} MB)
+The project has no device of this tag	O projeto não tem nenhum dispositivo com esta identificação
 The project has no panel layout	O projeto não tem layout do painel
 The project has no report blocks	O projeto não tem blocos de relatório
 The project has several enclosures: name one	O projeto tem vários gabinetes: indique um
@@ -2470,6 +2473,7 @@ The project name must not end in a dot or a space	O nome do projeto não pode te
 The project name must not start with a dot	O nome do projeto não pode começar com um ponto
 The project was written by a newer version (file layout {})	O projeto foi gravado por uma versão mais recente (estrutura de arquivos {})
 The property needs a name	A propriedade precisa de um nome
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	A propriedade do arquivo que contém a identificação do dispositivo, como Conjunto.Nome (padrão: a de uma exportação do OpenECraft; senão, a identificação ou o nome do elemento)
 The protective measure is SELV, PELV, electrical separation or none, not {}	A medida de proteção é SELV, PELV, separação elétrica ou nenhuma, não {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	A estação de bombeamento montada em dois painéis de piso em linha: sistema de barramentos, trilhos e canaletas, dispositivos de porta e puxadores, ventilador com filtro, luminária, barra de terra, prensa-cabos, uma passagem de cabos, cálculo de climatização, ocupação das canaletas e roteamento 3D.
 The record of the key {} has the ID {}	O registro da chave {} tem o ID {}
@@ -2734,6 +2738,7 @@ Wetted material	Material em contato com o meio
 What dirt leaves of the daylight on the glass is above 0 and at most 1	O que a sujeira deixa da luz do dia no vidro é maior que 0 e no máximo 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	O que as folhas de planta baixa desenham ao lado das suas salas, como legendas e notas
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Onde continuam {} fios que terminam em uma referência: nenhuma referência da outra folha aponta de volta
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Qual propriedade do arquivo preenche qual propriedade do projeto: Conjunto.Nome=chave da propriedade, separadas por ponto e vírgula (padrão: as propriedades de mesmo nome definidas no projeto)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Qual referência continua um fio na outra folha: {} pares de referências foram unidos pela ordem
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Quem aprovou a última revisão (revisão); {rev.2.approved_by}: a anterior
 Whole drawing	Desenho inteiro
@@ -2885,6 +2890,7 @@ suction	sucção
 supply	alimentação
 terminals {} – {}	bornes {} – {}
 the definition of the library symbol has other connection points	a definição do símbolo da biblioteca tem outros pontos de conexão
+the file does not state its unit, or one that is not read	o arquivo não informa a unidade, ou informa uma que não é lida
 the library symbol is not in the file	o símbolo da biblioteca não está no arquivo
 the line has a control character	a linha contém um caractere de controle
 the macro names no library symbol for it	a macro não indica um símbolo de biblioteca para ele
@@ -2928,6 +2934,7 @@ yellow	amarelo
 {} does not take these values	{} não aceita esses valores
 {} does not take {} and {}	{} não aceita {} e {}
 {} duplicate ids renumbered	{} IDs duplicados renumerados
+{} elements have such properties and neither an ID nor a tag of a device	{} elementos têm essas propriedades, mas nem o ID nem a identificação de um dispositivo
 {} exists already: nothing was written over	{} já existe: nada foi sobrescrito
 {} expected at the end of the program	{} é esperado no fim do programa
 {} expected instead of {}	{} é esperado em vez de {}
@@ -2941,6 +2948,7 @@ yellow	amarelo
 {} from the right	{} visto da direita
 {} frozen routes changed their length	{} rotas congeladas alteraram seu comprimento
 {} further placements repaired	{} posicionamentos adicionais reparados
+{} further values could not be taken	{} outros valores não puderam ser aproveitados
 {} has an unknown placeholder. Known are: {}	{} tem um marcador desconhecido. Os conhecidos são: {}
 {} has neither a light distribution nor a luminous flux	{} não tem distribuição luminosa nem fluxo luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} não tem MTTFd, B10d, PL nem PFHd
@@ -2979,6 +2987,7 @@ yellow	amarelo
 {} is joined with {}: the supply is grounded	{} está ligado a {}: a alimentação está aterrada
 {} is neither the protective device nor a device of the circuit of {}	{} não é nem o dispositivo de proteção nem um equipamento do circuito de {}
 {} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
+{} is no assignment of the form Set.Name=property	{} não é uma atribuição da forma Conjunto.Nome=propriedade
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no input of the symbol	{} não é uma entrada do símbolo
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} não está mais lá, outro programa o renomeou, moveu ou removeu: nada foi gravado
@@ -3029,6 +3038,7 @@ yellow	amarelo
 {} placed properties converted to property keys	{} propriedades posicionadas convertidas em chaves de propriedade
 {} planned devices are not in the schematic yet	{} dispositivos planejados ainda não estão no esquema elétrico
 {} poles	{} polos
+{} properties are lists, tables or other kinds that are not read	{} propriedades são listas, tabelas ou outros tipos que não são lidos
 {} regions were left out: a region cannot belong to a model option	{} regiões foram deixadas de fora: uma região não pode pertencer a uma opção de modelo
 {} report references converted to report names	{} referências de relatório convertidas em nomes de relatório
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} linhas de revisão de itens da biblioteca não puderam ser gravadas no histórico da pasta do projeto e foram descartadas

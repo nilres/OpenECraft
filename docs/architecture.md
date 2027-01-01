@@ -137,7 +137,8 @@ production wire list, which a core exporter writes.
 `openecraft-formats` holds the output and exchange formats with heavy dependencies:
 `pdf` (with the fonts it embeds and the PNG decoder), `dwg` (`acadrust`), `export3d` (glTF,
 STEP, IGES, IFC, JT, Parasolid XT; the 3D scene they write stays in core as
-`openecraft_core::export3d`) and `exporters` (their registry entries; `exporters::builtin()`
+`openecraft_core::export3d`), `ifc_properties` (the properties of an IFC file onto devices)
+and `exporters` (their registry entries; `exporters::builtin()`
 is the list of core with these inserted at their places in File › Export, and the plugin
 `project_exports` of `openecraft-api` registers it). It reads core (project, analysis,
 drawing code) and core never refers back, so a crate that draws nothing (the servers, the
