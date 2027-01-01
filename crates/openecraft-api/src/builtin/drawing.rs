@@ -1176,6 +1176,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| delete_unplaced_connection(p, a)),
     },
     CtxSpec {
+        name: "place_connection",
+        help: tr_const!("Places a connection definition point with what is set on a connection on a wire, whose connection takes it, as Place in the Connections pane does: an unplaced connection is drawn then; a drawn one keeps its number and length to itself"),
+        params: &[
+            param("connection", Kind::Int, tr_const!("Id of a wire of the connection, or of the connection definition point of an unplaced one")),
+            PAGE,
+            param("line", Kind::Int, tr_const!("Id of the wire")),
+            optional("t", Kind::Num, tr_const!("Share of the wire's length from its start, 0 to 1 (default: its middle)")),
+        ],
+        run: |c, a| c.edit(|p| place_connection(p, a)),
+    },
+    CtxSpec {
         name: "unplace_connection",
         help: tr_const!("Deletes the drawing of the connection of a wire: it stays as an unplaced connection between its two connection points, with its values"),
         params: &[param("wire", Kind::Int, tr_const!("Id of the wire"))],
@@ -3908,6 +3919,19 @@ fn delete_unplaced_connection(prj: &mut Project, a: &Args) -> Result<Value, Stri
     refuse_locked(prj, std::iter::once(page))?;
     prj.pages[page].conn_defs.retain(|c| c.id != id);
     Ok(json!({ "deleted": id }))
+}
+
+fn place_connection(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let (connection, line) = (a.int("connection").unwrap_or_default() as u64, a.int("line").unwrap_or_default() as u64);
+    let t = num(a, "t").unwrap_or(0.5);
+    if !(0.0..=1.0).contains(&t) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The share of the wire's length must be from 0 to 1").to_string()));
+    }
+    let pos = prj.pages[i].wires.iter().find(|w| w.id == line).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", line)))?.at_share(t as f32);
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let id = conndef::place(prj, &open, connection, i, line, pos)?;
+    Ok(json!({ "id": id }))
 }
 
 fn unplace_connection(prj: &mut Project, a: &Args) -> Result<Value, String> {

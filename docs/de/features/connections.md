@@ -408,6 +408,10 @@ erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Poten
 gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und
 behält sie als unplatzierte mit ihren Werten (`unplace_connection`); eine Kabelader und eine Verbindung von mehr als zwei
 Anschlüssen werden abgelehnt.
+*Auf eine Leitung platzieren* im Menü einer Verbindung, oder unter den Werten der gewählten, bringt ihre Daten auf eine andere Leitung der
+Zeichnung: auf die Leitung klicken, bei mehreren gewählten Verbindungen auf eine nach der anderen. Ein
+Verbindungsdefinitionspunkt dort gibt der Verbindung der Leitung, was an der platzierten gesetzt ist. Eine unplatzierte Verbindung ist damit
+gezeichnet und nicht mehr unter den unplatzierten; eine gezeichnete behält Nummer und Länge für sich (`place_connection`).
 
 ## Nummerierung
 

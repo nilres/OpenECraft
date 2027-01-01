@@ -4234,3 +4234,37 @@ fn definition_points_take_wire_type_part_and_length() {
     assert_eq!(values(&mut s), (json!("H07V-K"), json!(""), json!(0.0)));
     assert!(run(&mut s, "update_connections", json!({ "wires": [wire], "length": -1 })).is_err());
 }
+
+/// F06.8: a connection placed on a wire gives the connection there what is set on it: a drawn one all but its number, an
+/// unplaced one that too, and it is drawn then.
+#[test]
+fn a_connection_is_placed_on_a_wire_with_its_data() {
+    let mut s = demo_session();
+    let prj = s.project().unwrap();
+    let (nl, open) = (openecraft_core::netlist::Netlist::build(prj, true), openecraft_core::netlist::Netlist::build(prj, false));
+    let conns = openecraft_core::netlist::connections(prj, &nl, &open);
+    // Connections of two points with wires of their own.
+    let alone = |c: &&openecraft_core::netlist::Connection| c.joint.is_empty() && c.cable.is_empty() && !c.wires.is_empty() && conns.iter().filter(|o| o.net == c.net).count() == 1;
+    let two: Vec<(usize, u64)> = conns.iter().filter(alone).map(|c| c.wires[0]).take(2).collect();
+    let [(_, from), (page, to)] = two[..] else { panic!("two connections") };
+    let page = prj.pages[page].name.clone();
+    let of = |s: &mut Session, wire: u64| {
+        let list = run(s, "list_connections", json!({})).unwrap();
+        list.as_array().or_else(|| list["connections"].as_array()).unwrap().iter().find(|c| c["wires"].as_array().unwrap().iter().any(|w| w["id"] == wire)).cloned().unwrap()
+    };
+    run(&mut s, "update_connections", json!({ "wires": [from], "number": "W900", "color": "OG", "cross_section": "4 mm²", "part": "P-1" })).unwrap();
+    let number = of(&mut s, to)["number"].clone();
+    run(&mut s, "place_connection", json!({ "connection": from, "page": page, "line": to, "t": 0.25 })).unwrap();
+    let now = of(&mut s, to);
+    assert_eq!((&now["color"], &now["cross_section"], &now["part"], &now["number"]), (&json!("OG"), &json!("4 mm²"), &json!("P-1"), &number));
+    assert_eq!(of(&mut s, from)["number"], "W900");
+    let plan = run(&mut s, "unplace_connection", json!({ "wire": from })).unwrap()["id"].as_u64().unwrap();
+    for bad in [json!({ "connection": 999_999, "page": page, "line": to }), json!({ "connection": plan, "page": page, "line": 999_999 }), json!({ "connection": plan, "page": page, "line": to, "t": 2 })] {
+        assert!(run(&mut s, "place_connection", bad.clone()).is_err(), "{bad}");
+    }
+    run(&mut s, "update_connections", json!({ "wires": [plan], "color": "VT" })).unwrap();
+    // Nearer the source than the point placed before.
+    run(&mut s, "place_connection", json!({ "connection": plan, "page": page, "line": to })).unwrap();
+    assert_eq!(of(&mut s, to)["number"], "W900");
+    assert!(!s.project().unwrap().pages.iter().flat_map(|p| &p.conn_defs).any(|c| c.id == plan), "it is drawn now");
+}

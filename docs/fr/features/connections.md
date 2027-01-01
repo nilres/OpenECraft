@@ -385,6 +385,10 @@ Les **liaisons non placées** relient deux points de raccordement sans dessin : 
 points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et
 la garde comme liaison non placée avec ses valeurs (`unplace_connection`) ; un conducteur de câble et une liaison de plus de deux
 points de raccordement sont refusés.
+*Placer sur un fil* dans le menu d'une liaison, ou sous les valeurs de celles choisies, met ses données sur un autre fil du dessin : cliquez sur le
+fil, et avec plusieurs liaisons choisies sur l'un après l'autre. Un point de définition de liaison y donne à la liaison du fil ce qui est
+fixé sur celle placée. Une liaison non placée est alors dessinée et n'est plus parmi les non placées ; une liaison dessinée garde son numéro et sa
+longueur pour elle (`place_connection`).
 
 ## Numérotation
 

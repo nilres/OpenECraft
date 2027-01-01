@@ -459,6 +459,47 @@ fn set_on(prj: &Project, net: &Net) -> ConnDef {
     }
 }
 
+/// Places the connection `id` (a wire of a drawn one, or the point of a planned one) at `pos` on the wire `line`: a new
+/// point there gives the connection of that wire what is set on the connection. A planned one is drawn then and goes; a
+/// drawn one keeps its number and its length to itself. Nothing changes on a released page. Returns the point.
+pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64, pos: P) -> Result<u64, String> {
+    let planned = prj.pages.iter().enumerate().find_map(|(pi, p)| p.conn_defs.iter().find(|c| c.id == id && c.planned().is_some()).map(|c| (pi, c.clone())));
+    let there = open.net_of_wire(line).ok_or_else(|| tr_fmt!("No wire with id {}", line))?;
+    let on: std::collections::BTreeSet<usize> = there.wires.iter().map(|w| w.0).chain(planned.iter().map(|p| p.0)).chain([page]).collect();
+    let locked: Vec<u64> = on.into_iter().map(|pi| &prj.pages[pi]).filter(|p| p.locked).map(|p| p.id).collect();
+    if !locked.is_empty() {
+        return Err(crate::model::released::Refusal::of(prj, locked).refuse());
+    }
+    let given = match &planned {
+        Some((_, c)) => c.clone(),
+        None => ConnDef { number: String::new(), ..set_on(prj, &crate::wirenum::unit_of_wire(prj, open, id).ok_or_else(|| tr_fmt!("No connection {}", id))?) },
+    };
+    let mut cd = adopt_on(prj, open, page, line, pos);
+    for (field, value) in [
+        (&mut cd.number, &given.number),
+        (&mut cd.color, &given.color),
+        (&mut cd.cross_section, &given.cross_section),
+        (&mut cd.class, &given.class),
+        (&mut cd.wire_type, &given.wire_type),
+        (&mut cd.part, &given.part),
+        (&mut cd.description, &given.description),
+    ] {
+        if !value.is_empty() {
+            field.clone_from(value);
+        }
+    }
+    if let Some((pi, _)) = planned {
+        cd.length = given.length;
+        cd.fixed = !cd.number.is_empty();
+        prj.pages[pi].conn_defs.retain(|c| c.id != id);
+    }
+    cd.id = prj.new_id();
+    let new = cd.id;
+    prj.pages[page].conn_defs.push(cd);
+    apply(prj, open, page, new);
+    Ok(new)
+}
+
 /// Takes the drawing of the connection of the wire `line` away: its wires go, and it is a planned one
 /// between its two connection points with the values it had. Returns the id of its point.
 pub fn unplace(prj: &mut Project, line: u64) -> Result<u64, String> {

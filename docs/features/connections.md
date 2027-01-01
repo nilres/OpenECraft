@@ -349,6 +349,10 @@ gets one. An emptied field takes the value off again, so that class, potential a
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
 keeps it as an unplaced one with its values (`unplace_connection`); a cable core and a connection of more than two
 connection points are refused.
+*Place on a wire* in the menu of a connection, or below the values of the chosen ones, puts its data onto another wire of the drawing: click on the
+wire, and with several chosen connections on one after the other. A connection definition point there gives the connection of the wire what is
+set on the one placed. An unplaced connection is drawn then and gone from the unplaced ones; a drawn one keeps its number and its length to itself
+(`place_connection`).
 
 ## Numbering
 

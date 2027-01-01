@@ -382,6 +382,10 @@ Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva c
 puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y
 la conserva sin colocar con sus valores (`unplace_connection`); un conductor de cable y una conexión de más de dos
 puntos de conexión se rechazan.
+*Colocar en un hilo* en el menú de una conexión, o debajo de los valores de las elegidas, lleva sus datos a otro hilo del dibujo: haga clic en el
+hilo, y con varias conexiones elegidas en uno tras otro. Un punto de definición de conexión da allí a la conexión del hilo lo que
+está fijado en la colocada. Una conexión sin colocar queda entonces dibujada y ya no está entre las sin colocar; una dibujada conserva su número y su
+longitud (`place_connection`).
 
 ## Numeración
 
