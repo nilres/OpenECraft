@@ -173,3 +173,72 @@ fn wires_in_ducts_form_bundles_with_branches() {
     assert_eq!(report.rows.len(), an.routing.items.len());
     assert_eq!(an.report(&prj, ReportKind::BundleList).unwrap().rows.len(), an.routing.bundles.len());
 }
+
+#[test]
+fn a_cable_weighs_its_length_in_the_enclosure_and_single_wires_are_counted_as_missing() {
+    let mut prj = demo_project();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let metres = an.routing.item("-W1").unwrap().length / 1000.0;
+    // 0.12 kg per metre, by its part.
+    let w = &an.weights[0];
+    assert!((w.cables - 0.12 * metres).abs() < 1e-4, "{w:?}");
+    assert!((w.total() - w.own - w.mounted - w.cables).abs() < 1e-4, "{w:?}");
+    assert!(w.cables_missing.is_empty(), "{w:?}");
+    // The cores are in the cable, the single wires have no weight.
+    assert!(an.wiring.iter().any(|x| !x.cable.is_empty()) || an.open_wires.iter().any(|x| x.cable == "-W1"));
+    let single: Vec<f32> = an.wiring.iter().filter(|x| x.cable.is_empty()).map(|x| x.length / 1000.0).collect();
+    let open = an.open_wires.iter().filter(|x| x.cable.is_empty()).count();
+    assert!(!single.is_empty() && (single.len()..=single.len() + open).contains(&w.wires.0), "{w:?}");
+    assert!((w.wires.1 - single.iter().sum::<f32>()).abs() < 1e-2, "{w:?}");
+    assert!(!w.complete());
+
+    // The weight entered for the cable, 500 kg/km, counts before that of its part, also after saving and opening.
+    prj.put_cable_value("-W1", "cable.weight", "500");
+    let entered = openecraft_analysis::checked_analysis(&prj).weights[0].cables;
+    assert!((entered - 0.5 * metres).abs() < 1e-3, "{entered}");
+    let (opened, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
+    let again = openecraft_analysis::checked_analysis(&opened).weights[0].cables;
+    assert!((again - entered).abs() < 1e-3, "{again}");
+
+    // A part sold by the piece says nothing about a metre.
+    prj.put_cable_value("-W1", "cable.weight", "");
+    prj.parts.iter_mut().find(|p| p.number == "GEN.CBL-4G1.5").unwrap().quantity_unit = "pcs".into();
+    let w = openecraft_analysis::checked_analysis(&prj).weights.swap_remove(0);
+    assert_eq!((w.cables, w.cables_missing), (0.0, vec!["-W1".to_string()]));
+}
+
+#[test]
+fn a_cable_or_wire_without_a_route_is_missing_in_the_weight() {
+    use openecraft_core::panel::Weight;
+    let mut prj = demo_project();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let weigh = |open: &[openecraft_core::panel::OpenWire], routing: &Routing| {
+        let mut all = vec![Weight::default(); prj.layout.enclosures.len()];
+        weight::add(&prj, &an.wiring, open, routing, &mut all);
+        all.swap_remove(0)
+    };
+    let before = weigh(&an.open_wires, &an.routing);
+    // The routing does not know the cable: its cores tell where it ends.
+    let mut routing = an.routing.clone();
+    routing.items.retain(|i| i.key != "-W1");
+    let w = weigh(&an.open_wires, &routing);
+    assert_eq!((w.cables, w.cables_missing, w.wires), (0.0, vec!["-W1".to_string()], before.wires));
+    // Without a way, as on a door, it counts where it ends.
+    let mut routing = an.routing.clone();
+    let i = routing.items.iter_mut().find(|i| i.key == "-W1").unwrap();
+    i.points.clear();
+    i.legs.clear();
+    i.enclosures.clear();
+    assert!((weigh(&an.open_wires, &routing).cables - before.cables).abs() < 1e-4);
+    // A single wire to a device that is not placed.
+    let mut open = (*an.open_wires).clone();
+    let mut wire = open.iter().find(|x| x.cable == "-W1").unwrap().clone();
+    wire.cable.clear();
+    open.push(wire);
+    assert_eq!(weigh(&open, &an.routing).wires, (before.wires.0 + 1, before.wires.1));
+
+    prj.layout.routing.clearance = 500.0;
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert!(!an.routing.item("-W1").unwrap().routed());
+    assert_eq!((an.weights[0].cables, &an.weights[0].cables_missing), (0.0, &vec!["-W1".to_string()]));
+}

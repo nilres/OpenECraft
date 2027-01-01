@@ -13,6 +13,7 @@
 3D routing	3D-reititys
 3D view	3D-näkymä
 A connection class needs a name	Yhteysluokalla on oltava nimi
+A cutout needs a width and a height	Aukko tarvitsee leveyden ja korkeuden
 A device box that extends or shows a device needs the tag of that device	Laitelaatikko, joka laajentaa tai esittää laitetta, tarvitsee kyseisen laitteen tunnuksen
 A format that gives true for the objects of the working section, e.g. page.location = \"+CAB1\"; empty: all of them	Muotoilu, joka palauttaa tosi työosion objekteille, esim. page.location = \"+CAB1\"; tyhjä: kaikki
 A further stretch beside another route needs the place where it goes over to it (from)	Lisäosuus toisen reitin vieressä tarvitsee kohdan, jossa se siirtyy siihen (from)
@@ -63,6 +64,7 @@ Author	Tekijä
 Automatic	Automaattinen
 Automation	Automaatio
 Aux	Apu
+Auxiliary function	Aputoiminto
 Average	Keskiarvo
 Average illuminance	Keskimääräinen valaistusvoimakkuus
 Barrier	Suojus
@@ -178,6 +180,7 @@ Contact voltage UB (V)	Kosketusjännite UB (V)
 Contactor	Kontaktori
 Contacts bounce when they close	Koskettimet värähtelevät sulkeutuessaan
 Content	Sisältö
+Contents	Sisältö
 Control	Ohjaus
 Control voltage	Ohjausjännite
 Controller	Ohjain
@@ -187,12 +190,14 @@ Copper bars	Kuparikiskot
 Core	Johdin
 Cores	Johtimet
 Corner	Kulma
+Corner radius	Kulman säde
 Cost of running closer than the segregation distance	Kustannus kulkemisesta erotteluetäisyyttä lähempänä
 Count	Lukumäärä
 Count once for the whole device or terminal strip	Laske kerran koko laitteelle tai riviliitinrimoille
 Counterpart	Vastaliitin
 Cover sheet	Kansilehti
 Created by	Luonut
+Cross reference	Ristiviittaus
 Cross reference text	Ristiviittauksen teksti
 Cross references	Ristiviittaukset
 Cross-section	Poikkipinta-ala
@@ -309,6 +314,7 @@ Fan	Puhallin
 Fastening	Kiinnitys
 Favorites	Suosikit
 Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered	Läpivientiriviliittimet: riviliittimen molempien puolien johtimet saavat saman johdinnumeron yhteyksiä numeroitaessa
+Ferrule	Pääteholkki
 Field	Kenttä
 Field cables	Kenttäkaapelit
 Field wiring	Kenttäjohdotus
@@ -510,7 +516,9 @@ Main	Pää
 Main earthing busbar (device) it is connected to; empty: none	Päämaadoituskisko (laite), johon se on liitetty; tyhjä: ei mitään
 Main earthing terminal	Päämaadoituskisko
 Main equipotential bonding (Ω)	Pääpotentiaalintasaus (Ω)
+Main function	Päätoiminto
 Maintenance factor	Huoltokerroin
+Manual	Käsikirja
 Manufacturer	Valmistaja
 Manufacturers	Valmistajat
 Manufacturing	Valmistus
@@ -563,6 +571,7 @@ Name of the working section (snake_case)	Työosion nimi (snake_case)
 Names changed because the target does not accept them: {}	Nimet muutettu, koska kohde ei hyväksy niitä: {}
 Net	Verkko
 Never	Ei koskaan
+New	Uusi
 New accessory list	Uusi lisävarusteluettelo
 New group	Uusi ryhmä
 New installation	Uusi asennus
@@ -586,6 +595,7 @@ No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No data folder on this computer to keep the answer in	Tällä tietokoneella ei ole datakansiota vastauksen tallentamiseen
 No device {}	Ei laitetta {}
 No editable symbol of this type was found	Tämän tyyppistä muokattavaa symbolia ei löytynyt
+No enclosure named {}	Ei koteloa nimeltä {}
 No enclosure {}	Ei koteloa {}
 No escape route {}	Ei poistumisreittiä {}
 No export profile named {}	Vientiprofiilia nimeltä {} ei löydy
@@ -626,6 +636,7 @@ No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment definition {}	Segmenttimääritystä {} ei löydy
 No segment {}	Segmenttiä {} ei ole
+No shield {} on cable {}	Kaapelissa {1} ei ole suojaa {0}
 No socket outlet, switch or light {}	Pistorasiaa, kytkintä tai valaisinta {} ei löydy
 No station {}	Ei asemaa {}
 No such PV array	Ei tällaista aurinkopaneelikenttää
@@ -829,6 +840,7 @@ Property	Ominaisuus
 Propose to delete it	Ehdota poistettavaksi
 Prospective fault current at the origin (kA)	Odotettavissa oleva vikavirta liittymiskohdassa (kA)
 Protection	Suojaus
+Protective conductor	Suojajohdin
 Protective conductor (Ω)	Suojajohdin (Ω)
 Protective device	Suojalaite
 Protective measure	Suojaus
@@ -909,6 +921,7 @@ Revision {}	Revisio {}
 Rework	Jälkityö
 Right	Oikea
 Right side	Oikea puoli
+Rights	Oikeudet
 Role	Rooli
 Roles	Roolit
 Roof	Katto
@@ -1004,6 +1017,7 @@ Stairs	Portaat
 Stand-offs	Välitapit
 Standard	Standardi
 Standards	Standardit
+Star source	Tähden lähde
 Start	Aloitus
 Started	Aloitettu
 Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now	Aloittaa uuden revision, jos muutos muokkaisi hyväksyttyjä sivuja: niiden lukitus avataan ja revisio säilyttää nykyisen tilan
@@ -1114,6 +1128,7 @@ The upstream branch {} is gone	Upstream-haara {} on kadonnut
 The values of the operation journal could not be taken: {}	Toimintolokin arvoja ei voitu ottaa käyttöön: {}
 There is a connection symbol at this point already	Tässä pisteessä on jo liitossymboli
 There is no conflict {}	Ristiriitaa {} ei ole
+There is no room for the items side by side	Kohteet eivät mahdu vierekkäin
 There is no variant {}	Muunnelmaa {} ei ole
 Thermal	Lämpö
 This cannot be undone.	Tätä ei voi kumota.
@@ -1137,6 +1152,7 @@ Type designation	Tyyppimerkintä
 Type number	Tyyppinumero
 UGR	UGR
 UGR {}	UGR {}
+Unchanged	Muuttumaton
 Underline	Alleviivaus
 Undo	Kumoa
 Unexpected argument: {}	Odottamaton argumentti: {}

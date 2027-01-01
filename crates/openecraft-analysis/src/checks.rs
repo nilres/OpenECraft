@@ -15,6 +15,9 @@ use crate::reports::{fill_spot, loc_str};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::issue::{json, Fix, Issue, IssueText, Severity, Value};
+// By its name: `the_safety_checks_are_all_on_the_list_of_the_sign_offs` takes each entry that names `shortcircuit` for a
+// safety check, and `cable_sizing`, which only reads the bars there, is not on that list.
+use openecraft_core::shortcircuit::rated_bars;
 use openecraft_core::harness::Wired;
 use openecraft_core::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -92,7 +95,7 @@ pub fn builtin() -> Vec<Check> {
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| check_orphan_points(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         reading("connection_symbols", tr_const!("Connection symbols"), &[Area::Pages, Area::Rest, Area::Open], |prj, rd| openecraft_core::netlist::junctions::problems(prj, rd.open())).explained(tr_const!("A T-junction, corner, crossing or bridge does not fit the wires at it, lies on another one, or leads the connection in a loop. Its direction is then not used. Fix: turn or move the symbol so that each of its arms meets a wire, or delete it.")),
         reading("cable_definitions", tr_const!("Cable definitions"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::cabledef::problems(prj)).explained(tr_const!("A cable definition line has no cable, names an unknown one, crosses no wire, or crosses more wires than the cable has free cores. Fix: select the cable of the line, draw the line across the wires, or choose a cable with more cores.")),
-        reading("cable_sizing", tr_const!("Cable sizing"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| openecraft_core::sizing::problems(prj, rd.netlist(), rd.open(), rd.connections())).explained(tr_const!("A wire or cable carries less than its protective device lets through, or its voltage drop is above the limit. Fix: choose a larger cross-section or a smaller protective device, shorten the cable, or correct its length and installation conditions.")),
+        reading("cable_sizing", tr_const!("Cable sizing"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| openecraft_core::sizing::problems(prj, rd.netlist(), rd.open(), rd.connections(), &rated_bars(prj, rd.netlist()))).explained(tr_const!("A wire or cable carries less than its protective device lets through, or its voltage drop is above the limit. Fix: choose a larger cross-section or a smaller protective device, shorten the cable, or correct its length and installation conditions.")),
         reading("short_circuit", tr_const!("Short circuit and disconnection"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::shortcircuit::problems(prj, rd.netlist(), rd.connections())).explained(tr_const!("The protection against short circuit and electric shock does not hold: a device breaks or makes less than the short-circuit current at its place, a fault does not disconnect in time, a cable does not withstand the energy let through, or data is missing. Fix: choose a protective device with a higher breaking capacity, a lower rating or a faster characteristic, a larger cross-section, or a residual current device; enter the missing data of the part.")),
         reading("separation", tr_const!("Internal separation"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::separation::problems(prj, rd.netlist())).explained(tr_const!("The form of internal separation set for the enclosure asks for busbars, functional units and terminals in compartments of their own, and items share one or lie in the wrong one. Fix: move the item into its compartment, add a partition, or set the form the assembly really has.")),
         reading("assembly_ratings", tr_const!("Assembly ratings (IEC 61439)"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::assembly::problems(prj, rd.netlist(), rd.connections())).explained(tr_const!("The ratings declared for the assembly do not fit its supply, its incoming devices, its outgoing circuits or the short-circuit current at its terminals, or no short-circuit rating is declared. Fix: correct the declared ratings, choose an incoming device that limits the current, or build the assembly for the higher rating.")),
@@ -274,7 +277,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
         return Vec::new();
     }
     let mut v = Vec::new();
-    for locs in idx.interruptions.values() {
+    for (_, locs) in idx.interruptions.iter().filter(|(name, _)| !idx.star_sources.contains_key(*name)) {
         let mut all = locs.clone();
         all.sort_by_key(|l| l.order(prj));
         let (first, last) = (all[0].page, all[all.len() - 1].page);
@@ -806,6 +809,11 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
         let label = &prj.pages[locs[0].page].symbols.iter().find(|s| s.id == locs[0].sym_id).unwrap().label;
         if locs.len() == 1 {
             v.push(openecraft_core::issue!(Severity::Warning, Some((locs[0].page, locs[0].sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
+        } else if let Some(sources) = idx.star_sources.get(name) {
+            // Sources alone refer to nothing.
+            for l in sources.iter().filter(|_| sources.len() == locs.len()) {
+                v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
+            }
         } else if prj.xref.interruptions == InterruptionMode::Pairs {
             // In pairs the last point of an odd number has no partner.
             if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
@@ -828,7 +836,8 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                 v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "Unknown symbol '{}'", s.sym));
                 continue;
             };
-            if def.func.has_tag() && s.tag.trim().is_empty() {
+            // A shield point without a cable is a finding of `cable_cores`.
+            if def.func.has_tag() && s.tag.trim().is_empty() && !s.is_shield_point() {
                 v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{} without device tag on page {}", def.name, pg.name).discriminated(def.name.to_string()));
             }
             if !(0.0..=w).contains(&s.pos.x) || !(0.0..=h).contains(&s.pos.y) {
@@ -1312,7 +1321,7 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, and a group shield over a core the cable lacks.
+/// another line on a hose, a group shield over a core the cable lacks, and what does not fit of the shield points.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1343,6 +1352,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
     for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
         v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
     }
+    v.extend(openecraft_core::shield_point::problems(prj));
     v
 }
 

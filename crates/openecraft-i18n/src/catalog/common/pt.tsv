@@ -11,6 +11,7 @@
 3D routing	Roteamento 3D
 3D view	Vista 3D
 A connection class needs a name	Uma classe de conexão precisa de um nome
+A cutout needs a width and a height	Um recorte precisa de uma largura e de uma altura
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Uma luminária é calculada apenas pelo seu fluxo luminoso: dê uma distribuição luminosa à sua peça
 A motion named {} already exists	Já existe um movimento chamado {}
 A routing path needs {} points at least	Um caminho de roteamento requer pelo menos {} pontos
@@ -148,6 +149,7 @@ Contact voltage UB (V)	Tensão de contato UB (V)
 Contactor	Contator
 Contacts bounce when they close	Os contatos repicam ao fechar
 Content	Conteúdo
+Contents	Conteúdo
 Control	Comando
 Control voltage	Tensão de comando
 Controller	Controlador
@@ -157,6 +159,7 @@ Copper bars	Barras de cobre
 Core	Veia
 Cores	Veias
 Corner	Canto
+Corner radius	Raio do canto
 Cost of running closer than the segregation distance	Custo de passar mais perto que a distância de segregação
 Count	Quantidade
 Counterpart	Contraparte
@@ -263,6 +266,7 @@ Face	Face
 Failed	Falhou
 Fastening	Fixação
 Favorites	Favoritos
+Ferrule	Ponteira
 Field	Campo
 Field cables	Cabos de campo
 Field wiring	Fiação de campo
@@ -434,7 +438,9 @@ Main	Principal
 Main earthing busbar (device) it is connected to; empty: none	Barramento de equipotencialização principal (dispositivo) ao qual está ligado; vazio: nenhum
 Main earthing terminal	Barramento de aterramento principal
 Main equipotential bonding (Ω)	Equipotencialização principal (Ω)
+Main function	Função principal
 Maintenance factor	Fator de manutenção
+Manual	Manual
 Manufacturer	Fabricante
 Manufacturers	Fabricantes
 Manufacturing	Fabricação
@@ -479,6 +485,7 @@ Name of the template	Nome do modelo
 Name of the title block	Nome do selo
 Net	Rede
 Never	Nunca
+New	Novo
 New accessory list	Nova lista de acessórios
 New group	Novo grupo
 New installation	Instalação nova
@@ -496,6 +503,7 @@ No connection point {}	Nenhum ponto de conexão {}
 No connection {}	Nenhuma conexão {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No device {}	Nenhum dispositivo {}
+No enclosure named {}	Nenhum gabinete chamado {}
 No enclosure {}	Nenhum gabinete {}
 No escape route {}	Nenhuma rota de fuga {}
 No fixing {}	Nenhuma fixação {}
@@ -788,6 +796,7 @@ Revision {}	Revisão {}
 Rework	Retrabalho
 Right	Direita
 Right side	Lado direito
+Rights	Direitos
 Role	Função
 Roles	Funções
 Roof	Teto
@@ -871,6 +880,7 @@ Stairs	Escadas
 Stand-offs	Espaçadores
 Standard	Norma
 Standards	Normas
+Star source	Origem da estrela
 Start	Início
 Started	Iniciado
 State	Estado
@@ -956,6 +966,7 @@ The sign-in was cancelled	O login foi cancelado
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
+There is no room for the items side by side	Não há espaço para os itens lado a lado
 Thermal	Térmica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula

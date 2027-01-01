@@ -312,13 +312,21 @@ The button *Convert to a configuration* below the rules does it with the macro l
 
 ## Editing in tables
 
+Drag the column borders to resize them. Click a heading to sort ascending or descending
+(numbers by value, device tags in natural order); double-click a heading or its border
+to fit the column to its contents. **Fit width** shares the available width between
+columns and runs automatically on first opening when no saved widths exist. Widths
+are remembered per table on this computer. The header stays visible while scrolling;
+large tables draw only the visible rows. Sorting changes the view, not the project data.
+
 **Editing in tables** (*Project data › Edit in table…*): devices (tag, function text,
 description, part), connections (wire number, colour, cross-section, cable, core),
 terminals (strip, number, function text) and the inspection and test report (the
 results, one row per circuit; its data and visual inspection, one row per value) as
 rows; filter, edit cells in place, fill a
 column or find and replace in the filtered rows; CSV export / import for changes in a
-spreadsheet (rows by key, only changed cells are applied); rows on released pages
+spreadsheet (rows by key, only changed cells are applied; rows added without a key are not taken
+and are named); rows on released pages
 stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,

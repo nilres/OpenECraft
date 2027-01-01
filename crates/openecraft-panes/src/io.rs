@@ -24,6 +24,8 @@ pub enum Purpose {
     ProjectInWindow,
     /// A project that cannot be opened, to rescue into a copy.
     Rescue,
+    /// An archive to restore into a folder.
+    RestoreArchive,
     /// A project dropped onto the window of a project (its number): it replaces that
     /// project, whichever is in front when it has been read.
     Dropped(u32),
@@ -75,6 +77,8 @@ pub enum Purpose {
     Image,
     /// A DXF or DWG drawing to place on a page.
     InsertDrawing,
+    /// A DXF or DWG drawing whose outline is the shape of a cutout of the panel layout (its item id).
+    CutoutOutline(u64),
     /// A bitmap for the selected image element of a title block or report form.
     FormImage,
     /// The fallback image of the part picture selected in the symbol editor.
@@ -142,6 +146,7 @@ impl FileKind for Purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::ProjectTemplate => (tr("OpenECraft project template"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::Compare | Purpose::Subproject => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, "json"]),
+            Purpose::RestoreArchive => (tr("OpenECraft project archive"), &[openecraft_core::archive::ARCHIVE_EXT]),
             Purpose::Rescue => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, openecraft_core::archive::ARCHIVE_EXT, "json"]),
             Purpose::OutputTarget => (tr("OpenECraft project"), &[PROJECT_EXT, "json"]),
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
@@ -169,7 +174,7 @@ impl FileKind for Purpose {
             // The importers of plugins read further files.
             Purpose::ImportProject => (tr("Project of another program"), &["epr", "epj", "*"]),
             Purpose::ImportInto => (tr("File of another system (device list)"), &["csv", "xlsx", "json", "net", "FCStd", "fcstd", "*"]),
-            Purpose::Drawing | Purpose::InsertDrawing | Purpose::RefDrawing(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
+            Purpose::Drawing | Purpose::InsertDrawing | Purpose::RefDrawing(_) | Purpose::CutoutOutline(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
             Purpose::KicadBoard => (tr("KiCad netlist"), &["net"]),
             Purpose::FloorPlan(_) => (tr("Floor plan (PDF, PNG, JPEG, TIFF)"), &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "webp", "bmp"]),
             Purpose::Aml => ("AutomationML", &["aml", "xml"]),
@@ -190,7 +195,7 @@ impl Purpose {
     pub fn default_folder(self) -> Option<&'static str> {
         use openecraft_core::settings::{LIBRARIES_FOLDER, PROJECTS_FOLDER, TEMPLATES_FOLDER};
         match self {
-            Purpose::Project | Purpose::ProjectInWindow | Purpose::Rescue | Purpose::Compare | Purpose::Subproject | Purpose::OutputTarget => Some(PROJECTS_FOLDER),
+            Purpose::Project | Purpose::ProjectInWindow | Purpose::Rescue | Purpose::RestoreArchive | Purpose::Compare | Purpose::Subproject | Purpose::OutputTarget => Some(PROJECTS_FOLDER),
             Purpose::ProjectTemplate | Purpose::StructureTemplate | Purpose::PageTemplates | Purpose::Forms => Some(TEMPLATES_FOLDER),
             Purpose::Parts | Purpose::Macros | Purpose::Symbols | Purpose::RuleSets | Purpose::PropertyLibrary => Some(LIBRARIES_FOLDER),
             _ => None,

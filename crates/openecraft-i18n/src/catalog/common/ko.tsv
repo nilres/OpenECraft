@@ -11,6 +11,7 @@
 3D routing	3D 배선 경로
 3D view	3D 보기
 A connection class needs a name	연결 클래스에는 이름이 필요합니다
+A cutout needs a width and a height	컷아웃에는 너비와 높이가 필요합니다
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	조명기구는 광속만으로 계산됩니다. 해당 부품에 배광을 지정하세요
 A motion named {} already exists	이름이 {}인 모션이 이미 있습니다
 A routing path needs {} points at least	배선 경로에는 점이 {}개 이상 필요합니다
@@ -143,6 +144,7 @@ Contact voltage UB (V)	접촉 전압 UB (V)
 Contactor	접촉기
 Contacts bounce when they close	접점을 닫을 때 바운스함
 Content	내용
+Contents	내용
 Control	제어
 Control voltage	제어 전압
 Controller	컨트롤러
@@ -152,6 +154,7 @@ Copper bars	동바
 Core	심선
 Cores	심선
 Corner	모서리
+Corner radius	모서리 반경
 Cost of running closer than the segregation distance	분리 거리보다 가깝게 지나는 경우의 비용
 Count	개수
 Cover sheet	표지
@@ -256,6 +259,7 @@ Face	면
 Failed	실패
 Fastening	고정 방식
 Favorites	즐겨찾기
+Ferrule	페룰
 Field	필드
 Field cables	필드 케이블
 Field wiring	필드 배선
@@ -426,7 +430,9 @@ Main	주
 Main earthing busbar (device) it is connected to; empty: none	연결된 주 접지 부스바 (장치); 비어 있음: 없음
 Main earthing terminal	주 접지 단자
 Main equipotential bonding (Ω)	주 등전위 본딩 (Ω)
+Main function	주 기능
 Maintenance factor	보수율
+Manual	매뉴얼
 Manufacturer	제조업체
 Manufacturers	제조업체
 Manufacturing	제조
@@ -471,6 +477,7 @@ Name of the template	템플릿 이름
 Name of the title block	표제란 이름
 Net	네트
 Never	안 함
+New	새로 만들기
 New group	새 그룹
 New installation	신규 설치
 New name	새 이름
@@ -487,6 +494,7 @@ No connection point {}	연결 지점 {} 없음
 No connection {}	연결 {} 없음
 No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No device {}	장치 {} 없음
+No enclosure named {}	이름이 {}인 외함 없음
 No enclosure {}	외함 {} 없음
 No escape route {}	피난 경로 {} 없음
 No fixing {}	고정 부품 {} 없음
@@ -777,6 +785,7 @@ Revision {}	개정 {}
 Rework	재작업
 Right	오른쪽
 Right side	오른쪽 측면
+Rights	권한
 Role	역할
 Roles	역할
 Roof	지붕
@@ -941,6 +950,7 @@ The sign-in was cancelled	로그인이 취소되었습니다
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니다
 There is a connection symbol at this point already	이 지점에는 이미 연결 기호가 있습니다
+There is no room for the items side by side	항목을 나란히 배치할 공간이 없습니다
 Thermal	열
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	유체 부품 포트의 나사 또는 외경, 예: G1/4 또는 8 mm. 모든 연결점에 하나 또는 순서대로 각각 하나, 세미콜론으로 구분

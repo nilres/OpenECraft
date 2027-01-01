@@ -20,6 +20,7 @@ openecraft-ui = { path = "../openecraft-ui" }
 openecraft-core = { path = "../openecraft-core" }
 openecraft-analysis = { path = "../openecraft-analysis" }
 openecraft-formats = { path = "../openecraft-formats" }
+openecraft-harness-formats = { path = "../openecraft-harness-formats" }
 openecraft-client = { path = "../openecraft-client" }
 openecraft-api = { path = "../openecraft-api" }
 openecraft-plugin-trust = { path = "../openecraft-plugin-trust" }
@@ -51,5 +52,7 @@ openecraft-remote = { path = "../openecraft-remote", features = ["test-support"]
 openecraft-session = { path = "../openecraft-session", features = ["test-support"] }
 
 [features]
+# The manual of the Help pane in German, French and Spanish too: the desktop editor.
+manual-languages = []
 # For the tests of the editor: `Autosave::use_store_for_test` and what openecraft-remote offers them.
 test-support = ["openecraft-remote/test-support"]

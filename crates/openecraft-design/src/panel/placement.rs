@@ -1,10 +1,10 @@
 //! Parametric component placement: anchors that keep an item at a distance from the
 //! edges of its face (centred, or stretched between two edges) when the enclosure
-//! changes size, rectangular patterns of copies, aligning and distributing items and
-//! lining devices up on a mounting rail.
+//! changes size, rectangular patterns of copies, aligning, distributing and
+//! packing items, fitting rails and ducts in and lining devices up on a mounting rail.
 
 use crate::panel::EnclosureExt;
-use super::{snap_to_rail, Enclosure, ItemKind, PanelItem, SNAP};
+use super::{doors, mounting_area, pairs, snap_to_rail, support, Enclosure, Face, ItemKind, PanelItem, SNAP};
 use crate::geom::R;
 use crate::model::Project;
 use openecraft_i18n::tr;
@@ -173,6 +173,267 @@ pub fn distribute(e: &mut Enclosure, ids: &[u64], horizontal: bool) {
     }
     capture_anchors(e, ids);
     super::carry_mounts(e,&before,ids);
+}
+
+/// The side items are packed to, or an end of a rail or duct.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum End {
+    Left,
+    Right,
+    Top,
+    Bottom,
+}
+
+impl End {
+    pub const ALL: [End; 4] = [End::Left, End::Right, End::Top, End::Bottom];
+
+    pub fn pack_title(self) -> &'static str {
+        match self {
+            End::Left => tr("Pack to the left"),
+            End::Right => tr("Pack to the right"),
+            End::Top => tr("Pack upwards"),
+            End::Bottom => tr("Pack downwards"),
+        }
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            End::Left => "left",
+            End::Right => "right",
+            End::Top => "top",
+            End::Bottom => "bottom",
+        }
+    }
+
+    fn horizontal(self) -> bool {
+        matches!(self, End::Left | End::Right)
+    }
+
+    /// The end x or y grows towards.
+    fn far(self) -> bool {
+        matches!(self, End::Right | End::Bottom)
+    }
+
+    /// Where an item begins and ends on the way from this end.
+    fn run(self, it: &PanelItem) -> (f32, f32) {
+        let (a, b) = span(it, self.horizontal());
+        if self.far() { (-b, -a) } else { (a, b) }
+    }
+}
+
+/// Where an item begins and ends along x or y.
+fn span(it: &PanelItem, horizontal: bool) -> (f32, f32) {
+    if horizontal { (it.x, it.x + it.w) } else { (it.y, it.y + it.h) }
+}
+
+/// Whether two spans share more than an edge.
+fn overlap(a: (f32, f32), b: (f32, f32)) -> bool {
+    a.0 < b.1 - 0.01 && b.0 < a.1 - 0.01
+}
+
+/// What each item is mounted on, by id.
+type Supports = HashMap<u64, u64>;
+
+/// Where an item is packed: its support, its face and the leaf of the door.
+type Place = (Option<u64>, Face, usize);
+
+fn supports(e: &Enclosure) -> Supports {
+    e.items.iter().filter_map(|i| Some((i.id, support(e, i)?.id))).collect()
+}
+
+/// What carries the item, the nearest first (supports that run in a loop end it).
+fn carriers(on: &Supports, id: u64) -> Vec<u64> {
+    let mut out: Vec<u64> = Vec::new();
+    while let Some(&next) = on.get(out.last().unwrap_or(&id)).filter(|n| **n != id && !out.contains(*n)) {
+        out.push(next);
+    }
+    out
+}
+
+/// Whether `o` can stand in the way of `it`: a cable duct, or what reaches the same height. A cutout does not, nor a
+/// rail across a rail, nor what one of them carries.
+fn in_the_way(on: &Supports, it: &PanelItem, o: &PanelItem) -> bool {
+    let crossed = o.kind == it.kind && it.kind.is_profile() && o.horizontal() != it.horizontal();
+    o.face == it.face
+        && o.id != it.id
+        && o.kind != ItemKind::Cutout
+        && (o.kind == ItemKind::Duct || (!crossed && overlap((it.z, it.z + it.d), (o.z, o.z + o.d))))
+        && !carriers(on, o.id).contains(&it.id)
+        && !carriers(on, it.id).contains(&o.id)
+}
+
+/// The area an item has to stay in: its mounting plate, else that of its face, on the door that of the leaf it is on.
+fn room(e: &Enclosure, it: &PanelItem) -> R {
+    if let Some(plate) = support(e, it).filter(|s| s.kind == ItemKind::MountingPlate) {
+        return plate.rect();
+    }
+    let mut area = mounting_area(e, it.face);
+    if it.face == Face::Door {
+        let leaf = doors::leaf_at(e, it.center().x);
+        area.min.x = area.min.x.max(leaf.x);
+        area.max.x = area.max.x.min(leaf.x + leaf.w);
+    }
+    area
+}
+
+/// Pushes items together, `gap` apart: each one goes towards the end `to` until it meets one before it in its row, the
+/// first of a row stays. Items on another support, face or door leaf are packed for themselves; what an item carries goes
+/// along. What is not packed stands in the way. The result does not depend on the order of `ids`. Returns false and changes
+/// nothing where an item would leave its face or its rail or run into something.
+pub fn pack(e: &mut Enclosure, ids: &[u64], to: End, gap: f32) -> bool {
+    let before = e.clone();
+    let on = supports(e);
+    let mut sel: Vec<&PanelItem> = before.items.iter().filter(|i| ids.contains(&i.id)).collect();
+    // What carries others goes first.
+    sel.sort_by_key(|i| carriers(&on, i.id).len());
+    let mut sets: Vec<(Place, Vec<u64>)> = Vec::new();
+    for it in sel {
+        let leaf = if it.face == Face::Door { doors::leaf_of(&before, it) } else { 0 };
+        let key = (on.get(&it.id).copied(), it.face, leaf);
+        match sets.iter_mut().find(|(k, _)| *k == key) {
+            Some((_, set)) => set.push(it.id),
+            None => sets.push((key, vec![it.id])),
+        }
+    }
+    for (_, set) in &sets {
+        pack_set(e, &on, set, to, gap);
+    }
+    let lost = before.items.iter().zip(&e.items).any(|(was, now)| was != now && displaced(&before, e, &on, was, now));
+    if lost {
+        *e = before;
+    }
+    !lost
+}
+
+/// Packs items that are on the same support, or on none.
+fn pack_set(e: &mut Enclosure, on: &Supports, ids: &[u64], to: End, gap: f32) {
+    let before = e.items.clone();
+    let across = |i: &PanelItem| span(i, !to.horizontal());
+    let mut sel: Vec<PanelItem> = before.iter().filter(|i| ids.contains(&i.id)).cloned().collect();
+    sel.sort_by(|a, b| to.run(a).0.total_cmp(&to.run(b).0).then(across(a).0.total_cmp(&across(b).0)).then(a.id.cmp(&b.id)));
+    // What one of them carries moves with it.
+    let fixed: Vec<&PanelItem> = before.iter().filter(|o| !ids.contains(&o.id) && !carriers(on, o.id).iter().any(|c| ids.contains(c))).collect();
+    let mut placed: Vec<PanelItem> = Vec::new();
+    for mut it in sel {
+        let (start, end) = to.run(&it);
+        let last = placed.iter().filter(|o| overlap(across(o), across(&it))).map(|o| to.run(o).1).reduce(f32::max);
+        if let Some(last) = last {
+            let stop = fixed.iter().filter(|o| to.run(o).1 <= start + 0.01 && overlap(across(o), across(&it)) && in_the_way(on, &it, o)).map(|o| to.run(o).1);
+            let at = stop.fold(last, f32::max) + gap;
+            let at = if to.far() { start - end - at } else { at };
+            *(if to.horizontal() { &mut it.x } else { &mut it.y }) = at;
+        }
+        placed.push(it);
+    }
+    for it in placed {
+        if let Some(i) = e.items.iter_mut().find(|i| i.id == it.id) {
+            (i.x, i.y) = (it.x, it.y);
+        }
+    }
+    capture_anchors(e, ids);
+    super::carry_mounts(e, &before, ids);
+}
+
+/// Whether an item that was moved left its area, its door leaf or its rail, or ran into something.
+fn displaced(before: &Enclosure, e: &Enclosure, on: &Supports, was: &PanelItem, now: &PanelItem) -> bool {
+    let inside = |e: &Enclosure, i: &PanelItem| room(e, i).expand(0.01).contains_rect(&i.rect());
+    let seated = |e: &Enclosure, i: &PanelItem| on.get(&i.id).and_then(|id| e.item(*id)).is_some_and(|s| i.seated_on(s));
+    let meets = |i: &PanelItem, o: &PanelItem| [true, false].into_iter().all(|x| overlap(span(i, x), span(o, x))) && in_the_way(on, i, o);
+    (inside(before, was) && !inside(e, now))
+        || (was.face == Face::Door && doors::leaf_of(before, was) != doors::leaf_of(e, now))
+        || (seated(before, was) && !seated(e, now))
+        || before.items.iter().zip(&e.items).any(|(old, o)| meets(now, o) && !meets(was, old))
+}
+
+/// The rails, cable ducts and busbars among the items `ids`.
+fn profiles(e: &Enclosure, ids: &[u64]) -> Vec<PanelItem> {
+    e.items.iter().filter(|i| ids.contains(&i.id) && i.kind.is_profile()).cloned().collect()
+}
+
+/// Lengthens or shortens rails, cable ducts and busbars at the ends `ends` to the nearest cable duct in their way, else to
+/// the edge of their mounting area, `gap` before it. An end that gets longer stops before anything else in its way too.
+/// What is mounted on them stays where it is. Ducts go first, of these the vertical ones, and from the top left: the
+/// result does not depend on the order of `ids`. Returns the ids of those that stay as they are for want of room, because a
+/// duct lies across their middle, because they have no such end, or because something on them would be beyond the end.
+pub fn fit(e: &mut Enclosure, ids: &[u64], ends: &[End], gap: f32) -> Vec<u64> {
+    let before = e.items.clone();
+    let on = supports(e);
+    let mut sel = profiles(e, ids);
+    let rank = |i: &PanelItem| (i.kind != ItemKind::Duct, i.horizontal());
+    sel.sort_by(|a, b| rank(a).cmp(&rank(b)).then(a.y.total_cmp(&b.y)).then(a.x.total_cmp(&b.x)).then(a.id.cmp(&b.id)));
+    sel.retain(|it| fitted(e, &on, it, ends, gap).is_none_or(|to| !set_ends(e, it, to)));
+    lengths_changed(e, &before);
+    sel.iter().map(|i| i.id).collect()
+}
+
+/// Where a rail, duct or busbar begins and ends when it is fitted in.
+fn fitted(e: &Enclosure, on: &Supports, it: &PanelItem, ends: &[End], gap: f32) -> Option<(f32, f32)> {
+    let horizontal = it.horizontal();
+    let (from, to) = span(it, horizontal);
+    let middle = (from + to) / 2.0;
+    let area = room(e, it);
+    let (mut low, mut high) = if horizontal { (area.min.x, area.max.x) } else { (area.min.y, area.max.y) };
+    for o in e.items.iter().filter(|o| overlap(span(o, !horizontal), span(it, !horizontal)) && in_the_way(on, it, o)) {
+        let (a, b) = span(o, horizontal);
+        // Of other items only those beyond the ends count: one it runs into already does not shorten it.
+        let (first, last) = if o.kind == ItemKind::Duct { (middle, middle) } else { (from + 0.01, to - 0.01) };
+        if b <= first {
+            low = low.max(b);
+        } else if a >= last {
+            high = high.min(a);
+        } else if o.kind == ItemKind::Duct {
+            return None;
+        }
+    }
+    let has = |far: bool| ends.iter().any(|end| end.horizontal() == horizontal && end.far() == far);
+    let start = if has(false) { low + gap } else { from };
+    let end = if has(true) { high - gap } else { to };
+    ((has(false) || has(true)) && end - start >= it.min_length()).then_some((start, end))
+}
+
+/// Gives a rail, duct or busbar other ends, unless something mounted on it would then be beyond them.
+fn set_ends(e: &mut Enclosure, it: &PanelItem, (from, to): (f32, f32)) -> bool {
+    let horizontal = it.horizontal();
+    let old = span(it, horizontal);
+    let within = |(a, b): (f32, f32), i: &PanelItem| {
+        let (start, end) = span(i, horizontal);
+        (a - 0.01..=b + 0.01).contains(&((start + end) / 2.0))
+    };
+    let carried = |i: &PanelItem| support(e, i).map(|s| s.id).or_else(|| super::busbar_of(e, i)) == Some(it.id);
+    if e.items.iter().any(|i| within(old, i) && !within((from, to), i) && carried(i)) {
+        return false;
+    }
+    let moved = (from - old.0).abs() > 0.01 || (to - old.1).abs() > 0.01;
+    if let Some(i) = e.items.iter_mut().find(|i| moved && i.id == it.id) {
+        if horizontal {
+            (i.x, i.w) = (from, to - from);
+        } else {
+            (i.y, i.h) = (from, to - from);
+        }
+    }
+    true
+}
+
+/// Gives rails, cable ducts and busbars one length; they keep their left or upper end. Returns the ids of those that stay
+/// as they are: too short for them, or something mounted on them would be beyond the end.
+pub fn set_lengths(e: &mut Enclosure, ids: &[u64], length: f32) -> Vec<u64> {
+    let before = e.items.clone();
+    let mut sel = profiles(e, ids);
+    sel.retain(|it| {
+        let from = span(it, it.horizontal()).0;
+        length < it.min_length() || !set_ends(e, it, (from, from + length))
+    });
+    lengths_changed(e, &before);
+    sel.iter().map(|i| i.id).collect()
+}
+
+/// Keeps the anchors of the rails, ducts and busbars that got other ends; a pair of mounting points that lie apart now ends.
+fn lengths_changed(e: &mut Enclosure, before: &[PanelItem]) {
+    let changed: Vec<u64> = e.items.iter().zip(before).filter(|(now, was)| now != was).map(|(now, _)| now.id).collect();
+    capture_anchors(e, &changed);
+    let on = supports(e);
+    let paired = e.items.iter().map(|i| i.id).filter(|id| changed.contains(id) || on.get(id).is_some_and(|s| changed.contains(s))).collect();
+    pairs::release_carried(e, before, &paired);
 }
 
 /// Lines devices up along a rail, `gap` apart. Returns false if they do not fit.

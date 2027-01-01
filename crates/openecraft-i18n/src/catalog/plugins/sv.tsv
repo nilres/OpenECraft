@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	En sidtypsnyckel består
 A page type that connects automatically must be analysed	En sidtyp som ansluter automatiskt måste analyseras
 A pipe run keeps its corners: remove it and add it anew	En rörgata behåller sina hörn: ta bort den och lägg till den på nytt
 A report definition named {} exists already	Det finns redan en rapportdefinition med namnet {}
+A round cutout, a hexagon and an octagon have one size: give a diameter	Ett runt urtag, en sexkant och en åttkant har ett mått: ange en diameter
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	En dragningsregel behöver en kabelkanal, dragningsväg eller dörrövergång att gå genom eller undvika
 A segment cannot be moved below itself	Ett segment kan inte flyttas under sig självt
 A segment needs two different nodes	Ett avsnitt behöver två olika noder
@@ -65,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Lägger till, ersätter eller tar bort en profil: en anslutning med de kolumnnamn som det andra systemet använder
 After it instead of before	Efter i stället för före
 Air-termination rod: its name	Spetsledare: dess namn
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Justerar objekt, fördelar dem jämnt, radar upp apparater på en skena eller kopierar objekt i ett mönster
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Justerar objekt, fördelar dem jämnt, skjuter ihop dem, passar in skenor och kabelkanaler mellan kanaler, radar upp apparater på en skena eller kopierar objekt i ett mönster
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Justerar symboler, texter och grafik mot en gemensam kant eller mittlinje; anslutna ledningsändar följer med
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alla punkter på dess mittlinje i byggnadens planritning (x, z i mm), från start till utgång
 Allow renaming onto an identifier in use: both become one	Tillåt namnbyte till en beteckning som används: båda blir en
@@ -85,6 +86,7 @@ Also what inactive project options switch off; these hits name their option	Äve
 Altitude of the site in m	Platsens höjd över havet i m
 Ambient temperature of the conductors in °C	Ledarnas omgivningstemperatur i °C
 An object without a value of its own takes the value of the innermost region that contains it and has one	Ett objekt utan eget värde får värdet från det innersta område som innehåller det och har ett
+An outline is the shape and the size of the cutout	En kontur är urtagets form och storlek
 An outline needs {} points at least	En kontur behöver minst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Förankring längs axeln: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, moturs
@@ -98,6 +100,7 @@ Author (default: the signer of the project)	Författare (standard: projektets un
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatisk hårdvarukonfiguration: stationer för CPU:er och busskopplare, bussystem, kort till stationer, kortplatser, startadresser, punktadresser, IP-adresser och en linjetopologi
 AutomationML content	AutomationML-innehåll
 Back to the default rules first	Återställ först till standardreglerna
+Back to the default settings first	Först tillbaka till standardinställningarna
 Back to the default strategy first	Återställ först till standardstrategin
 Back to the defaults first: no use, no required values	Först tillbaka till standardvärdena: ingen användning, inga krävda värden
 Back to the place above the project name	Tillbaka till platsen ovanför projektnamnet
@@ -115,6 +118,7 @@ Bend radius of tubes as a multiple of the diameter	Böjradie för slangar som en
 Bend radius of wires as a multiple of the diameter	Böjradie för ledningar som en multipel av diametern
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Bockningar mellan avsnitten: vinkel, e för högkant, r<radie>, t.ex. 90; -90 e; 45 r10
 Between page and column (default .)	Mellan sida och kolumn (standard .)
+Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Binder en kabelskärmsymbol till en skärm i en kabel: dess förbindningar är skärmens
 Black on white, as printed in black and white	Svart på vitt, som utskrivet i svartvitt
 Bonding point	Anslutningspunkt för potentialutjämning
 Border around the text	Kantlinje runt texten
@@ -177,6 +181,7 @@ Checks the project (errors, warnings, hints), or a part of it: pages, a structur
 Checks the project and explains its errors and warnings	Kontrollerar projektet och förklarar dess fel och varningar
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Väljer hur ledarändar avslutas: avskalade, med ändhylsa eller pressad kabelsko; vid en anslutningspunkt, vid alla anslutningspunkter på en enhet eller bara för en ledare
 Chosen value	Valt värde
+Circle of a tapped hole: both (tap drill as a hole, nominal diameter as a thread), core (only the tap drill) or nominal	Cirkel för ett gänghål: both (kärnhål som hål, nominell diameter som gänga), core (bara kärnhålet) eller nominal
 Class name	Klassnamn
 Class name, e.g. Control 24 V	Klassnamn, t.ex. Styrning 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Åskskyddets klass, 1 … 4 (I … IV; standard III)
@@ -224,6 +229,8 @@ Core designation	Ledarens beteckning
 Core designation to put it before; without it: at the end	Beteckning på ledaren den ska placeras före; utan: sist
 Corner points in metres	Hörnpunkter i meter
 Corner points on the mounting plate in mm	Hörnpunkter på monteringsplåten i mm
+Corner radius of a rectangular cutout in mm	Hörnradie för ett rektangulärt urtag i mm
+Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Hörn för ett fritt urtag i mm från en valfri punkt, x åt höger och y nedåt, t.ex. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Konturens hörn i mm, minst 3, t.ex. 0,0 100,0 100,80
 Correction of the time estimate	Korrigering av tidsuppskattningen
 Cost of free air against ducts and routing paths	Kostnad för fri förläggning jämfört med kanaler och dragningsvägar
@@ -251,7 +258,7 @@ Creates or replaces a report scheme	Skapar eller ersätter ett rapportschema
 Creator	Skapare
 Cross reference placed by hand: X offset from the insertion point in mm	Korsreferens placerad manuellt: X-förskjutning från insättningspunkten i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Korsreferens placerad manuellt: Y-förskjutning från insättningspunkten i mm
-Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Korsreferenstext för avbrottspunkter med platshållare: {ref} (standard), {page}, {column}, {device}, {device.short}, {pin}, {label}
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Korsreferenstext för avbrottspunkter med platshållare: {ref} (standard), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Korsreferens: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
 Cross section, e.g. 0.75 mm²	Tvärsnitt, t.ex. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Tvärsnitt, t.ex. 1.5 mm²
@@ -266,6 +273,7 @@ Cut lengths of tubes rounded up to this step in mm	Kaplängder för slangar avru
 Cut lengths of wires rounded up to this step in mm	Kaplängder för ledningar avrundas uppåt till det här steget i mm
 Cut lengths rounded up to this step in metres	Kaplängder avrundade uppåt till det här steget i meter
 Cut threads on the machine	Skär gängor i maskinen
+Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Skär en öppning i en yta på en kapsling: rektangel, rund, avlångt hål, sexkant eller åttkant
 Cutting allowance per tube end in mm	Kaptillägg per rörände i mm
 Cycle time in ms (default: 10)	Cykeltid i ms (standard: 10)
 Date (YYYY-MM-DD)	Datum (ÅÅÅÅ-MM-DD)
@@ -326,8 +334,10 @@ Devices with parts that are phased out or discontinued, and their change to the 
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparater, ledningar, potentialer, kablar, plintrader, PLC, skåp, fluid, elektriska beräkningar, struktur och översättningar
 Diameter in mm	Diameter i mm
 Diameter of a hole at both ends (0: none)	Diameter för ett hål i båda ändarna (0: inget)
+Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Diameter för ett runt urtag, nyckelvidd för en sexkant eller åttkant, i mm
 Diameter of the conductors, mm (default 8)	Ledarnas diameter, mm (standard 8)
 Diameter of the rod, mm (default 16)	Stavens diameter, mm (standard 16)
+Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none	Diametrar som görs med ett borr eller en rund stans av annan storlek, t.ex. 4.1 T4; 22 T116; tomt: inga
 Dimension id	Måttsättningens id
 Direction of the stem: left, right, up or down (default: from the wires there)	Stammens riktning: left, right, up eller down (standard: efter ledarna där)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Blickriktning i grader, medurs i planen: 0 tittar längs x
@@ -364,6 +374,7 @@ Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for a
 Draws a wire through two or more points	Ritar en ledning genom två eller fler punkter
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Ritar ledningarna i deras färg på schemasidorna och i PDF- / SVG-exporten, eller i svart
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Ritar ledare mellan fria anslutningspunkter på symboler som är vända mot varandra och till de fria armarna på T-stycken och hörn
+Drilling list of a sheet (CSV)	Borrlista för en plåt (CSV)
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	EMC-klasser för kablarna (drivutgång, analog, kraft, signal, skärm) och EMC-problemen
 Each end of a dimension needs a place (x and y) or an item	Varje ände av en måttsättning behöver ett läge (x och y) eller ett element
 Earth electrode: its name	Jordtag: dess namn
@@ -378,6 +389,8 @@ Elements (Line, Rect, Text, Image) in mm from the top left corner of the title b
 Emergency lighting: escape routes, open areas and high-risk task areas	Nödbelysning: utrymningsvägar, öppna ytor och högriskområden för synuppgifter
 Enclosure (location, e.g. +CAB1)	Kapsling (placering, t.ex. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Kapsling (placering, t.ex. +CAB1) vars inställningar ändras
+Enclosure (location, e.g. +CAB1; default: all)	Kapsling (placering, t.ex. +CAB1; standard: alla)
+Enclosure (location, e.g. +CAB1; default: the only one of the project)	Kapsling (placering, t.ex. +CAB1; standard: projektets enda)
 Enclosure it stands right of; empty to take it out of its line-up	Kapsling som den står till höger om; tom för att ta ut den ur skåpraden
 Enclosure name (all if missing)	Kapslingsnamn (alla om det saknas)
 Enclosure or room it goes before or after	Kapsling eller rum som den hamnar före eller efter
@@ -400,6 +413,7 @@ Explains the circuits and devices of a page	Förklarar kretsarna och apparaterna
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporterar projektet i ett format från list_exports; binära format (dwg, jt) kräver en utdatafil
 Fabric: the share of the light it lets through in all, 0 to 1	Tyg: den andel av ljuset som det totalt släpper igenom, 0 till 1
 Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance	Tyg: den andel som är öppningar, där ljuset går rakt igenom, 0 upp till transmittansen
+Face (default: plate), door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Yta: plate (standard), door, left, right, rear, roof eller bottom; door_left och door_right för bladen i en dubbeldörr; plane1, plane2, ... för monteringsplanens plåtar
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Yta som planet är parallellt med: plate, left, right, rear, roof eller bottom (en svängram: plate)
 Face with the points, the mounting plate by default	Yta med punkterna, som standard monteringsplåten
 Face: plate, door, left, right, rear, roof or bottom	Yta: plate, door, left, right, rear, roof eller bottom
@@ -409,10 +423,12 @@ Figure	Nyckeltal
 File to write (xlsx)	Fil som ska skrivas (xlsx)
 Files cannot be read here: give the content instead	Filer kan inte läsas här: ange innehållet
 Files cannot be written here: leave out the path to get the content	Filer kan inte skrivas här: utelämna sökvägen för att få innehållet
+Files: dxf (default), dwg or csv	Filer: dxf (standard), dwg eller csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Söker efter och ersätter text i en kolumn för alla (filtrerade) rader; utan söktext fylls kolumnen med ersättningen
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Söker text i hela projektet: sidor, apparatbeteckningar, funktionstexter, fria texter, ledningsnummer, plintar, kablar, artiklar, beskrivningar och värdena för definierade egenskaper
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Hittar det minsta regelbundna fältet av armaturer av en artikel i ett rums tak som når den krävda belysningsstyrkan, genom att beräkna fält av rader och kolumner: antalet armaturer, kolumnerna, raderna och deras avstånd (mm), platserna i rummets planritning (x, z i mm) och vad rummet får med dem: underhållsvärdet för belysningsstyrkan i medel och i den mörkaste punkten (lx), jämnheten, om belysningsstyrka och jämnhet nås, den andel av ljusflödet som hamnar på arbetsplanet och effekten (W, W/m²). Armaturer på väggarna finns kvar och räknas med. Ändrar ingenting
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Söker den minsta standardstorleken i ett kapslingssystem som rymmer layouten och tillämpar den
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Hittar vad en kod på en etikett eller lista i verkstaden står för: dragna ledningar efter nummer, anslutningspunkt, apparat eller ID i listorna för ledningsmaskiner, och skåpets objekt efter apparatbeteckning eller artikelnummer
 Fingerprint of the message as shown by check	Meddelandets fingeravtryck som det visas av check
 First address of the subnet, e.g. 192.168.0.0	Första adressen i subnätet, t.ex. 192.168.0.0
 First byte of the inputs (and outputs)	Första byte för ingångarna (och utgångarna)
@@ -459,7 +475,7 @@ Further device tags of the loop, separated by commas or blanks	Ytterligare appar
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade (se list_exports), t.ex. harness=-WH1
 Fuse overview	Säkringsöversikt
 Gap between devices side by side	Avstånd mellan apparater sida vid sida
-Gap between the devices on the rail in mm	Mellanrum mellan apparaterna på skenan i mm
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Mellanrum i mm mellan apparaterna på skenan eller de hopskjutna objekten, eller före kanalen eller kanten som ett objekt passas in mot
 General always comes last: {}	General kommer alltid sist: {}
 Generates a report as table	Genererar en rapport som tabell
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida
@@ -472,8 +488,10 @@ Give a macro or the name of one the project has	Ange ett makro eller namnet på 
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Give either view or definition	Ange antingen view eller definition
 Give only one of {}	Ange endast en av {}
+Give the corners of the outline or a drawing, not both	Ange konturens hörn eller en ritning, inte båda
 Give the latitude and the longitude together	Ange latitud och longitud tillsammans
 Give the latitude and the longitude: the reference point of the plot has none	Ange latitud och longitud: tomtens referenspunkt har ingen
+Give the length	Ange längden
 Give the month and the day together	Ange månad och dag tillsammans
 Give the name and the text of the file, or remove	Ange filens namn och text, eller remove
 Give the segments or the scheme of a plugin, not both	Ange segmenten eller schemat från ett plugin, inte båda
@@ -516,6 +534,7 @@ Highest ambient temperature in °C	Högsta omgivningstemperatur i °C
 Highest device above the floor (0: not checked)	Högsta apparat över golvet (0: kontrolleras inte)
 Highest inside temperature in °C	Högsta innertemperatur i °C
 Highest three-phase short-circuit current at the supply in kA	Högsta trefasiga kortslutningsström vid matningen i kA
+Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)	Hål utan verktyg i sin storlek: none (fräses, nibblas eller görs för hand), smaller eller bigger (närmast mindre eller större borr eller stans; inte för gängor)
 Horizontal alignment: left, center or right	Vågrät justering: left, center eller right
 Horizontal pitch of the pattern in mm	Mönstrets horisontella delning i mm
 Hose colour	Slangfärg
@@ -542,6 +561,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Layoutobjektets ID (från mounting_list)
 Id of the path or reservation	ID för vägen eller reservationen
 Id of the region	Områdets id
+Id of the shield (without it the overall shield, else the only one)	Skärmens ID (utan det den totala skärmen, annars den enda)
 Id of the symbol, wire or cable definition line the text belongs to	Id för symbolen, ledningen eller kabeldefinitionslinjen som texten hör till
 Id of the text	Textens ID
 Id of the wire	Ledningens ID
@@ -594,6 +614,7 @@ Item the second end follows, 0 for the face	Element som den andra änden följer
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Objekt {} finns i skåpslayouten: ändra det med set_panel_item eller place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Objekt som ritas markerade och som centre_view visar (i redigeraren: som standard markeringen)
 Items of these kinds belong to the plant or to this project, whatever the standard: a change of the list must not change parts, connections or data	Objekt av dessa typer hör till anläggningen eller till detta projekt oavsett standard: en ändring av listan får inte ändra delar, anslutningar eller data
+Its colour (AutoCAD colour index, 1 to 255)	Dess färg (AutoCAD-färgindex, 1 till 255)
 Its name	Dess namn
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Slå ihop med apparaten med den nya beteckningen om den finns: funktioner, artiklar och data går till den (standard av)
 Jumper number	Bygelnummer
@@ -629,9 +650,15 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Språk som projekttexterna är skrivna på, t.ex. en
 Larger round holes are milled, mm	Större runda hål fräses, mm
 Largest difference between hole and tool, mm	Största skillnad mellan hål och verktyg, mm
+Largest difference of the next tool from the hole, mm	Största skillnad mellan nästa verktyg och hålet, mm
 Latitude in degrees, north positive; give it with the longitude	Latitud i grader, norr positivt; ange den tillsammans med longituden
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitud för året utan fil i grader, norr positivt; utan: tomtens (med longituden)
 Layer name	Lagrets namn
+Layer of the cutouts (placeholder {face})	Lager för urtagen (platshållare {face})
+Layer of the holes (placeholders {face}, {diameter})	Lager för hålen (platshållare {face}, {diameter})
+Layer of the outline of the sheet (placeholder {face})	Lager för plåtens kontur (platshållare {face})
+Layer of the threads (placeholders {face}, {diameter}, {thread})	Lager för gängorna (platshållare {face}, {diameter}, {thread})
+Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Lager för svetsbultarna (platshållare {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Lager det ska placeras före; utan: sist
 Layers not to print, separated by commas (* for all)	Lager som inte ska skrivas ut, åtskilda med kommatecken (* för alla)
 Layers to hide, separated by commas (* for all)	Lager som ska döljas, åtskilda med kommatecken (* för alla)
@@ -648,8 +675,12 @@ Left side bayed (no side panel)	Vänster sida sammanbyggd (ingen sidovägg)
 Length added at each cable end in metres	Tillägg vid varje kabelände i meter
 Length added to each cable end in mm	Längd som läggs till varje kabelände i mm
 Length from the node to the device in metres	Längd från noden till apparaten i meter
+Length from which an edge of a cutout gets one holding tab, mm	Längd från vilken en kant på ett urtag får en hållflik, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Längd från vilken en kant på ett urtag får tre hållflikar, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Längd från vilken en kant på ett urtag får två hållflikar, mm
 Length in metres	Längd i meter
 Length in metres (default from the node positions)	Längd i meter (standard från nodpositionerna)
+Length in mm (action length)	Längd i mm (åtgärd length)
 Length inside an enclosure per end in metres	Längd inne i en kapsling per ände i meter
 Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
@@ -784,6 +815,8 @@ Measuring range or set point	Mätområde eller börvärde
 Message code, e.g. wires.3f9a1c	Meddelandekod, t.ex. wires.3f9a1c
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), x in mm	Mitten av solcellsfältet i byggnadens planritning (markmonterat: i anläggningen), x i mm
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Mitten av solcellsfältet i byggnadens planritning (markmonterat: i anläggningen), z i mm
+Middle of the cutout from the left edge of the face in mm	Urtagets mitt från ytans vänsterkant i mm
+Middle of the cutout from the top edge of the face in mm	Urtagets mitt från ytans överkant i mm
 Milling feed, mm/min	Fräsmatning, mm/min
 Mirror the symbol	Spegelvänd symbolen
 Modification time of the linked file, seconds since 1970	Ändringstid för den länkade filen, sekunder sedan 1970
@@ -819,6 +852,9 @@ Moves the page before this page of its section (or of the section given)	Flyttar
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Flyttar avsnittet före detta avsnitt i dess överordnade avsnitt (eller i det angivna); det behåller sitt nummer om inte numret redan är upptaget där (numrera om med renumber_pages sections)
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Flyttar, vrider eller ändrar storlek på en möbel i ett rum, lyfter den från golvet (en hylla på en vägg) eller ändrar dess namn eller reflektans
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Flyttar, vrider eller ändrar storlek på ett synuppgiftsområde i ett rum, eller ändrar dess namn, höjd, användning eller de värden det måste nå
+NC data of a sheet (DWG)	NC-data för en plåt (DWG)
+NC data of a sheet (DXF)	NC-data för en plåt (DXF)
+NC data of all sheets (ZIP)	NC-data för alla plåtar (ZIP)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Spikbrädeslayout för en kabelstam: grenarna från den gemensamma noden till kontaktdonen med längd, riktning, knippediameter och stift, samt ritningsskalan
 Name (default E1, E2, …)	Namn (standard E1, E2, …)
 Name (default F1, F2, …)	Namn (standard F1, F2, …)
@@ -835,6 +871,7 @@ Name of the check	Kontrollens namn
 Name of the checkpoint	Kontrollpunktens namn
 Name of the customer rule set to remove	Namn på kundregelverket som ska tas bort
 Name of the file with its extension (.ldt or .ies)	Filens namn med filändelse (.ldt eller .ies)
+Name of the files without extension (placeholders {project}, {enclosure}, {face})	Filernas namn utan filändelse (platshållare {project}, {enclosure}, {face})
 Name of the frame	Ramens namn
 Name of the machine	Maskinens namn
 Name of the main earthing terminal	Huvudjordningsskenans namn
@@ -896,7 +933,6 @@ No device description {}	Ingen enhetsbeskrivning {}
 No device group {}	Ingen apparatgrupp {}
 No dimension {}	Ingen måttsättning {}
 No earth electrode {} in building {}	Inget jordtag {} i byggnad {}
-No enclosure named {}	Ingen kapsling med namnet {}
 No entry for {} and {}	Ingen post för {} och {}
 No freestanding PV array {}	Inget markmonterat solcellsfält {}
 No hose {}	Ingen slang {}
@@ -976,6 +1012,8 @@ One end of the connection, e.g. -K1:13	Ena änden av förbindelsen, t.ex. -K1:13
 One end, e.g. -K1:A1	En ände, t.ex. -K1:A1
 One row per printed label instead of a count	En rad per utskriven etikett i stället för ett antal
 Only a cable duct can be closed or preferred	Endast en kabelkanal kan spärras eller föredras
+Only a cutout has a shape, a diameter, a turn and a corner radius	Bara ett urtag har en form, en diameter, en vridning och en hörnradie
+Only a round cutout, a hexagon and an octagon have a diameter	Bara ett runt urtag, en sexkant och en åttkant har en diameter
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Bara en symbol kan kopieras under en annan nyckel, en medföljande symbols: {}
 Only devices on these pages (names separated by commas)	Endast apparater på de här sidorna (namn åtskilda med kommatecken)
 Only doors and windows open	Endast dörrar och fönster öppnas
@@ -1152,7 +1190,7 @@ Product (-) the region gives; empty = inherited	Produkt (-) som området ger; to
 Product filter (-)	Produktfilter (-)
 Production status	Produktionsstatus
 Profile name, e.g. SAP	Profilnamn, t.ex. SAP
-Program format: iso, heidenhain, punch or csv	Programformat: iso, heidenhain, punch eller csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Programformat: iso, heidenhain, punch, csv eller template (som maskinens mall anger)
 Programs	Program
 Progress (%)	Förlopp (%)
 Project checks	Projektkontroller
@@ -1272,6 +1310,7 @@ Room {} exists already	Rummet {} finns redan
 Room {} stands on no level of a building: an escape route belongs to a level	Rum {} står på ingen nivå i en byggnad: en utrymningsväg hör till en nivå
 Rotation in degrees clockwise: 0, 90, 180 or 270	Rotation i grader medurs: 0, 90, 180 eller 270
 Rotation in degrees, counter-clockwise (90 reads from bottom to top)	Vridning i grader, moturs (90 läses nerifrån och upp)
+Round holes and cutouts up to this diameter are holes, larger ones cutouts, mm (0: each as it is defined)	Runda hål och urtag upp till denna diameter är hål, större är urtag, mm (0: vart och ett som det är definierat)
 Route the connections of moved items anew: shortest way with the fewest bends and crossings	Dra förbindelserna för flyttade objekt på nytt: kortaste vägen med minst antal böjar och korsningar
 Route the wires in 3D as well (otherwise through the cable ducts)	Dra även ledningarna i 3D (annars genom kabelkanalerna)
 Routing rules, paths, reservations, frozen routes and cable shields	Förläggningsregler, förläggningsvägar, reservationer, frysta förläggningar och kabelskärmar
@@ -1337,6 +1376,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Anger om en kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen (på som standard)
 Settings levels	Inställningsnivåer
 Settings of the project resolved through the program default, company, workstation, user and project levels	Projektets inställningar, bestämda via nivåerna programmets standard, företag, arbetsstation, användare och projekt
+Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Form på ett urtag: rect, round, slot, hexagon eller octagon (en fri med outline eller dxf)
 Share of the capacity kept free in percent	Andel av kapaciteten som hålls ledig, i procent
 Share of the opening that frame and bars take, 0 to less than 1	Den andel av öppningen som karm och spröjs tar, 0 till mindre än 1
 Share of the wire's length from its start, 0 to 1	Andel av ledningens längd från början, 0 till 1
@@ -1359,6 +1399,7 @@ Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or par
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Visar en plintrad: plintar i plintradsordning med våning, bygel och mål, blocken på skenan och byglarna
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Visar hur ledningar korsar och förbinds på sidorna och om flyttade objekt får sina förbindelser dragna på nytt, och ändrar de angivna värdena
 Shows one group of a view: the groups below it with their number of objects and the objects directly in it	Visar en grupp i en vy: grupperna under den med deras antal objekt och objekten direkt i den
+Shows or changes how the NC data of the sheets is written as DXF and DWG: layers and their colours, limit diameter, circles of the threads and file name. Layer names may hold {face}, {diameter} and {thread}	Visar eller ändrar hur plåtarnas NC-data skrivs som DXF och DWG: lager och deras färger, gränsdiameter, gängornas cirklar och filnamn. Lagernamn kan innehålla {face}, {diameter} och {thread}
 Shows or changes the machining strategy and which machine makes which face	Visar eller ändrar bearbetningsstrategin och vilken maskin som tillverkar vilken yta
 Shows or changes the rules of copper bars; lengths in mm	Visar eller ändrar reglerna för kopparskenor; längder i mm
 Shows or changes the rules of the panel layout checks; values in mm (temperature in °C)	Visar eller ändrar reglerna för layoutkontrollerna; värden i mm (temperatur i °C)
@@ -1484,6 +1525,7 @@ Text height in mm (default 3.5)	Texthöjd i mm (standard 3.5)
 Text in id, name or order number	Text i ID, namn eller beställningsnummer
 Text in the key or name	Text i nyckeln eller namnet
 Text in the line or a translation	Text i raden eller i en översättning
+Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Text i en DXF-ritning vars största slutna kontur är urtaget (linjer, bågar, polylinjer och cirklar, i ritningens enhet)
 Text of the file	Filens text
 Text to find; empty: fill	Text att söka efter; tom: fyll
 Text when everything is released, e.g. AS BUILT	Text när allt är släppt, t.ex. SOM BYGGD
@@ -1526,6 +1568,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Objektets typ, t.ex. part, symbol eller title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Märkningsschemat {} är valt för exporten av märkningen: efter denna ändring skulle ingen standard i projektet ha det
 The length must not be negative	Längden får inte vara negativ
+The lengths for one, two and three holding tabs must not fall	Längderna för en, två och tre hållflikar får inte minska
 The library items of the project with their IDs and content hashes	Projektets biblioteksobjekt med deras ID:n och innehållshashar
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
 The linked file, relative to the project folder or absolute	Den länkade filen, relativ till projektmappen eller absolut
@@ -1550,6 +1593,7 @@ The point is the active one of its safety channel pair	Punkten är den aktiva i 
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterna på dess mittlinje i rummets planritning (x, z i mm), från start till utgång; utan: från rummets mitt till dess dörr
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialen fortsätter genom polerna (1 till 2, 3 till 4, N till N'): ledningarna efter dem får dess färg och tvärsnitt; utan angivelse som funktionsmallen har det
 The program as Structured Text	Programmet som strukturerad text
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Mallen för programformatet: inställningar, sedan avsnitt med rader som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] och [footer] med platshållare inom klammerparenteser; tomt: ISO-formatet att börja med
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dess manifest) eller biblioteksmappen att skicka till; standard: projektets huvudbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har inget kontrollschema {}, och det kan inte läsas som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
@@ -1566,6 +1610,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	Rapporten {} har ingen kolumn med apparatbeteckningar
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
 The rung numbers start with the page name (page 20: 2001)	Stegpinnarnas nummer börjar med sidnamnet (sida 20: 2001)
+The scanned or typed code	Den skannade eller skrivna koden
 The scheme names columns the report does not have: {}	Schemat nämner kolumner som rapporten inte har: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenten i ordning: objekt med en nyckel key (ett segment points jämförs med objektets anslutningspunkter), ett namn name som visas (standard: det medföljande segmentets med nyckeln) och steget step för nya nummer (standard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel av dagsljuset som smutsen lämnar på fönstrens glas, över 0 upp till 1 (standard 0,9)
@@ -1593,6 +1638,7 @@ The value of {} must be a text, a number or true/false	Värdet av {} måste vara
 The value; empty removes the project's value	Värdet; tomt tar bort projektets värde
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Värdena är texter på källspråket: ordlistan översätter dem och missing_words listar dem (endast textegenskaper; utelämnat behåller en omdefinition markeringen)
 The view {} has no group {}	Vyn {} har ingen grupp {}
+The walls of a room have doors and windows, no cutouts	Väggarna i ett rum har dörrar och fönster, inga urtag
 The width factor must be from 0.1 to 10	Breddfaktorn måste vara från 0,1 till 10
 The wire has no length	Förbindningen har ingen längd
 The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller horizontal
@@ -1616,12 +1662,13 @@ Top edge in mm from the top of the title block area	Överkant i mm från namnrut
 Top edge in the coordinates of the face it is parallel to, mm	Överkant i koordinaterna för ytan det är parallellt med, mm
 Top edge on the face in mm	Överkant på ytan i mm
 Top edge on the mounting plate in mm	Överkant på monteringsplåten i mm
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Kapslingarnas totala vikt i kg: deras egna delar (stomme, väggar, sockel) och apparater, skenor, kabelkanaler, samlingsskenor och tillbehör monterade i dem; delar utan vikt och element utan del räknas som 0 kg och listas
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Kapslingarnas totala vikt i kg: deras egna delar (stomme, väggar, sockel), apparater, skenor, kabelkanaler, samlingsskenor och tillbehör monterade i dem, deras kopparskenor och kablarna i dem; complete är false när något saknas i summan: delar utan vikt, element utan del, kablar utan vikt eller utan väg och enskilda ledare, alla listade eller räknade
 Translated line	Översatt rad
 Turn about the origin in degrees, counter-clockwise	Vridning kring ursprunget i grader, moturs
 Turn about the vertical in degrees, clockwise on the plan	Vridning runt lodlinjen i grader, medurs i planen
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Vridning kring lodlinjen i grader, moturs sett ovanifrån (90: fronterna pekar åt höger)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Vridning runt lodlinjen i grader: 0, 90, 180 eller 270
+Turn of a cutout about its middle in degrees, counter-clockwise	Vridning av ett urtag kring dess mitt i grader, moturs
 Two wires at a connection point share a twin ferrule	Två ledare vid en anslutningspunkt delar en dubbel ändhylsa
 Undoes the last change	Ångrar den senaste ändringen
 Unit, e.g. A	Enhet, t.ex. A
@@ -1639,6 +1686,7 @@ Unknown bonding point: {}	Okänd anslutningspunkt för potentialutjämning: {}
 Unknown bus system: {}	Okänt bussystem: {}
 Unknown cable: {}	Okänd kabel: {}
 Unknown check: {}	Okänd kontroll: {}
+Unknown circle {}: both, core or nominal	Okänd cirkel {}: both, core eller nominal
 Unknown class: {}	Okänd klass: {}
 Unknown column numbering: {}	Okänd kolumnnumrering: {}
 Unknown connection end: {}	Okänd förbindelseände: {}
@@ -1682,8 +1730,10 @@ Unknown preset: {}	Okänd förinställning: {}
 Unknown program format {}	Okänt programformat {}
 Unknown prompt: {}	Okänd prompt: {}
 Unknown report scheme: {}	Okänt rapportschema: {}
+Unknown rule {}: none, smaller or bigger	Okänd regel {}: none, smaller eller bigger
 Unknown segment kind: {}	Okänd avsnittstyp: {}
 Unknown separator: {}	Okänd avgränsare: {}
+Unknown shape {}: rect, round, slot, hexagon or octagon	Okänd form {}: rect, round, slot, hexagon eller octagon
 Unknown shield ends: {}	Okända skärmändar: {}
 Unknown side of a rack: {} (front or rear)	Okänd sida av ett rack: {} (front eller rear)
 Unknown side {} (socket or pin)	Okänd sida {} (socket eller pin)
@@ -1734,6 +1784,7 @@ Which line the position is on: top (first), middle or bottom (last)	Vilken rad p
 Who accepted it	Vem som godkände det
 Whole words only	Endast hela ord
 Width in mm	Bredd i mm
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Bredd på hållflikarna som håller biten i ett fräst urtag kvar i plåten, mm; 0: inga
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Bokstävernas bredd i förhållande till deras vanliga bredd, 0,1 … 10 (0,8: smal text; standard 1)
 Width of the path in mm (default 50)	Vägens bredd i mm (standard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Vägens bredd i mm, 500 till 2000 (standard 1000)
@@ -1765,6 +1816,7 @@ X of the point in mm from the left of the enclosure	Punktens X i mm från kapsli
 X position in mm	X-position i mm
 Y of the point in mm from the top of the enclosure	Punktens Y i mm från kapslingens överkant
 Y position in mm (downwards)	Y-position i mm (nedåt)
+\"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" är inget hörn: två tal med kommatecken, t.ex. 60,40
 along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
 assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)
@@ -1791,6 +1843,7 @@ json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx 
 keepout (default), power, control, signal or fluid	keepout (standard), power, control, signal eller fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal eller other
 left, center, right, top, middle or bottom	left, center, right, top, middle eller bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (sida vid sida mot den änden), fit (skenor, kabelkanaler och samlingsskenor till närmaste kanal eller kanten i båda ändar), fit_left, fit_right, fit_top, fit_bottom (bara i den änden), length (en längd för alla; fit och length svarar med refused, ID för dem som lämnats som de är), rotate, rail eller pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above eller below i symbolens egen orientering, eller auto
 left, right, above or below on the page, or auto (default)	left, right, above eller below på sidan, eller auto (standard)
 limit must be at least 1 and offset at least 0	limit måste vara minst 1 och offset minst 0

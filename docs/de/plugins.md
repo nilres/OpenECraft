@@ -1050,7 +1050,7 @@ eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er 
 `external` oder `none` für ein Kabel ohne Schirm) und `remove_shield` bearbeiten die Schirme, und
 `list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden. Der Schirm über alle Adern
 oder einer mit dem Umfang `none` sagt, ob das Kabel geschirmt ist und wo sein Schirm aufgelegt
-ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `shielded` und
+ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `set_shield_point` (`id`, `cable`, optional `shield`) bindet ein platziertes Symbol `cable_shield` an einen Schirm, dessen Anschluss es dann zeichnet. `shielded` und
 `shield_ends` einer älteren Datei werden zu diesem Schirm. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`
 meldet eine Ader, deren Verbindung nicht gezeichnet ist, eine Verbindung, die zwei Adern führen,
 und Daten oder einen Gruppenschirm an einer Ader, die das Kabel nicht hat. Leiter behalten
@@ -1640,6 +1640,13 @@ Winkel; beides anzugeben ist ein Fehler. Elementabfragen liefern `rotation` und
 `effective_rotation`.
 `arrange_panel_items(action: "rotate")` dreht gewählte Elemente um 90 Grad um ihre
 Mittelpunkte und tauscht Breite und Höhe, passend zur Aktion Drehen des Editors.
+Die Aktionen `pack_left`, `pack_right`, `pack_top`, `pack_bottom` schieben
+Elemente im Abstand `gap` mm zusammen, `fit` (oder ein Ende:
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) passt Schienen, Kanäle und Sammelschienen
+bis zum nächsten Kanal oder zum Rand ein, und `length` gibt ihnen die Länge `length`. Bei
+`fit` und `length` enthält die Antwort `refused`, die IDs der unveränderten Elemente.
+Zusammenschieben ohne Platz ist ein Fehler und ändert nichts. Die Ergänzungen sind
+abwärtskompatibel.
 
 Optionale boolesche Parameter im Editor bieten Plugin-Standard verwenden, Aktiviert und
 Deaktiviert an. Das erste lässt das Argument aus, sodass externe Plugins ihre

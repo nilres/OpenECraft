@@ -141,6 +141,7 @@ Above the project name	프로젝트 이름 위
 Accept as checked	확인됨으로 승인
 Accepted messages ({})	승인된 메시지({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	더 이상 발견되지 않는 승인된 메시지는 사라지고 다른 메시지는 그대로 남습니다
+Across flats	맞변 거리
 Active	활성
 Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
@@ -680,6 +681,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	필드�
 Correct the tags in red to number the devices.	장치에 번호를 매기려면 빨간색 태그를 수정하세요.
 Counted as 0 kg, no part: {}	0 kg로 계산, 부품 없음: {}
 Counted as 0 kg, no weight: {}	0 kg로 계산, 무게 없음: {}
+Counter-clockwise, about the middle of the cutout	컷아웃의 중심을 기준으로 반시계 방향
 Counter-clockwise, e.g. 90 for texts running upwards	시계 반대 방향, 예: 위쪽으로 쓰는 텍스트는 90
 Cover sheet, overview, graphics, report, mounting layout or a page template	표지, 개요, 그래픽, 보고서, 장착 레이아웃 또는 페이지 템플릿
 Covers	범위
@@ -708,7 +710,7 @@ Ctrl + click on the text opens it as well	텍스트를 Ctrl + 클릭해도 열�
 Ctrl+A	Ctrl+A
 Current at maximum power	최대 전력 시 전류
 Current passes through	전류 통과
-Current-carrying capacity: {} × IEC 60204-1, table 6	허용 전류: {} × IEC 60204-1, 표 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	허용 전류: {} × IEC 60204-1, 표 6; 120 mm² 초과는 IEC 60364-5-52, 표 B.52.4 및 B.52.5
 Current: {} A	전류: {} A
 Customer rule sets	고객 규칙 세트
 Customer, plant or standard	고객, 공장 또는 표준
@@ -1011,7 +1013,7 @@ Emergency unit	비상 유닛
 Enclosure system	외함 시스템
 Enclosure {} added	외함 {} 추가됨
 Enclosure {} added in room {}	방 {1}에 외함 {0} 추가됨
-Enclosure {} kg, mounted parts {} kg	외함 {} kg, 장착된 부품 {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	외함 {} kg, 장착된 부품 {} kg, 동바 {} kg, 케이블 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	노드의 외함(+CAB1), 장치(-M1) 및 기계 위치(+M1)
 Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
@@ -1121,6 +1123,7 @@ First row	첫 행
 First rung	첫 번째 가로줄
 First value	첫 번째 값
 Fit all plastic covers	모든 플라스틱 커버 장착
+Fit in	사이에 맞추기
 Fit into the drawing area	도면 영역에 맞춤
 Fit level	레벨에 맞춤
 Fit page	페이지 맞춤
@@ -1169,6 +1172,7 @@ Freeze page	페이지 고정
 Freeze page: cross references and jumps from the navigators open their target in a second page	페이지 고정: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Freeze route	경로 고정
 From / to	시작 / 끝
+From a drawing…	도면에서…
 From a region that contains it	그것을 포함하는 영역에서
 From a template file…	템플릿 파일에서…
 From row to row; 0: free of shade in winter	열에서 열까지; 0: 겨울에 그늘 없음
@@ -1506,6 +1510,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다
 Leave repeated values of the first column blank	첫 번째 열의 반복 값을 비워 둠
 Left / top edge	왼쪽 / 위쪽 가장자리
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	그대로 둠({}): 공간이 없거나, 케이블 덕트가 가로지르거나, 장착된 항목이 끝을 벗어납니다
 Left button	왼쪽 단추
 Left edges	왼쪽 가장자리
 Left leaf	왼쪽 날개
@@ -1519,6 +1524,7 @@ Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
 Length {}	길이 {}
 Length {} mm	길이 {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	선택한 레일, 덕트, 부스바의 양쪽 끝을 가장 가까운 케이블 덕트 또는 가장자리까지 늘이거나 줄입니다
 Let AI agents use the open project	AI 에이전트가 열린 프로젝트를 사용하도록 허용
 Let go	해제
 Lets 10 ms of the simulation pass while it is paused	일시 정지 중에 시뮬레이션을 10 ms 진행합니다
@@ -1744,7 +1750,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	이름: letter(식별 문자), n(카운터), page, column 및 row(주 기능의 위치)를 &로 연결
 Navigators	탐색기
 Neutral exchange file…	중립 교환 파일…
-New	새로 만들기
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	항상 계산 제외: 고정 부품, 레일 스페이서, 부스바 홀더, 호스와 튜브
 New block	새 블록
 New cable	새 케이블
 New change request	새 변경 요청
@@ -1900,6 +1906,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	변경되지 않음: {}
 Not changed: {}. Your version is kept in the Project server pane.	변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	아직 연결되지 않음: 장치도 케이블도 없습니다. 회로의 보호 장치를 선택하십시오.
+Not counted, cables without a weight or a route: {}	계산 제외, 무게 또는 경로가 없는 케이블: {}
+Not counted, single wires: {} ({} m routed)	계산 제외, 단일 전선: {} (배선 {} m)
 Not every setting of the settings files of this computer could be read	이 컴퓨터의 설정 파일에 있는 설정을 모두 읽지 못했습니다
 Not found: {}	찾을 수 없음: {}
 Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
@@ -1920,6 +1928,7 @@ Not working	동작 안 함
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	프로젝트 폴더에 아무것도 쓸 수 없습니다. 변경 내용은 이 프로그램의 메모리에만 있습니다. 프로그램을 열어 두고 드라이브의 공간을 확보하거나 폴더에 쓰기를 허용하거나 연결을 복원하십시오. 프로그램이 자동으로 다시 시도합니다. 또는 다른 이름으로 저장을 사용하여 프로젝트를 다른 위치에 저장하십시오. 이때 도면을 읽을 수 없으면 폴더를 다시 사용할 수 있을 때까지 프로그램을 열어 두십시오.
 Nothing exchanged yet.	아직 교환된 내용이 없습니다.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	아직 변경된 것이 없습니다. 장치를 조작하거나, 페이지의 전선 또는 심볼을 Alt+클릭하여 전압이나 전류를 추적하세요.
+Nothing has the code {}	코드 {}에 해당하는 항목이 없습니다
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	프로젝트에서 이 항목을 참조하는 것은 없지만 수동으로 사용되거나 기본 제공 항목을 대신합니다.
 Nothing is measured here	여기서는 아무것도 측정되지 않습니다
 Nothing is ticked or followed until the history of the project can be read whole again: {}	프로젝트의 기록을 다시 모두 읽을 수 있을 때까지 자동으로 선택하거나 가져오지 않습니다: {}
@@ -1959,6 +1968,7 @@ On the roof, joined to the air-termination conductors; move it to its place	지�
 One counter for different identifying letters (-K1, -KT2, -KA3)	서로 다른 식별 문자에 하나의 카운터 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	한 줄에 형식 하나: 모두에서 같은 객체는 한 행을 공유
 One leaf	한 날개
+One length for the rails, ducts and busbars selected	선택한 레일, 덕트, 부스바에 같은 길이 적용
 One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
@@ -2095,6 +2105,7 @@ PV array {} lies outside the protection of the air-termination system	태양광 
 PV array {} of building {}: {} modules	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개
 PV array {} of building {}: {} modules, {} kWp	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개, {3} kWp
 PV arrays	태양광 어레이
+Pack	붙이기
 Page back to main window	페이지를 기본 창으로 되돌리기
 Page beside the 3D view	3D 보기 옆에 페이지
 Page conditions	페이지 조건
@@ -2212,7 +2223,7 @@ Placeholders	자리 표시자
 Placeholders are filled, e.g. a link with {project} and {page}	자리 표시자가 채워집니다(예: {project}와 {page}가 포함된 링크)
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	태그, 텍스트 및 기능 텍스트의 {MOTOR}와 같은 자리 표시자는 삽입 시 채워집니다.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	자리 표시자: {n} 카운터(나머지 값별로 카운트), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n}이 없으면 텍스트가 같은 연결은 번호를 공유합니다.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	자리 표시자: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	자리 표시자: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	배치 스키마
 Places	자리
 Placing symbols	심볼 배치
@@ -2525,7 +2536,6 @@ Right edges	오른쪽 가장자리
 Right neighbour	오른쪽 인접 외함
 Right or bottom end	오른쪽 또는 아래쪽 끝
 Right-click the route to add a control point, then drag it	경로를 마우스 오른쪽 단추로 클릭하여 경유점을 추가한 다음 끄십시오
-Rights	권한
 Risers	단 수
 Rod holder	피뢰침 지지대
 Roof pitch	지붕 경사
@@ -2640,6 +2650,7 @@ Saving to the project server…	프로젝트 서버에 저장 중…
 Scale 1 :	배율 1 :
 Scale and round to 0.1 mm	배율 조정 후 0.1 mm로 반올림
 Scale to keep the printed height	인쇄 높이를 유지하도록 배율 조정
+Scan or type a code	코드 읽기 또는 입력
 Schematic crosshair	회로도 십자선
 Scheme	스키마
 Scheme name	스키마 이름
@@ -2707,6 +2718,8 @@ Selection ({})	선택({})
 Selection: {}	선택: {}
 Selective up to (kA)	선택 차단 한계(kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	제조업체가 시험한 장치 쌍의 선택 차단 및 백업 보호(부품 번호별). 시간-전류 곡선에 따른 추정을 대체합니다.
+Selects the item with this device tag or part number	이 장치 태그 또는 부품 번호의 항목을 선택합니다
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	이 번호, 연결점 또는 장치이거나 전선 가공기 목록의 이 ID인 전선을 선택합니다
 Semicircle	반원
 Semicolon	세미콜론
 Send	보내기
@@ -3043,6 +3056,8 @@ The band of 500 mm around the task area, as far as it lies in the room	작업 �
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	브라우저가 프로젝트를 더 이상 저장할 수 없으며 다시 시도하지 않습니다. 변경 내용은 이 페이지의 메모리에만 있습니다. 페이지를 열어 두고 저장을 사용하십시오. 프로젝트가 파일로 다운로드됩니다.
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
+The cable whose shield this symbol connects	이 심볼이 실드를 연결하는 케이블
+The cables are still being routed: their weight may change	케이블을 아직 배선하는 중입니다: 무게가 바뀔 수 있습니다
 The change request is gone	변경 요청이 더 이상 없습니다
 The changes are written in English.	변경 내용은 영어로 작성되어 있습니다.
 The check failed: {}	검사에 실패했습니다: {}
@@ -3062,6 +3077,7 @@ The copy is created from the state saved on the project server. Changes other us
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	마지막 세션의 사본에는 복구된 폴더에 없는 변경 사항이 있을 수 있습니다. 사본은 열린 상태로 유지되고 복구된 프로젝트는 별도의 창에서 열립니다.
 The crossed wires get free cores of the cable in order	교차된 전선이 케이블의 빈 심선을 순서대로 받습니다
 The current page belongs to option {}.	현재 페이지는 옵션 {}에 속합니다.
+The cutout has the outline of the drawing	컷아웃이 도면의 외곽선을 가집니다
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	경로 너비의 절반인 띠의 가장자리에서 가장 어두운 점: 중심선에 요구되는 값의 절반
 The day, the time and the sky the daylight at a moment is shown at, and where the sun stands then	특정 시점의 주광을 표시하는 날, 시각, 하늘과 그때 태양의 위치
 The daylight factor half of the working plane has to reach under an overcast sky; 0: that of the use	흐린 하늘에서 작업면의 절반이 도달해야 하는 주광률; 0: 용도의 값
@@ -3114,6 +3130,7 @@ The items are written into this folder for everyone who uses it. Undo does not t
 The items selected on the page go along with the request	페이지에서 선택한 항목을 요청과 함께 보냅니다
 The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없습니다.
 The labeling scheme comes from the standard {}: copy it to change it	라벨링 스키마는 표준 {}에서 왔습니다. 변경하려면 복사하십시오
+The largest closed outline of a DXF or DWG drawing becomes the cutout	DXF 또는 DWG 도면의 가장 큰 닫힌 외곽선이 컷아웃이 됩니다
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
 The level whose rooms the lighting view shows, or all levels beside each other	조명 보기가 방을 표시하는 레벨, 또는 모든 레벨을 나란히
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
@@ -3366,6 +3383,7 @@ Trust and start	신뢰하고 시작
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	누가 만들었는지 아는 경우에만 신뢰하세요. 그러면 다음 세션을 위해 보관됩니다. 다른 버전이면 다시 묻습니다.
 Trust this plugin?	이 플러그인을 신뢰하시겠습니까?
 Try again	다시 시도
+Turn	회전
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	수직축 기준 회전, 위에서 볼 때 시계 반대 방향(90 °: 전면이 오른쪽을 향함)
 Turn along a vertical conductor	수직 도체를 따라 회전
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	창에 검은 테두리가 있고 클릭이 마우스 포인터 옆에 맞으면 켜십시오: 일부 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 잘못된 위치에 그립니다
@@ -3859,6 +3877,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	항목 {}개 삭제됨
 {} items selected	항목 {}개 선택됨
 {} items, {} %	항목 {}개, {} %
+{} kg, incomplete	{} kg, 불완전
 {} library items removed	라이브러리 항목 {}개를 제거했습니다
 {} library items sent	라이브러리 항목 {}개를 보냄
 {} links created, {} function texts copied	연결 {}개 생성됨, 기능 텍스트 {}개 복사됨
@@ -4001,6 +4020,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: 동쪽 {}, 북쪽 {}, 북쪽에서 {}°
 {}: {} holes, {} cutouts	{}: 구멍 {}개, 컷아웃 {}개
 {}: {} is on	{}: {} 켜짐
+{}: {} of {}, Enter for the next one	{}: {} / {}, 다음은 Enter
 {}: {} slots, ports {}	{}: 슬롯 {}개, 포트 {}
 {}: {} terminals renumbered	{}: 단자 {}개 번호 다시 지정됨
 {}: {} wires, {} m wire in total	{}: 전선 {}개, 전선 총 {} m

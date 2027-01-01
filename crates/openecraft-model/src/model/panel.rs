@@ -1209,6 +1209,12 @@ pub struct PanelItem {
     /// Round cutout (diameter = width).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub round: bool,
+    /// The shape of a cutout that is not round.
+    #[serde(skip_serializing_if = "CutoutForm::is_upright")]
+    pub cutout: CutoutForm,
+    /// The corners of a cutout of the shape [`CutoutShape::Free`], as parts of its width and height from the top left.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub outline: Vec<[f32; 2]>,
     #[serde(skip_serializing_if = "is_plate")]
     pub face: Face,
     #[serde(skip_serializing_if = "Fastening::is_auto")]
@@ -2135,7 +2141,123 @@ impl PanelRules {
     }
 }
 
+/// The shape of a cutout within its width and height, and how it is turned about its middle.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CutoutForm {
+    pub shape: CutoutShape,
+    /// Degrees counter-clockwise, seen from the front.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub angle: f32,
+    /// Radius of the corners of a rectangle, mm.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub radius: f32,
+}
+
+impl CutoutForm {
+    /// A rectangle along the axes with sharp corners, as every cutout was before.
+    pub fn is_upright(&self) -> bool {
+        *self == CutoutForm::default()
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CutoutShape {
+    #[default]
+    Rect,
+    /// Both short ends are half circles.
+    Slot,
+    /// Flat sides at the top and the bottom: the height is the size across the flats.
+    Hexagon,
+    /// Flat sides at the top, the bottom, the left and the right.
+    Octagon,
+    /// Its own outline ([`PanelItem::outline`]).
+    #[serde(rename = "outline")]
+    Free,
+}
+
+impl CutoutShape {
+    pub const ALL: [CutoutShape; 5] = [CutoutShape::Rect, CutoutShape::Slot, CutoutShape::Hexagon, CutoutShape::Octagon, CutoutShape::Free];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            CutoutShape::Rect => "rect",
+            CutoutShape::Slot => "slot",
+            CutoutShape::Hexagon => "hexagon",
+            CutoutShape::Octagon => "octagon",
+            CutoutShape::Free => "outline",
+        }
+    }
+
+    pub fn from_key(s: &str) -> Option<CutoutShape> {
+        CutoutShape::ALL.into_iter().find(|c| c.key() == s.trim())
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            CutoutShape::Rect => tr("Rectangular"),
+            CutoutShape::Slot => tr("Slotted hole"),
+            CutoutShape::Hexagon => tr("Hexagon"),
+            CutoutShape::Octagon => tr("Octagon"),
+            CutoutShape::Free => tr("Free outline"),
+        }
+    }
+
+    /// A regular shape, given by one size: that across its flats.
+    pub fn is_regular(self) -> bool {
+        matches!(self, CutoutShape::Hexagon | CutoutShape::Octagon)
+    }
+
+    /// The width and height of a regular shape of the size `across` its flats.
+    pub fn size(self, across: f32) -> (f32, f32) {
+        if self == CutoutShape::Hexagon { (across * 2.0 / 3.0_f32.sqrt(), across) } else { (across, across) }
+    }
+}
+
 impl PanelItem {
+    /// Gives a cutout another shape (`None`: round) about the same middle, a regular one the size of its height.
+    pub fn set_cutout_shape(&mut self, shape: Option<CutoutShape>) {
+        self.round = shape.is_none();
+        let shape = shape.unwrap_or_default();
+        let radius = if shape == CutoutShape::Rect && !self.round { self.cutout.radius } else { 0.0 };
+        self.cutout = CutoutForm { shape, angle: if self.round { 0.0 } else { self.cutout.angle }, radius };
+        if shape != CutoutShape::Free {
+            self.outline.clear();
+        }
+        if self.round || shape.is_regular() {
+            self.set_across_flats(self.h);
+        }
+    }
+
+    /// Gives a cutout its own outline through `corners` (mm, y down) and the size of it, about the same middle. Corners
+    /// that fall together, also the first one repeated at the end, are one.
+    pub fn set_cutout_outline(&mut self, corners: &[P]) {
+        const SAME: f32 = 0.01;
+        let mut corners = corners.to_vec();
+        corners.dedup_by(|a, b| a.dist(*b) < SAME);
+        while corners.len() > 1 && corners[0].dist(corners[corners.len() - 1]) < SAME {
+            corners.pop();
+        }
+        let c = self.center();
+        let r = corners.iter().fold(R::nothing(), |mut r, q| {
+            r.extend(*q);
+            r
+        });
+        self.set_cutout_shape(Some(CutoutShape::Free));
+        (self.w, self.h) = (r.width().max(0.0), r.height().max(0.0));
+        (self.x, self.y) = (c.x - self.w / 2.0, c.y - self.h / 2.0);
+        let part = |v: f32, size: f32| if size > 0.0 { v / size } else { 0.0 };
+        self.outline = corners.iter().map(|q| [part(q.x - r.min.x, self.w), part(q.y - r.min.y, self.h)]).collect();
+    }
+
+    /// The size of a round or regular cutout, about the same middle.
+    pub fn set_across_flats(&mut self, across: f32) {
+        let c = self.center();
+        (self.w, self.h) = self.cutout.shape.size(across);
+        (self.x, self.y) = (c.x - self.w / 2.0, c.y - self.h / 2.0);
+    }
+
     pub fn rect(&self) -> R {
         R::from_points(p(self.x, self.y), p(self.x + self.w, self.y + self.h))
     }
@@ -2229,9 +2351,19 @@ impl PanelItem {
     pub fn rotate(&mut self) {
         let c = self.center();
         self.rotation=self.rotation.map(PanelRotation::next);
-        std::mem::swap(&mut self.w, &mut self.h);
+        self.turn_area();
         self.x = c.x - self.w / 2.0;
         self.y = c.y - self.h / 2.0;
+    }
+
+    /// Turns the area it covers by 90° clockwise: its width and height change places. A hexagon or a free
+    /// outline of the swapped size is none that is turned, so it keeps its size and takes the turn.
+    pub fn turn_area(&mut self) {
+        if matches!(self.cutout.shape, CutoutShape::Hexagon | CutoutShape::Free) {
+            self.cutout.angle = (self.cutout.angle - 90.0) % 360.0;
+        } else {
+            std::mem::swap(&mut self.w, &mut self.h);
+        }
     }
 }
 

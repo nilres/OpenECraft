@@ -142,6 +142,7 @@ Above the project name	Boven de projectnaam
 Accept as checked	Accepteren als gecontroleerd
 Accepted messages ({})	Geaccepteerde meldingen ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Geaccepteerde meldingen die niet meer gevonden worden verdwijnen; de andere meldingen blijven zoals ze zijn
+Across flats	Sleutelwijdte
 Active	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
@@ -700,6 +701,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Corrigee
 Correct the tags in red to number the devices.	Corrigeer de rode aanduidingen om de apparaten te nummeren.
 Counted as 0 kg, no part: {}	Geteld als 0 kg, zonder onderdeel: {}
 Counted as 0 kg, no weight: {}	Geteld als 0 kg, zonder gewicht: {}
+Counter-clockwise, about the middle of the cutout	Tegen de klok in, om het midden van de uitsparing
 Counter-clockwise, e.g. 90 for texts running upwards	Tegen de klok in, bijv. 90 voor teksten die omhoog lopen
 Cover sheet, overview, graphics, report, mounting layout or a page template	Voorblad, overzicht, grafiek, rapport, montagelay-out of een paginasjabloon
 Covers	Bedekt
@@ -729,7 +731,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Stroom bij maximaal vermogen
 Current page only	Alleen huidige pagina
 Current passes through	Stroom loopt door
-Current-carrying capacity: {} × IEC 60204-1, table 6	Stroombelastbaarheid: {} × IEC 60204-1, tabel 6
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Stroombelastbaarheid: {} × IEC 60204-1, tabel 6; boven 120 mm² IEC 60364-5-52, tabellen B.52.4 en B.52.5
 Current: {} A	Stroom: {} A
 Customer rule sets	Klantspecifieke regelsets
 Customer, plant or standard	Klant, fabriek of norm
@@ -1039,7 +1041,7 @@ Emergency unit	Noodunit
 Enclosure system	Behuizingssysteem
 Enclosure {} added	Behuizing {} toegevoegd
 Enclosure {} added in room {}	Behuizing {} toegevoegd in ruimte {}
-Enclosure {} kg, mounted parts {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg, koperrails {} kg, kabels {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Behuizingen (+CAB1), apparaten (-M1) en machineplaatsen (+M1) bij de knooppunten
 Enclosures and rooms	Behuizingen en ruimten
 Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatste apparaten
@@ -1154,6 +1156,7 @@ First row	Eerste rij
 First rung	Eerste rung
 First value	Eerste waarde
 Fit all plastic covers	Alle kunststof afdekkingen aanbrengen
+Fit in	Ertussen passen
 Fit into the drawing area	Passend maken in het tekengebied
 Fit level	Niveau passend maken
 Fit page	Pagina passend maken
@@ -1203,6 +1206,7 @@ Freeze page	Pagina vastzetten
 Freeze page: cross references and jumps from the navigators open their target in a second page	Pagina vastzetten: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Freeze route	Route bevriezen
 From / to	Van / naar
+From a drawing…	Uit een tekening…
 From a region that contains it	Van een gebied dat het bevat
 From a template file…	Uit een sjabloonbestand…
 From row to row; 0: free of shade in winter	Van rij tot rij; 0: schaduwvrij in de winter
@@ -1550,6 +1554,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
 Leave repeated values of the first column blank	Herhaalde waarden van de eerste kolom leeg laten
 Left / top edge	Linker- / bovenrand
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ongewijzigd gelaten ({}): geen ruimte, een kabelgoot eroverheen, of iets wat erop gemonteerd is zou voorbij het uiteinde liggen
 Left button	Linkerknop
 Left edges	Linkerranden
 Left leaf	Linkervleugel
@@ -1563,6 +1568,7 @@ Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
 Length {}	Lengte {}
 Length {} mm	Lengte {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Verlengt of verkort de geselecteerde rails, goten en stroomrails aan beide uiteinden tot de dichtstbijzijnde kabelgoot of de rand
 Let AI agents use the open project	AI-agents het geopende project laten gebruiken
 Let go	Vrijgeven
 Lets 10 ms of the simulation pass while it is paused	Laat 10 ms van de simulatie verstrijken terwijl deze gepauzeerd is
@@ -1793,7 +1799,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigators
 Nested in {}	Genest in {}
 Neutral exchange file…	Neutraal uitwisselingsbestand…
-New	Nieuw
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nooit meegeteld: bevestigingsmateriaal, afstandhouders van rails, stroomrailhouders, slangen en buizen
 New barrier	Nieuwe afscherming
 New block	Nieuw blok
 New building	Nieuw gebouw
@@ -1958,6 +1964,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Niet gewijzigd: {}
 Not changed: {}. Your version is kept in the Project server pane.	Niet gewijzigd: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Nog niet aangesloten: geen apparaat, geen kabel. Kies het beveiligingsapparaat van zijn groep.
+Not counted, cables without a weight or a route: {}	Niet meegeteld, kabels zonder gewicht of zonder route: {}
+Not counted, single wires: {} ({} m routed)	Niet meegeteld, losse draden: {} ({} m gelegd)
 Not declared	Niet opgegeven
 Not every setting of the settings files of this computer could be read	Niet elke instelling van de instellingenbestanden van deze computer kon worden gelezen
 Not found: {}	Niet gevonden: {}
@@ -1980,6 +1988,7 @@ Not working	Niet in bedrijf
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Er kan niets in de projectmap worden geschreven: de wijzigingen staan alleen in het geheugen van dit programma. Houd het open en maak ruimte vrij op het station, sta schrijven in de map toe of herstel de verbinding ermee: het programma probeert het vanzelf opnieuw. Of sla het project op een andere plaats op met Opslaan als; kan een tekening daarvoor niet worden gelezen, houd het programma dan open tot de map er weer is.
 Nothing exchanged yet.	Nog niets uitgewisseld.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Er is nog niets veranderd. Bedien een apparaat, of Alt+klik op een draad of een symbool op de pagina om de spanning of stroom ervan te volgen.
+Nothing has the code {}	Niets heeft de code {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Niets in het project verwijst naar deze items, maar ze worden met de hand gebruikt of vervangen een ingebouwd item.
 Nothing is measured here	Hier wordt niets gemeten
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Er wordt niets aangevinkt of automatisch overgenomen totdat de geschiedenis van het project weer volledig leesbaar is: {}
@@ -2021,6 +2030,7 @@ One category a line, shown first in this order	Eén categorie per regel, eerst g
 One counter for different identifying letters (-K1, -KT2, -KA3)	Eén teller voor verschillende kenletters (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Eén indeling per regel: objecten die in alle gelijk zijn, delen een rij
 One leaf	Eén vleugel
+One length for the rails, ducts and busbars selected	Eén lengte voor de geselecteerde rails, goten en stroomrails
 One level down	Eén niveau omlaag
 One level up	Eén niveau omhoog
 One row per label	Eén rij per label
@@ -2159,6 +2169,7 @@ PV array {} lies outside the protection of the air-termination system	PV-veld {}
 PV array {} of building {}: {} modules	PV-veld {} van gebouw {}: {} modules
 PV array {} of building {}: {} modules, {} kWp	PV-veld {} van gebouw {}: {} modules, {} kWp
 PV arrays	PV-velden
+Pack	Aaneenschuiven
 Page back to main window	Pagina terug naar hoofdvenster
 Page beside the 3D view	Pagina naast de 3D-weergave
 Page conditions	Paginavoorwaarden
@@ -2281,7 +2292,7 @@ Placeholders	Tijdelijke aanduidingen
 Placeholders are filled, e.g. a link with {project} and {page}	Plaatshouders worden ingevuld, bijv. een link met {project} en {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Tijdelijke aanduidingen zoals {MOTOR} in aanduidingen, teksten en functieteksten worden bij het invoegen ingevuld.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Tijdelijke aanduidingen: {n} teller (geteld per waarde van de rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Zonder {n} delen verbindingen met dezelfde tekst het nummer.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Tijdelijke aanduidingen: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
@@ -2610,7 +2621,6 @@ Right edges	Rechterranden
 Right neighbour	Rechterbuur
 Right or bottom end	Rechter- of onderuiteinde
 Right-click the route to add a control point, then drag it	Klik met rechts op de route om een steunpunt toe te voegen en sleep het dan
-Rights	Rechten
 Risers	Optreden
 Rod holder	Staafhouder
 Roof pitch	Dakhelling
@@ -2727,6 +2737,7 @@ Saving to the project server…	Opslaan op de projectserver…
 Scale 1 :	Schaal 1 :
 Scale and round to 0.1 mm	Schalen en afronden op 0,1 mm
 Scale to keep the printed height	Schalen om de afgedrukte hoogte te behouden
+Scan or type a code	Scan of typ een code
 Schematic crosshair	Kruisdraad van het schema
 Scheme	Schema
 Scheme name	Naam van het schema
@@ -2797,6 +2808,8 @@ Selection ({})	Selectie ({})
 Selection: {}	Selectie: {}
 Selective up to (kA)	Selectief tot (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectiviteit en back-upbeveiliging van apparaatparen zoals getest door de fabrikant, op artikelnummer. Ze vervangen de schatting uit de tijd-stroomkarakteristieken.
+Selects the item with this device tag or part number	Selecteert het element met deze apparaatcodering of dit artikelnummer
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Selecteert de draad met dit nummer, dit aansluitpunt of apparaat, of deze ID van de lijsten voor draadmachines
 Semicircle	Halve cirkel
 Semicolon	Puntkomma
 Send	Verzenden
@@ -3144,6 +3157,8 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
+The cable whose shield this symbol connects	De kabel waarvan dit symbool de afscherming aansluit
+The cables are still being routed: their weight may change	De kabels worden nog gelegd: hun gewicht kan veranderen
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check failed: {}	De controle is mislukt: {}
@@ -3163,6 +3178,7 @@ The copy is created from the state saved on the project server. Changes other us
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	De kopie van de laatste sessie kan wijzigingen bevatten die in de gerepareerde map ontbreken: ze blijft open en het gerepareerde project wordt in een eigen venster geopend.
 The crossed wires get free cores of the cable in order	De gekruiste draden krijgen op volgorde vrije aders van de kabel
 The current page belongs to option {}.	De huidige pagina hoort bij optie {}.
+The cutout has the outline of the drawing	De uitsparing heeft de contour van de tekening
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	Het donkerste punt op de randen van de band half zo breed als de route: de helft van wat de hartlijn vraagt
 The day, the time and the sky the daylight at a moment is shown at, and where the sun stands then	De dag, de tijd en de hemel waarop het daglicht op een moment wordt getoond, en waar de zon dan staat
 The daylight factor half of the working plane has to reach under an overcast sky; 0: that of the use	De daglichtfactor die de helft van het werkvlak onder een bewolkte hemel moet halen; 0: die van het gebruik
@@ -3218,6 +3234,7 @@ The items are written into this folder for everyone who uses it. Undo does not t
 The items selected on the page go along with the request	De op de pagina geselecteerde elementen gaan mee met de aanvraag
 The key {} cannot be written in a format.	De sleutel {} kan niet in een indeling worden geschreven.
 The labeling scheme comes from the standard {}: copy it to change it	Het markeringsschema komt uit norm {}: kopieer het om het te wijzigen
+The largest closed outline of a DXF or DWG drawing becomes the cutout	De grootste gesloten contour van een DXF- of DWG-tekening wordt de uitsparing
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
 The level whose rooms the lighting view shows, or all levels beside each other	Het niveau waarvan de ruimtes de verlichtingsweergave toont, of alle niveaus naast elkaar
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	De niveaus van de pagina's gegroepeerd per structuur: navigator, PDF-bladwijzers, inhoudsopgave en sortering. Zonder niveaus worden de pagina's gegroepeerd op hun volledige aanduiding.
@@ -3479,6 +3496,7 @@ Trust and start	Vertrouwen en starten
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Vertrouw de plugin alleen als u weet wie hem heeft gemaakt. Hij blijft dan bewaard voor de volgende sessies; bij een andere versie wordt het opnieuw gevraagd.
 Trust this plugin?	Deze plugin vertrouwen?
 Try again	Opnieuw proberen
+Turn	Draaiing
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Draaiing om de verticale as, van boven gezien linksom (90 °: de fronten wijzen naar rechts)
 Turn along a vertical conductor	Draaien langs een verticale geleider
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Inschakelen als het venster een zwarte rand heeft en klikken naast de muisaanwijzer terechtkomen: sommige grafische stuurprogramma's tekenen een venster zonder de titelbalk van het systeem verschoven
@@ -3991,6 +4009,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elementen verwijderd
 {} items selected	{} elementen geselecteerd
 {} items, {} %	{} elementen, {} %
+{} kg, incomplete	{} kg, onvolledig
 {} library items removed	{} bibliotheekitems verwijderd
 {} library items sent	{} bibliotheekitems verzonden
 {} links created, {} function texts copied	{} koppelingen gemaakt, {} functieteksten gekopieerd
@@ -4136,6 +4155,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} oost, {} noord, {}° vanaf het noorden
 {}: {} holes, {} cutouts	{}: {} boringen, {} uitsparingen
 {}: {} is on	{}: {} is aan
+{}: {} of {}, Enter for the next one	{}: {} van {}, Enter voor de volgende
 {}: {} slots, ports {}	{}: {} slots, poorten {}
 {}: {} terminals renumbered	{}: {} klemmen opnieuw genummerd
 {}: {} wires, {} m wire in total	{}: {} draden, in totaal {} m draad

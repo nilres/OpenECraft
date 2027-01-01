@@ -203,6 +203,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
 /// 0.1.8 would drop on a save.
+/// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), left out
+/// where it has none, which 0.1.8 cannot read.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
@@ -811,6 +813,8 @@ pub enum ReportKind {
     PanelLegend,
     /// Holes and cutouts of the faces of the enclosures with their dimensions.
     DrillingPattern,
+    /// Every cutout of the sheets with its shape, place and size.
+    CutoutLegend,
     Climate,
     /// Temperature-rise verification of the enclosures by calculation (IEC 61439-1,
     /// 10.10.4: permissible power loss, IEC/TR 60890).
@@ -862,7 +866,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 57] = [
+    pub const ALL: [ReportKind; 58] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -890,6 +894,7 @@ impl ReportKind {
         ReportKind::CopperBars,
         ReportKind::PanelLegend,
         ReportKind::DrillingPattern,
+        ReportKind::CutoutLegend,
         ReportKind::Climate,
         ReportKind::TemperatureRise,
         ReportKind::Marking,
@@ -948,6 +953,7 @@ impl ReportKind {
             ReportKind::HarnessData => tr_const!("Harness data"),
             ReportKind::DuctFill => tr_const!("Duct fill levels"),
             ReportKind::DrillingPattern => tr_const!("Drilling pattern"),
+            ReportKind::CutoutLegend => tr_const!("Cutout legend"),
             ReportKind::Climate => tr_const!("Enclosure climate"),
             ReportKind::TemperatureRise => tr_const!("Temperature-rise verification (IEC 61439-1)"),
             ReportKind::Marking => tr_const!("Marking"),
@@ -1016,6 +1022,7 @@ impl ReportKind {
             ReportKind::DuctFill => "duct_fill",
             ReportKind::PanelLegend => "panel_legend",
             ReportKind::DrillingPattern => "drilling_pattern",
+            ReportKind::CutoutLegend => "cutout_legend",
             ReportKind::Climate => "climate",
             ReportKind::TemperatureRise => "temperature_rise",
             ReportKind::Marking => "marking",
@@ -1503,7 +1510,9 @@ pub enum DimEnd {
 impl DimEnd {
     pub const ALL: [DimEnd; 6] = [DimEnd::Filled, DimEnd::Closed, DimEnd::Open, DimEnd::Oblique, DimEnd::Dot, DimEnd::None];
 
-    pub fn key(self) -> &'static str {
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(DimEnd);
+
+    pub const fn key(self) -> &'static str {
         match self {
             DimEnd::Filled => "filled",
             DimEnd::Closed => "closed",
@@ -2503,6 +2512,10 @@ pub struct SymbolInst {
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
     pub template: u32,
+    /// Shield points ([`SymbolInst::is_shield_point`]): the id of the shield row ([`line::Shield`]) the symbol
+    /// connects, which also names its cable; 0: none chosen.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub shield: u64,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -2619,6 +2632,24 @@ impl SymbolInst {
         !self.values.cable().is_empty() && self.values.cable() == self.tag
     }
 
+    /// Whether the symbol is the connection point of a cable shield: a cable symbol that stands for the shield row
+    /// [`SymbolInst::shield`] and is no function of a device, no core and no load.
+    pub fn is_shield_point(&self) -> bool {
+        self.library_key() == crate::symbols::CABLE_SHIELD
+    }
+
+    /// The cable of a shield point: no function data, it stands at the point itself and has no further placements.
+    pub fn shield_cable(&self) -> &str {
+        self.values.cable()
+    }
+
+    /// Makes a shield point show the shield `shield` of the cable `cable` (empty and 0: none).
+    pub fn set_shield(&mut self, cable: &str, shield: u64) {
+        self.set_tag(cable);
+        self.values.set_cable(cable);
+        self.shield = shield;
+    }
+
     /// The own text of a property of the symbol ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
@@ -2698,6 +2729,11 @@ impl SymbolInst {
             Some(scope) => format!("\0{}\0{}", scope, self.label),
             None => self.label.clone(),
         }
+    }
+
+    /// Whether an interruption point is the source of a star, by its own value of `function.star_source`.
+    pub fn is_star_source(&self) -> bool {
+        self.values.get("function.star_source").is_some_and(|v| v == "true")
     }
 }
 
@@ -2790,6 +2826,7 @@ impl Default for SymbolInst {
             sort_key: String::new(),
             block: 0,
             template: 0,
+            shield: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,
@@ -3718,6 +3755,16 @@ pub struct CrossRefs {
     /// a point may have its own ([`crate::references::TEXT_PROPERTY`]).
     #[serde(skip_serializing_if = "is_default_interruption_text")]
     pub interruption_text: String,
+    /// The same of the points on fluid lines (roadmap F17.10); empty: as the other points.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub fluid_interruption_text: String,
+    /// How many references of an interruption point stand side by side before the next row (F07.3); 0: all in one line,
+    /// 1: one below the other.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub interruption_columns: u32,
+    /// How many references of an interruption point are drawn (F07.3), the others as their number; 0: all.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub interruption_limit: u32,
     /// Coils draw no contact image.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hide_contact_image: bool,
@@ -3748,6 +3795,9 @@ impl Default for CrossRefs {
             page: XrefPage::Full,
             interruptions: InterruptionMode::All,
             interruption_text: DEFAULT_INTERRUPTION_TEXT.into(),
+            fluid_interruption_text: String::new(),
+            interruption_columns: 0,
+            interruption_limit: 0,
             hide_contact_image: false,
             contact_image_devices: false,
             contact_image_place: ContactImagePlace::Symbol,
@@ -3827,6 +3877,10 @@ impl ContactImageForm {
 
 /// The cross reference text of interruption points unless the project sets another.
 pub const DEFAULT_INTERRUPTION_TEXT: &str = "{ref}";
+
+/// The text of interruption points on fluid lines as ISO 1219-2 marks interrupted lines: the name, then the letter of the
+/// medium with the page of the counterpart and its row and column there (`001-P4-B/2`).
+pub const ISO_1219_INTERRUPTION_TEXT: &str = "{label}-{medium}{page}-{row}/{column}";
 
 fn is_default_interruption_text(text: &String) -> bool {
     text == DEFAULT_INTERRUPTION_TEXT
@@ -5670,7 +5724,7 @@ impl Project {
             .pages
             .iter()
             .flat_map(|pg| pg.symbols.iter())
-            .filter(|s| !s.tag.is_empty())
+            .filter(|s| !s.tag.is_empty() && !s.is_shield_point())
             .map(|s| s.tag.clone())
             .collect();
         v.sort_by(|a, b| natural_cmp(a, b));

@@ -143,6 +143,7 @@ Above the project name	A projekt neve fölött
 Accept as checked	Elfogadás ellenőrzöttként
 Accepted messages ({})	Elfogadott üzenetek ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	A már nem található elfogadott üzenetek eltűnnek; a többi üzenet változatlan marad
+Across flats	Laptávolság
 Active	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add I/O point texts	I/O pont szövegeinek hozzáadása
@@ -701,6 +702,7 @@ Correct the element in its field, or switch to the Text tab to drop it.	Javítsa
 Correct the tags in red to number the devices.	Javítsa ki a piros azonosítókat a készülékek számozásához.
 Counted as 0 kg, no part: {}	0 kg-mal számolva, alkatrész nélkül: {}
 Counted as 0 kg, no weight: {}	0 kg-mal számolva, tömeg nélkül: {}
+Counter-clockwise, about the middle of the cutout	Az óramutató járásával ellentétesen, a kivágás közepe körül
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
 Cover sheet, overview, graphics, report, mounting layout or a page template	Fedőlap, áttekintés, grafika, kimutatás, szerelési elrendezés vagy oldalsablon
 Covers	Lefed
@@ -730,7 +732,7 @@ Ctrl+A	Ctrl+A
 Current at maximum power	Áram maximális teljesítménynél
 Current page only	Csak az aktuális oldal
 Current passes through	Áthaladó áram
-Current-carrying capacity: {} × IEC 60204-1, table 6	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat
+Current-carrying capacity: {} × IEC 60204-1, table 6; above 120 mm² IEC 60364-5-52, tables B.52.4 and B.52.5	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat; 120 mm² felett IEC 60364-5-52, B.52.4 és B.52.5 táblázat
 Current: {} A	Áram: {} A
 Customer rule sets	Ügyfél-szabálykészletek
 Customer, plant or standard	Ügyfél, üzem vagy szabvány
@@ -1041,7 +1043,7 @@ Emergency unit	Biztonsági egység
 Enclosure system	Szekrényrendszer
 Enclosure {} added	{} szekrény hozzáadva
 Enclosure {} added in room {}	{} szekrény hozzáadva a(z) {} helyiségben
-Enclosure {} kg, mounted parts {} kg	Szekrény {} kg, beépített alkatrészek {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Szekrény {} kg, beépített alkatrészek {} kg, rézsínek {} kg, kábelek {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Szekrények (+CAB1), készülékek (-M1) és géphelyek (+M1) a csomópontokon
 Enclosures and rooms	Szekrények és helyiségek
 Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és elhelyezett készülékek
@@ -1156,6 +1158,7 @@ First row	Első sor
 First rung	Első létrafok
 First value	Első érték
 Fit all plastic covers	Az összes műanyag burkolat felhelyezése
+Fit in	Beillesztés közé
 Fit into the drawing area	Igazítás a rajzterülethez
 Fit level	Szint illesztése
 Fit page	Oldal méretre igazítása
@@ -1205,6 +1208,7 @@ Freeze page	Oldal rögzítése
 Freeze page: cross references and jumps from the navigators open their target in a second page	Oldal rögzítése: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
 Freeze route	Nyomvonal rögzítése
 From / to	Forrás / cél
+From a drawing…	Rajzból…
 From a region that contains it	Az őt tartalmazó tartományból
 From a template file…	Sablonfájlból…
 From row to row; 0: free of shade in winter	Sortól sorig; 0: télen árnyékmentes
@@ -1552,6 +1556,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés
 Leave repeated values of the first column blank	Az első oszlop ismétlődő értékeinek üresen hagyása
 Left / top edge	Bal / felső él
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Változatlan maradt ({}): nincs hely, kábelcsatorna keresztezi, vagy egy rászerelt elem a végén túl lenne
 Left button	Bal gomb
 Left edges	Bal élek
 Left leaf	Bal szárny
@@ -1565,6 +1570,7 @@ Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
 Length {}	Hossz: {}
 Length {} mm	Hossz: {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	A kijelölt síneket, csatornákat és gyűjtősíneket mindkét végükön a legközelebbi kábelcsatornáig vagy a szélig hosszabbítja vagy rövidíti
 Let AI agents use the open project	MI-ügynökök használhatják a megnyitott projektet
 Let go	Felszabadítás
 Lets 10 ms of the simulation pass while it is paused	A szüneteltetett szimulációt 10 ms-mal lépteti tovább
@@ -1795,7 +1801,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigátorok
 Nested in {}	Beágyazva ebbe: {}
 Neutral exchange file…	Semleges cserefájl…
-New	Új
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Soha nincs beleszámolva: rögzítőanyag, síntávtartók, gyűjtősíntartók, tömlők és csövek
 New barrier	Új védőburkolat
 New block	Új blokk
 New building	Új épület
@@ -1961,6 +1967,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Nem módosult: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nem módosult: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Még nincs bekötve: nincs készülék, nincs kábel. Válassza ki az áramköre védőkészülékét.
+Not counted, cables without a weight or a route: {}	Nincs beleszámolva, kábelek tömeg vagy útvonal nélkül: {}
+Not counted, single wires: {} ({} m routed)	Nincs beleszámolva, egyes vezetékek: {} ({} m vezetve)
 Not declared	Nincs megadva
 Not every setting of the settings files of this computer could be read	A számítógép beállításfájljainak nem minden beállítása volt olvasható
 Not found: {}	Nem található: {}
@@ -1984,6 +1992,7 @@ Not working	Nem üzemel
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	A projektmappába semmi sem írható: a módosítások csak ennek a programnak a memóriájában vannak. Hagyja nyitva, és szabadítson fel helyet a meghajtón, engedélyezze az írást a mappába, vagy állítsa helyre a kapcsolatot vele: a program magától újra próbálkozik. Vagy mentse a projektet máshová a Mentés másként paranccsal; ha ehhez egy rajz nem olvasható, hagyja nyitva a programot, amíg a mappa újra elérhető nem lesz.
 Nothing exchanged yet.	Még nem történt adatcsere.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Még semmi sem változott. Működtessen egy készüléket, vagy Alt+kattintással válasszon egy vezetéket vagy szimbólumot az oldalon a feszültsége vagy árama követéséhez.
+Nothing has the code {}	Semmi sem viseli a(z) {} kódot
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	A projektben semmi sem hivatkozik ezekre az elemekre, de kézzel használják őket, vagy beépített elemet helyettesítenek.
 Nothing is measured here	Itt nincs mérés
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Semmi sem kerül kijelölésre vagy automatikus átvételre, amíg a projekt előzményei nem olvashatók újra teljesen: {}
@@ -2025,6 +2034,7 @@ One category a line, shown first in this order	Soronként egy kategória, elsők
 One counter for different identifying letters (-K1, -KT2, -KA3)	Egy számláló a különböző kódbetűkhöz (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Soronként egy formátum: az összesben egyenlő objektumok egy sort osztanak meg
 One leaf	Egy szárny
+One length for the rails, ducts and busbars selected	Egy hossz a kijelölt síneknek, csatornáknak és gyűjtősíneknek
 One level down	Egy szinttel lejjebb
 One level up	Egy szinttel feljebb
 One row per label	Címkénként egy sor
@@ -2163,6 +2173,7 @@ PV array {} lies outside the protection of the air-termination system	A(z) {} PV
 PV array {} of building {}: {} modules	{} PV mező, {} épület: {} modul
 PV array {} of building {}: {} modules, {} kWp	{} PV mező, {} épület: {} modul, {} kWp
 PV arrays	PV-mezők
+Pack	Összetolás
 Page back to main window	Oldal vissza a főablakba
 Page beside the 3D view	Oldal a 3D nézet mellett
 Page conditions	Oldalfeltételek
@@ -2285,7 +2296,7 @@ Placeholders	Helyőrzők
 Placeholders are filled, e.g. a link with {project} and {page}	A helyőrzők kitöltődnek, pl. egy hivatkozás {project} és {page} értékkel
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Az azonosítókban, szövegekben és funkciószövegekben lévő helyőrzők, például {MOTOR}, beszúráskor töltődnek ki.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Helyőrzők: {n} számláló (a szöveg többi részének értékenként számolva), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} nélkül az azonos szövegű összeköttetések ugyanazt a számot kapják.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Helyőrzők: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Helyőrzők: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
@@ -2614,7 +2625,6 @@ Right edges	Jobb élek
 Right neighbour	Jobb oldali szomszéd
 Right or bottom end	Jobb vagy alsó vég
 Right-click the route to add a control point, then drag it	Kattintson jobb gombbal a nyomvonalra támpont hozzáadásához, majd húzza el
-Rights	Jogosultságok
 Risers	Fellépők
 Rod holder	Rúdtartó
 Roof pitch	Tetőhajlásszög
@@ -2731,6 +2741,7 @@ Saving to the project server…	Mentés a projektszerverre…
 Scale 1 :	Lépték 1 :
 Scale and round to 0.1 mm	Léptékezés és kerekítés 0,1 mm-re
 Scale to keep the printed height	Léptékezés a nyomtatott magasság megtartásával
+Scan or type a code	Kód beolvasása vagy beírása
 Schematic crosshair	Kapcsolási rajz célkeresztje
 Scheme	Séma
 Scheme name	Séma neve
@@ -2801,6 +2812,8 @@ Selection ({})	Kijelölés ({})
 Selection: {}	Kijelölés: {}
 Selective up to (kA)	Szelektív eddig (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Készülékpárok szelektivitása és tartalékvédelme a gyártó vizsgálatai szerint, cikkszám alapján. Ezek felváltják az idő-áram jelleggörbékből készült becslést.
+Selects the item with this device tag or part number	Kijelöli az ezzel a készülékjelöléssel vagy cikkszámmal rendelkező elemet
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Kijelöli az ezzel a számmal, csatlakozási ponttal vagy készülékkel, illetve a vezetékgépek listáinak ezzel az azonosítójával rendelkező vezetéket
 Semicircle	Félkör
 Semicolon	Pontosvessző
 Send	Küldés
@@ -3149,6 +3162,8 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	A böngészőnek nincs beállításfájlja: a környezet a program alapértékét tartja meg.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
 The browser's file system cannot be used	A böngésző fájlrendszere nem használható
+The cable whose shield this symbol connects	A kábel, amelynek árnyékolását ez a szimbólum csatlakoztatja
+The cables are still being routed: their weight may change	A kábelek útvonala még készül: a tömegük változhat
 The change request is gone	A módosítási kérelem már nincs meg
 The changes are written in English.	A változások angolul vannak leírva.
 The check failed: {}	Az ellenőrzés nem sikerült: {}
@@ -3168,6 +3183,7 @@ The copy is created from the state saved on the project server. Changes other us
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Az utolsó munkamenet másolata olyan módosításokat tartalmazhat, amelyek a javított mappából hiányoznak: nyitva marad, a javított projekt pedig saját ablakban nyílik meg.
 The crossed wires get free cores of the cable in order	A keresztezett vezetékek sorban megkapják a kábel szabad ereit
 The current page belongs to option {}.	Az aktuális oldal a(z) {} opcióhoz tartozik.
+The cutout has the outline of the drawing	A kivágás a rajz körvonalát kapta
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	A legsötétebb pont az útvonal felényi széles sávjának szélein: a fele annak, amit a középvonal kér
 The day, the time and the sky the daylight at a moment is shown at, and where the sun stands then	A nap, az időpont és az ég, amelyre a nappali fényt egy időpontban mutatják, és hogy hol áll akkor a nap
 The daylight factor half of the working plane has to reach under an overcast sky; 0: that of the use	A nappali fénytényező, amelyet a munkasík felének el kell érnie borult ég alatt; 0: a használaté
@@ -3223,6 +3239,7 @@ The items are written into this folder for everyone who uses it. Undo does not t
 The items selected on the page go along with the request	Az oldalon kijelölt elemek a kéréssel együtt mennek
 The key {} cannot be written in a format.	A(z) {} kulcs nem írható formátumba.
 The labeling scheme comes from the standard {}: copy it to change it	A feliratozási séma a(z) {} szabványból származik: a módosításhoz másolja le
+The largest closed outline of a DXF or DWG drawing becomes the cutout	Egy DXF- vagy DWG-rajz legnagyobb zárt körvonala lesz a kivágás
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Az utolsó mentés sikertelen volt: {}. A módosításai nincsenek mentve a projektszerverre; az automatikus mentés újra megpróbálja.
 The level whose rooms the lighting view shows, or all levels beside each other	A szint, amelynek helyiségeit a világítási nézet mutatja, vagy az összes szint egymás mellett
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	A struktúra szerint csoportosított oldalak szintjei: navigátor, PDF-könyvjelzők, tartalomjegyzék és rendezés. Szintek nélkül az oldalak a teljes jelölésük szerint csoportosulnak.
@@ -3483,6 +3500,7 @@ Trust and start	Megbízom benne, indítás
 Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Csak akkor bízzon meg benne, ha tudja, ki készítette. Ezután a következő munkamenetekre is megmarad; egy másik verziónál a program újra kérdez.
 Trust this plugin?	Megbízik ebben a bővítményben?
 Try again	Újra
+Turn	Elforgatás
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Elforgatás a függőleges tengely körül, felülről nézve az óramutató járásával ellentétesen (90 °: az előlapok jobbra néznek)
 Turn along a vertical conductor	Elforgatás a függőleges vezető mentén
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Kapcsolja be, ha az ablaknak fekete széle van, és a kattintások az egérmutató mellé esnek: egyes grafikus illesztőprogramok eltolva rajzolják a rendszer címsora nélküli ablakot
@@ -3995,6 +4013,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elem törölve
 {} items selected	{} elem kijelölve
 {} items, {} %	{} elem, {} %
+{} kg, incomplete	{} kg, hiányos
 {} library items removed	{} könyvtári elem eltávolítva
 {} library items sent	{} könyvtárelem elküldve
 {} links created, {} function texts copied	{} kapcsolat létrehozva, {} funkciószöveg átmásolva
@@ -4141,6 +4160,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} kelet, {} észak, {}° északtól
 {}: {} holes, {} cutouts	{}: {} furat, {} kivágás
 {}: {} is on	{}: {} bekapcsolva
+{}: {} of {}, Enter for the next one	{}: {} / {}, Enter a következőhöz
 {}: {} slots, ports {}	{}: {} slot, portok: {}
 {}: {} terminals renumbered	{}: {} sorkapocs újraszámozva
 {}: {} wires, {} m wire in total	{}: {} vezeték, összesen {} m vezeték

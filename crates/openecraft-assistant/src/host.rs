@@ -374,7 +374,7 @@ const CONFIRM: &str = "the editor's user confirms a host of a share the keys met
 /// The tools of the headless MCP server the editor leaves out, with why.
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("open_shared_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
-    ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("rescue_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
+    ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("rescue_project", PROJECT_FILES), ("archive_project", PROJECT_FILES), ("restore_archive", PROJECT_FILES),
     ("reorganize_project", PROJECT_FILES), ("repair_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("merge_renumber", PROJECT_FILES), ("fold_journal", PROJECT_FILES), ("clean_history", PROJECT_FILES), ("setup_git", PROJECT_FILES), ("changed_pages", PROJECT_FILES),
     ("replay_conflicts", PROJECT_FILES), ("take_replayed", PROJECT_FILES),
     ("branch_*", PROJECT_FILES),
@@ -406,6 +406,12 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
 /// undo step named after its tool.
 pub trait Workspace {
     fn project(&self) -> &Project;
+
+    /// What a command that only reads takes from the analysis of the application while the result lives
+    /// ([`openecraft_core::analysis::given`]).
+    fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        None
+    }
 
     /// Runs a tool that only reads.
     fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
@@ -741,6 +747,7 @@ impl Host for ProjectHost<'_> {
         }
         let command = &plugins.command_of(self.work.project(), name).ok_or_else(|| format!("unknown tool: {name}"))?;
         if command.effect == Effect::Read {
+            let _given = self.work.give_weights();
             return plugins.run_read(command, self.work.project(), args);
         }
         let result = self.work.run_command(plugins, command, args);

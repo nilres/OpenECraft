@@ -488,3 +488,18 @@ fn a_ferrule_is_shortened_and_made_whole_again() {
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": to, "length": 9 })).unwrap_err().contains("there are"));
     assert!(run(&mut s, "set_ferrule_length", json!({ "at": from, "to": "-Z9:1" })).unwrap_err().contains("No wire"));
 }
+
+#[test]
+fn a_code_finds_its_wires_and_items() {
+    let mut s = demo();
+    let list = run(&mut s, "wiring_list", json!({})).unwrap();
+    let wire = list["wires"].as_array().unwrap().iter().find(|w| w["number"] != "").unwrap().clone();
+    let found = run(&mut s, "find_by_code", json!({ "code": wire["number"] })).unwrap();
+    let found = found["wires"].as_array().unwrap();
+    assert!(found.iter().any(|w| w["from"] == wire["from"] && w["to"] == wire["to"] && w["status"] == "open"));
+    assert!(found.iter().all(|w| w["number"] == wire["number"]));
+    let item = run(&mut s, "find_by_code", json!({ "code": "-S1" })).unwrap()["items"][0].clone();
+    run(&mut s, "mark_mounted", json!({ "item": item["item"], "state": "mounted" })).unwrap();
+    assert_eq!(run(&mut s, "find_by_code", json!({ "code": "-s1" })).unwrap()["items"][0]["state"], "mounted");
+    assert_eq!(run(&mut s, "find_by_code", json!({ "code": "no such code" })).unwrap(), json!({ "wires": [], "items": [] }));
+}

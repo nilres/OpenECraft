@@ -1004,7 +1004,7 @@ connection another core carries, `set_core_spare` marks a spare core, `add_shiel
 and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
 IDs and ends. The shield over all cores, or one of extent `none`, tells whether the cable is
 shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
-and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
+and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. `set_shield_point` (`id`, `cable`, optional `shield`) binds a placed symbol `cable_shield` to a shield, whose connection it then draws. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
 connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
 carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
 their `cable` and `core` until the cores are read instead.
@@ -1533,6 +1533,12 @@ footprint. `infer_rotation: true` clears the explicit angle; supplying both is a
 error. Item queries return `rotation` and `effective_rotation`.
 `arrange_panel_items(action: "rotate")` turns selected items 90 degrees around their
 centres and swaps width and height, matching the editor Rotate action.
+The actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom` push items
+together `gap` mm apart, `fit` (or one end:
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) fits rails, ducts and busbars in up to
+the nearest duct or the edge, and `length` gives them the `length`. For `fit` and `length`
+the answer has `refused`, the ids of the items left as they are. Packing without room is an
+error and changes nothing. The additions are backwards compatible.
 
 Optional boolean parameters in the editor offer Use plugin default, Enabled and
 Disabled. The first omits the argument so external plugins retain their documented

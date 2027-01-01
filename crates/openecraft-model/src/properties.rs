@@ -1777,16 +1777,18 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut dyn Valu
 }
 
 /// Built-in properties the model reads where it has no project (the wiring of a page, the
-/// cable of a symbol, the scope of an interruption point, the pins left free on purpose)
-/// and the values the views of a PLC channel share (`plc_hw::bindings`): fields of the values
-/// of a page or a symbol ([`PageValues`], [`SymbolValues`]), written under `values` as before.
-pub const MODEL_KEYS: [&str; 10] = [
+/// cable of a symbol, the scope of an interruption point and whether it is the source of a star,
+/// the pins left free on purpose) and the values the views of a PLC channel share
+/// (`plc_hw::bindings`): in the values of a page or a symbol ([`PageValues`], [`SymbolValues`]),
+/// most of them as fields, written under `values` as before.
+pub const MODEL_KEYS: [&str; 11] = [
     "page.explicit_wire_junctions",
     "page.use_drawn_wire_targets",
     "page.cable_per_connection",
     "function.cable",
     "function.connection_scope",
     "function.unused_pins",
+    "function.star_source",
     "function.plc_address",
     "function.plc_symbol",
     "function.plc_comment",
@@ -2822,7 +2824,7 @@ pub enum DeviceRole {
 }
 
 /// The role of a symbol on a page of which the devices have `scope` ([`Project::device_scope`]); none without a device
-/// tag, for a symbol that is no function of a device, and for one its page does not count.
+/// tag, for a symbol that is no function of a device (a shield point), and for one its page does not count.
 pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
     let func = s.func(def);
     let counts = match scope {
@@ -2830,7 +2832,7 @@ pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Optio
         DeviceScope::Overviews => func == Func::Overview,
         DeviceScope::Nothing => false,
     };
-    if s.tag.is_empty() || !counts {
+    if s.tag.is_empty() || !counts || s.is_shield_point() {
         return None;
     }
     Some(match func {

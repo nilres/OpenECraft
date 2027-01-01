@@ -11,6 +11,7 @@
 3D routing	3D-прокладання
 3D view	3D-вигляд
 A connection class needs a name	Класу з’єднання потрібна назва
+A cutout needs a width and a height	Вирізу потрібні ширина та висота
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Світильник розраховується лише за його світловим потоком: задайте його виробу світлорозподіл
 A motion named {} already exists	Рух із назвою {} вже існує
 A routing path needs {} points at least	Траса прокладання потребує щонайменше {} точок
@@ -148,6 +149,7 @@ Contact voltage UB (V)	Напруга дотику UB (В)
 Contactor	Контактор
 Contacts bounce when they close	Контакти брязкотять під час замикання
 Content	Вміст
+Contents	Вміст
 Control	Керування
 Control voltage	Напруга керування
 Controller	Контролер
@@ -157,6 +159,7 @@ Copper bars	Мідні шини
 Core	Жила
 Cores	Жили
 Corner	Кут
+Corner radius	Радіус кута
 Cost of running closer than the segregation distance	Вартість проходження ближче за відстань розділення
 Count	Кількість
 Counterpart	Відповідна частина
@@ -263,6 +266,7 @@ Face	Грань
 Failed	Збій
 Fastening	Кріплення
 Favorites	Вибране
+Ferrule	Наконечник
 Field	Поле
 Field cables	Польові кабелі
 Field wiring	Польовий монтаж
@@ -434,7 +438,9 @@ Main	Головн.
 Main earthing busbar (device) it is connected to; empty: none	Головна заземлювальна шина (пристрій), до якої він під'єднаний; порожньо: немає
 Main earthing terminal	Головна заземлювальна шина
 Main equipotential bonding (Ω)	Основне зрівнювання потенціалів (Ом)
+Main function	Головна функція
 Maintenance factor	Коефіцієнт обслуговування
+Manual	Посібник
 Manufacturer	Виробник
 Manufacturers	Виробники
 Manufacturing	Виготовлення
@@ -479,6 +485,7 @@ Name of the template	Назва шаблону
 Name of the title block	Назва основного напису
 Net	Мережа
 Never	Ніколи
+New	Новий
 New accessory list	Новий список приладдя
 New group	Нова група
 New installation	Нова установка
@@ -496,6 +503,7 @@ No connection point {}	Немає точки підключення {}
 No connection {}	Немає з’єднання {}
 No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
+No enclosure named {}	Немає корпусу з назвою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}
 No fixing {}	Немає кріплення {}
@@ -788,6 +796,7 @@ Revision {}	Ревізія {}
 Rework	Доопрацювання
 Right	Праворуч
 Right side	Права сторона
+Rights	Права
 Role	Роль
 Roles	Ролі
 Roof	Дах
@@ -871,6 +880,7 @@ Stairs	Сходи
 Stand-offs	Дистанційні стійки
 Standard	Стандарт
 Standards	Стандарти
+Star source	Джерело зірки
 Start	Пуск
 Started	Розпочато
 State	Стан
@@ -956,6 +966,7 @@ The sign-in was cancelled	Вхід скасовано
 The symbol is placed in the project	Символ використовується в проєкті
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
+There is no room for the items side by side	Немає місця, щоб розмістити елементи поруч
 Thermal	Тепловий режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою
