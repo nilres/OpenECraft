@@ -842,7 +842,6 @@ Segment {} already exists	Il segmento {} esiste già
 Select	Seleziona
 Select a part in the tree or create a new one.	Seleziona un articolo nell'albero o creane uno nuovo.
 Selection list	Elenco di selezione
-Sensor	Sensore
 Sensors, switches, pushbuttons	Sensori, interruttori, pulsanti
 Separator text	Testo separatore
 Server	Server
@@ -850,6 +849,7 @@ Service space	Spazio di servizio
 Settings	Impostazioni
 Shape	Forma
 Sheets	Fogli
+Shield	Schermo
 Short-circuit current	Corrente di cortocircuito
 Short-circuit voltage	Tensione di cortocircuito
 Show history	Mostra cronologia

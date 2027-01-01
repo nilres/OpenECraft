@@ -832,7 +832,6 @@ Segment {} already exists	セグメント {} はすでに存在します
 Select	選択
 Select a part in the tree or create a new one.	ツリーで部品を選択するか、新しい部品を作成してください。
 Selection list	選択リスト
-Sensor	センサー
 Sensors, switches, pushbuttons	センサー、スイッチ、押しボタン
 Separator text	区切りテキスト
 Server	サーバー
@@ -840,6 +839,7 @@ Service space	サービススペース
 Settings	設定
 Shape	形状
 Sheets	シート
+Shield	シールド
 Short-circuit current	短絡電流
 Short-circuit voltage	短絡インピーダンス電圧
 Show history	履歴を表示
