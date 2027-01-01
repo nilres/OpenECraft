@@ -1811,8 +1811,8 @@ What it is made of: fabric or slats	Miből készült: fabric vagy slats
 What it is: motor, valve, sensor, …	Mi ez: motor, szelep, érzékelő, …
 What the circuit is to do, e.g. a motor starter with overload relay	Mit kell tennie az áramkörnek, pl. motorindító túlterhelésrelével
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Mennyivel járnak az órák az UTC előtt órákban; megadás nélkül: a teleké, különben a hosszúságé
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Mi szerint rendezze előbb az alkatrészeket: part_number (alapértelmezett), type_number, manufacturer vagy description
 What the name of that second program ends with (default: _rework)	Mivel végződik ennek a második programnak a neve (alapértelmezés: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Mi szerint rendezze előbb az alkatrészeket: part_number (alapértelmezett), type_number, manufacturer vagy description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Mennyivel járnak ezek az órák az UTC előtt órákban, a nyári időszámítást beleértve (-12–14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Hová kerülnek az érintkezőtükrök: symbol (a szimbólum alá, alapértelmezés) vagy bottom (az oldal aljára)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Hova kerül a közepe a helyiség alaprajzán, mm x mentén (z-vel)

@@ -1786,8 +1786,8 @@ What it is made of: fabric or slats	其材质：fabric 或 slats
 What it is: motor, valve, sensor, …	设备类型：电机、阀、传感器 …
 What the circuit is to do, e.g. a motor starter with overload relay	回路的功能，例如带过载继电器的电动机启动器
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	时钟比 UTC 提前的小时数；不给出：场地的值，否则为经度的值
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	事先按什么对部件排序: part_number(默认)、type_number、manufacturer 或 description
 What the name of that second program ends with (default: _rework)	第二个程序名称的结尾（默认：_rework）
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	事先按什么对部件排序: part_number(默认)、type_number、manufacturer 或 description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	这些时钟比 UTC 提前的小时数，含夏令时（-12 到 14）
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	触点映像的绘制位置：symbol（符号下方，默认）或 bottom（页面底部）
 Where its middle goes in the floor plan of the room, mm along x (with z)	其中心在房间平面图中的位置，沿 x 的 mm（与 z 一起）

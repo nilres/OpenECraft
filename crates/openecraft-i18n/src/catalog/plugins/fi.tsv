@@ -3356,8 +3356,8 @@ What the clocks are ahead of UTC in hours; without: that of the plot, else that 
 What the end of the bar is joined to: a device tag or another copper bar's name	Mihin kiskon pää on liitetty: laitetunnus tai toisen kuparikiskon nimi
 What the line bundles: cable, conduit, pipe, hose or busbar; the cores of a pipe or hose line carry hoses	Mitä linja niputtaa: cable, conduit, pipe, hose tai busbar; putki- tai letkulinjan johtimet kuljettavat letkuja
 What the message says as shown by check (content): with reopen_changed_messages the message comes back when it says something else	Ilmoituksen teksti komennon check mukaisesti (content): asetuksella reopen_changed_messages ilmoitus palaa, kun sen teksti muuttuu
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Minkä mukaan osat lajitellaan ensin: part_number (oletus), type_number, manufacturer tai description
 What the name of that second program ends with (default: _rework)	Mihin tämän toisen ohjelman nimi päättyy (oletus: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Minkä mukaan osat lajitellaan ensin: part_number (oletus), type_number, manufacturer tai description
 What the shield covers: all, group, external or none (no shield)	Mitä suoja kattaa: all, group, external tai none (ei suojaa)
 What the start of the bar is joined to: a device tag or another copper bar's name; its joint is not checked against it (default: the device of to)	Mihin kiskon alku on liitetty: laitetunnus tai toisen kuparikiskon nimi; sen liitosta ei tarkisteta sitä vasten (oletus: parametrin to laite)
 What the working section selects: page (default for a new one), device or cable	Mitä työosio valitsee: page (oletus uudelle), device tai cable

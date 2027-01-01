@@ -1811,8 +1811,8 @@ What it is made of: fabric or slats	Из чего сделаны: ткань и�
 What it is: motor, valve, sensor, …	Что это: двигатель, клапан, датчик, …
 What the circuit is to do, e.g. a motor starter with overload relay	Что должна делать цепь, например пускатель двигателя с реле перегрузки
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	На сколько часов эти часы опережают UTC; без указания: как у участка, иначе как у долготы
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	По чему сначала сортируются изделия: part_number (по умолчанию), type_number, manufacturer или description
 What the name of that second program ends with (default: _rework)	Чем заканчивается имя этой второй программы (по умолчанию: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	По чему сначала сортируются изделия: part_number (по умолчанию), type_number, manufacturer или description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	На сколько часов эти часы опережают UTC, с учётом летнего времени (-12 до 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Где рисуются зеркала контактов: symbol (под символом, по умолчанию) или bottom (внизу страницы)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Куда идёт его середина в плане помещения, mm вдоль x (вместе с z)

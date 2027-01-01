@@ -1786,8 +1786,8 @@ What it is made of: fabric or slats	재질: fabric 또는 slats
 What it is: motor, valve, sensor, …	장치 종류: 모터, 밸브, 센서, …
 What the circuit is to do, e.g. a motor starter with overload relay	회로가 할 일, 예: 과부하 계전기가 있는 전동기 기동기
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	시계가 UTC보다 빠른 시간(h); 없으면: 부지의 값, 그것도 없으면 경도에 따름
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	먼저 부품을 정렬하는 기준: part_number(기본값), type_number, manufacturer 또는 description
 What the name of that second program ends with (default: _rework)	두 번째 프로그램 이름의 끝(기본값: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	먼저 부품을 정렬하는 기준: part_number(기본값), type_number, manufacturer 또는 description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	그 시계가 UTC보다 빠른 시간(h), 서머타임 포함 (-12~14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	접점 이미지를 그리는 위치: symbol(심볼 아래, 기본값) 또는 bottom(페이지 아래쪽)
 Where its middle goes in the floor plan of the room, mm along x (with z)	방 평면도에서 중심이 가는 곳, x를 따라 mm (z와 함께)

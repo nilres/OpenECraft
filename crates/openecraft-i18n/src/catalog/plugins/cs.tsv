@@ -1812,8 +1812,8 @@ What it is made of: fabric or slats	Z čeho je: fabric nebo slats
 What it is: motor, valve, sensor, …	Co to je: motor, ventil, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co má obvod dělat, např. spouštěč motoru s nadproudovým relé
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	O kolik hodin hodiny předcházejí UTC; bez zadání: hodnota pozemku, jinak hodnota podle zeměpisné délky
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Podle čeho se artikly předem seřadí: part_number (výchozí), type_number, manufacturer nebo description
 What the name of that second program ends with (default: _rework)	Čím končí název tohoto druhého programu (výchozí: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Podle čeho se artikly předem seřadí: part_number (výchozí), type_number, manufacturer nebo description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	O kolik hodin tyto hodiny předcházejí UTC, včetně letního času (-12 až 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Kde se kreslí zrcadla kontaktů: symbol (pod symbolem, výchozí) nebo bottom (dole na stránce)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Kam se přesune její střed v půdorysu místnosti, mm podél x (se z)

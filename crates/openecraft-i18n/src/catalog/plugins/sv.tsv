@@ -1812,8 +1812,8 @@ What it is made of: fabric or slats	Vad det är gjort av: fabric eller slats
 What it is: motor, valve, sensor, …	Vad det är: motor, ventil, givare, …
 What the circuit is to do, e.g. a motor starter with overload relay	Vad kretsen ska göra, t.ex. en motorstartare med överlastrelä
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Hur många timmar klockorna går före UTC; utan: tomtens, annars longitudens
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Vad artiklarna sorteras efter först: part_number (standard), type_number, manufacturer eller description
 What the name of that second program ends with (default: _rework)	Vad namnet på det andra programmet slutar med (standard: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Vad artiklarna sorteras efter först: part_number (standard), type_number, manufacturer eller description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Hur många timmar dessa klockor går före UTC, sommartid inräknad (-12 till 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Var kontaktavbildningar ritas: symbol (under symbolen, standard) eller bottom (längst ned på sidan)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Var dess mitt hamnar i rummets planritning, mm längs x (med z)
