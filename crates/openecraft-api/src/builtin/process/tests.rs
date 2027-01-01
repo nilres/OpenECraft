@@ -22,6 +22,22 @@ fn user_fluid_port_roles_are_editable_through_the_shared_registry() {
 }
 
 #[test]
+fn lists_of_devices_take_no_connection_points() {
+    // Issue #2809: the point was gone when the project was opened again.
+    let mut s = new_session();
+    for (command, args) in [
+        ("link_fluid_device", json!({ "tag": "-QM1", "devices": "-MB1 -MB2:A1" })),
+        ("set_fluid_group", json!({ "tag": "-KH1", "members": "-QM1:1" })),
+        ("set_pct_loop", json!({ "name": "101", "devices": "-BT1:3" })),
+    ] {
+        let refused = run(&mut s, command, args).unwrap_err();
+        assert!(refused.contains("must not contain"), "{command}: {refused}");
+    }
+    let prj = s.project().unwrap();
+    assert!(prj.fluid.links.is_empty() && prj.fluid.groups.is_empty() && prj.pct_loops.is_empty());
+}
+
+#[test]
 fn pct_loops_of_the_pre_planning() {
     let mut s = new_session();
     let v = run(&mut s, "set_pct_loop", json!({ "name": "101", "description": "Tank temperature", "devices": "-KF101 -TA101" })).unwrap();

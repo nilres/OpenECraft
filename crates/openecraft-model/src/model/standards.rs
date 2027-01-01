@@ -1091,10 +1091,10 @@ impl Project {
         self.resolve_with("table", name, |s| s.table.iter().find(|t| t.name == name))
     }
 
-    /// The numbering scheme the project's standards have for the items of `kind`; one that can number nothing counts for
-    /// none.
+    /// The numbering scheme the project's standards have for the items of `kind`; one that says nothing
+    /// ([`ItemScheme::applies`]) counts for none.
     pub fn library_numbering_scheme(&self, kind: &str) -> Option<&ItemScheme> {
-        self.resolve_with("numbering_scheme", kind, |s| s.numbering_scheme.iter().find(|x| x.kind == kind)).filter(|s| s.is_valid())
+        self.resolve_with("numbering_scheme", kind, |s| s.numbering_scheme.iter().find(|x| x.kind == kind)).filter(|s| s.applies())
     }
 
     /// The comparison scheme `name` of the project's standards.
