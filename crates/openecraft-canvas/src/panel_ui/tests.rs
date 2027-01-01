@@ -2713,7 +2713,7 @@ fn zooming_in_3d_closes_in_on_the_enclosure_but_never_goes_through_it() {
                 let (eye, right, up, fwd) = o.basis();
                 gpu3d::Camera { eye, right, up, fwd, f }
             };
-            let surface = |o: &Orbit, at: Vec2| view3d::solid_depth_at(&scene, &camera(o), at, ui.wall_opacity, hide_front_walls);
+            let surface = |o: &Orbit, at: Vec2| view3d::solid_depth_at(&scene, &Default::default(), &camera(o), at, ui.wall_opacity, hide_front_walls);
             let start = ui.cam.unwrap();
             for at in [Vec2::ZERO, vec2(60.0, -40.0)] {
                 let z0 = surface(&start, at).unwrap_or_else(|| panic!("{example}: something solid under the pointer"));
@@ -3369,7 +3369,7 @@ fn the_solid_face_under_the_pointer_is_found_through_the_runs_of_faces_as_one_by
         for gx in 0..40 {
             for gy in 0..30 {
                 let at = egui::vec2(-400.0 + gx as f32 * 20.0 + 0.37, -300.0 + gy as f32 * 20.0 + 0.61);
-                found.push(view3d::solid_depth_at(&scene, &camera, at, 1.0, false));
+                found.push(view3d::solid_depth_at(&scene, &Default::default(), &camera, at, 1.0, false));
             }
         }
     }
@@ -3384,7 +3384,7 @@ fn the_solid_face_under_the_pointer_is_found_through_the_runs_of_faces_as_one_by
         for gx in 0..40 {
             for gy in 0..30 {
                 let at = egui::vec2(-400.0 + gx as f32 * 20.0 + 0.37, -300.0 + gy as f32 * 20.0 + 0.61);
-                assert_eq!(found[k], view3d::solid_depth_at(&scene, &camera, at, 1.0, false), "{eye:?} at {at:?}");
+                assert_eq!(found[k], view3d::solid_depth_at(&scene, &Default::default(), &camera, at, 1.0, false), "{eye:?} at {at:?}");
                 hits += found[k].is_some() as usize;
                 k += 1;
             }
@@ -3468,7 +3468,7 @@ fn picking_through_the_tree_agrees_with_the_painted_faces() {
             for gy in 0..30 {
                 let ptr = egui::pos2(10.0 + gx as f32 * 20.0 + 0.37, 10.0 + gy as f32 * 20.0 + 0.61);
                 let old = painted_pick(&prims, ptr);
-                let new = view3d::pick_face(&scene, &camera, rect, ptr).map(|t| (t.0, t.1));
+                let new = view3d::pick_face(&scene, &Default::default(), &camera, rect, ptr).map(|t| (t.0, t.1));
                 hits += old.is_some() as usize;
                 if old == new {
                     same += 1;
@@ -3505,7 +3505,7 @@ fn item_at_3d_picks_what_the_tree_of_the_scene_finds_with_the_camera_of_the_view
         for gy in 0..15 {
             let ptr = egui::pos2(10.0 + gx as f32 * 40.0 + 0.37, 10.0 + gy as f32 * 40.0 + 0.61);
             let item = ui.item_at_3d(&ctx, &prj, &an, rect, ptr);
-            assert_eq!(item, view3d::pick_face(&scene, &camera, rect, ptr).and_then(|t| t.0), "at {ptr:?}");
+            assert_eq!(item, view3d::pick_face(&scene, &Default::default(), &camera, rect, ptr).and_then(|t| t.0), "at {ptr:?}");
             hits += item.is_some() as usize;
         }
     }
@@ -3526,7 +3526,7 @@ fn bench_pick_of_a_large_layout() {
         for i in 0..runs {
             let ptr = egui::pos2((i * 37 % 1600) as f32 + 0.5, (i * 91 % 900) as f32 + 0.5);
             let t = std::time::Instant::now();
-            found += view3d::pick_face(&scene, &camera, rect, ptr).is_some() as usize;
+            found += view3d::pick_face(&scene, &Default::default(), &camera, rect, ptr).is_some() as usize;
             let d = t.elapsed();
             total += d;
             max = max.max(d);
@@ -4338,4 +4338,165 @@ fn the_shape_of_a_cutout_is_chosen_in_its_properties() {
     assert!(text_at(&shapes, CutoutShape::Free.title()).is_none());
     choose(&mut prj, tr("From a drawing…"));
     assert_eq!(ui.outline_file, Some(id));
+}
+
+/// The items of the demo's cabinet the processor draws in the view `ui` has: solid ones and
+/// those seen through.
+fn solid_and_glass(ui: &mut PanelUi, prj: &Project, an: &Analysis) -> [BTreeSet<u64>; 2] {
+    let shown = ui.shown_3d(prj, 0);
+    let scene = ui.scene_3d(&egui::Context::default(), prj, an, 0, &shown);
+    let (eye, right, up, fwd) = default_cam(prj, &shown).basis();
+    let rect = Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0));
+    let camera = gpu3d::Camera { eye, right, up, fwd, f: rect.height() * 1.3 };
+    let prims = view3d::project(&scene, &[], &ui.highlight_3d(prj, an, &shown), &camera, rect, 1.0, false);
+    let items = |solid: bool| {
+        let of = |prim: &view3d::Prim| match prim {
+            view3d::Prim::Face { item: Some((_, id)), color, .. } if (color.a() == 255) == solid => Some(*id),
+            _ => None,
+        };
+        prims.iter().filter_map(of).collect()
+    };
+    [items(true), items(false)]
+}
+
+#[test]
+fn the_assistants_show_the_rest_see_through_or_not_at_all() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.enclosure == 0 && w.items.0 != w.items.1).unwrap();
+    let ends = BTreeSet::from([w.items.0, w.items.1]);
+    // The cutouts of the mounting plate are no equipment: they stay as they are.
+    let holes: BTreeSet<u64> = prj.layout.enclosures[0].items.iter().filter(|i| i.kind == ItemKind::Cutout).map(|i| i.id).collect();
+    let but_holes = |[solid, glass]: [BTreeSet<u64>; 2]| [&solid - &holes, glass];
+    // Nothing is the current one: everything stays solid.
+    let mut ui = PanelUi { look_only: true, others: Others::Hidden, ..Default::default() };
+    let all = but_holes(solid_and_glass(&mut ui, &prj, &an))[0].clone();
+    assert!(all.len() > 2);
+    ui.focus_wire(&prj, w);
+    let [solid, glass] = but_holes(solid_and_glass(&mut ui, &prj, &an));
+    assert!(solid.is_subset(&ends) && !solid.is_empty() && glass.is_empty());
+    ui.others = Others::SeeThrough;
+    let [solid, glass] = but_holes(solid_and_glass(&mut ui, &prj, &an));
+    assert!(solid.is_subset(&ends) && !solid.is_empty());
+    assert_eq!((&solid | &glass, solid.is_disjoint(&glass)), (all.clone(), true));
+    // The current item of the mounting assistant.
+    let items: Vec<u64> = glass.iter().copied().take(2).collect();
+    ui.focus_item(&prj, 0, items[0]);
+    let current = BTreeSet::from([items[0]]);
+    assert_eq!(but_holes(solid_and_glass(&mut ui, &prj, &an)), [current.clone(), &all - &current]);
+    // Neither the current one nor how the rest is shown makes a new scene.
+    let shown = ui.shown_3d(&prj, 0);
+    let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+    ui.others = Others::Hidden;
+    ui.focus_item(&prj, 0, items[1]);
+    assert_eq!(but_holes(solid_and_glass(&mut ui, &prj, &an)), [BTreeSet::from([items[1]]), BTreeSet::new()]);
+    assert!(Arc::ptr_eq(&scene, &ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown)));
+    // The panel layout itself shows everything.
+    ui.look_only = false;
+    assert_eq!(but_holes(solid_and_glass(&mut ui, &prj, &an)), [all, BTreeSet::new()]);
+}
+
+#[test]
+fn a_held_view_stays_from_item_to_item() {
+    let mut prj = Project::default();
+    for (k, name) in ["+A", "+B"].into_iter().enumerate() {
+        let items = [100.0, 1800.0].into_iter().enumerate().map(|(i, y)| PanelItem { id: (10 * k + i + 1) as u64, x: 100.0, y, w: 40.0, h: 80.0, ..Default::default() }).collect::<Vec<_>>();
+        prj.layout.enclosures.push(Enclosure { id: 100 + k as u64, name: name.into(), width: 800.0 + 400.0 * k as f32, height: 2000.0, items, ..Default::default() });
+    }
+    let mut ui = PanelUi { hold_view: true, ..Default::default() };
+    ui.focus_item(&prj, 0, 1);
+    let cam = ui.cam.as_mut().expect("a new view frames the enclosure");
+    (cam.yaw, cam.dist) = (1.0, cam.dist / 3.0);
+    let held = ui.cam.unwrap();
+    ui.focus_item(&prj, 0, 2);
+    assert_eq!((ui.cam.unwrap(), ui.selection.contains(&2)), (held, true));
+    // Another enclosure: seen from the same side, as a whole.
+    ui.focus_item(&prj, 1, 11);
+    let whole = Orbit { yaw: held.yaw, pitch: held.pitch, ..default_cam(&prj, &ui.shown_3d(&prj, 1)) };
+    assert_eq!(ui.cam.unwrap(), whole);
+    // Nothing of the enclosure is in sight: from the same side on all of it again.
+    ui.cam.as_mut().unwrap().target = [-90_000.0, 0.0, 0.0];
+    ui.focus_item(&prj, 1, 12);
+    assert_eq!(ui.cam.unwrap(), whole);
+    // Both are shown at once: nothing moves.
+    ui.show_site = true;
+    ui.reset_camera();
+    ui.focus_item(&prj, 1, 11);
+    let held = ui.cam.unwrap();
+    ui.focus_item(&prj, 0, 1);
+    assert_eq!(ui.cam.unwrap(), held);
+    // Let go: the view turns to the item again.
+    ui.hold_view = false;
+    ui.cam.as_mut().unwrap().dist /= 3.0;
+    ui.focus_item(&prj, 0, 2);
+    assert_ne!(ui.cam.unwrap().target, held.target);
+}
+
+#[test]
+fn a_total_weight_that_misses_something_says_so() {
+    fn texts(s: &egui::Shape, out: &mut Vec<String>) {
+        match s {
+            egui::Shape::Text(t) => out.push(t.galley.job.text.clone()),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| texts(s, out)),
+            _ => {}
+        }
+    }
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut an = Analysis::build(&prj);
+    let shown = |prj: &mut Project, an: &Analysis| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 3000.0))), ..Default::default() };
+        let mut ui = PanelUi::default();
+        let mut out = egui::Context::default().run_ui(input, |x| ui.properties(x, prj, an, &PartsDb::default()));
+        out.textures_delta.clear();
+        let mut shown = Vec::new();
+        out.shapes.iter().for_each(|c| texts(&c.shape, &mut shown));
+        shown
+    };
+    let later = tr("The cables are still being routed: their weight may change");
+    // Its single wires are of unknown weight.
+    let w = an.weights[0].clone();
+    assert!(w.wires.0 > 0);
+    let all = shown(&mut prj, &an);
+    let incomplete = |w: &panel::Weight| tr_fmt!("{} kg, incomplete", format!("{:.1}", w.total()));
+    let wires = tr_fmt!("Not counted, single wires: {} ({} m routed)", w.wires.0, format!("{:.1}", w.wires.1));
+    assert!(all.contains(&incomplete(&w)) && all.contains(&wires) && !all.iter().any(|t| t == later), "{all:?}");
+    // With everything known it is the plain figure, until the cables are routed again.
+    an.weights[0] = panel::Weight { own: 12.0, ..Default::default() };
+    assert!(shown(&mut prj, &an).contains(&"12.0 kg".to_string()));
+    an.routes_pending = true;
+    let all = shown(&mut prj, &an);
+    assert!(all.contains(&incomplete(&an.weights[0])) && all.iter().any(|t| t == later), "{all:?}");
+}
+
+#[test]
+fn rails_are_fitted_in_from_the_properties() {
+    let rail = |id, y| PanelItem { id, kind: ItemKind::Rail, x: 100.0, y, w: 200.0, h: 35.0, d: 7.5, ..Default::default() };
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, name: "+CAB1".into(), items: vec![rail(2, 100.0), rail(3, 300.0)], ..Default::default() });
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi { selection: [2, 3].into_iter().collect(), ..Default::default() };
+    let ctx = egui::Context::default();
+    let mut frame = |prj: &mut Project, time: f64, events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 1000.0))), time: Some(time), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui_| ui.properties(ui_, prj, &an, &PartsDb::default()));
+        out.textures_delta.clear();
+        out.shapes
+    };
+    fn find(s: &egui::Shape, text: &str) -> Option<egui::Pos2> {
+        match s {
+            egui::Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.rect.center().to_vec2()),
+            egui::Shape::Vec(v) => v.iter().find_map(|s| find(s, text)),
+            _ => None,
+        }
+    }
+    let before = prj.clone();
+    let shapes = frame(&mut prj, 0.0, Vec::new());
+    assert_eq!(prj, before, "drawing changes nothing");
+    let at = shapes.iter().find_map(|c| find(&c.shape, tr("Fit in"))).expect("the button is shown");
+    let click = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    frame(&mut prj, 0.1, vec![egui::Event::PointerMoved(at), click(true)]);
+    frame(&mut prj, 0.2, vec![click(false)]);
+    let e = &prj.layout.enclosures[0];
+    let (w, _) = e.face_size(Face::Plate);
+    assert!(e.items.iter().all(|i| (i.x, i.w) == (0.0, w)), "{:?}", e.items);
 }

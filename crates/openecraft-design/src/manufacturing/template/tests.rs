@@ -10,8 +10,8 @@ fn read(text: &str) -> Template {
 
 /// A plan of one operation with the mill of 6 mm on a sheet of 100 x 100 x 2 mm.
 fn plan(kind: OpKind, tabs: Vec<[f32; 2]>) -> Plan {
-    let ops = vec![Operation { seq: 1, item: 7, tool: Some(31), pos: p(50.0, 50.0), kind, tabs }];
-    Plan { enclosure: "+C1".into(), stem: "C1".into(), face: Face::Plate, leaf: None, sheet: "plate".into(), machine: String::new(), width: 100.0, height: 100.0, thickness: 2.0, ops, travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), other_size: Vec::new() }
+    let ops = vec![Operation { seq: 1, item: 7, tool: Some(31), pos: p(50.0, 50.0), kind, tabs, rework: false }];
+    Plan { enclosure: "+C1".into(), stem: "C1".into(), face: Face::Plate, leaf: None, sheet: "plate".into(), program: "C1_plate".into(), machine: String::new(), width: 100.0, height: 100.0, thickness: 2.0, ops, travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), other_size: Vec::new() }
 }
 
 fn written(template: &str, plan: &Plan) -> String {
@@ -108,6 +108,22 @@ fn the_tool_is_lifted_over_a_tab_with_and_without_lines_for_it() {
     assert_eq!(written(&format!("{sections}{lift}"), &rect(tabs)), "T31\nSTART 50 30\nLINE 70 30\nLINE 70 40\nUP\nOVER 70 50\nDOWN\nLINE 70 70\nLINE 30 70\nLINE 30 30\nLINE 40 30\nEND\n");
 }
 
+/// The pieces may come loose: without the stop there is no program at all. From tab to tab the tool is lifted as at the
+/// end of a cut, not as over a tab.
+#[test]
+fn a_program_that_cuts_the_tabs_is_only_written_with_its_stop() {
+    let stops = |section: &str| read(&format!("[header]\nA\n{section}")).stops();
+    assert!(read(EXAMPLE).stops() && stops("[rework]\nM0") && stops("[rework]\n\n(WAIT) M0 ; NOW"));
+    for no in ["", "[rework]", "[rework]\n(M0)", "[rework]\n; M0", "[rework]\n{program}", "[rework]\n(HOLD {enclosure} M0)"] {
+        assert!(!stops(no), "{no}");
+    }
+    let mut plan = plan(OpKind::MillRect { w: 46.0, h: 46.0 }, vec![[10.0, 20.0], [50.0, 60.0]]);
+    plan.ops[0].rework = true;
+    let sections = "[header]\nHEAD\n[tool]\nT{tool}\n[mill_start]\nSTART {x} {y}\n[line]\nLINE {x} {y}\n[mill_end]\nEND\n[mill_lift]\nUP\nOVER {x} {y}\nDOWN\n";
+    assert_eq!(written(sections, &plan), "");
+    assert_eq!(written(&format!("{sections}[rework]\nSTOP"), &plan), "HEAD\nSTOP\nT31\nSTART 40 30\nLINE 50 30\nEND\nSTART 70 40\nLINE 70 50\nEND\n");
+}
+
 /// Two decimals make the ends of a very short arc equal: written, the control would cut a full circle.
 #[test]
 fn an_arc_that_is_rounded_away_is_no_full_circle() {
@@ -130,6 +146,7 @@ fn texts_of_the_project_end_no_comment_and_no_line() {
 fn lines_are_numbered_and_ended_as_the_settings_say() {
     let mut plan = plan(OpKind::Punch { turned: false }, Vec::new());
     plan.ops.clear();
+    assert_eq!(written("[header]\nO {program} {PROGRAM}", &plan), "O C1_plate C1_PLATE\n");
     let text = "line_numbers = 10\nline_end = crlf\n[header]\n%\nA {{{SHEET}}} {enclosure}\n\nB\n\n[footer]\nM30\n%\n";
     assert_eq!(written(text, &plan), "%\r\nN10 A {PLATE} +C1\r\n\r\nN20 B\r\nN30 M30\r\n%\r\n");
 }

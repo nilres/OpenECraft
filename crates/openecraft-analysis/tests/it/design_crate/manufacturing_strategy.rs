@@ -205,6 +205,12 @@ fn the_next_tool_makes_a_hole_that_has_none_of_its_size() {
     // A thread keeps its tap drill: without it the rule takes no other.
     m.tools.retain(|t| (t.diameter - 4.2).abs() > 0.01);
     assert_eq!(made(&prj, &m, &rule(NextTool::Bigger), 2).0, Vec::<f32>::new());
+    // Its hole is left to the hand, and so is the thread: the tap would run into the solid sheet.
+    let p = plan(&prj, 0, Face::Plate, &m, &Strategy::default());
+    assert!(m.tools.iter().any(|t| t.kind == ToolKind::Tap && t.diameter == 5.0));
+    assert_eq!(p.count("tap"), 0, "{:?}", p.ops);
+    assert!(p.problems.iter().any(|t| t.contains("threads on the")), "{:?}", p.problems);
+    assert_eq!(plan(&prj, 0, Face::Plate, &machine("drill_mill_iso"), &Strategy::default()).count("tap"), 1);
     // A punching machine.
     let p = plan(&prj, 0, Face::Plate, &machine("punch_turret"), &rule(NextTool::Smaller));
     assert_eq!((p.count("punch"), p.other_size.as_slice()), (2, &["-A1: Ø4.35 with R4.2".to_string()][..]));
@@ -327,6 +333,14 @@ fn milled_cutouts_keep_their_holding_tabs() {
     let p = plan(&prj, 0, Face::Door, &mill, &s);
     assert!(p.problems.len() == 2 && p.problems.iter().all(|t| t.contains("holding tabs of 20 mm cannot hold the piece")), "{:?}", p.problems);
     assert!(p.ops.iter().all(|o| o.tabs.is_empty() == (o.item != 3)));
+    // The second program for the tabs changes no plan, but one that cannot have it says so.
+    let list = Machine { dialect: openecraft_core::manufacturing::Dialect::Csv, ..mill.clone() };
+    let tabs = Strategy { tab_width: 2.0, tabs_from: [80.0, 400.0, 800.0], ..Default::default() };
+    let asked = Strategy { rework: true, ..tabs.clone() };
+    assert_eq!(plan(&prj, 0, Face::Door, &mill, &asked), plan(&prj, 0, Face::Door, &mill, &tabs));
+    let (silent, named) = (plan(&prj, 0, Face::Door, &list, &tabs), plan(&prj, 0, Face::Door, &list, &asked));
+    assert!(silent.problems.is_empty() && named.problems.len() == 1 && named.ops == silent.ops, "{:?}", named.problems);
+    assert!(plan(&prj, 0, Face::Door, &list, &Strategy { rework: true, ..Default::default() }).problems.is_empty());
     // A punching machine mills nothing.
     let punch = machine("punch_turret");
     assert_eq!(plan(&prj, 0, Face::Door, &punch, &s), plan(&prj, 0, Face::Door, &punch, &Strategy::default()));
@@ -334,6 +348,7 @@ fn milled_cutouts_keep_their_holding_tabs() {
     let lengths = Strategy { tabs_from: [1.0; 3], ..Default::default() };
     assert_eq!(plan(&prj, 0, Face::Door, &mill, &lengths), off);
     let text = serde_json::to_string(&Strategy::default()).unwrap();
-    assert!(!text.contains("tab_width") && !text.contains("tabs_from"), "{text}");
+    assert!(!text.contains("tab_width") && !text.contains("tabs_from") && !text.contains("rework"), "{text}");
+    let s = Strategy { rework: true, rework_suffix: "_2".into(), ..s };
     assert_eq!(serde_json::from_str::<Strategy>(&serde_json::to_string(&s).unwrap()).unwrap(), s);
 }
