@@ -696,6 +696,7 @@ Length inside an enclosure per end in metres	每端在机柜内的长度，单�
 Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
 Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	块的层：designation（共用同一标识的层继续共用一个；默认）、block（整个块一个编号，因此在 letters=keep 时 3, 4+, 5- 变为 1, 1+, 1-）或 each（每层一个编号）
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	块的层：designation（共用同一标识的层继续共用一个；默认）、block（整个块一个编号，因此在 letters=keep 时 7, 8a, 9b 变为 1, 1a, 1b）或 each（每层一个编号）
 Levels of each block; without it all terminals form one	每个端子块的层数；不指定时所有端子组成一个
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
@@ -1859,8 +1860,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection（一个连接的所有导线使用一个编号）或 wire（两个连接点之间的每根导线都有自己的编号）
 controller, io_device, drive, hmi or other	controller、io_device、drive、hmi 或 other
 copper or aluminium	copper 或 aluminium
-designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation（默认）、numeric（按第一个数字）、alphanumeric（逐个字符：10 在 2 之前）、page（逐页，从左到右）或 cable（按电缆及其芯线）
-designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation（丢弃手动排定的顺序）、numeric（按第一个数字）、alphanumeric（逐个字符：10 在 2 之前）、page（逐页，从左到右）、cable（按外部电缆及其芯线）或 jumper（同一跳线的端子并排放置）
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation（默认）、page（逐页，从左到右）、cable（按电缆及其芯线）或 numeric（按第一个数字）
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation（丢弃手动排定的顺序）、page（逐页，从左到右）、cable（按外部电缆及其芯线）、jumper（同一跳线的端子并排放置）或 numeric（按第一个数字）
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
 error, warning, info, off, or default to take the change back	error, warning, info, off，或 default 以撤销更改
