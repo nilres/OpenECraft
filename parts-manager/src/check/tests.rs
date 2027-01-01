@@ -35,7 +35,8 @@ fn the_window_draws_and_closing_it_ends_the_check() {
     check.run(&parts, &Manufacturers::default());
     let ctx = egui::Context::default();
     let mut shown = (None, false);
-    let _ = ctx.run_ui(egui::RawInput::default(), |ui| shown = check.window(&ui.ctx().clone(), None));
+    let mut out = ctx.run_ui(egui::RawInput::default(), |ui| shown = check.window(&ui.ctx().clone(), None));
+    out.textures_delta.clear();
     assert_eq!(shown, (None, false));
     check.open = false;
     check.run(&parts, &Manufacturers::default());
