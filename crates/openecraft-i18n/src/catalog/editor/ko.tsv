@@ -1015,7 +1015,7 @@ Emergency unit	비상 유닛
 Enclosure system	외함 시스템
 Enclosure {} added	외함 {} 추가됨
 Enclosure {} added in room {}	방 {1}에 외함 {0} 추가됨
-Enclosure {} kg, mounted parts {} kg	외함 {} kg, 장착된 부품 {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	외함 {} kg, 장착된 부품 {} kg, 동바 {} kg, 케이블 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	노드의 외함(+CAB1), 장치(-M1) 및 기계 위치(+M1)
 Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
@@ -1125,6 +1125,7 @@ First row	첫 행
 First rung	첫 번째 가로줄
 First value	첫 번째 값
 Fit all plastic covers	모든 플라스틱 커버 장착
+Fit in	사이에 맞추기
 Fit into the drawing area	도면 영역에 맞춤
 Fit level	레벨에 맞춤
 Fit page	페이지 맞춤
@@ -1511,6 +1512,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다
 Leave repeated values of the first column blank	첫 번째 열의 반복 값을 비워 둠
 Left / top edge	왼쪽 / 위쪽 가장자리
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	그대로 둠({}): 공간이 없거나, 케이블 덕트가 가로지르거나, 장착된 항목이 끝을 벗어납니다
 Left button	왼쪽 단추
 Left edges	왼쪽 가장자리
 Left leaf	왼쪽 날개
@@ -1524,6 +1526,7 @@ Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
 Length {}	길이 {}
 Length {} mm	길이 {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	선택한 레일, 덕트, 부스바의 양쪽 끝을 가장 가까운 케이블 덕트 또는 가장자리까지 늘이거나 줄입니다
 Let AI agents use the open project	AI 에이전트가 열린 프로젝트를 사용하도록 허용
 Let go	해제
 Lets 10 ms of the simulation pass while it is paused	일시 정지 중에 시뮬레이션을 10 ms 진행합니다
@@ -1749,6 +1752,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	이름: letter(식별 문자), n(카운터), page, column 및 row(주 기능의 위치)를 &로 연결
 Navigators	탐색기
 Neutral exchange file…	중립 교환 파일…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	항상 계산 제외: 고정 부품, 레일 스페이서, 부스바 홀더, 호스와 튜브
 New block	새 블록
 New cable	새 케이블
 New change request	새 변경 요청
@@ -1904,6 +1908,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	변경되지 않음: {}
 Not changed: {}. Your version is kept in the Project server pane.	변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	아직 연결되지 않음: 장치도 케이블도 없습니다. 회로의 보호 장치를 선택하십시오.
+Not counted, cables without a weight or a route: {}	계산 제외, 무게 또는 경로가 없는 케이블: {}
+Not counted, single wires: {} ({} m routed)	계산 제외, 단일 전선: {} (배선 {} m)
 Not every setting of the settings files of this computer could be read	이 컴퓨터의 설정 파일에 있는 설정을 모두 읽지 못했습니다
 Not found: {}	찾을 수 없음: {}
 Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
@@ -1964,6 +1970,7 @@ On the roof, joined to the air-termination conductors; move it to its place	지�
 One counter for different identifying letters (-K1, -KT2, -KA3)	서로 다른 식별 문자에 하나의 카운터 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	한 줄에 형식 하나: 모두에서 같은 객체는 한 행을 공유
 One leaf	한 날개
+One length for the rails, ducts and busbars selected	선택한 레일, 덕트, 부스바에 같은 길이 적용
 One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
@@ -2100,6 +2107,7 @@ PV array {} lies outside the protection of the air-termination system	태양광 
 PV array {} of building {}: {} modules	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개
 PV array {} of building {}: {} modules, {} kWp	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개, {3} kWp
 PV arrays	태양광 어레이
+Pack	붙이기
 Page back to main window	페이지를 기본 창으로 되돌리기
 Page beside the 3D view	3D 보기 옆에 페이지
 Page conditions	페이지 조건
@@ -3051,6 +3059,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
 The cable whose shield this symbol connects	이 심볼이 실드를 연결하는 케이블
+The cables are still being routed: their weight may change	케이블을 아직 배선하는 중입니다: 무게가 바뀔 수 있습니다
 The change request is gone	변경 요청이 더 이상 없습니다
 The changes are written in English.	변경 내용은 영어로 작성되어 있습니다.
 The check failed: {}	검사에 실패했습니다: {}
@@ -3870,6 +3879,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	항목 {}개 삭제됨
 {} items selected	항목 {}개 선택됨
 {} items, {} %	항목 {}개, {} %
+{} kg, incomplete	{} kg, 불완전
 {} library items removed	라이브러리 항목 {}개를 제거했습니다
 {} library items sent	라이브러리 항목 {}개를 보냄
 {} links created, {} function texts copied	연결 {}개 생성됨, 기능 텍스트 {}개 복사됨

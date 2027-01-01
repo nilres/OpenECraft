@@ -1043,7 +1043,7 @@ Emergency unit	Noodunit
 Enclosure system	Behuizingssysteem
 Enclosure {} added	Behuizing {} toegevoegd
 Enclosure {} added in room {}	Behuizing {} toegevoegd in ruimte {}
-Enclosure {} kg, mounted parts {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Behuizing {} kg, ingebouwde onderdelen {} kg, koperrails {} kg, kabels {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Behuizingen (+CAB1), apparaten (-M1) en machineplaatsen (+M1) bij de knooppunten
 Enclosures and rooms	Behuizingen en ruimten
 Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatste apparaten
@@ -1158,6 +1158,7 @@ First row	Eerste rij
 First rung	Eerste rung
 First value	Eerste waarde
 Fit all plastic covers	Alle kunststof afdekkingen aanbrengen
+Fit in	Ertussen passen
 Fit into the drawing area	Passend maken in het tekengebied
 Fit level	Niveau passend maken
 Fit page	Pagina passend maken
@@ -1555,6 +1556,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
 Leave repeated values of the first column blank	Herhaalde waarden van de eerste kolom leeg laten
 Left / top edge	Linker- / bovenrand
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ongewijzigd gelaten ({}): geen ruimte, een kabelgoot eroverheen, of iets wat erop gemonteerd is zou voorbij het uiteinde liggen
 Left button	Linkerknop
 Left edges	Linkerranden
 Left leaf	Linkervleugel
@@ -1568,6 +1570,7 @@ Length of the rod	Lengte van de pen
 Length of wires that are not routed in the panel layout	Lengte van draden die niet in de kastlay-out zijn gerouteerd
 Length {}	Lengte {}
 Length {} mm	Lengte {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Verlengt of verkort de geselecteerde rails, goten en stroomrails aan beide uiteinden tot de dichtstbijzijnde kabelgoot of de rand
 Let AI agents use the open project	AI-agents het geopende project laten gebruiken
 Let go	Vrijgeven
 Lets 10 ms of the simulation pass while it is paused	Laat 10 ms van de simulatie verstrijken terwijl deze gepauzeerd is
@@ -1798,6 +1801,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigators
 Nested in {}	Genest in {}
 Neutral exchange file…	Neutraal uitwisselingsbestand…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nooit meegeteld: bevestigingsmateriaal, afstandhouders van rails, stroomrailhouders, slangen en buizen
 New barrier	Nieuwe afscherming
 New block	Nieuw blok
 New building	Nieuw gebouw
@@ -1962,6 +1966,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Niet gewijzigd: {}
 Not changed: {}. Your version is kept in the Project server pane.	Niet gewijzigd: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Nog niet aangesloten: geen apparaat, geen kabel. Kies het beveiligingsapparaat van zijn groep.
+Not counted, cables without a weight or a route: {}	Niet meegeteld, kabels zonder gewicht of zonder route: {}
+Not counted, single wires: {} ({} m routed)	Niet meegeteld, losse draden: {} ({} m gelegd)
 Not declared	Niet opgegeven
 Not every setting of the settings files of this computer could be read	Niet elke instelling van de instellingenbestanden van deze computer kon worden gelezen
 Not found: {}	Niet gevonden: {}
@@ -2026,6 +2032,7 @@ One category a line, shown first in this order	Eén categorie per regel, eerst g
 One counter for different identifying letters (-K1, -KT2, -KA3)	Eén teller voor verschillende kenletters (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Eén indeling per regel: objecten die in alle gelijk zijn, delen een rij
 One leaf	Eén vleugel
+One length for the rails, ducts and busbars selected	Eén lengte voor de geselecteerde rails, goten en stroomrails
 One level down	Eén niveau omlaag
 One level up	Eén niveau omhoog
 One row per label	Eén rij per label
@@ -2164,6 +2171,7 @@ PV array {} lies outside the protection of the air-termination system	PV-veld {}
 PV array {} of building {}: {} modules	PV-veld {} van gebouw {}: {} modules
 PV array {} of building {}: {} modules, {} kWp	PV-veld {} van gebouw {}: {} modules, {} kWp
 PV arrays	PV-velden
+Pack	Aaneenschuiven
 Page back to main window	Pagina terug naar hoofdvenster
 Page beside the 3D view	Pagina naast de 3D-weergave
 Page conditions	Paginavoorwaarden
@@ -3152,6 +3160,7 @@ The browser keeps no settings file: the environment keeps the program default.	D
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
 The cable whose shield this symbol connects	De kabel waarvan dit symbool de afscherming aansluit
+The cables are still being routed: their weight may change	De kabels worden nog gelegd: hun gewicht kan veranderen
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check failed: {}	De controle is mislukt: {}
@@ -4002,6 +4011,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elementen verwijderd
 {} items selected	{} elementen geselecteerd
 {} items, {} %	{} elementen, {} %
+{} kg, incomplete	{} kg, onvolledig
 {} library items removed	{} bibliotheekitems verwijderd
 {} library items sent	{} bibliotheekitems verzonden
 {} links created, {} function texts copied	{} koppelingen gemaakt, {} functieteksten gekopieerd

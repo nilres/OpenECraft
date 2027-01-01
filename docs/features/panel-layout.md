@@ -251,6 +251,27 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   bottom beside it.
 - Jump between a device in the schematic and its place in the panel layout.
 
+## Arrange, pack and fit in
+
+The properties of several selected items align them, space them evenly and **pack** them side by
+side to the left, the right, the top or the bottom, with a gap. The first item of a row stays, the
+others go towards it. Each row is packed for itself, and so are the items of each rail and each
+door leaf. Devices go along with their rail. What is not selected, a cable duct for example, stays
+and is not run over. When an item would leave its rail or the plate or run into something,
+nothing moves and the status line says so.
+
+*Fit in* lengthens or shortens the selected rails, cable ducts and busbars at both ends to the
+nearest cable duct, else to the edge of the plate, the face or the door leaf, with a gap. An end
+that gets longer also stops before a device or another rail in its way. Ducts are fitted before
+rails. What is mounted on a rail stays where it is. *Length* gives all of them one length; their left
+or upper end stays. A rail stays as it is where there is no room, where a duct lies across its
+middle, or where a device on it would be left beyond its end; the status line counts these.
+Constraints hold nothing back: the check reports those that no longer hold.
+
+The command is `arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`,
+`pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
+For `fit` and `length` its answer names the items left as they are in `refused`.
+
 ## Dimensions and units
 
 *Layout space › Dimension* draws dimensions on the face shown in the front view, on the
@@ -467,7 +488,7 @@ section are comments; in a section every line is written to the program.
 
 | Sections | Placeholders |
 | --- | --- |
-| all | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
+| all | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
 | `[header]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
@@ -480,6 +501,21 @@ A placeholder in capitals writes its value in capitals, and `{{` is a brace. Wha
 section for is left to the hand, and the plan names it. A template with an unknown setting, section or
 placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
 machine understands the lines: try a new template without a workpiece first.
+
+The export `cnc_machine` writes a machine with its tools, exceptions and program format as a file, and
+`import_cnc_machine` takes it into another project. If the project has another machine of the same id,
+it is replaced only with `replace=true`; `id=…` keeps both. A file with wrong or missing data is
+refused. Settings that this version does not know are left out and named in `unknown`.
+
+`program_name` says how the programs of a machine are named, for a control that takes only short names
+or numbers: `set_cnc_machine program_name="{enclosure_number}{number:3}"` makes `1001.nc`. The
+placeholders are `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (the place
+of the enclosure in the project) and `{number}` (the place of the sheet in its enclosure, the copper
+bars last); `{number:3}` has three digits. Beside them a name takes letters from A to Z, digits, `-` and
+`_`, and it has to tell enclosures and sheets apart. If two programs of the project would still get the
+same name, or Windows reserves it, a checksum is added and the plan names it. A number changes when an
+enclosure or a sheet before it is added or removed. A Heidenhain program holds the same name inside,
+and a template has it as `{program}`.
 
 ## Virtual wiring and duct fill levels
 
@@ -545,9 +581,26 @@ accessories and mounting plates count their part; rails, ducts and busbars their
 length (by the metre for a part sold by the metre, otherwise in pieces of the part's
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
-enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+enclosure changes. A device placed in several enclosures counts in full in each.
+
+The *copper bars* made for the enclosure count as copper (8.93 g/cm³) with their developed
+length, their section and their number, without the holes. A *cable* counts with its
+routed length in the enclosure, the reserve at its ends included; one that runs through
+several enclosures of a line-up, or into a room, counts in each with its length there. It weighs
+what its property *Cable weight* (kg/km) says, otherwise what its part does where that is
+sold by the metre. The cores are in the weight of the cable and not counted again.
+
+Nothing is estimated. While something in the enclosure is missing in the figure it reads
+*incomplete*, and the lines below it say what: parts without a weight, items without a
+part, cables without a weight or a route by their designation, and the number and routed
+length of the single wires, whose weight the project does not know yet. So does the
+figure while the cables are still being routed. Never counted, and not named there, are
+fastening hardware, rail standoffs, busbar holders, hoses and tubes: add them before you
+use the figure for lifting or for the load on a floor.
+
+The command `enclosure_weight` gives the same figure with its shares; `complete` is false
+when something is missing. For a room it gives what is mounted and laid in it and names
+the cabinets standing there, which have a weight of their own.
 
 ## Line-ups
 
