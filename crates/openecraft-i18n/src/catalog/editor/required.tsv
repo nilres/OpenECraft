@@ -1131,6 +1131,7 @@ Copying failed: {}	Kopieren fehlgeschlagen: {}	La copie a échoué : {}	La copia
 Copy…	Kopieren…	Copier…	Copiar…
 Core designations separated by blanks	Aderbezeichnungen, durch Leerzeichen getrennt	Désignations des âmes, séparées par des espaces	Designaciones de núcleos separadas por espacios
 Core labels placed by hand	Aderbeschriftung von Hand platziert	Repères d'âmes placés manuellement	Rótulos de conductores colocados a mano
+Core pair	Aderpaar	Paire de conducteurs	Par de conductores
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Adern 1, 2, 3 … für die gekreuzten Verbindungen, dazu GNYE	Conducteurs 1, 2, 3 … pour les fils croisés, plus GNYE	Conductores 1, 2, 3 … para los cables cruzados, más GNYE
 Corner {}	Ecke {}	Coin {}	Esquina {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Ecke: zwei Verbindungslinien im rechten Winkel; bei eingeschaltetem Auto-Connect werden Anschlusspunkte, die ihren Armen gegenüberliegen, mit ihr verdrahtet	Coin : deux fils à angle droit ; avec l'auto-connexion activée, les points de connexion face à ses bras y sont reliés	Esquina: dos cables en ángulo recto; con la autoconexión activada, los puntos de conexión enfrentados a sus brazos se cablean a ella
@@ -3338,6 +3339,7 @@ Pages to insert: {}	Einzufügende Seiten: {}	Pages à insérer : {}	Páginas por
 Pages, panel layout and plans	Seiten, Schaltschrankaufbau und Pläne	Pages, implantation d'armoire et plans	Páginas, diseño del armario y planos
 Pages: {}	Seiten: {}	Pages : {}	Páginas: {}
 Pages: {} inserted, {} changed, {} deleted, {} left as they are	Seiten: {} eingefügt, {} geändert, {} gelöscht, {} unverändert gelassen	Pages : {} insérées, {} modifiées, {} supprimées, {} laissées telles quelles	Páginas: {} insertadas, {} cambiadas, {} eliminadas, {} dejadas como están
+Pair index of the cable cores the connection may be on: Reassign cores keeps to it, and the check reports a core of another pair	Paarindex der Kabeladern, auf denen die Verbindung liegen darf: Adern neu zuordnen hält sich daran, und die Prüfung meldet eine Ader eines anderen Paars	Indice de paire des conducteurs de câble sur lesquels la liaison peut être : Réaffecter les conducteurs s'y tient, et la vérification signale un conducteur d'une autre paire	Índice de par de los conductores de cable en los que puede estar la conexión: Reasignar conductores lo respeta, y la comprobación notifica un conductor de otro par
 Pair objects by	Objekte zuordnen nach	Associer les objets par	Emparejar objetos por
 Pair {}	Paar {}	Paire {}	Par {}
 Paired objects: {}	Zugeordnete Objekte: {}	Objets associés : {}	Objetos emparejados: {}
@@ -6353,6 +6355,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: drag to move it, a double-click shows the floor	{}: ziehen zum Verschieben, Doppelklick zeigt den Boden	{} : faire glisser pour déplacer, double-clic pour afficher le sol	{}: arrastre para mover, doble clic para mostrar el suelo
 {}: drag to move, R: turn by 90°	{}: ziehen zum Verschieben, R: um 90° drehen	{} : faire glisser pour déplacer, R : tourner de 90°	{}: arrastrar para mover, R: girar 90°
 {}: external	{}: extern	{} : externe	{}: externa
+{}: no core belongs to its pair	{}: keine Ader gehört zu ihrem Paar	{} : aucun conducteur n'appartient à sa paire	{}: ningún conductor pertenece a su par
 {}: no core has its colour	{}: keine Ader hat ihre Farbe	{} : aucun conducteur n'a sa couleur	{}: ningún conductor tiene su color
 {}: no core states a sufficient cross-section	{}: keine Ader gibt einen ausreichenden Querschnitt an	{} : aucun conducteur n'indique une section suffisante	{}: ningún conductor indica una sección suficiente
 {}: no field differs	{}: Kein Feld unterscheidet sich	{} : aucun champ ne diffère	{}: ningún campo difiere

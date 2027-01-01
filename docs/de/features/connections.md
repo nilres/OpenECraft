@@ -149,6 +149,10 @@ die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nim
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
 
+*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
+zuordnen legt sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines anderen Paars. `2`, `2.1` und `2.2` sind ein Paar: Der Teil
+hinter dem Punkt zählt seine Adern. Bleibt das Feld leer, passt jede Ader.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.

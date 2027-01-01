@@ -1062,7 +1062,8 @@ lleva donde sus hilos no fijan ninguno (vacío: el color que nombra su designaci
 cable). `set_core_pairs` dice qué conductores están trenzados entre sí: `pairs` da el índice de par de cada conductor en su
 orden (`1 1 2 2`, `-` para ninguno), `size` los agrupa (2 para pares, 4 para cuadretes en estrella; los conductores de
 protección y los sobrantes no están en ninguno). `list_cable_cores` y `list_connections` lo dan como `pair`, y `cable_cores`
-notifica un par de un solo conductor. `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
+notifica un par de un solo conductor. Un punto de definición de conexión pide un par con `pair` (`ConnDef.pair`): `reassign_cores` da `pair` como
+`reason` donde no hay ningún conductor de él, y `list_connections` da lo pedido como `pair_asked`. `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
 `select_line` elige el artículo de un cable de una lista de preselección (`parts`, en orden; sin
 ella los artículos de cable con al menos la sección del cable, primero la más cercana y luego
 menos conductores): el primero con suficientes

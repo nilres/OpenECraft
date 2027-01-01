@@ -1962,6 +1962,7 @@ fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     let why = |m| match m {
         core_rules::Misfit::Kind => "kind",
+        core_rules::Misfit::Pair => "pair",
         core_rules::Misfit::Color => "color",
         core_rules::Misfit::CrossSection => "cross_section",
         core_rules::Misfit::NoneFree => "none_free",

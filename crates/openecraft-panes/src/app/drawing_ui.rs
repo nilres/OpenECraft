@@ -1702,6 +1702,11 @@ impl PropertiesState<'_> {
                 });
                 ui.end_row();
             }
+            ui.label(tr("Core pair"));
+            let r = ui.add(egui::TextEdit::singleline(&mut cd.pair).hint_text(tr("any")).desired_width(90.0));
+            r.on_hover_text(tr("Pair index of the cable cores the connection may be on: Reassign cores keeps to it, and the check reports a core of another pair"));
+            cd.pair.retain(|c| !c.is_whitespace() && c != '-');
+            ui.end_row();
             ui.label(tr("Part"));
             let data = on_wire.map(|w| wire_data(ui, self.session, w)).unwrap_or_default();
             ui.add(egui::TextEdit::singleline(&mut cd.part).hint_text(potentials::WireProps::hint(&data.part, &data.part_source))).on_hover_text(tr("Part number of the wire"));
