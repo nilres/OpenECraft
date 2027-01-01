@@ -696,6 +696,7 @@ Length inside an enclosure per end in metres	端ごとのエンクロージャ�
 Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	ブロックの段: designation (名称を共有する段は引き続き共有する。既定)、block (ブロックに 1 つの番号。letters=keep では 3, 4+, 5- が 1, 1+, 1- になります)、each (段ごとに 1 つの番号)
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	ブロックの段: designation (名称を共有する段は引き続き共有する。既定)、block (ブロックに 1 つの番号。letters=keep では 7, 8a, 9b が 1, 1a, 1b になります)、each (段ごとに 1 つの番号)
 Levels of each block; without it all terminals form one	各ブロックの段数。指定しない場合はすべての端子で 1 つになります
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
@@ -1857,8 +1858,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection（接続のすべての電線に 1 つの番号）または wire（2 つの接続ポイント間の各電線に固有の番号）
 controller, io_device, drive, hmi or other	controller、io_device、drive、hmi、または other
 copper or aluminium	copper または aluminium
-designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)	designation (既定)、numeric (最初の数値順)、alphanumeric (1 文字ずつ: 10 は 2 より前)、page (ページごと、左から右)、または cable (ケーブルとその心線順)
-designation (forgets the order made by hand), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right), cable (by the external cables and their cores) or jumper (the terminals of a jumper side by side)	designation (手動で決めた順序を破棄)、numeric (最初の数値順)、alphanumeric (1 文字ずつ: 10 は 2 より前)、page (ページごと、左から右)、cable (外部ケーブルとその心線順)、または jumper (ジャンパーの端子を並べて配置)
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation (既定)、page (ページごと、左から右)、cable (ケーブルとその心線順)、または numeric (最初の数値順)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (手動で決めた順序を破棄)、page (ページごと、左から右)、cable (外部ケーブルとその心線順)、jumper (ジャンパーの端子を並べて配置)、または numeric (最初の数値順)
 device (default), position, cross_section or number	device (既定)、position、cross_section、または number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
 error, warning, info, off, or default to take the change back	error、warning、info、off、または変更を取り消す場合は default

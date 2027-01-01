@@ -18,43 +18,39 @@ pub enum SortBy {
     /// designation too.
     #[default]
     Designation,
-    /// The first number of the designations; those without one come last.
-    Numeric,
-    /// The designations character by character (`10` before `2`).
-    Alphanumeric,
     /// Page by page, from left to right.
     Page,
     /// The external cables and the order of their cores.
     Cable,
     /// The jumpers: the terminals of a jumper side by side, at the place of its first one.
     Jumper,
+    /// The first number of the designations; those without one come last.
+    Numeric,
 }
 
 impl SortBy {
-    pub const ALL: [SortBy; 6] = [SortBy::Designation, SortBy::Numeric, SortBy::Alphanumeric, SortBy::Page, SortBy::Cable, SortBy::Jumper];
+    pub const ALL: [SortBy; 5] = [SortBy::Designation, SortBy::Page, SortBy::Cable, SortBy::Jumper, SortBy::Numeric];
     /// Those of a plug, which has no jumpers.
-    pub const PLUG: [SortBy; 5] = [SortBy::Designation, SortBy::Numeric, SortBy::Alphanumeric, SortBy::Page, SortBy::Cable];
+    pub const PLUG: [SortBy; 4] = [SortBy::Designation, SortBy::Page, SortBy::Cable, SortBy::Numeric];
     pub const KEYS: [&'static str; Self::ALL.len()] = enum_keys!(Self);
 
     pub const fn key(self) -> &'static str {
         match self {
             SortBy::Designation => "designation",
-            SortBy::Numeric => "numeric",
-            SortBy::Alphanumeric => "alphanumeric",
             SortBy::Page => "page",
             SortBy::Cable => "cable",
             SortBy::Jumper => "jumper",
+            SortBy::Numeric => "numeric",
         }
     }
 
     pub fn title(self) -> &'static str {
         tr(match self {
             SortBy::Designation => tr_const!("By designation"),
-            SortBy::Numeric => tr_const!("By number"),
-            SortBy::Alphanumeric => tr_const!("Alphanumerically (10 before 2)"),
             SortBy::Page => tr_const!("Page by page"),
             SortBy::Cable => tr_const!("By external cables"),
             SortBy::Jumper => tr_const!("By jumpers"),
+            SortBy::Numeric => tr_const!("By number"),
         })
     }
 }
@@ -181,7 +177,6 @@ fn sorted(prj: &Project, conns: &[Connection], members: &Members, labels: &[&str
     let compare: Box<dyn Fn(usize, usize) -> Ordering> = match by {
         SortBy::Designation => Box::new(|a, b| natural_cmp(first(a), first(b))),
         SortBy::Numeric => Box::new(|a, b| number(first(a)).cmp(&number(first(b))).then_with(|| natural_cmp(first(a), first(b)))),
-        SortBy::Alphanumeric => Box::new(|a, b| first(a).cmp(first(b))),
         SortBy::Page | SortBy::Cable => {
             let rank = by_place(if by == SortBy::Page { Sequence::Page } else { Sequence::Cable });
             Box::new(move |a, b| rank[a].cmp(&rank[b]))
