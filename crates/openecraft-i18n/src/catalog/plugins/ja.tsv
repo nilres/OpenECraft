@@ -1787,8 +1787,8 @@ What it is made of: fabric or slats	素材: fabric または slats
 What it is: motor, valve, sensor, …	種類: モーター、バルブ、センサー、…
 What the circuit is to do, e.g. a motor starter with overload relay	回路の動作。例: 過負荷リレー付きモータースターター
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	時計の UTC との進み(時間)。省略時: 敷地の値、なければ経度から
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	事前に部品を並べ替える基準: part_number (既定)、type_number、manufacturer または description
 What the name of that second program ends with (default: _rework)	2 つ目のプログラムの名前の末尾 (既定: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	事前に部品を並べ替える基準: part_number (既定)、type_number、manufacturer または description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	その時計の UTC との進み(時間)、夏時間を含む(-12～14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	接点イメージの描画位置: symbol (シンボルの下、既定) または bottom (ページの下部)
 Where its middle goes in the floor plan of the room, mm along x (with z)	部屋の平面図でその中心を置く位置、x 方向の mm(z とともに)

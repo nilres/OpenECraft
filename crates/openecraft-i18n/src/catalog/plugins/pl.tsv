@@ -1816,8 +1816,8 @@ What it is made of: fabric or slats	Z czego jest wykonana: fabric lub slats
 What it is: motor, valve, sensor, …	Czym jest: silnik, zawór, czujnik, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co ma robić obwód, np. rozrusznik silnika z przekaźnikiem przeciążeniowym
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	O ile godzin zegary wyprzedzają UTC; bez podania: wartość działki, w przeciwnym razie wartość długości geograficznej
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Według czego najpierw posortować artykuły: part_number (domyślnie), type_number, manufacturer lub description
 What the name of that second program ends with (default: _rework)	Czym kończy się nazwa tego drugiego programu (domyślnie: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Według czego najpierw posortować artykuły: part_number (domyślnie), type_number, manufacturer lub description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	O ile godzin te zegary wyprzedzają UTC, wliczając czas letni (-12 do 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Gdzie rysowane są obrazy styków: symbol (pod symbolem, domyślnie) lub bottom (na dole strony)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Dokąd idzie jej środek na rzucie pomieszczenia, mm wzdłuż x (z z)

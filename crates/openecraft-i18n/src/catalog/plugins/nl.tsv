@@ -1813,8 +1813,8 @@ What it is made of: fabric or slats	Waarvan het is gemaakt: fabric of slats
 What it is: motor, valve, sensor, …	Wat het is: motor, ventiel, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Wat de stroomkring moet doen, bijv. een motorstarter met overbelastingsrelais
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Hoeveel de klokken voorlopen op UTC in uren; zonder: die van het perceel, anders die van de lengtegraad
-What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Waarop de artikelen vooraf worden gesorteerd: part_number (standaard), type_number, manufacturer of description
 What the name of that second program ends with (default: _rework)	Waarmee de naam van dat tweede programma eindigt (standaard: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Waarop de artikelen vooraf worden gesorteerd: part_number (standaard), type_number, manufacturer of description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Hoeveel die klokken voorlopen op UTC in uren, zomertijd meegerekend (-12 tot 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Waar contactspiegels worden getekend: symbol (onder het symbool, standaard) of bottom (onder aan de pagina)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Waar zijn midden in de plattegrond van de ruimte komt, mm langs x (met z)
