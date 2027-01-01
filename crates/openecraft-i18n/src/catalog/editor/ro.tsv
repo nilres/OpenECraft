@@ -148,6 +148,7 @@ Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
 Add a command	Adăugare comandă
 Add a level	Adăugați un nivel
+Add a medium	Adăugați un mediu
 Add a spare terminal	Adăugați o bornă de rezervă
 Add a standard	Adaugă un standard
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
@@ -776,6 +777,7 @@ Default medium	Mediu implicit
 Default of the definition	Implicit al definiției
 Default rules	Reguli implicite
 Default values	Valori implicite
+Defaults by medium	Valori implicite pe mediu
 Define	Definire
 Define all used	Definire toți cei utilizați
 Defined potentials	Potențiale definite
@@ -4167,5 +4169,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
-Defaults by medium	Valori implicite pe mediu
-Add a medium	Adăugați un mediu

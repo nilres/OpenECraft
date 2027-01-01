@@ -148,6 +148,7 @@ Actuators on the door	Ovládací prvky na dveřích
 Add I/O point texts	Přidat texty bodu V/V
 Add a command	Přidat příkaz
 Add a level	Přidat úroveň
+Add a medium	Přidat médium
 Add a spare terminal	Přidat rezervní svorku
 Add a standard	Přidat normu
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
@@ -776,6 +777,7 @@ Default medium	Výchozí médium
 Default of the definition	Výchozí hodnota definice
 Default rules	Výchozí pravidla
 Default values	Výchozí hodnoty
+Defaults by medium	Výchozí hodnoty podle média
 Define	Definovat
 Define all used	Definovat všechny použité
 Defined potentials	Definované potenciály
@@ -4168,5 +4170,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
-Defaults by medium	Výchozí hodnoty podle média
-Add a medium	Přidat médium

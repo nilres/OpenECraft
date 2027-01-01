@@ -148,6 +148,7 @@ Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
 Add a command	Додати команду
 Add a level	Додати рівень
+Add a medium	Додати середовище
 Add a spare terminal	Додати резервну клему
 Add a standard	Додати стандарт
 Add a target language to translate the project texts.	Додайте цільову мову, щоб перекладати тексти проєкту.
@@ -775,6 +776,7 @@ Default medium	Стандартне середовище
 Default of the definition	За замовчуванням з визначення
 Default rules	Стандартні правила
 Default values	Значення за замовчуванням
+Defaults by medium	Стандартні значення для середовища
 Define	Визначити
 Define all used	Визначити всі використані
 Defined potentials	Визначені потенціали
@@ -4167,5 +4169,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Перелік труб / шлангів
 🔎 Data portal	🔎 Портал даних
 🗄 Parts database	🗄 База даних виробів
-Defaults by medium	Стандартні значення для середовища
-Add a medium	Додати середовище

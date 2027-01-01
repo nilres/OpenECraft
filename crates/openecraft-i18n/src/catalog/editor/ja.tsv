@@ -147,6 +147,7 @@ Actuators on the door	扉の操作部
 Add I/O point texts	I/O点のテキストを追加
 Add a command	コマンドを追加
 Add a level	階層を追加
+Add a medium	媒体を追加
 Add a spare terminal	予備端子を追加
 Add a standard	規格を追加
 Add a target language to translate the project texts.	プロジェクトテキストを翻訳するには、ターゲット言語を追加してください。
@@ -755,6 +756,7 @@ Default medium	既定の媒体
 Default of the definition	定義の既定値
 Default rules	既定のルール
 Default values	既定値
+Defaults by medium	媒体ごとの既定
 Define	定義
 Define all used	使用中のものをすべて定義
 Defined potentials	定義済みの電位
@@ -4038,5 +4040,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
-Defaults by medium	媒体ごとの既定
-Add a medium	媒体を追加

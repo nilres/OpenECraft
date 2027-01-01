@@ -246,6 +246,7 @@ Add I/O point texts	Texte eines E/A-Punkts hinzufügen	Ajouter les textes d'un p
 Add New	Neu hinzufügen	Ajouter	Añadir nuevo
 Add a command	Befehl hinzufügen	Ajouter une commande	Añadir un comando
 Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
+Add a medium	Medium hinzufügen	Ajouter un fluide	Añadir un medio
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a standard	Norm hinzufügen	Ajouter une norme	Añadir una norma
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
@@ -1237,6 +1238,7 @@ Default: dimension style	Standard: Maßstil	Par défaut : style de cote	Predeter
 Default: overall dimensions	Standard: Gesamtmaße	Par défaut : cotes totales	Predeterminado: cotas totales
 Default: tags	Standard: Kennzeichen	Par défaut : repères	Predeterminado: identificadores
 Default: views	Standard: Ansichten	Par défaut : vues	Predeterminado: vistas
+Defaults by medium	Vorgaben je Medium	Valeurs par défaut par fluide	Valores predeterminados por medio
 Define	Definieren	Définir	Definir
 Define all used	Alle verwendeten definieren	Définir tous les utilisés	Definir todos los usados
 Defined potentials	Definierte Potenziale	Potentiels définis	Potenciales definidos
@@ -3018,6 +3020,7 @@ Nothing was pushed to the remote or fetched from it yet: a wrong address can sti
 Number contacts automatically (13/14, 21/22 …)	Kontakte automatisch nummerieren (13/14, 21/22 …)	Numéroter les contacts automatiquement (13/14, 21/22 …)	Numerar los contactos automáticamente (13/14, 21/22 …)
 Number cores	Adern nummerieren	Numéroter les conducteurs	Numerar conductores
 Number devices	Betriebsmittel nummerieren	Numéroter les appareils	Numerar dispositivos
+Number lines	Nummerieren	Numéroter les lignes	Numerar las líneas
 Number of entries	Anzahl der Einträge	Nombre d'entrées	Número de entradas
 Number of objects	Anzahl der Objekte	Nombre d'objets	Número de objetos
 Number of points	Anzahl der Punkte	Nombre de points	Número de puntos
@@ -3030,6 +3033,7 @@ Number wires	Leitungen nummerieren	Numéroter les fils	Numerar hilos
 Number within the section if the target is in the same section	Nummer im Abschnitt, wenn das Ziel im selben Abschnitt liegt	Numéro dans la section si la cible est dans la même section	Número dentro de la sección si el destino está en la misma sección
 Numbering	Nummerierung	Numérotation	Numeración
 Numbers removed from {} wires	Nummern von {} Leitungen entfernt	Numéros retirés de {} fils	Números eliminados de {} hilos
+Numbers the lines of this medium; all other numbers and those set by hand stay	Nummeriert die Leitungen dieses Mediums; alle anderen und die von Hand gesetzten Nummern bleiben	Numérote les lignes de ce fluide ; tous les autres numéros et ceux fixés à la main restent	Numera las líneas de este medio; todos los demás números y los fijados a mano se mantienen
 Numeric	Zahl	Numérique	Numérico
 Object snap	Objektfang	Accrochage aux objets	Referencia a objetos
 Object {}	Objekt {}	Objet {}	Objeto {}
@@ -5531,6 +5535,7 @@ What its devices are for (IEC 81346-2): gives them the letters of the project's 
 What should be checked or changed?	Was soll geprüft oder geändert werden?	Que faut-il vérifier ou modifier ?	¿Qué hay que comprobar o cambiar?
 What stays as it is	Was bleibt, wie es ist	Ce qui reste tel quel	Lo que queda como está
 What the copy holds	Was die Kopie enthält	Ce que contient la copie	Lo que contiene la copia
+What the lines of a medium are unless they say otherwise, e.g. hydraulic lines pipes and compressed air tubes	Was die Leitungen eines Mediums sind, wenn sie nichts anderes angeben, z. B. Hydraulikleitungen Rohre und Druckluftleitungen Schläuche	Ce que sont les lignes d'un fluide sauf indication contraire, p. ex. des tuyaux pour l'huile hydraulique et des tubes pour l'air comprimé	Lo que son las líneas de un medio si no indican otra cosa, p. ej. tuberías para el aceite hidráulico y tubos para el aire comprimido
 What the merge would find cannot be told. Nothing was changed yet	Was der Merge finden würde, lässt sich nicht sagen. Noch wurde nichts geändert	Impossible de dire ce que la fusion trouverait. Rien n'a encore été modifié	No se puede saber qué encontraría la fusión. Aún no se ha cambiado nada
 What the program told since it was started: messages, warnings and errors with their time	Was das Programm seit dem Start gemeldet hat: Meldungen, Warnungen und Fehler mit ihrer Zeit	Ce que le programme a signalé depuis son démarrage : messages, avertissements et erreurs avec leur heure	Lo que el programa ha comunicado desde su inicio: mensajes, advertencias y errores con su hora
 What waited for the files of the project was not done: another project or branch is shown there now	Was auf die Dateien des Projekts gewartet hat, wurde nicht ausgeführt: Dort wird jetzt ein anderes Projekt oder ein anderer Zweig gezeigt	Ce qui attendait les fichiers du projet n'a pas été fait : un autre projet ou une autre branche y est maintenant affiché	No se hizo lo que esperaba los archivos del proyecto: ahora se muestra allí otro proyecto u otra rama
@@ -6085,6 +6090,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} library items synchronized	{} Bibliothekselemente abgeglichen	{} éléments de bibliothèque synchronisés	{} elementos de biblioteca sincronizados
 {} library items taken from the master library the project follows	{} Bibliothekselemente aus der Stammbibliothek übernommen, der das Projekt folgt	{} éléments de bibliothèque repris de la bibliothèque maître que suit le projet	{} elementos de biblioteca tomados de la biblioteca maestra que sigue el proyecto
 {} lies in layer {} of the cable ducts	{} liegt in Lage {} der Kabelkanäle	{} se trouve dans la couche {} des goulottes	{} está en la capa {} de las canaletas
+{} lines numbered	{} Leitungen nummeriert	{} lignes numérotées	{} líneas numeradas
 {} linked files are in the project now	{} verlinkte Dateien sind jetzt im Projekt	{} fichiers liés sont maintenant dans le projet	{} archivos enlazados están ahora en el proyecto
 {} linked files are in the project now, {} could not be read	{} verlinkte Dateien sind jetzt im Projekt, {} konnten nicht gelesen werden	{} fichiers liés sont maintenant dans le projet, {} n'ont pas pu être lus	{} archivos enlazados están ahora en el proyecto, {} no se pudieron leer
 {} linked files were not found	{} verlinkte Dateien wurden nicht gefunden	{} fichiers liés sont introuvables	No se encontraron {} archivos enlazados

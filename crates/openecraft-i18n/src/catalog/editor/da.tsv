@@ -148,6 +148,7 @@ Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
 Add a command	Tilføj en kommando
 Add a level	Tilføj niveau
+Add a medium	Tilføj et medie
 Add a spare terminal	Tilføj en reserveklemme
 Add a standard	Tilføj en standard
 Add a target language to translate the project texts.	Tilføj et målsprog for at oversætte projektteksterne.
@@ -776,6 +777,7 @@ Default medium	Standardmedie
 Default of the definition	Definitionens standard
 Default rules	Standardregler
 Default values	Standardværdier
+Defaults by medium	Standardværdier pr. medie
 Define	Definer
 Define all used	Definer alle brugte
 Defined potentials	Definerede potentialer
@@ -4168,5 +4170,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
-Defaults by medium	Standardværdier pr. medie
-Add a medium	Tilføj et medie

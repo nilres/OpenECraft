@@ -237,6 +237,7 @@ Add I/O point texts	Lisää I/O-pisteen tekstit
 Add New	Lisää uusi
 Add a command	Lisää komento
 Add a level	Lisää taso
+Add a medium	Lisää väliaine
 Add a spare terminal	Lisää varariviliitin
 Add a standard	Lisää standardi
 Add a target language to translate the project texts.	Lisää kohdekieli kääntääksesi projektin tekstit.
@@ -1190,6 +1191,7 @@ Default of the definition	Määrittelyn oletus
 Default properties	Oletusominaisuudet
 Default rules	Oletussäännöt
 Default values	Oletusarvot
+Defaults by medium	Oletukset väliaineittain
 Define	Määritä
 Define all used	Määritä kaikki käytetyt
 Defined potentials	Määritetyt potentiaalit
@@ -6110,5 +6112,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
-Defaults by medium	Oletukset väliaineittain
-Add a medium	Lisää väliaine

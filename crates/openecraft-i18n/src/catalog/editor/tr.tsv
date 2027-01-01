@@ -149,6 +149,7 @@ Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
 Add a command	Komut ekle
 Add a level	Düzey ekle
+Add a medium	Ortam ekle
 Add a spare terminal	Yedek klemens ekle
 Add a standard	Standart ekle
 Add a target language to translate the project texts.	Proje metinlerini çevirmek için bir hedef dil ekleyin.
@@ -799,6 +800,7 @@ Default: dimension style	Varsayılan: ölçü stili
 Default: overall dimensions	Varsayılan: toplam ölçüler
 Default: tags	Varsayılan: etiketler
 Default: views	Varsayılan: görünümler
+Defaults by medium	Ortama göre varsayılanlar
 Define	Tanımla
 Define all used	Kullanılanların tümünü tanımla
 Defined potentials	Tanımlı potansiyeller
@@ -4297,5 +4299,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
-Defaults by medium	Ortama göre varsayılanlar
-Add a medium	Ortam ekle

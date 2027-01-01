@@ -148,6 +148,7 @@ Actuators on the door	Manöverdon i dörren
 Add I/O point texts	Lägg till texter för en I/O-punkt
 Add a command	Lägg till ett kommando
 Add a level	Lägg till nivå
+Add a medium	Lägg till ett medium
 Add a spare terminal	Lägg till en reservplint
 Add a standard	Lägg till en standard
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
@@ -776,6 +777,7 @@ Default medium	Standardmedium
 Default of the definition	Definitionens standard
 Default rules	Standardregler
 Default values	Standardvärden
+Defaults by medium	Standardvärden per medium
 Define	Definiera
 Define all used	Definiera alla använda
 Defined potentials	Definierade potentialer
@@ -4168,5 +4170,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
-Defaults by medium	Standardvärden per medium
-Add a medium	Lägg till ett medium
