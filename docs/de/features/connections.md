@@ -41,6 +41,12 @@ zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenzi
 verwenden, kann nicht gelöscht werden. Auswertungsformate lesen den Namen der Farbe als `connection.color_name`
 (`list_connections` gibt ihn auch aus): die der IEC 60757 übersetzt das Programm, die des Projekts sein Wörterbuch.
 
+In einem neuen Projekt gehen die Vorgaben des Projekts durch die Potenziale weiter: Eine Verbindung eines definierten Potenzials
+übernimmt vom Projekt jeden Wert (Farbe, Querschnitt, Leitertyp, Artikel), den weder ihre Leitung noch ihre Klasse noch das Potenzial
+setzt. Ein Schutzleiter übernimmt keine Farbvorgabe. Ein älteres Projekt zeigt weiter, was es zeigte, bis im Bereich Potenziale *Über die
+Potenziale weitergeben* eingeschaltet wird; vorher wird genannt, wie viele Verbindungen andere Werte erhalten. Der Befehl
+`set_wire_defaults` nimmt `through_potentials`, und `dry_run` zählt nur.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

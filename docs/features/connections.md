@@ -39,6 +39,12 @@ as `WH/LBU`) and the wire lists, wire labels and marking show them as written. A
 that wires or potentials use cannot be deleted. Report formats read the name of the colour as `connection.color_name` (`list_connections` gives it
 too): those of IEC 60757 are translated by the program, those of the project by its dictionary.
 
+In a new project the defaults of the project pass on through the potentials: a connection of a defined potential takes from the
+project each value (colour, cross-section, wire type, part) that neither its wire, its class nor the potential sets. A protective
+conductor takes no default colour. A project from before keeps showing what it did until *Pass on through the potentials* is
+switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
+`through_potentials`, and `dry_run` only counts.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

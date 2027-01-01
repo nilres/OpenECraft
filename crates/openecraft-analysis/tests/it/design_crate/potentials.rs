@@ -851,3 +851,87 @@ fn wire_type_and_part_have_a_default_on_every_level() {
     let clean = Project::read_json(&before).unwrap();
     assert!(!clean.to_json().contains("wire_type"), "left out while empty");
 }
+
+/// D-06-1: the project default passes on through a defined potential for each of the four values the potential
+/// leaves open, in a new project; what the potential, the class or the wire sets wins.
+#[test]
+fn the_project_default_passes_on_through_a_defined_potential() {
+    use openecraft_core::potentials::{changed_by_defaults, data_of_wire, ConnectionClass, Preset};
+    assert!(Project::new_with_id().wire_defaults.through_potentials, "on in a new project");
+    assert!(openecraft_core::project_templates::builtin(openecraft_core::project_templates::BUILTIN[0].0).unwrap().wire_defaults.through_potentials);
+    let mut prj = Project::new_default();
+    let (_, fused) = branch(&mut prj, "fuse");
+    sym(&mut prj, "lamp", 100.0, 144.0, "-P1", "");
+    prj.fix_next_id();
+    let d = &mut prj.wire_defaults;
+    (d.color, d.cross_section, d.wire_type, d.part) = ("WH".into(), "1 mm²".into(), "T-project".into(), "P-project".into());
+    let l1 = |prj: &mut Project, f: &dyn Fn(&mut PotentialDef)| f(prj.potentials.iter_mut().find(|d| d.name == "L1").unwrap());
+    l1(&mut prj, &|d| (d.color, d.cross_section) = Default::default());
+    let values = |prj: &Project| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let (p, d) = (props(prj, fused), data_of_wire(prj, &nl, &open, fused));
+        let c = openecraft_core::netlist::connections(prj, &nl, &open).into_iter().find(|c| c.wires.iter().any(|w| w.1 == fused)).unwrap();
+        assert_eq!([&c.color, &c.cross_section, &c.wire_type, &c.part], [&p.color, &p.cross_section, &d.wire_type, &d.part], "the list shows what the wire does");
+        [(p.color, p.color_source), (p.cross_section, p.cross_section_source), (d.wire_type, d.wire_type_source), (d.part, d.part_source)]
+    };
+    let empty = || (String::new(), Source::None);
+    assert_eq!(values(&prj), [empty(), empty(), empty(), empty()], "off: as before");
+    let n = changed_by_defaults(&prj, true);
+    assert!(n > 0);
+    prj.wire_defaults.through_potentials = true;
+    assert_eq!((changed_by_defaults(&prj, true), changed_by_defaults(&prj, false)), (0, n));
+    let project = ["WH", "1 mm²", "T-project", "P-project"].map(|v| (v.to_string(), Source::Default));
+    assert_eq!(values(&prj), project);
+    // One value at a time set at the potential: only that one changes.
+    type Field = fn(&mut PotentialDef) -> &mut String;
+    let fields: [(Field, &str); 4] = [(|d| &mut d.color, "BK"), (|d| &mut d.cross_section, "6 mm²"), (|d| &mut d.wire_type, "T-own"), (|d| &mut d.part, "P-own")];
+    for (i, (field, value)) in fields.into_iter().enumerate() {
+        let mut one = prj.clone();
+        l1(&mut one, &|d| *field(d) = value.into());
+        let mut expected = project.clone();
+        expected[i] = (value.into(), Source::Potential("L1".into()));
+        assert_eq!(values(&one), expected);
+    }
+    prj.connection_classes.push(ConnectionClass { name: "Main".into(), color: "RD".into(), part: "P-class".into(), ..Default::default() });
+    prj.pages[0].wires.iter_mut().find(|w| w.id == fused).unwrap().class = "Main".into();
+    let v = values(&prj);
+    assert_eq!((v[0].0.as_str(), v[1].0.as_str(), v[2].0.as_str(), v[3].0.as_str()), ("RD", "1 mm²", "T-project", "P-class"));
+    prj.apply_preset(Preset::ALL[0]);
+    assert!(prj.wire_defaults.through_potentials, "a preset leaves it as it is");
+}
+
+/// D-06-1: a file from before does not know the setting: it opens with the connections it had and is stored without it.
+#[test]
+fn a_project_from_before_keeps_its_connections() {
+    use openecraft_core::potentials::changed_by_defaults;
+    let mut old = openecraft_core::sample::demo_project();
+    old.potentials.iter_mut().for_each(|d| (d.color, d.cross_section) = Default::default());
+    old.wire_defaults.part = "LAPP.1".into();
+    let text = old.to_json();
+    assert!(!text.contains("through_potentials"));
+    let list = |prj: &Project| {
+        let an = Analysis::build(prj);
+        an.connections.iter().map(|c| (c.key, c.color.clone(), c.cross_section.clone(), c.wire_type.clone(), c.part.clone())).collect::<Vec<_>>()
+    };
+    let opened = Project::read_json(&text).unwrap();
+    assert!(!opened.wire_defaults.through_potentials);
+    assert_eq!(list(&opened), list(&old));
+    assert!(changed_by_defaults(&opened, true) > 0, "the setting would change it");
+    // A scheme of a new project does not switch it on.
+    let mut taken = opened.clone();
+    let scheme = openecraft_core::settings_scheme::export(&Project::new_with_id());
+    openecraft_core::settings_scheme::apply(&mut taken, &scheme).unwrap();
+    assert!(!taken.wire_defaults.through_potentials);
+}
+
+/// D-06-1: green-yellow is chosen, never taken from the default of the other wires.
+#[test]
+fn a_protective_conductor_takes_no_default_colour() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "EARTH");
+    let w = wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    prj.potentials.push(PotentialDef { name: "EARTH".into(), kind: PotentialKind::Pe, ..Default::default() });
+    prj.wire_defaults.through_potentials = true;
+    let p = props(&prj, w);
+    assert_eq!((p.color.as_str(), p.cross_section.as_str()), ("", "0.75 mm²"));
+}

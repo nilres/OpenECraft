@@ -41,6 +41,12 @@ par des fils ou des potentiels ne peut pas être supprimé. Les formats de rappo
 `connection.color_name` (`list_connections` le donne aussi) : ceux de l'IEC 60757 sont traduits par le programme, ceux du projet par son
 dictionnaire.
 
+Dans un nouveau projet, les valeurs par défaut du projet passent par les potentiels : une liaison d'un potentiel défini prend du projet
+chaque valeur (couleur, section, type de conducteur, article) que ni son fil, ni sa classe, ni le potentiel ne définissent. Un conducteur
+de protection ne prend pas de couleur par défaut. Un projet plus ancien montre toujours la même chose jusqu'à ce que *Transmettre par les
+potentiels* soit activé dans le volet Potentiels, qui indique d'abord combien de liaisons reçoivent d'autres valeurs ; la commande
+`set_wire_defaults` prend `through_potentials`, et `dry_run` ne fait que compter.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils

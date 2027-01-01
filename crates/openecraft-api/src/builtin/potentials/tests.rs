@@ -31,7 +31,7 @@ fn presets_and_defaults() {
     assert_eq!(s.project().unwrap().potential("L1").unwrap().color, "BN");
     assert!(run(&mut s, "load_potential_preset", json!({ "preset": "nec" })).is_err());
     let v = run(&mut s, "set_wire_defaults", json!({ "color": "", "cross_section": "1 mm²" })).unwrap();
-    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²", "wire_type": "", "part": "" }));
+    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²", "wire_type": "", "part": "", "through_potentials": false }));
 }
 
 #[test]
@@ -339,4 +339,20 @@ fn the_commands_set_wire_type_and_part_on_each_level() {
     assert_eq!((&all["wire_defaults"]["wire_type"], &all["wire_defaults"]["part"]), (&json!("H05V-K"), &json!("LAPP.3")));
     let kept = run("load_potential_preset", json!({ "preset": "iec60204" }));
     assert_eq!(kept["wire_defaults"]["part"], json!("LAPP.3"), "a preset names no part");
+}
+
+/// D-06-1: the command counts first when asked to, switches the setting and says how many connections changed.
+#[test]
+fn the_defaults_pass_on_through_the_potentials_by_command() {
+    let mut s = demo_session();
+    s.project_mut().unwrap().potentials.iter_mut().for_each(|d| d.color.clear());
+    let through = |s: &mut Session| s.project().unwrap().wire_defaults.through_potentials;
+    let counted = run(&mut s, "set_wire_defaults", json!({ "through_potentials": true, "dry_run": true })).unwrap();
+    assert!(counted["connections_changed"].as_u64().unwrap() > 0 && !through(&mut s), "{counted}");
+    let done = run(&mut s, "set_wire_defaults", json!({ "through_potentials": true })).unwrap();
+    assert_eq!((&done["connections_changed"], &done["wire_defaults"]["through_potentials"]), (&counted["connections_changed"], &json!(true)));
+    assert_eq!(run(&mut s, "set_wire_defaults", json!({ "through_potentials": true })).unwrap()["connections_changed"], 0);
+    assert!(run(&mut s, "set_wire_defaults", json!({ "dry_run": true })).is_err());
+    assert!(run(&mut s, "set_wire_defaults", json!({ "color": "BU" })).unwrap().get("connections_changed").is_none());
+    assert!(through(&mut s), "left as it is when not named");
 }

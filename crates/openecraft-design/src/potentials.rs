@@ -441,13 +441,13 @@ impl WireData {
         WireData { wire_type, wire_type_source, part, part_source }
     }
 
-    /// The values not set yet from the definition of the potential `potential`, else (without a definition)
-    /// the project default, as colour and cross-section in [`connection_props`].
+    /// The values not set yet from the definition of the potential `potential`, else the project default
+    /// where it reaches the connection, as colour and cross-section in [`connection_props`].
     pub fn or_defaults(mut self, prj: &Project, potential: &str) -> WireData {
         let def = prj.potential(potential);
         let default = |of: fn(&PotentialDef) -> &String, project: &String| match def {
             Some(d) if !of(d).is_empty() => (of(d).clone(), Source::Potential(d.name.clone())),
-            None if !project.is_empty() => (project.clone(), Source::Default),
+            _ if !project.is_empty() && default_reaches(prj, def) => (project.clone(), Source::Default),
             _ => Default::default(),
         };
         if self.wire_type.is_empty() {
@@ -473,6 +473,29 @@ pub fn data_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> W
     data.or_defaults(prj, &potential_and_passed(prj, nl, net, &mut HashMap::new()).0)
 }
 
+/// Whether the project default counts for a connection whose potential has the definition `def`: without one,
+/// and with one where the project passes its defaults on ([`WireDefaults::through_potentials`]).
+fn default_reaches(prj: &Project, def: Option<&PotentialDef>) -> bool {
+    def.is_none() || prj.wire_defaults.through_potentials
+}
+
+/// How many connections would have another colour, cross-section, wire type or part with
+/// [`WireDefaults::through_potentials`] switched to `on`.
+pub fn changed_by_defaults(prj: &Project, on: bool) -> usize {
+    if prj.wire_defaults.through_potentials == on {
+        return 0;
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let values = |prj: &Project| -> Vec<[String; 4]> {
+        let drawn = crate::netlist::connections(prj, &nl, &open);
+        let supply = crate::netlist::supply_connections(prj, &nl, &open, &drawn);
+        drawn.into_iter().chain(supply).map(|c| [c.color, c.cross_section, c.wire_type, c.part]).collect()
+    };
+    let mut switched = prj.clone();
+    switched.wire_defaults.through_potentials = on;
+    values(prj).iter().zip(&values(&switched)).filter(|(a, b)| a != b).count()
+}
+
 /// The values of a connection without its cable cores: those set on a wire that is
 /// no core, else from the connection class of the first such wire that has one, else
 /// from the potential, else the project default.
@@ -487,7 +510,7 @@ fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire], pas
         if let Some(d) = def.filter(|d| !d.color.is_empty()) {
             props.color = d.color.clone();
             props.color_source = Source::Potential(d.name.clone());
-        } else if def.is_none() && !prj.wire_defaults.color.is_empty() && !is_pe_name(&potential) {
+        } else if default_reaches(prj, def) && !prj.wire_defaults.color.is_empty() && !is_protective(prj, &potential) {
             props.color = prj.wire_defaults.color.clone();
             props.color_source = Source::Default;
         }
@@ -496,7 +519,7 @@ fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire], pas
         if let Some(d) = def.filter(|d| !d.cross_section.is_empty()) {
             props.cross_section = d.cross_section.clone();
             props.cross_section_source = Source::Potential(d.name.clone());
-        } else if def.is_none() && !prj.wire_defaults.cross_section.is_empty() {
+        } else if default_reaches(prj, def) && !prj.wire_defaults.cross_section.is_empty() {
             props.cross_section = prj.wire_defaults.cross_section.clone();
             props.cross_section_source = Source::Default;
         }

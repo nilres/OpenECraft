@@ -685,6 +685,7 @@ Change requests	Änderungsanträge	Demandes de modification	Solicitudes de cambi
 Change requests (CSV, JSON)	Änderungsanträge (CSV, JSON)	Demandes de modification (CSV, JSON)	Solicitudes de cambio (CSV, JSON)
 Change the address	Adresse ändern	Modifier l’adresse	Cambiar la dirección
 Change the project	Projekt ändern	Modifier le projet	Cambiar el proyecto
+Change them	Ändern	Les modifier	Cambiarlas
 Change user…	Benutzer wechseln…	Changer d'utilisateur…	Cambiar de usuario…
 Changed against the frozen routes:	Geändert gegenüber den eingefrorenen Verlegungen:	Modifié par rapport aux tracés figés :	Cambiado respecto a los recorridos congelados:
 Changed by another user before you got the lock	Von einem anderen Benutzer geändert, bevor Sie die Sperre erhielten	Modifié par un autre utilisateur avant que vous obteniez le verrou	Modificado por otro usuario antes de que obtuviera el bloqueo
@@ -1045,6 +1046,7 @@ Connections ({})	Verbindungen ({})	Liaisons ({})	Conexiones ({})
 Connections / harness	Verbindungen / Kabelbaum	Liaisons / faisceau	Conexiones / mazo
 Connections of four or more wires always have a dot.	Verbindungen von vier oder mehr Leitungen haben immer einen Punkt.	Les jonctions de quatre fils ou plus ont toujours un point.	Las uniones de cuatro o más cables siempre tienen un punto.
 Connections of the circuits	Verbindungen der Stromkreise	Liaisons des circuits	Conexiones de los circuitos
+Connections that get other values: {}	Verbindungen, die andere Werte erhalten: {}	Liaisons qui reçoivent d'autres valeurs : {}	Conexiones que reciben otros valores: {}
 Connections whose two ends are both on selected wires	Verbindungen, deren beide Enden an gewählten Leitungen liegen	Liaisons dont les deux extrémités sont sur les fils sélectionnés	Conexiones cuyos dos extremos están en los hilos seleccionados
 Connections without a defined potential	Verbindungen ohne definiertes Potenzial	Liaisons sans potentiel défini	Conexiones sin potencial definido
 Connectors	Stecker	Connecteurs	Conectores
@@ -1238,6 +1240,7 @@ Default: dimension style	Standard: Maßstil	Par défaut : style de cote	Predeter
 Default: overall dimensions	Standard: Gesamtmaße	Par défaut : cotes totales	Predeterminado: cotas totales
 Default: tags	Standard: Kennzeichen	Par défaut : repères	Predeterminado: identificadores
 Default: views	Standard: Ansichten	Par défaut : vues	Predeterminado: vistas
+Defaults of the project	Vorgaben des Projekts	Valeurs par défaut du projet	Valores por defecto del proyecto
 Define	Definieren	Définir	Definir
 Define all used	Alle verwendeten definieren	Définir tous les utilisés	Definir todos los usados
 Defined potentials	Definierte Potenziale	Potentiels définis	Potenciales definidos
@@ -3354,6 +3357,7 @@ Parts of {}	Artikel von {}	Articles de {}	Artículos de {}
 Parts store	Artikelstamm	Base d'articles	Base de artículos
 Parts with functions: the device gets the part, its first function is placed.	Artikel mit Funktionen: das Betriebsmittel erhält den Artikel, seine erste Funktion wird platziert.	Articles avec fonctions : l'appareil reçoit l'article, sa première fonction est placée.	Artículos con funciones: el dispositivo recibe el artículo y se coloca su primera función.
 Parts: {}	Artikel: {}	Articles : {}	Artículos: {}
+Pass on through the potentials	Über die Potenziale weitergeben	Transmettre par les potentiels	Transmitir a través de los potenciales
 Paste	Einfügen	Coller	Pegar
 Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
 Patches of sunlight	Sonnenflecken	Taches de soleil	Manchas de sol
@@ -4824,6 +4828,7 @@ The daylight of the rooms over the year of weather of the plot is calculated sky
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Das Tageslicht der Räume über das Wetterjahr des Grundstücks: der Anteil der Nutzungsstunden, in denen es allein die geforderte Beleuchtungsstärke erreicht, die zu dunklen und zu hellen Stunden, die Sonnenstunden und jede Stunde des Jahres des gewählten Raums	La lumière du jour des salles sur l'année météorologique du terrain : la part des heures d'utilisation où elle atteint seule l'éclairement requis, les heures trop sombres et trop claires, les heures de soleil, et chaque heure de l'année de la salle choisie	La luz diurna de las salas a lo largo del año meteorológico de la parcela: la parte de las horas de uso en que alcanza sola la iluminancia requerida, las horas demasiado oscuras y demasiado claras, las horas de sol y cada hora del año de la sala elegida
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Die Tage von links nach rechts, die Stunden jedes Tages von unten nach oben, in den Farben der mittleren Beleuchtungsstärke auf der Nutzebene; die Linien markieren die Nutzungsstunden	Les jours de gauche à droite, les heures de chacun de bas en haut, dans les couleurs de l'éclairement moyen sur le plan utile ; les lignes marquent les heures d'utilisation	Los días de izquierda a derecha, las horas de cada uno de abajo arriba, en los colores de la iluminancia media sobre el plano de trabajo; las líneas marcan las horas de uso
 The default of the field in the copy	In der Kopie der Vorgabewert des Feldes	La valeur par défaut du champ dans la copie	El valor predeterminado del campo en la copia
+The defaults also reach the connections of a defined potential, for each value the potential does not set	Die Vorgaben erreichen auch die Verbindungen eines definierten Potenzials, für jeden Wert, den das Potenzial nicht setzt	Les valeurs par défaut atteignent aussi les liaisons d'un potentiel défini, pour chaque valeur que le potentiel ne définit pas	Los valores por defecto llegan también a las conexiones de un potencial definido, para cada valor que el potencial no define
 The definition was changed meanwhile: Save replaces that version	Die Definition wurde inzwischen geändert: Speichern ersetzt jene Fassung	La définition a été modifiée entre-temps : Enregistrer remplace cette version	La definición ha cambiado entretanto: Guardar sustituye esa versión
 The description and the values of the existing device stay; only missing ones are filled in.	Beschreibung und Werte des vorhandenen Betriebsmittels bleiben; nur fehlende werden ergänzt.	La description et les valeurs de l'appareil existant restent ; seules celles qui manquent sont complétées.	La descripción y los valores del equipo existente se conservan; solo se completan los que faltan.
 The descriptions of the location identifiers of the rooms (structure management or the properties of the room)	Die Beschreibungen der Ortskennzeichen der Räume (Strukturkennzeichenverwaltung oder Eigenschaften des Raums)	Les descriptions des repères d'emplacement des pièces (gestion des structures ou propriétés de la pièce)	Las descripciones de los identificadores de ubicación de las salas (gestión de estructuras o propiedades de la sala)

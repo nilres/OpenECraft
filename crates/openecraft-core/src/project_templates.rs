@@ -133,6 +133,8 @@ fn add(prj: &mut Project, name: &str, description: &str, kind: PageKind, functio
 pub fn builtin(name: &str) -> Option<Project> {
     let i = BUILTIN.iter().position(|(n, _)| named(n, name))?;
     let mut prj = Project::new_default();
+    // A new project, as `Project::new_with_id` starts one.
+    prj.wire_defaults.through_potentials = true;
     match i {
         0 => {}
         1 => {

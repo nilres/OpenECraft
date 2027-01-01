@@ -41,6 +41,12 @@ marcado los muestran tal como están escritos. Un código que usan hilos o poten
 se puede eliminar. Los formatos de informe leen el nombre del color como `connection.color_name` (`list_connections` también lo da): los de
 IEC 60757 los traduce el programa, los del proyecto su diccionario.
 
+En un proyecto nuevo los valores por defecto del proyecto pasan a través de los potenciales: una conexión de un potencial definido toma
+del proyecto cada valor (color, sección, tipo de conductor, artículo) que no definen ni su hilo, ni su clase, ni el potencial. Un conductor
+de protección no toma ningún color por defecto. Un proyecto anterior sigue mostrando lo mismo hasta que se activa *Transmitir a través de
+los potenciales* en el panel Potenciales, que indica antes cuántas conexiones reciben otros valores; el comando `set_wire_defaults` admite
+`through_potentials`, y `dry_run` solo cuenta.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

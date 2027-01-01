@@ -62,6 +62,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 0.75 mm²")),
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
             optional("part", Kind::Str, tr_const!("Part number of the wire")),
+            optional("through_potentials", Kind::Bool, tr_const!("The defaults also reach the connections of a defined potential, for each value the potential does not set; the answer gives as connections_changed how many change")),
+            optional("dry_run", Kind::Bool, tr_const!("Only count the connections through_potentials would change, change nothing")),
         ],
         run: set_wire_defaults,
     },
@@ -168,7 +170,7 @@ fn classes(prj: &Project) -> Value {
 fn list(prj: &Project) -> Result<Value, String> {
     Ok(json!({
         "potentials": prj.potentials.iter().map(def_json).collect::<Vec<_>>(),
-        "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section, "wire_type": prj.wire_defaults.wire_type, "part": prj.wire_defaults.part },
+        "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section, "wire_type": prj.wire_defaults.wire_type, "part": prj.wire_defaults.part, "through_potentials": prj.wire_defaults.through_potentials },
         "wire_colors": prj.wire_colors,
         "color_codes": prj.wire_defaults.colors.iter().map(code_json).collect::<Vec<_>>(),
     }))
@@ -299,7 +301,13 @@ fn delete_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn set_wire_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
+    let through = a.value("through_potentials").and_then(Value::as_bool);
+    let changed = through.map(|on| openecraft_core::potentials::changed_by_defaults(ctx.project(), on));
+    if a.flag("dry_run") {
+        let Some(changed) = changed else { return Err(tr_fmt!("Missing parameter: {}", "through_potentials")) };
+        return Ok(json!({ "connections_changed": changed, "dry_run": true }));
+    }
+    let mut answer = ctx.edit(|prj| {
         let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
         let cross = a.str("cross_section").map(cross_section).transpose()?;
         if let Some(v) = color {
@@ -313,8 +321,15 @@ fn set_wire_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 *value = v.trim().into();
             }
         }
+        if let Some(on) = through {
+            prj.wire_defaults.through_potentials = on;
+        }
         list(prj)
-    })
+    })?;
+    if let Some(changed) = changed {
+        answer["connections_changed"] = json!(changed);
+    }
+    Ok(answer)
 }
 
 fn set_wire_colors(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

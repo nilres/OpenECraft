@@ -97,6 +97,8 @@ pub enum Step {
     Preset(Preset),
     /// A new wire colour code of the project.
     AddCode,
+    /// The project defaults pass on through the potentials, or no longer.
+    ThroughPotentials(bool),
     /// Removes the colour code of the row and the code; refused when the row holds another code
     /// now or wires or potentials use it.
     RemoveCode(usize, String),
@@ -288,7 +290,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
             });
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
-                openecraft_ui::ui_kit::card_header(ui, tr("Connections without a defined potential"));
+                openecraft_ui::ui_kit::card_header(ui, tr(if prj.wire_defaults.through_potentials { "Defaults of the project" } else { "Connections without a defined potential" }));
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Colour"));
                     color_field(ui, palette, &mut prj.wire_defaults.color, "", "", 60.0);
@@ -299,6 +301,9 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                     ui.label(tr("Part"));
                     ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.part).desired_width(100.0)).on_hover_text(tr("Part number of the wire"));
                 });
+                if let Some(on) = through_potentials(ui, session) {
+                    steps.push(Step::ThroughPotentials(on));
+                }
             });
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
@@ -404,6 +409,42 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
     overview
 }
 
+/// The switch that passes the project defaults on through the potentials. Where that changes connections it says
+/// how many and asks first; gives what was chosen.
+fn through_potentials(ui: &mut egui::Ui, session: &Session) -> Option<bool> {
+    let now = session.prj.wire_defaults.through_potentials;
+    let key = egui::Id::unique("defaults_through_potentials");
+    let mut on = now;
+    let mut chosen = None;
+    if ui
+        .checkbox(&mut on, tr("Pass on through the potentials"))
+        .on_hover_text(tr("The defaults also reach the connections of a defined potential, for each value the potential does not set"))
+        .clicked()
+    {
+        match potentials::changed_by_defaults(&session.prj, on) {
+            0 => chosen = Some(on),
+            n => {
+                ui.data_mut(|d| d.insert_temp(key, (session.history.rev, on, n)));
+            }
+        }
+    }
+    // Asked for the project as it was then: another step makes the number wrong.
+    let asked = ui.data(|d| d.get_temp::<(u64, bool, usize)>(key)).filter(|a| a.0 == session.history.rev && a.1 != now);
+    if let Some((_, on, n)) = asked {
+        ui.horizontal_wrapped(|ui| {
+            ui.colored_label(crate::style::warning(), tr_fmt!("Connections that get other values: {}", n));
+            let change = ui.button(tr("Change them")).clicked();
+            if change {
+                chosen = Some(on);
+            }
+            if change | ui.button(tr("Cancel")).clicked() {
+                ui.data_mut(|d| d.remove::<(u64, bool, usize)>(key));
+            }
+        });
+    }
+    chosen
+}
+
 /// The fields `after` instead of the project's, as an edit that stays open while the user types: one undo step at
 /// the commit after the gesture.
 pub fn open_potentials(session: &mut Session, after: Draft) -> Result<(), String> {
@@ -439,6 +480,7 @@ pub fn potentials_step(session: &mut Session, step: Step) -> Result<(), String> 
                 prj.potentials.remove(i);
             }
             Step::Preset(preset) => prj.apply_preset(preset),
+            Step::ThroughPotentials(on) => prj.wire_defaults.through_potentials = on,
             Step::AddCode => prj.wire_defaults.colors.push(ColorCode { rgb: NEW_CODE_RGB, ..Default::default() }),
             Step::RemoveCode(i, code) => {
                 if prj.wire_defaults.colors.get(i).is_none_or(|c| c.code != code) {
@@ -454,3 +496,6 @@ pub fn potentials_step(session: &mut Session, step: Step) -> Result<(), String> 
         Ok(())
     })
 }
+
+#[cfg(test)]
+mod tests;

@@ -19,6 +19,11 @@ pub struct WireDefaults {
     /// Part number of the wire.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
+    /// The defaults also reach the connections of a defined potential, for each value the potential does not
+    /// set (decision D-06-1): on in new projects, off where the file does not have it, so that a project
+    /// from before shows what it did.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub through_potentials: bool,
     /// Colour codes of the project (`LBU` light blue, `DBU` dark blue), accepted wherever a
     /// wire colour is.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -252,6 +257,7 @@ impl Project {
     pub fn new_with_id() -> Project {
         let mut prj = Project::new_default();
         prj.info.id = crate::uuid::v7();
+        prj.wire_defaults.through_potentials = true;
         prj
     }
 
