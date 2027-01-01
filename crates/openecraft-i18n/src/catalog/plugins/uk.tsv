@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Додає, замінює або вилучає профіль: конектор із назвами стовпців, які використовує інша система
 After it instead of before	Після, а не перед
 Air-termination rod: its name	Блискавкоприймальний стрижень: його назва
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Вирівнює елементи, розподіляє їх рівномірно, шикує пристрої на рейці або копіює елементи масивом
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Вирівнює елементи, розподіляє їх рівномірно, зсуває впритул, вписує рейки та кабельні канали між каналами, шикує пристрої на рейці або копіює елементи масивом
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Вирівнює символи, тексти й графіку за спільним краєм або центром; під’єднані кінці проводів переміщуються разом
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Усі точки його осьової лінії на плані будівлі (x, z у mm), від початку до виходу
 Allow renaming onto an identifier in use: both become one	Дозволити перейменування на використовуване позначення: обидва стануть одним
@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Контур — це фор�
 An outline needs {} points at least	Контуру потрібно щонайменше {} точок
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Прив’язка вздовж осі: free, start:<mm>, center:<mm>, end:<mm> або stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Кут у градусах, проти годинникової стрілки
+Another machine id (snake_case) than the one of the file, to have both	Інший ідентифікатор верстата (snake_case), ніж у файлі, щоб мати обидва
 Aspects separated by commas, e.g. function,location	Аспекти через кому, напр. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекти через кому, напр. function,location,document (document: вид документа & у позначенні сторінки; без нього його коди видаляються)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекти через кому, напр. function,location,document; порожньо: один рівень на позначення сторінки
@@ -132,6 +133,7 @@ Bus system name	Назва шинної системи
 Bus system name, e.g. PN/IE_1	Назва шинної системи, напр. PN/IE_1
 Bus system {} exists already	Шинна система {} вже існує
 Busbar machine program (CSV)	Програма верстата для обробки шин (CSV)
+CNC machine with its tools (JSON)	Верстат з ЧПК з його інструментами (JSON)
 CNC operations	Операції ЧПК
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Програми ЧПК для свердлильних, фрезерних і пробивних верстатів, згинання мідних шин, конфігуратор корпусів, передача у виробництво та зворотний зв’язок виробництва
 Cable tag (default: the next free -W)	Позначення кабелю (за замовчуванням: наступне вільне -W)
@@ -205,7 +207,7 @@ Column {} is listed twice	Стовпець {} указано двічі
 Columns of the pattern	Стовпці масиву
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Стовпці на сторінку (page), продовжені по проєкту (project) або сторінками тієї самої структури (ключ аспекту: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Стовпці через кому: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Схема порівняння для проєкту без спільної історії: об'єкти зіставляються за її ключами зіставлення, а не за ID (standard: схема з постачання)
+Comparison scheme	Схема порівняння
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Завершені дані планування: заплановані пристрої, уточнені до пристрою з їхніми значеннями, а також контейнери й сегменти, у яких більше нічого немає; їхні заплановані потужність і напруга також видаляються (типово: false)
 Conductive frame that needs equipotential bonding	Струмопровідна рама, яку потрібно включити у вирівнювання потенціалів
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Конфігурація корпусу для конфігуратора виробника корпусів: система, розмір, компоненти, аксесуари й обробка
@@ -429,6 +431,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Шукає текст в усьому проєкті: сторінки, позначення пристроїв, тексти функцій, вільні тексти, номери проводів, клеми, кабелі, вироби, описи та значення визначених властивостей
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Знаходить найменше регулярне поле світильників виробу на стелі приміщення, яке досягає потрібної освітленості, розраховуючи поля з рядків і стовпців: кількість світильників, стовпці, рядки та їхній крок (mm), місця на плані приміщення (x, z у mm) і що приміщення отримує з ними: підтримувану освітленість у середньому та в найтемнішій точці (lx), рівномірність, чи досягаються освітленість і рівномірність, частку світлового потоку, що потрапляє на робочу площину, і потужність (W, W/m²). Світильники на стінах залишаються й враховуються. Нічого не змінює
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Знаходить найменший стандартний розмір системи корпусів, що вміщує компонування, і застосовує його
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Знаходить, що означає код на етикетці або в списку цеху: прокладені проводи за номером, точкою підключення, пристроєм або ID зі списків для верстатів обробки проводів і елементи шафи за позначенням пристрою або артикулом
 Fingerprint of the message as shown by check	Відбиток повідомлення, як його показує check
 First address of the subnet, e.g. 192.168.0.0	Перша адреса підмережі, напр. 192.168.0.0
 First byte of the inputs (and outputs)	Перший байт входів (і виходів)
@@ -475,7 +478,7 @@ Further device tags of the loop, separated by commas or blanks	Інші позн
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Додаткові параметри експорту у вигляді назва=значення через кому (див. list_exports), напр. harness=-WH1
 Fuse overview	Огляд запобіжників
 Gap between devices side by side	Проміжок між пристроями, розташованими поруч
-Gap between the devices on the rail in mm	Проміжок між пристроями на рейці в мм
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Проміжок у мм між пристроями на рейці або зсунутими елементами чи перед каналом або краєм, до якого припасовується елемент
 General always comes last: {}	General завжди останній: {}
 Generates a report as table	Створює звіт у вигляді таблиці
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Генерує однолінійну схему для силових пристроїв схеми, які її ще не мають, на новій оглядовій сторінці після вказаної сторінки
@@ -493,6 +496,7 @@ Give only one of {}	Вкажіть лише одне з {}
 Give the corners of the outline or a drawing, not both	Вкажіть кути контуру або креслення, але не обидва
 Give the latitude and the longitude together	Вкажіть широту та довготу разом
 Give the latitude and the longitude: the reference point of the plot has none	Вкажіть широту та довготу: опорна точка ділянки їх не має
+Give the length	Укажіть довжину
 Give the month and the day together	Вкажіть місяць і день разом
 Give the name and the text of the file, or remove	Вкажіть назву та текст файлу або remove
 Give the segments or the scheme of a plugin, not both	Вкажіть сегменти або схему плагіна, але не обидва
@@ -550,6 +554,7 @@ How far below the middle of the line the shield is drawn, in mm	На скіль�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Наскільки вона звисає під стелею в mm (0: на стелі)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Наскільки він опущений від верхнього краю вікна, від 0 (угорі) до 1 (повністю опущено)
 How far right of the middle of the line the shield is drawn, in mm	На скільки мм праворуч від середини лінії малюється екран
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Як називаються програми, без розширення, з підстановками {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} і {number}; {number:4} — чотири цифри; порожньо: {enclosure}_{sheet}
 Hyperlink (URL)	Гіперпосилання (URL)
 ID of the routing path	ID траси прокладання
 IP address or bus address	IP-адреса або адреса на шині
@@ -684,6 +689,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	Довжина
 Length from which an edge of a cutout gets two holding tabs, mm	Довжина, починаючи з якої кромка вирізу отримує дві утримувальні перемички, мм
 Length in metres	Довжина в метрах
 Length in metres (default from the node positions)	Довжина в метрах (за замовчуванням – за позиціями вузлів)
+Length in mm (action length)	Довжина в мм (дія length)
 Length inside an enclosure per end in metres	Довжина всередині шафи на кожен кінець у метрах
 Length of a shield pigtail in mm	Довжина косички екрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Клас літерного коду (list_letter_codes), напр. relay
@@ -794,6 +800,7 @@ Luminaire: its item as list_lighting shows it	Світильник: його е�
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Світловий потік у lm, який аварійний модуль цього світильника дає в аварійному режимі, незалежно від того, що вказує його виріб; 0: як вказує його виріб
 Machine id (default: the busbar machine)	Ідентифікатор верстата (за замовчуванням: верстат для обробки шин)
 Machine id (default: the machine of the face)	Ідентифікатор верстата (за замовчуванням: верстат грані)
+Machine id (default: the machine of the sheets)	Ідентифікатор верстата (типово: верстат для листів)
 Machine id (snake_case)	Ідентифікатор верстата (snake_case)
 Machine id {} is not snake_case	Ідентифікатор верстата {} не у форматі snake_case
 Machine of that face (empty: the sheet machine)	Верстат для цієї грані (порожньо: верстат для листа)
@@ -1043,7 +1050,7 @@ Only the texts of this symbol, wire or cable definition line	Лише текст
 Only these devices (tags separated by commas)	Лише ці пристрої (позначення через кому)
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Лише ці елементи, у вигляді <kind>:<key> через кому (імена, які перелічує відповідь). Елемент із позначкою uncertain надсилається, лише якщо названий тут: історія не показує, що його стан отримано зі стану в головній бібліотеці, який надсилання перезапише для всіх
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Лише ці типи через кому: page, function_text, text, description
 Only these objects (ids of page items)	Лише ці об'єкти (ідентифікатори елементів сторінок)
 Only these pages (names separated by commas)	Лише ці сторінки (назви через кому)
@@ -1193,7 +1200,7 @@ Product (-) the region gives; empty = inherited	Виріб (-), який зад�
 Product filter (-)	Фільтр виробу (-)
 Production status	Стан виробництва
 Profile name, e.g. SAP	Назва профілю, напр. SAP
-Program format: iso, heidenhain, punch or csv	Формат програми: iso, heidenhain, punch або csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Формат програми: iso, heidenhain, punch, csv або template (як указує шаблон верстата)
 Programs	Програми
 Progress (%)	Хід виконання (%)
 Project checks	Перевірки проєкту
@@ -1288,6 +1295,7 @@ Repair the repairable findings	Виправити виправні резуль�
 Replacement	Заміна
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Замінює текст у вільних текстах, текстах функцій, описах сторінок, пристроїв і кабелів усього проєкту; затверджені сторінки не змінюються
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Замінює креслення опорного креслення новою ревізією, поданою як текст DXF: розміщення та перемкнені шари зберігаються (інструмент reload_reference_drawings читає пов’язані файли)
+Replaces the machine of the same id, which is refused otherwise	Замінює верстат із тим самим ідентифікатором, інакше це відхиляється
 Report blocks and report schemes	Блоки звітів і схеми звітів
 Report name as shown by list_reports	Назва звіту, як її показує list_reports
 Report scheme: its filter, sort order and columns	Схема звіту: її фільтр, порядок сортування та стовпці
@@ -1504,6 +1512,7 @@ Take the blind away	Вилучити сонцезахист
 Take the cut lengths over as cable lengths	Перенести довжини відрізання як довжини кабелів
 Take the light distribution away	Вилучити світлорозподіл
 Take the year of weather away	Вилучити рік погоди
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Переносить у проєкт верстат з його інструментами, винятками та форматом програми з файлу експорту cnc_machine; налаштування файлу, невідомі цій версії, названо в unknown
 Takes a piece of furniture out of its room	Вилучає меблі з їхнього приміщення
 Takes a task area out of its room	Вилучає зону зорової задачі з її приміщення
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Повертає текст символу, проводу або лінії визначення кабелю на автоматичне місце та до автоматичних налаштувань; без поля лише місця позначення, напису або назви, перехресного посилання та текстів графіки символу
@@ -1550,6 +1559,7 @@ The classes may overlap (no collision)	Класи можуть перекрив�
 The clocks run in the time zone of the longitude of the plot again	Годинники знову йдуть за часовим поясом довготи ділянки
 The configuration (JSON)	Конфігурація (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки підключення символу {} ({}) не збігаються з точками жодної функції виробу {} ({})
+The content of the file (JSON)	Вміст файлу (JSON)
 The copies would leave the page	Копії вийшли б за межі сторінки
 The counters this computer kept for the project, by client number	Лічильники, які цей комп'ютер зберіг для проєкту, за номерами клієнтів
 The counting step must be at least 1	Крок лічби має бути щонайменше 1
@@ -1600,6 +1610,8 @@ The point is the active one of its safety channel pair	Точка є актив�
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки його осьової лінії на плані приміщення (x, z у mm), від початку до виходу; без: від середини приміщення до його дверей
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The program as Structured Text	Програма у вигляді структурованого тексту
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Шаблон формату програми: налаштування, потім розділи з рядками, як-от [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] і [footer], з підстановками у фігурних дужках; порожньо: формат ISO для початку
+The project does not have these schemes: {}	У проєкті немає цих схем: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проєкту (або її маніфест) чи папка бібліотеки, до якої надіслати; типово: основна бібліотека проєкту (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	У проєкті немає схеми перевірки {}, і її не можна прочитати як файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
@@ -1616,6 +1628,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	У звіті {} немає стовпця з позначеннями пристроїв
 The rotation must be 0, 90, 180 or 270	Поворот має бути 0, 90, 180 або 270
 The rung numbers start with the page name (page 20: 2001)	Номери щаблів починаються з назви сторінки (сторінка 20: 2001)
+The scanned or typed code	Відсканований або введений код
 The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменти за порядком: об'єкти з ключем key (сегмент points порівнюється з точками підключення елемента), показуваною назвою name (типово назва постаченого сегмента з цим ключем) і кроком step нових номерів (типово 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Частка денного світла, яку забруднення залишає на склі вікон, понад 0 до 1 (типово 0,9)
@@ -1648,6 +1661,7 @@ The width factor must be from 0.1 to 10	Коефіцієнт ширини має
 The wire has no length	З'єднання не має довжини
 The wire that jumps: vertical or horizontal	Провід, що перескакує: vertical або horizontal
 The wrap width must not be negative	Ширина перенесення не може бути від'ємною
+There is another machine {} already: replace it, or give the new one another id	Уже є інший верстат {}: замініть його або дайте новому інший ідентифікатор
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Теплове моделювання монтажної панелі: температури повітря, гаряча точка, джерела тепла й температура біля кожного пристрою
 Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину
@@ -1667,7 +1681,7 @@ Top edge in mm from the top of the title block area	Верхній край у �
 Top edge in the coordinates of the face it is parallel to, mm	Верхній край у координатах поверхні, до якої вона паралельна, мм
 Top edge on the face in mm	Верхній край на грані в мм
 Top edge on the mounting plate in mm	Верхній край на монтажній панелі в мм
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Загальна маса корпусів у кг: їхні власні вироби (корпус, стінки, цоколь) і встановлені в них пристрої, рейки, кабельні канали, шини та приладдя; вироби без маси та елементи без виробу враховуються як 0 кг і перелічуються
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Загальна маса корпусів у кг: їхні власні вироби (корпус, стінки, цоколь), встановлені в них пристрої, рейки, кабельні канали, шини та приладдя, їхні мідні шини та кабелі в них; complete дорівнює false, коли в сумі чогось бракує: вироби без маси, елементи без виробу, кабелі без маси або без траси та одиночні проводи, усі перелічені або пораховані
 Translated line	Перекладений рядок
 Turn about the origin in degrees, counter-clockwise	Поворот навколо початкової точки в градусах, проти годинникової стрілки
 Turn about the vertical in degrees, clockwise on the plan	Поворот навколо вертикалі в градусах, за годинниковою стрілкою на плані
@@ -1848,6 +1862,7 @@ json (default), csv or xlsx (Excel, needs path)	json (за замовчуван�
 keepout (default), power, control, signal or fluid	keepout (за замовчуванням), power, control, signal або fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal або other
 left, center, right, top, middle or bottom	left, center, right, top, middle або bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (поруч один з одним до цього кінця), fit (рейки, кабельні канали та збірні шини з обох кінців до найближчого каналу або краю), fit_left, fit_right, fit_top, fit_bottom (лише з цього кінця), length (одна довжина для всіх; fit і length повертають refused, ідентифікатори залишених без змін), rotate, rail або pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above або below у власній орієнтації символу чи auto
 left, right, above or below on the page, or auto (default)	left, right, above або below на сторінці чи auto (за замовчуванням)
 limit must be at least 1 and offset at least 0	limit має бути не менше 1, а offset не менше 0

@@ -292,6 +292,7 @@ Floor plan	Rzut
 Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
+Fluid power	Technika płynowa
 Format	Format
 Forms and frames	Formularze i ramki
 Frame	Ramka
@@ -382,6 +383,7 @@ Key	Klucz
 Key of the setting, e.g. project.warn_moved or warn_moved	Klucz ustawienia, np. project.warn_moved lub warn_moved
 Kind	Rodzaj
 Label	Etykieta
+Labeling scheme	Schemat oznaczania
 Language	Język
 Languages	Języki
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Największy dopuszczalny wskaźnik olśnienia (UGR), od 10 do 40; 0: wartość dla przeznaczenia
@@ -795,6 +797,7 @@ Restore	Przywróć
 Result	Wynik
 Reviewer	Recenzent
 Revision	Rewizja
+Revision style	Styl rewizji
 Revision {}	Rewizja {}
 Rework	Poprawka
 Right	Prawo
@@ -969,6 +972,7 @@ The sign-in was cancelled	Logowanie zostało anulowane
 The symbol is placed in the project	Symbol jest używany w projekcie
 The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia
+There is no room for the items side by side	Brak miejsca na elementy obok siebie
 Thermal	Termika
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
@@ -1065,6 +1069,7 @@ Wired	Podłączone
 Wires	Przewody
 Wiring	Okablowanie
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Wykonuje się tam pracę niebezpieczną w ciemności: obszar zachowuje podczas pracy awaryjnej jedną dziesiątą swojego natężenia oświetlenia, co najmniej 15 lx
+Workflow bundles	Zestawy schematów
 Working plane	Płaszczyzna robocza
 X position in mm (not for a whole page)	Położenie X w mm (nie dla całej strony)
 Y position in mm, downwards (not for a whole page)	Położenie Y w mm, w dół (nie dla całej strony)

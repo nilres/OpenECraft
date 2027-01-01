@@ -7,10 +7,12 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_core::model::Project;
 use openecraft_core::panel::RoutedWire;
-use crate::panel_ui::PanelUi;
+use crate::panel_ui::{Others, PanelUi};
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Mark, Order, Status, Step};
+use openecraft_harness_formats::workshop_code;
+use crate::code_field::CodeField;
 use crate::session::Session;
 use crate::style::WORKBENCH_TARGET;
 use openecraft_core::engine::TypedOp;
@@ -29,6 +31,16 @@ pub enum Action {
     /// What the 3D view changed (a drag, a drop, a deletion), as the ops from the project it
     /// was drawn on.
     View(Vec<TypedOp>),
+}
+
+/// The settings of the 3D view both assistants have.
+pub(crate) fn view_options(ui: &mut egui::Ui, panel: &mut PanelUi) {
+    ui.checkbox(&mut panel.hold_view, tr("Hold the view")).on_hover_text(tr("The view keeps its angle, zoom and place while you go from one to the next"));
+    egui::ComboBox::from_id_salt("assistant_others").selected_text(panel.others.title()).show_ui(ui, |ui| {
+        for o in Others::ALL {
+            ui.selectable_value(&mut panel.others, o, o.title());
+        }
+    });
 }
 
 /// Draws the 3D view of the current enclosure on a copy of `prj` (the view takes the project
@@ -92,6 +104,7 @@ pub struct WiringUi {
     /// The checklist scrolls to the current wire when it is drawn next.
     scroll: bool,
     note: String,
+    code: CodeField<(String, String)>,
     /// Export of the checklist as CSV requested.
     pub export: bool,
 }
@@ -272,6 +285,29 @@ impl WiringUi {
         panel.focus_wire(prj, w);
     }
 
+    /// Makes the wire the current one that `code` stands for: of several the first that needs work, those of the enclosure
+    /// shown before the others, and the next one each time the code comes again.
+    pub fn find(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, code: &str) {
+        let hits = workshop_code::wires(prj, an, code);
+        let mut found = Vec::new();
+        for s in wiring::steps(prj, &an.ends, &an.wiring, None, self.order).iter().filter(|s| hits.contains(&s.wire)) {
+            let w = &an.wiring[s.wire];
+            let key = w.key();
+            // Parallel cores between the same points are one wire here.
+            if !found.iter().any(|(k, _)| *k == key) {
+                found.push((key, (self.enclosure.is_some_and(|e| !w.in_enclosure(e)), s.status == Status::Done)));
+            }
+        }
+        let Some((key, (elsewhere, _))) = self.code.pick(code, &found).map(|i| &found[i]) else { return };
+        if *elsewhere {
+            self.enclosure = None;
+        }
+        if let Some(w) = an.wiring.iter().find(|w| w.key() == *key) {
+            self.select(prj, panel, w);
+            self.scroll = true;
+        }
+    }
+
     /// Goes on with the next wire that needs work after `wire` (an index of `an.wiring`).
     fn advance(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, wire: usize) {
         let steps = self.steps(prj, an);
@@ -303,6 +339,14 @@ impl WiringUi {
                 self.select(prj, panel, &an.wiring[steps[i].wire]);
             }
         }
+        // Back from the mounting assistant, or after a click on nothing.
+        if let Some(w) = self.current_index(an).map(|i| &an.wiring[i]).filter(|_| panel.selected_wire.is_none() && panel.selected_route.is_none()) {
+            if panel.enclosure == w.enclosure {
+                panel.select_wire(w.key());
+            } else {
+                panel.focus_wire(prj, w);
+            }
+        }
         self.enclosure = self.enclosure.filter(|e| *e < prj.layout.enclosures.len());
         panel.done_wires = an.wiring.iter().filter(|w| matches!(wiring::status(prj, w), Status::Done | Status::Changed)).map(|w| w.key()).collect();
     }
@@ -328,6 +372,7 @@ impl WiringUi {
                 if advance {
                     self.advance(&session.prj, &session.analysis, panel, wire);
                 }
+                self.code.take_keyboard();
                 Ok(())
             }
             Action::RemoveStale => {
@@ -360,6 +405,9 @@ impl WiringUi {
                 ui.colored_label(crate::style::warning(), tr_fmt!("{} changed since wired · {} problems", prog.changed, prog.problems));
             }
             openecraft_ui::ui_kit::hairline(ui);
+            if let Some(code) = self.code.ui(ui, tr("Selects the wire with this number, connection point or device, or this ID of the lists for wire machines")) {
+                self.find(prj, an, panel, &code);
+            }
             let all = tr("All enclosures");
             let name = |e: Option<usize>| e.and_then(|e| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_else(|| all.to_string());
             egui::ComboBox::from_id_salt("wiring_enc").width(ui.available_width()).selected_text(name(self.enclosure)).show_ui(ui, |ui| {
@@ -566,9 +614,10 @@ impl WiringUi {
     /// The 3D view of the current enclosure; it is drawn on a copy of the project, whose
     /// changes it gives as [`Action::View`].
     fn view(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Action> {
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.checkbox(&mut self.show_others, tr("Show the other wires"));
             panel.door_button(ui);
+            view_options(ui, panel);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
                 panel.reset_camera();
                 if let Some(w) = self.current_index(an).map(|i| an.wiring[i].clone()) {
