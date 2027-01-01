@@ -133,7 +133,7 @@ impl UnplacedPane {
                         let count: usize = devices.iter().map(|d| d.1.len()).sum();
                         openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} ({})", title, count)).strong()).default_open(true), title, |ui| {
                             for (tag, items) in &devices {
-                                let entries = |ui: &mut egui::Ui| {
+                                let mut entries = |ui: &mut egui::Ui| {
                                     let shut = kept(sections, |l| l.symbols(tag));
                                     for u in items {
                                         if let Some(why) = shut {
