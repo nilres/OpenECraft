@@ -48,17 +48,6 @@ pub enum Edit {
     Paste(Aspect, String),
 }
 
-impl Edit {
-    /// The command that makes this edit.
-    pub fn command(&self) -> &'static str {
-        match self {
-            Edit::Replace { .. } => "replace_in_structure",
-            Edit::UpperCase(_) => "upper_case_structure",
-            Edit::Paste(..) => "paste_structure",
-        }
-    }
-}
-
 /// An identifier an [`Edit`] changes. Both texts are whole (`A1.P2`), `to` with the levels above it as they are
 /// after the edit.
 #[derive(Clone, Debug, PartialEq, Eq)]
