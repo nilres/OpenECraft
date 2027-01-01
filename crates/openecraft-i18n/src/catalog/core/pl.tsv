@@ -160,6 +160,7 @@ Arms {} and {}	Ramiona {} i {}
 Assemblies that contain themselves	Zespoły zawierające same siebie
 Asset number	Numer inwentarzowy
 Assumed	Przyjęte
+At most {} pieces can be drawn at once	Liczba części rysowanych naraz: najwyżej {}
 Author of the last revision	Autor ostatniej rewizji
 Autotransformer 1-phase	Autotransformator 1-fazowy
 Autotransformer 1-phase, adjustable	Autotransformator 1-fazowy, regulowany
@@ -3029,6 +3030,7 @@ yellow	żółty
 {} is no luminaire for the ceiling	{} nie jest oprawą sufitową
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nie jest nazwą wejścia: małe litery, cyfry i _, nie słowo języka formatów
 {} is no structure: enter it as =A1+CAB1	{} nie jest strukturą: podaj ją w postaci =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} nie jest zaciskiem: tylko zacisk można narysować w częściach
 {} is no valid library item of the kind {}: it was not applied	{} nie jest prawidłowym elementem biblioteki rodzaju {}: nie został zastosowany
 {} is no valid name: letters, digits and _, not starting with a digit	{} nie jest prawidłową nazwą: litery, cyfry i _, bez cyfry na początku
 {} is not a busbar machine	{} nie jest maszyną do obróbki szyn
@@ -3295,6 +3297,7 @@ yellow	żółty
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: the module {} of PV array {} has no electrical data	{}: moduł {} instalacji PV {} nie ma danych elektrycznych
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: pary, przez które przepływa prąd, nie pasują do punktów połączenia jego definicji funkcji, obliczenia zatrzymują się tam
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artykuł zacisku {} nie podaje żadnego punktu połączenia, który nie jest jeszcze narysowany; podaj liczbę części
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projekt wrócił do swojego stanu ({}) albo historia nie pokazuje, że stan źródła z niego powstał. Zostanie zastąpiony tylko po wybraniu elementu
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: prąd znamionowy \"{}\" ustawiony dla urządzenia nie jest liczbą większą od 0, obliczenia biorą prąd jego artykułu
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: moc znamionowa \"{}\" ustawiona dla urządzenia nie jest liczbą większą od 0, obliczenia biorą moc jego artykułu

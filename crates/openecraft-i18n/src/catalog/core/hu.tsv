@@ -158,6 +158,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Karok {} és {}
 Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
+At most {} pieces can be drawn at once	Egyszerre legfeljebb {} rész rajzolható meg
 Author of the last revision	Az utolsó revízió szerzője
 Autotransformer 1-phase	Takarékkapcsolású transzformátor, egyfázisú
 Autotransformer 1-phase, adjustable	Takarékkapcsolású transzformátor, egyfázisú, állítható
@@ -3006,6 +3007,7 @@ yellow	sárga
 {} is no luminaire for the ceiling	A(z) {} nem mennyezeti lámpatest
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nem bemenetnév: kisbetűk, számjegyek és _, nem a formátumnyelv szava
 {} is no structure: enter it as =A1+CAB1	{} nem struktúra: adja meg így: =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} nem sorkapocs: csak sorkapocs rajzolható meg részekben
 {} is no valid library item of the kind {}: it was not applied	{} nem érvényes {} típusú könyvtárelem: nem lett alkalmazva
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel
 {} is not a busbar machine	{} nem sínmegmunkáló gép
@@ -3266,6 +3268,7 @@ yellow	sárga
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: the module {} of PV array {} has no electrical data	{0}: a(z) {2} PV-mező {1} moduljának nincsenek elektromos adatai
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: az áram által átjárt párok nem illenek a funkciódefiníció csatlakozási pontjaihoz, a számítások ott megállnak
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: a(z) {} sorkapocs alkatrésze nem ad meg olyan csatlakozási pontot, amely még nincs megrajzolva; adja meg a részek számát
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: a projekt visszatért az állapotához ({}), vagy az előzmények nem mutatják, hogy a forrásé abból készült. Csak akkor cserélődik le, ha kiválasztja az elemet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a készüléknél megadott \"{}\" névleges áram nem 0-nál nagyobb szám, a számítások az alkatrészéét veszik
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a készüléknél megadott \"{}\" névleges teljesítmény nem 0-nál nagyobb szám, a számítások az alkatrészéét veszik

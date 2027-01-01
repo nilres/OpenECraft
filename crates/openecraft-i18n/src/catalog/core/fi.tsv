@@ -331,6 +331,7 @@ Asset number	Omaisuusnumero
 Assigned part position	Määritetyn osan positio
 Assigned part position {} does not exist on this device	Määritetyn osan positiota {} ei ole tässä laitteessa
 Assumed	Oletettu
+At most {} pieces can be drawn at once	Kerralla voidaan piirtää enintään {} palaa
 Attribute mapping needs NAME=target, got {}	Attribuuttikuvaus vaatii muodon NIMI=kohde, saatiin {}
 Author of the last revision	Viimeisimmän revision tekijä
 Automatic function text	Automaattinen toimintoteksti
@@ -4575,6 +4576,7 @@ yellow	keltainen
 {} is no structure identifier: {}	{} ei ole rakennetunnus: {}
 {} is no structure: enter it as =A1+CAB1	{} ei ole rakenne: anna se muodossa =A1+CAB1
 {} is no target of a link: an object or a web address	{} ei ole linkin kohde: objekti tai verkko-osoite
+{} is no terminal: only a terminal can be drawn in pieces	{} ei ole riviliitin: vain riviliittimen voi piirtää paloina
 {} is no valid library item of the kind {}: it was not applied	{} ei ole kelvollinen tyypin {} kirjastokohde: sitä ei otettu käyttöön
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a PNG, JPEG or SVG image	{} ei ole PNG-, JPEG- tai SVG-kuva
@@ -5131,6 +5133,7 @@ yellow	keltainen
 {}: the module {} of PV array {} has no electrical data	{0}: aurinkopaneelikentän {2} moduulilla {1} ei ole sähkötietoja
 {}: the other side deleted it, our side changed it	{}: toinen puoli poisti sen, oma puolemme muutti sitä
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parit, joiden läpi virta kulkee, eivät sovi sen funktiomäärittelyn liitäntäpisteisiin, laskelmat päättyvät siihen
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: riviliittimen {} osa ei nimeä yhtään liitäntäpistettä, jota ei ole vielä piirretty; anna palojen määrä
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projekti palasi tilaansa ({}), tai historia ei osoita, että lähteen tila on tehty siitä. Se korvataan vain, kun valitset kohteen
 {}: the rated conditional short-circuit current holds with a short-circuit protective device, but none is at or upstream of the incoming terminals	{}: ehdollinen mitoitusoikosulkuvirta pätee oikosulkusuojalaitteen kanssa, mutta syöttöliittimissä tai niitä ennen ei ole sellaista
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: laitteelle asetettu nimellisvirta \"{}\" ei ole lukua 0 suurempi luku, laskelmat käyttävät sen osan arvoa

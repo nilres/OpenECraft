@@ -552,6 +552,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Клацніть точки, через які проходить крива · подвійне клацання, {} або правий клік завершує сплайн · Esc для завершення
 Click to add a node of the route network	Клацніть, щоб додати вузол мережі трас
 Click to add to the selected text.	Клацніть, щоб додати до вибраного тексту.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Клацніть, щоб накреслити наступну частину · ще не накреслені точки підключення: {} · Esc – завершити
 Click to insert · Esc cancel	Клацніть, щоб вставити · Esc – скасувати
 Click to place a comment	Клацніть, щоб розмістити коментар
 Click to place the markup text	Клацніть, щоб розмістити текст розмітки

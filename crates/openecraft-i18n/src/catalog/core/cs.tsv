@@ -160,6 +160,7 @@ Arms {} and {}	Ramena {} a {}
 Assemblies that contain themselves	Sestavy, které obsahují samy sebe
 Asset number	Inventární číslo
 Assumed	Předpokládáno
+At most {} pieces can be drawn at once	Najednou lze nakreslit nejvýše tolik částí: {}
 Author of the last revision	Autor poslední revize
 Autotransformer 1-phase	Autotransformátor 1fázový
 Autotransformer 1-phase, adjustable	Autotransformátor 1fázový, nastavitelný
@@ -3011,6 +3012,7 @@ yellow	žlutá
 {} is no luminaire for the ceiling	{} není stropní svítidlo
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} není název vstupu: malá písmena, číslice a _, ne slovo jazyka formátů
 {} is no structure: enter it as =A1+CAB1	{} není struktura: zadejte ji jako =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} není svorka: po částech lze nakreslit jen svorku
 {} is no valid library item of the kind {}: it was not applied	{} není platná položka knihovny druhu {}: nebyla použita
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
@@ -3271,6 +3273,7 @@ yellow	žlutá
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrana před bleskem nemá zdi, podél kterých by vedla: budova nemá místnosti ani střechy
 {}: the module {} of PV array {} has no electrical data	{}: modul {} FV pole {} nemá elektrická data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: páry, kterými prochází proud, neodpovídají přípojným bodům jeho definice funkce, výpočty tam končí
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artikl svorky {} neuvádí žádný přípojný bod, který ještě není nakreslen; zadejte počet částí
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projekt se vrátil ke svému stavu ({}), nebo historie neukazuje, že stav zdroje z něj vznikl. Nahradí se, jen když položku vyberete
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: jmenovitý proud \"{}\" nastavený u přístroje není číslo větší než 0, výpočty berou proud jeho artiklu
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: jmenovitý výkon \"{}\" nastavený u přístroje není číslo větší než 0, výpočty berou výkon jeho artiklu

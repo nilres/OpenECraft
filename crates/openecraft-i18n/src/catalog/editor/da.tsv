@@ -552,6 +552,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klik på punkterne, kurven går gennem · dobbeltklik, {} eller højreklik afslutter splinen · Esc afslutter
 Click to add a node of the route network	Klik for at tilføje en knude i føringsnettet
 Click to add to the selected text.	Klik for at føje til den markerede tekst.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klik for at tegne den næste del · tilslutningspunkter, der ikke er tegnet endnu: {} · Esc afslutter
 Click to insert · Esc cancel	Klik for at indsætte · Esc annullerer
 Click to place a comment	Klik for at placere en kommentar
 Click to place the markup text	Klik for at placere markeringsteksten

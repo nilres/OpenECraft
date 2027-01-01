@@ -383,6 +383,8 @@ Distance of the border from the paper edge in mm	mm cinsinden çerçevenin kâğ
 Distance of the dimension line in mm on the page	Ölçü çizgisinin sayfada mm olarak uzaklığı
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Çizginin ilk noktaya uzaklığı, mm: pozitifse yatay ölçünün üstünde, dikey ölçünün sağında
 Distance of the points of the calculation in mm; 0: by the size of the room	Hesaplama noktalarının mm cinsinden aralığı; 0: odanın boyutuna göre
+Distance to the next piece downwards in mm (default 0)	Sonraki bölüme aşağı doğru mesafe, mm (varsayılan 0)
+Distance to the next piece to the right in mm (default 20)	Sonraki bölüme sağa doğru mesafe, mm (varsayılan 20)
 Distribute vertically (default horizontally)	Dikey dağıt (varsayılan yatay)
 Distributes symbols, texts and graphics evenly between the first and the last one	Sembolleri, metinleri ve grafikleri ilk ve son öğe arasında eşit olarak dağıtır
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Yüklerin eş zamanlılık faktörü (0: IEC 61439-1, tablo 101)
@@ -399,6 +401,7 @@ Draws a circuit from a description on a new page	Bir açıklamaya göre yeni bir
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Bir cihazın fonksiyonunu bir kez daha çizer, örn. tek hat olarak veya bir genel bakış sayfasında: yeni sembol onun verilerini gösterir. Yalnızca tek hat olarak çizilmiş bir fonksiyon çok hatlı sembolünü bu yolla alır. Bir şema sayfasında bir kez daha çizilen klemens, o klemensin bir bölümüdür: orada kablolanır, klemensle birleştirilir ve şeritte tek bir klemenstir. Gösterim türü sayfaya ve sembole göre belirlenir. page ve symbol yerine enclosure verilirse, bir ana fonksiyonun cihazını pano yerleşimine yerleştirir
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Bir sayfayı önizlemesinin gösterdiği gibi SVG olarak çizer; seçenekler: siyah beyaz, öğelere ortalanmış, yazdırılmayan katmanların öğeleriyle, çapraz referanslar olmadan (her biri varsayılan olarak kapalı)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Herhangi bir şekilde dış hattı olan bir bölge çizer: ana fonksiyonu içinde olan cihazlar sayfanınkiler yerine onun yapı tanımlayıcılarını alır
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Bir klemensi bir şema sayfasında yan yana bölümler halinde çizer; her bölüm klemens parçasının sonraki bağlantı noktalarını gösterir: tümü çizilene kadar gereken sayıda veya count kadar. Her bölüm bulunduğu yerde kablolanır ve klemensle birleştirilir (bkz. place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	İki bağlantı noktası arasına tel çizer, ör. -K1:A1 ile -S1:14 arası (belirsiz olanlar için #id:pin, potansiyeller için ad, tanımı olmayan noktalar için 1, 2…)
 Draws a wire through two or more points	İki veya daha fazla noktadan geçen bir tel çizer
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Telleri şema sayfalarında ve PDF / SVG dışa aktarımında kendi renklerinde veya siyah çizer
@@ -652,6 +655,7 @@ Item id of the function it shows; 0: a function of its own	Gösterdiği fonksiyo
 Item id of the symbol (list_placements)	Sembolün öğe kimliği (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Fonksiyonun sembolünün veya yerleştirmelerinden birinin sembolünün öğe kimliği (list_placements)
 Item id of the symbol or the panel item (list_placements)	Sembolün veya pano yerleşimindeki öğenin öğe kimliği (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	Klemensin veya bölümlerinden birinin öğe kimliği (get_strip)
 Item ids	Öğe kimlikleri
 Item numbers	Öğe numaraları
 Item the first end follows, 0 for the face	Birinci ucun izlediği öğe, yüzey için 0
@@ -1069,6 +1073,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Kablonun damar sayısı
 Number of equal bars	Aynı baraların sayısı
 Number of indexed values (0 = a single value)	İndeksli değer sayısı (0 = tek bir değer)
 Number of objects of the group to skip (default 0)	Grubun atlanacak nesne sayısı (varsayılan 0)
+Number of pieces (default: until all connection points of the part are drawn)	Bölüm sayısı (varsayılan: parçanın tüm bağlantı noktaları çizilene kadar)
 Number of rows	Satır sayısı
 Number of the control point along the route, from 1	Güzergâh boyunca ara noktanın numarası, 1'den başlar
 Number of the control point along the route, from 1 (all if missing)	Güzergâh boyunca ara noktanın numarası, 1'den başlar (yoksa tümü)
@@ -1712,6 +1717,7 @@ The number of cores must be from 1 to 60	Damar sayısı 1 ile 60 arasında olmal
 The number of the first rung of the ladder (default 1)	Merdivenin ilk basamağının numarası (varsayılan 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Kütüphane öğelerinin arandığı projenin sıralı standartları, ilk eşleşmeden General'e kadar
 The pages to move (names separated by commas)	Taşınacak sayfalar (adlar virgülle ayrılır)
+The pieces would lie on one another: give dx or dy	Bölümler üst üste gelirdi: dx veya dy verin
 The plinth height must not be negative	Kaide yüksekliği negatif olamaz
 The plot frame {} is in use	Çizim çerçevesi {} kullanımda
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Çizim çerçevesi {}, {} sayfaları tarafından kullanılıyor: bu değişiklikten sonra projenin hiçbir standardında olmazdı
@@ -1953,8 +1959,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Proje için list_prompts içindeki bir istemin metnini yazar
 X of the point in mm from the left of the enclosure	Noktanın panonun solundan mm cinsinden X değeri
 X position in mm	mm cinsinden X konumu
+X position of the first piece in mm	İlk bölümün X konumu, mm
 Y of the point in mm from the top of the enclosure	Noktanın panonun üstünden mm cinsinden Y değeri
 Y position in mm (downwards)	mm cinsinden Y konumu (aşağı doğru)
+Y position of the first piece in mm (downwards)	İlk bölümün Y konumu, mm (aşağı doğru)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" bir köşe değil: virgülle iki sayı, ör. 60,40
 along needs the side auto	along, auto tarafını gerektirir
 any, wires, cables or tubes	any, wires, cables veya tubes

@@ -355,6 +355,8 @@ Distance of devices to the plate edge	장치와 플레이트 가장자리 간 �
 Distance of the border from the paper edge in mm	용지 가장자리에서 테두리까지의 거리(mm)
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	첫 번째 점에서 선까지의 거리(mm): 양수이면 수평 치수의 위, 수직 치수의 오른쪽
 Distance of the points of the calculation in mm; 0: by the size of the room	계산 점의 간격(mm); 0: 방의 크기에 따름
+Distance to the next piece downwards in mm (default 0)	다음 조각까지의 아래쪽 거리(mm, 기본값 0)
+Distance to the next piece to the right in mm (default 20)	다음 조각까지의 오른쪽 거리(mm, 기본값 20)
 Distribute vertically (default horizontally)	세로로 분포(기본값 가로)
 Distributes symbols, texts and graphics evenly between the first and the last one	심볼, 텍스트 및 그래픽을 첫 번째와 마지막 항목 사이에 균등하게 분포합니다
 Diversity factor of the loads (0: IEC 61439-1, table 101)	부하의 부등률(0: IEC 61439-1, 표 101)
@@ -371,6 +373,7 @@ Draws a circuit from a description on a new page	설명에 따라 새 페이지�
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	장치의 기능을 한 번 더 그립니다(예: 단선으로 또는 개요 페이지에). 새 심볼은 해당 기능의 데이터를 표시합니다. 단선으로만 그려진 기능은 이 방법으로 복선 심볼을 받습니다. 회로도 페이지에 한 번 더 그린 단자는 그 단자의 조각입니다. 그 위치에서 배선되고 단자와 연결되며 단자대에서는 하나의 단자입니다. 표현 유형은 페이지와 심볼에 따라 정해집니다. page와 symbol 대신 enclosure를 지정하면 주 기능의 장치를 패널 레이아웃에 배치합니다
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	미리 보기에 표시되는 대로 페이지를 SVG로 그립니다; 옵션: 단색, 항목 중심, 인쇄되지 않는 레이어의 항목 포함, 상호 참조 없음 (모두 기본값은 꺼짐)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	임의 모양의 윤곽을 가진 영역을 그립니다. 주 기능이 그 안에 있는 장치는 페이지 대신 그 구조 식별자를 받습니다
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	단자를 여러 조각으로 나누어 회로도 페이지에 한 줄로 그립니다. 각 조각은 해당 부품의 다음 연결 지점을 표시합니다. 개수는 모두 그려질 때까지 필요한 만큼이거나 count입니다. 각 조각은 놓인 위치에서 배선되며 단자와 연결됩니다(place_function 참조)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	두 연결 지점 사이에 전선을 그립니다(예: -K1:A1에서 -S1:14로). 모호한 경우 #id:pin, 전위는 이름, 명칭 없는 지점은 1, 2…
 Draws a wire through two or more points	두 개 이상의 점을 지나는 전선을 그립니다
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	회로도 페이지와 PDF / SVG 내보내기에서 전선을 해당 색상 또는 검정으로 그립니다
@@ -619,6 +622,7 @@ Item id of the function it shows; 0: a function of its own	표시하는 기능�
 Item id of the symbol (list_placements)	심볼의 항목 ID(list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	기능의 심볼 또는 해당 배치 중 하나의 심볼의 항목 ID(list_placements)
 Item id of the symbol or the panel item (list_placements)	심볼 또는 패널 레이아웃 항목의 항목 ID(list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	단자 또는 그 조각 중 하나의 항목 ID(get_strip)
 Item ids	항목 ID
 Item numbers	항목 번호
 Item the first end follows, 0 for the face	첫 번째 끝이 따라가는 요소, 면은 0
@@ -1003,6 +1007,7 @@ Number of cores of the cable (default: 3, three-phase 5)	케이블의 심선 수
 Number of equal bars	동일한 바의 수
 Number of indexed values (0 = a single value)	인덱스 값의 수(0 = 단일 값)
 Number of objects of the group to skip (default 0)	건너뛸 그룹 객체 수 (기본값 0)
+Number of pieces (default: until all connection points of the part are drawn)	조각 수(기본값: 부품의 모든 연결 지점이 그려질 때까지)
 Number of rows	행 수
 Number of the control point along the route, from 1	경로를 따른 경유점 번호(1부터)
 Number of the control point along the route, from 1 (all if missing)	경로를 따른 경유점 번호(1부터, 생략 시 전부)
@@ -1611,6 +1616,7 @@ The number of cores must be from 1 to 60	심선 수는 1에서 60 사이여야 �
 The number of the first rung of the ladder (default 1)	래더의 첫 번째 가로줄 번호(기본값 1)
 The ordered standards of the project that library items are looked up in, first match down to General	라이브러리 항목을 찾는 프로젝트의 순서 있는 표준. 첫 일치부터 General까지
 The pages to move (names separated by commas)	이동할 페이지(이름을 쉼표로 구분)
+The pieces would lie on one another: give dx or dy	조각이 서로 겹칩니다: dx 또는 dy를 지정하십시오
 The plinth height must not be negative	받침대 높이는 음수일 수 없습니다
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	플롯 프레임 {}은(는) 페이지 {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어느 표준에도 없게 됩니다
@@ -1841,8 +1847,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	프로젝트에 대해 list_prompts 지시문의 텍스트를 작성합니다
 X of the point in mm from the left of the enclosure	외함 왼쪽부터 점의 X(mm)
 X position in mm	X 위치(mm)
+X position of the first piece in mm	첫 번째 조각의 X 위치(mm)
 Y of the point in mm from the top of the enclosure	외함 위쪽부터 점의 Y(mm)
 Y position in mm (downwards)	Y 위치(mm, 아래쪽 방향)
+Y position of the first piece in mm (downwards)	첫 번째 조각의 Y 위치(mm, 아래쪽으로)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\"은(는) 모서리가 아닙니다: 쉼표로 구분한 두 숫자, 예: 60,40
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes

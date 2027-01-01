@@ -359,6 +359,8 @@ Distance of devices to the plate edge	Расстояние от устройст
 Distance of the border from the paper edge in mm	Расстояние от рамки до края бумаги в мм
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Расстояние линии от первой точки в мм: положительное выше горизонтального, справа от вертикального размера
 Distance of the points of the calculation in mm; 0: by the size of the room	Расстояние между точками расчёта в mm; 0: по размеру помещения
+Distance to the next piece downwards in mm (default 0)	Расстояние до следующей части вниз в мм (по умолчанию 0)
+Distance to the next piece to the right in mm (default 20)	Расстояние до следующей части вправо в мм (по умолчанию 20)
 Distribute vertically (default horizontally)	Распределить по вертикали (по умолчанию по горизонтали)
 Distributes symbols, texts and graphics evenly between the first and the last one	Равномерно распределяет символы, тексты и графику между первым и последним
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коэффициент одновременности нагрузок (0: IEC 61439-1, таблица 101)
@@ -375,6 +377,7 @@ Draws a circuit from a description on a new page	Рисует цепь по оп
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Чертит функцию устройства ещё раз, например однолинейно или на листе обзора: новый символ показывает её данные. Функция, начерченная только однолинейно, получает так свой многолинейный символ. Клемма, начерченная ещё раз на листе схемы, является её частью: подключается там, соединена с клеммой и образует в колодке одну клемму. Тип представления определяется листом и символом. С enclosure вместо page и symbol размещает устройство главной функции в компоновке шкафа
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Рисует страницу в SVG так, как её показывает предварительный просмотр; параметры: в чёрно-белом виде, с центром на элементах, с элементами непечатаемых слоёв, без перекрёстных ссылок (каждый по умолчанию выключен)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Рисует область с контуром любой формы: устройства, главная функция которых лежит в ней, получают её обозначения структуры вместо обозначений листа
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Чертит клемму частями в ряд на листе схемы, каждая показывает следующие точки подключения её изделия: столько частей, сколько нужно, чтобы начертить все, или count. Каждая часть подключается там, где стоит, и соединена с клеммой (см. place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Рисует провод между двумя точками подключения, например от -K1:A1 к -S1:14 (#id:pin для неоднозначных, имя для потенциалов, 1, 2… для точек без обозначения)
 Draws a wire through two or more points	Рисует провод через две или более точек
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Рисует провода на листах схем и при экспорте в PDF / SVG их цветом или чёрным
@@ -625,6 +628,7 @@ Item id of the function it shows; 0: a function of its own	Id элемента �
 Item id of the symbol (list_placements)	ID элемента символа (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID элемента символа функции или одного из её размещений (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID элемента символа или элемента компоновки шкафа (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	ID элемента клеммы или одной из её частей (get_strip)
 Item ids	ID элементов
 Item numbers	Номера элементов
 Item the first end follows, 0 for the face	Элемент, за которым следует первый конец, 0 – поверхность
@@ -1018,6 +1022,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Число жил ка�
 Number of equal bars	Число одинаковых шин
 Number of indexed values (0 = a single value)	Число индексированных значений (0 = одно значение)
 Number of objects of the group to skip (default 0)	Число пропускаемых объектов группы (по умолчанию 0)
+Number of pieces (default: until all connection points of the part are drawn)	Количество частей (по умолчанию: пока не будут начерчены все точки подключения изделия)
 Number of rows	Число строк
 Number of the control point along the route, from 1	Номер опорной точки вдоль трассы, начиная с 1
 Number of the control point along the route, from 1 (all if missing)	Номер опорной точки вдоль трассы, начиная с 1 (все, если не указан)
@@ -1633,6 +1638,7 @@ The number of cores must be from 1 to 60	Число жил должно быть
 The number of the first rung of the ladder (default 1)	Номер первой ступени лестницы (по умолчанию 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядоченные стандарты проекта, в которых ищутся элементы библиотеки, от первого совпадения до General
 The pages to move (names separated by commas)	Перемещаемые страницы (имена через запятую)
+The pieces would lie on one another: give dx or dy	Части лежали бы друг на друге: укажите dx или dy
 The plinth height must not be negative	Высота цоколя не может быть отрицательной
 The plot frame {} is in use	Рамка листа {} используется
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Рамка листа {} используется листами {}: после этого изменения её не было бы ни в одном стандарте проекта
@@ -1866,8 +1872,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Записывает текст промпта из list_prompts для проекта
 X of the point in mm from the left of the enclosure	X точки в мм от левого края корпуса
 X position in mm	Положение по X в мм
+X position of the first piece in mm	Позиция X первой части в мм
 Y of the point in mm from the top of the enclosure	Y точки в мм от верхнего края корпуса
 Y position in mm (downwards)	Положение по Y в мм (вниз)
+Y position of the first piece in mm (downwards)	Позиция Y первой части в мм (вниз)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	«{}» не угол: два числа через запятую, напр. 60,40
 along needs the side auto	along требует сторону auto
 any, wires, cables or tubes	any, wires, cables или tubes

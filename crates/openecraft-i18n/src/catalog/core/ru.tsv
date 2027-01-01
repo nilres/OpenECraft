@@ -158,6 +158,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Плечи {} и {}
 Asset number	Инвентарный номер
 Assumed	Принято
+At most {} pieces can be drawn at once	За один раз можно начертить не более {} частей
 Author of the last revision	Автор последней ревизии
 Autotransformer 1-phase	Автотрансформатор однофазный
 Autotransformer 1-phase, adjustable	Автотрансформатор однофазный, регулируемый
@@ -3007,6 +3008,7 @@ yellow	жёлтый
 {} is no luminaire for the ceiling	{} не является светильником для потолка
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не является именем входа: строчные латинские буквы, цифры и _, не слово языка форматов
 {} is no structure: enter it as =A1+CAB1	{} не является структурой: введите её в виде =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} не является клеммой: частями можно начертить только клемму
 {} is no valid library item of the kind {}: it was not applied	{} не является допустимым элементом библиотеки вида {}: он не применён
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
@@ -3267,6 +3269,7 @@ yellow	жёлтый
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
 {}: the module {} of PV array {} has no electrical data	{}: у модуля {} фотоэлектрического поля {} нет электрических данных
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: пары, через которые проходит ток, не соответствуют точкам подключения его определения функции, расчёты останавливаются там
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: изделие клеммы {} не называет ни одной ещё не начерченной точки подключения; укажите количество частей
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: проект вернулся к своему состоянию ({}), или история не показывает, что состояние источника получено из него. Оно заменяется, только если вы выберете элемент
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: номинальный ток \"{}\", заданный для устройства, не является числом больше 0, расчёты берут ток его изделия
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: номинальная мощность \"{}\", заданная для устройства, не является числом больше 0, расчёты берут мощность его изделия

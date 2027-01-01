@@ -360,6 +360,8 @@ Distance of devices to the plate edge	Odstęp urządzeń od krawędzi płyty
 Distance of the border from the paper edge in mm	Odległość ramki od krawędzi papieru w mm
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Odległość linii od pierwszego punktu w mm: dodatnia nad wymiarem poziomym, na prawo od pionowego
 Distance of the points of the calculation in mm; 0: by the size of the room	Odstęp między punktami obliczeń w mm; 0: według rozmiaru pomieszczenia
+Distance to the next piece downwards in mm (default 0)	Odległość do następnej części w dół w mm (domyślnie 0)
+Distance to the next piece to the right in mm (default 20)	Odległość do następnej części w prawo w mm (domyślnie 20)
 Distribute vertically (default horizontally)	Rozmieść w pionie (domyślnie w poziomie)
 Distributes symbols, texts and graphics evenly between the first and the last one	Rozmieszcza symbole, teksty i grafikę równomiernie między pierwszym a ostatnim
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Współczynnik jednoczesności odbiorników (0: IEC 61439-1, tabela 101)
@@ -376,6 +378,7 @@ Draws a circuit from a description on a new page	Rysuje obwód według opisu na 
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Rysuje funkcję urządzenia jeszcze raz, np. jednokreskowo lub na stronie przeglądu: nowy symbol pokazuje jej dane. Funkcja narysowana tylko jednokreskowo otrzymuje w ten sposób swój symbol wielokreskowy. Zacisk narysowany jeszcze raz na stronie schematu jest jego częścią: tam okablowaną, połączoną z zaciskiem i stanowiącą z nim jeden zacisk na listwie. Typ reprezentacji wynika ze strony i symbolu. Z enclosure zamiast page i symbol umieszcza urządzenie funkcji głównej w zabudowie szafy
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Rysuje stronę jako SVG tak, jak pokazuje ją podgląd; opcje: czarno-biało, wyśrodkowaną na elementach, z elementami warstw, które nie są drukowane, bez odsyłaczy (każda domyślnie wyłączona)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Rysuje obszar o obrysie dowolnego kształtu: urządzenia, których funkcja główna w nim leży, przejmują jego oznaczenia struktury zamiast oznaczeń strony
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Rysuje zacisk w częściach w jednym rzędzie na stronie schematu, każdą z następnymi punktami połączeń jego artykułu: tyle, ile potrzeba, aby wszystkie były narysowane, albo count. Każda część jest okablowana tam, gdzie stoi, i połączona z zaciskiem (zobacz place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Rysuje przewód między dwoma punktami połączeń, np. -K1:A1 do -S1:14 (#id:pin dla niejednoznacznych, nazwa dla potencjałów, 1, 2… dla punktów bez oznaczenia)
 Draws a wire through two or more points	Rysuje przewód przez dwa lub więcej punktów
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Rysuje przewody w ich kolorze na stronach schematu i w eksporcie PDF / SVG lub na czarno
@@ -627,6 +630,7 @@ Item id of the function it shows; 0: a function of its own	Id elementu funkcji, 
 Item id of the symbol (list_placements)	Identyfikator elementu symbolu (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Identyfikator elementu symbolu funkcji lub jednego z jej umieszczeń (list_placements)
 Item id of the symbol or the panel item (list_placements)	Identyfikator elementu symbolu lub elementu zabudowy szafy (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	ID elementu zacisku lub jednej z jego części (get_strip)
 Item ids	Identyfikatory elementów
 Item numbers	Numery elementów
 Item the first end follows, 0 for the face	Element, za którym podąża pierwszy koniec, 0 dla powierzchni
@@ -1020,6 +1024,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Liczba żył kabla (dom
 Number of equal bars	Liczba jednakowych szyn
 Number of indexed values (0 = a single value)	Liczba wartości indeksowanych (0 = pojedyncza wartość)
 Number of objects of the group to skip (default 0)	Liczba pomijanych obiektów grupy (domyślnie 0)
+Number of pieces (default: until all connection points of the part are drawn)	Liczba części (domyślnie: aż wszystkie punkty połączeń artykułu będą narysowane)
 Number of rows	Liczba wierszy
 Number of the control point along the route, from 1	Numer punktu pośredniego wzdłuż trasy, od 1
 Number of the control point along the route, from 1 (all if missing)	Numer punktu pośredniego wzdłuż trasy, od 1 (wszystkie, jeśli brak)
@@ -1635,6 +1640,7 @@ The number of cores must be from 1 to 60	Liczba żył musi wynosić od 1 do 60
 The number of the first rung of the ladder (default 1)	Numer pierwszego szczebla drabinki (domyślnie 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Uporządkowane normy projektu, w których szuka się elementów biblioteki, od pierwszego trafienia aż do General
 The pages to move (names separated by commas)	Strony do przeniesienia (nazwy oddzielone przecinkami)
+The pieces would lie on one another: give dx or dy	Części leżałyby jedna na drugiej: podaj dx lub dy
 The plinth height must not be negative	Wysokość cokołu nie może być ujemna
 The plot frame {} is in use	Ramka rysunku {} jest używana
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Ramka rysunku {} jest używana przez strony {}: po tej zmianie żadna norma projektu by jej nie miała
@@ -1870,8 +1876,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Zapisuje tekst promptu z list_prompts dla projektu
 X of the point in mm from the left of the enclosure	X punktu w mm od lewej strony obudowy
 X position in mm	Położenie X w mm
+X position of the first piece in mm	Pozycja X pierwszej części w mm
 Y of the point in mm from the top of the enclosure	Y punktu w mm od góry obudowy
 Y position in mm (downwards)	Położenie Y w mm (w dół)
+Y position of the first piece in mm (downwards)	Pozycja Y pierwszej części w mm (w dół)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}” nie jest narożnikiem: dwie liczby z przecinkiem, np. 60,40
 along needs the side auto	along wymaga strony auto
 any, wires, cables or tubes	any, wires, cables lub tubes
