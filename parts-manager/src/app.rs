@@ -1,6 +1,7 @@
 //! Main window of the parts manager: connection, part tree, part editor.
 
 use openecraft_i18n::{tr, tr_args, tr_const, tr_fmt};
+use crate::check::Check;
 use crate::session::{FollowUp, Session};
 use egui::{Key, KeyboardShortcut, Modifiers, RichText};
 use openecraft_parts::{date_from_unix, to_csv, PartFilter};
@@ -82,6 +83,7 @@ pub struct ManagerApp {
     require_encryption: bool,
     view: View,
     makers: openecraft_ui::manufacturers::State,
+    check: Check,
     /// Kind of the next uploaded file (`None`: by file name).
     attach_kind: Option<AttachmentKind>,
     user_name: String,
@@ -99,6 +101,8 @@ pub struct ManagerApp {
 const URL_KEY: &str = "server_url";
 const LOGOS_KEY: &str = "show_logos";
 const ENCRYPTION_KEY: &str = "require_encryption";
+/// The checks of the parts that are left out.
+const WITHOUT_KEY: &str = "checks_left_out";
 /// Largest logo the server takes.
 const MAX_LOGO: usize = 512 * 1024;
 
@@ -131,6 +135,7 @@ impl ManagerApp {
             require_encryption,
             view: View::Parts,
             makers: Default::default(),
+            check: Check { without: cc.storage.and_then(|s| eframe::get_value(s, WITHOUT_KEY)).unwrap_or_default(), ..Default::default() },
             attach_kind: None,
             user_name: String::new(),
             password: String::new(),
@@ -175,7 +180,11 @@ impl ManagerApp {
                 }
                 _ => {}
             }
-            match self.session.apply(&reply) {
+            let follow = self.session.apply(&reply);
+            if matches!(reply, Reply::Parts(Ok(_)) | Reply::Saved(Ok(_)) | Reply::Deleted(_, Ok(())) | Reply::Manufacturers(Ok(_)) | Reply::ManufacturersSaved(Ok(_))) {
+                self.check_parts();
+            }
+            match follow {
                 Some(FollowUp::Reload) => self.client.download(ctx),
                 Some(FollowUp::Delete(number)) => self.client.delete(ctx, &number),
                 Some(FollowUp::Upload(parts)) => self.client.upload(ctx, &parts),
@@ -232,6 +241,11 @@ impl ManagerApp {
                 };
             }
         }
+    }
+
+    /// Checks the parts while the window with the findings is open.
+    fn check_parts(&mut self) {
+        self.check.run(&self.session.parts, &self.session.makers);
     }
 
     /// Opens a part or starts a new one, asking first if changes would be lost.
@@ -410,6 +424,11 @@ impl ManagerApp {
             if ui.add_enabled(!self.client.busy() && connected, egui::Button::new(tr("⟳ Reload"))).on_hover_text(tr("Load all parts from the server again")).clicked() {
                 self.client.download(&ctx);
             }
+            let check = ui.add_enabled(connected, egui::Button::selectable(self.check.open, tr("Check parts")));
+            if check.on_hover_text(tr("Checks all parts: their properties, parts they name that are missing, ERP and PDM numbers several parts share, and replacements of discontinued parts")).clicked() {
+                self.check.open = !self.check.open;
+                self.check_parts();
+            }
             ui.menu_button(tr("Import / export"), |ui| {
                 if ui
                     .add_enabled(writable, egui::Button::new(tr("⬆ Upload parts file (CSV / JSON)…")))
@@ -445,7 +464,7 @@ impl ManagerApp {
             let refs: Vec<_> = self.session.parts.iter().collect();
             let before = self.session.selected().map(String::from);
             let mut selected = before.clone();
-            pe::part_tree(ui, "parts", &refs, &self.filter, &Default::default(), &mut selected);
+            pe::part_tree_checked(ui, "parts", &refs, &self.filter, &Default::default(), &mut selected, false, None, self.check.marks());
             if selected != before {
                 self.open(selected);
             }
@@ -850,6 +869,7 @@ impl eframe::App for ManagerApp {
             // The status was made in the language before.
             self.shown_lang = openecraft_i18n::lang();
             self.client.status.clear();
+            self.check_parts();
         }
         if ctx.input_mut(|i| i.consume_shortcut(&KeyboardShortcut::new(Modifiers::COMMAND, Key::S))) && self.writable() {
             self.save(&ctx);
@@ -881,6 +901,15 @@ impl eframe::App for ManagerApp {
                 egui::CentralPanel::default().show(ui, |ui| self.user_editor(ui));
             }
         }
+        if self.view == View::Parts {
+            let (number, again) = self.check.window(&ctx, self.session.selected());
+            if again {
+                self.check_parts();
+            }
+            if number.is_some() {
+                self.open(number);
+            }
+        }
         self.dialogs(&ctx);
         self.legal_window(&ctx);
         openecraft_ui::encryption::trust_dialog(&ctx);
@@ -896,6 +925,7 @@ impl eframe::App for ManagerApp {
         eframe::set_value(storage, URL_KEY, &self.client.url);
         eframe::set_value(storage, LOGOS_KEY, &self.show_logos);
         eframe::set_value(storage, ENCRYPTION_KEY, &self.require_encryption);
+        eframe::set_value(storage, WITHOUT_KEY, &self.check.without);
         eframe::set_value(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::lang().code());
         eframe::set_value(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::lang().code());
     }
