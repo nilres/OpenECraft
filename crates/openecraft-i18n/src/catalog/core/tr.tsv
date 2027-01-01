@@ -208,6 +208,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni 
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
 Bonding {}	Eşpotansiyel bağlantı {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Sayfa ağacına göre (structure, varsayılan) veya sayfa türü başına bir grupta (page_type) yer imleri
 Both ends	Her iki uç
 Bounce time	Sıçrama süresi
 Brake (electromagnetic)	Fren (elektromanyetik)
@@ -2672,6 +2673,7 @@ Unknown kind of furniture: {}	Bilinmeyen mobilya türü: {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown object: {}	Bilinmeyen nesne: {}
+Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
@@ -2680,6 +2682,7 @@ Unknown tool {}	Bilinmeyen takım {}
 Unknown type {}	Bilinmeyen tip {}
 Unknown use of a room: {}	Bir odanın bilinmeyen kullanımı: {}
 Unknown variable {}	Bilinmeyen değişken {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Bilinmeyen yakınlaştırma {}: keep, page veya yüzde 10 ile 1600 arası
 Unused connection points	Kullanılmayan bağlantı noktaları
 Upper limit of the setting range	Ayar aralığının üst sınırı
 Upstream	Üst kademe
@@ -2745,6 +2748,7 @@ Wearing part	Aşınan parça
 Weld stud	Kaynak saplaması
 Weld studs	Kaynak saplamaları
 Wetted material	Akışkanla temas eden malzeme
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Sayfadaki bir yere giden bağlantının gösterdiği: keep (görüntüleyicinin yakınlaştırması, varsayılan), page (tüm sayfa) veya çizim boyutunun yüzdesi, ör. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Camdaki kirin gün ışığından bıraktığı pay 0'ın üzerinde ve en çok 1'dir
 What the floor plan sheets draw beside their rooms, such as legends and notes	Kat planı sayfalarının odalarının yanına çizdikleri, örneğin lejantlar ve notlar
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Bir referansta biten {} telin nerede devam ettiği: diğer sayfanın hiçbir referansı geri göstermiyor

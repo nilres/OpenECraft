@@ -207,6 +207,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Провідник �
 Bonding conductor {} – {} has no cross-section	Провідник вирівнювання потенціалів {} – {} не має перерізу
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Провідник вирівнювання потенціалів {} – {} має {} мм², потрібно щонайменше {} мм²
 Bonding {}	Вирівнювання потенціалів {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Закладки за деревом сторінок (structure, типово) або групою на кожен тип сторінки (page_type)
 Both ends	Обидва кінці
 Bounce time	Час брязкоту
 Brake (electromagnetic)	Гальмо (електромагнітне)
@@ -2659,6 +2660,7 @@ Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown object: {}	Невідомий об’єкт: {}
+Unknown order of the bookmarks: {}	Невідомий порядок закладок: {}
 Unknown placeholder {} in the file name	Невідомий заповнювач {} в імені файлу
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
@@ -2667,6 +2669,7 @@ Unknown tool {}	Невідомий інструмент {}
 Unknown type {}	Невідомий тип {}
 Unknown use of a room: {}	Невідоме призначення приміщення: {}
 Unknown variable {}	Невідома змінна {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Невідомий масштаб {}: keep, page або від 10 до 1600 відсотків
 Unused connection points	Невикористані точки підключення
 Upper limit of the setting range	Верхня межа діапазону налаштування
 Upstream	Вище за схемою
@@ -2732,6 +2735,7 @@ Wearing part	Швидкозношувана деталь
 Weld stud	Приварна шпилька
 Weld studs	Приварні шпильки
 Wetted material	Матеріал, що контактує із середовищем
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Що показує посилання на місце сторінки: keep (масштаб переглядача, типово), page (уся сторінка) або відсоток від розміру креслення, напр. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Те, що забруднення залишає від денного світла на склі, більше за 0 і не більше за 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Те, що аркуші планів приміщень малюють поруч зі своїми приміщеннями, наприклад легенди та примітки
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Де продовжуються проводи, що закінчуються на посиланні ({}): жодне посилання іншого аркуша не вказує назад

@@ -406,3 +406,21 @@ fn a_pdf_for_fast_web_view_keeps_what_it_shows() {
     let (a, b) = (openecraft_pdf::pdf_comments::read(&plain).unwrap(), openecraft_pdf::pdf_comments::read(&fast).unwrap());
     assert_eq!(format!("{a:?}"), format!("{b:?}"));
 }
+
+#[test]
+fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
+    let prj = demo_project();
+    // With the reports: their rows link to places on the pages.
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    let run = |a: Value| {
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+    };
+    assert!(run(json!({ "zoom": "150" })).unwrap().contains(" 1.5000] >>"));
+    let top = |pdf: &str| pdf.matches("/Parent 4 0 R").count();
+    assert!(top(&run(json!({ "bookmarks": "page_type" })).unwrap()) < top(&run(json!({})).unwrap()));
+    assert!(run(json!({ "zoom": "huge" })).is_err());
+    assert!(run(json!({ "bookmarks": "colour" })).is_err());
+}
