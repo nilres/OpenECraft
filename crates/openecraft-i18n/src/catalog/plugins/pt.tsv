@@ -695,7 +695,7 @@ Length in mm (action length)	Comprimento em mm (ação length)
 Length inside an enclosure per end in metres	Comprimento dentro de um gabinete por extremidade em metros
 Length of a shield pigtail in mm	Comprimento de um rabicho da blindagem em mm
 Letter-code class (list_letter_codes), e.g. relay	Classe do código de letras (list_letter_codes), p. ex. relay
-Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 3, 4+, 5- with letters=keep become 1, 1+, 1-) or each (a number for every level)	Níveis de um bloco: designation (níveis que compartilham uma designação continuam compartilhando uma; padrão), block (um número para o bloco, de modo que 3, 4+, 5- com letters=keep viram 1, 1+, 1-) ou each (um número para cada nível)
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Níveis de um bloco: designation (níveis que compartilham uma designação continuam compartilhando uma; padrão), block (um número para o bloco, de modo que 7, 8a, 9b com letters=keep viram 1, 1a, 1b) ou each (um número para cada nível)
 Library id or customer rule set name to no longer verify against	ID da biblioteca ou nome do conjunto de regras do cliente com base no qual não verificar mais
 Library id or customer rule set name to verify against	ID da biblioteca ou nome do conjunto de regras do cliente com base no qual verificar
 Library the symbols are listed under (default: KiCad)	Biblioteca na qual os símbolos são listados (padrão: KiCad)
