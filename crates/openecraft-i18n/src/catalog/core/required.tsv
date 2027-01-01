@@ -147,6 +147,7 @@ A released revision is changed or deleted by a person only: in the Revisions pan
 A revision or checkpoint {} exists already	Eine Revision oder ein Zwischenstand {} existiert bereits	Une révision ou un point de contrôle {} existe déjà	Ya existe una revisión o un punto de control {}
 A room goes before or after another room	Ein Raum kommt vor oder hinter einen anderen Raum	Une salle se place avant ou après une autre salle	Una sala va antes o después de otra sala
 A room needs at least four walls	Ein Raum braucht mindestens vier Wände	Une salle doit avoir au moins quatre murs	Una sala necesita al menos cuatro paredes
+A round cutout has no turn and no corner radius	Ein runder Ausschnitt hat keine Drehung und keinen Eckenradius	Une découpe ronde n'a ni rotation ni rayon d'angle	Un recorte redondo no tiene giro ni radio de esquina
 A route cannot lie under or over itself	Ein Weg kann nicht unter oder über sich selbst liegen	Un parcours ne peut pas se trouver sous ou sur lui-même	Un recorrido no puede estar debajo o encima de sí mismo
 A routing rule leads a wire, or all wires and cables it applies to, through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit them or lies on no way of theirs; the other steps still hold. Fix: change or remove the rule, or open the way.	Eine Verlegeregel führt einen Draht oder alle Drähte und Kabel, für die sie gilt, durch Kabelkanäle und Verlegewege oder um sie herum. Ein Schritt wird übersprungen, wenn sein Kanal oder Weg fehlt, gesperrt ist, sie nicht zulässt oder auf keinem ihrer Wege liegt; die anderen Schritte gelten weiter. Abhilfe: die Regel ändern oder entfernen oder den Weg öffnen.	Une règle de routage guide un fil, ou tous les fils et câbles auxquels elle s'applique, par des goulottes et chemins de routage ou les leur fait éviter. Une étape est ignorée quand sa goulotte ou son chemin n'existe plus, est bloqué, ne les admet pas ou n'est sur aucun de leurs trajets ; les autres étapes restent valables. Correction : modifier ou supprimer la règle, ou ouvrir le passage.	Una regla de tendido guía un hilo, o todos los hilos y cables a los que se aplica, por canaletas y rutas de tendido o hace que las eviten. Un paso se omite cuando su canaleta o ruta ya no existe, está bloqueada, no los admite o no está en ninguno de sus caminos; los demás pasos siguen valiendo. Solución: cambiar o eliminar la regla, o abrir el camino.
 A rule of electromagnetic compatibility is not kept: a motor cable of a converter or a cable with analogue signals is not shielded, a shield is not connected at both ends, power and signals share a cable, or the supply has no surge protection. Fix: choose a shielded cable, connect its shield, lead the signals in a cable of their own, or add a surge protective device.	Eine Regel der elektromagnetischen Verträglichkeit ist nicht eingehalten: Ein Motorkabel eines Umrichters oder ein Kabel mit Analogsignalen ist nicht geschirmt, ein Schirm ist nicht beidseitig aufgelegt, Leistung und Signale teilen sich ein Kabel, oder die Einspeisung hat keinen Überspannungsschutz. Behebung: Ein geschirmtes Kabel wählen, den Schirm auflegen, die Signale in einem eigenen Kabel führen oder ein Überspannungsschutzgerät hinzufügen.	Une règle de compatibilité électromagnétique n'est pas respectée : un câble moteur de variateur ou un câble de signaux analogiques n'est pas blindé, un blindage n'est pas raccordé aux deux extrémités, puissance et signaux partagent un câble, ou l'alimentation n'a pas de parafoudre. Correction : choisir un câble blindé, raccorder son blindage, faire passer les signaux dans un câble séparé ou ajouter un parafoudre.	No se cumple una regla de compatibilidad electromagnética: un cable de motor de un variador o un cable con señales analógicas no está apantallado, una pantalla no está conectada en ambos extremos, potencia y señales comparten cable, o la acometida no tiene protección contra sobretensiones. Corrección: elegir un cable apantallado, conectar su pantalla, llevar las señales en un cable propio o añadir un protector contra sobretensiones.
@@ -804,6 +805,7 @@ Daylight {} lx, {} lx at the darkest point	Tageslicht {} lx, {} lx am dunkelsten
 Daylight: no window to the sky	Tageslicht: kein Fenster zum Himmel	Lumière du jour : aucune fenêtre vers le ciel	Luz diurna: ninguna ventana hacia el cielo
 Daylight: the room has no window to the sky, asked for {}	Tageslicht: der Raum hat kein Fenster zum Himmel, gefordert {}	Lumière du jour : la salle n'a aucune fenêtre vers le ciel, demandé {}	Luz diurna: la sala no tiene ninguna ventana hacia el cielo, requerido {}
 Decide on revision {} as {} {}	Über Revision {} entscheiden als {} {}	Décider de la révision {} en tant que {} {}	Decidir sobre la revisión {} como {} {}
+Decimal places of new dimensions	Nachkommastellen neuer Bemaßungen	Décimales des nouvelles cotations	Decimales de las cotas nuevas
 Default folder of libraries	Standardordner der Bibliotheken	Dossier par défaut des bibliothèques	Carpeta predeterminada de las bibliotecas
 Default folder of projects	Standardordner der Projekte	Dossier par défaut des projets	Carpeta predeterminada de los proyectos
 Default folder of templates	Standardordner der Vorlagen	Dossier par défaut des modèles	Carpeta predeterminada de las plantillas
@@ -898,6 +900,7 @@ Disconnector 4-pole, lockable	Trennschalter 4-polig, abschließbar	Sectionneur 4
 Dishwasher	Geschirrspüler	Lave-vaisselle	Lavavajillas
 Displacement	Verdrängungsvolumen	Cylindrée	Cilindrada
 Distance at which the pointer snaps to a key point	Abstand, ab dem der Zeiger auf einen Fangpunkt springt	Distance à laquelle le pointeur s'accroche à un point clé	Distancia a la que el puntero se ajusta a un punto clave
+Distance between the lines of a baseline dimension	Abstand zwischen den Linien einer Bemaßung ab Grundlinie	Distance entre les lignes d'une cotation à ligne de base	Distancia entre las líneas de una acotación con línea base
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
@@ -1312,6 +1315,7 @@ Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
 Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
 Height of the room	Raumhöhe	Hauteur de la salle	Altura de la sala
 Hertz	Hertz	Hertz	Hercio
+Hexagon	Sechseck	Hexagone	Hexágono
 Hide the axis triad of the 3D view	Achsenkreuz der 3D-Ansicht ausblenden	Masquer le trièdre des axes de la vue 3D	Ocultar el triedro de ejes de la vista 3D
 High-risk task area	Arbeitsplatz mit besonderer Gefährdung	Zone de travail à haut risque	Área de tarea de alto riesgo
 Higher-level product (-)	Übergeordnetes Produkt (-)	Produit de niveau supérieur (-)	Producto de nivel superior (-)
@@ -1395,6 +1399,8 @@ In engineering	In Bearbeitung	En cours d'étude	En ingeniería
 In production	In Fertigung	En production	En producción
 In the ceiling, along the walls	In der Decke, entlang der Wände	Dans le plafond, le long des murs	En el techo, a lo largo de las paredes
 In the floor, along the walls	Im Fußboden, entlang der Wände	Dans le sol, le long des murs	En el suelo, a lo largo de las paredes
+In the same column	In derselben Spalte	Dans la même colonne	En la misma columna
+In the same column and row	In derselben Spalte und Zeile	Dans la même colonne et la même ligne	En la misma columna y fila
 InA (A)	InA (A)	InA (A)	InA (A)
 Inches, decimal	Zoll, dezimal	Pouces, décimaux	Pulgadas, decimales
 Inches, fractions	Zoll, Brüche	Pouces, fractions	Pulgadas, fracciones
@@ -1585,6 +1591,7 @@ Lighting report: a sheet per room with the map of its illuminance (SVG)	Beleucht
 Lighting {}	Beleuchtung {}	Éclairage {}	Iluminación {}
 Limit switch NC (NFPA)	Endschalter Öffner (NFPA)	Fin de course NF (NFPA)	Final de carrera NC (NFPA)
 Limit switch NO (NFPA)	Endschalter Schließer (NFPA)	Fin de course NO (NFPA)	Final de carrera NA (NFPA)
+Line ends of new dimensions	Linienenden neuer Bemaßungen	Extrémités de ligne des nouvelles cotations	Extremos de línea de las cotas nuevas
 Line left open at {} after its device moved	Linie offen bei {}, nachdem ihr Gerät verschoben wurde	Ligne laissée ouverte en {} après le déplacement de son appareil	Línea abierta en {} tras mover su aparato
 Line reactor	Netzdrossel	Inductance de ligne	Reactancia de red
 Linear motor 3-phase	Linearmotor 3-phasig	Moteur linéaire triphasé	Motor lineal trifásico
@@ -1862,6 +1869,8 @@ Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Da
 Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Dateien nicht haben	Nomme l'instantané {}, que les fichiers n'ont pas	Nombra la instantánea {}, que los archivos no tienen
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
 Names {}, which the files do not have	Nennt {}, das die Dateien nicht haben	Nomme {}, que les fichiers n'ont pas	Nombra {}, que los archivos no tienen
+Nearest above in the column	Nächster darüber in der Spalte	Le plus proche au-dessus dans la colonne	El más cercano por encima en la columna
+Nearest below in the column	Nächster darunter in der Spalte	Le plus proche au-dessous dans la colonne	El más cercano por debajo en la columna
 Needs the right {}	Benötigt das Recht {}	Nécessite le droit {}	Requiere el derecho {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Weder eine Excel-Arbeitsmappe (.xlsx) noch eine CSV-Datei in UTF-8	Ni un classeur Excel (.xlsx) ni un fichier CSV en UTF-8	Ni un libro de Excel (.xlsx) ni un archivo CSV en UTF-8
 Net {}	Netz {}	Réseau {}	Red {}
@@ -1915,6 +1924,7 @@ No option {}	Keine Option {}	Aucune option {}	No hay ninguna opción {}
 No page or page item with id {}	Keine Seite und kein Seitenelement mit der ID {}	Aucune page ni élément de page avec l'ID {}	No hay ninguna página ni elemento de página con el ID {}
 No page template {}	Keine Seitenvorlage {}	Aucun modèle de page {}	No hay plantilla de página {}
 No part found: {}	Kein Artikel gefunden: {}	Aucun article trouvé : {}	Ningún artículo encontrado: {}
+No path function text	Kein Pfad-Funktionstext	Aucun texte de fonction de chemin	Ningún texto de función de camino
 No pin view with this id on the page	Keine Anschlussansicht mit dieser ID auf der Seite	Aucune vue de connexions avec cet ID sur la page	Ninguna vista de conexiones con este ID en la página
 No pin {} on plug {}	Kein Pin {} am Stecker {}	Aucune broche {} sur le connecteur {}	Ningún pin {} en el conector {}
 No plugs	Keine Stecker	Aucun connecteur	Sin conectores
@@ -2062,6 +2072,7 @@ Object {} is protected: remove its protection to change or delete it	Objekt {} i
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekte werden nur auf eine Schaltplan-, Übersichts- oder Grafikseite kopiert; Seite {} ist keine davon	Les objets ne sont copiés que sur une page de schéma, de vue d'ensemble ou graphique ; la page {} n'en est pas une	Los objetos solo se copian en una página de esquema, de vista general o gráfica; la página {} no es ninguna de ellas
 Objects of records	Objekte von Datensätzen	Objets des enregistrements	Objetos de registros
 Observer {}	Beobachter {}	Observateur {}	Observador {}
+Octagon	Achteck	Octogone	Octógono
 Office	Büro	Bureau	Oficina
 Ohm	Ohm	Ohm	Ohmio
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
@@ -2080,6 +2091,7 @@ Only a luminaire on the ceiling hangs below it	Nur eine Leuchte an der Decke kan
 Only a luminaire on the ceiling is moved on the floor plan	Nur eine Leuchte an der Decke wird im Grundriss verschoben	Seul un luminaire au plafond se déplace sur le plan	Solo una luminaria en el techo se mueve en la planta
 Only a person says that a limit does not hold: {}	Nur eine Person sagt, dass ein Grenzwert nicht gilt: {}	Seule une personne dit qu'une limite ne s'applique pas : {}	Solo una persona dice que un límite no se aplica: {}
 Only a place on the line of the rail takes an offset	Nur eine Stelle auf der Linie der Schiene nimmt einen Abstand an	Seule une position sur la ligne du rail accepte un décalage	Solo un lugar en la línea del carril admite un desplazamiento
+Only a rectangular cutout has a corner radius	Nur ein rechteckiger Ausschnitt hat einen Eckenradius	Seule une découpe rectangulaire a un rayon d'angle	Solo un recorte rectangular tiene un radio de esquina
 Only another enclosure can be bayed there	Dort kann nur ein anderes Gehäuse angereiht werden	Seule une autre enveloppe peut y être juxtaposée	Solo se puede alinear allí otra envolvente
 Only devices are mounted on a rail	Nur Betriebsmittel werden auf einer Schiene montiert	Seuls les appareils se montent sur un rail	Solo los dispositivos se montan en un carril
 Only making, merging, discarding and releasing a branch changes which working sections are held	Nur wenn ein Zweig erzeugt, zusammengeführt, verworfen oder freigegeben wird, ändert sich, welche Arbeitsabschnitte gehalten werden	Seules la création, la fusion, la suppression et la libération d'une branche changent les sections de travail retenues	Solo crear, fusionar, descartar y liberar una rama cambia qué secciones de trabajo están retenidas
@@ -2355,6 +2367,11 @@ Passing NO contact, on actuation	Wischkontakt Schließer, beim Betätigen	Contac
 Passing NO contact, on release	Wischkontakt Schließer, beim Rückfall	Contact NO de passage, au relâchement	Contacto NA de paso, al soltar
 Passive components	Passive Bauteile	Composants passifs	Componentes pasivos
 Path areas of the plot frames	Pfadbereiche der Plotrahmen	Zones de chemin des cadres	Áreas de ruta de los marcos
+Path function text of PLC connection points	Pfad-Funktionstext von SPS-Anschlusspunkten	Texte de fonction de chemin des points de connexion API	Puntos de conexión PLC: texto de función de camino
+Path function text of a function	Pfad-Funktionstext einer Funktion	Texte de fonction de chemin d'une fonction	Texto de función de camino de una función
+Path function text of auxiliary functions	Pfad-Funktionstext von Hilfsfunktionen	Texte de fonction de chemin des fonctions auxiliaires	Funciones auxiliares: texto de función de camino
+Path function text of plug pins	Pfad-Funktionstext von Steckerstiften	Texte de fonction de chemin des broches de connecteur	Pines de conector: texto de función de camino
+Path function text of terminals	Pfad-Funktionstext von Klemmen	Texte de fonction de chemin des bornes	Bornes: texto de función de camino
 Pattern and length must be numbers, the length from 0 to 1000 mm	Muster und Länge müssen Zahlen sein, die Länge von 0 bis 1000 mm	Le motif et la longueur doivent être des nombres, la longueur de 0 à 1000 mm	El patrón y la longitud deben ser números, la longitud de 0 a 1000 mm
 Performance level (PL)	Performance Level (PL)	Niveau de performance (PL)	Nivel de prestaciones (PL)
 Permissible (W)	Zulässig (W)	Admissible (W)	Admisible (W)
@@ -2972,6 +2989,7 @@ Slats are tilted by -90 to 90 degrees	Lamellen sind um -90 bis 90 Grad geneigt	L
 Slats reflect 0 to less than 1 of the light	Lamellen reflektieren 0 bis unter 1 des Lichts	Les lames réfléchissent 0 à moins de 1 de la lumière	Las lamas reflejan de 0 a menos de 1 de la luz
 Sliding to the left	Schiebend nach links	Coulissant vers la gauche	Corredera hacia la izquierda
 Sliding to the right	Schiebend nach rechts	Coulissant vers la droite	Corredera hacia la derecha
+Slotted hole	Langloch	Trou oblong	Agujero rasgado
 Slotted holes	Langlöcher	Trous oblongs	Agujeros rasgados
 Smallest (lx)	Kleinste (lx)	Minimum (lx)	Mínima (lx)
 Smallest size not verified for {} conductors ({} and others): the location of their ends is not known, and it decides (NFPA 79, 12.6)	Kleinste Leitergröße für {} Leiter nicht nachgewiesen ({} und andere): Der Einbauort ihrer Enden ist nicht bekannt, und davon hängt sie ab (NFPA 79, 12.6)	Section minimale non vérifiée pour {} conducteurs ({} et autres) : l'emplacement de leurs extrémités n'est pas connu, et il est déterminant (NFPA 79, 12.6)	Tamaño mínimo no verificado para {} conductores ({} y otros): no se conoce el lugar de sus extremos, y es lo que decide (NFPA 79, 12.6)
@@ -3329,6 +3347,7 @@ The copy {} cannot be opened: {}	Die Kopie {} lässt sich nicht öffnen: {}	La c
 The core table and the schematic disagree about the connection a core carries. Fix: assign the cores of the cable again; a connection that was deleted on purpose leaves its core free.	Die Adertabelle und der Schaltplan sind sich nicht einig, welche Verbindung eine Ader führt. Behebung: Die Adern des Kabels neu zuordnen; eine absichtlich gelöschte Verbindung lässt ihre Ader frei.	La table des conducteurs et le schéma ne concordent pas sur la liaison que porte un conducteur. Correction : réaffecter les conducteurs du câble ; une liaison supprimée volontairement laisse son conducteur libre.	La tabla de conductores y el esquema no coinciden en la conexión que lleva un conductor. Corrección: volver a asignar los conductores de la manguera; una conexión eliminada a propósito deja libre su conductor.
 The core table of a cable does not fit the cable or the schematic: data for a core the cable does not have, a core that carries a connection no longer drawn, or a connection carried by several cores. Fix: assign the cores of the cable again, or remove the core or shield that is left over.	Die Adertabelle eines Kabels passt nicht zum Kabel oder zum Schaltplan: Daten zu einer Ader, die das Kabel nicht hat, eine Ader mit einer nicht mehr gezeichneten Verbindung oder eine Verbindung auf mehreren Adern. Behebung: Die Adern des Kabels neu zuordnen oder die übrig gebliebene Ader oder Abschirmung entfernen.	Le tableau des conducteurs d'un câble ne correspond pas au câble ou au schéma : données d'un conducteur que le câble n'a pas, conducteur portant une liaison qui n'est plus dessinée, ou liaison portée par plusieurs conducteurs. Correction : réaffecter les conducteurs du câble, ou supprimer le conducteur ou le blindage en trop.	La tabla de conductores de un cable no encaja con el cable o el esquema: datos de un conductor que el cable no tiene, un conductor con una conexión que ya no está dibujada, o una conexión llevada por varios conductores. Corrección: volver a asignar los conductores del cable, o quitar el conductor o la pantalla que sobra.
 The cores of {} do not part at a device at this end	Die Adern von {} teilen sich an diesem Ende an keinem Gerät auf	Les conducteurs de {} ne se séparent à aucun appareil à cette extrémité	Los conductores de {} no se separan en ningún aparato en este extremo
+The corner radius is at most half the short side: {} mm	Der Eckenradius ist höchstens die halbe kurze Seite: {} mm	Le rayon d'angle est au plus la moitié du petit côté : {} mm	El radio de esquina es como máximo la mitad del lado corto: {} mm
 The corners of the plot boundary must be numbers	Die Ecken der Grundstücksgrenze müssen Zahlen sein	Les sommets de la limite du terrain doivent être des nombres	Las esquinas del límite de la parcela deben ser números
 The counter n stands alone in the format or as pad(n, width)	Der Zähler n steht im Format allein oder als pad(n, width)	Le compteur n figure seul dans le format ou comme pad(n, width)	El contador n va solo en el formato o como pad(n, width)
 The cover sheet {} has its own layout already	Das Deckblatt {} hat bereits ein eigenes Layout	La page de garde {} a déjà sa propre mise en page	La portada {} ya tiene su propio diseño
@@ -3737,6 +3756,7 @@ The topology of the harness has a gap, so lengths and bundle diameters cannot be
 The translation \"{}\" lacks a placeholder of \"{}\"	Der Übersetzung \"{}\" fehlt ein Platzhalter von \"{}\"	Il manque à la traduction \"{}\" un espace réservé de \"{}\"	A la traducción \"{}\" le falta un marcador de \"{}\"
 The translation \"{}\" names the placeholder {}, which \"{}\" does not have	Die Übersetzung „{}“ nennt den Platzhalter {}, den „{}“ nicht hat	La traduction « {} » nomme l'espace réservé {}, que « {} » n'a pas	La traducción «{}» nombra el marcador {}, que «{}» no tiene
 The translator {} gave {} answers for {} lines	Der Übersetzer {} gab {} Antworten für {} Zeilen	Le traducteur {} a donné {} réponses pour {} lignes	El traductor {} dio {} respuestas para {} líneas
+The turn or the corner radius is not a number	Die Drehung oder der Eckenradius ist keine Zahl	La rotation ou le rayon d'angle n'est pas un nombre	El giro o el radio de esquina no es un número
 The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed	Die beiden Seiten haben {} Merge-Basen: git mergt mit einer aus allen zusammengeführten, diese Prüfung vergleicht nur mit {}, der Merge kann also von der Liste abweichen	Les deux côtés ont {} bases de fusion : git fusionne avec une base réunissant toutes celles-ci, ce contrôle ne compare qu'avec {}, la fusion peut donc différer de la liste	Los dos lados tienen {} bases de fusión: git fusiona con una base que las reúne todas, esta comprobación solo compara con {}, así que la fusión puede diferir de la lista
 The type of a connection point is derived from its symbol and cannot be set	Der Typ eines Anschlusspunkts ergibt sich aus seinem Symbol und kann nicht gesetzt werden	Le type d'un point de connexion découle de son symbole et ne peut pas être défini	El tipo de un punto de conexión se deriva de su símbolo y no se puede establecer
 The upstream branch has another name ({}): push with git, which asks which one is meant	Der Upstream-Branch hat einen anderen Namen ({}): Machen Sie den Push mit git, das fragt, welcher gemeint ist	La branche amont a un autre nom ({}) : faites le push avec git, qui demande laquelle est visée	La rama upstream tiene otro nombre ({}): haga el push con git, que pregunta a cuál se refiere
@@ -4254,6 +4274,7 @@ pink	rosa	rose	rosa
 potential {}	Potenzial {}	potentiel {}	potencial {}
 power and voltage of the part	Leistung und Spannung des Artikels	puissance et tension de l'article	potencia y tensión del artículo
 pressure	Druck	pression	presión
+rated current of the busbar {}	Bemessungsstrom der Sammelschiene {}	courant assigné du jeu de barres {}	corriente asignada del juego de barras {}
 rated current set for the device	für das Betriebsmittel gesetzter Bemessungsstrom	courant assigné défini pour l'appareil	corriente nominal definida para el aparato
 red	rot	rouge	rojo
 released	freigegeben	diffusée	liberada
@@ -4695,6 +4716,7 @@ yellow	gelb	jaune	amarillo
 {}, {} m apart	{}, Abstand {} m	{}, espacés de {} m	{}, a {} m entre sí
 {}, {} meter places	{}, {} Zählerplätze	{}, {} emplacements de compteur	{}, {} puestos de contador
 {}, {} × {}	{}, {} × {}	{}, {} × {}	{}, {} × {}
+{}, {}, installation method {}, {} × {}	{}, {}, Verlegeart {}, {} × {}	{}, {}, mode de pose {}, {} × {}	{}, {}, método de instalación {}, {} × {}
 {}, {}: {} at {} °C, ambient {} °C × {}, {} conductors × {}	{}, {}: {} bei {} °C, Umgebung {} °C × {}, {} Leiter × {}	{}, {} : {} à {} °C, ambiante {} °C × {}, {} conducteurs × {}	{}, {}: {} a {} °C, ambiente {} °C × {}, {} conductores × {}
 {}. A person makes this copy in the editor (File › Rescue copy)	{}. Diese Kopie macht eine Person im Editor (Datei › Rettungskopie)	{}. C'est une personne qui fait cette copie dans l'éditeur (Fichier › Copie de secours)	{}. Esta copia la hace una persona en el editor (Archivo › Copia de rescate)
 {}. A save was stopped; its content is kept in {}: rename the copy to open it	{}. Ein Speichern wurde abgebrochen; sein Inhalt liegt in {}: Benennen Sie die Kopie um, um sie zu öffnen	{}. Un enregistrement a été interrompu ; son contenu est conservé dans {} : renommez la copie pour l'ouvrir	{}. Un guardado se interrumpió; su contenido se conserva en {}: cambie el nombre de la copia para abrirla
@@ -4890,6 +4912,7 @@ yellow	gelb	jaune	amarillo
 {}: not verified, the drawing does not tell whether it is ahead of the windings of {} or in them: its overload protection	{}: nicht nachgewiesen, die Zeichnung zeigt nicht, ob es vor den Wicklungen von {} oder in ihnen liegt: sein Überlastschutz	{} : non vérifié, le dessin n'indique pas s'il est en amont des enroulements de {} ou dans ceux-ci : sa protection contre les surcharges	{}: no verificado, el dibujo no indica si está antes de los devanados de {} o en ellos: su protección contra sobrecarga
 {}: not verified, the drawing does not tell which connections it has	{}: nicht nachgewiesen, die Zeichnung sagt nicht, welche Verbindungen es hat	{} : non vérifié, le dessin n'indique pas ses connexions	{}: no verificado, el dibujo no indica qué conexiones tiene
 {}: not verified, the motor behind {} is not followed: its overload protection	{}: nicht nachgewiesen, der Motor hinter {} wird nicht verfolgt: sein Überlastschutz	{} : non vérifié, le moteur derrière {} n'est pas suivi : sa protection contre les surcharges	{}: no verificado, el motor detrás de {} no se sigue: su protección contra sobrecarga
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: nicht nachgewiesen, in den Artikeldaten der Sammelschiene {} dahinter fehlt der Bemessungsstrom oder die Schienengröße	{} : non vérifié, le courant assigné ou la taille des barres manque dans les données de l'article du jeu de barres {} en aval	{}: no verificado, en los datos del artículo del juego de barras {} aguas abajo falta la corriente asignada o el tamaño de las barras
 {}: not verified, the primary and secondary protection of transformers is not checked yet (NFPA 70, 450.5)	{}: nicht nachgewiesen, der primäre und sekundäre Schutz von Transformatoren wird noch nicht geprüft (NFPA 70, 450.5)	{} : non vérifié, la protection primaire et secondaire des transformateurs n'est pas encore contrôlée (NFPA 70, 450.5)	{}: no verificado, la protección primaria y secundaria de los transformadores aún no se comprueba (NFPA 70, 450.5)
 {}: not verified, the rules for the DC motor {} are not checked	{}: nicht nachgewiesen, die Regeln für den DC-Motor {} werden nicht geprüft	{} : non vérifié, les règles pour le moteur CC {} ne sont pas contrôlées	{}: no verificado, las reglas para el motor de CC {} no se comprueban
 {}: not verified, the voltage of its circuit is not known and its part does not state one alone: calculated for {} V	{}: nicht nachgewiesen, die Spannung des Stromkreises ist nicht bekannt, und der Artikel nennt nicht genau eine: gerechnet für {} V	{} : non vérifié, la tension de son circuit n'est pas connue et son article n'en indique pas une seule : calculé pour {} V	{}: no verificado, no se conoce la tensión de su circuito y su artículo no indica una sola: calculado para {} V

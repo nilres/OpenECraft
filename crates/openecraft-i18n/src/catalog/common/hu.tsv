@@ -12,6 +12,7 @@
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
 A connection class needs a name	Az összeköttetési osztálynak név kell
+A cutout needs a width and a height	A kivágáshoz szélesség és magasság kell
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	A lámpatest csak a fényáramából számítódik: adjon fényeloszlást az alkatrészének
 A motion named {} already exists	Már létezik {} nevű mozgás
 A routing path needs {} points at least	A fektetési úthoz legalább {} pont szükséges
@@ -159,6 +160,7 @@ Copper bars	Rézsínek
 Core	Ér
 Cores	Erek
 Corner	Sarok
+Corner radius	Sarokrádiusz
 Cost of running closer than the segregation distance	Az elkülönítési távolságnál közelebbi vezetés költsége
 Count	Darabszám
 Counterpart	Ellendarab
