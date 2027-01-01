@@ -104,3 +104,27 @@ fn another_axis_cuts_through_the_middle_and_another_enclosure_ends_the_section()
     ui.toggle_lineup();
     assert!(ui.section.is_none());
 }
+
+#[test]
+fn the_section_ends_when_the_navigator_shows_something_else() {
+    let prj = openecraft_core::sample::example("pump_room").unwrap();
+    let cabinet = prj.layout.enclosures.iter().position(|e| !e.is_room()).unwrap();
+    let room = prj.layout.enclosures.iter().position(|e| e.is_room()).unwrap();
+    let mut ui = PanelUi { view: View::ThreeD, enclosure: cabinet, ..Default::default() };
+    for site in [true, false] {
+        ui.open_cabinet(cabinet);
+        ui.keep_section(&prj, cabinet);
+        ui.toggle_section(&prj);
+        ui.keep_section(&prj, cabinet);
+        ui.open_cabinet(cabinet);
+        ui.keep_section(&prj, cabinet);
+        assert!(ui.section.is_some(), "the same cabinet");
+        if site {
+            ui.show_site();
+        } else {
+            ui.open_room(room);
+        }
+        ui.keep_section(&prj, ui.enclosure);
+        assert!(ui.section.is_none());
+    }
+}

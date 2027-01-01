@@ -105,7 +105,7 @@ impl UnitGroup {
     }
 }
 
-/// A unit: `si = value * factor + offset` (the offset is only used by temperatures).
+/// A unit: `si = value * factor + offset` (the offset is only used by temperatures), but for the American wire gauge.
 #[derive(Debug, PartialEq)]
 pub struct Unit {
     pub group: UnitGroup,
@@ -125,11 +125,40 @@ impl Unit {
         tr(self.name)
     }
 
+    /// Whether its numbers are American wire gauges (ASTM B258): each is a diameter of 0.127 mm × 92^((36 - n) / 39),
+    /// with 0 for 1/0, -1 for 2/0 and so on.
+    fn gauge(&self) -> bool {
+        self.symbol == "AWG"
+    }
+
+    /// A number of this unit, as the caller has written it, with the unit: "1.5 kW", and "2/0 AWG" for the gauge -1.
+    pub fn written(&self, number: &str) -> String {
+        if self.gauge() {
+            match number.replace(',', ".").parse::<f64>() {
+                // No conductor at all has no gauge.
+                Ok(n) if n == f64::INFINITY => return "0 mm²".into(),
+                Ok(n) if n <= 0.0 && n.fract() == 0.0 => return format!("{}/0 AWG", 1.0 - n),
+                _ => {}
+            }
+        }
+        if self.display == "°" { format!("{number}°") } else { format!("{number} {}", self.display) }
+    }
+
     pub fn to_si(&self, value: f64) -> f64 {
+        if self.gauge() {
+            let d = 0.000127 * 92f64.powf((36.0 - value) / 39.0);
+            return std::f64::consts::FRAC_PI_4 * d * d;
+        }
         value * self.factor + self.offset
     }
 
     pub fn from_si(&self, si: f64) -> f64 {
+        if self.gauge() {
+            let d = (si / std::f64::consts::FRAC_PI_4).sqrt();
+            let n = 36.0 - 39.0 * (d / 0.000127).ln() / 92f64.ln();
+            // Tables round the area of a gauge to 0.01 mm² (2.08 mm² is 14 AWG).
+            return if (n - n.round()).abs() < 0.01 { n.round() } else { n };
+        }
         (si - self.offset) / self.factor
     }
 }
@@ -161,6 +190,9 @@ static UNITS: &[Unit] = &[
     u!(Area, "m2", tr_const!("Square metre"), 1.0, 0.0, &["m²"], "m²"),
     u!(Area, "cm2", tr_const!("Square centimetre"), 0.0001, 0.0, &["cm²"], "cm²"),
     u!(Area, "mm2", tr_const!("Square millimetre"), 1e-06, 0.0, &["mm²"], "mm²"),
+    u!(Area, "kcmil", tr_const!("Thousand circular mils"), 5.067074790974977e-07, 0.0, &["MCM", "mcm"]),
+    // By its gauge number, not by a factor: [`Unit::gauge`].
+    u!(Area, "AWG", tr_const!("American wire gauge"), 1.0, 0.0, &["awg"]),
     u!(Mass, "kg", tr_const!("Kilogram"), 1.0, 0.0, &[]),
     u!(Mass, "g", tr_const!("Gram"), 0.001, 0.0, &[]),
     u!(Mass, "t", tr_const!("Tonne"), 1000.0, 0.0, &[]),
@@ -233,6 +265,11 @@ fn parse_with(text: &str, group: UnitGroup, decimal_comma: bool) -> Result<f64, 
 
 fn parse_number(text: &str, group: UnitGroup, default: &Unit, decimal_comma: bool) -> Result<f64, UnitError> {
     let text = text.trim();
+    if group == UnitGroup::Area {
+        if let Some(si) = parse_gauge(text) {
+            return si;
+        }
+    }
     let in_number = |c: char| c.is_ascii_digit() || "+-.,".contains(c) || SPACES.contains(&c);
     let split = text.find(|c: char| !in_number(c)).unwrap_or(text.len());
     let (number, symbol) = (text[..split].trim(), text[split..].trim());
@@ -244,6 +281,25 @@ fn parse_number(text: &str, group: UnitGroup, default: &Unit, decimal_comma: boo
         group.unit(symbol).ok_or_else(|| UnitError::UnknownUnit(symbol.to_string()))?
     };
     Ok(unit.to_si(number))
+}
+
+/// The area of a gauge that is written otherwise than a number and its unit: "2/0 AWG", "00 AWG", "AWG 14", "#14 AWG".
+fn parse_gauge(text: &str) -> Option<Result<f64, UnitError>> {
+    let awg = ["AWG", "awg"];
+    let first = awg.iter().find_map(|a| text.strip_prefix(a));
+    let number = first.or_else(|| awg.iter().find_map(|a| text.strip_suffix(a)))?.trim();
+    let bare = number.trim_start_matches('#');
+    let aught = match bare.strip_suffix("/0") {
+        Some(n) => Some(n.parse::<u8>().ok().filter(|n| *n > 0)),
+        None => (bare.len() > 1 && bare.bytes().all(|b| b == b'0')).then(|| u8::try_from(bare.len()).ok()),
+    };
+    let gauge = match aught {
+        Some(n) => n.map(|n| 1.0 - f64::from(n)),
+        None if first.is_some() || bare != number => bare.parse().ok().filter(|n: &f64| n.is_finite()),
+        None => return None,
+    };
+    let unit = UnitGroup::Area.unit("AWG")?;
+    Some(gauge.map(|n| unit.to_si(n)).ok_or_else(|| UnitError::NoNumber(text.to_string())))
 }
 
 /// A separator that occurs more than once groups thousands, and so does the first of
@@ -342,12 +398,7 @@ fn spaced(number: &str) -> Option<f64> {
 /// Shows an SI value in `unit` with a fixed number of decimals and the decimal
 /// separator of the language ("1.50 kW", "20,0 °C").
 pub fn format(si: f64, unit: &Unit, decimals: usize) -> String {
-    let value = decimal(unit.from_si(si), decimals);
-    if unit.display == "°" {
-        format!("{value}°")
-    } else {
-        format!("{value} {}", unit.display)
-    }
+    unit.written(&decimal(unit.from_si(si), decimals))
 }
 
 /// Converts a value between two units of the same group; `None` for different groups.

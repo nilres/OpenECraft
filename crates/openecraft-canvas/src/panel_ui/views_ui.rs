@@ -53,7 +53,7 @@ impl PanelUi {
                 self.toggle_view_setting(cmd);
             }
         }
-        (self.section, self.section_at) = (v.section, None);
+        (self.section, self.section_at, self.section_of) = (v.section, None, None);
         let fitted = default_cam(prj, &self.shown_3d(prj, ei));
         self.cam = Some(orbit(v, fitted));
         self.cam_goal = None;

@@ -181,3 +181,32 @@ fn common_spellings_of_area_and_flow() {
     assert!(near(parse("5 L/min", UnitGroup::Flow).unwrap(), 5.0 / 60000.0));
     assert!(near(parse("2 L/s", UnitGroup::Flow).unwrap(), 0.002));
 }
+
+#[test]
+fn wire_gauges_convert_to_areas_and_back() {
+    let g = UnitGroup::Area;
+    let (awg, mm2, kcmil) = (unit(g, "AWG"), unit(g, "mm2"), unit(g, "kcmil"));
+    with_lang(Lang::En, || {
+        // ASTM B258, rounded as the tables of conductors have it.
+        for (gauge, area) in [("30 AWG", "0.05 mm²"), ("14 AWG", "2.08 mm²"), ("10 AWG", "5.26 mm²"), ("1 AWG", "42.41 mm²"), ("1/0 AWG", "53.48 mm²"), ("4/0 AWG", "107.22 mm²")] {
+            let si = parse(gauge, g).unwrap();
+            assert_eq!(format(si, mm2, 2), area);
+            assert_eq!(format(si, awg, 0), gauge);
+        }
+        // The rounded area of a table is the gauge again; a metric size lies between two.
+        assert_eq!(awg.from_si(parse("2.08 mm2", g).unwrap()), 14.0);
+        assert_eq!(format(parse("2.5 mm2", g).unwrap(), awg, 1), "13.2 AWG");
+        assert_eq!(format(parse("250 kcmil", g).unwrap(), mm2, 1), "126.7 mm²");
+        assert_eq!(format(parse("4/0 AWG", g).unwrap(), kcmil, 1), "211.6 kcmil");
+        assert_eq!(format(0.0, awg, 0), "0 mm²");
+        for same in ["AWG 2/0", "00 AWG", "#2/0 AWG", "AWG2/0", "2/0AWG", "2/0 awg"] {
+            assert_eq!(parse(same, g), parse("2/0 AWG", g), "{same}");
+        }
+        assert_eq!(parse("AWG 14", g), parse("14 AWG", g));
+        assert_eq!(parse("#14 AWG", g), parse("14 AWG", g));
+        for bad in ["AWG", "0/0 AWG", "x/0 AWG", "2/0", "AWG 14 mm2"] {
+            assert!(parse(bad, g).is_err(), "{bad}");
+        }
+        assert!(parse("2/0 AWG", UnitGroup::Length).is_err());
+    });
+}

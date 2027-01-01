@@ -142,11 +142,21 @@ impl Scene3d {
 impl PanelUi {
     /// Cuts the 3D view open through the middle of what it shows, or shows all of it again.
     pub fn toggle_section(&mut self, prj: &Project) {
-        self.section_at = None;
+        (self.section_at, self.section_of) = (None, None);
         self.section = match self.section {
             None if self.enclosure < prj.layout.enclosures.len() => Some(self.middle(prj, Axis3::X)),
             _ => None,
         };
+    }
+
+    /// Ends the section when something else is shown than it was made for (another enclosure, a room, a level or the
+    /// site, however it was chosen): its place means nothing there.
+    pub(super) fn keep_section(&mut self, prj: &Project, ei: usize) {
+        let shows = (prj.layout.enclosures.get(ei).map_or(0, |e| e.id), self.whole_site(), self.level_3d());
+        if self.section_of.is_some_and(|of| of != shows) {
+            (self.section, self.section_at) = (None, None);
+        }
+        self.section_of = self.section.map(|_| shows);
     }
 
     fn middle(&self, prj: &Project, axis: Axis3) -> SectionPlane {

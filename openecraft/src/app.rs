@@ -385,6 +385,8 @@ pub struct App {
     message: Option<(Message, f64)>,
     /// The messages of this session (status bar › messages).
     messages: Vec<Message>,
+    /// The same with their times, for the *Session log* pane.
+    session_log: openecraft_panes::app::session_log_ui::SessionLog,
     title: String,
     /// Language the texts kept between frames were made in.
     shown_lang: openecraft_i18n::Lang,
@@ -881,6 +883,7 @@ impl App {
             section_props: None,
             message: None,
             messages: Vec::new(),
+            session_log: Default::default(),
             title: String::new(),
             shown_lang: openecraft_i18n::lang(),
             remote,
@@ -1479,6 +1482,7 @@ impl App {
     /// [`App::post`] at the time `time` of the input (0 before the first frame).
     fn post_at(&mut self, time: f64, msg: Message) {
         self.failures += u64::from(msg.level == crate::style::Level::Error);
+        self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
         self.messages.push(msg.clone());
         if self.messages.len() > 50 {
             self.messages.remove(0);
@@ -2115,7 +2119,11 @@ impl App {
                 self.show_pane(self.page_pane_id());
             }
             // The callers have no frame context: the refusal goes to the message log.
-            Err(text) => self.messages.push(Message { text, detail: String::new(), level: crate::style::Level::Error }),
+            Err(text) => {
+                let msg = Message { text, detail: String::new(), level: crate::style::Level::Error };
+                self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
+                self.messages.push(msg);
+            }
         }
     }
 
@@ -2402,6 +2410,7 @@ impl App {
             (&mut self.standards_ui.open, Pane::Tool(T::Standards)),
             (&mut self.schemes_ui.open, Pane::Tool(T::Schemes)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
+            (&mut self.session_log.open, Pane::Tool(T::SessionLog)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),

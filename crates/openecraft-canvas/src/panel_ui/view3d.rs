@@ -190,6 +190,7 @@ impl PanelUi {
         }
         let fitted = default_cam(prj, &shown);
         let control_key = self.control_key(an);
+        self.keep_section(prj, ei);
         let mut scene = self.scene_3d(ui.ctx(), prj, an, ei, &shown);
         let opacity = self.wall_opacity.clamp(0.0, 1.0);
         let hide_front = self.hide_front_walls;
@@ -1346,7 +1347,6 @@ pub(super) fn paint(painter: &egui::Painter, prims: &[Prim]) {
     flush(&mut mesh);
 }
 
-/// Camera looking at the enclosures shown (see [`PanelUi::shown_3d`]).
 /// The box around the enclosures shown.
 pub(super) fn range(prj: &Project, shown: &[(usize, SitePose)]) -> (V3, V3) {
     let (mut min, mut max) = ([f32::INFINITY; 3], [f32::NEG_INFINITY; 3]);
@@ -1366,6 +1366,7 @@ pub(super) fn range(prj: &Project, shown: &[(usize, SitePose)]) -> (V3, V3) {
     (min, max)
 }
 
+/// Camera looking at the enclosures shown (see [`PanelUi::shown_3d`]).
 pub(super) fn default_cam(prj: &Project, shown: &[(usize, SitePose)]) -> Orbit {
     let (min, max) = range(prj, shown);
     let target = [0, 1, 2].map(|i| (min[i] + max[i]) / 2.0);

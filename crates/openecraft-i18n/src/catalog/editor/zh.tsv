@@ -1758,6 +1758,7 @@ New enclosure	新建机柜
 New enclosure in this room…	在此房间新建机柜…
 New enclosure like this one	与此相同的新机柜
 New enclosure…	新建机柜…
+New errors: open the session log	新错误：打开会话日志
 New graphics page	新建图形页
 New harness	新建线束
 New items go onto this layer	新元素放到此图层上
@@ -2716,6 +2717,7 @@ Server project properties	服务器项目属性
 Server type	服务器类型
 Servers	服务器
 Service space in front	前方维护空间
+Session log	会话日志
 Set base point	设置基点
 Set by hand	手动设置
 Set length	设定长度
@@ -3383,6 +3385,7 @@ UGR at most {}	UGR 至多 {}
 UGR {}, at most {}	UGR {}，至多 {}
 UI scale	界面缩放
 UTC {} h	UTC {} h
+UTC; first at {}	UTC；最早 {}
 Understood	知道了
 Undo brings it back.	撤销可将其恢复。
 Undo list	撤销列表
@@ -3475,6 +3478,7 @@ Wall {}, {}, to another room	墙 {}，{}，通向另一房间
 Wall {}: moved by {}	墙 {}：移动了 {}
 Wall-mounted part	墙面安装部件
 Walls	壁板
+Warnings and errors	警告和错误
 Weather	气象
 Weather file …	气象文件…
 Web at cutouts	开孔处筋宽
@@ -3489,6 +3493,7 @@ What it may do	它可以做什么
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	其设备的作用（IEC 81346-2）：为其分配项目方案的字母，并使检查能比较其标识符
 What should be checked or changed?	应检查或更改什么？
 What the copy holds	副本包含的内容
+What the program told since it was started: messages, warnings and errors with their time	程序启动以来的通知：消息、警告和错误及其时间
 What waited for the files of the project was not done: another project or branch is shown there now	等待项目文件的操作未执行:那里现在显示的是另一个项目或分支
 What waited for the files of the project was not done: the window closes	等待项目文件的操作未执行:窗口正在关闭
 What's new in OpenECraft {}	OpenECraft {} 的新功能

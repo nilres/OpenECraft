@@ -1810,6 +1810,7 @@ New enclosure	Novo gabinete
 New enclosure in this room…	Novo gabinete nesta sala…
 New enclosure like this one	Novo gabinete como este
 New enclosure…	Novo gabinete…
+New errors: open the session log	Novos erros: abrir o registro da sessão
 New graphics page	Nova página de gráficos
 New harness	Novo chicote
 New items go onto this layer	Novos itens vão para esta camada
@@ -2809,6 +2810,7 @@ Server project properties	Propriedades do projeto do servidor
 Server type	Tipo de servidor
 Servers	Servidores
 Service space in front	Espaço de serviço à frente
+Session log	Registro da sessão
 Set base point	Definir ponto base
 Set by hand	Definir manualmente
 Set length	Comprimento definido
@@ -3498,6 +3500,7 @@ UGR at most {}	UGR no máximo {}
 UGR {}, at most {}	UGR {}, no máximo {}
 UI scale	Escala da interface
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; primeiro às {}
 Understood	Entendi
 Undo brings it back.	Desfazer o recupera.
 Undo list	Lista de desfazer
@@ -3593,6 +3596,7 @@ Wall {}: moved by {}	Parede {}: deslocada {}
 Wall-mounted part	Peça de montagem na parede
 Walls	Paredes
 Walls and ceiling	Paredes e teto
+Warnings and errors	Avisos e erros
 Weather	Clima
 Weather file …	Arquivo de clima …
 Web at cutouts	Nervura em recortes
@@ -3607,6 +3611,7 @@ What it may do	O que ele pode fazer
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Para que servem os seus dispositivos (IEC 81346-2): dá-lhes as letras do esquema do projeto e permite que a verificação compare os seus identificadores
 What should be checked or changed?	O que deve ser verificado ou alterado?
 What the copy holds	O que a cópia contém
+What the program told since it was started: messages, warnings and errors with their time	O que o programa informou desde o início: mensagens, avisos e erros com a hora
 What waited for the files of the project was not done: another project or branch is shown there now	O que aguardava os arquivos do projeto não foi feito: outro projeto ou outra ramificação é exibido ali agora
 What waited for the files of the project was not done: the window closes	O que aguardava os arquivos do projeto não foi feito: a janela está sendo fechada
 What's new in OpenECraft {}	Novidades do OpenECraft {}

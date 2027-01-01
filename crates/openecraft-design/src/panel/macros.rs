@@ -184,7 +184,8 @@ pub fn insert_around(prj: &mut Project, enc: usize, id: u64, m: &PanelMacro) -> 
     // How many of each part the device has besides the item placed.
     let mut own: std::collections::HashMap<String, u32> = Default::default();
     for r in prj.devices.get(&placed.tag).iter().flat_map(|d| &d.parts) {
-        *own.entry(r.number.clone()).or_default() += r.count;
+        let n = own.entry(r.number.clone()).or_default();
+        *n = n.saturating_add(r.count);
     }
     own.entry(placed.part.clone()).and_modify(|n| *n = n.saturating_sub(1));
     for i in &mut rest.items {

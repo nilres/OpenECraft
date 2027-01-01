@@ -729,6 +729,8 @@ pub struct PanelUi {
     pub section: Option<openecraft_core::model::SectionPlane>,
     /// Where the plane is while it is dragged.
     section_at: Option<f32>,
+    /// What the section was first shown with: the enclosure (its id), whether all of the plant, and the level.
+    section_of: Option<(u64, bool, Option<u64>)>,
     /// The 3D view shows all enclosures at their places in the room.
     pub show_site: bool,
     /// The site (the root of the navigator) is shown instead of an enclosure: the site
@@ -1059,6 +1061,7 @@ impl Default for PanelUi {
             show_lineup: true,
             section: None,
             section_at: None,
+            section_of: None,
             show_site: false,
             site: false,
             site_plan: site_plan::SitePlan::default(),

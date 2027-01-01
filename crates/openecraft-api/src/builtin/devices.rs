@@ -194,6 +194,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("function", Kind::Int, tr_const!("Number of the function (list_part_functions)")),
             optional("symbol", Kind::Str, tr_const!("Key of a built-in symbol, of a symbol of the project or of a symbol variant of the part, with as many connection points as the function; empty: the built-in symbol of its kind")),
             optional("default", Kind::Bool, tr_const!("The part is placed with this function; false takes the mark away")),
+            optional("sizes", Kind::Str, tr_const!("Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons")),
         ],
         run: set_part_function,
     },
@@ -737,7 +738,7 @@ fn set_part_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn list_part_functions(prj: &Project, a: &Args) -> Result<Value, String> {
     let number = a.req("part").trim();
     let part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
-    let functions: Vec<Value> = part.functions.iter().zip(1..).map(|(f, n)| json!({ "function": n, "kind": f.kind, "pins": f.pins, "description": f.description, "symbol": f.symbol, "default": f.default })).collect();
+    let functions: Vec<Value> = part.functions.iter().zip(1..).map(|(f, n)| json!({ "function": n, "kind": f.kind, "pins": f.pins, "description": f.description, "symbol": f.symbol, "default": f.default, "sizes": f.sizes })).collect();
     Ok(json!({ "part": number, "functions": functions, "symbols": parts::symbol_copies::list(&part) }))
 }
 
@@ -786,6 +787,9 @@ fn set_part_function(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if !symbol.is_empty() {
                 parts::check_function_symbol(prj, &part, &part.functions[at]).map_err(|e| super::drawing::symbol_refused(&part, symbol, e))?;
             }
+        }
+        if let Some(sizes) = a.str("sizes") {
+            part.functions[at].sizes = sizes.trim().into();
         }
         match a.value("default").and_then(Value::as_bool) {
             Some(true) => part.set_default_function(Some(at)),

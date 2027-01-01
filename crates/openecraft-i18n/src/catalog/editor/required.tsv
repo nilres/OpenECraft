@@ -2691,6 +2691,7 @@ New enclosure	Neues Gehäuse	Nouvelle enveloppe	Nueva envolvente
 New enclosure in this room…	Neues Gehäuse in diesem Raum…	Nouvelle enveloppe dans cette pièce…	Nueva envolvente en esta sala…
 New enclosure like this one	Neues Gehäuse wie dieses	Nouvelle enveloppe comme celle-ci	Nueva envolvente como esta
 New enclosure…	Neues Gehäuse…	Nouvelle enveloppe…	Nueva envolvente…
+New errors: open the session log	Neue Fehler: Sitzungsprotokoll öffnen	Nouvelles erreurs : ouvrir le journal de session	Errores nuevos: abrir el registro de la sesión
 New folder	Neuer Ordner	Nouveau dossier	Nueva carpeta
 New folder in it…	Neuer Ordner darin…	Nouveau dossier dedans…	Nueva carpeta dentro…
 New folder in {}	Neuer Ordner in {}	Nouveau dossier dans {}	Nueva carpeta en {}
@@ -4122,6 +4123,7 @@ Server type	Servertyp	Type de serveur	Tipo de servidor
 Servers	Server	Serveurs	Servidores
 Service fuse	Hausanschlusssicherung	Fusible de branchement	Fusible de acometida
 Service space in front	Serviceraum davor	Espace de service devant	Espacio de servicio delante
+Session log	Sitzungsprotokoll	Journal de session	Registro de la sesión
 Set base point	Basispunkt setzen	Définir le point de base	Fijar punto base
 Set by hand	Von Hand setzen	Régler à la main	Fijar a mano
 Set for the project	Für das Projekt gesetzt	Défini pour le projet	Fijado para el proyecto
@@ -5288,6 +5290,7 @@ UGR {}, at most {}	UGR {}, höchstens {}	UGR {}, au plus {}	UGR {}, como máximo
 UI scale	Skalierung der Oberfläche	Échelle de l'interface	Escala de la interfaz
 US: inches, NFPA symbols and ladder rungs	US: Zoll, NFPA-Symbole und Leitersprossen	US : pouces, symboles NFPA et barreaux d'échelle	EE. UU.: pulgadas, símbolos NFPA y peldaños de escalera
 UTC {} h	UTC {} h	UTC {} h	UTC {} h
+UTC; first at {}	UTC; zuerst um {}	UTC ; d'abord à {}	UTC; primero a las {}
 Unchanged	Unverändert	Inchangé	Sin cambios
 Uncheck all	Alle Haken entfernen	Tout décocher	Desmarcar todo
 Under all other wires and cables, on the floor of the duct	Unter alle anderen Leitungen und Kabel, auf den Boden des Kanals	Sous tous les autres fils et câbles, au fond de la goulotte	Debajo de todos los demás hilos y cables, en el fondo de la canaleta
@@ -5427,6 +5430,7 @@ Walls	Wände	Parois	Paredes
 Walls and ceiling	Wände und Decke	Murs et plafond	Paredes y techo
 Walls inside the room: click their ends in the floor plan, every click starts the next one; both sides carry rails, ducts, devices, doors and windows	Wände innerhalb des Raums: im Grundriss ihre Enden anklicken, jeder Klick beginnt die nächste; beide Seiten tragen Tragschienen, Kabelkanäle, Geräte, Türen und Fenster	Murs à l'intérieur de la salle : cliquez sur leurs extrémités dans le plan, chaque clic commence le suivant ; les deux faces portent rails, goulottes, appareils, portes et fenêtres	Paredes dentro de la sala: haga clic en sus extremos en el plano, cada clic empieza la siguiente; ambas caras llevan carriles, canaletas, equipos, puertas y ventanas
 Walls, ceilings and doors seen from the outside in the 3D view of the panel layout	Wände, Decken und Türen, von außen gesehen, in der 3D-Ansicht des Schaltschrankaufbaus	Murs, plafonds et portes vus de l'extérieur dans la vue 3D de l'implantation d'armoire	Paredes, techos y puertas vistos desde fuera en la vista 3D del diseño del armario
+Warnings and errors	Warnungen und Fehler	Avertissements et erreurs	Advertencias y errores
 Weather	Wetter	Météo	Tiempo
 Weather file …	Wetterdatei …	Fichier météo …	Archivo meteorológico …
 Web at cutouts	Steg an Ausschnitten	Âme aux découpes	Alma en los recortes
@@ -5443,6 +5447,7 @@ What should be checked or changed?	Was soll geprüft oder geändert werden?	Que 
 What stays as it is	Was bleibt, wie es ist	Ce qui reste tel quel	Lo que queda como está
 What the copy holds	Was die Kopie enthält	Ce que contient la copie	Lo que contiene la copia
 What the merge would find cannot be told. Nothing was changed yet	Was der Merge finden würde, lässt sich nicht sagen. Noch wurde nichts geändert	Impossible de dire ce que la fusion trouverait. Rien n'a encore été modifié	No se puede saber qué encontraría la fusión. Aún no se ha cambiado nada
+What the program told since it was started: messages, warnings and errors with their time	Was das Programm seit dem Start gemeldet hat: Meldungen, Warnungen und Fehler mit ihrer Zeit	Ce que le programme a signalé depuis son démarrage : messages, avertissements et erreurs avec leur heure	Lo que el programa ha comunicado desde su inicio: mensajes, advertencias y errores con su hora
 What waited for the files of the project was not done: another project or branch is shown there now	Was auf die Dateien des Projekts gewartet hat, wurde nicht ausgeführt: Dort wird jetzt ein anderes Projekt oder ein anderer Zweig gezeigt	Ce qui attendait les fichiers du projet n'a pas été fait : un autre projet ou une autre branche y est maintenant affiché	No se hizo lo que esperaba los archivos del proyecto: ahora se muestra allí otro proyecto u otra rama
 What waited for the files of the project was not done: the window closes	Was auf die Dateien des Projekts gewartet hat, wurde nicht ausgeführt: Das Fenster wird geschlossen	Ce qui attendait les fichiers du projet n'a pas été fait : la fenêtre se ferme	No se hizo lo que esperaba los archivos del proyecto: la ventana se cierra
 What was changed, and why	Was geändert wurde und warum	Ce qui a été modifié, et pourquoi	Qué se cambió y por qué
