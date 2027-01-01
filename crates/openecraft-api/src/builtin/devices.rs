@@ -715,7 +715,7 @@ fn whole_part(prj: &Project, number: &str) -> Result<parts::Part, String> {
 }
 
 fn paste_part_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    use openecraft_core::parts::areas::{paste, Area};
+    use openecraft_core::parts::areas::Area;
     let from = whole_part(ctx.project(), a.req("from").trim())?;
     let areas = texts_of(a, "areas")?.iter().map(|code| {
         Area::from_code(code).ok_or_else(|| tr_fmt!("Unknown area: {}; there are {}", code, Area::ALL.iter().map(|a| a.code()).collect::<Vec<_>>().join(", ")))
@@ -732,8 +732,7 @@ fn paste_part_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         for number in &targets {
             let part = prj.parts.iter().find(|p| p.number == *number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
             parts::refuse_list(part)?;
-            let Some(part) = parts::part_to_edit(prj, number) else { continue };
-            let done = paste(&from, part, &areas);
+            let done = parts::paste_areas(prj, &from, number, &areas);
             if !done.is_empty() {
                 changed.push(json!({ "part": number, "areas": done.iter().map(|a| a.code()).collect::<Vec<_>>() }));
             }

@@ -771,7 +771,6 @@ Checklist with the wiring state	Checkliste mit dem Verdrahtungsstand	Liste de co
 Checkpoint {}	Zwischenstand {}	Point de contrôle {}	Punto de control {}
 Checkpoint {} created	Zwischenstand {} angelegt	Point de contrôle {} créé	Punto de control {} creado
 Checkpoints ({})	Zwischenstände ({})	Points de contrôle ({})	Puntos de control ({})
-Checks every part the filter shows, for deleting them together	Hakt alle vom Filter gezeigten Artikel an, um sie gemeinsam zu löschen	Coche tous les articles montrés par le filtre, pour les supprimer ensemble	Marca todos los artículos que muestra el filtro, para eliminarlos juntos
 Checks switched off and message levels as a file for other projects	Abgeschaltete Prüfungen und Meldungsstufen als Datei für andere Projekte	Vérifications désactivées et niveaux des messages dans un fichier pour d'autres projets	Comprobaciones desactivadas y niveles de mensajes en un archivo para otros proyectos
 Checks the data of the project in the file and lists its check findings that this project does not have and the planning rules it violates. Neither project is changed.	Prüft die Daten des Projekts in der Datei und listet seine Prüfmeldungen, die dieses Projekt nicht hat, und die Planungsregeln, die es verletzt. Keines der beiden Projekte wird geändert.	Vérifie les données du projet dans le fichier et liste ses messages de contrôle que ce projet n'a pas ainsi que les règles de conception qu'il enfreint. Aucun des deux projets n'est modifié.	Comprueba los datos del proyecto del archivo y lista sus avisos de comprobación que este proyecto no tiene y las reglas de planificación que incumple. Ninguno de los dos proyectos cambia.
 Checks the project data (ids, references, device data, options, subprojects) together with the engineering checks.	Prüft die Projektdaten (IDs, Verweise, Gerätedaten, Optionen, Teilprojekte) zusammen mit den Engineering-Prüfungen.	Vérifie les données du projet (ID, références, données d'appareil, options, sous-projets) avec les contrôles d'ingénierie.	Verifica los datos del proyecto (ID, referencias, datos de dispositivo, opciones, subproyectos) junto con las comprobaciones de ingeniería.
@@ -6425,3 +6424,25 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Checks every part the filter shows, to delete, compare or change them together	Hakt alle vom Filter gezeigten Artikel an, um sie zusammen zu löschen, zu vergleichen oder zu ändern	Coche tous les articles affichés par le filtre, pour les supprimer, comparer ou modifier ensemble	Marca todos los artículos que muestra el filtro, para eliminarlos, compararlos o cambiarlos juntos
+Paste data…	Daten übertragen…	Reporter des données…	Pasar datos…
+Puts chosen data of the selected part on every checked part	Überträgt gewählte Daten des ausgewählten Artikels auf alle angehakten Artikel	Reporte les données choisies de l'article sélectionné sur tous les articles cochés	Pasa los datos elegidos del artículo seleccionado a todos los artículos marcados
+Select the part to take the data from and check the parts that get them	Den Artikel auswählen, von dem die Daten kommen, und die Artikel anhaken, die sie erhalten	Sélectionner l'article source et cocher les articles qui reçoivent les données	Seleccione el artículo de origen y marque los artículos que reciben los datos
+Compare parts	Artikel vergleichen	Comparer les articles	Comparar artículos
+Sets the checked parts side by side	Stellt die angehakten Artikel nebeneinander	Met les articles cochés côte à côte	Pone los artículos marcados uno al lado del otro
+Check 2 to 10 parts	2 bis 10 Artikel anhaken	Cocher 2 à 10 articles	Marque de 2 a 10 artículos
+Put these data of {} on the {} checked parts:	Diese Daten von {} auf die {} angehakten Artikel übertragen:	Reporter ces données de {} sur les {} articles cochés :	Pasar estos datos de {} a los {} artículos marcados:
+Each area is taken as a whole: what is empty in the source is empty then. Numbers and manufacturer stay.	Jeder Bereich wird als Ganzes übernommen: Was in der Quelle leer ist, ist danach leer. Nummern und Hersteller bleiben.	Chaque domaine est repris en entier : ce qui est vide dans la source est ensuite vide. Les numéros et le fabricant restent.	Cada área se toma completa: lo que está vacío en el origen queda vacío. Los números y el fabricante se conservan.
+{} parts changed	{} Artikel geändert	{} articles modifiés	{} artículos cambiados
+Supplier, prices and packing	Lieferant, Preise und Verpackung	Fournisseur, prix et conditionnement	Proveedor, precios y embalaje
+Data sheet and links	Datenblatt und Links	Fiche technique et liens	Hoja de datos y enlaces
+Functions and connection points	Funktionen und Anschlusspunkte	Fonctions et points de connexion	Funciones y puntos de conexión
+Picture and models	Bild und Modelle	Image et modèles	Imagen y modelos
+Voltage, current, power, technical data and certificates	Spannung, Strom, Leistung, technische Daten und Zertifikate	Tension, courant, puissance, caractéristiques techniques et certificats	Tensión, corriente, potencia, datos técnicos y certificados
+Dimensions, weight, clearances, holes and cutouts	Abmessungen, Gewicht, Abstände, Bohrungen und Ausschnitte	Dimensions, poids, distances, perçages et découpes	Dimensiones, peso, distancias, taladros y recortes
+With the symbols the function templates name	Mit den Symbolen, die die Funktionsschablonen nennen	Avec les symboles que nomment les modèles de fonctions	Con los símbolos que nombran las plantillas de función
+Status and successor	Status und Nachfolger	État et successeur	Estado y sucesor
+Description in further languages	Beschreibung in weiteren Sprachen	Description dans d'autres langues	Descripción en otros idiomas
+Note in further languages	Notiz in weiteren Sprachen	Note dans d'autres langues	Nota en otros idiomas
+Device type of the drive	Gerätetyp des Antriebs	Type d'appareil de l'entraînement	Tipo de aparato del accionamiento
+Licence	Lizenz	Licence	Licencia

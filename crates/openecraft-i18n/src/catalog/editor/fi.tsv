@@ -740,7 +740,6 @@ Checklist with the wiring state	Tarkistuslista johdotuksen tilan kanssa
 Checkpoint {}	Tarkistuspiste {}
 Checkpoint {} created	Tarkistuspiste {} luotu
 Checkpoints ({})	Tarkistuspisteet ({})
-Checks every part the filter shows, for deleting them together	Valitsee kaikki suodattimen näyttämät osat yhdessä poistettavaksi
 Checks switched off and message levels as a file for other projects	Käytöstä poistetut tarkistukset ja ilmoitustasot tiedostona muita projekteja varten
 Checks the data of the project in the file and lists its check findings that this project does not have and the planning rules it violates. Neither project is changed.	Tarkistaa tiedoston projektin tiedot ja luettelee sen tarkistusilmoitukset, joita tässä projektissa ei ole, sekä suunnittelusäännöt, joita se rikkoo. Kumpikaan projekti ei muutu.
 Checks the project data (ids, references, device data, options, subprojects) together with the engineering checks.	Tarkistaa projektitiedot (tunnukset, viittaukset, laitetiedot, vaihtoehdot, aliprojektit) yhdessä suunnittelutarkistusten kanssa.

@@ -1,0 +1,134 @@
+//! What the parts management does with the checked parts beside deleting them (roadmap F13.5): the data of the selected
+//! part put on them, and a comparison of them.
+
+use super::{listed, PartsAction, PartsUi, Source};
+use openecraft_core::model::Project;
+use openecraft_core::parts::areas::{paste, Area};
+use openecraft_core::parts::{self, Part, PartsDb};
+use openecraft_i18n::{tr, tr_fmt};
+use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::part_areas;
+use openecraft_ui::ui_kit::card;
+use std::collections::BTreeSet;
+
+/// The most parts a comparison takes.
+const MOST: usize = 10;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Shown {
+    Paste,
+    Compare,
+}
+
+/// The card of the checked parts under the toolbar.
+#[derive(Default)]
+pub(super) struct Bulk {
+    shown: Option<Shown>,
+    areas: BTreeSet<Area>,
+    differences: bool,
+}
+
+/// Part `number` of the list shown, with the fields of its bases.
+fn whole(source: Source, db: &PartsDb, prj: &Project, number: &str) -> Option<Part> {
+    match source {
+        Source::Project => parts::project_part(prj, number).map(std::borrow::Cow::into_owned),
+        Source::Database => db.get(number).map(|p| parts::variant::resolve(p, &|n| db.get(n)).into_owned()),
+    }
+}
+
+impl PartsUi {
+    /// The part whose data can be put on the checked ones.
+    fn paste_source<'a>(&'a self, db: &PartsDb, prj: &Project) -> Option<&'a str> {
+        let number = self.selected.as_deref()?;
+        let part = listed(self.source, db, prj).iter().find(|p| p.number == number)?;
+        (!part.is_accessory_list() && self.checked_parts.iter().any(|n| n != number)).then_some(number)
+    }
+
+    /// The buttons of the toolbar; `open`: the parts of the list may change.
+    pub(super) fn bulk_buttons(&mut self, ui: &mut egui::Ui, open: bool, db: &PartsDb, prj: &Project) {
+        let can_paste = open && self.paste_source(db, prj).is_some();
+        let can_compare = (2..=MOST).contains(&self.checked_parts.len());
+        let mut toggled = None;
+        if ui.add_enabled_ui(can_paste, |ui| icons::text_button(ui, Icon::Paste, tr("Paste data…"))).inner
+            .on_hover_text(tr("Puts chosen data of the selected part on every checked part"))
+            .on_disabled_hover_text(tr("Select the part to take the data from and check the parts that get them"))
+            .clicked()
+        {
+            toggled = Some(Shown::Paste);
+        }
+        if ui.add_enabled_ui(can_compare, |ui| icons::text_button(ui, Icon::Compare, tr("Compare parts"))).inner
+            .on_hover_text(tr("Sets the checked parts side by side"))
+            .on_disabled_hover_text(tr("Check 2 to 10 parts"))
+            .clicked()
+        {
+            toggled = Some(Shown::Compare);
+        }
+        if let Some(shown) = toggled {
+            self.bulk.shown = (self.bulk.shown != Some(shown)).then_some(shown);
+        }
+        // What the card works on is gone.
+        if matches!(self.bulk.shown, Some(Shown::Paste) if !can_paste) || matches!(self.bulk.shown, Some(Shown::Compare) if !can_compare) {
+            self.bulk.shown = None;
+        }
+    }
+
+    /// The card under the toolbar, in the pane for the same reason as [`PartsUi::confirm_bar`].
+    pub(super) fn bulk_card(&mut self, ui: &mut egui::Ui, db: &mut PartsDb, prj: &mut Project, actions: &mut Vec<PartsAction>) {
+        match self.bulk.shown {
+            Some(Shown::Paste) => self.paste_card(ui, db, prj, actions),
+            Some(Shown::Compare) => self.compare_card(ui, db, prj),
+            None => return,
+        }
+        ui.add_space(6.0);
+    }
+
+    fn paste_card(&mut self, ui: &mut egui::Ui, db: &mut PartsDb, prj: &mut Project, actions: &mut Vec<PartsAction>) {
+        let Some(from) = self.paste_source(db, prj).map(str::to_string) else { return };
+        let count = self.checked_parts.iter().filter(|n| **n != from).count();
+        card(ui, |ui| {
+            ui.label(tr_fmt!("Put these data of {} on the {} checked parts:", from, count));
+            part_areas::area_boxes(ui, &mut self.bulk.areas);
+            ui.weak(tr("Each area is taken as a whole: what is empty in the source is empty then. Numbers and manufacturer stay."));
+            if self.source == Source::Database {
+                ui.weak(tr("This cannot be undone."));
+            }
+            ui.horizontal(|ui| {
+                if ui.add_enabled(!self.bulk.areas.is_empty(), egui::Button::new(tr("Paste"))).clicked() {
+                    let changed = self.paste_checked(&from, db, prj);
+                    actions.push(PartsAction::Message(tr_fmt!("{} parts changed", changed)));
+                    self.bulk.shown = None;
+                }
+                if ui.button(tr("Cancel")).clicked() {
+                    self.bulk.shown = None;
+                }
+            });
+        });
+    }
+
+    /// Puts the chosen areas of `from` on the checked parts. Returns how many changed.
+    pub(super) fn paste_checked(&mut self, from: &str, db: &mut PartsDb, prj: &mut Project) -> usize {
+        self.keep_checked_of_source();
+        let Some(source) = whole(self.source, db, prj, from) else { return 0 };
+        let areas: Vec<Area> = self.bulk.areas.iter().copied().collect();
+        let lists: BTreeSet<&str> = listed(self.source, db, prj).iter().filter(|p| p.is_accessory_list()).map(|p| p.number.as_str()).collect();
+        let targets: Vec<String> = self.checked_parts.iter().filter(|n| *n != from && !lists.contains(n.as_str())).cloned().collect();
+        targets.iter().filter(|number| match self.source {
+            Source::Database => db.change(number, |part| !paste(&source, part, &areas).is_empty()).unwrap_or(false),
+            Source::Project => !parts::paste_areas(prj, &source, number, &areas).is_empty(),
+        }).count()
+    }
+
+    fn compare_card(&mut self, ui: &mut egui::Ui, db: &PartsDb, prj: &Project) {
+        let found: Vec<Part> = self.checked_parts.iter().take(MOST).filter_map(|n| whole(self.source, db, prj, n)).collect();
+        card(ui, |ui| {
+            let height = (ui.available_height() * 0.5).max(160.0);
+            part_areas::comparison(ui, "parts_compared", &found.iter().collect::<Vec<_>>(), &mut self.bulk.differences, height);
+            if ui.button(tr("Close")).clicked() {
+                self.bulk.shown = None;
+            }
+        });
+    }
+}
+
+#[cfg(test)]
+mod tests;

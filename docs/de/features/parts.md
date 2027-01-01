@@ -173,7 +173,8 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   zeigt `?`, ebenso die Summen, zu denen er gehört. CSV-Spalte `Prices` (ein JSON-Objekt nach
   Währung). Auf der Kommandozeile / MCP setzt `set_part_data` die Texte, die Preise und die
   Variantenregel eines Projektartikels, `paste_part_data` überträgt gewählte Bereiche eines Artikels auf
-  viele andere, und `compare_parts` stellt Artikel nebeneinander.
+  viele andere, und `compare_parts` stellt Artikel nebeneinander. In der Artikelverwaltung tun
+  *Daten übertragen…* und *Artikel vergleichen* dasselbe mit den im Baum angehakten Artikeln.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab

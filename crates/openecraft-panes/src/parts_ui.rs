@@ -15,6 +15,8 @@ use openecraft_ui::portal::{self, Browser, BrowserEvent};
 use openecraft_ui::ui_kit::{card, toolbar};
 use openecraft_ui::row_menu;
 
+mod bulk;
+
 /// The data portal browser, with the front views of the EPLAN macros of its parts.
 fn browser() -> Browser {
     let mut browser = Browser::new();
@@ -209,6 +211,8 @@ pub struct PartsUi {
     /// The list the parts were checked in.
     checked_source: Source,
     confirm: Option<Confirm>,
+    /// What is done with the checked parts beside deleting them.
+    bulk: bulk::Bulk,
     editor: EditorState,
     /// The symbols `editor.function_symbols` was made of.
     function_symbols: Option<openecraft_core::symlib::Symbols>,
@@ -253,6 +257,7 @@ impl Default for PartsUi {
             checked_parts: Default::default(),
             checked_source: Source::Database,
             confirm: None,
+            bulk: Default::default(),
             editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
             function_symbols: None,
             select: None,
@@ -584,6 +589,7 @@ impl PartsUi {
                     {
                         self.confirm = Some(Confirm::DeleteChecked);
                     }
+                    self.bulk_buttons(ui, open, db, prj);
                     ui.separator();
                     self.extras_menu(ui, db, prj, project, &mut actions);
                     ui.separator();
@@ -597,6 +603,7 @@ impl PartsUi {
             });
             ui.add_space(6.0);
             self.confirm_bar(ui, db, prj, &mut actions);
+            self.bulk_card(ui, db, prj, &mut actions);
             if self.show_makers {
                 card(ui, |ui| openecraft_ui::manufacturers::manufacturers(ui, &mut db.manufacturers, &mut self.makers, 220.0, true));
                 ui.add_space(6.0);
@@ -620,7 +627,7 @@ impl PartsUi {
                     let list = listed(source, db, prj);
                     let shown = pe::part_filter_narrowed(ui, "mgr", &list.iter().collect::<Vec<_>>(), &mut self.filter, |text| tree_parts(source, index, text, list));
                     ui.horizontal(|ui| {
-                        if ui.button(tr("Check shown")).on_hover_text(tr("Checks every part the filter shows, for deleting them together")).clicked() {
+                        if ui.button(tr("Check shown")).on_hover_text(tr("Checks every part the filter shows, to delete, compare or change them together")).clicked() {
                             self.checked_parts.extend(shown.iter().filter(|p| self.filter.matches(p)).map(|p| p.number.clone()));
                         }
                         if ui.add_enabled(!self.checked_parts.is_empty(), egui::Button::new(tr("Uncheck all"))).clicked() {
