@@ -1178,6 +1178,7 @@ Part of the rod (empty: the one of its material and diameter)	Çubuğun parças�
 Part {} has no function with a symbol	{} parçasının sembollü işlevi yok
 Part {} has no symbol variant {} that can be used	{} parçasının kullanılabilecek {} sembol varyantı yok
 Part {} is not a mounting rail, cable duct or busbar system	{} parçası montaj rayı, kablo kanalı veya bara sistemi değil
+Part {} states no cores	{} parçası damar belirtmiyor
 Parts phased out or discontinued	Üretimden kalkan veya üretimi durdurulan parçalar
 Pass ids or pages	Kimlikler veya sayfalar belirtin
 Path function text: function text of the functions in its column that have none	Yol fonksiyon metni: sütunundaki fonksiyon metni olmayan fonksiyonların fonksiyon metni

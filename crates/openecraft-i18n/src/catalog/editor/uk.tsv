@@ -67,6 +67,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, розроблена в KiCad, як блок пристрою з точкою підключення для кожного контакту її роз’ємів, за її списком з’єднань
 A box that shades the light and reflects it	Паралелепіпед, який затінює світло та відбиває його
 A bug report takes along what the import knows about the file; the file itself is not sent.	Повідомлення про помилку містить те, що імпорт знає про файл; сам файл не надсилається.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Накреслена вручну лінія визначення кабелю дає перетнутим з’єднанням відповідні жили цього кабелю. Новий кабель не отримує ні його виробу, ні типу. По проводах кабелю лінія продовжує цей кабель.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельний ввід для кожного кабелю, що виходить із шафи й не знаходить вільного відповідного вводу
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
@@ -489,6 +490,7 @@ Choices	Варіанти вибору
 Choices (separated by commas)	Варіанти вибору (через кому)
 Choose	Вибрати
 Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
+Choose a cable part…	Вибрати кабельний виріб…
 Choose a fill first: a shape without a fill needs its outline	Спочатку виберіть заповнення: фігурі без заповнення потрібен контур
 Choose a model of the service	Виберіть модель служби
 Choose a revision, a checkpoint or a project file to compare the project with.	Виберіть ревізію, контрольну точку або файл проєкту для порівняння з проєктом.
@@ -1940,6 +1942,7 @@ No segments yet: draw them in the plant layout.	Ділянок ще немає: 
 No shortcut	Немає сполучення клавіш
 No signature	Без підпису
 No single-line symbols and no power devices in the schematic.	Немає однолінійних символів і силових пристроїв на схемі.
+No standard cable	Без стандартного кабелю
 No stations: add one or use the automatic configuration.	Немає станцій: додайте станцію або скористайтеся автоматичною конфігурацією.
 No string yet: the modules are not connected.	Стрингів ще немає: модулі не з'єднані.
 No subprojects were taken out of this project.	З цього проєкту не винесено жодного підпроєкту.
@@ -1954,6 +1957,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Немає �
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 None: it stays dark	Немає: залишається темним
 None: no daylight comes into the room	Немає: денне світло не потрапляє в приміщення
+None: the cores are numbered	Немає: жили нумеруються
 None: the room is calculated empty	Немає: приміщення розраховується порожнім
 Normal	Звичайне
 Not a page template file: {}	Не файл шаблонів сторінок: {}
@@ -1972,6 +1976,7 @@ Not imported, as a standard of the project has them: {}	Не імпортова�
 Not imported, as the project has newer revisions of them: {}	Не імпортовано, бо проєкт має їх новіші ревізії: {}
 Not imported: {}	Не імпортовано: {}
 Not imported: {} objects	Не імпортовано об'єктів: {}
+Not in the project	Немає в проєкті
 Not in the project parts – synchronize in parts management	Немає у виробах проєкту – синхронізуйте в керуванні виробами
 Not known until the project is checked again	Невідомо, доки проєкт не буде перевірено знову
 Not led through its control points: see the messages	Не проходить через свої опорні точки: див. повідомлення
@@ -2985,6 +2990,7 @@ Split down	Розділити донизу
 Split project	Розділений проєкт
 Split right	Розділити праворуч
 Stamp	Штамп
+Standard cable	Стандартний кабель
 Standard form of the report	Стандартна форма звіту
 Standard size	Стандартний розмір
 Standard symbols	Стандартні символи

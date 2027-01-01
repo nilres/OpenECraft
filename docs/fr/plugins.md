@@ -1066,6 +1066,8 @@ de conducteurs d'abord) : le premier ayant assez
 de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l'article n'a pas
 la désignation en prend une libre. `reassign_cores` place les liaisons d'un câble sur des conducteurs de leur type,
 couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun ne convient.
+`standard_cable` (`part` ; vide : aucun) affiche et définit le câble dont `add_cable_definition` donne les conducteurs aux
+liaisons croisées, sans son article ni son type.
 `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec

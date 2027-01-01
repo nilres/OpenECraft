@@ -66,6 +66,7 @@ A DXF or DWG of another trade under the drawing: linked to its file, kept as an 
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 플러그인은 파일과 네트워크에 액세스하지 않고 실행됩니다. plugin.json과 모듈이 들어 있는 ZIP 파일에서 불러오며 다음 세션을 위해 보관됩니다.
 A box that shades the light and reflects it	빛을 가리고 반사하는 상자
 A bug report takes along what the import knows about the file; the file itself is not sent.	버그 신고에는 가져오기에서 확인한 파일 정보가 포함됩니다. 파일 자체는 전송되지 않습니다.
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	손으로 그린 케이블 정의선은 교차하는 연결에 이 케이블의 맞는 심선을 줍니다. 새 케이블은 부품도 유형도 가져오지 않습니다. 케이블의 전선 위에 그리면 그 케이블을 이어 갑니다.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
@@ -476,6 +477,7 @@ Choices	선택 항목
 Choices (separated by commas)	선택 항목(쉼표로 구분)
 Choose	선택
 Choose a cabinet first: mounting planes divide its inside.	먼저 외함을 선택하십시오: 장착면은 그 내부를 구분합니다.
+Choose a cable part…	케이블 부품 하나 선택…
 Choose a fill first: a shape without a fill needs its outline	먼저 채움을 선택하세요: 채움이 없는 도형에는 자획이 필요합니다
 Choose a model of the service	서비스의 모델 선택
 Choose a revision, a checkpoint or a project file to compare the project with.	프로젝트와 비교할 개정, 체크포인트 또는 프로젝트 파일을 선택하세요.
@@ -1886,6 +1888,7 @@ No segments yet: draw them in the plant layout.	아직 구간이 없습니다. �
 No shortcut	바로 가기 키 없음
 No signature	서명 없음
 No single-line symbols and no power devices in the schematic.	회로도에 단선 심볼과 전력 장치가 없습니다.
+No standard cable	표준 케이블 없음
 No stations: add one or use the automatic configuration.	스테이션이 없습니다. 스테이션을 추가하거나 자동 구성을 사용하세요.
 No string yet: the modules are not connected.	아직 스트링이 없습니다: 모듈이 연결되지 않았습니다.
 No subprojects were taken out of this project.	이 프로젝트에서 반출된 하위 프로젝트가 없습니다.
@@ -1898,6 +1901,7 @@ None – draw it with the redline / greenline tools of the toolbar.	없음 – �
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 None: it stays dark	없음: 어두운 상태로 남습니다
 None: no daylight comes into the room	없음: 방에 주광이 들어오지 않습니다
+None: the cores are numbered	없음: 심선에 번호를 매깁니다
 None: the room is calculated empty	없음: 방을 비운 상태로 계산합니다
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	점이 아닙니다: x y, @dx dy, @길이<각도 또는 !x y 를 입력
@@ -1913,6 +1917,7 @@ Not found: {}	찾을 수 없음: {}
 Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
 Not imported, as the project has newer revisions of them: {}	프로젝트에 새 리비전이 있으므로 가져오지 않았습니다: {}
 Not imported: {}	가져오지 않음: {}
+Not in the project	프로젝트에 없음
 Not in the project parts – synchronize in parts management	프로젝트 부품에 없음 – 부품 관리에서 동기화하세요
 Not known until the project is checked again	프로젝트를 다시 검사할 때까지 알 수 없음
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
@@ -2892,6 +2897,7 @@ Split down	아래로 분할
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할
 Stamp	도장
+Standard cable	표준 케이블
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기
 Standard symbols	표준 기호
