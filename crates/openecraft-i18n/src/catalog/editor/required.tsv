@@ -2439,6 +2439,7 @@ Limits in effect	Geltende Grenzwerte	Limites en vigueur	Límites vigentes
 Line end	Linienende	Extrémité de ligne	Extremo de línea
 Line end size	Größe des Linienendes	Taille de l'extrémité	Tamaño del extremo
 Line ends	Linienenden	Extrémités de ligne	Extremos de línea
+Line identifier: {}	Leitungsbezeichnung: {}	Désignation de ligne : {}	Designación de línea: {}
 Line spacing	Zeilenabstand	Interligne	Interlineado
 Line to PE at the supply point; 0 = from the highest short-circuit current	Außenleiter gegen PE am Einspeisepunkt; 0 = aus dem größten Kurzschlussstrom	Phase-PE au point d'alimentation ; 0 = à partir du courant de court-circuit maximal	Fase-PE en el punto de alimentación; 0 = a partir de la corriente de cortocircuito máxima
 Line type	Linientyp	Type de trait	Tipo de línea
@@ -3207,6 +3208,7 @@ Otherwise characters beyond ASCII are written as codes, which programs read from
 Otherwise from the plant layout, or next to the other line-ups	Sonst aus dem Anlagenlayout oder neben den anderen Anreihungen	Sinon d'après le plan d'installation, ou à côté des autres juxtapositions	Si no, según el plano de la instalación o junto a las demás alineaciones
 Otherwise the languages are one below the other	Sonst stehen die Sprachen untereinander	Sinon les langues sont l'une sous l'autre	Si no, los idiomas van uno debajo del otro
 Out since {} (pages locked)	Ausgelagert seit {} (Seiten gesperrt)	Extrait depuis le {} (pages verrouillées)	Extraído desde {} (páginas bloqueadas)
+Outer diameter (e.g. 8 mm), with the wall thickness of a pipe (20x2), or DN	Außendurchmesser (z. B. 8 mm), beim Rohr mit Wanddicke (20x2), oder DN	Diamètre extérieur (p. ex. 8 mm), avec l'épaisseur de paroi d'un tuyau (20x2), ou DN	Diámetro exterior (p. ej. 8 mm), con el espesor de pared de una tubería (20x2), o DN
 Outer walls	Außenwände	Murs extérieurs	Paredes exteriores
 Outlets	Dosen	Prises	Tomas
 Outlets, switches, heating	Dosen, Schalter, Heizung	Prises, interrupteurs, chauffage	Tomas, interruptores, calefacción
@@ -6341,15 +6343,3 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
-Defaults by medium	Vorgaben je Medium	Valeurs par défaut par fluide	Valores predeterminados por medio
-Add a medium	Medium hinzufügen	Ajouter un fluide	Añadir un medio
-What the lines of a medium are unless they say otherwise, e.g. hydraulic lines pipes and compressed air tubes	Was die Leitungen eines Mediums sind, wenn sie nichts anderes angeben, z. B. Hydraulikleitungen Rohre und Druckluftleitungen Schläuche	Ce que sont les lignes d'un fluide sauf indication contraire, p. ex. des tuyaux pour l'huile hydraulique et des tubes pour l'air comprimé	Lo que son las líneas de un medio si no indican otra cosa, p. ej. tuberías para el aceite hidráulico y tubos para el aire comprimido
-Sets what the lines of one medium are unless they say otherwise, before the defaults of the project; an empty value takes the default away	Legt fest, was die Leitungen eines Mediums sind, wenn sie nichts anderes angeben, vor den Vorgaben des Projekts; ein leerer Wert nimmt die Vorgabe weg	Définit ce que sont les lignes d'un fluide sauf indication contraire, avant les valeurs par défaut du projet ; une valeur vide retire la valeur par défaut	Define lo que son las líneas de un medio si no indican otra cosa, antes de los valores predeterminados del proyecto; un valor vacío quita el valor predeterminado
-compressed_air, vacuum, hydraulic_oil, water, hot_water, heating_water, coolant, lubricant, gas, steam or product	compressed_air, vacuum, hydraulic_oil, water, hot_water, heating_water, coolant, lubricant, gas, steam oder product	compressed_air, vacuum, hydraulic_oil, water, hot_water, heating_water, coolant, lubricant, gas, steam ou product	compressed_air, vacuum, hydraulic_oil, water, hot_water, heating_water, coolant, lubricant, gas, steam o product
-hose, tube or pipe; empty: that of the medium	hose, tube oder pipe; leer: der des Mediums	hose, tube ou pipe ; vide : celui du fluide	hose, tube o pipe; vacío: el del medio
-Number lines	Nummerieren	Numéroter les lignes	Numerar las líneas
-{} lines numbered	{} Leitungen nummeriert	{} lignes numérotées	{} líneas numeradas
-Numbers the lines of this medium; all other numbers and those set by hand stay	Nummeriert die Leitungen dieses Mediums; alle anderen und die von Hand gesetzten Nummern bleiben	Numérote les lignes de ce fluide ; tous les autres numéros et ceux fixés à la main restent	Numera las líneas de este medio; todos los demás números y los fijados a mano se mantienen
-Number only the hoses and pipes of this medium; all other numbers stay	Nur die Schläuche und Rohre dieses Mediums nummerieren; alle anderen Nummern bleiben	Ne numéroter que les flexibles et tuyaux de ce fluide ; tous les autres numéros restent	Numerar solo las mangueras y tuberías de este medio; todos los demás números se mantienen
-Outer diameter (e.g. 8 mm), with the wall thickness of a pipe (20x2), or DN	Außendurchmesser (z. B. 8 mm), beim Rohr mit Wanddicke (20x2), oder DN	Diamètre extérieur (p. ex. 8 mm), avec l'épaisseur de paroi d'un tuyau (20x2), ou DN	Diámetro exterior (p. ej. 8 mm), con el espesor de pared de una tubería (20x2), o DN
-Line identifier: {}	Leitungsbezeichnung: {}	Désignation de ligne : {}	Designación de línea: {}
