@@ -59,6 +59,7 @@ A region has at most {} corners	Een gebied heeft hoogstens {} hoeken
 A region needs at least 3 corners	Een gebied heeft minstens 3 hoeken nodig
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
 A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
+A round cutout has no turn and no corner radius	Een ronde uitsparing heeft geen draaiing en geen hoekradius
 A save of the project was stopped: open the project once, which finishes it	Het opslaan van het project is afgebroken: open het project één keer, dat voltooit het
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Het opslaan van dit project is afgebroken voordat het klaar was. Open het project eenmaal in het desktopprogramma, dat het opslaan voltooit, en open het daarna hier opnieuw.
 A section number consists of letters and digits and does not start with 0	Een sectienummer bestaat uit letters en cijfers en begint niet met 0
@@ -401,7 +402,6 @@ Contactor main contacts KM (GOST)	Hoofdcontacten magneetschakelaar KM (GOST)
 Contactor main contacts MC (JIS)	Hoofdcontacten magneetschakelaar MC (JIS)
 Contacts	Contacten
 Contacts of relays, contactors and timers	Contacten van relais, magneetschakelaars en tijdrelais
-Contents	Inhoud
 Continued on the next page	Vervolg op de volgende pagina
 Contractor	Aannemer
 Control cabinet	Schakelkast
@@ -459,6 +459,7 @@ Creation date	Aanmaakdatum
 Cross reference display	Weergave van kruisverwijzingen
 Cross-section of the motor circuit	Doorsnede van de motorstroomkring
 Cross-section {} carries {} A, less than the {} A of {}	Doorsnede {} voert {} A, minder dan de {} A van {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Doorsnede {} voert {} A, minder dan de {} A van {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	De kruising op pagina {} past niet bij zijn draden: hij heeft een draad in alle vier richtingen en geen aansluitpunt daar nodig
 Cubic metre per hour	Kubieke meter per uur
 Cubic metre per second	Kubieke meter per seconde
@@ -899,6 +900,7 @@ Heating element three-phase	Verwarmingselement driefasig
 Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
 Height of the room	Hoogte van de ruimte
 Hertz	Hertz
+Hexagon	Zeshoek
 Hide the axis triad of the 3D view	Assenkruis van de 3D-weergave verbergen
 High-risk task area	Hoogrisico-taakgebied
 Higher-level product (-)	Bovenliggend product (-)
@@ -1450,6 +1452,7 @@ Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
 Observer {}	Waarnemer {}
+Octagon	Achthoek
 Office	Kantoor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1463,6 +1466,7 @@ One-way flow control valve	Smoorterugslagventiel
 Only a luminaire on the ceiling hangs below it	Alleen een armatuur op het plafond hangt eronder
 Only a luminaire on the ceiling is moved on the floor plan	Alleen een armatuur op het plafond wordt in de plattegrond verplaatst
 Only a place on the line of the rail takes an offset	Alleen een plaats op de lijn van de rail heeft een afstand
+Only a rectangular cutout has a corner radius	Alleen een rechthoekige uitsparing heeft een hoekradius
 Only another enclosure can be bayed there	Daar kan alleen een andere behuizing aangebouwd worden
 Only devices are mounted on a rail	Alleen apparaten worden op een rail gemonteerd
 Only revisions that are not released can be submitted	Alleen revisies die niet zijn vrijgegeven, kunnen worden ingediend
@@ -2109,6 +2113,7 @@ Slats are tilted by -90 to 90 degrees	Lamellen zijn gekanteld met -90 tot 90 gra
 Slats reflect 0 to less than 1 of the light	Lamellen weerkaatsen 0 tot minder dan 1 van het licht
 Sliding to the left	Schuivend naar links
 Sliding to the right	Schuivend naar rechts
+Slotted hole	Sleufgat
 Smallest (lx)	Kleinste (lx)
 Smoke alarm	Rookmelder
 Smoke detector	Rookmelder
@@ -2324,6 +2329,7 @@ The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
 The coordinates of the reference point must be numbers	De coördinaten van het referentiepunt moeten getallen zijn
 The coordinates of the reference point {} are not valid	De coördinaten van het referentiepunt {} zijn ongeldig
+The corner radius is at most half the short side: {} mm	De hoekradius is hoogstens de helft van de korte zijde: {} mm
 The corners of the plot boundary must be numbers	De hoeken van de perceelgrens moeten getallen zijn
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Het daglicht van het perceel is op een moment ingesteld en zijn referentiepunt heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
@@ -2470,6 +2476,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Titelblok {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The turn or the corner radius is not a number	De draaiing of de hoekradius is geen getal
 The view {} has no input named {}	De weergave {} heeft geen invoer met de naam {}
 The wall zone and the distance of the points cannot be negative	De wandstrook en de afstand van de punten kunnen niet negatief zijn
 The weather file has {} of the 8760 hours of a year	Het weerbestand heeft {} van de 8760 uren van een jaar
@@ -2816,6 +2823,7 @@ pigtail {} mm	pigtail {} mm
 pilot	stuur
 pink	roze
 pressure	druk
+rated current of the busbar {}	nominale stroom van de stroomrail {}
 red	rood
 released	vrijgegeven
 rerouted (frozen route no longer possible)	opnieuw gerouteerd (bevroren route niet meer mogelijk)
@@ -3013,6 +3021,7 @@ yellow	geel
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-tracker {}: de strings leveren {} A, meer dan de {} A die hij gebruikt (het vermogen wordt begrensd)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-tracker {}: de strings bereiken een kortsluitstroom van {} A, meer dan de {} A die hij verdraagt
 {}, {} m apart	{}, {} m uit elkaar
+{}, {}, installation method {}, {} × {}	{}, {}, installatiemethode {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} jaar is minder dan 3 jaar
 {}: PV array {} covers a roof window	{}: PV-veld {} bedekt een dakraam
 {}: PV array {} has {} modules, its device {} has {}	{}: PV-veld {} heeft {} modules, zijn apparaat {} heeft er {}
@@ -3095,6 +3104,7 @@ yellow	geel
 {}: none for this cross-section	{}: geen voor deze doorsnede
 {}: not in the single-line diagram	{}: niet in het eenlijnschema
 {}: not placed in the panel layout	{}: niet in de kastlay-out geplaatst
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niet aangetoond, in de artikelgegevens van de stroomrail {} erachter ontbreekt de nominale stroom of de railafmeting
 {}: only a single-line or overview symbol can be a further placement	{}: alleen een eenlijnig symbool of een overzichtssymbool kan een extra plaatsing zijn
 {}: only terminals on schematic pages have levels ({})	{}: alleen klemmen op schemapagina's hebben etages ({})
 {}: open the project and save it before the folder is reorganised	{}: open het project en sla het op voordat de map wordt gereorganiseerd
@@ -3193,6 +3203,8 @@ yellow	geel
 {}: {} blocks the service space in front of {}	{}: {} blokkeert de serviceruimte voor {}
 {}: {} cannot be made on {}	{}: {} kan niet op {} worden gemaakt
 {}: {} carries {} A, the load {} needs {} A	{}: {} voert {} A, de belasting {} heeft {} A nodig
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} voert {} A, de belasting {} van {} A heeft {} A nodig ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} voert {} A, de belastingen {} van samen {} A hebben {} A nodig ({})
 {}: {} changed after it was mounted	{}: {} is gewijzigd nadat het is gemonteerd
 {}: {} collides with {}	{}: {} botst met {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} afleidingen, klasse {} heeft er {} nodig rond het gebouw

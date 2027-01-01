@@ -11,6 +11,7 @@
 3D routing	3D-dragning
 3D view	3D-vy
 A connection class needs a name	En förbindelseklass behöver ett namn
+A cutout needs a width and a height	Ett urtag behöver en bredd och en höjd
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	En armatur beräknas enbart utifrån sitt ljusflöde: ge dess artikel en ljusfördelning
 A motion named {} already exists	En rörelse med namnet {} finns redan
 A routing path needs {} points at least	En dragningsväg kräver minst {} punkter
@@ -148,6 +149,7 @@ Contact voltage UB (V)	Beröringsspänning UB (V)
 Contactor	Kontaktor
 Contacts bounce when they close	Kontakterna studsar när de sluter
 Content	Innehåll
+Contents	Innehåll
 Control	Styrning
 Control voltage	Manöverspänning
 Controller	Styrenhet
@@ -157,6 +159,7 @@ Copper bars	Kopparskenor
 Core	Ledare
 Cores	Ledare
 Corner	Hörn
+Corner radius	Hörnradie
 Cost of running closer than the segregation distance	Kostnad för att gå närmare än separationsavståndet
 Count	Antal
 Counterpart	Motstycke
@@ -478,6 +481,7 @@ Name of the template	Mallens namn
 Name of the title block	Namnrutans namn
 Net	Nät
 Never	Aldrig
+New	Ny
 New accessory list	Ny tillbehörslista
 New group	Ny grupp
 New installation	Ny installation

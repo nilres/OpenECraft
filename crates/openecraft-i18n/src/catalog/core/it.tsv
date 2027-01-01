@@ -59,6 +59,7 @@ A region has at most {} corners	Una regione ha al massimo {} vertici
 A region needs at least 3 corners	Una regione richiede almeno 3 vertici
 A room goes before or after another room	Un locale va prima o dopo un altro locale
 A room needs at least four walls	Un locale richiede almeno quattro pareti
+A round cutout has no turn and no corner radius	Un'apertura rotonda non ha rotazione né raggio dell'angolo
 A save of the project was stopped: open the project once, which finishes it	Un salvataggio del progetto è stato interrotto: aprire il progetto una volta per completarlo
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Un salvataggio di questo progetto è stato interrotto prima di essere completato. Apri il progetto una volta nel programma desktop, che completa il salvataggio, poi riaprilo qui.
 A section number consists of letters and digits and does not start with 0	Un numero di sezione è composto da lettere e cifre e non inizia con 0
@@ -401,7 +402,6 @@ Contactor main contacts KM (GOST)	Contatti principali contattore KM (GOST)
 Contactor main contacts MC (JIS)	Contatti principali contattore MC (JIS)
 Contacts	Contatti
 Contacts of relays, contactors and timers	Contatti di relè, contattori e temporizzatori
-Contents	Contenuto
 Continued on the next page	Continua alla pagina successiva
 Contractor	Appaltatore
 Control cabinet	Quadro di comando
@@ -459,6 +459,7 @@ Creation date	Data di creazione
 Cross reference display	Visualizzazione dei riferimenti incrociati
 Cross-section of the motor circuit	Sezione del circuito motore
 Cross-section {} carries {} A, less than the {} A of {}	La sezione {} porta {} A, meno dei {} A di {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	La sezione {} porta {} A, meno dei {} A di {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	L'incrocio a pagina {} non corrisponde ai suoi conduttori: serve un conduttore nelle quattro direzioni e nessun punto di collegamento lì
 Cubic metre per hour	Metro cubo all'ora
 Cubic metre per second	Metro cubo al secondo
@@ -899,6 +900,7 @@ Heating element three-phase	Elemento riscaldante trifase
 Heating, ventilation and air conditioning	Riscaldamento, ventilazione e condizionamento
 Height of the room	Altezza del locale
 Hertz	Hertz
+Hexagon	Esagono
 Hide the axis triad of the 3D view	Nascondi la terna degli assi della vista 3D
 High-risk task area	Area di lavoro a rischio elevato
 Higher-level product (-)	Prodotto di livello superiore (-)
@@ -1449,6 +1451,7 @@ Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
 Observer {}	Osservatore {}
+Octagon	Ottagono
 Office	Ufficio
 Ohm	Ohm
 Ohmmeter	Ohmmetro
@@ -1462,6 +1465,7 @@ One-way flow control valve	Regolatore di flusso unidirezionale
 Only a luminaire on the ceiling hangs below it	Solo un apparecchio di illuminazione a soffitto può essere sospeso sotto di esso
 Only a luminaire on the ceiling is moved on the floor plan	Solo un apparecchio di illuminazione a soffitto viene spostato sulla pianta
 Only a place on the line of the rail takes an offset	Solo una posizione sulla linea della guida accetta uno scostamento
+Only a rectangular cutout has a corner radius	Solo un'apertura rettangolare ha un raggio dell'angolo
 Only another enclosure can be bayed there	Lì si può affiancare solo un altro involucro
 Only devices are mounted on a rail	Solo i dispositivi si montano su una guida
 Only revisions that are not released can be submitted	Possono essere inviate solo le revisioni non rilasciate
@@ -2108,6 +2112,7 @@ Slats are tilted by -90 to 90 degrees	Le lamelle sono inclinate da -90 a 90 grad
 Slats reflect 0 to less than 1 of the light	Le lamelle riflettono da 0 a meno di 1 della luce
 Sliding to the left	Scorrevole verso sinistra
 Sliding to the right	Scorrevole verso destra
+Slotted hole	Asola
 Smallest (lx)	Minimo (lx)
 Smoke alarm	Rilevatore di fumo
 Smoke detector	Rilevatore di fumo
@@ -2323,6 +2328,7 @@ The connection point at {} has no name.	Il punto di connessione in {} non ha un 
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Il nastro trasportatore dopo il primo rilascio: una revisione rilasciata e bloccata, le modifiche marcate da allora, commenti di verifica con annotazioni in rosso, una richiesta di modifica, la revisione B nel flusso di approvazione e una baseline da confrontare.
 The coordinates of the reference point must be numbers	Le coordinate del punto di riferimento devono essere numeri
 The coordinates of the reference point {} are not valid	Le coordinate del punto di riferimento {} non sono valide
+The corner radius is at most half the short side: {} mm	Il raggio dell'angolo è al massimo la metà del lato corto: {} mm
 The corners of the plot boundary must be numbers	I vertici del confine del lotto devono essere numeri
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	La luce diurna del lotto è impostata su un momento e il suo punto di riferimento non ha latitudine e longitudine: il sole non può essere collocato
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
@@ -2469,6 +2475,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il cartiglio {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
+The turn or the corner radius is not a number	La rotazione o il raggio dell'angolo non è un numero
 The view {} has no input named {}	La vista {} non ha nessun input di nome {}
 The wall zone and the distance of the points cannot be negative	La zona perimetrale e la distanza dei punti non possono essere negative
 The weather file has {} of the 8760 hours of a year	Il file meteo contiene {} delle 8760 ore di un anno
@@ -2815,6 +2822,7 @@ pigtail {} mm	pigtail {} mm
 pilot	pilotaggio
 pink	rosa
 pressure	pressione
+rated current of the busbar {}	corrente nominale della sbarra {}
 red	rosso
 released	rilasciato
 rerouted (frozen route no longer possible)	reinstradato (percorso congelato non più possibile)
@@ -3012,6 +3020,7 @@ yellow	giallo
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, inseguitore MPP {}: le stringhe forniscono {} A, più dei {} A che usa (la potenza è limitata)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, inseguitore MPP {}: le stringhe raggiungono una corrente di cortocircuito di {} A, più dei {} A che sopporta
 {}, {} m apart	{}, a {} m di distanza
+{}, {}, installation method {}, {} × {}	{}, {}, modalità di posa {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd di {} anni inferiore a 3 anni
 {}: PV array {} covers a roof window	{}: il campo fotovoltaico {} copre una finestra da tetto
 {}: PV array {} has {} modules, its device {} has {}	{}: il campo fotovoltaico {} ha {} moduli, il suo dispositivo {} ne ha {}
@@ -3094,6 +3103,7 @@ yellow	giallo
 {}: none for this cross-section	{}: nessuno per questa sezione
 {}: not in the single-line diagram	{}: non nello schema unifilare
 {}: not placed in the panel layout	{}: non posizionato nel layout quadro
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: non verificato, nei dati dell'articolo della sbarra {} a valle manca la corrente nominale o la dimensione delle barre
 {}: only a single-line or overview symbol can be a further placement	{}: solo un simbolo unifilare o panoramico può essere un ulteriore posizionamento
 {}: only terminals on schematic pages have levels ({})	{}: solo i morsetti sulle pagine di schema hanno livelli ({})
 {}: open the project and save it before the folder is reorganised	{}: aprire il progetto e salvarlo prima di riorganizzare la cartella
@@ -3192,6 +3202,8 @@ yellow	giallo
 {}: {} blocks the service space in front of {}	{}: {} blocca lo spazio di servizio davanti a {}
 {}: {} cannot be made on {}	{}: {} non può essere prodotto su {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} porta {} A, l'utenza {} richiede {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} porta {} A, l'utenza {} da {} A richiede {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} porta {} A, le utenze {} da {} A in totale richiedono {} A ({})
 {}: {} changed after it was mounted	{}: {} è stato modificato dopo il montaggio
 {}: {} collides with {}	{}: {} collide con {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} calate, la classe {} ne richiede {} attorno all'edificio

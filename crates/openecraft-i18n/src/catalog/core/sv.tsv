@@ -59,6 +59,7 @@ A region has at most {} corners	Ett område har högst {} hörn
 A region needs at least 3 corners	Ett område behöver minst 3 hörn
 A room goes before or after another room	Ett rum flyttas före eller efter ett annat rum
 A room needs at least four walls	Ett rum behöver minst fyra väggar
+A round cutout has no turn and no corner radius	Ett runt urtag har varken vridning eller hörnradie
 A save of the project was stopped: open the project once, which finishes it	En lagring av projektet avbröts: öppna projektet en gång, det slutför den
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En sparning av projektet avbröts innan den var klar. Öppna projektet en gång i skrivbordsprogrammet, som slutför sparningen, och öppna det sedan här igen.
 A section number consists of letters and digits and does not start with 0	Ett avsnittsnummer består av bokstäver och siffror och börjar inte med 0
@@ -401,7 +402,6 @@ Contactor main contacts KM (GOST)	Kontaktorns huvudkontakter KM (GOST)
 Contactor main contacts MC (JIS)	Kontaktorns huvudkontakter MC (JIS)
 Contacts	Kontakter
 Contacts of relays, contactors and timers	Kontakter på reläer, kontaktorer och tidreläer
-Contents	Innehåll
 Continued on the next page	Fortsätter på nästa sida
 Contractor	Entreprenör
 Control cabinet	Apparatskåp
@@ -459,6 +459,7 @@ Creation date	Skapandedatum
 Cross reference display	Visning av korsreferenser
 Cross-section of the motor circuit	Motorkretsens tvärsnitt
 Cross-section {} carries {} A, less than the {} A of {}	Tvärsnitt {} klarar {} A, mindre än {} A för {}
+Cross-section {} carries {} A, less than the {} A of {} ({})	Tvärsnitt {} klarar {} A, mindre än {} A för {} ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Korsningen på sida {} passar inte sina ledare: den behöver en ledare i alla fyra riktningar och ingen anslutningspunkt där
 Cubic metre per hour	Kubikmeter per timme
 Cubic metre per second	Kubikmeter per sekund
@@ -899,6 +900,7 @@ Heating element three-phase	Värmeelement trefas
 Heating, ventilation and air conditioning	Värme, ventilation och luftkonditionering
 Height of the room	Rummets höjd
 Hertz	Hertz
+Hexagon	Sexkant
 Hide the axis triad of the 3D view	Dölj axelkorset i 3D-vyn
 High-risk task area	Högriskområde för synuppgifter
 Higher-level product (-)	Överordnad produkt (-)
@@ -1448,6 +1450,7 @@ Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
 Observer {}	Observatör {}
+Octagon	Åttkant
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1461,6 +1464,7 @@ One-way flow control valve	Strypbackventil
 Only a luminaire on the ceiling hangs below it	Bara en armatur i taket hänger under det
 Only a luminaire on the ceiling is moved on the floor plan	Bara en armatur i taket flyttas i planritningen
 Only a place on the line of the rail takes an offset	Endast en plats på skenans linje har ett avstånd
+Only a rectangular cutout has a corner radius	Bara ett rektangulärt urtag har en hörnradie
 Only another enclosure can be bayed there	Där kan bara en annan kapsling byggas ihop
 Only devices are mounted on a rail	Endast apparater monteras på en skena
 Only revisions that are not released can be submitted	Endast revisioner som inte är frisläppta kan skickas
@@ -2107,6 +2111,7 @@ Slats are tilted by -90 to 90 degrees	Lameller lutas -90 till 90 grader
 Slats reflect 0 to less than 1 of the light	Lameller reflekterar 0 till mindre än 1 av ljuset
 Sliding to the left	Skjutbar åt vänster
 Sliding to the right	Skjutbar åt höger
+Slotted hole	Avlångt hål
 Smallest (lx)	Minst (lx)
 Smoke alarm	Brandvarnare
 Smoke detector	Rökdetektor
@@ -2319,6 +2324,7 @@ The connection point at {} has no name.	Anslutningspunkten vid {} har inget namn
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportören efter första frisläppningen: en frisläppt och låst revision, ändringar markerade sedan dess, granskningskommentarer med rödmarkering, en ändringsbegäran, revision B i godkännandeflödet och en baslinje att jämföra med.
 The coordinates of the reference point must be numbers	Referenspunktens koordinater måste vara tal
 The coordinates of the reference point {} are not valid	Referenspunktens {} koordinater är ogiltiga
+The corner radius is at most half the short side: {} mm	Hörnradien är högst halva kortsidan: {} mm
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
@@ -2465,6 +2471,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Namnrutan {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The turn or the corner radius is not a number	Vridningen eller hörnradien är inget tal
 The view {} has no input named {}	Vyn {} har ingen inmatning med namnet {}
 The wall zone and the distance of the points cannot be negative	Väggzonen och avståndet mellan punkterna kan inte vara negativa
 The weather file has {} of the 8760 hours of a year	Väderfilen har {} av årets 8760 timmar
@@ -2811,6 +2818,7 @@ pigtail {} mm	pigtail {} mm
 pilot	styr
 pink	rosa
 pressure	tryck
+rated current of the busbar {}	märkström för samlingsskenan {}
 red	röd
 released	frisläppt
 rerouted (frozen route no longer possible)	omdragen (fryst dragning inte längre möjlig)
@@ -3008,6 +3016,7 @@ yellow	gul
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-spårare {}: strängarna levererar {} A, mer än de {} A den använder (effekten begränsas)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-spårare {}: strängarna når en kortslutningsström på {} A, mer än de {} A den tål
 {}, {} m apart	{}, {} m mellanrum
+{}, {}, installation method {}, {} × {}	{}, {}, förläggningssätt {}, {} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} år är under 3 år
 {}: PV array {} covers a roof window	{}: solcellsfält {} täcker ett takfönster
 {}: PV array {} has {} modules, its device {} has {}	{}: solcellsfält {} har {} moduler, dess enhet {} har {}
@@ -3090,6 +3099,7 @@ yellow	gul
 {}: none for this cross-section	{}: ingen för denna area
 {}: not in the single-line diagram	{}: inte i enlinjeschemat
 {}: not placed in the panel layout	{}: inte placerad i skåplayouten
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: inte verifierat, i artikeldata för samlingsskenan {} bakom saknas märkströmmen eller skenstorleken
 {}: only a single-line or overview symbol can be a further placement	{}: bara en enlinjesymbol eller översiktssymbol kan vara en ytterligare placering
 {}: only terminals on schematic pages have levels ({})	{}: bara plintar på schemasidor har våningar ({})
 {}: open the project and save it before the folder is reorganised	{}: öppna projektet och spara det innan mappen omorganiseras
@@ -3188,6 +3198,8 @@ yellow	gul
 {}: {} blocks the service space in front of {}	{}: {} blockerar serviceutrymmet framför {}
 {}: {} cannot be made on {}	{}: {} kan inte tillverkas på {}
 {}: {} carries {} A, the load {} needs {} A	{}: {} klarar {} A, lasten {} behöver {} A
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{}: {} klarar {} A, lasten {} på {} A behöver {} A ({})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{}: {} klarar {} A, lasterna {} på tillsammans {} A behöver {} A ({})
 {}: {} changed after it was mounted	{}: {} har ändrats efter att det monterades
 {}: {} collides with {}	{}: {} kolliderar med {}
 {}: {} down conductors, class {} needs {} round the building	{}: {} nedledare, klass {} kräver {} runt byggnaden

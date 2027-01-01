@@ -9,7 +9,7 @@ use super::machines::{Machine, MachineKind, Tool, ToolKind};
 use crate::geom::{p, P};
 use crate::model::Project;
 use crate::panel::{Face, Fastening, ItemKind, Sheet, PLATE_THICKNESS};
-use crate::production::{sheet_holes, sheet_openings, Opening};
+use crate::production::{sheet_holes, sheet_openings, CutoutShape, Opening};
 use super::contour;
 use openecraft_i18n::tr_fmt;
 pub use crate::model::manufacturing::{Method, OpKind, Operation, Strategy};
@@ -144,11 +144,11 @@ impl Builder<'_> {
         fits.or_else(|| if radius > 0.0 { thinnest() } else { self.m.largest(kind, max) }).cloned()
     }
 
-    /// A turned opening or one with rounded corners, along its contour.
+    /// An opening that is turned, has rounded corners or is no rectangle, along its contour.
     fn shaped(&mut self, o: &Opening, name: &str) {
         let (w, h) = (o.w, o.h);
         let punching = self.m.kind == MachineKind::Punching;
-        if punching && o.angle == 0.0 && self.s.cutouts == Method::Auto && self.m.tools.iter().any(|t| t.fits_rect(w, h)) {
+        if punching && o.shape == CutoutShape::Rect && o.angle == 0.0 && self.s.cutouts == Method::Auto && self.m.tools.iter().any(|t| t.fits_rect(w, h)) {
             // A punch of the size is made with the corners of the cutout.
             return self.rect(o.item, o.center, w, h, name);
         }
@@ -157,14 +157,13 @@ impl Builder<'_> {
         let radius = o.radius.clamp(0.0, short / 2.0);
         let tool = if punching { self.round_tool(ToolKind::PunchRound, short * 0.5, radius) } else { self.round_tool(ToolKind::Mill, short - 0.5, radius) };
         let Some(t) = tool else {
-            let turn = if o.angle == 0.0 { String::new() } else { format!(" {}°", super::num(o.angle)) };
-            return self.manual(o.item, o.center, format!("{} x {}{turn}", super::num(w), super::num(h)), name);
+            return self.manual(o.item, o.center, o.size_text(), name);
         };
         if radius > 0.0 && t.diameter / 2.0 > radius + 0.01 {
             self.problems.push(tr_fmt!("{}: the corners of the cutout get a radius of {} mm instead of {} mm, {} has no thinner tool", name, super::num(t.diameter / 2.0), super::num(radius), self.m.name));
         }
         let path = contour::path(o, t.diameter);
-        let kind = if punching { OpKind::Nibble { hits: contour::hits(&path, self.pitch(t.diameter)) } } else { OpKind::MillContour { w, h, angle: o.angle, radius, path } };
+        let kind = if punching { OpKind::Nibble { hits: contour::hits(&path, self.pitch(t.diameter)) } } else { OpKind::MillContour { shape: o.shape, w, h, angle: o.angle, radius, path } };
         self.push(o.item, Some(&t), o.center, kind);
     }
 
@@ -247,13 +246,12 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
         if crate::production::over_edge(&o, fw) {
             // Over the joint between two leaves of the door: the machine would leave the sheet.
             b.problems.push(tr_fmt!("{}: the cutout for {} reaches over the joint between the door leaves and is cut by hand", e.name, n));
-            let what = if o.round { format!("Ø{}", super::num(o.w)) } else { format!("{} x {}", super::num(o.w), super::num(o.h)) };
-            b.push(o.item, None, o.center, OpKind::Manual { what });
+            b.push(o.item, None, o.center, OpKind::Manual { what: o.size_text() });
             continue;
         }
         if o.round {
             b.round(o.item, o.center, o.w, &n, true);
-        } else if o.angle != 0.0 || o.radius > 0.0 {
+        } else if o.angle != 0.0 || o.radius > 0.0 || o.shape.is_regular() {
             b.shaped(&o, &n);
         } else {
             b.rect(o.item, o.center, o.w, o.h, &n);

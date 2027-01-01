@@ -13,6 +13,7 @@
 3D routing	3D-reititys
 3D view	3D-näkymä
 A connection class needs a name	Yhteysluokalla on oltava nimi
+A cutout needs a width and a height	Aukko tarvitsee leveyden ja korkeuden
 A device box that extends or shows a device needs the tag of that device	Laitelaatikko, joka laajentaa tai esittää laitetta, tarvitsee kyseisen laitteen tunnuksen
 A format that gives true for the objects of the working section, e.g. page.location = \"+CAB1\"; empty: all of them	Muotoilu, joka palauttaa tosi työosion objekteille, esim. page.location = \"+CAB1\"; tyhjä: kaikki
 A further stretch beside another route needs the place where it goes over to it (from)	Lisäosuus toisen reitin vieressä tarvitsee kohdan, jossa se siirtyy siihen (from)
@@ -178,6 +179,7 @@ Contact voltage UB (V)	Kosketusjännite UB (V)
 Contactor	Kontaktori
 Contacts bounce when they close	Koskettimet värähtelevät sulkeutuessaan
 Content	Sisältö
+Contents	Sisältö
 Control	Ohjaus
 Control voltage	Ohjausjännite
 Controller	Ohjain
@@ -187,6 +189,7 @@ Copper bars	Kuparikiskot
 Core	Johdin
 Cores	Johtimet
 Corner	Kulma
+Corner radius	Kulman säde
 Cost of running closer than the segregation distance	Kustannus kulkemisesta erotteluetäisyyttä lähempänä
 Count	Lukumäärä
 Count once for the whole device or terminal strip	Laske kerran koko laitteelle tai riviliitinrimoille
@@ -562,6 +565,7 @@ Name of the working section (snake_case)	Työosion nimi (snake_case)
 Names changed because the target does not accept them: {}	Nimet muutettu, koska kohde ei hyväksy niitä: {}
 Net	Verkko
 Never	Ei koskaan
+New	Uusi
 New accessory list	Uusi lisävarusteluettelo
 New group	Uusi ryhmä
 New installation	Uusi asennus
@@ -1137,6 +1141,7 @@ Type designation	Tyyppimerkintä
 Type number	Tyyppinumero
 UGR	UGR
 UGR {}	UGR {}
+Unchanged	Muuttumaton
 Underline	Alleviivaus
 Undo	Kumoa
 Unexpected argument: {}	Odottamaton argumentti: {}
