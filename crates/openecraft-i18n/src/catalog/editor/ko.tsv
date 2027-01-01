@@ -1924,6 +1924,7 @@ Not working	동작 안 함
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	프로젝트 폴더에 아무것도 쓸 수 없습니다. 변경 내용은 이 프로그램의 메모리에만 있습니다. 프로그램을 열어 두고 드라이브의 공간을 확보하거나 폴더에 쓰기를 허용하거나 연결을 복원하십시오. 프로그램이 자동으로 다시 시도합니다. 또는 다른 이름으로 저장을 사용하여 프로젝트를 다른 위치에 저장하십시오. 이때 도면을 읽을 수 없으면 폴더를 다시 사용할 수 있을 때까지 프로그램을 열어 두십시오.
 Nothing exchanged yet.	아직 교환된 내용이 없습니다.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	아직 변경된 것이 없습니다. 장치를 조작하거나, 페이지의 전선 또는 심볼을 Alt+클릭하여 전압이나 전류를 추적하세요.
+Nothing has the code {}	코드 {}에 해당하는 항목이 없습니다
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	프로젝트에서 이 항목을 참조하는 것은 없지만 수동으로 사용되거나 기본 제공 항목을 대신합니다.
 Nothing is measured here	여기서는 아무것도 측정되지 않습니다
 Nothing is ticked or followed until the history of the project can be read whole again: {}	프로젝트의 기록을 다시 모두 읽을 수 있을 때까지 자동으로 선택하거나 가져오지 않습니다: {}
@@ -2643,6 +2644,7 @@ Saving to the project server…	프로젝트 서버에 저장 중…
 Scale 1 :	배율 1 :
 Scale and round to 0.1 mm	배율 조정 후 0.1 mm로 반올림
 Scale to keep the printed height	인쇄 높이를 유지하도록 배율 조정
+Scan or type a code	코드 읽기 또는 입력
 Schematic crosshair	회로도 십자선
 Scheme	스키마
 Scheme name	스키마 이름
@@ -2710,6 +2712,8 @@ Selection ({})	선택({})
 Selection: {}	선택: {}
 Selective up to (kA)	선택 차단 한계(kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	제조업체가 시험한 장치 쌍의 선택 차단 및 백업 보호(부품 번호별). 시간-전류 곡선에 따른 추정을 대체합니다.
+Selects the item with this device tag or part number	이 장치 태그 또는 부품 번호의 항목을 선택합니다
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	이 번호, 연결점 또는 장치이거나 전선 가공기 목록의 이 ID인 전선을 선택합니다
 Semicircle	반원
 Semicolon	세미콜론
 Send	보내기
@@ -4008,6 +4012,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: 동쪽 {}, 북쪽 {}, 북쪽에서 {}°
 {}: {} holes, {} cutouts	{}: 구멍 {}개, 컷아웃 {}개
 {}: {} is on	{}: {} 켜짐
+{}: {} of {}, Enter for the next one	{}: {} / {}, 다음은 Enter
 {}: {} slots, ports {}	{}: 슬롯 {}개, 포트 {}
 {}: {} terminals renumbered	{}: 단자 {}개 번호 다시 지정됨
 {}: {} wires, {} m wire in total	{}: 전선 {}개, 전선 총 {} m
