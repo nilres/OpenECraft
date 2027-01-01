@@ -2336,9 +2336,9 @@ The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The prefix and the suffix cannot contain @, ? or a comma	前缀和后缀不能包含 @、? 或逗号
 The program name is longer than {} characters	程序名称超过 {} 个字符
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
-The prefix and the suffix cannot contain @, ? or a comma	前缀和后缀不能包含 @、? 或逗号
 The project cannot send its library items to its own folder	项目不能将其库条目发送到自己的文件夹
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}

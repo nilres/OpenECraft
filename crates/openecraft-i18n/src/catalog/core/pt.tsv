@@ -2465,9 +2465,9 @@ The plot boundary encloses no area	O limite do terreno não delimita nenhuma ár
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The prefix and the suffix cannot contain @, ? or a comma	O prefixo e o sufixo não podem conter @, ? nem vírgula
 The program name is longer than {} characters	O nome do programa tem mais de {} caracteres
 The program name {} is taken, reserved or too long: the program is called {}	O nome de programa {} está ocupado, reservado ou é longo demais: o programa chama-se {}
-The prefix and the suffix cannot contain @, ? or a comma	O prefixo e o sufixo não podem conter @, ? nem vírgula
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
 The project cannot send its library items to its own folder	O projeto não pode enviar seus itens de biblioteca para a própria pasta
 The project does not open: {}	O projeto não abre: {}

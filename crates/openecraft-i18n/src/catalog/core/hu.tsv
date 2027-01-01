@@ -2457,9 +2457,9 @@ The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The prefix and the suffix cannot contain @, ? or a comma	Az előtag és az utótag nem tartalmazhat @, ? jelet és vesszőt
 The program name is longer than {} characters	A programnév hosszabb {} karakternél
 The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
-The prefix and the suffix cannot contain @, ? or a comma	Az előtag és az utótag nem tartalmazhat @, ? jelet és vesszőt
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
 The project does not open: {}	A projekt nem nyitható meg: {}

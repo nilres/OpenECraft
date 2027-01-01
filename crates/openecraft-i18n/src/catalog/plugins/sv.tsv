@@ -439,6 +439,7 @@ First byte of the inputs (and outputs)	Första byte för ingångarna (och utgån
 First byte of the outputs if it differs; -1 removes it	Första byte för utgångarna om den avviker; -1 tar bort den
 First counter value (default 1)	Första räknarvärde (standard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Ge först komponenterna vars bokstäver inte passar projektets bokstavskoder koden för deras klass (-K3 till -QA3, med alla deras funktioner)
+First number (default 1)	Första numret (standard 1)
 First page number (default 1)	Första sidnummer (standard 1)
 First row with the column names	Första raden med kolumnnamnen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Monterar plastkåporna på alla fält i fältrastret i en kapsling, eller i varje kapsling, eller tar av dem alla

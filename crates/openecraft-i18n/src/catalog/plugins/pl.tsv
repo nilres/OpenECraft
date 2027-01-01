@@ -439,6 +439,7 @@ First byte of the inputs (and outputs)	Pierwszy bajt wejść (i wyjść)
 First byte of the outputs if it differs; -1 removes it	Pierwszy bajt wyjść, jeśli jest inny; -1 go usuwa
 First counter value (default 1)	Pierwsza wartość licznika (domyślnie 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Najpierw nadaj urządzeniom, których litery nie pasują do kodów literowych projektu, kod ich klasy (-K3 na -QA3, ze wszystkimi ich funkcjami)
+First number (default 1)	Pierwszy numer (domyślnie 1)
 First page number (default 1)	Pierwszy numer strony (domyślnie 1)
 First row with the column names	Pierwszy wiersz z nazwami kolumn
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Zakłada osłony z tworzywa wszystkich pól siatki pól obudowy lub każdej obudowy albo zdejmuje je wszystkie

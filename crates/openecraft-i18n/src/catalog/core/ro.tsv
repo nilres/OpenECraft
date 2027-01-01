@@ -2459,9 +2459,9 @@ The plot boundary encloses no area	Limita terenului nu înconjoară nicio supraf
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Chenarul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabelul stilurilor de plotare provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The prefix and the suffix cannot contain @, ? or a comma	Prefixul și sufixul nu pot conține @, ? sau virgulă
 The program name is longer than {} characters	Numele programului are peste {} caractere
 The program name {} is taken, reserved or too long: the program is called {}	Numele de program {} este ocupat, rezervat sau prea lung: programul se numește {}
-The prefix and the suffix cannot contain @, ? or a comma	Prefixul și sufixul nu pot conține @, ? sau virgulă
 The project cannot be written as files: {}	Proiectul nu poate fi scris ca fișiere: {}
 The project cannot send its library items to its own folder	Proiectul nu își poate trimite elementele de bibliotecă în propriul folder
 The project does not open: {}	Proiectul nu se deschide: {}

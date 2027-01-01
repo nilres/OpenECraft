@@ -438,6 +438,7 @@ First byte of the inputs (and outputs)	A bemenetek (és kimenetek) első bájtja
 First byte of the outputs if it differs; -1 removes it	A kimenetek első bájtja, ha eltér; a -1 eltávolítja
 First counter value (default 1)	Első számlálóérték (alapértelmezés: 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Először adja meg azoknak az eszközöknek, amelyek betűi nem illenek a projekt betűkódjaihoz, az osztályuk kódját (-K3-ból -QA3, minden funkciójukkal)
+First number (default 1)	Első szám (alapértelmezés: 1)
 First page number (default 1)	Első oldalszám (alapértelmezés: 1)
 First row with the column names	Első sor az oszlopnevekkel
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Felhelyezi egy szekrény vagy minden szekrény mezőrácsa összes mezőjének műanyag burkolatát, vagy mindet leveszi

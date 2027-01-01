@@ -2466,9 +2466,9 @@ The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
+The prefix and the suffix cannot contain @, ? or a comma	Het voorvoegsel en het achtervoegsel mogen geen @, ? of komma bevatten
 The program name is longer than {} characters	De programmanaam is langer dan {} tekens
 The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
-The prefix and the suffix cannot contain @, ? or a comma	Het voorvoegsel en het achtervoegsel mogen geen @, ? of komma bevatten
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project cannot send its library items to its own folder	Het project kan zijn bibliotheekitems niet naar zijn eigen map verzenden
 The project does not open: {}	Het project gaat niet open: {}

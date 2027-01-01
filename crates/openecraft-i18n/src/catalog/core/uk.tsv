@@ -2457,9 +2457,9 @@ The plot boundary encloses no area	Межа ділянки не охоплює �
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The prefix and the suffix cannot contain @, ? or a comma	Префікс і суфікс не можуть містити @, ? або кому
 The program name is longer than {} characters	Назва програми довша за {} символів
 The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
-The prefix and the suffix cannot contain @, ? or a comma	Префікс і суфікс не можуть містити @, ? або кому
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project cannot send its library items to its own folder	Проєкт не може надіслати свої елементи бібліотеки до власної папки
 The project does not open: {}	Проєкт не відкривається: {}
