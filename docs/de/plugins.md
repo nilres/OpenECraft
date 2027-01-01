@@ -140,6 +140,8 @@ ein Bibliotheksabgleich übernimmt sie aus der Stammbibliothek der Firma (`set_l
 `sync_library`), und auf der Kommandozeile finden `import_into` und `export` auch eines der Stammbibliothek, das dem
 Projekt fehlt (das des Projekts mit demselben Namen, sein eigenes oder das einer seiner Normen, hat Vorrang). Auch eine Norm des Projekts kann sie enthalten. Ein Ordner eines älteren
 Layouts hält sie bis zum nächsten Speichern in seinem Index.
+Ein leeres `style` oder `since` des Profils zählt (der eingebaute Stil, die letzte freigegebene Revision), ein leeres
+`page` bedeutet alle Seiten auch im Editor, der sonst die geöffnete Seite angibt; andere Optionen ohne Wert entfallen.
 
 Die Zeichnungsexporte PDF, SVG, HTML, DXF und DWG nehmen eine eigene Revisionsmarkierung:
 `style` (ein Revisionsstil des Projekts über seinen Namen; leer: der eingebaute) und `since`

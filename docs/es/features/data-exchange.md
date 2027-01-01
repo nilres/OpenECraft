@@ -68,6 +68,12 @@ las capas del proyecto de las que vienen. Los archivos DWG de AutoCAD R12 … 20
 Rust puro, también en el navegador. Los archivos EDZ del EPLAN Data Portal se leen como artículos (véase [gestión de artículos](parts.md)); sus macros de ventana 2D se convierten en símbolos y sus macros 3D en los modelos 3D
 de los artículos.
 
+**Perfiles de exportación**: la fila *Perfil de exportación* de la ventana de exportación guarda sus ajustes en el
+proyecto con un nombre (*Guardar*), los vuelve a tomar de la lista y los elimina. *Archivo › Exportación* muestra los
+perfiles en *Perfiles de exportación del proyecto* y la línea de comandos ejecuta uno con
+`export --profile Customer --path plan.pdf`. Un perfil solo nombra una página si se indica otra distinta de la abierta;
+una página vacía significa todas las páginas. Una contraseña nunca se guarda.
+
 **Un dibujo en la página abierta** (*Insertar › Gráficos › DXF / DWG…*): un archivo DXF o DWG
 se coloca como una imagen, con el siguiente clic. Un diálogo muestra primero su tamaño y toma
 la escala, la anchura o la altura; nunca se reduce sin pedirlo, un botón ajusta uno grande al

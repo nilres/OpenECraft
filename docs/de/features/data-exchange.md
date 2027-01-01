@@ -66,6 +66,12 @@ werden mit dem reinen Rust-Crate [acadrust](https://crates.io/crates/acadrust) g
 (und geschrieben), auch im Browser. EDZ-Dateien des EPLAN Data Portal werden als Artikel gelesen (siehe [Artikelverwaltung](parts.md)); ihre 2D-Fenstermakros werden zu Symbolen und ihre 3D-Makros zu den
 3D-Modellen der Artikel.
 
+**Exportprofile**: Die Zeile *Exportprofil* des Exportfensters bewahrt dessen Einstellungen unter einem Namen im Projekt
+auf (*Speichern*), übernimmt sie wieder aus der Liste und löscht sie. *Datei › Export* listet die Profile unter
+*Exportprofile des Projekts* auf, und die Kommandozeile führt eines mit `export --profile Customer --path plan.pdf` aus.
+Ein Profil nennt eine Seite nur, wenn eine andere als die geöffnete eingetragen ist; eine leer gelassene Seite bedeutet
+alle Seiten. Ein Passwort wird nie aufbewahrt.
+
 **Eine Zeichnung auf der offenen Seite** (*Einfügen › Grafik › DXF / DWG…*): Eine DXF- oder
 DWG-Datei wird wie ein Bild mit dem nächsten Klick platziert. Ein Dialog zeigt zuerst ihre
 Größe und nimmt den Maßstab, die Breite oder die Höhe an; sie wird nie ungefragt verkleinert,

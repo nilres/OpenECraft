@@ -132,6 +132,8 @@ profiles are library items (`import_scheme`, `export_profile`; `library/general/
 sync takes them from the company's master library (`set_library_master`, `sync_library`), and on
 the command line `import_into` and `export` also find one of the master library that the project lacks (the project's of the same name, its own or one of its standards, wins). A standard of the project can hold them too. A folder of an older layout keeps them in its index until
 the next save.
+An empty `style` or `since` of the profile counts (the built-in style, the last released revision), an empty `page` means
+all pages also in the editor, which otherwise gives the page open; other options without a value are dropped.
 
 The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
 `style` (a revision style of the project by its name; empty: the built-in one) and `since`
