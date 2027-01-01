@@ -160,6 +160,15 @@ fn points_on_fluid_lines_are_marked_after_iso_1219() {
 }
 
 #[test]
+fn both_ends_of_a_line_show_the_same_medium_when_its_wires_disagree() {
+    let mut prj = cut_line();
+    prj.xref.fluid_interruption_text = "{medium}".into();
+    prj.pages[0].wires.iter_mut().find(|w| w.id == 12).unwrap().medium = Some(Medium::Coolant);
+    prj.pages[2].wires.iter_mut().find(|w| w.id == 22).unwrap().medium = Some(Medium::HydraulicOil);
+    assert_eq!((shown_at(&prj, 0, 10), shown_at(&prj, 2, 20)), ("C".to_string(), "C".to_string()));
+}
+
+#[test]
 fn a_fluid_line_that_ends_on_another_page_only_is_one_on_both() {
     let mut prj = cut_line();
     prj.xref.fluid_interruption_text = "{medium}{page}".into();

@@ -529,7 +529,12 @@ página: los marcadores de posición como `{page}`, `{project}` o `{prop:Name}` 
 mismos que en los cajetines, Insertar › Texto especial) se rellenan cuando se dibuja la
 página. Un **texto de función de camino** (Insertar › Texto de función de camino) es el
 texto de función de todas las funciones de su columna que no tienen uno propio; lo usan
-la lista de dispositivos y los diagramas de bornes, de conectores y de PLC. Los textos
+la lista de dispositivos y los diagramas de bornes, de conectores y de PLC. Si una columna tiene varios, *Ajustes ›
+Más ajustes del proyecto › Textos de función de camino* indica cuál cuenta: el primero de la columna (por defecto), el de
+la misma columna y fila, el más cercano por encima o por debajo, o ninguno; las funciones auxiliares, los bornes, los
+pines de conector y los puntos de conexión PLC pueden tener cada uno su propia regla. Comando: `set_setting --key path_text`
+(`path_text_contacts`, `path_text_terminals`, `path_text_plugs`,
+`path_text_plc`) con `column`, `field`, `above`, `below` u `off`. Los textos
 giran con una selección girada; la importación DXF / DWG conserva el giro, la
 alineación y el factor de anchura de los textos. Los textos de un símbolo también tienen
 un factor de anchura, que se ajusta en las propiedades del editor de símbolos. Línea de comandos /
@@ -619,7 +624,10 @@ dos puntos y el lugar de la línea, horizontal o vertical según dónde esté, y
 el anterior en una línea, o todos desde el primero, línea sobre línea, hasta Esc. Las propiedades dan a una cota un *Prefijo* y un *Sufijo* alrededor del valor
 medido y sus *Extremos de línea* (flecha, trazo oblicuo, punto o ninguno). Línea de comandos / MCP: `list_dimensions`,
 `add_dimension` y `update_dimension`; `add_dimension` con más de dos puntos dibuja una cadena, `continued` en una línea
-o como `baseline` desde el primer punto.
+o como `baseline` desde el primer punto. *Ajustes › Más ajustes del proyecto › Cotas nuevas* fija los extremos de línea, los decimales y
+la distancia entre las líneas de una acotación con línea base para las cotas dibujadas después
+(`set_setting`: `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`); como los demás
+ajustes, pueden venir de la empresa o del usuario.
 
 ## Cruces de hilos y conexiones en T
 

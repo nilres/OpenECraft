@@ -502,7 +502,10 @@ pub fn interruption_texts(prj: &Project, idx: &Index, page_i: usize, symbol: &Sy
     let mut medium = None;
     if !fluid.is_empty() || pattern.contains("{medium}") {
         let own = Loc { page: page_i, sym_id: symbol.id, pos: symbol.pos };
-        medium = line_medium(prj, idx, &[&[own], locs].concat());
+        let mut points = [&[own], locs].concat();
+        // In one order, so that both ends of a line take the same device and medium.
+        points.sort_by_key(|l| (l.page, l.sym_id));
+        medium = line_medium(prj, idx, &points);
         if medium.is_some() && !fluid.is_empty() && symbol.own(prj, TEXT_PROPERTY).is_none_or(|t| t.trim().is_empty()) {
             pattern = fluid.into();
         }

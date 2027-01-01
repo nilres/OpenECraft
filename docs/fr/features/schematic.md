@@ -533,7 +533,12 @@ espaces réservés tels que `{page}`, `{project}` ou `{prop:Name}` (les mêmes q
 cartouches, Insertion › Texte spécial) sont remplis quand la page est dessinée. Un
 **texte de fonction de chemin** (Insertion › Texte de fonction de chemin) est le texte de
 fonction de toutes les fonctions de sa colonne qui n'en ont pas en propre ; la liste des
-appareils, les plans de bornes, de connecteurs et de l'API l'utilisent. Les textes
+appareils, les plans de bornes, de connecteurs et de l'API l'utilisent. Quand une colonne en a plusieurs, *Paramètres ›
+Autres paramètres du projet › Textes de fonction de chemin* dit lequel compte : le premier de la colonne (par défaut),
+celui de la même colonne et de la même ligne, le plus proche au-dessus ou au-dessous, ou aucun ; les fonctions
+auxiliaires, les bornes, les broches de connecteur et les points de connexion API peuvent avoir chacun leur règle.
+Commande : `set_setting --key path_text` (`path_text_contacts`, `path_text_terminals`, `path_text_plugs`,
+`path_text_plc`) avec `column`, `field`, `above`, `below` ou `off`. Les textes
 tournent avec une sélection pivotée ; l'import DXF / DWG conserve la rotation,
 l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eux aussi un
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
@@ -626,7 +631,10 @@ prennent deux points et la place de la ligne, horizontale ou verticale selon sa 
 mesuré depuis le précédent sur une ligne, ou tous depuis le premier, ligne au-dessus de ligne, jusqu'à Échap. Les propriétés donnent à une cotation un *Préfixe* et un *Suffixe*
 autour de la valeur mesurée et ses *Extrémités de ligne* (flèche, trait oblique, point ou aucune). Ligne de commande /
 MCP : `list_dimensions`, `add_dimension` et `update_dimension` ; `add_dimension` avec plus de deux points dessine une
-chaîne, `continued` sur une ligne ou en `baseline` depuis le premier point.
+chaîne, `continued` sur une ligne ou en `baseline` depuis le premier point. *Paramètres › Autres paramètres du projet › Nouvelles cotations* fixe les extrémités de ligne, les
+décimales et la distance entre les lignes d'une cotation à ligne de base pour les cotations dessinées ensuite
+(`set_setting` : `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`) ; comme les
+autres réglages, ils peuvent venir de l'entreprise ou de l'utilisateur.
 
 ## Croisements de fils et connexions en T
 
