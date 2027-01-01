@@ -91,6 +91,7 @@ main contacts and main switches too. Tracking stops where a wire has a potential
 The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
 without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
 *Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
+*Place symbol* puts a potential symbol of the name on the page with the next click; the defined potentials without a symbol are listed for it too.
 
 A name can be a **signal** of a potential: `1L1` behind the breaker of `L1`, chosen in *Signal of* of the Potentials pane or with
 `signal_of` of `set_potential`. The signal takes type, voltage, colour, cross-section, wire type and part from its potential where it sets
@@ -100,7 +101,10 @@ signal whose potential is not defined.
 
 A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
 `line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
-weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential, a
+signal takes the layer of its potential. Hiding the layer, or not printing it, does not hide the connections.
+A layer for a whole **type of potential** (*Layer by type of potential* below the definitions, `set_potential_type_layer`) counts where neither
+the potential nor a point names one: all phases thick, the protective conductor dashed.
 
 ## Connection classes
 

@@ -433,6 +433,10 @@ impl App {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
                 }
+                if let Some(label) = asked.place {
+                    self.editor.set_tool(Tool::Place("pot"));
+                    self.editor.place_once = Some((label, Vec::new()));
+                }
                 if let Some((page, id)) = asked.jump {
                     self.goto(page, id);
                 }

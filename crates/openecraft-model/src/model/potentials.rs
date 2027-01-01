@@ -25,10 +25,22 @@ pub struct WireDefaults {
     /// from before shows what it did.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub through_potentials: bool,
+    /// The layers the connections of a type of potential are drawn as where neither the potential nor a definition
+    /// point names one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub type_layers: Vec<TypeLayer>,
     /// Colour codes of the project (`LBU` light blue, `DBU` dark blue), accepted wherever a
     /// wire colour is.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub colors: Vec<ColorCode>,
+}
+
+/// The layer of the connections of one type of potential.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct TypeLayer {
+    pub kind: PotentialKind,
+    pub layer: String,
 }
 
 /// A wire colour code the project defines: its code (upper case letters), its name and the
@@ -123,6 +135,20 @@ pub enum PotentialKind {
 impl WireDefaults {
     pub fn is_default(&self) -> bool {
         *self == WireDefaults::default()
+    }
+
+    /// The layer of the potentials of the type `kind`; empty: none.
+    pub fn type_layer(&self, kind: PotentialKind) -> &str {
+        self.type_layers.iter().find(|t| t.kind == kind).map_or("", |t| t.layer.as_str())
+    }
+
+    /// Gives the potentials of the type `kind` the layer `layer` (empty: none).
+    pub fn set_type_layer(&mut self, kind: PotentialKind, layer: &str) {
+        self.type_layers.retain(|t| t.kind != kind);
+        if !layer.is_empty() {
+            self.type_layers.push(TypeLayer { kind, layer: layer.to_string() });
+            self.type_layers.sort_by_key(|t| PotentialKind::ALL.iter().position(|k| *k == t.kind));
+        }
     }
 }
 

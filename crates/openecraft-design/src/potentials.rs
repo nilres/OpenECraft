@@ -158,19 +158,25 @@ pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist, page: Option<usi
 }
 
 /// The layer each wire of the page `page` is drawn as, by wire id: the one a connection definition point gives its
-/// connection ([`runs`]), else that of its potential. Empty where neither names one.
+/// connection ([`runs`]), else that of its potential, else that of the type of the potential ([`net_kind`]). Empty where
+/// none names one.
 pub fn wire_layers(prj: &Project, nl: &Netlist, open: &Netlist, page: usize) -> HashMap<u64, String> {
     let given: HashSet<u64> = prj.pages.iter().flat_map(|p| &p.conn_defs).filter(|c| !c.layer.is_empty()).map(|c| c.line).collect();
     let mut out = HashMap::new();
-    if given.is_empty() && prj.potentials.iter().all(|d| d.layer.is_empty()) {
+    if given.is_empty() && prj.potentials.iter().all(|d| d.layer.is_empty()) && prj.wire_defaults.type_layers.is_empty() {
         return out;
     }
     let mut passed = HashMap::new();
     for (net, on) in open.runs_on(page) {
         let name = potential_and_passed(prj, nl, net, &mut passed).0;
-        if let Some(d) = prj.potential(&name).filter(|d| !d.layer.is_empty()) {
+        let layer = match prj.potential(&name).filter(|d| !d.layer.is_empty()) {
+            Some(d) => d.layer.clone(),
+            None if name.is_empty() => String::new(),
+            None => prj.wire_defaults.type_layer(net_kind(prj, &name)).to_string(),
+        };
+        if !layer.is_empty() {
             let shown = on.iter().filter(|(on, _)| *on == page).flat_map(|(_, at)| &net.wires[at.clone()]);
-            out.extend(shown.map(|w| (w.1, d.layer.clone())));
+            out.extend(shown.map(|w| (w.1, layer.clone())));
         }
         if given.is_empty() || !net.wires.iter().any(|w| given.contains(&w.1)) {
             continue;

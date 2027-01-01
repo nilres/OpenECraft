@@ -97,6 +97,7 @@ les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête o�
 La carte *Emplacements dans le schéma* du volet Potentiels (*Liaisons › Potentiels*) liste chaque potentiel qui a un symbole,
 même sans définition : les renvois de ses symboles de potentiel et points d'interruption (un clic en montre un), ses pages et
 *Suivre le potentiel*, qui le suit à partir de là. La commande `list_potential_places` (`name` facultatif) donne la même chose avec les fils.
+*Placer le symbole* pose un symbole de potentiel de ce nom sur la page au prochain clic ; les potentiels définis sans symbole figurent donc aussi dans la liste.
 
 Un nom peut être un **signal** d'un potentiel : `1L1` derrière le disjoncteur de `L1`, choisi dans *Signal de* du volet Potentiels ou
 avec `signal_of` de `set_potential`. Le signal prend de son potentiel le type, la tension, la couleur, la section, le type de conducteur et
@@ -107,7 +108,9 @@ définitions de potentiel signale un signal dont le potentiel n'est pas défini.
 Un potentiel et un point de définition de liaison peuvent nommer un **calque** (*Calque* dans le volet Potentiels et dans les propriétés du
 point, `line_layer` de `set_potential` et des commandes des points de définition) : les liaisons sont dessinées avec le type et l'épaisseur
 de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil, à l'écran, à l'impression et dans les exports. Le point passe avant
-le potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
+le potentiel, un signal prend le calque de son potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
+Un calque pour tout un **type de potentiel** (*Calque par type de potentiel* sous les définitions, `set_potential_type_layer`) vaut là où ni le
+potentiel ni un point n'en nomme un : toutes les phases épaisses, le conducteur de protection en tirets.
 
 ## Classes de liaison
 

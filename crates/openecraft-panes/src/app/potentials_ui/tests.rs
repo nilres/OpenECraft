@@ -24,6 +24,7 @@ fn the_places_of_a_potential_are_shown_and_tracked_with_a_click() {
     let none = egui::Modifiers::NONE;
     assert_eq!(click(&ctx, "X9 (not defined)", none, draw), Asked::default(), "it opens");
     assert_eq!(click(&ctx, &reference, none, draw), Asked { jump: Some((0, symbol)), ..Default::default() });
+    assert_eq!(click(&ctx, "Place symbol", none, draw), Asked { place: Some("X9".into()), ..Default::default() });
     assert_eq!(click(&ctx, "Track potential", none, draw), Asked { track: Some(wire), ..Default::default() });
 }
 

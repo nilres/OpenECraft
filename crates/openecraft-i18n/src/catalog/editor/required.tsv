@@ -2404,6 +2404,7 @@ Latitude, longitude	Breite, Länge	Latitude, longitude	Latitud, longitud
 Lay it beside this route: it goes along when that one changes	Neben diese Verbindung legen: Sie geht mit, wenn sich diese ändert	Le poser à côté de ce parcours : il l'accompagne quand celui-ci change	Tenderlo junto a este recorrido: lo acompaña cuando este cambia
 Lay jumpers through the cable ducts	Brücken durch die Kabelkanäle verlegen	Poser les pontages dans les goulottes	Tender los puentes por las canaletas
 Lay the route selected through points: click the surfaces it is to pass, one after the other	Die ausgewählte Verbindung über Punkte legen: nacheinander die Flächen anklicken, an denen sie entlanglaufen soll	Poser le parcours choisi par des points : cliquez l'une après l'autre sur les surfaces qu'il doit longer	Tender el recorrido elegido por puntos: haga clic una tras otra en las superficies por las que debe pasar
+Layer by type of potential:	Ebene je Potenzialtyp:	Calque par type de potentiel :	Capa por tipo de potencial:
 Layer in the cable duct	Lage im Kabelkanal	Couche dans la goulotte	Capa en la canaleta
 Layer {}	Ebene {}	Calque {}	Capa {}
 Layer: {}	Ebene: {}	Calque : {}	Capa: {}
@@ -3466,6 +3467,7 @@ Piston speed: {} m/s	Kolbengeschwindigkeit: {} m/s	Vitesse du piston : {} m/s	Ve
 Pitch	Neigung	Pente	Pendiente
 Pitch X / Y	Raster X / Y	Pas X / Y	Paso X / Y
 Place a comment on the page	Einen Kommentar auf die Seite setzen	Placer un commentaire sur la page	Colocar un comentario en la página
+Place a potential symbol of this name with the next click on the page	Platziert mit dem nächsten Klick auf die Seite ein Potenzialsymbol mit diesem Namen	Place un symbole de potentiel de ce nom au prochain clic sur la page	Coloca un símbolo de potencial con este nombre con el próximo clic en la página
 Place again at all symbols using it	An allen Symbolen, die es verwenden, neu platzieren	Replacer sur tous les symboles qui l'utilisent	Volver a colocar en todos los símbolos que lo usan
 Place all	Alle platzieren	Tout placer	Colocar todos
 Place all: {}	Alle platzieren: {}	Tout placer : {}	Colocar todo: {}
@@ -3480,6 +3482,7 @@ Place in the plant	Platz in der Anlage	Emplacement dans l'installation	Ubicació
 Place in the room	Platz im Raum	Place dans la salle	Lugar en la sala
 Place in the site plan	Im Lageplan setzen	Placer sur le plan de masse	Colocar en el plano de situación
 Place on a wire	Auf eine Leitung platzieren	Placer sur un fil	Colocar en un hilo
+Place symbol	Symbol platzieren	Placer le symbole	Colocar símbolo
 Place text	Text platzieren	Placer un texte	Colocar texto
 Place the built-in symbol	Integriertes Symbol platzieren	Placer le symbole intégré	Colocar el símbolo integrado
 Place the georeferenced point everything is measured from	Den georeferenzierten Punkt setzen, von dem aus alles gemessen wird	Placer le point géoréférencé à partir duquel tout est mesuré	Colocar el punto georreferenciado desde el que se mide todo
