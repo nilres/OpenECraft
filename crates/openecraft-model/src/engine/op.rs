@@ -245,6 +245,7 @@ project_fields!(
     scripts: Vec<crate::model::scripts::Script>,
     numbering_schemes: Vec<crate::model::numbering_schemes::ItemScheme>,
     comparison_schemes: Vec<crate::model::comparison::ComparisonScheme>,
+    member_numberings: Vec<crate::model::member_numbering::MemberNumbering>,
     collected_files: Vec<Document>,
     component_classes: Vec<openecraft_parts::Shared<crate::model::macros::Macro>>,
     record_kinds: BTreeMap<String, crate::model::records::RecordKind>,

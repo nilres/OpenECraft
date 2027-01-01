@@ -33,6 +33,7 @@ fn library(text: &str) -> Library {
         "export_profile": [{ "name": "user:k", "exporter": text }],
         "numbering_scheme": [{ "kind": "user:k", "segments": [{ "key": "a", "name": text }] }],
         "comparison_scheme": [{ "name": "user:k", "kinds": [{ "kind": "cable", "keys": [{ "format": text }] }] }],
+        "member_numbering": [{ "name": "user:k", "rule": { "prefix": text } }],
         "property_scheme": [{ "name": "user:k", "description": text }],
         "check_scheme": [{ "name": "user:k", "description": text }],
         "revision_style": [{ "name": "user:k" }],
@@ -57,6 +58,7 @@ fn with_general(lib: Library) -> Project {
     prj.integration.export_profiles = lib.export_profile;
     prj.numbering_schemes = lib.numbering_scheme;
     prj.comparison_schemes = lib.comparison_scheme;
+    prj.member_numberings = lib.member_numbering;
     prj.layout.macros = lib.macros;
     prj.property_db.schemes = lib.property_scheme;
     prj.check_settings.schemes = lib.check_scheme;
@@ -82,6 +84,7 @@ fn lookups_from(prj: &Project, standard: &str) {
     assert!(std::ptr::eq(prj.library_export_profile("user:k").unwrap(), &s.export_profile[0]));
     assert!(std::ptr::eq(prj.library_numbering_scheme("user:k").unwrap(), &s.numbering_scheme[0]));
     assert!(std::ptr::eq(prj.library_comparison_scheme("user:k").unwrap(), &s.comparison_scheme[0]));
+    assert!(std::ptr::eq(prj.library_member_numbering("user:k").unwrap(), &s.member_numbering[0]));
     assert!(std::ptr::eq(prj.library_component_class("user:k").unwrap(), &*s.component_class[0]));
     assert!(std::ptr::eq(prj.resolved_items("labeling_scheme", |s| s.labeling_scheme)[0], &s.labeling_scheme[0]));
     assert!(std::ptr::eq(prj.resolved_items("macro", |s| s.macros)[0], &s.macros[0]));

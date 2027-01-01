@@ -38,8 +38,8 @@ pub const JUDGED: [&str; 15] = [
 
 /// The kinds a person starts by hand, which leaves no trace of the item in the project: one nothing
 /// mentions may be in use all the same. It stays and is named.
-pub const BY_HAND: [&str; 10] =
-    ["macro", "component_class", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script", "comparison_scheme"];
+pub const BY_HAND: [&str; 11] =
+    ["macro", "component_class", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script", "comparison_scheme", "member_numbering"];
 
 /// The kinds this module leaves alone: [`crate::maintenance::compress`] judges the parts, the property
 /// arrangements and the dictionary; the plot style table is in effect for every page, a numbering scheme for
@@ -111,6 +111,7 @@ pub fn title(kind: &str) -> &'static str {
         "export_profile" => tr("Export profiles"),
         "script" => tr("Stored scripts"),
         "comparison_scheme" => tr("Comparison schemes"),
+        "member_numbering" => tr("Numbering schemes of terminals and pins"),
         _ => tr("Library items"),
     }
 }
@@ -189,6 +190,7 @@ fn items(prj: &Project) -> Result<Vec<Item>, String> {
     prj.integration.export_profiles.iter().try_for_each(|x| l.add("export_profile", &x.name, &[], false, x))?;
     prj.scripts.iter().try_for_each(|x| l.add("script", &x.name, &[], false, x))?;
     prj.comparison_schemes.iter().try_for_each(|x| l.add("comparison_scheme", &x.name, &[], false, x))?;
+    prj.member_numberings.iter().try_for_each(|x| l.add("member_numbering", &x.name, &[], false, x))?;
     Ok(l.items)
 }
 
@@ -221,6 +223,7 @@ fn without_items(prj: &mut Project) {
     prj.integration.export_profiles.clear();
     prj.scripts.clear();
     prj.comparison_schemes.clear();
+    prj.member_numberings.clear();
 }
 
 /// Texts of a project, in lower case, that may name items.
@@ -390,6 +393,7 @@ pub fn remove(prj: &mut Project, wanted: &dyn Fn(&str) -> bool) -> Result<Plan, 
             "rule_set" => prj.electrical.rule_sets.retain(|x| !gone(&x.name)),
             "labeling_scheme" => prj.marking.schemes.retain(|x| !gone(&x.name)),
             "page_type" => prj.page_types.retain(|x| !gone(&x.key)),
+            "member_numbering" => prj.member_numberings.retain(|x| !gone(&x.name)),
             "check_scheme" => prj.check_settings.schemes.retain(|x| !gone(&x.name)),
             "revision_style" => prj.revision_marking.styles.retain(|x| !gone(&x.name)),
             "revision_index_scheme" => prj.revision_marking.index_schemes.retain(|x| !gone(&x.name)),

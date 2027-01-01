@@ -943,6 +943,7 @@ The identifier must not be empty	Betegnelsen må ikke være tom
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
 The macro needs a name	Makroen skal have et navn
 The month is 1 to 12 and the day one of that month	Måneden er 1 til 12, og dagen en dag i denne måned
+The numbering scheme needs a name	Nummereringsskemaet skal have et navn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
 The part number must not be empty	Artikelnummeret må ikke være tomt
 The plugin Project management is switched off	Pluginet Projektstyring er slået fra
@@ -952,6 +953,7 @@ The price refers to this many units	Prisen gælder for dette antal enheder
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The project has no collected file {}	Projektet har ingen indsamlet fil {}
+The project has no numbering scheme {}	Projektet har intet nummereringsskema {}
 The project is in no commit yet	Projektet er endnu ikke i noget commit
 The project is not a project folder or split project	Projektet er hverken en projektmappe eller et opdelt projekt
 The project name is empty	Projektnavnet er tomt

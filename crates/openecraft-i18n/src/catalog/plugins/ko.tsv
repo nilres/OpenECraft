@@ -57,6 +57,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	방이 있고 아직 페이지가 없는 층마다 설치 평면도 페이지를 추가합니다. 페이지는 방에서 그려지며 페이지에서 끌면 레이아웃 공간에서 이동합니다
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	프로젝트의 라벨링 스키마를 추가, 변경 또는 제거하거나 마킹 내보내기에 사용할 스키마를 선택합니다
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	프로젝트의 기계를 추가 또는 변경하거나(ID가 같은 기본 제공 기계는 대체됨) 제거합니다
+Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	라이브러리 항목인 단자와 핀의 번호 체계를 추가하거나 변경합니다. number_terminals와 number_plug_pins가 scheme으로 가져오는 규칙입니다. 지정하지 않은 값은 체계 그대로 유지되며, 새 체계에서는 1부터 n까지의 번호 지정과 같습니다. 번호는 다시 지정되지 않습니다. remove를 사용하면 체계를 제거합니다
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	기본 제공 유형을 기반으로 프로젝트의 페이지 유형을 추가하거나 변경합니다. 기본 제공 유형의 키를 가진 유형이 그 자리를 대신합니다
 Adds the devices of a template to a segment	템플릿의 장치를 세그먼트에 추가합니다
 Adds the outline of a machine, building or area to the plant layout	플랜트 레이아웃에 기계, 건물 또는 구역의 외곽선을 추가합니다
@@ -726,6 +727,7 @@ Lists the lines of the project texts without a translation, for each target lang
 Lists the macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	페이지에 배치된 매크로(매크로 박스)를 매크로, 변형, 자리 표시자 값 및 항목 수와 함께 나열합니다
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	외함의 장착면을 면, 판, 스페이서와 함께 나열합니다
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	외함의 장착점(면, 레일, 장착판), 기기의 레일 장착부의 기준점, 항목이 장착된 점의 쌍을 면에서의 위치와 함께 나열합니다. id를 지정하면 해당 항목의 모든 기준점과 장착점을 표시합니다
+Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)	프로젝트와 그 표준에 있는 단자와 핀의 번호 체계를 나열합니다: 각 체계의 규칙과 출처 표준(general: 프로젝트 고유)
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	라이브러리 항목의 번호 체계를 나열합니다: 종류, 세그먼트, 트리 수준 및 번호 체계가 온 열린 프로젝트의 표준(general: 프로젝트 자체의 것, null: 제공된 것)
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
 Lists the page types: the built-in ones and those of the project, with their flags	페이지 유형을 나열합니다: 기본 제공 유형과 프로젝트의 유형, 그 플래그와 함께
@@ -990,6 +992,7 @@ Number of the point after which a new point at x, z is added	x, z에 새 점을 
 Number of the point that goes to x, z (1: the start)	x, z로 이동할 점의 번호 (1: 시작점)
 Number of the point that is taken out	제거할 점의 번호
 Number only designations with a ?, the place of a number not given yet	아직 부여하지 않은 번호의 자리인 ?가 있는 명칭에만 번호 지정
+Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it	규칙이 적용되는 라이브러리의 번호 체계(list_member_numberings). 함께 지정한 다른 매개변수는 그 규칙을 변경합니다
 Numbering schemes of the library items and the shipped items in number order	라이브러리 항목의 번호 체계와 번호 순서의 제공 항목
 Numbers the pages with a start value and step; released pages keep their name	시작 값과 간격으로 페이지 번호를 매깁니다. 릴리스된 페이지는 이름을 유지합니다
 Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	number_terminals가 단자대에 하는 것처럼 규칙에 따라 플러그의 핀에 번호를 지정합니다. 결합된 상대 커넥터에서 맞물리는 핀도 같은 명칭을 갖습니다
