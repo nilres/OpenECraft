@@ -6,6 +6,7 @@ use openecraft_model::{changes, devdesc, document, draw, engine, frame, function
 
 pub mod beyond;
 pub mod bill;
+pub mod cable_voltage;
 pub mod cabledef;
 pub mod climate;
 pub mod conductors;

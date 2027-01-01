@@ -3349,6 +3349,9 @@ pub struct Cable {
 }
 
 impl Cable {
+    /// Property of the rated voltage where it is not that of the part.
+    pub const RATED_VOLTAGE: &str = "cable.voltage_rating";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)

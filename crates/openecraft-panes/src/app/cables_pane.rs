@@ -16,6 +16,7 @@ use openecraft_core::properties::Object;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::netlist::{self, Connection};
+use openecraft_core::cable_voltage::{self, CableVoltage, Status};
 use openecraft_core::{ops, structure};
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
@@ -31,6 +32,8 @@ struct Drawn {
     named: std::collections::HashSet<(String, String)>,
     /// Its hoses with their ends, which the cores of hose and pipe lines carry ([`hose_labels`]).
     hoses: Vec<(ConnectionKey, String)>,
+    /// The rated voltage of the cables beside what they carry.
+    volts: std::collections::HashMap<String, CableVoltage>,
 }
 
 /// The Cables pane: the cables of the view.
@@ -152,6 +155,7 @@ impl CablesPane {
         if self.wires_of != state {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
             self.drawn.named = named_cores(prj);
+            self.drawn.volts = cable_voltage::cables(prj, &session.analysis.connections).into_iter().map(|v| (v.tag.clone(), v)).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
             if session.analysis_current() {
                 self.drawn.hoses = hose_labels(prj, &session.analysis.open);
@@ -209,6 +213,9 @@ impl CablesPane {
                                     }
                                 });
                                 menu.end(ui);
+                            }
+                            if let Some((v, text)) = drawn.volts.get(&c.tag).and_then(|v| Some((v, voltage_text(v)?))) {
+                                ui.colored_label(if v.status() == Status::Fail { crate::style::error() } else { crate::style::neutral() }, text);
                             }
                             ui.add_enabled_ui(cores, |ui| shield_rows(ui, c, &mut out.command));
                             // Wires with a core the cable does not have come after them.
@@ -286,6 +293,19 @@ fn core_row(
             }
         }
     });
+}
+
+/// What the pane says about the rated voltage of a cable; nothing of a cable without a connection.
+pub fn voltage_text(v: &CableVoltage) -> Option<String> {
+    if v.carried.connections == 0 {
+        return None;
+    }
+    Some(match (v.status(), v.rated, v.carried.stated) {
+        (Status::Pass, _, Some(stated)) => tr_fmt!("Rated voltage {}: enough for {} V", v.text, stated),
+        (Status::Fail, _, Some(stated)) => tr_fmt!("Rated voltage {}: too low for {} V", v.text, stated),
+        (_, None, _) => tr("Rated voltage not verified: neither the cable nor its part states one").to_string(),
+        _ => tr_fmt!("Rated voltage {}: not verified, the voltage of some connections or between two phases is not known", v.text),
+    })
 }
 
 /// The shield rows of `c`, each to remove, and the shields to add.

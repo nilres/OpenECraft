@@ -474,7 +474,7 @@ pub fn check_rating(key: &str, value: &str) -> Result<(), String> {
     match key {
         _ if value.is_empty() => Ok(()),
         "part.current" if parse_current(value).is_none() => Err(tr_fmt!("Not a current in A: {}", value)),
-        "part.voltage" if !value.split('/').any(|piece| parse_voltage(piece.trim()).is_some()) => Err(tr_fmt!("Not a voltage in V: {}", value)),
+        "part.voltage" if !value.split('/').any(|piece| parse_voltage(piece.trim()).is_some()) && cable_rating(value).is_none() => Err(tr_fmt!("Not a voltage in V: {}", value)),
         _ => Ok(()),
     }
 }
@@ -503,6 +503,17 @@ pub fn parse_voltage(text: &str) -> Option<f32> {
     let before = &text[..start];
     let minus = before.trim_end().strip_suffix(['-', '\u{2212}']).is_some_and(|b| b.trim().is_empty() || (before == before.trim_end() && b.ends_with([' ', '('])));
     num.replace(',', ".").parse().ok().map(|v: f32| if minus { -v } else { v })
+}
+
+/// Rated voltage of a cable in V: of U0/U the one between two conductors ("300/500 V" → 500,
+/// "0.6/1 kV" → 1000), else the first value ("600 V" → 600).
+pub fn cable_rating(text: &str) -> Option<f32> {
+    let digits = &text[text.find(|c: char| c.is_ascii_digit())?..];
+    let end = digits.find(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | ',' | '/' | ' '))).unwrap_or(digits.len());
+    let unit = &digits[end..];
+    let scale = if unit.starts_with('V') { 1.0 } else if unit.starts_with("kV") { 1000.0 } else { return None };
+    let volts = digits[..end].split('/').map(|n| n.trim().replace(',', ".").parse::<f32>().ok()).collect::<Option<Vec<f32>>>()?;
+    volts.into_iter().reduce(f32::max).map(|v| v * scale).filter(|v| *v > 0.0)
 }
 
 #[cfg(test)]

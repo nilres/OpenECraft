@@ -1018,6 +1018,7 @@ next free tag and one core per connection for each pair of devices whose connect
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
+`voltage` of `add_cable` and `set_cable` is the rated voltage of a cable; `list_cable_voltages` compares it with the potentials of its connections (`status`: `pass`, `fail`, `not_verified`), and so does the check `cable_voltage`.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
 connection, as a cable refuses a hose; a hose carried by a core takes the line's tag as its number (`-H1`, with

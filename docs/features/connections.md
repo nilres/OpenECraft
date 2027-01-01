@@ -70,6 +70,13 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+The *Rated voltage* of a cable is that of its part, or the one entered in the window *Cables* (`set_cable --voltage "300/500 V"`);
+of two values the one between the conductors counts. Choosing another part that states a voltage clears the entry. The check
+*Rated voltage of cables* and the cable navigator compare it with the voltages of the potentials the cable carries: one
+above it is an error. Nothing is taken as good for want of data: without a rated voltage, with a connection whose potential
+states none, or with several phases of 230 V that may have 400 V between them, the answer is not verified.
+`list_cable_voltages` lists the comparison.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.
