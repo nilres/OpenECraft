@@ -911,6 +911,7 @@ Hip roof	Kontytető
 Hold-up time	Áthidalási idő
 Holding power	Tartóteljesítmény
 Holds both sides of a merge conflict of git	Egy git-egyesítési ütközés mindkét oldalát tartalmazza
+Holes	Furatok
 Horizontal, above the floor	Vízszintes, a padló felett
 Horizontal, below the ceiling	Vízszintes, a mennyezet alatt
 Horn (NFPA)	Kürt (NFPA)
@@ -1347,6 +1348,8 @@ No client number is left for this working copy	Ennek a munkapéldánynak nem mar
 No connection between {} and {}	Nincs kapcsolat {} és {} között
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
 No document embedded - choose a file in the page properties	Nincs beágyazott dokumentum – válasszon fájlt az oldaltulajdonságokban
+No enclosure has a hole or a cutout	Egyik szekrényen sincs furat vagy kivágás
+No enclosure in the panel layout yet.	A szekrényelrendezésben még nincs szekrény.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nincs szabad hely tömszelencének azokon az oldalakon, amelyeken a kábel kiléphet: csináljon helyet, vagy adjon hozzá kábelbevezető karimát
 No furniture and no task area {}	Nincs ilyen bútor és látási feladat területe: {}
 No identifying letter for the device tag.	Nincs kódbetű a készülékazonosítóhoz.
@@ -2365,12 +2368,14 @@ The key {} is written more than once	A(z) {} kulcs többször szerepel
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Az alaprajzokon {} jellel rajzolt készülékek fajtája: helyiségeikben készülékcsatlakozó dobozként állnak
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} feliratozási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The last page cannot be deleted	Az utolsó oldal nem törölhető
+The layer {} has two colours	A(z) {} rétegnek két színe van
 The letter code scheme needs a name	A betűkódsémához név szükséges
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
 The library files could not be applied: {}	A könyvtárfájlokat nem sikerült alkalmazni: {}
 The library holds {} macros; name one	A könyvtárban {} makró van; nevezzen meg egyet
 The light transmittance of a glass is above 0 and at most 1	Az üveg fényáteresztési tényezője 0 fölött van és legfeljebb 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Egy irodaszint világítása: egy nyitott tér irodája, egy folyosó és egy tárgyaló a használatukkal, saját fényeloszlású LED-panelek és mélysugárzók mint a mezők, amelyeket a Világítás terület rendez el a megvilágításhoz, amelyet mindegyik használat kér; a szint lux-térképe, a helyiségek jelentése azzal, amit kérnek és elérnek, a lámpatestek az installációs tervben.
+The limit diameter is not a length	A határátmérő nem hossz
 The lock {} was left by a program that stopped and was taken over	A leállt program által hagyott {} zárolás át lett véve
 The loop does not end within a cycle	A hurok nem ér véget egy cikluson belül
 The luminaire can hang 0 to {} mm below the ceiling	A lámpatest 0–{} mm-rel lóghat a mennyezet alatt
@@ -2423,6 +2428,7 @@ The project folder holds a backup of {}: {}	A projektmappában van egy {} napi b
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
+The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	A projekt {} fájlformátumú, az OpenECraft egy újabb verziója írta; ez a verzió ({}) legfeljebb a(z) {} fájlformátumot nyitja meg. Frissítse az OpenECraftot a megnyitásához.
 The project is in the older file format {}: upgrade it first	A projekt a régebbi {} fájlformátumú: előbb frissítse
 The project name must not contain these characters: {}	A projekt neve nem tartalmazhatja ezeket a karaktereket: {}
@@ -2496,6 +2502,7 @@ This format needs a page	Ehhez a formátumhoz oldal szükséges
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This project is not a subproject	Ez a projekt nem alprojekt
 Thousand circular mils	Ezer circular mil
+Threads	Menetek
 Through hole	Átmenő furat
 Through hole with nut	Átmenő furat anyával
 Through-beam receiver, 3-wire	Egyutas fénysorompó vevője, 3 vezetékes
@@ -2676,6 +2683,7 @@ Wattmeter, recording	Teljesítményíró
 Wavemeter	Hullámhosszmérő
 Wearing part	Kopóalkatrész
 Weld stud	Hegesztőcsap
+Weld studs	Hegesztőcsapok
 Wetted material	Közeggel érintkező anyag
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Amit a szennyeződés a nappali fényből az üvegen meghagy, 0 fölött van és legfeljebb 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Amit az alaprajzlapok a helyiségeik mellé rajzolnak, például jelmagyarázatok és megjegyzések
@@ -2720,6 +2728,7 @@ Wrong number of values for {}	Hibás az értékek száma ennél: {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Gyártási év
 Zener diode	Zener-dióda
+\"{}\" is not a file name	„{}” nem fájlnév
 above	fent
 accepted	elfogadva
 added	hozzáadva
@@ -2878,6 +2887,7 @@ yellow	sárga
 {} from the right	{} jobbról
 {} frozen routes changed their length	{} rögzített nyomvonal hossza megváltozott
 {} further placements repaired	{} további elhelyezés javítva
+{} has an unknown placeholder. Known are: {}	{}: ismeretlen helyőrző. Az ismertek: {}
 {} has neither a light distribution nor a luminous flux	A(z) {} nem rendelkezik sem fényeloszlással, sem fényárammal
 {} has no MTTFd, B10d, PL or PFHd	{} esetén nincs MTTFd, B10d, PL vagy PFHd
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
@@ -3017,6 +3027,8 @@ yellow	sárga
 {}: PV arrays {} and {} lie over each other	{}: a(z) {} és {} PV-mezők egymásra fekszenek
 {}: \"{}\" is not one of {}	{}: \"{}\" nem szerepel ezek között: {}
 {}: a TT system needs a residual current device	{}: a TT-rendszerhez áram-védőkapcsoló szükséges
+{}: a layer name has at most {} characters	{}: a rétegnév legfeljebb {} karakter
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: a rétegnév csak A–Z betűkből, számjegyekből és a _ - $ . karakterekből állhat
 {}: a shield is drawn, but the cable is set to have none	{}: árnyékolás van rajzolva, de a kábel árnyékolás nélkülire van állítva
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: a szinttel megadott sorkapocsszámot a set_terminal, a sorkapocstábla vagy a szerkesztő tulajdonságai állítják be
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: egy {} mm²-es vezeték vastagabb, mint amit a csatlakozási pont befogad (legfeljebb {} mm²)
@@ -3137,6 +3149,7 @@ yellow	sárga
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: a(z) {} sínes gyűjtősín-rendszer {} vezetőt köt össze ({}): rövidzárlat
 {}: the busbar {} of earth electrode {} does not exist	{}: a(z) {} sín a(z) {} földelőhöz nem létezik
 {}: the class {} has the letter code {} in {}	{}: a(z) {} osztály betűkódja {} itt: {}
+{}: the colour is a number from 1 to 255	{}: a szín 1 és 255 közötti szám
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: a(z) {} kényszer ({}) nem létező elemre vagy pontra hivatkozik
 {}: the constraint {} ({}) of {} is off by {}	{}: a(z) {} kényszer ({}), {}: az eltérés {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: a(z) {} kivágása átnyúlik az ajtószárnyak közötti illesztésen, kézzel készül
@@ -3159,6 +3172,7 @@ yellow	sárga
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: az előzmények nem mutatják, hogy a projekt állapota a törzskönyvtárban lévőből készült ({}). A küldés mindenkinél felülírja azt az állapotot
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: a projekt előzményei nem olvashatók teljesen, és lehet, hogy a projekt eltávolította az elemet. Csak akkor kerül átvételre, ha kiválasztja
 {}: the labels of the two symbols differ	{}: a két szimbólum felirata eltér
+{}: the layer has no name	{}: a rétegnek nincs neve
 {}: the lightning protection has no earth electrode	{}: a villámvédelemnek nincs földelője
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: the module {} of PV array {} has no electrical data	{0}: a(z) {2} PV-mező {1} moduljának nincsenek elektromos adatai

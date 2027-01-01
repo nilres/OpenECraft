@@ -913,6 +913,7 @@ Hip roof	Tetto a padiglione
 Hold-up time	Tempo di tenuta in caso di mancanza rete
 Holding power	Potenza di mantenimento
 Holds both sides of a merge conflict of git	Contiene entrambi i lati di un conflitto di merge di git
+Holes	Fori
 Horizontal, above the floor	Orizzontale, sopra il pavimento
 Horizontal, below the ceiling	Orizzontale, sotto il soffitto
 Horn (NFPA)	Avvisatore acustico (NFPA)
@@ -1350,6 +1351,8 @@ No client number is left for this working copy	Non resta alcun numero client per
 No connection between {} and {}	Nessuna connessione tra {} e {}
 No devices to add to the single-line diagram	Nessun dispositivo da aggiungere allo schema unifilare
 No document embedded - choose a file in the page properties	Nessun documento incorporato - scegli un file nelle proprietà della pagina
+No enclosure has a hole or a cutout	Nessun armadio ha un foro o un ritaglio
+No enclosure in the panel layout yet.	Nel layout del quadro non c'è ancora alcun armadio.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nessun posto libero per un pressacavo sulle facce da cui il cavo può uscire: fare spazio o aggiungere una flangia di ingresso cavi
 No furniture and no task area {}	Nessun arredo e nessuna area del compito visivo {}
 No identifying letter for the device tag.	Nessuna lettera identificativa per la sigla dispositivo.
@@ -2373,12 +2376,14 @@ The key {} is written more than once	La chiave {} è scritta più di una volta
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Il tipo degli apparecchi disegnati come {} nelle piante: stanno nei loro locali come scatole di collegamento per apparecchi
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di marcatura {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The last page cannot be deleted	L'ultima pagina non può essere eliminata
+The layer {} has two colours	Il livello {} ha due colori
 The letter code scheme needs a name	Lo schema di codici letterali richiede un nome
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	I livelli dei morsetti a più livelli: i morsetti con lo stesso numero sono stati messi su livelli nel loro ordine
 The library files could not be applied: {}	Impossibile applicare i file della libreria: {}
 The library holds {} macros; name one	La libreria contiene {} macro; indicarne una
 The light transmittance of a glass is above 0 and at most 1	La trasmittanza luminosa di un vetro è superiore a 0 e al massimo 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	L'illuminazione di un piano di uffici: un ufficio open space, un corridoio e una sala riunioni con i loro usi, pannelli LED con una distribuzione luminosa propria e downlight come i campi che l'area Illuminazione dispone per l'illuminamento richiesto da ciascun uso; la mappa dei lux del livello, il report dei locali con ciò che richiedono e raggiungono, gli apparecchi di illuminazione sul piano di installazione.
+The limit diameter is not a length	Il diametro limite non è una lunghezza
 The lock {} was left by a program that stopped and was taken over	Il blocco {} lasciato da un programma terminato è stato rilevato
 The loop does not end within a cycle	Il loop non termina entro un ciclo
 The luminaire can hang 0 to {} mm below the ceiling	L'apparecchio di illuminazione può essere sospeso da 0 a {} mm sotto il soffitto
@@ -2431,6 +2436,7 @@ The project folder holds a backup of {}: {}	La cartella del progetto contiene un
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project has no report blocks	Il progetto non ha blocchi di report
+The project has several enclosures: name one	Il progetto ha più armadi: indicarne uno
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
 The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
 The project name must not contain these characters: {}	Il nome del progetto non deve contenere questi caratteri: {}
@@ -2504,6 +2510,7 @@ This format needs a page	Questo formato richiede una pagina
 This is subproject {} of {}	Questo è il sottoprogetto {} di {}
 This project is not a subproject	Questo progetto non è un sottoprogetto
 Thousand circular mils	Mille circular mil
+Threads	Filettature
 Through hole	Foro passante
 Through hole with nut	Foro passante con dado
 Through-beam receiver, 3-wire	Ricevitore barriera a sbarramento, 3 fili
@@ -2684,6 +2691,7 @@ Wattmeter, recording	Wattmetro registratore
 Wavemeter	Ondametro
 Wearing part	Parte soggetta a usura
 Weld stud	Perno a saldare
+Weld studs	Perni a saldare
 Wetted material	Materiale a contatto con il fluido
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ciò che la sporcizia lascia passare della luce diurna sul vetro è superiore a 0 e al massimo 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ciò che i fogli delle piante disegnano accanto ai loro locali, come legende e note
@@ -2728,6 +2736,7 @@ Wrong number of values for {}	Numero di valori errato per {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Anno di costruzione
 Zener diode	Diodo Zener
+\"{}\" is not a file name	\"{}\" non è un nome di file
 above	sopra
 accepted	accettato
 added	aggiunto
@@ -2886,6 +2895,7 @@ yellow	giallo
 {} from the right	{} visto da destra
 {} frozen routes changed their length	{} percorsi congelati hanno cambiato lunghezza
 {} further placements repaired	{} ulteriori posizionamenti riparati
+{} has an unknown placeholder. Known are: {}	{} ha un segnaposto sconosciuto. Quelli noti sono: {}
 {} has neither a light distribution nor a luminous flux	{} non ha né distribuzione luminosa né flusso luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} non ha né MTTFd, né B10d, né PL, né PFHd
 {} has no door or window {}	{} non ha porta né finestra {}
@@ -3028,6 +3038,8 @@ yellow	giallo
 {}: PV arrays {} and {} lie over each other	{}: i campi fotovoltaici {} e {} si sovrappongono
 {}: \"{}\" is not one of {}	{}: \"{}\" non è uno dei valori {}
 {}: a TT system needs a residual current device	{}: un sistema TT richiede un interruttore differenziale
+{}: a layer name has at most {} characters	{}: un nome di livello ha al massimo {} caratteri
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: un nome di livello ha solo lettere dalla A alla Z, cifre e i caratteri _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: uno schermo è disegnato, ma il cavo è impostato senza schermo
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: un numero di morsetto con livello si imposta con set_terminal, la tabella dei morsetti o le proprietà dell'editor
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: un conduttore da {} mm² è più spesso di quanto accetti il punto di connessione (al massimo {} mm²)
@@ -3148,6 +3160,7 @@ yellow	giallo
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: il sistema di sbarre con {} barre unisce {} conduttori ({}): cortocircuito
 {}: the busbar {} of earth electrode {} does not exist	{}: la barra {} del dispersore {} non esiste
 {}: the class {} has the letter code {} in {}	{}: la classe {} ha il codice letterale {} in {}
+{}: the colour is a number from 1 to 255	{}: il colore è un numero da 1 a 255
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: il vincolo {} ({}) indica un elemento o un punto che non esiste
 {}: the constraint {} ({}) of {} is off by {}	{}: il vincolo {} ({}) di {} è fuori di {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: il taglio per {} supera la fessura tra le ante della porta e viene eseguito a mano
@@ -3170,6 +3183,7 @@ yellow	giallo
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: la cronologia non mostra che lo stato del progetto derivi da quello della libreria master ({}). L'invio sovrascrive quello stato per tutti
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: la cronologia del progetto non è leggibile per intero e il progetto potrebbe aver rimosso l'elemento. Viene preso solo se lo si sceglie
 {}: the labels of the two symbols differ	{}: le etichette dei due simboli sono diverse
+{}: the layer has no name	{}: il livello non ha nome
 {}: the lightning protection has no earth electrode	{}: la protezione contro i fulmini non ha dispersore
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: la protezione contro i fulmini non ha muri da seguire: l'edificio non ha locali né tetti
 {}: the module {} of PV array {} has no electrical data	{}: il modulo {} del campo fotovoltaico {} non ha dati elettrici
