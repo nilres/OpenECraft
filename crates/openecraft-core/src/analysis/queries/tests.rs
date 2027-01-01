@@ -1006,7 +1006,7 @@ fn a_cable_in_a_harness_in_an_enclosure_is_wired_and_laid_as_the_functions_do() 
     let (laid, there) = (an.routing.item("-W987").unwrap(), plain.item("-W987").unwrap());
     assert_eq!((laid.length, &laid.points, &laid.ends), (there.length, &there.points, &there.ends));
     let way = wired.iter().find(own).and_then(|w| w.bundled.clone()).unwrap();
-    assert!((laid.length - way.length - 2.0 * prj.layout.routing.cable_reserve).abs() < 0.01, "{laid:?} {way:?}");
+    assert!((laid.length - way.length - 2.0 * prj.layout.routing.cable_reserve).abs() < 0.01);
     // A set length changes no point of its way.
     let (was, points) = (laid.length, laid.points.clone());
     for s in &mut prj.harnesses[0].segments {
